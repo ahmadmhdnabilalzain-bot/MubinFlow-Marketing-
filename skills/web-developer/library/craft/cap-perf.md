@@ -6,7 +6,9 @@ Verified: 2026-12-14
 
 Poster first, live scene behind it, budgeted by pixels. Start from
 the starter `templates/cap-perf-starter/` (seed it with
-`site_workspace`, then write your own scene and posters). Pieces:
+`site_workspace`; supply `public/models/product.glb`, a record-bearing
+model, and `public/poster-wide.webp` and `poster-tall.webp`, stills of
+it; the build stops until all three are there). Pieces:
 
 1. `tier.js` classifies the GPU before three.js exists (poster, low,
    high; software GL gets the poster only).

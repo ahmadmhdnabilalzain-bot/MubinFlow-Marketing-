@@ -20,8 +20,9 @@ pages before summer" and a budget for the season.
    Cooling follows weather, so calendar months were used, not Ramadan
    blocks. The owner was told the range and the error.
 2. Trends. The Arabic term for "AC servicing" against the Gulf variant
-   was compared with an anchor; the Gulf variant led in the title and
-   the other went in the body.
+   was compared with an anchor; the Gulf variant led on searches;
+   the title kept Modern Standard Arabic (4ke), the variant stayed a
+   research input.
 3. Questions. Sources: 90 WhatsApp enquiries, Search Console question
    queries (42 per cent of impressions were anonymised, so the list
    covered the rest), and autocomplete in both languages. Nine need

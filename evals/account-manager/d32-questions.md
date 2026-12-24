@@ -132,7 +132,8 @@ File: frameworks/approvals-trail.md
 ### D32-Q18 (selection)
 Client wants a rush with the same fee. Response?
 
-Expected: Rush price from the cost sheet, or reduced scope at the date.
+Expected: No rush is sold and no amount is invented; offer reduced scope at
+the date.
 
 File: frameworks/estimate-and-phase.md
 

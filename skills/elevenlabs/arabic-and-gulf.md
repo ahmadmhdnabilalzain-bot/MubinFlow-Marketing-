@@ -31,21 +31,24 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
 
 ## Which Arabic to write
 
-Choose the register before the voice [judgment]:
+The default is formal MSA. A dialect is written only when the client
+asks for one, and then any asked. Social posts, ads and audio are in the
+language or languages the client chose. No generated Emirati-dialect voice goes
+in an ad. Within that, the forms are [judgment]:
 
 1. Modern Standard Arabic (MSA): safe for government-linked, financial,
    legal, health, news-style and corporate lines; understood by every
    Arabic speaker; sounds formal.
-2. Gulf colloquial: natural for retail, food, social video and
-   neighbourhood services; the script must be written in colloquial
+2. Gulf colloquial (when the client asks): retail, food, social video
+   and neighbourhood services; the script must be written in colloquial
    spelling, which a model will read more reliably the closer it is to
    a form it has heard.
-3. Mixed (MSA frame, colloquial punch line): common in Gulf ads; use
+3. Mixed (MSA frame, colloquial punch line; when the client asks): use
    sparingly, one colloquial phrase per piece.
 
-Rule: choose MSA unless the lines are attested in Gulf use through the
-gulf-reader's attested-usage check
-(`../gulf-reader/frameworks/attested-usage.md`); if dialect, get a voice whose
+Rule: choose MSA unless the client asks for a dialect; then the lines are
+attested through the gulf-reader's attested-usage check
+(`../gulf-reader/frameworks/attested-usage.md`), get a voice whose
 sample is that dialect and pass its first 15 seconds through the voice step
 before the full run [judgment].
 
@@ -126,9 +129,9 @@ Read 2026-12-14 [S17404][S17408]: the vendor's Arabic page claims
 voices that adapt to regional accents and gives no accuracy figure.
 
 - Government, finance, legal, health: MSA, a voice whose sample is
-  Arabic, a native review before release.
-- Retail and social: Gulf colloquial script, a voice whose own
-  sample has the accent; the accent comes from the voice, not a
+  Arabic, the attested-usage check before release.
+- Retail and social: MSA; a dialect only when the client asks, with a
+  voice whose own sample has the accent; the accent comes from the voice, not a
   setting.
 - English line for a Gulf audience: an English voice, names
   respelled through a dictionary.

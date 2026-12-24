@@ -41,7 +41,7 @@ Method: [trailer plates](../playbooks/trailer-plates.md).
   use, through the Director, before any reference is used. Until then the
   captain is an invented person recorded for compliance review.
 - One 30 s pass at 4K for the cinema: refused; plates per shot, the
-  standard model at 1080p, no upscale without a written brief. One
+  standard model at 1080p, no upscale of a film past 1080p. One
   failed 30 s pass costs 6.00, 18 per cent of the limit.
 - The ferry company's name on the hull: the designer sets it from the
   company's own artwork; a model never draws lettering.

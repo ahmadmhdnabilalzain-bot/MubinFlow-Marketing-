@@ -41,6 +41,8 @@ Arabic only, both. Other units touch near places: `claude/w-settled-code`
 (payment, rounds), `claude/w-every-no` (list of noes): keep to language.
 Branch `claude/w-language-asked` from `claude/adoring-rubin-ijyjx6`, push
 only there, no pull request; suites side by side, `npm run check`, line
-length, never weaken a test, no regenerated pool files; 90 minutes. Guides
-under `skills/` belong to the pack lanes: name the lines, do not edit them.
+length, never weaken a test, no regenerated pool files; 90 minutes. The guides
+under `skills/` of finished lanes are joined: mend there every line that
+sets a default language ("English unless the brief asks", "always English
+and Arabic") to the client's answer; name lines in packs not yet joined.
 Report to session_013JoX2gufpA9B8Vif9hnGGA.

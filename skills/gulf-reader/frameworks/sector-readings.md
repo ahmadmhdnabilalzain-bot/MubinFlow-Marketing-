@@ -94,7 +94,8 @@ their sources, are in [sector word lists
 
 Hayyak Dental (fictional), caption for a UAE audience: the pun
 turns on a word that means both "pulling" in the clinic sense and a
-word of family law [judgment]; a native reader confirms it. Grid: 1
+word of family law [judgment]; the attested-usage check confirms it.
+Grid: 1
 clinic extraction (the author's meaning); 2 a procedure term, so the
 line is a health line; 3 no slang found; 4 yes, a legal term of marriage; 5 no;
 6 cannot say. Result: cell 4 yes, so level 2 in the editor's ladder;

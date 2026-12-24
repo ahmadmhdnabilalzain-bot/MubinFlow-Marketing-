@@ -68,7 +68,7 @@ File: `interface/buttons-and-forms.md`
 
 ### Q13 (expert)
 What focus ring spec?
-Expected answer: 2 px ring offset 2 px, 3:1 against the ground, on :focus-
+Expected answer: 3 px ring offset 2 px, 3:1 against the ground, on :focus-
 visible.
 File: `interface/colour-roles-dark-focus.md`
 
@@ -80,7 +80,8 @@ File: `interface/colour-roles-dark-focus.md`
 
 ### Q15 (selection)
 Dark mode: invert?
-Expected answer: No; build from roles; avoid pure black on pure white.
+Expected answer: No; build from roles and check contrast (pure black is
+allowed).
 File: `interface/colour-roles-dark-focus.md`
 
 ### Q16 (expert)

@@ -11,6 +11,9 @@ without them.
 
 ## Speculation rules (prerender)
 
+Analytics, consent and the back button are in [navigation speed](
+navigation-speed-and-field-data.md).
+
 Chrome can load a likely next page in the background so that it opens
 at once. A rule says which links, and an eagerness setting says when:
 "conservative" acts on pointer or touch down, and "moderate" acts after

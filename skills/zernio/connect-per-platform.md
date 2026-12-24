@@ -55,9 +55,9 @@ pickers.
 ## LinkedIn
 
 - Personal profiles and organisation pages connect through the same
-  account. Pages get full analytics, 30-minute video and the
-  comments API; personal profiles get limited analytics and 10 minutes
-  of video [S27].
+  account. Pages get full analytics and the comments API; personal
+  profiles get limited analytics [S27]. Video lengths are in
+  [other platforms](other-platforms-posting.md).
 - If the member administers an organisation, a `select_organization`
   step follows [S2]. A brand page is the client's company page, not
   the owner's own profile: pick it on purpose [judgment].

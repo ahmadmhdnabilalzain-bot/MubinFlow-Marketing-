@@ -8,8 +8,8 @@ managers and founders into booked discovery calls.
 ## 1. The arithmetic
 
 - Traffic: about 900 sessions a month from search and LinkedIn.
-- Baseline: 16 discovery-call bookings a month across the site; this
-  page 1.8% of its sessions book a call (16 of 900).
+- Baseline: 16 discovery-call bookings a month from this page, 1.8%
+  of its sessions (16 of 900).
 - Goal: 25 qualified leads a month at no more than AED 900 each
   (`marketing-strategy`); 22% of qualified leads become clients, so the
   quality of the call matters more than the number of calls.
@@ -52,7 +52,7 @@ only ones whose effect can be seen on this traffic [S77]:
 - A first screen stating who the service is for (UAE companies at
   or above AED 3 million turnover), the outcome, and "Book a
   30-minute discovery call"; WhatsApp alongside.
-- A fixed-date note on rules (Rules as at the review date, reviewed
+- A fixed-date note on rules ("Rules as at the review date, reviewed
   by Hessa") because the client's tax content must be accurate and
   dated. No promise of a tax outcome.
 - Anonymised case summaries (sector, size, scope, no names).

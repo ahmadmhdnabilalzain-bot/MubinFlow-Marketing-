@@ -48,12 +48,17 @@ test('a beige colour is refused; a grey one is placed', async () => {
   assert.equal(ok.ok, true, ok.text);
 });
 
-test('every one of the 41 cursors is placed', async () => {
+const DRAWN = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly',
+  'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow', 'bit-heart',
+  'y2k-heart-arrow', 'y2k-star'];
+
+test('every cursor that draws no object is placed', async () => {
   const lib = await import('../packages/cursor-library/src/cursors/index.ts');
   assert.equal(lib.MARKETING_CURSORS.length, 41);
   for (const c of lib.MARKETING_CURSORS) {
     const r = await said({ cursor: c.id });
-    assert.equal(r.ok, true, `${c.id}: ${r.text}`);
+    assert.equal(r.ok, !DRAWN.includes(c.id), `${c.id}: ${r.text}`);
+    if (DRAWN.includes(c.id)) assert.match(r.text, /never drawn in code/);
   }
 });
 

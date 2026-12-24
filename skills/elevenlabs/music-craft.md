@@ -53,7 +53,8 @@ client is for the reader panel and `packages/audio-check` to judge.
 
 ## Making room for a voice
 
-Music under speech sits 18 to 24 dB below the voice, with a gentle dip
+Music under speech sits 12 to 18 dB below the voice, never under 12
+[judgment], with a gentle dip
 around 1 to 4 kHz where speech lives [judgment]. Ask for "sparse,
 steady, no lead melody" and avoid vocal samples, or the voice and the
 track fight. A prompt that says "instrumental" is not enough on its own:
@@ -68,7 +69,7 @@ use the API flag.
 4. No unrequested vocals; no lyric words you cannot read aloud to the
    client.
 5. No near-copy of a known song: the audio is matched against known
-  hooks by fingerprint; if a near-copy is suspected, if one is suspected,
+  hooks by fingerprint; if a near-copy is suspected,
   discard and do not publish [S12].
 6. Level and balance: no clipping; low end controlled on small phone
    speakers [judgment].
@@ -86,6 +87,8 @@ use the API flag.
 
 ## Rights and marking
 
+No client piece carries generated music until a Scale plan or above is in
+place ([terms and rights](terms-and-rights.md)) [S12].
 Check the plan against Exhibit A before commercial use, especially radio
 and film, and clear the output yourself [S12]. C2PA can be asked for on
 mp3 files [S5].

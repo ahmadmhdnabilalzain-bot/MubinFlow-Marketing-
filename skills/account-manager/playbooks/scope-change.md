@@ -1,5 +1,8 @@
 # Playbook: control scope and change
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 Any request, however small, that might not sit inside the signed scope of work:

@@ -197,7 +197,7 @@ send, not the code.
 - Refresh cadence [judgment]: daily for exclusions and stage changes,
   weekly for broad lists. A stale exclusion list costs money every day.
 - Suppression: when a person opts out, remove them from every list and
-  every outbound event within one day, matching the rule in
+  every outbound event at once, never later than 24 hours, matching
   [consent and privacy](consent-and-privacy.md).
 - Remove refused cash-on-delivery customers from lookalike seeds
   [judgment]; they teach the platform the wrong buyer.

@@ -29,8 +29,9 @@ export async function AdWords({ client, order, plan, ad, open }: {
       <p className="text-sm font-medium">{t(label)}</p>
       <ul className={`${SM} list-disc ps-5`}>{ad.search![k].map((x) =>
         <li key={x} dir="auto">{x}</li>)}</ul></div>) : null}
-    {open ? <details><summary className={
-      "inline-flex min-h-11 cursor-pointer items-center text-sm"}
+    {open ? <details className="rounded-xl border px-3 open:pb-3">
+      <summary className={"flex min-h-11 cursor-pointer items-center "
+        + "text-sm font-medium underline"}
       data-testid={`edit-${ad.id}`}>{t("editTitle")}</summary>
       <form action={editAd} className="grid gap-2">
         <input type="hidden" name="order" value={order} />

@@ -43,7 +43,8 @@ made by the client.
   the restore point is yours.
 - Clear a cache or purge the CDN after your own change.
 - Renew or re-issue an expired certificate through the host's own
-  tool; re-add a deleted DNS record you can see in the change log.
+  tool. A deleted DNS record is never re-added by us: send the client
+  its type, host and value from the change log (we never edit DNS).
 - Apply a minor or security-only update to a plugin or theme that
   passed the same update on staging in the last seven days.
   [judgment]
@@ -102,7 +103,7 @@ made by the client.
 ## Choosing
 
 - **Inside the mandate, or prepare for release**: act alone only when
-  the fix is on the Tier 1 list, undoable in a minute and logged; if
+  the fix is on the Tier 1 list, undoable in five minutes and logged; if
   any doubt on money, ranking or the checkout path, it is Tier 2.
 - **One-time approval, or a standing mandate**: a mandate for a
   maintained site with a package; a one-time approval for a single

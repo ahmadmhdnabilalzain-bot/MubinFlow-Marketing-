@@ -1,5 +1,8 @@
 # Cost sheet: Package A, twice a week, 9 posts in the period (30 days)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
 
 ## Assumed mix (change here only)

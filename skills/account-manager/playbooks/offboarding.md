@@ -1,5 +1,8 @@
 # Playbook: pause, cancel and offboard a client
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 A client says they are leaving, pauses the package, or the paid term

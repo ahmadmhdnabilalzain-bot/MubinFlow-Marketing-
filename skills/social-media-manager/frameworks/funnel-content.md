@@ -30,7 +30,9 @@ the hand-offs between the jobs.
    AC repair) needs more action and local proof; a considered purchase
    (Sahaab injectables) needs more trust before action [judgment].
 2. Default split of slots [judgment]: reach 40 per cent, trust 40,
-   action 20. Shift 10 points towards action when the account has
+   action 20; for a brand under 20,000 followers start at 50/30/20
+   ([matrix](content-matrix.md)). Shift 10 points towards action when the
+   account has
    over 90 days of steady posting and a warm audience; shift 10 towards
    reach when non-follower reach is under a quarter of total reach.
 3. Cap action posts at one in five. Several offers in a row train the

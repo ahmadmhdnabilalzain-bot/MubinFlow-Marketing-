@@ -7,15 +7,16 @@ feedback and asks for fewer changes. Extends
 
 Decision rule: teach three things in the first week (how work moves,
 how to give feedback, what to expect and when), each in one page and
-one 20-minute call, and test understanding by asking, not by assuming.
+no call, and test understanding by asking in the inbox.
 
-Map: client guide from "The guide"; session from "The call"; feedback
+Map: client guide from "The guide"; check from "The check"; feedback
 rule from "Review rounds"; choice from "Choosing".
 
 ## The guide
 
 One page, plain words, Arabic and English if the client reads both:
-1. The path: brief, draft, round one, round two, approval, live.
+1. The path: brief, draft, the free round, approval, live. One free
+   round on each social piece, two on a website or logo.
 2. Who approves what: one named approver per type (see
    [stakeholder map](../../frameworks/stakeholder-map.md)).
 3. Turnaround: how long the agency takes; how long the client takes;
@@ -28,12 +29,12 @@ One page, plain words, Arabic and English if the client reads both:
 Use a client-facing glossary for ten terms they will hear (lead,
 impression, conversion, learning phase).
 
-## The call
+## The check
 
-20 minutes at kickoff plus 15 at day 14. Walk through the guide, show
-one finished example with comments, then ask the client to write one
-piece of feedback on it aloud. Fix the habit here: "change the blue" is
-not feedback; "the blue is too quiet beside the offer" is.
+No meeting or call. Send the guide in the inbox with one finished example
+with comments, and ask the client to write one piece of feedback on it.
+Fix the habit there: "change the blue" is not feedback; "the blue is too
+quiet beside the offer" is.
 
 ## Review rounds: teaching good feedback
 
@@ -48,13 +49,9 @@ plain text before a creative revision.
 
 ## Choosing
 
-- Full guide and call: first-time client, or any non-marketer.
-- Short note only: a marketing team that has worked with agencies;
-  skip the call, keep the rounds page.
-- Recorded walk-through: a client with many reviewers across time
-  zones; not for a client who never watches videos.
-- Training workshop: a client who will run some channels themselves;
-  a half day, priced as a service.
+- Full guide and example: first-time client, or any non-marketer.
+- Short note only: a marketing team that has worked with agencies; keep
+  the rounds page.
 Trap: teaching jargon; if the client repeats the term wrongly, the
 guide failed, not the client.
 Sources: none read for this topic; the design is [judgment].

@@ -75,8 +75,8 @@ never delivered.
    a designed onset, not a fault (music-led-and-synthesised-sound.md).
 9. **Clipping**: no run of 4 or more full-scale samples (input 5).
    [judgment]
-10. **Sync**: input 9 within 1 frame of the project frame rate (40 ms
-    at 25 fps, 42 ms at 24 fps); over that is a fail. [judgment] Lip
+10. **Sync**: input 9 within 1 frame of the project frame rate (42 ms
+    at 24 fps, 33 ms at 30 fps); over that is a fail. [judgment] Lip
     sync by eye is `viewer-or-check`.
 11. **Loudness**: measured on the exported file against the target
     (loudness-standards.md): integrated, true peak, and for adverts
@@ -84,9 +84,9 @@ never delivered.
 12. **Silence**: head under 0.4 s and tail under 1 s unless planned
     (input 5). [judgment]
 13. **Speech over music**: the gap between voice and ducked music
-    stems while speech is present, from input 12, at least 12 dB, or
-    the 8 to 10 dB of a music-led advert recorded as such in the mix
-    sheet (mixing-and-loudness.md). [judgment] Without input 12:
+    stems while speech is present, from input 12, at least 12 dB,
+    music-led adverts too (mixing-and-loudness.md). [judgment] Without
+    input 12:
     `not checked`.
 14. **Mono**: input 8, the dual-mono fold-down M = (L + R) / 2 on
     both channels, against the stereo mix of the same file: stereo

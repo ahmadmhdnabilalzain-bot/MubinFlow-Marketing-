@@ -65,7 +65,7 @@ export const priceCount = recipe({
 
 export const offerBadge = recipe({
   id: 'recipe-offer-badge', base: badge,
-  purpose: 'Recipe O1: an offer in a burst that pops in 9 frames and '
+  purpose: 'Recipe O1: an offer in a circle that pops in 9 frames and '
     + 'then stays still, three per cent overshoot.',
   notFor: 'A badge without a real, dated offer behind it; two badges '
     + 'in one frame.',
@@ -75,7 +75,7 @@ export const offerBadge = recipe({
     p.text('caption', 'One small word under it.', { optional: true }),
     p.num('y', 'Centre down the safe zone, 0 to 1.',
       { def: 0.4, min: 0, max: 1 })],
-  map: (g) => ({ shape: 'burst', figure: g.figure, caption: g.caption,
+  map: (g) => ({ shape: 'circle', figure: g.figure, caption: g.caption,
     y: g.y, size: 360, rotation: -6, popFrames: 9, overshoot: 0.03,
     exitFrames: 6 }),
 });

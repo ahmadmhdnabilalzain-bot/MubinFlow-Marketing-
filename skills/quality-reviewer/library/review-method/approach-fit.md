@@ -57,14 +57,14 @@ A plan that names none shows that none was weighed [judgment]. The row is
 in three parts:
 
 1. The alternatives are real, not strawmen. A real alternative could win
-   under some change of the facts: "photograph the shop" against
-   "generate the shop", "a single hero film" against "six stills with
-   motion".
-2. The reason is tied to a brief line or a number, not to taste: "rejected
-   the photo shoot because the budget allows 3 days of generation and no
-   crew day" is a reason; "we prefer the look" is not.
+   under some change of the facts: "use the client's own shop photos"
+   against "generate the shop", "a single hero film" against "six
+   stills with motion".
+2. The reason is tied to a brief line or a number, not to taste:
+   "rejected generated interiors because the client sent sharp photos
+   of the real shop" is a reason; "we prefer the look" is not.
 3. The change that would reverse the choice is named: "if the client
-   supplies the shop for a day, photograph it".
+   supplies no usable photos, generate it and label it".
 
 Done when: two or more alternatives, each with a tied reason and a
 reversal condition, are written down.

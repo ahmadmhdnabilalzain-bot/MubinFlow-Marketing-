@@ -31,13 +31,14 @@ transcript and, where it exists, the viewer's report (see the
    transcriber primed with the brand's names can show a name as
    written even when it was said wrongly, so a primed transcript never
    confirms a name. [judgment]
-5. **Read the viewer's report** answers on names, prices and tone:
-   cite each by question and sureness. Done when every question that
-   concerns Arabic is cited.
-6. **Write the verdict**: text checks passed; sound unconfirmed; the
-   list of what the text could not settle (names, register, dialect),
-   which the system avoids or leaves out. The
-   agent never says a voice sounds right.
+5. **Read the listening tool's report** (the viewer's report): its
+   answers on names, prices and tone, each cited by question and
+   sureness, with any sound measured by code. Done when every question
+   that concerns Arabic is cited.
+6. **Write the verdict**: text checks passed; sound as the listening
+   tool and code report it, or unconfirmed; the list of what neither
+   settled (names, register, dialect), which the system avoids or leaves
+   out. The editor never says a voice sounds right from text.
 
 ## Decisions
 
@@ -66,7 +67,7 @@ Verdict in three lines: text, sound, what was avoided or left out.
 
 ## Effort
 
-About ten minutes per minute of audio, plus the person's listen.
+About ten minutes per minute of audio, gate read-back included.
 
 ## Method notes: reading a transcript against a script
 
@@ -86,8 +87,9 @@ voice's habit; match is no proof of sound.
 
 ## Choosing: accept, retake or drop the line
 
-- Text checks pass, no sound question open: accept as "text checked,
-  sound unconfirmed". Why not "sounds right": the agent cannot hear.
+- Text checks pass, no sound question open: accept as "text checked",
+  with the sound as the report gives it. Why not "sounds right" from the
+  text: a transcript is no proof of sound.
 - A price or number word differs: retake only when the cause is known.
   Why not an immediate retry: it spends the attempt budget.
 - A name at low sureness: retake, or write the line without the name.
@@ -95,4 +97,4 @@ voice's habit; match is no proof of sound.
 - A dialect line: standard Arabic or leave it out. Why not accept on a
   transcript: a transcript cannot confirm dialect.
 Fits: any generated Arabic speech with a transcript. Does not fit:
-judging a human recording (a listener does that).
+judging a human recording (the client's own ear, if it wants one).

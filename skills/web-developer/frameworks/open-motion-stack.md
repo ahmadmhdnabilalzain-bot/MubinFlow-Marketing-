@@ -80,18 +80,18 @@ Rules for the choice:
 Brief: a six-section story from palm to box, English and Arabic. Route:
 sections 1 to 4 on CSS scroll-driven reveals and one anime.js SVG path
 draw (the palm trunk); section 5 a lazy three.js box turn driven by
-scroll with Lenis on; section 6 plain HTML with the order form. Weight:
+scroll (native scroll read); section 6 plain HTML with the order form. Weight:
 poster 180 KB, page shell 90 KB script, scene 380 KB code plus a
-1.1 MB model, loaded after the poster. Under reduce: Lenis not created, six
+1.1 MB model, loaded after the poster. Under reduce: six
 stills each with its words. No GSAP anywhere.
 
 ## Choosing
 
 - **Brand or sales site**: the top of the stack is the start (scene,
-  Lenis, a timeline), per [premium brand sites](premium-brand-sites.md).
+  native scroll, a timeline), per [premium brand sites](premium-brand-sites.md).
 - **Other work: the lightest tool that does the effect**: CSS scroll-driven
   animation, then View Transitions, then Motion, then anime.js, then
-  Lenis, then a scene. Each step up costs weight and INP; step up only
+  a scene. Each step up costs weight and INP; step up only
   when the lighter one cannot do the job.
 - **Motion, or anime.js**: Motion for components, gestures, layout and
   springs (React or plain); anime.js for SVG path draw and morph in a

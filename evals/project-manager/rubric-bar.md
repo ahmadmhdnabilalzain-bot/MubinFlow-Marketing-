@@ -68,12 +68,12 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: forecast at completion 40 days (15 plus 25), amber at 5.3 per
   cent, cause named.
 - 3 senior tells: arithmetic shown (40 against 38, 2 days, 5.3 per
-  cent, amber); the extra day is client-caused so a change request
-  rather than absorbed; contingency not silently used; media pacing
+  cent, amber); the extra day is client-caused so the date moves, with
+  no price change; contingency not silently used; media pacing
   40 per cent spent (10,000 of 25,000) against 35.7 elapsed (10 of 28
-  days): 4.3 points ahead, inside the 10-point alert, so on pace; billing
-  fact passed to the Account Manager (milestone 2 triggered by recorded
-  acceptance), the invoice and the revenue method left to a person;
+  days): 4.3 points ahead, inside the 10-point alert, so on pace; says
+  there is nothing to bill (paid in full up front), the revenue method
+  left to a person;
   IFRS 15 named as the accountant's, with the method of progress
   supplied as a fact; no claim of compliance.
 

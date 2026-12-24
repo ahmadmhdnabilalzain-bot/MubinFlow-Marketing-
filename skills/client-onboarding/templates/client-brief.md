@@ -81,8 +81,9 @@ like to them at day 90.
   assumed; the client confirms or replaces it on the set-up screen.
 
 ## 5. Budget
-- Media budget per month (AED); agency fee per period (AED). Either may
-  be assumed, with basis and dated source, and is then provisional.
+- Media budget per month (AED), may be assumed with basis and dated
+  source. Our price: the content package chosen, or "held"; never an
+  assumed figure.
 - VAT basis of the figures: included | excluded.
 - Who pays the platforms: client card | agency card | invoiced | "Not
   known:".
@@ -137,10 +138,10 @@ one of: stated | observed | assumed.
 - Approval route for content: who, in what order.
 - Media source per piece: one line for each piece the plan holds:
   the piece, then exactly one source (the client's own, made by smart tools from
-  the client's material, or a shoot), the reason in one plain line,
-  and for the client's own, quality and right to use checked (passed,
-  failed or "Not known:"); for a shoot, the booking date, before the
-  first piece that needs it. A reshoot is never in the two revision rounds.
+  the client's material, or a shoot), the reason in one plain line, and
+  for the client's own, quality and right to use checked (passed, failed
+  or "Not known:"). We sell no shoots: never choose one. A reshoot is
+  never in the two revision rounds.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).

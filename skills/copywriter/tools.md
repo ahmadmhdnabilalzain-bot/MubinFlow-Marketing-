@@ -21,8 +21,9 @@ respect. Limits for ad fields live in
 - **AI-text detectors**: never use as a gate; one study found them
   biased against non-native English writers [S50]; another found
   them neither accurate nor reliable [S51].
-- **Assistants for drafting**: allowed for options and structure; a
-  person verifies every fact. Keep the claims log as the record.
+- **Assistants for drafting**: allowed for options and structure; every
+  fact is verified against its source. Keep the claims log as the
+  record.
 
 ## Keyword and search tools
 
@@ -84,6 +85,9 @@ field list; this pack does not restate limits.
 
 ## Email tools
 
+We send no campaign or bulk email for anyone; this is advice for the
+client's own tool.
+
 - Klaviyo, Mailchimp or the client's tool: write in the editor's
   preview at mobile width; add preheader and plain-text part; check
   dynamic fields with fallbacks.
@@ -138,7 +142,7 @@ field list; this pack does not restate limits.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
@@ -160,8 +164,9 @@ no logged-in app. For each tool a human senior uses, the route:
   to frame names; the designer places it
   ([UX writing](frameworks/ux-writing-and-content-design.md)).
 - **Platform search boxes and autocomplete** (Instagram, TikTok,
-  YouTube): the client's own user types the seed phrases and sends the
-  completions with the date; the agent can read public pages with `web_search`
+  YouTube): where the client offers it, their own user types the seed
+  phrases and sends the completions with the date; the agent can read
+  public pages with `web_search`
   and `web_fetch`, which are not the app's own search
   ([social search](frameworks/social-search-words.md)).
 - **TikTok Creative Center, YouTube Studio, Instagram insights**: the
@@ -179,9 +184,9 @@ no logged-in app. For each tool a human senior uses, the route:
   the date status line per asset is the hand-off
   ([seasonal copy](playbooks/seasonal-copy.md)).
 - **Speaking the line**: the agent cannot voice or time a read; a
-  creator, the client's own face, a generated presenter (the
-  ElevenLabs pack) or an agency person does, and the agent judges the
-  take from a transcript.
+  generated presenter or voice (the
+  ElevenLabs pack) does, or the client's own team, and the agent judges
+  the take from a transcript. No shoot or creator can be ordered yet.
 
 Website and landing-page copy: read the
 [website guide](../website-guide/SKILL.md) (copy rules, never list) before

@@ -100,7 +100,7 @@ Mix sheet of c0231, rows M1 to M3.
 |---|---|---|
 | Film the technician plate | person | Khalid, owner |
 | Cut, titles and mix | agent | `film-editor` |
-| Read the Arabic titles and voice script | person | Mariam, dispatcher |
+| Read the Arabic titles and voice script | agent | `arabic-editor` |
 | Release the finished files | person | Khalid, owner |
 
 ## Shoots

@@ -75,9 +75,9 @@ A model has no phone in hand; judge by numbers and renders:
 3. Check skin and brand colours after each (`../../frameworks/
    measures-and-tolerances.md`).
 4. For HDR, check the SDR fallback first; it is what most viewers get.
-5. Ask the client or a person on a real phone for a screenshot at
-   maximum brightness outdoors, and at 30% indoors; send the frames,
-   not the film. Contacting real people is the owner's decision; ask once.
+5. No person is asked for a phone check: judge by steps 1 to 4 and
+   the client's stated screens, and write in the pass that no real
+   screen was measured. A frame the client sends is welcome.
 
 Depart when: the client's screens are known (a hotel lobby wall, a
 kiosk): grade for that screen (`delivery-limits.md`).

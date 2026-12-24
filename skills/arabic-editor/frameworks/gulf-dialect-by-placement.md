@@ -35,14 +35,15 @@ Lines are examples to test against, not a vocabulary to copy; each is
 [judgment] until the Arabic gate passes it.
 
 | Placement | Default | Dialect, if the client asked |
-| Website body, legal, health | MSA | No, never |
+| Website body | MSA | Only when the client asked |
+| Legal, health text | MSA | Keep MSA; raise the ask |
 | Button, form label | MSA | One plain word |
 | Social caption | MSA | A word or two, if listed |
 | Reel on-screen text | MSA | Short, if listed |
-| WhatsApp, replies | MSA | A warm greeting, if listed |
-| Email subject, push | MSA | Rarely; test length |
+| Comment and DM replies | MSA | A warm greeting, if listed |
+| Push line | MSA | Rarely; test length |
 | Paid ad headline | MSA | Only with an approved persona |
-| Voice-over | MSA | Only after the voice step |
+| Voice-over | MSA | After the voice step; see below |
 | Government or formal | MSA | Never |
 
 ## Examples when the client asked
@@ -69,15 +70,14 @@ Reply (a customer asks "where is my order?"):
 - On an ask, and if the sheet lists both: هلا، طلبك في الطريق وبيوصلك
   اليوم. هلا is a Gulf greeting; بـ before the verb is the Gulf future.
 
-Welcome email subject (English "Your first bag is on us"):
-- MSA: أول كيس علينا.
-
 Ad headline for a clinic (Sahaab): MSA, a feminine line for a women's
 programme; no dialect, because the claim line is read by the regulator
 and the doctor first.
 
 Voice-over: MSA until a dialect voice has passed the voice step and
-the Arabic gate (registers framework).
+the Arabic gate (registers framework). Any dialect the client asks for
+(4um), except that no generated voice speaks Emirati dialect in an
+advertisement.
 
 ## Where a dialect is wrong
 
@@ -85,8 +85,9 @@ the Arabic gate (registers framework).
   Advisory's tax pages stay MSA and carry the date.
 - A dialect word on a button for a mixed audience: it reads as one
   community. Use MSA.
-- A word from another country's dialect in a UAE line: a common slip.
-  Remove it; the sheet's list is the only source.
+- A word from another country's dialect in a UAE line, when the client
+  did not ask for that dialect: a common slip. Remove it; the sheet's
+  list is the only source.
 - An Emirati line for a persona that is not Emirati: do not write it;
   follow the registers framework rule and tell the account manager.
 
@@ -139,8 +140,8 @@ Draft: "تكييفك ما يبرد؟ نجيك الحين وبنصلحه".
    no sheet entry is a finding "not listed", not a decision.
 4. Check the neighbours: a Gulf marker beside a standard future
    (وايد with سوف) mixes registers in one line.
-5. Check origin: forms from another country's dialect in a UAE line
-   are removed or replaced from the sheet.
+5. Check origin: forms from a dialect the client did not ask for are
+   removed or replaced from the sheet.
 6. Send the dialect words to the Arabic gate with the placement and
    persona; the line waits for the answer.
 Starting point: the sheet's list. Depart when a line is a quotation of

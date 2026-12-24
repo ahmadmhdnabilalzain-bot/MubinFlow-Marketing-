@@ -113,10 +113,11 @@ File: languages.md
 
 ### Q13 (selection)
 A tech launch targets English-reading professionals and a bank targets Emirati
-families. Which language order each?
+families. Which language order each, when the brief asks for Arabic?
 
 Expected: Tech: English first with Arabic below. Bank: Arabic first with
-  English alongside. Both carry Arabic.
+  English alongside. A website carries both; a social piece is English
+  unless the brief asks for Arabic.
 
 File: languages.md
 
@@ -168,8 +169,8 @@ File: tone-imagery.md
 A brief asks for an Emirati-dialect line on a mixed-audience ad. What do you
 do?
 
-Expected: Use standard or white-dialect Arabic unless the brand sheet confirms
-  a Gulf line and the client's Arabic reader agrees.
+Expected: Write formal Arabic unless the client asks for a dialect; never a
+  generated Emirati voice in an ad.
 
 File: tone-imagery.md
 
@@ -177,7 +178,8 @@ File: tone-imagery.md
 Name two tone rules for Ramadan creative.
 
 Expected: Communal and giving tone; no daytime food indulgence or party
-  imagery; release offers after iftar.
+  imagery; release social and email offers after iftar (SMS and WhatsApp
+  stay inside 09:00 to 18:00).
 
 File: tone-imagery.md
 

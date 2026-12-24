@@ -1,8 +1,7 @@
 # Playbook: plan, build, check and send an email campaign
 
-**Not offered for now (LEDGER 4hq).** Email marketing is not sold, like
-WhatsApp (4ho). Kept for reference only; do not quote it until the owner
-says otherwise.
+**Advice only: not a service we sell.** (4uf) No campaign or bulk send
+is planned, quoted or sent for anyone.
 
 Verified: 2026-12-06
 
@@ -58,8 +57,8 @@ calendar, `budget-allocation` (owned-channel spend and pacing).
 - Send time: test on the client's own history; defaults are weak
   evidence. Avoid Friday prayer window mid-day for consumer sends.
   [judgment]
-- Segment first-send under 2,000: send 20 per cent to a split test, the
-  rest at the winner time, only if the lift matters.
+- Segment under 2,000: no split test; the arms are noise (see Choosing
+  below).
 - Over-mailing: if the contact received 2 sends this week, exclude.
 
 ## Quality gate

@@ -26,8 +26,8 @@ File: frameworks/bilingual-posting.md
 Followers are 90 per cent Arabic readers; the client wants bilingual captions
 on every post. Choose.
 
-Expected: Post in Arabic only, adding English only where the English segment
-is the target. A bilingual caption doubles length for 10 per cent.
+Expected: Pieces are English unless the brief asks Arabic (4yz); if it
+asks, post Arabic only. A bilingual caption doubles length for 10 per cent.
 
 File: frameworks/bilingual-posting.md
 

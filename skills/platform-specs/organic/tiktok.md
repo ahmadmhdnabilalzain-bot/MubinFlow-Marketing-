@@ -82,8 +82,9 @@ in-app upload may allow more. Re-check in the app.
   Preview on a phone before approval [judgment].
 
 ## Choosing
-- Product demo with a voice-over: video 1080 x 1920 H.264 MP4, 21 to
-  60 seconds [judgment]. Not photo mode; no motion to show a process.
+- Product demo with a voice-over: video 1080 x 1920 H.264 MP4, 30 to
+  45 seconds, 60 at most [judgment]. Not photo mode; no motion to show a
+  process.
 - Menu, price list or lookbook: photo mode, up to 35 images, cover
   chosen by index. Not for anything that needs timing or sound sync.
 - Arabic caption with English hashtags: put a space before each

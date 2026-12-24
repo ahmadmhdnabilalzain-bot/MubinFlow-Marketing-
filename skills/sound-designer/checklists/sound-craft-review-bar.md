@@ -4,7 +4,8 @@ Verified: 2026-12-21
 
 Read when judging the sound of a reel, story, short or spot: a
 reviewer's list, each check marked `measured` (a tool gives a figure)
-or `heard` (a viewer must listen; an agent cannot). Each check names
+or `heard` (the listening tool must judge; the writing agent cannot). Each
+check names
 the craft line it comes from (ids in the sound craft files). An agent
 that cannot hear writes "not heard", never "passed". [judgment]
 
@@ -37,11 +38,11 @@ that cannot hear writes "not heard", never "passed". [judgment]
 
 ## Verdicts
 
-- Accept: checks 1 to 7 measured and pass, and a viewer's note covers
-  8 to 12.
+- Accept: checks 1 to 7 measured and pass, and the listening tool's note
+  covers 8 to 12.
 - Revise: any measured fail, or any heard fail; the note names the
   check number and the line id and a fix.
-- Not decided: a measure is missing, or no viewer has listened.
+- Not decided: a measure is missing, or the listening tool has not run.
   "Audio not measured" and "not heard" are written out; the piece is
   not accepted on silence.
 
@@ -79,8 +80,8 @@ that cannot hear writes "not heard", never "passed". [judgment]
 
 ## Using the list
 
-- Run 1 to 7 with the tools; send 8 to 12 to a viewer or the reader
-  panel; write both results beside the checks.
+- Run 1 to 7 with the tools; give 8 to 12 to the listening tool; write
+  both results beside the checks.
 - Quote the line ids in the note so the maker finds the rule: "check
   2, MIX7: gap 9 dB in the 4 to 7 s window".
 - One round of notes: every fix in the note is applied together, then

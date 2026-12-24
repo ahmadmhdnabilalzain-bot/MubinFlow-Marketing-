@@ -1,5 +1,7 @@
 # Checklist: pre-send
 
+**Advice only: not a service we sell.**
+
 Run before any email, WhatsApp or SMS send is prepared for release.
 Every item passes or fails on evidence; attach the
 evidence to the build sheet.

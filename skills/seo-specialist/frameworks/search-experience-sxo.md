@@ -43,8 +43,9 @@ is allowed and written down.
 2. **Above-the-fold answer.** On a phone (about 390 by 844 pixels
    viewport), the first screen holds the answer or the offer, a trust
    cue, and one next step. Pass: no scrolling needed to know what the
-   page is, who it is for, what it costs ("from AED n", dated) and how
-   to act. A hero image, slider or video alone is a fail.
+   page is, who it is for and how to act; on booking and buying pages
+   also what it costs ("from AED n", dated, only a figure the client
+   supplied). A hero image, slider or video alone is a fail.
    [judgment]
 3. **Speed.** Field data first: LCP 2.5 s or less, INP 200 ms or less,
    CLS 0.1 or less at the 75th percentile

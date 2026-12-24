@@ -9,13 +9,14 @@ in paid campaigns.
 
 ## Language and location
 
-- Run Arabic and English as separate ads and, where budgets allow,
-  separate campaigns; each language reads its own search terms and
+- Ads are in English unless the brief asks for Arabic (4yz); then run
+  the two as separate ads and, where budgets allow, separate campaigns; each
+  language reads its own search terms and
   needs its own negatives ([match types](frameworks/match-negatives.md)).
 - Arabic copy keeps the same character limits as English (headlines
   30, descriptions 90 on Google); double-width characters count as two
-  [S26]. Write natural Modern Standard Arabic suited to the Gulf;
-  use Khaleeji dialect only where the creative brief asks.
+  [S26]. Arabic is formal Modern Standard; a dialect only
+  when the client asks, then any dialect asked (4rh, 4um).
 - Check right-to-left previews in every placement.
 - Google location targeting defaults to presence or interest; use
   presence only for strict service areas [S48]. Target by emirate,

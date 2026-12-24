@@ -18,7 +18,8 @@ character sheets from the `generation-specialist`. The shared
 
 ## Steps
 
-1. Fix the rate and the length in frames first (24, 25 or 30 fps, never
+1. Fix the rate and the length in frames first (24 for cinematic, 30 to 60
+   new frames for other movement, 25 only where a screen's sheet asks; never
    mixed). Done when the length is a frame count.
 2. Write the arrival before anything else: the event in the last 2
    seconds that pays the reason to stay. If the idea is a meeting, the
@@ -61,7 +62,8 @@ character sheets from the `generation-specialist`. The shared
 - A brief arrives with an arrival missing: return it to the Creative
   Director with the one-line ending you propose; do not invent it silently.
 - The length does not hold the voice: cut a line, not the arrival.
-- A stock shot is the only idea left: say so and ask for the venue's own.
+- A stock shot is the only idea left: it is not used (no stock); ask for
+  the venue's own.
 
 ## Output
 
@@ -86,7 +88,7 @@ Forty minutes for a 15 s film; ten to return a brief that fails.
   one-line ending you propose; inventing it silently is rejected.
 - **Cut a line, not the arrival** when the length does not hold the
   voice.
-- **The venue's own shot** fits a place that is real; a stock shot is the
-  last idea, named as such.
+- **The venue's own shot** fits a place that is real; a stock shot is
+  never used.
 - **Sizes, voice sync and sound in the brief** from the start; blocks of
   equal time are rewritten to the shape of the idea.

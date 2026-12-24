@@ -45,10 +45,10 @@ fails and is re-made; a render is deterministic, and its failures
   360 frames; at 25 it is 375. Use the brief's rate.
 - The voice, music, the read of the cut and the Claude runs for a
   rendered shot are priced as for any film, on delivered seconds.
-- A client revision that re-renders frames is a revision block or a
-  new order priced like the first render, never inside the total.
-- Two full re-renders for notes triple a render; the sheet sells one
-  round, apart.
+- A re-render inside an included round is on the agency, never a
+  line; a new render is a new order costed like the first.
+- Two full re-renders for notes triple a render; watch the first-time
+  pass.
 
 ## Steps
 1. Get the measured seconds a frame from the Generation Specialist or

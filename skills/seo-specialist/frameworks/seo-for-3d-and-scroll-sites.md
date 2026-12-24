@@ -40,7 +40,7 @@ tests that prove it.
 4. **Horizontal or infinite scroll gets paged URLs**: each chunk has a
    persistent, unique URL with the same content every time, linked in
    sequence. [S38924]
-5. **Real links.** Navigation, hotspots and "learn more" in the scene
+5. **Real links.** Navigation, hotspots and buttons in the scene
    have an `<a href>` equivalent. A click handler alone is not a link
    for discovery.
 6. **Title, description, canonical and robots in the initial HTML.**

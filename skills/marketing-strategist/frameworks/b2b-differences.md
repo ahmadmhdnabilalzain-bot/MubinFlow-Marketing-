@@ -37,7 +37,7 @@ decides with others over weeks: high-ticket, fit-out, fleet leasing.
 2. Track the pipeline in the CRM by stage and source; require a source
    field at creation.
 3. Pair reach (LinkedIn, events, partners) with capture (search for
-   problem terms) and nurture (email to the existing 1,900 contacts).
+   problem terms) and nurture (the client's own email, 1,900 contacts).
 4. Use account-based lists for the top 200 target companies when the
    average client is AED 30,000 a year and lasts 3.4 years (about
    AED 102,000 revenue per client, before margin).

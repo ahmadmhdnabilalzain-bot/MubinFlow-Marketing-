@@ -13,9 +13,9 @@ no compliance and no regulator acceptance.
 
 ## Map
 
-- What the law text says, line 20; Words about products, 46; The claim ladder,
-  68; Clinic, specialty and service names, 94; Choosing the wording for a
-  brief, 110.
+- What the law text says, line 20; Words about products, 47; The claim ladder,
+  69; Clinic, specialty and service names, 95; Choosing the wording for a
+  brief, 111.
 
 ## What the law text says
 
@@ -25,8 +25,9 @@ Arabic today [S5908]:
 - Advertising or promoting a product related to a medical product needs
   prior licence from the Ministry of Health and Prevention, which can
   delegate a local health authority [S5908]. Which authority licenses a
-  clinic's own ad in each emirate was not read; ask the account manager
-  for the local guide before a clinic line is drafted [unverified].
+  clinic's own ad in each emirate was not read, so this is unverified
+  and our advice: ask the account manager for the local guide before a
+  clinic line is drafted.
 - The ad must hold only correct and balanced statements, must not
   touch the customs of Emirati society or Islamic values, and must not
   be aimed at minors [S5908].
@@ -67,8 +68,8 @@ decide before it runs.
 
 ## The claim ladder
 
-Place every health word on a rung; only the first three rungs may run
-without the approver.
+Place every health word on a rung; only the first three rungs pass the
+editor without a claim finding, and the approver still confirms every line.
 
 1. Fact about the service: `نقدّم فحص النظر`, `عيادة الأسنان`.
 2. Description of the method: `برنامج علاجي بحسب تقييم الطبيب`.
@@ -85,7 +86,7 @@ word for word); trap, moving the line up a rung while polishing.
 | `علاج نهائي` | 4 | `برنامج علاجي` | a treatment programme |
 | `نتائج فورية` | 4 | `بحسب تقييم الطبيب` | per the doctor's assessment |
 | `ابتسامة مضمونة` | 4 | `تختلف النتائج` | results vary |
-| `الأفضل في الدولة` | 4 | `نخبة من الأطباء` | a team of doctors |
+| `الأفضل في الدولة` | 4 | `فريق من الأطباء` | a team of doctors |
 | `آمن 100%` | 5 | remove, no wording | remove |
 
 The safer wordings are professional judgement [judgment]; the approver
@@ -140,6 +141,8 @@ director through the account manager.
 - Letting an educational frame carry a claim.
 - Upgrading a facility type or a doctor's grade.
 - Copying urgency lines from a retail template into a health ad.
+- Calling a patient `معاق`: the official phrase is `أصحاب الهمم`, with
+  `ذوي الإعاقة` in brackets [S5928].
 
 Guidance for marketers, not legal advice; check the primary source and
 note the date read before acting.

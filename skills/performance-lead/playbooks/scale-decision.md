@@ -31,7 +31,8 @@ learning status, capacity, `budget-allocation`.
 
 ## Procedure
 
-1. Raise the budget by **15 to 25 per cent**, not more [judgment].
+1. Raise the budget by **up to 20 per cent**, once in 7 days
+   [judgment].
    Google Ads allows days at up to twice the daily budget and
    monthly spend up to 30.4 times it [S18208]; Meta prorates the rest of the
    week when a daily
@@ -57,8 +58,8 @@ live pricing][live]):
 - No fake surge: a price or a "high demand" banner that does not
   match real stock or real demand is refused
   ([rejected practices](../frameworks/rejected-practices.md)).
-- `packages/watch` reads the price log weekly; the client can switch
-  the price test off.
+- Read the price log at the weekly review; the client can switch the
+  price test off.
 
 ## Scale sideways before you scale up
 
@@ -126,7 +127,7 @@ cent.
 ## Choosing
 
 - All conditions above hold and marginal return clears break-even: scale
-  by 15 to 25 per cent a week, not more.
+  by up to 20 per cent once in 7 days.
 - Healthy average, weak marginal: scale sideways (new audiences, queries,
   formats) before up.
 - Status Limited by inventory: scaling up is impossible; go sideways.

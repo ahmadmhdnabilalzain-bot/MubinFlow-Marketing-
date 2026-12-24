@@ -19,7 +19,7 @@ the platforms the client uses, the client's approved copy.
    [platform specs](../../platform-specs/SKILL.md); do not restate them.
    Done when each asset has a size read from the specs on the day.
 2. Design one piece and reframe it per platform; never a new idea per
-   platform (ledger 4df). Done when one master exists in each language.
+   platform (ledger 4df). Done when one master exists in each chosen language.
 3. Profile pictures: use the signed mark's smallest variant; check it in
    a circle crop at 40 px. Done when it reads at that size.
 4. Templates: post and story layouts with live text areas the client can
@@ -29,7 +29,7 @@ the platforms the client uses, the client's approved copy.
 5. WhatsApp Business app: it offers a business profile, a catalogue, a
    greeting message and an away message [unverified]. Kit items: a
    profile picture, a cover, catalogue item images in one ratio,
-   quick-reply texts, greeting and away text in both languages. Done
+   quick-reply texts, greeting and away text in the chosen languages. Done
    when each item is laid out and each text is a draft for the client.
 6. Character limits: re-read the current WhatsApp Business help pages
    before fixing any number; none is stated here. Done when each limit

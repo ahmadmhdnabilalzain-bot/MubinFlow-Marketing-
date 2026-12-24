@@ -9,8 +9,8 @@ emirate); no per-client rival search. File: `playbooks/social-study.md`.
 
 ### Q2
 When does the calendar run for a new client, and for which package? Once,
-before the quote, for the 24-piece package; the 16-piece
-package is a subset by piece id. File: `playbooks/monthly-calendar.md`.
+for the package ordered: 16 or 30 pieces a month. File:
+`playbooks/monthly-calendar.md`.
 
 ### Q3
 A stored entry's `asOf` is 50 days old. What happens? It is stale (over 45

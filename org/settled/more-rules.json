@@ -1,0 +1,76 @@
+{
+ "topic": "more-rules",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "consumer-ad-arabic",
+   "question": [
+    "Must a client consumer ad carry Arabic when the brief asks English?"
+   ],
+   "status": "owner",
+   "answer": [
+    "Proposed: keep English by default, tell the client in writing that",
+    "Article 26 asks for Arabic, and ask whether to add it. Recommended:",
+    "add Arabic by default to consumer ads that run in the UAE."
+   ],
+   "condition": [
+    "Applies to consumer-facing ads, data and contracts."
+   ],
+   "authority": [
+    "Law 15 of 2020 Art 26 (advertisements must be in Arabic, others may",
+    "be added) against the owner, LEDGER 4yz (English unless the brief",
+    "asks Arabic)."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/compliance",
+     "file": "consumer-protection.md",
+     "line": 182,
+     "says": [
+      "Law Art 26: consumer-facing data, advertisements and contracts must",
+      "be in Arabic; other languages may be added."
+     ],
+     "becomes": [
+      "Unchanged until the owner answers."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spotify-true-peak",
+   "question": [
+    "What true peak does a Spotify audio ad take?"
+   ],
+   "status": "lead",
+   "answer": [
+    "-2.0 dBTP, the figure Spotify states in its creative guide."
+   ],
+   "condition": [
+    "A platform sheet that states a true peak wins over our -1 default."
+   ],
+   "authority": [
+    "Spotify Advertising guide, podcast ads minimum requirements, read",
+    "2026-12-10 and 2026-12-14 (platform-specs S112, S14479)."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "org/settled",
+     "file": "ANSWERS.md",
+     "line": 328,
+     "says": [
+      "-1 dBTP, the product's own figure; the Spotify page read gives none."
+     ],
+     "becomes": [
+      "-2.0 dBTP, as the Spotify creative guide states."
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,8 @@
 # Framework: working with the Project Manager
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-14. Tags: [judgment] is the pack's own rule of
 thumb; [S12171] is the RACI method as the vendor documents it.
 

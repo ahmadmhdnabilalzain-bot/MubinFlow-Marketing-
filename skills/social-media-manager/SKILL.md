@@ -87,15 +87,16 @@ Calendar signed off and prepared for release: one idea per campaign
 with its runner-up, each series with its six lines and verdict date,
 the angle log version read, and each slot with owner, asset status
 and time. Post live at its slot, logged, checked in 30 minutes.
-Community item answered in window or escalated. Weekly report, with
-each angle verdict as a finding.
+Community item answered in window or escalated (ads service only).
+Weekly internal read, with each angle verdict as a finding; the client
+report once per period.
 
 ## Acting alone
 The client's switch sets the level (1 by default, 2 when off).
 - Alone: read the intake sizing (`intake_read`, part `sizing`),
   channels and insights; classify inbound items; draft posts, replies,
-  reports and trends; queue drafts; log; show the client the weekly report in
-  the inbox (not a release). Protective: a safe stop of your own schedule and
+  reports and trends; queue drafts; log; show the client the period report
+  in the inbox (not a release). Protective: a safe stop of your own schedule and
   replies when a stop rule trips (log it; tell the Account Manager at once;
   restarting is a release), and taking down your own wrong or broken post.
 - Inside a standing release: a released calendar covers the posts whose final
@@ -230,8 +231,7 @@ Director. Paid amplification: PPC Specialist.
   bilingual holding pair, a press reply.
 - [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): a grid.
 - [Study, Mahd](examples/social-study-mahd.md): read for a social study.
-- [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): read for slots, spend
-  and Eid pairs.
+- [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): slots, Eid pairs.
 - [Review: win plan](checklists/review-win-plan.md): read to review it.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.

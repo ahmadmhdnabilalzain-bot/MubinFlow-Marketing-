@@ -84,8 +84,9 @@ How the studied marks left it:
 - One move inside a wordmark carries everything:
   [Mobil](library/logos/mobil.md),
   [Showtime](library/logos/showtime.md).
-- Arabic is drawn with the Latin as one family, at equal weight:
-  [Nike FC Dubai](library/logos/nike-fc-dubai.md),
+- Arabic is drawn with the Latin as one family, at equal weight (only
+  for an Arabic name the client already uses; a Latin name stays in
+  Latin letters): [Nike FC Dubai](library/logos/nike-fc-dubai.md),
   [Mizna](library/logos/mizna.md).
 - Premium without gold flourish:
   [Perfume Palace](library/logos/perfume-palace.md).
@@ -99,9 +100,11 @@ shape the two scripts share, or the hardest place the mark must live
 Default: a centred headline over a purple-to-blue gradient or a stock
 skyline; two buttons; three cards with line icons; a row of grey
 client logos; a testimonial slider; rounded panels with soft shadow;
-Inter or the system face throughout; a headline that would fit any
+Inter or the system face taken by habit; a headline that would fit any
 company ("Elevate your business"). In the Gulf, add a dusk drone shot
-and an Arabic page that is the English page mirrored.
+and an Arabic page that is the English page mirrored. Inter stays
+the house face for a client with no brand font; the fault is taking
+it without looking.
 
 How the studied sites left it:
 

@@ -80,7 +80,7 @@ what it does, what is good, what is weak, and what we take.
 - Weak: no Gulf dialect; licence and full text not seen; nothing on
   advertising copy that must be ownable.
 - We take: "answer as the speaker", "keep conditions exact". The
-  Gulf tells are our own work and need a native reader to confirm.
+  Gulf tells are our own work; the Arabic gate and editor check them.
 
 ## Design and pictures
 

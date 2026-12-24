@@ -11,13 +11,17 @@ Verified: 2026-12-06
 Helps: concept visuals and animatics, B-roll of generic scenes,
 backgrounds, product-in-scene mockups clearly labelled, translation
 and dubbing of the client's own speech, Arabic and English voice-over
-of an approved script, captions, clean-up (noise, upscaling).
+of an approved script, captions, clean-up (noise). We use no upscaler: 720p
+footage in a 1080p
+film is enlarged by a plain resize.
 
 Does badly (check every output): hands, text and logos, Arabic
 lettering, accurate product details, real places, real UAE dress and
 cultural detail, consistent faces across shots, long continuous
 shots, physical cause and effect, small crowds with identical
-faces. Failure is common enough that every output is checked; the
+faces. Never generate a person in Emirati dress or as an Emirati, or an
+Emirati-dialect voice for an ad; the client may supply their own Emirati
+people. Failure is common enough that every output is checked; the
 budget is two attempts per step at most, and the first request must
 count ([media-generation](../media-generation/SKILL.md), its
 `attempt-budget.md`). [judgment]
@@ -25,7 +29,8 @@ count ([media-generation](../media-generation/SKILL.md), its
 ## Workflow
 
 1. **Decide the use.** Is a real person or the real product needed?
-   If yes, film it; AI cannot show the true product, treatment or
+   If yes, use the client's own photograph or footage (we sell no
+   shoots); AI cannot show the true product, treatment or
    result (see [compliance](../compliance/SKILL.md)).
 2. **Write the prompt** as subject, action, setting, camera, light,
    style, duration, and the negatives (no text, no logos). Done when
@@ -133,11 +138,11 @@ Deepened 2026-12-14.
 
 - A generic scene, a background or an animatic: generate, check frame
   by frame; not film for a shot nobody will scrutinise.
-- The real product, a real person, a treatment, a result: film it;
-  never generate it (the workflow step 1).
+- The real product, a real person, a treatment, a result: use the
+  client's own photograph or footage; never generate it (the workflow step 1).
 - An Arabic or English voice-over of an approved script: generate with
   an approved voice; not a real person's voice without consent.
 - Text, logos, hands, Arabic lettering: add them in the edit, not in
   the generated picture.
-- Near alternative: stock footage with a licence record, when the
-  scene is generic and the prompt budget is gone.
+- Near alternative: client footage, or motion graphics, when the prompt
+  budget is gone; no stock or library footage.

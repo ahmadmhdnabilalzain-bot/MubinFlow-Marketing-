@@ -26,8 +26,9 @@ list with hero shots, edition of Resolve (free or Studio).
    [S23]. Anything above 60 fps, above UHD, noise reduction or
    Dolby Vision needs Studio; a 10-bit render is not listed as Studio
    only on that page [unverified]. Done when the pass names the
-   edition and no step needs a feature it lacks. Write it as one
-   edition line in the pass: "Edition: Resolve free; UHD at 60 fps
+   edition and no step needs a feature it lacks (our films stop at
+   1080p, 5ay). Write it as one edition line in the pass:
+   "Edition: Resolve free; UHD at 60 fps
    cap; no noise reduction, no Dolby Vision or HDR10+, no IMF or DCP;
    SDR only." For Studio: "Edition: Resolve Studio; seat confirmed by
    <who>." A refused Studio feature goes in the same line.

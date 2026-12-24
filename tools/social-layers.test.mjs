@@ -81,18 +81,24 @@ test('the composition lays the made source under or over the plate', () => {
 });
 test('the studio accepts each component and refuses a wrong prop', () => {
   const x = got.refusals;
-  for (const ok of ['liquidOk', 'threeOk', 'pinOk', 'puppetOk']) {
+  for (const ok of ['liquidOk', 'threeOk', 'pinOk']) {
     assert.deepEqual(x[ok], [], ok);
+  }
+  for (const shut of ['threeDrawn', 'puppetOk']) {
+    assert.match(x[shut].join(' '), /objects are never drawn in code/, shut);
   }
   assert.match(x.liquidBad.join(' '), /look must be one of: mercury-pool/);
   assert.match(x.threeBad.join(' '), /needs the line to extrude/);
   assert.match(x.pinBad.join(' '), /x is at most 0\.9/);
-  assert.match(x.puppetBad.join(' '), /motion must be one of: wave/);
+  assert.match(x.puppetBad.join(' '), /never drawn in code/);
 });
 test('the writer is told of all four in the catalogue it reads', () => {
-  assert.deepEqual(got.catalogue, [true, true, true, true, true]);
+  // puppet-figure is not offered: it draws a person
+  assert.deepEqual(got.catalogue, [true, true, true, false, true]);
 });
-test('a painted rig reaches a real render through the order seam', () => {
+test('a made layer renders through the order seam; a person does not', () => {
+  assert.equal(got.person.ok, false);
+  assert.match(got.person.message, /objects are never drawn in code/);
   assert.equal(got.real.ok, true, got.real.message);
   assert.equal(got.real.frames, 150);
   assert.equal(got.real.film, true);

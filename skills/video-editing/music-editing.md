@@ -92,7 +92,7 @@ FFmpeg's `acrossfade` and `afade` [S14510], FFmpeg 6.1.1 here.
 - A loop point in the same cue: a short `tri` crossfade, 2 to 8 frames,
   only on a bar line.
 - A hard stop is right only after a loud last note; a quiet ending needs
-  a fade chosen by ear.
+  a fade checked by `audio-check`.
 - A client's track is too short: loop whole bars twice, then end on its
   button; stretching tempo is the last resort because it smears
   transients [judgment].

@@ -384,3 +384,13 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - retrieved: 2026-12-21
 - tier: X
 - supports: reported: reference detail at 14, ratio drift
+
+## S17640
+- title: Nano Banana 3: Developer guide
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/learn/nano-banana-3-developer-guide
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: transparency wording, layer request, mask limits, marked
+  copy method, upscale turn

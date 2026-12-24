@@ -81,6 +81,6 @@ as a guide, and a note of every filter and setting used.
   changed nothing, so it needs a stronger setting and a listen.
 - **`arnndn`** (speech model) fits voice over varied noise; needs a
   model file and a licence read for that file; not run here.
-- **A person or the sound-designer pack** fits a hero film, a voice with
-  reverb, any line the whole film hangs on. Do not spend filter time
-  on a line that should be re-recorded.
+- **The sound-designer pack** fits a hero film, a voice with reverb, any
+  line the whole film hangs on. Do not spend filter time on a line that
+  should be re-recorded.

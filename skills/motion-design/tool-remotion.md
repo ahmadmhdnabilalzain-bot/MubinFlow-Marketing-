@@ -1,22 +1,20 @@
 # Remotion: React components rendered to video
 
-Read when the piece is built in Remotion (`remotion` 4.x): type,
-graphics, charts and a photograph or clip with graphics over it, or
-a series of variants from typed props. The ideas of timing, springs and
-determinism are in [in-code.md](in-code.md); this file is the proved
-project, the commands and the failures.
+**Not used in the product: never build a client piece in Remotion.**
+Read it only to study its ideas (`remotion` 4.x): the proved project,
+the commands and the failures. Build with HyperFrames
+([tool-hyperframes.md](tool-hyperframes.md)). The ideas of timing,
+springs and determinism are in [in-code.md](in-code.md).
 
 Verified: 2026-12-06 against remotion 4.0.548, rendered here [S48][S65]
 
-## Owner's decision before use in the product
+## Why it is not used
 
-Remotion is built and proved, but it needs a company licence for the
-product, so it is **the owner's decision before use in the product**.
-Until it is made, build with HyperFrames ([tool-hyperframes.md]
-(tool-hyperframes.md)). The same company licence file governs
-`@remotion/transitions`, `@remotion/lottie` and `@remotion/media`
-(npm shows "SEE LICENSE IN LICENSE.md" on each); `@remotion/motion-blur`
-and `@remotion/three` show MIT [S48][S66].
+It needs a company licence for the product, and the decision is to leave
+it out. The same licence file governs `@remotion/transitions`,
+`@remotion/lottie` and `@remotion/media` (npm shows "SEE LICENSE IN
+LICENSE.md" on each); `@remotion/motion-blur` and `@remotion/three` show
+MIT [S48][S66].
 
 ## Licence rule, in one line
 
@@ -226,8 +224,8 @@ Measured on the rig of [tool-hyperframes.md](tool-hyperframes.md)
   `Config.setScale(2)`) renders at 2160 x 3840; downscaled with lanczos
   a 2 px line kept 152 intermediate levels (152 at 1x) and text went from
   191 to 199: no visible gain for DOM shapes, as in HyperFrames. Use it
-  for WebGL and canvas content, then downscale to the delivery size:
-  4K only when the client's brief asks for it in writing.
+  for WebGL and canvas content, then downscale to the delivery size. No
+  film is delivered or made in 4K.
 - **Colour management.** `Config.setColorSpace('bt709')` (above): the
   default untagged or full-range output is the cheap look on a phone.
 - **Frame pacing.** `durationInFrames` is the frame count (180 out, 180
@@ -269,8 +267,8 @@ one, because names move between versions.
 - `--frames`: `0` is one still; `0-99` a range; from 4.0.502 a list such
   as `0,30-59,90-` renders those frames only. Use it to check the
   three or four frames a reviewer will judge before a full render.
-- `--scale`: above 0, up to 16; fonts and markup gain detail. Render a
-  1080 composition at 2 for a 4K master, not a second build.
+- `--scale`: above 0, up to 16; fonts and markup gain detail. A 2x render
+  is a step only: never make a 4K film master.
 - `--muted`, `--enforce-audio-track` (for chunks to be joined),
   `--gop`, `--hardware-acceleration` (off by default; `required`
   fails with no encoder).

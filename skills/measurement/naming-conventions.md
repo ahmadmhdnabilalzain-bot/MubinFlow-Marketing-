@@ -105,6 +105,8 @@ Pattern: `<client>_<creative-id>_<format>_<ratio>_<language>_<version>`
 
 ## Email and message names
 
+Advice only: not a service we sell. The client runs these itself.
+
 Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 
 - `type`: `camp` one-off campaign, `flow` automation, `trans`

@@ -82,10 +82,10 @@ allows asking every customer for a genuine review. Replace with a QR card and
 a plain request to real customers
 ([micro budget](../playbooks/micro-budget-business.md)).
 
-**Copy in a language no one has checked.** Urdu, Hindi or any language
-outside the checked set, written "because you are clever". Replace with
-English and Arabic only; the language is not offered; tell the account
-manager.
+**Copy in a language no one asked for.** Urdu, Hindi or another language
+added "because you are clever". Write only the languages the client chose
+for the order (5bf); when one is neither English nor Arabic, write it and
+say it is not Arabic-checked (4rk).
 
 ## Choosing
 

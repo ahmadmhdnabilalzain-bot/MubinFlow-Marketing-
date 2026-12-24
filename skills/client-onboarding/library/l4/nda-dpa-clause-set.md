@@ -34,8 +34,8 @@ Map: set from "The set"; what each guards in the table; choice from
    [brand audit](brand-audit.md)).
 5. Authority: the signatory warrants authority; platform terms such
    as Meta's customer-list warranty rest on this [S9300].
-6. Scope, rounds and change: counts, rounds, how extra work is
-   priced.
+6. Scope and rounds: counts, the free rounds, and that other extra
+   work is a new order; no change order.
 7. Termination and hand-back: notice, final invoice, data return.
 8. Claims and approvals: who approves regulated claims; the agency
    does not guarantee outcomes.

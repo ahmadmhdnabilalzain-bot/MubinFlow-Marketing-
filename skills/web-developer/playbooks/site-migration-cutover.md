@@ -46,9 +46,9 @@ protected pages. [S209]
 - **T-14 d** (you): baseline, map, staging crawl; verify the old and
   new sites in Search Console.
 - **T-7 d** (you): capacity check, as crawling rises after a move
-  [S209]; tell the host.
-- **T-72 h** (you): content freeze; lower DNS time to live to 300 s;
-  final crawl diff.
+  [S209]; the client tells the host.
+- **T-72 h**: you freeze content and run the final crawl diff; the
+  client lowers DNS time to live to 300 s.
 - **T-24 h** (operations-manager): go or no-go; rollback owner named;
   ads frozen.
 - **T-1 h** (you): full backup of the old site; the client's DNS export
@@ -93,10 +93,11 @@ that comes before any date is fixed. [judgment]
 ## Rollback
 
 Write: the trigger list, the decision time (T+2 h for hard faults),
-who decides (operations-manager), and the steps. Hard triggers: 5xx
+who decides (operations-manager), and the steps (the client makes any
+DNS change). Hard triggers: 5xx
 over 2 % of requests for 15 minutes, redirect test under 99 %, forms
 or checkout failing, `noindex` or a block found live. Steps: restore
-the old DNS records from the export (300 s time to live makes this
+the old DNS records from the export (the client) (300 s time to live makes this
 minutes), re-enable the old host, post a status note, keep the new
 site on staging. Keep the old site running, read-only, for 30 days.
 A traffic dip is not a hard trigger: rankings move for weeks after a

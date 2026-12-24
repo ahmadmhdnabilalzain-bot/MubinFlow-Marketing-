@@ -20,8 +20,7 @@ seconds. They carry the idea and the brand; keep them in every cut.
 ## Issues
 
 Not applicable: nothing ranks as an issue; the only held item, the
-Arabic lettering, was passed by the automated reader panel (4er) on
-2027-02-15.
+Arabic lettering, was passed by the Arabic gate (4me) on 2027-02-15.
 
 ## Attention review
 
@@ -71,8 +70,8 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
 | Proof | 10 | 9.0 |
 | Restraint | 10 | 9.0 |
 
-- Feeders not scored: none. The Arabic lettering feeder was confirmed by
-  Layla on 2027-02-15.
+- Feeders not scored: none. The Arabic lettering feeder passed the
+  Arabic gate on 2027-02-15.
 - Total: 91.0
 
 ## Critical failures checked
@@ -107,8 +106,8 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
 | 6 | yes | 00:00:00:00 to 00:00:22:00 | viewer's report |
 | 7 | yes | 00:00:12:00 | viewer's report |
 | 8 | yes | 00:00:00:00 to 00:00:22:00 | viewer's report |
-| 9 | yes | 00:00:19:00 to 00:00:22:00 | person |
-| 10 | yes | 00:00:00:00 to 00:00:22:00 | person |
+| 9 | yes | 00:00:19:00 to 00:00:22:00 | automated reader |
+| 10 | yes | 00:00:00:00 to 00:00:22:00 | automated reader |
 
 ## Open items
 

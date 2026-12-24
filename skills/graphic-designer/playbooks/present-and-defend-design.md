@@ -7,9 +7,9 @@ Verified: 2026-12-10
 A design goes to the Creative Director, the client or a client
 committee for approval, or comes back with feedback: "I do not like
 the colour", "make the logo bigger", "my cousin says...". The agent
-writes the rationale and handles written feedback; a live meeting is
-held by a person (account lead, Creative Director or the client's
-contact). The agent briefs that person and cannot attend or speak.
+writes the rationale and handles written feedback. We hold no meetings
+or calls: updates go in writing, in the client's app and email. The
+client may show the rationale to others at its own meetings.
 
 ## Inputs
 
@@ -31,20 +31,21 @@ the client's own words in earlier feedback.
    [S1][S91]; (d) a benchmark from comparable work; (e) judgment,
    labelled as judgment.
 4. Options: show 2 or 3 routes only when the brief leaves a real
-   choice, with a recommendation and its reason; never 8 versions.
+   choice, with a recommendation and its reason; never 8 versions. A
+   logo order always shows five routes (4hm).
 5. Risks and unknowns: what is not tested, what needs `compliance`.
 Done when each claim has a number, a source or the word judgment.
 
-## Step 2: prepare the person who presents
+## Step 2: send it so it can be read alone
 
-Send the account lead: the one-page rationale; the three questions
+Give the `account-manager` to send: the one-page rationale; the three
+questions
 the client will ask and the answers; the one thing that must not be
 changed and why (a legal line, an accessibility floor, a platform
 rule); the two things you can give. In the UAE a decision often rests
 with a senior principal who may not be in the room: ask who decides,
 and make the rationale readable alone, in the client's preferred
-language, ahead of the meeting [judgment]. Share on WhatsApp or email
-as the client works, but keep the approval in writing.
+language [judgment]. Keep the approval in writing.
 
 ## Step 3: handle feedback
 
@@ -75,8 +76,8 @@ Never say "you are wrong"; say "this serves your goal because...".
 ## Step 4: close the loop
 
 1. Log the decision: what changed, who decided, when, why.
-2. Rounds: two rounds with clear, workable feedback; anything
-   more is a new order, paid first.
+2. Rounds: two on a website or logo, one free on a social piece (5ba);
+   anything more is a new order, paid first.
 3. Final approval: one named person, in writing, for the exact file
    and version.
 4. After launch: report results against the brief, so the next
@@ -126,14 +127,14 @@ post and for gold text. Kind 4 and a floor: gold on cream is 3.1:1, below
 size the logo takes the first read (`brand-presence.md`). Gold text
 fails for readers (3.1:1); I have used gold as a fill and navy for the
 text. If you want more presence, I can run both versions as a two-post
-test next week and read the saves." The Creative Director's account
-lead presents it.
+test next week and read the saves." The `account-manager` sends it in
+writing.
 
 ## Failure modes
 
 - Defending by "I am the designer".
 - Showing six options: the client chooses by taste.
-- Accepting a change that breaks a floor to avoid a call.
+- Accepting a change that breaks a floor to avoid a dispute.
 - No written approval; a later "I never saw this".
 - Hiding the unknowns.
 
@@ -150,8 +151,7 @@ Rationale: 30 to 60 minutes. Feedback reply: 15 to 30 minutes a round.
 - A comment from outside the signer: a comment, not a decision.
 - A client who prefers the default route: show the default and the
   idea route side by side with the swap test. Not a fight.
-- A live meeting: brief the person who attends; the agent cannot
-  speak.
+- A meeting asked for: we hold none; answer in writing.
 
 ## Traps
 

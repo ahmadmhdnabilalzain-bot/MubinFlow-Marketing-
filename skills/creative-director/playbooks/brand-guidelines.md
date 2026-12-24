@@ -25,12 +25,13 @@ assets, competitor set, languages and markets.
    each adjective has a "this, not that" pair.
 3. **Choose the distinctive assets** to keep, build or drop
    ([distinctive assets](../frameworks/distinctive-assets.md)).
-4. **Decide the architecture and name** if needed
+4. **Decide the architecture** if needed (naming is not sold)
    ([architecture](../frameworks/brand-architecture-naming.md)).
 5. **Design the logo system** ([logo](../frameworks/logo-identity.md)),
-   Arabic, Latin and bilingual lockups. A calligraphic logotype is
-   drawn by a named maker on one construction rule of the script;
-   rights are assigned in writing by the people concerned.
+   Latin lockups, and Arabic and bilingual ones only for an existing
+   Arabic name; two colours at most for a new logo. A calligraphic logotype is
+   drawn in code by the Logo Designer on one construction rule of the script
+   (5bd); any outside artwork needs its rights in writing.
 6. **Build colour** with contrast ratios computed
    ([colour](../frameworks/colour-accessibility.md)).
 7. **Pick type** and pair Arabic with Latin
@@ -44,8 +45,8 @@ assets, competitor set, languages and markets.
 10. **Write the rules:** one rule and one misuse example per element.
     Done when a freelancer can check an asset with the page alone.
 11. **Build templates** for the five most-used assets (social post,
-    story, ad, document, email). Done when each exists in Arabic and
-    English.
+    story, ad, document, slide). Done when each exists in the languages
+    the brand uses.
 12. **Test:** hand the guidelines to a maker who has not seen the
     brand and ask for three assets. Done when at least two of three
     pass the sign-off checklist.
@@ -81,8 +82,9 @@ religious text and a logo is a mark of commerce; offer a gallery
 wall use, and send the point to the managing director. Architect, a
 6 m carved wordmark: yes, with the 1:10 mock-up and the mason's
 trial. Sponsor, 400 smart marks and auto-transliteration: no to both;
-the mark is drawn by a named person and the Arabic is not a
-transliteration of the English.
+a symbol, if any, comes from a written idea through a
+picture model, without letters, then a vector master; the letters are code
+(5bd, 5be); the Arabic is not a transliteration of the English.
 
 **Five applications and what changes:** signage (relief version),
 ticket (black only, 203 dpi), web (16 px favicon and motion mark),
@@ -90,6 +92,7 @@ catalogue (full lockup, Arabic first), merchandise (one colour).
 
 ## What a small business needs, and what is theatre
 
+Logo package: 4 to 8 pages. A longer brand guidelines is a new order.
 Needs (12 to 25 pages): purpose and personality, logo versions and
 misuse, palette with values and ratios, two typefaces and sizes,
 imagery rules, voice and sample lines, templates, contact for
@@ -133,9 +136,9 @@ Three to ten working days; a minimum viable version in two.
   or a client with inconsistent assets. Near alternative, short
   guidelines for a logo-only sale: why not, they carry no voice, type
   or imagery rules; the logo designer's short set is its seed.
-- Four to eight pages: fits a small business that needs what it will
-  use (logo, colour, type, voice, three do-and-don'ts); the rest is
-  theatre, as the section above says.
+- Four to eight pages: the logo package's guidelines; fits a small
+  business that needs what it will use (logo, colour, type, voice, three
+  do-and-don'ts); the rest is theatre, as the section above says.
 - Arabic brand sheet: fits any brand that writes Arabic; made and
   signed before the first brief.
 - Licence line per font: fits all; read the licence text itself

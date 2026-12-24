@@ -2,26 +2,26 @@ Rule reach: the door text built for each seat and searched
 for each rule card. Three letters a piece: maker, writer, judge.
 y found, N not found, - the rule does not bind that service.
 
-film (social-content): 263 cards
-  media-generation: 164054 bytes handed, 0 cards not found
-  social-media-manager: 127151 bytes handed, 0 cards not found
-  judge: 437573 bytes handed, 0 cards not found
-carousel (social-content): 263 cards
-  graphic-designer: 437573 bytes handed, 0 cards not found
-  copywriter: 437573 bytes handed, 0 cards not found
-  judge: 437573 bytes handed, 0 cards not found
-website (website): 258 cards
-  web-developer: 406072 bytes handed, 0 cards not found
-  copywriter: 406072 bytes handed, 0 cards not found
-  judge: 406072 bytes handed, 0 cards not found
-logo (logo-and-identity): 191 cards
-  logo-designer: 372136 bytes handed, 0 cards not found
-  copywriter: 372136 bytes handed, 0 cards not found
-  judge: 372136 bytes handed, 0 cards not found
-ad (social-campaigns): 264 cards
-  media-generation: 129107 bytes handed, 0 cards not found
-  copywriter: 292539 bytes handed, 0 cards not found
-  judge: 292539 bytes handed, 0 cards not found
+film (social-content): 279 cards
+  media-generation: 166740 bytes handed, 0 cards not found
+  social-media-manager: 129256 bytes handed, 0 cards not found
+  judge: 441844 bytes handed, 0 cards not found
+carousel (social-content): 279 cards
+  graphic-designer: 441844 bytes handed, 0 cards not found
+  copywriter: 441844 bytes handed, 0 cards not found
+  judge: 441844 bytes handed, 0 cards not found
+website (website): 272 cards
+  web-developer: 409063 bytes handed, 0 cards not found
+  copywriter: 409063 bytes handed, 0 cards not found
+  judge: 409063 bytes handed, 0 cards not found
+logo (logo-and-identity): 200 cards
+  logo-designer: 376139 bytes handed, 0 cards not found
+  copywriter: 376139 bytes handed, 0 cards not found
+  judge: 376139 bytes handed, 0 cards not found
+ad (social-campaigns): 277 cards
+  media-generation: 132102 bytes handed, 0 cards not found
+  copywriter: 296184 bytes handed, 0 cards not found
+  judge: 296184 bytes handed, 0 cards not found
 
 rule  film     carousel website  logo     ad       
 4t    yyy      yyy      yyy      yyy      yyy

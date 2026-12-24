@@ -49,7 +49,7 @@ All criteria below are in the W3C text of 5 October 2023, republished
    (`accessibility.md` rule 7).
 4. Targets: apply `responsive-layout.md`; check the spacing rule.
 5. Focus: draw a visible focus style with 3:1 contrast against its
-   neighbours and a 2 px minimum thickness for the outline
+   neighbours; draw a 3 px outline with 2 px offset
    [judgment, based on 2.4.13 which is AAA]; draw it for every
    interactive part, not left to the browser's default on a dark card.
 6. Reading order: the order in the file is the order read aloud. For
@@ -105,8 +105,8 @@ Sticky amber bar with the label "Book a call" covers the focused field at
 red text only; add an icon and the words "Phone number needs 9 digits"
 in Arabic and English. The range slider for budget gets two buttons. The
 Arabic block has `lang="ar"` and `dir="rtl"`; the order in the file
-runs right to left by content. Contrast pairs recorded; the audit by a
-person is listed as open.
+runs right to left by content. Contrast pairs recorded; the client's
+own full audit is listed as open.
 
 ## Failure modes
 

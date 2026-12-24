@@ -158,7 +158,7 @@ Write the rule used on the route.
 - Contrast (cursive Arabic, sans Latin): fits hospitality, heritage
   and occasion marks that live at display size. Not for a favicon.
 - Custom Arabic drawn to a cleared Latin: fits a name that will last
-  years and a client with a fee for drawing. Not a one-week job; see
+  years. Not a one-week job; see
   rights-and-fonts.
 - A cleared stock pair: fits a short job and a small budget; record
   the licence and the stems measured.

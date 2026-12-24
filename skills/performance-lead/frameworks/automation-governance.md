@@ -33,8 +33,9 @@ Accept an automated bidding strategy when all hold:
      after the last significant edit [S4004]. TikTok: volatility
      falls after about 25 results or 7 days; it gives no 50
      [S4005].
-3. The budget can feed it: a daily budget below roughly 10 times the
-   target CPA starves the learner [judgment].
+3. The budget can feed it: on Meta about 7.1 times the target cost a
+   day (about 50 results a week); on TikTok and Google, 10 times where
+   the platform page gives it [judgment].
 4. The conversion value is meaningful (lead value tied to sales
    outcomes) or the goal is plain volume at a CPA cap.
 
@@ -44,7 +45,7 @@ If any fail, stay on a simpler strategy and fix the cause first.
 
 - **Targets:** set the target CPA or ROAS from allowable CPA and
   break-even ([unit economics](unit-economics.md)), not from last
-  month's result. Move a target at most 15 to 20 per cent per change
+  month's result. Move a target or bid at most 15 per cent per change
   and not more than once a learning period [judgment].
 - **Budget:** per-campaign caps; no shared budgets across campaigns
   with different roles.
@@ -209,14 +210,10 @@ split a small budget across two automated types.
 
 ## Bid strategy statuses, read 2026-12-14 [S15717][S15718]
 
-- The learning-phase discipline above is the other platform's rule [S4004];
-  Google's own page differs, as below. Name the platform in every plan.
-- Learning never lasts more than 7 days and appears only after a new or
-  reactivated strategy, a change in the campaigns, ad groups or keywords
-  attached, or a significant change in the conversion goals [S15717].
-  Changes to budgets, targets, creatives or targeting (location, audience)
-  never remove history or trigger it [S15717]: do not blame a learning
-  period for a drop after a budget or target edit.
+- What restarts learning on each platform is listed above; name the
+  platform in every plan. On Google, budget, target, creative and targeting
+  edits do not trigger it [S15717]: do not blame a learning period for a
+  drop after such an edit.
 - Limited names the cause: inventory (search volume), bid limits (for
   example 95 per cent of spend held back by the maximum bid), budget, or
   bidding strategy [S15717]. Read the cause before touching anything:

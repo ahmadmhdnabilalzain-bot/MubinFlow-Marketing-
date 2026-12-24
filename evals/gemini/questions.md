@@ -3,120 +3,119 @@
 Factual questions an agent must answer from the pack.
 
 ### Q1
-Which model string makes film, and what happened to gemini-omni-1.1-flash on 3
-December 2026?
+Which model writes the film note, and where is it changed?
 
-Expected answer: `gemini-omni-1.2-flash`. Since 3 December 2026 requests to
-`gemini-omni-1.1-flash` route to 1.2 and are billed at 1.2 rates.
+Expected answer: `gemini-3.8-flash`, set in `tools/lib/motion-gemini.mjs`;
+change it
+there, not by hand.
 File: `platform-map.md`
 
 ### Q2
-State Omni's duration range, default duration and aspect ratios.
+Does Gemini make films for a client?
 
-Expected answer: 3 to 15 whole seconds, default 10 s; `16:9` (default) or
-`9:16`. Over 15 s is INVALID_ARGUMENT.
-File: `omni-generate.md`
+Expected answer: No. Gemini watches and describes a finished film. Film is Muse
+Video
+2.0 or Happy Wan (4pa).
+File: `boundaries.md`
 
 ### Q3
-What are Omni's resolution options and which are upscaled?
+What must the video note hold?
 
-Expected answer: 360p, 720p (default), 1080p and 4k; 1080p and 4k are upscaled.
-File: `omni-generate.md`
+Expected answer: Every fixed section: opening, timeline, people and objects,
+camera
+and motion, on-screen text, sound and speech, ending; plus each
+archetype by time range with its sheet, or the code refuses it.
+File: `note-recipe.md`
 
 ### Q4
-How much does a 15 s 720p Omni 1.2 film cost, and why?
+What length and timeline must a note meet?
 
-Expected answer: About USD 1.04: 5,792 video tokens a second at USD 12 per
-million, about USD 0.07 a second, plus small input and text token charges.
-File: `prices-and-quotas.md`
+Expected answer: At least 300 words, plus 150 for every 10 seconds after the
+first 20,
+and no timeline gap over 2 seconds (4os).
+File: `note-recipe.md`
 
 ### Q5
-What does 4K cost a second and what is the senior rule on 1080p and 4K?
+A note says "the shot is good". What is wrong?
 
-Expected answer: About USD 0.209 a second (17,376 tokens a second). They are
-upscaled and cost 1.5 and 3 times 720p, so render 720p and upscale in the edit
-unless a test shows the upscale is better.
-File: `prices-and-quotas.md`
+Expected answer: A note describes and never judges: discard the sentence and
+keep the
+description.
+File: `note-recipe.md`
 
 ### Q6
-What are Omni's rate limits at Tier 1?
+Who reads an Arabic caption shown in the film?
 
-Expected answer: 8 requests a minute and 40 a day; free tier not supported.
-Daily quotas reset at midnight Pacific.
-File: `prices-and-quotas.md`
+Expected answer: Claude, from a cropped still. The note lists on-screen text
+with its
+time and never translates or corrects it (4ox, 4mn).
+File: `note-recipe.md`
 
 ### Q7
-What spend limit applies at Tier 1 and what error does it give?
+The note and the code disagree on a cut's time. Which stands?
 
-Expected answer: USD 10 per rolling 10 minutes; the API answers 429
-RESOURCE_EXHAUSTED.
-File: `prices-and-quotas.md`
+Expected answer: The code's figure; the note's claim is marked "not matched".
+File: `figures-in-code.md`
 
 ### Q8
-How do you get a single continuous shot from Omni?
+Should the note be asked how many cuts a film has?
 
-Expected answer: Ask for it: 'in a single unbroken scene', 'single continuous
-shot', 'no scene cuts'. The default is a montage with several shots.
-File: `omni-prompting.md`
+Expected answer: No. Counts, durations and loudness come from the figures the
+code
+measures; the note describes content.
+File: `figures-in-code.md`
 
 ### Q9
-How is a film edited across turns without re-uploading, and what must the
-first call have set?
+May frames be sent to Claude to double check a note?
 
-Expected answer: Send `previous_interaction_id` with the instruction; the
-first call needs `store=true`, otherwise it cannot be edited.
-File: `omni-edit-extend.md`
+Expected answer: No. Claude never receives frames cut from the film (4ox).
+File: `figures-in-code.md`
 
 ### Q10
-What are the limits on extending a film?
+When is a note made again?
 
-Expected answer: 3 to 10 s per turn (10 default), up to 30 s total, only
-appended to the end, using the last 10 s as context.
-File: `omni-edit-extend.md`
+Expected answer: Only when the film changes; an unchanged file reuses its note.
+File: `reference-notes.md`
 
 ### Q11
-What can Omni not do with an uploaded film where someone speaks?
+What is stored with a note?
 
-Expected answer: It cannot extend it with added dialogue (unless silent).
-File: `omni-edit-extend.md`
+Expected answer: The model string, the date and the usage fields, under the
+film's id,
+with the code's figures beside it.
+File: `reference-notes.md`
 
 ### Q12
-How many reference images and reference videos does Omni take?
+The client's record does not allow the film to leave. What now?
 
-Expected answer: Up to 6 reference images (3 per character for 2 characters).
-Reference videos: 3 clips of up to 3 s for 3 to 10 s films, 1 clip for 11 to
-15 s; only for new films; audio ignored.
-File: `omni-generate.md`
+Expected answer: No note is made, and the agent says so.
+File: `reference-notes.md`
 
 ### Q13
-What limits first-and-last-frame film?
+A note falls short of the minimum. What happens?
 
-Expected answer: Duration 3 to 10 s; two frames with a duration over 10 s
-returns INVALID_ARGUMENT.
-File: `omni-generate.md`
+Expected answer: Redo it once with the missing sections named; a second miss is
+reported.
+File: `note-recipe.md`
 
 ### Q14
-When must `delivery: uri` be used and what does it need?
+Is a note shown to a client as a verdict?
 
-Expected answer: For films over 4 MB (above 720p); it needs `store: true`;
-poll the file until ACTIVE and download. GET on the interaction returns inline
-base64.
-File: `omni-generate.md`
+Expected answer: No. It is the agency's working file and never reaches a public
+file.
+File: `reference-notes.md`
 
 ### Q15
-Which Omni request settings are not supported?
+May Gemini make the music or the voice of a film?
 
-Expected answer: System instructions, temperature, top_p, stop sequences,
-negative prompts, audio inputs, voice editing, YouTube sources, provisioned
-throughput.
-File: `omni-generate.md`
+Expected answer: No. Sound stays with ElevenLabs (4be).
+File: `boundaries.md`
 
 ### Q16
-What does Omni's page say about Arabic and other languages?
+May Arabic text be pasted into a Gemini call?
 
-Expected answer: English is fully supported; other languages have not been
-evaluated and results vary.
-File: `arabic-and-gulf.md`
+Expected answer: No. Remove it and send the crop to Claude (4mn).
+File: `boundaries.md`
 
 ### Q17
 What are the three Gemini 4 reading models and their prices per million tokens?
@@ -207,8 +206,8 @@ File: `terms-and-rights.md`
 ### Q29
 What watermark do outputs carry?
 
-Expected answer: SynthID, invisible, detectable programmatically, on every
-Omni film and Nano Banana picture.
+Expected answer: SynthID, an invisible mark on Google-made media; no
+API call to check it was found (`synthid.md`).
 File: `terms-and-rights.md`
 
 ### Q30
@@ -241,11 +240,12 @@ service_tier, retries.
 File: `adapters-today.md`
 
 ### Q34
-What can the product's film adapter not do yet?
+A client asks for a short film from Gemini. What is the answer?
 
-Expected answer: Edit, extend, first-and-last-frame film, reference videos,
-stored interaction retrieval, `task`, seed, ffprobe of the output.
-File: `adapters-today.md`
+Expected answer: Gemini makes no film: say which rule and route it to Muse Video
+2.0
+or Happy Wan (4pa).
+File: `boundaries.md`
 
 ### Q35
 When does the viewer's price table go stale?
@@ -278,4 +278,3 @@ Expected answer: Hydrogen and Neon default to `high` (low, medium, high,
 xhigh). Carbon defaults to `medium` (low, medium, high). `minimal` is not
 supported on Gemini 4.
 File: `platform-map.md`
-

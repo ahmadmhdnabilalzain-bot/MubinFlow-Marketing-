@@ -44,8 +44,8 @@ Every platform learns after a significant edit. Meta ends it at about
 budget of 10 times the average daily CPA of the last 7 days to pass
 learning under Maximum Results, and a budget of at least 10 times the
 bid under Target Cost per Result [S9011]. Rule: one significant edit
-per campaign per learning period; log each one. Check the arithmetic
-with `../../scripts/learning-feasibility.mjs`.
+per campaign per learning period; log each one. The arithmetic check
+runs on your text (`../../scripts/learning-feasibility.mjs`).
 
 ## Margin-aware targets (profit bidding)
 

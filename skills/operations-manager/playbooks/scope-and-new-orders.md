@@ -3,19 +3,21 @@
 Verified: 2026-12-10; rules updated 2026-12-20 (LEDGER 4qq to 4qy).
 
 **Trigger:** logged hours pass hours sold; a request arrives outside the
-signed scope; revision rounds pass two; a client asks for a date earlier
+signed scope; feedback passes the free rounds; a client asks for a date
+earlier
 than planned; margin on a client falls under the test line (a measure,
 not a price).
 
-**The rules.** Pricing is parked (4qq): you never quote or set a price.
-There are no new orders that carry a price and no manual adjustment
-(4qy): a request outside the signed scope is a new order the client
-places, from the set price list, paid in full in advance with no
-deposit (4qs), confirmed by the provider and never marked paid by
-anyone (4qx). Every order includes two revision rounds; a third is
-refused plainly (4qr). No person from our side waits or confirms
-(4qp): the flow and the agents do. Hours are a delivery plan and a burn
-measure only; they never set or discount a price.
+**The rules.** You never quote or set a price (4qq); only the two content
+packages are told. No change order and no price set by hand (4qy): new
+pages and languages are accepted within the order; any other work outside
+it is a new order the client places and pays first, in full, with no
+deposit (4qs), confirmed by the provider and never marked paid by anyone
+(4qx). Free rounds: one on each social piece, two on a website or logo;
+after them no round is taken (4qr, 5ba). A fact correction is not a
+round. No person from our side waits or confirms (4qp): the flow and the
+agents do. Hours are a delivery plan and a burn measure only; they never
+set or discount a price.
 
 **Who owns what.** The account manager owns the client conversation and
 the `request-routing` artifact, a scope and dates record with no price
@@ -54,14 +56,14 @@ Weekly, per client, from the log and the effort record (read with
   working days). Amber at 1.10, red at 1.20 [judgment]. Hours are a
   burn measure only; they never set or discount a price (4ch).
 - **Rounds**: count review-to-rework returns per deliverable from the
-  approvals trail. A third round is refused plainly, whatever the
-  reason; under it with rising hours is a quality problem, not
+  approvals trail. No round past the free ones is taken, whatever the
+  reason; under them with rising hours is a quality problem, not
   scope (see [quality system](quality-system.md)).
 - **Request type**: tag each new task as in scope, in scope but over
   volume, or out of scope, quoting the scope line [S82]. Log every
   request the day it lands, including the ones declined [S82].
-- **Unplanned channel**: a task for a channel, market or language not in
-  the proposal is out of scope on sight.
+- **Unplanned channel**: a task for a channel or market not in the order
+  is out of scope on sight (new pages and languages are inside it).
 - **Date pressure**: an earlier date than the plan is a change if it
   needs overtime, a freelancer or a skipped gate. Overtime is a cost
   (see [uae](../uae.md)); a skipped gate is refused.
@@ -92,9 +94,9 @@ would have stopped it [S82].
 
 ## Hold and release
 
-- No payment, no start. There is no goodwill cap and no free extra: two
-  revision rounds on clear feedback are in the order; anything more is a
-  new order the client places, paid in full first, or refused.
+- No payment, no start. There is no goodwill cap and no free extra: the
+  free rounds on clear feedback are in the order; other work is a new
+  order the client places, paid in full first, or refused.
 - Emergency (a wrong claim live, a legal request): protect first; log
   the hours and hand the record to the account manager within two
   working days [judgment]. A fix of our own miss is never charged.
@@ -114,20 +116,22 @@ named, with a recommendation (a volume cap, a different delivery model).
 
 ## Worked example (Daleel Home Care, one month)
 
-- Scope: 8 blog articles, two revision rounds each, 30 hours.
+- Scope: 8 blog articles, changes as the order holds, 30 hours.
 - By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
   By day 20: 41 hours; ratio 41 / 30 = 1.37.
-- Approvals trail: 5 of 8 articles had 3 or 4 review rounds; the client's
+- Approvals trail: 5 of 8 articles had 3 or 4 review rounds (past the
+  free one); the client's
   dispatcher and the owner reviewed in turn. Rounds, not volume, caused
-  the leak: 9 extra rounds at about 1.2 hours = 10.8 of the 11 hours.
+  the leak: 9 rounds too many at about 1.2 hours = 10.8 of the 11 hours.
 - Cost to us: the 11 extra hours at AED 130 loaded = AED 1,430, plus any tool or
   model spend. The hours table is the delivery plan, not a price; no price is
   quoted (4qq). Margin on the line, measured only, fell from 48.0 to 28.9 per
   cent.
-- Action: a request for Urdu versions arrived in week 4; operations
-  tells the project manager to hold it. The account manager gets the rounds
-  table; the Urdu versions are a new order for the client to place, and rounds
-  are capped at two (one consolidated review per round from one named approver).
+- Action: a request for a set of short videos arrived in week 4;
+  operations tells the project manager to hold it. The account manager
+  gets the rounds table; the videos are a new order for the client to
+  place, and the free round stays (one consolidated review from one named
+  approver).
   The Managing Director agent signs the record. Owner and date go in the change
   log; review
   next month's rounds.
@@ -176,13 +180,13 @@ Worked example: [Ajman fit-out](../examples/margin-memo-ajman.md).
 
 Worked case (invented agency, fixed fee AED 9,000 per period, 40 hours sold, 3
 clients over). Client X: 52 hours logged, burn 1.30; 5 of 6 deliverables had 4
-rounds against 2 sold; approvals trail from three reviewers. Memo:
+rounds against 1 free; approvals trail from three reviewers. Memo:
 finding, margin 46 per cent down to 31 per cent (n = 6 deliverables, one month);
-cause, the third and fourth rounds were taken on a verbal yes (every round after
-the second is refused plainly); effect, 12 hours, AED 1,560 cost; prevention,
-from next month one consolidated round from one named approver, no third round
-ever starts, owner the project manager; check row, rounds per
-deliverable, baseline 4, target 2, read after four weeks; not doing, no discount
+cause, extra rounds were taken on a verbal yes (no round past the free one
+is taken); effect, 12 hours, AED 1,560 cost; prevention,
+from next month one consolidated round from one named approver, no second
+round ever starts, owner the project manager; check row, rounds per
+deliverable, baseline 4, target 1, read after four weeks; not doing, no discount
 and no free round. One change, one check.
 
 ## Failure modes

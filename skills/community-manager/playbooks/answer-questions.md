@@ -66,10 +66,9 @@ Two minutes a question; ten minutes to add a FAQ line with the client.
 
 ## Where the answer may live (read 2026-12-14)
 
-- Public answers to facts go in the thread; WhatsApp answers sit inside
-  the 24-hour service window, after which only a template can start a
-  message [S5]. Check the window before promising "we will message
-  you tomorrow".
+- Public answers to facts go in the thread. We do not answer
+  WhatsApp chats: give the client's WhatsApp or booking link, and do
+  not promise "we will message you".
 - A private reply to a comment is allowed once, to the commenter, and
   only within the platform's window [S3]; use it for price and case
   detail, not for facts anyone may read.

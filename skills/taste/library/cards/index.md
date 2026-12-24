@@ -8,6 +8,9 @@ We describe and learn; we never copy a layout, a line of copy or a mark.
 
 Read this page first, then open the two or three pieces nearest the brief.
 
+Where a study says commission, shoot or direct photography: we sell no
+shoots or talent, so use what the client supplies or what we make.
+
 ## Where the pieces came from
 
 - **B: BP&O** (bpando.org), an open review gallery of brand identities.

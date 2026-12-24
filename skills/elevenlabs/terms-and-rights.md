@@ -58,7 +58,9 @@ show "Last Updated 09 October 2026", so this file stands.
   - Streaming distribution is permitted from Creator upward.
   - Starter and above need no attribution. Scale needs fewer than 10
     employees; Business fewer than 50; the lower plans are individual
-    use only [S12].
+    use only [S12]. We are an organisation, so no client piece carries
+    generated music until a Scale plan (under 10 staff) or above is in
+    place; film, TV and radio need Enterprise [S12].
   - No music libraries and no model resale on any standard plan.
 - Radio is excluded on standard plans: a client's radio spot with
   generated music needs Enterprise Music terms [S12].
@@ -128,7 +130,7 @@ that misleads [S12].
   without it, a designed or library voice with a plain role description.
 - Sensitive client text: a workspace with the training opt-out set and
   a note in the job; without a written yes, do not send it.
-- Music for online ads: any paid plan within Exhibit A; for broadcast,
+- Music for online ads: Scale or above, within Exhibit A; for broadcast,
   radio or a game: check the rights row before making it, since remaking
   is a paid cost.
 - A disclosure question on an AI voice: the platform's marking is not

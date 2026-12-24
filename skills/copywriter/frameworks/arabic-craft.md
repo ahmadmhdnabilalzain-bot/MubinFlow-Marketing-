@@ -2,7 +2,7 @@
 
 Verified: 2026-12-06
 
-Use to write, brief or review any Arabic copy for the UAE and Gulf. The test:
+Use to write, brief or review any Arabic copy for the UAE. The test:
 the Gulf reads it and does not sense a translation, shown by attested use.
 Arabic text in this pack is written for natural Gulf reading; items marked
 `[unverified]` need the Arabic gate (4me).
@@ -19,23 +19,24 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the default on
    every channel, voice-overs included (4rh): websites, legal and
    medical copy, articles, email, press, social.
-2. **A dialect** (Gulf or Emirati) is written only when the client
+2. **A dialect** (never Emirati in an ad) is written only when the client
    asked for it. The client's `arabic-brand-sheet` records the ask per
    channel, and every dialect line goes through the Arabic gate (4me)
    with the Claude Opus second check (4mn).
-3. **The middle path** for most brands: light MSA with Gulf vocabulary
-   and rhythm. Avoid forms tied to one community or city unless the
-   brief names that audience in the UAE; the UAE audience is mixed, so
-   check the nationality mix in the brief. Not for a website: website
+3. **No middle path by default**: Gulf words or rhythm count as the
+   dialect ask of rule 2. When the client asks, avoid forms tied to one
+   community or city unless the brief names that audience in the UAE;
+   check the nationality mix in the brief. Never on a website: website
    Arabic is standard Arabic as a newspaper writes it, with no dialect
    and no accent (ledger 4ke).
 4. **Rules about dialect**: a 2013 report said ad language had to be
    MSA or the local Emirati dialect, which the 2018 media guide I read
    does not repeat, so treat it as unverified [unverified]. A 2025
    report described a planned policy restricting Emirati dialect and
-   national dress in social ads to Emirati citizens; its status was not
- confirmed [S70]. Do not write in Emirati dialect for a non-Emirati
-   persona without checking current rules with the Account Manager.
+   national dress in social ads to Emirati citizens [S70]. Our rule, in
+   every emirate and channel: write or voice no Emirati dialect in an ad;
+   no generated person wears Emirati national dress or is shown as
+   Emirati; a client may supply their own Emirati people.
 5. Take the register from the `arabic-brand-sheet`, by channel; the
    voice guide points to it and does not decide it again.
 
@@ -68,6 +69,9 @@ stop.
 | Dose or limit flags, product sold abroad | Decline; pass on |
 | Dialect markers or variants, another market | Decline; pass on |
 | Reusing a UAE asset in another market | Decline; pass on |
+
+A UAE client's own voiceover in another Arabic dialect is not work
+for another country: any dialect the client asks for is voiced (4um).
 
 For a UAE product, dose and ingredient flags use only the UAE position
 in [food supplements and cosmetics](
@@ -125,9 +129,9 @@ to sound modern; flag every mixed line for the Arabic review
 
 ## Gendered address
 
-Arabic verbs and pronouns mark gender. For mixed audiences the
-masculine plural or singular is the conventional default [unverified].
-Options, in order of preference [judgment]:
+Arabic verbs and pronouns mark gender. A mixed audience gets nouns or
+the brand's "we", the plural where a verb is needed, and the masculine
+singular only when the client chooses it, recorded. Options:
 
 1. Rephrase to avoid addressing a gender: nouns and impersonal forms
    ("موعدك مع الاستشارة" instead of "احجزي"; "الحجز متاح على واتساب").

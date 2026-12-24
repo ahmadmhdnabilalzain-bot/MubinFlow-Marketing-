@@ -1,0 +1,42 @@
+Launch mends, second round (stand-in hosts only: no real account, deploy,
+mail or paid call). Tests are in packages/site-deploy/tests unless given
+in full.
+
+WHAT EACH POINT IS HELD BY
+2 A client publish made during a way back stays live, and it is said.
+  way-back-meanwhile (cPanel, Netlify, Vercel)
+  way-back-meanwhile-pages (Cloudflare)
+3 Vercel after a way back: noted on the order, on the client's card and
+  told to the team; an older release than the plan reaches is refused.
+  way-back-limits; tools/site-launch-way-back.test.mjs
+4 Netlify: a lock on our release stops an asked way back.
+  way-back-limits; tools/site-launch-way-back.test.mjs
+5 Cloudflare: "asked" is recorded before the deploy and settled first.
+  settle-pages
+6 A first launch taken back leaves the order not live; "already live"
+  reads the host first.
+  already-live; tools/site-launch-way-back.test.mjs
+7 launch-removed-tests.md
+
+LIVE RUNS, SCRIPTED, STAND-IN HOSTS
+node --import tsx tools/site-launch-scenario.mjs <out>      exit 0
+  9 second version again: site-live -> live
+  10 roll back asked: site-rollback -> rolled back
+  11 the tick after: order stands at done, writes made: 0
+apps/web: node --import tsx scripts/wave1-launch-live.ts    exit 0
+  site-rollback -> rolled back; their address shows theirs again: true
+apps/web: node --import tsx scripts/wave1-launch-team-live.ts  exit 0
+
+CHECKS ON THIS BRANCH (typecheck of each package below: no errors)
+site-deploy     Test Files 67 passed; Tests 406 passed
+worker-service  Test Files 142 passed, 1 skipped; Tests 1062 passed,
+                2 skipped
+host-prod       Test Files 144 passed, 4 skipped; Tests 697 passed,
+                4 skipped
+contract        Test Files 178 passed; Tests 3941 passed
+apps/web        221 files passed in the whole run; google-ads and
+                journeys did not start there (a development server left
+                by a stopped run) and pass run again: 223 files,
+                1568 tests
+tools/site-launch*, held-keys, arabic-site-words   34 pass, 0 fail
+npm run gen:check exit 0; check-lines ok; regen-text current

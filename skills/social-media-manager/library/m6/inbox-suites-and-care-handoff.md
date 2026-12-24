@@ -12,6 +12,10 @@ Use when a client has a support team, a booking system or a ticket tool
 behind the social inbox. Do not use it for crisis, which has its own
 [crisis playbook](../../playbooks/crisis.md).
 
+The agency replies only under ads management (4uo): within 15
+minutes, any hour, from the reply sheet, on Meta channels, never
+WhatsApp.
+
 ## What an inbox tool must do
 
 Combine the platform inboxes; assign an owner; tag; keep notes the

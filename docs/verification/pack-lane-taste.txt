@@ -1,0 +1,252 @@
+# Pack lane taste: files read
+
+All 214 files of the lane read whole (skills/taste without
+library/websites, and skills/web-library). "-" means nothing to mend.
+
+```
+file | read whole | mended
+taste/SKILL.md | yes | -
+taste/ai-tells.md | yes | -
+taste/award-principles.md | yes | -
+taste/benchmark.md | yes |
+    rivals none named or copied; music only once plan held
+taste/defaults.md | yes | Inter for client with no font; Arabic wordmark rule
+taste/great-hook-script-story.md | yes | -
+taste/great-visual.md | yes | social loudness -14 LUFS, -1 dBTP
+taste/great-words.md | yes | formal Arabic default, dialect only when asked
+taste/gulf-cliches.md | yes |
+    formal Arabic default; Emirati dress and voice check
+taste/library/cards/aka-hair.md | yes | -
+taste/library/cards/black-sheep-studio.md | yes | -
+taste/library/cards/broadview-hotel.md | yes | -
+taste/library/cards/capt.md | yes | -
+taste/library/cards/cooke-curtis.md | yes | -
+taste/library/cards/different-beast.md | yes | -
+taste/library/cards/doctors-studio.md | yes | -
+taste/library/cards/echo-capital.md | yes | -
+taste/library/cards/elegante-press.md | yes | -
+taste/library/cards/erik-penser-bank.md | yes | -
+taste/library/cards/fox-real-estate.md | yes | -
+taste/library/cards/fracas.md | yes | -
+taste/library/cards/francina-models.md | yes | -
+taste/library/cards/full-of-luck-club.md | yes | -
+taste/library/cards/golden-hour.md | yes | -
+taste/library/cards/gulf-foundry.md | yes | -
+taste/library/cards/gulf-jumeirah-stationery.md | yes | -
+taste/library/cards/gulf-nasab.md | yes | -
+taste/library/cards/gulf-national-pavilion-uae.md | yes | -
+taste/library/cards/gulf-no57.md | yes | -
+taste/library/cards/gulf-simply-brazilian.md | yes | -
+taste/library/cards/gulf-sole-dxb.md | yes | -
+taste/library/cards/gulf-three-coffee.md | yes | -
+taste/library/cards/gulf-virgin-megastore.md | yes | -
+taste/library/cards/gulf-wandersons.md | yes | -
+taste/library/cards/gulf-wasl.md | yes | -
+taste/library/cards/hatch-coffee.md | yes | -
+taste/library/cards/helvetimart.md | yes | -
+taste/library/cards/henshaw-fox.md | yes | -
+taste/library/cards/index.md | yes |
+    note: no shoots or talent sold; use client or own
+taste/library/cards/kisume.md | yes | -
+taste/library/cards/little-italy-amman.md | yes | -
+taste/library/cards/lov.md | yes | -
+taste/library/cards/lux-capital.md | yes | -
+taste/library/cards/marina-cardoso.md | yes | -
+taste/library/cards/mere.md | yes | shoot or commission advice reworded
+taste/library/cards/messina-law.md | yes | -
+taste/library/cards/northzone.md | yes | -
+taste/library/cards/nota-bene.md | yes | -
+taste/library/cards/omakase-room.md | yes | -
+taste/library/cards/on-rye.md | yes | shoot or commission advice reworded
+taste/library/cards/oteyza.md | yes | -
+taste/library/cards/partick-dental.md | yes |
+    shoot or commission advice reworded
+taste/library/cards/paulig-kulma.md | yes | -
+taste/library/cards/philip-attar.md | yes | -
+taste/library/cards/rock-bushari.md | yes | shoot or commission advice reworded
+taste/library/cards/rock-car-dealer.md | yes | -
+taste/library/cards/rock-chew.md | yes | -
+taste/library/cards/rock-demir-energy.md | yes | -
+taste/library/cards/rock-woods-strategy.md | yes | -
+taste/library/cards/seegno.md | yes | -
+taste/library/cards/shoparound.md | yes | -
+taste/library/cards/stevenson-systems.md | yes | -
+taste/library/cards/stow-brothers.md | yes | -
+taste/library/cards/summerhill-market.md | yes | -
+taste/library/cards/talor-jorgen.md | yes | -
+taste/library/cards/varnom-ross.md | yes | -
+taste/library/cards/zeisner-design.md | yes | -
+taste/library/logos/atletico-dallas.md | yes | -
+taste/library/logos/blor.md | yes | -
+taste/library/logos/chase.md | yes | -
+taste/library/logos/conservation-international.md | yes | -
+taste/library/logos/culture-pass-club.md | yes | -
+taste/library/logos/dadu.md | yes | -
+taste/library/logos/fisher-price.md | yes | -
+taste/library/logos/flw-building-conservancy.md | yes | -
+taste/library/logos/garde.md | yes | -
+taste/library/logos/gota.md | yes | -
+taste/library/logos/harpercollins.md | yes | -
+taste/library/logos/index.md | yes |
+    note: no shoots or talent sold; use client or own
+taste/library/logos/isdar.md | yes | -
+taste/library/logos/library-of-congress.md | yes | -
+taste/library/logos/m7.md | yes | -
+taste/library/logos/mastercard.md | yes | -
+taste/library/logos/media-revolutions.md | yes | -
+taste/library/logos/mira.md | yes | -
+taste/library/logos/mit-media-lab.md | yes | -
+taste/library/logos/mizna.md | yes | -
+taste/library/logos/mobil.md | yes | -
+taste/library/logos/national-geographic.md | yes | -
+taste/library/logos/natural-history-museum.md | yes | -
+taste/library/logos/nbc.md | yes | -
+taste/library/logos/nike-fc-dubai.md | yes | -
+taste/library/logos/ottimo.md | yes | -
+taste/library/logos/pbs.md | yes | -
+taste/library/logos/perfume-palace.md | yes | -
+taste/library/logos/polene.md | yes | -
+taste/library/logos/saks-fifth-avenue.md | yes | -
+taste/library/logos/showtime.md | yes | -
+taste/library/logos/slack.md | yes | -
+taste/library/logos/smithsonian.md | yes | -
+taste/library/logos/sources.md | yes | -
+taste/library/logos/state-farm.md | yes | -
+taste/library/logos/tandem.md | yes | -
+taste/library/logos/teamtailor.md | yes | -
+taste/library/logos/the-public-theater.md | yes | -
+taste/library/logos/threads.md | yes | -
+taste/library/logos/us-open.md | yes | -
+taste/library/logos/warner-bros.md | yes | -
+taste/library/logos/yahoo.md | yes | -
+taste/library/profiles/blacksun-carlsberg-malaysia.md | yes | -
+taste/library/profiles/blacksun-rightmove.md | yes | -
+taste/library/profiles/blacksun-schroders.md | yes | -
+taste/library/profiles/emperor-annual-review-2022.md | yes | -
+taste/library/profiles/formulate-hermes-retreats.md | yes | -
+taste/library/profiles/formulate-mashreq.md | yes | -
+taste/library/profiles/index.md | yes |
+    note: no shoots or talent sold; use client or own
+taste/library/profiles/lomax-edtrust-folder.md | yes | -
+taste/library/profiles/lomax-ncan.md | yes | -
+taste/library/profiles/lomax-teach-plus.md | yes | -
+taste/library/profiles/luminous-dominos.md | yes | -
+taste/library/profiles/luminous-pphe.md | yes |
+    shoot or commission advice reworded
+taste/library/profiles/luminous-sage.md | yes | -
+taste/library/profiles/park-st-george.md | yes | -
+taste/library/profiles/pentagram-80-dingen.md | yes | -
+taste/library/profiles/pentagram-public-speaking.md | yes | -
+taste/library/profiles/punch-city-makers.md | yes | -
+taste/library/profiles/punch-culture-economy.md | yes | -
+taste/library/profiles/punch-dar-al-takaful.md | yes | -
+taste/library/profiles/punch-fanr.md | yes | -
+taste/library/profiles/punch-moral-education.md | yes | -
+taste/library/profiles/punch-special-olympics.md | yes | -
+taste/library/profiles/ry-gsk.md | yes | -
+taste/library/profiles/ry-pernod-ricard.md | yes | -
+taste/library/profiles/ry-rs-group.md | yes | -
+taste/library/profiles/ry-zurich.md | yes | -
+taste/library/profiles/so-3dd-book.md | yes | -
+taste/library/profiles/so-bombardier-above.md | yes | -
+taste/library/profiles/so-trafalgar-one.md | yes | -
+taste/library/profiles/topshelf-reports.md | yes | -
+taste/library/social/apple-airpods-pro.md | yes | -
+taste/library/social/apple-iphone.md | yes | -
+taste/library/social/apple-macbook-air.md | yes | -
+taste/library/social/apple-watch.md | yes | -
+taste/library/social/binghatti-home.md | yes | -
+taste/library/social/binghatti-jacob-and-co.md | yes | -
+taste/library/social/binghatti-mercedes-benz-places.md | yes | -
+taste/library/social/binghatti-projects.md | yes | -
+taste/library/social/bmw-me-home.md | yes | -
+taste/library/social/costa-ae-coffee-club.md | yes | -
+taste/library/social/costa-ae-home.md | yes |
+    shoot or commission advice reworded
+taste/library/social/costa-ae-our-coffees.md | yes |
+    shoot or commission advice reworded
+taste/library/social/damas-festive-collection.md | yes | -
+taste/library/social/damas-home.md | yes | shoot or commission advice reworded
+taste/library/social/driven-confidence-memorandum.md | yes | -
+taste/library/social/driven-home.md | yes | -
+taste/library/social/etihad-arena-event-page.md | yes | -
+taste/library/social/etihad-arena-events.md | yes | -
+taste/library/social/etihad-arena-home.md | yes | -
+taste/library/social/etihad-arena-premium-hospitality.md | yes |
+    shoot or commission advice reworded
+taste/library/social/index.md | yes |
+    note: no shoots or talent sold; use client or own
+taste/library/social/nike-ae-aj3-shillitna.md | yes | -
+taste/library/social/nike-ae-al-ain-fc.md | yes |
+    shoot or commission advice reworded
+taste/library/social/nike-ae-home.md | yes | shoot or commission advice reworded
+taste/library/social/papajohns-ae-home.md | yes | -
+taste/library/social/papajohns-ae-offers.md | yes | -
+taste/library/social/papajohns-ae-rewards.md | yes | -
+taste/library/social/puma-ae-home.md | yes | -
+taste/library/social/puma-ae-speedcat.md | yes | -
+taste/library/social/sony-mea-1000x-the-collexion.md | yes |
+    shoot or commission advice reworded
+taste/library/social/sony-mea-home.md | yes | -
+taste/library/social/starbucks-ae-home.md | yes | -
+taste/library/social/starbucks-ae-menu.md | yes | -
+taste/library/social/starbucks-ae-seasonal-articles.md | yes | -
+taste/library/social/ufc-event-335.md | yes | -
+taste/library/social/ufc-home.md | yes | -
+taste/reference-first.md | yes | email removed; formal Arabic default
+taste/routine.md | yes | -
+taste/score-sheet.md | yes | -
+taste/slop-arabic.md | yes | -
+taste/slop-design-sound.md | yes | music level, loudness, no generated music yet
+taste/slop-english.md | yes | dash rule
+taste/slop-picture-film.md | yes | skin, hands, real person only with consent
+taste/sources.md | yes | -
+web-library/SKILL.md | yes | Theatre.js ok; Lenis never in our builds
+web-library/design-md.md | yes | untraced colour removed
+web-library/open-3d-drei-2.md | yes | -
+web-library/open-3d-drei-3.md | yes | -
+web-library/open-3d-drei.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-3d-libs.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-3d-sites.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-3d-threejs-2.md | yes | -
+web-library/open-3d-threejs-3.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-3d-threejs-4.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-3d-threejs.md | yes | -
+web-library/open-3d-transitions-2.md | yes | -
+web-library/open-3d-transitions.md | yes | scroll/3D Arabic/shape rules applied
+web-library/open-motion-grid.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-hover.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-libraries.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-more.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-pages.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-platform.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-reveal.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-scroll.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/open-motion-type.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/peachweb-agency.md | yes |
+    unreachable site marked not read, not to be used
+web-library/peachweb-product.md | yes | -
+web-library/peachweb-story.md | yes | -
+web-library/peachweb-tech.md | yes | -
+web-library/sources.md | yes | -
+web-library/webflow-effects.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/webflow-product.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/webflow-story.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+web-library/webflow-studio.md | yes |
+    scroll rule, Arabic or gradient brought to settled
+```
+
+Exam answers mended too: evals/taste/questions.md (music bed, voice),
+evals/web-library/questions.md (open tools list).

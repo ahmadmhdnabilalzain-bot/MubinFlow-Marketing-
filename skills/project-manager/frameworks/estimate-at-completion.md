@@ -207,12 +207,8 @@ the 60,000 budget. The forecast is cautious: TCPI 0.91 against CPI
 
 ## Supplier invoices held
 
-An invoice for an imported service (an overseas platform, stock
-library, creator or tool) that has not arrived is still a cost, and
-the VAT on it is accounted for by the UAE recipient under the reverse
-charge. Do not leave a held or unreceived supplier invoice out of AC
-or the forecast. The rules, the box and the relief from
-1 January 2026 are in [VAT filing and the reverse charge](
-../../compliance/vat-filing-and-reverse-charge.md); the figure for a
-person to book comes from the finance owner, not from you
+An invoice for an imported service (an overseas platform or tool) that
+has not arrived is still a cost. The agency is not VAT registered, so
+the cost is what the supplier bills, any tax it charges included. Do not
+leave a held or unreceived supplier invoice out of AC or the forecast
 ([budget and commercials](budget-and-commercials.md)).

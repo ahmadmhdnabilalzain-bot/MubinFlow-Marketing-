@@ -1,5 +1,7 @@
 # Playbook: push, in-app messages and chatbot scripts
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
 ## Trigger

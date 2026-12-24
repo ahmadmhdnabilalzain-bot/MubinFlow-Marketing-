@@ -22,7 +22,8 @@
   4 is for subscribers, who are most aware.
 - Single action: save the post (posts 1 and 2), comment (post 3), tap the link
   in bio (post 4).
-- Language and address: English and Arabic for each post; the Arabic address is
+- Language and address: English and Arabic for each post, because the client
+  chose both for this order; the Arabic address is
   the plural ("احفظوا", "اطلبوا"), chosen once in Rimal's voice guide because it
   reads as a friend speaking to a community and picks no gender.
 - UTM: Not applicable: captions carry no link; the link in bio is tagged
@@ -96,8 +97,8 @@
 - Body:
   > Roasted Monday. At your door Thursday.
   >
-  > Coffee peaks in the first weeks after roasting, so we ship inside five
-  > days of the roast date. The date is printed on every bag.
+  > We ship inside five days of the roast date. The date is printed on
+  > every bag.
   >
   > Tap through for this week's roast.
 - Arabic register, digits and route: Not applicable: English.
@@ -113,24 +114,23 @@
   [judgment]; limits in `platform-specs`.
 - Language: ar.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
-- Headline: "نحمّص يوم الاثنين، وتصلك يوم الخميس." We roast on Monday and it
+- Headline: "نحمّص يوم الاثنين، وتصلكم يوم الخميس." We roast on Monday and it
   reaches you on Thursday.
 - Body:
-  > نحمّص يوم الاثنين، وتصلك يوم الخميس.
+  > نحمّص يوم الاثنين، وتصلكم يوم الخميس.
   >
-  > تكون القهوة في أفضل حالاتها في الأسابيع الأولى بعد التحميص، لذلك
-  > نرسلها خلال خمسة أيام من تاريخ التحميص. والتاريخ مكتوب على كل كيس.
+  > نرسل القهوة خلال خمسة أيام من تاريخ التحميص. والتاريخ مكتوب على كل
+  > كيس.
   >
   > تحميصة هذا الأسبوع في الرابط بالبايو.
-  Gloss: Coffee is at its best in the first weeks after roasting, so we
-  ship within five days of the roast date. The date is written on every
-  bag. This week's roast is in the link in bio.
+  Gloss: We ship within five days of the roast date. The date is
+  written on every bag. This week's roast is in the link in bio.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: تحميصة هذا الأسبوع في الرابط بالبايو, "this week's roast in
   the link in bio"
 - Form text: Not applicable: a caption has no form.
 - Title and description: Reel description: the caption above; title: "نحمّص
-  الاثنين وتصلك الخميس".
+  الاثنين وتصلكم الخميس".
 - Variant: `rim_c0502`; the opening, as the English.
 
 ### rim_c0503_img_1x1_en_v1
@@ -224,7 +224,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - `rim_c0502_vid_9x16_en_v1`, `rim_c0502_vid_9x16_ar_v1`
   - Case of: `creative-brief` v1.
   - Hook as written: en "Roasted Monday. At your door Thursday."; ar "نحمّص يوم
-    الاثنين، وتصلك يوم الخميس."
+    الاثنين، وتصلكم يوم الخميس."
   - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_c0503_img_1x1_en_v1`, `rim_c0503_img_1x1_ar_v1`
   - Case of: `creative-brief` v1.
@@ -242,7 +242,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 |---|---|---|---|---|
 | Five days | fact | Not known: Open items | needs document | Omar, operations |
 | Bag date | fact | Not known: Open items | needs document | Omar, operations |
-| Coffee peaks in first weeks | fact | none | needs document | Layla, founder |
+| Coffee peaks in first weeks | fact | none | removed | Layla, founder |
 | 48 hours | offer | Not known: Open items | needs document | Layla, founder |
 
 ### Claim checks

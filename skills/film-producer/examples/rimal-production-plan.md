@@ -51,14 +51,13 @@ Mix sheet of c0142, rows M1 to M3.
 
 ## Steps
 
-- Piece estimate: 1500000
+- Piece estimate: 1200000
 - Steps:
 
 | Step id | Kind | Provider | Estimate | Request sheet |
 |---|---|---|---|---|
 | music-bed | generate | music-provider-a | 800000 | RS-c0142-music |
 | steam-plate | generate | image-provider-a | 400000 | RS-c0142-steam |
-| steam-upscale | upscale | image-provider-a | 300000 | RS-c0142-steam |
 
 ## Right size
 
@@ -75,8 +74,9 @@ Mix sheet of c0142, rows M1 to M3.
 - The Al Quoz roastery as location: release. Layla signs the location
   release before the shoot. Reference: Not known: Layla signs on
   2027-02-06.
-- Generated music bed: licence. The provider's commercial licence covers
+- Library music bed: licence. The provider's commercial licence covers
   paid use; the plan holds its terms. Reference: LIC-music-a-2027.
+  No generated music until our music plan covers client work.
 - Brand typeface in the titles: licence. Desktop and web licence held by
   the client. Reference: LIC-font-rimal.
 
@@ -86,7 +86,7 @@ Mix sheet of c0142, rows M1 to M3.
 |---|---|---|
 | Film the roaster, pour and cup shots | person | Layla, founder |
 | Cut, titles and mix | agent | `film-editor` |
-| Read the Arabic titles for lettering | person | Layla, founder |
+| Read the Arabic titles for lettering | agent | `arabic-editor` |
 | Release the finished file | person | Layla, founder |
 
 ## Shoots

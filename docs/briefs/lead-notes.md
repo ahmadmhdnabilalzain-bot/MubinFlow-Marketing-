@@ -32,6 +32,16 @@ it true at every handover (LEDGER 4zr).
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
+## Line audit (5bg)
+
+- A reader's "0 faults" is a claim: re-read one long clean file per unit.
+  Both first tries missed something that way.
+- Rows: faults column a number, the faults file names full paths, every
+  last column its own. `check` before and after the join (a mended file's
+  hash only matches after it).
+- Study answers can be invented: compare them with data.json and the
+  caption, and look at the tokens in.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,
@@ -642,3 +652,14 @@ outfits; then film. Modest dress stays.
 - CI's "quick" stops at its first fault: run every later step here
   before pushing the mend.
 - A bot check is a refusal: no second network, no other machine.
+
+## 24 December, 02:20Z
+
+- Readers waited 20 minutes on full test runs they did not need: the
+  brief now says the lead runs the suites. Look at what a session is
+  waiting for, not only that it runs.
+- An audit reader may cut a line a `landed` test asserts. After a join:
+  `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.

@@ -86,7 +86,8 @@ export function cheapestRoute(job: Job, model: string,
   const ranked = [...(opts.rows ?? routeTable())]
     .filter((r) => r.job === job && r.model === model)
     .filter((r) => !client
-      || clientWorkGuard(r, opts.writtenAsk4k) === undefined)
+      || clientWorkGuard({ ...r, film: r.job.startsWith("film-") },
+        opts.writtenAsk4k) === undefined)
     .sort((a, b) => a.micros - b.micros);
   const best = ranked[0];
   if (!best) return undefined;

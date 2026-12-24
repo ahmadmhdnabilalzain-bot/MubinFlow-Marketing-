@@ -99,7 +99,7 @@ read the window after it ends, act only on evidence, promise nothing.
 - Blaming an update with no timing evidence.
 - Missing the baseline. Detect: no saved export before release.
 
-## Worked example: Tharwa Advisory
+## Worked example: Tharwa Advisory (made-up dates)
 
 The dashboard shows a core update released 10 November, complete 24
 November. Baseline saved on 10 November; freeze to 1 December; the

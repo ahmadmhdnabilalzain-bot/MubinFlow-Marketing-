@@ -121,7 +121,8 @@ prompt (invites answers in the comments).
   caption for the image, video, or carousel" [S39400]. Words that are
   part of the design still go in the 9:16 file inside the safe zone.
   Reading Stories back returns one caption per Story even when several
-  exist [S30002]. `alt_text` is for image posts only: "Reels and
+  exist [S30002]. Our connector and Zernio send no Story caption
+  today [judgment]. `alt_text` is for image posts only: "Reels and
   stories are not supported" [S39400].
 - Reels and Story video frame rate by API: "Frame rate: 23-60 FPS."
   [S39400]. For a file outside it, conform it before upload:
@@ -202,8 +203,9 @@ limits; these operational limits are new in this file.
 - Story with several points: carousel up to 20 items; the caption is
   shared, so each slide must carry its own text. Not for video-only
   stories, where Reels are the reach format.
-- Reach to non-followers: Reel 9:16, 1080 x 1920, 8 to 30 seconds
-  [judgment]. Not for support content people search for; a carousel
+- Reach to non-followers: Reel 9:16, 1080 x 1920, up to 3 minutes;
+  our films run 30 to 45 seconds, 60 at most [judgment]. Not for support
+  content people search for; a carousel
   with alt text lasts longer in saves.
 - Time-bound offer: Story, 24 hours, with link sticker added by hand
   because the API cannot add stickers. If the plan is a scheduler,

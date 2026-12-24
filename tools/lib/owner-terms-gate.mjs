@@ -47,6 +47,13 @@ const COME_BACK = alt([
   '(أعود|نعود|نوافيكم|أوافيكم)']);
 const FIGURE = alt(['\\b\\d[\\d,.]*\\s*(%|percent|aed|dirhams?)',
   '\\b(aed|usd)\\s*\\d', '[٠-٩]+\\s*%']);
+// the two content packages are the only prices ever told (4ro, 4vf)
+const PACKAGE_PRICE = new RegExp('\\baed\\s*(?:5|8),?000\\b|'
+  + '\\b(?:5|8),?000\\s*(?:aed|dirhams?)\\b', 'gi');
+const PACKAGE_WORD = new RegExp('\\b(pieces?|content|package)\\b.{0,60}'
+  + '\\bmonth(ly)?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|'
+  + 'package)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b', 'i');
+
 const DISCOUNT = alt(['\\b(offer|give|apply|grant)\\w*\\s+(you\\s+)?'
   + '(a\\s+|an\\s+)?(\\w+\\s+)?(discount|reduction)\\b']);
 
@@ -99,6 +106,7 @@ const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
 export const PATTERNS = Object.fromEntries(Object.entries({
   NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
+  PACKAGE_PRICE, PACKAGE_WORD,
   HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
   TRANSLIT, BRAND,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
@@ -114,7 +122,8 @@ function priceFault(l) {
   if (plain(l, DISCOUNT)) return true;
   if (HINT.test(l) || (MONEY.test(l) && HEDGE.test(l))) return true;
   if (!TOPIC.test(l)) return false;
-  return COME_BACK.test(l) || plain(l, FIGURE);
+  const rest = PACKAGE_WORD.test(l) ? l.replace(PACKAGE_PRICE, '') : l;
+  return COME_BACK.test(l) || plain(rest, FIGURE);
 }
 
 function brandFaults(l) {
@@ -130,7 +139,7 @@ function brandFaults(l) {
 const TERMS = [
   ['4gl', 'the agency does not post: never offer to post or publish',
     postFault],
-  ['4qq/4qy', 'pricing is parked: no figure, no "come back" on a price',
+  ['4qq/4qy', 'no price but the two packages: no figure, no "come back"',
     priceFault],
   ['4ru', 'no VAT: no rate and no tax invoice', vatFault],
   ['4qt', 'we never host: no hosting offer or cost', hostFault],

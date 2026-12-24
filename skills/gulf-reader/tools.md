@@ -41,8 +41,9 @@ result in a finding and never claims either proves meaning or voice.
   return a verdict, findings by line and a risk class; a fourth call
   marks drift from the English. The piece passes only if all pass and
   there is no drift; legal, religious, royal, national and health
-  wording is never passed. Models share one family of bias, so the
-  panel is not independent of model bias.
+  wording is never passed. Alone it passes nothing: Arabic is served
+  only after the Arabic gate with its Opus check (4me, 4mn). Models share one
+  family of bias, so the panel is not independent of model bias.
 
 ## The transcript round trip: digits and words, not vowels
 

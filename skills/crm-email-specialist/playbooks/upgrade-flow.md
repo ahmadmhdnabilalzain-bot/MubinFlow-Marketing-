@@ -1,5 +1,7 @@
 # Playbook: upgrade and free-to-paid flow
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-10
 
 Trigger: a product with a free tier, trial, sample or entry plan, or
@@ -9,8 +11,8 @@ Not for renewal reminders (see
 [core flows](core-flows.md)).
 
 Inputs: `lifecycle-map`, product usage events, plan and price list in
-AED incl. VAT, cancellation and refund terms, consent state, approved
-copy.
+AED (VAT included where charged), cancellation and refund terms,
+consent state, approved copy.
 
 ## Steps
 
@@ -25,7 +27,7 @@ copy.
    Done when the share of the free base that qualifies each week is
    known and sales or support can handle it.
 3. Write the message from the contact's own use: what they did, what
-   the next plan adds for that job, the price in AED incl. VAT, the
+   the next plan adds for that job, the price in AED (VAT included), the
    renewal rule, how to cancel. Gentle loss framing is allowed only
    when true ("your three saved reports stay on the free plan until
    31 January"); never a pretend deadline. Peer proof must be a
@@ -93,4 +95,4 @@ leaves the claim out until the client's lawyer answers in writing.
 - Existing paid customers to a bigger plan: one message, one benefit,
   proof from their own use.
 - Unclear usage data: do not run; fix tracking first.
-- Price shown in AED including VAT; cancellation terms visible.
+- Price shown in AED, VAT included where charged; cancellation visible.

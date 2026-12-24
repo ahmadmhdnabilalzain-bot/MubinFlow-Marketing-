@@ -9,7 +9,7 @@ no foreign figure is used.
 
 - [Dialogue premix](dialogue-premix.md): order, settings, measured.
 - [Music fitting](music-fitting.md): bars, loops, tempo limit, stems.
-- [Upscale and interpolate](upscale-and-interpolate.md): scalers and
+- [Resize and interpolate](upscale-and-interpolate.md): scalers and
   motion interpolation compared.
 - [FFmpeg for the edit](ffmpeg-for-the-edit.md): where the pack's
   pages fit the editor's work, and the checks.
@@ -38,13 +38,13 @@ FFmpeg 6.1.1: `highpass`, `afftdn`, `anlmdn`, `adeclick`, `atempo`,
 `framerate`, `signalstats`, `astats`, and `flash-measure.mjs`; the
 quality reviewer's `c2pa-sniff.mjs`. Tools read through `curl` and a
 text strip: the Firecrawl search had no credits. Not run: `arnndn` (no
-model file), model upscalers, C2PA signing and verification, any editor
+model file), C2PA signing and verification, any editor
 window. Paid tools: none used.
 
 ## Choosing
 
 - **A voice or music fix**: dialogue premix, then music fitting.
-- **A source too small or too slow**: upscale and interpolate.
+- **A source too small or too slow**: resize and interpolate.
 - **A seasonal set of cuts**: seasonal cut-downs and its playbook.
 - **Flashing or credentials questions**: photosensitivity check; content
   credentials hand-off.

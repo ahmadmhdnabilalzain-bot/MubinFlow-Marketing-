@@ -77,8 +77,8 @@ File: library/m6/inbox-suites-and-care-handoff.md
 ### D31c-Q10 (expert)
 What did you check before relying on CapCut claims?
 
-Expected: Its pages returned errors when read, so no licence or feature claim
-is made; read current terms and music licence and record the date.
+Expected: The materials licence (United States version) was read; the
+commercial-use page errored; read the current terms and record the date.
 
 File: library/m6/mobile-editing-and-link-tools.md
 

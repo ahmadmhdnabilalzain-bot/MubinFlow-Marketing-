@@ -103,8 +103,8 @@ A callback is a call; it is governed as a call.
    ([RTL email](../g6/rtl-email-build.md) rules apply to messages too).
 3. The trap list passes; the hand-over triggers fire; the CRM log is
    written; the out-of-hours path replies with a real time.
-4. A named reader reads a sample of 20 a week at launch, then 10
-   [judgment] ([chatbots](../../frameworks/chatbots-ai-replies.md)).
+4. The client's own person reads a sample of 20 a week at launch,
+   then 10 [judgment] ([chatbots](../../frameworks/chatbots-ai-replies.md)).
 
 ## Choosing
 

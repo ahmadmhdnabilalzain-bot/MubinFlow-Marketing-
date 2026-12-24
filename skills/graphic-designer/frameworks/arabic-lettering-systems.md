@@ -61,9 +61,8 @@ brand's positioning before showing options.
 3. Draw the joins first, then the dots. Keep the dot count and position the
    language requires: a moved or missing dot turns one letter into another (for
    example beh, teh and theh differ only by dots). Done when a Claude Opus
-   read-back
-   of the export (the transcript must match the approved text letter by letter)
-   without context.
+   read-back of the export, given no context, matches the approved text
+   letter by letter.
 4. Digitise with as few nodes as the curve allows. Done when a heavy
    zoom shows no kinks at joins.
 5. Test: 24 px letter height on screen, 8 mm on print, reversed out of
@@ -175,14 +174,14 @@ date read before acting.
 - Fast and cheap, brand recognition not at stake: typeset an existing
   face, adjusted. Near alternative: a licensed commercial face; check
   the logo-use clause.
-- A wordmark the brand will own: custom lettering by a native
-  lettering artist, built on a grid. Not a font with a filter.
+- A wordmark the brand will own: custom lettering built on a
+  grid, checked by the Arabic gate and editor. Not a font with a filter.
 - A bilingual lockup: design Arabic and Latin in the same pass,
   matching weight and height. Not a Latin mark with Arabic beside it.
 - Several weights: a system with a stated construction rule. Not
   separate one-off drawings.
-- Calligraphic styles: pick by the brand's register, with a native
-  reader's check.
+- Calligraphic styles: pick by the brand's register, with the
+  Arabic gate and editor check.
 
 ## Traps
 

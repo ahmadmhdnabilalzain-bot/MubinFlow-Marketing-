@@ -42,7 +42,7 @@ limits, API, pitfalls.
   which a term counts as waste (`minCost`).
 - Limits: it checks shape, not truth or policy; it reads search terms
   the connector returned and cannot see why a term converted or not;
-  a write needs a separately approved writer and a person's release.
+  a write needs a separately approved writer and the client's approval.
 - Pitfall: a brand-leak proposal assumes a brand campaign exists.
   See [build](playbooks/build-from-plan.md) and
   [waste review](playbooks/search-term-waste-review.md).
@@ -111,7 +111,7 @@ limits, API, pitfalls.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor

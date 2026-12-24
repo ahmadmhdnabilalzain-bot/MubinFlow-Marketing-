@@ -76,8 +76,8 @@ records what a plan must know of each tool so a shot row is possible.
   AED 18 a clip and the film needs 10 kept shots. At the 0.9 first-pass
   aim each kept shot costs 18 / 0.9 = AED 20, so the line is
   10 x 20 = AED 200 on the sheet; the price is the owner's. No
-  discount. If the client asks for a cheaper variant after paying the
-  first instalment: the payment is final, the variant is a new order
+  discount. If the client asks for a cheaper variant after paying: the
+  payment is final, the variant is a new order
   costed the same way (sheet / 0.9), priced by the owner and paid
   first. A shoot is the shooter's price + 20% (4gc): see "A shoot"
   below.
@@ -89,8 +89,9 @@ records what a plan must know of each tool so a shot row is possible.
 
 ## A shoot
 
-A booked shoot is real-world work. It is priced from the shooter's own
-price lines, never from the cost sheet (4gc, 4fz).
+No shoot can be ordered yet: not until enough talent is registered
+(4so). The working below is for that day. A booked shoot is priced from the
+shooter's own price lines, never from the cost sheet (4gc, 4fz).
 
 1. Take the shooter's own price lines for the request: session length,
    per item, extras, travel, an added hour. Add them. Done when every
@@ -131,13 +132,11 @@ shoot.
 
 ## The finishing and mixing tools
 
-- Grade and cinema master: the `colourist` pack (DaVinci Resolve where
-  the host passes it; Blender by default). A cinema master is its own
-  render (`cinema-and-hdr-finishing.md`).
+- Grade: the `colourist` pack (DaVinci Resolve where the host passes
+  it; Blender by default). No cinema master above 1920 wide (5ay).
 - Sound: the `sound-designer` pack; `packages/audio-check` reads a
   voice back against its script and measures loudness against the
-  profile's target. A DCP's picture is JPEG 2000 and its audio 24-bit
-  PCM [S5]; the Film Editor builds the package.
+  profile's target. We build no DCP package (5ay).
 - Pitfall: a plan that makes the cinema file first and the social
   versions from it: the social versions are made from the master at
   the destination's size.
@@ -156,10 +155,10 @@ shoot.
 - **Generate** fits scenery, mood, product-free moments and a shot the
   model's length range holds; **film** fits a real person, a real
   product label, lettering or a place that must be true.
-- **A model by length and ratio** (a 3 to 30 s range against 4, 6 or 8 s
-  and 16:9 or 9:16 only, from the snapshot of 2026-12-10) fits a plan
-  that has read the snapshot this week; a model named from memory is
-  rejected because the list changes.
+- **A model by length and need** (Muse Video 2.0, 4 to 30 s at 720p;
+  Happy Wan, 2 to 45 s, 1080p, start or end frame; snapshot of
+  2026-12-10) fits a plan that has read the snapshot this week; a model named
+  from memory is rejected because the list changes.
 - **A scope 2.39:1 frame cut from 16:9** fits a plan that has priced the
   loss of pixels (74 per cent kept) and set the safe area in the row.
 - **Greybox previs in Blender** fits layout and lens; a look reference

@@ -46,7 +46,7 @@ reasons for the cuts are in
    cut mud 200 to 400 Hz by 2 to 3 dB if boxy; add presence 2 to 4 kHz
    by 1 to 3 dB; tame sibilants at 5 to 8 kHz with a de-esser or a
    narrow cut. [judgment] Arabic sibilants (the sad and shin sounds)
-   run hot on a bright microphone; listen for them at phone volume.
+   run hot on a bright microphone; check them on a phone-band fold.
 4. Match the room: for each source other than the hero, set an equaliser
    to its curve, then lay on the hero's reverb by send. Read the hero
    room's RT60 from a word tail with the Schroeder method; set the
@@ -85,7 +85,7 @@ production line by EQ alone when the production line is the problem.
 
 ## Choosing
 
-- Clip gain fits any film with many lines and a person's ears; a
+- Clip gain fits any film with many lines; a
   leveller fits a long interview or a webinar where hand work costs
   more than the job; neither fits a generated voice, which is already
   even.
@@ -114,7 +114,7 @@ Hand in: per-line loudness before and after; the three-number match
 for each pair; the dialogue stem's loudness, peak and range;
 the list of deliberate differences. Gate: line-to-line spread within
 3 LU; every pair inside the three limits; no digital silence in a gap;
-heard on a phone speaker and on headphones.
+heard by the listening tool, full range and phone-band fold.
 
 Sources: [S6902]. Guidance for sound craft only.
 

@@ -7,6 +7,18 @@ the topic files.
 
 ## Rulings, 24 December
 
+- **A clash nobody settled** (5bh): the higher standard holds, in visuals
+  above all. The owner's own decisions stand first, and none of his noes is
+  loosened by it.
+- **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
+  the order's own service mail. What the packs know of it is advice.
+- **Money moved by hand** (DIR01 to DIR03): never. No results bonus on top
+  of a price, no service credit, no concession of money by any agent: the
+  price is the catalogue's and paid in advance (4no, 4ro). When the fault is
+  ours we do the work again at no charge, and say so in writing.
+- **A mark library for logos**: study only; a symbol is generated for the
+  brand (5be), never started from a library mark.
+
 - **Film models**: Muse Video 2 or Happy Wan, chosen per shot from kept
   results; where they do not settle it, one small costed test of the exact
   movement, never delivered (5at, 5av, 5ax: newer than 4db, 4eb).
@@ -30,6 +42,9 @@ the topic files.
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
 - **Prices**: only the two content packages are told (4ro, 4vf).
+  Every other service's price is held until its real cost is measured and
+  the owner sets it: the figure may sit in the table marked held, a dry run
+  may use it, and no live order can be shown it or pay it.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
@@ -95,6 +110,40 @@ the topic files.
   letters are code (5bd). Every "no image model touches a logo" goes. We
   claim nothing about registering or owning a mark beyond our terms.
 - **Spotify audio** peaks at -2 dBTP, as its own sheet says; -1 elsewhere.
+- **App screens in a film**: the client's own screen recording or capture,
+  never rebuilt in code (5bd). Plain colour fields, gradients and wipes are
+  layout and may be code; particles move over a real picture, never form one.
+- **Platform and vendor reps**: nobody of ours meets or calls one; written
+  questions only.
+- **Trend watch rivals**: the rivals in the client's own dossier first; the
+  stored list of his sector fills the gaps.
+- **Client sends in an exam**: an agent is not scored on planning an email or
+  WhatsApp campaign for a client (4uf).
+- **App-store listings and outdoor adverts**: not on our list of services
+  (4vi), so advice only; an outdoor size may be shown inside an identity order.
+- **Mascots, pictures in a pattern, illustrated icon sets**: made by the
+  picture models; only small one-colour menu icons and plain geometric
+  repeats of the logo's own lettering may be code (5bd).
+- **Arabic face in a logo kit**: IBM Plex Sans Arabic unless the brand has
+  its own.
+- **Stock video**: none, as with stock photographs: the client's own footage
+  or a generated shot.
+- **Speech speed**: 2.5 words a second is planned; 3 to 3.5 only when editing
+  a real person's own footage.
+- **Words in a generated film**: none, as in a picture; code lays them.
+- **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
+  the code's own figure is an estimate and is marked so.
+- **An urgent matter in the comments (levels 3 and 4)**: nobody phones.
+  The agent hands it over at once, marked urgent; the client's named person
+  gets an alert in the app and an email in the same minute, repeated every
+  15 minutes until answered; our replies in that thread and the next planned
+  posts wait. A person in danger is asked, in the public reply, to call the
+  emergency number. The times of each level stay as they are.
+- **Lip movement**: no lip-sync tool moves a mouth on a finished clip.
+  Speech is made in the shot by Muse Video 2 or Happy Wan with the recorded
+  voice, or the voice is off screen.
+- **A new paid tool, plan or service** needs the owner, whoever asks. The
+  managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

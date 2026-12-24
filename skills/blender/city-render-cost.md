@@ -71,7 +71,7 @@ Setting, city default, and why:
   card memory, change card or cut content before the run, because
   a later frame (a closer camera, more windows in view) is heavier.
   [judgment]
-- **Trap**: an out-of-memory failure at frame 212 of 375, after hours
+- **Trap**: an out-of-memory failure at frame 212 of 450, after hours
   of paid time. Render the worst frame by number first, the one
   nearest the densest block, and check peak memory in the log.
 
@@ -111,7 +111,7 @@ Setting, city default, and why:
 
 ## 5. Costing a 15 s city flythrough
 
-Inputs: 15 s at 25 frames a second is 375 frames. Card: the L40S with
+Inputs: 15 s at 30 frames a second is 450 frames. Card: the L40S with
 48 GB at USD 1.09 an hour, chosen for memory first [S24]; the RTX 4090
 at USD 0.89 and 24 GB suits a light scene and the A100 at USD 2.09
 and 80 GB a very heavy one [S23]. Formula: cost = frames x seconds per
@@ -125,22 +125,20 @@ this machine instead: the five-by-five tower block at 640 by 360 and
 24 samples took 2.7 s on four CPU cores [S40]; that is a proof, not an
 estimate for a city.
 
-- Day, simple blocks, few lights: 30 s a frame, 3.12 hours on the
-  L40S, USD 4.09 with the 20 per cent, AED 16.
-- Dense city, night windows, glass: 90 s a frame, 9.38 hours, USD
-  12.26, AED 46.
-- Hero with fog, many lights and traffic: 240 s a frame, 25.0
-  hours, USD 32.70, AED 121.
+- Day, simple blocks, few lights: 30 s a frame, 3.75 hours on the
+  L40S, USD 4.91 with the 20 per cent, AED 19.
+- Dense city, night windows, glass: 90 s a frame, 11.25 hours, USD
+  14.72, AED 55.
+- Hero with fog, many lights and traffic: 240 s a frame, 30.0
+  hours, USD 39.24, AED 145.
 
-- The same dense night case on the RTX 4090 costs USD 10.01 (AED 37),
-  on the A100 USD 23.51 (AED 87) at the same seconds per frame; the
+- The same dense night case on the RTX 4090 costs USD 12.02 (AED 45),
+  on the A100 USD 28.22 (AED 104) at the same seconds per frame; the
   cards differ in speed too, so measure on the card chosen. [judgment]
-- At 4K (3840 by 2160) the cost scales with pixels: about four times,
-  so the dense case is about USD 49 (AED 181); render 4K only when the
-  brief asks in writing (render-engines-and-cost.md).
+- No 4K film is rendered (5ay, render-engines-and-cost.md).
 - Two reruns for notes triple the figure: the dense case is about AED
-  138 for three renders. [judgment]
-- EEVEE at 3 s a frame for the same 375 frames costs about USD 0.41
+  165 for three renders. [judgment]
+- EEVEE at 3 s a frame for the same 450 frames costs about USD 0.49
   (AED 2): a blocking preview costs less than a coffee. [judgment]
 
 Procedure (all in render-engines-and-cost.md): time the three test

@@ -9,8 +9,9 @@ brief; read the result.
 
 ## ElevenLabs speech (text to speech)
 
-- Use: the voice of a film. Models: `eleven_v4`, `eleven_v3`,
-  `eleven_multilingual_v2`, `eleven_flash_v2_5`. [S1]
+- Use: the voice of a film. Model `eleven_v4`, the only one our adapter
+  offers for a finished film (vendor also lists v3, multilingual v2,
+  flash). [S1]
 - Settings that matter: stability, similarity, style, speed (0.7 to
   1.2), seed, `language_code` (not on multilingual v2), previous and
   next text or request ids (up to 3), normalisation `auto`, `on` or
@@ -41,7 +42,8 @@ brief; read the result.
 
 ## ElevenLabs music
 
-- Use: a bed or a track. Models `music_v2_5`, `music_v2`; the API
+- Use: a bed or a track, but not in a client piece until the Scale plan
+  is in place (read 2026-12-24). Models `music_v2_5`, `music_v2`; the API
   default `music_v1` ends 2027-01-31, so always set the model. [S1][S9]
 - Settings: a prompt up to 4,100 characters, or a composition plan with
   section durations (enforced on v2 and v2.5); length 3 s to 5 min on

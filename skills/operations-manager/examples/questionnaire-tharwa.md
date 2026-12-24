@@ -38,14 +38,14 @@ certificate and claims none; controls below are described as they run.
 
 - Model provider A: drafting; sees no client personal data; region
   per contract; training terms to confirm; read 2026-12-10.
-- CRM tool B: email; sees the 1,900 contacts; region to confirm;
+- Ad platform B: audience upload; sees the 1,900 contacts; region to confirm;
   training not applicable; read 2026-12-10.
 
 ## Residency
 
 Stored with each sub-processor above; processing by model provider A
 may be outside the UAE; client contact data does leave the UAE through
-tool B, ground to be confirmed by counsel.
+platform B, ground to be confirmed by counsel.
 
 ## Retention and deletion
 

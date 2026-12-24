@@ -58,12 +58,12 @@ A marked file may have been edited; the mark stays [S43].
 
 ## Working rules for the product [judgment]
 
-1. Keep the unprocessed original and the interaction ID for every
+1. Keep the unprocessed original and the request id for every
    generated asset as provenance. That is stronger than any later check.
 2. A film that mixes real footage and generated shots: the mark may sit
    only in the generated shots. Log which shots were generated.
-3. A client asking "prove it is generated" gets the interaction record plus a
-   a note that the portal check is the client's to run, with the caveat
+3. A client asking "prove it is generated" gets the request record plus a
+   note that the portal check is the client's to run, with the caveat
    above.
 4. A client asking "prove it is not generated" gets the shoot records. A
    detector cannot say that.
@@ -97,7 +97,7 @@ A marked file may have been edited; the mark stays [S43].
 
 ## Choosing
 
-- The client asks "was this made by a model": answer from the interaction
+- The client asks "was this made by a model": answer from the request
   record, kept with the original; offer the portal check as theirs to
   run, with the caveat above.
 - The client asks "prove it is real": the shoot records and raw files;
@@ -105,7 +105,7 @@ A marked file may have been edited; the mark stays [S43].
 - A platform asks for a generated-content label: apply the platform's own label
   and
   the compliance pack's rule; the invisible mark does not satisfy it.
-- Whether to keep the original: always, with the interaction id; it is
+- Whether to keep the original: always, with the request id; it is
   stronger than any later check.
 - Not suited: using a mark as proof of compliance, certification or
   regulator acceptance; no such claim is ever made.

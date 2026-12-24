@@ -18,6 +18,19 @@ const page = (props) => `<!doctype html><html lang="en" dir="ltr"><head>`
   + `"particle-form" data-mf-props='${JSON.stringify(props)}'>`
   + `<p>Our mark</p></div></body></html>`;
 
+/** An order whose mark file holds the path `d`. */
+const order = (d) => {
+  const dir = tmp();
+  fs.writeFileSync(path.join(dir, 'mark.svg'), `<svg><path d="${d}"/></svg>`);
+  return { dir, files: ['mark.svg'] };
+};
+
+test('a path that is not the order\'s mark is refused', async () => {
+  const r = await assemble(page({ path: MARK }), { dir: tmp(), files: [] });
+  assert.equal(r.ok, false);
+  assert.match(String(r.faults), /not a path of an SVG file of this order/);
+});
+
 test('a path is shaped into points inside the box, with its hole',
   async () => {
     const s = await shapeOf({ path: MARK, seed: 3 });
@@ -50,14 +63,14 @@ test('a path with no outline is refused in words', async () => {
 
 test('the order places a particle-form with a path', async () => {
   const r = await assemble(page({ path: MARK, label: 'Our mark' }),
-    { dir: tmp(), files: [] });
+    order(MARK));
   assert.equal(r.ok, true, String(r.faults));
   assert.match(r.html, /data-mf-block="particle-form"/);
 });
 
 test('the order refuses a path it cannot form, in words', async () => {
   const r = await assemble(page({ path: 'not a path' }),
-    { dir: tmp(), files: [] });
+    order('not a path'));
   assert.equal(r.ok, false);
   assert.match(String(r.faults), /particle-form: .*cannot be shaped/);
 });

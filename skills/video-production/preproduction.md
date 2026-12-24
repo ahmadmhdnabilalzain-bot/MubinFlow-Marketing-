@@ -8,7 +8,7 @@ call sheet. The agent writes every document here; a person shoots.
 1. **Concept line.** One sentence: audience, promise, proof, action.
    Done when it fits "For <who>, show <what> so they <do what>."
 2. **Script to a word budget.** Spoken English runs about 130 to 160
-   words a minute and Arabic about 110 to 150 [judgment]; at 25
+   words a minute and Arabic about 110 to 130, plan 2 a second [judgment]; at 25
    seconds that is 55 to 65 English words. Write, then cut ten per
    cent. Done when a timed read-aloud lands within 2 seconds of
    target.

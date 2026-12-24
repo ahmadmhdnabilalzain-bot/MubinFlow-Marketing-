@@ -3,17 +3,16 @@
 Use when a sheet has a size line the card does not carry: a 4K
 ask, a landscape version of a vertical master, a wall screen.
 
-## The rule (owner, LEDGER 4dc)
+## The rule (owner, LEDGER 4dc, 5ay)
 Every piece is made at the best upload size of the network it goes
-to, from `packages/delivery-profiles`: no lower and no higher. 4K is
-priced only when the client asks for it in writing for a network
-that keeps it, which in practice is YouTube. LinkedIn, Instagram,
-TikTok and the rest compress an upload back down, so 4K there is
-money spent for nothing.
+to, from `packages/delivery-profiles`: no lower and no higher. Films
+are 1080p or 720p only, never 4K. A still may be larger when print or
+a crop needs it. LinkedIn, Instagram, TikTok and the rest compress an
+upload back down, so 4K there is money spent for nothing.
 
 ## Best upload size, read 2026-12-11 from the profiles
 - YouTube long film: deliver 1920 x 1080 by default; the site takes
-  up to 7680 x 4320 and keeps 4K playback [S22].
+  up to 7680 x 4320 [S22]; our films stay at 1080p.
 - YouTube Short and vertical reels: 1080 x 1920.
 - LinkedIn video: 1080p landscape; vertical fits the ratio; the
   maximum is 4096 x 2304 but it compresses.
@@ -21,21 +20,18 @@ money spent for nothing.
   for in writing; the profile row says "confirm with the operator".
 
 ## What counts as a written request
-A line in the signed brief, an email or a message the client sent,
-quoted on the sheet with its date and sender role: "4K for the
-YouTube channel". A phone call, "perfect on the big wall" and "make
-it look premium" are not a spec. The Account Manager asks the client
-for the line; until it arrives the film is costed at 1080p and the
-sheet says so.
+For a 4K still only: a line in the signed brief, an email or a message
+the client sent, quoted on the sheet with its date and sender role. A
+phone call, "perfect on the big wall" and "make it look premium" are
+not a spec.
 
 ## The 4K line
-- No 4K video rate is on the card: Happy Wan stops at 1080p and Muse
-  Video 2.0 at 720p (the model facts, 2026-12-20). A written ask for
-  4K video therefore goes back to the Account Manager with the
-  answer: the film is delivered at 1080p. No 4K video line is costed.
-- 4K applies to pictures only, where Nano Banana 3 lists 4K (USD
-  0.133 an image on fal), for the network that keeps it, not to the
-  month; the coverage ratios and the 0.9 apply as on any film.
+- A 4K film is not made (5ay). An ask for one goes back to the
+  Account Manager with the answer: the film is delivered at 1080p. No
+  4K video line is costed.
+- 4K applies to stills only, where Nano Banana 3 lists 4K (USD 0.133
+  an image on fal); the coverage ratios and the 0.9 apply as on any
+  film.
 
 Worked, a 30-second film (storyboard: three hero, one people, two
 plates shots): generated 5 x (3 x 3 + 4 + 2 x 2) = 85 s; billed
@@ -70,11 +66,8 @@ A still is Nano Banana 3 through fal, priced at 4K on the card (USD
 - Leaving the landscape cut free because it "is only a resize".
 
 ## Choosing
-- 1080p (default): every piece for every network. 4K: only on the
-  client's written line for a network that keeps it, in practice
-  YouTube long film. Near alternative, upscaling a 1080p master: not
-  priced as generation; an agency-tool step, zero line, and the
-  sheet says it is an upscale, not a 4K generation.
+- 1080p (default): every film for every network; 720p where the
+  network or model calls for it. Never upscale a film past 1080p.
 - Landscape cut: a plain crop or re-trim when the subject fits the
   frame (zero); a model outpaint when the sides must be invented (the
   tagged estimate). A second generation is never chosen.

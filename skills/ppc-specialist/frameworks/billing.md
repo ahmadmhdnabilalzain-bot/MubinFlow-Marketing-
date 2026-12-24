@@ -74,10 +74,9 @@ date read before acting.
 
 ## Credit lines and agency billing
 
-- Do not front client spend on the agency's card without a written
-  agreement; credit exposure is a managing-director decision.
-- Prefer the client's own card or invoicing arrangement on their own
-  ad account, with the agency as an authorised user.
+- Ad spend is the client's budget, never part of our price: it stays on
+  the client's card or invoicing on their own ad account, with the
+  agency as an authorised user. Never put it on the agency's card.
 
 ## Direct publisher buys
 

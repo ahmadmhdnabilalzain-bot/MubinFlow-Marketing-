@@ -45,7 +45,7 @@ changes in a logo job.
 
 - Ramadan and Eid campaigns often ask for a seasonal variant: a
   crescent or a lantern added. That is a variation job under the
-  Graphic Designer, not part of this sale; say so and quote it.
+  Graphic Designer, not part of this sale; say so. No quote is sent.
 - The summer slowdown stretches the client's reply times; plan
   holds, never rush a sign-off.
 

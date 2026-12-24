@@ -6,7 +6,7 @@ cramped, loose or uneven. Pair with [grids and widths](grids-and-widths.md).
 Map: the scale from "Scale"; use by role from "Roles"; rhythm from
 "Rhythm"; faults from "Traps".
 
-Verified: 2026-12-14. Read today: Carbon tokens 2, 4, 8, 12, 16, 24, 32,
+Verified: 2026-12-14. Read that day: Carbon tokens 2, 4, 8, 12, 16, 24, 32,
 40, 48, 64, 80, 96, 160 px [S55]; Tailwind `--spacing: 4px` [S64].
 
 ## Scale
@@ -34,7 +34,7 @@ gap values off this list.
 ## Roles
 
 - Inside a control: 12 px block, 16 to 20 px inline (a 44 px button is a
-  16 px line plus 14 px each side, or `min-block-size: 44px`).
+  16 px label, 12 px block padding and `min-block-size: 44px`).
 - Inside a card: 16 px on phones, 24 px from 768 px up.
 - Between related items (label and field): 4 to 8 px.
 - Between siblings in a list: 8 to 16 px.

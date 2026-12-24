@@ -1,5 +1,8 @@
 # Social and influencer lift
 
+Advice only: not a service we sell (no influencer or creator work
+until talent signs up). It reads a push the client ran itself.
+
 Use to answer "did the creator or social push move anything beyond
 likes". Reach and engagement definitions are in
 [measurement KPIs](../../../measurement/kpi-reach-engagement.md).
@@ -21,7 +24,7 @@ outcome.
   ([share of search](share-of-search.md)).
 - Social listening: volume, share of voice and sentiment of mentions
   as context only; sentiment models in Arabic dialects are weak, so
-  sample and read by hand.
+  have a second model read a sample.
 - Creator quality: audience in the UAE (platform audience report),
   engagement rate on reach not followers, comment quality, and the
   last ten sponsored posts against organic.

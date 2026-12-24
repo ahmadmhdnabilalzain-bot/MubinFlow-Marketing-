@@ -22,7 +22,8 @@ or three strong cases rather than twenty names.
    tools ([positioning](../../playbooks/positioning-and-catalogue.md)).
 3. Three to five case studies (see below).
 4. Method pages: how onboarding, reporting and quality work, in
-   plain words, with the human review and AI-use policy
+   plain words, with the automated checks (no person reviews) and AI-use
+   policy
    ([client AI policy](../../frameworks/client-ai-policy-template.md)).
 5. Arabic and English pages, written by the language desk and not
    translated by tool alone.

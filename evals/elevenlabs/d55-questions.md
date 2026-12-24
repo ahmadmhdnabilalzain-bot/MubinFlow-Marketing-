@@ -21,8 +21,8 @@ File: `pricing-and-quotas.md`
 ### Q3
 Why is the v4 Turbo price a trap for a final render?
 
-Expected answer: It is half the v4 price; use it for drafts and previews, render
-  the approved line on v4.
+Expected answer: It is half the v4 price, but the adapter refuses it; the
+  line is made on v4.
 File: `pricing-and-quotas.md`
 
 ### Q4
@@ -54,7 +54,8 @@ File: `judging-output.md`
 ### Q8
 (select) A music bed: which layers?
 
-Expected answer: Layer 1 plus one human listen; a read-back has nothing to read.
+Expected answer: Layer 1 plus the listening tool; a read-back has nothing to
+  read, and no step waits for a person's ear.
 File: `judging-output.md`
 
 ### Q9
@@ -131,8 +132,8 @@ File: `arabic-and-gulf.md`
 ### Q20
 (select) A bank's Arabic line: register and review?
 
-Expected answer: MSA, an Arabic-sample voice, and a native review before
-  release.
+Expected answer: MSA, an Arabic-sample voice, and the attested-usage check
+  before release.
 File: `arabic-and-gulf.md`
 
 ### Q21
@@ -218,7 +219,7 @@ File: `recipes.md`
 ### Q34
 May an example's settings be copied to another voice?
 
-Expected answer: No; run a fresh two-take check.
+Expected answer: No; run a fresh read-back check.
 File: `worked-examples.md`
 
 ### Q35

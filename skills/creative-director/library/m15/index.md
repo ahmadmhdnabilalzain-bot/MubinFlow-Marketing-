@@ -18,7 +18,7 @@ and why (4gx). Nothing here is legal advice. Paid tools are marked
 - [Review and annotation](review-and-annotation.md): Frame.io, Figma
   comments, where notes live.
 - [Asset libraries, boards and generators](asset-libraries-and-ai.md):
-  licence tiers read today, the five-field record, Are.na.
+  no stock (4sg), the five-field record.
 - [Choosing format, platform and production route](route-choice.md):
   five questions, the map and its misfits.
 

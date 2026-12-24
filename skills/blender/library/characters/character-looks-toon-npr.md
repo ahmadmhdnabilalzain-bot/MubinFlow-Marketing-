@@ -28,8 +28,8 @@ older Grease Pencil API in
   memory heavy.
 - An outline on a bendy character: fits inverted hull; does not fit Line Art,
   because thin parts flicker.
-- Stylised body animation on a budget: fits twos; does not fit ones for
-  everything, because it doubles the render.
+- Stylised body animation: fits ones at 30 fps or more; does not fit twos
+  (5ai).
 
 In the job note say why the chosen method fits this brief and why
 the near alternatives do not (LEDGER 4gx). Where none fits, say so.
@@ -51,9 +51,9 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 - **Inverted hull.** Decision rule: pick it for a bendy character. Starting
   point: Solidify with Flip Normals on [S755]. Depart when: thin parts and
   sharp corners. Trap: Flip Normals off puts the shell inside [S755].
-- **Twos.** Decision rule: pick them for stylised body animation. Starting
-  point: render every second frame. Depart when: camera moves. Trap: rendering
-  twos shots at full rate wastes money.
+
+No twos, for any method: drawn and toon characters move at 30 to 60 new
+frames a second (5ai); never hold a pose for two frames to halve the render.
 
 ## Choose the technique
 
@@ -164,31 +164,22 @@ study-only.
 5. Eyes: large, with a flat highlight shape that does not move with
    the light; a separate eye object.
 6. Hair as thick, stylised clumps with a ramp, not strands.
-7. Animate "on twos": hold each pose for two frames [judgment].
+7. Animate every frame; no twos (5ai).
 
-## Animate on twos, and render half
+## Every frame, at 30 to 60
 
-For a 24 fps film on twos, render every second frame and let FFmpeg
-double it. This halves the render cost with no loss of look:
-- In Blender, render frames 1, 3, 5 ... (frame step 2, a render
-  setting in Output properties).
-- `ffmpeg -framerate 12 -i %05d.png -r 24 -c:v libx264
-  -pix_fmt yuv420p out.mp4` (run here: 12 frames in, 24 out, each
-  repeated once). Name the output frames in sequence for FFmpeg
-  (renumber first) [judgment].
-- Do it for shots of fully on-twos animation only; camera moves
-  look better on ones, so render the camera shots at full rate.
+Render every frame; 30 to 60 new frames a second for drawn and toon
+characters, 24 only for cinematic film (5ai). No halved-render "twos".
 
 ## Cost on the rented GPU
 
 EEVEE with Shader to RGB is the cheapest route here: an example of 3
 seconds a frame, as in
 [render-engines-and-cost.md](../../render-engines-and-cost.md), gives a
-30-second 24 fps film (720 frames) of 2,160 seconds, 0.6 hours, about
-USD 0.65 on an L40S at USD 1.09 an hour, about AED 2.4. On twos it is
-half. Line Art with many modifiers and Freestyle at 4K can add
-minutes a frame [judgment]. Time three frames; the numbers are
-examples.
+30-second 30 fps film (900 frames) of 2,700 seconds, 0.75 hours, about
+USD 0.82 on an L40S at USD 1.09 an hour, about AED 3. [judgment] Line Art with
+many modifiers and Freestyle at 4K can add minutes a frame [judgment]. Time
+three frames; the numbers are examples.
 
 ## FFmpeg finish
 
@@ -212,5 +203,5 @@ examples.
 ## Quality gate
 
 Hero frame in the final engine; ramp steps counted; outline on a
-dark and a light background; twos shots separated from ones shots;
+dark and a light background; every frame rendered;
 three timed frames; any open toon add-on listed with its licence.

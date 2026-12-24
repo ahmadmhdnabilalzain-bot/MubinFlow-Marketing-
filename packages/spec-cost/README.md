@@ -16,7 +16,7 @@ Steps 9 and 10 of the social workflow (LEDGER 4ez): from a
   "from" row is a floor and the price reads "from AED n".
 
 Each piece is costed at the delivered size of its network (a
-delivery-profiles id, LEDGER 4dc): 1080x1920 for a Reel. 4K is
-costed only on YouTube when `clientAsked4k` is set.
+delivery-profiles id, LEDGER 4dc): 1080x1920 for a Reel. A 4K
+ask (`clientAsked4k`) is refused: films are 1080p or 720p (5ay).
 
 No paid call is made; every figure is from the dated price tables.

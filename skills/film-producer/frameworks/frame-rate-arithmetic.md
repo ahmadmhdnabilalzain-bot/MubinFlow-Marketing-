@@ -16,8 +16,8 @@ practice not opened today is marked [judgment].
 | ntsc | 30000/1001 | 29.970030 | 33.367 ms |
 
 FFmpeg names the last four exactly so [S38807]; 50/1 and 60000/1001
-follow the same rule [arithmetic]. The UAE broadcast master is 25 fps
-([format-and-look](format-and-look.md)); 23.976 and 29.97 appear when
+follow the same rule [arithmetic]. A UAE station may ask 25 fps (its file only;
+we make no broadcast master); 23.976 and 29.97 appear when
 a delivery spec or a source asks for them.
 
 ## Rules first
@@ -27,8 +27,9 @@ a delivery spec or a source asks for them.
 2. A shot rate and a playback rate are different numbers. Slow factor =
    shot rate / playback rate. 100 fps played at 25 is 4x; 120 fps at 24
    is 5x; 120 fps at 23.976 is 5.005x [arithmetic].
-3. A conform between rates changes the runtime or drops or repeats
-   frames; the plan names which. Runtime change = old rate / new rate.
+3. A conform between rates changes the runtime or drops frames; the
+   plan names which. Repeated frames are never used to reach a rate
+   (5ai). Runtime change = old rate / new rate.
 4. Frames in a runtime = seconds x rate, rounded to a whole frame. Say
    whether the plan counts the first or last frame.
 5. One rate for the whole film: [format-and-look](format-and-look.md).
@@ -57,9 +58,8 @@ a delivery spec or a source asks for them.
    At 120 fps and 24 playback: 5x [arithmetic].
 6. **Generated clip at 24 into a 25 fps master**: conform by speed
    change (play the 24 frames at 25: runtime x 24/25 = 0.96, an 8 s
-   clip becomes 7.68 s) or by frame repeat (one frame in 24 repeats:
-   judder). Choose speed change for a picture without dialogue; with
-   dialogue also time-correct the audio [judgment].
+   clip becomes 7.68 s). Never repeat frames; with dialogue also
+   time-correct the audio [judgment].
 
 ## The timebase of a file
 
@@ -79,7 +79,7 @@ a delivery spec or a source asks for them.
    source rate. Done when no rounded decimal appears.
 2. Every shot rate row has a playback rate and its slow factor. Done
    when each slow-motion row shows the factor.
-3. Every conform names the runtime change or the dropped or repeated
-   frames, and the audio treatment. Done when the audio line is there.
+3. Every conform names the runtime change or the dropped frames (never
+   repeated ones), and the audio treatment. Done when the audio line is there.
 4. Every "exact length" is stated to the frame with its side. Done
    when the frame count is on the row.

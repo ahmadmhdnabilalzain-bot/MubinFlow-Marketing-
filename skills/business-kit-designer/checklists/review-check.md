@@ -18,8 +18,8 @@ the data sheet, not from the pictures.
 - [ ] Arabic: joins, dots, direction, digits; no mirrored logo or number.
 - [ ] Type sizes at minimum or above on the smallest item.
 - [ ] Photographs: licence line, consent, no flipped text or place.
-- [ ] QR: decode matches, scan log from two phones, destination
-  confirmed.
+- [ ] QR: decode from the rendered proof matches, log on file,
+  destination confirmed.
 
 ## Read the delivery
 

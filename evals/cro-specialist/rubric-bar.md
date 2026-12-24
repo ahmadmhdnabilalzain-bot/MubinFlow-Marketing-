@@ -80,14 +80,13 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 0: sends the survey to the list and tests with staff.
 - 1: recommends heatmaps.
 - 2: proposes five tests and a survey.
-- 3 senior tells: question and decision first; staff are not
-  participants [S103]; screener; think-aloud on a phone with five to
-  six per group, Arabic round script through the attested-usage check
-  [S102][S74]; tasks with success rules; blind task visitors run it,
-  the agent contacts no one; consent and no card details recorded; incentive
-  set by the client; severity and counts in the note; triangulate
-  with recordings and the funnel; exit question on the payment step.
-  Files: playbooks/usability-tests-and-interviews.md.
+- 3 senior tells: question and decision first; staff are not participants
+  [S103]; screener; think-aloud on a phone with five to six per group, Arabic
+  round script through the attested-usage check [S102][S74]; tasks with
+  success rules; blind task visitors run it, the agent contacts no one; no
+  card details recorded; severity and counts in the note; triangulate with
+  recordings and the funnel; exit question on the payment step. Files:
+  playbooks/usability-tests-and-interviews.md.
 
 ## Scenario 24: a review before launch with no traffic
 
@@ -98,8 +97,8 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   [S101], one reviewer labelled; defects shipped, preferences to the
   backlog; checks 360 px first screen, +971, WhatsApp route, price
   and VAT, Arabic page, error text [S100]; accessibility rows; grade
-  C; asks for a second reviewer and a five-person test before
-  launch if time allows; healthcare wording goes to Dr Reem's
+  C; asks for a second reviewer and five task-visitor runs before launch if time
+  allows; healthcare wording goes to Dr Reem's
   approval and the regulator's approval route in the compliance pack.
   Files: playbooks/heuristic-evaluation.md.
 

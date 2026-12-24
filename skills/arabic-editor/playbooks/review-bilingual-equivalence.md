@@ -33,8 +33,8 @@ carries the other.
    blocker. For every rate: (1) write the period as each language
    states it; (2) convert each reading to a yearly figure two ways,
    simple (rate x periods) and compounded, and write both numbers in
-   the finding (`node skills/arabic-editor/scripts/rate-periods.mjs
-   <rate> <period> [flat|reducing]`); (3) state flat or reducing
+   the finding, showing the sum (the check of
+   `scripts/rate-periods.mjs` runs on your text); (3) state flat or reducing
    balance, or ask the client. "Up to", "from", an asterisk and the
    terms link are qualifiers (step 4); a dropped one is level 2.
    Where two true readings of the terms exist (part true, part not),
@@ -49,11 +49,11 @@ carries the other.
 7. **Rank and write**, adding for each unit the verdict same,
    shifted or different.
 8. **Re-checks run.** Close the note with a "Re-checks run" list that
-   names each automated check and its result: the digit and
-   code-point scan (one digit family, ASCII in codes), the rate
-   script (both yearly figures), and the direction code points (first
-   and last strong character, `scripts/bidi-class.mjs`). Done when
-   each of the three is named, or says "not run" with the reason.
+   names each automated check that ran on your text and its result: the
+   digit and code-point scan (one digit family, ASCII in codes), the
+   rate script (both yearly figures), and the direction code points
+   (first and last strong character, `scripts/bidi-class.mjs`). Done
+   when each of the three is named, or says "not run" with the reason.
 
 ## Decisions
 

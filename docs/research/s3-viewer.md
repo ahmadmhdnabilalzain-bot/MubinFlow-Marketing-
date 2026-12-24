@@ -1,5 +1,8 @@
 # Scout report: a model that watches and listens
 
+Since then: the model that watches our films is Google's Gemini; the
+other makers' models here are not used.
+
 Read on 2026-12-06 from the makers' own pages. Scout only: no
 recommendation, no ranking. Each fact is `verified` (page read today),
 `reported` (secondary source) or `not found`.

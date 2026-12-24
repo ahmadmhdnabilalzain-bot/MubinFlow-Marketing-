@@ -31,13 +31,12 @@ export const NOTES = {
     + 'write yourself',
   'layer-stack': 'one <img src="an order file" alt="..."> per image '
     + 'layer, one <video src="an order clip"> per video layer, one <p> '
-    + 'per text layer (the client\'s words), in layer order; a scene '
-    + 'layer (scene sdf-solid or env-scene, with family, or shape and '
-    + 'material) needs no markup but adds the 3D weight when env-scene; '
-    + 'a layer may name an effect id (gaussian-blur, bloom...); a layer '
-    + 'has only id, kind, colour, blend, opacity, scene, family, shape, '
-    + 'material and effect: no src, its picture is the next <img> of '
-    + 'the mount',
+    + 'per text layer (the client\'s words), in layer order; '
+    + 'a scene layer (scene env-scene, with family) needs no markup but '
+    + 'adds the 3D weight; a layer may name an effect id (gaussian-blur, '
+    + 'bloom...); a layer has only id, kind, colour, blend, opacity, '
+    + 'scene, family and effect: no src, its '
+    + 'picture is the next <img> of the mount',
   'stylise-picture': 'the order\'s own picture as <img src="an order '
     + 'file" alt="client words">; the page gets the stylised picture',
   'video-fx-clip': 'a <p> caption in the client\'s words; "input" must '

@@ -7,7 +7,7 @@ Verified: 2026-12-14. Fictional client. Method:
 
 Goal: first orders from coffee enthusiasts, 25 to 44, Dubai and Abu
 Dhabi. Placements: Instagram feed, Reels, TikTok. Offer: first bag
-swap-or-refund trial; no discount.
+swap-or-refund trial; no discount. The brief asks for Arabic too.
 
 ## Limits (read from platform specs and TikTok help, date above)
 
@@ -31,16 +31,16 @@ is held.
 | A1 | IG feed | Roasted in Dubai, at your door within 5 days of roast. | 54 |
 | A2 | IG feed | Not right? We swap your first bag. Roasted in Dubai. | 52 |
 | B1 | Reels | Roasted this week. Tried yet? | 29 |
-| B2 | Reels | First bag not right? We swap it. | 33 |
+| B2 | Reels | First bag not right? We swap it. | 32 |
 | C1 | TikTok | Roast-to-door in 5 days. Swap it if you do not love it. | 55 |
 
 - Every first line is a complete message; none begins with the brand.
 - Reels text sits under the 44 limit and repeats the hook of the video.
 - Headline on feed: "Fresh beans, roasted in Dubai" (29); button "Shop
   now".
-- Arabic A1: "محمّصة في دبي، وتصلك خلال 5 أيام من التحميص." (Gloss:
+- Arabic A1: "محمّصة في دبي، وتصلكم خلال 5 أيام من التحميص." (Gloss:
   roasted in Dubai, reaches you within 5 days of roasting.) Written as
-  Arabic, address plural-neutral, no gender in the line.
+  Arabic, in the plural address Rimal's voice guide fixes.
 
 ## Claims log
 

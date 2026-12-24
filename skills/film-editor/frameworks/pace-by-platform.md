@@ -27,7 +27,9 @@ starting point to check against the retention curve once it exists.
   every 6 to 8 seconds.
 - **45 to 60 seconds**: 10 to 16 shots; add a second turn; the ASL
   rises to 72 to 120 frames in the middle. Anything over 45 seconds
-  needs a reason the film cannot be two films.
+  needs a reason the film cannot be two films. A reel we make is 30 to
+  45 s as standard, up to 60 where it needs it; with no length named, aim
+  at 45.
 
 YouTube Shorts allow up to three minutes [S1]; length is allowed, not
 earned. A film is as long as its idea.

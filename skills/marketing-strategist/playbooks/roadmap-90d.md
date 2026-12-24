@@ -62,9 +62,10 @@ client approval times, access status.
 7. **Place tests.** One to three tests per phase with hypothesis, metric,
    sample and stop date ([test and learn](../frameworks/test-and-learn.md)).
    Done when tests do not collide on the same audience.
-8. **Add the review rhythm.** Weekly operating check, fortnightly
-   client update, day-45 and day-90 reviews with decision rules
-   ([review and refresh](review-refresh.md)). Done when dates are set.
+8. **Add the review rhythm.** Weekly operating check (internal), the client
+   report once per period (ads: monthly), day-45 and day-90 reviews with
+   decision rules ([review and refresh](review-refresh.md)). Done when dates
+   are set.
 9. **Add buffers and the not-doing list.** Reserve 15% of capacity for
    rework; list what is deliberately deferred and why. [judgment] The
    not-doing list is required output: it sits under "Open items" of

@@ -37,8 +37,9 @@ language editions.
    leaf, for example 0.11 mm). The spine of the case is the block plus
    board and joint; the printer states the case and joint allowance,
    so ask for it and never invent it. Spine text stays minimal:
-   a mark and no more, because a rounded spine and two reading
-   directions make long text unreadable. Done when the block figure is
+   a mark and no more (and only what the printer confirms; with no
+   figure, a spine of about 5 mm or more), because a rounded spine and two
+   reading directions make long text unreadable. Done when the block figure is
    on the plan and the case figure is "printer to state".
 4. Back-time. Working days are the printer's (Monday to Friday unless
    its sheet says otherwise); check the calendar for public holidays
@@ -132,7 +133,8 @@ date read before acting.
 
 ## Sourced figures and traps
 
-- Saddle stitch: total pages a multiple of four, covers included;
+- Saddle stitch: our default is up to 48 pages in multiples of four
+  (a printer may stitch more). Total pages a multiple of four;
   works best at 64 pages or fewer, and the limit moves with the
   paper, so ask the printer to check the stock [S17203].
 - A second printer recommends 8 to 60 pages, with 100 as the

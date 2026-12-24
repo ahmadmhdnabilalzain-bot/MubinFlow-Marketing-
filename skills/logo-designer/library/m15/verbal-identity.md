@@ -71,7 +71,7 @@ tone with the reader's state of mind [S11400]. So the card holds both.
 - One-page voice card: fits a mark job that adds a strapline and
   sample lines; does not fit a rebrand with a campaign (needs the
   creative director's platform). Nearest alternative: a full verbal
-  identity; not here because it needs research a logo fee does not hold.
+  identity; not here: the logo order does not include that research.
 - Four-spectrum scoring: fits a client who cannot say what they sound
   like; does not fit one with an existing guide, where a check against
   the guide is quicker.

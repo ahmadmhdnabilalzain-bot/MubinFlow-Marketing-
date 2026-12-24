@@ -26,7 +26,7 @@ reached for a decision.
    - Payment pressure: Method: separate the dispute from the invoice;
      pay what is undisputed; see [chase payment](chase-payment.md).
    - Abuse: shouting, insults, threats, late-night demands. Method:
-     name it once, calmly; end the call; send a written note; escalate.
+     name it once, calmly; answer in writing only; escalate.
 2. Stay level with calibrated questions: "How am I meant to do that
    with this timeline?" [S6305]. Label the feeling ("it sounds like the
    launch date is putting you under pressure") before you answer the
@@ -35,11 +35,11 @@ reached for a decision.
    paid, an unsafe demand or abuse means you pause or end work
    ([negotiation moves](negotiation-moves.md)).
 4. Escalate by a clock: first notice in writing at once; the account
-   lead's call within one working day; the managing director agent's
-   letter at seven days of unpaid undisputed fees or at the first threat.
+   lead's written message within one working day; the managing director
+   agent's letter at the first threat.
 5. Protect staff: no one handles abuse alone; the account manager takes
-   the contact; a specialist is never left on a call with an abusive
-   client. Employment law protects workers at work; the managing
+   the contact; we take no calls. Employment law protects workers at work;
+   the managing
    director agent confirms the agency's duty.
 6. Keep the record: date, who, what was said, what was agreed; send a
    same-day recap that says "my understanding is...".

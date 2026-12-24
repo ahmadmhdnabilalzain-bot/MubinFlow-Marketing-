@@ -48,7 +48,9 @@ limit. Grade C: practice, no study found.
   copy beats formal Arabic for casual brands; Arabic WhatsApp
   first-line copy lifts replies; Arabic-Indic digits convert
   better: Grade C, practice only. Do not present these as findings.
-  Test them where traffic allows ([test statistics](test-statistics.md)).
+  We write formal Modern Standard Arabic, dialect only
+  when the client asks. Test where traffic allows
+  ([test statistics](test-statistics.md)).
 
 ## How to use the grades
 
@@ -62,8 +64,8 @@ limit. Grade C: practice, no study found.
 3. Compare Arabic and English sessions on the same device and source
    before blaming the translation; the segments differ
    ([analytics](analytics-for-cro.md)).
-4. Test Arabic copy with Arabic speakers before and after: five to
-   six users from the audience ([user research](../playbooks/user-research.md)).
+4. Check Arabic copy before and after: five to six Arabic
+   task-visitor runs ([user research](../playbooks/user-research.md)).
    The arabic-editor reviews the
    language.
 5. For a test of Arabic against a machine translation, randomise by

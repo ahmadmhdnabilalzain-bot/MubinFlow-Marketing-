@@ -7,8 +7,9 @@ real client or a legal opinion.
 ## The enquiry
 
 The owner wants Meta and Google ads for Ramadan gifting and a CRM
-move. Budget AED 12,000 a month media. Goal: 150 online orders a month
-at an average basket of AED 900. Gives a list of 4,000 customers.
+move (not a service we sell). Budget AED 12,000 a month media. Goal: 150
+online orders a month at an average basket of AED 900. Gives a list of
+4,000 customers.
 
 ## Diligence record
 
@@ -38,7 +39,8 @@ planner on the day. Minimum media month depends on that figure; the
 agent notes the budget "reaches the goal only if the click cost is
 under AED 0.96" (12,000 / 12,500). Verdict: goal likely too high for
 month one; propose 90 orders as the first ceiling and a pilot
-under the [package choice](package-and-kickoff-choice.md).
+under the [package choice](package-and-kickoff-choice.md) (no price is
+told).
 
 ## Data
 

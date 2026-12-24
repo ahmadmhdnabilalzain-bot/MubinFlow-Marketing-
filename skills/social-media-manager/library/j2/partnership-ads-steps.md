@@ -6,6 +6,9 @@ How to run a creator's post as an ad. The pack's [boost
 hand-off](../../playbooks/boost-handoff.md) says when; this file says how.
 Menus change: confirm each step on screen.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## When to use, and when not
 
 Use when a creator post performs and the contract grants paid use. Do not use

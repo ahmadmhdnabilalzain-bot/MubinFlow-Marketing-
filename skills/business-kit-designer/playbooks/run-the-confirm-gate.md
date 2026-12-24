@@ -47,7 +47,7 @@ destination; Hijri dates. Who confirms each is in
   Arabic), licence number and emirate come from the licence copy and
   are `to confirm` until the client says yes against it.
 - Card QR link: `to confirm` until the client gives it; the code is
-  tested on two phones before hand-over.
+  decoded in code before hand-over.
 - Card person details: each person's agreement to print, as on the
   data sheet.
 

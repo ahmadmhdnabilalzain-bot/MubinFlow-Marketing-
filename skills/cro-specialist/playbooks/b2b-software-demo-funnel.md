@@ -26,12 +26,13 @@ Write the stages with the sales owner before any page change:
 ## 2. First screen and the two actions
 
 - Who it is for (sector and firm size), the outcome, one main action.
-- UAE buyers often prefer to start with a message. Offer "Book a demo"
-  and "Chat on WhatsApp" as two clearly different actions, counted
+- UAE buyers often prefer to start with a message [judgment]. Offer "Book a
+  demo" and "Chat on WhatsApp" as two clearly different actions, counted
   separately (see [conversion counting](../frameworks/conversion-counting.md)).
   Example buttons: "احجز عرضاً توضيحياً" (Book a demo) and "تواصل معنا
   عبر واتساب" (Contact us on WhatsApp). [judgment]
-- Both languages show the same two actions in the same place.
+- Every language of the site shows the same two actions in the same
+  place.
 
 ## 3. The demo form
 
@@ -56,12 +57,13 @@ Write the stages with the sales owner before any page change:
 - Load it on a click (a facade: a plain button that mounts the embed) if
   it hurts field INP or LCP. Keep a plain fallback link and a WhatsApp
   option beside it. [S40806] [judgment]
-- Show times in Gulf Standard Time (UTC+4, no daylight saving) in both
-  languages, with the day in the page language, and offer slots that
+- Show times in Gulf Standard Time (UTC+4, no daylight saving) in each
+  site language, with the day in the page language, and offer slots that
   respect the client's real week (many firms work a shorter Friday).
   Check Ramadan hours with the client. [judgment]
-- Test the embed on a phone, in Arabic, inside the WhatsApp in-app
-  browser: right-to-left order of the calendar, readable time zones.
+- Test the embed on a phone, in Arabic where chosen, inside the
+  WhatsApp in-app browser: right-to-left order of the calendar, readable time
+  zones.
 
 ## 5. Speed to lead and no-shows
 
@@ -71,9 +73,10 @@ Write the stages with the sales owner before any page change:
 - The first reply is in the language of the form, with the slot
   confirmed, a calendar invite, and the agenda.
 - Reminders before the demo (a day before and a short one on the day,
-  by email or the channel the person chose) and one-tap reschedule.
-  Show rate is a test target: test the reminder wording and channel,
-  not the invite alone. [judgment]
+  by the channel the person chose, sent by the client's own system or
+  team; we write and send none) and one-tap reschedule.
+  Show rate is a measure: the client may try its own reminder wording
+  and channel, and we read the show rate. [judgment]
 
 ## 6. The buying committee
 
@@ -88,9 +91,9 @@ something to forward ([B2B pages](../library/j8/b2b-pages.md)):
   or compliance claim, and no data-residency claim the client has not
   confirmed in writing ([UAE file](../uae.md)). [judgment]
 - A named implementation path and a realistic pricing scenario
-  ("a 20-person firm, one year, what changes the price") if the owner
+  ("a 20-person firm, one year, what changes the price") if the client
   agrees to show pricing; if not, say how pricing works and what a
-  quote needs. Price visibility is the owner's call.
+  quote needs. Price visibility is the client's call.
 - A "send this to a colleague" action: a printable page, or a link to
   share by WhatsApp or email.
 
@@ -111,14 +114,14 @@ and 22 demo requests (2 per cent), 14 booked, 9 held, 4 accepted. The
 leak is request to booked (64 per cent) and booked to held (64 per
 cent), not the page. Actions: add the booking embed to the thank-you
 page behind a click, reply within working hours in the form's language,
-add the day-before reminder. A page test is out of reach (22 requests);
-measure show rate before and after over eight weeks with a stable
-source mix.
+ask the client to add a day-before reminder of its own. A page test is out of
+reach (22 requests); measure show rate before and after over eight weeks with a
+stable source mix.
 
 ## 9. Order of work for the site order
 
 1. Funnel stages and routing agreed with the sales owner.
 2. First screen, two actions, form, embed.
-3. Committee page set; pricing decision from the owner.
+3. Committee page set; pricing decision from the client.
 4. Events and CRM join ([CRO tool build](cro-tool-build.md)).
 5. Low-traffic plan ([low-traffic pages](low-traffic-pages.md)).

@@ -1,5 +1,7 @@
 # Playbook: retention and loyalty mechanics
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: repeat purchase is the growth lever (coffee, clinic programmes,
@@ -99,7 +101,7 @@ One week for design; ongoing review.
 
 ## Choosing
 
-- Repeat rate under 20 per cent and no programme: fix post-purchase
+- Repeat rate under 20 per cent [judgment] and no programme: fix post-purchase
   and replenishment before points.
 - Points with an AED credit: run the break-even; do not launch a credit
   that scales above margin.

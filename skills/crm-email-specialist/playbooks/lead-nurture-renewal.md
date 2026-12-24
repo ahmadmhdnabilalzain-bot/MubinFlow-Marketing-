@@ -1,5 +1,7 @@
 # Playbook: lead nurture and renewal reminders
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: a lead-generation or B2B client, a service with annual
@@ -49,8 +51,8 @@ calendar. [judgment]
 - Inquiry (comparing): a guide to choosing, a checklist, an honest
   comparison within the comparative-claims rules in the
   [compliance pack](../../compliance/SKILL.md).
-- Consideration: price in AED incl. VAT, guarantee, bundle, service
-  terms, proof.
+- Consideration: price in AED (VAT included where charged),
+  guarantee, bundle, service terms, proof.
 - Transaction: remove friction: saved details, delivery time stated,
   payment options. A reminder, not a push.
 - Enjoyment (after purchase): set-up help, use tips, support route.

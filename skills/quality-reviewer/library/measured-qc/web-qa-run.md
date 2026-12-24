@@ -43,7 +43,7 @@ need. Rules and tools: [web QA](web-qa.md),
 - Cells and tools not run are `held for machine check`, with the reason.
 - No performance score stands for the page: accessibility and SEO scores
   are written beside it.
-- The baseline was signed by a person in role, not by the tool.
+- The baseline was signed by the reviewer in role, not by the tool.
 
 ## Choosing the route
 

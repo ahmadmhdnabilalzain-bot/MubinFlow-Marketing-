@@ -1,5 +1,9 @@
 # Worked example: Mawj Air, vendors for a route film (fictional)
 
+> Advice only: not a service we sell.
+> We use no outside vendor and make no 2K cinema package (5ay).
+> Kept as a worked example of money and package checks.
+
 Piece: 60-second film, 60 shots, 38 need compositing: 6 hero, 16 mid,
 16 background. Deliveries: scope cinema (2048 x 858), 16:9 web at the
 network's size, a 9:16 cut. Six weeks. Signed effects estimate USD

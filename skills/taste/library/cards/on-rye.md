@@ -45,7 +45,7 @@ of one sandwich in a box.
 
 ## Lessons for our agent
 
-- For food clients, commission cut-out photography that can become pattern.
+- For food clients, make the client's own photographs, cut out, a pattern.
 - Design the logo as a sticker that sits on anything.
 - Use the street vernacular of the cuisine's history for type.
 - One side may be pure appetite with no text at all.

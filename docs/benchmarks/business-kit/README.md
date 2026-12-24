@@ -24,11 +24,13 @@ Files:
 3. A template layer over `packages/brand-kit`: stationery, card, deck
    and signature layouts that read the signed identity, never redraw
    the mark.
-4. Bilingual by design: two native editions by default, back-to-back or
-   parallel only when chosen; attested-usage check on every Arabic line.
+4. Languages as the order asks (5bf). For both: two native editions,
+   back-to-back or parallel only when chosen; every Arabic line passes
+   the Arabic gate.
 5. Editable sources in every kit: DOCX (letterhead, invoice, quote),
-   PPTX (decks), SVG, PDF, fonts and licences. Add PDF/X-1a and X-4
-   beside the X-3 we have. IDML only through a human with InDesign.
+   PPTX (decks), SVG, PDF, fonts and licences. Print PDF is X-3 unless
+   the printer asks X-4 or X-1a. IDML only as our own templates, marked
+   not yet opened in InDesign; none of a client job.
 6. Email signature HTML, vCard 4.0 and QR with a scan-test gate.
 7. Invoice and quotation templates with the Article 59 fields left
    for the client's accountant; clearly not e-invoices.
@@ -39,6 +41,12 @@ Files:
 10. Only allowed licences in code: docx, PptxGenJS, pdf-lib, PDFKit,
     fontkit, archiver (all MIT). Ghostscript, LibreOffice, Scribus,
     sharp's bundle and any paid tool wait for an owner decision.
+
+## Since the study
+
+`skills/business-kit-designer` and `packages/business-kit` now hold the
+pack, data sheet, templates, editable files, vCard, signature and QR.
+Where this folder differs, they and `org/settled` win.
 
 ## Owner decisions raised
 
@@ -53,6 +61,6 @@ Files:
 
 - Rules a UAE authority sets for documents and signage (not
   reachable); the sector advertising rules for health.
-- WhatsApp Business character limits; QR encoder vetting.
+- WhatsApp Business character limits.
 - Prices for paid tools; Pantone and RAL data (see the logo study).
 - Any example kit built; the study changes no code.

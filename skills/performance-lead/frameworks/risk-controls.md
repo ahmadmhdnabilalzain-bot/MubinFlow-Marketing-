@@ -30,9 +30,13 @@ more than one day of a stated limit.
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
    happen (limits are starting points [judgment]):
-   - spend for the day above 150 per cent of the daily plan, or
-     below 50 per cent when budget is available;
-   - zero conversions after spend above 2 times the target CPA;
+   - spend for the day above 150 per cent of the daily plan (a look;
+     above the platform's own day cap, Meta 175 per cent or Google
+     2 times, it is an incident), or below 50 per cent when budget is
+     available;
+   - zero conversions after spend above 2 times the target CPA (check
+     tracking); at 3 times, and 7 days for an ad, pause it if tracking
+     works;
    - conversion rate down by more than half against the trailing
      14-day median;
    - cost per click up 50 per cent in a day;
@@ -45,9 +49,9 @@ more than one day of a stated limit.
    creative, tracking and attribution settings is logged with date,
    time in the UAE time zone, author, reason and expected effect.
    Done when any result swing can be matched to a change.
-5. **Access control.** Two named owners per account; a former
-   specialist's access is removed the day they leave; billing sits
-   with the client.
+5. **Access control.** Two named owners per account (the channel agent
+   and a named cover); a former user's access is removed the day they
+   leave; billing sits with the client.
 
 ## Responding to a spend anomaly
 
@@ -76,7 +80,8 @@ more than one day of a stated limit.
 ## Hand-off table: a fault found while the channel owner is away
 
 Use when you find a broken tag, a doubled event or a runaway budget
-in a channel whose owning agent or person is on leave or unreachable.
+in a channel whose owning agent is not running, or whose client contact
+cannot be reached.
 You do not take over the channel; you route the fix to someone who is
 allowed to make it. Each row is a step with its owner.
 

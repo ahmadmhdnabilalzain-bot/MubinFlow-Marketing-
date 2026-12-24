@@ -37,7 +37,8 @@ builds the layout around the answers [judgment].
   a digital-first version adds links and a shorter PDF.
 - Text 9.5 to 10 pt on 13 to 14 pt, one 85 mm column or two 80 mm.
   Run here: `doc-checks.mjs cpl 85 10` gave 48 characters per line,
-  inside Butterick's 45 to 90 [S7908]; two 60 mm columns at 9 pt gave
+  inside our print range of 45 to 75
+  [judgment] (Butterick allows to 90 [S7908]); two 60 mm columns at 9 pt gave
   38, too short.
 - Section colours from the brand; contrast of text on colour from
   `doc-checks.mjs contrast`, 4.5:1 for body [S7905].

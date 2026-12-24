@@ -49,7 +49,7 @@ targets are [judgment]; set them from the report's own baseline):
 - Project manager: plans signed off first time (target above 80 per
   cent); share of critical-path float at or above 15 per cent; estimate
   accuracy (hours planned against logged, ratio within 0.9 to 1.15);
-  approvals chased inside the service level; client dates met.
+  email reminders sent every 24 hours; client dates met.
 - Web developer: first-pass yield on `landing-page-build` and `qa-report`
   against the gates; page speed within budget; rollback tested before
   each release; defects found after release (target zero for tracking

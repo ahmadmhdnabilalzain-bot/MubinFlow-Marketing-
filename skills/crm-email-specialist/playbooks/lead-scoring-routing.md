@@ -1,5 +1,7 @@
 # Playbook: lead scoring and routing
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: more than about 30 leads a month, sales complaining of lead
@@ -63,8 +65,8 @@ of "hot" leads buy. [judgment]
    keep points-based scores and check them by a replay test on past deals.
 5. A rare, well-fitting trait (a job title) is weak proof when many
    people share it; add a behavioural signal before routing.
-6. Keep a watch rule on it (`packages/watch`): a score cannot warn of a buyer
-   type it has never seen. Review ten low-scored won deals each quarter.
+6. A score cannot warn of a buyer type it has never seen: review ten
+   low-scored won deals each quarter.
 
 ## Decision points
 

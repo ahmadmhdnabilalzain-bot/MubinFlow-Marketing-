@@ -26,8 +26,9 @@ audience data first.
   clients will not qualify and need not care.
 - API: the Public Profile API posts Spotlight as MP4 of 5 to 300
   seconds, description up to 160 characters, scheduling up to 30 days
-  ahead; upload in chunks of at most 32 MB; a caption holds 250
-  characters and a link sticker 40, neither with emoji. [S96] The API
+  ahead; upload in chunks of at most 32 MB; keep a
+  caption to 160 characters (the Profile API page gives 250; unverified)
+  and a link sticker to 40, neither with emoji. [S96] The API
   serves partners who post for brands or creators; confirm access
   before promising automation. [S97]
 
@@ -58,7 +59,7 @@ TikTok less well here; read the 6-second window.
 
 ## Choosing
 
-- A local business with an under-30 audience and spare filming time:
+- A local business with an under-30 audience and video to spare:
   a Business Profile with Spotlights from the TikTok masters. Not a
   standard profile: it has no website or chat button.
 - A time-limited offer for a neighbourhood: Stories. Not Spotlight.

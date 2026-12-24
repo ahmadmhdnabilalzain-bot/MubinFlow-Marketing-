@@ -52,6 +52,13 @@ terms and the production steps.
 - Voice and effects from AI tools carry their own licence terms (see
   [ai-video.md](ai-video.md)).
 
+## Generated music and our targets
+
+No generated music goes in a client piece until an ElevenLabs plan covering
+agency use is in place; film, TV and radio need the enterprise plan.
+Social mixes aim at -14 LUFS with true peak -1 dBTP (within 2 LU);
+broadcast -23; an audio ad -16.
+
 ## Voice-over
 
 - Record in a quiet, soft room (a wardrobe or a car works); mic 15
@@ -59,8 +66,7 @@ terms and the production steps.
 - Script in the language of the viewer; for Arabic voice-over run the
   gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) on the script and the take;
-  MSA suits formal and explainer work, Khaleeji suits retail and local services;
-  check by audience. [judgment]
+  use formal Modern Standard Arabic unless the client asks for a dialect.
 - Always get a signed voice consent form and fee terms; a recording of a
   person's voice is personal data.
 

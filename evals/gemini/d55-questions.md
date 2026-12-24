@@ -97,25 +97,6 @@ What happens to real-time Lyria on 15 December 2026?
 Expected answer: It shuts down with no automatic rerouting.
 File: `music-guide.md`
 
-### Q16
-What duration range and default does Omni take?
-
-Expected answer: 3 to 15 seconds, default 10.
-File: `omni-generate.md`
-
-### Q17
-(select) A first and last frame at 12 seconds: allowed?
-
-Expected answer: No; it returns an invalid argument error; keep it to 10
-  seconds.
-File: `omni-generate.md`
-
-### Q18
-How many reference images per request?
-
-Expected answer: Up to 6, up to 3 per character for 2 characters.
-File: `omni-generate.md`
-
 ### Q19
 Is Carbon on the Free tier?
 
@@ -224,24 +205,6 @@ How many reference images?
 
 Expected answer: Up to 14.
 File: `nano-banana.md`
-
-### Q37
-How much of a video does extension use as context?
-
-Expected answer: The last 10 seconds.
-File: `omni-faults.md`
-
-### Q38
-(select) A character left before the last 10 seconds: fix?
-
-Expected answer: Name the character again in the extension prompt.
-File: `omni-faults.md`
-
-### Q39
-Can extension prepend or edit the middle?
-
-Expected answer: No; it appends only.
-File: `omni-faults.md`
 
 ### Q40
 Does the Gemini TTS page name a dialect setting?

@@ -26,8 +26,9 @@ failure modes.
 4. **Use container queries for components.** A card or a form block
    that lives in a sidebar and a main column responds to its own
    container, set with `container-type: inline-size`. [S206]
-5. **Design touch, not hover.** Targets 44 by 44 CSS px at least,
-   8 px between neighbours; the AA floor is 24 by 24 [S10][judgment].
+5. **Design touch, not hover.** On a phone anything tapped is 44 by 44
+   CSS px or more (48 preferred for icon-only buttons), 8 px apart. 24
+   by 24 is the AA floor, for desktop-only controls [S10][judgment].
    Nothing essential waits behind hover.
 6. **Plan the thumb zone.** Primary action in the lower half of a
    phone screen, as a fixed bar only if it never covers the form or
@@ -98,9 +99,11 @@ failure modes.
   content and proof, three only for cards.
 - Tables: on phone, turn rows into labelled cards or scroll the table
   inside its own region with a visible hint.
-- Navigation: a visible primary action and a menu button on phone; a
-  full bar from 1200. Keep the logo and the action on a paid landing
-  page. [judgment]
+- Navigation: a visible primary action and a menu button on phone.
+  Booking, buying and paid landing pages show a full bar from 1200; a
+  brand or experience page may use a menu button with a full-screen
+  drawer at every width, the main action visible in both. Keep the logo
+  and the action on a paid landing page. [judgment]
 - Images: art-directed crops with `srcset` and `sizes`; focal point set
   so a face survives the 4:5 phone crop. See
   [media and fonts](media-and-fonts.md).
@@ -115,7 +118,8 @@ failure modes.
   the viewport height. [judgment]
 - Hiding content on mobile to save space: mobile-first indexing reads
   the mobile page, so hidden primary content hurts ranking. [S142]
-- Hamburger menu on desktop: hides the navigation that converts.
+- Menu button on desktop on a booking or buying page: hides the
+  navigation that converts.
 
 ## Container or viewport query: how to set it
 

@@ -119,12 +119,13 @@ fits and why the near alternatives do not (4gx).
   smoothed over 3 frames and normalised 0 to 1; key them to node
   inputs through an object's custom properties and drivers.
 - **Beat grid**: frames per beat = fps * 60 / BPM. At 120 BPM and
-  24 fps that is 12; a loop of 8 beats is 96 frames, 16 beats 192
+  30 fps that is 15; a loop of 8 beats is 120 frames, 16 beats 240
   [derived]. A loop on the beat can be put under music that loops.
 - **Why not Blender's own sound baking**: the bake-sound operator is a
   graph-editor operator and needs a window context; a headless job
   keys arrays computed beforehand [judgment].
-- The sound (a licensed or generated track) comes from
+- The sound (a licensed track; no generated music in a client piece
+  until the agency plan is in place) comes from
   `../elevenlabs/music-craft.md`; mix and loudness in FFmpeg.
 - **Trap**: sound drift: the video frame rate and audio sample rate
   must be set once; do not retime afterwards.

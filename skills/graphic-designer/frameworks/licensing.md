@@ -18,8 +18,9 @@ Done when every image, font, icon, music or template has a line.
 
 - No stock or free-library photograph is used anywhere (4sg). A
   picture is the client's own photograph, with its release
-  ([photo release](photo-release.md)), or a Nano Banana 3 picture made
-  through fal (4ud, 4pc, 4qi), with the generation log.
+  ([photo release](photo-release.md)), or a picture made
+  through fal with Nano Banana 3, Flux 3.1 or Muse Image 2 (4ud, 4pc, 4qi),
+  with the generation log.
 - The vendor's terms say who may use the output and for what; they
   change, so keep the page and its date with the log.
 - Editorial-only images never appear in ads.
@@ -54,8 +55,9 @@ placement cannot show it, choose another. Music and footage go through
 
 ## AI output
 
-- Pictures are Nano Banana 3 through fal only (4ud, 4pc, 4qi); read
-  its terms on the day for who owns the output and any indemnity.
+- Pictures are made through fal only, with Nano Banana 3, Flux 3.1
+  or Muse Image 2 (4ud, 4pc, 4qi); read the terms on the day for who owns the
+  output and any indemnity.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
   found [unverified]. Treat AI output as possibly unprotectable: do not
@@ -76,8 +78,7 @@ Content Credentials kept; the logo is hand-built, not AI.
 - Using a watermarked comp image "just for the draft" and shipping it.
 - Free font from a random site with no commercial licence.
 - A client logo traced from a low-res file, then called "the logo".
-- Renewing stock subscriptions: images downloaded under an expired
-  plan may need the licence file kept for proof.
+- A stock photograph in any work: none is used (4sg).
 
 ## If results are bad, check first
 
@@ -89,11 +90,10 @@ date read before acting.
 
 ## Choosing
 
-- A web or social use: a standard tier is often enough. Not the
-  extended tier, which costs more for rights the job does not need;
-  check the tier limits today.
-- Merchandise or a template for sale: the tier that allows it. Not
-  standard, which excludes both.
+- A picture: the client's own, or one made by an allowed model. Not a
+  stock photograph at any licence tier (4sg).
+- Merchandise or a template for sale: a font or icon licence that
+  allows it; read the terms today.
 - A font in an app or a website: a licence that covers that use. Not
   a desktop licence.
 - An AI-generated image: record tool, plan and date, and the vendor's

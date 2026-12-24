@@ -147,9 +147,9 @@ dots, then re-run. It would flip to a pass at 4 or fewer misreads in
 - Lost on the shelf but strong alone: change form or colour away
   from the nearest rival, both if it is well known.
 - The usage list has a sign or a print smaller than 20 mm: also
-  view a print at true size, and ask the maker for the minimum
-  line; about 0.25 pt is a common floor for a positive line
-  [judgment].
+  view a printer's proof at true size, and ask the maker for the
+  minimum line; no stroke or gap of the mark under 1.5 pt at card
+  size, other lines not under 0.25 pt [judgment].
 
 ## Quality gate
 
@@ -183,7 +183,8 @@ should.
   shelf find the faults that sizes do not.
 - True-size print proof: fits a stamp, a card and any use under 20 mm.
   Not needed for a sign read at distance; use the distance test.
-- Real-device check: fits an app icon; view on a phone at 1x and 2x.
+- Real-device check: fits an app icon; the client's developer views
+  it on a phone. Until then write "device check open".
 - A threshold test: write the pass number before the render, as the
   section above says; a test with no threshold is a look.
 

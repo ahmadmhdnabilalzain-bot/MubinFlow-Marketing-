@@ -68,7 +68,7 @@ a written remedy plan:
 - abuse of staff;
 - more than 25% of senior hours for less than 10% of revenue. [judgment]
 
-Method: call the signer first, follow the contract's notice, hand over
+Method: write to the signer first, follow the contract's notice, hand over
 accounts and files within ten working days, keep the tone neutral, record
 the decision (four lines) before notice goes out. Offer a referral to a better
 fit if possible. Never exit mid-campaign without a safe stop date.

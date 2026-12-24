@@ -39,7 +39,7 @@ you, attached to the `landing-page-build`.
        ../library/craft/review-loop.md)).
 3. **Test the notes** by following them yourself on staging from
    the top. Done when every step works as written.
-4. **Hand over** in a call or message; confirm the client has the
+4. **Hand over** in a written message; confirm the client has the
    logins in their own password manager (never in the notes
    themselves or in chat).
 

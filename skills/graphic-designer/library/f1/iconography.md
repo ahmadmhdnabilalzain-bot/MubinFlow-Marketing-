@@ -15,13 +15,18 @@ brand marks that sit in app stores and browser tabs. The logo itself is
 the `logo-designer`'s; its small-size versions are
 `playbooks/logo-identity.md`; screens and hit sizes are `small-screen.md`.
 
+Code draws only the small one-colour menu icons. An illustrated icon set
+or pictogram art is made by the picture models; the grid and checks below
+apply to both.
+
 ## Building a set
 
 1. Fix the grid: a square artboard (24 px is the common UI size),
    a live area inside it (20 px, 2 px padding), and keylines: circle,
    square, portrait and landscape rectangles. All icons obey them
    [judgment].
-2. Fix the stroke: one weight (2 px at 24 px is common), one end cap
+2. Fix the stroke: one weight (1 to 1.25 px on screen at 24 px; 1.25 at
+   16 px or under), one end cap
    and corner style, one rule for gaps (at least the stroke width).
 3. Draw on whole pixels where the icon is shown small; check at
    1x, 2x and 3x so no stroke blurs.
@@ -50,8 +55,9 @@ arrow, list indent, send); do not mirror a clock, a logo or a tick.
 - Android adaptive: foreground and background layers each 108 x 108
   dp; the safe zone is the centre 66 x 66 dp, never clipped by any
   maker's mask; no masks or shadows in the layers [S5116].
-- Browser: an SVG favicon plus a 32 px PNG fallback and a 180 px
-  touch icon is a sound set [judgment]; check at 16 px in a tab.
+- Browser: the code's favicon set (see
+  [web brand assets](../../playbooks/web-brand-assets-and-icons.md));
+  check at 16 px in a tab.
 - Social avatar: the platform crops to a circle; keep the mark inside
   the central 80% [judgment] (`platform-specs`).
 - Keep one mark across all: detail that disappears at 16 px is cut

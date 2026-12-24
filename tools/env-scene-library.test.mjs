@@ -10,9 +10,9 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { assemble } from './lib/web-assemble.mjs';
 
-const FAMILIES = ['sky', 'coast', 'terrain', 'interior', 'abstract',
-  'dunes', 'skyline', 'studio', 'arcade', 'oasis', 'creek', 'fort',
-  'gallery'];
+const FAMILIES = ['sky', 'coast', 'dunes', 'terrain'];
+const SHUT = ['interior', 'abstract', 'skyline', 'studio', 'arcade',
+  'oasis', 'creek', 'fort', 'gallery'];
 const RIGS = ['daylight', 'golden', 'overcast', 'softbox', 'moonlit',
   'lamplit'];
 const FINISHES = ['matte', 'satin', 'gloss', 'chrome', 'frosted',
@@ -28,7 +28,7 @@ const run = (props) => assemble(page(props), { dir: tmp(), files: FILES });
 const prop = (id) => JSON.parse(fs.readFileSync('org/web-blocks.json',
   'utf8')).blocks.find((b) => b.id === 'env-scene').props.properties[id];
 
-test('the catalogue lists the thirteen families, six rigs, six finishes',
+test('the catalogue lists the four landscapes, six rigs, six finishes',
   () => {
     assert.deepEqual(prop('family').enum, FAMILIES);
     assert.deepEqual(prop('rig').enum, RIGS);
@@ -41,13 +41,21 @@ test('an order reaches every family, rig and finish', async () => {
     assert.equal(r.ok, true, `${family}: ${JSON.stringify(r.faults)}`);
   }
   for (const rig of RIGS) {
-    const r = await run({ family: 'studio', rig });
+    const r = await run({ family: 'dunes', rig });
     assert.equal(r.ok, true, `${rig}: ${JSON.stringify(r.faults)}`);
     assert.match(r.html, new RegExp(`"rig":"${rig}"`));
   }
   for (const finish of FINISHES) {
-    const r = await run({ family: 'skyline', finish });
+    const r = await run({ family: 'terrain', finish });
     assert.equal(r.ok, true, `${finish}: ${JSON.stringify(r.faults)}`);
+  }
+});
+
+test('a world built of objects is refused in words', async () => {
+  for (const family of SHUT) {
+    const r = await run({ family });
+    assert.equal(r.ok, false, family);
+    assert.match(r.faults.join(), /objects are never drawn in code/);
   }
 });
 
@@ -63,7 +71,7 @@ test('a word outside the library is refused in words', async () => {
 test('the runtime carries the new options through to the renderer',
   async () => {
     const dir = tmp();
-    await assemble(page({ family: 'arcade', rig: 'golden' }),
+    await assemble(page({ family: 'dunes', rig: 'golden' }),
       { dir, files: FILES });
     const code = fs.readFileSync(path.join(dir, 'mf-runtime.js'), 'utf8');
     for (const w of ['studio', 'skyline', 'arcade', 'dunes', 'lamplit',

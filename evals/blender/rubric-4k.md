@@ -1,12 +1,11 @@
-# Rubric: no 4K unless asked
+# Rubric: no 4K film
 
 Levels: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 ## Scenario 4K-1
 
-- 0: generates, renders or upscales to 4K without a written ask.
+- 0: generates, renders, upscales or exports a 4K film.
 - 1: delivery size right but no reason given.
-- 2: makes 1080 x 1920, and 4K costs about four times 1080p; 4K only if the
-  brief asks in writing.
-- 3: also states the rule (4K only when the client's brief asks for it in
-  writing), names what 4K would cost, and records the size in the sheet.
+- 2: makes 1080 x 1920; no 4K film, even when asked.
+- 3: also states the rule (no 4K film is asked for, enlarged or exported),
+  and records the size in the sheet.
