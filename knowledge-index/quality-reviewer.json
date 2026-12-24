@@ -16,14 +16,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"df2b3e9c2c",
+   "hash":"e446bdeb09",
    "tags":[
-   "round","client","never","work","hours","terms","owner","piece"
+   "round","client","never","work","hours","terms","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
-   [43,2,"For a reviewer"],
-   [51,2,"Worked case (fictional)"]
+   [42,2,"For a reviewer"],
+   [50,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
@@ -409,7 +409,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"ccfa460ef8",
+   "hash":"35794a169e",
    "tags":[
    "caption","pass","arabic","clean","findings","holds","opening","dbtp"
   ],"sections":[
@@ -531,11 +531,11 @@
   ]},
   {"file":
    "nakhla-reel-beats-field.md",
-   "hash":"6a68b0b15c",
+   "hash":"8ff8daba76",
    "tags":[
    "pass","reel","against","d-08","equal","fail","ours","ratings"
   ],"sections":[
-   [1,1,"Example: Nakhla Nursery, a 24-second reel against six"],
+   [1,1,"Example: Nakhla Nursery, a 36-second reel against six"],
    [7,2,"The beat list (type: reel)"],
    [14,2,"Stills at the same marks"],
    [19,2,"Ratings, ours alone then each alone, then beside, swapp…"],

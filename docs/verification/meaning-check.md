@@ -73,6 +73,7 @@ products are still listed by name with a "+N coming soon" line in
 
 ## word check still refusing
 
+- [W] readiness-mark: a live or coming-soon mark by a product (5bk)
 - [all] make-meta: tool and session words
 - [W L SC U] pre-make: prompt words (neon, stock, emoji, Arabic letters)
 - [W] preview-prompt: AI, neon, stock, claim words, Arabic letters
@@ -147,6 +148,8 @@ products are still listed by name with a "+N coming soon" line in
 - [SC U] people-age: adults only
 - [U] genfilm-record: banned strings in the run record
 - [all] arabic-gate: figures and brand name kept
+- [W] opening-guides, screen-choice: which file or picture name is meant
+- [all] settled-lines: the exact old words of a settled answer
 - [CA SC] toolhost-recommend: price or percent not held
 - [all] toolhost-prices: model and maker names to a client
 

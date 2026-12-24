@@ -7,6 +7,11 @@
     "the checks still to move."
   ],
   "files": [
+    "tools/lib/opening-guides.mjs",
+    "tools/lib/screen-choice.mjs",
+    "tools/lib/screen-choice-command.mjs",
+    "tools/lib/readiness-mark.mjs",
+    "tools/lib/settled-lines.mjs",
     "tools/lib/actions-scan.mjs",
     "tools/lib/actions.mjs",
     "tools/lib/ambition-gate.mjs",

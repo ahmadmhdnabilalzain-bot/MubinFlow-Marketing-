@@ -5,6 +5,7 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
+import { claimAudit } from './film-watch-hold.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -278,6 +279,9 @@ export async function describeVideo(file, { usage, date, root, askFn,
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
   const sha256 = hashOf(new Uint8Array(fs.readFileSync(file)));
+  // a paid study watch: one film's audit first (5au). A test's ask sends
+  // nothing and claims nothing
+  if (!askFn || askFn.paidStudy) claimAudit(sha256);
   const segs = planSegments(measured.durationS);
   const done = [];
   let asks = 0;

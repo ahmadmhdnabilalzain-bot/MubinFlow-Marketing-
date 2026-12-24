@@ -6,27 +6,26 @@ measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
-- Keep new lines within 80 characters
-- Owner terms and one exam quote agree with what is settled
-- Order of rules as its own agent section; commerce page back in the pool
-- One order of rules at every agent's door; 4bq and 4br cards agree with 5by
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
-- Joins: checks settled, whole cards for 5br to 5bw
-- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
-  ci]
+134 commits touched the pool's map, scope, cards or door in the last day:
+- Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
+- Handover, lead notes, chat record; composer joined [skip ci]
+- Refreshed files
+- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
+- The owner lifts the review hold for his own site (5bl)
+- Bound guides by step, and cut the design and social design seats
+- The owner approves his site's brief, with one word off (5bk)
+- Send the concept step its own rules, once, under a cap
+- Two stale rows out of the lists
+- Leave the line audit's registry out of the pool, with a reason
+- Line sweep 8: seven changed files read whole, two faults mended
+- Regenerate after joining the integration branch
 
-Ingest journal: 549 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 540 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3598 sources, 19139 KB.
+3598 sources, 19138 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +34,7 @@ Ingest journal: 549 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | taste | 141 | 393 KB |
 | studies | 2247 | 10932 KB |
 | review-bar | 249 | 1371 KB |
-| order-steps | 34 | 230 KB |
+| order-steps | 34 | 228 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,8 +45,8 @@ Ingest journal: 549 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10641 KB) are common to every service and copied into this one;
-1476 (6937 KB) are shared with some services; 330 (1585 KB) are this service's
+1792 sources (10639 KB) are common to every service and copied into this one;
+1476 (6937 KB) are shared with some services; 330 (1586 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -60,18 +59,18 @@ own.
 The door: every call of the service carries 43 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 234 cards of 144 owner rules (22842 characters) bind this service;
+Rule cards: 225 cards of 143 owner rules (21028 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 336 KB | 86089 |
-| review | 256 KB | 65660 |
-| plan | 211 KB | 54041 |
-| study | 500 KB | 128010 |
-| all | 207 KB | 52915 |
+| make | 336 KB | 86091 |
+| review | 256 KB | 65662 |
+| plan | 211 KB | 54043 |
+| study | 500 KB | 128011 |
+| all | 207 KB | 52916 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 384173 | 96043 |
+| stable door prefix (cached) | 382294 | 95574 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

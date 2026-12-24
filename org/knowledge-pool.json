@@ -824,123 +824,123 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15639128
+   "bytes": 15639274
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194564
+   "bytes": 11194836
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873526
+   "bytes": 12873645
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837248
+   "bytes": 13837289
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11242715
+   "bytes": 11242837
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122312
+   "bytes": 6122271
   },
   "social-content/craft": {
    "files": 1596,
-   "bytes": 10506158
+   "bytes": 10506001
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562501
+   "bytes": 6562351
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148599
+   "bytes": 11148224
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146281
+   "bytes": 10145981
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431749
+   "bytes": 430327
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235651
+   "bytes": 233765
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 381382
+   "bytes": 378414
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 150002
+   "bytes": 148424
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 311438
+   "bytes": 308431
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 262338
+   "bytes": 259863
   },
   "website/rules": {
    "files": 31,
-   "bytes": 286027
+   "bytes": 286034
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424662
+   "bytes": 5424778
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487814
+   "bytes": 4487933
   },
   "social-content/rules": {
    "files": 32,
-   "bytes": 261798
+   "bytes": 261805
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 210360
+   "bytes": 210367
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 225021
+   "bytes": 225028
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520096
+   "bytes": 1520018
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404108
+   "bytes": 1404030
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507471
+   "bytes": 1507425
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450668
+   "bytes": 1450590
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554418
+   "bytes": 1554340
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480310
+   "bytes": 1480232
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 239491
+   "bytes": 239498
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 203368
+   "bytes": 203375
   },
   "website/taste": {
    "files": 91,
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "54c40634dc59ead8",
+     "870eae774b55b751",
      "order-steps",
-     33315
+     31882
     ]
    },
    "references": {
@@ -11851,16 +11851,16 @@
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Row: website-concept-pictures needs brand-guide...",
-     "05438c7e92f249dc",
+     "3f0acaa5cf638cb8",
      "rules",
-     9416
+     9426
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: quarterly.",
-     "67100f9b7d4d2b92",
+     "3f97b54beca81411",
      "rules",
-     8537
+     8534
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
@@ -12315,9 +12315,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "c3b5fced0c9e47fe",
+      "7a2bef99e19d9ca4",
       "studies",
-      7941
+      7951
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -15323,9 +15323,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17507,9 +17507,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "studies",
-     2048
+     1973
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19593,9 +19593,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -22418,9 +22418,9 @@
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "7c6e60a12ac41979",
+      "8d651328725b742e",
       "studies",
-      11066
+      11107
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
@@ -25332,9 +25332,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26278,9 +26278,9 @@
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
       "Fictional client and invented figures; the esti...",
-      "c22562862398ceca",
+      "ff2a768396e3081f",
       "studies",
-      12545
+      12542
      ],
      "sahaab-picture-set.md": [
       "Generation plan (`generation-plan`)",
@@ -26672,9 +26672,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -27243,9 +27243,9 @@
      "najma-website-design.md": [
       "Website design (`website-design`)",
       "word in live text.",
-      "a40d82d13f9c7f25",
+      "ef03de54133680db",
       "studies",
-      1548
+      1559
      ],
      "rimal-carousel.md": [
       "Design deliverable (`design-deliverable`)",
@@ -28987,9 +28987,9 @@
      "tamar-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "signs off after review",
-      "a31778dd81ada88e",
+      "6fbf32785180de9b",
       "studies",
-      3149
+      3302
      ],
      "tharwa-logo-routes.md": [
       "Logo routes (`logo-routes`)",
@@ -29467,9 +29467,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -29589,9 +29589,9 @@
      "logo-routes.md": [
       "Template: logo-routes",
       "Artifact id `logo-routes`. Producer: Logo Desig...",
-      "e0972e9e5895bde9",
+      "9e67a432cf92116f",
       "craft",
-      1782
+      1966
      ],
      "review-logo-test-sheet.md": [
       "Template: record of a mark's test sheet",
@@ -29700,9 +29700,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8d5fe645b318ee99",
+      "dade2aacb21bb938",
       "order-steps",
-      3227
+      3238
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29728,9 +29728,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "918a20a2c6fce8b8",
+      "45a781edcfd37e0e",
       "studies",
-      5849
+      5860
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -35026,9 +35026,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36335,9 +36335,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -36750,9 +36750,9 @@
      "maktab-website-launch.md": [
       "Website launch: go-live sign-off and client app...",
       "and English pages.",
-      "2ba1773e772c5e9e",
+      "c31e8456b3ac0dff",
       "studies",
-      1688
+      1764
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -37338,9 +37338,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "8a0a8060fb4a1b83",
+      "970424631fd28a17",
       "craft",
-      2322
+      2462
      ]
     },
     "tools.md": [
@@ -37463,9 +37463,9 @@
      "daleel-film-audit.md": [
       "Film review",
       "checksum recorded; signed `rough-cut` v1 and th...",
-      "d003a309ae751eb0",
+      "258f58559a9aa08d",
       "review-bar",
-      3970
+      3967
      ],
      "daleel-picture-attempt.md": [
       "Attempt review",
@@ -37510,9 +37510,9 @@
       4379
      ],
      "nakhla-reel-beats-field.md": [
-      "Example: Nakhla Nursery, a 24-second reel again...",
+      "Example: Nakhla Nursery, a 36-second reel again...",
       "Invented baby-furniture shop in the UAE. Packag...",
-      "63bc7a06312a05c2",
+      "98019f61260be4b6",
       "review-bar",
       2764
      ],
@@ -37957,9 +37957,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "e1d8858aab72437d",
+     "c9004dbf2f6a6f06",
      "review-bar",
-     2947
+     2872
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38947,9 +38947,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39420,9 +39420,9 @@
      "report-review.md": [
       "Checklist: report review",
       "Run before the internal weekly `social-report`...",
-      "e62293b6398810e3",
+      "160986388d58f5b5",
       "review-bar",
-      1187
+      1219
      ],
      "review-win-plan.md": [
       "Checklist: the social position on the win plan",
@@ -39506,9 +39506,9 @@
      "video-brief-sahaab.md": [
       "Video brief (`video-brief`)",
       "Model for \"fill it, do not describe it\": see...",
-      "5611f74b0f06680b",
+      "0a112b6005638f37",
       "studies",
-      4750
+      4753
      ]
     },
     "frameworks": {
@@ -40133,9 +40133,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "41b400eada9783e6",
+     "fb84256ee047e49a",
      "craft",
-     4769
+     4694
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40484,9 +40484,9 @@
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",
       "The weekly read is internal and is not sent. A...",
-      "fb792f8d72cbfd1b",
+      "9327a260c57a7dc4",
       "craft",
-      4956
+      5045
      ]
     },
     "sources.md": [
@@ -40521,9 +40521,9 @@
      "social-report.md": [
       "Template: social-report",
       "Produced by you weekly as the internal read; no...",
-      "b723b15fe0f6f897",
+      "9b9abb82ccc9ed3a",
       "craft",
-      2438
+      2492
      ],
      "video-brief.md": [
       "Template: video-brief",
@@ -40984,9 +40984,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "9b101465cd31598d",
+     "3163022472dddb7d",
      "craft",
-     3486
+     3411
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -43573,7 +43573,7 @@
      "budget-trend-bahar.md": [
       "Worked example: Bahar Tea House, a format set w...",
       "Invented client: Bahar Tea House, a tea shop in...",
-      "69fb6c25311cc1c4",
+      "e05d73f0ea119235",
       "studies",
       1712
      ],
@@ -47302,9 +47302,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "00143f724db87a07",
+     "70357ee11de3da1e",
      "craft",
-     2048
+     1973
     ],
     "playbooks": {
      "assess-client-site.md": [
@@ -47810,9 +47810,9 @@
       "README.md": [
        "Kinetic starter",
        "A one-page studio site built on kinetic type: a...",
-       "5b9840cdc4249140",
+       "6b3bd00a429c5ead",
        "craft",
-       2014
+       2155
       ]
      },
      "landing-page-build.md": [
@@ -47833,9 +47833,9 @@
       "README.md": [
        "Micro-starter",
        "A one-page brand site with purposeful microinte...",
-       "cc1175fb69a06159",
+       "53e67cec595c66dd",
        "craft",
-       2035
+       2176
       ]
      },
      "qa-report.md": [

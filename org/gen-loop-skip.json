@@ -6,6 +6,10 @@
   "reason. Read with org/gen-loop-sites.json by the scan test."
  ],
  "infra": [
+    {
+      "why": "media_make's writer seat: prompt-write.mjs drafts and reviews",
+      "files": ["tools/lib/prompt-write.mjs"]
+    },
   {
    "why": "the film speech render: the loop's render port",
    "files": [

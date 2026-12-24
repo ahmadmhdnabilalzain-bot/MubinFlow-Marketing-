@@ -19,9 +19,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"aa1f409e70",
+   "hash":"58b6b7dd64",
    "tags":[
-   "round","client","hours","never","terms","owner","piece","free"
+   "round","client","hours","never","terms","owner","free","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -306,7 +306,7 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"459346615c",
+   "hash":"10bc4761c8",
    "tags":[
    "colours","holds","date","read","pixels","loaf","built","mock-ups"
   ],"sections":[
@@ -314,10 +314,10 @@
    [11,2,"Search before drawing"],
    [17,2,"Built and dropped"],
    [24,2,"Routes"],
-   [57,2,"Check plan"],
-   [63,2,"Choice"],
-   [67,2,"Open items"],
-   [73,2,"Hand-off"]
+   [61,2,"Check plan"],
+   [67,2,"Choice"],
+   [71,2,"Open items"],
+   [77,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-logo-routes.md",
@@ -1678,7 +1678,7 @@
   ]},
   {"file":
    "logo-routes.md",
-   "hash":"5f3a0288de",
+   "hash":"6b3442eed4",
    "tags":[
    "yyyy-mm-dd","routes","name","built","check","client","next","five"
   ],"sections":[

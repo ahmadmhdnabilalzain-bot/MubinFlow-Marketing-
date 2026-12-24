@@ -384,3 +384,6 @@
 - skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md
 - skills/film-producer/library/money-development/playbook-develop-a-concept.md
 - skills/film-producer/library/money-development/talent-and-buyout-terms.md
+
+- `skills/film-editor/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

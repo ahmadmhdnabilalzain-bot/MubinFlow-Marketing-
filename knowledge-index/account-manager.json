@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"0d88448304",
+   "hash":"b346016aea",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
@@ -336,13 +336,13 @@
    [65,2,"Diagnosis"],
    [71,2,"Programme, first 90 days"],
    [107,2,"Tiers"],
-   [126,2,"What is measured"],
-   [132,2,"What we advise against"],
-   [141,2,"What we assumed"],
-   [144,2,"Questions for you"],
-   [151,2,"The choice"],
-   [155,2,"Open items"],
-   [159,2,"Hand-off"]
+   [127,2,"What is measured"],
+   [133,2,"What we advise against"],
+   [142,2,"What we assumed"],
+   [145,2,"Questions for you"],
+   [152,2,"The choice"],
+   [156,2,"Open items"],
+   [160,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",

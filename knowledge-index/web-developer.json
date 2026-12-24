@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"aa1f409e70",
+   "hash":"58b6b7dd64",
    "tags":[
-   "round","client","hours","never","terms","owner","piece","free"
+   "round","client","hours","never","terms","owner","free","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -6577,13 +6577,13 @@
   ]},
   {"file":
    "README.md",
-   "hash":"a77e6ca870",
+   "hash":"d7c06b27cd",
    "tags":[
-   "wall","font","assets","every","generated","motion","prompts","public"
+   "wall","font","site","assets","every","generated","motion","prompts"
   ],"sections":[
    [1,1,"Kinetic starter"],
-   [9,2,"Use it"],
-   [29,2,"Files"]
+   [12,2,"Use it"],
+   [32,2,"Files"]
   ]}
  ]},
  {"dir":"templates/micro-starter","files":[
@@ -6597,15 +6597,15 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6ba5e8bad8",
+   "hash":"6b712bfa82",
    "tags":[
-   "form","brief","checks","site","client's","copy","every","list"
+   "form","site","brief","checks","live","brand","client's","copy"
   ],"sections":[
    [1,1,"Micro-starter"],
-   [8,2,"What is in it"],
-   [20,2,"How the agent uses it"],
-   [28,2,"Where things live"],
-   [41,2,"Before it ships"]
+   [11,2,"What is in it"],
+   [23,2,"How the agent uses it"],
+   [31,2,"Where things live"],
+   [44,2,"Before it ships"]
   ]}
  ]},
  {"dir":"templates/spatial-starter","files":[

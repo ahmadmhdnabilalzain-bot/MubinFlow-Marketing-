@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -34911,7 +34911,7 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",
@@ -34936,6 +34936,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/written.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the plan's words are the brief, never the prompt. The ",
+    "reviewed record is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -50969,7 +50984,7 @@
   },
   {
    "id": "skills/business-kit-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -55191,7 +55206,7 @@
   },
   {
    "id": "skills/community-manager/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -59424,7 +59439,7 @@
   },
   {
    "id": "skills/copywriter/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -70838,7 +70853,7 @@
   },
   {
    "id": "skills/film-editor/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -73605,7 +73620,7 @@
   },
   {
    "id": "skills/generation-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -79024,7 +79039,7 @@
   },
   {
    "id": "skills/logo-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -89558,7 +89573,7 @@
   },
   {
    "id": "skills/performance-lead/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -92157,7 +92172,7 @@
   },
   {
    "id": "skills/ppc-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -94031,11 +94046,12 @@
   },
   {
    "id": "skills/project-manager/templates/website-launch.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Rows are the client's own checks (we keep no watch); at ",
-    "least three"
+    "and the set-up guide. We never host: the client puts the ",
+    "site live on ⏎ - Rows are the client's own checks (we keep ",
+    "no watch); at least three"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95168,7 +95184,7 @@
   },
   {
    "id": "skills/quality-reviewer/owner-terms.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -97179,7 +97195,7 @@
   },
   {
    "id": "skills/seo-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -99427,7 +99443,7 @@
   },
   {
    "id": "skills/social-media-manager/owner-terms.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content",
    "words": [
     "8,000 a month; never quote or hint at any other price ",
@@ -100221,11 +100237,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/weekly-report.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
-    "change on a platform date must be noted in the report ",
-    "before any"
+    "week's report, the calendar; `engagement-log` only when ",
+    "the order has ⏎ change on a platform date must be noted in ",
+    "the report before any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101175,7 +101192,7 @@
   },
   {
    "id": "skills/sound-designer/owner-terms.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "invention and is never made. ⏎ 8,000 a month; never quote ",
@@ -110004,7 +110021,7 @@
   },
   {
    "id": "skills/web-developer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "8,000 a month; never quote or hint at any other price ",

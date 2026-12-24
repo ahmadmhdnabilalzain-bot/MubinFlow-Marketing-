@@ -10,6 +10,7 @@ import { DEFAULT_MODEL, MODELS, oneModel }
 import { madeFile, readMade } from './social-genfilm-prepared.mjs';
 import { planShots } from './social-genfilm-plan.mjs';
 import { bindShot } from './social-genfilm-shotrefs.mjs';
+import { shapeOfFilm, wordOf } from './social-genfilm-shape.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
@@ -27,11 +28,13 @@ export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
     // the same files as the real shot, so what is judged is what is made
     const b = bindShot({ list, entry: shot, dir, s: { ...s, extends: false },
       model });
-    const prompt = `${b.words} ${s.scene} No music. Vertical film, no text `
-      + `on screen.${last?.pass === false ? ` The last take was refused: ${
+    const prompt = `${b.words} ${s.scene} No music. ${wordOf(film.shape)} `
+      + 'film, no text on screen.'
+      + `${last?.pass === false ? ` The last take was refused: ${
         last.judged}. Mend that.` : ''}`;
     const got = await d.shot({ fn: b.fn, shot: `test${n}`,
       seconds: TEST_SECONDS, model, prompt, refs: b.refs, names: b.names,
+      ratio: shapeOfFilm(film).made,
       ...(b.video ? { video: b.video } : {}) });
     const file = `${id}-test${n}-${model}.mp4`;
     fs.writeFileSync(path.join(dir, file), got.bytes);

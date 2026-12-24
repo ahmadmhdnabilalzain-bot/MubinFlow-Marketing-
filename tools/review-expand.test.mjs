@@ -146,8 +146,9 @@ async function versionIn(p) {
   } finally { await w.close(); }
 }
 
-/** The stored concept predates 5af: the copy's store gets a next
- * version that states its scenes and points, as a maker now would. */
+/** The stored concept predates 5af and 5bk: the copy's store gets a next
+ * version that states its scenes and points and marks no product live,
+ * as a maker now would. */
 async function withBarLines(p) {
   const w = await openMakeHost(p.file, p.order);
   try {
@@ -157,7 +158,8 @@ async function withBarLines(p) {
       envelope: { ...record.envelope,
         version: record.envelope.version + 1 },
       body: { ...record.body, landingConcepts: record.body.landingConcepts
-        .map((c) => ({ ...c, ...lines })) } });
+        .map((c) => ({ ...c, ...lines, suite: { ...c.suite,
+          how: 'Both products, each with its action.' } })) } });
     assert.equal(made.ok, true, JSON.stringify(made));
   } finally { await w.close(); }
 }

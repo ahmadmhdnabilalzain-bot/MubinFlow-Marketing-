@@ -61,7 +61,7 @@ const promptOf = (m, film, take) => {
   const scene = film.shots[+m.id.slice(1) - 1].scene;
   const fix = take > 1 ? ` ${FIXES[m.takes[0].flaws[0]] ?? ''}` : '';
   return shotPrompt({ ...m, scene: `${scene}${fix}` },
-    film.speaker?.look ?? '');
+    film.speaker?.look ?? '', film.shape);
 };
 
 /** The records of one shot: the shot file as shipped, and, when it was

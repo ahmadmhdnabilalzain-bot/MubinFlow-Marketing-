@@ -5,27 +5,26 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
-- Keep new lines within 80 characters
-- Owner terms and one exam quote agree with what is settled
-- Order of rules as its own agent section; commerce page back in the pool
-- One order of rules at every agent's door; 4bq and 4br cards agree with 5by
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
-- Joins: checks settled, whole cards for 5br to 5bw
-- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
-  ci]
+134 commits touched the pool's map, scope, cards or door in the last day:
+- Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
+- Handover, lead notes, chat record; composer joined [skip ci]
+- Refreshed files
+- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
+- The owner lifts the review hold for his own site (5bl)
+- Bound guides by step, and cut the design and social design seats
+- The owner approves his site's brief, with one word off (5bk)
+- Send the concept step its own rules, once, under a cap
+- Two stale rows out of the lists
+- Leave the line audit's registry out of the pool, with a reason
+- Line sweep 8: seven changed files read whole, two faults mended
+- Regenerate after joining the integration branch
 
-Ingest journal: 4329 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4339 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28713 KB.
+5011 sources, 28712 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +33,7 @@ Ingest journal: 4329 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | taste | 91 | 276 KB |
 | studies | 2822 | 15273 KB |
 | review-bar | 283 | 1484 KB |
-| order-steps | 61 | 422 KB |
+| order-steps | 61 | 420 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,7 +44,7 @@ Ingest journal: 4329 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1792 sources (10641 KB) are common to every service and copied into this one;
+1792 sources (10639 KB) are common to every service and copied into this one;
 2412 (12639 KB) are shared with some services; 807 (5434 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -59,18 +58,18 @@ service's own.
 The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 307 cards of 214 owner rules (30688 characters) bind this service;
+Rule cards: 305 cards of 214 owner rules (29271 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121201 |
-| review | 300 KB | 76684 |
-| plan | 260 KB | 66465 |
-| study | 619 KB | 158572 |
-| all | 252 KB | 64549 |
+| make | 473 KB | 121203 |
+| review | 300 KB | 76686 |
+| plan | 260 KB | 66467 |
+| study | 619 KB | 158573 |
+| all | 252 KB | 64550 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415401 | 103850 |
+| stable door prefix (cached) | 413975 | 103494 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
