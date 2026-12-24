@@ -72,3 +72,19 @@ skills/trend-analyst/templates/trend-watch.md	77	aba2004a005c	-	0	Fixes the fiel
 skills/trend-analyst/tools.md	154	91afb37de64c	3be59b3236e9	1	Gives each tool's use, limits and what stays unread.
 skills/trend-analyst/uae.md	114	eb64f9b83483	-	0	States UAE audience, calendar and permit points; declines other countries.
 skills/trend-analyst/sources.md	819	706aac600f2e	70d87550fb05	1	Lists the source behind each tag in the trend pack.
+skills/uae-market/SKILL.md	119	562c0d06fb22	1cda3552a76f	1	Routes each UAE market question to the file holding it.
+skills/uae-market/arabic-address-forms.md	98	cb6fbb27cd5e	-	0	Picks Arabic you-forms, titles and greetings for the named audience.
+skills/uae-market/arabic-web-typography.md	121	798256a64650	-	0	Chooses licensed Arabic web fonts and sets them up legibly.
+skills/uae-market/business-landscape.md	93	76ec14bd06fe	6e6d644e238b	1	Gives licence types, B2B buying facts and tax thresholds.
+skills/uae-market/buying-behaviour.md	81	bf5704c025d2	-	0	Sets payment, delivery and review choices from UAE buying facts.
+skills/uae-market/calendar-fixed.md	112	e53521cdbffe	2fc2313802a8	1	Dates fixed national days, school breaks, events and retail seasons.
+skills/uae-market/calendar-moving.md	158	e2a580ace222	-	0	Plans Ramadan and Eid work on estimates until the announcement.
+skills/uae-market/calendar-sport-culture.md	149	2b8e4dd4b273	-	0	Plans sport and culture moments only on dates actually sourced.
+skills/uae-market/culture.md	110	34f2829618b4	-	0	States what content may show and why, Ramadan included.
+skills/uae-market/dates-phones-print.md	92	651db4ffdb3e	-	0	Formats dates, phone numbers, country codes and print footers.
+skills/uae-market/digits-and-bidi.md	100	e8278a1cfcf3	-	0	Chooses digit sets and tests bidirectional numbers in Arabic layouts.
+skills/uae-market/dirham-sign.md	143	e677665e4c0e	-	0	Says where the dirham sign may appear and how.
+skills/uae-market/geography.md	80	8bb07e520b13	45f1dfb2fcfc	1	Names emirates, districts and address systems for targeting.
+skills/uae-market/languages.md	107	08021da02fed	-	0	Chooses Arabic, English or both within the owner's rules.
+skills/uae-market/media-platforms.md	129	6e477a17cd47	-	0	Gives platform reach, search share and calling limits for channel choice.
+skills/uae-market/money.md	70	f7307662af6e	-	0	Shows prices, VAT and the dirham the right way.

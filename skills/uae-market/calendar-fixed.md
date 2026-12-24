@@ -101,7 +101,7 @@ Pick the plan date by the kind of day, not by the habit of last year
 - Festival or retail season: the Dubai 2027 calendar [S17]; a season
   with no published date (White Friday, 3-Day Super Sale) is a task,
   not a date.
-- Trade show: the organiser's page; GITEX 2027 is unconfirmed.
+- Trade show: the organiser's page; GITEX 2027 is announced, re-check it.
 - Outdoor, delivery or field work in summer: midday ban 15 June to
   15 September, 12:30 to 15:00 [S16].
 

@@ -105,3 +105,12 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/trend-analyst/sources.md` line 3.
   Header said every source was read on 2026-12-06; most later blocks carry
   later dates.
+- `skills/uae-market/SKILL.md` line 26.
+  Said [unverified] tags point to sources.md; it is the S tags that do.
+- `skills/uae-market/business-landscape.md` line 74.
+  Selling and invoice-term rules (also line 89) read as the agency's; they are
+  the client's.
+- `skills/uae-market/calendar-fixed.md` line 104.
+  Called GITEX 2027 unconfirmed while line 77 says the organiser announced it.
+- `skills/uae-market/geography.md` line 77.
+  A day-population figure carried no source tag or judgment mark; added S61.
