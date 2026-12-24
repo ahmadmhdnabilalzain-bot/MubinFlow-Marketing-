@@ -2367,7 +2367,7 @@
 ],
 "condition": "Desktop-only controls may sit at the 24 px floor.",
 "authority": "Owner UI ban 4sh, rule 133, held by the tap-target gate",
-"date": "2026-12",
+"date": "2026-12-20",
 "places": [
 {
 "file": "tools/lib/ui-bans-rules-c.mjs",
