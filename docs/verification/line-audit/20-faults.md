@@ -341,3 +341,9 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/crisis-and-recall-copy.md line 22: said a UK
   food guide's recall content as fact for the UAE; now marked as our own
   checklist, not a UAE rule. Why: UAE only.
+
+## Final sweep
+
+- skills/copywriter/playbooks/website-order-copy-run.md line 15. Said: map line
+  numbers 29, 66, 83, 98, 107. Now: 31, 69, 86, 102, 111. Why: headings had
+  moved.

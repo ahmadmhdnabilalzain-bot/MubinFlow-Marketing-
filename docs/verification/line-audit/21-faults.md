@@ -438,3 +438,11 @@ Each entry: file, line as read, what it said, what it says now, why.
   agent cannot act.
 - `skills/creative-director/frameworks/ownable-idea-and-hero-story.md` line 42.
   Said: "an smart character". Now: "a smart character". Why: grammar.
+
+## Final sweep
+
+- skills/costing-analyst/SKILL.md line 26. Said: owner signs each proposal.
+  Now: MD signs it off; owner sets price. Why: no person of ours releases
+  (RULINGS).
+- skills/costing-analyst/SKILL.md line 81. Said: owner decides on any proposal.
+  Now: MD signs it off. Why: no person of ours releases.

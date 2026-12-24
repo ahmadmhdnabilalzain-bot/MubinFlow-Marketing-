@@ -12,8 +12,8 @@ leaves the desk. One landing page only: use
 
 ## Map
 
-- Inputs, line 18; order of writing, 29; the copy deck format, 66.
-- Hand-offs and who reads what, 83; done when, 98; traps, 107.
+- Inputs, line 18; order of writing, 31; the copy deck format, 69.
+- Hand-offs and who reads what, 86; done when, 102; traps, 111.
 
 ## Inputs
 

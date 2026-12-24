@@ -102,7 +102,7 @@ skills/community-manager/checklists/community-rules-review.md	33	09d153405e2d	98
 skills/community-manager/checklists/engagement-log-review.md	26	336815523119	-	0	Checks the weekly log before it goes.
 skills/community-manager/checklists/moderation-action.md	44	19d119fcc188	-	0	Stops a wrong hide, delete, block or report.
 skills/community-manager/checklists/reply-before-sending.md	42	73906b8ed48e	31e17e09ca7d	1	Gates every reply before it is sent.
-skills/community-manager/examples/arabizi-refund-complaint.md	36	94fc10049817	-	0	Shows a refund complaint in Arabizi.
+skills/community-manager/examples/arabizi-refund-complaint.md	35	20cd6f29d20a	-	0	Shows a refund complaint in Arabizi.
 skills/community-manager/examples/clinic-replies-sahra.md	38	a396d9f95a66	-	0	Shows private, class-first clinic replies.
 skills/community-manager/examples/community-rules-daleel.md	107	b42388d95e40	58ced8753b87	1	Shows released reply rules for home care.
 skills/community-manager/examples/community-rules-rimal.md	111	0e3996c277a1	96830be15784	1	Shows released reply rules for a roastery.
@@ -117,8 +117,8 @@ skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	1
 skills/community-manager/examples/replies-worked-tharwa.md	104	a5ea3702f8c3	69b72f9e7ff0	1	Shows replies for an advisory firm.
 skills/community-manager/examples/review-strike-dental.md	39	a612e2fbf6bd	-	0	Shows striking the reviewer's account from a reply.
 skills/community-manager/examples/sample-hidden-comments-farha.md	33	9f5962e7461a	-	0	Shows reading a sample of hidden comments.
-skills/community-manager/frameworks/affected-families-script.md	116	cdf2d7c438b5	-	0	Routes families to a staffed line, no news.
-skills/community-manager/frameworks/arabic-english-mixed.md	141	0b7b018f1748	-	0	Chooses reply language and form of address.
+skills/community-manager/frameworks/affected-families-script.md	116	f64b4e853f10	402c300159ae	1	Routes families to a staffed line, no news.
+skills/community-manager/frameworks/arabic-english-mixed.md	141	8280eadd075e	-	0	Chooses reply language and form of address.
 skills/community-manager/frameworks/building-a-brand-community.md	148	0413dfc8c852	-	0	Advises on groups; not sold.
 skills/community-manager/frameworks/clinic-review-replies.md	144	2de82623cb3e	6ea6b4425562	1	Gives private review replies for clinics.
 skills/community-manager/frameworks/collab-and-live-comments.md	93	38d916465204	-	0	Says who can moderate collab and Live comments.
@@ -126,7 +126,7 @@ skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md	148	74
 skills/community-manager/frameworks/cover-budget-and-honest-figure.md	160	7c6261cae343	b181ba4660ef	1	Computes the honest share and splits cover.
 skills/community-manager/frameworks/escalation-speed.md	126	565442f8acd1	405ba4ca2dd2	1	Rates incidents and routes them by level.
 skills/community-manager/frameworks/holding-lines.md	165	60c9647c6628	-	0	Gives approved holding lines per platform.
-skills/community-manager/frameworks/holding-statement.md	96	d20e7f53100e	-	0	Drafts a four-sentence crisis statement.
+skills/community-manager/frameworks/holding-statement.md	96	a21429995d3c	-	0	Drafts a four-sentence crisis statement.
 skills/community-manager/frameworks/idempotency-and-retries.md	66	6dfe53d8eee1	-	0	Prevents a reply being sent twice.
 skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	81	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
 skills/community-manager/frameworks/incident-conflicting-orders.md	113	37b68bff9182	-	0	Settles conflicting orders during an incident.
@@ -134,7 +134,7 @@ skills/community-manager/frameworks/incident-run-sheet.md	179	ad27e7a5e8be	b41bf
 skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	-	0	States Instagram filter and spam controls.
 skills/community-manager/frameworks/intent-classes.md	234	09e875879fc8	f0a7657da2f7	1	Classes each inbound item before answering.
 skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7d9d	1	Refers legal matters, never judges them.
-skills/community-manager/frameworks/measuring-answers.md	105	f25ce8e718a2	-	0	Defines measures of answering and their reading.
+skills/community-manager/frameworks/measuring-answers.md	104	494baae6643f	-	0	Defines measures of answering and their reading.
 skills/community-manager/frameworks/messaging-outside-the-window.md	71	96263bf10dfa	8b2beac5e8cc	1	Lists what exists past the 24-hour window.
 skills/community-manager/frameworks/moderation-ladder.md	122	e3e052b42b2f	-	0	Orders hide, delete, block and report.
 skills/community-manager/frameworks/out-of-hours-and-night-cover.md	147	b3bad0e463a7	caa0ab1a8c14	1	Routes night matters to the client's people.

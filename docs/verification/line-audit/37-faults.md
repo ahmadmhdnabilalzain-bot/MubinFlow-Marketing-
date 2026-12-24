@@ -214,3 +214,11 @@ One line a fault: file, line after mending, said, now, why.
 - skills/quality-reviewer/frameworks/accessibility-rows.md lines 75 and 176:
   said: HTML email as a reviewed surface; now: web page only; why: 4uf, no
   email campaigns are sold.
+
+## Final sweep
+
+- skills/project-manager/playbooks/change-control.md line 102. Said: new pieces
+  are a priced change. Now: a new order. Why: 4qy: no change orders.
+- skills/project-manager/templates/service-plan.md line 24. Said: languages
+  limited to ar, en or both. Now: the languages the client chose. Why: 5bf,
+  4rk.

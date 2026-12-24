@@ -2,9 +2,9 @@ skills/logo-designer/sources.md	1612	bf9ae0ac4845	-	0	Check a cited source behin
 skills/logo-designer/templates/logo-brief.md	63	9c5ac87e387f	-	0	Fill the logo brief from discovery answers before drawing.
 skills/logo-designer/templates/logo-routes.md	53	e0972e9e5895	-	0	Present five tested logo routes for the client to choose.
 skills/logo-designer/templates/review-logo-test-sheet.md	48	24c58e6bab15	-	0	Record what each mark test sheet showed and the repair.
-skills/logo-designer/tools.md	105	2ac3fa78e77d	-	0	Pick and use the kit, vector tools and readers correctly.
-skills/logo-designer/uae.md	98	8030f76deca3	-	0	Apply UAE scripts, signage, symbols and season rules to logos.
-skills/managing-director/SKILL.md	249	16b810dc9b94	a1d7b90c2f33	1	Run agency direction, pricing, sign-off and escalations as managing director.
+skills/logo-designer/tools.md	107	34083597840b	-	0	Pick and use the kit, vector tools and readers correctly.
+skills/logo-designer/uae.md	98	679a24e4a1b5	-	0	Apply UAE scripts, signage, symbols and season rules to logos.
+skills/managing-director/SKILL.md	248	a786a0bc0616	386c84273559	2	Run agency direction, pricing, sign-off and escalations as managing director.
 skills/managing-director/checklists/monthly-review-checks.md	26	077295203d59	-	0	Check the monthly scorecard before it is issued.
 skills/managing-director/checklists/msa-review.md	74	0b2470a60264	-	0	Check an MSA or SOW item by item before signing.
 skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7c	77b31fc81989	1	Check a plan fits the business and field work is right.
@@ -31,7 +31,7 @@ skills/managing-director/frameworks/client-ai-policy-template.md	93	eab3be9303f1
 skills/managing-director/frameworks/client-honesty.md	134	01baa1509f3e	8effdbbdeb12	3	Report results and claims truthfully, request first, then advice.
 skills/managing-director/frameworks/collections-and-disputes.md	139	def0bc92ee64	de5c651bcdce	1	Chase late invoices on a dated ladder and settle disputes.
 skills/managing-director/frameworks/consult-answer.md	54	1e47abb7e7eb	-	0	Cut a colleague consult answer under six hundred characters.
-skills/managing-director/frameworks/contract-terms.md	185	dc9535e30f4c	7915a0b01e54	6	Draft MSA and SOW terms, new orders, exit and handover.
+skills/managing-director/frameworks/contract-terms.md	186	3f44e92912b7	86fafbb5bfb9	8	Draft MSA and SOW terms, new orders, exit and handover.
 skills/managing-director/frameworks/data-and-confidentiality.md	133	c85e6e322a49	86cededa285b	1	Write data schedules, NDAs and restraint clauses.
 skills/managing-director/frameworks/decision-rights.md	146	8ce9bf033ce1	efc8f27c9c72	7	Decide, delegate or only hear, with limits and records.
 skills/managing-director/frameworks/holding-statement.md	90	7f774b593179	-	0	Draft the client release line in a public incident.
@@ -40,7 +40,7 @@ skills/managing-director/frameworks/liability-and-insurance.md	134	18f5256cbd5e	
 skills/managing-director/frameworks/margin-and-risk-budgets.md	112	762d6dd9fdd7	7e6df76a8369	1	Compute margin from clashing records and rank risk spending.
 skills/managing-director/frameworks/media-money-and-transparency.md	142	8dcaf33e266a	f097ed9ced46	3	Keep media money in client accounts and disclose rebates.
 skills/managing-director/frameworks/negotiation.md	139	6deed382e0c7	ade48cb2a667	9	Negotiate terms in writing without ever lowering a price.
-skills/managing-director/frameworks/pipeline-and-cash-flow.md	165	81d92cf3a8b5	5a0bb2084290	7	Forecast pipeline and cash and size late payment risk.
+skills/managing-director/frameworks/pipeline-and-cash-flow.md	164	263a2713f416	bf1627b20be8	11	Forecast pipeline and cash and size late payment risk.
 skills/managing-director/frameworks/pitch-qualification.md	174	af0085db259b	1a7bcdd6ef71	3	Score eight gates before spending strategy time on a pitch.
 skills/managing-director/frameworks/presenting-and-pitching.md	115	61ca7d4e218b	-	0	Advise on presenting a proposal in a room we never enter.
 skills/managing-director/frameworks/pricing-models.md	104	52d02bb19121	1820ac1d19eb	5	Choose how a scope is shaped under a fixed price.
@@ -84,22 +84,22 @@ skills/managing-director/playbooks/ai-package-pricing.md	125	91169209f434	59b639
 skills/managing-director/playbooks/client-report-review.md	87	f43aac3320b0	7ba0028863b8	1	Test figures and claims in monthly client reports.
 skills/managing-director/playbooks/coaching-and-storytelling.md	86	45d081f2930a	8bed184f0d8f	1	Coach senior agents and tell one-fact stories.
 skills/managing-director/playbooks/contract-negotiation.md	126	37360c9efd79	db6d1b039451	1	Turn a client's paper into a signed agreement.
-skills/managing-director/playbooks/escalation-handling.md	288	17a9cf12430c	4bbbd5528b3e	7	Contain, remedy and record an escalation or public incident.
+skills/managing-director/playbooks/escalation-handling.md	290	3eb7c9f00647	-	7	Contain, remedy and record an escalation or public incident.
 skills/managing-director/playbooks/inherited-account-and-billing.md	85	6032f3d28c29	-	0	Take over an account and move ad billing safely.
 skills/managing-director/playbooks/lead-senior-team.md	118	52deabe3fddf	61ea92508f66	2	Set goals, limits and reviews for senior managers.
 skills/managing-director/playbooks/monthly-agency-review.md	98	ed0a6b425bce	-	0	Run the monthly scorecard and decide on red metrics.
 skills/managing-director/playbooks/new-services.md	73	8230beae2e51	31a5e69f829c	1	Test a new service line with a capped pilot.
 skills/managing-director/playbooks/org-design-and-succession.md	126	9da52b68446b	79189823cef3	1	Design roles, bands and cover for key roles.
 skills/managing-director/playbooks/partnerships-and-representation.md	77	40c03a63ef5a	05ff12b59c40	1	Choose partner programmes, referrals and public appearances.
-skills/managing-director/playbooks/portfolio-management.md	114	4cb28ebb6885	-	0	Rank accounts, cap concentration and exit weak ones.
+skills/managing-director/playbooks/portfolio-management.md	114	57086a4bfb16	-	0	Rank accounts, cap concentration and exit weak ones.
 skills/managing-director/playbooks/positioning-and-catalogue.md	96	1e8620bec5b4	8189e7be81a0	2	Choose a position and prune the service catalogue.
-skills/managing-director/playbooks/pricing-and-packaging.md	210	f16798cc7f00	40000020f552	7	Present packages at told prices and hold the rest.
+skills/managing-director/playbooks/pricing-and-packaging.md	210	989d984ce3aa	e9e4e7951355	9	Present packages at told prices and hold the rest.
 skills/managing-director/playbooks/process-and-tooling.md	105	29c08039c3bd	a4c98fdcea33	1	Fix a slow workflow and adopt tools carefully.
 skills/managing-director/playbooks/resources-and-capacity.md	75	9a5b28a2eb84	6699c58ba1a2	1	Find the capacity limit and choose the cheapest fix.
 skills/managing-director/playbooks/rooms-and-representation.md	117	4d64fd2a8db9	95bca8f85dd9	8	Prepare a client's team for a room in writing.
 skills/managing-director/playbooks/strategy-approval.md	111	40d179df2721	-	0	Run gates and approve a major client strategy.
 skills/managing-director/playbooks/tender-response.md	143	e1623b1d93f4	c6da5ce5f5c0	7	Read tender rules, price once and answer in writing.
-skills/managing-director/playbooks/win-new-business.md	104	03a712315294	f1c4c8f12c09	5	Qualify, intake, propose and close a new enquiry.
+skills/managing-director/playbooks/win-new-business.md	108	2a33f8134958	-	5	Qualify, intake, propose and close a new enquiry.
 skills/managing-director/sources.md	1278	d0a5d1d4382f	-	0	Look up the source behind any cited identifier.
 skills/managing-director/templates/agency-scorecard.md	83	0d2c2953a620	-	0	Fill the monthly agency scorecard artifact.
 skills/managing-director/templates/proposal-draft.md	56	2217ba1779ed	07714607d17c	1	Write a scope-only proposal draft without money.
@@ -144,4 +144,4 @@ skills/marketing-analyst/frameworks/data-quality-checks.md	146	36cb1837173a	7e4d
 skills/marketing-analyst/frameworks/escalation-record.md	59	25f56a38ccac	-	0	Escalate once and submit documents correctly.
 skills/marketing-analyst/frameworks/incident-note-format.md	86	c6590c61e3ba	-	0	Write the hourly incident note from orders.
 skills/marketing-analyst/frameworks/insight-writing.md	116	7389ea2a2168	-	0	Write findings as what, why, so what, now what.
-skills/marketing-analyst/frameworks/list-health-and-deliverability.md	167	e56e52cef42a	31264958675e	4	Read a client-sent email list and advise.
+skills/marketing-analyst/frameworks/list-health-and-deliverability.md	168	a1df6c87ead3	-	4	Read a client-sent email list and advise.

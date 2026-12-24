@@ -4,7 +4,7 @@ skills/copywriter/templates/copy-deliverable.md	152	ba5bad596edf	9e1308acbab4	3	
 skills/copywriter/templates/website-copy.md	95	aa1805a9a7a6	9be4da7974b6	3	Fill every website page, claim and hand-off per language.
 skills/copywriter/tools.md	193	e3f61835b530	4568462e4ced	4	Choose and limit the writing, search, ad and look tools.
 skills/copywriter/uae.md	165	7b349f4f3b71	254bd644f5be	2	Set UAE language, season, symbol, price and consent rules.
-skills/costing-analyst/SKILL.md	250	e23d4d401ead	-	0	Cost a clients exact package in USD, set no price.
+skills/costing-analyst/SKILL.md	250	c0bd27e73e56	4c58599d492a	2	Cost a clients exact package in USD, set no price.
 skills/costing-analyst/checklists/cost-sheet-checks.md	88	0f24f22c3160	3a6883f2799d	2	Pass or fail a cost sheet line by line.
 skills/costing-analyst/examples/field-work-restaurant-jewellery.md	34	6f311523fd10	2bf51291c3cb	1	Cost a venue shoot, voice-over and product set, advice.
 skills/costing-analyst/examples/fit-to-budget-bakehouse.md	71	bf7e4e7dd1b1	6d4319fd2aba	2	Fit a named budget by shaping the package.
@@ -96,7 +96,7 @@ skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md	65	511d57095c89	6c0748b2
 skills/costing-analyst/playbooks/cost-a-multi-month-package.md	73	68ed260c1052	bc00028a3008	1	Cost each period on its own sheet, then sum.
 skills/costing-analyst/playbooks/cost-field-work.md	65	54b003491977	48092a7b9804	1	Cost field work lines; outside talent plus 20%.
 skills/costing-analyst/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c202	1	Cost each post type and show the mix bounds.
-skills/costing-analyst/playbooks/estimate-a-package.md	104	a77a6ff156ca	36c1ecc6b0f7	1	Cost a package line by line; show told price.
+skills/costing-analyst/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing-analyst/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.
 skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md	66	094a90d60a2c	-	0	Fit scope under a ceiling, never cut price.
 skills/costing-analyst/playbooks/monthly-variance-check.md	80	f51c22c6426d	bcb7de09db78	1	Split each month against its sheet and flag.
@@ -145,7 +145,7 @@ skills/creative-director/frameworks/cultural-sensitivity.md	162	dee4643d84ef	b18
 skills/creative-director/frameworks/distinctive-assets.md	124	6bdea832c079	05b93cebf4f6	2	Choose and protect the few assets that identify.
 skills/creative-director/frameworks/first-time-right.md	100	57e38abb799f	-	0	Six cheap checks that stop a revision early.
 skills/creative-director/frameworks/freelancers-studios-talent.md	215	dde233497406	74ee1666a4b8	1	Advise on choosing and managing outside vendors.
-skills/creative-director/frameworks/handling-client-notes.md	247	5ad455cbf432	7d1b83463057	2	Sort client notes by type and cap rounds.
+skills/creative-director/frameworks/handling-client-notes.md	246	2d10638c7456	-	2	Sort client notes by type and cap rounds.
 skills/creative-director/frameworks/hero-film-craft.md	205	df9a29e79669	2dba4b8f8305	1	Build and sum a hero film shot table.
 skills/creative-director/frameworks/honest-picture.md	147	d266fa07efdf	bd51554b04a8	1	Label each scene by its honest kind.
 skills/creative-director/frameworks/idea-evaluation.md	145	baa47b8a24a4	-	0	Score ideas on four gates and three tests.

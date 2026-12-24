@@ -95,8 +95,8 @@ yet staffed; any word about cause.
 
 ## Advanced method: the route test
 
-Before any line is posted, one person calls the number and reads back
-the name of who answered, the time, and whether they know the script.
+Before any line is posted, the client's named person calls the number and
+reads back the name of who answered, the time, and whether they know the script.
 The test call is logged. A route that has not been called is not a
 route, whatever the sheet says.
 

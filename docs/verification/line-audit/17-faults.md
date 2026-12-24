@@ -165,3 +165,9 @@
 - skills/community-manager/frameworks/patient-enquiries-and-privacy.md, step
   5: was 'by phone'; now app alert and email. Why: urgent matters in the
   comments: nobody phones (settled 2026-12-24).
+
+## Final sweep
+
+- skills/community-manager/frameworks/affected-families-script.md line 98.
+  Said: one unnamed person calls the line. Now: the client's named person
+  calls. Why: no person of ours; agents cannot call.

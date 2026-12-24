@@ -163,3 +163,11 @@
 - skills/graphic-designer/library/f1/tools-canva-depth.md, "Connector": said
   a Canva connector was listed and to use it. The app gives the agent none;
   now the agent specifies and the client's staff build.
+
+## Final sweep
+
+- skills/film-producer/templates/production-plan.md line 138. Said: a later
+  step is a priced change of scope. Now: no step added; extra work is a new
+  order. Why: 4qy: no change orders.
+- skills/graphic-designer/SKILL.md line 15. Said: title and Role heading run
+  into one line. Now: two headings. Why: broken headings.
