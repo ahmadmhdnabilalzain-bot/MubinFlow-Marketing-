@@ -95,7 +95,7 @@ Pick by the brief. [judgment]
 - A dark brand page by design: fits cinema, nightlife or tech
   brands; check body text at 7:1 where space allows, because glare
   makes thin light text bleed.
-- Focus ring: a 2 px ring offset 2 px, 3:1 against the ground, always
+- Focus ring: a 3 px ring offset 2 px, 3:1 against the ground, always
   on `:focus-visible`; removing it fits nothing. Near alternative for a
   dark control: a double ring (light inside, dark outside).
 - Accent colour as a button fill against text colour: a fill needs 4.5:1

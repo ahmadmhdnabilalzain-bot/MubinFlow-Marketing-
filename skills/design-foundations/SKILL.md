@@ -33,9 +33,10 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
 2. Body is 16 px or more on a phone; lines hold 60 to 75 characters
    (Arabic 40 to 70), Arabic leading 1.6 to 1.8, tracking 0 ([measure](
    type/measure-leading-tracking.md)).
-3. Choose fonts only from the catalogue, whose licences were read; record
-   the licence line in the job notes ([licences](
-   fonts/licences-in-practice.md)).
+3. Own work and websites use Inter, Inter Display and IBM Plex Sans
+   Arabic unless the client has a brand font. Choose others only from the
+   catalogue, whose licences were read; record the licence line in the job
+   notes ([licences](fonts/licences-in-practice.md)).
 4. Pair Arabic and Latin by alef-to-cap size match and restrict each face
    to its script ([pairing](type/arabic-latin-pairing.md)).
 5. Design the phone first: 44 px targets, the lower third for actions,

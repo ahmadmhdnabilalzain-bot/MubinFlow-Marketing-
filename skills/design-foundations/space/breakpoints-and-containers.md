@@ -60,7 +60,8 @@ not the card.
 ## Floors
 
 - 320 CSS px width must work without horizontal scroll or loss [S7].
-- Interactive controls 24 px minimum, 44 px target [S4][S5].
+- On phones 44 px is the minimum for anything tapped; 24 px is only the
+  WCAG floor for desktop-only controls [S4][S5].
 - Respect the user's pointer: fine pointer allows hover and 24 px
   controls; coarse pointer gets 44 px and no hover-only content
   [S77][S78].

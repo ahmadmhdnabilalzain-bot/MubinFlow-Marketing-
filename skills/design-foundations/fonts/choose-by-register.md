@@ -90,5 +90,5 @@ size and tone; the family stays as the font rule says. [judgment]
   smaller. Measure the WOFF2 bytes before choosing.
 
 Phone check for every pick: render the price, the phone number and the
-longest Arabic word at 360 px; Arabic body is 16 px or larger with line
-height 1.6 and no tracking.
+longest Arabic word at 360 px; Arabic body is 16 px or larger (more for
+small-bodied faces) with line height 1.6 and no tracking.
