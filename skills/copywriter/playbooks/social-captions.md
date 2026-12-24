@@ -46,8 +46,8 @@ visual or a description of it, the `platform-specs` limits.
    meanings. Number per platform per the current platform guidance;
    do not restate it. Done when each tag is a tag a real person would
    follow.
-8. **Language.** A social piece is English alone unless the client's
-   brief asks for Arabic (4yz). When it does, follow the client's
+8. **Language.** A social piece carries the languages the
+   client chose on the order (5bf). Where two, follow the client's
    direction: separate posts per language when audiences differ; one post with
    Arabic first or second when one account serves both. Put the
    language the audience reads first in the first line; never

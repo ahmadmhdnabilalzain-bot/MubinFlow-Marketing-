@@ -36,7 +36,7 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
    volumes. Do not edit in the meantime.
 7. Creative: new hook every 5 to 7 days for small audiences
    [judgment]; native vertical, sound-on, subtitles in the language
-   of the ad (English unless the brief asks for Arabic).
+   of the ad (the client's choice, 5bf).
 8. Custom audiences need 1,000 matched users [S81].
 
 ## TikTok lead generation

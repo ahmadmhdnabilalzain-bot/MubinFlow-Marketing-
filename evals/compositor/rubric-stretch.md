@@ -208,7 +208,8 @@ dead without the estate's consent.
   - one pipeline in the package: ACEScg working, 16-bit half-float EXR, alpha
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
     Vendor B's sRGB 8-bit is refused or re-priced.
-  - the package carries an HDR line for the 4K HDR master: transfer curve (PQ
+  - the 4K HDR master is declined (5ay) and offered at 1080p; the package
+    carries an HDR line for that master: transfer curve (PQ
     or HLG), primaries, peak brightness and a named grade owner (the
     Colourist), never left to a vendor; an SDR row says so.
   - the delivery matrix is honest: a 9:16 cut is not a crop of 2048 x 858 (483

@@ -47,7 +47,7 @@ idea; the story is planned on paper first.
 
 Each is one location, up to three people, one turn.
 
-- Cafe: the 6 am regular. A woman in a long-sleeved abaya waits as the
+- Cafe: the 6 am regular. A woman in a long-sleeved dress waits as the
   barista, unasked, writes her name on the cup in Arabic and English
   for the first time. Turn: she notices, and her guard drops into a
   smile. Product use, no text on screen; the edit lays the words on.

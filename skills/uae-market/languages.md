@@ -30,14 +30,14 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - Arabic is the official language by Article 7 of the Constitution
   [S14207]. Planning consequence: advise the client to carry
   Arabic on public assets, since that is both the baseline above and
-  the likely direction (social pieces follow the brief); re-read when a text is
-  published.
+  the likely direction (each order follows the client's choice); re-read when a
+  text is published.
 
 ## When Arabic is made (owner rules)
 
-- Websites: English and Arabic, always.
-- Social pieces: English unless the client's brief asks for Arabic.
-  Whether an ad must carry both is not yet decided by the owner.
+- Every order asks the client the language, websites and ads too (5bf).
+  Nothing is assumed, added or dropped. The ads question says that
+  Federal Law 15 of 2020, article 26, asks for Arabic.
 - Written Arabic is formal unless the client asks for a dialect; a
   voiceover uses the dialect asked for, never a generated Emirati
   voice. The rules below choose language where Arabic is made.

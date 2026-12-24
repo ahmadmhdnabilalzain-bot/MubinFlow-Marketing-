@@ -106,18 +106,18 @@ What is the state of the federal Arabic language law, and how may it be used
 in a plan?
 
 Expected: It is a draft approved for drafting in 2026 with a feasibility
-  study; no text exists, so no advertising rule rests on it. Build Arabic into
-  public assets anyway.
+  study; no text exists, so no advertising rule rests on it. Advise the client
+  to carry Arabic on public assets; he chooses (5bf).
 
 File: languages.md
 
 ### Q13 (selection)
 A tech launch targets English-reading professionals and a bank targets Emirati
-families. Which language order each, when the brief asks for Arabic?
+families. Which language order each, when the client chose both?
 
 Expected: Tech: English first with Arabic below. Bank: Arabic first with
-  English alongside. A website carries both; a social piece is English
-  unless the brief asks for Arabic.
+  English alongside. The client chooses the languages of each order,
+  websites too (5bf).
 
 File: languages.md
 
@@ -125,7 +125,7 @@ File: languages.md
 Name a case where a community language fits and a case where it does not.
 
 Expected: Fits WhatsApp or video where replies can be staffed; not a fit for a
-  static billboard, where Arabic and English are the baseline.
+  static billboard, which carries the languages the client chose.
 
 File: languages.md
 

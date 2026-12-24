@@ -43,7 +43,8 @@ File: `library/l1/short-video-and-b2b-platforms.md`
 What bid-to-budget ratio does TikTok advise for Target Cost per Result?
 
 Expected answer: Budget at least 10 times the CPA bid; if budget use is low,
-raise the bid by at least 20 per cent.
+raise the bid by at most 15 per cent once a learning
+period (house rule).
 File: `library/l1/short-video-and-b2b-platforms.md`
 
 ### L1-Q7 (core)

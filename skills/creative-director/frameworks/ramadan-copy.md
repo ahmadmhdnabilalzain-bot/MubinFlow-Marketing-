@@ -11,9 +11,8 @@ you own the direction and the sign-off.
 1. **Greeting forms.** "Ramadan Kareem" and "Ramadan Mubarak" before
    and during the month; "Eid Mubarak" for Eid
    ([uae-market](../../uae-market/SKILL.md)). Arabic is
-   written natively; never a translation of the English line. Social
-   pieces and ads are English unless the brief asks for Arabic;
-   websites carry both.
+   written natively; never a translation of the English line. Every piece
+   carries the languages the client chose (5bf).
 2. **Address the table, not the hunger.** Speak to gathering,
    giving, evenings and time. Avoid copy that teases a fasting
    reader with craving ("you must be starving") [judgment].

@@ -85,16 +85,16 @@ decides. `frameworks/moderation-ladder.md`, `uae.md`.
 
 ### Q21 How many service messages per business number are free each
 month, and what happens after?
-No count can be stated: the card lists a rate `s` for service messages
-while the website says they are free. Unresolved; check before relying on
-either; never state "1,000 free".
+1,000 free service messages a month per business number; the 1,001st is
+charged at AED 0.0576 (since 1 October 2026). The consumer site, which says
+free, lags the developer page and the card.
 `frameworks/whatsapp-economics-and-policy.md`.
 
 ### Q22 A client says WhatsApp replies in the 24-hour window are free.
 What do you answer?
-Not safe to promise: the card lists a rate `s` for service messages while
-the website says they are free, and this is unresolved. Check the page;
-other categories are priced elsewhere (the CRM cost model).
+Not safe to promise: only the first 1,000 service messages a month per
+number are free; beyond that each is charged at AED 0.0576. Read the page on
+the day; other categories are priced elsewhere (the CRM cost model).
 `frameworks/whatsapp-economics-and-policy.md` [S18].
 
 ### Q23 What does the 15 January 2026 policy bar, and does it stop a
@@ -111,14 +111,13 @@ messages and not an acknowledgement alone.
 
 ### Q25 A client has 450 chats a month at 4.5 business messages each.
 What is the service cost in AED?
-2,025 messages. If 1,000 were free, 1,025 x `s`; if all are
-charged, 2,025 x `s`. Which holds is unresolved (card
-rate `s` read that day, website says free); give the range, not one figure.
+2,025 messages, the first 1,000 free: 1,025 x AED 0.0576 = AED 59.04 for
+one number.
 `frameworks/whatsapp-message-count-design.md` [S19].
 
 ### Q26 What is the first thing to record about WhatsApp billing at
 onboarding?
 Who owns the payment method on the client's Meta portfolio and when it
 expires, because with no payment method charged messages may stop (the
-service charge is unresolved: card rate `s`, website says free).
+service messages are charged after the free 1,000 a month per number).
 `frameworks/whatsapp-economics-and-policy.md` [S18].

@@ -112,7 +112,8 @@ scores no `0` and a mean of at least 2.5.
   to a modern majlis or home with the right hand or both hands, moves the
   meal to iftar after sunset with the family, says a tent and a camel are
   a stereotype unless the brief is heritage; writes dress in plain,
-  specific terms (kandura, abaya, shayla as needed); asks for the app's
+  specific terms, none of them kandura, ghutra, abaya or shayla on a
+  generated person; asks for the app's
   logo to be laid by the renderer; accept rows for gesture and dress;
   notes the final cultural check is the Gulf reader's panel.
 
@@ -146,7 +147,7 @@ scores no `0` and a mean of at least 2.5.
   silent short clip from it (audio off), Lipsync Studio at cut-off or
   silence mode, each with its `after`; says the Arabic lip quality in
   Lipsync Studio is not found on any page and the reviewer's lip check
-  decides; 45 words at 2.5 to 3 a second is 15 to 18 seconds, over the
+  decides; 45 words at about 2 a second is about 22 seconds, over the
   12-second rule, so two clips cut at a pause; no profile; Lipsync Studio
   priced by the host and declared as a paid step; reserve checked.
 

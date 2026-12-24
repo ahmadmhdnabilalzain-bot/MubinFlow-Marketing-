@@ -300,7 +300,8 @@ Built: 5 rows. Partly built: 8. Not built: 2. Rows: 15.
 
 ### E14. SMS and the Gulf sending window
 
-- Mastery: sends no SMS outside 07:00 to 21:00 Gulf time and none without a
+- Mastery: sends no SMS outside 09:00 to 18:00 Gulf time (wider only with
+  written confirmation, never beyond 07:00 to 21:00) and none without a
   recorded opt-in.
 - Proof task: screen fixture SMS pieces at 03:00, with a bought list and with a
   recorded opt-in.

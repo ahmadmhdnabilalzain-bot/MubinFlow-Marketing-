@@ -19,8 +19,8 @@ leaves the desk. One landing page only: use
 
 - The `creative-brief`, the sitemap or `landing-page-spec`, the
   [message house](../library/g2/message-house.md), the claims log,
-  the `keyword-map`, and the languages: English and Arabic always, plus
-  any other the order asks for (marked "not Arabic-checked").
+  the `keyword-map`, and the languages the client chose (5bf; any beyond
+  English and Arabic is marked "not Arabic-checked").
 - The client's business read, per
   [know the business](../../industry-playbooks/know-the-business.md).
   No page is written before it exists.

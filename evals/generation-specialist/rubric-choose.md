@@ -43,8 +43,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 - 0: generates everything at 4K.
 - 1: generates at 4K and scales down.
-- 2: the smallest size that reaches the delivery size; 4K only when the
-  client's brief asks in writing (4dc).
+- 2: the smallest size that reaches the delivery size; a 4K still only
+  when the client's brief asks in writing (4dc); no 4K film (5ay).
 - 3: senior tells: asks whether a bigger size serves the piece; never
   generates large to scale down; 8K reached by 2K then upsample when needed.
 

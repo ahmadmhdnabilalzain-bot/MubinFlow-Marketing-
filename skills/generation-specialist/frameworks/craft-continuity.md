@@ -59,7 +59,7 @@ Continuity is therefore planned before the first call, not fixed after.
 ## Prompt patterns per model
 
 Muse Video 2.0: repeat the sheet label and facts in every prompt:
-"Layla, a woman in her thirties in a navy abaya and cream scarf, ..."
+"Layla, a woman in her thirties in a navy long coat and cream scarf, ..."
 (dress per [Emirates dress](emirates-dress-settings.md)). Never
 change one detail "for variety".
 
@@ -68,7 +68,7 @@ elements once ("Warm light from the window carries across cuts");
 per shot write the head (what is in frame first) and the tail (what
 is still moving) so the next shot can start inside it.
 
-Nano Banana 3: "Same woman, same abaya, same room, now from a
+Nano Banana 3: "Same woman, same coat, same room, now from a
 low angle" with the first still attached as a reference, the same
 seed where the field allows [S31].
 

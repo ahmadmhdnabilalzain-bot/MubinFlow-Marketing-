@@ -52,7 +52,7 @@ Diagnostic or phase 0: set-up in weeks 1 to 3 for a fixed fee of AED
 12,000: tracking plan, CRM clean-up, lead definition, landing page.
 Service levels: reply in 1 business day; report on the fifth working
 day of each month.
-Languages: English; Arabic only on request, priced separately and checked by the
+Languages: the client chose English (5bf); any Arabic is checked by the
 gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 

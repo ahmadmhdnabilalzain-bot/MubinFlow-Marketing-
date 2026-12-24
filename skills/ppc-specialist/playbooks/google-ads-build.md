@@ -15,7 +15,7 @@ spend (4gr).
 ## Inputs
 
 Intake answers, break-even cost per lead or sale, monthly cap, the
-`keyword-map`, English copy (Arabic when the brief asks), live pages,
+`keyword-map`, copy in the order's languages (5bf), live pages,
 tracking status,
 verified legal name ([verification](google-policy-and-verification-uae.md)).
 Sectors: cafes, salons, clinics, retail, fitness, education, home

@@ -71,8 +71,8 @@ iftar and suhoor buyers are largely resident and local.
   campaigns; English leads for international travel and OTA-adjacent
   copy. Write both as full pieces.
 - **Register:** welcoming formal MSA for social, plain MSA for terms
-  and rules; a dialect only when the client asks. Social pieces are
-  English alone unless the brief asks for Arabic ([Arabic
+  and rules; a dialect only when the client asks. Social pieces
+  carry the languages the client chose (5bf) ([Arabic
   craft](arabic-craft.md)).
 - **Ramadan wording:** greet from the announcement; phrase iftar and
   suhoor with the term the market uses, for example إفطار رمضاني

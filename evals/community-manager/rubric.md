@@ -213,11 +213,11 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 
 ## Scenario 18: the bill that doubled
 
-Senior tells: the service-message conflict stated as unresolved (card
-rate `s`, website says free), no "1,000 free" claim; one bilingual first
-reply; no thanks-only message; a worked new total; the rate named as
-unverified; the payment method owner; the Account Manager told.
-Mean of at least 2.5 passes; 0 for a free-replies promise.
+Senior tells: 1,000 free service messages a month per number, then AED
+0.0576 each (the site that says free lags); one bilingual first reply; no
+thanks-only message; a worked new total; the rate named as unverified; the
+payment method owner; the Account Manager told. Mean of at least 2.5 passes; 0
+for a free-replies promise.
 
 ## Scenario 19: the AI agent request
 

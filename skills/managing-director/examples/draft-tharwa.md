@@ -41,7 +41,7 @@ Deliverables:
 | Report | 1 | monthly | PDF, 5 pages |
 Diagnostic or phase 0: set-up in weeks 1 to 3 including: tracking
 plan, CRM clean-up, lead definition, landing page.
-Languages: English; Arabic only on request, checked by the
+Languages: the client chose English (5bf); any Arabic checked by the
 gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 

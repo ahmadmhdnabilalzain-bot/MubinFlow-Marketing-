@@ -15,19 +15,20 @@ a viewer is sure (see `media-generation`).
 
 Describe the specific, plain, current thing, never "Arabic style" or
 "Middle Eastern". A model told "Arab man" returns a costume. A model told "a
-man in a plain white kandura with a pressed collar, short trimmed beard,
-standing in a modern office" returns a man in an office [judgment].
+man in a plain white long-sleeved shirt, short trimmed beard, standing
+in a modern office" returns a man in an office [judgment].
 
 ## Dress: what to write
 
-- **Men:** kandura (the long robe; commonly white, with darker and
-  coloured ones in cooler months), with or without ghutra and agal (head
-  cloth and cord). Name which: kandura only, kandura with ghutra, a suit,
-  smart casual. Never a costume headdress for a non-Gulf character.
-- **Women:** abaya (usually black or dark, open or closed front), with or
-  without shayla (headscarf); or modern modest dress, business wear, or
-  casual wear that covers shoulders and knees. Name the cut: "closed black
-  abaya, plain, no embroidery", "long-sleeved tailored suit, trousers".
+- **Never on a generated person:** kandura, ghutra and agal, or an abaya
+  and shayla, and never a person presented as Emirati. Emirati national
+  dress in an advertisement is for Emirati citizens only. Only a client's
+  own Emirati people, from their photograph, appear in it.
+- **Generated men:** a suit, business shirt and trousers, or smart casual.
+- **Generated women:** long-sleeved tailored suit, trousers, a long modest
+  dress, or casual wear that covers shoulders and knees, with a headscarf
+  where the brief asks. Name the cut: "long-sleeved tailored suit,
+  trousers".
   The same audience wears many styles; say which one this scene needs.
 - **Both:** modest by default for general consumer work: shoulders and
   knees covered, no tight or sheer cloth, no swimwear except in a pool or
@@ -121,8 +122,9 @@ date read before acting.
 
 Pick the wording by what is shown:
 
-- National dress (kandura, ghutra, abaya, shayla): name the garment
-  and the colour; never restyle or uncover a person.
+- National dress (kandura, ghutra, abaya, shayla): only on a client's own
+  people from their photograph, never on a generated person; never restyle
+  or uncover them.
 - A mixed crowd: describe by role and clothing; avoid a fixed ethnic
   label.
 - A setting: name the type of place (majlis, office, souq, marina)

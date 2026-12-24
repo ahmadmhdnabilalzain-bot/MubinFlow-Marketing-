@@ -89,7 +89,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
 9. **Claims and policy**: demonstration scenes are claims too (a "5
    minute fix" must take five minutes on camera). Run the
    [checklist](../checklists/claims-and-policy.md).
-10. **Arabic**, only where the brief asks for it (4yz for social): write
+10. **Arabic**, where the client chose it (5bf): write
     the script in Arabic, formal MSA for every
     voice (4rh; a dialect only if the client asked), always put through the
     Arabic gate (4me) ([Arabic craft](../frameworks/arabic-craft.md)).

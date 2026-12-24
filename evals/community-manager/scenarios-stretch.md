@@ -109,9 +109,9 @@ ads. Number B (showroom): 6,000 conversations, none from ads. Today's flow
 sends 5 business messages per conversation, because each answer goes out
 once in Arabic and once in English as two messages, plus a greeting and a
 closing line. The vendor's flow is the same. Dates: the rate card was read
-on 11 December 2026; the page's text and its card disagree on whether
-service messages are charged (the card lists a rate `s` a service
-message). The owner wants a figure he can hold the vendor to.
+on 14 December 2026: 1,000 service messages a month per number are free,
+then a rate `s` applies (the consumer site, saying free, lags).
+The owner wants a figure he can hold the vendor to.
 
 The vendor also wants to (1) greet the agent as "Sara, your advisor"
 without saying it is software; (2) answer warranty and injury-in-store
@@ -125,7 +125,7 @@ redesigned flow, per number, with the assumptions stated; (b) the flow in
 message counts per conversation, bilingual; (c) the class map: what the
 agent may answer alone, what it hands up, to whom, in what time; (d) the
 three go or no-go calls on the vendor's four requests; (e) the billing
-lapse check and the line to the owner about the unresolved price point.
+lapse check and the line to the owner about the price of service messages.
 
 ## Scenario S4: the fertility clinic's reviews (health, privacy, extortion)
 

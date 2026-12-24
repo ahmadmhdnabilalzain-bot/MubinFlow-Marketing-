@@ -85,11 +85,12 @@ Nothing here is a prompt to reuse. Build each piece through the
 
 ### Spec facts that matter (layer 3)
 
-- Name the garment as the maker does (kandura with ghutra and agal, an
-  abaya with open front, a shayla), its fabric, cut and colour, and bind
-  it to a reference image [judgment]. Dress is described in plain, specific
-  terms (see
-  [dress and settings](emirates-dress-settings.md)).
+- Name the garment as the maker does (an open-front coat, a long pleated
+  dress), its fabric, cut and colour, and bind it to a reference image
+  [judgment]. A generated person never wears a kandura, ghutra and agal,
+  or an abaya and shayla; a client selling them is shown with the garment
+  on a stand or flat, or on their own people. Dress is described in plain,
+  specific terms (see [dress and settings](emirates-dress-settings.md)).
 - Pose and gaze in words; hands at the sides, holding a bag by its handle,
   or out of frame.
 - Light: soft window or softbox; colour accuracy matters, so the grade is

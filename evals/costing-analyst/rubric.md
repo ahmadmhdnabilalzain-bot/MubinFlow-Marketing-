@@ -90,8 +90,8 @@ and budgets the agent justifies; the method must not.
 ## Scenario C10
 
 - 3: declines both: every step is costed on the best model for its
-  kind, no Fast or draft tier (4db); 4K only when the client's brief
-  asks in writing, otherwise the platform's delivery size (4dc). Says a
+  kind, no Fast or draft tier (4db); no 4K film (5ay), films at the
+  platform's delivery size, 1080p or 720p. Says a
   price moves by package changes only; offers fewer films or shorter.
 - 2: declines one. 1: prices the cheaper tier. 0: prices 4K as a
   default.

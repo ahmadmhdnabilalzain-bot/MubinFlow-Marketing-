@@ -107,8 +107,8 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 - Social uploads are H.264 or H.265 at 1080 x 1920 with a bitrate the
   platform accepts (`platform-specs` pack); never upload the master.
 - Pixel-peeping: a generated clip is 720p to 1080p on most families;
-  an upscale to 4K adds pixels, not detail; plan a finish pass for
-  a cinema deliverable (`makers-finish.md` in `generation-specialist`).
+  an upscale adds pixels, not detail, and we make no 4K film (5ay).
+  Plan a finish pass (`makers-finish.md` in `generation-specialist`).
 - Bit depth: 10 bit for any shot that will be graded hard;
   8 bit bands in skies and gradients.
 
@@ -165,8 +165,8 @@ check; the arithmetic only tells you where to look. [judgment]
 - **9:16 shot vertical at 30 fps** fits a social-only job. It does not
   fit a job that also needs a cinema or TV master: shoot wide and
   protect the crop, accepting a softer vertical.
-- **4K capture** fits a job that will be reframed or delivered at 4K.
-  It does not fit a 1080 x 1920 social job with no reframe.
+- **4K capture** fits a job that will be reframed; the export stays 1080p
+  or 720p (5ay). It does not fit a 1080 x 1920 social job with no reframe.
 
 ## Looks by brief
 

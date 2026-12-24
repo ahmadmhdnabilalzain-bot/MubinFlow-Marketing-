@@ -17,8 +17,8 @@ The vertical master is 1080 x 1920, 9:16
 pages read give tier names (480p, 720p, 1080p, 4k; 1k, 2k, 4k), and
 no page read states the pixel size of a tier. The host's
 list must supply it. Choose the smallest tier the host's list says
-reaches the master; a 4k tier needs the client's brief to ask for 4K in
-writing. If the host gives no sizes, take the tier named
+reaches the master; no film uses a 4k tier (5ay), and a still only when
+print or a crop needs it. If the host gives no sizes, take the tier named
 for the master (1080p for a 1080 x 1920 clip) and record the
 measured size from the analysis. Never take a tier above it unless
 the ceilings file requires it.

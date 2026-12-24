@@ -27,8 +27,8 @@ File: `prices-and-quotas.md`
 ### Q4 (select)
 Resolution for a client Omni deliverable and when to quote 4K?
 
-Expected answer: 720p by default; 1080p or 4K only if the brief names
-it in writing, since both are upscaled and cost 1.5 and 3 times.
+Expected answer: 720p by default; 1080p only if the brief names it in
+writing (upscaled, 1.5 times the cost); 4K is never quoted (5ay).
 File: `prices-and-quotas.md`
 
 ### Q5 (expert)

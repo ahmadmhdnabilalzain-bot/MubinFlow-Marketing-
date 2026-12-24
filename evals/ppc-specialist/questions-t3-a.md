@@ -37,8 +37,9 @@ File: playbooks/tiktok-campaign-build.md
 Why did a Target Cost per Result ad group under-spend, and what are the two
 fixes?
 
-Expected: The CPA bid is too low for the auction. Raise the bid by at least
-20%, or move to Maximum Results, which needs no bid.
+Expected: The CPA bid is too low for the auction. Raise the bid by at most
+15% once a learning period (house rule), or move to Maximum Results, which
+needs no bid.
 
 File: playbooks/tiktok-campaign-build.md
 

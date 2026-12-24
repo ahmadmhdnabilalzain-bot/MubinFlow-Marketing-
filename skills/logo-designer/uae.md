@@ -87,8 +87,8 @@ date read before acting.
   (see the signage file); not a gradient.
 - Government or semi-government client: expect the entity's own brand
   rules to govern; a second mark is a co-brand job (see library j6).
-- Bilingual by default; Arabic-only or Latin-only only if the client
-  writes it down and knows who it excludes.
+- Scripts follow the client's language choice (5bf); where he chooses
+  one, say in writing who it excludes.
 
 ## More traps
 

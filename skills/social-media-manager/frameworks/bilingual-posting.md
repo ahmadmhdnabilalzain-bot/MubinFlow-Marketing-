@@ -10,9 +10,9 @@ UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 ## Decision rule
 
-The order's brief decides the languages: English alone when it says
-nothing. What follows advises the client before that is settled, and
-lays out a post when both are asked.
+The client is asked the languages on every order (5bf), and the
+brief records the answer. What follows advises the client before that is
+settled, and lays out a post when both are asked.
 
 1. Count the audience: ask the client for the split of followers or
    customers by language, or read it from platform audience insights

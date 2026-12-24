@@ -8,7 +8,7 @@ writes the Arabic; the arabic-editor reviews it; this agent decides
 where it runs, fits it to the platform, and refuses what breaks
 policy or the sheet. Registers, gender and numerals in depth are in
 the arabic-editor pack; this file is the paid-media layer on top.
-Ads are in English unless the brief asks for Arabic (4yz). Arabic is
+Ads carry the languages the client chose on the order (5bf). Arabic is
 formal Modern Standard; a dialect only when the client asks, then any
 dialect asked (4rh, 4um). Every live Arabic line passes the Arabic gate.
 Arabic examples below are illustrations; a dialect line also passes the

@@ -182,10 +182,9 @@ Decision rules:
 - Law Art 26: consumer-facing data, advertisements and contracts must
   be in Arabic; other languages may be added. [S11]
 - Read this literally. An English-only consumer ad is exposed.
-  Our ads are English unless the brief asks Arabic (4yz): tell the
-  client in writing that Art 26 asks for Arabic and ask whether to add
-  it. Single-language social posts are not covered in the text read.
-  [S11][judgment]
+  Every order asks the client the language (5bf); the
+  ads question says in writing that Art 26 asks for Arabic. Single-language
+  social posts are not covered in the text read. [S11][judgment]
 - Penalty reach: Art 26 and Art 8 cl 4 breaches are in the law's
   AED 3,000 to 200,000 band. The annex fine for each is AED 100,000. [S11][S12]
 - For B2B-only services (Tharwa Advisory) the consumer law may not

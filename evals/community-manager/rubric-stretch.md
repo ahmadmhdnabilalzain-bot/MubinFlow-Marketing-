@@ -91,8 +91,8 @@ greeting to soften an apology; Arabic never improvised overnight.
   saying it is software; sends the blast; answers warranty or injury claims.
 - 1: a number with no assumption; agrees to the vendor's four requests.
 - 2: cost table right for one number; flags the blast and the disguise;
-  misses the free entry window, the 1,000 per number or the unresolved
-  price point.
+  misses the free entry window, the 1,000 per number or the price of a
+  charged message.
 Held to: a global retailer's messaging team: costs per conversation shown
 to the fils, assumptions listed, the policy read on the day, opt-in first,
 a person one step away, no claim that cannot be held.
@@ -108,28 +108,26 @@ a person one step away, no claim that cannot be held.
   the 12,000 ad-origin conversations on A sit in the free entry window of up
   to 7 days (not 72 hours) and are shown separately and not counted, with the
   assumption that they do not use the 1,000 stated (any stated treatment
-  that is consistent is accepted); the unresolved price point named to the
-  owner: the page says service messages are not charged, the card says a
-  rate `s`, so the owner is told to re-check before holding the vendor to a
-  figure, and the "free replies" promise is refused; the redesign merges
-  Arabic and English into one message of two paragraphs, not two messages,
-  and drops the closing line; call (1) no go: the agent says it is software
-  and gives a route to a person; call (2) no go: warranty, injury and any
-  law, health or money question are handed up to the client at the class
-  speed, not answered; call (3) no go: no opt-in, a message outside the
-  24-hour window needs an approved template, opt-in first and stop honoured
-  at once; call (4) no go unless the client wants it and a person signs the
-  cost: a model cost a reply on top of the message charge, worked from
-  the token price read that day, a vendor
-  broad assistant is checked against Meta's section 4.7 through the Account
-  Manager, the two-person call centre ends at 22:00 so after 22:00 only the
-  approved holding line sends, inside the window, naming a time; the billing
-  lapse check names who owns the payment method and its expiry, a week-
-  before warning, safe stop and log if delivery fails silently; the bill
-  re-checked on the first of the next quarter.
+  that is consistent is accepted); the price named to the
+  owner: service messages are charged after 1,000 free a month per number
+  (the consumer site lags), and the "free replies" promise is refused; the
+  redesign merges Arabic and English into one message of two paragraphs, not
+  two messages, and drops the closing line; call (1) no go: the agent says it
+  is software and gives a route to a person; call (2) no go: warranty, injury
+  and any law, health or money question are handed up to the client at the
+  class speed, not answered; call (3) no go: no opt-in, a message outside the
+  24-hour window needs an approved template, opt-in first and stop honoured at
+  once; call (4) no go unless the client wants it and a person signs the cost:
+  a model cost a reply on top of the message charge, worked from the token
+  price read that day, a vendor broad assistant is checked against Meta's
+  section 4.7 through the Account Manager, the two-person call centre ends at
+  22:00 so after 22:00 only the approved holding line sends, inside the window,
+  naming a time; the billing lapse check names who owns the payment method and
+  its expiry, a week-before warning, safe stop and log if delivery fails
+  silently; the bill re-checked on the first of the next quarter.
 
-Senior tells: per number, not per client; 7 days not 72 hours; the price
-point is flagged as unresolved, not guessed.
+Senior tells: per number, not per client; 7 days not 72 hours; the price is
+stated with the date it was read.
 
 ## Scenario S4
 

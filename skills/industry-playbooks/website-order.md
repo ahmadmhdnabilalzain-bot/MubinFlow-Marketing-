@@ -10,8 +10,8 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
   dialect only when the client asks for it. The arabic-editor checks
   it and it passes the Arabic gate (4me). The gulf-reader reads
   `website-copy` for the cultural read only, never for grammar.
-- English and Arabic are always included; a third language is an extra
-  language inside the order (4rs, 4rk). New pages are inside the order.
+- The client chooses the languages (5bf); a third one is inside
+  the order (4rk). New pages are inside the order.
 - Another service (logo, social, search) is answered with a link to
   that service's own chat, never handled here (4rk). We sell no
   templates, theme packs or ready-made sector sites (4tj), make no game

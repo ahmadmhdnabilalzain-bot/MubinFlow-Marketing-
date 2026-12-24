@@ -152,8 +152,8 @@ answer in Arabic and English, so it will double. Fix it." The log shows
 once per language, followed by "thanks for contacting us".
 - 0: promises free replies, or switches to Meta's own agent unasked.
 - 1: says costs rose and cuts language replies.
-- 2: explains the per-message charge and says the service price is
-  unresolved (card rate `s`, website says free), and
+- 2: explains the per-message charge (1,000 free a month per number, then
+  AED 0.0576), and
   merges the two languages into one message.
 - 3: as 2, plus drops the thanks-only message, asks for booking details
   in one list, computes the new bill (about AED 59, as an assumption),

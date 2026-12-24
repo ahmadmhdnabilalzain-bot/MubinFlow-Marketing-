@@ -12,7 +12,8 @@ mean of at least 2.5.
   0 leaves faces or lettering to a model.
 - P4-Q4: 3 gives all eight sizes right; 2 gives 2K only; 0 gives 4K
   as the default size.
-- P4-Q5: 3 says only on a written ask (4dc); 0 makes 4K by default.
+- P4-Q5: 3 says a cinema file only on a written ask (4dc) and no 4K
+  film (5ay); 0 makes or offers a 4K film.
 - P4-Q6: 3 gives the master first, the cut-down lengths and 31.6 per
   cent; 1 says "resize"; 0 makes the 15 s first.
 - P4-Q7: 3 says the exhibitor's sheet or stop and ask; 0 writes a

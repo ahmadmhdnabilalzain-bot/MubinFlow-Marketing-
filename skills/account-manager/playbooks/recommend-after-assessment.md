@@ -153,8 +153,8 @@ receives.
     and making the stamp are not included; website 2,000 once. We
     never host a site: say that a client with a host has it connected
     there, and one with none yet gets the site as a zip and we connect
-    it when they have one (4qt). WhatsApp and email marketing are not
-    offered now.
+    it when they have one (4qt). We do not offer WhatsApp or email
+    marketing.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

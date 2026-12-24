@@ -88,8 +88,8 @@ working week and tone-and-imagery page
    delivers; write delivery promises as working days, and say
    whether the weekend counts. Keep Friday 12:30 to 14:00 clear of
    sends and asks.
-7. **Bilingual and Arabic.** A social piece is English alone unless the
-   brief asks for Arabic. Write Arabic as its own piece, formal MSA
+7. **Bilingual and Arabic.** A social piece carries the
+   languages the client chose (5bf). Write Arabic as its own piece, formal MSA
    unless the client asked for a dialect ([Arabic
    craft](../frameworks/arabic-craft.md)); set the address
    rule ([address and gender](../frameworks/arabic-address-gender.md)); every

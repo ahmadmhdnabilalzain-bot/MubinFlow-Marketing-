@@ -11,7 +11,7 @@ Destination: phone call (dispatch answers 07:00 to 22:00)
 Figures are invented for teaching, not benchmarks. Method:
 [Search build](../../playbooks/google-ads-build.md).
 
-The brief for this case asks for Arabic as well as English (4yz).
+The client in this case chose Arabic and English (5bf).
 
 ## Every setting chosen
 

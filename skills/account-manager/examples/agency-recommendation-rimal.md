@@ -142,8 +142,8 @@
   a stamp maker (printing and making the stamp are not included);
   website 2,000 once. We never host a site: with a host you connect it
   there; with none yet you get the site as a zip and we connect it
-  when you have one (4qt). WhatsApp and email marketing are not
-  offered now.
+  when you have one (4qt). We do not offer WhatsApp or email
+  marketing.
 - Work that makes no piece (set up, a claims sheet) is
   priced by the operator's price screen, in each tier. The sums are
   not forced to equal pieces.

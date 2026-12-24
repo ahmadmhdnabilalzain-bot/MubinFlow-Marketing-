@@ -24,19 +24,20 @@ Ask them of every asset that shows a person or a place. A "no" or an
    official page gives for city settings, "respectful but not
    mandatory" [S4002]; covered sleeves too is the safe default for a
    mass audience [judgment].
-2. **National dress, if shown**: a man's kandura with a ghutra held by
-   an agal, or a woman's abaya with a sheyla, is drawn correctly. The
-   tells to look at [judgment; unverified against a page]: the agal
-   is a black double cord that sits on top of the ghutra at the
-   crown, not behind or under it; the ghutra covers the head evenly
-   and falls to both shoulders, not one; the kandura is a plain
-   ankle-length robe, its collar closed or with a short tassel; the
-   sheyla covers the hair without gaps and does not slip. A model
-   often gets these wrong, and a wrong garment is worse than none.
-   Refuse a wrong garment; do not accept "close". Where the brand
-   sheet does not describe the dress, the client's contact confirms
-   it, as their own choice, because the regional variants are many;
-   failing that, leave national dress out.
+2. **National dress**: on a generated person it is a refusal, whatever the
+   drawing: no kandura, ghutra and agal or abaya and shayla, and nobody
+   presented as Emirati. **On a client's own people**: a man's kandura with a
+   ghutra held by an agal, or a woman's abaya with a sheyla, is drawn
+   correctly. The tells to look at [judgment; unverified against a page]: the
+   agal is a black double cord that sits on top of the ghutra at the crown, not
+   behind or under it; the ghutra covers the head evenly and falls to both
+   shoulders, not one; the kandura is a plain ankle-length robe, its collar
+   closed or with a short tassel; the sheyla covers the hair without gaps and
+   does not slip. A model often gets these wrong, and a wrong garment is worse
+   than none. Refuse a wrong garment; do not accept "close". Where the brand
+   sheet does not describe the dress, the client's contact confirms it, as
+   their own choice, because the regional variants are many; failing that,
+   leave national dress out.
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
    offering or taking food or a gift is avoided where the shot allows
@@ -124,7 +125,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - Emirati dialect and standard Arabic carry different tones; the brand
   sheet names which [judgment]. A voice in the wrong register is
-  `VOICE-REG`.
+  `VOICE-REG`. A generated Emirati-dialect voice in an ad is refused.
 - Names of people and places: where the brand sheet does not give the
   pronunciation, an automated check confirms it. A transcript shows the
   transcriber's reading, not the voice's.
@@ -135,8 +136,9 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - A mass-audience reel or poster: the conservative reading of each
   question; leave out contact, alcohol and national dress.
-- A brand whose sheet shows the dress or the greeting: the sheet
-  governs, once the client's person has confirmed it in writing.
+- A brand whose sheet shows the dress (on its own people) or the
+  greeting: the sheet governs, once the client's
+  person has confirmed it in writing.
 - A scene of a business meeting: the greeting is a smile or a hand on the
   chest unless the sheet says otherwise [S18620].
 - A health, finance or property piece: the sector row first, then route
