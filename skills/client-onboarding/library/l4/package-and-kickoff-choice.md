@@ -29,4 +29,5 @@ email; questions are asked once, and the client answers in writing.
 - A call for one decider adds delay and we hold none.
 - Offering a second service before the first is proven buries a
   first-time client in tasks.
+Trap: choosing by habit instead of the client's goal.
 Sources: none read for this topic; every rule is [judgment].
