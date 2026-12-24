@@ -626,6 +626,12 @@
 "line": 13,
 "says": "60 to 75",
 "becomes": "holds"
+},
+{
+"file": "skills/business-kit-designer/scripts/doc-checks.mjs",
+"line": 53,
+"says": "Code passes 45 to 90.",
+"becomes": "Pass 45 to 75."
 }
 ]
 },
@@ -2410,6 +2416,33 @@
 "line": 41,
 "says": "24 floor, aim 44.",
 "becomes": "On phones 44 is the minimum."
+}
+]
+},
+{
+"question": "How thick must a spine be to carry text?",
+"answer": [
+"Only what the printer confirms; with no figure, above about 5",
+"mm."
+],
+"condition": [
+"A thinner spine may carry text when the printer says so in",
+"writing."
+],
+"authority": "Brochure library, the stricter of two studio judgments",
+"date": "2026-12-24",
+"places": [
+{
+"file": "skills/business-kit-designer/frameworks/brochure-library.md",
+"line": 68,
+"says": "Above about 5 mm.",
+"becomes": "No change."
+},
+{
+"file": "skills/business-kit-designer/scripts/print-checks.mjs",
+"line": 56,
+"says": "Code allows text from 3 mm.",
+"becomes": "5 mm unless the printer agrees."
 }
 ]
 }
