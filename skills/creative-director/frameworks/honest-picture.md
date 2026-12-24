@@ -100,9 +100,9 @@ own villa with a staff member.
 - The cold-air reading on the thermometer is a claim: it is shown only if
   the reading was real on the day.
 - If the client wants "real", the client films a live job with the
-  customer's written consent and let the technician be the technician; the scene
-  is then documentary, and the customer's line is cut only at the end of the
-  thought.
+  customer's written consent and lets the technician be themselves; the
+  scene is then documentary, and the customer's line is cut only at the end
+  of the thought.
 
 ## Failure modes
 

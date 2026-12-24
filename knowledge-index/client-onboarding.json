@@ -144,7 +144,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"c1bfdf05a5",
+   "hash":"2661e2f784",
    "tags":[
    "client's","pitfalls","tools","forms","reading","sharing","folder",
    "product"
@@ -157,12 +157,12 @@
    [48,2,"Project tool (Asana or similar)"],
    [55,2,"Dashboards (Looker Studio)"],
    [63,2,"Messaging (WhatsApp, email)"],
-   [73,2,"Platform admin screens"],
-   [86,2,"Failure modes"]
+   [72,2,"Platform admin screens"],
+   [85,2,"Failure modes"]
   ]},
   {"file":
    "uae.md",
-   "hash":"927e1b0039",
+   "hash":"9f6b1a58d5",
    "tags":[
    "arabic","licence","name","contact","record","client","date","file"
   ],"sections":[
@@ -1313,14 +1313,14 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"e5ba441d8f",
+   "hash":"5b4d02744f",
    "tags":[
    "dates","note","client","first","pack","confirm","answers","approver"
   ],"sections":[
-   [1,1,"Playbook: the kick-off note and the client's optional c…"],
+   [1,1,"Playbook: the kick-off note"],
    [8,2,"Who does what"],
    [17,2,"Order of work"],
-   [33,2,"The preparation pack (one page plus the script)"],
+   [33,2,"The preparation pack (one page)"],
    [56,2,"The note, in order"],
    [67,2,"The note's words (tune to the reader)"],
    [90,2,"The nervous client"],
@@ -1348,9 +1348,9 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"7b80cf18f2",
+   "hash":"52782e6e68",
    "tags":[
-   "platform","done","client","frameworks","asset","audit","plan","read"
+   "done","platform","client","frameworks","asset","audit","plan","read"
   ],"sections":[
    [1,1,"Playbook: platform set-up and tracking audit, brief to …"],
    [17,2,"Steps"],
@@ -1378,7 +1378,7 @@
   ]},
   {"file":
    "regulated-launch-path.md",
-   "hash":"890abf639d",
+   "hash":"1086034332",
    "tags":[
    "date","permit","worked","days","step","path","gate","number"
   ],"sections":[
@@ -1387,12 +1387,12 @@
    [32,2,"The rule that governs everything"],
    [40,2,"Step 1: write the gates as dated rules"],
    [68,2,"Step 2: build the path backward from the public date"],
-   [93,2,"Step 3: move the wished date, in words"],
-   [107,2,"Step 4: the deputy rule for an absent approver"],
-   [119,2,"Step 5: the access and data rows that feed the path"],
-   [134,2,"Step 6: the risk register"],
-   [143,2,"The one message"],
-   [150,2,"Failure modes"]
+   [94,2,"Step 3: move the wished date, in words"],
+   [108,2,"Step 4: the deputy rule for an absent approver"],
+   [120,2,"Step 5: the access and data rows that feed the path"],
+   [135,2,"Step 6: the risk register"],
+   [144,2,"The one message"],
+   [151,2,"Failure modes"]
   ]},
   {"file":
    "remove-a-former-agency.md",
@@ -1460,16 +1460,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"8451a712e1",
+   "hash":"031f41c5bf",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
    [20,2,"Steps"],
-   [114,2,"Decision points"],
-   [125,2,"Quality gate"],
-   [131,2,"Failure modes"],
-   [140,2,"Choosing"]
+   [115,2,"Decision points"],
+   [126,2,"Quality gate"],
+   [132,2,"Failure modes"],
+   [141,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1483,7 +1483,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"cd49b8fd29",
+   "hash":"3897b00b1f",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

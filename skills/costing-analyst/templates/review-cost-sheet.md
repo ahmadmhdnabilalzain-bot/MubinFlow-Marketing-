@@ -37,9 +37,10 @@ Total USD. No price, no margin, no flag (pricing is parked, 4qq,
 ## How the cost moves
 Cost if every post is a picture; as assumed; if every post is a film.
 
-## Apart, at cost, not multiplied
-Ad spend; permits; third-party licences; printing: each a figure with
-its quote, its date and validity, or "none". Never inside the total.
+## Apart, not multiplied
+Ad spend; permits; third-party licences; printing, at cost; outside
+talent and shoots at + 20% (4hp): each a figure with its quote, date
+and validity, or "none". Never inside the total.
 
 ## Unverified and assumptions
 Every `[unverified]` rate and each assumption (90% pass rate, mix,

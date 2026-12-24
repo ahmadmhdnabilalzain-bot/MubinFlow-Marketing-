@@ -68,7 +68,7 @@
   `platform-specs`.
 - Language: ar.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
-- Headline: "أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال."
+- Headline: «أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال.»
 - Body:
   > أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
   > لمتابعته: {{4}}.
@@ -127,7 +127,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
   - Case of: `creative-brief` v1.
   - Hook as written: en "Hi {{1}}, your Rimal order {{2}} has shipped."; ar
-    "أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال."
+    «أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال.»
   - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_flow_ramadan_wa2_en`, `rim_flow_ramadan_wa2_ar`
   - Case of: `creative-brief` v1.

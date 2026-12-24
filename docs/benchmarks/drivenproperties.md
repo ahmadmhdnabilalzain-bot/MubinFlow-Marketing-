@@ -95,17 +95,17 @@ Capability, agent and tool, verdict, and what closes a gap:
   client's footage or photographs. With footage: film-editor assembles,
   colourist grades, sound-designer adds music (ElevenLabs music), end card
   by motion-design. Close (editing path exists; nothing run on a real
-  tour yet). From photographs only: generation-specialist on Seedance 2.5
-  image-to-video, per-room push-ins of 4 to 8 s. Close to Gap: a
+  tour yet). From photographs only: generation-specialist on Muse Video 2
+  or Happy Wan, per-room push-ins of 4 to 8 s. Close to Gap: a
   60-second tour of one coherent home needs the same rooms held across
   shots; the pack says the real photograph is the source and a
   visualisation is labelled. Test: one 8-shot tour from 8 photographs.
 - CGI virtual staging (furniture appearing in an empty room):
-  generation-specialist (Nano Banana 2.1 to furnish the still, Seedance
-  2.5 for the build-in) plus compositor. Close. Must keep the room's
-  geometry; label as visualisation.
+  generation-specialist (Nano Banana 3 to furnish the still, Muse Video 2
+  or Happy Wan for the build-in) plus compositor. Close. Must keep the
+  room's geometry; label as visualisation.
 - Off-plan CGI render fly-through (waterfront towers, boat, water):
-  blender (3D) or Seedance 2.5 text-to-video. Gap for a true tower from
+  blender (3D) or Muse Video 2 or Happy Wan. Gap for a true tower from
   the developer's plans (needs the CAD or renders); Close for a generic
   one.
 - CEO speaking to camera, walking take, English, captions: needs the
@@ -113,8 +113,8 @@ Capability, agent and tool, verdict, and what closes a gap:
   motion-design. Can today for the edit, captions and end card; the
   person must be filmed. As an AI character: generation-specialist
   speech-to-camera playbook; the pack warns this fails most often at
-  first attempt. Gap for a 50 s continuous walking take with synced lips,
-  a named real executive, a thobe and ghutra folds.
+  first attempt. Gap for a 50 s continuous walking take with speech and a
+  named real executive (never generated).
 - Captions burned in, Latin: motion-design plus film-editor. Can today.
 - Arabic captions and Arabic type: arabic-editor review plus motion-design
   overlay (Arabic lettering is not asked of the film model). Can today for
@@ -122,8 +122,9 @@ Capability, agent and tool, verdict, and what closes a gap:
 - Logo watermark, QR end card, logo reveal: graphic-designer plus
   motion-design. Can today.
 - Music bed (piano and strings, lo-fi, funk groove): sound-designer on
-  ElevenLabs music. Close: licensed-track feel is unproven; no track is
-  matched to cuts at 118 BPM yet.
+  ElevenLabs music, once the plan that covers agency use is in place.
+  Close: licensed-track feel is unproven; no track is matched to cuts at
+  118 BPM yet.
 - English voice-over, warm female or male: sound-designer on ElevenLabs
   voice. Can today for English; human or synthetic is not told by ear.
 - Interview series (studio set, glitch title, two people talking):
@@ -131,22 +132,23 @@ Capability, agent and tool, verdict, and what closes a gap:
   lip-sync across 110 s.
 - Caption copy, 700 characters, brochure register: copywriter. Can today.
 - Carousels (aerial city photograph with headline, 3D render with
-  logos): graphic-designer with Nano Banana 2.1 or the client's
-  photograph. Close; the sky headline over a real aerial needs the
-  photograph.
+  logos): graphic-designer with a generated picture (Nano Banana 3, Flux
+  3.1 or Muse Image 2) or the client's photograph. Close; the sky headline
+  over a real aerial needs the photograph.
 
 ## People as AI characters
 
-- CEO or executive pieces: the character must hold one face, beard,
-  ghutra and kandura folds, hands that gesture while walking, a Gulf
-  English accent and lip-sync over 45 to 75 s, in one unbroken take.
-  Today: not proven; use a real recording. A named real executive is
-  not generated at all (consent and likeness).
+- CEO or executive pieces: a named real executive is not generated (consent
+  and likeness); use a real recording. An invented character must hold one
+  face, beard, hands that gesture while walking and speech made in the shot
+  (no lip-sync tool) over 45 to 75 s; it is never put in Emirati national
+  dress or presented as Emirati. Today: not proven.
 - Presenter in the interview set: face and lip-sync across 110 s, two
   speakers; a studio set to be generated or built. Gap.
 - Brand film heritage scenes (boy with flag, family, kids): short, no
-  speech; Close with Seedance 2.5 (the account's own film already
-  reads as AI).
+  speech; Close with Muse Video 2 or Happy Wan (the account's own film
+  already reads as AI). We generate nobody in Emirati national dress or
+  presented as Emirati; a client may supply their own Emirati people.
 
 ## Needs real filming or the client's real things
 

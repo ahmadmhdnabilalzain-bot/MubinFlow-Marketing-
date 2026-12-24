@@ -8,7 +8,8 @@ Use when a client asks for a named track, a library track for
 broadcast or paid media, or a re-recorded song. Do not use for the
 agency's own generated music: that is an API line
 ([ElevenLabs](../../../elevenlabs/SKILL.md)); its commercial terms
-are read there, not here.
+are read there, not here. No generated music goes into a client piece
+until the plan that covers agency use is in place.
 
 ## What a recording needs
 
@@ -49,7 +50,7 @@ A paid library account is `needs the owner`.
 ## Choosing
 
 - **Library, social tier**: fits organic and paid social; why not
-  a label track: ten times the cost for no extra reach.
+  a label track: far dearer for no extra reach [judgment].
 - **Library, extended tier**: fits a TV or cinema spot.
 - **Label track, both licences**: fits only when the song is the
   idea; it does not fit a short flight.

@@ -27,7 +27,8 @@ reasoning, not by script. No reply is drafted per case (4rq).
   service with its own chat. Give the link to that service's own chat,
   `/start?service=<id>` with the id website, logo, social-content, seo-geo or
   social-campaigns; never handle it here and never quote a price (4rk, 4qq).
-- **A third round, or a third set of concepts**, is not given (4qr, 4rq).
+- **A further round** (a second on a social piece, a third on a website or
+  logo), or a third set of concepts, is not given (4qr, 5ba, 4rq).
 
 ## The pick
 

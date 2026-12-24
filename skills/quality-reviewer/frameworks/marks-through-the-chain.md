@@ -117,8 +117,8 @@ store.
    (kept, dropped, rewritten), visible label (intact, cropped,
    lost), date, reviewer. Result of the first run: to measure.
 
-If a hop drops the credentials, write it once in `tools.md` for the
-host and tell the operations manager; do not stop the piece.
+If a hop drops the credentials, note it once in the review record
+and tell the operations manager; do not stop the piece.
 
 ## 6. Mini-example
 

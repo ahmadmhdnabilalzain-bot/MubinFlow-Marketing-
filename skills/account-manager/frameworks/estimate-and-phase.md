@@ -60,7 +60,6 @@ Specialists replace these with their own numbers; they are not rates.
 | Short reel from supplied footage, 30 to 45 s | 6 to 10 |
 | Landing-page copy, one page, two languages | 5 to 8 |
 | Monthly report with commentary | 6 to 10 |
-| Media-owner outdoor artwork set, three sizes | 6 to 9 |
 
 ## Triage when the team is full
 
@@ -74,13 +73,15 @@ Ask: new landing page, quote form rebuild, Arabic and Urdu versions and
 an email series (not sold: the client's own task). Specialists' likely
 hours: 40 for page and form, 12 for Arabic, 10 for Urdu; account and PM
 time 12.
+Phase 1: page, form and Arabic
 (52 plus 6 account hours = 58); measure: form completion; decision in
-four weeks. Phase 2: Urdu and emails. Khalid sees the order and the
+four weeks. Phase 2: Urdu; the emails stay the client's own task. Khalid sees
+the order and the
 gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 
 ## Failure modes
 
-- A fixed price on a vague scope. Detect: no counts in the quote.
+- A fixed price on a vague scope. Detect: no counts in the order.
 - No hours for waiting on the client. Detect: dates with no approval time.
 - Phase 1 that is not shippable alone. Detect: it needs Phase 2 to work.
 
@@ -91,10 +92,9 @@ gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
   range.
 - Team full: apply the triage; drop or defer scope, never compress
   review.
-- Client wants a fixed price on unknown scope: offer a discovery phase
-  first at the cost sheet price.
-- Rush: priced by the cost sheet's own rule for faster delivery; not
-  absorbed.
+- Client wants a fixed price on unknown scope: offer the nearest fixed
+  service; no discovery phase is sold or priced by hand.
+- Rush: no rush fee is sold; give the earliest date that holds.
 
 ## Traps
 

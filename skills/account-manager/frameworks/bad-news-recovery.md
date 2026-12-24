@@ -63,13 +63,14 @@ Recovery ladder:
 1. Acknowledge within the hour.
 2. Contain and fix; show the fix.
 3. Make the client whole in kind (redo, re-run, correct, extend).
-4. Offer compensation only with the Managing Director's sign-off [judgment].
+4. No compensation, credit or money: our fault means we redo the work free
+   and say so in writing.
 5. Follow up 7 days later and 30 days later with proof.
 
 ## Wrong price in a live advert: options with arithmetic
 
 A retail advert showed the wrong price and orders were taken. Do the
-sums before the call; the figures are the client's, the decision is
+sums before you write; the figures are the client's, the decision is
 the client's, and the compliance pack's checks read cancellation
 (see [compliance](../../compliance/SKILL.md) for consumer-offer
 rules; you give no legal view).
@@ -127,8 +128,7 @@ hours before the Social Media Manager caught it.
 - Missed target from market change: the number, the cause and the plan
   to recover; not a re-forecast to hide the miss.
 - Error costing the client money: offer a remedy in scope, time or
-  re-delivery; price is not reduced, and the managing-director agent
-  settles any remedy beyond that.
+  re-delivery; price is not reduced and nothing beyond that is offered.
 - Public mistake: use the crisis desk and holding line
   ([crisis desk](../library/m11/client-crisis-desk.md)).
 

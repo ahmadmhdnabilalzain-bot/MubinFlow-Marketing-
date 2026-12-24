@@ -21,16 +21,13 @@ Read 2026-12-11. Method: read-only connector calls, no generation.
   extend continues the first, the rest are references);
   audio_references (10, each 2 to 45 seconds).
 
-Written into `packages/media-gen/src/hf-happy-wan.ts`, a typed request
-with tests.
+The typed request file written from this has since been removed.
 
 ## Not found
 
 - The field names of the REST body at `api.higgsfield.ai/<endpoint>`.
   The developer pages do not document either model, so the connector's
-  names are not confirmed to match. For that reason the file builds the
-  connector-shaped request only and is not wired to a paid call; the
-  `needs` refusal in `hf-rows-film-c.ts` stays until a page or a
-  read-only quote answer names the REST fields.
+  names are not confirmed to match. No paid call should be built on them
+  until a page or a read-only quote answer names the REST fields.
 - An exact price per size and length: the console shows a starting
-  rate only, so the file reports a floor, never a quote.
+  rate only, so report a floor, never a quote.

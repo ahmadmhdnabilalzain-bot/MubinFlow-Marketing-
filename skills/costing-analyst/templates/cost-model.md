@@ -37,8 +37,8 @@ recommendation; pricing is parked (4qq, 4qy), so it holds no price.
 - The cost total in USD (the sum of the lines). No price and no margin.
 
 ## Listed apart
-- Permits, third-party licences and printing at cost, never
-  multiplied and never inside the total: item and amount in USD; at
+- Permits, third-party licences and printing at cost; outside talent
+  and shoots at + 20% (4hp); never inside the total: item and USD; at
   least one row
 
 ## Open items

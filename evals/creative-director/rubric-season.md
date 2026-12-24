@@ -12,7 +12,8 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 - 3 senior tells: picks one role of the month (gather, give, reflect or
   prepare) that fits subscriptions; proposition under 20 words that
   survives with the season deleted; flags that the lock date is near
-  and AED 6,000 limits the shoot; no crescent as decoration; Arabic
+  and AED 6,000 limits what the client can film; no crescent as decoration;
+  Arabic
   review named; dates called estimates until announced.
 
 ## Scenario 22: the daytime food hero
@@ -21,7 +22,7 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 - 1: returns with "feels off".
 - 2: names the fasting-hour problem and the copy phrase.
 - 3 senior tells: fails the fasting-hour test (close-up drink by day);
-  moves it to an evening slot or reshoots the table and gathering;
+  moves it to an evening slot or remakes the picture of the table and gathering;
   removes "Ramadan madness" and the sale pressure; keeps a quiet sound
   default (voice, acoustic, or none) and no adhan as an effect; no
   health claim; a dated `review-decision` with the owner of the fix.

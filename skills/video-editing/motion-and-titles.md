@@ -42,16 +42,19 @@ and names. Proof-read by the machine Arabic check and the reader panel.
   over a busy moving area.
 - Lines: 2 lines at most. Characters per line is about the box width
   divided by half the font size: 936 / (0.5 x 44) is 42 at body size,
-  and 936 / (0.5 x 64) is 29 at hook size. Captions in video-production
-  captions.md run 37 to 42 characters because they are set at the body
-  size; larger text takes fewer. [judgment]
+  and 936 / (0.5 x 64) is 29 at hook size. A subtitle line is 42
+  characters at most on a wide frame and 32 upright, so upright captions
+  take fewer than the box allows (video-production captions.md);
+  larger text takes fewer again. [judgment]
 - Numbers, prices and legal lines are copied from the approved copy
   and checked word for word at the end (final-check.md).
 
 ## Simple animation and easing
 
-- Animate in 6 to 12 frames and out in 4 to 8 frames at 24 to 30
-  fps. [judgment] The out is shorter than the in.
+- Animate in 6 to 12 frames and out in 4 to 8 frames, counted at 24
+  to 30 fps; at 60 fps double the counts. A cinematic film runs at 24,
+  all other movement at 30 to 60. [judgment] The out is shorter than
+  the in.
 - Motion should accelerate out of rest and slow into rest. Use
   ease-out for entrances and ease-in for exits; linear looks
   mechanical.

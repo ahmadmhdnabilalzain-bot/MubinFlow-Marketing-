@@ -42,7 +42,7 @@ as data); the route's scope variables
    from [run counts](../frameworks/service-run-counts.md).
 
 ## Decision points
-- Reference links not readable: price from the brief and say so.
+- Reference links not readable: cost from the brief and say so.
 - The client asks for less: change the scope, never the price.
 - Work trends past the estimate for extra pages or languages: the
   client places and pays a new order first; the desk never adjusts a

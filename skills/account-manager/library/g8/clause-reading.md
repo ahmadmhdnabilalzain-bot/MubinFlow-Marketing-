@@ -29,14 +29,15 @@ is not drafting: you spot, explain and route.
    ([AI talk-tracks](ai-talk-tracks.md)).
 6. Exclusivity and non-compete: a competitor ban; limit by category,
    term and fee.
-7. Termination: for convenience on notice; for cause with a cure
-   period; fees up to the date and for non-cancellable costs.
+7. Termination: the client may ask for convenience on notice; we offer no
+   notice period or cancellation right (payment in advance is final); where
+   the law gives one, it prevails; for cause, a cure period.
 8. Confidentiality: mutual, with a term; carve-outs for law.
 9. Data protection: roles, purposes, sub-processors, breach notice.
 10. Spec work and revisions: caps on rounds and unpaid pitching.
 11. Governing law and forum: onshore courts, a free-zone court or
     arbitration; ask what the client's rules require.
-12. SLAs and credits: realistic response times; no uncapped credits.
+12. SLAs and credits: realistic response times; no service credits.
 
 ## Method
 
@@ -52,7 +53,7 @@ with a recommendation to the managing director agent. Never agree to
 | Uncapped liability | Cap at fees | Silence invites loss |
 | All IP at signing | On full payment | Pre-payment transfer risk |
 | 90-day terms | Paid before work | A cash gap hurts |
-| One-sided termination | Mutual | Lock-in without cover |
+| Termination for convenience | Decline | Payment is in advance |
 
 The trap: treating a client's template as non-negotiable. Most
 negotiate; the cost of asking is small.

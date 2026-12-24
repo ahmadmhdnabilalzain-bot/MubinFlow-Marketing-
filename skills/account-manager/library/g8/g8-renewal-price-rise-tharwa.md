@@ -10,7 +10,8 @@ AED 18,000 per period, term ending 31 March. Uses [renewal](renewal.md),
 ## Calendar
 
 The term ends on 31 March, so T-120 is 1 December: health check. T-90
-(31 December): owner call and draft price. T-75 (15 January): QBR. T-60
+(31 December): written note; price stays the owner's. T-75 (15 January): QBR.
+T-60
 (30 January): proposal. T-30 (1 March): signature. The Ramadan period
 may fall inside; the account manager moves the signature call earlier.
 
@@ -35,7 +36,7 @@ The sponsor asks for 5%. The account manager asks "how would we make this
 work for the budget you have?" and offers B or C. The rate is the sheet
 price (the owner's fixed price, 4ml) and is not traded, whatever the term: a
 longer term earns no lower fee. What moves is scope, timing or format. The
-managing-director agent settles any exception; none is offered first.
+There is no exception, and no agent sends this example to a client.
 
 ## What the example shows
 

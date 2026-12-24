@@ -115,7 +115,7 @@ languages).
 
 Worked example, Sahaab Skin Clinic (fictional): a concept on first
 visits for acne. Arabic version: a woman in her thirties talks to
-camera in a clear UAE register ("بشرتك تستحق خطة واضحة" - your skin
+camera in clear Modern Standard Arabic ("بشرتك تستحق خطة واضحة" - your skin
 deserves a clear plan), on-screen text mirrored, and the doctor's
 sign-off logged before release. English version: a different
 structure, a short Q and A with the clinic's nurse. Each is reviewed

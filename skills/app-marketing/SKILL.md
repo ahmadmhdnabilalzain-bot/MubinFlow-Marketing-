@@ -16,7 +16,8 @@ description: >-
 
 Scope: how an app is found, installed, measured and kept, for the PPC,
 SEO, CRM and CRO agents. Platform documentation was read on the live
-web on 2026-12-10; vendor help centres that blocked access are named
+web on 2026-12-10 and 2026-12-14; vendor help centres that blocked access are
+named
 as unread in the files. Metric definitions live in
 [measurement](../measurement/SKILL.md); policy and consent law in
 [compliance](../compliance/SKILL.md); culture and calendar in
@@ -36,9 +37,10 @@ as unread in the files. Metric definitions live in
 ## Acting alone
 
 This pack gives practice, not permission. An agent reads consoles and
-reports, drafts listings, keyword sheets, creative briefs and event plans,
-and prepares them for release. Push and paywall files are advice only: not a
-service we sell. Arabic text passes the Arabic gate
+reports and drafts ad creative briefs. App store work (listings, keywords,
+page variants, in-app events) is advice only, as it is not on our list of
+services (4vi); push and paywall files are advice only too. Arabic text passes
+the Arabic gate
 (`packages/arabic-check`, with its second model check); a reader panel is an
 extra read and passes nothing alone. Submitting an app version, publishing a
 listing, an event or a test, starting or changing paid campaigns, and
