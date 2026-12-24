@@ -27,9 +27,9 @@ seconds, then fit the seconds.
   above 5 it needs motion inside the shot. [judgment]
 - **Hold**: allow 0.5 to 1 second on the final beat for the eye to
   land.
-- **Reading speed**: on-screen text must be read at about 3 words a
-  second; a 9-word line needs 3 seconds. Arabic text is no faster;
-  count the same. [judgment]
+- **Reading speed**: on-screen text reads at about 2.5 words a second in
+  English (3 at most) and 2 in Arabic, so a 9-word line needs about 4
+  seconds. [judgment]
 - **Dead air**: a silent gap over 1 second without a visual reason
   is cut.
 
@@ -91,5 +91,5 @@ State in the brief why the model fits and why the nearest does not.
 
 ## Quality gate
 
-Beat sheet attached; seconds fitted to beats; text read at 3 words a
-second; muted run checked; seam checked for any loop.
+Beat sheet attached; seconds fitted to beats; text read at 2.5 words a
+second (Arabic 2); muted run checked; seam checked for any loop.

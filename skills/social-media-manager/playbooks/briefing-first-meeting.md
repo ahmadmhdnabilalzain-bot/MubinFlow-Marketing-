@@ -292,10 +292,9 @@ Ask: "For the reels: animated graphics, realistic video, or a mix?"
 Explain each in one line when asked: graphics are clean and fast and
 are safe for claims; realistic video feels like a shoot; mixed uses
 real material where it matters and graphics around it. Offer the
-nearest honest option when his wish is a real product on screen.
+nearest honest option when he wants a real product on screen.
 
 ### 24. Stories, and anything else
 
-Every piece is also shared as a story (4ul): say so once. Close with one open
-question: "Anything I should know that I have not
-asked?" The best brief often hides in the answer.
+Every piece is also a story (4ul): say so once. Then ask: "Anything I
+should know that I have not asked?" The best brief often hides there.
