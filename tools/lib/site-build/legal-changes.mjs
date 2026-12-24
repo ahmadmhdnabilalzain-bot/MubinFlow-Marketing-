@@ -14,13 +14,13 @@ const gone = (c) => `website-copy legalChanges: ${c.page} (${c.language}): `
 
 /** { copy, faults }: the copy as it is to be built. */
 export function withLegalChanges(copy, approved) {
-  const pages = copy.pages.map((p) => ({ ...p }));
+  const pages = structuredClone(copy.pages);
   const faults = [];
   for (const c of copy.legalChanges ?? []) {
     const page = pages.find((p) => keyOf(p.path) === c.page);
-    const text = page?.[c.language];
-    if (!text?.includes(c.from)) faults.push(gone(c));
-    else if (approved) page[c.language] = text.replace(c.from, () => c.to);
+    const text = page?.text[c.language];
+    if (!text?.body.includes(c.from)) faults.push(gone(c));
+    else if (approved) text.body = text.body.replace(c.from, () => c.to);
   }
   return { copy: { ...copy, pages }, faults };
 }

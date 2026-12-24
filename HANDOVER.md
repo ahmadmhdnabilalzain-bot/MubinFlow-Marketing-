@@ -101,8 +101,8 @@ Nobody signs, types his words or adds a lift for him.
     client's host is held anywhere; hand-over page seen on screen.
   - 2f5rwAjX4aSJX9bUFR `claude/w-small-code-2`; 2epE5YNCzt3FJdsaDp
     `claude/w-code-service`; 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`.
-  - 2fWXkXg29aMe7hKANq `claude/w-language-copy`: NOT to be joined until
-    its site tests are green (12 broke when it was tried).
+  - 2fWXkXg29aMe7hKANq `claude/w-language-copy`: slices 1 and 2 joined
+    (19a27a1c3e); slice 3, the writer writes only the languages chosen.
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the
   repository is public).
 - TRUE COST of a prepared 30-second film: a little over 13 US dollars,

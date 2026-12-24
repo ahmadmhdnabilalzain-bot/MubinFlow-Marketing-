@@ -48,17 +48,17 @@ test('exact words are put in by one call, and nothing else moves',
     const doc = await v1();
     const at = contactAt(doc.body);
     const s = seats(() => ({ edits: [{ point: 's1',
-      at: `${at}/seo/titleEn`, from: 'Demo', to: 'Write to us' },
-    { point: 's1', at: `${at}/seo/titleAr`,
-      from: doc.body.pages.find((p) => p.path === '/contact').seo.titleAr,
+      at: `${at}/text/en/seoTitle`, from: 'Demo', to: 'Write to us' },
+    { point: 's1', at: `${at}/text/ar/seoTitle`,
+      from: doc.body.pages.find((p) => p.path === '/contact').text.ar.seoTitle,
       to: 'راسلونا' }], proposals: [PLURAL], ask: [{ point: 's3',
       why: 'Only the client knows it.' }] }));
     const v2 = (await returnedCopy(ORDER, F, back(doc), s)).document;
     assert.deepEqual(s.calls, ['edits-v2']);
     assert.deepEqual(s.gated.map((l) => l.ar), ['راسلونا']);
     const page = v2.body.pages.find((p) => p.path === '/contact');
-    assert.equal(page.seo.titleEn, 'Write to us');
-    assert.equal(page.seo.titleAr, 'راسلونا');
+    assert.equal(page.text.en.seoTitle, 'Write to us');
+    assert.equal(page.text.ar.seoTitle, 'راسلونا');
     assert.deepEqual(v2.body.pages[0], doc.body.pages[0]);
     assert.ok(v2.body.legalChanges.some((c) => c.to === 'حقوقكم'));
     assert.ok(v2.envelope.openItems.some((o) => /s3/.test(o.item)));
@@ -70,8 +70,9 @@ test('the client\'s legal text has no address; only a plural is proposed',
     const { body } = await v1();
     const row = body.pages.findIndex((p) => p.path === '/privacy');
     const open = editable(body).map((t) => t.at);
-    assert.ok(!open.includes(`pages/${row}/arabic`));
-    assert.ok(open.includes(`pages/${row}/seo/titleEn`));
+    assert.ok(!open.includes(`pages/${row}/text/ar/body`));
+    assert.ok(!open.includes(`pages/${row}/text/en/body`));
+    assert.ok(open.includes(`pages/${row}/text/en/seoTitle`));
     const check = answerFaults(F, body, []);
     assert.deepEqual(check({ proposals: [PLURAL] }), []);
     assert.match(check({ proposals: [{ ...PLURAL, to: 'واجباتكم' }] })[0]
@@ -81,7 +82,7 @@ test('the client\'s legal text has no address; only a plural is proposed',
 test('a wrong address, lost words and a broken rule are faults',
   async () => {
     const { body } = await v1();
-    const at = `${contactAt(body)}/seo/titleEn`;
+    const at = `${contactAt(body)}/text/en/seoTitle`;
     const check = answerFaults(F, body, POINTS.slice(0, 1));
     const said = (e) => check({ edits: [{ point: 's1', ...e }] })
       .map((x) => x.fault).join(' | ');
@@ -96,14 +97,14 @@ test('a wrong address, lost words and a broken rule are faults',
 
 test('an edit outlives the parts code makes again', async () => {
   const { body } = await v1();
-  const at = `${contactAt(body)}/seo/titleEn`;
+  const at = `${contactAt(body)}/text/en/seoTitle`;
   const cacheDir = tmp();
   fs.writeFileSync(path.join(cacheDir, 'exact-edits-v2.json'),
     JSON.stringify({ edits: [{ at, from: 'Demo', to: 'Write to us' }],
       proposals: [PLURAL] }));
   const again = reapplied({ cacheDir }, body);
   assert.equal(edited(again, []).pages.find((p) => p.path === '/contact')
-    .seo.titleEn, 'Write to us');
+    .text.en.seoTitle, 'Write to us');
   assert.equal(reapplied({ cacheDir }, again).legalChanges.length, 1);
 });
 
