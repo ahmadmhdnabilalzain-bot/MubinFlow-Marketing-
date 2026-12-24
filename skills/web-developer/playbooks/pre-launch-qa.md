@@ -133,8 +133,10 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
 
 Within 15 minutes: home or landing page loads, one form lead reaches
 the CRM, one tracking preview confirms events, the thank-you state,
-the call button, the language switch. Watch 60 minutes, then at 24
-hours compare event counts with the previous week.
+the call button, the language switch. On our own site watch 60 minutes, then at
+24
+hours compare event counts with the previous week; a client gets these
+checks in the guide (4rz).
 
 ## Failure modes
 

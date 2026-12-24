@@ -49,7 +49,7 @@ Pick the lightest option that carries the idea. [judgment]
 
 - Blender renders the realism; the browser only plays it. [S236]
 - Routes: AV1 and H.264 loops with poster; scrubbed image sequence;
-  dotLottie for flat artwork. [judgment]
+  film-model loops for artwork (5bd). [judgment]
 - A loop is compressed (aim 1.5 MB) and muted with `playsinline`
   ([fallbacks](scene-fallbacks-and-rtl.md)). Done when the loop starts
   on a throttled phone profile without a blank frame.
@@ -82,7 +82,8 @@ Pick the lightest option that carries the idea. [judgment]
 - Smooth scroll: not used (native). Text split: our splitter.
 - Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
-- Flat animation: dotLottie, Rive. [S212]
+- Moving artwork: film-model loops (5bd); dotLottie and Rive only for
+  lettering and menu icons. [S212]
 - Full map: [GSAP to open tools](gsap-to-open-map.md).
 
 ## 5. Loading and performance

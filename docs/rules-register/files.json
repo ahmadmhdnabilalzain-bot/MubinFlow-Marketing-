@@ -108063,7 +108063,7 @@
     "skills/web-developer/library/f4/engineering-build-to-han",
     "doff.md"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "Never overwrite a working app. Before any change: read the ",
@@ -110708,12 +110708,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/no-dead-ends.md",
-   "rules": 9,
+   "rules": 11,
    "kinds": "website",
    "words": [
-    "client does not answer by the date stated. Never idle. ⏎ ",
-    "6. **Never close the job.** It stays open until delivered. ",
-    "A scope"
+    "client does not answer by the date stated (never for the ",
+    "language, the ⏎ concept pick or a client fact). Never ",
+    "idle."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110772,7 +110772,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/scope-and-estimate.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "no VAT and never cost times a number. The estimate lists, ",
