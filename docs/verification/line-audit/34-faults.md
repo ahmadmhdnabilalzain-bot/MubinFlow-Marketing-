@@ -391,3 +391,37 @@ Line numbers are those of the text as read.
   already on file, never the one that asked (a standard fraud route)
   [judgment].
   Why: required a call-back; we make no calls
+- skills/out-of-home/SKILL.md, line 11.
+  Said: playbook for delivering a film to a screen network. Load when
+  Now: playbook for delivering a film to a screen network. Advice only: outdoor
+  adverts are not a service we sell. Load when
+  Why: description offered outdoor delivery as if sold
+- skills/out-of-home/SKILL.md, line 19.
+  Said: moving. It holds the craft and the file rules. It does not hold buying
+  Now: moving. Advice only: outdoor adverts are not on our list of services
+  (4vi); an outdoor size may be shown inside an identity order. It holds the
+  craft and the file rules. It does not hold buying
+  Why: offered outdoor work as if sold; we advise only
+- skills/out-of-home/SKILL.md, line 20.
+  Said: routes, rates or proof of play (see the `uae-media-buying` pack, when
+  merged)
+  Now: routes, rates or proof of play (see the `uae-media-buying` pack)
+  Why: said the media buying pack was still to be merged
+- skills/out-of-home/film-delivery-playbook.md, line 5.
+  Said: Playbook for the film editor and graphic designer.
+  Now: Playbook for the film editor and graphic designer. Advice only: outdoor
+  adverts are not a service we sell (4vi).
+  Why: playbook read as a sold delivery service
+- skills/out-of-home/formats-and-networks.md, line 47.
+  Said: - Network ceilings vary widely: one Swedish list shows
+  Now: - Network ceilings vary widely: one non-UAE list shows
+  Why: named another country's market
+- skills/out-of-home/refresh-and-gaps.md, line 56.
+  Said: - A figure older than a year: re-read the source before using it.
+  Now: - A figure older than 90 days: re-read the source before using it.
+  Why: said a year here and 90 days at the top of the same file
+- skills/out-of-home/static-and-print-files.md, line 17.
+  Said: designer's print framework holds the sourced bands. Ask the printer
+  Now: designer's [print framework](../graphic-designer/frameworks/print.md)
+  holds the sourced bands. Ask the printer
+  Why: pointed to the print bands with no link

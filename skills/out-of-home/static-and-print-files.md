@@ -14,7 +14,8 @@ specific to outdoor.
   finished-art template for bus wraps [S21]. Treat as a default;
   large boards are often supplied at reduced scale [judgment].
 - Resolution at final size depends on viewing distance; the graphic
-  designer's print framework holds the sourced bands. Ask the printer
+  designer's [print framework](../graphic-designer/frameworks/print.md)
+  holds the sourced bands. Ask the printer
   for the figure on each job.
 - Transit artwork 14 days before the flight [S21].
 
