@@ -13,7 +13,7 @@ const mk = (over: Partial<MarketingItem>): MarketingItem => ({
 describe("search ranking", () => {
   it("puts dark tech effects first for a dark, tech brief", () => {
     const ids = top({ mood: ["dark", "tech"], kinds: ["effect"] }, 4);
-    expect(ids).toEqual(expect.arrayContaining(["effect/orb",
+    expect(ids).toEqual(expect.arrayContaining(["effect/film",
       "effect/beams"]));
   });
   it("prefers light effects when quality is light", () => {

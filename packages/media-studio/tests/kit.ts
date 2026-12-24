@@ -2,7 +2,9 @@
 // and small made-up pieces of each route. Nothing here is a real
 // client's; each piece runs a second or less.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { makeGlb } from "../../studio/three-d/tests/glb-fixture";
 import { MARKETING_RENDER_LIMITS } from "@payroll/contract";
 import {
   marketingMemoryFiles, marketingTestClock,
@@ -19,11 +21,16 @@ export function skipReason(): string | null {
   return fs.existsSync(f) ? null : "the studio assets are not fetched";
 }
 
+/** The folder a shot's supplied model is read from: one made-up GLB. */
+export const SHOT_ASSETS = fs.mkdtempSync(path.join(os.tmpdir(), "shot-"));
+fs.writeFileSync(path.join(SHOT_ASSETS, "supplied.glb"), makeGlb());
+
 export function rig(extra = {}) {
   const clock = marketingTestClock("2026-12-06T09:00:00.000Z");
   const files = marketingMemoryFiles(clock.port);
   const media = createStudioMedia({ files, clock: clock.port,
-    newId: () => "11111111-1111-4111-8111-111111111111", ...extra });
+    newId: () => "11111111-1111-4111-8111-111111111111",
+    shotAssets: SHOT_ASSETS, ...extra });
   return { media, files, clock };
 }
 
@@ -100,11 +107,13 @@ export const COMPOSITION = JSON.stringify({
       focus: 1.8, aperture: 8 } }] },
 });
 
-/** A shot: a small red box turning under one light, a second long. */
+/** A shot: a supplied model turning under one light, a second long. */
 export const SHOT = JSON.stringify({
   version: 1, name: "tiny", seed: 1,
   canvas: { width: 90, height: 160, fps: 10, seconds: 1 },
-  objects: [{ id: "box", count: 1, model: { kind: "box", size: [4, 4, 4] },
+  objects: [{ id: "item", count: 1, model: { kind: "glb",
+    file: "supplied.glb", size: 5, licence: "client-supplied",
+    source: "made up for the test" },
     position: [0, 2, 0], spinPerSecond: [0, 90, 0],
     physics: { mode: "none" },
     material: { baseColor: "#cc3333", roughness: 0.5 } }],

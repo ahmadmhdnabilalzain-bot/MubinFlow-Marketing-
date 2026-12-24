@@ -18,7 +18,8 @@ Properties:
 - `text` (text {text, lang}, required): The word, one line; it says which way
   it is read.
 - `outline` (text, required): Path data of the whole word, shaped as one run
-  before the render (vector-kit outlineText), baseline at 0.
+  by our shaper (vector-kit, Noto Sans Bold, 200 units); any other path is
+  refused.
 - `outlineWidth` (number, 1 to 100000, required): Advance of the outline, in
   its own units.
 - `outlineAscent` (number, 0 to 100000, required): Room above the baseline, in

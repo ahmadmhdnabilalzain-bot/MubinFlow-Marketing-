@@ -6,6 +6,8 @@ import type { PropSpec } from './props';
 import { isOptional } from './props';
 import { MARKETING_STUDIO_FONT_PAIR as FONTS } from './fonts';
 import { FAMILIES } from './families';
+import { REFUSED_COMPONENTS } from '../../../tools/lib/own-pieces.mjs';
+import { DRAWN_SUBJECTS, OUTLINE_PROPS, OUTLINE_SHAPES } from './drawn';
 import { skillIntro } from './catalogue-intro';
 import { kindSection, type Entry } from './catalogue-kinds';
 import { validateComposition, format } from './validate';
@@ -34,7 +36,11 @@ function typeOf(s: PropSpec): string {
       const kind = s.kind === 'int' ? 'whole number' : 'number';
       return lo || hi ? `${kind}, ${lo} to ${hi}` : kind;
     }
-    case 'enum': return `one of ${(s.options ?? []).join(' | ')}`;
+    case 'enum': return `one of ${(s.options ?? [])
+      .filter((o) => !(s.name === 'subject'
+        && DRAWN_SUBJECTS.includes(String(o)))
+        && !(OUTLINE_SHAPES.includes(s.name) && o === 'path'))
+      .join(' | ')}`;
     case 'ease': return 'an easing name, see the list above';
     case 'text': return 'text {text, lang}';
     case 'texts': return 'list of text {text, lang}, 1 or 2';
@@ -99,7 +105,8 @@ export function section(def: ComponentDef): string {
     wrap(`Use for: ${m.purpose}`),
     wrap(`Never for: ${m.notFor}`),
     `Languages: ${m.languages.join(' and ')}.`, '',
-    'Properties:', '', ...def.props.map(propLine), '',
+    'Properties:', '', ...def.props.filter((s) =>
+      !OUTLINE_PROPS[m.id]?.includes(s.name)).map(propLine), '',
     `Worked example (frames ${m.example.from} to ${m.example.to}):`, '',
     '```json', exampleClip(def), '```', '',
   ].join('\n');
@@ -114,8 +121,9 @@ export const SKILL_DIR = 'skills/studio-catalogue';
 /** What a family adds to the catalogue, in the order it is written. */
 function entries(f: Family): Entry[] {
   return [
-    ...f.components.map((def) => ({ id: def.meta.id, anchor: def.meta.id,
-      purpose: def.meta.purpose, text: section(def) })),
+    ...f.components.filter((def) => !REFUSED_COMPONENTS[def.meta.id])
+      .map((def) => ({ id: def.meta.id, anchor: def.meta.id,
+        purpose: def.meta.purpose, text: section(def) })),
     ...f.joins.map((d) => kindSection('join', d)),
     ...f.moves.map((d) => kindSection('camera move', d)),
     ...f.finishes.map((d) => kindSection('finish', d)),

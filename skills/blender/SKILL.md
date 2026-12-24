@@ -18,6 +18,13 @@ description: >-
 
 # Blender finishing
 
+**Objects are never drawn in code.** For client work, do not build a
+thing a visitor would name (an object, building, plant, person or
+place) from primitives, scripts or geometry nodes. Ask the picture seat
+for a generated picture or film, or use the client's own picture or a
+generated, scanned or supplied model. The modelling and city pages here
+do not change that: they serve finishing such material.
+
 ## What this pack is for
 
 Every film the agency delivers is finished in Blender, driven by code,

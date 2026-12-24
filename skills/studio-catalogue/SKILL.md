@@ -330,7 +330,7 @@ steps, by family. Open the file of the family you need.
 
 ### Graphics and data
 
-- [gfx-stroke](graphics.md#gfx-stroke): A line, outline or path drawn from
+- [gfx-stroke](graphics.md#gfx-stroke): A line or one of our marks drawn from
   nothing along its length, or a segment that travels along it, with echoes
   that follow at an offset. Arabic lines draw from the right.
 - [gfx-chart](graphics.md#gfx-chart): Bars, a line or a donut that build mark
@@ -394,10 +394,10 @@ steps, by family. Open the file of the family you need.
 
 ### Path and shape morph
 
-- [path-morph](path-morph.md#path-morph): One closed outline turns into
-  another, such as a logo mark into a circle and back. Both are resampled to
-  the same number of points and matched at the start, so the in-between shapes
-  stay clean.
+- [path-morph](path-morph.md#path-morph): One of our fixed outlines, a box or
+  a circle, turns into the other and back. Both are resampled to the same
+  number of points and matched at the start, so the in-between shapes stay
+  clean.
 
 ### Data race
 
@@ -425,13 +425,6 @@ steps, by family. Open the file of the family you need.
 - [ink-edge](stylise.md#ink-edge-finish): Draws ink outlines along the edges
   of the picture, and can flatten the tones under them: a cel or comic-panel
   look.
-
-### Map route and globe arcs
-
-- [geo-route](geo.md#geo-route): A route drawn from one UAE city to another on
-  a flat map, with a dot at its head and both city names in English or Arabic.
-- [geo-globe](geo.md#geo-globe): A globe over the UAE with arcs drawn between
-  its cities, each arc ending on its city, the globe turning slowly.
 
 ### Particles
 
@@ -464,13 +457,6 @@ steps, by family. Open the file of the family you need.
   a checkerboard that fills one colour of squares and then the other. A crisp,
   playful change for retail, tech and product moments.
 
-### Layered 2D character rig
-
-- [puppet](puppet.md#puppet): A flat character made of layers on joints: a
-  hand waves, a head nods, a cloth tail swings and settles. The rig is JSON
-  (joints with pivots and limits, layers hung on joints); the layers may be
-  drawn shapes or pictures from the composition.
-
 ### Baked 2D physics
 
 - [physics2d](physics2d.md#physics2d): Icons drop from above the frame, land,
@@ -498,20 +484,16 @@ steps, by family. Open the file of the family you need.
   picture: a pool of liquid metal, a film of oil, a lava lamp or ink drifting
   in water. The order draws the liquid with a real shader before the film is
   rendered and this plays it; it loops without a seam.
-- [scene-3d](made.md#scene-3d): A lit 3D object over the picture, filmed by a
-  moving camera: a model (bottle, sculpture or block) or a line of extruded
-  type, with the camera orbiting, pushing in or flying a curved path through
-  keys. The order renders the shot with the 3D engine and this plays the
-  frames with their alpha.
+- [scene-3d](made.md#scene-3d): A lit 3D subject over the picture, filmed by a
+  moving camera: the client's own model or a line of extruded type, with the
+  camera orbiting, pushing in or flying a curved path through keys. The order
+  renders the shot with the 3D engine and this plays the frames with their
+  alpha.
 - [pinned-label](made.md#pinned-label): A label pinned to a point of the
   picture while the camera moves over it: the order makes a short clip of the
   plate with the camera drifting, follows your point through that clip with
   the tracker, and the label rides the track. Where the tracker loses the
   point the label is hidden, never held.
-- [puppet-figure](made.md#puppet-figure): A flat character built from five
-  layers on joints (body, head, arm, forearm and a cloth tail) painted in
-  colours you choose: it waves, nods, and the tail swings and settles. The
-  order builds the rig; you give colours and the motion.
 
 ### Reel summary
 

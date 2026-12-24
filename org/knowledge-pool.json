@@ -616,44 +616,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14716667
+   "files": 2765,
+   "bytes": 14700955
   },
   "logo-and-identity/studies": {
    "files": 2260,
-   "bytes": 11280315
+   "bytes": 11280373
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12943652
+   "files": 2527,
+   "bytes": 12939562
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13883226
+   "files": 2696,
+   "bytes": 13879136
   },
   "website/craft": {
-   "files": 1737,
-   "bytes": 11305128
+   "files": 1736,
+   "bytes": 11294063
   },
   "logo-and-identity/craft": {
    "files": 911,
    "bytes": 6193789
   },
   "social-content/craft": {
-   "files": 1608,
-   "bytes": 10553751
+   "files": 1607,
+   "bytes": 10550094
   },
   "seo-geo/craft": {
    "files": 956,
    "bytes": 6632896
   },
   "social-campaigns/craft": {
-   "files": 1694,
-   "bytes": 11152604
+   "files": 1693,
+   "bytes": 11148947
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10189564
+   "bytes": 10190035
   },
   "website/order-steps": {
    "files": 61,
@@ -681,11 +681,11 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289311
+   "bytes": 287528
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538061
+   "bytes": 5538048
   },
   "seo-geo/studies": {
    "files": 835,
@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262305
+   "bytes": 261713
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,31 +701,31 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227281
+   "bytes": 226689
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1319953
+   "bytes": 1320240
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1205574
+   "bytes": 1205861
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1307497
+   "bytes": 1307784
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1251722
+   "bytes": 1252009
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1354171
+   "bytes": 1354458
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1280837
+   "bytes": 1281124
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -13735,10 +13735,10 @@
    "blender": {
     "SKILL.md": [
      "Blender finishing",
-     "Every film the agency delivers is finished in B...",
-     "82b013b6403b8d51",
+     "thing a visitor would name (an object, building...",
+     "b9996078396f6518",
      "craft",
-     10257
+     10663
     ],
     "arabic-and-uae.md": [
      "Arabic and the UAE in Blender work",
@@ -14253,9 +14253,9 @@
     "python-recipes.md": [
      "Tested recipes: bpy 5.3.1, headless",
      "Verified: 2026-12-10 (bpy 5.3.1 on Python 3.13,...",
-     "26181e54149a8d31",
+     "f770c16740a5cb2f",
      "craft",
-     7216
+     7252
     ],
     "render-engines-and-cost.md": [
      "Render engines and cost",
@@ -26036,9 +26036,9 @@
      "najma-website-visuals.md": [
       "Website visuals (`website-visuals`)",
       "taken as it is: a glass tooth sculpture floatin...",
-      "ad86e6941ef26209",
+      "2818a085d592a73b",
       "studies",
-      7305
+      7292
      ],
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
@@ -26755,9 +26755,9 @@
      "website-visuals.md": [
       "Template: website-visuals",
       "The picture plan and set of a website (`LEDGER....",
-      "f45d879c5232cdc3",
+      "811eaecf06f617e0",
       "craft",
-      4465
+      4633
      ]
     },
     "tools.md": [
@@ -28600,9 +28600,9 @@
     "SKILL.md": [
      "Judge standards (generated)",
      "The judge and you work from the same knowledge:...",
-     "1c2e96297374e0a2",
+     "909c6696fe059288",
      "review-bar",
-     1648
+     1935
     ],
     "guidelines.md": [
      "Floor guidelines",
@@ -29116,9 +29116,9 @@
       "mockups.md": [
        "Framework: mock-ups, in the studio and in front...",
        "Verified: 2026-12-14",
-       "f1d42d8423502a9e",
+       "3acb90c892161859",
        "studies",
-       3194
+       3252
       ],
       "naming-and-tagline-lockups.md": [
        "Framework: names, taglines and their lockups",
@@ -32610,9 +32610,9 @@
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
      "Verified: 2026-12-21",
-     "5beadbc9478ef78a",
+     "06d931e323c47730",
      "craft",
-     7287
+     7272
     ],
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
@@ -32624,9 +32624,9 @@
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
      "Verified: 2026-12-21",
-     "67eaa71a75570cb0",
+     "2a1a0e023247f8b3",
      "craft",
-     6992
+     7019
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
@@ -32822,9 +32822,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "0189d8f93016dcef",
+     "0dabdccd00388756",
      "craft",
-     12618
+     12625
     ],
     "animated-data.md": [
      "Animated data",
@@ -32851,9 +32851,9 @@
      "canvas-and-3d-2.md": [
       "Three dimensions and canvas (2)",
       "Techniques 70 to 75 of the [catalogue](index.md...",
-      "d92f0d5cfb29db34",
+      "35a48060bf687139",
       "craft",
-      10499
+      10439
      ],
      "choosing.md": [
       "Choosing and combining catalogue techniques",
@@ -32957,9 +32957,9 @@
     "character-and-rigs.md": [
      "Two-dimensional character and object animation,...",
      "Verified: 2026-12-14",
-     "2e8f9b20d1bc86ab",
+     "7fdb12c60c6abfa3",
      "craft",
-     7718
+     7575
     ],
     "choreography.md": [
      "Choreography and the hierarchy of a frame",
@@ -32971,9 +32971,9 @@
     "code-or-generation.md": [
      "Code or generation: how a shot is made",
      "Verified: 2026-12-14",
-     "e6a7248a94fbd8b2",
+     "3750eaaa4aa3b140",
      "craft",
-     8397
+     8466
     ],
     "compositing-basics.md": [
      "Compositing basics: alpha, mattes, blends, masks",
@@ -32999,9 +32999,9 @@
     "craft-lines.md": [
      "Motion graphics craft lines",
      "Read when planning, animating or judging a reel...",
-     "2b2513ed0e87be71",
+     "d5d4fa8df3ef0e34",
      "craft",
-     11397
+     11410
     ],
     "craft-plates-by-model.md": [
      "Plates and elements by model",
@@ -33020,9 +33020,9 @@
     "device-frames.md": [
      "Device frames, screen replacement and perspective",
      "Read when a screen sits inside a phone, tablet,...",
-     "83171262bdea4053",
+     "2832e1cd153fc83a",
      "craft",
-     6567
+     6633
     ],
     "easing-and-springs.md": [
      "Easing curves and springs",
@@ -33300,9 +33300,9 @@
     "tool-motion-libraries.md": [
      "GSAP, anime.js, three, PixiJS and D3: movement,...",
      "Read when a HyperFrames (or other page-based) p...",
-     "3727fe3e2201484f",
+     "56a32402de5787ec",
      "craft",
-     11824
+     11889
     ],
     "tool-remotion.md": [
      "Remotion: React components rendered to video",
@@ -40926,9 +40926,9 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "9e5d32ad41d46e62",
+     "b7500a90cf2d5857",
      "craft",
-     27813
+     26873
     ],
     "brand.md": [
      "Studio catalogue: Brand",
@@ -40972,13 +40972,6 @@
      "craft",
      7668
     ],
-    "geo.md": [
-     "Studio catalogue: Map route and globe arcs",
-     "Generated from the families of packages/studio...",
-     "c748c2b999f50490",
-     "studies",
-     4077
-    ],
     "graphics-2.md": [
      "Studio catalogue: Graphics and data (part 2)",
      "Generated from the families of packages/studio...",
@@ -40989,9 +40982,9 @@
     "graphics.md": [
      "Studio catalogue: Graphics and data",
      "Generated from the families of packages/studio...",
-     "d18cf6861bb609c0",
+     "8d8f2375d404d925",
      "craft",
-     7569
+     7434
     ],
     "joins-2.md": [
      "Studio catalogue: Transitions and joins (part 2)",
@@ -41017,9 +41010,9 @@
     "made.md": [
      "Studio catalogue: Layers made for the order",
      "Generated from the families of packages/studio...",
-     "9a6b0d800d77a99b",
+     "04a5e390904e3d27",
      "craft",
-     5984
+     4764
     ],
     "particles.md": [
      "Studio catalogue: Particles",
@@ -41031,9 +41024,9 @@
     "path-morph.md": [
      "Studio catalogue: Path and shape morph",
      "Generated from the families of packages/studio...",
-     "9c3f0e9b0c65a03c",
+     "7fbcf3db2e3b003a",
      "craft",
-     2308
+     1964
     ],
     "physics2d.md": [
      "Studio catalogue: Baked 2D physics",
@@ -41056,13 +41049,6 @@
      "craft",
      8223
     ],
-    "puppet.md": [
-     "Studio catalogue: Layered 2D character rig",
-     "Generated from the families of packages/studio...",
-     "f85b4f5f56cfa76f",
-     "craft",
-     1514
-    ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
      "Generated from the families of packages/studio...",
@@ -41080,9 +41066,9 @@
     "reel-summary.md": [
      "Studio catalogue for reels and stories",
      "Generated by `npm run gen` from the studio cata...",
-     "3e250f1ec0e329dc",
+     "96c86a7df7e28843",
      "rules",
-     13161
+     12569
     ],
     "stylise.md": [
      "Studio catalogue: Stylise",
@@ -41136,9 +41122,9 @@
     "write-on.md": [
      "Studio catalogue: Write-on",
      "Generated from the families of packages/studio...",
-     "f825aee810ca4002",
+     "0b5b1d9d0fd5ea4e",
      "craft",
-     2143
+     2168
     ]
    },
    "taste": {
@@ -44346,9 +44332,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "b35e11bfb4dc82a0",
+     "be100ba1081bdec3",
      "craft",
-     3486
+     3618
     ],
     "background.md": [
      "Web blocks: background",
@@ -44374,9 +44360,9 @@
     "enums.md": [
      "Web block props and enums",
      "Generated by `npm run gen`. Do not edit by hand...",
-     "4473242d959756bb",
+     "04166e0665830fa8",
      "craft",
-     13588
+     11605
     ],
     "form.md": [
      "Web blocks: form",
@@ -44388,16 +44374,16 @@
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "4b2f134c032567d5",
+     "b1f43c843c300524",
      "craft",
-     7423
+     6909
     ],
     "layers.md": [
      "Web blocks: layers",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "61865417f3b3f403",
+     "135ed5b2424aeefb",
      "craft",
-     3131
+     3132
     ],
     "media.md": [
      "Web blocks: media",
@@ -44416,23 +44402,23 @@
     "pictures.md": [
      "Web blocks: pictures",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "066ed5a07a825938",
+     "8d2581a958a809cb",
      "craft",
-     13121
+     11237
     ],
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "48dbe9502a3873c5",
+     "b59f68441a725938",
      "rules",
-     34386
+     32603
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "109a77d39882bc9b",
+     "1b79856cf6bacc7b",
      "craft",
-     12815
+     9774
     ],
     "scroll.md": [
      "Web blocks: scroll",
@@ -45058,9 +45044,9 @@
       "3d-gltf-assets.md": [
        "Open glTF assets: load, normalise, record the l...",
        "Verified: 2026-12-14",
-       "bfb27b68a04ad69c",
+       "c4a25dac07ea6b86",
        "studies",
-       1892
+       1931
       ],
       "3d-materials.md": [
        "Materials: glass, satin metal, paper, lacquer,...",
@@ -45070,11 +45056,11 @@
        2658
       ],
       "3d-object-craft.md": [
-       "Object craft: lathe, tube, extrude, bevel, clea...",
-       "Verified: 2026-12-14",
-       "01ec2ccb3b99fe6a",
+       "Object craft: finish a supplied model",
+       "Verified: 2026-12-23",
+       "0665d913fa4da11d",
        "studies",
-       3745
+       1752
       ],
       "3d-performance-tier.md": [
        "Performance tier: GPU, DPR cap, lazy load after...",
@@ -45135,9 +45121,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "a7dbdd7b7e85a197",
+       "f4fbc95a508577ae",
        "studies",
-       9828
+       9446
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -45154,18 +45140,18 @@
        13105
       ],
       "cap-blender-export.md": [
-       "Bake, export, compress and load Blender product...",
+       "Load a supplied product model on the web",
        "Verified: 2026-12-14",
-       "5d3750d0533225f5",
+       "ee912601b6d3502e",
        "studies",
-       7432
+       1547
       ],
       "cap-blender-model.md": [
-       "Script real product models in Blender (bpy), he...",
+       "Check and picture a supplied product model",
        "Verified: 2026-12-14",
-       "16213fac35552a11",
+       "808ca0e56c94a643",
        "studies",
-       5376
+       1215
       ],
       "cap-camera.md": [
        "Cinematic camera: Theatre.js path, product reve...",
@@ -45177,9 +45163,9 @@
       "cap-depth.md": [
        "Real depth: layered plates, a camera in Z, and...",
        "Verified: 2026-12-14",
-       "1c14836b454301a8",
+       "c3a8287371e13f85",
        "studies",
-       6079
+       6191
       ],
       "cap-domgl.md": [
        "DOM to WebGL sync: real images, drawn by one ca...",
@@ -45226,9 +45212,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "5b090585f05c69a9",
+       "47ec90678bf67f9d",
        "studies",
-       8083
+       7834
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
@@ -45240,16 +45226,16 @@
       "cap-perf.md": [
        "Performance and loading choreography for a heav...",
        "Verified: 2026-12-14",
-       "739efef7eb6ddcf7",
+       "69931aa00bedc3dd",
        "studies",
-       9667
+       9799
       ],
       "cap-physics.md": [
        "Physics and tactile interaction: Rapier pile, p...",
        "Verified: 2026-12-14",
-       "a20535a6c7f21325",
+       "242eb4309b87768d",
        "studies",
-       13728
+       13676
       ],
       "cap-scrollseq-webcodecs.md": [
        "Scroll-scrubbed video with WebCodecs: exact fra...",
@@ -45310,9 +45296,9 @@
       "index.md": [
        "Craft: layout, type and motion recipes",
        "Verified: 2026-12-15",
-       "c8cb91f64e6db84c",
+       "64287085e0527652",
        "studies",
-       7820
+       7748
       ],
       "layout-beats.md": [
        "Beat sheet: nine section archetypes and how to...",
@@ -45394,16 +45380,16 @@
       "spatial-starter.md": [
        "Spatial starter: where every visual web build b...",
        "Verified: 2026-12-14",
-       "edeab828fb772d06",
+       "b5222ce8ec175a14",
        "studies",
-       4896
+       4970
       ],
       "study-set-3d.md": [
        "Study set: shader, 3D, sound and engine sites",
        "Verified: 2026-12-15",
-       "9346e4c1404a2054",
+       "bbcc6c5b088dbe8b",
        "studies",
-       11197
+       11232
       ],
       "study-set-art.md": [
        "Study set: art-led sites",
@@ -46199,9 +46185,9 @@
       "shot-source.md": [
        "The shot `source` for `media_render`",
        "Verified: 2026-12-15 against the 3D shot schema...",
-       "e86dc673236008e4",
+       "6165ed216c4f6b09",
        "studies",
-       4614
+       5074
       ],
       "site-check.md": [
        "`site_check`: the mechanical checks",
@@ -46234,9 +46220,9 @@
       "site-workspace.md": [
        "`site_workspace`: write, build and preview a site",
        "Verified: 2026-12-15 against the contract, the...",
-       "17764d209dd3faf0",
+       "0d585659dc6e1253",
        "studies",
-       4777
+       4899
       ],
       "web-capture.md": [
        "`web_capture`: pictures of an allowed page",
@@ -46257,9 +46243,9 @@
       "3d-camera-and-picking.md": [
        "Camera, scroll and picking",
        "Use when the camera moves with scroll, the visi...",
-       "134c4c221af81c0f",
+       "01ac8c73e5590b17",
        "studies",
-       8150
+       8097
       ],
       "3d-compression-2026.md": [
        "3D on the web in 2026: codecs, texture modes, v...",
@@ -46299,9 +46285,9 @@
       "3d-post-and-budgets.md": [
        "Post-processing, instancing, level of detail an...",
        "Use when a scene looks flat and you reach for b...",
-       "6a67d3c024d5c3e7",
+       "a565aebdf848edfb",
        "studies",
-       9799
+       9948
       ],
       "3d-r3f-patterns.md": [
        "React Three Fiber and drei: menu and configurat...",
@@ -46313,16 +46299,16 @@
       "3d-shaders-glsl-tsl.md": [
        "Shaders for site effects: GLSL patch, ShaderMat...",
        "Use when a material needs an effect the standar...",
-       "ffe6bd05c98cc848",
+       "52a282e32168a10c",
        "studies",
-       11141
+       11257
       ],
       "3d-three-core.md": [
        "three.js core: loaders, light, shadows, tiers,...",
        "Use when you write the scene by hand in three.j...",
-       "547cf2bbe9354130",
+       "734c801285e5ee34",
        "studies",
-       14102
+       14172
       ],
       "index.md": [
        "W1: real-time 3D on the web (index)",
@@ -46333,10 +46319,10 @@
       ],
       "our-effects-library.md": [
        "Our live effects library",
-       "Use when a site wants a live shader object, a c...",
-       "7a5ed1e556ca8d55",
+       "Use when a site wants a curved card gallery, a...",
+       "4e6cd510d93be193",
        "studies",
-       1820
+       1736
       ],
       "repos-w1.md": [
        "Open-source libraries for real-time 3D (unit W1)",
@@ -46882,10 +46868,10 @@
       ],
       "README.md": [
        "Blender products starter",
-       "Real, modelled products on a lit studio floor:...",
-       "2e9d86730f336a6c",
+       "A viewer and switcher for up to three products...",
+       "3c1c7e20b46cbb78",
        "craft",
-       1087
+       745
       ]
      },
      "cap-aiux-starter": {
@@ -46963,9 +46949,9 @@
       "README.md": [
        "Heavy 3D hero starter: poster first, budgeted,...",
        "A page that paints a still first and brings a l...",
-       "d8a9cf3dce18c677",
+       "73c7f52fb324b3e7",
        "craft",
-       3411
+       3458
       ]
      },
      "cap-physics-starter": {
@@ -47141,9 +47127,9 @@
       "README.md": [
        "Spatial starter",
        "A Vite + React + TypeScript project for spatial...",
-       "adc76dbd2dbdd7cb",
+       "85300ab507071bd7",
        "craft",
-       5827
+       5835
       ],
       "public": {
        "LICENCE.txt": [

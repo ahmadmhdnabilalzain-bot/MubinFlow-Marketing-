@@ -49,7 +49,7 @@ describe("server over the MCP protocol", () => {
   it("rejects input of the wrong shape", async () => {
     const c = await connect();
     const r = await c.callTool({ name: "marketing_export_effect",
-      arguments: { id: "effect/orb", colours: ["#000000"] } })
+      arguments: { id: "effect/beams", colours: ["#000000"] } })
       .catch((e: unknown) => ({ isError: true, e }));
     expect(r.isError).toBe(true);
   });

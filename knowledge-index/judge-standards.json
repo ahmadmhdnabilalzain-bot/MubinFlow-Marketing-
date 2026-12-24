@@ -2,13 +2,13 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"47a0a717a5",
+   "hash":"6d52dea430",
    "tags":[
-   "aspects","references","rubric","judge","same","guidelines","email",
-   "every"
+   "aspects","references","rubric","judge","piece","same","every","first"
   ],"sections":[
    [12,1,"Judge standards (generated)"],
-   [19,2,"Files"]
+   [19,2,"Files"],
+   [37,2,"First of all"]
   ]},
   {"file":
    "guidelines.md",

@@ -168,7 +168,7 @@
       {
        "name": "marketing_inspect",
        "arguments": {
-        "id": "effect/orb"
+        "id": "effect/beams"
        }
       }
      ]
@@ -267,7 +267,7 @@
       {
        "name": "marketing_copy_prompt",
        "arguments": {
-        "id": "effect/orb",
+        "id": "effect/beams",
         "colours": [
          "#101820",
          "#2d6bff",
@@ -439,7 +439,7 @@
     "http": [
      "/r",
      "/r/registry.json",
-     "/r/effect-orb.json"
+     "/r/effect-beams.json"
     ]
    },
    "rows": [

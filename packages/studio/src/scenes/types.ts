@@ -48,7 +48,8 @@ export type RefusalCode =
   | 'no-index' | 'no-video' | 'no-seek' | 'bad-video' | 'not-pure'
   | 'blocked-request' | 'page-error' | 'ink-cut' | 'limit-size'
   | 'limit-files' | 'limit-seconds' | 'limit-frames' | 'limit-side'
-  | 'limit-seek' | 'limit-job' | 'bad-sound' | 'bad-request';
+  | 'limit-seek' | 'limit-job' | 'bad-sound' | 'bad-request'
+  | 'drawn-object';
 
 export interface SceneRefusal {
   code: RefusalCode;

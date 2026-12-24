@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1d5438a0a0",
+   "hash":"839c0b7c41",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -27,15 +27,13 @@
    [402,3,"Data race"],
    [409,3,"Warped type"],
    [415,3,"Stylise"],
-   [429,3,"Map route and globe arcs"],
-   [436,3,"Particles"],
-   [443,3,"Filter-built transitions"],
-   [467,3,"Layered 2D character rig"],
-   [474,3,"Baked 2D physics"],
-   [480,3,"Flow diagram"],
-   [488,3,"Track pin"],
-   [495,3,"Layers made for the order"],
-   [516,3,"Reel summary"]
+   [429,3,"Particles"],
+   [436,3,"Filter-built transitions"],
+   [460,3,"Baked 2D physics"],
+   [466,3,"Flow diagram"],
+   [474,3,"Track pin"],
+   [481,3,"Layers made for the order"],
+   [498,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -105,16 +103,6 @@
    [214,2,"light-sweep (finish)"]
   ]},
   {"file":
-   "geo.md",
-   "hash":"82b2d99ab5",
-   "tags":[
-   "default","number","city","dubai","route","safe","width","abu-dhabi"
-  ],"sections":[
-   [1,1,"Studio catalogue: Map route and globe arcs"],
-   [6,2,"geo-route"],
-   [54,2,"geo-globe"]
-  ]},
-  {"file":
    "graphics-2.md",
    "hash":"9c4e53006a",
    "tags":[
@@ -126,14 +114,14 @@
   ]},
   {"file":
    "graphics.md",
-   "hash":"5456844e6c",
+   "hash":"b75306da94",
    "tags":[
-   "default","number","colour","mark","frames","text","whole","label"
+   "default","number","colour","marks","frames","whole","text","label"
   ],"sections":[
    [1,1,"Studio catalogue: Graphics and data"],
    [6,2,"gfx-stroke"],
-   [82,2,"gfx-chart"],
-   [160,2,"gfx-callout"]
+   [80,2,"gfx-chart"],
+   [158,2,"gfx-callout"]
   ]},
   {"file":
    "joins-2.md",
@@ -175,15 +163,14 @@
   ]},
   {"file":
    "made.md",
-   "hash":"66a8c9321b",
+   "hash":"5e593f3dcc",
    "tags":[
-   "default","text","colour","number","order","picture","point","example"
+   "default","text","order","picture","point","source","label","number"
   ],"sections":[
    [1,1,"Studio catalogue: Layers made for the order"],
    [6,2,"liquid-flow"],
    [43,2,"scene-3d"],
-   [92,2,"pinned-label"],
-   [144,2,"puppet-figure"]
+   [91,2,"pinned-label"]
   ]},
   {"file":
    "particles.md",
@@ -197,9 +184,9 @@
   ]},
   {"file":
    "path-morph.md",
-   "hash":"9d5088e737",
+   "hash":"34429947f6",
    "tags":[
-   "default","number","path","outline","circle","colour","safe","back"
+   "default","number","circle","outline","colour","safe","back","fill"
   ],"sections":[
    [1,1,"Studio catalogue: Path and shape morph"],
    [6,2,"path-morph"]
@@ -238,16 +225,6 @@
    [159,2,"mask-reveal"]
   ]},
   {"file":
-   "puppet.md",
-   "hash":"c86beb4b1d",
-   "tags":[
-   "joints","layered","default","character","json","motion","number",
-   "safe"
-  ],"sections":[
-   [1,1,"Studio catalogue: Layered 2D character rig"],
-   [6,2,"puppet"]
-  ]},
-  {"file":
    "recipes-2.md",
    "hash":"4a29a26630",
    "tags":[
@@ -275,7 +252,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"9ac98a127b",
+   "hash":"df30736bfb",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
@@ -283,21 +260,19 @@
    [16,3,"type-in-motion"],
    [51,3,"picture"],
    [77,3,"graphics"],
-   [91,3,"brand"],
-   [98,3,"recipes"],
-   [124,3,"write-on"],
-   [130,3,"path-morph"],
-   [134,3,"data-race"],
-   [139,3,"text-warp"],
-   [143,3,"geo"],
-   [149,3,"particles"],
-   [153,3,"puppet"],
-   [157,3,"physics2d"],
-   [161,3,"diagram"],
-   [166,3,"track-pin"],
-   [171,3,"made"],
-   [186,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [229,3,"The script of a spoken reel or story (optional key adSc…"]
+   [92,3,"brand"],
+   [99,3,"recipes"],
+   [125,3,"write-on"],
+   [131,3,"path-morph"],
+   [135,3,"data-race"],
+   [140,3,"text-warp"],
+   [144,3,"particles"],
+   [148,3,"physics2d"],
+   [152,3,"diagram"],
+   [157,3,"track-pin"],
+   [162,3,"made"],
+   [173,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [216,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",
@@ -376,9 +351,9 @@
   ]},
   {"file":
    "write-on.md",
-   "hash":"78b600303a",
+   "hash":"e751584443",
    "tags":[
-   "default","number","text","word","required","edge","outline","writes"
+   "default","number","text","word","required","edge","outline","units"
   ],"sections":[
    [1,1,"Studio catalogue: Write-on"],
    [6,2,"write-on"]

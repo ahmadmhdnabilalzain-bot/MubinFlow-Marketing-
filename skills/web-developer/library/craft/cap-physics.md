@@ -9,9 +9,10 @@ code"; the numbers are under "Settings"; one section per use follows.
 
 Run a Rapier world on a fixed 1/60 s step, draw it with interpolated
 poses, push bodies with impulses inside the step, and stop stepping and
-drawing when everything sleeps. Four uses, with working code in the starter
+drawing when everything sleeps. Uses, with working code in the starter
 `templates/cap-physics-starter/` (copy it with `site_workspace` act
-`seed`, then `install`, `build`, `preview`):
+`seed`, then `install`, `build`, `preview`; the items in a pile are
+supplied models you load yourself):
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
 slots (04), plus a no-engine inertia page (inertia). Everything has a
@@ -73,11 +74,9 @@ Demand loop: draw only while something moves
 sim.awake > 0 || held; })`. Pointer, resize and button handlers call
 `wake()`. At rest the page runs zero frames.
 
-One size table feeds both the mesh and the collider
-(`src/lib/items.js`): rounded box = `RoundedBoxGeometry` plus
-`roundCuboid`; capsule = `CapsuleGeometry` plus `capsule`; coin =
-`LatheGeometry` plus `roundCylinder`; ring = `TorusGeometry` plus a
-`convexHull` of every fifth vertex.
+Each item is a supplied model loaded from its file; its collider is a
+box, a round cylinder or a convex hull of the model's own vertices,
+sized from the same bounds as the mesh.
 
 ## Pile you can throw
 
