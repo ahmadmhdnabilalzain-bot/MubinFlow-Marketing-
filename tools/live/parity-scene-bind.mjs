@@ -11,6 +11,11 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { assemble } from '../lib/web-assemble.mjs';
 
+// a real photograph under the ripples: nothing is drawn in code
+const PIC = 'skills/web-developer/templates/cap-camera-starter'
+  + '/public/models/brass_vase_03'
+  + '/textures/brass_vase_03_diff_1k.jpg';
+const IMG = '<img src="shop.jpg" alt="Brass vase" width="100%">';
 const j = (o) => JSON.stringify(o);
 const mount = (id, props, inner, style = '') => `<div data-mf-block="${id}"`
   + ` data-mf-props='${j(props)}' style="${style}">${inner}</div>`;
@@ -21,9 +26,10 @@ const page = (...m) => '<!doctype html>\n<html lang="en" dir="ltr"><head>'
 const VARS = [{ name: 'tint', kind: 'colour', colour: '#d9822b' },
   { name: 'glow', kind: 'number', min: 0.2, max: 1.6, default: 0.6 }];
 const A = page(
-  mount('shader-aurora', { shader: 'curtain-aurora', speed: 0 }, '<p>Hero</p>',
+  mount('shader-ripples', { shader: 'pond-rings', speed: 0 },
+    `${IMG}<p>Hero</p>`,
     'height:240px;width:100%'),
-  mount('scene-variables', { variables: VARS, drives: 'shader-aurora',
+  mount('scene-variables', { variables: VARS, drives: 'shader-ripples',
     map: [{ variable: 'tint', setting: 'colour1' },
       { variable: 'glow', setting: 'intensity' }],
     variants: [{ name: 'night', set: [{ variable: 'tint', value: '#1b3a8a' },
@@ -59,7 +65,8 @@ const serve = (dir) => new Promise((ok) => {
 const built = {};
 for (const [k, html] of Object.entries({ A, AUDIO, E })) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `psb-${k}-`));
-  const r = await assemble(html, { dir, files: [] });
+  fs.copyFileSync(PIC, path.join(dir, 'shop.jpg'));
+  const r = await assemble(html, { dir, files: ['shop.jpg'] });
   console.log(`assembled ${k}: ok=${r.ok}; blocks: ${r.blocks?.join(', ')}`);
   if (!r.ok) { console.log(JSON.stringify(r.faults)); process.exit(1); }
   fs.writeFileSync(path.join(dir, 'index.html'), r.html);
@@ -90,7 +97,7 @@ const open = async (k, o) => {
   return pg;
 };
 const SIG = () => {
-  const c = document.querySelector('[data-mf-block="shader-aurora"] canvas');
+  const c = document.querySelector('[data-mf-block="shader-ripples"] canvas');
   const t = document.createElement('canvas'); t.width = t.height = 16;
   const x = t.getContext('2d'); x.drawImage(c, 0, 0, 16, 16);
   const d = x.getImageData(0, 0, 16, 16).data; const s = [0, 0, 0];
