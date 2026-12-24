@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { askSenior } from './second-read.mjs';
-import { briefWithRivals } from './social-rivals.mjs';
+import { briefWithRivals } from './social-city-rivals.mjs';
 import { rivalDoors } from './social-rival-doors.mjs';
 import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';

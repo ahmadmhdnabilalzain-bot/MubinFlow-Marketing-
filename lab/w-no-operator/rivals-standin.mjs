@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { briefWithRivals } from '../../tools/lib/social-rivals.mjs';
+import { briefWithRivals } from '../../tools/lib/social-city-rivals.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rak-'));
 const names = ['one', 'two', 'three', 'four', 'five', 'six'];
