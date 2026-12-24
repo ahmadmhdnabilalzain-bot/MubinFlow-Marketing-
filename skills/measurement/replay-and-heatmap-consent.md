@@ -62,7 +62,8 @@ Microsoft's own pages, read today [S14300][S14301]:
   third-party cookie until it receives a valid signal. The page
   says it is on by default only for visitors from the EEA, the UK
   and Switzerland, with stricter enforcement from 31 October 2025.
-  UAE visitors are not in that default, so switch it on by hand
+  UAE visitors are not in that default, so our web build switches it on
+  where we made the site; otherwise advise the client's web person
   [S14300].
 - **Passing consent**: a listed consent platform (CookieYes at the
   time of reading) or Clarity's Consent API from your own banner.

@@ -22,8 +22,9 @@ and data-use notes), the client's reply process
 
 ## Steps
 
-1. Test the reply process before buying: send a message at three
-   different hours and time the reply. Done when you have the median.
+1. Check the reply process before buying, from the interview and the
+   client's screenshot of recent chats; we send no message. Done when
+   you have the usual reply time.
    If over 5 minutes in working hours, escalate: the ad will pay for
    leads nobody answers [judgment].
 2. Choose the entry: click-to-WhatsApp ad (opens a chat), instant
@@ -33,21 +34,20 @@ and data-use notes), the client's reply process
    website forms when you need richer tracking [judgment].
 3. Click-to-WhatsApp requirements from Meta's own page: a business
    account on the WhatsApp Business app or the WhatsApp Business API;
-   the number connected to the Facebook Page (with you as Page admin)
-   or to the business portfolio. The Page chosen in the ad set decides
+   the number connected to the Facebook Page or to the
+   business portfolio. The Page chosen in the ad set decides
    which number the campaign uses. Under the Leads objective the
    performance goal defaults to maximising conversations; traffic,
    engagement, sales and awareness can also click to WhatsApp [S110].
    Every ad needs a message template: "Start conversation" with
    greeting and suggested prompts, or a form in WhatsApp (not available
-   to every account). Add an away message outside hours yourself
-   [judgment]. Check the feature list in the UAE account before
-   promising it [S110].
-   Reply path: the first reply must go out inside the 24-hour service
-   window, and inside it a reply opens the free entry point window of up
-   to 7 days [S16900]. Done when the client's team is set to answer in
-   under 5 minutes and the cost is priced in
-   [WhatsApp message costs](../frameworks/whatsapp-message-costs.md).
+   to every account). Advise the client to
+   set their own away message outside hours [judgment]. Check the feature list
+   in the UAE account before promising it [S110]. Reply path: the first reply
+   must go out inside the 24-hour service window, and inside it a reply opens
+   the free entry point window of up to 7 days [S16900]. Done when the client's
+   team is set to answer in under 5 minutes and the cost is priced in [WhatsApp
+   message costs](../frameworks/whatsapp-message-costs.md).
 4. Instant forms: keep fields to name, phone and one qualifying
    question; add a review screen; use a higher-intent form type;
    disclosures and consent text come from the client

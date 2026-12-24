@@ -61,10 +61,10 @@ Four kinds, treated differently [judgment]:
    - Google lead form asset: turn on OTP verification so a number
      must be confirmed [S142]; Google stores leads 60 days, so export
      or connect a webhook weekly [S142].
-   - Website form: a hidden honeypot field and a minimum fill time
-     (the web-developer builds it); a one-time code by SMS or
-     WhatsApp for high-value offers; the CRO specialist judges the
-     drop in real submissions.
+   - Website form (a site change, so a website order or the client's
+     web person): a hidden honeypot field and a minimum fill time; a one-time
+     code by SMS or WhatsApp for high-value offers; the CRO specialist judges
+     the drop in real submissions.
    - Click-to-WhatsApp: a start message that asks one question the
      lead must answer; away message outside hours; count "answered
      the question", not "started a chat".

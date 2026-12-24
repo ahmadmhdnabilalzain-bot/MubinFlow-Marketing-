@@ -537,3 +537,36 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+- `skills/out-of-home/SKILL.md` line 12: said "Load when designing, writing,
+  cutting or checking creative"; now "Load when advising on or checking
+  creative"; 4vi outdoor and offline media are advice only.
+- `skills/out-of-home/SKILL.md` line 34: said "3. Design to the glance rules,
+  then deliver by the playbook."; now "3. Advise by the glance rules; sending
+  files and booking are the client's own steps, and the playbook is advice to
+  them."; 4vi outdoor and offline media are advice only.
+- `skills/out-of-home/SKILL.md` line 43: said "in two languages at most
+  [S16][S17]."; now "in two languages to a face at most [S16][S17]; a third
+  chosen language gets its own face [judgment]."; no language is dropped.
+- `skills/out-of-home/approvals-and-permits.md` line 51: said "## The approval
+  path (use as the plan)"; now "## The approval path (use as the plan) These
+  are the client's own steps, given as advice; we submit nothing."; 4vi outdoor
+  and offline media are advice only.
+- `skills/out-of-home/film-delivery-playbook.md` line 6: said "adverts are not
+  a service we sell (4vi)."; now "adverts are not a service we sell (4vi): the
+  steps are advice to the client or their supplier, and we send nothing to an
+  owner."; 4vi outdoor and offline media are advice only.
+- `skills/out-of-home/led-wall-test-card.md` line 43: said "## Run it"; now "##
+  Run it The client's supplier runs this; we give it as advice and book
+  nothing."; 4vi outdoor and offline media are advice only.
+- `skills/out-of-home/restricted-content-flags.md` line 60: said "Decline
+  outdoor political or religious messaging in a brand job and escalate."; now
+  "Do not advise outdoor political or religious messaging in a brand job: say
+  why and offer a brand message instead."; a client is never turned away with a
+  plain no.
+- `skills/out-of-home/review-checklist.md` line 49: said "## Delivery - [ ]
+  File name"; now "## Delivery (the client's own steps; advise, send nothing) -
+  [ ] File name"; 4vi outdoor and offline media are advice only.
+- `skills/out-of-home/worked-examples.md` line 26: said "6. Approval: submit 8
+  working days before the start"; now "6. Approval: advise the client to submit
+  8 working days before the start"; 4vi outdoor and offline media are advice
+  only.

@@ -40,7 +40,7 @@ Analyst never sends it to the client. Playbook:
 | Channel | Spend (AED) | Outcome | Cost per outcome | Change | Note | Source |
 - Outcome carries its unit; cost per outcome is in AED.
 - Source: client's log | platform | analytics.
-- Media spend and fees shown apart; any rebate or mark-up disclosed.
+- Media spend as the platform billed the client; we take nothing from it.
 
 ## The story of the month
 - Two or three insights; for each: what (numbers, window), so what (AED or
@@ -64,8 +64,8 @@ Analyst never sends it to the client. Playbook:
 - Definitions: each metric used, and where its definition lives (a link).
 - Sources: each with its date pulled (YYYY-MM-DD).
 - Known gaps: each with its size.
-- Arabic summary: where the client reads Arabic ("Not applicable:"
-  otherwise).
+- Arabic summary: where the client chose Arabic for the order, with the
+  whole report in it ("Not applicable:" otherwise).
 
 ## Open items
 | Item | Owner | Due |
@@ -79,7 +79,7 @@ Analyst never sends it to the client. Playbook:
 Fill every field; write "Not known:" and how it will be found where a
 value does not exist yet.
 
-Arabic executive summary (when the client reads Arabic):
+Arabic executive summary (when the client chose Arabic):
 Five lines, in this order: outcome, return, channel or emirate,
 basis, decision. Each carries its figure and unit.
 - Modern Standard Arabic, plain, written for the reader, not

@@ -8,8 +8,9 @@ the web interface itself was not driven, so menu labels may have moved)
 A new client site or app needs tracking built, or an existing set-up is
 inherited or failing. Owner: marketing analyst. Builder: web developer
 for the data layer and server work. Second reader: performance lead for
-anything that feeds an ad platform. The client owns every account; the
-agency is a user ([account access](../gtm-web-container.md)).
+anything that feeds an ad platform. The client owns every account; our
+access is what Connect grants ([account access](
+../gtm-web-container.md)).
 
 ## Inputs
 
@@ -32,7 +33,7 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
    owner, a trigger source and
    a value (or "none") ([conversions](../ga4-conversions-audiences.md)).
 3. **Create or take over the accounts.** Client login owns GA4 and GTM;
-   two administrators; agency staff Editor or Publish [S4130][S4139].
+   two administrators advised; we ask for no role [S4130][S4139].
    Done when the client can sign in and see both.
 4. **Set the property.** Time zone Dubai, currency AED, retention 14
    months, session timeout left, Google signals per the notice,
@@ -64,8 +65,9 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
     ([debugging](../gtm-debugging.md)). Done when each event fires once
     per action with correct parameters on mobile, Arabic and English.
 12. **Second read.** The performance lead (or analyst for the builder)
-    reads the version diff and the checker output. Done when they
-    approve in the tool. Publish with a named version.
+    reads the version diff and the checker output. Done when their
+    approval is written in the file sheet. Publish with a named
+    version.
 13. **Watch seven days.** Compare event counts with the order, booking
     or call system; tolerance in the [data-quality checklist](
     ../data-quality-checklist.md). Done when the gap is inside it or
@@ -116,8 +118,8 @@ Pass only if all are true:
   only parameters a report needs.
 - GTM permission levels: Read, Edit, Approve, Publish; Approve can
   create versions but not publish, Edit cannot create versions
-  [S19517]. Give the second reader Approve and the publisher
-  Publish, so step 12 is enforced by the tool and not by habit
+  [S19517]. We ask the client to add no user for this, so step 12
+  is held by the written second read, not by these levels
   [judgment].
 - Time zone, currency, session timeout and the rest of step 4 are in
   [property setup](../ga4-property-setup.md).
@@ -127,8 +129,8 @@ Pass only if all are true:
 - Client wants history for two years: standard properties keep at
   most 14 months; export to BigQuery from day one
   ([BigQuery](../ga4-bigquery-and-api.md)) rather than promise it.
-- One person runs the account: Publish for them, and a written
-  second-read step; do not pretend Approve exists for a team of one.
+- One person runs the account: a written second-read step still
+  applies; do not pretend an Approve step exists in the tool.
 - Many parameters wanted in reports: pick the 10 that serve the
   three decisions of step 1; the rest stay in BigQuery.
 - Interim build (no developer): fewer events, tagged "interim", over

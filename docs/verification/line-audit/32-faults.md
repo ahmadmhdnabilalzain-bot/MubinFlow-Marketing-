@@ -174,3 +174,75 @@
 - skills/marketing-strategist/playbooks/review-refresh.md
 - skills/marketing-strategist/playbooks/roadmap-90d.md
 - skills/marketing-strategist/playbooks/situation-analysis.md
+- `skills/measurement/ga4-bigquery-and-api.md` line 55: said "- The client owns
+  the Cloud project and billing; the agency has query roles [judgment]."; now
+  "- The client owns the Cloud project and billing, and their own engineer
+  links it; we ask for no role on it [judgment]."; 4gm Connect only, no invite,
+  role or settings asked of the client.
+- `skills/measurement/ga4-bigquery-and-api.md` line 61: said "you need Editor
+  on the property"; now "the client's engineer needs Editor on the property";
+  4gm Connect only, no invite, role or settings asked of the client.
+- `skills/measurement/ga4-property-setup.md` line 25: said "login and adds the
+  agency;"; now "login and connects it by the Connect button;"; 4gm Connect
+  only, no invite, role or settings asked of the client.
+- `skills/measurement/ga4-property-setup.md` line 28: said "Default: agency
+  staff Editor; client owner Administrator; two Administrators."; now "Default:
+  client owner Administrator; two Administrators advised. Our access is what
+  Connect grants; the client adds no one for us."; 4gm Connect only, no invite,
+  role or settings asked of the client.
+- `skills/measurement/gtm-server-side.md` line 94: said "the agency has IAM
+  roles, not the billing account [judgment]."; now "their own engineer sets
+  both up; we ask for no role [judgment]."; 4gm Connect only, no invite, role
+  or settings asked of the client.
+- `skills/measurement/gtm-web-container.md` line 22: said "Google login and
+  gives the agency Publish on the web container and Edit on the server
+  container."; now "Google login; our access is what the Connect button grants,
+  and we ask for no role."; 4gm Connect only, no invite, role or settings asked
+  of the client.
+- `skills/measurement/library/examples/tracking-build-cafe.md` line 29: said
+  "so orders are counted in the app and matched weekly by hand."; now "so
+  orders are counted in the app and matched weekly by the agent from the
+  client's export."; no person of ours in the loop.
+- `skills/measurement/library/examples/tracking-build-cafe.md` line 46: said
+  "click, say so, reconcile weekly by hand."; now "click, say so, the agent
+  reconciles it weekly."; no person of ours in the loop.
+- `skills/measurement/offline-events-to-ga4.md` line 37: said "the CSV when a
+  person uploads weekly."; now "the CSV when the client sends an export weekly
+  and the agent uploads it."; no person of ours in the loop.
+- `skills/measurement/offline-events-to-ga4.md` line 123: said "- Weekly sales
+  review by a human: CSV Data Import;"; now "- Weekly sales export from the
+  client: CSV Data Import;"; no person of ours in the loop.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 11: said "the agency is
+  a user ([account access](../gtm-web-container.md))."; now "our access is what
+  Connect grants ([account access]( ../gtm-web-container.md))."; 4gm Connect
+  only, no invite, role or settings asked of the client.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 36: said "two
+  administrators; agency staff Editor or Publish [S4130][S4139]."; now "two
+  administrators advised; we ask for no role [S4130][S4139]."; 4gm Connect
+  only, no invite, role or settings asked of the client.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 68: said "reads the
+  version diff and the checker output. Done when they approve in the tool.
+  Publish with a named version."; now "reads the version diff and the checker
+  output. Done when their approval is written in the file sheet. Publish with a
+  named version."; 4gm: access by Connect only; the client adds no user.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 121: said "[S19517].
+  Give the second reader Approve and the publisher Publish, so step 12 is
+  enforced by the tool and not by habit [judgment]."; now "[S19517]. We ask the
+  client to add no user for this, so step 12 is held by the written second
+  read, not by these levels [judgment]."; 4gm: access by Connect only; the
+  client adds no user.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 132: said "- One person
+  runs the account: Publish for them, and a written second-read step; do not
+  pretend Approve exists for a team of one."; now "- One person runs the
+  account: a written second-read step still applies; do not pretend an Approve
+  step exists in the tool."; 4gm: access by Connect only; the client adds no
+  user.
+- `skills/measurement/reading-test-data.md` line 129: said "Worked case for (b)
+  (fictional email subject test, click rate)."; now "Worked case for (b)
+  (fictional: a client's own email subject test, which we only advise on; click
+  rate)."; 4uf we send no campaign.
+- `skills/measurement/replay-and-heatmap-consent.md` line 65: said "UAE
+  visitors are not in that default, so switch it on by hand [S14300]."; now
+  "UAE visitors are not in that default, so our web build switches it on where
+  we made the site; otherwise advise the client's web person [S14300]."; 4gm
+  Connect only, no invite, role or settings asked of the client.

@@ -19,9 +19,8 @@ prepares the sheet.
       Dubai Shopping Festival) hold firm [judgment].
 - [ ] The permit and approval lead time, so the owner cannot blame
       delay on the client.
-- [ ] Past spend with the owner across all the agency's clients,
-      if the agency pools it (the client's consent is needed to
-      name figures).
+- [ ] The client's own past spend with the owner, from their records
+      (advice only: the client negotiates).
 
 ## What to ask, in order
 
@@ -54,9 +53,8 @@ prepares the sheet.
   will not discount held inventory; do not chase a lower rate.
 - Flexible dates: trade flexibility for rate; ask for the owner's
   unsold windows and accept a make-good in the same period.
-- Several clients with the same owner: pool volume only with each
-  client's written consent; a pooled discount shown to one client
-  without consent breaches confidence.
+- Several clients with the same owner: we negotiate for none and pool
+  nothing; each client negotiates its own buy.
 - Single small buy: skip the long list; ask for added value, a
   proof-of-play report and a cancellation date, which cost the owner
   little and protect the client most [judgment].

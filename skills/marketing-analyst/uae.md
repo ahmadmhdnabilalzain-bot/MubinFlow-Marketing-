@@ -50,9 +50,9 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   Sunday or otherwise, and use that consistently.
 
 ## Languages and layout
-- Bilingual reports: English first for most clients; Arabic summary
-  for clients who read it. Write natural Modern Standard Arabic suited
-  to the Gulf; have the Account Manager check client-facing text.
+- Report language: what the client chose for the order, none assumed.
+  Arabic is natural Modern Standard Arabic suited to the Gulf; have the Account
+  Manager check client-facing text.
 - Right-to-left rendering: set text direction on the block containing
   Arabic plus its punctuation; numbers run left to right [S73].
 - Report dimensions by language (ad language, page language, WhatsApp

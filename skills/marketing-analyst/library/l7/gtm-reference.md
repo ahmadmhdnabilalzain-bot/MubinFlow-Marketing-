@@ -43,8 +43,8 @@ tag firing once on the right trigger, do not publish.
   plan; does not fit a one-tag site that never changes (a direct tag
   is simpler).
 - Server container: fits server-side tracking, longer cookie life and
-  data control; needs hosting cost and the owner's approval; see
-  `measurement` pack.
+  data control; advice only, as the client hosts and pays it; we host
+  nothing; see `measurement` pack.
 - Data layer events: fit purchase, lead and form steps; clicks on CSS
   classes fit only throwaway tests.
 

@@ -7,9 +7,9 @@ A client arrives with an existing Google, Meta or other ad account.
 ## Inputs
 
 `access-checklist`, `research-dossier`, `landing-page-build` for the
-pages in use, and exports (not a login): campaign, ad group, keyword,
-search terms, placements, audience, change history, billing summary;
-access through the client's access checklist as read-only if needed.
+pages in use, and, read through the client's Connect button: campaign, ad group,
+keyword, search terms, placements, audience, change history, billing summary;
+never a login or an invite; screenshots for what Connect does not give.
 
 ## Steps
 

@@ -46,7 +46,7 @@ Each item passes or fails on evidence.
 - [ ] Nothing sent to the owner or an authority without the client's
       release.
 
-## Delivery
+## Delivery (the client's own steps; advise, send nothing)
 - [ ] File name follows the owner's rule.
 - [ ] Receipt from the owner saved.
 - [ ] Proof of play or screen photo requested.

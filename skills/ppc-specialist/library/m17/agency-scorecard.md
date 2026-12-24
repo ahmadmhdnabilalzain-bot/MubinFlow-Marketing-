@@ -36,8 +36,8 @@ file, an export or a dated message, never a feeling.
 6. Reporting and response: a report that states decisions, and a
    reply time the client agreed in writing.
 
-Total out of 18. Starting bands [judgment]: 15 to 18 keep as is;
-10 to 14 keep with a 60-day fix list; under 10 change the runner.
+Total out of 18. Starting bands [judgment]: 17 or 18 keep as is;
+10 to 16 keep with a 60-day fix list; under 10 change the runner.
 
 ## Agency versus in-house
 

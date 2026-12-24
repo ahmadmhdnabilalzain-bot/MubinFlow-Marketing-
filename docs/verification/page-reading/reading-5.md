@@ -4,8 +4,7 @@ Six packs: ppc-specialist, performance-lead, marketing-analyst, measurement,
 uae-media-buying and out-of-home. Fresh in-session readers, part by part,
 with planted faults in a scratch copy.
 
-Pages read: 280 of 469. Not read: 189
-(the model's weekly limit stopped those readers).
+Pages read: 469 of 469.
 
 ## Pages mended
 
@@ -103,6 +102,186 @@ Pages read: 280 of 469. Not read: 189
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
 
+### skills/marketing-analyst/library/l7/gtm-reference.md
+
+- Page line 46: said "data control; needs hosting cost and the owner's
+  approval; see `measurement` pack."; now "data control; advice only, as the
+  client hosts and pays it; we host nothing; see `measurement` pack."; we never
+  host or keep watch on a client site.
+
+### skills/marketing-analyst/library/l7/playbook-ecommerce-report.md
+
+- Page line 18: said "7. Arabic version if the reader needs it
+  ([Arabic](../g7/arabic-reporting.md))."; now "7. Write it in the language the
+  client chose for the order ([Arabic](../g7/arabic-reporting.md))."; 5bf the
+  client chooses the language.
+
+### skills/marketing-analyst/library/l7/playbook-warehouse-build.md
+
+- Page line 6: said "Inputs: GA4 property admin access, a BigQuery project the
+  client owns, the questions to answer,"; now "Inputs: the GA4 property from
+  the Connect button, a BigQuery project the client owns and their own engineer
+  links, the questions to answer,"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+
+### skills/marketing-analyst/playbooks/anomaly-alerts.md
+
+- Page line 74: said "tracking down on live budget, site down. Notify"; now
+  "tracking down on live budget. Notify"; we never host or keep watch on a
+  client site.
+- Page line 146: said "Tag and consent fixes are prepared for the client's
+  authorised user, not made by the analyst."; now "Tag fixes go to the agent
+  that holds the connected tag access; a fix on the client's own site goes to
+  their web person or a website order, not the analyst."; 4gm Connect only, no
+  invite, role or settings asked of the client.
+
+### skills/marketing-analyst/playbooks/dashboard-build.md
+
+- Page line 52: said "Arabic labels where the audience reads Arabic,"; now
+  "Labels in the language or languages the client chose for the order,"; 5bf
+  the client chooses the language.
+- Page line 54: said "Done when both language views render"; now "Done when
+  each chosen language view renders"; 5bf the client chooses the language.
+
+### skills/marketing-analyst/playbooks/effectiveness-case.md
+
+- Page line 44: said "Rimal costs per order come from the fixture file."; now
+  "costs per order are the client's own figures, never a test file's.";
+  changeable facts need a real source.
+
+### skills/marketing-analyst/playbooks/monthly-client-report.md
+
+- Page line 52: said "five lines, then the Arabic summary if the client reads
+  Arabic (natural Modern Standard Arabic, glossed in the file for review).";
+  now "five lines, in the language the client chose for the order (Arabic is
+  natural Modern Standard Arabic, glossed in the file for review)."; 5bf the
+  client chooses the language.
+- Page line 166: said "- Arabic and English twin summary: fits a client whose
+  decision makers read Arabic; one language with a glossary fits a purely
+  English team."; now "- Arabic and English twin summary: fits a client who
+  chose both for the order; one language with a glossary fits a client who
+  chose one."; 5bf the client chooses the language.
+
+### skills/marketing-analyst/templates/client-report.md
+
+- Page line 43: said "Media spend and fees shown apart; any rebate or mark-up
+  disclosed."; now "Media spend as the platform billed the client; we take
+  nothing from it."; agency takes nothing from ad spend.
+- Page line 67: said "- Arabic summary: where the client reads Arabic ("Not
+  applicable:" otherwise)."; now "- Arabic summary: where the client chose
+  Arabic for the order, with the whole report in it ("Not applicable:"
+  otherwise)."; 5bf the client chooses the language.
+- Page line 82: said "Arabic executive summary (when the client reads
+  Arabic):"; now "Arabic executive summary (when the client chose Arabic):";
+  5bf the client chooses the language.
+
+### skills/marketing-analyst/uae.md
+
+- Page line 53: said "- Bilingual reports: English first for most clients;
+  Arabic summary for clients who read it. Write natural Modern Standard Arabic
+  suited to the Gulf;"; now "- Report language: what the client chose for the
+  order, none assumed. Arabic is natural Modern Standard Arabic suited to the
+  Gulf;"; 5bf the client chooses the language.
+
+### skills/measurement/ga4-bigquery-and-api.md
+
+- Page line 55: said "- The client owns the Cloud project and billing; the
+  agency has query roles [judgment]."; now "- The client owns the Cloud project
+  and billing, and their own engineer links it; we ask for no role on it
+  [judgment]."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- Page line 61: said "you need Editor on the property"; now "the client's
+  engineer needs Editor on the property"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+
+### skills/measurement/ga4-property-setup.md
+
+- Page line 25: said "login and adds the agency;"; now "login and connects it
+  by the Connect button;"; 4gm Connect only, no invite, role or settings asked
+  of the client.
+- Page line 28: said "Default: agency staff Editor; client owner Administrator;
+  two Administrators."; now "Default: client owner Administrator; two
+  Administrators advised. Our access is what Connect grants; the client adds no
+  one for us."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
+### skills/measurement/gtm-server-side.md
+
+- Page line 94: said "the agency has IAM roles, not the billing account
+  [judgment]."; now "their own engineer sets both up; we ask for no role
+  [judgment]."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
+### skills/measurement/gtm-web-container.md
+
+- Page line 22: said "Google login and gives the agency Publish on the web
+  container and Edit on the server container."; now "Google login; our access
+  is what the Connect button grants, and we ask for no role."; 4gm Connect
+  only, no invite, role or settings asked of the client.
+
+### skills/measurement/library/examples/tracking-build-cafe.md
+
+- Page line 29: said "so orders are counted in the app and matched weekly by
+  hand."; now "so orders are counted in the app and matched weekly by the agent
+  from the client's export."; no person of ours in the loop.
+- Page line 46: said "click, say so, reconcile weekly by hand."; now "click,
+  say so, the agent reconciles it weekly."; no person of ours in the loop.
+
+### skills/measurement/offline-events-to-ga4.md
+
+- Page line 37: said "the CSV when a person uploads weekly."; now "the CSV when
+  the client sends an export weekly and the agent uploads it."; no person of
+  ours in the loop.
+- Page line 123: said "- Weekly sales review by a human: CSV Data Import;"; now
+  "- Weekly sales export from the client: CSV Data Import;"; no person of ours
+  in the loop.
+
+### skills/measurement/playbooks/gtm-ga4-build.md
+
+- Page line 11: said "the agency is a user ([account
+  access](../gtm-web-container.md))."; now "our access is what Connect grants
+  ([account access]( ../gtm-web-container.md))."; 4gm Connect only, no invite,
+  role or settings asked of the client.
+- Page line 36: said "two administrators; agency staff Editor or Publish
+  [S4130][S4139]."; now "two administrators advised; we ask for no role
+  [S4130][S4139]."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- Page line 68: said "reads the version diff and the checker output. Done when
+  they approve in the tool. Publish with a named version."; now "reads the
+  version diff and the checker output. Done when their approval is written in
+  the file sheet. Publish with a named version."; 4gm: access by Connect only;
+  the client adds no user.
+- Page line 121: said "[S19517]. Give the second reader Approve and the
+  publisher Publish, so step 12 is enforced by the tool and not by habit
+  [judgment]."; now "[S19517]. We ask the client to add no user for this, so
+  step 12 is held by the written second read, not by these levels [judgment].";
+  4gm: access by Connect only; the client adds no user.
+- Page line 132: said "- One person runs the account: Publish for them, and a
+  written second-read step; do not pretend Approve exists for a team of one.";
+  now "- One person runs the account: a written second-read step still applies;
+  do not pretend an Approve step exists in the tool."; 4gm: access by Connect
+  only; the client adds no user.
+
+### skills/measurement/reading-test-data.md
+
+- Page line 129: said "Worked case for (b) (fictional email subject test, click
+  rate)."; now "Worked case for (b) (fictional: a client's own email subject
+  test, which we only advise on; click rate)."; 4uf we send no campaign.
+
+### skills/measurement/replay-and-heatmap-consent.md
+
+- Page line 65: said "UAE visitors are not in that default, so switch it on by
+  hand [S14300]."; now "UAE visitors are not in that default, so our web build
+  switches it on where we made the site; otherwise advise the client's web
+  person [S14300]."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
+### skills/measurement/small-sample-decisions.md
+
+- Page line 77: said "Worked wording (Rimal Roastery, fictional)."; now "Worked
+  wording (Rimal Roastery, fictional; its own send, we only advise)."; 4uf we
+  send no campaign.
+
 ### skills/measurement/tracking-stack.md
 
 - Page line 58: said "two named people
@@ -120,6 +299,57 @@ Pages read: 280 of 469. Not read: 189
 - Page line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+### skills/out-of-home/SKILL.md
+
+- Page line 12: said "Load when designing, writing, cutting or checking
+  creative"; now "Load when advising on or checking creative"; 4vi outdoor and
+  offline media are advice only.
+- Page line 34: said "3. Design to the glance rules, then deliver by the
+  playbook."; now "3. Advise by the glance rules; sending files and booking are
+  the client's own steps, and the playbook is advice to them."; 4vi outdoor and
+  offline media are advice only.
+- Page line 43: said "in two languages at most [S16][S17]."; now "in two
+  languages to a face at most [S16][S17]; a third chosen language gets its own
+  face [judgment]."; no language is dropped.
+
+### skills/out-of-home/approvals-and-permits.md
+
+- Page line 51: said "## The approval path (use as the plan)"; now "## The
+  approval path (use as the plan) These are the client's own steps, given as
+  advice; we submit nothing."; 4vi outdoor and offline media are advice only.
+
+### skills/out-of-home/film-delivery-playbook.md
+
+- Page line 6: said "adverts are not a service we sell (4vi)."; now "adverts
+  are not a service we sell (4vi): the steps are advice to the client or their
+  supplier, and we send nothing to an owner."; 4vi outdoor and offline media
+  are advice only.
+
+### skills/out-of-home/led-wall-test-card.md
+
+- Page line 43: said "## Run it"; now "## Run it The client's supplier runs
+  this; we give it as advice and book nothing."; 4vi outdoor and offline media
+  are advice only.
+
+### skills/out-of-home/restricted-content-flags.md
+
+- Page line 60: said "Decline outdoor political or religious messaging in a
+  brand job and escalate."; now "Do not advise outdoor political or religious
+  messaging in a brand job: say why and offer a brand message instead."; a
+  client is never turned away with a plain no.
+
+### skills/out-of-home/review-checklist.md
+
+- Page line 49: said "## Delivery - [ ] File name"; now "## Delivery (the
+  client's own steps; advise, send nothing) - [ ] File name"; 4vi outdoor and
+  offline media are advice only.
+
+### skills/out-of-home/worked-examples.md
+
+- Page line 26: said "6. Approval: submit 8 working days before the start"; now
+  "6. Approval: advise the client to submit 8 working days before the start";
+  4vi outdoor and offline media are advice only.
 
 ### skills/performance-lead/SKILL.md
 
@@ -500,6 +730,266 @@ Pages read: 280 of 469. Not read: 189
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
 
+### skills/ppc-specialist/library/l2/tiktok-ads-reference.md
+
+- Page line 73: said "sound-on creative with Arabic voice suits most local
+  brands [judgment]."; now "sound-on creative, voiced in the language the
+  client chose, suits most local brands [judgment]."; 5bf the client chooses
+  the language.
+
+### skills/ppc-specialist/library/m17/agency-scorecard.md
+
+- Page line 39: said "15 to 18 keep as is; 10 to 14 keep"; now "17 or 18 keep
+  as is; 10 to 16 keep"; pass mark 90 of 100.
+
+### skills/ppc-specialist/library/m17/example-sama-rescue.md
+
+- Page line 12: said "Second admin added by the clinic manager [S11600]."; now
+  "A second admin advised to the clinic; nothing waited on it [S11600]."; 4gm
+  Connect only, no invite, role or settings asked of the client.
+
+### skills/ppc-specialist/library/m17/rescue-an-account.md
+
+- Page line 15: said "Read access first, then exports. Access levels and
+  invitations are in Google's own page: the invite goes from Access and
+  security in the Admin menu, and Admin level is needed for invoicing or a
+  credit line [S11600]. If the account has one administrator, add a second
+  before anything else, or tag access can be lost with that one person
+  [S11600]."; now "The account is read through the client's Connect button: no
+  invite, no shared login. With one administrator, tag access can be lost with
+  that one person [S11600]: advise a second, never a condition."; 4gm Connect
+  only, no invite, role or settings asked of the client.
+- Page line 17: said "Meta: a named business owner and a second admin
+  [judgment]. Also needed:"; now "Also needed:"; 4gm Connect only, no invite,
+  role or settings asked of the client.
+- Page line 19: said "90 days of campaign exports, the change history, billing
+  summary,"; now "90 days of campaign data, the change history and billing
+  summary read through the connection,"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- Page line 28: said "method; add a second admin; take"; now "method; advise a
+  second admin; take"; 4gm Connect only, no invite, role or settings asked of
+  the client.
+- Page line 51: said "choose repair, rebuild or resign."; now "choose repair,
+  rebuild or stop spend."; never a plain no.
+- Page line 71: said "- Ownership, second admin and a dated settings export
+  exist."; now "- Ownership is confirmed and a dated settings export exists.";
+  4gm Connect only, no invite, role or settings asked of the client.
+- Page line 80: said "tracking verdict, rebuild list, the 30-day cost per
+  result against the ceiling, and the decision: repair, rebuild or resign.";
+  now "tracking verdict, rebuild list, the 30-day cost per result against the
+  ceiling, and the decision: repair, rebuild or stop spend."; never a plain no.
+- Page line 91: said "- Resign the account: fits a client who refuses tracking
+  fixes or stop-loss; ask what proof of waste the client would accept first.";
+  now "- Stop the spend and say why: fits a client who refuses tracking fixes
+  or stop-loss; say what would restart it and offer that way forward."; never a
+  plain no.
+- Page line 94: said "a second admin never added;"; now "an owner never
+  confirmed;"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
+### skills/ppc-specialist/playbooks/audit.md
+
+- Page line 10: said "pages in use, and exports (not a login): campaign,"; now
+  "pages in use, and, read through the client's Connect button: campaign,"; 4gm
+  Connect only, no invite, role or settings asked of the client.
+- Page line 12: said "access through the client's access checklist as read-only
+  if needed."; now "never a login or an invite; screenshots for what Connect
+  does not give."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
+### skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md
+
+- Page line 7: said "Boosting the client's own post stays part of paid ads.";
+  now "Boosting the client's own post stays part of paid ads. The brief and
+  set-up below are advice the client may act on: we brief, book and run no
+  creator."; influencer work is not orderable.
+- Page line 165: said "The agent runs it as one Meta partnership ad"; now "The
+  advice to the client: run it as one Meta partnership ad"; influencer work is
+  not orderable.
+
+### skills/ppc-specialist/playbooks/direct-publisher-buys.md
+
+- Page line 9: said "publisher, portal, broadcaster or outdoor owner, not
+  through an auction platform."; now "publisher, portal, broadcaster or outdoor
+  owner, not through an auction platform. Radio, TV, print and outdoor are
+  advice only: we do not book, buy or pay them, and the steps below are then
+  the client's own."; 4vi offline media and outdoor are advice only.
+- Page line 51: said "A person with authority signs;"; now "The client's
+  authorised person signs;"; no step waits for a person of ours.
+
+### skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md
+
+- Page line 61: said "- Video: add your own, or Google builds one;"; now "-
+  Video: add one (the client's own or from our video models) so Google builds
+  none;"; video only Muse Video 2 or Happy Wan.
+- Page line 66: said "Default: off for a clinic and any brand with a fixed
+  voice; on elsewhere, reviewed weekly."; now "Default: off; it makes text and
+  pictures we did not make."; pictures only from our three models.
+- Page line 137: said "- Write the build as JSON and run `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; now "-
+  Write the build as JSON; the gate runs `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; no
+  command told to an agent without one.
+
+### skills/ppc-specialist/playbooks/linkedin.md
+
+- Page line 44: said "11. Revenue view: connect the CRM to Business Manager if
+  it is Salesforce, Dynamics 365 or HubSpot; an admin must connect it. The";
+  now "11. Revenue view, the client's own choice and never a condition: their
+  admin may connect Salesforce, Dynamics 365 or HubSpot. The"; 4gm Connect
+  only, no invite, role or settings asked of the client.
+
+### skills/ppc-specialist/playbooks/media-flowchart.md
+
+- Page line 10: said "one forecast), launch dates, markets,"; now "one
+  forecast), launch dates, emirates,"; UAE only.
+- Page line 15: said "grouped by market, then platform."; now "grouped by
+  emirate, then platform."; UAE only.
+- Page line 25: said "8. Owner of the buy: us, the media agency or a vendor.";
+  now "8. Owner of the buy: us for paid ads; the client for outdoor and other
+  offline media, which we only advise on."; 4vi offline media and outdoor are
+  advice only.
+- Page line 35: said "Weekdays follow the market: the UAE weekend"; now
+  "Weekdays follow the UAE: the weekend"; UAE only.
+- Page line 44: said "marketplace retail media and outdoor, as funded lines";
+  now "marketplace retail media and outdoor (advice only), as funded lines";
+  4vi offline media and outdoor are advice only.
+- Page line 70: said "fits a launch, a season or a multi-market push."; now
+  "fits a launch, a season or a multi-emirate push."; UAE only.
+- Page line 4: said "multi-market push"; now "multi-emirate push"; UAE only.
+
+### skills/ppc-specialist/playbooks/meta-account-setup.md
+
+- Page line 37: said "without it [S164]. Each person turns it on from their own
+  profile. Done when every person with ad access has it on."; now "without it
+  [S164]. Advise it; never a condition of our start. Done when the advice is
+  recorded."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- Page line 41: said "5. Domain verification. Verify the sales domain in the
+  portfolio when you need"; now "5. Domain verification, advice the client may
+  act on. It helps when you need"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- Page line 38: said "Done when the domain shows as verified, or a reason is
+  written for skipping it."; now "Done when the advice or a reason for skipping
+  it is written."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- Page line 48: said "Set the account spending limit as in [bids and
+  budgets](../frameworks/meta-bid-and-budget.md)."; now "Read these and the
+  account spending limit through the connection; the client changes nothing at
+  our request ([bids and budgets](../frameworks/meta-bid-and-budget.md))."; 4gm
+  Connect only, no invite, role or settings asked of the client.
+- Page line 53: said "Arabic and English both filled in [judgment]."; now "in
+  the languages the client chose [judgment]."; 5bf the client chooses the
+  language.
+- Page line 55: said "8. Install the pixel by the route that fits the site,
+  then check it:"; now "8. The pixel goes on by a website order where we build
+  the site; otherwise the client's web person gets these routes as advice.
+  Check it on the public page:"; 4gm Connect only, no invite, role or settings
+  asked of the client.
+- Page line 79: said "move the ad account into a business portfolio first;";
+  now "advise moving the ad account into a business portfolio, never a
+  condition;"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- Page line 113: said "One to two hours with the client present."; now "One to
+  two hours; no session with the client."; no meeting with a client.
+
+### skills/ppc-specialist/playbooks/meta-campaign-build.md
+
+- Page line 129: said "- Minimum audience: run `check-meta-build.mjs`; it
+  flags"; now "- Minimum audience: the gate runs `check-meta-build.mjs`; it
+  flags"; no command told to an agent without one.
+
+### skills/ppc-specialist/playbooks/meta-creative-formats.md
+
+- Page line 70: said "- Meme: a template the buyer knows, with the buyer's
+  pain; cheap, so use it to find angles."; now "- Meme style: our own image in
+  a shape the buyer knows, with the buyer's pain, never a copied meme or
+  template; cheap, to find angles."; no copied or ready-made templates.
+
+### skills/ppc-specialist/playbooks/pmax-shopping.md
+
+- Page line 21: said "2. Shopping feed: create the Merchant Center account,
+  verify the site, upload product data, link to Google Ads;"; now "2. Shopping
+  feed: use the client's Merchant Center account reached by Connect and upload
+  product data; opening one or verifying the site is advice to the client, and
+  with none we run no Shopping;"; 4gm Connect only, no invite, role or settings
+  asked of the client.
+
+### skills/ppc-specialist/playbooks/snapchat-campaign-build.md
+
+- Page line 168: said "- Write the build as JSON and run `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; now "-
+  Write the build as JSON; the gate runs `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; no
+  command told to an agent without one.
+
+### skills/ppc-specialist/playbooks/spam-leads-fake-forms.md
+
+- Page line 64: said "- Website form: a hidden honeypot field and a minimum
+  fill time (the web-developer builds it);"; now "- Website form (a site
+  change, so a website order or the client's web person): a hidden honeypot
+  field and a minimum fill time;"; a site change is its own order.
+
+### skills/ppc-specialist/playbooks/tiktok-campaign-build.md
+
+- Page line 169: said "- Spark Ads run an organic post, own or a creator's with
+  an authorisation code;"; now "- Spark Ads run the client's own organic post
+  (a creator's post is advice only: we sell no creator work);"; influencer and
+  creator work is not orderable.
+- Page line 239: said "- Spark Ads: fits a creator or organic post that already
+  earns saves."; now "- Spark Ads: fits a post of the client's own that already
+  earns saves."; influencer and creator work is not orderable.
+
+### skills/ppc-specialist/playbooks/tracking-check.md
+
+- Page line 11: said "tag manager access via the client's granted role (never a
+  shared login), test device."; now "tag manager as the Connect button gives
+  it, else screenshots (no role or login), test device."; 4gm Connect only, no
+  invite, role or settings asked of the client.
+- Page line 33: said "6. Calls and chats: place a test call and send a test
+  message; confirm each lands as a conversion or a logged event."; now "6.
+  Calls and chats: read the last logged call and chat events; each lands as a
+  conversion or a logged event. Nobody of ours calls or messages."; no person
+  of ours in the loop.
+
+### skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md
+
+- Page line 22: said "orders in the shop database, spend"; now "orders from the
+  client's export, spend"; 4gm Connect only, no invite, role or settings asked
+  of the client.
+- Page line 42: said "5. Minute 40 to 60: ask the client for a least-privilege
+  role for the developer (standard or read-only in the ad accounts and the tag
+  manager), never an agency login and never the client's password. The agent
+  never asks for or takes a login; the account manager sends the request."; now
+  "5. Minute 40 to 60: ask the client for no role, login or password. Work from
+  the connection; for what sits behind a sign-in ask screenshots, and write out
+  what only their web person can fix."; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- Page line 48: said "Trust, in this order: orders in the database;"; now
+  "Trust, in this order: orders in the client's export;"; 4gm Connect only, no
+  invite, role or settings asked of the client.
+
+### skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md
+
+- Page line 60: said "flag high-impact units (takeover, pre-roll) for a manual
+  check."; now "check high-impact units (takeover, pre-roll) by an automated
+  page load and screenshot."; no person of ours in the loop.
+
+### skills/ppc-specialist/playbooks/whatsapp-lead-forms.md
+
+- Page line 25: said "1. Test the reply process before buying: send a message
+  at three different hours and time the reply. Done when you have the median.";
+  now "1. Check the reply process before buying, from the interview and the
+  client's screenshot of recent chats; we send no message. Done when you have
+  the usual reply time."; 4uf we send no campaign.
+- Page line 37: said "(with you as Page admin) or to the business portfolio.";
+  now "or to the business portfolio."; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- Page line 44: said "Add an away message outside hours yourself [judgment].";
+  now "Advise the client to set their own away message outside hours
+  [judgment]."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+
 ### skills/ppc-specialist/templates/campaign-build.md
 
 - Page line 4: said "A person
@@ -545,6 +1035,42 @@ Pages read: 280 of 469. Not read: 189
 
 - Page: said "clause with no note";
   now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+
+### skills/uae-media-buying/negotiation-checklist.md
+
+- Page line 15: said "- [ ] Past spend with the owner across all the agency's
+  clients, if the agency pools it (the client's consent is needed to name
+  figures)."; now "- [ ] The client's own past spend with the owner, from their
+  records (advice only: the client negotiates)."; 4vi outdoor and offline media
+  are advice only.
+- Page line 56: said "- Several clients with the same owner: pool volume only
+  with each client's written consent; a pooled discount shown to one client
+  without consent breaches confidence."; now "- Several clients with the same
+  owner: we negotiate for none and pool nothing; each client negotiates its own
+  buy."; 4vi outdoor and offline media are advice only.
+
+### skills/uae-media-buying/ooh-dubai.md
+
+- Page line 116: said "Choose digital for sequential messages and for day-part
+  control;"; now "Choose digital to change messages by day-part (no story
+  frames);"; the manual bans story-boarding.
+
+### skills/uae-media-buying/route-map.md
+
+- Page line 94: said "Say no when the route does not fit, and give the reason
+  in the client's terms."; now "When a route does not fit, give the reason in
+  the client's terms and the route that does."; a client is never turned away
+  with a plain no.
+
+### skills/uae-media-buying/worked-examples.md
+
+- Page line 32: said "Choose the station by language: Hindi or Urdu."; now
+  "Choose the station by the language the client chose for the advert."; 5bf
+  the client chooses the language.
+- Page line 79: said "- Say no when the route does not fit; give the reason in
+  the client's terms."; now "- When a route does not fit, give the reason in
+  the client's terms and the route that does."; a client is never turned away
+  with a plain no.
 
 ## Pages read with nothing to mend
 
@@ -612,6 +1138,52 @@ Pages read: 280 of 469. Not read: 189
 - skills/ppc-specialist/library/l2/display-and-remarketing.md
 - skills/ppc-specialist/library/l2/dv360-reference.md
 - skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md
+- skills/ppc-specialist/library/l2/example-marjan-movers-calls.md
+- skills/ppc-specialist/library/l2/example-tilal-tiles-google.md
+- skills/ppc-specialist/library/l2/google-account-campaign-settings.md
+- skills/ppc-specialist/library/l2/google-assets-reference.md
+- skills/ppc-specialist/library/l2/google-editor-and-planners.md
+- skills/ppc-specialist/library/l2/google-settings-audit.md
+- skills/ppc-specialist/library/l2/index.md
+- skills/ppc-specialist/library/l2/linkedin-reference.md
+- skills/ppc-specialist/library/l2/local-call-lead-assets.md
+- skills/ppc-specialist/library/l2/merchant-center-feed.md
+- skills/ppc-specialist/library/l2/meta-capi-quality.md
+- skills/ppc-specialist/library/l2/microsoft-ads-import.md
+- skills/ppc-specialist/library/l2/offline-conversion-import.md
+- skills/ppc-specialist/library/l2/other-channel-test-brief.md
+- skills/ppc-specialist/library/l2/pinterest-x-reddit.md
+- skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md
+- skills/ppc-specialist/library/l2/signal-quality-sprint.md
+- skills/ppc-specialist/library/l2/snapchat-ads-reference.md
+- skills/ppc-specialist/library/m17/example-noor-scorecard.md
+- skills/ppc-specialist/library/m17/index.md
+- skills/ppc-specialist/library/m17/options-rejected-record.md
+- skills/ppc-specialist/library/m17/paid-tool-stack.md
+- skills/ppc-specialist/owner-terms.md
+- skills/ppc-specialist/playbooks/ai-max-and-search-automation.md
+- skills/ppc-specialist/playbooks/assess-from-outside.md
+- skills/ppc-specialist/playbooks/build-from-plan.md
+- skills/ppc-specialist/playbooks/craft-comparison.md
+- skills/ppc-specialist/playbooks/demand-gen-youtube.md
+- skills/ppc-specialist/playbooks/disapproval.md
+- skills/ppc-specialist/playbooks/google-ads-build.md
+- skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
+- skills/ppc-specialist/playbooks/google-search.md
+- skills/ppc-specialist/playbooks/high-ticket-launch.md
+- skills/ppc-specialist/playbooks/launch-72h.md
+- skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md
+- skills/ppc-specialist/playbooks/meta-andromeda.md
+- skills/ppc-specialist/playbooks/meta.md
+- skills/ppc-specialist/playbooks/optimisation.md
+- skills/ppc-specialist/playbooks/paid-media-plan.md
+- skills/ppc-specialist/playbooks/post-campaign-review.md
+- skills/ppc-specialist/playbooks/programmatic.md
+- skills/ppc-specialist/playbooks/search-term-waste-review.md
+- skills/ppc-specialist/playbooks/small-budget.md
+- skills/ppc-specialist/playbooks/testing.md
+- skills/ppc-specialist/playbooks/tiktok-snapchat.md
+- skills/ppc-specialist/sources.md
 - skills/ppc-specialist/templates/assessment-paid.md
 - skills/ppc-specialist/templates/paid-media-plan.md
 - skills/ppc-specialist/uae.md
@@ -760,82 +1332,6 @@ Pages read: 280 of 469. Not read: 189
 - skills/marketing-analyst/library/g7/promotion-lift.md
 - skills/marketing-analyst/library/g7/propensity-churn.md
 - skills/marketing-analyst/library/g7/regression.md
-- skills/measurement/sources.md
-- skills/measurement/spend-for-target.md
-- skills/measurement/test-statistics.md
-- skills/measurement/unit-economics.md
-- skills/uae-media-buying/connected-tv.md
-- skills/uae-media-buying/measurement.md
-
-## Not read
-
-- skills/ppc-specialist/library/l2/example-marjan-movers-calls.md
-- skills/ppc-specialist/library/l2/example-tilal-tiles-google.md
-- skills/ppc-specialist/library/l2/google-account-campaign-settings.md
-- skills/ppc-specialist/library/l2/google-assets-reference.md
-- skills/ppc-specialist/library/l2/google-editor-and-planners.md
-- skills/ppc-specialist/library/l2/google-settings-audit.md
-- skills/ppc-specialist/library/l2/index.md
-- skills/ppc-specialist/library/l2/linkedin-reference.md
-- skills/ppc-specialist/library/l2/local-call-lead-assets.md
-- skills/ppc-specialist/library/l2/merchant-center-feed.md
-- skills/ppc-specialist/library/l2/meta-capi-quality.md
-- skills/ppc-specialist/library/l2/microsoft-ads-import.md
-- skills/ppc-specialist/library/l2/offline-conversion-import.md
-- skills/ppc-specialist/library/l2/other-channel-test-brief.md
-- skills/ppc-specialist/library/l2/pinterest-x-reddit.md
-- skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md
-- skills/ppc-specialist/library/l2/signal-quality-sprint.md
-- skills/ppc-specialist/library/l2/snapchat-ads-reference.md
-- skills/ppc-specialist/library/l2/tiktok-ads-reference.md
-- skills/ppc-specialist/library/m17/agency-scorecard.md
-- skills/ppc-specialist/library/m17/example-noor-scorecard.md
-- skills/ppc-specialist/library/m17/example-sama-rescue.md
-- skills/ppc-specialist/library/m17/index.md
-- skills/ppc-specialist/library/m17/options-rejected-record.md
-- skills/ppc-specialist/library/m17/paid-tool-stack.md
-- skills/ppc-specialist/library/m17/rescue-an-account.md
-- skills/ppc-specialist/owner-terms.md
-- skills/ppc-specialist/playbooks/ai-max-and-search-automation.md
-- skills/ppc-specialist/playbooks/assess-from-outside.md
-- skills/ppc-specialist/playbooks/audit.md
-- skills/ppc-specialist/playbooks/build-from-plan.md
-- skills/ppc-specialist/playbooks/craft-comparison.md
-- skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md
-- skills/ppc-specialist/playbooks/demand-gen-youtube.md
-- skills/ppc-specialist/playbooks/direct-publisher-buys.md
-- skills/ppc-specialist/playbooks/disapproval.md
-- skills/ppc-specialist/playbooks/google-ads-build.md
-- skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md
-- skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
-- skills/ppc-specialist/playbooks/google-search.md
-- skills/ppc-specialist/playbooks/high-ticket-launch.md
-- skills/ppc-specialist/playbooks/launch-72h.md
-- skills/ppc-specialist/playbooks/linkedin.md
-- skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md
-- skills/ppc-specialist/playbooks/media-flowchart.md
-- skills/ppc-specialist/playbooks/meta-account-setup.md
-- skills/ppc-specialist/playbooks/meta-andromeda.md
-- skills/ppc-specialist/playbooks/meta-campaign-build.md
-- skills/ppc-specialist/playbooks/meta-creative-formats.md
-- skills/ppc-specialist/playbooks/meta.md
-- skills/ppc-specialist/playbooks/optimisation.md
-- skills/ppc-specialist/playbooks/paid-media-plan.md
-- skills/ppc-specialist/playbooks/pmax-shopping.md
-- skills/ppc-specialist/playbooks/post-campaign-review.md
-- skills/ppc-specialist/playbooks/programmatic.md
-- skills/ppc-specialist/playbooks/search-term-waste-review.md
-- skills/ppc-specialist/playbooks/small-budget.md
-- skills/ppc-specialist/playbooks/snapchat-campaign-build.md
-- skills/ppc-specialist/playbooks/spam-leads-fake-forms.md
-- skills/ppc-specialist/playbooks/testing.md
-- skills/ppc-specialist/playbooks/tiktok-campaign-build.md
-- skills/ppc-specialist/playbooks/tiktok-snapchat.md
-- skills/ppc-specialist/playbooks/tracking-check.md
-- skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md
-- skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md
-- skills/ppc-specialist/playbooks/whatsapp-lead-forms.md
-- skills/ppc-specialist/sources.md
 - skills/marketing-analyst/library/g7/response-curves.md
 - skills/marketing-analyst/library/g7/segmentation-rfm.md
 - skills/marketing-analyst/library/g7/share-of-search.md
@@ -846,39 +1342,30 @@ Pages read: 280 of 469. Not read: 189
 - skills/marketing-analyst/library/l7/ecommerce-reporting-pack.md
 - skills/marketing-analyst/library/l7/example-ecommerce-mirsal-fresh.md
 - skills/marketing-analyst/library/l7/example-warehouse-sidra-books.md
-- skills/marketing-analyst/library/l7/gtm-reference.md
 - skills/marketing-analyst/library/l7/index.md
 - skills/marketing-analyst/library/l7/looker-blends.md
 - skills/marketing-analyst/library/l7/mmm-run-guide.md
 - skills/marketing-analyst/library/l7/pipelines-and-scheduling.md
-- skills/marketing-analyst/library/l7/playbook-ecommerce-report.md
-- skills/marketing-analyst/library/l7/playbook-warehouse-build.md
 - skills/marketing-analyst/library/l7/python-recipes.md
 - skills/marketing-analyst/library/l7/report-data-protection.md
-- skills/marketing-analyst/playbooks/anomaly-alerts.md
 - skills/marketing-analyst/playbooks/attribution-incrementality.md
-- skills/marketing-analyst/playbooks/dashboard-build.md
 - skills/marketing-analyst/playbooks/data-collection.md
 - skills/marketing-analyst/playbooks/deep-dive.md
-- skills/marketing-analyst/playbooks/effectiveness-case.md
 - skills/marketing-analyst/playbooks/experiment-analysis.md
 - skills/marketing-analyst/playbooks/forecast-and-pacing.md
 - skills/marketing-analyst/playbooks/measurement-method.md
 - skills/marketing-analyst/playbooks/measurement-plan.md
-- skills/marketing-analyst/playbooks/monthly-client-report.md
 - skills/marketing-analyst/playbooks/monthly-learning-log.md
 - skills/marketing-analyst/playbooks/report-automation.md
 - skills/marketing-analyst/playbooks/tracking-audit.md
 - skills/marketing-analyst/playbooks/weekly-analysis.md
 - skills/marketing-analyst/sources.md
-- skills/marketing-analyst/templates/client-report.md
 - skills/marketing-analyst/templates/effectiveness-case.md
 - skills/marketing-analyst/templates/learning-log.md
 - skills/marketing-analyst/templates/measurement-plan.md
 - skills/marketing-analyst/templates/performance-dashboard.md
 - skills/marketing-analyst/templates/performance-report.md
 - skills/marketing-analyst/tools.md
-- skills/marketing-analyst/uae.md
 - skills/measurement/SKILL.md
 - skills/measurement/attribution.md
 - skills/measurement/benchmarks.md
@@ -891,20 +1378,16 @@ Pages read: 280 of 469. Not read: 189
 - skills/measurement/first-party-data-stack.md
 - skills/measurement/funnel-metrics.md
 - skills/measurement/ga4-attribution-settings.md
-- skills/measurement/ga4-bigquery-and-api.md
 - skills/measurement/ga4-conversions-audiences.md
 - skills/measurement/ga4-data-settings.md
 - skills/measurement/ga4-default-channel-group.md
 - skills/measurement/ga4-import-and-dedup.md
-- skills/measurement/ga4-property-setup.md
 - skills/measurement/ga4-recommended-events.md
 - skills/measurement/google-ads-adjustments.md
 - skills/measurement/google-ads-conversion-upload.md
 - skills/measurement/google-ads-upload-errors.md
 - skills/measurement/gtm-consent-mode.md
 - skills/measurement/gtm-debugging.md
-- skills/measurement/gtm-server-side.md
-- skills/measurement/gtm-web-container.md
 - skills/measurement/incrementality.md
 - skills/measurement/intervals.md
 - skills/measurement/kpi-cost-revenue-retention.md
@@ -912,49 +1395,38 @@ Pages read: 280 of 469. Not read: 189
 - skills/measurement/kpi-traffic-conversion.md
 - skills/measurement/library/examples/index.md
 - skills/measurement/library/examples/tracking-build-b2b.md
-- skills/measurement/library/examples/tracking-build-cafe.md
 - skills/measurement/library/examples/tracking-build-clinic.md
 - skills/measurement/library/examples/tracking-build-home-services.md
 - skills/measurement/library/examples/tracking-build-shop.md
 - skills/measurement/lift-and-reach-metrics.md
 - skills/measurement/ltv-and-cac-uncertainty.md
 - skills/measurement/naming-conventions.md
-- skills/measurement/offline-events-to-ga4.md
 - skills/measurement/panel-traffic-estimates.md
 - skills/measurement/platform-vs-analytics-counts.md
-- skills/measurement/playbooks/gtm-ga4-build.md
 - skills/measurement/reading-method-results.md
-- skills/measurement/reading-test-data.md
 - skills/measurement/reconciling-reports.md
-- skills/measurement/replay-and-heatmap-consent.md
 - skills/measurement/reporting-cadence.md
 - skills/measurement/server-side-and-dedup.md
-- skills/measurement/small-sample-decisions.md
-- skills/uae-media-buying/negotiation-checklist.md
+- skills/measurement/sources.md
+- skills/measurement/spend-for-target.md
+- skills/measurement/test-statistics.md
+- skills/measurement/unit-economics.md
+- skills/uae-media-buying/connected-tv.md
+- skills/uae-media-buying/measurement.md
 - skills/uae-media-buying/ooh-abu-dhabi-and-north.md
-- skills/uae-media-buying/ooh-dubai.md
 - skills/uae-media-buying/press.md
 - skills/uae-media-buying/public-space-rules.md
 - skills/uae-media-buying/rates-and-budgets.md
 - skills/uae-media-buying/retail-media.md
-- skills/uae-media-buying/route-map.md
 - skills/uae-media-buying/sources.md
-- skills/uae-media-buying/worked-examples.md
-- skills/out-of-home/SKILL.md
-- skills/out-of-home/approvals-and-permits.md
 - skills/out-of-home/bilingual-lockups.md
 - skills/out-of-home/daypart-and-weather.md
-- skills/out-of-home/film-delivery-playbook.md
 - skills/out-of-home/formats-and-networks.md
 - skills/out-of-home/glance-reading.md
 - skills/out-of-home/landscape-and-owners.md
-- skills/out-of-home/led-wall-test-card.md
 - skills/out-of-home/loops-and-motion.md
 - skills/out-of-home/reading-a-spec-sheet.md
 - skills/out-of-home/refresh-and-gaps.md
-- skills/out-of-home/restricted-content-flags.md
-- skills/out-of-home/review-checklist.md
 - skills/out-of-home/sources.md
 - skills/out-of-home/static-and-print-files.md
 - skills/out-of-home/type-and-contrast.md
-- skills/out-of-home/worked-examples.md

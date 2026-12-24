@@ -15,7 +15,8 @@ product cost and delivery cost if the client shares them, sale calendar.
 5. Compare to the same event last year when a sale fell in the month.
 6. Write three findings and one recommendation with the limits
    ([insight writing](../../frameworks/insight-writing.md)).
-7. Arabic version if the reader needs it ([Arabic](../g7/arabic-reporting.md)).
+7. Write it in the language the client chose for the order
+   ([Arabic](../g7/arabic-reporting.md)).
 8. Aggregates only; check names, phones and filters.
 
 ## Quality gate

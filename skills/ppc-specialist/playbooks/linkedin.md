@@ -41,8 +41,8 @@ B2B plan where buyers are identifiable by role, seniority or company.
 9. Set up 48 hours before start; four or more creatives per ad set;
    run at least 7 days [S61].
 10. Import qualified outcomes from the CRM weekly.
-11. Revenue view: connect the CRM to Business Manager if it is
-    Salesforce, Dynamics 365 or HubSpot; an admin must connect it. The
+11. Revenue view, the client's own choice and never a condition: their
+    admin may connect Salesforce, Dynamics 365 or HubSpot. The
     Revenue Attribution Report then shows revenue won, return on ad spend
     and pipeline [S811]. Done when one closed deal can be traced from
     the report to the ad set. For other CRMs, keep the weekly import and

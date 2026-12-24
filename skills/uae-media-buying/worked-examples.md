@@ -30,7 +30,7 @@ Plan:
    300 a spot [S19], a test of 40 spots costs AED 12,000 before
    production. At three or more spots a week per station, 40 spots
    cover about four weeks on one station [judgment]. Choose the
-   station by language: Hindi or Urdu.
+   station by the language the client chose for the advert.
 5. Pass line for the test: booked jobs from the radio number reach
    AED 45 per job or less, or lift against the matching month's
    baseline of at least 10 percent [judgment].
@@ -76,8 +76,8 @@ geo test or buy a lift study [S12].
 
 - Start with the job and the budget band.
 - Say what the evidence will be before the money is spent.
-- Say no when the route does not fit; give the reason in the
-  client's terms.
+- When a route does not fit, give the reason in the client's terms and
+  the route that does.
 
 ## Choosing
 

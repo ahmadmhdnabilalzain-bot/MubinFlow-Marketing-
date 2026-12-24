@@ -91,7 +91,7 @@ quality gate; failure modes.
   own DNS; never a third-party domain. Trap: a CNAME on the agency's
   domain defeats the purpose and moves ownership to the agency.
 - Rule: the client owns the DNS record and the Google Cloud project;
-  the agency has IAM roles, not the billing account [judgment].
+  their own engineer sets both up; we ask for no role [judgment].
 
 ## Clients, tags and transformations
 

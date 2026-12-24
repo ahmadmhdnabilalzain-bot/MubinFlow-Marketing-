@@ -22,11 +22,12 @@ hostname filters; cross-domain and referral exclusion; failure modes.
   across two clients, because audiences, retention and filters are
   per property. Default: one web stream per domain family.
 - Owner of record: the client creates the account in their own Google
-  login and adds the agency; the agency never owns a client property
-  [judgment, agrees with S4130 for Tag Manager].
+  login and connects it by the Connect button; the agency never owns a client
+  property [judgment, agrees with S4130 for Tag Manager].
 - Roles: Administrator, Editor, Marketer, Analyst, Viewer. Editor has
   full control of settings but cannot manage users [S4139]. Default:
-  agency staff Editor; client owner Administrator; two Administrators.
+  client owner Administrator; two Administrators advised. Our access is
+  what Connect grants; the client adds no one for us.
 - Time zone and currency are set at creation. A time zone change only
   affects data going forward and leaves a flat spot or a spike; do not
   change it more than once a day [S4147]. Default for a UAE client:

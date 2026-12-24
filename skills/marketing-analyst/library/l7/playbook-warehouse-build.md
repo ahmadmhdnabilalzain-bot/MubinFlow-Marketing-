@@ -3,8 +3,9 @@
 Trigger: a client wants a dashboard or analysis on raw GA4 data, or the
 interface cannot answer the question.
 
-Inputs: GA4 property admin access, a BigQuery project the client owns,
-the questions to answer, the owner's approval for any paid usage.
+Inputs: the GA4 property from the Connect button, a BigQuery project the
+client owns and their own engineer links, the questions to answer, the owner's
+approval for any paid usage.
 
 ## Steps
 1. Write the questions and the columns they need; no more.

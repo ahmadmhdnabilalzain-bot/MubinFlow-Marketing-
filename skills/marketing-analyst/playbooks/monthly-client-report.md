@@ -49,8 +49,8 @@ client's mood and questions.
    Every next step on the page has a role and a date; a step missing
    either is struck out before hand-off. Done when no step lacks an
    owner or a date.
-8. **Write the executive summary last,** five lines, then the Arabic
-   summary if the client reads Arabic (natural Modern Standard
+8. **Write the executive summary last,** five lines, in the language
+   the client chose for the order (Arabic is natural Modern Standard
    Arabic, glossed in the file for review).
 9. **Strip personal data** and check client confidentiality
    ([personal data](../frameworks/personal-data-reports.md)).
@@ -163,9 +163,8 @@ Half a day per client per month once weekly work is in place.
 - Short note and scorecard: fits a quiet month with no decision;
   a full report fits a month with a miss, a test result or a budget
   decision.
-- Arabic and English twin summary: fits a client whose decision makers
-  read Arabic; one language with a glossary fits a purely English
-  team.
+- Arabic and English twin summary: fits a client who chose both for the
+  order; one language with a glossary fits a client who chose one.
 Choose by what the client must decide and how they read, not by the
 template length.
 

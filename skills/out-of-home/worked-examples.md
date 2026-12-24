@@ -23,10 +23,10 @@ with other channels; buying is released by the client.
    the copywriter, checked by the Arabic editor.
 5. Film: 0 to 2 s full frame still; 2 to 8 s hold; 8 to 10 s end card.
    Exported 4,000 kbps, about 5 MB; audio removed [S14][S15].
-6. Approval: submit 8 working days before the start (owner asked for 3;
-   the rest is slack) [S14][S21].
-Decision shown: drop the price and the web address on the board that
-people see at speed; keep them where people stand [judgment].
+6. Approval: advise the client to submit 8 working days before the start (owner
+   asked for 3; the rest is slack) [S14][S21]. Decision shown: drop the price
+   and the web address on the board that people see at speed; keep them where
+   people stand [judgment].
 
 ## Example 2: Daleel Home Care, weather-triggered Abu Dhabi screens
 

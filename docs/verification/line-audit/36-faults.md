@@ -325,3 +325,184 @@ Line numbers are those of the text as read.
 - `skills/ppc-specialist/library/examples/snapchat-build-gym.md` line 25: said
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
+- `skills/ppc-specialist/library/l2/tiktok-ads-reference.md` line 73: said
+  "sound-on creative with Arabic voice suits most local brands [judgment].";
+  now "sound-on creative, voiced in the language the client chose, suits most
+  local brands [judgment]."; 5bf the client chooses the language.
+- `skills/ppc-specialist/library/m17/agency-scorecard.md` line 39: said "15 to
+  18 keep as is; 10 to 14 keep"; now "17 or 18 keep as is; 10 to 16 keep"; pass
+  mark 90 of 100.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 12: said
+  "Second admin added by the clinic manager [S11600]."; now "A second admin
+  advised to the clinic; nothing waited on it [S11600]."; 4gm Connect only, no
+  invite, role or settings asked of the client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 15: said "Read
+  access first, then exports. Access levels and invitations are in Google's own
+  page: the invite goes from Access and security in the Admin menu, and Admin
+  level is needed for invoicing or a credit line [S11600]. If the account has
+  one administrator, add a second before anything else, or tag access can be
+  lost with that one person [S11600]."; now "The account is read through the
+  client's Connect button: no invite, no shared login. With one administrator,
+  tag access can be lost with that one person [S11600]: advise a second, never
+  a condition."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 17: said "Meta:
+  a named business owner and a second admin [judgment]. Also needed:"; now
+  "Also needed:"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 19: said "90
+  days of campaign exports, the change history, billing summary,"; now "90 days
+  of campaign data, the change history and billing summary read through the
+  connection,"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 28: said
+  "method; add a second admin; take"; now "method; advise a second admin;
+  take"; 4gm Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 51: said
+  "choose repair, rebuild or resign."; now "choose repair, rebuild or stop
+  spend."; never a plain no.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 71: said "-
+  Ownership, second admin and a dated settings export exist."; now "- Ownership
+  is confirmed and a dated settings export exists."; 4gm Connect only, no
+  invite, role or settings asked of the client.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 80: said
+  "tracking verdict, rebuild list, the 30-day cost per result against the
+  ceiling, and the decision: repair, rebuild or resign."; now "tracking
+  verdict, rebuild list, the 30-day cost per result against the ceiling, and
+  the decision: repair, rebuild or stop spend."; never a plain no.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 91: said "-
+  Resign the account: fits a client who refuses tracking fixes or stop-loss;
+  ask what proof of waste the client would accept first."; now "- Stop the
+  spend and say why: fits a client who refuses tracking fixes or stop-loss; say
+  what would restart it and offer that way forward."; never a plain no.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 94: said "a
+  second admin never added;"; now "an owner never confirmed;"; 4gm Connect
+  only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/audit.md` line 10: said "pages in use, and
+  exports (not a login): campaign,"; now "pages in use, and, read through the
+  client's Connect button: campaign,"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- `skills/ppc-specialist/playbooks/audit.md` line 12: said "access through the
+  client's access checklist as read-only if needed."; now "never a login or an
+  invite; screenshots for what Connect does not give."; 4gm Connect only, no
+  invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md` line 7:
+  said "Boosting the client's own post stays part of paid ads."; now "Boosting
+  the client's own post stays part of paid ads. The brief and set-up below are
+  advice the client may act on: we brief, book and run no creator."; influencer
+  work is not orderable.
+- `skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md` line 165:
+  said "The agent runs it as one Meta partnership ad"; now "The advice to the
+  client: run it as one Meta partnership ad"; influencer work is not orderable.
+- `skills/ppc-specialist/playbooks/direct-publisher-buys.md` line 9: said
+  "publisher, portal, broadcaster or outdoor owner, not through an auction
+  platform."; now "publisher, portal, broadcaster or outdoor owner, not through
+  an auction platform. Radio, TV, print and outdoor are advice only: we do not
+  book, buy or pay them, and the steps below are then the client's own."; 4vi
+  offline media and outdoor are advice only.
+- `skills/ppc-specialist/playbooks/direct-publisher-buys.md` line 51: said "A
+  person with authority signs;"; now "The client's authorised person signs;";
+  no step waits for a person of ours.
+- `skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md` line
+  61: said "- Video: add your own, or Google builds one;"; now "- Video: add
+  one (the client's own or from our video models) so Google builds none;";
+  video only Muse Video 2 or Happy Wan.
+- `skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md` line
+  66: said "Default: off for a clinic and any brand with a fixed voice; on
+  elsewhere, reviewed weekly."; now "Default: off; it makes text and pictures
+  we did not make."; pictures only from our three models.
+- `skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md` line
+  137: said "- Write the build as JSON and run `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; now "-
+  Write the build as JSON; the gate runs `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; no
+  command told to an agent without one.
+- `skills/ppc-specialist/playbooks/linkedin.md` line 44: said "11. Revenue
+  view: connect the CRM to Business Manager if it is Salesforce, Dynamics 365
+  or HubSpot; an admin must connect it. The"; now "11. Revenue view, the
+  client's own choice and never a condition: their admin may connect
+  Salesforce, Dynamics 365 or HubSpot. The"; 4gm Connect only, no invite, role
+  or settings asked of the client.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 10: said "one
+  forecast), launch dates, markets,"; now "one forecast), launch dates,
+  emirates,"; UAE only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 15: said "grouped
+  by market, then platform."; now "grouped by emirate, then platform."; UAE
+  only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 25: said "8. Owner
+  of the buy: us, the media agency or a vendor."; now "8. Owner of the buy: us
+  for paid ads; the client for outdoor and other offline media, which we only
+  advise on."; 4vi offline media and outdoor are advice only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 35: said "Weekdays
+  follow the market: the UAE weekend"; now "Weekdays follow the UAE: the
+  weekend"; UAE only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 44: said
+  "marketplace retail media and outdoor, as funded lines"; now "marketplace
+  retail media and outdoor (advice only), as funded lines"; 4vi offline media
+  and outdoor are advice only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 70: said "fits a
+  launch, a season or a multi-market push."; now "fits a launch, a season or a
+  multi-emirate push."; UAE only.
+- `skills/ppc-specialist/playbooks/media-flowchart.md` line 4: said
+  "multi-market push"; now "multi-emirate push"; UAE only.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 37: said
+  "without it [S164]. Each person turns it on from their own profile. Done when
+  every person with ad access has it on."; now "without it [S164]. Advise it;
+  never a condition of our start. Done when the advice is recorded."; 4gm
+  Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 41: said "5.
+  Domain verification. Verify the sales domain in the portfolio when you need";
+  now "5. Domain verification, advice the client may act on. It helps when you
+  need"; 4gm Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 38: said "Done
+  when the domain shows as verified, or a reason is written for skipping it.";
+  now "Done when the advice or a reason for skipping it is written."; 4gm
+  Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 48: said "Set
+  the account spending limit as in [bids and
+  budgets](../frameworks/meta-bid-and-budget.md)."; now "Read these and the
+  account spending limit through the connection; the client changes nothing at
+  our request ([bids and budgets](../frameworks/meta-bid-and-budget.md))."; 4gm
+  Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 53: said "Arabic
+  and English both filled in [judgment]."; now "in the languages the client
+  chose [judgment]."; 5bf the client chooses the language.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 55: said "8.
+  Install the pixel by the route that fits the site, then check it:"; now "8.
+  The pixel goes on by a website order where we build the site; otherwise the
+  client's web person gets these routes as advice. Check it on the public
+  page:"; 4gm Connect only, no invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 79: said "move
+  the ad account into a business portfolio first;"; now "advise moving the ad
+  account into a business portfolio, never a condition;"; 4gm Connect only, no
+  invite, role or settings asked of the client.
+- `skills/ppc-specialist/playbooks/meta-account-setup.md` line 113: said "One
+  to two hours with the client present."; now "One to two hours; no session
+  with the client."; no meeting with a client.
+- `skills/ppc-specialist/playbooks/meta-campaign-build.md` line 129: said "-
+  Minimum audience: run `check-meta-build.mjs`; it flags"; now "- Minimum
+  audience: the gate runs `check-meta-build.mjs`; it flags"; no command told to
+  an agent without one.
+- `skills/ppc-specialist/playbooks/meta-creative-formats.md` line 70: said "-
+  Meme: a template the buyer knows, with the buyer's pain; cheap, so use it to
+  find angles."; now "- Meme style: our own image in a shape the buyer knows,
+  with the buyer's pain, never a copied meme or template; cheap, to find
+  angles."; no copied or ready-made templates.
+- `skills/ppc-specialist/playbooks/pmax-shopping.md` line 21: said "2. Shopping
+  feed: create the Merchant Center account, verify the site, upload product
+  data, link to Google Ads;"; now "2. Shopping feed: use the client's Merchant
+  Center account reached by Connect and upload product data; opening one or
+  verifying the site is advice to the client, and with none we run no
+  Shopping;"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/playbooks/snapchat-campaign-build.md` line 168: said
+  "- Write the build as JSON and run `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; now "-
+  Write the build as JSON; the gate runs `node
+  skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; no
+  command told to an agent without one.
+- `skills/ppc-specialist/playbooks/spam-leads-fake-forms.md` line 64: said "-
+  Website form: a hidden honeypot field and a minimum fill time (the
+  web-developer builds it);"; now "- Website form (a site change, so a website
+  order or the client's web person): a hidden honeypot field and a minimum fill
+  time;"; a site change is its own order.

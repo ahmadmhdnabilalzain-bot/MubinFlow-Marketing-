@@ -8,8 +8,8 @@ Before every launch, and after any site, tag, form or payment change.
 
 `measurement-plan`, `access-checklist` (who holds which account
 role), `campaign-build`, `qa-report` (page and form
-checks), tag manager access via the
-client's granted role (never a shared login), test device.
+checks), tag manager as the Connect
+button gives it, else screenshots (no role or login), test device.
 
 ## Steps
 
@@ -30,8 +30,9 @@ client's granted role (never a shared login), test device.
 5. Google: confirm auto-tagging is on and the click ID reaches the form
    and the CRM; offline import needs it [S37]. Check primary
    against secondary actions [S38].
-6. Calls and chats: place a test call and send a test message; confirm
-   each lands as a conversion or a logged event.
+6. Calls and chats: read the last logged call and chat events; each
+   lands as a conversion or a logged event. Nobody of ours calls or
+   messages.
 7. Match quality: record Meta's event match quality and add hashed
    email and phone where consent allows [S11]. Levers by Meta's priority:
    email and click ID are high; phone, external ID, browser ID, country

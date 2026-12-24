@@ -165,7 +165,7 @@ offer uses the regulated-content flag
 
 - Campaign name equals `utm_campaign`
   ([naming](../../measurement/naming-conventions.md)).
-- Write the build as JSON and run `node
+- Write the build as JSON; the gate runs `node
   skills/ppc-specialist/scripts/check-platform-build.mjs build.json`.
   Fix every ERROR; justify each WARN; the performance lead reviews, then
   [pre-launch](../checklists/pre-launch.md).

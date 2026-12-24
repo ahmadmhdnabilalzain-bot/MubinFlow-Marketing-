@@ -67,8 +67,8 @@ choose to run, not what converts; the Ad Library shows no results or spend
 - Point-of-view, skit or captioned moment: write the caption first, one
   take, the product only at the end.
 - Handwritten note or sign: one line in marker beside the product.
-- Meme: a template the buyer knows, with the buyer's pain; cheap, so use
-  it to find angles.
+- Meme style: our own image in a shape the buyer knows, with the
+  buyer's pain, never a copied meme or template; cheap, to find angles.
 - Us versus them: 4 to 6 specific, true rows; never name a rival unfairly.
 - Feature callouts and product anatomy: 3 to 5 benefits, each tied to a
   part of the product.

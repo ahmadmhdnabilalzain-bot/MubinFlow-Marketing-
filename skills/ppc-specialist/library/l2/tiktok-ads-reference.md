@@ -71,7 +71,8 @@ WhatsApp leads, the messaging-app location is the route; see
 
 Reach on TikTok in the UAE is in the pack's [UAE angle](../../uae.md).
 Arabic captions and right-to-left text need a device preview; sound-on
-creative with Arabic voice suits most local brands [judgment]. Sector
+creative, voiced in the language the client chose, suits most local
+brands [judgment]. Sector
 rules (health, finance, alcohol, gambling) apply on TikTok as on other
 platforms; see [regulated ads
 routing](../../frameworks/regulated-ads-routing.md).

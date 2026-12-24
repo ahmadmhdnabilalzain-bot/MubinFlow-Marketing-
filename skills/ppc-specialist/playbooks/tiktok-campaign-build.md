@@ -166,12 +166,12 @@ issued, are on file; whether TikTok has a housing category is
 
 ## 8. Spark Ads, creative and specs
 
-- Spark Ads run an organic post, own or a creator's with an
-  authorisation code; likes, comments and follows land on the post
-  [S4215]. Limits: 10-minute video, 10,000 Spark Ads per account; unauthorise
-  before deleting the post [S4215]. Smart+ Web cannot mix Spark and
-  non-Spark [S4205]. A UAE creator promoting a product needs the media
-  permit ([creator ads](creator-spark-partnership-ads.md)).
+- Spark Ads run the client's own organic post (a creator's post is
+  advice only: we sell no creator work); likes, comments and follows land on the
+  post [S4215]. Limits: 10-minute video, 10,000 Spark Ads per account;
+  unauthorise before deleting the post [S4215]. Smart+ Web cannot mix Spark and
+  non-Spark [S4205]. A UAE creator promoting a product needs the media permit
+  ([creator ads](creator-spark-partnership-ads.md)).
 - In-feed specs: 9:16 at 540 x 960 or more (16:9 and 1:1 allowed); mp4
   or mov; under 500 MB; bitrate 516 kbps or more; caption up to 4 lines,
   no links or hashtags in a non-Spark caption [S4212].
@@ -236,7 +236,7 @@ State why the chosen one fits this brief and why the near ones do not.
   Does not fit a fixed cost ceiling.
 - Target Cost per Result: fits a known break-even and 5 conversions in 3
   days. Does not fit a budget under 10 times the CPA.
-- Spark Ads: fits a creator or organic post that already earns saves.
+- Spark Ads: fits a post of the client's own that already earns saves.
   Does not fit a Smart+ Web campaign that also needs non-Spark ads.
 - Instant form: fits a reply owner inside 5 minutes. Does not fit a
   client with no staff to answer.

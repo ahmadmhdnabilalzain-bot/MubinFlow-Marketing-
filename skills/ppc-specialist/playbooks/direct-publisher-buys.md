@@ -9,6 +9,9 @@ placement or other inventory bought straight from a UAE or regional
 publisher, portal, broadcaster or outdoor owner, not through an
 auction platform.
 
+Radio, TV, print and outdoor are advice only: we do not book, buy or pay
+them, and the steps below are then the client's own.
+
 ## Inputs
 
 `paid-media-plan`, budget and break-even, audience, creative brief,
@@ -45,8 +48,9 @@ brand-safety list, tracking plan.
    roadblock or share of voice, position, creative approval, frequency
    cap, make-good rule, cancellation, reporting cadence, tolerance
    ([order terms](../frameworks/insertion-order.md)).
-7. Receive the IO and validate every field. A person with authority
-   signs; the agent never signs ([guardrails](../frameworks/guardrails.md)).
+7. Receive the IO and validate every field. The client's authorised
+   person signs; the agent never signs
+   ([guardrails](../frameworks/guardrails.md)).
 8. Send the kick-off note (below), then book creative
    deadlines and tag testing
    ([trafficking](trafficking-and-tag-qa.md)).

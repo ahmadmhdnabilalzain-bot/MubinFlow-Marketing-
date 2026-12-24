@@ -58,12 +58,13 @@ held until the permit number, and the QR code where issued, are on file
 - Images: landscape 1.91:1 at 1200 x 628 (min 600 x 314), square 1:1 at
   1200 x 1200 (min 300 x 300), portrait 4:5 at 960 x 1200; 5 MB; up to
   20 [S4250]. Keep the content in the centre 80% [S4267].
-- Video: add your own, or Google builds one; HD and the rules in
+- Video: add one (the client's own or from our video models) so Google
+  builds none; HD and the rules in
   [S4266]. Best practice: fill every slot, up to 15 headlines, 5
   descriptions, 20 images and 5 videos [S4252].
 - Text customisation (formerly automatically created assets) can write
-  headlines and images [S4251]. Default: off for a clinic and any brand
-  with a fixed voice; on elsewhere, reviewed weekly.
+  headlines and images [S4251]. Default: off; it makes
+  text and pictures we did not make.
 - Final URL expansion can send people to other pages on the domain
   [S4251]. Default: on for a shop; off for a clinic and any page with a
   claim or price that must stay exact.
@@ -133,7 +134,7 @@ held until the permit number, and the QR code where issued, are on file
 
 - Campaign name equals `utm_campaign`
   ([naming](../../measurement/naming-conventions.md)).
-- Write the build as JSON and run `node
+- Write the build as JSON; the gate runs `node
   skills/ppc-specialist/scripts/check-platform-build.mjs build.json`.
   Fix every ERROR; justify each WARN. Performance lead reviews, then
   [pre-launch](../checklists/pre-launch.md).

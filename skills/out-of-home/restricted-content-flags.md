@@ -57,8 +57,8 @@ and the owner [judgment]. Ask whether people in the picture
 ## Alcohol, political and other sensitive categories
 
 Owners may add restrictions for alcohol, cannabis and political
-messaging [S14]. Decline outdoor political or religious messaging in a
-brand job and escalate.
+messaging [S14]. Do not advise outdoor political or religious
+messaging in a brand job: say why and offer a brand message instead.
 
 ## Emirati national dress in an advert
 

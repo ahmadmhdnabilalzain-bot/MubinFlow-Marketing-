@@ -532,3 +532,6 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+- `skills/measurement/small-sample-decisions.md` line 77: said "Worked wording
+  (Rimal Roastery, fictional)."; now "Worked wording (Rimal Roastery,
+  fictional; its own send, we only advise)."; 4uf we send no campaign.

@@ -91,8 +91,8 @@ Run the job, the budget band, then the seller, in that order
 - "The cheapest quote": compare cost per verified impression, not the
   unit price.
 
-Say no when the route does not fit, and give the reason in the
-client's terms.
+When a route does not fit, give the reason in the client's terms and
+the route that does.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

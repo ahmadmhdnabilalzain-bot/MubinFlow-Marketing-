@@ -50,6 +50,8 @@ the rules for each. See [Content flags](restricted-content-flags.md).
 
 ## The approval path (use as the plan)
 
+These are the client's own steps, given as advice; we submit nothing.
+
 1. Day 0: pick sites and categories. Done when each site has an owner,
    an authority and a list of letters.
 2. Day 0 to 3: request spec and content rules from every owner.

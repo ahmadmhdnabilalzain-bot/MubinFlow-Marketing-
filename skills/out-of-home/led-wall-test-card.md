@@ -42,6 +42,8 @@ scaled 16:9 (see formats).
 
 ## Run it
 
+The client's supplier runs this; we give it as advice and book nothing.
+
 1. Ask the owner for a technical test slot (off-peak, often the
    small hours) and a technician on site; name who photographs
    the screen.

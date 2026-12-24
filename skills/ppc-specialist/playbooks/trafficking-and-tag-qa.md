@@ -57,9 +57,9 @@ Signed IO, approved creative, click-through URLs, tracking plan,
    tags across page sections, a click tracker placed as an impression
    tracker [S302].
 9. Go live with the publisher: confirm the status, and load the live page
-   in several browsers; flag high-impact units (takeover, pre-roll) for
-   a manual check. Pull a report to confirm that impression and click
-   calls both fire; data can lag a day.
+   in several browsers; check high-impact units (takeover, pre-roll) by
+   an automated page load and screenshot. Pull a report to confirm that
+   impression and click calls both fire; data can lag a day.
 10. Notify all parties in writing: live time, first checks, who watches.
     Standard terms ask the publisher to confirm delivery started within
     two business days of the start date [S308].

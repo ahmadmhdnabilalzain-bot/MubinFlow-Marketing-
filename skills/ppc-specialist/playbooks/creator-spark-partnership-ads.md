@@ -5,6 +5,8 @@ Verified: 2026-12-10
 Advice only: not a service we sell. We sell no creator or influencer
 work until talent has signed up; nothing here is offered to a client.
 Boosting the client's own post stays part of paid ads.
+The brief and set-up below are advice the client may act on: we brief,
+book and run no creator.
 
 ## Trigger
 
@@ -160,8 +162,8 @@ Concept 1 from the Rimal concept plan (morning ritual, Arabic voice,
 15 seconds). A creator with a permit films three hooks: "the smell
 before the first sip", "30 seconds, no machine", "my desk coffee is
 done". The brief fixes one claim (drip bags, 12 to a box, AED 138
-starter set) and a disclosure line. The agent runs it as one Meta
-partnership ad at AED 60 a day inside the test reserve and as one
+starter set) and a disclosure line. The advice to the client: run it
+as one Meta partnership ad at AED 60 a day inside the test reserve and as one
 TikTok Spark at USD 20 a day [S74]. After 14 days it compares delivered
 orders against the studio ad on the same budget, not likes.
 

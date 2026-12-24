@@ -1,18 +1,18 @@
 # Media flowchart with stated assumptions
 
 Read when you write a paid media plan for a launch, a season or a
-multi-market push. A plan without a flowchart is a policy, not a
+multi-emirate push. A plan without a flowchart is a policy, not a
 plan: a buyer cannot read it against the calendar.
 
 ## Inputs
 
 Signed strategy and budget (one forecast: strategist (
 `../../marketing-strategist/SKILL.md`): one forecast),
-launch dates, markets, creative-ready dates, the pause list.
+launch dates, emirates, creative-ready dates, the pause list.
 
 ## The one-page flowchart
 
-Rows are weeks, grouped by market, then platform. Columns:
+Rows are weeks, grouped by emirate, then platform. Columns:
 
 1. Week start (date and weekday) and phase name.
 2. AED for the week, and its share of the phase and of the total.
@@ -22,7 +22,8 @@ Rows are weeks, grouped by market, then platform. Columns:
 5. Reach and frequency target; potential reach of the audience.
 6. Burst days: the hero day, the last ten nights, the first Friday.
 7. Creative ready date; no row starts before it.
-8. Owner of the buy: us, the media agency or a vendor.
+8. Owner of the buy: us for paid ads; the client for outdoor and other
+   offline media, which we only advise on.
 
 ## Rules
 
@@ -31,7 +32,7 @@ Rows are weeks, grouped by market, then platform. Columns:
 - No source, no figure: write "Not known: asked" and say who is asked
   and by when. A planning range from the client's history is allowed;
   from memory is not.
-- Weekdays follow the market: the UAE weekend is Saturday and Sunday,
+- Weekdays follow the UAE: the weekend is Saturday and Sunday,
   and leisure also lifts on Friday evening ([uae](../uae.md))
   [judgment].
 - Totals tie: the weeks sum to the phases, the phases to the budget,
@@ -40,8 +41,8 @@ Rows are weeks, grouped by market, then platform. Columns:
   after the demand has passed.
 - Include the families the brief names: creators (advice only, we sell
   no creator work), search, shopping,
-  marketplace retail media and outdoor, as funded lines or as a stated
-  reason for none ([uae-media-buying](../../uae-media-buying/SKILL.md)).
+  marketplace retail media and outdoor (advice only), as funded lines or as a
+  stated reason for none ([uae-media-buying](../../uae-media-buying/SKILL.md)).
 
 ## Run today
 
@@ -66,7 +67,7 @@ each week, what runs, where, for how much, and at what assumed price.
 
 ## Choosing
 
-- One-page flowchart: fits a launch, a season or a multi-market push.
+- One-page flowchart: fits a launch, a season or a multi-emirate push.
   A short always-on plan fits the paid media plan alone.
 - Weekly rows: fit a flight over four weeks. Daily rows fit only a
   burst (a hero day, the last ten nights).

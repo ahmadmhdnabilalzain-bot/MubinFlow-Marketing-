@@ -3,7 +3,8 @@
 Verified: 2026-12-10
 
 Playbook for the film editor and graphic designer. Advice only: outdoor
-adverts are not a service we sell (4vi).
+adverts are not a service we sell (4vi): the steps are advice to the
+client or their supplier, and we send nothing to an owner.
 
 ## Trigger
 

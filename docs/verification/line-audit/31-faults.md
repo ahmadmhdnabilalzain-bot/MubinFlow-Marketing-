@@ -165,3 +165,69 @@
 - `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
+- `skills/marketing-analyst/library/l7/gtm-reference.md` line 46: said "data
+  control; needs hosting cost and the owner's approval; see `measurement`
+  pack."; now "data control; advice only, as the client hosts and pays it; we
+  host nothing; see `measurement` pack."; we never host or keep watch on a
+  client site.
+- `skills/marketing-analyst/library/l7/playbook-ecommerce-report.md` line 18:
+  said "7. Arabic version if the reader needs it
+  ([Arabic](../g7/arabic-reporting.md))."; now "7. Write it in the language the
+  client chose for the order ([Arabic](../g7/arabic-reporting.md))."; 5bf the
+  client chooses the language.
+- `skills/marketing-analyst/library/l7/playbook-warehouse-build.md` line 6:
+  said "Inputs: GA4 property admin access, a BigQuery project the client owns,
+  the questions to answer,"; now "Inputs: the GA4 property from the Connect
+  button, a BigQuery project the client owns and their own engineer links, the
+  questions to answer,"; 4gm Connect only, no invite, role or settings asked of
+  the client.
+- `skills/marketing-analyst/playbooks/anomaly-alerts.md` line 74: said
+  "tracking down on live budget, site down. Notify"; now "tracking down on live
+  budget. Notify"; we never host or keep watch on a client site.
+- `skills/marketing-analyst/playbooks/anomaly-alerts.md` line 146: said "Tag
+  and consent fixes are prepared for the client's authorised user, not made by
+  the analyst."; now "Tag fixes go to the agent that holds the connected tag
+  access; a fix on the client's own site goes to their web person or a website
+  order, not the analyst."; 4gm Connect only, no invite, role or settings asked
+  of the client.
+- `skills/marketing-analyst/playbooks/dashboard-build.md` line 52: said "Arabic
+  labels where the audience reads Arabic,"; now "Labels in the language or
+  languages the client chose for the order,"; 5bf the client chooses the
+  language.
+- `skills/marketing-analyst/playbooks/dashboard-build.md` line 54: said "Done
+  when both language views render"; now "Done when each chosen language view
+  renders"; 5bf the client chooses the language.
+- `skills/marketing-analyst/playbooks/effectiveness-case.md` line 44: said
+  "Rimal costs per order come from the fixture file."; now "costs per order are
+  the client's own figures, never a test file's."; changeable facts need a real
+  source.
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 52: said
+  "five lines, then the Arabic summary if the client reads Arabic (natural
+  Modern Standard Arabic, glossed in the file for review)."; now "five lines,
+  in the language the client chose for the order (Arabic is natural Modern
+  Standard Arabic, glossed in the file for review)."; 5bf the client chooses
+  the language.
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 166: said
+  "- Arabic and English twin summary: fits a client whose decision makers read
+  Arabic; one language with a glossary fits a purely English team."; now "-
+  Arabic and English twin summary: fits a client who chose both for the order;
+  one language with a glossary fits a client who chose one."; 5bf the client
+  chooses the language.
+- `skills/marketing-analyst/templates/client-report.md` line 43: said "Media
+  spend and fees shown apart; any rebate or mark-up disclosed."; now "Media
+  spend as the platform billed the client; we take nothing from it."; agency
+  takes nothing from ad spend.
+- `skills/marketing-analyst/templates/client-report.md` line 67: said "- Arabic
+  summary: where the client reads Arabic ("Not applicable:" otherwise)."; now
+  "- Arabic summary: where the client chose Arabic for the order, with the
+  whole report in it ("Not applicable:" otherwise)."; 5bf the client chooses
+  the language.
+- `skills/marketing-analyst/templates/client-report.md` line 82: said "Arabic
+  executive summary (when the client reads Arabic):"; now "Arabic executive
+  summary (when the client chose Arabic):"; 5bf the client chooses the
+  language.
+- `skills/marketing-analyst/uae.md` line 53: said "- Bilingual reports: English
+  first for most clients; Arabic summary for clients who read it. Write natural
+  Modern Standard Arabic suited to the Gulf;"; now "- Report language: what the
+  client chose for the order, none assumed. Arabic is natural Modern Standard
+  Arabic suited to the Gulf;"; 5bf the client chooses the language.

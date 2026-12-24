@@ -74,7 +74,8 @@ by the p-value alone [S102].
   the planned sample. "Too few results to judge; this is direction
   only."
 
-Worked wording (Rimal Roastery, fictional). Two subject lines, 600
+Worked wording (Rimal Roastery, fictional; its own send, we only
+advise). Two subject lines, 600
 sends each: 24 and 36 clicks (4.0 and 6.0 percent). Difference 2.0
 points, standard error 1.26, interval -0.5 to +4.5, pooled z 1.59,
 p = 0.11. Verdict: not shown. A 2.0-point gap from a 4.0 percent base

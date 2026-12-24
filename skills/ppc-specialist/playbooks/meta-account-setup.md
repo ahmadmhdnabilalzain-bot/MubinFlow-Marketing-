@@ -34,23 +34,27 @@ tag manager, or hand-edited code).
    permissions only there, not in Ads Manager settings [S166].
 4. Two-factor sign-in. Meta may require it to publish ads, including for
    portfolios over 90 days old, and may restrict or remove ad access
-   without it [S164]. Each person turns it on from their own profile.
-   Done when every person with ad access has it on. Never ask for or hold
+   without it [S164]. Advise it; never a condition of our start.
+   Done when the advice is recorded. Never ask for or hold
    a client's password or codes ([guardrails](../frameworks/guardrails.md)
    rule 9).
-5. Domain verification. Verify the sales domain in the portfolio when you
+5. Domain verification, advice the client may act on. It helps when you
    need to control who edits ad links, or when selling through Meta's
-   commerce surfaces [S163]. Done when the domain shows as verified, or a
-   reason is written for skipping it. Meta's page lists reasons to use
+   commerce surfaces [S163]. Done when the advice
+   or a reason for skipping it is written. Meta's page lists reasons to use
    it; do not call it mandatory for every build [S163].
 6. Payment. A card or invoice that will not fail mid-month; currency AED
    and time zone chosen at creation, since changing them later is
-   restricted [unverified]. Set the account spending limit as in
-   [bids and budgets](../frameworks/meta-bid-and-budget.md).
+   restricted [unverified]. Read these and the
+   account spending limit through the connection; the client changes
+   nothing at our request
+   ([bids and budgets](../frameworks/meta-bid-and-budget.md)).
 7. Page and profile. A real Page with name, description, images and some
-   real posts, so the ad is not the only thing a buyer sees; Arabic and
-   English both filled in [judgment].
-8. Install the pixel by the route that fits the site, then check it:
+   real posts, so the ad is not the only thing a buyer sees; in the
+   languages the client chose [judgment].
+8. The pixel goes on by a website order where we build the site;
+   otherwise the client's web person gets these routes as advice. Check
+   it on the public page:
    - Store or site-builder plugin: the least code; check that the plugin
      sends server events too.
    - Tag manager: the route for sites that change often; Meta documents
@@ -72,9 +76,9 @@ tag manager, or hand-edited code).
 
 ## Decision points
 
-- The client holds the account in a personal profile: move the ad account
-  into a business portfolio first; a person can be removed from an
-  account they created only through a portfolio [S166].
+- The client holds the account in a personal profile: advise moving the ad
+  account into a business portfolio, never a condition; a person can be removed
+  from an account they created only through a portfolio [S166].
 - No time for domain verification before launch: launch if the sales
   domain is not under dispute and no link-edit control is needed; log it
   as open [judgment].
@@ -106,4 +110,4 @@ the agent's act: prepare the steps for the client
 
 ## Effort
 
-One to two hours with the client present.
+One to two hours; no session with the client.

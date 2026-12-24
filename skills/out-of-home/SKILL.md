@@ -10,7 +10,7 @@ description: >-
   content approvals by media owner and emirate, worked examples and a
   playbook for delivering a film to a screen network. Advice only:
   outdoor adverts are not a service we sell. Load when
-  designing, writing, cutting or checking creative for outdoor or
+  advising on or checking creative for outdoor or
   place-based screens. Buying and measurement are elsewhere.
 ---
 
@@ -31,7 +31,8 @@ planning (the strategist's pack).
    [Reading a spec sheet](reading-a-spec-sheet.md). No UAE owner
    published one we could read on 2026-12-10, so figures in this pack
    are the common ones and a starting point only.
-3. Design to the glance rules, then deliver by the playbook.
+3. Advise by the glance rules; sending files and booking are the
+   client's own steps, and the playbook is advice to them.
 4. Check the `Verified:` date at the top of a spec file. A tag
    `[judgment]` is a working rule, not a published figure.
    `[unverified]` was not confirmed on a page we opened.
@@ -39,7 +40,8 @@ planning (the strategist's pack).
 ## Rules that decide most jobs
 
 - The owner's spec sheet beats every figure here [judgment].
-- One idea, seven words or fewer, in two languages at most [S16][S17].
+- One idea, seven words or fewer, in two languages to a face at most [S16][S17];
+  a third chosen language gets its own face [judgment].
 - Build the read time from road speed and distance, not from taste.
 - Every creative is approved by the media owner before it plays, and
   by an authority where the site or category needs one [S14][S1][S29].

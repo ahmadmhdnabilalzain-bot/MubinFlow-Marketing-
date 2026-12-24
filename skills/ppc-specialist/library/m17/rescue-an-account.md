@@ -12,22 +12,20 @@ gate from "Quality gate"; the hand-in from "Hand-in".
 
 ## Inputs
 
-Read access first, then exports. Access levels and invitations are in
-Google's own page: the invite goes from Access and security in the
-Admin menu, and Admin level is needed for invoicing or a credit line
-[S11600]. If the account has one administrator, add a second before
-anything else, or tag access can be lost with that one person
-[S11600]. Meta: a named business owner and a second admin [judgment]. Also
+The account is read through the client's Connect button: no invite, no
+shared login. With one administrator, tag access can be lost with that
+one person [S11600]: advise a second, never a condition. Also
 needed: the client's break-even cost per result (from the
 [plan template](../../templates/paid-media-plan.md)), 90 days of
-campaign exports, the change history, billing summary, CRM lead
+campaign data, the change history and billing summary read through the
+connection, CRM lead
 counts for the same weeks. Run the check script on the money map:
 `scripts/triage-account.mjs account.json`.
 
 ## Steps
 
 1. Hour 0 to 4: secure. Confirm who owns the account and the payment
-   method; add a second admin; take a dated export of every campaign
+   method; advise a second admin; take a dated export of every campaign
    setting before touching anything. Done when you could restore
    the old state from the files.
 2. Hour 0 to 4: switch off what spends without asking. Open the
@@ -50,7 +48,7 @@ counts for the same weeks. Run the check script on the money map:
    option, language, schedule), then negatives from the search terms.
 7. Day 15 to 30: rebuild only what the rules say; one change per
    campaign per week; judge after one learning cycle.
-8. Day 30: write the hand-in; choose repair, rebuild or resign.
+8. Day 30: write the hand-in; choose repair, rebuild or stop spend.
 
 ## Decision rules
 
@@ -70,7 +68,7 @@ counts for the same weeks. Run the check script on the money map:
 
 ## Quality gate
 
-- Ownership, second admin and a dated settings export exist.
+- Ownership is confirmed and a dated settings export exists.
 - Auto-apply is off or each item is kept on purpose, in writing.
 - The money map and the CRM comparison are in the hand-in.
 - Every pause names the rule it used; nothing deleted.
@@ -80,7 +78,7 @@ counts for the same weeks. Run the check script on the money map:
 
 One page: state at day 0, what was stopped and saved (AED a week),
 tracking verdict, rebuild list, the 30-day cost per result against
-the ceiling, and the decision: repair, rebuild or resign.
+the ceiling, and the decision: repair, rebuild or stop spend.
 
 ## Choosing
 
@@ -90,9 +88,9 @@ the ceiling, and the decision: repair, rebuild or resign.
 - Rebuild from zero in a new account: fits a suspended or deeply
   polluted account; does not fit one with sound tracking, because
   new accounts lose history and may trip policy checks.
-- Resign the account: fits a client who refuses tracking fixes or
-  stop-loss; ask what proof of waste the client would accept first.
+- Stop the spend and say why: fits a client who refuses tracking fixes
+  or stop-loss; say what would restart it and offer that way forward.
 
-Failure modes: pausing on untrusted zeros; deleting campaigns; a
-second admin never added; a budget raise in week 1; blaming the
+Failure modes: pausing on untrusted zeros; deleting campaigns; an
+owner never confirmed; a budget raise in week 1; blaming the
 previous agency in a pushed file.

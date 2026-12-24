@@ -27,7 +27,7 @@ door.
 - Basic consent mode: the client prefers nothing sent before a choice.
 - QR codes carry UTM source `qr`, medium `print`, campaign `menu-table`.
 - Departure: delivery app cannot be tagged, so orders are counted in the app and
-  matched weekly by hand.
+  matched weekly by the agent from the client's export.
 
 ## Settings read 2026-12-14
 
@@ -43,7 +43,7 @@ door.
 ## Choosing
 
 - Third-party booking or delivery link you cannot tag: measure the
-  click, say so, reconcile weekly by hand.
+  click, say so, the agent reconciles it weekly.
 - Client wants nothing sent before a choice: basic mode, and accept
   fewer observed visits; do not mix with advanced pings.
 - Print and QR traffic: fixed UTMs per placement

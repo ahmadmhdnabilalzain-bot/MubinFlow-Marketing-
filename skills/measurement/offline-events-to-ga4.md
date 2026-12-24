@@ -34,8 +34,9 @@ platforms. Keep the click identifiers and consent rules in
 Purchases sent by import or protocol de-duplicate against the tag by
 `transaction_id`: rules in [import and de-dup](ga4-import-and-dedup.md).
 
-Choose the protocol when the CRM can call an endpoint, the CSV when a
-person uploads weekly. Both only work if the identifier was stored.
+Choose the protocol when the CRM can call an endpoint, the CSV when the
+client sends an export weekly and the agent uploads it. Both only work if the
+identifier was stored.
 
 Limits and validation, read 2026-12-14:
 - Measurement Protocol: up to 25 events and 25 user properties a
@@ -119,7 +120,7 @@ Limits and validation, read 2026-12-14:
 - Walk-in clinic that books by phone: store `client_id` and click
   ids on the form, then Measurement Protocol events from the CRM
   within 72 hours, and a Google Ads upload for the click.
-- Weekly sales review by a human: CSV Data Import; set each event's
+- Weekly sales export from the client: CSV Data Import; set each event's
   own time; no more than two days back [S155].
 - Sale closes 30 days after the form: GA4 cannot place it on the
   original session (24 hours) and cannot join it to client-side events

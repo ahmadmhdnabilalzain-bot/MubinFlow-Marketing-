@@ -18,9 +18,10 @@ automated cross-channel campaign.
    has a value or a stable count. Without conversion tracking Google
    may limit Shopping spend [S22]. Done when a test conversion
    appears.
-2. Shopping feed: create the Merchant Center account, verify the site,
-   upload product data, link to Google Ads; products take hours to days
-   to appear and new campaigns need 1 to 2 days for policy review
+2. Shopping feed: use the client's Merchant Center account reached by
+   Connect and upload product data; opening one or verifying the site
+   is advice to the client, and with none we run no Shopping; products take
+   hours to days to appear and new campaigns need 1 to 2 days for policy review
    [S22]. Done when the product status shows approved.
 3. Choose the goal: sales, leads, website traffic, local store visits
    or none [S27]. Use sales or leads only with a real conversion.

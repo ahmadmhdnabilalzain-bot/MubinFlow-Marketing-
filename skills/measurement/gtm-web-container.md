@@ -19,8 +19,8 @@ sequencing; workspaces, versions, environments; failure modes.
   the account owned by the client's organisation, not the agency
   [S4130].
 - Decision rule: the client creates the container under their own
-  Google login and gives the agency Publish on the web container and
-  Edit on the server container. Approve is for the second pair of
+  Google login; our access is what the Connect button grants, and we
+  ask for no role. Approve is for the second pair of
   eyes (the performance lead or analyst), see the playbook.
 - Trap: the agency creates the container on its own login; when the
   contract ends, the client has no access to their tags.

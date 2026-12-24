@@ -49,10 +49,10 @@ decisions, [dashboard tool](../frameworks/dashboard-tool.md),
    and the maturity flag clearing on the first day the period is old
    enough. Done when every rule has a case and none needs a person to
    read it. Worked: [Rihla Car Rental](../examples/quality-tile-rihla.md).
-8. **Handle language and layout.** Arabic labels where the audience
-   reads Arabic, right-to-left text rendering checked, AED symbol, GST
-   dates. See [UAE specifics](../uae.md). Done when both language
-   views render without clipping.
+8. **Handle language and layout.** Labels in the language or
+   languages the client chose for the order, right-to-left text rendering
+   checked, AED symbol, GST dates. See [UAE specifics](../uae.md). Done when
+   each chosen language view renders without clipping.
 9. **Run a scripted task test.** A script or a model reader answers
    three planned questions from the rendered dashboard; time and
    result are logged. Done when each is answered correctly in under

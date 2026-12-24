@@ -126,7 +126,7 @@ permit number, and the QR code where issued, are on file;
   emirate, recent visitors welcome. Residents'
   business (a clinic, a gym, home services): districts or radius;
   the languages the client chose (5bf).
-- Minimum audience: run `check-meta-build.mjs`; it flags a pool too
+- Minimum audience: the gate runs `check-meta-build.mjs`; it flags a pool too
   small for the budget (reach at 3 views a week must use under half).
 - Default: radius = catchment + 20%; a delivery shop uses the delivery
   zone; a service uses the emirate.

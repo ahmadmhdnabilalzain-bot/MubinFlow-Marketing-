@@ -41,9 +41,9 @@ in the `uae-market` pack, and the client's own figures. Template:
    each result answers an objective. Done when a reader can follow one
    objective from the first section to the fourth.
 7. **State the business result in AED.** Contribution after media and
-   the agency's cost, using the client's margin; Rimal costs per order
-   come from the fixture file. Done when the cost of the work is inside
-   the number.
+   the agency's cost, using the client's margin; costs per order are the
+   client's own figures, never a test file's. Done when the cost of the work is
+   inside the number.
 8. **Add the honest miss.** At least one objective missed or one
    assumption wrong. Done when it is written plainly.
 9. **Check the figures.** Recompute every figure from source; the

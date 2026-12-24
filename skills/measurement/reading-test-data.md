@@ -126,7 +126,8 @@ Two cases for a repeat:
   item 2. Where the first interval's low end is at or below zero, size
   it on the smallest lift worth acting on.
 
-Worked case for (b) (fictional email subject test, click rate). Run 1:
+Worked case for (b) (fictional: a client's own email subject test, which
+we only advise on; click rate). Run 1:
 A 100 clicks of 2,000 (5.0 percent), B 120 of 2,000 (6.0 percent); gap
 1.0 point, interval about -0.4 to +2.4: unclear. The team sends again,
 unplanned. Run 2: A 100 of 2,000, B 130 of 2,000 (6.5 percent); alone,

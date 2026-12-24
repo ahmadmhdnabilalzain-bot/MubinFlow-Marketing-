@@ -207,3 +207,28 @@ One entry a fault. Line numbers are those before the mend.
   outdoor, radio and press are advice only.
 - `skills/uae-media-buying/dooh-proof-of-play.md`: said "clause with no note";
   now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+- `skills/uae-media-buying/negotiation-checklist.md` line 15: said "- [ ] Past
+  spend with the owner across all the agency's clients, if the agency pools it
+  (the client's consent is needed to name figures)."; now "- [ ] The client's
+  own past spend with the owner, from their records (advice only: the client
+  negotiates)."; 4vi outdoor and offline media are advice only.
+- `skills/uae-media-buying/negotiation-checklist.md` line 56: said "- Several
+  clients with the same owner: pool volume only with each client's written
+  consent; a pooled discount shown to one client without consent breaches
+  confidence."; now "- Several clients with the same owner: we negotiate for
+  none and pool nothing; each client negotiates its own buy."; 4vi outdoor and
+  offline media are advice only.
+- `skills/uae-media-buying/ooh-dubai.md` line 116: said "Choose digital for
+  sequential messages and for day-part control;"; now "Choose digital to change
+  messages by day-part (no story frames);"; the manual bans story-boarding.
+- `skills/uae-media-buying/route-map.md` line 94: said "Say no when the route
+  does not fit, and give the reason in the client's terms."; now "When a route
+  does not fit, give the reason in the client's terms and the route that
+  does."; a client is never turned away with a plain no.
+- `skills/uae-media-buying/worked-examples.md` line 32: said "Choose the
+  station by language: Hindi or Urdu."; now "Choose the station by the language
+  the client chose for the advert."; 5bf the client chooses the language.
+- `skills/uae-media-buying/worked-examples.md` line 79: said "- Say no when the
+  route does not fit; give the reason in the client's terms."; now "- When a
+  route does not fit, give the reason in the client's terms and the route that
+  does."; a client is never turned away with a plain no.

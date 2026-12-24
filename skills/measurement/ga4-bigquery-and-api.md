@@ -52,14 +52,15 @@ Protocol; failure modes.
 - Decision rule: link on day one for every property, even if nobody
   queries yet. Data before the link is not back-filled and cannot be
   re-exported [S4107]. Cost of waiting is lost history.
-- The client owns the Cloud project and billing; the agency has query
-  roles [judgment]. Hosting and queries are the client's own spend.
+- The client owns the Cloud project and billing, and their own engineer
+  links it; we ask for no role on it [judgment]. Hosting and queries are the
+  client's own spend.
 
 ## The link
 
-1. Create or choose a Google Cloud project and enable BigQuery; you
-   need Editor on the property and an OWNER email on the project
-   [S4153].
+1. Create or choose a Google Cloud project and enable BigQuery; the
+   client's engineer needs Editor on the property and an OWNER email on the
+   project [S4153].
 2. Admin, Product Links, BigQuery Links, Link; pick the project, the
    data location, the streams, and the export types [S4153].
 3. Verify permissions and remove the link only on instruction

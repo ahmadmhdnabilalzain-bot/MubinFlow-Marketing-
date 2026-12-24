@@ -19,7 +19,7 @@ a repaired tag under a runaway budget still burns cash.
 ## The first hour
 
 1. Minute 0 to 10, alone: read the three counts that cannot be argued
-   with: orders in the shop database, spend by campaign and day, and the
+   with: orders from the client's export, spend by campaign and day, and the
    change history (who changed what, when). Done when you can say which
    campaign spent over its cap and which edit or rule did it. Method:
    a budget that moved with no person's edit is an automated rule:
@@ -39,15 +39,13 @@ a repaired tag under a runaway budget still burns cash.
    ("fix conversion tracking" and "raise budgets"). Read each first: the
    first edits goals you have not checked; the second spends more on a
    signal you have just shown is false. Turn auto-apply off for both.
-5. Minute 40 to 60: ask the client for a least-privilege role for the
-   developer (standard or read-only in the ad accounts and the tag
-   manager), never an agency login and never the client's password. The
-   agent never asks for or takes a login; the account manager sends the
-   request.
+5. Minute 40 to 60: ask the client for no role, login or password. Work
+   from the connection; for what sits behind a sign-in ask screenshots,
+   and write out what only their web person can fix.
 
 ## Which numbers to trust
 
-Trust, in this order: orders in the database; spend from the billing
+Trust, in this order: orders in the client's export; spend from the billing
 statement; contribution = orders x contribution per order. Do not trust
 platform conversions until they match the orders within about 10%.
 

@@ -305,3 +305,57 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+- `skills/ppc-specialist/playbooks/tiktok-campaign-build.md` line 169: said "-
+  Spark Ads run an organic post, own or a creator's with an authorisation
+  code;"; now "- Spark Ads run the client's own organic post (a creator's post
+  is advice only: we sell no creator work);"; influencer and creator work is
+  not orderable.
+- `skills/ppc-specialist/playbooks/tiktok-campaign-build.md` line 239: said "-
+  Spark Ads: fits a creator or organic post that already earns saves."; now "-
+  Spark Ads: fits a post of the client's own that already earns saves.";
+  influencer and creator work is not orderable.
+- `skills/ppc-specialist/playbooks/tracking-check.md` line 11: said "tag
+  manager access via the client's granted role (never a shared login), test
+  device."; now "tag manager as the Connect button gives it, else screenshots
+  (no role or login), test device."; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- `skills/ppc-specialist/playbooks/tracking-check.md` line 33: said "6. Calls
+  and chats: place a test call and send a test message; confirm each lands as a
+  conversion or a logged event."; now "6. Calls and chats: read the last logged
+  call and chat events; each lands as a conversion or a logged event. Nobody of
+  ours calls or messages."; no person of ours in the loop.
+- `skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md` line 22:
+  said "orders in the shop database, spend"; now "orders from the client's
+  export, spend"; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md` line 42:
+  said "5. Minute 40 to 60: ask the client for a least-privilege role for the
+  developer (standard or read-only in the ad accounts and the tag manager),
+  never an agency login and never the client's password. The agent never asks
+  for or takes a login; the account manager sends the request."; now "5. Minute
+  40 to 60: ask the client for no role, login or password. Work from the
+  connection; for what sits behind a sign-in ask screenshots, and write out
+  what only their web person can fix."; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- `skills/ppc-specialist/playbooks/tracking-incident-and-overspend.md` line 48:
+  said "Trust, in this order: orders in the database;"; now "Trust, in this
+  order: orders in the client's export;"; 4gm Connect only, no invite, role or
+  settings asked of the client.
+- `skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md` line 60: said
+  "flag high-impact units (takeover, pre-roll) for a manual check."; now "check
+  high-impact units (takeover, pre-roll) by an automated page load and
+  screenshot."; no person of ours in the loop.
+- `skills/ppc-specialist/playbooks/whatsapp-lead-forms.md` line 25: said "1.
+  Test the reply process before buying: send a message at three different hours
+  and time the reply. Done when you have the median."; now "1. Check the reply
+  process before buying, from the interview and the client's screenshot of
+  recent chats; we send no message. Done when you have the usual reply time.";
+  4uf we send no campaign.
+- `skills/ppc-specialist/playbooks/whatsapp-lead-forms.md` line 37: said "(with
+  you as Page admin) or to the business portfolio."; now "or to the business
+  portfolio."; 4gm Connect only, no invite, role or settings asked of the
+  client.
+- `skills/ppc-specialist/playbooks/whatsapp-lead-forms.md` line 44: said "Add
+  an away message outside hours yourself [judgment]."; now "Advise the client
+  to set their own away message outside hours [judgment]."; 4gm Connect only,
+  no invite, role or settings asked of the client.

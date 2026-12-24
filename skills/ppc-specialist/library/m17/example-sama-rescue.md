@@ -9,10 +9,10 @@ against 380 platform conversions. Method:
 
 ## Hour 0 to 4
 
-One administrator on Google, the previous runner's email. Second
-admin added by the clinic manager [S11600]. Export of all settings
-saved. Auto-apply had three items on, including keyword additions;
-all switched off [S11601].
+One administrator on Google, the previous runner's email. A
+second admin advised to the clinic; nothing waited on it [S11600]. Export of all
+settings saved. Auto-apply had three items on, including keyword additions; all
+switched off [S11601].
 
 ## Day 1 to 3
 

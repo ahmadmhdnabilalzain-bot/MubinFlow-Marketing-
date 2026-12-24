@@ -71,8 +71,8 @@ about 9 true and 50 false alerts, so 85% are false; with 1 fault in
    health data), comparing raw counts with the last four weeks.
 
 ## Decision points
-- **Severity.** Critical: spend leaking, tracking down on live budget,
-  site down. Notify immediately. Warning: metric outside limits one
+- **Severity.** Critical: spend leaking, tracking down on live budget.
+  Notify immediately. Warning: metric outside limits one
   day. Notice: watch.
 - **Alert fatigue.** More than two false alerts a week from one rule
   means widen the limit or add a minimum volume.
@@ -143,10 +143,10 @@ hour. Worked: [Fanar flash sale](../examples/incident-layali.md).
    Look for mix shifts (discount-code share, average order) before
    saying demand fell
    ([analysis traps](../frameworks/analysis-traps.md)).
-4. **Repair list with owners and times.** Tag and consent fixes are
-   prepared for the client's authorised user, not made by the
-   analyst. Merchandising issues (a leaked code) go to the
-   merchandising owner.
+4. **Repair list with owners and times.** Tag fixes go to the agent
+   that holds the connected tag access; a fix on the client's own site
+   goes to their web person or a website order, not the analyst. Merchandising
+   issues (a leaked code) go to the merchandising owner.
 5. **No action on a platform number during the break.** Budget moves
    wait for order-based figures; the channel owner decides.
 6. **Next check:** a fixed time, then hourly. Write "Not known" for
