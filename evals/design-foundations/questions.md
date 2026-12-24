@@ -40,7 +40,7 @@ File: `type/measure-leading-tracking.md`
 ### Q6
 State body leading for Latin and for Arabic.
 Expected answer: Latin 120 to 145 per cent (1.5 default, 1.6 from 18 px).
-Arabic about 0.2 more: 1.7 to 1.9.
+Arabic screen body text 1.6 to 1.8.
 File: `type/measure-leading-tracking.md`
 
 ### Q7

@@ -1,5 +1,7 @@
 # Playbook: build, test and hand in an email
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 From a signed-off copy and design to a tested file the performance

@@ -1,5 +1,7 @@
 # Template: email-campaign
 
+**Advice only: not a service we sell.**
+
 Artifact `email-campaign`: a build sheet for one email, WhatsApp, SMS or
 mixed campaign, produced by this role and signed off by the performance
 lead. For automated flows use the flow rows of the lifecycle map and

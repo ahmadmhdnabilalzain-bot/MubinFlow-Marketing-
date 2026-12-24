@@ -1,5 +1,7 @@
 # Template: lifecycle-report
 
+**Advice only: not a service we sell.**
+
 Artifact `lifecycle-report`: the monthly email, CRM and WhatsApp
 performance report, produced by this role and signed off by the
 performance lead; the marketing analyst reads it, and the performance

@@ -1,5 +1,7 @@
 # Playbook: consent, preferences and unsubscribes
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: any list import, new form, new channel, access or deletion

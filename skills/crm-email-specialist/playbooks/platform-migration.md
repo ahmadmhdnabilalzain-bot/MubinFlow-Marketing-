@@ -1,5 +1,7 @@
 # Playbook: move to a new sending platform
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Trigger: the client changes email, SMS or WhatsApp platform (for

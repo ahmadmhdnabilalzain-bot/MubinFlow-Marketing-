@@ -1,5 +1,7 @@
 # Checklist: governance review (quarterly, per client account)
 
+**Advice only: not a service we sell.**
+
 Use with the
 [mentoring and governance playbook](../playbooks/mentoring-governance.md).
 A failed line becomes an owner and a date.
@@ -17,7 +19,8 @@ A failed line becomes an owner and a date.
 - [ ] The last four sends have a pre-send checklist with evidence
 - [ ] Change log is current for live flows and sending settings
 - [ ] Near-miss log reviewed this month; repeated faults have a control
-- [ ] Unsubscribes processed the same day (spot-check five)
+- [ ] Unsubscribes processed at once, never later than 24 hours (spot-check
+      five)
 - [ ] Consent audit: 50 random contacts show source, date and wording
 
 ## Health
