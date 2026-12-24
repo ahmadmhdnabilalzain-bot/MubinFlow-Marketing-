@@ -1,0 +1,30 @@
+Review w-page-code (base cb5e13661c, merge base bfacb8c8c5).
+
+Fixed: publish gate. Orders that share one plan key were all asked to be
+paid, so a replaced or left-behind order, or the study fee, held a paid
+month's posts for good. packages/host-prod/src/publish-gate.ts,
+periodOrders. Tests: tests/review-publish-gate.test.ts.
+
+Live run: real sign-up flow, real host, embedded Postgres. A client picks
+7 December, then 12 December, and pays the second order. The calendar
+is the contract's fixture, filed under the plan's key. First block of
+each pair: old order marked changed. Second: not marked.
+
+With the fix:
+order 2026-12-07 planned - awaiting-payment replacedBy new
+order 2026-12-12 planned 2026-12-07-30d paid replacedBy -
+document stored: true 
+paid fact: true
+order 2026-12-07 planned - awaiting-payment replacedBy -
+order 2026-12-12 planned 2026-12-07-30d paid replacedBy -
+document stored: true 
+paid fact: true
+Without the fix:
+order 2026-12-07 planned - awaiting-payment replacedBy new
+order 2026-12-12 planned 2026-12-07-30d paid replacedBy -
+document stored: true 
+paid fact: false
+order 2026-12-07 planned - awaiting-payment replacedBy -
+order 2026-12-12 planned 2026-12-07-30d paid replacedBy -
+document stored: true 
+paid fact: false

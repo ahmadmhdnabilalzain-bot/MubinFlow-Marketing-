@@ -15,12 +15,20 @@ import { isOwnOrder } from "@payroll/marketing-worker-service/own-order";
 const SILENCE_HOURS = 48;
 type Post = Pick<MarketingPost, "id" | "builtFrom" | "dueAt">;
 
+/** The orders that stand for one plan key. One replaced by a change of
+ * dates can never be paid, and the study fee is not the month's payment;
+ * once one of the others is paid the key is paid (as pay-period.ts reads
+ * it). With none standing, all are kept, so the post is held. */
 async function periodOrders(store: MarketingStore, client: string,
   period: string | undefined): Promise<string[]> {
   if (!period) return [];
   const got = await store.list(client, "signup-order",
     (o) => marketingOrderPlanKey(o) === period);
-  return got.ok ? got.records.map(({ record }) => record.id) : [];
+  if (!got.ok) return [];
+  const all = got.records.map(({ record }) => record);
+  const live = all.filter((o) => !o.replacedBy && o.tier !== "study");
+  const paid = live.filter((o) => o.state === "paid");
+  return (paid.length ? paid : live.length ? live : all).map((o) => o.id);
 }
 
 /** The orders behind a post: by the released documents it is built from
