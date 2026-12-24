@@ -1276,7 +1276,8 @@
   "5bx": "all",
   "5by": "all",
   "5bz": "all",
-  "5ca": "all"
+  "5ca": "all",
+  "5cb": "all"
  },
  "card": {
   "3g": [
@@ -2440,6 +2441,10 @@
   "5ca": [
    "Every selling price is 0, meaning not set yet, until the builds are",
    "finished and the owner names it from real costs."
+  ],
+  "5cb": [
+   "An opening that is entered ends on that product's own full page: what",
+   "it is, who it is for, what it does, what to do next."
   ]
  },
  "more": {

@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-125 commits touched the pool's map, scope, cards or door in the last day:
+126 commits touched the pool's map, scope, cards or door in the last day:
+- Rule hunt, websites: mend depth, stock, naming and access wording
 - Rule hunt, websites: mend pages that offer what was refused
 - Ledger 5ca: no selling price is set until the builds are done
 - Rule cards: no set first question in any service
@@ -18,14 +19,13 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after the merge
 - Ledger 5bv: the client's real material before the concepts [skip ci]
 - Reach every pool file: judge's pages, step guides, unsold pages
-- Ledger 5bu: after the pick the agents finish alone [skip ci]
 
 Ingest journal: 4383 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28712 KB.
+5011 sources, 28713 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ service's own.
 The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 308 cards of 213 owner rules (30659 characters) bind this service;
+Rule cards: 309 cards of 214 owner rules (30781 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415363 | 103841 |
+| stable door prefix (cached) | 415493 | 103873 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

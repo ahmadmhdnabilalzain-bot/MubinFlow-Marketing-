@@ -6,11 +6,13 @@
 // .mjs). This is the free part: what the ask must hold, the words it
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
+import { wordOf } from './social-genfilm-shape.mjs';
 import { holdFault } from './film-holds.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
 import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
+import { titleFaults } from './social-genfilm-title.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { assemblyFaults } from './social-genfilm-assemble.mjs';
 import { overLong } from './client-bounds.mjs';
@@ -100,7 +102,7 @@ export function filmRefusal(film) {
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),
-    ...assemblyFaults(film));
+    ...assemblyFaults(film), ...titleFaults(film));
   if (film.dub !== undefined) out.push(DUB_REFUSED);
   const plan = out.length ? null : planShots(film);
   if (plan && plan.total > LIMITS.totalSeconds) out.push('the film is '
@@ -181,9 +183,9 @@ export function priceOf(plan, { rate = RATES[plan.size], speech = 100,
 
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
-export function shotPrompt(shot, speakerLook) {
-  const tail = `${shot.said ? ` ${shot.said}` : ''} Vertical film, no `
-    + 'text on screen.';
+export function shotPrompt(shot, speakerLook, shape) {
+  const tail = `${shot.said ? ` ${shot.said}` : ''} ${wordOf(shape)} `
+    + 'film, no text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

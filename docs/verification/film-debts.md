@@ -130,3 +130,67 @@ yes is on record
 
 Not run live: the shot audit (it needs a paid watch) and the settled check
 against an agent writing a new line.
+
+## Round two (the lead's four rulings, 24 December 2026)
+
+These rows replace the 5ar, 5as, 5au and 5ax rows above.
+
+| Rule | Proposed grade | Proposed date |
+|---|---|---|
+| 5ar | partial | when the films are audited |
+| 5as | partial | first real film |
+| 5au | enforced | 2026-12-24 |
+| 5ax | partial | 2026-12-27 |
+
+Each line below names the test that fails when the rule is broken.
+
+- 5as: `tools/social-genfilm-takes.test.mjs` ("5as replaces ...", "5as:
+  ...") and `tools/review-film.test.mjs` ("5as replaces ..."). A shot that
+  shows one person is compared before the next shot is paid. It is taken
+  again once, then the film is held. "Approved cost" is read as the
+  film's shot lines made twice: the lead may set another figure. A silent
+  shot with two people is not compared (the measure takes one face). A
+  silent shot with no face in view is let through. Left: real footage.
+- 5ax: `tools/social-genfilm-shape.test.mjs` and
+  `tools/social-genfilm-title.test.mjs`. The shape comes from the platform
+  and kind; 4:5 is made at 3:4 and cropped. The hero title is checked
+  before any payment and laid over the last seconds. Left: the writer is
+  not yet told to ask for a title, the deep hit on landing is not laid,
+  and the kit's other pieces (mark, cards, closing) are not wired.
+- 5au: `tools/film-watch-hold.test.mjs` ("5au: ..."). `org/film-audits.json`
+  lists the studied films paid for; `filmWatch.firstShownBy` must name the
+  owner's word on the first before a second is paid. The list is a file in
+  the checkout: it holds only if it is committed after a study run.
+- 5ar: `tools/film-bar.test.mjs`. A film is delivered only with a passing
+  compare record for that file. `org/film-bar.json` holds the owner's own
+  lines only: no audit of the 21 films is in the repository. Tests use
+  stand-ins; the real watch and judge have never run.
+
+`npm run -s pool:chk` needs two `leftOut` entries in
+`org/knowledge-map.json`: `org/film-audits.json` ("the list of studied
+films paid for: data a gate reads") and `org/film-bar.json` ("the bar a
+finished film is compared with: data the film flow reads").
+
+## Live runs, round two (24 December 2026, nothing paid)
+
+- 5as, the real face measure (OpenCV SFace), the repository's portrait as
+  the cast sheet, a second face as the bad take:
+
+      measured fail 0.8973
+      measured pass 0.0937
+      retake right -> kept take 2
+      measured fail 0.8973
+      measured fail 0.8973
+      retake wrong -> film held: shot s2: the face does not match the cast
+      sheet on the second take too (LEDGER 5as)
+
+- 5ax, the real title order check, Blender 5.3.0, the real overlay on a
+  1920x1080 clip of 6 s:
+
+      {"file":"hero-16x9-en-01939228.mov","seconds":3.5,"at":2.5} 938 s
+      1920,1080  6.000000
+
+  The frame at 5 s shows the solid off-white title, wide-spaced, inside
+  the frame. The render took 938 s on 4 processor cores: a film with a
+  title needs a render machine, or about 16 minutes more.
+- 5au and 5ar: no live watch was made (held, and paid).
