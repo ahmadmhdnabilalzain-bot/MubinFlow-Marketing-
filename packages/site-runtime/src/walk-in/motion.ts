@@ -12,13 +12,14 @@ export interface Attention {
 }
 
 function goals(i: number, a: Attention): { lift: number; light: number } {
-  const moving = a.travelling !== null || a.inside;
-  const on = a.hovered === null ? a.facing === i : a.hovered === i;
-  const lift = moving || !on ? 0 : a.hovered === i ? 1 : 0.35;
-  if (a.travelling === i || a.hovered === i) return { lift, light: 1 };
-  if (a.hovered !== null) return { lift, light: 0.38 };
-  const waiting = a.travelling === null && a.facing !== i;
-  return { lift, light: waiting ? 0.82 : 1 };
+  // on the way in the others fall away
+  if (a.travelling !== null || a.inside) {
+    return a.travelling === i || (a.inside && a.facing === i) ?
+      { lift: 0, light: 1 } : { lift: -1.6, light: 0.22 };
+  }
+  // at rest every screen is as bright as a real one
+  if (a.hovered === null) return { lift: 0, light: 1 };
+  return a.hovered === i ? { lift: 1, light: 1 } : { lift: 0, light: 0.72 };
 }
 
 function pose(l: Leaf, up: number): void {

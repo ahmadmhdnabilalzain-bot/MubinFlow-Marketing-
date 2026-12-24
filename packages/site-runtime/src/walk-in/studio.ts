@@ -22,11 +22,12 @@ function panel(w: number, h: number, power: number, tint: string,
 export function studioLight(renderer: WebGLRenderer): Texture {
   const room = new Scene();
   room.add(new Mesh(new BoxGeometry(30, 30, 30),
-    new MeshBasicMaterial({ color: 0x1a2029, side: BackSide })));
-  room.add(panel(24, 7, 1.5, "#c9d3e4", [0, 7, 11]),
+    new MeshBasicMaterial({ color: 0x1d2027, side: BackSide })));
+  room.add(panel(24, 7, 1.5, "#d2d6de", [0, 7, 11]),
     panel(7, 5, 5, "#fff6e8", [-7, 7, 6]),
     panel(14, 0.8, 4, "#ffffff", [0, 8, 2]),
-    panel(14, 2.5, 0.7, "#9fb0c8", [0, 2.5, 10]),
+    panel(16, 4, 1.1, "#b4bac4", [0, 1.5, 10]),
+    panel(20, 4, 0.55, "#979da8", [0, -2.5, 10]),
     panel(3, 8, 1.6, "#c4d2ea", [10, 3, -3]),
     panel(2, 8, 0.9, "#ffffff", [-11, 2, -1]));
   const pmrem = new PMREMGenerator(renderer);
@@ -86,7 +87,7 @@ export function floor(model: Object3D, ink: string): Group {
   });
   const rgb = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
   const a = (v: number) => `rgba(${rgb.join(",")},${v})`;
-  const veil = sheet(fade([[0, a(0.84)], [0.3, a(0.9)], [0.55, a(1)],
+  const veil = sheet(fade([[0, a(0.9)], [0.3, a(0.93)], [0.55, a(1)],
     [0.8, a(1)], [1, a(0)]], true), 30, 14, 0.001, 1);
   const shadow = sheet(fade([[0, "rgba(0,0,0,0.75)"],
     [0.55, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]], true),

@@ -1,7 +1,11 @@
-// tsx scripts/build-walk-in.ts <data.json> <out-folder>
+// tsx scripts/build-walk-in.ts <data.json> <out-folder> [--trial]
+// --trial stands in pages marked "words not written yet"; without it a
+// build whose opening leads anywhere but full product pages is refused.
 import path from "node:path";
 import { buildWalkIn } from "../src/walk-in/build";
 
-const [data, out] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const [data, out] = args.filter((a) => a !== "--trial");
 if (!data || !out) throw new Error("usage: build-walk-in <data> <out>");
-await buildWalkIn(path.resolve(data), path.resolve(out));
+await buildWalkIn(path.resolve(data), path.resolve(out),
+  { trial: args.includes("--trial") });

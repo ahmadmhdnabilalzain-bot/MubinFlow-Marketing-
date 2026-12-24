@@ -34,8 +34,10 @@ interface State {
 function plates(o: StageOptions, b: Built, s: State): void {
   b.leaves.forEach((l, i) => {
     const f = l.surface;
-    const at = [0, 1, 2].map((k) => f.centre[k]! - f.up[k]! *
-      (l.recess / 2 + 0.17)) as [number, number, number];
+    // under the screen's left edge, where the folio carries its name
+    const at = [0, 1, 2].map((k) => f.centre[k]! - f.right[k]! *
+      (f.width / 2) - f.up[k]! * (l.recess / 2 + 0.145) +
+      f.normal[k]! * 0.02) as [number, number, number];
     o.plate(i, ...projectPoint(at, s.shown!, s.view, FOV));
   });
 }
@@ -55,6 +57,7 @@ function animator(o: StageOptions, b: Built, s: State) {
     const trip = s.trip;
     if (!trip) return seen;
     const at = step(trip, dt, seen);
+    b.leaves[trip.leaf]!.open(trip.t);
     if (at.over) {
       s.trip = null;
       s.inside = trip.dir === 1;

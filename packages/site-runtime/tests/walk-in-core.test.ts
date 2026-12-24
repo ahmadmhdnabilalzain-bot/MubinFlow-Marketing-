@@ -1,31 +1,40 @@
 import { describe, expect, it } from "vitest";
 import { parseWalkIn } from "../src/walk-in/spec";
-import { arrivalPose, projectPoint, screenCrop, surfaceSize, targetRect }
+import { arrivalPose, cropOf, mixCrop, projectPoint, targetRect }
   from "../src/walk-in/pose";
-import { createFlow, slugOfHash } from "../src/walk-in/flow";
+import { createWalk } from "../src/walk-in/walk";
+import { pageFaults } from "../src/walk-in/pages";
 
 const leaf = (id: string) => ({ id, name: `MubinFlow - ${id}`,
-  summary: "One line.", points: ["A point."],
-  screen: { wide: `${id}.webp`, narrow: `${id}-phone.webp` } });
+  page: `${id}.html`, screen: { file: `${id}.webp`, focus: [0, 0, 0.5] } });
 const spec = () => ({ brand: "MubinFlow", headline: "H", lead: "L",
   colours: { ink: "#10151C", paper: "#F4F6F8", accent: "#F7C948",
     slate: "#AEB7C4" }, links: [{ label: "Book a demo", href: "#c" }],
-  contact: "Write to us.", model: "folio.glb",
+  model: "folio.glb",
   leaves: [leaf("a"), leaf("b"), leaf("c")] });
 
 describe("walk-in data", () => {
   it("accepts a whole spec", () => {
     expect(parseWalkIn(spec()).leaves).toHaveLength(3);
   });
+  it("reads back the data as a build writes it", () => {
+    const once = parseWalkIn(spec());
+    expect(parseWalkIn(JSON.parse(JSON.stringify(once)))).toEqual(once);
+  });
   it("names what is missing", () => {
     const bad = spec();
-    bad.leaves[1]!.screen.wide = "";
-    expect(() => parseWalkIn(bad)).toThrow(/leaves\[1\]\.screen\.wide/);
+    bad.leaves[1]!.screen.file = "";
+    expect(() => parseWalkIn(bad)).toThrow(/leaves\[1\]\.screen\.file/);
   });
   it("refuses two leaves at one address", () => {
     const bad = spec();
     bad.leaves[1]!.id = "a";
     expect(() => parseWalkIn(bad)).toThrow(/twice/);
+  });
+  it("refuses a leaf that leads to no page of its own", () => {
+    const bad = spec();
+    bad.leaves[0]!.page = "#/a";
+    expect(() => parseWalkIn(bad)).toThrow(/leaves\[0\]\.page/);
   });
   it("refuses a colour that is not a hex colour", () => {
     const bad = spec();
@@ -63,82 +72,108 @@ describe("the end of the walk-in", () => {
   it("catches a camera drawn with another lens (planted)", () => {
     expect(() => check(1440, 900, 1.6, 30, 33)).toThrow();
   });
-  it("keeps a picture's own shape on the recess", () => {
-    const s = surfaceSize(1600, 824, 1.6, 1.0);
-    expect(s.width / s.height).toBeCloseTo(1600 / 824, 6);
-    expect(s.width).toBeCloseTo(1.6, 6);
-    const t = surfaceSize(1074, 1376, 1.6, 1.0);
-    expect(t.width / t.height).toBeCloseTo(1074 / 1376, 6);
-    expect(t.height).toBeCloseTo(1.0, 6);
-  });
 });
 
-describe("a picture on the recess", () => {
-  it("shows a tall capture's top across the whole width", () => {
-    const c = screenCrop(1074, 1376, 1.6, 1.0);
-    expect([c.width, c.height]).toEqual([1.6, 1.0]);
-    // the part shown has the recess' shape: nothing is stretched
-    expect(1074 / (1376 * c.shown)).toBeCloseTo(1.6, 6);
+describe("what a screen shows", () => {
+  it("opens to the whole picture, covering from the top", () => {
+    const wide = cropOf(1600, 824, 1.6, null);
+    expect(wide.h).toBeCloseTo(1, 6);
+    expect(wide.w * 1600 / (wide.h * 824)).toBeCloseTo(1.6, 6);
+    // a screen is read from its left edge: that edge is never cut
+    expect(wide.x).toBe(0);
+    const tall = cropOf(1074, 1376, 1.6, null);
+    expect([tall.x, tall.y, tall.w]).toEqual([0, 0, 1]);
+    expect(1074 / (1376 * tall.h)).toBeCloseTo(1.6, 6);
   });
-  it("shows a wide picture whole", () => {
-    const c = screenCrop(1600, 824, 1.6, 1.0);
-    expect(c.shown).toBe(1);
-    expect(c.width / c.height).toBeCloseTo(1600 / 824, 6);
+  it("keeps a close crop unstretched and inside the picture", () => {
+    const c = cropOf(2880, 1800, 1.6, [0.61, 0.16, 0.385]);
+    expect([c.x, c.y, c.w]).toEqual([0.61, 0.16, 0.385]);
+    expect(c.w * 2880 / (c.h * 1800)).toBeCloseTo(1.6, 6);
+    const low = cropOf(2880, 1800, 1.6, [0.9, 0.9, 0.5]);
+    expect(low.x + low.w).toBeCloseTo(1, 6);
+    expect(low.y + low.h).toBeCloseTo(1, 6);
+  });
+  it("goes from the close crop to the whole", () => {
+    const a = { x: 0.2, y: 0.4, w: 0.5, h: 0.5 };
+    const b = { x: 0, y: 0, w: 1, h: 1 };
+    expect(mixCrop(a, b, 0)).toEqual(a);
+    expect(mixCrop(a, b, 1)).toEqual(b);
+    expect(mixCrop(a, b, 0.5).w).toBeCloseTo(0.75, 6);
   });
 });
 
 describe("ways in and out", () => {
-  const rig = (hash = "") => {
+  const rig = () => {
     const log: string[] = [];
-    const port = {
-      go: (h: string) => { log.push(`go ${h}`); flow.route(slugOfHash(h)); },
-      back: () => { log.push("back"); flow.route(null); },
-      enter: (i: number, instant: boolean) =>
-        log.push(`enter ${i}${instant ? " at once" : ""}`),
-      leave: (i: number) => log.push(`leave ${i}`),
-      face: (i: number) => log.push(`face ${i}`),
-    };
-    const flow = createFlow(["a", "b", "c"], port);
-    flow.route(slugOfHash(hash), true);
-    return { flow, log };
+    let arrive = (): void => {};
+    const walk = createWalk(3, {
+      enter: (i) => {
+        log.push(`enter ${i}`);
+        return new Promise<void>((r) => { arrive = r; });
+      },
+      leave: (i) => log.push(`leave ${i}`),
+      face: (i) => log.push(`face ${i}`),
+      open: (i) => log.push(`open ${i}`),
+    });
+    return { walk, log, arrive: async () => { arrive(); await null; } };
   };
-  it("a press goes to the product's own address and in", () => {
-    const { flow, log } = rig();
-    flow.press(1);
-    expect(log).toEqual(["go #/b", "enter 1"]);
-    expect(flow.inside()).toBe(1);
+  it("a press walks in, then opens the product's page", async () => {
+    const { walk, log, arrive } = rig();
+    walk.press(1);
+    expect(log).toEqual(["enter 1"]);
+    await arrive();
+    expect(log).toEqual(["enter 1", "open 1"]);
   });
-  it("closing after a press goes back in history", () => {
-    const { flow, log } = rig();
-    flow.press(2);
-    flow.close();
-    expect(log.slice(-2)).toEqual(["back", "leave 2"]);
-    expect(flow.inside()).toBeNull();
-    expect(flow.facing()).toBe(2);
+  it("a cancelled walk goes back and opens nothing", async () => {
+    const { walk, log, arrive } = rig();
+    walk.press(2);
+    walk.cancel();
+    await arrive();
+    expect(log).toEqual(["enter 2", "leave 2"]);
+    expect(walk.walking()).toBeNull();
+    expect(walk.facing()).toBe(2);
   });
-  it("a link opens inside, and its way back stays on the site", () => {
-    const { flow, log } = rig("#/c");
-    expect(log).toEqual(["enter 2 at once"]);
-    flow.close();
-    expect(log.slice(-2)).toEqual(["go #", "leave 2"]);
+  it("coming back from a page walks out at the same panel", () => {
+    const { walk, log } = rig();
+    walk.back(2);
+    expect(log).toEqual(["face 2", "leave 2"]);
+    expect(walk.facing()).toBe(2);
   });
-  it("turns leaf by leaf and stops at the ends", () => {
-    const { flow, log } = rig();
-    flow.turn(1); flow.turn(1); flow.turn(1);
-    expect(flow.facing()).toBe(2);
+  it("turns leaf by leaf, stops at the ends, follows scroll", () => {
+    const { walk, log } = rig();
+    walk.turn(1); walk.turn(1); walk.turn(1);
     expect(log).toEqual(["face 1", "face 2"]);
+    walk.scrolled(0);
+    expect(walk.facing()).toBe(0);
   });
-  it("scroll progress picks the leaf", () => {
-    const { flow } = rig();
-    flow.scrolled(0.99);
-    expect(flow.facing()).toBe(2);
-    flow.scrolled(0);
-    expect(flow.facing()).toBe(0);
+  it("ignores a second press on the way in", () => {
+    const { walk, log } = rig();
+    walk.press(0); walk.press(1);
+    expect(log).toEqual(["enter 0"]);
   });
-  it("ignores an unknown address and a press while inside", () => {
-    const { flow, log } = rig("#/nope");
-    expect(flow.inside()).toBeNull();
-    flow.press(0); flow.press(1);
-    expect(log.filter((l) => l.startsWith("enter"))).toEqual(["enter 0"]);
+});
+
+describe("an opening must end on a full product page", () => {
+  const full = `<img data-walk-screen src="a.webp">` +
+    ["what", "replaces", "does", "start", "action"]
+      .map((n) => `<section data-section="${n}">words</section>`).join("") +
+    `<a data-walk-back href="index.html">Back</a>`;
+  it("accepts a full page", () => {
+    expect(pageFaults(full)).toEqual([]);
+  });
+  it("refuses a screenshot with three bullets (planted)", () => {
+    const thin = `<img data-walk-screen src="a.webp"><ul><li>a</li></ul>` +
+      `<a data-walk-back href="index.html">Back</a>`;
+    expect(pageFaults(thin)).toContain("it has no section: replaces");
+  });
+  it("refuses a page whose words are not written (planted)", () => {
+    expect(pageFaults(full.replace("words", "words not written yet")))
+      .toEqual(["its words are not written yet"]);
+  });
+  it("refuses a page with no way back or no first screen", () => {
+    expect(pageFaults(full.replace("data-walk-back ", "")))
+      .toEqual(["it has no way back to the opening"]);
+    expect(pageFaults(full.replace("data-walk-screen ", "")))
+      .toEqual(["its first picture is not the walked-in screen"]);
   });
 });

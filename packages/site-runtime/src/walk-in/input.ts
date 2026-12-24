@@ -1,11 +1,11 @@
 // Pointer, touch, keys, scroll and history, turned into the flow's moves.
-import { slugOfHash, type Flow } from "./flow";
 import type { Stage } from "./stage";
+import type { Walk } from "./walk";
 
 export interface Inputs {
   root: HTMLElement;
   stage: Stage | null;
-  flow: Flow;
+  walk: Walk;
   count: number;
   mark(leaf: number): void;
 }
@@ -27,7 +27,7 @@ function turnTo(o: Inputs, leaf: number): void {
   const { top, travel } = span(o.root);
   if (o.stage) scrollTo({ top: scrollFor(next, o.count, top, travel),
     behavior: "instant" });
-  o.flow.show(next);
+  o.walk.show(next);
 }
 
 function pointers(o: Inputs, signal: AbortSignal): void {
@@ -35,7 +35,7 @@ function pointers(o: Inputs, signal: AbortSignal): void {
   let start: { x: number; y: number } | null = null;
   const hover = (leaf: number | null) => {
     o.stage?.hover(leaf);
-    o.mark(leaf ?? o.flow.facing());
+    o.mark(leaf ?? o.walk.facing());
     canvas.style.cursor = leaf === null ? "" : "pointer";
   };
   addEventListener("pointermove", (e) => {
@@ -54,53 +54,48 @@ function pointers(o: Inputs, signal: AbortSignal): void {
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     start = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      turnTo(o, o.flow.facing() + (dx < 0 ? 1 : -1));
+      turnTo(o, o.walk.facing() + (dx < 0 ? 1 : -1));
     } else if (Math.hypot(dx, dy) < 10) {
       const leaf = o.stage?.pick(e.clientX, e.clientY) ?? null;
-      if (leaf !== null) o.flow.press(leaf);
+      if (leaf !== null) o.walk.press(leaf);
     }
   }, { signal });
 }
 
 function links(o: Inputs, signal: AbortSignal): void {
   o.root.querySelectorAll<HTMLElement>(".wi-leaf").forEach((el, i) => {
-    const link = el.querySelector("a")!;
+    const link = el.querySelector<HTMLElement>(".wi-name")!;
     link.addEventListener("click", (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // without the 3D, or held for a new tab, the link is a link
+      if (!o.stage || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      o.flow.press(i);
+      o.walk.press(i);
     }, { signal });
     const over = () => { o.stage?.hover(i); o.mark(i); };
-    const out = () => { o.stage?.hover(null); o.mark(o.flow.facing()); };
+    const out = () => { o.stage?.hover(null); o.mark(o.walk.facing()); };
     link.addEventListener("focus", () => { turnTo(o, i); over(); },
       { signal });
     link.addEventListener("blur", out, { signal });
     link.addEventListener("pointerenter", over, { signal });
     link.addEventListener("pointerleave", out, { signal });
   });
-  document.querySelectorAll(".wi-back").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.preventDefault();
-      o.flow.close();
-    }, { signal }));
 }
 
 export function listen(o: Inputs): () => void {
   const stop = new AbortController(), { signal } = stop;
   pointers(o, signal);
   links(o, signal);
-  const route = () => o.flow.route(slugOfHash(location.hash));
-  addEventListener("popstate", route, { signal });
-  addEventListener("hashchange", route, { signal });
   addEventListener("keydown", (e) => {
-    if (e.key === "Escape") return o.flow.close();
+    if (e.key === "Escape") return o.walk.cancel();
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (step && o.flow.inside() === null) turnTo(o, o.flow.facing() + step);
+    if (step && o.walk.walking() === null) {
+      turnTo(o, o.walk.facing() + step);
+    }
   }, { signal });
   addEventListener("scroll", () => {
-    if (o.flow.inside() !== null || !o.stage) return;
+    if (o.walk.walking() !== null || !o.stage) return;
     const { top, travel } = span(o.root);
-    o.flow.scrolled(Math.min(1, Math.max(0, (scrollY - top) / travel)));
+    o.walk.scrolled(Math.min(1, Math.max(0, (scrollY - top) / travel)));
   }, { signal, passive: true });
   const size = () => o.stage?.resize(
     document.documentElement.clientWidth, innerHeight);

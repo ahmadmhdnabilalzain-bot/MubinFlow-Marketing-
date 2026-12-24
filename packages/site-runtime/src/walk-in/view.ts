@@ -2,14 +2,14 @@
 import {
   ACESFilmicToneMapping, Color, PerspectiveCamera, Scene, WebGLRenderer,
 } from "three";
-import { freeAll, loadFolio } from "./model";
+import { freeAll, loadFolio, type Screen } from "./model";
 import { floor, keyLight, studioLight } from "./studio";
 
 export interface SceneFiles {
   canvas: HTMLCanvasElement;
   glb: ArrayBuffer;
-  screens: string[];
-  colours: { ink: string; accent: string };
+  screens: Screen[];
+  colours: { ink: string };
   pixelRatio: number;
 }
 
@@ -22,7 +22,7 @@ export async function buildScene(o: SceneFiles, fov: number) {
   scene.background = new Color(o.colours.ink);
   scene.environment = studioLight(renderer);
   const { root, leaves } = await loadFolio(o.glb, o.screens,
-    o.colours.accent, renderer.capabilities.getMaxAnisotropy());
+    renderer.capabilities.getMaxAnisotropy());
   const ground = floor(root, o.colours.ink);
   scene.add(root, keyLight(), ground);
   const mirrored = leaves.map((_, i) =>

@@ -6,15 +6,23 @@ box. Each leaf carries an empty `screenN` marking its recess; the page
 lays the real screen there.
 """
 import math
+import os
 import sys
 
 import bpy
+import bmesh  # only importable once bpy is loaded
 import numpy as np
 
-LEAF_W, LEAF_H, THICK = 2.0, 1.9, 0.1
-SCREEN_W, SCREEN_H, SCREEN_Z = 1.76, 1.1, 1.22
-DEPTH, BEVEL, GAP = 0.03, 0.016, 0.03
-ANGLE = math.radians(18)
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+from folio_cuts import box, cut, plan_cutters  # noqa: E402
+from folio_bake import bake_occlusion  # noqa: E402
+
+LEAF_W, LEAF_H, THICK = 2.0, 1.94, 0.1
+SCREEN_W, SCREEN_H, SCREEN_Z = 1.80, 1.17, 1.22
+# the lit screen, 16:10, inside a thin black margin of glass
+LIT_W, LIT_H = 1.72, 1.075
+DEPTH, BEVEL, GAP = 0.03, 0.022, 0.012
+ANGLE, SEAM = math.radians(16), 0.44
 
 
 def rounded(w, h, r, cx, cz, seg=12):
@@ -52,6 +60,7 @@ def mesh_from_loops(name, loops, caps, materials):
     for loop in mesh.loops:
         x, y, z = mesh.vertices[loop.vertex_index].co
         uv.data[loop.index].uv = ((x + y) * 0.45, z * 0.9 + y * 0.45)
+    bmesh_normals(mesh)
     mesh.shade_smooth()
     mesh.set_sharp_from_angle(angle=math.radians(40))
     mesh.update()
@@ -60,13 +69,21 @@ def mesh_from_loops(name, loops, caps, materials):
     return obj
 
 
+def bmesh_normals(mesh):
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(mesh)
+    bm.free()
+
+
 def arc(steps=4):
     return [(math.sin(a), math.cos(a)) for a in
             (math.pi / 2 * i / steps for i in range(steps + 1))]
 
 
 def body(name, mats):
-    """One leaf: bevelled slab with a chamfered screen recess."""
+    """One leaf: bevelled slab, thin bright edge, chamfered recess."""
     front, back = -THICK / 2, THICK / 2
     zc = LEAF_H / 2
 
@@ -75,29 +92,17 @@ def body(name, mats):
                 y, mat)
 
     def lip(grow, y, mat):
-        return (rounded(SCREEN_W + 0.06 + grow, SCREEN_H + 0.06 + grow,
+        return (rounded(SCREEN_W + grow, SCREEN_H + grow,
                         0.06 + grow / 2, 0, SCREEN_Z), y, mat)
     loops = [outline(BEVEL * (1 - s), back - BEVEL * (1 - c))
              for s, c in arc()]
-    loops += [outline(BEVEL * (1 - c), front + BEVEL * (1 - s))
+    loops += [outline(BEVEL * (1 - c), front + BEVEL * (1 - s), 2)
               for s, c in arc()]
-    loops += [lip(0.05, front, 0), lip(0.035, front - 0.006, 2),
-              lip(0.012, front - 0.004, 2), lip(0.0, front + 0.006, 1),
+    loops += [lip(0.05, front, 0), lip(0.034, front - 0.005, 2),
+              lip(0.014, front - 0.003, 2), lip(0.0, front + 0.006, 1),
               lip(-0.015, front + DEPTH, 1)]
     return mesh_from_loops(name, loops, [(0, 0, False),
                            (len(loops) - 1, 1, True)], mats)
-
-
-def plate(name, w, h, cx, cz, lift, material, mats):
-    """A low raised plate on the face, chamfered all round."""
-    front = -THICK / 2
-    r = min(w, h) * 0.45
-    loops = [(rounded(w, h, r, cx, cz, 8), front + 0.004, material)]
-    loops += [(rounded(w - lift * (1 - c) * 2, h - lift * (1 - c) * 2,
-                       max(r - lift * (1 - c), 0.001), cx, cz, 8),
-               front - lift * s, material) for s, c in arc(3)]
-    return mesh_from_loops(name, loops, [(len(loops) - 1, material, True)],
-                           mats)
 
 
 def knuckle(name, x, y, z0, height, radius, mats):
@@ -126,19 +131,18 @@ def knuckle(name, x, y, z0, height, radius, mats):
 
 
 def brushed(size=512):
-    """Horizontal brush marks: a roughness map and its normal map."""
+    """Satin brushing: long faint strokes, low contrast, so nothing
+    reads as noise however near the camera comes."""
     rng = np.random.default_rng(7)
-    lines = np.zeros((size, size))
-    for length, weight in ((256, 0.55), (64, 0.3), (8, 0.15)):
-        noise = rng.random((size, size))
-        kernel = np.zeros(size)
-        kernel[:length] = 1 / length
-        smear = np.fft.irfft(np.fft.rfft(noise, axis=1) *
-                             np.fft.rfft(kernel), n=size, axis=1)
-        lines += weight * (smear - smear.mean()) / smear.std()
-    lines /= np.abs(lines).max()
-    rough = np.clip(0.42 + lines * 0.22, 0, 1)
-    slope = (np.roll(lines, -1, 0) - np.roll(lines, 1, 0)) * 0.35
+    noise = rng.random((size, size))
+    kernel = np.zeros(size)
+    kernel[:size // 3] = 3 / size
+    smear = np.fft.irfft(np.fft.rfft(noise, axis=1) *
+                         np.fft.rfft(kernel), n=size, axis=1)
+    smear = (smear + np.roll(smear, 1, 0)) / 2
+    lines = (smear - smear.mean()) / np.abs(smear - smear.mean()).max()
+    rough = np.clip(0.34 + lines * 0.035, 0, 1)
+    slope = (np.roll(lines, -1, 0) - np.roll(lines, 1, 0)) * 0.12
     normal = np.dstack([np.zeros_like(slope), -slope, np.ones_like(slope)])
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
     orm = np.dstack([np.ones_like(rough), rough, np.ones_like(rough)])
@@ -172,7 +176,7 @@ def material(name, colour, metal, rough, maps=None):
         tex = nodes.new("ShaderNodeTexImage")
         tex.image = maps[1]
         nmap = nodes.new("ShaderNodeNormalMap")
-        nmap.inputs["Strength"].default_value = 0.85
+        nmap.inputs["Strength"].default_value = 0.5
         links.new(tex.outputs["Color"], nmap.inputs["Color"])
         links.new(nmap.outputs["Normal"], b.inputs["Normal"])
     return m
@@ -185,36 +189,41 @@ def empty(name, parent, loc):
     return e
 
 
+def leaf(i, x, y, turn, mats):
+    root = empty(f"leaf{i}", None, (x, y, 0))
+    root.rotation_euler = (0, 0, turn)
+    part = body(f"body{i}", mats)
+    cutters = [box(f"seam{i}", (-LEAF_W / 2, SEAM), (LEAF_W / 2, SEAM),
+                   0.011, 0.009, mats)]
+    if i == 2:
+        cutters += plan_cutters(mats)
+    cut(part, cutters)
+    part.parent = root
+    mark = empty(f"screen{i}", root, (0, -THICK / 2 + DEPTH, SCREEN_Z))
+    mark["w"], mark["h"] = LIT_W, LIT_H
+    return part
+
+
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     maps = brushed()
-    mats = [material("metal", (0.27, 0.29, 0.32), 1.0, 0.42, maps),
+    mats = [material("metal", (0.175, 0.182, 0.196), 1.0, 0.4, maps),
             material("glass", (0.002, 0.002, 0.003), 0.0, 0.08),
-            material("edge", (0.32, 0.34, 0.37), 1.0, 0.22),
-            material("accent", (0.93, 0.58, 0.06), 0.3, 0.35)]
+            material("edge", (0.28, 0.29, 0.31), 1.0, 0.32)]
     half = LEAF_W / 2
-    step = half + GAP + half * math.cos(ANGLE)
-    places = [(-step, -half * math.sin(ANGLE), ANGLE),
-              (0.0, 0.0, 0.0),
-              (step, -half * math.sin(ANGLE), -ANGLE)]
-    for i, (x, y, turn) in enumerate(places):
-        root = empty(f"leaf{i}", None, (x, y, 0))
-        root.rotation_euler = (0, 0, -turn)
-        parts = [body(f"body{i}", mats),
-                 plate(f"groove{i}", LEAF_W - 0.12, 0.012, 0, 0.42,
-                       0.005, 2, mats),
-                 plate(f"dash{i}", 0.16, 0.026, 0, 0.32, 0.007, 3,
-                       mats)]
-        for part in parts:
-            part.parent = root
-        mark = empty(f"screen{i}", root, (0, -THICK / 2 + DEPTH, SCREEN_Z))
-        mark["w"], mark["h"] = SCREEN_W - 0.06, SCREEN_H - 0.04
+    hinge = half + GAP / 2
+    # outer leaves swing their free edge toward the visitor
+    out = (half + GAP / 2) * math.cos(ANGLE)
+    fore = -(half + GAP / 2) * math.sin(ANGLE)
+    bodies = [leaf(0, -hinge - out, fore, ANGLE, mats),
+              leaf(1, 0.0, 0.0, 0.0, mats),
+              leaf(2, hinge + out, fore, -ANGLE, mats)]
     for side in (-1, 1):
-        x = side * (half + GAP / 2)
-        for j, z in enumerate((0.16, 1.3)):
+        for j, z in enumerate((0.14, 1.12)):
             for k in range(3):
-                knuckle(f"hinge{side}{j}{k}", x, 0.0, z + k * 0.147,
-                        0.14, 0.033, mats)
+                knuckle(f"hinge{side}{j}{k}", side * hinge, -0.048,
+                        z + k * 0.125, 0.119, 0.025, mats)
+    bake_occlusion(bodies, mats)
 
 
 if __name__ == "__main__":

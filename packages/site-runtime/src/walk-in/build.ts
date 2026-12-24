@@ -6,6 +6,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { pageHtml } from "./page";
+import { pageFaults, stubLink, stubPage } from "./pages";
 import { parseWalkIn, type WalkInSpec } from "./spec";
 import { styleSheet } from "./style";
 
@@ -18,22 +19,73 @@ async function dataUrl(file: string): Promise<string> {
   return `data:${type};base64,${(await readFile(file)).toString("base64")}`;
 }
 
-/** Copies the pictures and returns the data with local names. */
+/** Copies the pictures and letters and returns local names. */
 async function gather(spec: WalkInSpec, from: string, out: string) {
   const pictures: Record<string, string> = {};
-  const local = async (file: string): Promise<string> => {
-    const name = `screens/${path.basename(file)}`;
+  const local = async (folder: string, file: string): Promise<string> => {
+    const name = `${folder}/${path.basename(file)}`;
+    await mkdir(path.join(out, folder), { recursive: true });
     await copyFile(path.resolve(from, file), path.join(out, name));
-    pictures[name] = await dataUrl(path.resolve(from, file));
     return name;
   };
   const leaves = [];
   for (const l of spec.leaves) {
-    leaves.push({ ...l, screen: { wide: await local(l.screen.wide),
-      narrow: await local(l.screen.narrow) } });
+    const file = await local("screens", l.screen.file);
+    pictures[file] = await dataUrl(path.resolve(from, l.screen.file));
+    leaves.push({ ...l, screen: { ...l.screen, file } });
   }
-  return { spec: { ...spec, leaves }, pictures };
+  const fonts = [];
+  for (const f of spec.fonts) {
+    fonts.push({ ...f, file: await local("brand", f.file) });
+  }
+  const wordmark = spec.wordmark === undefined ? {} :
+    { wordmark: await local("brand", spec.wordmark) };
+  return { spec: { ...spec, ...wordmark, fonts, leaves }, pictures };
 }
+
+const read = async (file: string): Promise<string | null> => {
+  try {
+    return await readFile(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+};
+
+/** Lays each product's page beside the opening. A release build takes
+ * only full pages; a trial stands in pages that say they are not. */
+async function pages(spec: WalkInSpec, from: string, out: string,
+  trial: boolean): Promise<void> {
+  const faults: string[] = [];
+  for (const l of spec.leaves) {
+    const html = await read(path.resolve(from, l.page));
+    const found = html === null ? ["there is no page"] : pageFaults(html);
+    faults.push(...found.map((f) => `${l.page}: ${f}`));
+    await writeFile(path.join(out, l.page), html ?? stubPage(spec, l));
+  }
+  if (faults.length && !trial) {
+    throw new Error("walk-in: the opening must lead to full product " +
+      `pages\n${faults.join("\n")}`);
+  }
+  const products = new Set(spec.leaves.map((l) => l.page));
+  for (const l of spec.links) {
+    if (!/^[a-z0-9-]+\.html$/.test(l.href) || products.has(l.href)) continue;
+    const html = await read(path.resolve(from, l.href));
+    if (html === null && !trial) {
+      throw new Error(`walk-in: there is no page ${l.href}`);
+    }
+    await writeFile(path.join(out, l.href), html ?? stubLink(spec, l.label));
+  }
+}
+
+// the first picture is painted before any of the 3D is fetched
+const BOOT = `addEventListener("load",function(){
+requestAnimationFrame(function(){setTimeout(function(){
+var add=function(src,then){var s=document.createElement("script");
+s.src=src;s.onload=then;s.onerror=function(){document
+.querySelector("[data-walk-in]").classList.remove("wi-3d")};
+document.body.append(s)};
+add("assets.js",function(){add("walk-in.js")})})})})`;
 
 /** Breaks long lines at spaces, where HTML and CSS read the same. */
 export const wrapLines = (text: string): string => text.split("\n")
@@ -46,19 +98,18 @@ const html = (spec: WalkInSpec): string => `<!doctype html>
 <title>${spec.brand.replace(/[<&]/g, "")}</title>
 <style>${styleSheet(spec)}</style></head><body>
 ${pageHtml(spec)}
-<script defer src="assets.js"></script>
-<script defer src="walk-in.js" onerror="document.querySelector(
-'[data-walk-in]').classList.remove('wi-3d')"></script>
+<script>${BOOT}</script>
 </body></html>
 `;
 
-export async function buildWalkIn(dataFile: string,
-  out: string): Promise<void> {
+export async function buildWalkIn(dataFile: string, out: string,
+  o: { trial?: boolean } = {}): Promise<void> {
   const from = path.dirname(dataFile);
-  const read = parseWalkIn(JSON.parse(await readFile(dataFile, "utf8")));
-  await mkdir(path.join(out, "screens"), { recursive: true });
-  const { spec, pictures } = await gather(read, from, out);
-  const model = (await readFile(path.resolve(from, read.model)))
+  const data = parseWalkIn(JSON.parse(await readFile(dataFile, "utf8")));
+  await mkdir(out, { recursive: true });
+  const { spec, pictures } = await gather(data, from, out);
+  await pages(spec, from, out, o.trial ?? false);
+  const model = (await readFile(path.resolve(from, data.model)))
     .toString("base64");
   await writeFile(path.join(out, "index.html"), wrapLines(html(spec)));
   // the site's plan for depth (rule 5bb)

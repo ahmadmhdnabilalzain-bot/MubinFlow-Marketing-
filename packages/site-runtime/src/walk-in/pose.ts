@@ -33,23 +33,25 @@ export function targetRect(viewWidth: number, aspect: number): Rect {
   return { x: 0, y: 0, w: viewWidth, h: viewWidth / aspect };
 }
 
-/** The part of the recess a picture covers without being stretched. */
-export function surfaceSize(imgW: number, imgH: number, recessW: number,
-  recessH: number): { width: number; height: number } {
-  const k = Math.min(recessW / imgW, recessH / imgH);
-  return { width: imgW * k, height: imgH * k };
+/** A part of a picture, as fractions of it, from its top left. */
+export interface Crop { x: number; y: number; w: number; h: number }
+
+/** The part a screen of `aspect` shows, never stretched: the close crop
+ * named by `focus`, or, with none, all it can cover from the top left,
+ * where a screen's reading starts (`object-fit: cover` at `0 0`). */
+export function cropOf(imgW: number, imgH: number, aspect: number,
+  focus: readonly [number, number, number] | null): Crop {
+  const widest = Math.min(1, (aspect * imgH) / imgW);
+  const w = Math.min(focus ? focus[2] : widest, widest);
+  const h = (w * imgW) / (aspect * imgH);
+  return { w, h, x: Math.min(focus ? focus[0] : 0, 1 - w),
+    y: Math.min(focus ? focus[1] : 0, 1 - h) };
 }
 
-/** The picture as the recess shows it: whole, or, when it is taller
- * than the recess, its top at full width. `shown` is the part of the
- * picture's height on screen. Never stretched. */
-export function screenCrop(imgW: number, imgH: number, recessW: number,
-  recessH: number): { width: number; height: number; shown: number } {
-  const own = imgW / imgH, recess = recessW / recessH;
-  if (own >= recess) {
-    return { ...surfaceSize(imgW, imgH, recessW, recessH), shown: 1 };
-  }
-  return { width: recessW, height: recessH, shown: own / recess };
+export function mixCrop(a: Crop, b: Crop, t: number): Crop {
+  const m = (p: number, q: number) => p * (1 - t) + q * t;
+  return { x: m(a.x, b.x), y: m(a.y, b.y), w: m(a.w, b.w),
+    h: m(a.h, b.h) };
 }
 
 /** The camera, square to the screen, that draws it into `rect`. */

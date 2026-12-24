@@ -1,12 +1,13 @@
 // The folio loaded from its file, with the real screens laid in its
 // recesses, undistorted, in their exact colours.
 import {
-  Color, Group, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
+  Group, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
   MeshStandardMaterial, PlaneGeometry, Quaternion, SRGBColorSpace,
   TextureLoader, Vector3, type Object3D, type Texture,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { screenCrop, type Surface } from "./pose";
+import { cropOf, mixCrop, type Surface } from "./pose";
+import type { Focus } from "./spec";
 
 export interface Leaf {
   group: Object3D;
@@ -17,6 +18,8 @@ export interface Leaf {
   recess: number;
   home: Vector3;
   yaw: number;
+  /** 0 shows the close crop, 1 the whole screen. */
+  open(t: number): void;
 }
 
 async function texture(url: string, aniso: number): Promise<Texture> {
@@ -37,42 +40,46 @@ function surfaceOf(screen: Mesh, w: number, h: number): Surface {
     width: w, height: h };
 }
 
-async function leafOf(root: Object3D, i: number, url: string,
+function opener(map: Texture, aspect: number, focus: Focus) {
+  const img = map.image as HTMLImageElement;
+  const close = cropOf(img.naturalWidth, img.naturalHeight, aspect, focus);
+  const whole = cropOf(img.naturalWidth, img.naturalHeight, aspect, null);
+  return (t: number): void => {
+    const c = mixCrop(close, whole, t);
+    map.repeat.set(c.w, c.h);
+    map.offset.set(c.x, 1 - c.y - c.h);
+  };
+}
+
+export interface Screen { url: string; focus: Focus }
+
+async function leafOf(root: Object3D, i: number, from: Screen,
   aniso: number): Promise<Leaf> {
   const group = root.getObjectByName(`leaf${i}`);
   const mark = root.getObjectByName(`screen${i}`);
   if (!group || !mark) throw new Error(`walk-in: the model has no leaf ${i}`);
-  const map = await texture(url, aniso);
-  const img = map.image as HTMLImageElement;
-  const size = screenCrop(img.naturalWidth, img.naturalHeight,
-    mark.userData.w as number, mark.userData.h as number);
-  map.repeat.set(1, size.shown);
-  map.offset.set(0, 1 - size.shown);
-  const screen = new Mesh(new PlaneGeometry(size.width, size.height),
+  const map = await texture(from.url, aniso);
+  const w = mark.userData.w as number, h = mark.userData.h as number;
+  const open = opener(map, w / h, from.focus);
+  open(0);
+  const screen = new Mesh(new PlaneGeometry(w, h),
     new MeshBasicMaterial({ map, toneMapped: false }));
   screen.position.z = 0.002;
   mark.add(screen);
-  return { group, screen, recess: mark.userData.h as number,
-    home: group.position.clone(),
-    yaw: group.rotation.y,
-    surface: surfaceOf(screen, size.width, size.height) };
+  return { group, screen, recess: h, open, home: group.position.clone(),
+    yaw: group.rotation.y, surface: surfaceOf(screen, w, h) };
 }
 
 type Folio = { root: Group; leaves: Leaf[] };
 
-export async function loadFolio(glb: ArrayBuffer, screens: string[],
-  accent: string, aniso: number): Promise<Folio> {
+export async function loadFolio(glb: ArrayBuffer, screens: Screen[],
+  aniso: number): Promise<Folio> {
   const gltf = await new GLTFLoader().parseAsync(glb, "");
   const root = gltf.scene;
-  root.traverse((o) => {
-    if (!(o instanceof Mesh)) return;
-    const m = o.material as MeshStandardMaterial;
-    if (m.name === "accent") m.color = new Color(accent);
-  });
   root.updateMatrixWorld(true);
   const leaves: Leaf[] = [];
-  for (const [i, url] of screens.entries()) {
-    leaves.push(await leafOf(root, i, url, aniso));
+  for (const [i, from] of screens.entries()) {
+    leaves.push(await leafOf(root, i, from, aniso));
   }
   return { root, leaves };
 }

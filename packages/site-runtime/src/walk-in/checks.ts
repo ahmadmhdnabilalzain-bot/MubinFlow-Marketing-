@@ -1,11 +1,11 @@
-// What must hold inside a product page, asked of a running browser. Any
-// site built with the walk-in can run these against its own page.
+// What must hold at the end of a walk and on the way back, asked of a
+// running browser. Any site built with the walk-in can run these.
 import type { Page } from "playwright-core";
 
 const state = () => {
-  const page = document.querySelector("article.shown");
-  const img = page?.querySelector<HTMLImageElement>(".wi-full img");
-  const back = page?.querySelector<HTMLElement>(".wi-back");
+  const img = document.querySelector<HTMLImageElement>(
+    "img[data-walk-screen]");
+  const back = document.querySelector<HTMLElement>("[data-walk-back]");
   return {
     soft: !img || img.naturalWidth <
       img.clientWidth * devicePixelRatio * 0.95,
@@ -26,7 +26,8 @@ async function trapped(page: Page): Promise<boolean> {
   return true;
 }
 
-export async function insideFaults(page: Page): Promise<string[]> {
+/** Faults of the product page a walk has ended on. */
+export async function arrivalFaults(page: Page): Promise<string[]> {
   const now = await page.evaluate(state);
   const faults: string[] = [];
   if (now.soft) faults.push("the picture is soft");
