@@ -16,6 +16,18 @@ export const guidesText = (maker) => requiredGuides(maker).map((f) =>
   `## Guide ${f}\n${fs.readFileSync(path.join(ROOT, f), 'utf8')}`)
   .join('\n\n');
 
+/** The writer's seat as one metered call, inside the caller's `withUsage`:
+ * its usage line is the call a record names. */
+export async function seatAsk({ system, task }) {
+  const { claudeAsk } = await import('./claude-ask.mjs');
+  const { models } = JSON.parse(fs.readFileSync(path.join(ROOT,
+    'org/runtime.json'), 'utf8'));
+  const r = await claudeAsk({ model: models['generation-specialist'],
+    system, task });
+  if (!r.callId) throw new Error("the writer's call left no usage line");
+  return { text: r.text, costUsd: r.costUsd, callId: r.callId };
+}
+
 const SHAPE = 'Answer JSON only: {"prompt":"the prompt with every '
   + 'adjustment applied","followed":["a guide line quoted word for word"],'
   + '"adjustments":["each change and why"]}. "adjustments" is empty when '
