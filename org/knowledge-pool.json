@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246322
+   "bytes": 11246374
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127257
+   "bytes": 6127309
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10520737
+   "bytes": 10520783
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568332
+   "bytes": 6568384
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11164538
+   "bytes": 11164590
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10170923
+   "bytes": 10170975
   },
   "website/order-steps": {
    "files": 61,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379334
+   "bytes": 379272
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527532
+   "bytes": 1527498
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410366
+   "bytes": 1410332
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514768
+   "bytes": 1514734
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457148
+   "bytes": 1457114
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561870
+   "bytes": 1561836
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487569
+   "bytes": 1487535
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -12320,9 +12320,9 @@
      "onboarding-review.md": [
       "Checklist: onboarding review",
       "For `client-brief`, `access-checklist` and `onb...",
-      "f23187420112bd2e",
+      "94e8b4c3bbc1ff45",
       "review-bar",
-      3171
+      3137
      ],
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
@@ -15852,9 +15852,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "6b169f89eda8cec2",
+      "76c7cb7183fa4654",
       "craft",
-      12815
+      12834
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -16140,9 +16140,9 @@
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
       "Verified: 2026-12-13. Trigger: a client moves f...",
-      "0813d70a0ec9c017",
+      "797cb505ea2bdfa7",
       "craft",
-      6041
+      6074
      ],
      "kickoff-meeting.md": [
       "Playbook: the kick-off note",
@@ -40260,9 +40260,9 @@
      "content-package-handoff.md": [
       "Playbook: content and scheduling hand-off (file...",
       "A client on the social media **content creation...",
-      "e60885ef82b64ae7",
+      "2f4d505a3f58c8d8",
       "order-steps",
-      4531
+      4469
      ],
      "content-system-and-batching.md": [
       "Playbook: a content system that runs without bu...",
@@ -40386,9 +40386,9 @@
      "platform-linkedin.md": [
       "Playbook: LinkedIn (company page and executive...",
       "Verified: 2026-12-14 (facts re-read from Linked...",
-      "38b740d35d2cfc7f",
+      "f05f63b426887f9d",
       "craft",
-      9138
+      9132
      ],
      "platform-pinterest.md": [
       "Playbook: Pinterest",

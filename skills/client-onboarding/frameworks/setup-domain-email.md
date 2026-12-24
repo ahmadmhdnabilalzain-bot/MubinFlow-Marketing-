@@ -218,8 +218,9 @@ DMARC policy by brief [judgment]:
   month. Not `reject`: a missed sender costs invoices.
 - Clinic or bank-adjacent brand that is spoofed: go to `reject`
   after the ramp; spoofing harms patients and customers.
-- Many platforms, no owner of the DNS: `p=none`, log why, and ask
-  for the person who can add the records before any change.
+- Many platforms, no owner of the DNS: `p=none`, log why, and send the client
+  the record table for whoever runs their
+  DNS before any change.
 - Strict alignment (`s`): only when every sender sends from the
   exact domain; relaxed is the safe default [S12151].
 SPF: a subdomain per sending platform when the root is above 8 terms;

@@ -752,9 +752,9 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"6be39d7ba0",
+   "hash":"839e7c9dd7",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","mail","sender"
+   "domain","records","dmarc","sending","dkim","report","client","mail"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
@@ -1311,7 +1311,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"a16077fb09",
+   "hash":"f3534a5d10",
    "tags":[
    "client","account","card","method","agency","agency's","client's",
    "date"

@@ -7,7 +7,7 @@ skills/account-manager/checklists/client-report-review.md	41	bba48268cb7e	b43233
 skills/account-manager/checklists/creative-review.md	53	c5d36ea94497	9bf1bbf6f3ba	1	Checks brand, claims and calendar before creative work reaches the client.
 skills/account-manager/checklists/dashboard-review.md	23	755a3e2d5179	-	0	Holds a dashboard until goal, definitions, access and snapshot are right.
 skills/account-manager/checklists/measurement-review.md	18	0bab59d1efcb	-	0	Signs a measurement plan only when tracking and definitions are proved.
-skills/account-manager/checklists/onboarding-review.md	61	13995a742b94	e43d543f0562	2	Returns onboarding papers that lack sources, access rows or agreed rules.
+skills/account-manager/checklists/onboarding-review.md	63	f23187420112	94e8b4c3bbc1	1	Returns onboarding papers that lack sources, access rows or agreed rules.
 skills/account-manager/checklists/recommendation-checks.md	45	293d12e233bf	-	0	Stops a recommendation that prices, promises or offers what we do not.
 skills/account-manager/checklists/signoff-assessment-social.md	43	7ea1a321155d	-	0	Signs a social assessment only on observed, sourced findings.
 skills/account-manager/checklists/strategy-review.md	55	193297968a90	-	0	Signs research, strategy and roadmap when evidence, fit and risk pass.
@@ -100,7 +100,7 @@ skills/account-manager/playbooks/recommend-after-assessment.md	276	9bfc5abe989b	
 skills/account-manager/playbooks/regulated-launch.md	161	fbf3936d58c2	96912c20deb5	3	Holds unapproved claims, dates the path and stages a regulated launch.
 skills/account-manager/playbooks/request-to-brief.md	113	41759a134925	e6819aa7bb20	6	Turns a client request into a scoped, owned, dated work request.
 skills/account-manager/playbooks/roster-review.md	88	6f18ae52a828	650991939aa8	12	Answers a new sponsor or review with evidence and fixed prices.
-skills/account-manager/playbooks/scope-change.md	131	c0814042a762	c08399240d0a	5	Classifies extra requests and offers swap, new order or deferral.
+skills/account-manager/playbooks/scope-change.md	132	ba52d8d2868e	-	0	Classifies extra requests and offers swap, new order or deferral.
 skills/account-manager/playbooks/standalone-service-orders.md	72	4fea59aabfdc	74ab1f533969	1	Takes a single-service order, checks feedback and counts two rounds.
 skills/account-manager/playbooks/team-leadership.md	103	618a6dbb7414	6de2c6fcd30c	5	Sets written standards, workload limits, hand-overs and coaching for agents.
 skills/account-manager/playbooks/weekly-meeting.md	86	eda23dff7ddc	156d8c1f1a90	3	Sends a one-page weekly written update led by the decisions needed.
@@ -108,7 +108,7 @@ skills/account-manager/sources.md	822	30ce41b97093	c6d385edb8ba	0	Records each s
 skills/account-manager/templates/account-plan.md	77	ed2df9c95435	86f596237739	2	Shapes the internal health, commercial and growth plan per client.
 skills/account-manager/templates/agency-recommendation.md	140	76faafcc6865	db0e2de34e8d	1	fill the recommendation document the client chooses a package from
 skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	0	Shapes the written weekly update, stream table and correction notice.
-skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
+skills/account-manager/templates/escalation.md	90	84dc910c8497	-	0	Shapes a one-page internal note with impact, options and the ask.
 skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.
 skills/account-manager/templates/website-brief.md	72	37781f51b64c	-	0	Shapes the single brief for a whole website with goals and pages.
 skills/account-manager/templates/website-motion-choice.md	44	38e3074882c1	d0f6689290ec	1	Records whether the client chose static, 3D or animated motion.

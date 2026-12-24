@@ -577,3 +577,13 @@ One line a fault: file, line after mending, said, now, why.
 
 - `skills/social-media-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## skills/social-media-manager/playbooks/content-package-handoff.md
+
+- skills/social-media-manager/playbooks/content-package-handoff.md line 100:
+  offered a creator piece, which we do not sell. Mended.
+
+## skills/social-media-manager/playbooks/platform-linkedin.md
+
+- skills/social-media-manager/playbooks/platform-linkedin.md line 133:
+  asked client executives for daily work after payment. Mended.

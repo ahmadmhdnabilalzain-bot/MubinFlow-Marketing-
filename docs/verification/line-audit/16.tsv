@@ -111,7 +111,7 @@ skills/client-onboarding/frameworks/question-banks.md	112	055d18d4e5b5	18160b7db
 skills/client-onboarding/frameworks/question-design.md	90	15e60cee0c8f	-	0	Teaches open, behavioural questions and forbids asking for secrets.
 skills/client-onboarding/frameworks/risk-flags.md	80	f229533f7e93	-	0	Scores twelve risk flags and names blocking ones.
 skills/client-onboarding/frameworks/scope-and-rounds.md	187	0117426b164f	0346e66ad7e3	0	Compares scope documents and states the round and price rules.
-skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	9d241b6f5db9	0	Writes DNS, SPF, DKIM and DMARC records for clients.
+skills/client-onboarding/frameworks/setup-domain-email.md	234	6b169f89eda8	76c7cb7183fa	1	Writes DNS, SPF, DKIM and DMARC records for clients.
 skills/client-onboarding/frameworks/setup-ga4-bigquery.md	99	ae44e6356e18	-	0	Decides whether and how to link GA4 to BigQuery.
 skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	28e4ca09421a	0	Gives creation order and click paths for Google assets.
 skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	e4cf222d8dc6	1	Gives Meta portfolio, verification and WhatsApp set-up steps.

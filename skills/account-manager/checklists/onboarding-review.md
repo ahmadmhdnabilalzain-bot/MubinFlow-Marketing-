@@ -21,8 +21,8 @@ honest "Not known:" is never a ground to block.
 - [!] Baseline figures have a source and a date; gaps are listed. A gap
   is an honest "Not known:" with who is asked, never a fault.
 - [ ] Audience, offer, margins and capacity limits are stated.
-- [ ] Stakeholders are mapped: economic buyer, day-to-day contact, approver,
-  blocker, with channels, languages and working week.
+- [ ] The approver is recorded, with the channel and language; no other
+  name or role is asked.
 - [ ] Regulated areas and their approvers and lead times are named.
 - [ ] Mandatories, exclusions and past failures are recorded.
 

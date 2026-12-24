@@ -218,3 +218,8 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+
+## skills/client-onboarding/playbooks/inherited-account-and-billing.md
+
+- skills/client-onboarding/playbooks/inherited-account-and-billing.md line 110:
+  chased the client on a set day. Mended.

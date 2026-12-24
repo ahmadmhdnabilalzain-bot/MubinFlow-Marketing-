@@ -68,8 +68,9 @@ of executives who will post, with their consent in writing.
 ## Advanced methods
 
 - Two-voice calendar. Per week: two Page posts (proof, news, a
-  document), two executive posts (view, lesson), and a daily 15 minutes
-  of comments by each executive. Rule: the Page never repeats an
+  document), two executive posts (view, lesson). An executive's own comments
+  help;
+  nothing waits on them. Rule: the Page never repeats an
   executive's text. Depart: a single-expert firm, where the executive
   carries the voice and the Page reshares. Trap: Page-only posting for
   a B2B service firm; the plan above names it a failure mode.
@@ -130,8 +131,8 @@ rate window; read both. [judgment]
 5. Publish through the native scheduler or the approved tool. An
    executive's account is posted from by the executive or by an
    assistant with consent; never from a shared login. [S31]
-6. Ask each executive to comment on peers' posts for 15 minutes a day;
-   replies in the first hour carry the post (practice, [judgment]).
+6. Tell the client once that an executive's own comments on peers'
+   posts help (practice, [judgment]); nothing waits on them.
 7. Log it in the `publishing-log`. Done when the live URL is logged.
 
 ## Decision points

@@ -97,4 +97,3 @@ hand-off note. A pack the client can post without a call is finished.
   if the client still prefers files, this hand-off.
 - A client who asks the agency to post: that is the service itself,
   inside the package price. Not an extra.
-- A package with a creator piece: the label step spelled out.

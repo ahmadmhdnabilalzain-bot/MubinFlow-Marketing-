@@ -1757,3 +1757,8 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+
+## skills/account-manager/checklists/onboarding-review.md
+
+- skills/account-manager/checklists/onboarding-review.md line 24:
+  asked for stakeholder roles beyond the approver. Mended.

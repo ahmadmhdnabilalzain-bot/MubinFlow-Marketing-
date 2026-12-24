@@ -107,8 +107,9 @@ cap, the client's admin, within 4 hours. The old card stays on until
 the next full billing cycle shows the client's card charged; only
 then is it removed (5c). Ads never paused.
 
-Next step: send the sharing steps today; chase on day 3; the account
-manager signs the checklist when every row shows verified.
+Next step: send the sharing steps today; the app shows what is waiting and
+nobody
+chases; the account manager signs the checklist when every row shows verified.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

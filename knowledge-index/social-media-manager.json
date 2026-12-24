@@ -2221,7 +2221,7 @@
   ]},
   {"file":
    "content-package-handoff.md",
-   "hash":"b70c2ed648",
+   "hash":"7b621dff8a",
    "tags":[
    "files","posted","client","caption","connected","done","item",
    "client's"
@@ -2560,7 +2560,7 @@
   ]},
   {"file":
    "platform-linkedin.md",
-   "hash":"7db6fd0459",
+   "hash":"75d1b3e5e9",
    "tags":[
    "posts","page","executive","comment","linkedin","admin","document",
    "member"
@@ -2571,16 +2571,16 @@
    [16,2,"Facts to plan with"],
    [41,2,"Settings reference (read 2026-12-14)"],
    [68,2,"Advanced methods"],
-   [87,2,"Choosing"],
-   [100,2,"The hook on LinkedIn"],
-   [115,2,"Steps"],
-   [137,2,"Decision points"],
-   [147,2,"Automation boundaries"],
-   [160,2,"Quality gate"],
-   [165,2,"Output"],
-   [169,2,"Failure modes"],
-   [177,2,"Effort"],
-   [182,2,"Arabic and dialect: what the platform says (checked 202…"]
+   [88,2,"Choosing"],
+   [101,2,"The hook on LinkedIn"],
+   [116,2,"Steps"],
+   [138,2,"Decision points"],
+   [148,2,"Automation boundaries"],
+   [161,2,"Quality gate"],
+   [166,2,"Output"],
+   [170,2,"Failure modes"],
+   [178,2,"Effort"],
+   [183,2,"Arabic and dialect: what the platform says (checked 202…"]
   ]},
   {"file":
    "platform-pinterest.md",
