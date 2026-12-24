@@ -226,5 +226,39 @@
     "stored": "20261224-204059-d-siena-film-3-phone.webp"
    }
   ]
+ },
+ "pendereckis-garden": {
+  "sheets": [
+   {
+    "file": "pendereckis-garden-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "ada28c23c41a1092cec0cb5a1fcde0f849cc818728f8f528d9b3a9df67e3e444",
+    "bytes": 1039474,
+    "stored": "20261224-204932-d-pendereckis-garden-1-visit.webp"
+   },
+   {
+    "file": "pendereckis-garden-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "71ce3709a8a74a7a3f14d69504d9c211b6256dced0a8dff749935273f74c4515",
+    "bytes": 421280,
+    "stored": "20261224-204948-d-pendereckis-garden-2-motion.webp"
+   },
+   {
+    "file": "pendereckis-garden-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "420363d032083c0f491da127f70404a5b149e2e2ff45e66067934cbc80db6b89",
+    "bytes": 553840,
+    "stored": "20261224-204951-d-pendereckis-garden-3-phone.webp"
+   }
+  ]
  }
 }
