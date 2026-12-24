@@ -192,9 +192,10 @@ the README settles it.
   identity decision declares, never under 80 px; the brand kit default is 96
   px. (A compact or small form is used below it.)
 - **May a picture from an image generator be used as a reference for a logo?**
-  No. It is not traced, refined, fed to a model or kept as a mood picture. Ask
-  the client in words what they like in it and draw from the idea. (A mock-up
-  scene may hold the finished drawn vector.)
+  Our own picture models design the symbol of a logo; it is then made a clean
+  vector master. A generated picture a client sends is not copied: ask in
+  words what they like in it. (A mock-up scene may hold the finished drawn
+  vector.)
 - **Does a design test recruit real people?** No. Tests are automated render-
   and-read runs. A survey or customer sample is a client step or an owner
   decision, never run by the agent. (The client may run its own customer test
@@ -202,10 +203,10 @@ the README settles it.
 - **Does a design scope or audit name a price or a fee?** No. Pricing is
   parked: no figure, fee model or quote is written by anyone in a design job.
   (The scope line still lists routes, rounds, files and rights.)
-- **May a bitmap or scan be auto-traced?** Only as a rough drawing to look at.
-  No trace is ever a master, a delivered file or part of one; the mark is
-  rebuilt as drawn shapes. (Applies to a client logo file, a sketch scan and
-  any generated picture.)
+- **May a bitmap or scan be auto-traced?** Our own generated symbol is turned
+  into a clean vector master and checked against the picture (5be). Any other
+  scan or bitmap is traced only to look at; the client's mark is redrawn. (A
+  raw trace, uncleaned, is never delivered.)
 - **What safe margin does a printed item other than a card keep?** 5 mm inside
   the trim unless the printer sheet gives another; a business card keeps 6 mm.
   (Folds and stitched books keep the larger fold and creep margins.)

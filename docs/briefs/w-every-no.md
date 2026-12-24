@@ -58,10 +58,10 @@ code language. but objects or anything else is a no". So:
   fails, with an attempt that shows it. Use what brand-kit and vector-kit
   have; add no dependency.
 - **A logo symbol drawn in code is refused**: an object, animal, building or
-  abstract shape that is not a letter of the name. How such a symbol is made
-  is the owner's open question: refuse with the reason "lettering or a
-  monogram; ask for the symbol", build no other road, leave a client's own
-  logo file untouched.
+  abstract shape that is not a letter of the name. He has answered how
+  it is made: "generate the symbol" (5be), by our picture models, then a
+  clean vector. `claude/w-logo-symbol` builds that road; you refuse only the
+  code-drawn one. A client's own logo file is untouched.
 - Small one-colour menu icons (4sf), layout, and bars or lines of real
   figures are not pictures: they still pass, with an attempt for each.
 
