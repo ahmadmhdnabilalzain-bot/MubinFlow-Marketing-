@@ -206,6 +206,17 @@ export function createZernio(o: { apiKey: string; http?: Http;
         externalId?: string }[]).find((p) => p.externalId === externalId
         && p.status !== "failed" && p.status !== "cancelled") ?? null;
     },
+    /** One post's state as it stands; null when it is not found. */
+    async postState(externalId: string, id: string) {
+      const r = await http(findPostRequest(o.apiKey, externalId));
+      const rows = (r.body as { data?: unknown } | null)?.data;
+      if (r.status !== 200 || !Array.isArray(rows)) {
+        throw new Error(`posts not read: ${r.status}`);
+      }
+      const all = rows as { id: string; status?: string; platforms?:
+        { platform: string; status?: string }[] }[];
+      return all.find((p) => p.id === id) ?? null;
+    },
     async post(i: PostIn) {
       const need = postApprovalFault(i) ?? postTimeFault(i, now())
         ?? postMediaFault(i);

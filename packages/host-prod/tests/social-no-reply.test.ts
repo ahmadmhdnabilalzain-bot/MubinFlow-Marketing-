@@ -27,8 +27,10 @@ const PLANT = process.env["SOC_GUARD_PLANT"] === "1";
  * facts, the maker and its seats, the client's own acts on a piece
  * (approve or comment on a piece, never a platform comment) and the
  * delivery of the package, and the account's own best hours from its
- * results (4wm; it reads no public text). Nothing else. */
-const ALLOWED_DOORS = ["acts", "bestHours", "deliver", "facts", "makeSet",
+ * results (4wm; it reads no public text), and the brief its captions are
+ * checked against. Nothing else. */
+const ALLOWED_DOORS = ["acts", "bestHours", "captionRules", "deliver",
+  "facts", "makeSet",
   "orders", "repair", "revise", "senior", "settle"];
 /** A door name that reads or answers what the public wrote. */
 const REPLY_DOOR = new RegExp("reply|replies|respond|moderat|inbox|"
@@ -46,7 +48,7 @@ function guardDoors(names: string[]): void {
 
 const piece = (id: string): SocialPiece => ({ id, kind: "post",
   platform: "instagram", day: "2026-12-28", files: [`${id}.png`],
-  standIn: false, caption: { en: `Bread ${id}`, ar: `خبز ${id}` } });
+  standIn: false, caption: { en: `Bread ${id}` } });
 
 const seams = (): SocialSeams => ({
   makeSet: async (_c, _o, n) => ({ ok: true, pieces: Array.from(

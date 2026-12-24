@@ -210,7 +210,8 @@ and say what is cut to fit. State no price (4qq). [judgment]
   form, WhatsApp link).
 - Tags and consent: 3 h (banner, pixel on consent, one event per
   action, debug proof).
-- QA: 3 h (eight widths, throttled phone, form to CRM).
+- QA: 3 h (every width of the list: 320, 390, 768, 1024, 1440, 1920 px and a
+  phone held sideways, throttled phone, form to CRM).
 - Hand-over: 2 h (restore point, notes, client release).
 - Total: 20 h.
 

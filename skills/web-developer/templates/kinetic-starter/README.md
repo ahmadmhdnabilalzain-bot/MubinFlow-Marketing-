@@ -23,8 +23,8 @@ change only the content and brand tokens:
   `{id, prompt, width, height, seed}` shape). Output goes in
   `public/assets/generated/` and stays out of git. Never draw shapes as
   stand-ins; an empty slot is a dark box until the real image exists.
-- Check with `site_check` at all eight widths, including 375, and with
-  reduced motion on.
+- Check with `site_check` at every width of the list (320, 390, 768, 1024, 1440,
+  1920 px and a phone held sideways), including 320, and with reduced motion on.
 
 ## Files
 

@@ -97,7 +97,7 @@ const Owners = z.strictObject({
 const Grant = z.strictObject({
   asset: text(1, 120),
   who: MarketingOwner,
-  holder: z.enum(["agent", "staff", "client"]),
+  holder: z.enum(["agent", "client"]),
   role: text(1, 120),
   granted: IsoDate,
   expiry: marketingOrNotApplicable(IsoDate),

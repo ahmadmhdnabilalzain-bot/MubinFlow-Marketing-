@@ -1,0 +1,156 @@
+{
+ "pages": [
+  {
+   "url": "ai:docs/image-generation.md",
+   "read": "2026-12-24",
+   "sha256": "6f66299b0a5e11f7499fcc87f78f3becf86b4ba4d41cc25844733ab6d62c6911",
+   "advice": [
+    {
+     "say": "describe the scene, purpose, step order",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "positive wording",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "small follow-up edits",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "14 references",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "360 views",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "fine detail for faces and logos",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "text first; ar-EG named",
+     "in": "picture-nano-banana-3.md#Text and Arabic"
+    },
+    {
+     "say": "sizes and ratios",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "transparency and layers",
+     "in": "picture-nano-banana-3-road.md#Transparency, layers and cutouts"
+    },
+    {
+     "say": "limits, watermark, timeouts",
+     "in": "picture-nano-banana-3-road.md#Safety and limits"
+    },
+    {
+     "say": "request code",
+     "leftOut": "API code is the adapter’s job, not prompt advice"
+    },
+    {
+     "say": "Pro and Flash size tables",
+     "leftOut": "other Nano Banana models’ rules, not this one"
+    }
+   ]
+  },
+  {
+   "url": "ai:docs/models/gemini-nano-banana-3.md",
+   "read": "2026-12-24",
+   "sha256": "ba8deb903f9514fd8dd3cff88544d0bceece70fa17a12f81f9206af1dc96f03d",
+   "advice": [
+    {
+     "say": "capabilities, limits",
+     "leftOut": "model card: fields are on fal’s pages"
+    }
+   ]
+  },
+  {
+   "url": "ai:learn/nano-banana-3-developer-guide.md",
+   "read": "2026-12-24",
+   "sha256": "391c1deb96c6f53b0776cd42a56cbe89809d287d9f332ec52b0efc11f27976a2",
+   "advice": [
+    {
+     "say": "layers, marked copy, alpha",
+     "in": "picture-nano-banana-3-road.md#Transparency, layers and cutouts"
+    },
+    {
+     "say": "thinking and upscale",
+     "in": "picture-nano-banana-3-road.md#Fields on fal"
+    },
+    {
+     "say": "hard mask polarity",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "SDK setup, SVG, batch prices",
+     "leftOut": "API code is the adapter’s job, not prompt advice"
+    }
+   ]
+  },
+  {
+   "url": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "read": "2026-12-24",
+   "sha256": "3f634482cb4f8a6f58393d512724ea3d3465aafbaf5a9b87fe3a14e2c502fdcb",
+   "advice": [
+    {
+     "say": "narrative order",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "positive framing",
+     "in": "picture-nano-banana-3.md#Writing"
+    },
+    {
+     "say": "photographer brief",
+     "in": "picture-nano-banana-3.md#Realistic photographs"
+    },
+    {
+     "say": "light and skin",
+     "in": "picture-nano-banana-3.md#Realistic photographs"
+    },
+    {
+     "say": "quoted text, fonts",
+     "in": "picture-nano-banana-3.md#Text and Arabic"
+    },
+    {
+     "say": "keep clause",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "targets, sketch marks, masks",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "reference roles",
+     "in": "picture-nano-banana-3.md#Edit and reference rules"
+    },
+    {
+     "say": "branch from a master, lock turns",
+     "in": "picture-nano-banana-3.md#Film frames and series"
+    },
+    {
+     "say": "cutouts and layers",
+     "in": "picture-nano-banana-3-road.md#Transparency, layers and cutouts"
+    },
+    {
+     "say": "grounded infographics",
+     "leftOut": ["search and video grounding prompts are not picture writing"]
+    }
+   ]
+  },
+  {
+   "url": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+   "read": "2026-12-24",
+   "sha256": "7891643b0be922474a262954e1d09eea1a5877abe03d2c0a234c77f482255de3",
+   "advice": [
+    {
+     "say": "Per-picture and token prices",
+     "in": "picture-nano-banana-3-road.md#Safety and limits"
+    },
+    {"say": "Other models and tiers", "leftOut": "not this model"}
+   ]
+  }
+ ]
+}

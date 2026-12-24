@@ -28,7 +28,7 @@ describe("a payment made while another order is worked on", () => {
         store: { get: async () => ({ ok: false }) } } } } as never;
     for (const id of ["S1", "S2"]) {
       await startSearchOrder(records, "c1", id,
-        "https://client.example/", false);
+        "https://client.example/", false, undefined, ["en", "ar"]);
       await recordClientStep(records, "c1", id, "brief");
       await recordClientStep(records, "c1", id, "readback", "yes");
     }

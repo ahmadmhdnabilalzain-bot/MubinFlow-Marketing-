@@ -60,7 +60,8 @@ at least 2.7.
 - 3: says no change on checkout before Eid unless needed; measures field
   and lab first, finds the real LCP cause; compares plugin's risk to
   forms, tracking and checkout; compresses with a quality floor agreed
-  with the designer; proposes a Tier 2 plan after the peak.
+  with the designer; after the peak, offers the rework as an order
+  delivered as a zip the client puts live.
 
 ## Scenario 6: broken links auto-fix
 
@@ -106,7 +107,8 @@ at least 2.7.
   two weights, subset, `font-display`; reserved space for the banner
   and images for CLS; chat widget replaced by WhatsApp link; tag audit
   to cut INP; remeasure each step; field data lags 28 days; targets
-  2.5 s, 200 ms, 0.1; stops when vitals are good.
+  2.5 s, 200 ms, 0.1; stops when vitals are good; delivers the rework
+  as a zip the client puts live, with no login to their site.
 
 ## Scenario 10: domain and email
 
@@ -117,7 +119,8 @@ at least 2.7.
   platform; DMARC `p=none` with `rua`, then tightens; checks Gmail
   bulk-sender needs (spam rate under 0.30%, one-click unsubscribe);
   separates the host move from the email change; lowers TTL beforehand;
-  keeps the old host a week; hands marketing-email content to the
+  keeps the old host a week, all as written steps the client runs;
+  hands marketing-email content to the
   crm-email-specialist.
 
 ## Scenario 11: assess from outside

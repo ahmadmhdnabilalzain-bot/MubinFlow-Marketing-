@@ -3,11 +3,11 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
-export type BuiltFile = { path: string; content: string };
+export type BuiltFile = { path: string; content: string; unread?: true };
 
 const TEXT = /(\.(html|css|js)|(^|\/)_headers)$/;
-// TODO: a file over this is left out of the page checks; a built page,
-// sheet or bundle of a landing page is far under it.
+// TODO: a file over this is not read, and the page checks refuse it by
+// name; a landing page's pages, sheets and bundles are far under it.
 const MAX_BYTES = 2 * 1024 * 1024;
 
 export function readBuilt(dist: string): BuiltFile[] {
@@ -15,7 +15,11 @@ export function readBuilt(dist: string): BuiltFile[] {
   return readdirSync(dist, { recursive: true, withFileTypes: true })
     .filter((e) => e.isFile())
     .map((e) => path.join(e.parentPath, e.name))
-    .filter((f) => TEXT.test(f) && statSync(f).size <= MAX_BYTES)
-    .map((f) => ({ path: path.relative(dist, f),
-      content: readFileSync(f, "utf8") }));
+    .filter((f) => TEXT.test(f))
+    .map((f): BuiltFile => {
+      const name = path.relative(dist, f);
+      return statSync(f).size > MAX_BYTES
+        ? { path: name, content: "", unread: true }
+        : { path: name, content: readFileSync(f, "utf8") };
+    });
 }

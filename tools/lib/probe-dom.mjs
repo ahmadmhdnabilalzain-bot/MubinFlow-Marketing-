@@ -99,8 +99,7 @@ export function focusStyle() {
 /** What the phone shows at the width the page is open at (LEDGER 4nt):
  * sideways overflow, tap targets under 44 px, the smallest and the body
  * type, and whether the first screen holds a headline and an action. */
-export function readPhone() {
-  const vw = innerWidth;
+export function readPhone(asked) {
   const vh = innerHeight;
   const q = (s) => [...document.querySelectorAll(s)];
   const shown = (e) => {
@@ -133,8 +132,8 @@ export function readPhone() {
       && (s.backgroundColor !== 'rgba(0, 0, 0, 0)'
         || parseFloat(s.borderTopWidth) > 0);
   });
-  return { width: vw,
-    overflow: document.documentElement.scrollWidth > vw + 1,
+  return { width: asked,
+    overflow: document.documentElement.scrollWidth > asked + 1,
     targets: targets.length, smallTargets: small.length,
     minFontPx: sizes.length ? Math.min(...sizes) : 0,
     bodyFontPx: para.length ? para[Math.floor(para.length / 2)]

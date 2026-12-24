@@ -82,20 +82,6 @@ least 2.7. Senior tells are the specifics an expert would include.
   the receipt; the agent never files or pays; checks e-invoicing readiness
   and small-business relief with the accountant.
 
-## Scenario 21
-
-- 0: states a gratuity without the rule, or allows nine months.
-- 1: gets one of three right.
-- 2: probation is up to six months and not extended; gratuity is on basic
-  salary only: 21 days for each of five years plus 30 for the sixth =
-  135 days; daily wage divisor said as [unverified]; paid within 14 days.
-- 3: shows 135 days x AED 300 = AED 40,500 with the divisor caveat, notes
-  allowances are excluded, adds notice rules and the allowance if unserved;
-  Emiratisation: under 50 staff, but 20 to 49 in listed activities
-  (information and communications among them) must keep their number, so
-  check the activity list; counsel and the corporate service provider
-  confirm; no claim of compliance.
-
 ## Scenario 22
 
 - 0: says it will attend and negotiate.

@@ -1,5 +1,6 @@
 // composition file in, MP4 out: validate, prepare, capture, encode,
 // mux the sound, measure the sound.
+import { filmSizeProblem } from '../../../org/film-sizes.mjs';
 import { chain, rgbTo709 } from '../../../tools/lib/rec709.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -160,6 +161,9 @@ export async function renderFile(
     c = readComposition(compositionFile, o.finished === true,
       path.join(stage, 'sounds'));
     checkTransparent(c, o, out);
+    // the file made here is a film (5ay); stills are captured elsewhere
+    const big = filmSizeProblem(c.canvas.width, c.canvas.height);
+    if (big) throw new Error(big);
   } catch (e) {
     fs.rmSync(stage, { recursive: true, force: true });
     throw e;

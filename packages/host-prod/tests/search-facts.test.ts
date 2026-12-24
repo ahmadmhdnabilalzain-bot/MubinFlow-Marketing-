@@ -112,6 +112,7 @@ describe("the month report over the doors", () => {
       const ports = searchDoors({ ask, out: "/tmp/sf", now: NOW,
         gsc: g.door });
       const o = order();
+      o.languages = ["en", "ar"];
       const first = await ports.facts!(o);
       o.facts = first;
       const before = tasks.length;

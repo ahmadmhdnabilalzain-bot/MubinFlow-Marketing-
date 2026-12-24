@@ -1,8 +1,15 @@
 // The kit's signed fact sheet is made from the client's own intake
 // answers; what is missing is named for asking, never invented (5be).
+import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 import { parseSheet } from "../../business-kit/src/types";
-import { logoSheet } from "../src/logo-sheet";
+import { logoSheet, type Asked, type SheetInput } from "../src/logo-sheet";
+
+const { languagesAsked } = await import(pathToFileURL(path.resolve(
+  import.meta.dirname, "../../../tools/lib/social-languages.mjs")).href) as
+  { languagesAsked: Asked };
+const sheetFrom = (i: SheetInput) => logoSheet(i, languagesAsked);
 
 const floor = () => ({
   contact: "Salma Al Mansoori, owner, salma@zaytoon.ae",
@@ -17,7 +24,7 @@ const floor = () => ({
   about: "Slow-roasted coffee and a home-style breakfast.",
   services: "Specialty coffee, Emirati breakfast, Catering",
 });
-const made = (more: Record<string, string> = {}) => logoSheet({
+const made = (more: Record<string, string> = {}) => sheetFrom({
   floor: { ...floor(), ...more }, sector: "hospitality",
   confirmedAt: "2026-12-24T03:00:00Z" });
 
@@ -33,6 +40,7 @@ describe("the fact sheet from the intake", () => {
     expect(s.services.map((x) => x.en)).toEqual(["Specialty coffee",
       "Emirati breakfast", "Catering"]);
     expect(r.languages).toEqual(["en", "ar"]);
+    expect(s.languages).toEqual(["en", "ar"]);
     expect(r.brief.contact).toContain("Salma");
   });
 
@@ -40,7 +48,7 @@ describe("the fact sheet from the intake", () => {
     const f: Record<string, string> = floor();
     delete f["publicEmail"];
     delete f["services"];
-    const r = logoSheet({ floor: f, sector: undefined });
+    const r = sheetFrom({ floor: f, sector: undefined });
     expect(r).toEqual({ ok: false, missing: ["sector",
       "public email", "services"] });
   });
@@ -48,6 +56,11 @@ describe("the fact sheet from the intake", () => {
   it("asks which language rather than assuming one", () => {
     expect(made({ language: "not sure yet" })).toEqual({ ok: false,
       missing: ["language"] });
+  });
+
+  it("reads a refused language as not chosen", () => {
+    const r = made({ language: "English only, no Arabic" });
+    expect(r.ok && r.languages).toEqual(["en"]);
   });
 
   it("holds only the languages chosen", () => {

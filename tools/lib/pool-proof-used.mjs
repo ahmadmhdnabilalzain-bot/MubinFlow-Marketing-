@@ -38,6 +38,18 @@ export function usedFiles(reached, work, told, only) {
   return [...used].sort(([a], [b]) => a < b ? -1 : 1);
 }
 
+/** Files used, each judged against one job's own work and task. */
+export function usedInJobs(jobs, only) {
+  const used = new Map();
+  for (const j of jobs.values()) {
+    for (const [file, words] of usedFiles([...j.reached],
+      j.work.join("\n"), j.told.join("\n"), only)) {
+      if (!used.has(file)) used.set(file, words);
+    }
+  }
+  return [...used].sort(([a], [b]) => a < b ? -1 : 1);
+}
+
 export function verdictOf({ reached, used }) {
   if (!reached) return "no real record";
   return used ? "proved" : "reached but not seen used";

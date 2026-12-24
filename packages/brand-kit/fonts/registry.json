@@ -89,6 +89,46 @@
       }
     },
     {
+      "id": "ibm-plex-sans-arabic-bold",
+      "family": "IBM Plex Sans Arabic",
+      "style": "Bold",
+      "weight": 700,
+      "script": "arabic",
+      "file": "IBMPlexSansArabic-Bold.ttf",
+      "version": "1.1.0",
+      "source": "https://www.npmjs.com/package/@ibm/plex-sans-arabic",
+      "release": [
+        "@ibm/plex-sans-arabic 1.1.0, IBM's own npm release; the font",
+        "is fonts/complete/woff/IBMPlexSansArabic-Bold.woff unwrapped to",
+        "TTF, every table matching the checksum in the WOFF."
+      ],
+      "sha256": {
+        "archive": ["71ad7bc2d0cacebb1dfa7065603dfa02",
+          "87b2b90c7c56023344e1da82b1766ddb"],
+        "file": ["c764c4df3eef6e6ca75423c99a90f467",
+          "815648283ccdcb642dd00518a881252f"]
+      },
+      "licence": {
+        "name": "SIL Open Font License 1.1",
+        "text": "IBMPlexSansArabic-OFL.txt",
+        "page": "https://github.com/IBM/plex/blob/master/LICENSE.txt",
+        "faq": "https://openfontlicense.org/ofl-faq/",
+        "statement": [
+          "Licensed under the SIL Open Font License, Version 1.1.",
+          "The OFL FAQ answers yes to making logos and other graphics."
+        ],
+        "commercialUse": true,
+        "outlining": true,
+        "logoUse": true,
+        "redistribution": true,
+        "condition": [
+          "The licence text travels with every copy.",
+          "The font is not sold by itself.",
+          "A modified font may not use a Reserved Font Name."
+        ]
+      }
+    },
+    {
       "id": "inter-regular",
       "family": "Inter",
       "style": "Regular",

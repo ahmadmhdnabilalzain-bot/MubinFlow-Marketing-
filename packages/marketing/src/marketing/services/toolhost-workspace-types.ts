@@ -22,7 +22,7 @@ export type MarketingWorkspaceHost = {
     bytes: Uint8Array): Promise<MarketingWorkspaceReply>;
   /** The text files of the task's last build, for the page checks. */
   builtFiles(ctx: { client: string; task: string }):
-    Maybe<{ path: string; content: string }[]>;
+    Maybe<{ path: string; content: string; unread?: true }[]>;
   /** Where the tools open the preview `id` of this client and task;
    * null if it is not theirs (or is none). */
   resolvePreview(client: string, task: string, id: string):

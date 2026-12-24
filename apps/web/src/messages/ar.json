@@ -1342,7 +1342,6 @@
         "website": "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة عنه",
         "coming": {
           "search-optimisation": "الظهور في البحث: قريبًا",
-          "email-and-messaging": "البريد والرسائل: قريبًا",
           "conversion": "التحويل: قريبًا",
           "logo-identity": "الشعار والهوية: قريبًا"
         },
@@ -1691,6 +1690,7 @@
     "action": "ادفع المبلغ كاملًا",
     "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
     "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
+    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "باب الدفع لم يُفتح بعد. يبقى طلبك هنا.",
     "no-price": "لم يُحدَّد السعر بعد. يبقى طلبك هنا."
   },
