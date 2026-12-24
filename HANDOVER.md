@@ -102,7 +102,8 @@ is lifted for it without his word.
     lead says so (0.33 dollars expected, 0.83 at most).
 - Running: websites in the client's language 2fWXkXg29aMe7hKANq; logo
   kit, search and dialect in it 2d7RdHmedqySuNf9SZ; frame sequences as
-  one import 2gieHL5TbYQrbf4KoQ (`claude/w-frame-set`); pass marks 2dX9eqQcKC34qcnBsw;
+  one import 2gieHL5TbYQrbf4KoQ (`claude/w-frame-set`); pass marks
+  2dX9eqQcKC34qcnBsw;
   caption gates and QR 2fESNBNYMWT69qiY9d (`claude/w-pack-leftovers`);
   film handles and frames 2dUAKMA4RAjPpv5SgB.
 - Pending start: w-code-service (2epE5YNCzt3FJdsaDp), small code
