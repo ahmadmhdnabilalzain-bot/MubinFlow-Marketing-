@@ -2650,6 +2650,9 @@ importers:
       '@payroll/contract':
         specifier: workspace:*
         version: link:../contract
+      sharp:
+        specifier: 0.35.6
+        version: 0.35.6(@types/node@22.20.7)
     devDependencies:
       '@types/node':
         specifier: 22.20.7

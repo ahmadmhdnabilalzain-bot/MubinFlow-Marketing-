@@ -33205,11 +33205,11 @@
     "packages/marketing/src/marketing/services/toolhost-works",
     "pace.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// data, never an instruction. Nothing here reaches a ",
-    "client's site, ⏎ // a licence is never copied into a site."
+    "client's site, ⏎ * never copied into a site. */"
    ],
    "check": "code",
    "evidence": [
@@ -40564,7 +40564,7 @@
    "check": "code",
    "evidence": [
     "packages/site-workspace/tests/audit-preview-url.test.ts",
-    "packages/site-workspace/tests/import-pack.test.ts"
+    "packages/site-workspace/tests/frame-set.test.ts"
    ]
   },
   {
@@ -68132,11 +68132,12 @@
   },
   {
    "id": "skills/elevenlabs/voices.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "little and can hurt stability. Each file at least 5 ",
-    "seconds and the ⏎ set at least 10 seconds in the app."
+    "used after it [S17440]. Never name one for a new job: use ",
+    "a Voice ⏎ little and can hurt stability. Each file at ",
+    "least 5 seconds and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110735,11 +110736,12 @@
   },
   {
    "id": "skills/web-developer/templates/cap-scrollseq-starter/README.md",
-   "rules": 1,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "film, ranges must not overlap) and keep the three still ",
-    "captions"
+    "120 to 150 of them, 8 MB at most) and `phone/f000.avif` to ",
+    "⏎ `f059.avif` (450x900, its own upright camera, never cut ",
+    "from the"
    ],
    "check": "review",
    "reasonKey": "guidance",

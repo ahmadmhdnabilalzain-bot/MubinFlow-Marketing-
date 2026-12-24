@@ -68,6 +68,9 @@ function writtenFaults(route) {
   for (const f of files) {
     if (/^([a-z]+:)?\/\//i.test(f)) out.push(`${kind}: ${f} is not the site's`);
     else if (!allowed.test(f)) out.push(`${kind}: ${f} is not a made file`);
+    else if (/quick-look/i.test(f)) {
+      out.push(`${kind}: ${f} is a quick look, not the full render`);
+    }
   }
   return out;
 }

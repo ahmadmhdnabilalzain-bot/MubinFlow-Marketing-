@@ -108,7 +108,8 @@ const taskOf = (order, step, version) => [
 async function sentFiles(order, step, made, notesRoot, ctx) {
   const describe = ctx.deps.describe ?? describeFilm;
   const sent = [];
-  for (const f of made.files) {
+  // a frame set (.tar) is not a picture: its films stand for it
+  for (const f of made.files.filter((x) => !/\.tar$/i.test(x))) {
     const at = path.resolve(f);
     if (isFilmName(at)) {
       await describe(at, { root: notesRoot, usage: {

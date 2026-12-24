@@ -64,6 +64,6 @@ export const standInSymbols = (root) => ({
   read: async () => '',
   letter: (name) => letterName({ ...name, judge: async () => ({ ok: true }),
     ask: async (task) => JSON.stringify({
-      choice: /^([a-z]+-\d+):/m.exec(task)[1],
+      choice: /^([a-z]+-(?:\d+|all)):/m.exec(task)[1],
       why: 'the stand-in choice of the dry run' }) }),
 });

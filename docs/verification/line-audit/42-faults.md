@@ -190,3 +190,6 @@ row shows 0 faults although it has these (mended).
   Said: - Point clouds are a light way to show changing forms.
   Now: - Show changing forms with rendered pictures or film; particles only
   move over them and never form the picture (5bc).
+- skills/trend-analyst/SKILL.md line 197: said: "made Emirati"; now: "for the
+  UAE"; why: Arabic is formal unless the client asks; no generated Emirati
+  voice.

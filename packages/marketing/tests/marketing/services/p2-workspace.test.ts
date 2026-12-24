@@ -36,6 +36,7 @@ function fakeHost(task: () => string, reply?: MarketingWorkspaceReply) {
       return { ok: true, n: calls.length, data: { written: "a" } };
     },
     putBytes: async () => ({ ok: true, n: 1, data: { imported: "a" } }),
+    putFrames: async () => ({ ok: true, n: 1, data: { imported: "a" } }),
     builtFiles: () => [],
     resolvePreview: (client, t, id) => client === CLIENT && t === task()
       && id === ID ? { baseUrl: `${BASE}/${id}/` } : null,
