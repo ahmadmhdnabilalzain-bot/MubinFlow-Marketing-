@@ -5,10 +5,9 @@ and `cheap-look.md`. Our tools only: plain HTML, CSS, JavaScript and
 three 0.187.0 for 3D. No GSAP, Remotion, Lenis, OGL, no other 3D library,
 no smooth-scroll library. The code below ran in a browser at 1440 x 900
 and 390 x 844; the box in it stands for the client's own picture. Recipes are
-H1-H12; a bare B or C number is the blacklist's or the cheap list's.
+H1-H13; a bare B or C number is the blacklist's or the cheap list's.
 
 ## Base for every page
-
 ```css
 :root{--ink:#1c1a17;--paper:#f4f1ea;--accent:#9a3b12; /* brand's */
   --h:clamp(2.5rem,8vw,7.5rem);--sub:clamp(1.5rem,3vw,2.5rem);
@@ -33,20 +32,19 @@ When: every page.
 3. Sample the accent from the logo or the client's own picture. Use it for
    the action, focus and one emphasis; nothing else. One hue (C31).
 4. Check text contrast 4.5:1 on its real ground; off-white not #FFF (B8).
-Goes wrong: seven and more sizes (C20); tracked lowercase (C25).
-Case: zentry 1, bennos-light 13-18; colour held then released,
+Goes wrong: seven and more sizes (C20); tracked lowercase (C25). Case: zentry 1, bennos-light 13-18; colour held then released,
 chartogne-taillet 19-24.
 
 ## H2. A scene tied to the native scroll, both ways
 
 When: a change the visitor drives.
 1. A tall wrapper (300vh) holds a `position:sticky; top:0; height:100svh`
-   stage. The page scrolls normally; nothing is locked.
+   stage. The page scrolls normally; nothing is locked. Every turn of the
+   wheel must change something, or it reads as a held scroll (C82).
 2. Progress is read from the wrapper's position, 0 to 1, so scrolling up
    runs it backwards with no extra code.
 3. Draw only when a scroll or resize asked for it, once a frame.
 4. CSS does the movement from one variable; transform and opacity only.
-
 ```html
 <style>.track{height:300vh}.stage{position:sticky;top:0;height:100svh;
 overflow:hidden}.thing{transform:translateY(calc((1 - var(--p,0))*40vh))
@@ -55,15 +53,14 @@ scale(calc(.6 + var(--p,0)*.4))}</style>
 <script>
 const track=document.querySelector('.track');let queued=false;
 function draw(){queued=false;const r=track.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-track.firstElementChild.offsetHeight)));
   track.style.setProperty('--p',p.toFixed(4));}
 function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
 addEventListener('scroll',ask,{passive:true});
 addEventListener('resize',ask);draw();
 </script>
 ```
-Measured: p 0, 0.5, 1, back to 0.5 and 0 at both widths; 61 frames a
-second while scrolling (headless, plain boxes).
+Measured: p 0, 0.5, 1, back to 0.5 and 0; 61 frames a second (headless).
 Goes wrong: `overflow:hidden` on a parent breaks sticky; `wheel` handlers
 take the scroll over (B26, C82). Reduced motion: see H8.
 Case: anduril 19-24, rivian 17-22.
@@ -71,25 +68,32 @@ Case: anduril 19-24, rivian 17-22.
 ## H3. A clip mask that grows
 
 When: one world opens into the next.
-1. H2's wrapper (250vh) and stage; two full layers, the second on top.
-2. `clip-path:circle(calc(6% + var(--p,0)*71%) at 50% 60%)` on the top
+1. H2's markup and script with `.track{height:250vh}`; `overflow:hidden`
+   on the stage; two full layers inside it, the second on top.
+2. `clip-path:circle(calc(6% + var(--p,0)*79%) at 50% 60%)` on the top
    layer. Put the centre on the thing that "opens" (a door, a lens).
 3. Rectangle instead: `inset(calc(40%*(1 - var(--p,0))) round 4px)`.
-4. Past p=1, 77% of the circle's reference covered the corners at both
-   widths; re-check if the centre moves.
+4. The end radius must reach the far corner on the tallest screen: at
+   this centre a phone needs 83%, so the recipe ends at 85%. Re-check
+   every width if the centre moves (71% left a phone's corners bare).
+5. Words: one short line per layer, placed so the two never collide (one
+   high, one low). No link or button inside either layer; the action sits
+   outside the track, so nothing hidden takes a tap or the Tab key.
+6. On a dark layer set words, links and focus ring to `currentColor`.
 ```css
 .stage{position:sticky;top:0;height:100svh}
-.under,.over{position:absolute;inset:0;display:grid;place-items:center}
-.over{clip-path:circle(calc(6% + var(--p,0)*71%) at 50% 60%)}
+.under,.over{position:absolute;inset:0;display:flex;
+  flex-direction:column;align-items:center;padding:12svh 5vw}
+.over{justify-content:flex-end}
+.over{clip-path:circle(calc(6% + var(--p,0)*79%) at 50% 60%)}
 @media (prefers-reduced-motion:reduce){.track{height:auto}
   .stage{position:static;height:auto}
   .under,.over{position:static;min-height:80svh;clip-path:none}}
 ```
-Put the reduced-motion block after the rules it overrides.
-Measured: 6%, 41.5%, 77% at start, middle, end; `none` under reduced
-motion, both layers read one after the other.
-Goes wrong: words under the mask cannot be reached; the under layer's
-link is covered at the end, so set it `inert` or move the link up.
+Keep the reduced-motion block last.
+Measured: 6%, 45.5%, 85% at start, middle, end; all four corners covered
+from 320 to 1920 px and sideways; `none` under reduced motion.
+Goes wrong: half-cut words mid-way (keep them clear of the edge's path).
 Case: rivian 17-22; oryzo 25-30.
 
 ## H4. Walking into a panel, landing on its own page
@@ -117,7 +121,6 @@ every card.
 Case: oryzo 25-30; casa-momo 29-36; cartier-watches-and-wonders 19-24.
 
 ## H5. A real 3D model: light, material, shadow, load
-
 When: T6 said live 3D. The model is the client's thing (B16, C63).
 1. Order of loading: the page's words and a poster picture first; then
    three and the model; hide the poster after the first real frame.
@@ -165,7 +168,6 @@ shadow map to 512, simplify the model; else use a prepared film.
 Case: m2-clinic 11-16 (cut by light: two models, a moving clip plane).
 
 ## H6. Film in a page
-
 When: T6 said film. 1080p and 720p only, never 4K (B22).
 1. Make two files: 1080p for wide screens, 720p for phones, H.264,
    `+faststart`. Cinematic film runs at 24; motion graphics 30 or more.
@@ -200,11 +202,11 @@ b.onclick=()=>{v.muted=!v.muted;b.setAttribute('aria-pressed',!v.muted);
 Measured: muted and playing by itself, 1080 file at 1440 and 720 file at
 390; one press turned sound on; no film source under reduced motion.
 Goes wrong: words over a busy frame (C29); the phone crop loses the thing
-(C98): make a phone cut.
+(C98): make a phone cut. Length: a home loop of about 20 s with a cut
+every 2-4 s is what lightship runs; take the nearest case.
 Case: forge-automotive 1-3; lightship 2-3; siena-film for film controls.
 
 ## H7. Speed: first content within 2.5 s
-
 1. Words and poster need no script to appear. Scripts at the end or
    `type="module"`; three only on the screen that uses it.
 2. Reserve space for every picture (width and height) so nothing jumps.
@@ -214,15 +216,12 @@ Measured on that line: first content 0.36 s (form page) and 0.34 s (film
 page) on these tiny pages; a real page must be measured again.
 
 ## H8. Reduced motion
-
-1. Under `prefers-reduced-motion:reduce`: tall scroll tracks become plain
+Under `prefers-reduced-motion:reduce`: tall scroll tracks become plain
    stacked parts, no masks, no view transition, no film autoplay, no
    pointer turning. Every word and action stays.
-2. Keep fades of 0.2 s or less.
-Goes wrong: the second state exists only in the animation.
+Keep fades of 0.2 s or less. Goes wrong: the second state exists only in the animation.
 
 ## H9. States: hover, press, focus, loading, empty, error
-
 ```css
 button,input{font:inherit;min-height:48px;padding:0 1.25rem}
 button{background:var(--accent);color:var(--paper);border:0;
@@ -245,12 +244,21 @@ button[aria-busy=true]{filter:saturate(.4);cursor:progress}
   `role="alert"`; keep what was typed.
 - Sent: say what happens next and when. Failed: say so and give the phone.
   Never pretend (B32).
-Measured: focus ring 3 px, buttons 48 px high, both widths, no sideways
-scroll. The sample shows the look only: wire it to a real endpoint and
-show the sent and failed states.
+Measured: focus ring 3 px, buttons 48 px, no sideways scroll. Look only:
+wire it (H10) and show the sent and failed states.
 
-## H10. A phone page of its own
+## H10. Ask and enquire: call, WhatsApp, form
+1. Call: `<a href="tel:+971...">`. WhatsApp:
+   `<a href="https://wa.me/971...?text=...">` with a first line written
+   for them. Use only the client's own numbers.
+2. A form posts to an endpoint on the client's own account (their host or
+   form service, named in the set-up guide); never our server (B54). Send
+   one real test and see it arrive before saying done (R27).
+3. Phone: a thin bottom bar with Call and WhatsApp is allowed when it
+   covers nothing (pad the page by its height; C88). No floating bubble
+   (C89).
 
+## H11. A phone page of its own
 1. Recompose, do not shrink: upright crop, its own picture if the thing is
    cut off (C98), words below busy pictures (C97).
 2. Keep the story and the rich moment in a phone form (C100).
@@ -261,8 +269,7 @@ show the sent and failed states.
 5. Check 320 to 1920 px and the phone held sideways (R23).
 Case: casa-momo 37-42; forge-automotive 31-36; lightship 29-34.
 
-## H11. Arabic, mirrored
-
+## H12. Arabic, mirrored
 None of the 54 cases is in Arabic: this comes from our own measured page.
 1. `<html lang="ar" dir="rtl">`, formal Modern Standard Arabic, checked by
    a reader of Arabic; typeset by code (B23, B41).
@@ -280,13 +287,14 @@ None of the 54 cases is in Arabic: this comes from our own measured page.
 Measured: headline 115 on 184 px (1440), 40 on 64 (390); body 18 on 32.4
 and 16.2 on 29.1; link right, number left; no sideways scroll.
 
-## H12. Pictures and prepared parts
-
+## H13. Pictures and prepared parts
 1. Reason on file first (`how-to-think.md` T5). Models: Nano Banana 3,
    Flux 3.1, Muse Image 2; film: Muse Video 2, Happy Wan.
 2. Ask for one light, one grade, one lens across a set (C51); a calm area
    where words go; desktop and phone frames as separate pictures.
 3. Look at every picture at full size for hands, faces, letters (B17).
 4. Export WebP at the shown size times 2 at most; never stretched (C50).
-5. Changes between stills: wipe, mask (H3), or plate, not a fade on
+5. Air, water, smoke: filmed or made by a picture or film model; a shader
+   may only light or move that real plate (B14).
+6. Changes between stills: wipe, mask (H3), or plate, not a fade on
    everything (C72). Case: springs 13-36; m2-clinic 17-22.

@@ -5,6 +5,8 @@ For whoever directs, writes concepts or plans pages. Building it:
 first; a no there stands. Cases are in `cases/`, chosen by `finder.md`.
 Picture numbers are the case's own sheet numbers. Nothing here tells you
 to copy a case (B2): take how it works, make it from the client's things.
+The sheets are in our private store: `node tools/clean-pool-pictures.mjs
+fetch <site>`. If you cannot fetch, work from the case's text and say so.
 
 ## T1. From the business to one idea only this client could have
 
@@ -17,7 +19,9 @@ When: the first thing on every order, before any picture.
    show that others cannot (place, kit, stock, people, proof, before and
    after, a habit, a fact with its source).
 3. Ask by name for what is missing: "a photo of your yard at 7 in the
-   morning", not "send photos" (R2). Never invent it (B20).
+   morning", not "send photos" (R2). Never invent it (B20). Always ask:
+   areas served, hours and weekend days, summer changes, the licence
+   number, WhatsApp number, and consent for any face, a child's most.
 4. Pick one item from the fifth list. Write the idea in one sentence:
    "<their thing> <does something the visitor can watch> so that <what the
    visitor now believes>."
@@ -74,7 +78,7 @@ Write each concept as this card. An empty line means it is not ready.
    | Moment | Desktop | Phone's answer |
    |---|---|---|
    | Arrival | what moves unasked | the same, upright, its own crop |
-   | Pointer | what answers movement | tilt is not asked; drag or scroll |
+   | Pointer | what answers movement | drag or scroll; no tilt sensor |
    | Hover | what a target does | the same on press, or shown at rest |
    | Press | what opens or changes | the same, at 44 px or more |
 
@@ -84,8 +88,9 @@ Write each concept as this card. An empty line means it is not ready.
    named by what happens ("Book a lesson"), never "Learn more" (B34).
 9. What we still need from the client, asked by name.
 
-Figures: arrival at most about 1 s before words are readable; no loader
-holding the action (B27). A scene change about 2 s, text in under 1 s
+Figures: first content within 2.5 s (R22); no loader holding the action,
+even where a case opens slower (B27). A scene change about 2 s, text in under 1
+s
 (`standard.md`). Menus and hovers: take the nearest case's time.
 Goes wrong: a hover that is the only way to learn something (B29); a
 "pointer" moment on a phone left blank (C100); sound that starts itself.
@@ -112,7 +117,10 @@ Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble
 4. Vary the form of each part: full-bleed, short, tall (C8-C13).
 5. Every press into a product or service lands on its own page: what it
    is, who it is for, what it does, what to do next (R18).
-6. Plan these too: menu, 404, form sent, form failed, nothing-to-show,
+   A true quote with a name may be one large line of Proof (C86); never a
+   testimonial section. A licence or qualification is stated as plain fact.
+6. Plan these too: each product's own page in a line, menu, 404, form sent,
+form failed, nothing-to-show,
    footer with licence number as plain fact (B35).
 
 Figures: one idea to a screen; three to eight parts is a working range,
@@ -155,12 +163,14 @@ The client picks one; we advise one (R12). Ask in this order:
    Case: kombu 13-18, springs 21-28.
 4. None, or a policy, form or buying page: stills with quiet movement.
 
-Write the reason as: "<choice> because the visitor must <verb> <thing>,
+Two yes answers: take the one that proves the idea; live 3D only if the
+visitor must work it. Write the reason as: "<choice> because the visitor must
+<verb> <thing>,
 which <other choices> cannot do." Needs live 3D: a clean model of their
 own thing with real materials (B16); if they have none, say what photos a
 model is made from. Needs film: real footage or generated film that shows
 this firm (B18); generated film never stands in for their real job,
-person or result.
+person, animal, premises or result.
 
 ## T7. A full brief, nothing dropped
 
@@ -198,7 +208,8 @@ A concept is still owed (B46).
 2. Name the one thing only this business can show; ask for it.
 3. Find the movement in that thing: what does it do? (fills, drains, opens,
    wears, grows, travels, cools, dries, settles). Then pick the effect in
-   `finder.md` "By movement" that behaves the same way.
+   `finder.md` "By movement" that behaves the same way; if none does, take
+   the nearest and say so.
 4. Make it from their own material, then run T1's swap test.
 5. If the thing is invisible (advice, insurance, accounting): show the
    person doing it, the paper or screen they hand over, and the change in
@@ -212,10 +223,11 @@ light passing and the silt gone (the way of m2-clinic, 11-16).
 | Missing | Do this |
 |---|---|
 | Logo | the logo service first, by its own link (R3) |
-| Photos of work | ask by name; else capture public ones with their yes |
+| Photos of work | ask; a generated scene may set the mood, never theirs |
 | Screens of an app | ask; never draw or invent one (B19) |
 | Prices | write "Ask for a price" with the real way to ask; invent none |
 | Reviews or figures | leave the part out; never invent (B20) |
 | Language | ask before work starts; never assume (R4, B40) |
 | An open choice after the pick | a named agent decides, records why (R15) |
+| Reference sites, guides | the order step hands them; else report it |
 | A tool or guide | decide and offer a way forward; never stop (B46) |

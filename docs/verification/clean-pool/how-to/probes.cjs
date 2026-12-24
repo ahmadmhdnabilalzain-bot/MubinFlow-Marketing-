@@ -31,6 +31,16 @@ module.exports = {
       out[k] = await clip();
     }
     out.fps = await frames(p);
+    out.corners = {};
+    for (const [w, h] of [[320, 568], [390, 844], [844, 390], [1440, 900],
+      [1920, 1080]]) {
+      await p.setViewportSize({ width: w, height: h });
+      await scrollTo_(p, 1.5);
+      out.corners[`${w}x${h}`] = await p.evaluate(() => [[1, 1],
+        [innerWidth - 2, 1], [1, innerHeight - 2],
+        [innerWidth - 2, innerHeight - 2]].filter(([x, y]) => document
+        .elementFromPoint(x, y)?.closest('.over')).length);
+    }
     await p.emulateMedia({ reducedMotion: 'reduce' });
     out.reduced = await clip();
     return out;
