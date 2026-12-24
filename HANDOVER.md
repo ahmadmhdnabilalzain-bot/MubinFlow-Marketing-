@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T20:15Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T20:45Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -15,7 +15,7 @@ then the waiting branches a few at a time, each run whole first.
 ## THE ORDER IN FORCE (5cn, 24 Dec 19:12Z)
 
 HE ORDERED A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject
-at a time, WEBSITES FIRST: his cases (53 on file, he says 52), each a short
+at a time, WEBSITES FIRST: his cases (54 on file), each a short
 report with numbered pictures, motion speeds, effects and what happens;
 the few top rules; the blacklist. "once you're done and confirmed, let me
 know. We will do them one by one." NO NEW READING OF THE OLD POOL STARTS.
@@ -27,9 +27,15 @@ know. We will do them one by one." NO NEW READING OF THE OLD POOL STARTS.
   a 2cuHdLbLvM5ngWkNJD, b 2e2dgHubPSyFPbgyET, c 2eb935Cr4Z9qFP4P54,
   d 2fvepiTLo27m64jyK7, e 2g8WhSPJhMmAXdtwuQ, f 2dS25kaZgzUkARcjmB (also
   Igloo's part 6 as a list); branches claude/w-clean-pool-<lane>; lists in
-  docs/briefs/w-clean-pool-cases.md. Each reports after its second case:
-  THE LEAD LOOKS AT THOSE SHEETS EARLY. pictures.json conflicts at the
-  join: merge the keys of both sides.
+  docs/briefs/w-clean-pool-cases.md. The lead looked at one case of each
+  lane (bbf, bennos-light, watches-and-wonders, anduril, m2-clinic,
+  rivian) beside its sheets: good; every fault was a sentence claiming
+  more than the pictures show, sent back. Pushed at
+  20:45Z: 33 of 54 with Igloo (a 6, b 3, c 6, d 6, e 5, f 6). A lane that
+  ends CHECKS THE NEXT LANE's cases against their sheets (b by a, c by b).
+  Lane f adds to `check`: part 3's table must match the sheet's numbers
+  and seconds. EVERY CASE IS STILL TO BE HELD AGAINST ITS SHEETS before
+  the join. pictures.json conflicts: merge the keys of both sides.
 - AFTER: index page by business and need, a page of the standard over all
   cases, website seats read only the clean pool (proved by a real read),
   a private place for the pictures in production, then he is told.
@@ -73,8 +79,9 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
-   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4
-   (costing at two takes, running), 5 d5d18fc1e, 6 10465851a, 7 3c1ab383b,
+   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4 1f69193414
+   (its open points: missed-kinds-part4.md, one code unit after main), 5
+   d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
    hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
    real faults a search had passed over: only whole reading counts.
@@ -83,7 +90,7 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
      logo, website, search, on stand-ins only; holds picture-direction
      (no generation at all; no picture without its chain). RESTS.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` 671f903ce can be joined; one
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` b01702d4c, full suite running; one
      reader by meaning for site pages, films, people being added; word
      lists refuse until it is proved.
    - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
@@ -114,15 +121,16 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 - PR 69: head bfacb8c8c5 ran whole on GitHub: 29 of 32 green. Mended
   since: 5cf in the rules list, stale step table (now in regen.sh). LEFT:
-  journeys (2), website-launch.test.ts stands still for 480 s in both
-  languages (red-tools-2 has it). Then push WITHOUT [skip ci], and merge
-  when green (4bb).
+  journeys (2), website-launch.test.ts passes 480 s in both languages:
+  not stuck but slow (333 s off GitHub); red-tools-2 2fcmHqKT2ComYMwMTz
+  finds what waits; the limit is not raised, no step dropped. Then push
+  WITHOUT [skip ci], and merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
   w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
   (hunt-website, last hole of the payment gate open: an unpaid month's
   post may go out on another month's payment), w-code-backgrounds
   663b4eb520, w-rule-order 21fa513a44, w-live-chat e8bdda9a5, w-no-operator
-  c4bbecaa85, w-meaning-check fd1811d3d, hunt-visuals 76de35682,
+  f6d005a07c, w-meaning-check b01702d4c, hunt-visuals 76de35682,
   hunt-service 96be34712, the readers below.
 - LATER UNIT: design families out (docs/briefs/w-families-out.md on
   w-code-backgrounds), after social has its clean pool.
