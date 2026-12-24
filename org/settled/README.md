@@ -111,6 +111,10 @@ the topic files.
   repeats of the logo's own lettering may be code (5bd).
 - **Arabic face in a logo kit**: IBM Plex Sans Arabic unless the brand has
   its own.
+- **Stock video**: none, as with stock photographs: the client's own footage
+  or a generated shot.
+- **Speech speed**: 2.5 words a second is planned; 3 to 3.5 only when editing
+  a real person's own footage.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

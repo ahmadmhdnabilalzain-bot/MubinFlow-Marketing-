@@ -45590,12 +45590,11 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:27",
+   "id": "skills/film-editor/checklists/final-film-audit.md:28",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 27,
+   "line": 28,
    "words": [
-    "9. A9 End. One call to action, held at least 24 frames. ",
-    "Evidence: frames."
+    "1 s, never under 2 s. Evidence: frames."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -45606,9 +45605,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:54",
+   "id": "skills/film-editor/checklists/final-film-audit.md:55",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 54,
+   "line": 55,
    "words": [
     "never claim a check that was not made."
    ],
@@ -45684,12 +45683,28 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rough-cut-check.md:16",
+   "id": "skills/film-editor/checklists/rough-cut-check.md:11",
    "file": "skills/film-editor/checklists/rough-cut-check.md",
-   "line": 16,
+   "line": 11,
    "words": [
-    "6. The end holds one call to action for at least 24 ",
-    "frames. Evidence:"
+    "3. The hook on screen is at most 6 words, landed by 2 s, ",
+    "and held for its"
+   ],
+   "kinds": "ugc-photo-video",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/film-editor/checklists/rough-cut-check.md:17",
+   "file": "skills/film-editor/checklists/rough-cut-check.md",
+   "line": 17,
+   "words": [
+    "plus 1 s, never under 2 s. Evidence: the last frames and ",
+    "the lock"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -52507,8 +52522,8 @@
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
    "line": 7,
    "words": [
-    "or `heard` (a viewer must listen; an agent cannot). Each ",
-    "check names"
+    "or `heard` (the listening tool must judge; the writing ",
+    "agent cannot). Each"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -52519,9 +52534,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:9",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:10",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 9,
+   "line": 10,
    "words": [
     "that cannot hear writes \"not heard\", never \"passed\". ",
     "[judgment]"
@@ -52535,9 +52550,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:26",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:27",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 26,
+   "line": 27,
    "words": [
     "marks and never after it. (SFX17)"
    ],
@@ -52550,9 +52565,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:53",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:54",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 53,
+   "line": 54,
    "words": [
     "at most 12 dB, then carve 3 dB at 1 to 4 kHz in the bed."
    ],
@@ -52565,9 +52580,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:55",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:56",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 55,
+   "line": 56,
    "words": [
     "the measured grid. Never keep the asked tempo as the ",
     "record."
@@ -52581,9 +52596,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:58",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:59",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 58,
+   "line": 59,
    "words": [
     "- 5 fails: add one bed per place; never let a cut fall to ",
     "digital"
@@ -52597,9 +52612,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:78",
+   "id": "skills/sound-designer/checklists/sound-craft-review-bar.md:79",
    "file": "skills/sound-designer/checklists/sound-craft-review-bar.md",
-   "line": 78,
+   "line": 79,
    "words": [
     "- A library track whose licence was never read."
    ],

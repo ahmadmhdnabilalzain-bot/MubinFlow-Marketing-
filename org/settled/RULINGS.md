@@ -325,10 +325,8 @@ the README settles it.
   within 2 LU. The product's own choice; no platform page read states a
   target. (Broadcast and cinema: the buyer's sheet, else -23 LUFS. An audio
   ad: -16 LUFS.)
-- **What true peak does a Spotify audio ad take?** -1 dBTP, the product's own
-  figure; the Spotify page read gives none. A platform or station sheet that
-  states one wins. (Spotify's specification page to be re-read before the
-  mending.)
+- **What true peak does a Spotify audio ad take?** -2 dBTP, as Spotify's own
+  creative guide says. (Spotify only; -1 dBTP elsewhere.)
 - **Is Remotion used in the product?** No. Remotion stays out. (Studying its
   ideas is allowed.)
 - **Is film making held?** No. 4so holds UGC, influencer and shoot orders

@@ -5305,12 +5305,12 @@
   },
   {
    "id": "evals/ffmpeg/d20-questions-3.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Expected answer: Frame-level `width,height` piped to `sort ",
-    "| uniq -c` must ⏎ (E) Rank the scaler flags on SSIM and ",
-    "name the one never to use."
+    "| uniq -c` must ⏎ shot, checked at full size, else refuse ",
+    "the take; never repeated or blended"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5336,11 +5336,12 @@
   },
   {
    "id": "evals/ffmpeg/questions-2.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Which items in an output check can the agent measure and ",
-    "which must a person"
+    "on text and overlaps), else refuse the take and ",
+    "regenerate. ⏎ Which items in an output check can the agent ",
+    "measure and which must a person"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5382,7 +5383,7 @@
   },
   {
    "id": "evals/film-editor/d48-questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "Each clip must be at least as long as the transition, and ",
@@ -5446,7 +5447,7 @@
   },
   {
    "id": "evals/film-editor/m10-questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "### M7 (expert) A 32 s track must fit 30 s by tempo alone. ",
@@ -5603,7 +5604,7 @@
   },
   {
    "id": "evals/film-editor/rubric.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "ugc-photo-video",
    "words": [
     "no `0` and a mean of at least 2.5. A senior answer states ",
@@ -12865,7 +12866,7 @@
   },
   {
    "id": "evals/sound-designer/d9-questions.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "One 30 s spot must air on a UAE station that sends no ",
@@ -13657,7 +13658,7 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "Expected answer: A total of at least 85 of 110, no line ",
+    "Expected answer: A total of at least 99 of 110, no line ",
     "below 6, no line ⏎ Expected answer: `not scored`; never ",
     "guess or carry a score from another"
    ],
@@ -16870,7 +16871,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17057,6 +17058,22 @@
    "words": [
     "\"Must an ad or a post that carries an offer or a price be ",
     "in Arabic?\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-sound.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"plans 2.5, never above 2.5 in a shot or 3 in a line. ",
+    "Mended so.\" ⏎ {\"file\": \"org/settled/words.json\", \"says\": ",
+    "[\"At most 3\"]}"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48805,6 +48822,24 @@
   },
   {
    "id": [
+    "skills/business-kit-designer/examples/tharwa-card-and-le",
+    "tterhead.md"
+   ],
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "level Q because uncoated board softens edges; at most 14 x ",
+    "14 mm with"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "skills/business-kit-designer/examples/wahat-fleet-and-fa",
     "cade-sizing.md"
    ],
@@ -48953,7 +48988,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "stays the rule in [profile order](profile-core-order.md). ",
-    "Do not use ⏎ Live type 3 mm inside trim at least [S60]."
+    "Do not use ⏎ 48 only when the printer's sheet confirms it ",
+    "[judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48967,12 +49003,12 @@
     "skills/business-kit-designer/frameworks/card-library-com",
     "merce.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "- Arabic: heavy Arabic weight; never thin on bold colour. ",
-    "⏎ - Print: dark solids need rich-black care, never ",
-    "press-guessed."
+    "- Print: QR at most 14 x 14 mm on a card; decode the proof ",
+    "in code. ⏎ - Arabic: heavy Arabic weight; never thin on ",
+    "bold colour."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48986,7 +49022,7 @@
     "skills/business-kit-designer/frameworks/card-library-stu",
     "dios-and-services.md"
    ],
-   "rules": 3,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "- Print: gold as foil or as a spot colour, never a gold ",
@@ -49005,12 +49041,12 @@
     "skills/business-kit-designer/frameworks/card-library-uae",
     "-sectors.md"
    ],
-   "rules": 2,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "technique in our own words, never a design to rebuild. ",
-    "Stock, finish and ⏎ - A card that must be kept: one finish ",
-    "placed where the hand lands."
+    "Stock, finish and ⏎ - Arabic: Arabic name under the ",
+    "English, at least the same optical size"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49025,8 +49061,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "alone is the average. Do not start here, and never rebuild ",
-    "a pattern ⏎ (4tb, ruling 4); one face only when the client ",
-    "asks. An Arabic"
+    "a pattern ⏎ client chose both (5bf); one face only when ",
+    "the client asks. An Arabic"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49056,12 +49092,11 @@
     "skills/business-kit-designer/frameworks/formats-and-libr",
     "aries.md"
    ],
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "client bought a profile and kit and must be able to change ",
-    "a name, a ⏎ designer's paid job, an owner decision; we do ",
-    "not check it."
+    "a name, a ⏎ which the writer package must vet before use."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49192,8 +49227,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "confirmed, never a menu claim, a \"halal\" mark or a licence ",
-    "statement from ⏎ - A capacities table must survive Arabic: ",
-    "right-aligned columns, digits"
+    "statement from ⏎ - Where Arabic was chosen, a capacities ",
+    "table must survive it: right-aligned"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49333,7 +49368,7 @@
   },
   {
    "id": "skills/business-kit-designer/library/f2/imposition.md",
-   "rules": 6,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "mm trim change on a card can lift the yield by two. Offer ",
@@ -49613,10 +49648,11 @@
   },
   {
    "id": "skills/business-kit-designer/library/j3/image-rules.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "A4) gave 68. A \"web\" file never goes to print."
+    "A4) gave 68. A \"web\" file never goes to print. ⏎ with ",
+    "disclosure, never a person shown as their staff."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50101,7 +50137,7 @@
     "skills/business-kit-designer/playbooks/deliver-editable-",
     "sources.md"
    ],
-   "rules": 4,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "must be able to change a name, a phone number or a page. A ",
@@ -50133,12 +50169,12 @@
   },
   {
    "id": "skills/business-kit-designer/playbooks/hand-off-to-print.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "are a starting point, never exact. A printer that converts ",
-    "RGB itself ⏎ 9. Never send the files to the printer ",
-    "ourselves; the client or an"
+    "RGB itself ⏎ when asked (X-1a needs a tool we do not run). ",
+    "X-3 and X-4"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50210,8 +50246,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "artwork at scale for a sign maker, never the sign itself. ",
-    "⏎ first and the direction of travel; both languages must ",
-    "read"
+    "⏎ the reader sees first and the direction of travel; both ",
+    "languages must read"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50244,12 +50280,12 @@
     "skills/business-kit-designer/playbooks/make-the-business",
     "-card.md"
    ],
-   "rules": 12,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
     "the agent never assumes. The agency makes the cards for ",
-    "three names ⏎ (4tb, ruling 4). One face only when the ",
-    "client asks. Done when the"
+    "three names ⏎ Arabic, one on each. One face only when the ",
+    "client asks. Done when"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50260,12 +50296,12 @@
   },
   {
    "id": "skills/business-kit-designer/playbooks/make-the-deck.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "presentation. Cut it from the same source as the profile, ",
-    "never rebuilt. ⏎ follow the data and are never mirrored. ",
-    "Done when no number lacks a"
+    "never rebuilt. ⏎ Type: projected to a room, body at least ",
+    "28 pt; read on screen or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50279,7 +50315,7 @@
     "skills/business-kit-designer/playbooks/make-the-email-si",
     "gnature.md"
    ],
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "staff. The client pastes it into their own mail app; we ",
@@ -50313,7 +50349,7 @@
   },
   {
    "id": "skills/business-kit-designer/playbooks/make-the-stationery.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "footer, a smaller mark on page two. Leave at least 60 per ",
@@ -50367,7 +50403,7 @@
     "skills/business-kit-designer/playbooks/plan-large-format",
     "-and-fleet.md"
    ],
-   "rules": 9,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "budget. Output is artwork and a brief for the maker, never ",
@@ -50493,7 +50529,7 @@
     "skills/business-kit-designer/playbooks/write-the-company",
     "-profile.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "logo-and-identity",
    "words": [
     "the reader must remember and give each a page-sized ",
@@ -67261,7 +67297,7 @@
   },
   {
    "id": "skills/external/_blender-bridge/SKILL.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "job on the rented machine, never as a command typed by an ",
@@ -67277,7 +67313,7 @@
   },
   {
    "id": "skills/external/_bridge/SKILL.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "- **Ask the user for the brief in one message:** do not ",
@@ -68266,8 +68302,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "the destination's page, never from memory. ⏎ three targets ",
-    "explicitly; never rely on the filter's defaults."
+    "broadcast target comes from the destination's page, never ",
+    "from memory. ⏎ three targets explicitly; never rely on the ",
+    "filter's defaults."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68278,10 +68315,11 @@
   },
   {
    "id": "skills/ffmpeg/audio-mixing-and-ducking.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "see: a quiet voice (-30 dBFS and below) never crosses ",
+    "- Default: music 12 to 18 dB below the voice, never under ",
+    "12 ⏎ see: a quiet voice (-30 dBFS and below) never crosses ",
     "0.03;"
    ],
    "check": "review",
@@ -68435,11 +68473,27 @@
   },
   {
    "id": "skills/ffmpeg/frame-rate-conversion.md",
-   "rules": 6,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "stays at 10 s. Never use it to change a rate. ⏎ motion ",
-    "natively; never promise smooth slow motion from 25 fps."
+    "frames, never by repeated frames; otherwise the take is ",
+    "refused ⏎ [judgment]. `fps` alone may drop frames to go ",
+    "down (60 to 30), never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/ffmpeg/gif-webp-avif.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "included, so the source must already hold 30 fps or more; ",
+    "frames are ⏎ never repeated to reach it [judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68501,7 +68555,8 @@
    "kinds": "all",
    "words": [
     "- The agent never writes \"I watched\" or \"I listened\"; it ",
-    "writes the ⏎ judge; never pass on a feeling."
+    "writes the ⏎ reviewing agent has passed it; never pass on ",
+    "a feeling."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68605,11 +68660,12 @@
   },
   {
    "id": "skills/ffmpeg/playbook-generated-assembly.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "- Rule: never conceal a generator's artefact under a ",
-    "filter; report"
+    "reach it only by true in-between frames: else refuse the ",
+    "take. ⏎ - Rule: never conceal a generator's artefact under ",
+    "a filter; report"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68791,7 +68847,7 @@
   },
   {
    "id": "skills/ffmpeg/subtitles-soft-and-burned.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "zero but the subtitle times do not move: cut the caption ",
@@ -68822,12 +68878,12 @@
   },
   {
    "id": "skills/ffmpeg/timestamps-and-variable-frame-rate.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "variable-rate and must be made constant before it is cut, ",
-    "joined, ⏎ counter but must not claim a lip sync is ",
-    "natural; a viewer judges"
+    "joined, ⏎ use this for a held or paused screen, and ",
+    "interpolate or refuse moving"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68870,12 +68926,11 @@
   },
   {
    "id": "skills/film-editor/examples/daleel-rough-cut.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "per cent, the technician's profile; at least 36 frames ",
-    "since s02. His face ⏎ - Reference: dal_c0233_review_v2.mp4 ",
-    "(burned timecode, never delivered),"
+    "- Reference: dal_c0233_review_v2.mp4 (burned timecode, ",
+    "never delivered),"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69026,7 +69081,7 @@
     "skills/film-editor/frameworks/after-effects-and-capcut-r",
     "outes.md"
    ],
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "rely on; its output is judged as a source, never trusted ",
@@ -69060,9 +69115,9 @@
    "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "makes the package; the exhibitor's own check accepts it. ",
-    "The editor never ⏎ Source 1920 x 1080 (1.78:1). Frame rate ",
-    "24 fps matches cinema; do not"
+    "Films we make are 1920 wide at most (5ay), so we make no ",
+    "2K container ⏎ makes the package; the exhibitor's own ",
+    "check accepts it. The editor never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69073,12 +69128,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/code-rendered-video.md",
-   "rules": 7,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "Lenis, never GSAP (the framework allows GSAP; this agency ",
-    "does not ⏎ - Automators must report render counts from 5.0 ",
-    "(telemetry, or a"
+    "does not ⏎ the count of versions is above about ten, and ",
+    "every version must be the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69182,7 +69237,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/generated-faults.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "the edit can hide it, must expose it as a choice, or must ",
@@ -69246,12 +69301,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/picture-side-of-a-dub.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "ugc-photo-video",
    "words": [
-    "stems and phrase table; you do not direct, re-time or ",
-    "speed the voice. ⏎ Use it when the voice changes and the ",
-    "picture stays. Do not use it for a"
+    "Standard Arabic; a dialect only when the client asks, ",
+    "never a generated ⏎ stems and phrase table; you do not ",
+    "direct, re-time or speed the voice."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69262,7 +69317,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/reading-time.md",
-   "rules": 10,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "- Check the characters too: hold at least the line's ",
@@ -69294,12 +69349,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/short-film-structure.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "action held still enough to read; one call to action, ",
-    "never two. ⏎ must still hold with the sound off ([sound ",
-    "off](sound-off.md))."
+    "one call to action, never two. An end card holds the ",
+    "reading time of ⏎ everything on it plus 1 s, never under 2 ",
+    "s."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69342,11 +69397,11 @@
   },
   {
    "id": "skills/film-editor/frameworks/speed-and-time.md",
-   "rules": 10,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
-    "open issues, never fake it. ⏎ window that must fill 66 ",
-    "runs at 94 per cent."
+    "frames, never by repeated frames; if that is not possible, ",
+    "refuse the ⏎ open issues, never fake it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69357,7 +69412,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/subtitle-timing.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- Out-time with nothing after it: at least half a second ",
@@ -69404,7 +69459,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/voice-handover-elevenlabs.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "This file holds the editor's side: what to send out, what ",
@@ -69453,12 +69508,12 @@
   },
   {
    "id": "skills/film-editor/library/h4/documentary-edit.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
+    "18 dB below speech under speech, never less than 12. ⏎ ",
     "When to depart: a witness who must not be cut mid-sentence ",
-    "(a ⏎ changes the meaning. Never reorder an answer so it ",
-    "says something"
+    "(a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69767,8 +69822,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "voice and 70 Hz for a deep one. [judgment] Never above 120 ",
-    "Hz on a ⏎ reverb, any line the whole film hangs on. Do not ",
-    "spend filter time"
+    "Hz on a ⏎ line the whole film hangs on. Do not spend ",
+    "filter time on a line that"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69825,6 +69880,24 @@
    ]
   },
   {
+   "id": [
+    "skills/film-editor/library/m10/playbook-premix-dialogue-",
+    "and-music.md"
+   ],
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "3. Set the bed 12 to 18 dB below the voice under speech, ",
+    "never less than"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/film-editor/library/m10/playbook-seasonal-cutdown.md",
    "rules": 2,
    "kinds": "ugc-photo-video",
@@ -69872,12 +69945,12 @@
   },
   {
    "id": "skills/film-editor/library/m10/upscale-and-interpolate.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "to refuse the shot. The generation models that upscale are ",
-    "in ⏎ 3. Never interpolate frames on a shot with lettering, ",
-    "a logo or a fast"
+    "to refuse the shot. In a film the only enlargement is a ",
+    "plain resize of ⏎ 3. Never interpolate frames on a shot ",
+    "with lettering, a logo or a fast"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69936,11 +70009,11 @@
   },
   {
    "id": "skills/film-editor/playbooks/batch-from-a-template.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "(computed, never typed), packshot_id (a real packshot), ",
-    "hold, ratio, ⏎ hold is never shortened to fit."
+    "hold, ratio, ⏎ number) plus 1 s, never under 2 s. Compare"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70093,7 +70166,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/cut-creator-style.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "ugc-photo-video",
    "words": [
     "each into frames and says what must still be checked, ",
@@ -70283,7 +70356,7 @@
     "skills/film-editor/playbooks/review-and-brief-another-ed",
     "itor.md"
    ],
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "frame or a time and the fix, never \"feels slow\". ⏎ 4. Sort ",
@@ -70363,7 +70436,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-from-generation.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "never discarded because a later step failed; ask for it. ⏎ ",
@@ -70429,9 +70502,9 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "1. Fix the rate and the length in frames first (24, 25 or ",
-    "30 fps, never ⏎ Never write \"real talent\" or \"a generated ",
-    "fallback if the shoot fails\""
+    "new frames for other movement, 25 only where a screen's ",
+    "sheet asks; never ⏎ Never write \"real talent\" or \"a ",
+    "generated fallback if the shoot fails\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70442,7 +70515,7 @@
   },
   {
    "id": "skills/film-editor/sources.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "- supports: no more than three flashes in any one second ⏎ ",
@@ -99319,7 +99392,7 @@
   },
   {
    "id": "skills/sound-designer/SKILL.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "You read numbers and spectra and do not hear: report what ",
@@ -99370,8 +99443,8 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "track would compete with a Gulf voice that must be clear ",
-    "at low volume"
+    "track would compete with a voice that must be clear at low ",
+    "volume"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99447,12 +99520,12 @@
   },
   {
    "id": "skills/sound-designer/frameworks/effects-vocabulary.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "person must listen before one reaches a client. ⏎ licensed ",
-    "effect for anything that must sound physical (a pour, a ",
-    "door)."
+    "licensed effect for anything that must sound physical (a ",
+    "pour, a door). ⏎ (the chosen item), `hover` (a pointer ",
+    "rests, never on touch),"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99479,7 +99552,7 @@
   },
   {
    "id": "skills/sound-designer/frameworks/generated-audio-faults.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "edit; a fade of 2 to 3 frames; keep the first breath only ",
@@ -99543,12 +99616,12 @@
   },
   {
    "id": "skills/sound-designer/frameworks/levels-ducking-and-bands.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Music unducked, between lines: 6 to 8 dB below the ",
-    "voice; never above ⏎ - Compression: 2:1, at most 3 to 4 dB ",
-    "of reduction; generated speech"
+    "- Music under speech after ducking: 12 to 18 dB below the ",
+    "voice, never ⏎ - Music unducked, between lines: 6 to 8 dB ",
+    "below the voice; never above"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99710,12 +99783,12 @@
   },
   {
    "id": "skills/sound-designer/frameworks/speech-models-and-settings.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "- What the pages do not say: which model reads Gulf Arabic ",
-    "best, and ⏎ 1. Default to `eleven_v4` for a brand voice ",
-    "that must sound alive:"
+    "best, and ⏎ it cannot name a language), so do not plan it. ",
+    "A v4 take that drifts"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99786,8 +99859,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a film, a spot or a page video must be usable by ",
-    "a viewer who ⏎ low-vision are people; the agent never ",
-    "claims a finished track meets an"
+    "a viewer who ⏎ a person. The agent never claims a finished ",
+    "track meets an accessibility"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99801,7 +99874,7 @@
     "skills/sound-designer/library/hearing-accessibility/deaf",
     "-and-hard-of-hearing-access.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a film or page must work for viewers who are ",
@@ -99835,7 +99908,7 @@
   },
   {
    "id": "skills/sound-designer/library/sound-craft/adr-session.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- The new line must be clean enough to take the room back. ",
@@ -100073,12 +100146,12 @@
     "skills/sound-designer/library/sound-craft/podcast-and-au",
     "diobook-chain.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "cut. Never remove breaths so far the speech sounds ",
-    "clipped. ⏎ expander for cross-talk only if bleed is ",
-    "audible. [judgment]"
+    "Advice only: not a service we sell. Do not offer it to a ",
+    "client. ⏎ cut. Never remove breaths so far the speech ",
+    "sounds clipped."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100270,7 +100343,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/dub-an-arabic-film.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a finished film in another language must speak ",
@@ -100427,12 +100500,12 @@
   },
   {
    "id": "skills/sound-designer/playbooks/native-listener-test.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "with times; the Arabic gate (4me) reads the transcript and ",
-    "all three must ⏎ pass. A disagreement goes back for a ",
-    "rewrite at most twice, then the"
+    "dialect voice is chosen for a client who asked for it ",
+    "(never Emirati ⏎ with times; the Arabic gate (4me) reads ",
+    "the transcript and all three must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100443,7 +100516,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/prompts-before-quote.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "of the `sound-pass` happen then, on the real audio, never ",
@@ -100459,7 +100532,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/radio-and-audio-spot.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "or music. Buying and flighting belong to the media plan, ",
@@ -100490,7 +100563,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/sound-off-and-silence.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a film must work muted, or needs a held silence. ",
@@ -100505,11 +100578,11 @@
   },
   {
    "id": "skills/sound-designer/playbooks/spoken-arabic.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "register; do not tune settings to hide it. ⏎ - Gulf ",
-    "wanted, no Gulf voice found: do not fake with a standard"
+    "wanted, no Gulf voice found: do not fake it with a Modern"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100556,7 +100629,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "`account-manager` in writing; do not use it. ⏎ only if it ",
-    "is not a copy, and not for broadcast (plan terms)."
+    "is not a copy, the plan covers client work, and it is not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103196,12 +103269,12 @@
   },
   {
    "id": "skills/video-editing/conform-and-interchange.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "Never drop a different-rate clip on the timeline and let ",
-    "the editor ⏎ - Never rename after the first edit or ",
-    "relink; links use names."
+    "the editor ⏎ rate, convert by true in-between frames ",
+    "(optical-flow retiming), never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103247,8 +103320,8 @@
    "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Do not write a step for a control you have not seen; ask ",
-    "the person ⏎ tool-map.md); Audition or Pro Tools only when ",
+    "- Do not write a step for a control you have not seen; ",
+    "give the ⏎ tool-map.md); Audition or Pro Tools only when ",
     "the sound person works"
    ],
    "check": "review",
@@ -103323,11 +103396,11 @@
   },
   {
    "id": "skills/video-editing/export-and-delivery.md",
-   "rules": 17,
+   "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
-    "## Never render above what a destination shows ⏎ 5. Never ",
-    "upscale: a file larger than its source adds no detail."
+    "## Never render above what a destination shows ⏎ never ",
+    "above 1080p (1920 wide)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103468,7 +103541,7 @@
   },
   {
    "id": "skills/video-editing/loudness-standards.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "at least one broadcaster. [S23] ⏎ it only if the ",
@@ -103499,11 +103572,11 @@
   },
   {
    "id": "skills/video-editing/mixing-and-loudness.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "varies by no more than 3 LU. [judgment] ⏎ below; no more ",
-    "than one accent per 3 seconds."
+    "varies by no more than 3 LU. [judgment] ⏎ the voice after ",
+    "ducking, never under 12; near 18 for a calm, wordy"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103514,7 +103587,7 @@
   },
   {
    "id": "skills/video-editing/motion-and-titles.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "a long name or a bilingual card. Re-show only if the ",
@@ -103530,7 +103603,7 @@
   },
   {
    "id": "skills/video-editing/motion-numbers.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "- Contrast: text against its bar or background at least ",
@@ -103702,7 +103775,7 @@
   },
   {
    "id": "skills/video-editing/rhythm-by-format.md",
-   "rules": 11,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "brand is on screen by second 1. One line of words at most, ",
@@ -103781,7 +103854,7 @@
   },
   {
    "id": "skills/video-editing/structure.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "6. Read the words aloud, in order. Done when a blind model ",
@@ -103844,7 +103917,7 @@
   },
   {
    "id": "skills/video-editing/worked-decisions-2.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "- Senior: keep the orange exact in titles and graphics, do ",
