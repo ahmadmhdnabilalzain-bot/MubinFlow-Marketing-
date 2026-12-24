@@ -1,8 +1,7 @@
 # Websites: studied library
 
-Fifty-three live sites studied by eye on 2026-12-11 (Igloo Inc. walked again
-on 2026-12-23), from captured pictures and scroll video (desktop 1440, phone
-390). Sources: the Awwwards 3D
+Forty-one live sites studied by eye on 2026-12-11, each from its own captured
+pictures and scroll video (desktop 1440, phone 390). Sources: the Awwwards 3D
 collection and the Made in Webflow 3D animation tag. The designs belong to
 their makers, named in each file; we describe and learn, and reuse techniques
 only.
@@ -11,14 +10,10 @@ How to read "Seen": D desktop stills, P phone stills, V scroll video. "door"
 means the site sits behind an enter or language control that the capture tool
 does not press, so only the opening screen was judged.
 
-Eleven Gulf sites (files named `gulf-*`) were found by web search and
-captured the same way: seven in round 52, three UAE government sites in round
-58 and Bateel in round 59. For these, "EN AR"
+Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
+web search and captured the same way on the same day. For these, "EN AR"
 means both language pages were seen; the scroll video is of the English page.
-
-Where a study says film, photograph or cast: we sell no shoots or talent, so
-use what the client supplies or what we make. Never generate a person in
-Emirati dress or one presented as Emirati.
+Round 58 added three UAE government sites; round 59 added two more.
 
 ## Pieces
 
@@ -134,7 +129,7 @@ Emirati dress or one presented as Emirati.
 
 Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
-award entries, and are judged as such: one is kept as a plain contrast
+award entries, and are judged as such: two are kept as plain contrast
 piece (aldar) and two more are middling with one strong part
 (emirates-nbd, mashreq-neo). Government services were closed to the tool
 in round 52 and were studied in round 58: see "Gulf government services"
@@ -142,28 +137,28 @@ below.
 
 What the strong ones share:
 
-1. **Arabic is written, not converted.** The hero sentence is rewritten to
-   end on the Arabic word, drawn at the same scale as the English one.
-   Seen in: gulf-dmcc.
+1. **Arabic is written, not converted.** Dialect in headings, a slogan that
+   rhymes only in Arabic, Eastern numerals chosen on purpose.
+   Seen in: gulf-emaar, gulf-jumeirah.
 2. **One type family for both scripts, or a pair matched in weight.** Where
    the Arabic falls to a system face the page changes character.
    Seen in: gulf-emirates-nbd; contrast: gulf-emaar.
 3. **The mark is drawn in both scripts.** An Arabic wordmark, or a lockup
    carrying both names, so neither page shows a foreign logo.
    Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
-4. **The first screen is a tool.** A search strip, a calculator, four task
-   cards, a role-and-need line.
+4. **The first screen is a tool.** A search strip, a calculator, a planner,
+   four task cards, pickup or delivery.
    Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
-5. **Price and proof in figures on the picture.** From-price, units
-   available, and the rate beside the result.
+5. **Price and proof in figures on the picture.** From-price, units left,
+   per-person price, rate beside the result, homes and square metres.
    Seen in: gulf-emaar, gulf-emirates-nbd.
 6. **Contact the way people here make contact.** WhatsApp and a short phone
    number beside the booking button, fixed in reach.
    Seen in: gulf-ccad, gulf-emaar.
-7. **Local without cliché.** Arches used as picture frames, step markers
-   cut from the brand's box patterns, a local patient in national dress. No
-   lanterns, no stock skyline.
-   Seen in: gulf-jumeirah, gulf-bateel, gulf-ccad.
+7. **Local without cliché.** A logo pattern made into an object, a tile
+   motif in corners, arches used as picture frames, customers in their own
+   dress. No lanterns, no stock skyline.
+   Seen in: gulf-jumeirah.
 
 Faults seen again and again, each a check for our own Arabic pages:
 
