@@ -59,3 +59,30 @@
 - `skills/performance-lead/frameworks/seasonality-auction.md` line 46: said
   allowable CPA times the index, which contradicts the worked case (current CPA
   times index, capped).
+- `skills/performance-lead/library/g1/alert-rules.md` line 13: named a script as
+  if the agent runs it; the check runs on the agent's text.
+- `skills/performance-lead/library/g1/alert-rules.md` line 67: told the agent to
+  feed days through a script it cannot run.
+- `skills/performance-lead/library/g1/bigquery-ad-data.md` line 29: asked for a
+  person of ours to check daily; there is none.
+- `skills/performance-lead/library/g1/bigquery-ad-data.md` line 86: priced our
+  hours against the fee; we have no hourly rate and set no price by hand.
+- `skills/performance-lead/library/g1/conversion-setup-by-platform.md` line 139:
+  put the server cost on the agency; we sell no hosting.
+- `skills/performance-lead/library/g1/index.md` line 30: told the agent to run a
+  script.
+- `skills/performance-lead/library/l1/account-recovery.md` line 53: asked for a
+  second person of ours; no person of ours does it.
+- `skills/performance-lead/library/l1/account-recovery.md` line 70: said
+  escalate to a rep; written questions only.
+- `skills/performance-lead/library/l1/bidding.md` line 47: told the agent to run
+  a script.
+- `skills/performance-lead/library/l1/billing.md` line 3: spoke of a specialist
+  of ours leaving.
+- `skills/performance-lead/library/l1/example-bayt-recovery.md` line 11: put the
+  login with a former specialist of ours; we have none.
+- `skills/performance-lead/library/l1/example-reem-bidding.md` line 24: named a
+  script's answer as if the agent ran it.
+- `skills/performance-lead/library/l1/example-reem-bidding.md` line 30: same.
+- `skills/performance-lead/library/l1/index.md` line 47: asked the agent to read
+  and run a script.

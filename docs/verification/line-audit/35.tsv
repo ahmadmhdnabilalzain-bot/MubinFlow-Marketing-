@@ -24,3 +24,19 @@ skills/performance-lead/frameworks/seasonality-auction.md	200	a0d74929c83d	c8ca6
 skills/performance-lead/frameworks/testing-roadmap.md	145	4a135fe1c099	-	0	Score and order tests, write read rules before launch
 skills/performance-lead/frameworks/unit-economics.md	156	33b7d97704e7	-	0	Turn contribution into allowable CPA and platform targets
 skills/performance-lead/frameworks/when-to-call-a-lift-test.md	136	cfc5b4ee287f	-	0	Call a lift test only when a big unclear decision can be read
+skills/performance-lead/library/g1/alert-rules.md	113	284cafb90035	5dad6c602780	2	Set five spend and tracking alerts per campaign with a dry run
+skills/performance-lead/library/g1/attribution-windows-consent.md	121	443a1f3bf4a8	-	0	Choose click windows from sales lag and read consent-mode gaps
+skills/performance-lead/library/g1/bigquery-ad-data.md	173	a2ce35491b3f	0050796ac6ba	2	Decide on a warehouse, specify queries and the client dashboard
+skills/performance-lead/library/g1/conversion-setup-by-platform.md	208	b6de4d6ca449	082ecae0c6e9	1	Choose tag, server or offline route and verify each platform event
+skills/performance-lead/library/g1/example-marsa-conversion-plan.md	59	7f00a5a814f0	-	0	Example: values, routes, windows and consent for a clinic
+skills/performance-lead/library/g1/example-rawda-alerts.md	54	91ce825db538	-	0	Example: alert sheet, dry run and a tracking-break diagnosis
+skills/performance-lead/library/g1/index.md	41	fb79fa7bd65f	c9b615f276e3	1	Index of the conversion, window, warehouse and alert files
+skills/performance-lead/library/l1/account-recovery.md	90	a59270cdfaf1	84c8aac8349f	2	Contain, classify, evidence and appeal a suspended ad account once
+skills/performance-lead/library/l1/api-versions-and-spend-cap.md	96	7ca77a41c64f	-	0	Track API sunsets and treat Meta spend cap as lifetime figure
+skills/performance-lead/library/l1/bidding.md	89	394d59569a11	c0a72acbff3d	1	Climb the bidding ladder and set margin-aware targets
+skills/performance-lead/library/l1/billing.md	99	22354f749864	7805807d9a14	1	Set roles, cards and offboarding so accounts never stop
+skills/performance-lead/library/l1/conversion-adjustments.md	134	44c2b21edcaa	-	0	Restate or retract recorded conversions within age limits
+skills/performance-lead/library/l1/example-bayt-recovery.md	34	cfdbf2ef56e0	1053c5c9446a	1	Example: clear a billing suspension and stop it recurring
+skills/performance-lead/library/l1/example-reem-bidding.md	42	0b64d76dab87	8d39e36dce00	2	Example: choose bidding and keep TikTok and PMax off
+skills/performance-lead/library/l1/google-ads-mechanics.md	101	d57c319fd267	-	0	Choose Google campaign type, search structure and feed repairs
+skills/performance-lead/library/l1/index.md	61	890ccdc15dfe	caae8199655e	1	Index of paid-platform mechanics and account safety
