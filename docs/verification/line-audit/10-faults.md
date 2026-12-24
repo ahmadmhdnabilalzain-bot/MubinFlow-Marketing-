@@ -43,3 +43,25 @@
 - docs/research/s3-toolbox.md:154-156: said Remotion is the owner's
   decision before use; now says Remotion and GSAP are ruled out. Why:
   RULINGS.
+- docs/research/s4-sb-leaders.md:1-6: recommended GPT Image, Wan 3.0,
+  MiniMax and a native Arabic test as choices; now opens with a line
+  saying what was since ruled. Why: README and RULINGS.
+- docs/research/s4-sb.md:1-6: recommended Gemini, OpenAI and Lyria models
+  and native Gulf readers; same status line added. Why: as above.
+- docs/research/s4-sc-calendar-and-port.md:8-11: told a worker to add
+  Kuwait, Saudi, Oman, Bahrain and Qatar days to the calendar; now says
+  they are not added. Why: 4fq, UAE only.
+- docs/research/s4-sd.md:136-138: score sheet asked for a native reader
+  and a Gulf voice; now the Arabic gate. Why: RULINGS (no reader; MSA).
+- docs/research/s4-sd.md:141-142: asked a person to listen; now the
+  listening tool. Why: README, no step waits for a person's ear.
+- docs/research/s4-sd.md:179-180: advised pricing at the AED 6,000-15,000
+  tier; now states the ruled packages. Why: README, prices.
+- docs/research/s4-se-film.md:1: advised Omni, FLUX 3, Wan, Kling and
+  upscaling; a status line now says what was since ruled. Why: README.
+- docs/research/s4-se-pipeline.md:1: pipeline used other models, 4K and
+  upscalers; same status line. Why: README.
+- docs/research/s4-sg-rival-study.md:253-254: said a person confirms a
+  rival's Arabic register; now the Arabic pack judges. Why: RULINGS.
+- docs/research/taste-and-anti-slop.md:83: said Gulf tells need a native
+  reader; now the Arabic gate and editor. Why: RULINGS.
