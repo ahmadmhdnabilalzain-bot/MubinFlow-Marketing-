@@ -466,3 +466,59 @@ Line numbers are those of the text as read.
   Now: (free in the base price) before the AI transcript: 1 credit up to 120
   seconds, or 10 a started minute with long transcription on.
   Why: price did not match the vendor's figures in credits-and-costs
+- skills/seo-specialist/SKILL.md, line 66.
+  Said: ## The agency's tools (use them, then judge)
+  Now: ## The agency's tools (use them, then judge) `site-audit` runs from a
+  command line, which you do not have: work from a supplied `audit.json`;
+  without one, its checks are `not run`.
+  Why: told an agent with no command line to run the audit tool
+- skills/seo-specialist/frameworks/answer-engine-optimisation.md, line 108.
+  Said: site; say "not measured" and test a few spoken queries by hand.
+  Now: site; say "not measured": no agent tool speaks a query.
+  Why: an agent cannot test spoken queries by hand
+- skills/seo-specialist/frameworks/answer-engine-optimisation.md, line 129.
+  Said: location, weekly; record owner of the box, if any, and the date.
+  Now: location, weekly; record owner of the box, if any, and the date (where
+  the tool cannot set the location, say so in the record).
+  Why: an agent cannot always choose where it looks from
+- skills/seo-specialist/frameworks/ai-overviews-ai-mode.md, line 77.
+  Said: what the answer says about the client's facts. Done when each query has
+  a dated row.
+  Now: what the answer says about the client's facts. Where the tool cannot set
+  the location, the row says so. Done when each query has a dated row.
+  Why: an agent cannot always choose where it looks from
+- skills/seo-specialist/frameworks/arabic-english-search-craft.md, line 117.
+  Said: ## Two Arabic markets, kept as separate rows Searchers in different
+  countries, and in different registers, use different words for the same job,
+  so one Arabic row is wrong. Example (invented clinic chain, clear aligners):
+  a formal written phrase and a spoken colloquial one are two rows, each with
+  its country, its intent, its source and the page type the live results show
+  (clinic page, price guide, forum thread, aggregator). Method: for each
+  phrase read the results in that country, in that language; do not copy a
+  tool's
+  Now: ## Two Arabic registers, kept as separate rows Searchers in the UAE write
+  in different registers and use different words for the same job, so one
+  Arabic row is wrong. Example (invented clinic chain, clear aligners): a
+  formal written phrase and a spoken colloquial one are two rows, each with
+  its register, its intent, its source and the page type the live results show
+  (clinic page, price guide, forum thread, aggregator). Method: for each
+  phrase read the UAE results in that language; do not copy a tool's
+  Why: taught research for other countries (UAE only, 4fq)
+- skills/seo-specialist/frameworks/core-web-vitals.md, line 116.
+  Said: Visitors are mostly on mobile and on strong networks, but the test
+  Now: Visitors are mostly on mobile and on strong networks [judgment], but the
+  test
+  Why: unsourced claim without a tag
+- skills/seo-specialist/frameworks/executive-seo-communication.md, line 123.
+  Said: review; open it at the next meeting.
+  Now: review; open it in the next report.
+  Why: there are no meetings
+- skills/seo-specialist/frameworks/forecasting-testing.md, line 80.
+  Said: ## Advanced methods 1. Matched-pair split.
+  Now: ## Advanced methods Agents run no code: the estimates below need output
+  supplied to the task; without it, say `not measured`. 1. Matched-pair split.
+  Why: told an agent with no shell to compute with code
+- skills/seo-specialist/examples/tharwa-ranking-report.md, line 41.
+  Said: click rate fell from 2.4 to 2.0 per cent:
+  Now: click rate fell from 2.0 to 1.9 per cent:
+  Why: did not match the scorecard: 331/16,300 and 410/21,300
