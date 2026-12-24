@@ -86,3 +86,46 @@
 - `skills/performance-lead/library/l1/example-reem-bidding.md` line 30: same.
 - `skills/performance-lead/library/l1/index.md` line 47: asked the agent to read
   and run a script.
+- `skills/performance-lead/library/l1/linkedin-tiktok-in-depth.md` line 126:
+  planned creator posts as our work; creators are not sold yet.
+- `skills/performance-lead/library/l1/linkedin-tiktok-in-depth.md` line 4: same.
+- `skills/performance-lead/library/l1/meta-structure.md` line 32: told the agent
+  to run a script.
+- `skills/performance-lead/library/l1/short-video-and-b2b-platforms.md` line 42:
+  told the agent to use a script.
+- `skills/performance-lead/library/m14/choosing-automation.md` line 40: told the
+  agent to run a script.
+- `skills/performance-lead/library/m14/creative-testing-at-volume.md` line 34:
+  told the agent to run a script.
+- `skills/performance-lead/library/m14/creative-testing-at-volume.md` line 58:
+  assumed a shoot (not sold until talent) and both languages on every account
+  (5bf).
+- `skills/performance-lead/library/m14/creative-testing-at-volume.md` line 61:
+  asked for paid stock; we use no stock video or photos.
+- `skills/performance-lead/library/m14/experiments-at-scale.md` line 52: told
+  the agent to run a script.
+- `skills/performance-lead/library/m14/index.md` line 44: told the agent to read
+  and run a script.
+- `skills/performance-lead/library/m14/mmm-in-practice.md` line 19: told an
+  agent with no commands or model tool to run notebooks on our machine.
+- `skills/performance-lead/library/m14/playbook-mmm-engagement.md` line 33:
+  asked for a second person of ours.
+- `skills/performance-lead/library/m14/playbook-mmm-engagement.md` line 53:
+  same.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 4: spoke of
+  hiring people and pricing packages; we hire nobody and price is the
+  catalogue's.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 10: same.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 12: same.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 16: same.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 24: set out
+  a training plan and shadowing for hired staff; we have none.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 37:
+  clarified these are not our fee types.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 64: had the
+  agent move rebate money and offer a fee of its own; no agent moves money or
+  sets a price.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 75:
+  recommended a bonus; no results bonus.
+- `skills/performance-lead/library/m14/video-ctv-audio.md` line 8: planned
+  outdoor screens as something we run.
