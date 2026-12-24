@@ -4,7 +4,7 @@
 
 Verified: 2026-12-10
 
-Trigger: a signed `lifecycle-map` or `email-campaign` must be built in
+Trigger: a signed `lifecycle-map` must be built in
 the client's Klaviyo, Mailchimp, HubSpot, Zoho, Braze, MoEngage or
 WhatsApp provider, or a DM tool.
 

@@ -103,7 +103,9 @@ export const frameRecord = (order) => {
  * motion step made one, else its films and their still. */
 export function motionFiles(order) {
   const set = frameRecord(order)?.frameSet;
-  return set ? [path.resolve(set.dir)] : [...madeMedia(order).values()]
+  if (set) return [set.dir, ...(set.still ? [set.still] : [])]
+    .map((f) => path.resolve(f));
+  return [...madeMedia(order).values()]
     .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
 }
 

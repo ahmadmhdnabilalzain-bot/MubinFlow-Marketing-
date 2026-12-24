@@ -10,6 +10,8 @@ the topic files.
 - **A clash nobody settled** (5bh): the higher standard holds, in visuals
   above all. The owner's own decisions stand first, and none of his noes is
   loosened by it.
+- **Hiring**: the agency hires no staff; capacity is agent runs, the
+  queue and an honest new date. Hiring steps are advice for a client.
 - **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
   the order's own service mail. What the packs know of it is advice.
 - **Money moved by hand** (DIR01 to DIR03): never. No results bonus on top
@@ -207,5 +209,12 @@ the topic files.
   straight after payment; the pictures of the finished pieces once the
   plan is approved.
 - **4K** (5ay): the no is for films. A still for print may need the size.
+- **Which model a seat runs** (4ty, 5bm, 5bn): a seat that
+  `org/runtime.json` gives Opus runs Opus, making or signing. The account
+  manager always runs Sonnet. Every other seat makes on Sonnet and is
+  reviewed on Opus.
+- **A real screen in a picture** (4yh, 5bi): a finished preview is never
+  pasted over by code. On the built site the real screen file is the
+  surface of the panel, so nothing is redrawn.
 
 Nothing is open any more.

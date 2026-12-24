@@ -1,5 +1,10 @@
 ROLE: WORKER
 
+> 24 Dec, 5bp: the owner picked concept 1 of the new round, the three
+> panels that open (card-b-1). Where this brief calls "The Working
+> Proof" the approved concept, card-b-1 takes its place.
+
+
 # W-OWN-SITE-PROJECTS: a third product in the order of mubinflow.ae
 
 Read `docs/briefs/attachments/lean-rules.md`, `org/settled/README.md`

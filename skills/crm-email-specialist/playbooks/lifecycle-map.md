@@ -27,7 +27,7 @@ CRM and ad accounts, the last twelve months of customer or lead data.
    Done when each flow has trigger, exit, goal and owner.
 6. Assign channels per flow using the consent you hold. Email is the
    default; WhatsApp where the contact opted in on WhatsApp; SMS only
-   where the SMS rules in [SMS](sms-marketing.md) are met.
+   where the SMS rules in [uae](../uae.md) are met.
 7. Add suppression logic: which flow wins when two apply. Rule of
    thumb: transactional first, then service recovery, then sales, then
    promotion. [judgment]

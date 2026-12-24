@@ -117,9 +117,12 @@ export default async function Messages({ searchParams }: {
         </form></Card> : null}
       {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
         <p lang="en" dir="auto" className="font-medium">
-          {appLine("app-client-chat", "team-question", lang)}</p>
+          {teamQ.brief ? appLine("app-logo", "brief-title", lang)
+            : appLine("app-client-chat", "team-question", lang)}</p>
         {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
-          : "en"}>{teamQ.ask}</p> : null}
+          : "en"} className="whitespace-pre-line">{teamQ.ask}</p> : null}
+        {teamQ.brief ? <p lang="en" dir="auto" className="app-t-small">
+          {appLine("app-logo", "brief-yes", lang)}</p> : null}
         {q.e === "new-order" ? <p role="alert" data-testid="new-order"
           lang="en" dir="auto" className="text-app-bad">
           {appLine("app-client-chat", "new-order", lang)}{" "}
@@ -144,10 +147,17 @@ export default async function Messages({ searchParams }: {
             <Textarea name="text" dir="auto" required
               aria-label={t("say")} placeholder={t("say")} />
           </WordGuard>
-          <Button type="submit">{th.reply.chat === "intake"
+          <Button type="submit">{th.reply.chat !== "adjust"
             ? t("sendIntake") : t("sendAdjust", { job: th.reply.job })}
           </Button>
         </form>
+        {th.reply.chat === "readback" ? <form action={sendThread}>
+          {svcField}
+          <input type="hidden" name="chat" value="readback" />
+          <input type="hidden" name="job" value={th.reply.job} />
+          <input type="hidden" name="text" value="Confirmed" />
+          <Button type="submit">{t("confirmPage")}</Button>
+        </form> : null}
         {th.reply.chat === "intake" ? <details
           className="border-t border-app-line pt-3">
           <summary className={"flex min-h-11 cursor-pointer items-center "

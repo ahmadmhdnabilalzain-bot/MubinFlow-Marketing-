@@ -17,6 +17,7 @@
 // MF_JOBS_ROOT (clients/<C-0001>/jobs/<job>-<kind>/, LEDGER 4ki;
 // an internal job INT-<name> sits in <root>/internal/<job>/). The cap
 // is `order-file/cap.json` in the job folder: {"capUsd": 5}.
+import { noteLine } from "./usage-watch.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
@@ -59,7 +60,10 @@ let refusal = null;
 
 /** A paid call that was not sent, and why. */
 export class UsageRefusal extends Error {
-  constructor(message) { super(`usage refused: ${message}`); }
+  constructor(message) {
+    super(`usage refused: ${message}`);
+    this.name = "UsageRefusal";
+  }
 }
 
 /** The most recent refusal of this process (the seam of an adapter
@@ -362,7 +366,7 @@ function toLine(c, r, e, o) {
 
 /** The knowledge door (LEDGER 4sk): what a call of this caller's role
  * carries, or a refusal that is logged and thrown. */
-function doorOf(c, dir) {
+export function doorOf(c, dir) {
   const a = actionContext();
   const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
   const order = c.order ?? readOrderId(dir) ?? undefined;
@@ -463,6 +467,7 @@ function lost(e, r, status) {
 /** Appends a line. A closing line of a Claude call over its expected
  * cost carries a `flag` with the reasons (LEDGER 4ui); nothing refuses. */
 function append(dir, line) {
+  noteLine(line);
   let out = line;
   if (line.provider === "anthropic") {
     const c = usageContext();

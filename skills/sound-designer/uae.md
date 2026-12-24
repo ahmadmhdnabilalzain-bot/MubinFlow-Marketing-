@@ -73,9 +73,11 @@ source and note the date read before acting.
 ## Calendar and tone
 
 - Ramadan: viewing moves to the evening and the tone moves to family,
-  generosity and calm. Prefer softer music, slower pace and fewer
-  hard accents; a party sound is wrong; keep the first two seconds
-  clear. [judgment] The calendar and etiquette are in uae-market.
+  generosity and calm. A film may carry a calm, soft bed with few hard
+  accents; party, dance and hard-beat beds are refused. A client who
+  asks for no music gets none, and voice with natural sound is always a
+  sound choice. Keep the first two seconds clear. [judgment] The
+  calendar and etiquette are in uae-market.
 - Eid and national days: bright, warm, celebratory sound is right; keep
   anthems and national music out unless the client holds the right and
   the use is appropriate. [judgment]

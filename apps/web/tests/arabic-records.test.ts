@@ -3,7 +3,7 @@
 // the part falls back to English; this test fails to say so.
 import { describe, expect, it } from "vitest";
 import {
-  marketingArabicRecordProblems,
+  marketingArabicRecordCovers, marketingArabicRecordProblems,
 } from "@payroll/marketing-arabic-gate";
 import {
   marketingMessageLines,
@@ -21,8 +21,10 @@ describe("the Arabic of the checkout and the job page", () => {
   // until the held gate is run again. Never a third state.
   it.each([...GATED_ARABIC])("%s: Arabic with a passing record, "
     + "English without", (p) => {
-    const problems = marketingArabicRecordProblems(ARABIC_RECORDS[p],
-      marketingMessageLines(ar, en, p));
+    const lines = marketingMessageLines(ar, en, p);
+    // a line taken out since the run leaves the record standing
+    const problems = marketingArabicRecordCovers(ARABIC_RECORDS[p], lines)
+      ? [] : marketingArabicRecordProblems(ARABIC_RECORDS[p], lines);
     const [a, b] = p.split(".") as [string, string];
     type Tree = Record<string, Record<string, unknown>>;
     const served = (servedArabic(ar, en) as unknown as Tree)[a]?.[b];

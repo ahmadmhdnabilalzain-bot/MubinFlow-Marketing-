@@ -1304,9 +1304,6 @@
  "tools/pool-map-3b.test.mjs": [
   "every:80e026fa05"
  ],
- "tools/pool-reach.test.mjs": [
-  "loop-only:14efbd9814"
- ],
  "tools/pool-report.test.mjs": [
   "every:8a1f545371"
  ],

@@ -1,14 +1,14 @@
 # BM5 summary: law, jewellery and design
 
 Study date 2026-12-10. Five reference accounts, read in full:
-advocatesabdullaalawadi, albanna_advocates, damasjewellery,
+uae-law-firm-a, uae-law-firm-b, damasjewellery,
 damianiofficial, 2pdesigners (reels). Each has its own file in this
 folder. Public data only; no claim of compliance or acceptance.
 
 ## The sector's standard in one page
 
 Law (two firms). The firm that wins is the one that posts every
-day in a fixed template. albanna_advocates posts about four static
+day in a fixed template. uae-law-firm-b posts about four static
 1:1 cards a week, each one a client problem put as a question, a
 real lawyer or a Dubai skyline, three benefit icons and a phone
 number, with a 1,600-character caption. Its median card gets 453

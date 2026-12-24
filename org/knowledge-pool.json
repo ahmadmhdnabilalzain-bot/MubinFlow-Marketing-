@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15791164
+   "bytes": 15775600
   },
   "logo-and-identity/studies": {
    "files": 2269,
-   "bytes": 11347923
+   "bytes": 11332387
   },
   "social-content/studies": {
    "files": 2538,
-   "bytes": 13026815
+   "bytes": 13011244
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13967219
+   "bytes": 13949307
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11377757
+   "bytes": 11378248
   },
   "logo-and-identity/craft": {
    "files": 918,
-   "bytes": 6259408
+   "bytes": 6258982
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10638940
+   "bytes": 10638831
   },
   "seo-geo/craft": {
    "files": 963,
-   "bytes": 6699698
+   "bytes": 6699307
   },
   "social-campaigns/craft": {
-   "files": 1698,
-   "bytes": 11218900
+   "files": 1693,
+   "bytes": 11178609
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10282924
+   "bytes": 10282655
   },
   "website/order-steps": {
    "files": 61,
@@ -880,35 +880,35 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308693
+   "bytes": 308673
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
    "bytes": 259573
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 286210
+   "files": 31,
+   "bytes": 286047
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5562415
+   "bytes": 5562380
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4625672
+   "bytes": 4625637
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 261837
+   "files": 32,
+   "bytes": 261818
   },
   "seo-geo/rules": {
-   "files": 27,
-   "bytes": 210399
+   "files": 26,
+   "bytes": 210380
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 225060
+   "files": 28,
+   "bytes": 225041
   },
   "website/review-bar": {
    "files": 242,
@@ -928,19 +928,19 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1279099
+   "bytes": 1279030
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
    "bytes": 1204922
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 239530
+   "files": 28,
+   "bytes": 239511
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 203407
+   "files": 26,
+   "bytes": 203388
   },
   "website/taste": {
    "files": 91,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "51f5967e5824be4f",
+   "616b63878953e3a1",
    "rules",
-   287500
+   290438
   ],
   "docs": {
    "benchmarks": {
@@ -1089,55 +1089,6 @@
      "studies",
      4404
     ],
-    "advocatesabdullaalawadi-pieces-1.md": [
-     "advocatesabdullaalawadi: piece records 1 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "c7f86ead71faf250",
-     "studies",
-     12087
-    ],
-    "advocatesabdullaalawadi-pieces-2.md": [
-     "advocatesabdullaalawadi: piece records 2 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "fb3e78a2a35370ac",
-     "studies",
-     11386
-    ],
-    "advocatesabdullaalawadi-pieces-3.md": [
-     "advocatesabdullaalawadi: piece records 3 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "523596646bf5c164",
-     "studies",
-     11159
-    ],
-    "advocatesabdullaalawadi-pieces-4.md": [
-     "advocatesabdullaalawadi: piece records 4 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "3838c8397f29516d",
-     "studies",
-     10946
-    ],
-    "advocatesabdullaalawadi-pieces-5.md": [
-     "advocatesabdullaalawadi: piece records 5 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "406547f3af3e8c04",
-     "studies",
-     14845
-    ],
-    "advocatesabdullaalawadi-pieces-6.md": [
-     "advocatesabdullaalawadi: piece records 6 of 6",
-     "Every piece pulled, opened one by one through t...",
-     "3a9f47bc8a81fac0",
-     "studies",
-     8220
-    ],
-    "advocatesabdullaalawadi.md": [
-     "advocatesabdullaalawadi: [Lawyer A] and Associates",
-     "Study date 2026-12-10. Public data only (Scrape...",
-     "7a02f395e7887006",
-     "studies",
-     7054
-    ],
     "agency-ops": {
      "operating-model-b.md": [
       "Agency practice against our design, and the gap...",
@@ -1154,41 +1105,6 @@
       12990
      ]
     },
-    "albanna_advocates-pieces-1.md": [
-     "albanna_advocates: piece records 1 of 4",
-     "Every piece pulled, opened one by one through t...",
-     "a18408e5e26e9c7a",
-     "studies",
-     9852
-    ],
-    "albanna_advocates-pieces-2.md": [
-     "albanna_advocates: piece records 2 of 4",
-     "Every piece pulled, opened one by one through t...",
-     "93eb200a1c3b7f6a",
-     "studies",
-     10326
-    ],
-    "albanna_advocates-pieces-3.md": [
-     "albanna_advocates: piece records 3 of 4",
-     "Every piece pulled, opened one by one through t...",
-     "cae6d3d223da7be0",
-     "studies",
-     10813
-    ],
-    "albanna_advocates-pieces-4.md": [
-     "albanna_advocates: piece records 4 of 4",
-     "Every piece pulled, opened one by one through t...",
-     "c68e3f20d99f99cd",
-     "studies",
-     11015
-    ],
-    "albanna_advocates.md": [
-     "albanna_advocates: [Lawyer B] Advocates",
-     "Study date 2026-12-10. Public data only (Scrape...",
-     "4fab1e34d5bd2653",
-     "studies",
-     5696
-    ],
     "apple-pieces-1.md": [
      "apple: piece records, part 1 of 7",
      "Each piece was watched or looked at one by one...",
@@ -1248,16 +1164,16 @@
     "best-tools-2.md": [
      "The best model or tool for each kind of media (...",
      "Dated 2026-12-10. Part 1 is `best-tools.md` (me...",
-     "b89241cc0dbb66f3",
+     "9d01a1ecc692c274",
      "studies",
-     12679
+     12219
     ],
     "best-tools.md": [
      "The best model or tool for each kind of media (...",
      "Dated 2026-12-10. Owner rule (`LEDGER.md` 4db):...",
-     "5f898cce6f853bf3",
+     "e1a10ef273ed4b75",
      "studies",
-     8768
+     8642
     ],
     "binghatti-pieces-1.md": [
      "binghatti: piece records, part 1 of 8",
@@ -1346,16 +1262,16 @@
     "bm4-summary.md": [
      "BM4 summary: real estate, the standard and the...",
      "Accounts: drivenproperties, emaardubai, binghat...",
-     "33241515b8ffca0b",
+     "fca2bdaa793fe1ae",
      "studies",
-     5986
+     5988
     ],
     "bm5-summary.md": [
      "BM5 summary: law, jewellery and design",
      "Study date 2026-12-10. Five reference accounts,...",
-     "f3e52dbde25e256f",
+     "5eea41fd6b2c5da2",
      "studies",
-     5226
+     5211
     ],
     "bmwmiddleeast-pieces-1.md": [
      "bmwmiddleeast: piece records, part 1 of 9",
@@ -1431,9 +1347,9 @@
      "README.md": [
       "Business kit study (round 29, unit CK1)",
       "Read 2026-12-11. Study only: no code or pack ch...",
-      "5f223dfc425bc68c",
+      "cf1e8883f232e786",
       "studies",
-      3086
+      3052
      ],
      "confirm-items.md": [
       "Items a licence or authority governs: to confir...",
@@ -1459,9 +1375,9 @@
      "profile-structure.md": [
       "Company profile: what it holds, in what order",
       "Unit CK1, round 29. Read 2026-12-11. Nothing he...",
-      "59f72625cd258962",
+      "223fb6cba6604e6b",
       "studies",
-      9386
+      7538
      ],
      "sources.md": [
       "Sources for the business kit study",
@@ -1474,16 +1390,16 @@
     "capability-gaps-2.md": [
      "Capability gaps (2 of 2): gaps 11 to 20, and wh...",
      "Note: five of the 827 records were invented (th...",
-     "bc18a231679da5ed",
+     "ebb0ea88b6a91876",
      "studies",
-     12077
+     12066
     ],
     "capability-gaps.md": [
      "Capability gaps (1 of 2): what the 25 accounts...",
      "Note: five of the 827 records were invented (th...",
-     "f54c1451426736c2",
+     "7abd64c1963b557b",
      "studies",
-     11533
+     11523
     ],
     "costacoffeeuae-pieces-2.md": [
      "Pieces: costacoffeeuae (part 2 of 8)",
@@ -2559,9 +2475,9 @@
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
       "Read on 2026-12-11 from BytePlus ModelArk's pag...",
-      "db20f88e34212ab5",
+      "8e929f4bdde62373",
       "studies",
-      5050
+      4817
      ],
      "picture-soul.md": [
       "Soul (Higgsfield): what is stated",
@@ -2725,62 +2641,6 @@
       7133
      ]
     },
-    "melissaortarealtor-pieces-1.md": [
-     "melissaortarealtor: piece records, part 1 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "c39ead5c5740237a",
-     "studies",
-     14706
-    ],
-    "melissaortarealtor-pieces-2.md": [
-     "melissaortarealtor: piece records, part 2 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "e773fca80aff4e30",
-     "studies",
-     16008
-    ],
-    "melissaortarealtor-pieces-3.md": [
-     "melissaortarealtor: piece records, part 3 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "d95879ba7c4ba689",
-     "studies",
-     13693
-    ],
-    "melissaortarealtor-pieces-4.md": [
-     "melissaortarealtor: piece records, part 4 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "1d955bbb42719ea7",
-     "studies",
-     13156
-    ],
-    "melissaortarealtor-pieces-5.md": [
-     "melissaortarealtor: piece records, part 5 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "0a065950317eb8a7",
-     "studies",
-     16803
-    ],
-    "melissaortarealtor-pieces-6.md": [
-     "melissaortarealtor: piece records, part 6 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "601d123bf591e960",
-     "studies",
-     16385
-    ],
-    "melissaortarealtor-pieces-7.md": [
-     "melissaortarealtor: piece records, part 7 of 7",
-     "Each record is one pulled piece, watched or loo...",
-     "0f45e5711aec7300",
-     "studies",
-     8079
-    ],
-    "melissaortarealtor.md": [
-     "melissaortarealtor: benchmark (BM4, real estate...",
-     "Read 2026-12-10 from public Instagram data (Scr...",
-     "ce8d7cb80637c98d",
-     "studies",
-     7514
-    ],
     "nike-pieces-1.md": [
      "@nike: piece records (1 of 8)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
@@ -3683,595 +3543,6 @@
         "c3b5da43fa45296c",
         "studies",
         1889
-       ]
-      }
-     },
-     "advocatesabdullaalawadi": {
-      "cost.md": [
-       "Cost log: advocatesabdullaalawadi",
-       "ScrapeCreators: see summary file for the unit t...",
-       "629729dfc7f90862",
-       "studies",
-       3631
-      ],
-      "gemini": {
-       "C-CMjcuzCqo-v1.md": [
-        "C-CMjcuzCqo (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "a70792a04fe61271",
-        "studies",
-        1325
-       ],
-       "C-CMjcuzCqo.md": [
-        "C-CMjcuzCqo (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "30ac2689e71c73a4",
-        "studies",
-        2232
-       ],
-       "DBGGuu9ztgv.md": [
-        "DBGGuu9ztgv (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "482f69339874a2d4",
-        "studies",
-        2734
-       ],
-       "DBN1KRezZKn.md": [
-        "DBN1KRezZKn (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "a9a3db2f3b78e4f4",
-        "studies",
-        3036
-       ],
-       "DBqQPwtxbll.md": [
-        "DBqQPwtxbll (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "f8efa22587b9fab2",
-        "studies",
-        2906
-       ],
-       "DCOayTKye_s.md": [
-        "DCOayTKye_s (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "83bfdffc8ae91bbd",
-        "studies",
-        3035
-       ],
-       "DCWcSV_RFwd-v1.md": [
-        "DCWcSV_RFwd (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "a46a2a33c9173c03",
-        "studies",
-        1564
-       ],
-       "DCWcSV_RFwd.md": [
-        "DCWcSV_RFwd (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "3ecc805ccda28f2b",
-        "studies",
-        2188
-       ],
-       "DE2a0yrzwGw-v1.md": [
-        "DE2a0yrzwGw (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "a129d02839e9d280",
-        "studies",
-        1669
-       ],
-       "DE2a0yrzwGw.md": [
-        "DE2a0yrzwGw (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "0bcd5aebc804898b",
-        "studies",
-        2364
-       ],
-       "DEAnC3yNf28-v1.md": [
-        "DEAnC3yNf28 (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "e1ba3deba93b89a8",
-        "studies",
-        1351
-       ],
-       "DEAnC3yNf28.md": [
-        "DEAnC3yNf28 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "104dd5204b24a72d",
-        "studies",
-        1988
-       ],
-       "DEQV90exEan-v1.md": [
-        "DEQV90exEan (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "317375b3dea14ab9",
-        "studies",
-        1682
-       ],
-       "DEQV90exEan.md": [
-        "DEQV90exEan (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "c3069d054727f9d8",
-        "studies",
-        2193
-       ],
-       "DGfCXc1Nc81.md": [
-        "DGfCXc1Nc81 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "55e4899feb078994",
-        "studies",
-        1560
-       ],
-       "DGhnJEEhMID.md": [
-        "DGhnJEEhMID (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "a1fd87d05483b99f",
-        "studies",
-        1753
-       ],
-       "DHQ8U9oTDsG.md": [
-        "DHQ8U9oTDsG (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "2ea0d49d8e928fcd",
-        "studies",
-        2489
-       ],
-       "DHnkHppRjwa.md": [
-        "DHnkHppRjwa (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "2ccdd8820e5a2ff5",
-        "studies",
-        1783
-       ],
-       "DHvh5ArhXn3-v1.md": [
-        "DHvh5ArhXn3 (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "de32e0da73ebc77e",
-        "studies",
-        1433
-       ],
-       "DHvh5ArhXn3.md": [
-        "DHvh5ArhXn3 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "2e2a37cfb81b57bc",
-        "studies",
-        2317
-       ],
-       "DI29RDdsePs.md": [
-        "DI29RDdsePs (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "e3ded4d4a0bf5abd",
-        "studies",
-        1579
-       ],
-       "DIdYCLuTxDR.md": [
-        "DIdYCLuTxDR (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "24e0bab5340314cb",
-        "studies",
-        1460
-       ],
-       "DIfyHVsx2cL-v1.md": [
-        "DIfyHVsx2cL (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "5251ce5ba6382105",
-        "studies",
-        1525
-       ],
-       "DIfyHVsx2cL.md": [
-        "DIfyHVsx2cL (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "864a9eb33bceea24",
-        "studies",
-        2722
-       ],
-       "DInghB1xTNo.md": [
-        "DInghB1xTNo (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "c1f50d024f2e7d4d",
-        "studies",
-        1661
-       ],
-       "DItNpDdB7Sk.md": [
-        "DItNpDdB7Sk (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "4d73beff6885b182",
-        "studies",
-        1672
-       ],
-       "DIxzvNaxYsp.md": [
-        "DIxzvNaxYsp (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "ca246568d9467557",
-        "studies",
-        2344
-       ],
-       "DJ3VNW1xPuw.md": [
-        "DJ3VNW1xPuw (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "10076ed7d7c9f087",
-        "studies",
-        1558
-       ],
-       "DJGMULnM-bJ.md": [
-        "DJGMULnM-bJ (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "a3dbba2d479ceaab",
-        "studies",
-        1508
-       ],
-       "DJoEHZ6xeKy-v1.md": [
-        "DJoEHZ6xeKy (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "b118c9de3b7ca015",
-        "studies",
-        1650
-       ],
-       "DJoEHZ6xeKy.md": [
-        "DJoEHZ6xeKy (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "1468b006387b538c",
-        "studies",
-        2197
-       ],
-       "DJqdK_Xh9I_.md": [
-        "DJqdK_Xh9I_ (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "e1caec78ae56f639",
-        "studies",
-        2601
-       ],
-       "DK82nk5R9Q3-v1.md": [
-        "DK82nk5R9Q3 (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "46eff3a75a2e24b6",
-        "studies",
-        1793
-       ],
-       "DK82nk5R9Q3.md": [
-        "DK82nk5R9Q3 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "a6c3d3e859e1dca3",
-        "studies",
-        2641
-       ],
-       "DKHUP7wRY75.md": [
-        "DKHUP7wRY75 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "58c646b20bf0f0ba",
-        "studies",
-        2186
-       ],
-       "DKL7lI0xjoM-v1.md": [
-        "DKL7lI0xjoM (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "5b1c74d1d45a22a0",
-        "studies",
-        1377
-       ],
-       "DKL7lI0xjoM.md": [
-        "DKL7lI0xjoM (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "640bbfc314263732",
-        "studies",
-        1718
-       ],
-       "DKi49GVRXlF-v1.md": [
-        "DKi49GVRXlF (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "e2923c7f247fe74c",
-        "studies",
-        1131
-       ],
-       "DKi49GVRXlF.md": [
-        "DKi49GVRXlF (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "e66d90dd5dd44d68",
-        "studies",
-        1449
-       ],
-       "DLCASJJR_1b-v1.md": [
-        "DLCASJJR_1b (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "0db432c54398d7fd",
-        "studies",
-        1320
-       ],
-       "DLCASJJR_1b.md": [
-        "DLCASJJR_1b (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "03fa5482471201fc",
-        "studies",
-        1633
-       ],
-       "DLO4L0zRog7-v1.md": [
-        "DLO4L0zRog7 (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "632cd65641c172d9",
-        "studies",
-        1613
-       ],
-       "DLO4L0zRog7.md": [
-        "DLO4L0zRog7 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "5bedd9d02980c0dd",
-        "studies",
-        2334
-       ],
-       "DLWmjcox60X-v1.md": [
-        "DLWmjcox60X (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "c9f019f626f76cad",
-        "studies",
-        1274
-       ],
-       "DLWmjcox60X.md": [
-        "DLWmjcox60X (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "1523b48063d977ba",
-        "studies",
-        1769
-       ],
-       "DLY9snHBqXi-v1.md": [
-        "DLY9snHBqXi (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "11fa162b0146c345",
-        "studies",
-        1322
-       ],
-       "DLY9snHBqXi.md": [
-        "DLY9snHBqXi (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "818812df168e1a4a",
-        "studies",
-        1513
-       ],
-       "DTWK3JdkzRL-v1.md": [
-        "DTWK3JdkzRL (first pass, video)",
-        "Gemini answer, unedited, as JSON.",
-        "846cf1b1d12b8468",
-        "studies",
-        1586
-       ],
-       "DTWK3JdkzRL.md": [
-        "DTWK3JdkzRL (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "05ba27d8875a0bd8",
-        "studies",
-        2424
-       ]
-      }
-     },
-     "albanna_advocates": {
-      "cost.md": [
-       "Cost log: albanna_advocates",
-       "ScrapeCreators: see summary file for the unit t...",
-       "3cf1a4970b441bb2",
-       "studies",
-       2491
-      ],
-      "gemini": {
-       "DZ_zVetDs2r.md": [
-        "DZ_zVetDs2r (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "37f7a04641dd48e1",
-        "studies",
-        1754
-       ],
-       "DaCSaZDDr3G.md": [
-        "DaCSaZDDr3G (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "645a8f4bbc716cc3",
-        "studies",
-        1996
-       ],
-       "Dbs836_ghaB.md": [
-        "Dbs836_ghaB (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "45c4af519f0c1efa",
-        "studies",
-        1765
-       ],
-       "Df2EsNDDiVI.md": [
-        "Df2EsNDDiVI (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "59354b81a4467009",
-        "studies",
-        1712
-       ],
-       "Df4mo08DgwX.md": [
-        "Df4mo08DgwX (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "ea49d31abf113b9a",
-        "studies",
-        1606
-       ],
-       "Df6107bFmdU.md": [
-        "Df6107bFmdU (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "e62a75582af16642",
-        "studies",
-        2135
-       ],
-       "Df9rk9tlv3N.md": [
-        "Df9rk9tlv3N (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "0f7ee8faa425938e",
-        "studies",
-        1565
-       ],
-       "DfCjrllikjy.md": [
-        "DfCjrllikjy (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "22ed1e4b917fd02a",
-        "studies",
-        1920
-       ],
-       "DfHqra_lLbY.md": [
-        "DfHqra_lLbY (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "2ad80cd3321152a8",
-        "studies",
-        1910
-       ],
-       "DfO6fpkl0Q9.md": [
-        "DfO6fpkl0Q9 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "bf1cfcf9955a75c3",
-        "studies",
-        1873
-       ],
-       "DfUpenZEe3K.md": [
-        "DfUpenZEe3K (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "9053aa4f59c225af",
-        "studies",
-        1992
-       ],
-       "DfrMEHImD-I.md": [
-        "DfrMEHImD-I (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "9b362431f94b03bd",
-        "studies",
-        1903
-       ],
-       "DfzWvpoGKSZ.md": [
-        "DfzWvpoGKSZ (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "2e0808526220eb71",
-        "studies",
-        1748
-       ],
-       "DgAF4JqHMw3.md": [
-        "DgAF4JqHMw3 (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "58027fe01812731b",
-        "studies",
-        2079
-       ],
-       "DgFdejPFoQE.md": [
-        "DgFdejPFoQE (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "139178c5acbd3195",
-        "studies",
-        1603
-       ],
-       "DgNTDBsnHiN.md": [
-        "DgNTDBsnHiN (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "210834a2008a0694",
-        "studies",
-        1707
-       ],
-       "DgSC6_inGzu-v1.md": [
-        "DgSC6_inGzu (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "9a46455b02183191",
-        "studies",
-        1346
-       ],
-       "DgSC6_inGzu.md": [
-        "DgSC6_inGzu (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "695b5f83f6dc3a83",
-        "studies",
-        2100
-       ],
-       "DgXOohTHGMY-v1.md": [
-        "DgXOohTHGMY (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "99f1b91c9fd9b193",
-        "studies",
-        1347
-       ],
-       "DgXOohTHGMY.md": [
-        "DgXOohTHGMY (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "3c2e9653b2dd60d3",
-        "studies",
-        1652
-       ],
-       "DgaKOp8nGHY-v1.md": [
-        "DgaKOp8nGHY (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "538d9f02605df11c",
-        "studies",
-        1366
-       ],
-       "DgaKOp8nGHY.md": [
-        "DgaKOp8nGHY (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "8d7e63982e33fe35",
-        "studies",
-        1848
-       ],
-       "Dgb3KtlCJ8f-v1.md": [
-        "Dgb3KtlCJ8f (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "24a91394cd3ccb66",
-        "studies",
-        1148
-       ],
-       "Dgb3KtlCJ8f.md": [
-        "Dgb3KtlCJ8f (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "e12762f1e1138719",
-        "studies",
-        1475
-       ],
-       "DgewuX_I5dk-v1.md": [
-        "DgewuX_I5dk (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "74ddff5f876d2df6",
-        "studies",
-        1261
-       ],
-       "DgewuX_I5dk.md": [
-        "DgewuX_I5dk (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "c0090e5f12f6349c",
-        "studies",
-        1685
-       ],
-       "DgkEZRUGAjz-v1.md": [
-        "DgkEZRUGAjz (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "5c8009450248a09b",
-        "studies",
-        1169
-       ],
-       "DgkEZRUGAjz.md": [
-        "DgkEZRUGAjz (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "9aed7db09eb0520e",
-        "studies",
-        1864
-       ],
-       "DgsIcKKnLeR-v1.md": [
-        "DgsIcKKnLeR (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "111332afe88e0291",
-        "studies",
-        1369
-       ],
-       "DgsIcKKnLeR.md": [
-        "DgsIcKKnLeR (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "df2909ba469a59a4",
-        "studies",
-        1904
-       ],
-       "DgxT2QQljdL-v1.md": [
-        "DgxT2QQljdL (first pass, image)",
-        "Gemini answer, unedited, as JSON.",
-        "f2aa21e5952f766c",
-        "studies",
-        1286
-       ],
-       "DgxT2QQljdL.md": [
-        "DgxT2QQljdL (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "ec21a56aa6c54881",
-        "studies",
-        1405
        ]
       }
      },
@@ -7809,192 +7080,6 @@
        ]
       }
      },
-     "melissaortarealtor": {
-      "cost.md": [
-       "melissaortarealtor: cost log",
-       "Gemini 4 Hydrogen via the relay, 2026-12-10. US...",
-       "278e95c712bb088d",
-       "studies",
-       1195
-      ],
-      "gemini": {
-       "DYew3pYN9Gs.md": [
-        "Gemini answer: DYew3pYN9Gs",
-        "Piece: https://www.instagram.com/reel/DYew3pYN9Gs/",
-        "1148032eabe85a62",
-        "studies",
-        3869
-       ],
-       "DZm31v0uHAd.md": [
-        "Gemini answer: DZm31v0uHAd",
-        "Piece: https://www.instagram.com/reel/DZm31v0uHAd/",
-        "9ad7d36302320e3c",
-        "studies",
-        3646
-       ],
-       "DaSpfEIOiYv.md": [
-        "Gemini answer: DaSpfEIOiYv",
-        "Piece: https://www.instagram.com/reel/DaSpfEIOiYv/",
-        "666934b3857b481f",
-        "studies",
-        4241
-       ],
-       "De9PkcXNJjF.md": [
-        "Gemini answer: De9PkcXNJjF",
-        "Piece: https://www.instagram.com/reel/De9PkcXNJjF/",
-        "f2392f22bf4f405f",
-        "studies",
-        3979
-       ],
-       "De_5OSnOKKA.md": [
-        "Gemini answer: De_5OSnOKKA",
-        "Piece: https://www.instagram.com/reel/De_5OSnOKKA/",
-        "c5e3edc89e1ae87c",
-        "studies",
-        4047
-       ],
-       "DezC2ORuv7-.md": [
-        "Gemini answer: DezC2ORuv7-",
-        "Piece: https://www.instagram.com/reel/DezC2ORuv7-/",
-        "2e58e21583a8aac4",
-        "studies",
-        3209
-       ],
-       "Df4m4fquZoI.md": [
-        "Gemini answer: Df4m4fquZoI",
-        "Piece: https://www.instagram.com/reel/Df4m4fquZoI/",
-        "46a4ea4a9718b954",
-        "studies",
-        4314
-       ],
-       "DfPfk53O7FM.md": [
-        "Gemini answer: DfPfk53O7FM",
-        "Piece: https://www.instagram.com/reel/DfPfk53O7FM/",
-        "5d9419f3d3e067fc",
-        "studies",
-        4330
-       ],
-       "DfXUy3RuFtl.md": [
-        "Gemini answer: DfXUy3RuFtl",
-        "Piece: https://www.instagram.com/reel/DfXUy3RuFtl/",
-        "f50e66ee48b286f4",
-        "studies",
-        3037
-       ],
-       "Dfhdj5vuISr.md": [
-        "Gemini answer: Dfhdj5vuISr",
-        "Piece: https://www.instagram.com/reel/Dfhdj5vuISr/",
-        "b089f06430a35256",
-        "studies",
-        4178
-       ],
-       "DfkBM9XuE_L.md": [
-        "Gemini answer: DfkBM9XuE_L",
-        "Piece: https://www.instagram.com/reel/DfkBM9XuE_L/",
-        "34048d7a01981792",
-        "studies",
-        4389
-       ],
-       "Dfmgrc0uw1h.md": [
-        "Gemini answer: Dfmgrc0uw1h",
-        "Piece: https://www.instagram.com/reel/Dfmgrc0uw1h/",
-        "d4fd77b459d0fd15",
-        "studies",
-        4887
-       ],
-       "DfpMAuHuAi7.md": [
-        "Gemini answer: DfpMAuHuAi7",
-        "Piece: https://www.instagram.com/reel/DfpMAuHuAi7/",
-        "4d1845e3a2bb7a59",
-        "studies",
-        3947
-       ],
-       "Dfuaqk_OcdY.md": [
-        "Gemini answer: Dfuaqk_OcdY",
-        "Piece: https://www.instagram.com/reel/Dfuaqk_OcdY/",
-        "24c04aceebcd76f6",
-        "studies",
-        3647
-       ],
-       "Dfzlf6PudPi.md": [
-        "Gemini answer: Dfzlf6PudPi",
-        "Piece: https://www.instagram.com/reel/Dfzlf6PudPi/",
-        "e68d4df9a255d5ea",
-        "studies",
-        4172
-       ],
-       "DgFi6OFBHuV.md": [
-        "Gemini answer: DgFi6OFBHuV",
-        "Piece: https://www.instagram.com/reel/DgFi6OFBHuV/",
-        "e1d59cf0fe566d8a",
-        "studies",
-        4472
-       ],
-       "DgIF7k_BvUh.md": [
-        "Gemini answer: DgIF7k_BvUh",
-        "Piece: https://www.instagram.com/reel/DgIF7k_BvUh/",
-        "fcb8c0791f50f950",
-        "studies",
-        3569
-       ],
-       "DgXiWnlhPpY.md": [
-        "Gemini answer: DgXiWnlhPpY",
-        "Piece: https://www.instagram.com/reel/DgXiWnlhPpY/",
-        "87b05d74973f5645",
-        "studies",
-        3636
-       ],
-       "DgaG3fchp3J.md": [
-        "Gemini answer: DgaG3fchp3J",
-        "Piece: https://www.instagram.com/reel/DgaG3fchp3J/",
-        "d8814772e427e00c",
-        "studies",
-        3916
-       ],
-       "DgfQ9fzBA2k.md": [
-        "Gemini answer: DgfQ9fzBA2k",
-        "Piece: https://www.instagram.com/reel/DgfQ9fzBA2k/",
-        "34b977a13341dda6",
-        "studies",
-        4081
-       ],
-       "DgjGE83he0W.md": [
-        "Gemini answer: DgjGE83he0W",
-        "Piece: https://www.instagram.com/reel/DgjGE83he0W/",
-        "49a5a92493d6ab0a",
-        "studies",
-        2793
-       ],
-       "DgpozHgOipZ.md": [
-        "Gemini answer: DgpozHgOipZ",
-        "Piece: https://www.instagram.com/reel/DgpozHgOipZ/",
-        "38f4778abc7133e4",
-        "studies",
-        4207
-       ],
-       "Dgqx9F4Oq1p.md": [
-        "Gemini answer: Dgqx9F4Oq1p",
-        "Piece: https://www.instagram.com/reel/Dgqx9F4Oq1p/",
-        "834fcbc0ed45ab0c",
-        "studies",
-        3047
-       ],
-       "DgxWOs2Npse.md": [
-        "Gemini answer: DgxWOs2Npse",
-        "Piece: https://www.instagram.com/reel/DgxWOs2Npse/",
-        "389af13f34b4dba6",
-        "studies",
-        3811
-       ]
-      },
-      "pending.md": [
-       "melissaortarealtor: pending",
-       "None. Every pulled piece was viewed.",
-       "5a209e15d2fbad15",
-       "studies",
-       68
-      ]
-     },
      "nike": {
       "cost.md": [
        "@nike: cost log",
@@ -9271,6 +8356,336 @@
        ]
       }
      },
+     "reference-filmmaker": {
+      "cost.md": [
+       "reference-filmmaker: cost log",
+       "Gemini 4 Hydrogen via the relay, 2026-12-10. US...",
+       "f3ab148bab1a3e40",
+       "studies",
+       956
+      ],
+      "gemini": {
+       "CSxoGw3Ijej.md": [
+        "Gemini answer: CSxoGw3Ijej",
+        "Piece: https://www.instagram.com/reel/CSxoGw3Ijej/",
+        "4b541fd0c9f37508",
+        "studies",
+        3389
+       ],
+       "CXMXimllC6l.md": [
+        "Gemini answer: CXMXimllC6l",
+        "Piece: https://www.instagram.com/reel/CXMXimllC6l/",
+        "1a2b247e45625380",
+        "studies",
+        4191
+       ],
+       "Cet8OvjIlay.md": [
+        "Gemini answer: Cet8OvjIlay",
+        "Piece: https://www.instagram.com/reel/Cet8OvjIlay/",
+        "07fd968ea4bcdf5c",
+        "studies",
+        3580
+       ],
+       "Cgo92isjbd8.md": [
+        "Gemini answer: Cgo92isjbd8",
+        "Piece: https://www.instagram.com/reel/Cgo92isjbd8/",
+        "a3e566debae797f8",
+        "studies",
+        3678
+       ],
+       "Chkg80HFKU4.md": [
+        "Gemini answer: Chkg80HFKU4",
+        "Piece: https://www.instagram.com/reel/Chkg80HFKU4/",
+        "bf9e66b353ecf972",
+        "studies",
+        3960
+       ],
+       "Ci3IilJoppZ.md": [
+        "Gemini answer: Ci3IilJoppZ",
+        "Piece: https://www.instagram.com/reel/Ci3IilJoppZ/",
+        "86266956f2cd0f27",
+        "studies",
+        3767
+       ],
+       "Cnp-BYYIpbf.md": [
+        "Gemini answer: Cnp-BYYIpbf",
+        "Piece: https://www.instagram.com/reel/Cnp-BYYIpbf/",
+        "5b1ddb6ef788b07c",
+        "studies",
+        4804
+       ],
+       "DDzSkpzoIoX.md": [
+        "Gemini answer: DDzSkpzoIoX",
+        "Piece: https://www.instagram.com/reel/DDzSkpzoIoX/",
+        "38fa1d24e853395f",
+        "studies",
+        3562
+       ],
+       "DO6hnySDc_3.md": [
+        "Gemini answer: DO6hnySDc_3",
+        "Piece: https://www.instagram.com/reel/DO6hnySDc_3/",
+        "f4d2ec3ac8de505f",
+        "studies",
+        3227
+       ],
+       "DQ1_ahPDXfn.md": [
+        "Gemini answer: DQ1_ahPDXfn",
+        "Piece: https://www.instagram.com/reel/DQ1_ahPDXfn/",
+        "33a871d87caa399e",
+        "studies",
+        3496
+       ],
+       "DQUyVjhjg8E.md": [
+        "Gemini answer: DQUyVjhjg8E",
+        "Piece: https://www.instagram.com/reel/DQUyVjhjg8E/",
+        "b4aeafb4bc7cc5d9",
+        "studies",
+        5572
+       ],
+       "DS9zionDVe8.md": [
+        "Gemini answer: DS9zionDVe8",
+        "Piece: https://www.instagram.com/reel/DS9zionDVe8/",
+        "7282652e6f90f090",
+        "studies",
+        3340
+       ],
+       "DWrKYmIjQBH.md": [
+        "Gemini answer: DWrKYmIjQBH",
+        "Piece: https://www.instagram.com/reel/DWrKYmIjQBH/",
+        "a678c405eca9a008",
+        "studies",
+        5141
+       ],
+       "DXQBn7oDAw4.md": [
+        "Gemini answer: DXQBn7oDAw4",
+        "Piece: https://www.instagram.com/reel/DXQBn7oDAw4/",
+        "96e62c57951aedd8",
+        "studies",
+        3634
+       ],
+       "DZxWZp5tzs4.md": [
+        "Gemini answer: DZxWZp5tzs4",
+        "Piece: https://www.instagram.com/reel/DZxWZp5tzs4/",
+        "7b959a6402e9fcc9",
+        "studies",
+        4095
+       ],
+       "DdMD1h8OKuP.md": [
+        "Gemini answer: DdMD1h8OKuP",
+        "Piece: https://www.instagram.com/reel/DdMD1h8OKuP/",
+        "a08366b36a60adac",
+        "studies",
+        4174
+       ],
+       "Ddb5fOgyJa_.md": [
+        "Gemini answer: Ddb5fOgyJa_",
+        "Piece: https://www.instagram.com/reel/Ddb5fOgyJa_/",
+        "abc84f360b2e3004",
+        "studies",
+        3443
+       ],
+       "DeHUHOwOJFf.md": [
+        "Gemini answer: DeHUHOwOJFf",
+        "Piece: https://www.instagram.com/reel/DeHUHOwOJFf/",
+        "eabe85b32b4cd057",
+        "studies",
+        3503
+       ]
+      },
+      "pending.md": [
+       "reference-filmmaker: pending",
+       "None. Every pulled piece was viewed.",
+       "671940e3ad7d8ce7",
+       "studies",
+       69
+      ]
+     },
+     "reference-realtor": {
+      "cost.md": [
+       "reference-realtor: cost log",
+       "Gemini 4 Hydrogen via the relay, 2026-12-10. US...",
+       "7b2d5670fa00ac2a",
+       "studies",
+       1194
+      ],
+      "gemini": {
+       "DYew3pYN9Gs.md": [
+        "Gemini answer: DYew3pYN9Gs",
+        "Piece: https://www.instagram.com/reel/DYew3pYN9Gs/",
+        "1148032eabe85a62",
+        "studies",
+        3869
+       ],
+       "DZm31v0uHAd.md": [
+        "Gemini answer: DZm31v0uHAd",
+        "Piece: https://www.instagram.com/reel/DZm31v0uHAd/",
+        "9ad7d36302320e3c",
+        "studies",
+        3646
+       ],
+       "DaSpfEIOiYv.md": [
+        "Gemini answer: DaSpfEIOiYv",
+        "Piece: https://www.instagram.com/reel/DaSpfEIOiYv/",
+        "666934b3857b481f",
+        "studies",
+        4241
+       ],
+       "De9PkcXNJjF.md": [
+        "Gemini answer: De9PkcXNJjF",
+        "Piece: https://www.instagram.com/reel/De9PkcXNJjF/",
+        "f2392f22bf4f405f",
+        "studies",
+        3979
+       ],
+       "De_5OSnOKKA.md": [
+        "Gemini answer: De_5OSnOKKA",
+        "Piece: https://www.instagram.com/reel/De_5OSnOKKA/",
+        "c5e3edc89e1ae87c",
+        "studies",
+        4047
+       ],
+       "DezC2ORuv7-.md": [
+        "Gemini answer: DezC2ORuv7-",
+        "Piece: https://www.instagram.com/reel/DezC2ORuv7-/",
+        "2e58e21583a8aac4",
+        "studies",
+        3209
+       ],
+       "Df4m4fquZoI.md": [
+        "Gemini answer: Df4m4fquZoI",
+        "Piece: https://www.instagram.com/reel/Df4m4fquZoI/",
+        "46a4ea4a9718b954",
+        "studies",
+        4314
+       ],
+       "DfPfk53O7FM.md": [
+        "Gemini answer: DfPfk53O7FM",
+        "Piece: https://www.instagram.com/reel/DfPfk53O7FM/",
+        "5d9419f3d3e067fc",
+        "studies",
+        4330
+       ],
+       "DfXUy3RuFtl.md": [
+        "Gemini answer: DfXUy3RuFtl",
+        "Piece: https://www.instagram.com/reel/DfXUy3RuFtl/",
+        "f50e66ee48b286f4",
+        "studies",
+        3037
+       ],
+       "Dfhdj5vuISr.md": [
+        "Gemini answer: Dfhdj5vuISr",
+        "Piece: https://www.instagram.com/reel/Dfhdj5vuISr/",
+        "b089f06430a35256",
+        "studies",
+        4178
+       ],
+       "DfkBM9XuE_L.md": [
+        "Gemini answer: DfkBM9XuE_L",
+        "Piece: https://www.instagram.com/reel/DfkBM9XuE_L/",
+        "34048d7a01981792",
+        "studies",
+        4389
+       ],
+       "Dfmgrc0uw1h.md": [
+        "Gemini answer: Dfmgrc0uw1h",
+        "Piece: https://www.instagram.com/reel/Dfmgrc0uw1h/",
+        "d4fd77b459d0fd15",
+        "studies",
+        4887
+       ],
+       "DfpMAuHuAi7.md": [
+        "Gemini answer: DfpMAuHuAi7",
+        "Piece: https://www.instagram.com/reel/DfpMAuHuAi7/",
+        "4d1845e3a2bb7a59",
+        "studies",
+        3947
+       ],
+       "Dfuaqk_OcdY.md": [
+        "Gemini answer: Dfuaqk_OcdY",
+        "Piece: https://www.instagram.com/reel/Dfuaqk_OcdY/",
+        "24c04aceebcd76f6",
+        "studies",
+        3647
+       ],
+       "Dfzlf6PudPi.md": [
+        "Gemini answer: Dfzlf6PudPi",
+        "Piece: https://www.instagram.com/reel/Dfzlf6PudPi/",
+        "e68d4df9a255d5ea",
+        "studies",
+        4172
+       ],
+       "DgFi6OFBHuV.md": [
+        "Gemini answer: DgFi6OFBHuV",
+        "Piece: https://www.instagram.com/reel/DgFi6OFBHuV/",
+        "e1d59cf0fe566d8a",
+        "studies",
+        4472
+       ],
+       "DgIF7k_BvUh.md": [
+        "Gemini answer: DgIF7k_BvUh",
+        "Piece: https://www.instagram.com/reel/DgIF7k_BvUh/",
+        "fcb8c0791f50f950",
+        "studies",
+        3569
+       ],
+       "DgXiWnlhPpY.md": [
+        "Gemini answer: DgXiWnlhPpY",
+        "Piece: https://www.instagram.com/reel/DgXiWnlhPpY/",
+        "87b05d74973f5645",
+        "studies",
+        3636
+       ],
+       "DgaG3fchp3J.md": [
+        "Gemini answer: DgaG3fchp3J",
+        "Piece: https://www.instagram.com/reel/DgaG3fchp3J/",
+        "d8814772e427e00c",
+        "studies",
+        3916
+       ],
+       "DgfQ9fzBA2k.md": [
+        "Gemini answer: DgfQ9fzBA2k",
+        "Piece: https://www.instagram.com/reel/DgfQ9fzBA2k/",
+        "34b977a13341dda6",
+        "studies",
+        4081
+       ],
+       "DgjGE83he0W.md": [
+        "Gemini answer: DgjGE83he0W",
+        "Piece: https://www.instagram.com/reel/DgjGE83he0W/",
+        "49a5a92493d6ab0a",
+        "studies",
+        2793
+       ],
+       "DgpozHgOipZ.md": [
+        "Gemini answer: DgpozHgOipZ",
+        "Piece: https://www.instagram.com/reel/DgpozHgOipZ/",
+        "38f4778abc7133e4",
+        "studies",
+        4207
+       ],
+       "Dgqx9F4Oq1p.md": [
+        "Gemini answer: Dgqx9F4Oq1p",
+        "Piece: https://www.instagram.com/reel/Dgqx9F4Oq1p/",
+        "834fcbc0ed45ab0c",
+        "studies",
+        3047
+       ],
+       "DgxWOs2Npse.md": [
+        "Gemini answer: DgxWOs2Npse",
+        "Piece: https://www.instagram.com/reel/DgxWOs2Npse/",
+        "389af13f34b4dba6",
+        "studies",
+        3811
+       ]
+      },
+      "pending.md": [
+       "reference-realtor: pending",
+       "None. Every pulled piece was viewed.",
+       "c5ea0b2bf25c56f4",
+       "studies",
+       67
+      ]
+     },
      "sony": {
       "cost.md": [
        "sony: cost log",
@@ -9811,6 +9226,595 @@
        ]
       }
      },
+     "uae-law-firm-a": {
+      "cost.md": [
+       "Cost log: uae-law-firm-a",
+       "ScrapeCreators: see summary file for the unit t...",
+       "c544ffc95365433e",
+       "studies",
+       3622
+      ],
+      "gemini": {
+       "C-CMjcuzCqo-v1.md": [
+        "C-CMjcuzCqo (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "a70792a04fe61271",
+        "studies",
+        1325
+       ],
+       "C-CMjcuzCqo.md": [
+        "C-CMjcuzCqo (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "30ac2689e71c73a4",
+        "studies",
+        2232
+       ],
+       "DBGGuu9ztgv.md": [
+        "DBGGuu9ztgv (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "482f69339874a2d4",
+        "studies",
+        2734
+       ],
+       "DBN1KRezZKn.md": [
+        "DBN1KRezZKn (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "a9a3db2f3b78e4f4",
+        "studies",
+        3036
+       ],
+       "DBqQPwtxbll.md": [
+        "DBqQPwtxbll (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "f8efa22587b9fab2",
+        "studies",
+        2906
+       ],
+       "DCOayTKye_s.md": [
+        "DCOayTKye_s (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "f6bf6112db1e47b7",
+        "studies",
+        3027
+       ],
+       "DCWcSV_RFwd-v1.md": [
+        "DCWcSV_RFwd (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "a46a2a33c9173c03",
+        "studies",
+        1564
+       ],
+       "DCWcSV_RFwd.md": [
+        "DCWcSV_RFwd (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "3ecc805ccda28f2b",
+        "studies",
+        2188
+       ],
+       "DE2a0yrzwGw-v1.md": [
+        "DE2a0yrzwGw (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "a129d02839e9d280",
+        "studies",
+        1669
+       ],
+       "DE2a0yrzwGw.md": [
+        "DE2a0yrzwGw (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "0bcd5aebc804898b",
+        "studies",
+        2364
+       ],
+       "DEAnC3yNf28-v1.md": [
+        "DEAnC3yNf28 (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "e1ba3deba93b89a8",
+        "studies",
+        1351
+       ],
+       "DEAnC3yNf28.md": [
+        "DEAnC3yNf28 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "104dd5204b24a72d",
+        "studies",
+        1988
+       ],
+       "DEQV90exEan-v1.md": [
+        "DEQV90exEan (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "317375b3dea14ab9",
+        "studies",
+        1682
+       ],
+       "DEQV90exEan.md": [
+        "DEQV90exEan (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "c3069d054727f9d8",
+        "studies",
+        2193
+       ],
+       "DGfCXc1Nc81.md": [
+        "DGfCXc1Nc81 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "c4de11d472531572",
+        "studies",
+        1552
+       ],
+       "DGhnJEEhMID.md": [
+        "DGhnJEEhMID (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "04b7b17c3d68a508",
+        "studies",
+        1745
+       ],
+       "DHQ8U9oTDsG.md": [
+        "DHQ8U9oTDsG (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "eedf7a0600fedec7",
+        "studies",
+        2481
+       ],
+       "DHnkHppRjwa.md": [
+        "DHnkHppRjwa (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "9bba01306585d29c",
+        "studies",
+        1775
+       ],
+       "DHvh5ArhXn3-v1.md": [
+        "DHvh5ArhXn3 (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "de32e0da73ebc77e",
+        "studies",
+        1433
+       ],
+       "DHvh5ArhXn3.md": [
+        "DHvh5ArhXn3 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "823473a88eec0cba",
+        "studies",
+        2309
+       ],
+       "DI29RDdsePs.md": [
+        "DI29RDdsePs (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "edd5f06ed78970cf",
+        "studies",
+        1571
+       ],
+       "DIdYCLuTxDR.md": [
+        "DIdYCLuTxDR (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "a6cea5e0e37402ce",
+        "studies",
+        1444
+       ],
+       "DIfyHVsx2cL-v1.md": [
+        "DIfyHVsx2cL (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "5251ce5ba6382105",
+        "studies",
+        1525
+       ],
+       "DIfyHVsx2cL.md": [
+        "DIfyHVsx2cL (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "864a9eb33bceea24",
+        "studies",
+        2722
+       ],
+       "DInghB1xTNo.md": [
+        "DInghB1xTNo (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "79fdcffd8a932b10",
+        "studies",
+        1653
+       ],
+       "DItNpDdB7Sk.md": [
+        "DItNpDdB7Sk (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "4d73beff6885b182",
+        "studies",
+        1672
+       ],
+       "DIxzvNaxYsp.md": [
+        "DIxzvNaxYsp (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "31e90e526e050dbd",
+        "studies",
+        2336
+       ],
+       "DJ3VNW1xPuw.md": [
+        "DJ3VNW1xPuw (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "805dbb2764f57cd5",
+        "studies",
+        1542
+       ],
+       "DJGMULnM-bJ.md": [
+        "DJGMULnM-bJ (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "2683e56332c55679",
+        "studies",
+        1500
+       ],
+       "DJoEHZ6xeKy-v1.md": [
+        "DJoEHZ6xeKy (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "b118c9de3b7ca015",
+        "studies",
+        1650
+       ],
+       "DJoEHZ6xeKy.md": [
+        "DJoEHZ6xeKy (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "1468b006387b538c",
+        "studies",
+        2197
+       ],
+       "DJqdK_Xh9I_.md": [
+        "DJqdK_Xh9I_ (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "0033390d8701b39c",
+        "studies",
+        2593
+       ],
+       "DK82nk5R9Q3-v1.md": [
+        "DK82nk5R9Q3 (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "46eff3a75a2e24b6",
+        "studies",
+        1793
+       ],
+       "DK82nk5R9Q3.md": [
+        "DK82nk5R9Q3 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "481307fde11930a1",
+        "studies",
+        2633
+       ],
+       "DKHUP7wRY75.md": [
+        "DKHUP7wRY75 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "58c646b20bf0f0ba",
+        "studies",
+        2186
+       ],
+       "DKL7lI0xjoM-v1.md": [
+        "DKL7lI0xjoM (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "5b1c74d1d45a22a0",
+        "studies",
+        1377
+       ],
+       "DKL7lI0xjoM.md": [
+        "DKL7lI0xjoM (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "ab0f8ed4b3744c8e",
+        "studies",
+        1702
+       ],
+       "DKi49GVRXlF-v1.md": [
+        "DKi49GVRXlF (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "e2923c7f247fe74c",
+        "studies",
+        1131
+       ],
+       "DKi49GVRXlF.md": [
+        "DKi49GVRXlF (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "e66d90dd5dd44d68",
+        "studies",
+        1449
+       ],
+       "DLCASJJR_1b-v1.md": [
+        "DLCASJJR_1b (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "0db432c54398d7fd",
+        "studies",
+        1320
+       ],
+       "DLCASJJR_1b.md": [
+        "DLCASJJR_1b (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "ab0dfdc5d922cf53",
+        "studies",
+        1617
+       ],
+       "DLO4L0zRog7-v1.md": [
+        "DLO4L0zRog7 (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "632cd65641c172d9",
+        "studies",
+        1613
+       ],
+       "DLO4L0zRog7.md": [
+        "DLO4L0zRog7 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "5bedd9d02980c0dd",
+        "studies",
+        2334
+       ],
+       "DLWmjcox60X-v1.md": [
+        "DLWmjcox60X (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "c9f019f626f76cad",
+        "studies",
+        1274
+       ],
+       "DLWmjcox60X.md": [
+        "DLWmjcox60X (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "d8d28e01e97bc6a3",
+        "studies",
+        1761
+       ],
+       "DLY9snHBqXi-v1.md": [
+        "DLY9snHBqXi (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "11fa162b0146c345",
+        "studies",
+        1322
+       ],
+       "DLY9snHBqXi.md": [
+        "DLY9snHBqXi (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "1bcfaaee2617911f",
+        "studies",
+        1497
+       ],
+       "DTWK3JdkzRL-v1.md": [
+        "DTWK3JdkzRL (first pass, video)",
+        "Gemini answer, unedited, as JSON.",
+        "846cf1b1d12b8468",
+        "studies",
+        1586
+       ],
+       "DTWK3JdkzRL.md": [
+        "DTWK3JdkzRL (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "05ba27d8875a0bd8",
+        "studies",
+        2424
+       ]
+      }
+     },
+     "uae-law-firm-b": {
+      "cost.md": [
+       "Cost log: uae-law-firm-b",
+       "ScrapeCreators: see summary file for the unit t...",
+       "0555cf84872da5c1",
+       "studies",
+       2488
+      ],
+      "gemini": {
+       "DZ_zVetDs2r.md": [
+        "DZ_zVetDs2r (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "b06e7975fd17af6e",
+        "studies",
+        1744
+       ],
+       "DaCSaZDDr3G.md": [
+        "DaCSaZDDr3G (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "d650d312a49b205c",
+        "studies",
+        1986
+       ],
+       "Dbs836_ghaB.md": [
+        "Dbs836_ghaB (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "57cb19125a97e14c",
+        "studies",
+        1755
+       ],
+       "Df2EsNDDiVI.md": [
+        "Df2EsNDDiVI (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "59354b81a4467009",
+        "studies",
+        1712
+       ],
+       "Df4mo08DgwX.md": [
+        "Df4mo08DgwX (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "ea49d31abf113b9a",
+        "studies",
+        1606
+       ],
+       "Df6107bFmdU.md": [
+        "Df6107bFmdU (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "e62a75582af16642",
+        "studies",
+        2135
+       ],
+       "Df9rk9tlv3N.md": [
+        "Df9rk9tlv3N (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "d596d550b98e4c08",
+        "studies",
+        1555
+       ],
+       "DfCjrllikjy.md": [
+        "DfCjrllikjy (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "966c93c9736ce6e0",
+        "studies",
+        1910
+       ],
+       "DfHqra_lLbY.md": [
+        "DfHqra_lLbY (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "2ad80cd3321152a8",
+        "studies",
+        1910
+       ],
+       "DfO6fpkl0Q9.md": [
+        "DfO6fpkl0Q9 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "bf1cfcf9955a75c3",
+        "studies",
+        1873
+       ],
+       "DfUpenZEe3K.md": [
+        "DfUpenZEe3K (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "e6c1aaf7009355ae",
+        "studies",
+        1982
+       ],
+       "DfrMEHImD-I.md": [
+        "DfrMEHImD-I (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "9b362431f94b03bd",
+        "studies",
+        1903
+       ],
+       "DfzWvpoGKSZ.md": [
+        "DfzWvpoGKSZ (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "2e0808526220eb71",
+        "studies",
+        1748
+       ],
+       "DgAF4JqHMw3.md": [
+        "DgAF4JqHMw3 (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "58027fe01812731b",
+        "studies",
+        2079
+       ],
+       "DgFdejPFoQE.md": [
+        "DgFdejPFoQE (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "139178c5acbd3195",
+        "studies",
+        1603
+       ],
+       "DgNTDBsnHiN.md": [
+        "DgNTDBsnHiN (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "210834a2008a0694",
+        "studies",
+        1707
+       ],
+       "DgSC6_inGzu-v1.md": [
+        "DgSC6_inGzu (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "9a46455b02183191",
+        "studies",
+        1346
+       ],
+       "DgSC6_inGzu.md": [
+        "DgSC6_inGzu (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "695b5f83f6dc3a83",
+        "studies",
+        2100
+       ],
+       "DgXOohTHGMY-v1.md": [
+        "DgXOohTHGMY (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "99f1b91c9fd9b193",
+        "studies",
+        1347
+       ],
+       "DgXOohTHGMY.md": [
+        "DgXOohTHGMY (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "80ec01dca71f9de4",
+        "studies",
+        1642
+       ],
+       "DgaKOp8nGHY-v1.md": [
+        "DgaKOp8nGHY (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "538d9f02605df11c",
+        "studies",
+        1366
+       ],
+       "DgaKOp8nGHY.md": [
+        "DgaKOp8nGHY (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "8d7e63982e33fe35",
+        "studies",
+        1848
+       ],
+       "Dgb3KtlCJ8f-v1.md": [
+        "Dgb3KtlCJ8f (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "24a91394cd3ccb66",
+        "studies",
+        1148
+       ],
+       "Dgb3KtlCJ8f.md": [
+        "Dgb3KtlCJ8f (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "d3274be3e3d34957",
+        "studies",
+        1465
+       ],
+       "DgewuX_I5dk-v1.md": [
+        "DgewuX_I5dk (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "74ddff5f876d2df6",
+        "studies",
+        1261
+       ],
+       "DgewuX_I5dk.md": [
+        "DgewuX_I5dk (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "3a256e7bc008fef7",
+        "studies",
+        1675
+       ],
+       "DgkEZRUGAjz-v1.md": [
+        "DgkEZRUGAjz (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "5c8009450248a09b",
+        "studies",
+        1169
+       ],
+       "DgkEZRUGAjz.md": [
+        "DgkEZRUGAjz (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "e8e04f81627e76bb",
+        "studies",
+        1854
+       ],
+       "DgsIcKKnLeR-v1.md": [
+        "DgsIcKKnLeR (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "111332afe88e0291",
+        "studies",
+        1369
+       ],
+       "DgsIcKKnLeR.md": [
+        "DgsIcKKnLeR (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "85b0f6c347ca39f8",
+        "studies",
+        1894
+       ],
+       "DgxT2QQljdL-v1.md": [
+        "DgxT2QQljdL (first pass, image)",
+        "Gemini answer, unedited, as JSON.",
+        "f2aa21e5952f766c",
+        "studies",
+        1286
+       ],
+       "DgxT2QQljdL.md": [
+        "DgxT2QQljdL (second pass, full record)",
+        "Gemini answer, unedited, field by field.",
+        "7219240a95942f02",
+        "studies",
+        1395
+       ]
+      }
+     },
      "ufcmena": {
       "cost.md": [
        "@ufcmena: cost log",
@@ -10038,152 +10042,106 @@
         3252
        ]
       }
-     },
-     "zouhair_benghano": {
-      "cost.md": [
-       "zouhair_benghano: cost log",
-       "Gemini 4 Hydrogen via the relay, 2026-12-10. US...",
-       "8320946aea2740b6",
-       "studies",
-       953
-      ],
-      "gemini": {
-       "CSxoGw3Ijej.md": [
-        "Gemini answer: CSxoGw3Ijej",
-        "Piece: https://www.instagram.com/reel/CSxoGw3Ijej/",
-        "4b541fd0c9f37508",
-        "studies",
-        3389
-       ],
-       "CXMXimllC6l.md": [
-        "Gemini answer: CXMXimllC6l",
-        "Piece: https://www.instagram.com/reel/CXMXimllC6l/",
-        "1a2b247e45625380",
-        "studies",
-        4191
-       ],
-       "Cet8OvjIlay.md": [
-        "Gemini answer: Cet8OvjIlay",
-        "Piece: https://www.instagram.com/reel/Cet8OvjIlay/",
-        "07fd968ea4bcdf5c",
-        "studies",
-        3580
-       ],
-       "Cgo92isjbd8.md": [
-        "Gemini answer: Cgo92isjbd8",
-        "Piece: https://www.instagram.com/reel/Cgo92isjbd8/",
-        "a3e566debae797f8",
-        "studies",
-        3678
-       ],
-       "Chkg80HFKU4.md": [
-        "Gemini answer: Chkg80HFKU4",
-        "Piece: https://www.instagram.com/reel/Chkg80HFKU4/",
-        "bf9e66b353ecf972",
-        "studies",
-        3960
-       ],
-       "Ci3IilJoppZ.md": [
-        "Gemini answer: Ci3IilJoppZ",
-        "Piece: https://www.instagram.com/reel/Ci3IilJoppZ/",
-        "86266956f2cd0f27",
-        "studies",
-        3767
-       ],
-       "Cnp-BYYIpbf.md": [
-        "Gemini answer: Cnp-BYYIpbf",
-        "Piece: https://www.instagram.com/reel/Cnp-BYYIpbf/",
-        "5b1ddb6ef788b07c",
-        "studies",
-        4804
-       ],
-       "DDzSkpzoIoX.md": [
-        "Gemini answer: DDzSkpzoIoX",
-        "Piece: https://www.instagram.com/reel/DDzSkpzoIoX/",
-        "38fa1d24e853395f",
-        "studies",
-        3562
-       ],
-       "DO6hnySDc_3.md": [
-        "Gemini answer: DO6hnySDc_3",
-        "Piece: https://www.instagram.com/reel/DO6hnySDc_3/",
-        "f4d2ec3ac8de505f",
-        "studies",
-        3227
-       ],
-       "DQ1_ahPDXfn.md": [
-        "Gemini answer: DQ1_ahPDXfn",
-        "Piece: https://www.instagram.com/reel/DQ1_ahPDXfn/",
-        "33a871d87caa399e",
-        "studies",
-        3496
-       ],
-       "DQUyVjhjg8E.md": [
-        "Gemini answer: DQUyVjhjg8E",
-        "Piece: https://www.instagram.com/reel/DQUyVjhjg8E/",
-        "b4aeafb4bc7cc5d9",
-        "studies",
-        5572
-       ],
-       "DS9zionDVe8.md": [
-        "Gemini answer: DS9zionDVe8",
-        "Piece: https://www.instagram.com/reel/DS9zionDVe8/",
-        "7282652e6f90f090",
-        "studies",
-        3340
-       ],
-       "DWrKYmIjQBH.md": [
-        "Gemini answer: DWrKYmIjQBH",
-        "Piece: https://www.instagram.com/reel/DWrKYmIjQBH/",
-        "a678c405eca9a008",
-        "studies",
-        5141
-       ],
-       "DXQBn7oDAw4.md": [
-        "Gemini answer: DXQBn7oDAw4",
-        "Piece: https://www.instagram.com/reel/DXQBn7oDAw4/",
-        "96e62c57951aedd8",
-        "studies",
-        3634
-       ],
-       "DZxWZp5tzs4.md": [
-        "Gemini answer: DZxWZp5tzs4",
-        "Piece: https://www.instagram.com/reel/DZxWZp5tzs4/",
-        "7b959a6402e9fcc9",
-        "studies",
-        4095
-       ],
-       "DdMD1h8OKuP.md": [
-        "Gemini answer: DdMD1h8OKuP",
-        "Piece: https://www.instagram.com/reel/DdMD1h8OKuP/",
-        "a08366b36a60adac",
-        "studies",
-        4174
-       ],
-       "Ddb5fOgyJa_.md": [
-        "Gemini answer: Ddb5fOgyJa_",
-        "Piece: https://www.instagram.com/reel/Ddb5fOgyJa_/",
-        "abc84f360b2e3004",
-        "studies",
-        3443
-       ],
-       "DeHUHOwOJFf.md": [
-        "Gemini answer: DeHUHOwOJFf",
-        "Piece: https://www.instagram.com/reel/DeHUHOwOJFf/",
-        "eabe85b32b4cd057",
-        "studies",
-        3503
-       ]
-      },
-      "pending.md": [
-       "zouhair_benghano: pending",
-       "None. Every pulled piece was viewed.",
-       "6bbc6f0a1a6d96e3",
-       "studies",
-       66
-      ]
      }
     },
+    "reference-filmmaker-pieces-1.md": [
+     "reference-filmmaker: piece records, part 1 of 5",
+     "Each record is one pulled piece, watched or loo...",
+     "49d390ddec6a81a8",
+     "studies",
+     16005
+    ],
+    "reference-filmmaker-pieces-2.md": [
+     "reference-filmmaker: piece records, part 2 of 5",
+     "Each record is one pulled piece, watched or loo...",
+     "fa4a487f1b90e6a9",
+     "studies",
+     16326
+    ],
+    "reference-filmmaker-pieces-3.md": [
+     "reference-filmmaker: piece records, part 3 of 5",
+     "Each record is one pulled piece, watched or loo...",
+     "bc59292c07433844",
+     "studies",
+     13043
+    ],
+    "reference-filmmaker-pieces-4.md": [
+     "reference-filmmaker: piece records, part 4 of 5",
+     "Each record is one pulled piece, watched or loo...",
+     "6898b1d8b5148564",
+     "studies",
+     16998
+    ],
+    "reference-filmmaker-pieces-5.md": [
+     "reference-filmmaker: piece records, part 5 of 5",
+     "Each record is one pulled piece, watched or loo...",
+     "0463e3c953f0164f",
+     "studies",
+     11806
+    ],
+    "reference-filmmaker.md": [
+     "reference-filmmaker: benchmark (reels, a filmma...",
+     "Read 2026-12-10 from public Instagram data (Scr...",
+     "80d4d306b1416866",
+     "studies",
+     5937
+    ],
+    "reference-realtor-pieces-1.md": [
+     "reference-realtor: piece records, part 1 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "09387f71fca6de0c",
+     "studies",
+     14705
+    ],
+    "reference-realtor-pieces-2.md": [
+     "reference-realtor: piece records, part 2 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "d84aa351fd77bc05",
+     "studies",
+     16007
+    ],
+    "reference-realtor-pieces-3.md": [
+     "reference-realtor: piece records, part 3 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "afbfc0d2e9cd5891",
+     "studies",
+     13692
+    ],
+    "reference-realtor-pieces-4.md": [
+     "reference-realtor: piece records, part 4 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "e3a8ee79a6719730",
+     "studies",
+     13155
+    ],
+    "reference-realtor-pieces-5.md": [
+     "reference-realtor: piece records, part 5 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "ed2c6656e6af3d51",
+     "studies",
+     16802
+    ],
+    "reference-realtor-pieces-6.md": [
+     "reference-realtor: piece records, part 6 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "825ba11552faa833",
+     "studies",
+     16384
+    ],
+    "reference-realtor-pieces-7.md": [
+     "reference-realtor: piece records, part 7 of 7",
+     "Each record is one pulled piece, watched or loo...",
+     "7deaebd28cc0ae78",
+     "studies",
+     8078
+    ],
+    "reference-realtor.md": [
+     "reference-realtor: benchmark (BM4, real estate,...",
+     "Read 2026-12-10 from public Instagram data (Scr...",
+     "eb58127791ae9feb",
+     "studies",
+     7512
+    ],
     "repos": {
      "AtlasCloudAI-awesome-seedance-2.5-prompts-skills.md": [
       "AtlasCloudAI/awesome-seedance-2.5-prompts-skills",
@@ -10720,9 +10678,9 @@
     "standard.md": [
      "The minimum standard from the 25 reference acco...",
      "The owner set 25 Instagram accounts as the mini...",
-     "33ea8c96efdf4a1c",
+     "68fd26c25428f512",
      "studies",
-     12287
+     12277
     ],
     "starbucksuae-pieces-2.md": [
      "Pieces: starbucksuae (part 2 of 8)",
@@ -10793,6 +10751,90 @@
      "8b2f76a80cbae5e6",
      "studies",
      3597
+    ],
+    "uae-law-firm-a-pieces-1.md": [
+     "uae-law-firm-a: piece records 1 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "d6a40406a3922d7e",
+     "studies",
+     12021
+    ],
+    "uae-law-firm-a-pieces-2.md": [
+     "uae-law-firm-a: piece records 2 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "ebca36fd9702e3e8",
+     "studies",
+     11319
+    ],
+    "uae-law-firm-a-pieces-3.md": [
+     "uae-law-firm-a: piece records 3 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "ce89a5b79cb8025b",
+     "studies",
+     11100
+    ],
+    "uae-law-firm-a-pieces-4.md": [
+     "uae-law-firm-a: piece records 4 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "225c3b72ea4b4edd",
+     "studies",
+     10872
+    ],
+    "uae-law-firm-a-pieces-5.md": [
+     "uae-law-firm-a: piece records 5 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "d9abddb14100396e",
+     "studies",
+     14765
+    ],
+    "uae-law-firm-a-pieces-6.md": [
+     "uae-law-firm-a: piece records 6 of 6",
+     "Every piece pulled, opened one by one through t...",
+     "c6453965d91388a9",
+     "studies",
+     8175
+    ],
+    "uae-law-firm-a.md": [
+     "uae-law-firm-a: [Lawyer A] and Associates",
+     "Study date 2026-12-10. Public data only (Scrape...",
+     "6822457e5086f5b5",
+     "studies",
+     7045
+    ],
+    "uae-law-firm-b-pieces-1.md": [
+     "uae-law-firm-b: piece records 1 of 4",
+     "Every piece pulled, opened one by one through t...",
+     "49640762efb8b4a5",
+     "studies",
+     9796
+    ],
+    "uae-law-firm-b-pieces-2.md": [
+     "uae-law-firm-b: piece records 2 of 4",
+     "Every piece pulled, opened one by one through t...",
+     "5282049c4fa6e95e",
+     "studies",
+     10300
+    ],
+    "uae-law-firm-b-pieces-3.md": [
+     "uae-law-firm-b: piece records 3 of 4",
+     "Every piece pulled, opened one by one through t...",
+     "472f9ae82ac7d645",
+     "studies",
+     10797
+    ],
+    "uae-law-firm-b-pieces-4.md": [
+     "uae-law-firm-b: piece records 4 of 4",
+     "Every piece pulled, opened one by one through t...",
+     "002a331c7a695419",
+     "studies",
+     10969
+    ],
+    "uae-law-firm-b.md": [
+     "uae-law-firm-b: [Lawyer B] Advocates",
+     "Study date 2026-12-10. Public data only (Scrape...",
+     "e64ea503ee5fd044",
+     "studies",
+     5693
     ],
     "ufcmena-pieces-1.md": [
      "@ufcmena: piece records (1 of 6)",
@@ -10995,87 +11037,45 @@
      "ws1-hooks-first-seconds.md": [
       "Benchmark WS1: hooks and the first seconds",
       "Verified: 2026-12-11. Unit WS1, round 16. Study...",
-      "56524661b4686985",
+      "99848a2ad2b9da70",
       "studies",
-      12653
+      10315
      ],
      "ws2-story-for-ads.md": [
       "WS2: story for ads (6, 15, 30, 60 seconds and l...",
       "Unit WS2, round 16. Read 2026-12-11. Scope: sto...",
-      "638441c9ad7b800a",
+      "c27ee30b5ab17d32",
       "studies",
-      14123
+      11294
      ],
      "ws3-direct-response.md": [
       "WS3: direct response and persuasion",
       "Study for round 16 (`docs/briefs/round-16.md`,...",
-      "3ca2fc9a19fd7dfc",
+      "fff31c8810a23260",
       "studies",
-      14878
+      12783
      ],
      "ws4-arabic-gulf-copy.md": [
       "WS4: Arabic and Gulf copy, what the best source...",
       "Unit WS4, round 16. Studied 2026-12-11. Reads t...",
-      "4a16ab93bcd5daca",
+      "c958837459fa47a9",
       "studies",
-      15699
+      13122
      ],
      "ws5-creator-founder-scripts.md": [
       "Benchmark: scripts for creators and founders (W...",
       "Read on 2026-12-11. Rule used: platform pages b...",
-      "bcad3a46c388a2cf",
+      "b6f64693561040ce",
       "studies",
-      19669
+      17564
      ]
-    },
-    "zouhair_benghano-pieces-1.md": [
-     "zouhair_benghano: piece records, part 1 of 5",
-     "Each record is one pulled piece, watched or loo...",
-     "f95e889ec9ae2b70",
-     "studies",
-     16002
-    ],
-    "zouhair_benghano-pieces-2.md": [
-     "zouhair_benghano: piece records, part 2 of 5",
-     "Each record is one pulled piece, watched or loo...",
-     "719366c04800de0d",
-     "studies",
-     16323
-    ],
-    "zouhair_benghano-pieces-3.md": [
-     "zouhair_benghano: piece records, part 3 of 5",
-     "Each record is one pulled piece, watched or loo...",
-     "8bb6de1b1ec8c747",
-     "studies",
-     13040
-    ],
-    "zouhair_benghano-pieces-4.md": [
-     "zouhair_benghano: piece records, part 4 of 5",
-     "Each record is one pulled piece, watched or loo...",
-     "bd6507b45f487078",
-     "studies",
-     16995
-    ],
-    "zouhair_benghano-pieces-5.md": [
-     "zouhair_benghano: piece records, part 5 of 5",
-     "Each record is one pulled piece, watched or loo...",
-     "014b7aea907315ea",
-     "studies",
-     11803
-    ],
-    "zouhair_benghano.md": [
-     "zouhair_benghano: benchmark (reels, a filmmaker...",
-     "Read 2026-12-10 from public Instagram data (Scr...",
-     "6033ab2244ed659c",
-     "studies",
-     5931
-    ]
+    }
    },
    "ledger": {
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "cd69b8181e2962f8",
+     "e5e726845f8599f6",
      "order-steps",
      30416
     ]
@@ -11823,63 +11823,56 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "1d5eb95879fda1c2",
+     "26ed1282e904acb5",
      "rules",
      5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
      "Auto-created ads and auto-set targeting",
-     "dff7d15025454852",
+     "6ba4b0be8ced9c7f",
      "rules",
-     5055
+     4991
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Research pull rules.",
-     "24417b3b99b53e13",
+     "Reminder and invitation templates.",
+     "8eb203a75545095e",
      "rules",
-     8109
+     8103
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the client.",
-     "7b96756384884067",
+     "Performed by: the person the held item names.",
+     "617058f4cb1b5299",
      "rules",
-     9470
+     9703
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept needs brand-guidelines (si...",
-     "96769a7a21ab2092",
+     "Row: website-copy needs arabic-brand-sheet (sig...",
+     "207f561a57d47f7b",
      "rules",
-     9489
+     9211
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: once.",
-     "3abb204c1862d61c",
+     "Service: always. Cadence: quarterly.",
+     "70dc93d86d4660c1",
      "rules",
-     8336
+     8534
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: paid. Cadence: quarterly.",
-     "cc4ea13e518923b8",
+     "Service: paid. Cadence: weekly.",
+     "054b3bc97a7a5598",
      "rules",
-     8380
-    ],
-    "product-policy-9.md": [
-     "The product policy map, part 9",
-     "Service: standalone. Cadence: weekly.",
-     "4b3664a9b2f39e3b",
-     "rules",
-     218
+     8035
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "c9dc7cc33d5c7f39",
+     "9364595dbdafcf2e",
      "rules",
      9677
     ],
@@ -11991,9 +11984,9 @@
     "skill-matrix-crm-email-specialist.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "5bd4aee772d7c77c",
+     "87fc09345a3b4895",
      "craft",
-     16098
+     15379
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
@@ -12124,9 +12117,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "1ea762036397b9c7",
+     "d12d824dc8937d6a",
      "craft",
-     35072
+     35026
     ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
@@ -12204,9 +12197,9 @@
    "product-names.json": [
     "product-names.json",
     "\"ledger\": [\"4sv\", \"4sw\"],",
-    "babe755534735586",
+    "072f7eca86d6b024",
     "rules",
-    1463
+    1493
    ],
    "service-scope.json": [
     "service-scope.json",
@@ -17905,9 +17898,9 @@
     "labour-and-admin-dates.md": [
      "Labour law and corporate-administration dates:...",
      "Verified: 2026-12-14",
-     "75550d444a4b3ef6",
+     "23f1a9f409715a26",
      "craft",
-     4126
+     4152
     ],
     "licence-record.md": [
      "The licence record: what to log for every asset",
@@ -20059,9 +20052,9 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "ce2b336616e32a69",
+      "1289698588f4b855",
       "studies",
-      12695
+      12660
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
@@ -20087,16 +20080,16 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "03a5cac9497eae9a",
+      "c39cc593bbb6f77e",
       "craft",
-      8668
+      8340
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "4c5102dde2357b9d",
+      "55c00de5b8ec0718",
       "craft",
-      13752
+      13687
      ],
      "service-route-lines.md": [
       "Service route lines",
@@ -20136,9 +20129,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "72909a035b62240a",
+      "5277fa6615054c92",
       "craft",
-      7085
+      7061
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -21605,10 +21598,10 @@
    "crm-email-specialist": {
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
-     "campaign is offered or sent (4uf); only order s...",
-     "86f670298809ae6e",
+     "tool.** We send nothing to a client's customers...",
+     "a48e7944846b9c50",
      "craft",
-     14658
+     13260
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -21628,9 +21621,9 @@
      "incident-containment.md": [
       "Checklist: incident containment",
       "Use from the first minute of a mis-send or deli...",
-      "4d172044d71bed1b",
+      "6f949816f582d41c",
       "review-bar",
-      2227
+      2178
      ],
      "pre-send.md": [
       "Checklist: pre-send",
@@ -21641,19 +21634,19 @@
      ],
      "signoff-review.md": [
       "Checklist: sign-off review (performance lead)",
-      "Use when reviewing a `lifecycle-map` or `email-...",
-      "e7a3ce0083b9f2da",
+      "Use when reviewing a `lifecycle-map` before the",
+      "eb0de9d7c719eb39",
       "review-bar",
-      1120
+      1100
      ]
     },
     "examples": {
      "daleel-renewal-email.md": [
-      "Email or WhatsApp campaign build sheet (`email-...",
+      "Email or WhatsApp campaign build sheet",
       "one sheet per message of an automated flow.",
-      "05e67b318f87e23c",
+      "7bce4f67fe167ffc",
       "studies",
-      5225
+      5206
      ],
      "fanar-micro-budget.md": [
       "90-day plan: Fanar Tailoring, Ajman (fictional)",
@@ -21665,9 +21658,9 @@
      "raha-kids-launch-send.md": [
       "Launch send plan: Raha Kids, \"School Week\" (f...",
       "(LEDGER 4a); the agent sends nothing",
-      "cac2e1c0282a66d5",
+      "99744f2011b7840c",
       "studies",
-      7347
+      7292
      ],
      "rimal-assessment-lifecycle.md": [
       "Lifecycle assessment (`assessment-lifecycle`)",
@@ -21691,11 +21684,11 @@
       6709
      ],
      "sahaab-whatsapp-campaign.md": [
-      "Email or WhatsApp campaign build sheet (`email-...",
+      "Email or WhatsApp campaign build sheet",
       "approval in the project folder",
-      "b42f721a7f5ca0b7",
+      "6f2ef55d7bb9ee64",
       "studies",
-      5503
+      5484
      ],
      "tharwa-nurture-scoring.md": [
       "Lifecycle map (`lifecycle-map`)",
@@ -21723,9 +21716,9 @@
      "chatbots-ai-replies.md": [
       "Framework: chatbots and AI replies",
       "Verified: 2026-12-06",
-      "72e140e5b743cc01",
+      "c6f0875190b1a953",
       "craft",
-      3157
+      3107
      ],
      "conversions-to-ad-platforms.md": [
       "Framework: sending CRM outcomes back to ad plat...",
@@ -21828,9 +21821,9 @@
      "health-reminders-recycled-numbers.md": [
       "Health reminders on WhatsApp and SMS, and recyc...",
       "Verified: 2026-12-13",
-      "60aa4e2e30bbe366",
+      "87efeea2462c9902",
       "craft",
-      4159
+      4053
      ],
      "inline-images-cid.md": [
       "Inline images: Content-ID and the `cid:` reference",
@@ -21947,9 +21940,9 @@
      "whatsapp-cost-model.md": [
       "Framework: WhatsApp cost model",
       "Verified: 2026-12-14 (rules; UAE rates read tha...",
-      "3b4273d522b525c6",
+      "99efe5ed2dd6a89b",
       "craft",
-      14075
+      14059
      ]
     },
     "library": {
@@ -21964,23 +21957,23 @@
       "chatbot-voice-callback.md": [
        "Chatbot design, voice and callback",
        "Verified: 2026-12-14",
-       "3d4a5ca324b542ad",
+       "d8d8bd23d7e7f970",
        "studies",
-       6865
+       6810
       ],
       "choosing-channel-and-flows.md": [
        "Choosing the channel, the flow set and recordin...",
        "Verified: 2026-12-14",
-       "8d17bf203c1dc988",
+       "fc0a94f859e778a6",
        "studies",
-       4894
+       4898
       ],
       "crm-calendar-uae.md": [
        "CRM send calendar for the UAE: windows, holiday...",
        "Verified: 2026-12-14",
-       "a6c50b91058e41aa",
+       "e3f306ac3fa1f066",
        "studies",
-       6436
+       6389
       ],
       "index.md": [
        "E3 index: UAE content rules for the CRM and ema...",
@@ -22022,9 +22015,9 @@
       "build-and-test-an-email.md": [
        "Playbook: build, test and hand in an email",
        "Verified: 2026-12-13",
-       "f2e0355168cf6e80",
+       "e4db5979bca7529b",
        "studies",
-       2925
+       2847
       ],
       "build-najd-dates-eid-email.md": [
        "Example: Najd Dates, a bilingual Eid gift-box e...",
@@ -22169,9 +22162,9 @@
       "whatsapp-template-api.md": [
        "WhatsApp template API: fields, limits, categori...",
        "Verified: 2026-12-13; fundamentals, limits, pac...",
-       "8d6a493853c345a7",
+       "1d9fee9159cbfd2f",
        "studies",
-       7293
+       7230
       ],
       "wire-a-crm-flow.md": [
        "Playbook: wire a lead from form to CRM to first...",
@@ -22200,16 +22193,16 @@
      "assess-from-outside.md": [
       "Playbook: assess a new client from outside",
       "Trigger: the client brief is signed, a site add...",
-      "495603728d665a59",
+      "4552a3a5cc4aa604",
       "craft",
-      6014
+      5986
      ],
      "consent-and-preferences.md": [
       "Playbook: consent, preferences and unsubscribes",
       "Verified: 2026-12-06",
-      "3ea17ef37d637a6c",
+      "50c46e89b34d2394",
       "craft",
-      4332
+      4284
      ],
      "core-flows.md": [
       "Playbook: core e-commerce flows",
@@ -22228,37 +22221,16 @@
      "deliverability.md": [
       "Playbook: deliverability",
       "Verified: 2026-12-06",
-      "bdb5422c49c5f9b8",
+      "5c42425ed52048e5",
       "craft",
-      6320
+      6300
      ],
      "dm-funnels.md": [
       "Playbook: social commerce and DM funnels",
       "and DM replies are sold inside paid ads: within...",
-      "682d03d7eef113a2",
+      "7bd48aeec57c9033",
       "craft",
-      9197
-     ],
-     "email-campaign.md": [
-      "Playbook: plan, build, check and send an email...",
-      "is planned, quoted or sent for anyone.",
-      "a9fab1f8e8b842e8",
-      "craft",
-      4403
-     ],
-     "incident-misend-deliverability.md": [
-      "Playbook: mis-send and deliverability incidents",
-      "Verified: 2026-12-10",
-      "42207f2f8c554116",
-      "craft",
-      14038
-     ],
-     "launch-send.md": [
-      "Playbook: the flagship launch send on a new pla...",
-      "Verified: 2026-12-11",
-      "351e9b1bbb82006e",
-      "craft",
-      5207
+      9173
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
@@ -22277,30 +22249,30 @@
      "lifecycle-map.md": [
       "Playbook: map the lifecycle",
       "Trigger: a new client, a new offer or channel,...",
-      "c8a0995f83dc234c",
+      "12678c46f9177c6e",
       "craft",
-      7098
+      7091
      ],
      "lifecycle-report.md": [
       "Playbook: the monthly lifecycle report",
       "Trigger: the first five working days of each mo...",
-      "622904a442fdf87e",
+      "f273cbede97513ba",
       "craft",
-      5853
+      5810
      ],
      "mentoring-governance.md": [
       "Playbook: mentoring, training and governance",
       "Verified: 2026-12-10",
-      "ec616c62330d297c",
+      "b8a256f8cc510586",
       "craft",
-      6749
+      6682
      ],
      "platform-build-handoff.md": [
       "Playbook: from the build sheet to the client's...",
       "Verified: 2026-12-10",
-      "66aafbd8f3326427",
+      "9fe1c69ce70bcf44",
       "order-steps",
-      5024
+      5004
      ],
      "platform-migration.md": [
       "Playbook: move to a new sending platform",
@@ -22344,34 +22316,20 @@
       "craft",
       4390
      ],
-     "sms-marketing.md": [
-      "Playbook: SMS marketing",
-      "Verified: 2026-12-06",
-      "acc884b58a6f507a",
-      "craft",
-      4416
-     ],
      "upgrade-flow.md": [
       "Playbook: upgrade and free-to-paid flow",
       "Verified: 2026-12-10",
-      "e462ac69f9997978",
+      "011747d9a910b942",
       "craft",
-      4289
-     ],
-     "whatsapp-marketing.md": [
-      "Playbook: WhatsApp marketing",
-      "is planned, quoted or sent for anyone.",
-      "22e26ef96e06d66b",
-      "craft",
-      9261
+      4236
      ]
     },
     "sources.md": [
      "Sources",
      "day of the quote, never copied into the pack",
-     "5548605cabeb2e4b",
+     "e55d6786f8e163d6",
      "studies",
-     98155
+     96146
     ],
     "templates": {
      "assessment-lifecycle.md": [
@@ -22406,9 +22364,9 @@
     "uae.md": [
      "UAE: what changes for the email, CRM and automa...",
      "Verified: 2026-12-13. Shared facts on people, c...",
-     "332479b45578c165",
+     "0bfef5b8c6ee02fe",
      "craft",
-     6817
+     6754
     ]
    },
    "cro-specialist": {
@@ -34772,9 +34730,9 @@
      "risk-controls.md": [
       "Risk controls: caps, alerts and the change log",
       "Verified: 2026-12-14 (Google bidding pages read...",
-      "bd778d00eb46ed97",
+      "5b988bb6f9b4f79b",
       "craft",
-      8958
+      8903
      ],
      "seasonality-auction.md": [
       "Seasonality adjustments and auction dynamics",
@@ -39655,9 +39613,9 @@
      "engagement-tactics.md": [
       "Engagement tactics and their honest limits",
       "Use when the client asks for more comments, sha...",
-      "db1e764c7d210959",
+      "786c857c45b7e2e0",
       "craft",
-      4043
+      4202
      ],
      "format-by-kpi.md": [
       "Format by KPI, and the promotion ceiling",
@@ -40274,9 +40232,9 @@
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
       "A complaint is spreading, a post contains an er...",
-      "cecbfd909c4cad11",
+      "11f2e1f3e58a1437",
       "craft",
-      7872
+      7873
      ],
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",
@@ -41240,9 +41198,9 @@
     "uae.md": [
      "The UAE angle",
      "Read for what the UAE changes in a sound design...",
-     "90b26edd9c049692",
+     "cf48aebcd63449fe",
      "craft",
-     5901
+     6023
     ]
    },
    "studio-catalogue": {
@@ -42519,9 +42477,9 @@
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "5af17e901b95f0d9",
+       "175301c1a96d4d04",
        "studies",
-       10492
+       10499
       ]
      },
      "social": {
@@ -45112,9 +45070,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "0fdbaebabd551db4",
+     "70d9be89a674562c",
      "craft",
-     3771
+     3784
     ],
     "background.md": [
      "Web blocks: background",
@@ -45140,9 +45098,9 @@
     "enums.md": [
      "Web block props and enums",
      "Generated by `npm run gen`. Do not edit by hand...",
-     "b6504301c5f99b4a",
+     "6d3f847d12b43c91",
      "craft",
-     10268
+     10402
     ],
     "form.md": [
      "Web blocks: form",
@@ -45168,9 +45126,9 @@
     "media.md": [
      "Web blocks: media",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "65a473eab2134721",
+     "aaaf21c8ac0ecfaf",
      "craft",
-     4387
+     5046
     ],
     "navigation.md": [
      "Web blocks: navigation",
@@ -45189,9 +45147,9 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "09b4451258521312",
+     "11b7bdb5ec578304",
      "rules",
-     31602
+     31889
     ],
     "scene.md": [
      "Web blocks: scene",

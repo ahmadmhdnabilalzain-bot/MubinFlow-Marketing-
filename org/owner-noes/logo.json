@@ -71,12 +71,14 @@
    "instead": [
     "a generated symbol, or the client's own file"
    ],
-   "gap": [
-    "the logo order still offers symbols from our code-drawn library; the",
-    "generated road replaces that list"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-logo-symbol"
+   "block": {
+    "file": "tools/lib/logo-routes.mjs",
+    "fn": "makeRoutes"
+   },
+   "attempt": {
+    "file": "tools/logo-symbol.test.mjs",
+    "test": "routes are refused when no picture maker is wired"
+   }
   }
  ]
 }

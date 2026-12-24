@@ -1225,5 +1225,63 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bk",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Amend the order with his words; a test fails when a product of this",
+   "site is marked live or coming soon in its brief, copy or page."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bm",
+  "grade": "partial",
+  "unit": "w-models-5-6",
+  "plan": [
+   "Move the app default and the guide check to the pair; a call to any",
+   "other name is refused before it is paid, with a test."
+  ],
+  "files": [
+   "packages/host-prod/src/config.ts",
+   "tools/lib/action-gaps.mjs",
+   "tools/model-ids.test.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bo",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "Sign version 11 with his words and open the new round; a test fails",
+   "when Projects or Insurance Brokers does not lead to the form."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bp",
+  "grade": "partial",
+  "unit": "w-own-site-go",
+  "plan": [
+   "File the pick with his words; a round of concepts cannot be",
+   "shown until a reader's check against the rules is on record."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

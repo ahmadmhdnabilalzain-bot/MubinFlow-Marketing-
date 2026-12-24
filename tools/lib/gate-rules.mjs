@@ -61,6 +61,15 @@ export function gateLines(g, ctx) {
       + 'run it.)');
 }
 
+/** A long list already printed by a gate above is named, not repeated. */
+function once(line, id, printed) {
+  return line.replace(/: ([^:;\[\]]{60,}?)(?=[;.]( |$))/g, (all, list) => {
+    if (printed.has(list)) return `: as under [${printed.get(list)}]`;
+    printed.set(list, id);
+    return all;
+  });
+}
+
 const HEAD = {
   maker: 'GATES code applies to your submission (printed from the gate '
     + 'code itself, am-40). Each one refuses the document. Run '
@@ -83,6 +92,9 @@ const HEAD = {
 /** The gate text of a step for its maker or its reviewer, generated
  * from the gates' data and the order (never written by hand). */
 export function gateBrief(artifact, ctx, who = 'maker') {
-  return `${HEAD[who]}\n${gatesOf(artifact).map((g) => gateLines(g,
-    { ...ctx, artifact })).join('\n')}`;
+  const printed = new Map();
+  return `${HEAD[who]}\n${gatesOf(artifact)
+    .filter((g) => g.applies?.(ctx.order) ?? true)
+    .map((g) => once(gateLines(g, { ...ctx, artifact }), g.id, printed))
+    .join('\n')}`;
 }

@@ -23,6 +23,7 @@ import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
+import { unrepeated } from './rule-binding.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -187,8 +188,7 @@ export function metered(inner, spec, deps, lc) {
     async (k) => {
       const said = [];
       const end = await barless(guideless(inner), said).run({ ...r, model,
-        system: withKnowledge(r.system, k),
-        first: withPassages(r.first, k) });
+        ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
@@ -197,6 +197,23 @@ export function metered(inner, spec, deps, lc) {
     });
     return got.answer;
   }) };
+}
+
+/** The system and first message of a call. The concept maker is sent
+ * nothing twice, and the sizes are printed: the system text is the part
+ * that stays the same between its calls, so the cache can serve it. */
+function sentOf(spec, r, k) {
+  const system = withKnowledge(r.system, k);
+  const all = withPassages(r.first, k);
+  if (spec.artifact !== 'website-concept' || barJudged(spec)) {
+    return { system, first: all };
+  }
+  const first = unrepeated(all, system);
+  console.log(`SIZE concept maker call: system ${system.length}, message ${
+    first.length} characters (${all.length - first.length} repeated left `
+    + `out); cacheable ${Math.round(100 * system.length
+      / (system.length + first.length))}%`);
+  return { system, first };
 }
 
 /** What a run's usage line records, with the cache figures. */

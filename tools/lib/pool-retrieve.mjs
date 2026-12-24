@@ -171,6 +171,15 @@ function ownedPacks(root, role) {
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }
 
+/** The packs that are a seat's own craft: its name's, and those it owns
+ * that not every seat owns (a pack of all is no one craft's). */
+export function craftPacks(root, role) {
+  const owners = loadPool(root).owners ?? {};
+  const seats = new Set(Object.values(owners).flat()).size;
+  return new Set([role, ...[...ownedPacks(root, role)]
+    .filter((p) => owners[p].length < seats)]);
+}
+
 // packs every craft may read from, beside those of the opened guides
 export const SHARED = ["compliance", "uae-market", "industry-playbooks",
   "taste"];
@@ -186,12 +195,14 @@ const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
 /** A list of links teaches a maker or a judge nothing; with `opened`
  * (the call's actions and the packs of the guides they opened) another
  * craft's page is out. The seat's own pack (skills/<seat>/) is never
- * another craft: a question its own page answers must reach it. */
-function wanted(file, kind, opened, seat) {
+ * another craft: a question its own page answers must reach it. `mine`
+ * is the seat's craft packs (craftPacks), or the seat's name. */
+export function wanted(file, kind, opened, mine) {
   if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
   if (!opened) return true;
   const pack = packOf(file);
-  return (!pack || pack === seat || opened.packs.has(pack)
+  const own = typeof mine === "string" ? pack === mine : mine?.has(pack);
+  return (!pack || own || opened.packs.has(pack)
     || SHARED.includes(pack)) && !otherCraft(file, opened.actions);
 }
 
@@ -210,9 +221,10 @@ export function retrieve(o) {
   const q = { ...q0, terms: [...new Set(q0.terms.map(stem))],
     excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
+  const mine = craftPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
     open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.opened, o.role));
+    .filter((f) => wanted(f.path, kind, o.opened, mine));
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))

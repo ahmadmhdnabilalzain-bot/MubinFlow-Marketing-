@@ -34,7 +34,8 @@ const NOT = new Set(['spec', 'pick-lock', 'done', 'ready-to-judge',
   'documents-approved', 'documents-changed', 'site-icons', 'none', 'x',
   'optimise-pictures', 'draft', 'review', 'adjust', 'make', 'guide-audit',
   'guide-gap',
-  'website-film-script']); // the client's wait, no model call
+  // the client's turn on a film's script (4xa): no call
+  'website-film-script']);
 
 export function namesIn(text, film = false) {
   return [...NAMES.flatMap((re) => [...text.matchAll(re)].map((m) => m[2])),

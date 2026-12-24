@@ -33,6 +33,7 @@ import { signedScreenOf } from '../signed-screen.mjs';
 import { withWording } from '../client-wording.mjs';
 import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
+import { prepareMedia } from './media.mjs';
 import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
 import { filedStories, prepareStories, storyFaults }
   from './story/file.mjs';
@@ -152,6 +153,8 @@ export async function buildSite(d) {
       assets: d.order.screenAssets }),
     signedScreen: signedScreenOf(withWording(d.concept, d.order),
       copy.firstScreen) };
+  base.media = await prepareMedia(d.out, d.media);
+  base.files.push(...base.media?.files ?? []);
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);

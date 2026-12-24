@@ -405,7 +405,7 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-6"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "client-onboarding",
@@ -584,7 +584,7 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-6"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "arabic-editor",
@@ -3184,7 +3184,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3248,7 +3248,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3322,7 +3322,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3416,7 +3416,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
@@ -3513,7 +3513,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3638,7 +3638,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3700,7 +3700,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "client-onboarding",
@@ -3754,7 +3754,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "arabic-editor",
@@ -3863,7 +3863,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4654,7 +4654,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
@@ -4852,7 +4852,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-6"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
@@ -6928,7 +6928,7 @@
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
-      "model": "claude-opus-5-6",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "account-manager",
         "compliance",

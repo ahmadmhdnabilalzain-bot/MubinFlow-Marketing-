@@ -52,7 +52,20 @@
    "picture-layers"
   ]
  },
- "rows": [
+ "steps": {
+    "web-concept": ["web-concept", "web-copy", "headline-hook",
+      "page-layout", "colour-type", "arabic-wording", "picture-person",
+      "picture-place", "picture-product"],
+    "website-design": ["page-layout", "colour-type", "design-system",
+      "web-copy", "headline-hook", "web-concept", "diagram-icon",
+      "app-screen", "arabic-wording", "web-arabic", "picture-person",
+      "picture-place", "picture-product"],
+    "social-design": ["buyer-reading", "stranger-reading",
+      "colour-type", "page-layout", "headline-hook",
+      "caption", "carousel", "arabic-wording", "picture-person",
+      "picture-place", "picture-product"]
+  },
+  "rows": [
   ["skills/social-media-manager/playbooks/video-brief", ["film"]],
   ["skills/studio-catalogue/reel-summary", ["film", "carousel"]],
   ["skills/video-production/", ["film"]],
@@ -74,7 +87,8 @@
   ["ambition-copy", ["words"]],
   ["skills/copywriter/uae", ["words"]],
   ["rv-s2-works-with-marks", ["page"]],
-  ["skills/web-blocks|skills/(web-developer|website-guide)/", ["page-layout"]],
+  ["skills/web-developer/", ["design-system"]],
+    ["skills/web-blocks|skills/(website-guide)/", ["page-layout"]],
   ["skills/studio-catalogue", ["motion-script", "carousel"]],
   ["briefing-", ["client-question"]],
   [

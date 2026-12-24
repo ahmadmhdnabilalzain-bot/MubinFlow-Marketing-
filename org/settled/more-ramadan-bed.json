@@ -1,0 +1,39 @@
+{
+ "topic": "sound: music in a Ramadan film",
+ "checked": "2026-12-24",
+ "rule": [
+  "The lead's ruling on a clash between two sound lines."
+ ],
+ "entries": [
+  {
+   "id": "ramadan-music-bed",
+   "question": [
+    "May a Ramadan film carry a music bed?"
+   ],
+   "status": "settled",
+   "answer": [
+    "Yes: a calm, soft bed. Party, dance and hard-beat beds are refused.",
+    "A client who asks for no music gets none, and voice with natural",
+    "sound is always a sound choice."
+   ],
+   "condition": [],
+   "authority": [
+    "Lead, 2026-12-24"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/sound-designer",
+     "file": "uae.md",
+     "line": 75,
+     "says": [
+      "Ramadan films we make take no music bed at all."
+     ],
+     "becomes": [
+      "The answer above."
+     ]
+    }
+   ]
+  }
+ ]
+}

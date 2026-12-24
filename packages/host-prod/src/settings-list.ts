@@ -30,6 +30,10 @@ const PRODUCTION = rows("production", [
 ]);
 
 const HOST = rows("optional", [
+  ["MARKETING_DISK_CLEAN", "`on` removes old temporary files of the job "
+    + "folders", "the disk clean only reports what it would remove"],
+  ["ELEVENLABS_API_KEY", "the ElevenLabs key; turns the weekly voice check "
+    + "on", "the voice check is off"],
   ["MARKETING_HOST_CONFIG", "the host's configuration file (absolute)",
     "give the file as the command's argument instead"],
   ["MARKETING_APP_COMMAND", "command that runs the web app as a child",

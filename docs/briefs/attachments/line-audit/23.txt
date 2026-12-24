@@ -38,9 +38,6 @@ skills/crm-email-specialist/playbooks/core-flows.md
 skills/crm-email-specialist/playbooks/crm-setup-clean.md
 skills/crm-email-specialist/playbooks/deliverability.md
 skills/crm-email-specialist/playbooks/dm-funnels.md
-skills/crm-email-specialist/playbooks/email-campaign.md
-skills/crm-email-specialist/playbooks/incident-misend-deliverability.md
-skills/crm-email-specialist/playbooks/launch-send.md
 skills/crm-email-specialist/playbooks/lead-nurture-renewal.md
 skills/crm-email-specialist/playbooks/lead-scoring-routing.md
 skills/crm-email-specialist/playbooks/lifecycle-map.md
@@ -53,12 +50,9 @@ skills/crm-email-specialist/playbooks/retention-loyalty.md
 skills/crm-email-specialist/playbooks/segmentation-personalisation.md
 skills/crm-email-specialist/playbooks/send-log-reconciliation.md
 skills/crm-email-specialist/playbooks/small-business-budget.md
-skills/crm-email-specialist/playbooks/sms-marketing.md
 skills/crm-email-specialist/playbooks/upgrade-flow.md
-skills/crm-email-specialist/playbooks/whatsapp-marketing.md
 skills/crm-email-specialist/sources.md
 skills/crm-email-specialist/templates/assessment-lifecycle.md
-skills/crm-email-specialist/templates/email-campaign.md
 skills/crm-email-specialist/templates/lifecycle-map.md
 skills/crm-email-specialist/templates/lifecycle-report.md
 skills/crm-email-specialist/tools.md

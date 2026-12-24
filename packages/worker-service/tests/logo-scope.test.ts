@@ -44,10 +44,13 @@ describe("a logo order reaches no naming and no packaging (4wy)", () => {
   it("no 4wy: goes from payment to the routes, delivers neither", async () => {
     const r = await run();
     await r.tick();
+    await r.ev.add("cafe", "L1", { kind: "brief-approved", said: "yes",
+      at: iso(T0) });
+    await r.tick();
     const kinds = async () => (await r.ev.list("cafe", "L1"))
       .map((x) => x.kind);
     expect(await kinds()).toEqual(["intake", "brief-confirmed", "paid",
-      "routes"]);
+      "brief-written", "brief-approved", "routes"]);
     await r.ev.add("cafe", "L1", { kind: "picked", concept: "c1-1",
       at: iso(T0 - 600_000) });
     await r.tick();

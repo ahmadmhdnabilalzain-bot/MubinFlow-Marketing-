@@ -69,8 +69,8 @@ Costed on the dearest model of each kind, rates read 2026-12-14; USD,
 before part one.
 
 Unit costs:
-- Picture, Nano Banana 3 at 4K: 0.133 on fal, the only route (4pc);
-  Google's own list, 0.113 [S35494], is what the examples below use.
+- Picture, Nano Banana 3 at 4K: 0.133 on fal, the only route (4pc); the
+  figure is kept in `org/packages.json`.
 - Footage, Happy Wan at 1080p: USD 0.20 a second, the dearer of the
   two allowed models (4pa), read from fal's page
   on 2026-12-18 ([rate card](rate-card.md)).
@@ -80,24 +80,24 @@ Unit costs:
 
 | Piece | USD |
 |---|---|
-| Static post | 0.45 |
-| Carousel | 2.26 |
-| Motion-graphics reel, 45 s | 9.35 |
-| Cinematic reel, 45 s | 28.76 |
+| Static post | 0.53 |
+| Carousel | 2.66 |
+| Motion-graphics reel, 45 s | 9.95 |
+| Cinematic reel, 45 s | 29.30 |
 
-- **Static post**: 4 generations x 0.113 = 0.452.
-- **Carousel**: 5 slides x 4 generations x 0.113 = 2.26.
-- **Motion reel, 45 s, rendered in our studio**: 30 pictures x 0.113
-  = 3.39. Render 45 s x 30 fps = 1,350 frames x 5 s a frame x 2
+- **Static post**: 4 generations x 0.133 = 0.532.
+- **Carousel**: 5 slides x 4 generations x 0.133 = 2.66.
+- **Motion reel, 45 s, rendered in our studio**: 30 pictures x 0.133
+  = 3.99. Render 45 s x 30 fps = 1,350 frames x 5 s a frame x 2
   passes = 13,500 s = 3.75 h x 1.09 = 4.0875, + 20% = 4.905. Music 3
-  min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.39 +
-  4.905 + 0.45 + 0.36 + 0.24 = 9.345.
+  min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.99 +
+  4.905 + 0.45 + 0.36 + 0.24 = 9.945.
 - **Cinematic reel, 45 s**: about 9 shots x 5 s x 2.5 takes = about
   120 s generated, x 0.20 = 24.00 (Happy Wan 1080p; the owner's two
   minutes for 45 s clean; takes cover the failures, so no 0.9 is
-  added). 27 keyframe pictures x 0.113 = 3.051. Audio as above 1.05.
+  added). 27 keyframe pictures x 0.133 = 3.591. Audio as above 1.05.
   Edit and composite 0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 24 +
-  3.051 + 1.05 + 0.654 = 28.755.
+  3.591 + 1.05 + 0.654 = 29.295.
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
   are the lead's working [judgment]; film is billed by the second
   at the allowed models' rates ([rate card](rate-card.md)). No generated
@@ -105,19 +105,19 @@ Unit costs:
   is in place; the music line stays as the cost once it is.
 
 ### Packages, a month
-- P1: 4 x (0.452 + 2.26 + 9.345 + 28.755) = 4 x 40.812 = 163.25.
-- P2, default 8 and 8: 6 x 0.452 + 8 x 2.26 + 8 x 9.345 + 8 x
-  28.755 = 2.712 + 18.08 + 74.76 + 230.04 = 325.59.
+- P1: 4 x (0.532 + 2.66 + 9.945 + 29.295) = 4 x 42.432 = 169.73.
+- P2, default 8 and 8: 6 x 0.532 + 8 x 2.66 + 8 x 9.945 + 8 x
+  29.295 = 3.192 + 21.28 + 79.56 + 234.36 = 338.39.
 - P2, other splits: each motion reel swapped for a cinematic one adds
-  28.755 - 9.345 = 19.41. All 16 videos motion: 20.792 + 16 x 9.345
-  = 170.31. All cinematic: 20.792 + 16 x 28.755 = 480.87. Part one
+  29.295 - 9.945 = 19.35. All 16 videos motion: 24.472 + 16 x 9.945
+  = 183.59. All cinematic: 24.472 + 16 x 29.295 = 493.19. Part one
   also moves a little with the split (batch size); re-run it.
 - Add part one (P1 45.10, P2 75.81).
 
 ### No price, no margin, no flag (LEDGER 4qq, 4qy)
-The standard plans' cost today, in USD: P1 208.35 (163.25 + 45.10) and
-P2 401.40 (325.59 + 75.81, the default video split). Cinematic footage
-is still the largest line (230.04 of P2's generation) and the one to
+The standard plans' cost today, in USD: P1 214.83 (169.73 + 45.10) and
+P2 414.20 (338.39 + 75.81, the default video split). Cinematic footage
+is still the largest line (234.36 of P2's generation) and the one to
 watch. The sheet shows cost in USD, the rate
 card date and the lines; the owner sets what the client pays. Never change a
 model or a pass rate to bring a cost down: change the plan ([price

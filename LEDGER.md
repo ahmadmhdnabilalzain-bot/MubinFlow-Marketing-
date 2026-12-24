@@ -3303,6 +3303,7 @@ The owner's words are in
   "live" and its linked to the app you are building now". Rule: on mubinflow.ae,
   MubinFlow - Marketing shows as Live, and its Start links to the MubinFlow -
   Marketing client app built in this repo (sign-in and start), not to Contact.
+  (The Live mark is replaced by 5bk.)
 - **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps cause i am
   expecting 0 bugs".
 - **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the agents skip the
@@ -5134,3 +5135,45 @@ The owner's words are in
   Banana 3 without asking again, each call logged. It covers pictures for
   this site only: no film, no other picture model, no other order. The site
   still goes live only after his yes, its opening shown to him first (5ad).
+- **5bk** (2026-12-24) Owner, asked to approve brief version 10 of
+  mubinflow.ae with the reviews switched on: "the brief is fine. just i
+  think there is no point of mentioning "live" on an app since we are
+  mentioning only ready productions. earlier we mentioned that word cause
+  we had some apps as "coming soon" which is not applicable anymore".
+  Rule: the brief is approved with one change, kept word for word on the
+  order: no product carries a readiness mark on the site or in its brief
+  (no "live", no "coming soon"); a product that is named is ready. The
+  word stays free where it means something else, such as a record that
+  updates as people work. The reviews of this order already have his word
+  in 4yq ("allow all"), one recorded entry a review.
+  This replaces the "Live" mark of 4sx; its Start link stands.
+- **5bl** (2026-12-24) Owner, asked "Do you allow our agents' reviews to
+  run at every step of the mubinflow.ae order?": "Allow all site
+  reviews". Rule: the review hold is lifted for every seat review and
+  sign-off of order mubinflow-ae-site, at every version from today, one
+  recorded use a review. Every other order stays held. He still picks the
+  concept, sees the opening first, and nothing goes live before his yes.
+- **5bm** (2026-12-24) Owner: "make sure its sonnet 5.6 and opus 5.6. no
+  one should be used any old versions". Rule: every new call to a model
+  of Anthropic, by an agent, the app or a tool, is Sonnet 5.6 or Opus
+  5.6; any other is refused before it is paid. Past records keep the name
+  of the model that made them.
+- **5bn** (2026-12-24) Owner: "account manager should be sonnet 5.6".
+  Rule: the account manager runs on Sonnet 5.6. This replaces 4lf for the
+  account manager; client onboarding stays on Opus.
+- **5bo** (2026-12-24) Owner, asked "Do you confirm version 11 of the
+  mubinflow.ae brief, so the concepts can start?": "brief confirmed".
+  Then: "the projects product also lead to contact form". Rule: the brief
+  is his; Insurance Brokers and Projects lead to the contact form, and
+  Marketing's Start opens the client app. Version 11 says the same, so no
+  new version is needed. The agent opens a new round of concepts, by his
+  earlier words "since its settled then the agent should start building
+  the concepts"; the old concept is kept on record.
+- **5bp** (2026-12-24) Owner, asked "Which concept should we build the
+  opening from?": "yea concept 1 is good and we can proceed. and as a
+  note that you need to check since this is also testing the system,
+  confirm that the agents didnt break any role while designing these."
+  Rule: the site is built from concept 1, the three panels that open
+  (card-b-1), opening first and shown to him before the rest. Each round
+  of concepts is read against every rule in force by a reader who did not
+  make it, and he is told plainly which rules were kept and which broke.

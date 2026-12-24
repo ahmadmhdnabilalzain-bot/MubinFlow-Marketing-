@@ -2,6 +2,7 @@
 // wait for the client, who answers, the worker publishes at the hours,
 // and the piece nobody answered lapses.
 import { expect } from "vitest";
+import { profileCheck } from "@payroll/marketing-host-prod";
 import { marketingSilenceSent } from "@payroll/marketing/marketing";
 import { makeFilm, makePicture, toJpeg } from "./media";
 import { operatorLimits } from "./open-client";
@@ -141,7 +142,22 @@ export async function publishAtTheHours(r: Road) {
     p.record.id === r.pieces[n]!.post.id).record;
   expect(state(0)).toMatchObject({ state: "public", platformPostId:
     "18001" });
-  expect(state(1).state).toBe("public");
+  const film: any = await w.ports.store.get(client, "action",
+    r.pieces[1]!.action.id);
+  // says why on a machine where the film is not published: the refusal
+  // keeps only its code, so the film is checked again here
+  if (state(1).state !== "public") {
+    const ref: string = state(1).media[0];
+    const got: any = await r.w.ports.files.read(client, ref);
+    const today = () => new Date(r.w.time.ms() + 4 * 3_600_000)
+      .toISOString().slice(0, 10);
+    const checked = await profileCheck(today)({ client,
+      platform: "tiktok", kind: "video", file: ref, bytes: got.bytes,
+      rateClass: state(1).rateClass });
+    expect(state(1).state, JSON.stringify({ checked,
+      size: got.bytes?.length, action: film.record.answerData }))
+      .toBe("public");
+  }
   expect(state(2).state).toBe("changes-requested");
   expect(state(3).state).toBe("ready");
   expect(r.meta.posted).toHaveLength(1);

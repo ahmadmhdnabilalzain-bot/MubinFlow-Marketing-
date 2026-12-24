@@ -12,6 +12,7 @@ import {
   unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
+import { limited } from "./ask-limit";
 import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
 import {
@@ -102,6 +103,18 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
     open.drop();
     return { ok: false, code: "render-refused", message: no };
   }
+  // twice at most for one ask of an order, then held (ask-limit.ts)
+  return limited({ jobs: c.jobs, client: c.client, work: c.work,
+    url: s.submitUrl, body: s.body },
+  () => sent(c, s, name, join, auth, open), (why): Failure => {
+    open.drop();
+    return { ok: false, code: "render-refused", message: `${name}: ${why}` };
+  });
+}
+
+async function sent(c: CallContext, s: QueueSpec, name: string,
+  join: QueueJoin | undefined, auth: Record<string, string>,
+  open: Claim): Promise<Done> {
   // noted before it is sent: a run killed now does not buy it again
   open.put({ unknown: true });
   // the error itself, before it is classified: it says if it ever left

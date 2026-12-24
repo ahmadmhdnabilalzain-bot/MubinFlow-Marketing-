@@ -3,6 +3,7 @@
 // other action are sent everything; the code checks do not change.
 import fs from "node:fs";
 import path from "node:path";
+import { withActions } from './actions.mjs';
 
 const json = (root, f) => {
   const p = path.join(root, "org", f);
@@ -57,3 +58,46 @@ export function leanRules(blocks, ids, task, root) {
       .flatMap(([name, body]) => [`### ${name}`, body, ""]),
     bindingPage(root), ""].join("\n");
 }
+
+/** The blocks of a step that has its own row in `steps`: those bound to
+ * one of the step's actions. The flow names the step for every call in
+ * it, so makers and reviewers read the same bytes (4vc). */
+export function stepBlocks(blocks, step, root) {
+  const map = step && json(root, "rule-actions.json");
+  const ids = map?.steps?.[step];
+  return ids ? blocks.filter(([name]) => binds(map, name, ids)) : blocks;
+}
+
+/** Whether an action's guides are sent at a step with a row: its own
+ * actions, a motion style and the document's own guides. */
+export function stepKeeps(step, root) {
+  const ids = step && json(root, "rule-actions.json")?.steps?.[step];
+  return (id) => {
+    const bare = id.replace(/^judge:/, "");
+    return !ids || ids.includes(bare) || /^(motion-style|doc-)/.test(bare);
+  };
+}
+
+/** A paragraph this long is worth sending only once. */
+const REPEAT_MIN = 200;
+
+/** `message` without the paragraphs `system` already carries whole. */
+export function unrepeated(message, system) {
+  const seen = new Set(system.split("\n\n").map((p) => p.trim()));
+  return message.split("\n\n").filter((p) => {
+    const t = p.trim();
+    if (t.length < REPEAT_MIN) return true;
+    const again = seen.has(t);
+    seen.add(t);
+    return !again;
+  }).join("\n\n");
+}
+
+/** The row each flow's calls are bounded by. */
+const STEP_OF = { 'website-concept': 'web-concept',
+  'website-design': 'website-design', 'social-design': 'social-design' };
+
+/** Runs `fn` with every call in it inside the flow's step, so the maker
+ * and its reviewers read one prefix (4vc). Other flows run as they are. */
+export const inRuleStep = (flow, fn) => (STEP_OF[flow]
+  ? withActions({ ruleStep: STEP_OF[flow] }, fn) : fn());

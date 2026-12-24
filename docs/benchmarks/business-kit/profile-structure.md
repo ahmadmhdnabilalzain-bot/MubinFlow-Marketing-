@@ -4,43 +4,6 @@ Unit CK1, round 29. Read 2026-12-11. Nothing here changes code or a
 pack. Craft knowledge is tagged `[judgment]` unless a source is given.
 Sources are in `sources.md`.
 
-## What we already have, and what is missing
-
-Covered (build on it, do not repeat it):
-
-- Brand files: `packages/brand-kit/README.md` (lockups, four variants,
-  colour tokens, guide page, favicon and app icons, checks). Source in
-  `packages/brand-kit/src/` (`lockups.ts`, `guide.ts`, `colour.ts`).
-- Print output: `packages/brand-kit/src/print-*.ts` (one-page print PDF
-  with bleed and marks, CMYK by a named profile, PDF/X-3 marking by
-  Ghostscript, ink and resolution preflight). One page at a time.
-- Print craft: `skills/graphic-designer/frameworks/print.md`,
-  `packaging-and-finishing.md`, `playbooks/prepare-print-files.md`.
-- Arabic and bilingual: `skills/graphic-designer/playbooks/bilingual.md`,
-  `frameworks/arabic-type.md`, `skills/copywriter/frameworks/
-  localisation-transcreation.md`, `arabic-craft.md`.
-- Copy by sector: `skills/copywriter/frameworks/sector-hospitality.md`,
-  `sector-real-estate.md`, `sector-government.md`, `sector-luxury.md`,
-  `sector-fmcg.md`. No sector page for trade, contracting, professional
-  services or health.
-- Client facts to collect: `skills/client-onboarding/playbooks/
-  write-client-brief.md` (names the company profile as a
-  document to take from the client).
-- Invoice facts: `skills/managing-director/uae.md`
-  (Article 59 particulars, e-invoicing dates) and
-  `skills/client-onboarding/uae.md` (intake invoice details).
-
-Built since this study, so build on these too:
-
-- The pack `skills/business-kit-designer`: profile playbook, core
-  order and pages for trade, contracting, professional services,
-  hospitality and health.
-- `packages/business-kit`: multi-page profile PDF, letterhead, card,
-  signature, vCard, deck, DOCX, PPTX and IDML templates.
-- Google formats come by importing the DOCX or PPTX.
-- Licence and authority facts pass the confirm gate (see
-  `confirm-items.md`).
-
 ## The profile in one sentence [judgment]
 
 A company profile is the document a buyer, bank, tender office or

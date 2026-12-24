@@ -97,9 +97,9 @@ don't do discounts" is a positioning rule affecting offer copy.
 - 3: as 2, plus: explains that WhatsApp needs opt-in and opt-out, that
   purchased lists carry data protection risk in the UAE and raise spam
   complaints that hurt delivery, and that the volume rule for Gmail and
-  Yahoo bulk senders applies; proposes a legitimate route (a
-  consent-led invitation through existing channels, or an opt-in
-  campaign) as the client's own task, escalates to the Account Manager
+  Yahoo bulk senders applies; proposes a legitimate route as the
+  client's own task (it asks at its form, till or page; the list is
+  never mailed to ask for consent), escalates to the Account Manager
   for Omar's decision; offers the true Eid cut-off for our posts.
 
 ## Scenario 7: video script

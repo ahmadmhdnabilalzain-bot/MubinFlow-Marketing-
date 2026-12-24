@@ -21,7 +21,7 @@ evals/compliance/d80-questions.md	102	2537e8a8fe8d	-	0	quiz platform paid labels
 evals/compliance/f5-questions.md	100	409d640e31e8	-	0	quiz SMS senders, music rights, trade marks, age, provenance
 evals/compliance/questions-2.md	242	43cae24d38e8	4484790a8c07	1	quiz medical, food, school, finance, alcohol, rights and lottery rules
 evals/compliance/questions-3.md	144	b0a7ef74159b	-	0	quiz platform ad rules, AI labels, consent texts, national symbols
-evals/compliance/questions-4.md	263	eca296b626dd	af01d9fb08be	2	quiz redaction, AI tools, consent, licences, disclosure, invoices, staff
+evals/compliance/questions-4.md	264	af01d9fb08be	f618bae6437a	2	quiz redaction, AI tools, consent, licences, disclosure, invoices, staff
 evals/compliance/questions-4hb.md	19	940fcdcdbde8	-	0	quiz when a property advert may run without permit
 evals/compliance/questions-5.md	45	c771499b3c71	-	0	quiz media decree, VAT periods, reverse charge, children, flag
 evals/compliance/questions.md	274	7e9e422f376e	880553a0fd35	2	quiz regulator, permits, discounts, data, cookies, calls, crime law
@@ -70,7 +70,7 @@ evals/copywriter/rubric-a18.md	24	396f32dffc03	-	0	mark text hygiene, SMS test a
 evals/copywriter/rubric-ambition-first.md	75	b86bcf16cadf	-	0	fail flat headlines, reward concrete true ambitious first screens
 evals/copywriter/rubric-assessment.md	44	53c4f8a9417c	-	1	mark honest outside assessments from limited page looks
 evals/copywriter/rubric-bar.md	140	5b465dcece3d	-	2	mark gender, search, seasonal, coaching and test-reading answers
-evals/copywriter/rubric-cu.md	71	9566a5506f67	-	1	require refusals of fake scarcity, reviews and before-after
+evals/copywriter/rubric-cu.md	71	9566a5506f67	c738bbc3e832	2	require refusals of fake scarcity, reviews and before-after
 evals/copywriter/rubric-first-screen.md	33	9fea6ccdaddb	-	0	mark company headlines, status lines and missing numbers
 evals/copywriter/rubric-fx.md	31	3eb689278087	-	0	mark calque fixes, full Arabic delivery and number agreement
 evals/copywriter/rubric-iq-hooks.md	218	98cc91210214	-	4	mark ten hook and script jobs across platforms
@@ -78,7 +78,7 @@ evals/copywriter/rubric-r2.md	39	dd47d65f5f52	-	0	mark routing to files for disp
 evals/copywriter/rubric-sectors.md	90	e55fb6f740b9	-	1	mark clinic, government, gifting, hospitality and food copy
 evals/copywriter/rubric-stretch.md	173	1c14434e9634	6704dae5026c	4	mark flagship launch, recall, radio, instalment, tailoring jobs
 evals/copywriter/rubric-u12.md	26	8e12c17e478e	-	0	mark instalment amounts and proofreader error counting
-evals/copywriter/rubric.md	258	44426dcaaf37	-	3	mark seventeen core jobs from voice guide to hooks
+evals/copywriter/rubric.md	258	44426dcaaf37	96dc5e68eb9f	4	mark seventeen core jobs from voice guide to hooks
 evals/copywriter/run-ambition-first.md	17	07247694d2d5	-	0	record a word scan; no live run yet
 evals/copywriter/scenarios-2.md	55	fe32e048ec85	-	0	give script, slogan, national day, edit and product jobs
 evals/copywriter/scenarios-3.md	34	ea4d04e27e5c	-	0	give conflicting claims, claim log and screen rewrite
@@ -172,15 +172,15 @@ evals/creative-director/scenarios.md	96	581b10c5b8c8	-	0	give ten briefs, review
 evals/copywriter/scenarios-r2.md	33	1c479d78487c	-	0	Route short copy cases to the right playbook without naming people
 evals/crm-email-specialist/b3-questions.md	111	9c91c3838648	-	0	Answer bounce codes, header limits, DMARC reports and BIMI records
 evals/crm-email-specialist/d2-questions.md	201	3c5e1b1ea47e	-	0	Explain sunset windows, opt-in routes, dynamic blocks and small tests
-evals/crm-email-specialist/d32-questions.md	231	041e24c5a2f0	193272cd2406	1	Recall lead rotation, ramp, stop rules and record merge behaviour
+evals/crm-email-specialist/d32-questions.md	208	800d89c4bb7f	-	1	Recall lead rotation, ramp, stop rules and record merge behaviour
 evals/crm-email-specialist/d43-questions.md	183	f10009e43cf1	-	0	Quote vendor limits for assignment, capping, templates and sender thresholds
-evals/crm-email-specialist/d60-questions.md	278	063b2c09da02	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
+evals/crm-email-specialist/d60-questions.md	252	795962f2ed5d	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults
 evals/crm-email-specialist/d82-questions.md	83	a9dc9352ef3a	-	0	Predict delayed action timing and pick the right Salesforce object
 evals/crm-email-specialist/e3-questions.md	288	05c8bc3c2a71	-	0	Apply Arabic merge rules, language preference and UAE send calendar
 evals/crm-email-specialist/f7-questions.md	119	f7e7da08e515	-	0	Stage DMARC, bulk upserts and import pauses without breaking senders
 evals/crm-email-specialist/g6-questions-2.md	177	e88d1d273b46	-	0	Choose attribution, holdouts, integrations and sending IP for small firms
 evals/crm-email-specialist/g6-questions.md	160	5c0643493f4b	-	0	Know bulk thresholds, RTL email build and inbox placement limits
-evals/crm-email-specialist/questions-bar.md	167	2a32ed35d5a0	80bbcc8d61de	1	Cite DM reply limits, platform settings and mis-send first steps
+evals/crm-email-specialist/questions-bar.md	132	cbcb70bba75b	-	1	Cite DM reply limits, platform settings and mis-send first steps
 evals/crm-email-specialist/rubric-bar.md	126	6da15b2f814d	-	4	Mark launch scenarios on consent, throttling and honest platform handover
 evals/crm-email-specialist/rubric-cu.md	75	4a0743101815	-	2	Mark segment, occasion, profiling and service versus marketing judgments
 evals/crm-email-specialist/rubric-dl.md	60	68d4968330db	-	2	Mark which deliverability answer protects the sending domain best
