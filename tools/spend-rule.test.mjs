@@ -101,7 +101,7 @@ async function limitsSeen(rule) {
   } });
   const r = await run('make', w.file, 'business-read', { 'job-number':
     w.job, ...NAME }, { session: inOrder(cap(writesRead(readText())),
-    cap(says('VERDICT: approved\nGrounded.'))) });
+    cap(says('VERDICT: approved\nSCORE: 95/100\nGrounded.'))) });
   assert.equal(r.code, 0, r.out);
   return seen;
 }
@@ -177,7 +177,7 @@ test('am-22: the read records the brief it read; a stale one refuses '
   const w = order();
   const made = await run('make', w.file, 'business-read', { 'job-number':
     w.job, ...NAME }, { session: inOrder(writesRead(readText()),
-    says('VERDICT: approved\nGrounded.')) });
+    says('VERDICT: approved\nSCORE: 95/100\nGrounded.')) });
   assert.equal(made.code, 0, made.out);
   assert.equal(read(w.file).businessRead.briefVersion, 2);
   const o = read(w.file);
