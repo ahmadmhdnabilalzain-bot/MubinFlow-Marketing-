@@ -105,3 +105,11 @@ before looking.
 - `owner-noes/words.json` 4yz says "instead: English"; 5bf (newer, settled
   README) says no default language. 5bf is followed: a page naming a
   default language is mended. Told to the lead.
+
+## Candidate finder (step 3)
+
+`node tools/rule-hunt-words-find.mjs <root> [rule]` lists sentences that
+tell an agent to do what a rule may refuse, whatever words they use:
+package, claim, send, language, person, replies. A reader judges each
+line; the finder drops nothing and fails nothing.
+

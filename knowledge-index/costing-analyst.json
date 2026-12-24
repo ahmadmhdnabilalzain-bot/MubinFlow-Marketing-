@@ -303,20 +303,20 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-client-line.md",
-   "hash":"9dafd6095f",
+   "hash":"cacefa57a2",
    "tags":[
    "digits","line","english","arabic","client's","costing","counts",
-   "brief"
+   "client"
   ],"sections":[
    [1,1,"The client line, in Arabic and English"],
    [12,2,"Read an Arabic brief as written"],
    [27,2,"Mirror the client's digits"],
    [32,2,"The form"],
    [53,2,"Worked: the bakehouse option"],
-   [66,2,"Number words to get right"],
-   [72,2,"Checks before it leaves the desk"],
-   [83,2,"Choosing"],
-   [90,2,"Traps and decisions"]
+   [69,2,"Number words to get right"],
+   [75,2,"Checks before it leaves the desk"],
+   [86,2,"Choosing"],
+   [93,2,"Traps and decisions"]
   ]},
   {"file":
    "average-agent-work.md",

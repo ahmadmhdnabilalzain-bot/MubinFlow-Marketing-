@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637722
+   "bytes": 15637822
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194409
+   "bytes": 11194509
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873266
+   "bytes": 12873366
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836852
+   "bytes": 13836952
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248023
+   "bytes": 11248173
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121904
+   "bytes": 6122054
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502097
+   "bytes": 10502247
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562258
+   "bytes": 6562451
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147919
+   "bytes": 11148069
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145737
+   "bytes": 10145887
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431757
+   "bytes": 431796
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424402
+   "bytes": 5424502
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487659
+   "bytes": 4487759
   },
   "social-content/rules": {
    "files": 32,
@@ -19113,9 +19113,9 @@
      "sector-government.md": [
       "Copy for government and public services",
       "Verified: 2026-12-10",
-      "b3f32da1b8ae5b41",
+      "db1e37a5e618b14e",
       "craft",
-      6269
+      6284
      ],
      "sector-hospitality.md": [
       "Copy for hospitality",
@@ -19926,9 +19926,9 @@
      "arabic-client-line.md": [
       "The client line, in Arabic and English",
       "Use when the Account Manager needs words to sen...",
-      "7c8aeb4c3e99d423",
+      "a0057350b9edb302",
       "craft",
-      4651
+      4786
      ],
      "average-agent-work.md": [
       "Agent work, stored figures",
@@ -31341,9 +31341,9 @@
      "plan-for-a-non-marketer-noor-bakery.md": [
       "Example: a plan for a non-marketer (Noor Bakery...",
       "Invented clients. Strategist's choice, with the...",
-      "9bab6e497efa37d8",
+      "8c9d23b85bfbc34e",
       "studies",
-      1396
+      1496
      ],
      "replan-lamsa-pilates.md": [
       "Example: a slipping plan, Lamsa Pilates Studio",
@@ -39053,9 +39053,9 @@
      "local-seo-multi-location.md": [
       "Playbook: local SEO at scale (multi-location)",
       "Trigger: a client with three or more real locat...",
-      "9d53b63ea05568be",
+      "5de9d5d14f8933e4",
       "craft",
-      9321
+      9325
      ],
      "local-seo.md": [
       "Playbook: local SEO",
@@ -39158,9 +39158,9 @@
      "site-order-seo-brief.md": [
       "Playbook: the SEO brief for a new website order",
       "Verified: 2026-12-16. Trigger: a client orders...",
-      "1f8e44364e5e296a",
+      "c27b15b0b5d3d7df",
       "order-steps",
-      5651
+      5690
      ],
      "speed-schema-bing-tools.md": [
       "Playbook: PageSpeed, structured data tests and...",

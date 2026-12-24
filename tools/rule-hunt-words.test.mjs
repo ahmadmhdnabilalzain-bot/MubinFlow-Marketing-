@@ -33,3 +33,19 @@ test('5bf, 4uf: every agent role carries them', () => {
     for (const id of want) assert.ok(text.includes(id), `${f} lacks ${id}`);
   }
 });
+
+test('the finder lists a break of each shape, in other words', async () => {
+  const { CUES } = await import('./rule-hunt-words-find.mjs');
+  const planted = {
+    package: 'If both feel too much, offer a first month of ten reels.',
+    claim: 'Open the hero calling the shop the city\'s favourite.',
+    send: 'On launch day our system texts a voucher to past buyers.',
+    language: 'Give every post an Arabic twin beneath the English.',
+    person: 'Cast the presenter in a kandura for the offer reel.',
+    replies: 'The content package answers WhatsApp within the hour.',
+  };
+  assert.deepEqual(Object.keys(planted), Object.keys(CUES));
+  for (const [id, line] of Object.entries(planted)) {
+    assert.match(line, CUES[id], id);
+  }
+});

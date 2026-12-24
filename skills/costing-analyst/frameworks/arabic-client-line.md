@@ -36,7 +36,7 @@ a slot with nothing in it is deleted, not left blank.
 ```
 نقترح لكم باقة من [عدد] منشوراً: [عدد] صور، و[عدد] كاروسيل
 (٥ شرائح)، و[عدد] أفلام قصيرة مدة كل فيلم [عدد] ثانية،
-بالعربية والإنجليزية،
+باللغات المختارة: [اللغات]،
 ولا تُحتسب أي ضريبة قيمة مضافة.
 [ترخيص/تصريح/إعلان] يُدفع بشكل منفصل بحسب عرض الجهة المعنية،
 وسنزوّدكم بعرضها قبل البدء.
@@ -44,13 +44,16 @@ a slot with nothing in it is deleted, not left blank.
 
 ```
 We propose [n] posts: [n] pictures, [n] carousels (5 slides) and
-[n] short films of [n] seconds each, in Arabic and English.
+[n] short films of [n] seconds each, in [the chosen languages].
 No VAT is charged. [Licence, permit, ad spend] is paid separately at the
 issuer's
 quote, and we will send it before work starts.
 ```
 
 ## Worked: the bakehouse option
+
+The line's form only, not a package we sell: we sell 16 or 30 pieces a
+month (4wn). This client chose Arabic and English.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
