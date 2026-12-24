@@ -82,17 +82,29 @@ async function previs({ plan, plate, id, dir, d }) {
   return { file: path.basename(out), seconds: r.seconds };
 }
 
-async function voiceOf({ film, id, dir, d }) {
+/** The speaker's voice, cast once for this film and held after. */
+async function castOf({ film, list, id, dir, d }) {
+  const file = at(dir, `${id}-voice-cast.json`);
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  const got = await d.castVoice({ film, list });
+  fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
+  return got;
+}
+
+async function voiceOf({ film, list, id, dir, d }) {
   const lines = film.shots.filter((s) => s.line !== undefined);
   if (!lines.length) return undefined;
   const text = lines.map((s) => s.line).join(' ');
-  const { id: voice, language } = film.speaker.voice;
+  const { language } = film.speaker.voice;
+  const cast = await castOf({ film, list, id, dir, d });
+  const voice = cast.voiceId;
   const v = await d.speech({ text, voice, language });
   fs.writeFileSync(at(dir, `${id}-voice.mp3`), v.bytes);
   const seconds = await d.seconds(at(dir, `${id}-voice.mp3`));
   const check = d.voiceCheck ? await tried(() => d.voiceCheck({
     bytes: v.bytes, text, language, seconds })) : undefined;
   return { bytes: v.bytes, seconds, voice, language, text, check,
+    name: cast.name, reason: cast.reason,
     costUsd: v.costUsd ?? 0 };
 }
 
@@ -227,6 +239,7 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
       recs.files.length, ...(recs.error ? { error: recs.error } : {}) } }
       : {}),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
+      name: voice.name, reason: voice.reason,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
@@ -249,7 +262,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const speaker = await speakerOf({ film, id, dir, d, list });
   const guest = (film.guest && castPicture(list, dir, 1))
     ?? await guestOf({ film, id, dir, d });
-  const voice = await voiceOf({ film, id, dir, d });
+  const voice = await voiceOf({ film, list, id, dir, d });
   // the voice as made may run longer than the words promised: check the
   // length again before any shot is paid for (4wi)
   const again = voice ? spendRefusal(film, voice.seconds) : [];

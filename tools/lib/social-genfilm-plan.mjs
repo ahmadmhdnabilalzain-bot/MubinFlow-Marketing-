@@ -38,15 +38,16 @@ const str = (x) => typeof x === 'string' && x.trim() !== '';
 function speakerFaults(sp, lines) {
   if (!lines && !sp) return [];
   if (!sp || typeof sp !== 'object') return ['a spoken line needs '
-    + '`speaker`: { look, voice: { id, language } }'];
+    + '`speaker`: { look, voice: { language } }'];
   const out = [];
   if (!str(sp.look)) out.push('speaker.look is a short description of an '
     + 'invented adult in modest dress');
   else out.push(...sceneFaults(sp.look).map((x) => `speaker.look: ${x}`));
   const v = sp.voice;
-  if (!v || !str(v.id) || !LANGS.includes(v.language)) out.push('speaker.'
-    + 'voice is { id, language } with language "en" or "ar": the voice '
-    + 'is bound to the speaker for every shot');
+  if (!LANGS.includes(v?.language)) out.push('speaker.voice is '
+    + '{ language } with language "en" or "ar"');
+  if (v?.id !== undefined) out.push('speaker.voice names no voice id: the '
+    + 'voice is cast for each film from the live list');
   return out;
 }
 
