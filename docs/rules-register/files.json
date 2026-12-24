@@ -16689,6 +16689,20 @@
    ]
   },
   {
+   "id": "org/guide-coverage/nano-banana-3/maker.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"leftOut\": \"uses we do not make with this model\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/conversion.json",
    "rules": 3,
    "kinds": "all",

@@ -1,0 +1,139 @@
+{
+ "pages": [
+  {
+   "url": "fal:google/nano-banana-3/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "00c7d77928349d78cf91bba4b976655498374c4bd4f78caaead2a62bc53e80a1",
+   "advice": [
+    {
+     "say": "prompt 3-50,000; fields and defaults",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    },
+    {
+     "say": "Token price",
+     "in": "picture-nano-banana-3-road.md#Price and marks"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/edit/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "b5ae7d09b7f3d2561e6d3a5a3426b96e6434216094c15561d7bafada12610b7b",
+   "advice": [
+    {
+     "say": "mask, image_size, video, PDF",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/upsample/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "66fc8f2ad2db8387b59647868ff34af5f2101cfce2222c50e40d21bf22d57383",
+   "advice": [
+    {
+     "say": "1 to 14 pictures, no prompt",
+     "in": "picture-nano-banana-3-road.md#Endpoints and required input"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/layer-decomposition/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "42096ce1b5dae8363df9e6f7ab0b4e85a1d77a1b666b866b139923555385eab7",
+   "advice": [
+    {
+     "say": "3-6 layers, high default",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/segment/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "8e8cc0031ca930558458167c129c5b49a721f879adbab4915a4d303ea0284a29",
+   "advice": [
+    {
+     "say": "objects, marked picture, placement",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/dense-perception/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "944f924b1eca4166c37d82f3bd9ad9d814651d7895bb9073d9937700c21f366d",
+   "advice": [
+    {
+     "say": "task list",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/svg-layering/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "580c90569dd67fee6e119dece7cbe8bc1cf394a1331a05c43ed903aa1b31ca7a",
+   "advice": [
+    {
+     "say": "prompt and up to 14 pictures",
+     "in": "picture-nano-banana-3-road.md#Endpoints and required input"
+    }
+   ]
+  },
+  {
+   "url": "fal:google/nano-banana-3/video-to-image/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "f5edc8276935778abaf280605521a84f27fa3bda53aff43c72f01519dfd84373",
+   "advice": [
+    {
+     "say": "prompt and video_url",
+     "in": "picture-nano-banana-3-road.md#Endpoints and required input"
+    }
+   ]
+  },
+  {
+   "url": "learn:how-to-use-nano-banana-3",
+   "read": "2026-12-24",
+   "sha256": "77e8ae047c5f57005c7cc02358b27fd6b192a8f0950df149487263eef5a0827f",
+   "advice": [
+    {
+     "say": "Product before scene, exact colour and finish",
+     "in": "picture-nano-banana-3.md#Order and form"
+    },
+    {
+     "say": "HEX beside colour names; font family or specimen",
+     "in": "picture-nano-banana-3.md#Camera, light and people"
+    },
+    {
+     "say": "Say the empty part of the frame and its colour",
+     "in": "picture-nano-banana-3.md#Order and form"
+    },
+    {
+     "say": "system_prompt for a line-wide look",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    },
+    {
+     "say": "Medium thinking for one product, high for flat lays",
+     "in": "picture-nano-banana-3-road.md#Fields"
+    },
+    {
+     "say": "No quality tags; name light direction and source",
+     "in": "picture-nano-banana-3.md#Order and form"
+    },
+    {
+     "say": "Edit: change first, then what stays",
+     "in": "picture-nano-banana-3.md#Edits"
+    },
+    {
+     "say": "Real photo as anchor; marked copy to disambiguate",
+     "in": "picture-nano-banana-3.md#References"
+    },
+    {
+     "say": "Queue, webhooks, JavaScript, other fal models",
+     "leftOut": "platform handling, not advice on a picture"
+    }
+   ]
+  }
+ ]
+}

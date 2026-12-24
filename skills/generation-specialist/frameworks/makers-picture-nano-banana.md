@@ -44,9 +44,9 @@ found". Back to [makers-picture.md](makers-picture.md).
 
 ## Edits and references
 
-- Up to 14 references [S17630]. An older page split them into 10 objects
-  and 4 characters [S3]; Google's new guide does not repeat it, so treat
-  the split as unconfirmed. At 14, small details slipped in a test
+- Up to 14 references [S17630]: up to 10 objects and 4 characters, as
+  Google's image generation page states (read 2026-12-24). At 14,
+  small details slipped in a test
   (reported) [S17633].
 - Hard mask: one base image and a same-size binary mask; edits stay inside
   the white [S3].

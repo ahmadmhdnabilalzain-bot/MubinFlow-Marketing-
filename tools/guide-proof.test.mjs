@@ -29,6 +29,10 @@ const pictures = [{ model: 'flux_3_1', family: 'flux',
 { model: 'muse_image_2', family: 'muse-image',
   head: '# Muse Image 2: how to write for it',
   fields: { aspect_ratio: '4:5' },
+  plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] },
+{ model: 'nano_banana_3', family: 'nano-banana',
+  head: '# Nano Banana 3: how to write for it',
+  fields: { aspect_ratio: '4:5' },
   plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] }];
 
 async function pictureCalls(model, out) {

@@ -494,10 +494,10 @@
   ]},
   {"file":
    "still-requests.md",
-   "hash":"d1d46d919b",
+   "hash":"f9bff51098",
    "tags":[
-   "official","light","s17630","reported","colour","product","requests",
-   "s17631"
+   "official","light","s17630","reported","colour","product","image",
+   "requests"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
@@ -514,14 +514,14 @@
    [135,3,"Order and shape of the request"],
    [151,3,"Words in pictures, and Arabic"],
    [168,3,"Reference images"],
-   [183,3,"Editing and inpainting"],
-   [207,3,"Aspect, size and resolution"],
-   [221,3,"Camera, lens and light"],
-   [233,3,"Photoreal skin and materials"],
-   [246,3,"Brand colour"],
-   [254,3,"Transparent backgrounds"],
-   [262,2,"Seeds"],
-   [267,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [184,3,"Editing and inpainting"],
+   [208,3,"Aspect, size and resolution"],
+   [222,3,"Camera, lens and light"],
+   [234,3,"Photoreal skin and materials"],
+   [247,3,"Brand colour"],
+   [255,3,"Transparent backgrounds"],
+   [263,2,"Seeds"],
+   [268,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",

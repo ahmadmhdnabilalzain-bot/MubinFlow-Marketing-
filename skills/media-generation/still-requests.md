@@ -176,9 +176,10 @@ test it on the first request. The review checks are in judging.md,
   their place in 3 of 3 takes but small details slipped (a beanie's
   three pompoms came out as one or two); at 4 and 8 all details held
   [S17633] (reported). Fewer references did not mean better detail.
-- The older split of 10 objects and 4 characters is not in Google's
-  new guide: unconfirmed. The product's keep clause names shape,
-  colour, finish and print; the client's photograph is the reference.
+- Google's image generation page (read 2026-12-24) states up to 10
+  objects and 4 characters among the 14 [S27] (official). The product's
+  keep clause names shape, colour, finish and print; the client's
+  photograph is the reference.
 
 ### Editing and inpainting
 

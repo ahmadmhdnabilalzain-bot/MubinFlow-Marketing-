@@ -40,6 +40,9 @@ export const LIMITS: Record<Family, Limit> = {
     seconds: { min: 2, max: 45 },
     refs: { image: 50, video: 10, audio: 10, all: 70 } },
   "nano-banana": { softWords: 200, hardChars: 4000, basis: "ours",
+    // fal's list; the maker's own API also takes custom ones such as 2:1
+    aspects: ["auto", "21:9", "16:9", "3:2", "4:3", "5:4", "1:1", "4:5",
+      "3:4", "2:3", "9:16", "4:1", "1:4", "8:1", "1:8"],
     refs: { image: 14, video: 0, audio: 0, all: 14 } },
   // fal's two endpoint pages (2026-12-24); no prompt cap is stated
   "flux": { softWords: 300, hardChars: 4000, basis: "ours",

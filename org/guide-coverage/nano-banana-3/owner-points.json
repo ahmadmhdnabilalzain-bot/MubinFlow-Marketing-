@@ -1,0 +1,42 @@
+{
+ "about": "owner rules that reach Nano Banana 3",
+ "points": ["5bd", "5ay", "upscaling", "5be", "dress", "4cq"],
+ "owner": [
+  {
+   "point": "5bd",
+   "say": "letters are code",
+   "verdict": "differs",
+   "page": "ai:image-generation"
+  },
+  {
+   "point": "5ay",
+   "say": "no 4K or 8K for screens",
+   "verdict": "differs",
+   "page": "ai:image-generation"
+  },
+  {
+   "point": "upscaling",
+   "say": "no generation upscaler",
+   "verdict": "differs",
+   "page": "ai:image-generation"
+  },
+  {
+   "point": "5be",
+   "say": "a logo symbol has no letters",
+   "verdict": "silent",
+   "page": "ai:image-generation"
+  },
+  {
+   "point": "dress",
+   "say": "no generated Emirati national dress",
+   "verdict": "silent",
+   "page": "ai:image-generation"
+  },
+  {
+   "point": "4cq",
+   "say": "real person or product from their photo",
+   "verdict": "silent",
+   "page": "ai:image-generation"
+  }
+ ]
+}

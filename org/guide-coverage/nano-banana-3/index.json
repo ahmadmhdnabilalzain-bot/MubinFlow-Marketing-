@@ -1,0 +1,32 @@
+{
+ "model": "nano_banana_3",
+ "name": "Nano Banana 3",
+ "match": "nano.?banana|image-generation",
+ "bases": {
+  "ai": "https://ai.google.dev/gemini-api/docs/",
+  "fal": "https://fal.ai/models/",
+  "learn": "https://fal.ai/learn/tools/",
+  "blog": "https://cloud.google.com/blog/products/ai-machine-learning/"
+ },
+ "index": "ai:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/picture-nano-banana-3.md",
+  "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+  "docs/benchmarks/makers/picture-nano-banana-3-owner.md"
+ ],
+ "listed": [
+  "fal:google/nano-banana-3/llms.txt",
+  "fal:google/nano-banana-3/edit/llms.txt",
+  "fal:google/nano-banana-3/upsample/llms.txt",
+  "fal:google/nano-banana-3/layer-decomposition/llms.txt",
+  "fal:google/nano-banana-3/segment/llms.txt",
+  "fal:google/nano-banana-3/dense-perception/llms.txt",
+  "fal:google/nano-banana-3/svg-layering/llms.txt",
+  "fal:google/nano-banana-3/video-to-image/llms.txt",
+  "learn:how-to-use-nano-banana-3",
+  "blog:ultimate-prompting-guide-for-nano-banana",
+  "ai:image-generation",
+  "ai:models/gemini-nano-banana-3",
+  "ai:pricing"
+ ]
+}

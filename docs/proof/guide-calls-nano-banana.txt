@@ -1,0 +1,15 @@
+== call: draft, 31188 characters
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-owner.md: yes
+== call: review, 28071 characters
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-owner.md: yes
+== call: adjust, 31290 characters
+whole docs/benchmarks/makers/picture-nano-banana-3.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-road.md: yes
+whole docs/benchmarks/makers/picture-nano-banana-3-owner.md: yes
+== builder prompt: Create a product photograph for a feed advertisement: a plain tin, centred in the lower half, it stands on a pale stone counter in a small bakery. Lit by soft window light from the left. Natural photographic detail on clean, unmarked surfaces.
+== builder fields {"aspect_ratio":"4:5"}
+== fal plan {"endpoint":"google/nano-banana-3","model":"nano_banana_3","fn":"generate","body":{"prompt":"Create a product photograph for a feed advertisement: a plai...","aspect_ratio":"4:5"},"cost":57278,"uploads":[]}

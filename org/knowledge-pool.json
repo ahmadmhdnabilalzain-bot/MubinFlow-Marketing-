@@ -616,24 +616,24 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2773,
-   "bytes": 14777318
+   "files": 2775,
+   "bytes": 14780773
   },
   "logo-and-identity/studies": {
-   "files": 2268,
-   "bytes": 11342429
+   "files": 2270,
+   "bytes": 11345884
   },
   "social-content/studies": {
-   "files": 2535,
-   "bytes": 13006021
+   "files": 2537,
+   "bytes": 13009476
   },
   "social-campaigns/studies": {
-   "files": 2704,
-   "bytes": 13950926
+   "files": 2706,
+   "bytes": 13954381
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11385706
+   "bytes": 11385696
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10627487
+   "bytes": 10627477
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11224010
+   "bytes": 11224000
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10266013
+   "bytes": 10266003
   },
   "website/order-steps": {
    "files": 61,
@@ -2349,12 +2349,26 @@
       "craft",
       4241
      ],
-     "picture-nano-banana-3.md": [
-      "Nano Banana 3 (Google): the maker's own facts",
-      "Read on 2026-12-11 from Google's Gemini API pag...",
-      "3cc4c7101ad327a3",
+     "picture-nano-banana-3-owner.md": [
+      "Nano Banana 3: the owner's rules beside the mak...",
+      "From the owner's decisions, checked against the...",
+      "b9988e333aac90fe",
       "studies",
-      4880
+      1022
+     ],
+     "picture-nano-banana-3-road.md": [
+      "Nano Banana 3 on fal: endpoints, fields, sizes...",
+      "Read 2026-12-24 from fal's eight endpoint pages...",
+      "efc51df1a55b8fe4",
+      "studies",
+      2875
+     ],
+     "picture-nano-banana-3.md": [
+      "Nano Banana 3: how to write for it",
+      "Read 2026-12-24 from Google's prompting guide (...",
+      "fb26ad06e1379982",
+      "studies",
+      4438
      ],
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
@@ -26332,9 +26346,9 @@
      "makers-picture-nano-banana.md": [
       "Nano Banana 3: facts for the plan",
       "Verified: 2026-12-20",
-      "579e295f70fd05cc",
+      "a7eb829f19d547f0",
       "craft",
-      6620
+      6577
      ],
      "makers-picture.md": [
       "Picture maker: Nano Banana 3",
@@ -32827,9 +32841,9 @@
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "f59ecddfb9b00ee6",
+     "34e57893c8a725b2",
      "craft",
-     13997
+     14030
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
