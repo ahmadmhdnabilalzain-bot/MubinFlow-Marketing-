@@ -37023,33 +37023,17 @@
    ]
   },
   {
-   "id": "packages/scene-kit/src/render/README.md",
-   "rules": 2,
+   "id": "packages/scene-kit/src/render/spec.ts",
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "is refused (the job carries text only). The whole answer ",
-    "must stay ⏎ sets; the job file must stay under 2 MB. A ",
-    "failed job fails with the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/scene-kit/src/render/remote.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** Whose scene it is: one client never collects ",
-    "another's. */ ⏎ /** Refuses what a job file cannot carry ",
-    "to the studio. */"
+    "/** One thing in the scene: a model file, never a shape ",
+    "made by code. */"
    ],
    "check": "code",
    "evidence": [
-    "packages/scene-kit/tests/remote.test.ts"
+    "packages/scene-kit/tests/job.test.ts",
+    "packages/scene-kit/tests/render.test.ts"
    ]
   },
   {
@@ -59847,8 +59831,7 @@
    "kinds": "website social-content seo-geo",
    "words": [
     "`story-structures.md`); use its names and do not invent a ",
-    "band. A ⏎ in English, never above 3 in a line (2.5 for a ",
-    "generated shot), and"
+    "band. A ⏎ in English, never above it in a line, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99812,7 +99795,7 @@
    "words": [
     "agents do not run; the film-editor agent cuts with the ",
     "app's own ⏎ dialect (4rh, 4um). Plan English at 2.5 words ",
-    "a second, never above 3"
+    "a second, never above it"
    ],
    "check": "review",
    "reasonKey": "guidance",
