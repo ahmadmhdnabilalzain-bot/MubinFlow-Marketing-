@@ -14,7 +14,8 @@ const from = { en: 'See fresh bread every day.', ar: 'شاهدوا خبزًا ط
 const to = { en: 'Fresh bread every day.', ar: 'خبز طازج.' };
 const change = { from, to, by: 'client', said: 'Remove the word "see"' };
 const copy = { firstScreen: { headline: from, lead: { en: 'L', ar: 'م' } },
-  pages: [{ path: '/', heading: from.en, english: `# ${from.en}\n\nL` }] };
+  pages: [{ path: '/', heading: from.en,
+    text: { en: { body: `# ${from.en}\n\nL` } } }] };
 
 function orderFile() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wording-'));
@@ -35,7 +36,7 @@ test('the new words stand on every page and in the signed screen',
     const order = read(file);
     const now = withWording(copy, order);
     assert.ok(!JSON.stringify(now).includes('See fresh'));
-    assert.match(now.pages[0].english, /^# Fresh bread every day\./);
+    assert.match(now.pages[0].text.en.body, /^# Fresh bread every day\./);
     const concept = { headline: `${from.en} / ${from.ar}`, message: 'L' };
     assert.equal(signedScreenOf(withWording(concept, order),
       now.firstScreen).length, 2, 'still the signed screen');

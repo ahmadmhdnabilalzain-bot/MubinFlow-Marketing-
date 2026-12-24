@@ -207,6 +207,13 @@
    ]
   },
   "payFirst": {
+   "form-not-filled": [
+    "Your ads order needs its form filled in ",
+    "first."
+   ],
+   "arabic-logo-not-ready": [
+    "Arabic only logo kits are not ready yet."
+   ],
    "dialect-held": [
     "Your dialect order waits: we check formal A",
     "rabic only."
@@ -380,6 +387,9 @@
    ]
   },
   "app-start-social": {
+   "arabic-dialect": [
+    "Arabic dialect, if you want one"
+   ],
    "language-of-your-posts": [
     "Language of your posts"
    ],
@@ -901,6 +911,37 @@
    ]
   },
   "order": {
+   "fact.about-the-business": [
+    "a short description of your business"
+   ],
+   "fact.arabic-name": [
+    "your name in Arabic letters"
+   ],
+   "fact.english-name": [
+    "your name in English letters"
+   ],
+   "fact.language": [
+    "which languages you want"
+   ],
+   "fact.public-address": [
+    "your public address"
+   ],
+   "fact.public-email": [
+    "your public email"
+   ],
+   "fact.public-phone": [
+    "your public phone number"
+   ],
+   "fact.sector": [
+    "what kind of business you are"
+   ],
+   "fact.services": [
+    "your list of services"
+   ],
+   "need-facts": [
+    "To finish your logo files we still need: ",
+    "{items}. Please send these to our team."
+   ],
    "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
@@ -1262,6 +1303,58 @@
    ]
   },
   "search": {
+   "themes.title": [
+    "Keyword themes and content briefs"
+   ],
+   "themes.noVolume": [
+    "No volume data: these are words people m",
+    "ay type, read from your pages, your area",
+    "s and the sector. No search volume, rank",
+    " or difficulty was measured, and none is",
+    " claimed."
+   ],
+   "themes.none": [
+    "No themes"
+   ],
+   "themes.writeFor": [
+    "Write for"
+   ],
+   "themes.basis": [
+    "Basis"
+   ],
+   "themes.brief": [
+    "Brief"
+   ],
+   "themes.page": [
+    "Page"
+   ],
+   "themes.newPage": [
+    "new page"
+   ],
+   "themes.headTerm": [
+    "Head term"
+   ],
+   "themes.audit": [
+    "Audit"
+   ],
+   "geo.pages": [
+    "Pages"
+   ],
+   "geo.arabicPages": [
+    "Arabic pages"
+   ],
+   "geo.no": [
+    "no"
+   ],
+   "geo.language": [
+    "language"
+   ],
+   "geo.form": [
+    "form"
+   ],
+   "geo.question": [
+    "question"
+   ],
    "form.err.arabic-not-ready": [
     "Arabic only is not ready yet: some findings have no checked ",
     "Arabic words. Choose English and Arabic, or wait."

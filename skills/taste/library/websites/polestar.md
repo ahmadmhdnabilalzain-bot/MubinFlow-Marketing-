@@ -423,7 +423,8 @@ A cheaper version adds gradients, badges and coloured buttons.
 - Put the next steps as very large rows.
 - To present a new model, light it from the edges on black and reveal it
   in parts; show what is under the skin.
-- A dealer can use plain studio photos on one grey sweep.
+- A dealer can use plain studio photos on one grey sweep, with a short film of
+  the car for depth (5bb).
 - Keep offer footnotes at 12 px or more.
 
 Recipe: a studio photo or render per model and paint from one camera,

@@ -98,3 +98,9 @@
 
 - skills/ffmpeg/playbook-ad-versions.md
 - skills/film-editor/checklists/caption-check.md
+- skills/elevenlabs/voices.md: Default voice expiry 2026-12-31 was not said.
+  Now says so, with its source. (maker pages re-read 2026-12-24).
+- skills/elevenlabs/music-api.md: music overview now says 10 minutes, not 5.
+  Now says so, with its source. (maker pages re-read 2026-12-24).
+- skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
+  Now says so, with its source. (maker pages re-read 2026-12-24).

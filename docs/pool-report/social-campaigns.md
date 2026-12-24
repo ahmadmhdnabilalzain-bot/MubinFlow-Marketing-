@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-95 commits touched the pool's map, scope, cards or door in the last day:
+96 commits touched the pool's map, scope, cards or door in the last day:
+- Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
 - Join languages, dates and the film's own approval; refresh
 - Pool proof: claims are listed only; unreachable files given a road
@@ -18,21 +19,20 @@ measured.
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
 - Mend two links of the packs; a worker refreshes the row of what it edits
-- Record the edited files as ingested; refresh generated files
 
-Ingest journal: 806 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4807 sources, 26597 KB.
+4807 sources, 26599 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 221 KB |
-| craft | 1699 | 10958 KB |
+| craft | 1699 | 10959 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13638 KB |
+| studies | 2706 | 13639 KB |
 | review-bar | 251 | 1249 KB |
 | order-steps | 45 | 301 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 806 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2477 (12979 KB) are shared with some services; 537 (2986 KB) are this
+2477 (12981 KB) are shared with some services; 537 (2986 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

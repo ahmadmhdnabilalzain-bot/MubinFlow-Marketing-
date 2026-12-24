@@ -313,12 +313,12 @@ about 19 MB on first load.
 - A colour per product family ties the whole catalogue.
 - Give the 404 a picture from the client's own world.
 
-A small client: ten clean renders or photographs, filters, one
-material block, an enquiry button and one download. Recipe: product
-renders; a filter grid; thumbnails on a looping depth path; photo
-wipes on scroll; a textured cube with one directional light and a slow
-turn; line art exported from the product drawings. The client supplies
-photographs, drawings, material samples and specifications.
+A small client: ten clean renders or photographs, filters, one material block,
+an enquiry button and one download. Recipe: product renders; a filter grid;
+thumbnails on a looping depth path; photo wipes on scroll; a rendered turn of
+the real material sample (5bc); line art exported from the product drawings.
+The client supplies photographs, drawings, material samples and
+specifications.
 
 ## Second look
 

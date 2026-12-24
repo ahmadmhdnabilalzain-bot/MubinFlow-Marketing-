@@ -19,6 +19,9 @@ export type GeoRead = { site: string; pages: { url: string; html: string }[];
 
 export const SHEET_ROWS = 40;
 const ARABIC = /[\u0600-\u06FF]/;
+type L = "en" | "ar";
+const heading = (id: string, l: L) =>
+  marketingClientLine(`search.geo.${id}`)[l];
 const one = (s: string) => s.replace(/\s+/g, " ").trim();
 
 type Seen = { url: string; html: string; title: string; note: string;
@@ -61,13 +64,14 @@ const link = (s: Seen) => ({ name: s.title, url: s.url,
 /** llms.txt and llms-full.txt from the pages read. An Arabic site gets
  * a second summary line in its own Arabic, and its Arabic pages under
  * their own heading. */
-function llmsOf(read: GeoRead, pages: Seen[]): { txt: string;
+function llmsOf(read: GeoRead, pages: Seen[], l: L): { txt: string;
   full: string } {
   const home = pages[0] as Seen;
   const host = new URL(read.site).host;
   const arPages = pages.filter((p) => p.arabic);
-  const sections = [{ title: "Pages", links: pages.filter((p) => !p.arabic)
-    .map(link) }, { title: "Arabic pages", links: arPages.map(link) }]
+  const sections = [{ title: heading("pages", l),
+    links: pages.filter((p) => !p.arabic).map(link) },
+  { title: heading("arabicPages", l), links: arPages.map(link) }]
     .filter((s) => s.links.length > 0);
   const i = input(read.site, home.title || host,
     home.note || home.title || host, sections);
@@ -103,10 +107,12 @@ export function auditQuestions(b: BriefIn | undefined) {
 
 /** The audit sheet as CSV: 40 questions, one column for each of the five
  * engines, left blank until an answer check has really been run. */
-export function auditSheetCsv(b: BriefIn | undefined): string {
+export function auditSheetCsv(b: BriefIn | undefined, l: L = "en"):
+string {
   const qs = auditQuestions(b);
   if (qs.length < SHEET_ROWS) return "";
-  const head = ["no", "language", "form", "question", ...ENGINES];
+  const head = [...["no", "language", "form", "question"]
+    .map((k) => heading(k, l)), ...ENGINES];
   const rows = qs.map((q, n) => [String(n + 1), q.lang, q.form, q.text,
     ...ENGINES.map(() => "")]);
   return "\ufeff" + [head, ...rows].map((r) => r.map(cell).join(","))
@@ -115,14 +121,17 @@ export function auditSheetCsv(b: BriefIn | undefined): string {
 
 /** The four files, under `geo/`; none unless the audit read a page. */
 export function geoFilesOf(read: GeoRead | undefined, brief: BriefIn |
-  undefined, at: string): Record<string, string> {
+  undefined, at: string, langs: readonly L[] = ["en", "ar"]):
+Record<string, string> {
+  // one file each, so the order's main language heads it (5bf)
+  const main: L = langs.includes("en") ? "en" : "ar";
   if (!read || read.pages.length === 0) return {};
   const pages = listable(read);
   if (pages.length === 0) return {};
-  const { txt, full } = llmsOf(read, pages);
+  const { txt, full } = llmsOf(read, pages, main);
   const files: Record<string, string> = { "geo/llms.txt": txt,
     "geo/llms-full.txt": full };
-  const sheet = auditSheetCsv(brief);
+  const sheet = auditSheetCsv(brief, main);
   if (sheet !== "") files["geo/ai-audit-sheet.csv"] = sheet;
   files["geo/readiness-score.json"] = JSON.stringify({ site: read.site,
     at, ...marketingReadinessScore(read.findings),

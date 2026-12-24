@@ -119,7 +119,7 @@ test('words no public page may hold refuse the page by name', () => {
     ['It is ISO 27001 certified.', /a compliance claim/],
     ['We guarantee more policies.', /a promise of a result/]]) {
     const { page, ctx } = setup();
-    page.copy.english += `\n\n${bad}`;
+    page.copy.text.en.body += `\n\n${bad}`;
     assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '), why,
       bad);
   }
@@ -127,7 +127,7 @@ test('words no public page may hold refuse the page by name', () => {
 
 test('the words are checked in Arabic too', () => {
   const { page, ctx } = setup();
-  page.copy.arabic += '\n\nقريبًا';
+  page.copy.text.ar.body += '\n\nقريبًا';
   assert.match(productFaults(page, ctx, ['en', 'ar']).join(' | '),
     /arabic: a later product/);
 });

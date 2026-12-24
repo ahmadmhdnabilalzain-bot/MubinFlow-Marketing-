@@ -103,7 +103,7 @@ padding:.75rem 1rem;width:100%}
 .form .consent{display:flex;gap:.75rem;align-items:flex-start;font-weight:400}
 .form .consent input{width:44px;min-height:44px;flex:none}
 .form button{justify-self:start;font:inherit;cursor:pointer}
-.hp{position:absolute;inset-block-start:-300vh;width:1px;height:1px;
+.hp{position:absolute;inset-block-start:-9999px;width:1px;height:1px;
 overflow:hidden}
 .foot{border-block-start:1px solid var(--line);padding-block:3rem;
 color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
@@ -215,7 +215,7 @@ picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 /* a tablet keeps the header on one line: a smaller mark, closer links */
 @media(min-width:40.0625rem) and (max-width:56rem){
 .top .wrap{column-gap:.75rem}
-.top .nav{gap:.25rem}
+.top .nav{gap:.5rem}
 .top .mark img{inline-size:8.5rem;block-size:auto}
 .top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
 }

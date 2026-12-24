@@ -48,13 +48,14 @@ test('a long H1 is written whole: seven words is an aim (4za)', () => {
 
 test('footer, claims rows, tanwin and the switch are code\'s', () => {
   const page = (path, heading, english, arabic) => ({ path, heading,
-    english, arabic, evidence: [], callsToAction: [] });
+    text: { en: { body: english }, ar: { body: arabic } }, evidence: [],
+    callsToAction: [] });
   const body = withFixed(F, { claimsList: [], pages: [
     page('/', 'Home', 'A\n\n---\nwrong', 'شكراً\n\n---\nخطأ'),
     page('/marketing', 'M', 'Your campaigns are here.', 'أ')] });
-  assert.ok(body.pages[0].english.endsWith(own.copyright));
-  assert.ok(body.pages[0].arabic.includes(SOURCE.ar.footer.licence));
-  assert.ok(body.pages[0].arabic.startsWith('شكرًا'));
+  assert.ok(body.pages[0].text.en.body.endsWith(own.copyright));
+  assert.ok(body.pages[0].text.ar.body.includes(SOURCE.ar.footer.licence));
+  assert.ok(body.pages[0].text.ar.body.startsWith('شكرًا'));
   assert.equal(body.claimsList.length, 1);
   assert.deepEqual(body.pages[1].evidence, [body.claimsList[0].id]);
   assert.equal(body.languageSwitch.en, 'English');

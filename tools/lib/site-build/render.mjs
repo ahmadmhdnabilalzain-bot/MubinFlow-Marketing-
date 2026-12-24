@@ -64,7 +64,7 @@ export function linkFaults(ctx) {
  * first part of the copy's own Arabic title in Arabic. */
 export function navLabel(page, lang) {
   if (lang === 'en') return page.name;
-  return page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
+  return page.copy.text.ar.seoTitle.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
 }
 
 const actionsOf = (page, lang, ctx) => {
@@ -202,9 +202,7 @@ export const placedOn = (page, plan, ctx) => (kindOf(page, ctx)
 
 /** One page as a whole document. */
 export function renderPage(page, lang, plan, ctx) {
-  const seo = page.copy.seo;
-  const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
-  const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
+  const { seoTitle: title, seoDescription: desc } = page.copy.text[lang];
   const fit = (c) => (lang === 'ar' ? arabicCss(oneScale(c))
     : oneScale(c));
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),

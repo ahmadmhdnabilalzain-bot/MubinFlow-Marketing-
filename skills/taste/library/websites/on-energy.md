@@ -459,9 +459,10 @@ and a spinning model that explains nothing.
 - The client supplies: a product model or accurate drawings, footage of
   installed units, real figures, customer quotes, answers to real
   questions.
-- A small client's site: hero photograph of the work, one scroll pull-back
-  or three stills, four true facts, one quote, form in one tap, text of
-  16 px or more, phone layout that keeps the product large.
+- A small client's site: hero photograph of the work, one pull-back from a
+  short film or three stills rendered from a model (5bb), four true facts, one
+  quote, form in one tap, text of 16 px or more, phone layout that keeps the
+  product large.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

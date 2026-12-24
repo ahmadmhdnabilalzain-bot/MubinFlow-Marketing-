@@ -7,6 +7,8 @@ import { CLIENT_APP } from './site-cta.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
+import { marketingCopyByLanguage }
+  from '../../packages/contract/src/marketing-website-copy-languages.ts';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -85,7 +87,8 @@ const FOOT_EN = [branded(SOURCE.en.footer.made), SOURCE.en.footer.licence,
   SOURCE.en.footer.copyright].join('\n\n');
 const FOOT_AR = `${made}\n\n${F.licence}\n\n${F.copyright}`;
 
-export const copyFixture = () => {
+/** The copy as the writers give its pages, before it is held by code. */
+export const flatCopy = () => {
   let e = 0;
   let a = 0;
   const en = () => block(EN, e++);
@@ -150,6 +153,8 @@ export const copyFixture = () => {
         ar()) }),
   ] };
 };
+
+export const copyFixture = () => marketingCopyByLanguage(flatCopy());
 
 export const briefFixture = () => ({ goals: [], pages: [
   ['Home', 'say what MubinFlow is', 'book a demo'],

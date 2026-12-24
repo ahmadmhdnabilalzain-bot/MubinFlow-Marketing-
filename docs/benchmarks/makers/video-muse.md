@@ -134,5 +134,5 @@ Meta's guide and cookbook, read 2026-12-24, in our words. Fields:
 ## Arabic
 
 - Reported: Meta's pages say nothing of Arabic speech or lettering: write
-  the line in the dialect wanted, keep it short, and have a person check
-  it.
+  the line in formal Arabic unless the client asked for a dialect, never an
+  Emirati voice, keep it short, and put it through the Arabic gate (4me).

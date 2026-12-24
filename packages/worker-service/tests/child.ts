@@ -10,7 +10,7 @@ import { addClient, fakeJobs, open, scripted } from "./kit";
 const [folder, killAt] = process.argv.slice(2) as [string, string];
 let n = 0;
 const inner = scripted();
-const p = await open({ folder, leaseSeconds: 3, parallel: 4,
+const p = await open({ folder, leaseSeconds: 60, parallel: 4,
   session: (t) => {
     n += 1;
     const here = n;
@@ -24,6 +24,6 @@ const p = await open({ folder, leaseSeconds: 3, parallel: 4,
 await addClient(p, "demo-bakery");
 const s = createService({ host: pilotHost(p), jobs: fakeJobs().ports,
   records: fileRecords(path.join(folder, "service")),
-  settings: { leaseSeconds: 3, perClient: 4 } });
+  settings: { leaseSeconds: 60, perClient: 4 } });
 console.log(JSON.stringify(await s.tick()));
 await p.close();

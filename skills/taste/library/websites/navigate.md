@@ -162,15 +162,16 @@ A cheaper version would use an icon row and a stock illustration.
 
 - Principle: give each chapter one colour and one idea.
 - Principle: turn the product's objects into part of the sentence.
-- Principle: a guide character can carry an unfamiliar idea; drawn
-  poses and cuts can give depth, so 3D is not required.
+- Principle: a guide character can carry an unfamiliar idea; drawn poses and
+  cuts give life, but depth still needs live 3D, film or 3D made in advance
+  (5bb).
 - Recipe: one character sheet with 6 to 8 poses, a dozen matching
   icons, six flat colours, one very heavy typeface, looping cards for
   data, a sticky pill menu with one action.
 - Client must supply: brand colours, what the character may say, real
   numbers for any counter and the privacy promise.
-- A small client's version: one mascot, three colour chapters, one
-  claim each and a button that stays.
+- A small client's version: one mascot, three colour chapters, one short film
+  of it (5bb), one claim each and a button that stays.
 - Suits a consumer platform explaining a new idea; not a sober
   business buyer.
 - Do not promise 3D that the reference does not show.

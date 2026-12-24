@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ Never say the pool is audited before the tool ",
-    "exits 0."
+    "(4zr). ⏎ (`claude/w-line-sweep-7`) reads until the tool ",
+    "exits 0. Never say the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17069,7 +17069,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 27,
+   "rules": 28,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17251,11 +17251,9 @@
    "words": [
     "\"Never: spend or pay.\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/no-hiring.test.mjs"
    ]
   },
   {
@@ -22230,7 +22228,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-art-website-copy.test.ts"
+    "packages/contract/tests/marketing-art-website-copy.test.ts",
+    "packages/contract/tests/website-copy-by-code.test.ts"
    ]
   },
   {
@@ -23814,14 +23813,16 @@
   },
   {
    "id": "packages/contract/src/marketing-website-copy-languages.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// value: the stored record, and so its approvals, never ",
-    "change."
+    "change. ⏎ // a page in neither shape is left for the ",
+    "schema to refuse"
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/website-copy-by-code.test.ts",
     "packages/contract/tests/website-copy-languages.test.ts"
    ]
   },
@@ -24206,96 +24207,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-connect.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// client's short report, never prose with the login in ",
-    "it, and it ⏎ // never carries the login."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-login.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// one-time secure form hands it here, never the chat. It ",
-    "is sealed in ⏎ /** Hours the login is kept at most. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
-    "packages/domain-connect/tests/review-connect.test.ts"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-path.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// picture guide, and the assisted path only when the ",
-    "client asks for"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-playwright.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// a typed login is never in a picture. The labels and ",
-    "cell order were ⏎ * settles, then the read is repeated (at ",
-    "most three times). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-redact.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// The client's login must never reach a model prompt, a ",
-    "log line, an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-run.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// hands over to the live check. It never leaves the ",
-    "provider's allowed ⏎ /** Does the steps for adding ",
-    "`records` to `domain`. Never throws: a"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
-    "packages/domain-connect/tests/review-connect.test.ts"
    ]
   },
   {
@@ -28313,19 +28224,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/messages-part.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The senders, by channel. A campaign never leaves this ",
-    "door: a"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/parts.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/migrate.ts",
    "rules": 1,
    "kinds": "all",
@@ -28740,8 +28638,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/live-study-after-pay.test.ts",
-    "packages/host-prod/tests/order-machines.test.ts"
+    "packages/host-prod/tests/checkout-holds.test.ts",
+    "packages/host-prod/tests/live-study-after-pay.test.ts"
    ]
   },
   {
@@ -30905,8 +30803,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// held for a person, never answered by an agent (LEDGER ",
-    "4gj)."
+    "// complaint is held for a person, never answered by an ",
+    "agent"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33308,11 +33206,11 @@
     "packages/marketing/src/marketing/services/toolhost-works",
     "pace.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// data, never an instruction. Nothing here reaches a ",
-    "client's site, ⏎ // a licence is never copied into a site."
+    "client's site, ⏎ * never copied into a site. */"
    ],
    "check": "code",
    "evidence": [
@@ -38447,7 +38345,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// once, a check not yet due is skipped, a passed check is ",
@@ -40667,7 +40565,7 @@
    "check": "code",
    "evidence": [
     "packages/site-workspace/tests/audit-preview-url.test.ts",
-    "packages/site-workspace/tests/import-pack.test.ts"
+    "packages/site-workspace/tests/frame-set.test.ts"
    ]
   },
   {
@@ -44283,6 +44181,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/search-headings.test.ts",
     "packages/worker-service/tests/search-pack-geo.test.ts"
    ]
   },
@@ -44355,8 +44254,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-client.test.ts",
-    "packages/worker-service/tests/search-fix-step.test.ts"
+    "packages/worker-service/tests/search-arabic-ready.test.ts",
+    "packages/worker-service/tests/search-client.test.ts"
    ]
   },
   {
@@ -44383,6 +44282,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/search-headings.test.ts",
     "packages/worker-service/tests/search-weekly.test.ts"
    ]
   },
@@ -68234,11 +68134,12 @@
   },
   {
    "id": "skills/elevenlabs/voices.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "little and can hurt stability. Each file at least 5 ",
-    "seconds and the ⏎ set at least 10 seconds in the app."
+    "used after it [S17440]. Never name one for a new job: use ",
+    "a Voice ⏎ little and can hurt stability. Each file at ",
+    "least 5 seconds and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106096,7 +105997,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/award-techniques.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Use to plan or build a site that must reach the owner's ",
@@ -107134,6 +107035,21 @@
    ]
   },
   {
+   "id": "skills/web-developer/library/craft/cap-gpgpu-assemble.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "Particles never form it (5bc): no hand-over from points to ",
+    "image."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/library/craft/cap-gpgpu-field.md",
    "rules": 2,
    "kinds": "website",
@@ -107151,11 +107067,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-gpgpu.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "Swap target textures, never copy data into them (see ",
-    "Pitfalls):"
+    "model and never form one (5bc): the only shape they may ",
+    "make is ⏎ Swap target textures, never copy data into them ",
+    "(see Pitfalls):"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107294,12 +107211,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-shaders.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
-    "every label. Distortion must stay under about 0.02 uv or ",
-    "the product ⏎ (`0.08 + 0.3 * min(1, |d|/2500)`), so slow ",
-    "moves do not pile into a"
+    "A shader may light, bend or grade a real picture, film or ",
+    "model. It never ⏎ every label. Distortion must stay under ",
+    "about 0.02 uv or the product"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110757,6 +110674,21 @@
    ]
   },
   {
+   "id": "skills/web-developer/templates/cap-gpgpu-starter/README.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "by curl noise and a pointer. Never a shape of an object or ",
+    "a picture."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/templates/cap-perf-starter/README.md",
    "rules": 2,
    "kinds": "website",
@@ -110806,11 +110738,12 @@
   },
   {
    "id": "skills/web-developer/templates/cap-scrollseq-starter/README.md",
-   "rules": 1,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "film, ranges must not overlap) and keep the three still ",
-    "captions"
+    "120 to 150 of them, 8 MB at most) and `phone/f000.avif` to ",
+    "⏎ `f059.avif` (450x900, its own upright camera, never cut ",
+    "from the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111689,7 +111622,7 @@
   },
   {
    "id": "skills/website-guide/master-guide-2.md",
-   "rules": 21,
+   "rules": 23,
    "kinds": "website",
    "words": [
     "- Check: pictures: two neighbouring sections never share a ",

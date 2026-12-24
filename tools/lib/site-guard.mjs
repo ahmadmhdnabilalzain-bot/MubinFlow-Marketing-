@@ -112,7 +112,7 @@ const copyPagesFaults = (body, e, skip) => {
     : `/${p.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`))
     .map((p) => `site-guard: page "${p}" of the signed brief has no copy`),
   ...ownPageFaults(e, shown.map((p) => p.slice(1))),
-  ...missing('footer line', e.footer, home?.english ?? ''),
+  ...missing('footer line', e.footer, home?.text?.en?.body ?? ''),
   ...missing('product', e.products, JSON.stringify(body)),
   ...e.products.filter((n) => !list(home?.callsToAction).some((c) =>
     flat(c.destination).includes(flat(shortOf(n)).replace(/ /g, '-'))

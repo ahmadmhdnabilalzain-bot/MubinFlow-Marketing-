@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-95 commits touched the pool's map, scope, cards or door in the last day:
+96 commits touched the pool's map, scope, cards or door in the last day:
+- Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
 - Join languages, dates and the film's own approval; refresh
 - Pool proof: claims are listed only; unreachable files given a road
@@ -18,9 +19,8 @@ measured.
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
 - Mend two links of the packs; a worker refreshes the row of what it edits
-- Record the edited files as ingested; refresh generated files
 
-Ingest journal: 521 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 508 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 521 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6119 KB |
+| craft | 919 | 6120 KB |
 | taste | 141 | 393 KB |
 | studies | 2269 | 11081 KB |
 | review-bar | 208 | 1102 KB |
