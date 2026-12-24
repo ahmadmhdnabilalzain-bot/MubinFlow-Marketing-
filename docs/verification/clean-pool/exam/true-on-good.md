@@ -77,7 +77,7 @@ separates the good use from the cheap one.
 | f05 | C86 | 1 | 13 |
 
 "Sure" and "Doubtful" count the lines in the answer file that no good page
-breaks. Seven expected pieces have fewer than two sure ones. r06, r08 and
+breaks. Eleven expected pieces have fewer than two sure ones. r06, r08 and
 r09 have none: their sure lines, where there are any (C6, C55), also occur on
 good pages, so those two lines must keep a stop that says what is cheap. All
 have at least one doubtful line that no good page breaks.
