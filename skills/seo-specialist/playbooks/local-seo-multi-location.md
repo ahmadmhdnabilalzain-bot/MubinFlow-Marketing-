@@ -53,8 +53,8 @@ keywords to a profile name. [S14041]
    profile. [S63][entity graph](../frameworks/structured-data-entity-graph.md)
 5. Link the profile's website field to the location page, not the home
    page, for multi-location brands [judgment].
-6. Arabic pages: each location in both languages with the same facts,
-   native copy ([multilingual](multilingual-seo.md)).
+6. Arabic chosen (5bf): each location in Arabic too, with the same
+   facts, native copy ([multilingual](multilingual-seo.md)).
 
 ## Step 4: profile management at scale
 

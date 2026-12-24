@@ -8,7 +8,7 @@ import { loadServer } from "./load";
 import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
-  invoiceRows, loadPriceTable, loadTexts, marketingPriceOf, maySpendOn,
+  invoiceRows, loadTexts, marketingPriceOf, marketingPriceShown, maySpendOn,
   mayStudy, priceKeyOf, scriptedPay, scriptedProof, SOCIAL_CONTENT_SERVICE,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, uaeDay, type Supplier, type Tiers,
@@ -18,6 +18,7 @@ import { supplierOf } from "./issuer";
 import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
 import { paySecret } from "./pay-secret";
+import { priceTable } from "./price-table";
 import type { HostKit } from "./kit";
 
 /** Demonstration tiers, in the shape of the recommendation's tier
@@ -85,10 +86,8 @@ async function open(k: HostKit) {
   const texts = loadTexts(path.join(process.cwd(), "..", "..",
     "packages", "signup", "texts"));
   const now = () => new Date();
-  // the owner's price table: empty until set (LEDGER 4qq, 4qs)
-  const prices = loadPriceTable(env.MARKETING_PRICES_FILE
-    ?? path.join(process.cwd(), "..", "..", "packages", "signup",
-      "texts", "prices.json"));
+  // the owner's price table: a 0 is not set yet (LEDGER 4qq, 5ca)
+  const prices = priceTable();
   // the holds and the carry-forward are the host's own (5bf, 4un)
   const holds = (await loadServer<Holds>(
     "../../../../packages/host-prod/src/checkout-holds.ts"))
@@ -124,6 +123,8 @@ async function open(k: HostKit) {
   };
   return { flow, book, proof, texts, now, showAed, fromFils,
     socialPrice, stampPackage,
+    shows: (o: Parameters<typeof marketingPriceShown>[1]) =>
+      marketingPriceShown(prices, o),
     /** Which provider takes the payment: said on the page. */
     provider: chosen.name, pending: scripted.pending,
     callPending: scripted.call,

@@ -123,19 +123,25 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, actionText, notesRoot, guides = [] }) {
+  step, actions, actionText, notesRoot, guides = [], maker }) {
   const alias = aliasOf(model);
   // a rule read goes with its own rules only (rule-door.mjs)
   const ruleRead = isRuleRead({ system, task, files, guides })
     ? { system, task, files, guides } : undefined;
-  const systemOf = (k) => (ruleRead ? system
-    : withKnowledge(system, k, guidesText(guides, k)));
-  const passages = (k) => (ruleRead ? task : withPassages(task, k));
+  // a maker's write carries its own guides only (maker-write.mjs)
+  const makerWrite = maker ? { system, task, files, guides, maker }
+    : undefined;
+  const own = ruleRead ?? makerWrite;
+  const systemOf = (k) => {
+    if (!own) return withKnowledge(system, k, guidesText(guides, k));
+    return k.prefix ? `${k.prefix}\n${system}` : system;
+  };
+  const passages = (k) => (own ? task : withPassages(task, k));
   return gatedCommand({ provider: "anthropic", model, query: task,
     actions, actionText: actionText ?? `${unstable(system)}
 ${task}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
-    askStep: step, ruleRead,
+    askStep: step, ruleRead, makerWrite,
     estimateUsd: (k) => { const full = systemOf(k);
       return estimateSeatUsd(alias, full, passages(k),
         files.length, warmth(k, full, model)); },

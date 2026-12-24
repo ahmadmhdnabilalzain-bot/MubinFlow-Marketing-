@@ -5,7 +5,6 @@
 // reference of its kind that has pictures. Run with `node --import tsx`.
 import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
-import { deliveryCommand } from './delivery-dispatch.mjs';
 import { coverageProblems, evidenceNow } from './visual-floor.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -14,7 +13,7 @@ const refuse = (problems) => {
   process.exitCode = 1;
 };
 
-export async function visualFloorCommand(file, verdictFile, opts = {}) {
+export async function visualFloorCommand(file, verdictFile) {
   const c = await import(pkg('contract/src/index.ts'));
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (ownerJudges(order)) return refuse([`floor gate: ${OWNER_ONLY}`]);
@@ -24,14 +23,15 @@ export async function visualFloorCommand(file, verdictFile, opts = {}) {
     return refuse(ok.error.issues.map((i) => `floor of the whole list: `
       + i.message));
   }
+  // a built page is judged and filed by the reviewer step, never typed
+  if (v.kind === 'page') {
+    return refuse(['floor of the whole list: a page\'s verdict is made by '
+      + 'the reviewer step (bar-compare); a written one is not taken']);
+  }
   const gaps = coverageProblems(v, evidenceNow(), undefined,
     order.sector);
   if (gaps.length > 0) {
     return refuse(gaps.map((g) => `floor of the whole list: ${g}`));
-  }
-  if (v.kind === 'page') {
-    await deliveryCommand('file-visual-floor', file, verdictFile, opts);
-    if (process.exitCode) return undefined;
   }
   order.visualFloor = [...(order.visualFloor ?? []), v];
   fs.writeFileSync(file, JSON.stringify(order, null, 2) + '\n');

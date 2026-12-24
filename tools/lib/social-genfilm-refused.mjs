@@ -20,7 +20,9 @@ export function refusals({ dir, id, entry }) {
   const file = path.join(dir, 'paid', `refused-${id}.json`);
   const was = read(file);
   const memo = { notes: was.notes ?? {}, held: was.held ?? {},
-    passed: was.passed ?? [], refused: was.refused ?? [] };
+    passed: was.passed ?? [], refused: was.refused ?? [],
+    takes: was.takes ?? {}, mends: was.mends ?? {},
+    replaced: was.replaced ?? {}, why: was.why ?? {} };
   const asked = new Map();
   const save = () => {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -28,12 +30,34 @@ export function refusals({ dir, id, entry }) {
   };
   const drop = (key) => ['json', 'bin'].forEach((x) =>
     fs.rmSync(`${entry(key)}.${x}`, { force: true }));
+  const fresh = new Set();
   return {
     /** A shot was asked: `words` name the ask but for its first frame. */
     asked(shot, key, words) {
       asked.set(shot, [...asked.get(shot) ?? [], { key, words }]);
     },
     wasRefused: (key) => memo.refused.includes(key),
+    /** What the judge said of each refused take of these inputs. */
+    refusedTakes: (key) => (memo.takes[key] ?? []).map((t) => t.why),
+    /** A shot just paid for is a new take, whatever its bytes. */
+    boughtNow: (shot) => fresh.add(shot),
+    refuse(key, shot, take, why) {
+      const all = memo.takes[key] ??= [];
+      if (fresh.delete(shot) || !all.some((t) => t.take === take)) {
+        all.push({ take, why });
+      }
+      save();
+    },
+    mended: (key) => memo.mends[key] ?? [],
+    mend(key, shot, change) {
+      (memo.mends[key] ??= []).push(change);
+      memo.why[shot] = change.why;
+      save();
+    },
+    replacedBy: (key) => memo.replaced[key],
+    replace(key, by) { memo.replaced[key] = by; save(); },
+    /** Why this shot is being bought again, where a director said. */
+    reasonFor: (shot) => memo.why[shot],
     /** The accepted answer held for this ask, or undefined. */
     heldFor: (shot, words) => memo.held[shot]
       ?.find((h) => h.words === words)?.key,
@@ -48,6 +72,7 @@ export function refusals({ dir, id, entry }) {
       memo.passed.push(...ok.map((s) => sha(fs.readFileSync(s.file))));
       memo.held = {};
       for (const s of no) {
+        if (s.keep) continue;
         for (const a of asked.get(s.id) ?? []) {
           drop(a.key);
           memo.refused.push(a.key);

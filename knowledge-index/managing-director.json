@@ -696,7 +696,7 @@
   ]},
   {"file":
    "liability-and-insurance.md",
-   "hash":"4dacde1f60",
+   "hash":"a7134d8dda",
    "tags":[
    "cover","agency","claim","agency's","client","fees","working",
    "liability"
@@ -1521,9 +1521,9 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"e306a690d4",
+   "hash":"5f132ac3c3",
    "tags":[
-   "price","sheet","costing","client","package","owner's","periods",
+   "price","sheet","costing","client","owner's","package","periods",
    "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],

@@ -1,10 +1,14 @@
 // The paid request (LEDGER 4no, 4ea): sealed at payment, create-only,
 // and what delivery reads. Each rule fails when it is broken.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { marketingBilling } from "../../../src/marketing";
 import { marketingDeliveryReadsPaid }
   from "../../../src/marketing/services/paid-request";
 import { rig, uid } from "./kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const HASH = "c".repeat(64);
 const scope = { markName: "Demo", languages: ["en", "ar"],

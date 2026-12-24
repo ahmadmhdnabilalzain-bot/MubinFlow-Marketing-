@@ -1,9 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
   marketingServiceAmountOk, marketingServiceInForce,
   marketingServicePrice, marketingTermsGate,
 } from "../../src/marketing";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../org/prices.json", () =>
+  import("./frozen-prices.json"));
 
 const RATE = { aedPerUsd: "3.6725", asOf: "2026-12-11",
   source: "peg" } as any;

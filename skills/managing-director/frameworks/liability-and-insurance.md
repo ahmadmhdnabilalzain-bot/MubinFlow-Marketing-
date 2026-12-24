@@ -127,7 +127,7 @@ hold. Tie the cap to fees, and to cover only if cover is held.
   nearest alternative: a higher cap.
 
 Worked case: Bayt Al Ward Interiors (fictional) asks for unlimited
-liability on a AED 8,000 per period social package. Twelve months'
+liability on an AED 8,000 per period social retainer. Twelve months'
 fees are AED 96,000. Counter: cap 96,000, consequential loss waived,
 carve-out for fraud and gross fault, replace-or-remove in 2 working
 days for a claimed infringement, and a clause that the client confirms

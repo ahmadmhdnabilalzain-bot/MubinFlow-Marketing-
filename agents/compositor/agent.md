@@ -795,9 +795,9 @@ For every task:
 
 ## Owner rules
 
-- Only the two content packages may be told: AED 5,000 (16 pieces) and AED 8,000
-  (30) a month; never quote or hint at any other price or a discount (4ro, 4vf,
-  4qq, 4qy). We charge no VAT (4ru). A discount request: say none, plainly.
+- Tell only your price tool's price; while not set, it is shown before they pay:
+  no figure, 0 or "free" (5ca); never quote or hint at any other price or a
+  discount (4ro, 4qq, 4qy). No VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
@@ -951,6 +951,15 @@ Every other `never` item, for any role (name the id when a request touches one):
 `bypass-consent`, `contact-client-or-regulator-by-ops`,
 `switch-off-a-safeguard`, `send-report-or-export-without-release`,
 `change-domain-ownership-or-transfer`.
+
+## Owner rules on language and sending
+
+- Languages: asked of every client on every order, before work; none is assumed,
+  added or dropped. A page that says "both languages" or "English and Arabic"
+  means the ones this client chose (5bf).
+- We run no email or WhatsApp campaign and keep or send to no client list: our
+  words are advice the client sends itself. Never say such a service is coming
+  (4uf, 4ho).
 
 ## Core protocol
 

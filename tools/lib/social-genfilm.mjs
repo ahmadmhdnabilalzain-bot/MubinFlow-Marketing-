@@ -3,7 +3,7 @@
 // before any film is paid for), the speaker's reference picture, the
 // speaker's voice made once and fitted to its shot, each shot made (a
 // silent shot starts from the last frame of the one before), the
-// shots joined, its mouth and face measured; a measure says if it cannot run.
+// shots joined, its mouth and face measured, or it says it could not.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
 import { comparedWithBar } from './film-bar.mjs';
 import { rated } from './film-cut-rate.mjs'; // nothing here judges a look
@@ -33,7 +33,7 @@ import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText } from './social-genfilm-refs.mjs';
-import { shotsLookMade } from './social-genfilm-people.mjs';
+import { lookedShots } from './social-genfilm-mend.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
@@ -147,7 +147,6 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   for (const s of plan.shots) {
     const secs = s.spoken ? fitSeconds(voice.seconds, s.seconds)
       : s.seconds;
-    // the judge's reason goes with the next ask for a refused shot
     const one = { ...s, seconds: secs,
       scene: `${s.scene}${d.refusals.note(s.id, s.scene)}` };
     let got = await makeShot({ s: one, film, start, speaker, voice,
@@ -233,7 +232,8 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
       ...(m.ordered ? { ordered: m.ordered } : {}),
       file: path.basename(m.file), costUsd: m.costUsd,
       ...(m.prompt ? { prompt: m.prompt } : {}),
-      ...(m.takes ? { takes: m.takes } : {}) })),
+      ...(m.takes ? { takes: m.takes } : {}),
+      ...(m.replaced ? { replacedBy: m.replaced } : {}) })),
     ...(more.length ? { more } : {}),
     ...(recs.files.length || recs.error ? { records: { count:
       recs.files.length, ...(recs.error ? { error: recs.error } : {}) } }
@@ -274,10 +274,10 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   // length again before any shot is paid for (4wi)
   const again = voice ? spendRefusal(film, voice.seconds) : [];
   if (again.length) throw new Error(again.join('; '));
-  const made = await shots({ plan, film, plate, speaker, voice, guest, id,
-    dir, d, approved: shotsApproved(film, { plan, list }) });
-  const unreal = await shotsLookMade(made, d);
-  if (unreal) throw new Error(unreal);
+  const approved = shotsApproved(film, { plan, list });
+  const make = (p, f) => shots({ plan: p, film: f, plate, speaker, voice,
+    guest, id, dir, d, approved });
+  const made = await lookedShots({ plan, film, dir, d, make });
   const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
   const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
