@@ -162,8 +162,7 @@ Route by the client's words first:
   red or the date has slipped.
 - [Launch with creator waves](playbooks/creator-waves.md): advice only,
   not a service we sell.
-- [Maintain the dashboard](playbooks/project-dashboard.md): read to
-  refresh it.
+- [Maintain the dashboard](playbooks/project-dashboard.md): read to refresh it.
 - [Planning toolkit and delivery types](library/g10/index.md): charter,
   levelling, risk run, lead times, procurement, events, sites, closure.
 

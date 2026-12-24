@@ -84,7 +84,10 @@ tests that prove it.
 
 ## Tests before launch
 
-1. Fetch the page with script off (`curl` or the crawl tool's raw HTML):
+Tests 2, 4 and 5 need a browser you do not drive: ask the web-developer
+for their output.
+
+1. Fetch the page with script off (`web_fetch` gives the raw response):
    the headline, body text, links, title, canonical and hreflang are
    there. The list of what is missing is the finding.
 2. Run the URL Inspection live test: the rendered HTML and screenshot

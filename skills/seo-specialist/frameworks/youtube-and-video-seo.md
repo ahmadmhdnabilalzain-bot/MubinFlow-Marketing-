@@ -104,7 +104,8 @@ Arabic and English are separate markets
 exception.
 
 - Research each language's wording separately in YouTube's search box
-  and Analytics. Do not translate the English title.
+  and Analytics (the client's team reads them for you). Do not translate
+  the English title.
 - One video, two languages: set the spoken language as default, add the
   other as subtitles, and write the title and description for the
   default language first. Publish the second-language title through

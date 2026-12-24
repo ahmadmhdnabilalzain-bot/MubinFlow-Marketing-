@@ -31,5 +31,5 @@ results.
 ## Risks
 
 Boards cannot slow down if technicians are full; the plan has a
-pause clause. Capacity is checked each Sunday with Mariam.
+pause clause. Capacity is read each Sunday from Mariam's job figures.
 Result: to measure in the first real job.

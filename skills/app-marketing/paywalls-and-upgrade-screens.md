@@ -84,8 +84,8 @@ Do not change the screen until steps 1 and 2 pass. [judgment]
 
 ## Local fit for the UAE
 
-- Show prices in AED, with VAT stated as the stores show it
-  ([store listing](store-listing.md)), in both English and Arabic. The
+- Show prices in AED, with VAT stated as the stores show it,
+  in both English and Arabic. The
   Arabic screen mirrors layout and uses real Arabic text. Check that
   the price and period do not wrap or flip at 360 px.
 - A large part of the audience pays by card on a phone; offer the

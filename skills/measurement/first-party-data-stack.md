@@ -237,8 +237,8 @@ lookalike of buyers.
    Upload the same filtered list to Google only if the account's
    eligibility allows it; otherwise use it as an exclusion.
 4. Exclusion list: all buyers in the last 30 days, refreshed daily.
-5. Record the sheet above. The list is released by Layla, not by the
-   agent.
+5. Record the sheet above. The client's named owner releases the list and
+   uploads it in their own account, not the agent.
 
 ## Worked example: Sahaab Skin Clinic (fictional)
 

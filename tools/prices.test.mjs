@@ -18,7 +18,7 @@ const COST = 'skills/costing-analyst/';
 const WANT = {
   'social-package-1': 5000, 'social-package-2': 8000, 'seo-geo': 1500,
   'logo-identity': 1500,
-  website: 2000, 'extra-card-name': 10,
+  website: 2000, hosting: 500, 'extra-card-name': 10,
 };
 
 export function priceProblems(p) {
@@ -74,16 +74,9 @@ test('every priced service has a full-scope cost list (4hm)', () => {
 test('the pack no longer pins x 20 for campaigns (4gr)', () => {
   const skill = read(`${COST}SKILL.md`);
   assert.doesNotMatch(skill, /campaign work is cost x 20/i);
-  // the settled answer: not quoted any more, held until measured (4ro)
-  assert.match(skill, /price held until its cost is measured/);
+  assert.match(skill, /price held until its cost is measured \(4ro\)/);
   const t = read('tools/landed-scheduling-bundles.test.mjs');
   assert.doesNotMatch(t, /campaigns are x 20, not x 5/);
-});
-
-test('hosting is neither priced nor scoped: we sell none (4rz)', () => {
-  const ids = [...prices().items, ...scope().services].map((x) => x.id);
-  assert.ok(!ids.includes('hosting'));
-  assert.ok(!ids.includes('domain'));
 });
 
 test('a talent line is price x 1.2 for every type (4hp, 4fz)', () => {

@@ -49,10 +49,8 @@ contrast only: AED 6890 of cost was worked unpaid
 
 ## What goes to the account manager
 
-The price of the order is the owner's AED 19,000 (AED 14,000 for the
-out-of-scope hours and AED 5,000 for the over-volume hours), as a new order for
-the account manager to carry to the client, paid first, with
-no discount. The AED 6,890 of cost is the contrast: what the agency
-carried with no order. It never sets the price. Without the owner's
-price there is no order: "no price: the owner sets it". Hold any new
-out-of-scope request until the order is signed.
+While pricing is parked the account manager gets the hours and the
+AED 6,890 of cost only; no price goes to the client, and the AED 19,000
+above only shows how the script runs. The cost is what the agency
+carried with no order. Hold any new out-of-scope request until a new
+order is paid.

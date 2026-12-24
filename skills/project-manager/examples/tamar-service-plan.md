@@ -38,8 +38,8 @@
 
 ## Price
 
-- AED 2,400.00, sheet date 2027-02-01, paid in full before any paid
-  work; terms shown on 2027-02-01.
+- Price not set yet: the order waits for it, then is paid in full before
+  any paid work; terms shown on 2027-02-01.
 
 ## Paid by the client
 

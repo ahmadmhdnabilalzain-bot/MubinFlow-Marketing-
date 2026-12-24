@@ -30,8 +30,8 @@ on the price perception of the brand, not on awards.
 
 ## Method 3: the shelf and the screen
 
-- Shop: signs read at 3 m; one hero per bay ([distinctive-assets]
-  (../../frameworks/distinctive-assets.md)).
+- Shop: signs read at 3 m; one hero per bay
+  ([distinctive-assets](../../frameworks/distinctive-assets.md)).
 - Online: image 1 is the product alone on a plain ground; later
   images show use; titles with brand, type, key size.
 

@@ -129,3 +129,18 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   automated run does.
 - `evals/client-onboarding/scenarios.md` lines 131, 142, 150: Scenarios 11,
   12 and 13 were numbers already used above; renumbered 15, 16 and 17.
+- `evals/community-manager/d31-questions-2.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/d31b-questions.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/d31c-questions-2.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/j5-questions.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/rubric-bar.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).

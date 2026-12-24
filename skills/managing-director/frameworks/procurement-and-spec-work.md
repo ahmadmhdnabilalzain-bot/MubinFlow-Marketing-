@@ -75,7 +75,7 @@ quoting either [S5816]. [unverified]
 - Termination for convenience: decline; offer a shorter fixed term.
 - Unlimited liability or indemnity: decline; offer a higher cap
   ([liability](liability-and-insurance.md)).
-- Counted rounds: one round included; more by new order.
+- Counted rounds: 1 social, 2 website or logo; more by new order.
 - IP assignment on creation: assignment on payment in full.
 - Audit rights: written questionnaire yearly; report on controls.
 - Retention of 5 to 10%: decline; offer milestone invoicing.
@@ -96,17 +96,16 @@ first [S1]. The agency's policy:
 - No unpaid strategy, creative route or audit (see [pitch
   qualification](pitch-qualification.md)).
 - A paid pitch is priced as the owner's fixed price line and paid in advance.
-- A chemistry session and a credentials presentation are free; they use
-  past work with consent, never client-specific thinking.
+- A written credentials and method note is free; it uses past work with
+  consent, never client-specific thinking. We hold no sessions.
 - A tender that requires free creative work: answer the compliance
   items, decline the free creative, say the reason in one
   sentence.
 - Ownership: an unpaid pitch idea stays the agency's; the paid pitch's
   assignment follows [IP and AI output](ip-and-ai-output-rights.md).
 
-When to depart: a strategic account the agency has already won may
-receive a short, unpaid working session on its own brief (one hour, no
-written deliverable); anything written or designed is paid. Trap: the
+When to depart: never for a session; we hold none. A written answer to
+a won account's question is free; anything designed is paid. Trap: the
 "small" unpaid audit that becomes the strategy; the owner's fixed price line for
 it is issued before it starts.
 
@@ -118,8 +117,8 @@ it is issued before it starts.
 - **Smaller first order**, paid first: fits an uncertain scope. No paid
   diagnostic is sold. Misfit: a buyer who has chosen the supplier and
   needs only a quote.
-- **Credentials and method session**: fits a first meeting. Misfit: a
-  committee that scores creative against rivals.
+- **Written credentials and method note**: fits a first contact. Misfit:
+  a committee that scores creative against rivals.
 - **Decline with the reason and a way forward**: fits a tender with
   free creative and no pay. Misfit: a relationship client; reshape.
 

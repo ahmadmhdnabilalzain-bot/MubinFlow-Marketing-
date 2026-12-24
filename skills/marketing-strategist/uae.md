@@ -88,8 +88,8 @@ full overlay. Key facts for 2027:
 - Price comparison across WhatsApp and Business Profiles is routine;
   speed of reply wins.
 - Reviews and recommendations drive trust; for B2B, relationships and
-  referrals come first. Plan relationship selling as a channel with
-  named owners, partner packs and meetings.
+  referrals come first. Plan relationship selling as the client's own
+  channel: named owners, partner packs and the client's meetings.
 - Cash on delivery remains common in e-commerce; model refusals and
   returns ([offer and pricing](frameworks/offer-pricing.md)). A
   reliable current COD share was not found [unverified].

@@ -13,7 +13,9 @@ const PEOPLE = 'man|woman|men|women|person|people|family|families|boy|'
   + 'girl|couple|father|mother|owner|chef|baker|barista|host|guest|'
   + 'customer|client|business(?:man|woman)|shopper|citizen|national|'
   + 'model|presenter|employee|worker|colleague';
-const AS_EMIRATI = new RegExp(`\\bemiratis?\\s+(?:${PEOPLE})s?\\b|`
+// words that may stand between "Emirati" and the person
+const BETWEEN = '(?:(?:young|old|elderly|little|local|male|female)\\s+)*';
+const AS_EMIRATI = new RegExp(`\\bemiratis?\\s+${BETWEEN}(?:${PEOPLE})s?\\b|`
   + `\\b(?:${PEOPLE})s?\\s+(?:is|who is|an?)\\s+emirati\\b|`
   + '(?:رجل|امرأة|عائلة|شاب|شابة) (?:إماراتي|إماراتية)', 'i');
 const SPOKEN = new RegExp('\\bemirati\\s+(?:arabic|dialect|accent|voice|'

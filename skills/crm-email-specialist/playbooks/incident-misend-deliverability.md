@@ -155,8 +155,8 @@ from a marketplace export with no consent record. Class: segment not
 applied. Contain: pause the flow that re-sends to non-openers; stop
 all sends. Evidence: send record, segment definition with 3,300
 unflagged. Scope: 3,300 recipients with no consent basis. S1 (consent).
-Client note within the hour; Layla decides on an apology and on a
-re-permission message prepared for release. Complaint maths: if 4,000
+Client note within the hour; Layla decides on an apology. No mail asks
+the 3,300 for consent: that is itself marketing. Complaint maths: if 4,000
 of the 9,400 are Gmail addresses, 0.10 per cent is 4 complaints and 0.30
 per cent is 12; a few angry people reach the red line, so pause promos
 to the 3,300, watch Postmaster for a week and keep the next sends to

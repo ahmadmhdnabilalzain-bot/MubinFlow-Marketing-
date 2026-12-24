@@ -12,7 +12,7 @@ on the comments" and funds a part-time seat. It shows the method in
 The shop reception is open Sat to Thu 10:00 to 21:00, but reception
 cannot decide a health or refund case. The contact list is two people:
 the manager, Sat to Wed 10:00 to 14:00 (4 hours a day, 5 days), and the
-owner, who answers calls on Thursday 10:00 to 12:00.
+owner, who answers alerts on Thursday 10:00 to 12:00.
 
 Hours with a name against them: 4 x 5 + 2 = 22. Off: 168 - 22 = 146,
 87 per cent of the week. The shop logs 5 to 6 health-related questions
@@ -26,8 +26,8 @@ hours do not set this.
 ## The urgent route
 
 An eye-pain message at 23:10 on Friday is a regulated health matter. It
-does not wait for Saturday. The agent alerts the manager by phone at
-23:14 (second number, the owner, after 5 minutes), posts the approved
+does not wait for Saturday. The agent alerts the manager in the app and by
+email at 23:14, again every 15 minutes until answered, posts the approved
 holding line in the window ("a person will contact you privately by
 10:00 on Saturday; if it is urgent, please call 999 or your doctor"),
 and leaves the case to the manager at 10:00.
@@ -36,7 +36,7 @@ and leaves the case to the manager at 10:00.
 
 Funded: 6 hours a week. Blocks: Sat to Wed 18:00 to 19:00 (the evening
 peak, 5 hours) plus a 30-minute weekend check Friday 17:00. On-call
-phone for the urgent classes. The gap: Thursday 12:00 to Saturday
+alerts for the urgent classes. The gap: Thursday 12:00 to Saturday
 18:00, 54 hours with one 30-minute check, stated in hours: "nobody
 reads for about 54 hours"; the holding line covers those hours inside
 the window.
@@ -55,6 +55,6 @@ one".
 
 - 22 hours on the list; 146 off, 87 per cent.
 - 4 to 5 health questions a week arrive off the list.
-- Urgent route: phone to the manager inside 15 minutes, any hour.
+- Urgent route: app alert and email to the manager inside 15 minutes.
 - Gap: about 54 hours, holding line only.
 - Headline: 2 agents, checks inside.

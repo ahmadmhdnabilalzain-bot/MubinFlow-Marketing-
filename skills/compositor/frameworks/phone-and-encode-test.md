@@ -64,9 +64,9 @@ its right edge first; test both languages.
 
 S3 badge over a van: after the preview encode the halo is 5 levels
 (limit 6), blacks within 2.1 per cent, banding strip clean, badge 82 px
-above the lower band. Pass on numbers; the phone step is held for Mariam,
-the dispatcher, who views the encode in sun and reports in the table.
-Status in the pass: "numbers measured, phone view not done".
+above the lower band. Pass on numbers; the phone step goes to the blind
+viewers (`viewer-frames`) on the phone and sun copies. Status in the
+pass until they report: "numbers measured, phone view not done".
 
 ## Failure modes
 

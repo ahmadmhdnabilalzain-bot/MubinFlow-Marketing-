@@ -62,8 +62,8 @@ the stricter, 360 ms.
 
 ## Measurement peaks
 
-Screen luminance for the test is assumed from the signal, with peak
-white at [S35802]; codes are 10 bit:
+Screen luminance for the test is assumed from the signal, with these
+peak white levels [S35802]; codes are 10 bit:
 
 | Format | Peak white | Code at 20.1 cd/m2 | Code at ~160 cd/m2 |
 |---|---|---|---|

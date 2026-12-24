@@ -99,9 +99,9 @@ Pick the lightest option that carries the idea. [judgment]
 - **Spend frames only on view**: pause the loop off screen with an
   `IntersectionObserver`; `frameloop="demand"` for still scenes.
 - **Cap pixel ratio** at 1.5 on a mid phone, 2 on a flagship.
-- **No preloader as decoration.** A preloader waits for shaders and
-  fonts, ends inside the 2.5 s LCP budget, and is skipped on a repeat
-  visit ([G36](../checklists/master-guide-2.md)). [judgment]
+- **No preloader.** Shaders and fonts resolve behind the poster; only
+  a short opening that can be skipped and holds nothing back is
+  allowed ([G36](../checklists/master-guide-2.md)). [judgment]
 - Done when the throttled phone profile hits the targets in the
   [performance budget](performance-budget.md).
 
@@ -235,8 +235,8 @@ Generation work is the generation-specialist's; you judge and ask.
      reject; ask for a regeneration with the same prompt, a fixed
      seed where the tool allows it, and less motion.
    - A fault under 1 s outside a hero beat: trim or cut around it.
-   - Two failed regenerations: ask for a rebuild by a motion
-     designer, as a render from the 3D model.
+   - Two failed regenerations: ask the generation-specialist for a
+     render from the 3D model instead.
 4. **Send the defect note, not a verdict**: the table of faults, the
    frames, the accepted range, and what the next take must do.
 5. **Deliver at page size, not source size.** A large clip is a

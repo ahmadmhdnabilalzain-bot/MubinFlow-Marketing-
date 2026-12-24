@@ -14,28 +14,28 @@
 - s01: asset dal_c0233_a01, in 0, out 60. Full frame, the unit and the
   technician from behind. The clip begins in motion at frame 0; no head to
   trim.
-- s02: asset dal_c0233_a04, in 0, out 66. A closer clip of the
+- s02: asset dal_c0233_a04, in 0, out 54. A closer clip of the
   technician's hands and the panel, made at 1080 x 1920; no crop. Change of
   scale of one step from s01.
-- s03: asset dal_c0233_a02, in 12, out 72. Film-from-still of the vent; air
+- s03: asset dal_c0233_a02, in 12, out 66. Film-from-still of the vent; air
   moves the curtain. Hard cut on the curtain's motion.
-- s04: asset dal_c0233_a05, in 10, out 76. A closer clip of the technician's
+- s04: asset dal_c0233_a05, in 10, out 64. A closer clip of the technician's
   profile, made at 1080 x 1920; no crop. His face drifts after frame 80, so
-  out at 76.
-- s05: asset dal_c0233_a01, in 216, out 276. Medium, full frame, the technician
+  out at 64, well inside.
+- s05: asset dal_c0233_a01, in 216, out 270. Medium, full frame, the technician
   steps back; held under the call to action.
-- s06: asset dal_c0233_a03, in 4, out 52. Still of the real van with the logo,
+- s06: asset dal_c0233_a03, in 4, out 88. Still of the real van with the logo,
   composited; a 4 per cent push to the last frame.
 
 ## Structure
 - First two seconds: frames 0 to 48. Frame 0 is the unit with the cover
   open; the voice starts at frame 4; the line "قبل الصيف" ("before the
   summer") appears at frame 10. Cover candidate: frame 30 of s01.
-- Beats: hook and proposition to frame 126; proof (hands, vent,
-  profile) to frame 252; turn at frame 252 (the technician steps back
+- Beats: hook and proposition to frame 114; proof (hands, vent,
+  profile) to frame 222; turn at frame 222 (the technician steps back
   and the curtain moves), call to action to frame 360.
-- End: frames 312 to 360 (2 s) hold the van and "احجز اليوم" ("book today");
-  one call to action.
+- End: frames 276 to 360 (3.5 s) hold the van, "احجز اليوم" ("book today")
+  and the number; one call to action.
 - Against the leaders: the leaders show a van and a phone number; this
   film shows the work and says nothing about price.
 - Sound off: "a technician services an air conditioner before summer;
@@ -46,10 +46,11 @@
 - Plan: 15.0; difference 0.
 
 ## Rhythm
-- Shot lengths: average 60 frames, longest 66 (s02, s04), shortest 48
-  (s06).
+- Shot lengths: average 60 frames, longest 84 (s06), shortest 54
+  (s02 to s05).
 - Changes: 5.3 per 10 seconds (5 cuts and 3 title changes in 15
-  seconds); the longest stretch with no change is 66 frames.
+  seconds); the longest stretch without a cut or a new word is the end
+  card, 84 frames, which the 4 per cent push keeps moving.
 - Words: 22 spoken in 15 seconds (1.5 a second), the voice carries the
   film; 7 read.
 - Grid: no music beat; the film cuts to speech; each cut is within 6

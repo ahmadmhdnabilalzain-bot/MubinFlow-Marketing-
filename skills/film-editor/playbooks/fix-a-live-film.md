@@ -17,8 +17,8 @@ Read [change after lock](change-after-lock.md) and the
    or cultural matter, a brand mark, a plain visual fault. A cultural
    or claim fault is tell-the-Director-first; see
    [sacred script](sacred-script-in-frame.md). Say the class and the cost
-   to the Director before changing anything; price it by
-   [Pricing a change](change-after-lock.md#pricing-a-change).
+   to the Director before changing anything; cost it by
+   [Costing a change](change-after-lock.md#costing-a-change).
 3. List every file and every frame range touched, before work: for each
    file its shape, length, language, where the shot sits (frames) and
    whether it contains the fault. Include the covers and the stills made

@@ -63,10 +63,10 @@ Before escalating, read 50 posts and answer, with links:
 
 ## 5. Time zones and hours
 
-Alerts run 24 hours; staffing does not. Set a night rule: level 2 sends
-the written alert at once; level 0 and 1 wait for the morning shift
-[judgment]. Weekend and Ramadan evening peaks are normal for many
-sectors; keep separate baselines for them.
+Alerts run 24 hours; the client's people do not. Set a night rule: level 2
+sends the written alert at once; level 0 and 1 are logged and go in the next
+morning's digest [judgment]. Weekend and Ramadan evening peaks are normal for
+many sectors; keep separate baselines for them.
 
 ## 6. Worked example (fictional)
 

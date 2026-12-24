@@ -60,8 +60,8 @@ Trap: reading a sample of 40 as if it were 400.
 
 - Probability sample from a client list: fits existing customers; does
   not fit prospects.
-- Quota panel: fits category-wide views; paid; the managing-director
-  agent settles the spend.
+- Quota panel: fits category-wide views; paid, and a new one needs the
+  owner.
 - Convenience sample plus interviews: fits a small client with no
   budget; does not give a trend or a margin.
 - Census: fits a group under 100 (a B2B account list).

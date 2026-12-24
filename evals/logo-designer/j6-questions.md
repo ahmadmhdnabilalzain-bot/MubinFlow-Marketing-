@@ -35,9 +35,9 @@ detail closes at embroidery and favicon size. `mark-types.md`.
 Volume of ideas means volume of meanings; labels show whether the spread is
 real or one idea drawn 40 times. `sketching-method.md`.
 
-### J9 Why is auto-trace banned for a final mark?
-The pack rule: no traced bitmap as the mark; hand-trace a person's sketch in
-vector. `sketching-method.md`.
+### J9 Why is a raw auto-trace never the final mark?
+It keeps the errors of its pixels. A generated symbol is made a clean
+vector master and checked against the picture (5be). `sketching-method.md`.
 
 ### J10 What is a mascot's minimum set?
 Master, construction sheet, about eight drawings (four expressions, four

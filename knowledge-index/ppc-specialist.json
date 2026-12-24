@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"340e224366",
+   "hash":"e03c880914",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a910530c35",
+   "hash":"19103a5f3d",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -394,53 +394,53 @@
    [3103,2,"S9157"],
    [3111,2,"S9158"],
    [3119,2,"S9159"],
-   [3127,2,"S11600"],
-   [3136,2,"S11601"],
-   [3145,2,"S11602"],
-   [3154,2,"S11603"],
-   [3163,2,"S11604"],
-   [3172,2,"S11605"],
-   [3181,2,"S11606"],
-   [3191,2,"S13300"],
-   [3202,2,"S13301"],
-   [3212,2,"S13302"],
-   [3223,2,"S13303"],
-   [3233,2,"S13304"],
-   [3244,2,"S13305"],
-   [3254,2,"S15900"],
-   [3264,2,"S16900"],
-   [3276,2,"S16901"],
-   [3288,2,"S16902"],
-   [3300,2,"S16903"],
-   [3310,2,"S16910"],
-   [3321,2,"S16911"],
-   [3332,2,"S16912"],
-   [3343,2,"S16913"],
-   [3355,2,"S16914"],
-   [3367,2,"S16915"],
-   [3378,2,"S16916"],
-   [3389,2,"S18800"],
-   [3400,2,"S18801"],
-   [3411,2,"S18802"],
-   [3422,2,"S18803"],
-   [3433,2,"S18804"],
-   [3448,2,"S18805"],
-   [3460,2,"S18806"],
-   [3471,2,"S18807"],
-   [3484,2,"S18808"],
-   [3494,2,"S18809"],
-   [3505,2,"S18810"],
-   [3516,2,"S18811"],
-   [3527,2,"S18812"],
-   [3537,2,"S18813"],
-   [3549,2,"S18814"],
-   [3560,2,"S18815"],
-   [3571,2,"S18816"],
-   [3583,2,"S36610"],
-   [3594,2,"S40500"],
-   [3607,2,"S40501"],
-   [3619,2,"S40502"],
-   [3632,2,"S39310"]
+   [3129,2,"S11600"],
+   [3138,2,"S11601"],
+   [3147,2,"S11602"],
+   [3156,2,"S11603"],
+   [3165,2,"S11604"],
+   [3174,2,"S11605"],
+   [3183,2,"S11606"],
+   [3193,2,"S13300"],
+   [3204,2,"S13301"],
+   [3214,2,"S13302"],
+   [3225,2,"S13303"],
+   [3235,2,"S13304"],
+   [3246,2,"S13305"],
+   [3256,2,"S15900"],
+   [3266,2,"S16900"],
+   [3278,2,"S16901"],
+   [3290,2,"S16902"],
+   [3302,2,"S16903"],
+   [3312,2,"S16910"],
+   [3323,2,"S16911"],
+   [3334,2,"S16912"],
+   [3345,2,"S16913"],
+   [3357,2,"S16914"],
+   [3369,2,"S16915"],
+   [3380,2,"S16916"],
+   [3391,2,"S18800"],
+   [3402,2,"S18801"],
+   [3413,2,"S18802"],
+   [3424,2,"S18803"],
+   [3435,2,"S18804"],
+   [3450,2,"S18805"],
+   [3462,2,"S18806"],
+   [3473,2,"S18807"],
+   [3486,2,"S18808"],
+   [3496,2,"S18809"],
+   [3507,2,"S18810"],
+   [3518,2,"S18811"],
+   [3529,2,"S18812"],
+   [3539,2,"S18813"],
+   [3551,2,"S18814"],
+   [3562,2,"S18815"],
+   [3573,2,"S18816"],
+   [3585,2,"S36610"],
+   [3596,2,"S40500"],
+   [3609,2,"S40501"],
+   [3621,2,"S40502"],
+   [3634,2,"S39310"]
   ]},
   {"file":
    "tools.md",
@@ -466,20 +466,20 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"cd70e7224c",
+   "hash":"489988221d",
    "tags":[
    "compliance","budgets","language","million","hours","ramadan",
    "reaching","reads"
   ],"sections":[
    [1,1,"The UAE angle for paid media"],
    [10,2,"Language and location"],
-   [39,2,"Platform reach"],
-   [50,2,"Leads by WhatsApp and phone"],
-   [64,2,"Calendar and bidding"],
-   [88,2,"Meta reading for the UAE"],
-   [108,2,"Sector rules in brief"],
-   [129,2,"Billing in AED"],
-   [135,2,"Viewability and reach buys"]
+   [41,2,"Platform reach"],
+   [52,2,"Leads by WhatsApp and phone"],
+   [66,2,"Calendar and bidding"],
+   [90,2,"Meta reading for the UAE"],
+   [110,2,"Sector rules in brief"],
+   [131,2,"Billing in AED"],
+   [137,2,"Viewability and reach buys"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -508,31 +508,31 @@
   ]},
   {"file":
    "pre-launch.md",
-   "hash":"a9abe556f9",
+   "hash":"209d51e83c",
    "tags":[
-   "build","client's","attach","campaigns","match","record","account",
+   "build","client's","match","attach","campaigns","record","account",
    "page"
   ],"sections":[
    [1,1,"Checklist: pre-launch"],
    [6,2,"Commercial"],
    [18,2,"Account (Meta)"],
    [41,2,"Tracking"],
-   [53,2,"Build"],
-   [63,2,"Policy"],
-   [71,2,"Control"]
+   [54,2,"Build"],
+   [64,2,"Policy"],
+   [72,2,"Control"]
   ]},
   {"file":
    "rep-meeting-brief.md",
-   "hash":"80e84fdc0a",
+   "hash":"d210f960a2",
    "tags":[
-   "tests","budget","claim","date","account","accept","brief","writes"
+   "tests","budget","claim","date","accept","account","write","client"
   ],"sections":[
-   [1,1,"Template: platform rep meeting brief and log"],
-   [30,2,"1. Brief (write before the call)"],
-   [57,2,"2. During the call (notes for the attendee)"],
-   [63,2,"3. Log (agent writes within one working day)"],
-   [78,2,"4. After the test"],
-   [85,2,"Failure modes"],
+   [1,1,"Template: platform rep questions and log"],
+   [29,2,"1. Brief (write before the questions)"],
+   [56,2,"2. The written reply"],
+   [62,2,"3. Log (write within one working day)"],
+   [77,2,"4. After the test"],
+   [84,2,"Failure modes"],
    [93,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
@@ -589,7 +589,7 @@
   ]},
   {"file":
    "rimal-report.md",
-   "hash":"685c837215",
+   "hash":"1150999072",
    "tags":[
    "returned","orders","meta","target","known","paid-report","period",
    "basis"
@@ -597,18 +597,18 @@
    [1,1,"Paid report (paid-report)"],
    [12,2,"Headline"],
    [20,2,"Scorecard"],
-   [62,2,"Reconciliation"],
-   [72,2,"What changed"],
-   [85,2,"What we learned"],
-   [95,2,"Diagnosis"],
-   [103,2,"Next period"],
-   [118,2,"Appendix"],
-   [127,2,"Open items"],
-   [134,2,"Hand-off"]
+   [63,2,"Reconciliation"],
+   [73,2,"What changed"],
+   [86,2,"What we learned"],
+   [96,2,"Diagnosis"],
+   [104,2,"Next period"],
+   [119,2,"Appendix"],
+   [128,2,"Open items"],
+   [135,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-plan.md",
-   "hash":"63a614ecc8",
+   "hash":"dd102537b3",
    "tags":[
    "booked","month","meta","arabic","conversions","english","approval",
    "clicks"
@@ -632,7 +632,7 @@
   ]},
   {"file":
    "tharwa-linkedin.md",
-   "hash":"59ca3e9473",
+   "hash":"93cd81a0ef",
    "tags":[
    "leads","month","qualified","client","call","return","linkedin","role"
   ],"sections":[
@@ -673,14 +673,14 @@
   ]},
   {"file":
    "ad-ops-glossary.md",
-   "hash":"d819011643",
+   "hash":"a538ae6f49",
    "tags":[
    "deal","rule","server","share","term","call","counts","discrepancies"
   ],"sections":[
    [1,1,"Ad operations glossary"],
-   [60,2,"Outdated claims we reject"],
-   [90,2,"Traps when reading paperwork"],
-   [106,2,"Choosing a term to use"]
+   [61,2,"Outdated claims we reject"],
+   [91,2,"Traps when reading paperwork"],
+   [107,2,"Choosing a term to use"]
   ]},
   {"file":
    "api-automation.md",
@@ -699,22 +699,22 @@
   ]},
   {"file":
    "arabic-ad-copy.md",
-   "hash":"1f34f62304",
+   "hash":"bdfa2f5900",
    "tags":[
    "original","arabic","transcreated","words","every","line","text",
    "cleaning"
   ],"sections":[
    [1,1,"Arabic ad copy: dialect, script variants, policy words,…"],
-   [18,2,"Order of work"],
-   [31,2,"Dialect by placement"],
-   [60,2,"Script variants and what people type"],
-   [87,2,"Policy words"],
-   [111,2,"Fit to limits"],
-   [120,2,"Pairings test"],
-   [127,2,"Quality gate"],
-   [133,2,"Failure modes"],
-   [142,2,"Worked set: Safwa Home Cleaning (invented, Dubai and Sh…"],
-   [275,2,"Worked example: Daleel Home Care"]
+   [19,2,"Order of work"],
+   [32,2,"Dialect by placement"],
+   [61,2,"Script variants and what people type"],
+   [88,2,"Policy words"],
+   [112,2,"Fit to limits"],
+   [121,2,"Pairings test"],
+   [128,2,"Quality gate"],
+   [134,2,"Failure modes"],
+   [143,2,"Worked set: Safwa Home Cleaning (invented, Dubai and Sh…"],
+   [276,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
    "attribution.md",
@@ -764,7 +764,7 @@
   ]},
   {"file":
    "automation-controls.md",
-   "hash":"72646188db",
+   "hash":"dbc159d853",
    "tags":[
    "text","s116","campaigns","search","brand","match","language",
    "controls"
@@ -780,20 +780,20 @@
   ]},
   {"file":
    "bidding.md",
-   "hash":"43de05f6b1",
+   "hash":"b74856c3b7",
    "tags":[
    "target","conversions","days","campaign","budget","learning",
    "strategies","lasts"
   ],"sections":[
    [1,1,"Bidding strategies and learning"],
    [8,2,"Home: learning volumes and bidding behaviour"],
-   [30,2,"Google Smart Bidding"],
-   [54,2,"Budget-limited campaigns since 17 August 2026"],
-   [66,2,"Meta"],
-   [83,2,"Other platforms"],
-   [87,2,"Choosing a strategy"],
-   [101,2,"Change or wait"],
-   [113,2,"Pitfalls"]
+   [33,2,"Google Smart Bidding"],
+   [57,2,"Budget-limited campaigns since 17 August 2026"],
+   [69,2,"Meta"],
+   [86,2,"Other platforms"],
+   [90,2,"Choosing a strategy"],
+   [104,2,"Change or wait"],
+   [116,2,"Pitfalls"]
   ]},
   {"file":
    "bilingual-tests-and-khda.md",
@@ -812,7 +812,7 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"64f9d2aa65",
+   "hash":"150b14f43c",
    "tags":[
    "account","payment","billing","credit","invoices","invoice","monthly",
    "platform"
@@ -824,13 +824,13 @@
    [65,2,"Currency and cards"],
    [75,2,"Credit lines and agency billing"],
    [81,2,"Direct publisher buys"],
-   [105,2,"Checks monthly"]
+   [106,2,"Checks monthly"]
   ]},
   {"file":
    "brand-bidding.md",
-   "hash":"0173bd0186",
+   "hash":"1ef3dd1e96",
    "tags":[
-   "brand","rival","search","name","campaign","performance","bidding",
+   "brand","rival","search","campaign","name","performance","bidding",
    "cost"
   ],"sections":[
    [1,1,"Brand and competitor bidding"],
@@ -926,7 +926,7 @@
   ]},
   {"file":
    "delivery-pacing.md",
-   "hash":"bc0f95939d",
+   "hash":"c94fd018d7",
    "tags":[
    "units","delivery","pool","publisher","delivered","week","booked",
    "check"
@@ -935,9 +935,9 @@
    [11,2,"Measure"],
    [21,2,"Check order when delivery is low"],
    [46,2,"Over-delivery"],
-   [54,2,"Over-narrow targeting test"],
-   [67,2,"Optimisation levers inside a booked buy"],
-   [74,2,"Failure modes"]
+   [55,2,"Over-narrow targeting test"],
+   [68,2,"Optimisation levers inside a booked buy"],
+   [75,2,"Failure modes"]
   ]},
   {"file":
    "discrepancies.md",
@@ -956,7 +956,7 @@
   ]},
   {"file":
    "fraud-response-ladder.md",
-   "hash":"eadd2d9ccb",
+   "hash":"6d2e943d2d",
    "tags":[
    "click","invalid","traffic","sessions","names","placement","platform",
    "checks"
@@ -965,8 +965,8 @@
    [10,2,"Two classes"],
    [20,2,"Patterns to name"],
    [35,2,"Detection"],
-   [47,2,"Response ladder"],
-   [62,2,"Failure modes"]
+   [48,2,"Response ladder"],
+   [63,2,"Failure modes"]
   ]},
   {"file":
    "frequency-placements.md",
@@ -1046,7 +1046,7 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"2c2874609c",
+   "hash":"39d5f30fa7",
    "tags":[
    "test","lift","brand","platform","conversion","search","weeks",
    "budget"
@@ -1088,17 +1088,17 @@
   ]},
   {"file":
    "make-goods.md",
-   "hash":"0ee03a3c32",
+   "hash":"59a0331f21",
    "tags":[
-   "make-goods","unit","dates","discrepancies","invoice","s308",
-   "publisher","reports"
+   "make-goods","unit","dates","s308","terms","discrepancies","invoice",
+   "publisher"
   ],"sections":[
    [1,1,"Make-goods and reconciliation"],
-   [11,2,"What a make-good can cover"],
-   [24,2,"Procedure"],
-   [44,2,"Sizing the make-good"],
-   [53,2,"Reconciliation at the end of a buy"],
-   [66,2,"Failure modes"]
+   [13,2,"What a make-good can cover"],
+   [26,2,"Procedure"],
+   [46,2,"Sizing the make-good"],
+   [55,2,"Reconciliation at the end of a buy"],
+   [68,2,"Failure modes"]
   ]},
   {"file":
    "match-negatives.md",
@@ -1146,7 +1146,7 @@
   ]},
   {"file":
    "meta-automated-rules.md",
-   "hash":"0611a91aa6",
+   "hash":"016dc2789b",
    "tags":[
    "rules","notify","above","budgets","spend","action","conditions",
    "pause"
@@ -1195,43 +1195,43 @@
   ]},
   {"file":
    "meta-lead-routes.md",
-   "hash":"8c7d979d6e",
+   "hash":"5d7a7c4c61",
    "tags":[
    "lead","form","booking","chat","cost","first","judgment",
    "click-to-whatsapp"
   ],"sections":[
    [1,1,"Meta lead routes: instant form or click-to-WhatsApp"],
    [9,2,"The two routes"],
-   [20,2,"Decide"],
-   [37,2,"Compare by outcome, not cost per lead"],
-   [45,2,"Policy and consent"],
-   [54,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [21,2,"Decide"],
+   [38,2,"Compare by outcome, not cost per lead"],
+   [46,2,"Policy and consent"],
+   [55,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "meta-retargeting-ladder.md",
-   "hash":"72d04198aa",
+   "hash":"3a6d49ad83",
    "tags":[
    "retargeting","testing","audience","campaigns","audiences","creative",
    "people","prospecting"
   ],"sections":[
    [1,1,"Meta retargeting ladder and AI blending"],
    [9,2,"The ladder"],
-   [37,2,"Blending AI reach with your own filters"],
-   [61,2,"Failure modes"]
+   [38,2,"Blending AI reach with your own filters"],
+   [62,2,"Failure modes"]
   ]},
   {"file":
    "meta-settings-that-conflict.md",
-   "hash":"e0a820a8f1",
+   "hash":"b87d552ce0",
    "tags":[
-   "reach","objective","budget","settings","week","build","first","fits"
+   "objective","reach","budget","settings","week","build","first","fits"
   ],"sections":[
    [1,1,"Meta settings that cannot be combined"],
    [8,2,"Current objectives"],
    [19,2,"Settings that clash"],
-   [39,2,"Refresh calendar"],
-   [45,2,"Done when"],
-   [50,2,"Traps"],
-   [62,2,"Choosing"]
+   [40,2,"Refresh calendar"],
+   [46,2,"Done when"],
+   [51,2,"Traps"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "pause-and-start.md",
@@ -1293,7 +1293,7 @@
   ]},
   {"file":
    "test-sample-arithmetic.md",
-   "hash":"e2bb52a585",
+   "hash":"535bfb0215",
    "tags":[
    "test","cells","click","weeks","gain","rate","sample","baseline"
   ],"sections":[
@@ -1302,7 +1302,7 @@
    [21,2,"The arithmetic"],
    [44,2,"Reading"],
    [53,2,"Worked example: Daleel Home Care"],
-   [64,2,"Failure modes"]
+   [65,2,"Failure modes"]
   ]},
   {"file":
    "trademark-policy.md",
@@ -1373,21 +1373,21 @@
   ]},
   {"file":
    "google-build-clinic.md",
-   "hash":"fcad31b0bd",
+   "hash":"f7ea42dae0",
    "tags":[
-   "booked","conversions","target","clinic","search","consultations",
-   "form","google"
+   "booked","conversions","target","clinic","search","campaigns",
+   "consultations","form"
   ],"sections":[
    [1,1,"Google Ads build example: Sama Dental Clinic, Search"],
-   [15,2,"Every setting chosen"],
-   [31,2,"The build as JSON (the checker passes it)"],
-   [51,2,"The non-expert's version"],
-   [63,2,"Traps in this case"],
-   [77,2,"Choosing"]
+   [16,2,"Every setting chosen"],
+   [32,2,"The build as JSON (the checker passes it)"],
+   [54,2,"The non-expert's version"],
+   [66,2,"Traps in this case"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "google-build-home-services.md",
-   "hash":"c5fb7b6bf0",
+   "hash":"aa9a2aa13b",
    "tags":[
    "calls","conversions","target","exact","phrase","repair","sharjah",
    "google"
@@ -1401,17 +1401,17 @@
   ]},
   {"file":
    "google-build-shop.md",
-   "hash":"220a49bc14",
+   "hash":"58d14bd0ec",
    "tags":[
-   "brand","value","conversions","images","shop","target","lamps",
+   "brand","target","value","conversions","images","shop","lamps",
    "mirrors"
   ],"sections":[
    [1,1,"Google Ads build example: Rawnaq Home Decor, Performanc…"],
    [14,2,"Every setting chosen"],
-   [29,2,"The build as JSON (the checker passes it)"],
-   [47,2,"The non-expert's version"],
-   [59,2,"Traps in this case"],
-   [74,2,"Choosing"]
+   [30,2,"The build as JSON (the checker passes it)"],
+   [48,2,"The non-expert's version"],
+   [60,2,"Traps in this case"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1440,7 +1440,7 @@
   ]},
   {"file":
    "meta-build-cafe.md",
-   "hash":"7407fc4e35",
+   "hash":"ae4dac14f9",
    "tags":[
    "chat","goal","booked","build","cafe","click","cost","week"
   ],"sections":[
@@ -1452,7 +1452,7 @@
   ]},
   {"file":
    "meta-build-clinic.md",
-   "hash":"6e73155d2b",
+   "hash":"943a860aaf",
    "tags":[
    "chats","approval","approved","build","claims","clinic's","form",
    "none"
@@ -1465,7 +1465,7 @@
   ]},
   {"file":
    "meta-build-gym.md",
-   "hash":"71a8f90ea7",
+   "hash":"7896234f76",
    "tags":[
    "profile","visits","trial","goal","traffic","engagers","lead","link"
   ],"sections":[
@@ -1477,9 +1477,9 @@
   ]},
   {"file":
    "meta-build-home-services.md",
-   "hash":"ea4847d98a",
+   "hash":"2f35dc6802",
    "tags":[
-   "chat","area","budget","answers","districts","feed","home","reach"
+   "chat","area","budget","answers","client","districts","feed","home"
   ],"sections":[
    [1,1,"Meta build example: Najd Home Services, AC cleaning"],
    [14,2,"Every setting chosen"],
@@ -1501,10 +1501,10 @@
   ]},
   {"file":
    "meta-build-shop.md",
-   "hash":"b13292a67f",
+   "hash":"720913f0b6",
    "tags":[
-   "orders","week","goal","buyers","event","purchase","learning",
-   "retargeting"
+   "orders","week","goal","buyers","purchase","checkout","event",
+   "learning"
   ],"sections":[
    [1,1,"Meta build example: Hessa Home Decor, online shop"],
    [14,2,"Every setting chosen"],
@@ -1514,25 +1514,25 @@
   ]},
   {"file":
    "mirsal-sidra-heights.md",
-   "hash":"d6b400c74a",
+   "hash":"7c1a72e950",
    "tags":[
-   "lead","enrolments","call","january","case","search","approval","base"
+   "lead","enrolments","call","january","search","base","case","meta"
   ],"sections":[
    [1,1,"Example: Sidra Academy admissions plan (fictional)"],
    [10,2,"Plan (AED, base case)"],
-   [31,2,"Ladder"],
-   [38,2,"Guardrails"],
-   [46,2,"Claims and approval"],
-   [53,2,"Refused or escalated"],
-   [61,2,"Traps in this case"],
-   [77,2,"Choosing"]
+   [33,2,"Ladder"],
+   [40,2,"Guardrails"],
+   [48,2,"Claims and approval"],
+   [55,2,"Refused or escalated"],
+   [63,2,"Traps in this case"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "rakan-small-budget.md",
-   "hash":"51c8d3a5d0",
+   "hash":"b8062ebbec",
    "tags":[
-   "jobs","clicks","enquiries","case","platforms","areas","budget",
-   "calls"
+   "jobs","clicks","enquiries","platforms","areas","budget","calls",
+   "cannot"
   ],"sections":[
    [1,1,"Example: one page for Rakan Carpet Cleaning (fictional)"],
    [10,2,"The plan"],
@@ -1572,10 +1572,10 @@
   ]},
   {"file":
    "tamkeen-bilingual-institute.md",
-   "hash":"f4e77c5c76",
+   "hash":"ff39841009",
    "tags":[
-   "approval","arabic","enrolments","cost","nothing","read","reply",
-   "runs"
+   "approval","arabic","enrolments","cost","leads","nothing","read",
+   "reply"
   ],"sections":[
    [1,1,"Example: Tamkeen Institute, bilingual plan (fictional)"],
    [10,2,"Before approval"],
@@ -1587,7 +1587,7 @@
   ]},
   {"file":
    "tiktok-build-cafe.md",
-   "hash":"e06ddc1961",
+   "hash":"31ef1b756e",
    "tags":[
    "cost","booking","event","results","target","arabic","budget","build"
   ],"sections":[
@@ -1600,9 +1600,9 @@
   ]},
   {"file":
    "tiktok-build-salon.md",
-   "hash":"6c89bd3490",
+   "hash":"bdb9f0c2bd",
    "tags":[
-   "leads","form","reception","instant","phone","arabic","cost","first"
+   "leads","form","reception","instant","phone","arabic","client","cost"
   ],"sections":[
    [1,1,"TikTok build example: Lamar Hair Studio, new-client off…"],
    [16,2,"Every setting chosen"],
@@ -1658,7 +1658,7 @@
   ]},
   {"file":
    "example-fikra-payroll-channels.md",
-   "hash":"e57f3d1bfd",
+   "hash":"5786d27bba",
    "tags":[
    "leads","test","cost","buyers","budget","channel","form","linkedin"
   ],"sections":[
@@ -1671,7 +1671,7 @@
   ]},
   {"file":
    "example-marjan-movers-calls.md",
-   "hash":"96f4edac0b",
+   "hash":"7a92c2d52b",
    "tags":[
    "call","bookings","upload","weeks","conversions","counted","every",
    "quote"
@@ -1710,23 +1710,23 @@
   ]},
   {"file":
    "google-assets-reference.md",
-   "hash":"8160d886cb",
+   "hash":"bca6680daf",
    "tags":[
    "assets","sitelinks","account","level","campaign","group","offers",
-   "s9107"
+   "page"
   ],"sections":[
    [1,1,"Google ad assets: sitelinks, callouts, snippets, images…"],
    [17,2,"Limits"],
    [34,2,"Levels"],
    [42,2,"Per type"],
-   [83,2,"Disapprovals and reading"],
-   [91,2,"Choosing"]
+   [84,2,"Disapprovals and reading"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "google-editor-and-planners.md",
-   "hash":"ffcfa89c25",
+   "hash":"7ad34ae761",
    "tags":[
-   "reach","planner","keyword","editor","forecast","frequency","account",
+   "reach","planner","keyword","account","editor","forecast","frequency",
    "budget"
   ],"sections":[
    [1,1,"Google Ads Editor, Keyword Planner and Reach Planner"],
@@ -1765,7 +1765,7 @@
   ]},
   {"file":
    "linkedin-reference.md",
-   "hash":"bdba86420d",
+   "hash":"be0ac64732",
    "tags":[
    "lead","budgets","forms","formats","linkedin","bidding","characters",
    "image"
@@ -1776,7 +1776,7 @@
    [44,2,"Objectives and bids"],
    [60,2,"Budget"],
    [75,2,"UAE points"],
-   [82,2,"Choosing"]
+   [83,2,"Choosing"]
   ]},
   {"file":
    "local-call-lead-assets.md",
@@ -1806,7 +1806,7 @@
   ]},
   {"file":
    "meta-capi-quality.md",
-   "hash":"aca38f25fe",
+   "hash":"5218036afe",
    "tags":[
    "event","server","match","meta","quality","s9151","browser",
    "deduplication"
@@ -1848,7 +1848,7 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"16194115d7",
+   "hash":"e0c47d595e",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
@@ -1903,7 +1903,7 @@
   ]},
   {"file":
    "snapchat-ads-reference.md",
-   "hash":"d6fcc5db56",
+   "hash":"0e90687e5c",
    "tags":[
    "goal","leads","views","video","conversions","events","sales",
    "snapchat"
@@ -1914,11 +1914,11 @@
    [50,2,"Bid strategies"],
    [62,2,"Learning"],
    [71,2,"UAE points"],
-   [81,2,"Choosing"]
+   [80,2,"Choosing"]
   ]},
   {"file":
    "tiktok-ads-reference.md",
-   "hash":"498368b87b",
+   "hash":"9f9480389d",
    "tags":[
    "smart","leads","tiktok","budget","campaign","learning","result",
    "days"
@@ -1985,7 +1985,7 @@
   ]},
   {"file":
    "options-rejected-record.md",
-   "hash":"902253fdd6",
+   "hash":"56412c938a",
    "tags":[
    "reverse","month","option","plan","recording","rejected","test",
    "bidding"
@@ -2011,7 +2011,7 @@
   ]},
   {"file":
    "rescue-an-account.md",
-   "hash":"8e48b186b5",
+   "hash":"124861daac",
    "tags":[
    "account","tracking","result","campaign","cost","first","rules",
    "spend"
@@ -2047,7 +2047,7 @@
   ]},
   {"file":
    "assess-from-outside.md",
-   "hash":"eeb4933842",
+   "hash":"0c88e83f23",
    "tags":[
    "pages","read","account","client's","queries","look","site",
    "libraries"
@@ -2067,7 +2067,7 @@
   ]},
   {"file":
    "audit.md",
-   "hash":"03e99c01dd",
+   "hash":"a1e6374cad",
    "tags":[
    "fits","campaign","account","audit","search","spend","tracking",
    "history"
@@ -2120,7 +2120,7 @@
   ]},
   {"file":
    "creator-spark-partnership-ads.md",
-   "hash":"e1e614c6d8",
+   "hash":"80a52f0884",
    "tags":[
    "creator","post","permit","paid","brief","account","spark","test"
   ],"sections":[
@@ -2140,7 +2140,7 @@
   ]},
   {"file":
    "demand-gen-youtube.md",
-   "hash":"89cf5cefaf",
+   "hash":"0c0b58d535",
    "tags":[
    "video","demand","target","campaigns","conversions","budget","reach",
    "times"
@@ -2196,7 +2196,7 @@
   ]},
   {"file":
    "google-ads-build.md",
-   "hash":"8dde592055",
+   "hash":"4613151f22",
    "tags":[
    "conversion","targets","search","lead","google","build","days",
    "campaigns"
@@ -2221,7 +2221,7 @@
   ]},
   {"file":
    "google-ads-pmax-demand-gen-build.md",
-   "hash":"6ab5a3b018",
+   "hash":"bc88fb051a",
    "tags":[
    "search","demand","conversion","video","brand","youtube","assets",
    "default"
@@ -2229,19 +2229,19 @@
    [1,1,"Playbook: Performance Max, Demand Gen and YouTube build"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
-   [25,2,"1. Which campaign type"],
-   [39,2,"2. Performance Max: goal, budget and learning"],
-   [51,2,"3. Asset groups and creative"],
-   [73,2,"4. Audience signals, search themes and brand control"],
-   [88,2,"5. Demand Gen"],
-   [106,2,"6. YouTube video"],
-   [116,2,"7. Conversion set-up that all three share"],
-   [126,2,"8. Google Ads Editor"],
-   [133,2,"9. Naming, launch checks and the first 72 hours"],
-   [144,2,"Advanced methods"],
-   [158,2,"Which approach fits (none is a default)"],
-   [170,2,"Quality gate"],
-   [175,2,"Output"]
+   [24,2,"1. Which campaign type"],
+   [38,2,"2. Performance Max: goal, budget and learning"],
+   [50,2,"3. Asset groups and creative"],
+   [72,2,"4. Audience signals, search themes and brand control"],
+   [87,2,"5. Demand Gen"],
+   [105,2,"6. YouTube video"],
+   [115,2,"7. Conversion set-up that all three share"],
+   [125,2,"8. Google Ads Editor"],
+   [132,2,"9. Naming, launch checks and the first 72 hours"],
+   [143,2,"Advanced methods"],
+   [157,2,"Which approach fits (none is a default)"],
+   [169,2,"Quality gate"],
+   [174,2,"Output"]
   ]},
   {"file":
    "google-policy-and-verification-uae.md",
@@ -2280,7 +2280,7 @@
   ]},
   {"file":
    "high-ticket-launch.md",
-   "hash":"5efec23ee3",
+   "hash":"865093ef75",
    "tags":[
    "lead","enrolments","sales","search","call","cost","days","meta"
   ],"sections":[
@@ -2289,21 +2289,21 @@
    [12,2,"1. The goal is cost per signed sale"],
    [30,2,"2. Range, and what is escalated"],
    [38,2,"3. Mix by phase-1 cost, and the table by platform"],
-   [60,2,"4. A fast proxy for a long lag"],
-   [70,2,"5. Enquiry filter"],
-   [78,2,"6. Capacity pacing"],
-   [89,2,"7. Cap table, dated"],
-   [101,2,"8. Test reserve and Ramadan"],
-   [107,2,"9. Approval register"],
-   [115,2,"10. No false scarcity, no guaranteed outcome"],
-   [123,2,"11. Consent and tracking"],
-   [133,2,"12. Automation"]
+   [61,2,"4. A fast proxy for a long lag"],
+   [71,2,"5. Enquiry filter"],
+   [79,2,"6. Capacity pacing"],
+   [90,2,"7. Cap table, dated"],
+   [102,2,"8. Test reserve and Ramadan"],
+   [108,2,"9. Approval register"],
+   [116,2,"10. No false scarcity, no guaranteed outcome"],
+   [124,2,"11. Consent and tracking"],
+   [134,2,"12. Automation"]
   ]},
   {"file":
    "launch-72h.md",
-   "hash":"cac3043518",
+   "hash":"8c61d4ebed",
    "tags":[
-   "spend","budget","hours","check","first","time","above","campaign"
+   "spend","budget","hours","check","time","first","above","campaign"
   ],"sections":[
    [1,1,"Playbook: launch and watch the first 72 hours"],
    [3,2,"Trigger"],
@@ -2319,7 +2319,7 @@
   ]},
   {"file":
    "linkedin.md",
-   "hash":"5628279ff7",
+   "hash":"3785455051",
    "tags":[
    "lead","company","costs","budget","forms","judgment","list",
    "qualified"
@@ -2329,15 +2329,15 @@
    [9,2,"Inputs"],
    [14,2,"Steps"],
    [56,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [83,2,"Output"],
-   [87,2,"Failure modes"],
-   [95,2,"Spend guardrail"],
-   [100,2,"Effort"]
+   [77,2,"Quality gate"],
+   [82,2,"Output"],
+   [86,2,"Failure modes"],
+   [94,2,"Spend guardrail"],
+   [99,2,"Effort"]
   ]},
   {"file":
    "marketplace-ooh-linkups.md",
-   "hash":"4a7cdc7029",
+   "hash":"147f31febe",
    "tags":[
    "marketplace","search","outdoor","route","brand","weeks","media",
    "control"
@@ -2353,7 +2353,7 @@
   ]},
   {"file":
    "media-flowchart.md",
-   "hash":"0c144774c8",
+   "hash":"64c6ce7d81",
    "tags":[
    "plan","weeks","dates","media","quote","assumptions","export","fits"
   ],"sections":[
@@ -2361,10 +2361,10 @@
    [7,2,"Inputs"],
    [13,2,"The one-page flowchart"],
    [27,2,"Rules"],
-   [45,2,"Run today"],
-   [54,2,"Done when"],
-   [59,2,"Traps"],
-   [66,2,"Choosing"]
+   [46,2,"Run today"],
+   [55,2,"Done when"],
+   [60,2,"Traps"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "meta-account-setup.md",
@@ -2386,7 +2386,7 @@
   ]},
   {"file":
    "meta-andromeda.md",
-   "hash":"ed71a69ff0",
+   "hash":"edc850594b",
    "tags":[
    "concepts","meta","judgment","budget","frameworks","test","weeks",
    "building"
@@ -2407,7 +2407,7 @@
   ]},
   {"file":
    "meta-campaign-build.md",
-   "hash":"c31dc9488d",
+   "hash":"8b6855fd0c",
    "tags":[
    "cost","budget","default","goal","leads","rule","campaign","events"
   ],"sections":[
@@ -2454,7 +2454,7 @@
   ]},
   {"file":
    "meta.md",
-   "hash":"4c82f84991",
+   "hash":"70a26df815",
    "tags":[
    "budget","events","campaigns","frameworks","settings","placements",
    "plan","rules"
@@ -2498,9 +2498,9 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"3a53834727",
+   "hash":"2d076b84a8",
    "tags":[
-   "plan","budget","platforms","done","google","test","fits","frameworks"
+   "plan","budget","platforms","lead","done","google","test","cost"
   ],"sections":[
    [1,1,"Playbook: write the paid media plan"],
    [3,2,"Trigger"],
@@ -2509,17 +2509,17 @@
    [48,2,"New brand on several platforms"],
    [64,2,"Read on the vendor page, 2026-12-14"],
    [81,2,"Decision points"],
-   [91,2,"Worked case: a foreign part inside a UAE brief"],
-   [102,2,"Quality gate"],
-   [106,2,"Output"],
-   [110,2,"Failure modes"],
-   [117,2,"Spend guardrail"],
-   [122,2,"Effort"],
-   [126,2,"Choosing"]
+   [92,2,"Worked case: a foreign part inside a UAE brief"],
+   [103,2,"Quality gate"],
+   [107,2,"Output"],
+   [111,2,"Failure modes"],
+   [118,2,"Spend guardrail"],
+   [123,2,"Effort"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "pmax-shopping.md",
-   "hash":"d1f5bdd8c2",
+   "hash":"305471be2c",
    "tags":[
    "campaign","asset","google","list","pmax","brand","conversion",
    "search"
@@ -2573,7 +2573,7 @@
   ]},
   {"file":
    "search-term-waste-review.md",
-   "hash":"3c96023619",
+   "hash":"9f3896a7ae",
    "tags":[
    "terms","words","negative","search","list","negatives","blocking",
    "conversions"
@@ -2591,7 +2591,7 @@
   ]},
   {"file":
    "small-budget.md",
-   "hash":"90de4d97b3",
+   "hash":"51b7530452",
    "tags":[
    "enquiry","click","monthly","jobs","spend","conversion","cost",
    "budget"
@@ -2612,7 +2612,7 @@
   ]},
   {"file":
    "snapchat-campaign-build.md",
-   "hash":"62cd3cdc08",
+   "hash":"b8f7f42c1a",
    "tags":[
    "leads","pixel","goal","s4230","campaign","cost","default","events"
   ],"sections":[
@@ -2676,9 +2676,10 @@
   ]},
   {"file":
    "tiktok-campaign-build.md",
-   "hash":"251542a512",
+   "hash":"d45a826e2c",
    "tags":[
-   "smart","budget","leads","result","cost","targeting","tiktok","events"
+   "smart","budget","leads","result","cost","targeting","tiktok",
+   "default"
   ],"sections":[
    [1,1,"Playbook: TikTok campaign build, setting by setting"],
    [5,2,"Trigger"],
@@ -2688,21 +2689,21 @@
    [63,2,"3. Destination, pixel and Events API"],
    [92,2,"4. Audience and Smart Targeting"],
    [114,2,"5. Location, age and language"],
-   [128,2,"6. Placements"],
-   [143,2,"7. Bid strategy and cost controls"],
-   [166,2,"8. Spark Ads, creative and specs"],
-   [186,2,"9. Lead generation and the reply process"],
-   [200,2,"10. Naming, launch checks and the first 72 hours"],
-   [213,2,"Advanced methods"],
-   [227,2,"Which approach fits (none is a default)"],
-   [243,2,"Quality gate"],
-   [249,2,"Output"]
+   [129,2,"6. Placements"],
+   [144,2,"7. Bid strategy and cost controls"],
+   [167,2,"8. Spark Ads, creative and specs"],
+   [187,2,"9. Lead generation and the reply process"],
+   [201,2,"10. Naming, launch checks and the first 72 hours"],
+   [214,2,"Advanced methods"],
+   [228,2,"Which approach fits (none is a default)"],
+   [244,2,"Quality gate"],
+   [250,2,"Output"]
   ]},
   {"file":
    "tiktok-snapchat.md",
-   "hash":"9275ed4668",
+   "hash":"bf532344f3",
    "tags":[
-   "lead","budget","tiktok","events","minimums","snapchat","daily","form"
+   "lead","tiktok","budget","events","minimums","snapchat","daily","form"
   ],"sections":[
    [1,1,"Playbook: build TikTok and Snapchat"],
    [5,2,"Trigger"],
@@ -2736,26 +2737,26 @@
   ]},
   {"file":
    "tracking-incident-and-overspend.md",
-   "hash":"29df8759d5",
+   "hash":"40bfb32bb3",
    "tags":[
-   "orders","budget","campaign","plan","rule","spend","platform","read"
+   "orders","budget","plan","campaign","rule","spend","platform","read"
   ],"sections":[
    [1,1,"Playbook: tracking broke and the budget ran away"],
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [19,2,"The first hour"],
-   [47,2,"Which numbers to trust"],
-   [88,2,"Repair, in order"],
-   [113,2,"What is left alone, and why"],
-   [120,2,"The new daily budget"],
-   [129,2,"What you say about a refund"],
-   [136,2,"Message in three lines (CFO and founder)"],
-   [144,2,"Change log entry"],
-   [149,2,"Failure modes"]
+   [48,2,"Which numbers to trust"],
+   [89,2,"Repair, in order"],
+   [114,2,"What is left alone, and why"],
+   [121,2,"The new daily budget"],
+   [130,2,"What you say about a refund"],
+   [137,2,"Message in three lines (CFO and founder)"],
+   [145,2,"Change log entry"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "trafficking-and-tag-qa.md",
-   "hash":"9d98d82be3",
+   "hash":"a78ae6fe05",
    "tags":[
    "creative","check","page","click","confirm","live","publisher",
    "screenshot"
@@ -2764,15 +2765,15 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [66,2,"Decision points"],
-   [77,2,"Quality gate"],
-   [82,2,"Output"],
-   [87,2,"Failure modes"],
-   [96,2,"Effort"]
+   [67,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Output"],
+   [89,2,"Failure modes"],
+   [98,2,"Effort"]
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"1ee85315c5",
+   "hash":"d354ad71fa",
    "tags":[
    "form","leads","reply","answers","whatsapp","window","chats",
    "client's"
@@ -2815,10 +2816,10 @@
   ]},
   {"file":
    "paid-media-plan.md",
-   "hash":"1f08ee35ae",
+   "hash":"0ac7e1bd01",
    "tags":[
-   "platform","client","month","yyyy-mm-dd","result","approval","budget",
-   "cost"
+   "platform","client","month","yyyy-mm-dd","budget","approval","cost",
+   "result"
   ],"sections":[
    [1,1,"Template: paid-media-plan"],
    [122,2,"Traps"],
@@ -2826,14 +2827,14 @@
   ]},
   {"file":
    "paid-report.md",
-   "hash":"9e65933abc",
+   "hash":"60b1baed72",
    "tags":[
-   "result","client","cost","yyyy-mm-dd","platform","value","figure",
-   "report"
+   "result","client","cost","yyyy-mm-dd","platform","report","value",
+   "figure"
   ],"sections":[
    [1,1,"Template: paid-report"],
-   [74,2,"Traps"],
-   [98,2,"Choosing"]
+   [76,2,"Traps"],
+   [100,2,"Choosing"]
   ]}
  ]}
 ]}

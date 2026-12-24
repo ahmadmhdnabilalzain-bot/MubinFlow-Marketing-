@@ -8,7 +8,8 @@
 
 ## Request
 
-Sender: Layla, founder. Date: 2026-10-21. Channel: WhatsApp voice note. Words
+Sender: Layla, founder. Date: 2026-10-21. Channel: voice note in the app chat.
+Words
 (transcript): "Omar says the new Ethiopian lot lands next Friday. I want a
 proper launch, a series of videos with the roaster, a gift box idea for Eid and
 maybe a TikTok challenge, and can we get influencers? Please send me something
@@ -53,8 +54,7 @@ claim.
 
 - The launch is ready for the first roast on 2026-10-31: not confirmed; asked of
   Layla on 2026-10-22.
-- Influencers sit outside the AED 35,000 media budget: confirmed from the
-  proposal, Fees and billing.
+- Influencers: not sold until talent signs up; declined in writing.
 
 ## Open items
 

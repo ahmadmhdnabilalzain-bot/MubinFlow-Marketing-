@@ -89,7 +89,7 @@ exists.
 - `noindex` left from staging: the site never appears.
 - Hiding a page with `robots.txt` alone.
 - Calling the consent notice "compliant": say what was checked.
-- Launching on a Thursday evening with nobody watching the weekend.
+- Launching on a Friday afternoon with nobody watching the weekend.
 
 ## Effort
 

@@ -7,6 +7,10 @@ catch-up. There is no meeting: the update goes to the client's inbox. Output is
 a `client-update`; the format is in
 [client-update](../templates/client-update.md).
 
+It is not a performance report: figures go to the client only in the content
+package's one report a period (48 hours after it ends) or the ads monthly
+report and dashboard (4wz).
+
 ## Inputs
 
 Artifact ids consumed: `status-report` (Overall; Red and amber items),
@@ -44,7 +48,7 @@ invoice status; the `account-plan`.
 - Nothing to report: send a two-line update.
 - The client brings new people: ask for names and roles before starting; update
   the stakeholder map after.
-- The client keeps cancelling: note silence on two updates as a churn signal.
+- The client goes silent: note silence on two updates as a churn signal.
 - Disagreement on results: do not argue numbers live; take the issue away, send
   a written reconciliation within two working days.
 - Ramadan or a long weekend: shorten the update and send it at the client's
@@ -65,12 +69,12 @@ update leads with the headline and contains no number without its meaning.
 
 - Status theatre: reading a list of what was done. Detect: the client asks "so
   what?". Fix: lead with the headline and decision.
-- Surprises in the room. Detect: the client's face changes at a number. Fix:
-  step 2, every time.
+- Surprises. Detect: the client reads a bad number first in the update.
+  Fix: step 2, every time.
 - Actions with no owner. Detect: the same action reappears two weeks running.
   Fix: no owner, no action.
-- Meeting minutes sent late. Detect: older than one working day.
-- Allowing the meeting to become a request channel. Detect: new asks outnumber
+- A recap sent late. Detect: older than one working day.
+- Allowing the update to become a request channel. Detect: new asks outnumber
   decisions. Fix: log asks and run [Request to brief](request-to-brief.md).
 
 ## Effort

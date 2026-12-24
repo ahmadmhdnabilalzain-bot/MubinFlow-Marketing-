@@ -16,7 +16,7 @@ scale factor 1. [S635]
 
 Map: why letters break, line 21; the
 splitter, line 47; GSAP SplitText, line
-93; type motion rules, line 148.
+93; type motion rules, line 151.
 
 ## What breaks Arabic, measured
 

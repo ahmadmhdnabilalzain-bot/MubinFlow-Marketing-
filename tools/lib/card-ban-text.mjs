@@ -96,8 +96,8 @@ export function contrastFaults(r) {
       .toFixed(1)}:1 on the ground (7:1 for small type)`));
 }
 
-/** Items 29, 76, 80, 93, 98: two weights, two colours, no pure black
- * or default primary, CMYK set, vector, no alpha. */
+/** Items 29, 76, 80, 93, 98: two weights, two colours, no
+ * default primary, CMYK set, vector, no alpha. */
 export function colourFaults(r) {
   const out = [];
   if (new Set(r.lines.map((l) => l.font)).size > 2) out.push(fault(29,
@@ -111,9 +111,9 @@ export function colourFaults(r) {
   if (own.length > 2) out.push(fault(76, 'colours', `${own.length} colours `
     + `on one face (${own.join(' ')})`));
   for (const h of hexes) {
-    if (['#000000', '#ff0000', '#0000ff', '#00ff00'].includes(h)) {
-      out.push(fault(h === '#000000' ? 93 : 80, 'default-colour', `${h} off `
-        + 'the colour picker (use a deep near-black or the client colour)'));
+    if (['#ff0000', '#0000ff', '#00ff00'].includes(h)) {
+      out.push(fault(80, 'default-colour', `${h} off `
+        + 'the colour picker (use the client colour)'));
     }
     if (!r.cmyk?.[h.toUpperCase()] && !r.cmyk?.[h]) out.push(fault(98,
       'no-cmyk', `${h} has no CMYK value`));

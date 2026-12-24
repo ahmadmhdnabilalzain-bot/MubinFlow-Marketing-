@@ -38,8 +38,9 @@ a gift, because the proposal is still open.
 ## After
 
 Within two hours: an English recap with three decisions, owners and
-dates, and a short Arabic version checked by a reviewer. A WhatsApp
-thank-you to the host. The group map shows: budget holder, brand lead,
+dates, and a short Arabic version passed by the Arabic checks. A
+short thank-you to the host by email. The group map shows: budget holder, brand
+lead,
 signatory (the chairman), finance contact.
 
 ## What the example shows

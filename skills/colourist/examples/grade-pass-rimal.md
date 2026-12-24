@@ -25,8 +25,8 @@
   +6 per cent on the product only, 0 elsewhere; shadows pushed toward
   brown at 4 per cent, highlights untouched.
 - Carrier: `rimal_warm-roast_rec709_to_rec709_v2.cube` (33 points),
-  strength 85 per cent, skin protection on; shot CDLs first, look
-  second.
+  strength 85 per cent, skin protection on (Resolve only); shot CDLs
+  first, look second.
 - Reference frames: face s3 at 50 per cent; product s2 at 25 per
   cent; dark shot s1 at 75 per cent (stored in the grade folder).
 - Delivery checks: peak 92 per cent, floor 3 per cent, clipped share

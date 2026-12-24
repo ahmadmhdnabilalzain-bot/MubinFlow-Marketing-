@@ -81,8 +81,8 @@ United Arab Emirates Flag Guidelines on the government portal
   no flag, no emblem, no portrait. Fits every client; costs the
   patriotic image, which a skyline or a family scene can carry.
 - A client who insists on the flag: written permission from the
-  issuing UAE authority first; the compliance lead confirms, not the
-  agency. Do not start the work before the permit exists.
+  issuing UAE authority first; the client holds and shows it. The piece
+  is made without the flag until the permit is on file.
 - Edible or single-use items (cake, cup, box): no flag at all, since
   the guide names both uses [S14205].
 - Sacred text: no published rule found, so default to plain

@@ -180,8 +180,9 @@ warped limb. File: `playbooks/brief-enlarge-and-repair.md`.
 ### CD46 (core)
 Can the agent attend the review?
 
-Expected answer: No; the Creative Director or account manager runs the room with
-the agent's brief, sheet and script. File: `playbooks/client-in-the-room.md`.
+Expected answer: No; we hold no meeting or live review. Notes come written
+in the app, and the agent turns them into changes. File:
+`playbooks/client-in-the-room.md`.
 
 ### CD47 (expert)
 Client: "make the colour pop". Answer?

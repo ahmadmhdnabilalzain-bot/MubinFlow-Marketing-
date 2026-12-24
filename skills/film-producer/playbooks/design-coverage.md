@@ -34,14 +34,14 @@ in `generation-specialist` (playbook `design-a-shot`).
 4. Choose the pattern in the table below. Done when the scene has a
    pattern name and the rows it lists.
 5. Fix the geography once: where the line of action runs, which side the
-   camera stays on, and each mover's screen direction ([S-p2-1]; rules
+   camera stays on, and each mover's screen direction ([S-p1-10]; rules
    in [angle and meaning](../frameworks/angle-and-meaning.md)). Write it
    as "camera stays screen-left of the line; the pourer enters frame
    left". Done when every shot row can be checked against that line.
 6. Alternate size by two steps or more between neighbours (wide to close,
    not medium to medium-close) so the cut reads and passes the 30-degree
    check: two shots of one subject differ by at least 30 degrees of
-   camera position or by two sizes [S-p2-2][judgment].
+   camera position or by two sizes [S-p1-10][judgment].
 7. Run the risk screen on every row and act on its sum. A row scoring 3 or
    more changes route (film, composite or stills sequence) before it is
    priced. Done when every row has a route and a risk sum.
@@ -75,7 +75,7 @@ numbers are [judgment] from working practice unless a source tag is shown.
 
 Pace by genre, shots per minute of the final cut [judgment]:
 
-- Social short, 15 to 30 s: 12 to 24 (a cut every 2.5 to 5 s).
+- Social short or Reel, 15 to 60 s: 12 to 24 (a cut every 2.5 to 5 s).
 - Brand film, 60 to 120 s: 8 to 15.
 - Hero or cinema film: 6 to 12; a trailer 20 to 40 (see [plan a cinema
   trailer](plan-a-cinema-trailer.md)).
@@ -92,7 +92,7 @@ believe in 3 seconds, fewer for a place the viewer should enter.
   two with a cut on action. The standard move (one long take for
   prestige) is wrong when the shot scores 2 or more.
 - **Master first?** On a filmed shoot, shoot the master first and keep it
-  rolling so every closer can be checked against it [S-p2-5]. On the
+  rolling so every closer can be checked against it [judgment]. On the
   generated route there is no master: write the geography sheet (step 5)
   and make the wide first as the reference for the closer ones.
 - **Vertical frame:** plan for 9:16 first when the destination is Reels,
@@ -126,9 +126,9 @@ line and the shot rows.
   every row that has no reason.
 - A flipped direction: the person walks right in one shot and left in the
   next. Cure: re-check against the geography line; if the cut needs it,
-  add a neutral shot on the line [S-p2-1].
+  add a neutral shot on the line [S-p1-10].
 - Jump cuts from two near-identical shots (same subject, under 30
-  degrees apart) [S-p2-2]. Cure: change size by two steps or the angle by
+  degrees apart) [S-p1-10]. Cure: change size by two steps or the angle by
   30 degrees.
 - A scene of all wides: the viewer never sees the proof. Cure: add the
   insert that carries the claim.

@@ -63,10 +63,10 @@ flexible there is no system, only a mood board. [judgment]
 4. **Retire by rule.** A variant leaves when it fatigues or fails its
    threshold, not when someone tires of it; the rule is written in the
    kit.
-5. **Language is a variant dimension, not a layer.** Social pieces and
-   ads are English unless the brief asks for Arabic. Where it does, the
-   Arabic and English versions are authored in parallel from the same pattern;
-   the Arabic layout is its own check, not a flipped English file
+5. **Language is a variant dimension, not a layer.** Pieces use the
+   languages the client chose for the order (5bf). Where those are both,
+   the Arabic and English versions are authored in parallel from the same
+   pattern; the Arabic layout is its own check, not a flipped English file
    ([UAE angle](../uae.md)).
 
 ## Naming and versions

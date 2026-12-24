@@ -58,8 +58,8 @@ Lab figures are one run. Name the field check, its owner and date
 - The throttled phone run and the Arabic checks are automated
   (`docs/standards/automated-review.md`); until they have run, mark
   them `not checked` and hold, never guess.
-- The build machine has no graphics card, so frame rate is not
-  measured here; sizes and counts are. Write `not checked: frame
+- Your tools give no frame rate (a film marked `gpu: false` drew in
+  software); sizes and counts are measured. Write `not checked: frame
   rate`. [judgment]
 - Never describe a page you did not load as seen.
 

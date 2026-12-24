@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9c29135eda",
+   "hash":"cf6e4fab5d",
    "tags":[
    "reading","testing","queries","arabic","sentiment","posts","tool",
    "listening"
@@ -17,18 +17,18 @@
   ]},
   {"file":
    "arabic-news-monitoring.md",
-   "hash":"e44ccaa1be",
+   "hash":"9dc1637fbc",
    "tags":[
    "arabic","outlets","news","alert","feed","names","language","check"
   ],"sections":[
    [1,1,"Arabic news monitoring"],
    [8,2,"1. What to watch"],
    [23,2,"2. Ways to read"],
-   [45,2,"3. Writing the news query"],
-   [62,2,"4. De-duplicate"],
-   [70,2,"5. Daily and weekly rhythm"],
-   [81,2,"6. Reading tone"],
-   [89,2,"Failure modes"]
+   [46,2,"3. Writing the news query"],
+   [63,2,"4. De-duplicate"],
+   [71,2,"5. Daily and weekly rhythm"],
+   [82,2,"6. Reading tone"],
+   [90,2,"Failure modes"]
   ]},
   {"file":
    "arabic-query-variants.md",
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "crisis-thresholds.md",
-   "hash":"9b6dd554c3",
+   "hash":"18d6939329",
    "tags":[
    "alerts","hour","posts","level","read","client","signals","account"
   ],"sections":[
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "platform-access.md",
-   "hash":"1e563ee183",
+   "hash":"cc7c524914",
    "tags":[
    "read","search","vendor","page","arabic","list","sentiment","tool"
   ],"sections":[
@@ -105,16 +105,16 @@
   ]},
   {"file":
    "privacy-and-terms.md",
-   "hash":"0c1e5fc161",
+   "hash":"a7080496c3",
    "tags":[
-   "data","post","collecting","private","account","public","name",
-   "clients"
+   "data","post","collecting","private","account","client","public",
+   "name"
   ],"sections":[
    [1,1,"Privacy and terms"],
    [10,2,"What applies"],
-   [21,2,"Rules for a listening job [judgment]"],
-   [44,2,"Not covered here"],
-   [50,2,"Choosing"]
+   [22,2,"Rules for a listening job [judgment]"],
+   [45,2,"Not covered here"],
+   [51,2,"Choosing"]
   ]},
   {"file":
    "query-basics.md",
@@ -132,7 +132,7 @@
   ]},
   {"file":
    "query-testing.md",
-   "hash":"abb0a569b3",
+   "hash":"6b1e1b001c",
    "tags":[
    "hits","query","posts","precision","recall","percent","testing",
    "returns"
@@ -140,13 +140,13 @@
    [1,1,"Query testing"],
    [5,2,"Two numbers, two samples"],
    [12,2,"Step 0: replay the draft on X recent search"],
-   [31,2,"Step 1: precision on 100 hits"],
-   [43,2,"Step 2: recall against a known set"],
-   [57,2,"Step 3: balance across languages"],
-   [64,2,"Step 4: freeze and log"],
-   [70,2,"When the standard move is wrong"],
-   [77,2,"Failure modes"],
-   [85,2,"Choosing"]
+   [32,2,"Step 1: precision on 100 hits"],
+   [44,2,"Step 2: recall against a known set"],
+   [58,2,"Step 3: balance across languages"],
+   [65,2,"Step 4: freeze and log"],
+   [71,2,"When the standard move is wrong"],
+   [78,2,"Failure modes"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "reading-results.md",
@@ -179,9 +179,9 @@
   ]},
   {"file":
    "sentiment-pass-line.md",
-   "hash":"866d7bac83",
+   "hash":"27a8330978",
    "tags":[
-   "posts","accuracy","negative","tool","class","read","recall","fail"
+   "posts","accuracy","negative","tool","read","class","recall","fail"
   ],"sections":[
    [1,1,"Pass line and cadence"],
    [6,2,"Step 1: the confusion table"],
@@ -260,9 +260,9 @@
   ]},
   {"file":
    "tool-limits.md",
-   "hash":"d4917650cc",
+   "hash":"e430b12343",
    "tags":[
-   "tool","failed","read","test","posts","platform","sentiment","client"
+   "tool","read","failed","test","posts","platform","sentiment","client"
   ],"sections":[
    [1,1,"When a tool cannot be trusted"],
    [6,2,"1. Decide what failed"],
@@ -276,7 +276,7 @@
   ]},
   {"file":
    "voice-of-customer-synthesis.md",
-   "hash":"878cbef3fa",
+   "hash":"c7cbdacb41",
    "tags":[
    "reviews","read","items","arabic","counting","client","line","report"
   ],"sections":[

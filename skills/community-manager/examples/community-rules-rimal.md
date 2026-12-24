@@ -21,9 +21,10 @@
 - Channels and languages: Instagram, TikTok, WhatsApp Business; Arabic
   and English. Any other language gets one English line, an offer of a
   call, and a mark for the automated check.
-- Duty hours (Gulf Standard Time): Monday to Saturday 09:00 to 20:00;
-  Sunday a check at 10:00. Cover: Omar for orders, the account manager
-  for everything else. Ramadan: 10:00 to 16:00 and 20:00 to 23:00.
+- Duty hours, Rimal's own people (Gulf Standard Time): Monday to Saturday
+  09:00 to 20:00; Sunday a check at 10:00. Cover: Omar for orders, the
+  account manager for everything else. Ramadan: 10:00 to 16:00 and 20:00 to
+  23:00.
 - Voice: friendly, exact, a little wit on praise. Use "fresh", "roasted
   on", "we will check". Avoid "best", "guaranteed", "cure". Arabic:
   Modern Standard with Gulf warmth, "نعتذر عن ذلك" for an apology; the
@@ -44,7 +45,7 @@
 | spam, scam | me | 4 h duty | hide, report |
 | troll | me | 15 min any | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |
-| other language | me | 4 h duty | English line, check |
+| other language | me | 15 min any | English line, check |
 
 Allergy and health items are never a machine row; the public line asks
 for the batch and date by private message and gives no cause.
@@ -69,13 +70,13 @@ for the batch and date by private message and gives no cause.
 | level | who | route | deadline |
 |---|---|---|---|
 | 1 | Omar | message | window |
-| 2 | Layla; account manager | phone | 2 hours |
-| 3 | Layla; account manager | phone | 30 minutes |
-| 4 | Layla; account manager | phone | 15 minutes |
+| 2 | Layla; account manager | app message | 2 hours |
+| 3 | Layla; account manager | app alert, email | 30 minutes |
+| 4 | Layla; account manager | app alert, email | 15 minutes |
 
-Out of hours, an allergy report wakes Layla; everything else waits for
-09:00. A second report on one product inside seven days is level 3: the
-Social Media Manager holds posts that name the product.
+Out of hours, an allergy report wakes Layla; what needs Rimal's people waits
+for 09:00, our replies do not. A second report on one product inside seven
+days is level 3: the Social Media Manager holds posts that name the product.
 
 - Early review trigger: any level 3 incident.
 

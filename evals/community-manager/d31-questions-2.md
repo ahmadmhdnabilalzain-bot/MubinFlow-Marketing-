@@ -13,8 +13,8 @@ File: playbooks/pass-a-matter-up.md
 ### D31-Q33 (selection)
 A person may be in danger now: client contact first or emergency line first?
 
-Expected: One private line with the emergency number at once, and phone the
-Account Manager; never wait for the client contact.
+Expected: The public reply asks them to call the emergency number, and an
+urgent hand-over goes in the same minute; never wait for the client.
 
 File: playbooks/pass-a-matter-up.md
 

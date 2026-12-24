@@ -26,11 +26,13 @@ material and one lighting set define the brand [S39482][S39151]. Both
 keep the subject large on phone and crop the ground [S39482].
 Lesson: the grade is shared, the subjects differ.
 
-## Writing the media_make plan
+## What the media_make plan states
 
-The plan states, for every asset: the slot it fills, aspect ratio,
-the prompt, references, seed, number of attempts and cost estimate.
-Plan the page first, then the images:
+The generation specialist writes the plan and the Creative Director
+signs it; you give them each slot's needs. The plan states, for every
+asset: the slot it fills, aspect ratio, the prompt, references, seed,
+number of attempts and cost estimate. Plan the page first, then the
+images:
 
 - One image per beat, never filler. A hero, a full-bleed band, one
   portrait detail, one square: four to six assets cover a page.

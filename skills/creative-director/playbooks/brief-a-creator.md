@@ -66,7 +66,8 @@ date read before acting.
    - Must not: the claims, words, comparisons and symbols excluded;
      point to [cultural sensitivity](../frameworks/cultural-sensitivity.md).
    - Their voice: what is theirs to decide (hook, setting, humour,
-     dialect, order). Done when the brief says "your words" and the
+     order; a dialect only if the client asked, 4rh). Done when the brief
+     says "your words" and the
      approved claims are the only fixed text.
    - Disclosure: the label wording and where it sits (first frame
      overlay and caption), per the compliance file.
@@ -86,9 +87,9 @@ date read before acting.
      days around the post is common; longer costs more. [judgment]
    Done when the strategist's contract holds all four. The clauses are
    theirs; the creative director checks they match the brief.
-5. **Brief by call, then in writing.** A voice note or ten-minute call
-   carries intent better than a PDF; the one page confirms it. Done
-   when the creator has repeated the takeaway back in their own words.
+5. **Brief in writing.** The one page carries the intent; a call, if the
+   client wants one, is the client's to make. Done when the creator has
+   repeated the takeaway back in their own words.
 6. **Review the draft in two passes.** Pass one, the idea: does the
    viewer take away the one thing; does the hook land by second 3
    ([platform-native](../frameworks/platform-native-creative.md))? Pass
@@ -134,7 +135,7 @@ or the client's own account). It adds to the steps above.
 
 ## Synthetic "creator" film
 
-A film where an smart-made person plays the creator, a spokesperson or a
+A film where a smart-made person plays the creator, a spokesperson or a
 customer is allowed only inside the compliance rules; read
 `ai-generated-content.md` and `people-consent-in-media.md` first.
 
@@ -198,16 +199,16 @@ Brief 45 minutes; draft review 30 minutes; notes 20 minutes.
 ## Worked example: Rimal Roastery (fictional)
 
 Job: proof. Creator: a home-brewing creator with an Abu Dhabi audience
-(fictional; permit number held in the programme record). Takeaway: "The
-roast date on the bag told me how fresh it was." Must include: bag with
-roast date in frame, one claim from the approved list ("roasted and at
-your door within five days"), link in bio. Must not: "best coffee in
-Dubai", health claims. Their voice: setting, hook, Arabic or English.
-Disclosure: "Ad" overlay in the first frame and in the caption. Rights:
-organic post; Instagram partnership ad permission for 60 days; no
-other use; no coffee-brand exclusivity beyond 30 days after posting.
-Review: pass one finds the hook at second 4; note: "open on the bag".
-Pass two finds the label hidden in the caption's fold; fix: overlay.
+(fictional; permit number held in the programme record). Takeaway: "The roast
+date on the bag told me how fresh it was." Must include: bag with roast date in
+frame, one claim from the approved list ("roasted and at your door within five
+days"), link in bio. Must not: "best coffee in Dubai", health claims. Their
+voice: setting and hook, in the language the client chose. Disclosure: "Ad"
+overlay in the first frame and in the caption. Rights: organic post; Instagram
+partnership ad permission for 60 days; no other use; no coffee-brand
+exclusivity beyond 30 days after posting. Review: pass one finds the hook at
+second 4; note: "open on the bag". Pass two finds the label hidden in the
+caption's fold; fix: overlay.
 
 ## Choosing
 

@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f5832935af",
+   "hash":"75d1398a50",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
-   [50,2,"Role in brief"],
-   [62,2,"First and last"],
-   [76,2,"Operating principles"],
+   [49,2,"Role in brief"],
+   [61,2,"First and last"],
+   [75,2,"Operating principles"],
    [92,2,"Definition of done"],
    [99,2,"Acting alone"],
    [118,2,"Escalate"],
@@ -65,7 +65,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"e600e55689",
+   "hash":"84101b043e",
    "tags":[
    "supports","title","published","https","publisher","retrieved","tier",
    "google"
@@ -164,137 +164,137 @@
    [752,2,"S110"],
    [762,2,"S111"],
    [771,2,"S112"],
-   [780,2,"S113"],
-   [789,2,"S114"],
-   [798,2,"S115"],
-   [807,2,"S116"],
-   [815,2,"S117"],
-   [824,2,"S118"],
-   [833,2,"S119"],
-   [842,2,"S120"],
-   [850,2,"S121"],
-   [859,2,"S122"],
-   [868,2,"S123"],
-   [877,2,"S124"],
-   [886,2,"S125"],
-   [895,2,"S126"],
-   [903,2,"S127"],
-   [912,2,"S128"],
-   [922,2,"S130"],
-   [931,2,"S131"],
-   [940,2,"S132"],
-   [951,2,"S133"],
-   [960,2,"S134"],
-   [969,2,"S135"],
-   [978,2,"S136"],
-   [988,2,"S137"],
-   [999,2,"S138"],
-   [1009,2,"S139"],
-   [1019,2,"S140"],
-   [1028,2,"S141"],
-   [1038,2,"S142"],
-   [1047,2,"S143"],
-   [1056,2,"S144"],
-   [1065,2,"S145"],
-   [1074,2,"S146"],
-   [1083,2,"S5700"],
-   [1093,2,"S5701"],
-   [1103,2,"S5702"],
-   [1112,2,"S5703"],
-   [1121,2,"S5704"],
-   [1131,2,"S5705"],
-   [1139,2,"S5706"],
-   [1148,2,"S5707"],
-   [1157,2,"S5708"],
-   [1166,2,"S5709"],
-   [1175,2,"S5710"],
-   [1184,2,"S5711"],
-   [1194,2,"S5712"],
-   [1203,2,"S5713"],
-   [1212,2,"S5714"],
-   [1221,2,"S9700"],
-   [1231,2,"S9701"],
-   [1240,2,"S9702"],
-   [1249,2,"S9703"],
-   [1258,2,"S9704"],
-   [1267,2,"S9705"],
-   [1277,2,"S9706"],
-   [1286,2,"S12410"],
-   [1296,2,"S12411"],
-   [1305,2,"S12412"],
-   [1315,2,"S12413"],
-   [1324,2,"S12414"],
-   [1334,2,"S12415"],
-   [1344,2,"S12416"],
-   [1354,2,"S12417"],
-   [1364,2,"S12418"],
-   [1373,2,"S14100"],
-   [1382,2,"S14101"],
-   [1391,2,"S14102"],
-   [1401,2,"S14103"],
-   [1412,2,"S14105"],
-   [1422,2,"S14106"],
-   [1432,2,"S14107"],
-   [1442,2,"S14108"],
-   [1452,2,"S14109"],
-   [1461,2,"S14110"],
-   [1471,2,"S14111"],
-   [1480,2,"S14112"],
-   [1490,2,"S14113"],
-   [1500,2,"S14114"],
-   [1509,2,"S14115"],
-   [1519,2,"S14116"],
-   [1529,2,"S14117"],
-   [1540,2,"S14118"],
-   [1550,2,"S14119"],
-   [1560,2,"S14120"],
-   [1570,2,"S14121"],
-   [1580,2,"S14122"],
-   [1591,2,"S14123"],
-   [1600,2,"S14124"],
-   [1610,2,"S14125"],
-   [1620,2,"S14126"],
-   [1630,2,"S17500"],
-   [1641,2,"S17501"],
-   [1651,2,"S17502"],
-   [1661,2,"S17503"],
-   [1671,2,"S17504"],
-   [1681,2,"S17505"],
-   [1690,2,"S17506"],
-   [1699,2,"S17507"],
-   [1709,2,"S17508"],
-   [1719,2,"S17509"],
-   [1730,2,"S17510"],
-   [1739,2,"S17518"],
-   [1747,2,"S17519"],
-   [1757,2,"S17520"],
-   [1767,2,"S17521"],
-   [1778,2,"S20120"],
-   [1787,2,"S20121"],
-   [1798,2,"S20122"],
-   [1806,2,"S20123"],
-   [1816,2,"S20124"],
-   [1831,2,"S20125"],
-   [1846,2,"S35440"],
-   [1858,2,"S35441"],
-   [1868,2,"S35442"],
-   [1879,2,"S35443"],
-   [1891,2,"S36610"],
-   [1902,2,"S40101"],
-   [1916,2,"S40102"],
-   [1927,2,"S40103"],
-   [1938,2,"S40104"],
-   [1949,2,"S40105"],
-   [1960,2,"S40106"],
-   [1972,2,"S40107"],
-   [1984,2,"S40108"],
-   [1996,2,"S40109"],
-   [2008,2,"S40110"],
-   [2022,2,"S40111"]
+   [781,2,"S113"],
+   [790,2,"S114"],
+   [799,2,"S115"],
+   [809,2,"S116"],
+   [817,2,"S117"],
+   [827,2,"S118"],
+   [836,2,"S119"],
+   [846,2,"S120"],
+   [854,2,"S121"],
+   [864,2,"S122"],
+   [873,2,"S123"],
+   [883,2,"S124"],
+   [892,2,"S125"],
+   [901,2,"S126"],
+   [909,2,"S127"],
+   [918,2,"S128"],
+   [928,2,"S130"],
+   [937,2,"S131"],
+   [946,2,"S132"],
+   [957,2,"S133"],
+   [966,2,"S134"],
+   [975,2,"S135"],
+   [984,2,"S136"],
+   [994,2,"S137"],
+   [1005,2,"S138"],
+   [1015,2,"S139"],
+   [1025,2,"S140"],
+   [1034,2,"S141"],
+   [1044,2,"S142"],
+   [1053,2,"S143"],
+   [1062,2,"S144"],
+   [1071,2,"S145"],
+   [1080,2,"S146"],
+   [1089,2,"S5700"],
+   [1099,2,"S5701"],
+   [1109,2,"S5702"],
+   [1118,2,"S5703"],
+   [1127,2,"S5704"],
+   [1137,2,"S5705"],
+   [1145,2,"S5706"],
+   [1154,2,"S5707"],
+   [1163,2,"S5708"],
+   [1172,2,"S5709"],
+   [1181,2,"S5710"],
+   [1190,2,"S5711"],
+   [1200,2,"S5712"],
+   [1209,2,"S5713"],
+   [1218,2,"S5714"],
+   [1227,2,"S9700"],
+   [1237,2,"S9701"],
+   [1246,2,"S9702"],
+   [1255,2,"S9703"],
+   [1264,2,"S9704"],
+   [1273,2,"S9705"],
+   [1283,2,"S9706"],
+   [1292,2,"S12410"],
+   [1302,2,"S12411"],
+   [1311,2,"S12412"],
+   [1321,2,"S12413"],
+   [1330,2,"S12414"],
+   [1340,2,"S12415"],
+   [1350,2,"S12416"],
+   [1360,2,"S12417"],
+   [1370,2,"S12418"],
+   [1379,2,"S14100"],
+   [1388,2,"S14101"],
+   [1397,2,"S14102"],
+   [1407,2,"S14103"],
+   [1418,2,"S14105"],
+   [1428,2,"S14106"],
+   [1438,2,"S14107"],
+   [1448,2,"S14108"],
+   [1458,2,"S14109"],
+   [1467,2,"S14110"],
+   [1477,2,"S14111"],
+   [1486,2,"S14112"],
+   [1496,2,"S14113"],
+   [1506,2,"S14114"],
+   [1515,2,"S14115"],
+   [1525,2,"S14116"],
+   [1535,2,"S14117"],
+   [1546,2,"S14118"],
+   [1556,2,"S14119"],
+   [1566,2,"S14120"],
+   [1576,2,"S14121"],
+   [1586,2,"S14122"],
+   [1597,2,"S14123"],
+   [1606,2,"S14124"],
+   [1616,2,"S14125"],
+   [1626,2,"S14126"],
+   [1636,2,"S17500"],
+   [1647,2,"S17501"],
+   [1657,2,"S17502"],
+   [1667,2,"S17503"],
+   [1677,2,"S17504"],
+   [1687,2,"S17505"],
+   [1696,2,"S17506"],
+   [1705,2,"S17507"],
+   [1715,2,"S17508"],
+   [1725,2,"S17509"],
+   [1736,2,"S17510"],
+   [1745,2,"S17518"],
+   [1753,2,"S17519"],
+   [1763,2,"S17520"],
+   [1773,2,"S17521"],
+   [1784,2,"S20120"],
+   [1793,2,"S20121"],
+   [1804,2,"S20122"],
+   [1812,2,"S20123"],
+   [1822,2,"S20124"],
+   [1837,2,"S20125"],
+   [1852,2,"S35440"],
+   [1864,2,"S35441"],
+   [1874,2,"S35442"],
+   [1885,2,"S35443"],
+   [1897,2,"S36610"],
+   [1908,2,"S40101"],
+   [1922,2,"S40102"],
+   [1933,2,"S40103"],
+   [1944,2,"S40104"],
+   [1955,2,"S40105"],
+   [1966,2,"S40106"],
+   [1978,2,"S40107"],
+   [1990,2,"S40108"],
+   [2002,2,"S40109"],
+   [2014,2,"S40110"],
+   [2028,2,"S40111"]
   ]},
   {"file":
    "tools.md",
-   "hash":"a39e08ae8a",
+   "hash":"9f52d51a3a",
    "tags":[
    "read","tools","search","text","client's","pages","arabic",
    "description"
@@ -303,17 +303,17 @@
    [9,2,"Grammar, style and readability"],
    [28,2,"Keyword and search tools"],
    [46,2,"Ad platform copy fields"],
-   [86,2,"Email tools"],
-   [103,2,"Testing tools"],
-   [110,2,"Collaboration and file handling"],
-   [120,2,"Choosing"],
-   [130,2,"Pitfalls"],
-   [139,2,"sitelook (the agency's own tool)"],
-   [156,2,"What a senior opens, and how this agent gets the same r…"]
+   [88,2,"Email tools"],
+   [105,2,"Testing tools"],
+   [112,2,"Collaboration and file handling"],
+   [122,2,"Choosing"],
+   [132,2,"Pitfalls"],
+   [141,2,"sitelook (the agency's own tool)"],
+   [158,2,"What a senior opens, and how this agent gets the same r…"]
   ]},
   {"file":
    "uae.md",
-   "hash":"b51cfe69de",
+   "hash":"df37844a93",
    "tags":[
    "compliance","dates","copy","pack","arabic","client","word","keeps"
   ],"sections":[
@@ -321,11 +321,11 @@
    [12,2,"Language"],
    [32,2,"Work for another country"],
    [47,2,"Calendar and greetings"],
-   [83,2,"National symbols and content that stays out"],
-   [111,2,"Price and offer wording"],
-   [130,2,"Messaging and consent"],
-   [142,2,"Healthcare, tax and other regulated copy"],
-   [153,2,"Buying behaviour that changes the words"]
+   [84,2,"National symbols and content that stays out"],
+   [112,2,"Price and offer wording"],
+   [131,2,"Messaging and consent"],
+   [144,2,"Healthcare, tax and other regulated copy"],
+   [155,2,"Buying behaviour that changes the words"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -455,7 +455,7 @@
   ]},
   {"file":
    "car-hire-price-condition.md",
-   "hash":"3588a1d58f",
+   "hash":"d746979196",
    "tags":[
    "condition","price","hire","versions","descriptions","pinned",
    "headline","arabic"
@@ -481,9 +481,9 @@
   ]},
   {"file":
    "daleel-search-ads.md",
-   "hash":"1306204c26",
+   "hash":"63b651dc17",
    "tags":[
-   "arabic","review","called","owner","search","booking","c0412","khalid"
+   "arabic","review","owner","booking","called","khalid","search","c0412"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [17,2,"Brief"],
@@ -493,18 +493,18 @@
    [79,3,"dalc0412rsaarv1"],
    [107,2,"Attention case"],
    [120,2,"Claims log"],
-   [132,3,"Claim checks"],
-   [150,2,"Policy and compliance"],
-   [161,2,"Test plan"],
-   [169,2,"Self-check"],
-   [173,2,"Open items"],
-   [181,2,"Hand-off"]
+   [134,3,"Claim checks"],
+   [154,2,"Policy and compliance"],
+   [165,2,"Test plan"],
+   [173,2,"Self-check"],
+   [177,2,"Open items"],
+   [185,2,"Hand-off"]
   ]},
   {"file":
    "daleel-video-script.md",
-   "hash":"e50dd3c30b",
+   "hash":"235497407a",
    "tags":[
-   "arabic","hook","called","first","text","waiting","c0422","form"
+   "arabic","hook","called","first","text","waiting","booking","c0422"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -516,16 +516,16 @@
    [121,3,"dalc0423vid9x16arv1"],
    [137,2,"Attention case"],
    [153,2,"Claims log"],
-   [161,3,"Claim checks"],
-   [170,2,"Policy and compliance"],
-   [177,2,"Test plan"],
-   [186,2,"Self-check"],
-   [190,2,"Open items"],
-   [197,2,"Hand-off"]
+   [162,3,"Claim checks"],
+   [172,2,"Policy and compliance"],
+   [179,2,"Test plan"],
+   [188,2,"Self-check"],
+   [192,2,"Open items"],
+   [199,2,"Hand-off"]
   ]},
   {"file":
    "fragrance-test-rule.md",
-   "hash":"87384e1770",
+   "hash":"286d7467d6",
    "tags":[
    "order","control","click","variant","budget","cost","step","cent"
   ],"sections":[
@@ -679,7 +679,7 @@
   ]},
   {"file":
    "rimal-instagram-captions.md",
-   "hash":"455a4bf679",
+   "hash":"ebddd1a3ae",
    "tags":[
    "arabic","posts","first","captions","form","applicable","hook",
    "digits"
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "rimal-ramadan-whatsapp.md",
-   "hash":"b3066f153f",
+   "hash":"5a3b718c2f",
    "tags":[
    "ramadan","flow","arabic","applicable","boxes","order","whatsapp",
    "template"
@@ -1044,7 +1044,7 @@
   ]},
   {"file":
    "localisation-transcreation.md",
-   "hash":"0598d0ff56",
+   "hash":"0af8c3eb36",
    "tags":[
    "arabic","english","translation","first","brief","check","cultural",
    "line"
@@ -1705,7 +1705,7 @@
   ]},
   {"file":
    "g2-paid-social-rimal.md",
-   "hash":"833d35076d",
+   "hash":"dbf3f860f1",
    "tags":[
    "roasted","dubai","first","read","days","feed","reels","text"
   ],"sections":[
@@ -2323,7 +2323,7 @@
   ]},
   {"file":
    "crisis-and-recall-copy.md",
-   "hash":"1f5f4b0106",
+   "hash":"f6c62ccce3",
    "tags":[
    "notice","dates","client","time","channels","lists","recall","refund"
   ],"sections":[
@@ -2402,7 +2402,7 @@
   ]},
   {"file":
    "first-screen-company-site.md",
-   "hash":"eebdfe0c67",
+   "hash":"86310a4732",
    "tags":[
    "products","headline","company","live","name","words","lead","line"
   ],"sections":[
@@ -2724,30 +2724,30 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-copy.md",
-   "hash":"f74b2857af",
+   "hash":"64031dba8f",
    "tags":[
-   "item","read","findings","yyyy-mm-dd","line","looked","signed","three"
+   "read","item","findings","yyyy-mm-dd","line","looked","signed","three"
   ],"sections":[
    [1,1,"Template: assessment-copy"]
   ]},
   {"file":
    "copy-deliverable.md",
-   "hash":"d7bddea752",
+   "hash":"30ab3ad309",
    "tags":[
-   "yyyy-mm-dd","claim","name","words","asset","found","applicable",
-   "arabic"
+   "yyyy-mm-dd","claim","name","words","asset","client","found",
+   "applicable"
   ],"sections":[
    [1,1,"Template: copy-deliverable"],
-   [144,2,"Notes on filling it in"]
+   [146,2,"Notes on filling it in"]
   ]},
   {"file":
    "website-copy.md",
-   "hash":"5f040e61b0",
+   "hash":"1fb5a16a84",
    "tags":[
-   "arabic","claim","yyyy-mm-dd","page","client","every","found","known"
+   "claim","yyyy-mm-dd","arabic","page","client","every","found","known"
   ],"sections":[
    [1,1,"Template: website-copy"],
-   [89,2,"Notes on filling it in"]
+   [88,2,"Notes on filling it in"]
   ]}
  ]}
 ]}

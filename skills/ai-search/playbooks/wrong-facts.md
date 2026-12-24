@@ -17,7 +17,8 @@ maintenance mandate.
    namesake. Done when the likely origin is named, or marked "no
    source found" (the model may be using training memory).
 3. **Fix at the source.** Order: owned pages and profiles; directories
-   and listings; press (ask the editor for a correction); reviews
+   and listings; press (the client asks the editor to
+   correct); reviews
    (reply with facts; report policy breaches).
 4. **Strengthen the true fact.** State it in plain text on the site
    with date; add it to Organization markup and profiles
@@ -107,7 +108,8 @@ maintenance mandate.
   re-test. No product feedback needed.
 - Wrong on a directory or aggregator: correct there first; the answer
   engine will keep citing it until it changes.
-- Wrong in press: ask the editor; a dated, factual page on the client
+- Wrong in press: the client asks the editor; a dated, factual page on the
+  client
   site is the fallback, not an argument.
 - Wrong with no cited source: say "possible training memory" and
   strengthen the true fact on owned pages; training cannot be edited.

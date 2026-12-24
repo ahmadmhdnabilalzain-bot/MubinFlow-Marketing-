@@ -24,9 +24,10 @@ person; you route to it. You never carry news.
 6. **Short.** Three sentences at most. An anxious reader reads the first.
 7. **Kind, not decorated.** No emoji, no exclamation mark, no brand tag
    line, no marketing link.
-8. **Both languages, reviewed.** Arabic drafted from meaning, read by the
-   Arabic Editor; at night only the approved line is sent, and the full
-   Arabic reply waits ([Arabic, English, mixed](arabic-english-mixed.md)).
+8. **The client's languages, reviewed.** Arabic drafted from meaning,
+   read by the Arabic Editor, at any hour; until it is released only
+   the approved line is sent ([Arabic, English,
+   mixed](arabic-english-mixed.md)).
 
 ## Lines
 

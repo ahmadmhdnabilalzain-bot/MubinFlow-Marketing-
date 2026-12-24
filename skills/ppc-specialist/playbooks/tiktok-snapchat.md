@@ -21,10 +21,10 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
    [S74]. Done when the plan covers them.
 2. Objective: Reach; Traffic, Video views, Community interaction;
    App promotion, Lead generation, Sales [S77].
-3. Smart+ Web uses the Sales objective with a website destination,
-   allows no manual placements, and cannot mix Spark and non-Spark ads
-   [S78]. Use it for stores with a clean pixel; use manual set-up
-   when you need placement control.
+3. Smart+ Web uses the Sales objective with a website destination and
+   cannot mix Spark and non-Spark ads [S78]. TikTok's newer post lets
+   Smart+ choose placements where available (see the TikTok build);
+   read the account. Use it for stores with a clean pixel.
 4. Spark Ads: use the client's own brand posts via authorisation code;
    default authorisation 365 days [S79]. Creator posts are advice only,
    not a service we sell until talent signs up; a UAE creator promoting a
@@ -36,7 +36,7 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
    volumes. Do not edit in the meantime.
 7. Creative: new hook every 5 to 7 days for small audiences
    [judgment]; native vertical, sound-on, subtitles in the language
-   of the ad (English unless the brief asks for Arabic).
+   of the ad, which is one the client chose for the order (5bf).
 8. Custom audiences need 1,000 matched users [S81].
 
 ## TikTok lead generation

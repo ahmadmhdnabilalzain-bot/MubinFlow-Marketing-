@@ -7,8 +7,9 @@ Verified: 2026-12-13
 Any crawl for an audit, migration check or monthly watch. Read
 [SEO tool build](seo-tool-build.md) first. The audit steps are in
 [SEO audit](seo-audit-run.md); this sets the tool so the crawl is
-right before anyone reads it. Never crawl a client site without the
-developer's agreed time and rate.
+right before anyone reads it. You run no crawler: the client's developer
+or the web-developer runs these settings from your written spec. Never
+crawl a client site without the developer's agreed time and rate.
 
 ## Inputs
 
@@ -83,8 +84,8 @@ content, the agreed crawl window, Search Console and PageSpeed keys.
 
 ## 7. Free alternative
 
-- `node tools/web.mjs map <url>` lists URLs; `crawl <url> --limit n`
-  reads a few pages; `read <url> --render` shows rendered text.
+- `web_read` maps a site's URLs, crawls up to ten pages and reads a page
+  rendered.
 - Default: free route under 100 URLs or when no licence is held; it
   checks status, titles, canonicals and links, not JavaScript at scale.
 - Depart when: more than 500 URLs, or rendering at scale is needed.
@@ -159,7 +160,8 @@ content, the agreed crawl window, Search Console and PageSpeed keys.
 
 ## Quality gate
 
-Save the configuration with the export. `check-seo-tooling.mjs` flags
+Save the configuration with the export. `check-seo-tooling.mjs`, run by
+the web-developer, flags
 a crawl plan with no limit, no rendering decision, ignored robots on a
 client site, or speed above the agreed rate. Never claim the crawl
 covered what the limits excluded.

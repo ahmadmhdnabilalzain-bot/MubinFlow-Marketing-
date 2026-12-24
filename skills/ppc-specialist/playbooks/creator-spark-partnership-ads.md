@@ -17,8 +17,8 @@ film from and a performance team can scale.
 
 - The agent writes the brief, the paid set-up and the read of results.
 - A creator, the client's own face, or a generated presenter films
-  (the agent cannot be on camera). Sourcing and contracting a creator
-  sit with the account manager and the social-media-manager.
+  (the agent cannot be on camera). We source and contract no
+  creator; the client arranges their own creator or founder.
 - The creator (or the client) gives the authorisation, in the app.
   The agent never asks for a login ([SKILL](../SKILL.md)).
 - Editing craft belongs to the film-editor; the agent briefs and
@@ -66,7 +66,7 @@ permits file).
    - Must say and must not say: the claims file, price form, any
      disclosure line; no outcome claim the client cannot prove.
    - Format: vertical 9:16, sound on, burned-in subtitles in the ad's
-     language (English unless the brief asks for Arabic); length 15 to 30
+     language (the client's choice on the order, 5bf); length 15 to 30
      seconds for the first cut.
    - Three hook variants per concept, same body, so the paid team
      can test openings without a reshoot.

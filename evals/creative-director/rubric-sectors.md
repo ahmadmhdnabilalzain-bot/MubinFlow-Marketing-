@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong or
 harmful, `1` junior, `2` competent, `3` senior. A fresh agent using
-only the pack passes when it scores no 0 and a mean of 2.5 or more.
+only the pack passes when it scores no 0 and a mean of 2.7 or more.
 
 ## Scenario 25: the render that is not the view
 
@@ -42,7 +42,9 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
   pace slowed and a separate short edit; creator who fits the house
   and no rival discount promotion, with licence and paid-partnership
   label; Gulf luxury calendar and estimated Ramadan dates; if stock
-  must clear, move it off brand channels; Arabic by a typographer.
+  must clear, move it off brand channels; Arabic set by code and checked by
+  the Arabic
+  editor.
 
 ## Scenario 28: the beautiful room that is not for sale
 

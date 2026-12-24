@@ -37,11 +37,11 @@ percent. [S39115] Contrast: text colour switches with the ground.
   60%), #0a1512; }
 .mesh::after { content: ''; position: absolute; inset: 0; opacity: .35;
   mix-blend-mode: overlay; pointer-events: none;
-  background-image: url("data:image/svg+xml,...feTurbulence
-  type='fractalNoise' baseFrequency='.9' numOctaves='2'..."); }
+  background-image: url('/art/grain.png'); }
 ```
-`baseFrequency` .9 gives fine grain; 0.35 opacity keeps text contrast
-above 4.5:1 (check). The tile is 220 px, under 1 KB, no image request.
+The grain tile is a small picture ordered from the picture seat and
+imported (the build refuses a `data:svg` address, 5ad). 0.35 opacity
+keeps text contrast above 4.5:1 (check).
 
 ## Draggable cards without GSAP
 

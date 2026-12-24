@@ -1,9 +1,9 @@
 # Playbook: price and package services
 
-> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
-> held data, never quoted to a client; the amount is set later by the
-> owner, paid in full in advance with no deposit, and nobody sets or
-> adjusts a price by hand.
+> Only the two social content packages have a told price (4vf); every >
+other price is held data, never quoted to a client, set by the owner, paid
+in full in advance with no deposit, and nobody sets or > adjusts a price by
+hand.
 
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
@@ -56,25 +56,23 @@ your own. Models and failure modes:
    tool.
 8. **Set payment terms.** The full price is paid once intake is
    complete, before any work: no deposit, no milestones (4qs).
-9. **Add the change clause.** A new sheet when a rate or the package
-   changes, priced at the owner's fixed price and paid in advance. [judgment]
+9. **Changes.** No change orders: extra work is a new order at the
+   owner's fixed price, paid in advance.
 10. **Sign off.** You sign non-standard terms; all else the Account
-    Manager issues from the catalogue. You settle the price move on a
-    new sheet and record the decision in four lines.
+    Manager issues from the catalogue. You never move a price.
 11. **One order, one service.** See the section below. Done when
     every line names one of the five services sold.
 
 ## Decision points
 
-- A discount request: no discount (4ml). Remove scope (a new sheet),
-  lengthen the term or take payment in advance only as terms the sheet
-  already prices; never a lower price. [judgment]
+- A discount request: no discount (4ml). Offer a smaller scope; never a
+  lower price. [judgment]
 - A brief with human-hour costs, a rival price, an exclusivity request
   or a repricing request: [AI agency pricing](
   ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under
   pressure](../frameworks/pricing-under-pressure.md).
-- A client wants to pay by results only: see the performance rules in
-  the pricing file; require a base fee from the sheet.
+- A client wants to pay by results only: refuse; the catalogue price
+  only.
 - Competitor undercut: do not match; restate scope difference. Walk away
   if the client will not discuss scope.
 - Work that is mainly a person's time (strategy, advice): ask the
@@ -97,7 +95,7 @@ until real cost is measured (4vf).
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 gives a fee of AED 18,500; concentration 6%.
+total of AED 1,900, the owner's fee AED 8,000; concentration 6%.
 
 ## Sign off a request-routing
 
@@ -125,12 +123,13 @@ the agency cannot stand behind.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
    for extras at cost.
-4. **Round**: the owner's fixed price, with no tax line (4ru).
+4. **Price**: the owner's fixed price, not rounded, with no tax line (4ru).
 5. **Media**: ads run from an account in the client's name and are
    paid direct. Never the agency's card.
 6. **Start**: hold the start until a signed contract and any licence
-   the product needs are seen. First period billed in advance. Release
-   level 0 for the first 30 days; AI-use statement in the contract.
+   the product needs are seen. Paid in full in advance. Release level 1
+   by default (0 until the plan is approved); AI-use statement in the
+   contract.
 
 Worked (fictional juice maker): the core is social package 1, AED
 5,000 a period. The whole list adds search work and paid ads

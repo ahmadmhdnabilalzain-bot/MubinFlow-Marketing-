@@ -3,27 +3,30 @@
 Verified: 2026-12-10
 
 Read to choose which tool does which job, how this agent gets the
-same result, and what line to write when the work passes to a
-person. The agent opens no DAW; it works from numbers, the host's
-tools and written specs. A person with the application follows the
-spec. Control names change by version: the check runs against the live app.
+same result, and what line to write when the work passes to the
+client's own engineer. The agent opens no DAW; it works from numbers, the host's
+tools and written specs. Only the client's own engineer works in such
+an application, from that spec; without one, our own tools do the
+work or it is not done. Control names change by version: the check runs against
+the live app.
 
 ## The map (tool: the senior's job; how this agent gets it)
 
 - Pro Tools: sessions, delivery to broadcast and post houses, stems.
-  The agent writes the stem list and a session spec; a person builds.
+  The agent writes the stem list and a session spec; the client's engineer
+  builds.
 - Logic Pro: music, scoring, a sonic logo, loops. The agent writes
   the brief (generated music only once the plan allows client work);
-  a person edits the logo.
+  only the client's engineer edits it.
 - Reaper: cheap, scriptable batch work, stems, renders. The agent
-  writes a render spec; scripts are a person's.
+  writes a render spec; the client's engineer scripts.
 - Adobe Audition: quick voice edits, repair, podcast work. The agent
   gives the repair route and a settings sheet.
 - DaVinci Resolve Fairlight: picture-locked mix, loudness, ADR,
   stems. The agent uses the host's `film_finish` mix and the edit
   suite.
 - iZotope RX: repair of clip, hum, click and spectra. The agent
-  writes a repair spec; a person runs RX.
+  writes a repair spec; the client's own user runs RX.
 - CapCut audio: social drafts, auto captions, voice effects. A draft
   only, never the master.
 - ElevenLabs: speech, music, effects, isolate, change, dub. A written
@@ -50,7 +53,7 @@ not spend, record, or listen (see [tools](../tools.md)).
 
 ## When to hand over, and the line to write
 
-Hand over to a person with a DAW when: a film needs many tracks of
+Hand over to the client's own engineer when: a film needs many tracks of
 foley and dialogue (Pro Tools or Fairlight), a sonic logo or a
 tune is composed (Logic), a batch of 20 or more language versions
 needs scripted renders (Reaper), or a recording needs spectral
@@ -78,7 +81,7 @@ Filled example (fixture), sonic logo plus a batch of 24 versions:
 
 For a picture-locked mix of foley and dialogue, name Fairlight or
 Pro Tools in the first line instead. Say in the pass: "I open no
-DAW; a person runs this session."
+DAW; the client's engineer runs this session."
 
 ## Checking the returned session
 
@@ -87,7 +90,7 @@ DAW; a person runs this session."
 3. The transcript still matches the script.
 4. The voice gap in speech is still 12 dB or more.
 5. Nothing was added that the pass does not list.
-6. The person records the app, version and plugins used.
+6. The engineer records the app, version and plugins used.
 
 ## Choosing
 

@@ -53,7 +53,7 @@ exclusion.
 
 The first 7 days are learning; edits during it can reset it [S9138].
 Do not judge a campaign before it has exited learning and has about
-50 results [judgment]; see [test sample
+25 results in 7 days [judgment]; see [test sample
 arithmetic](../../frameworks/test-sample-arithmetic.md).
 
 ## Lead generation

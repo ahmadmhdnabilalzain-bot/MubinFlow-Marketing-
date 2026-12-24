@@ -76,8 +76,8 @@ design or assets.
   [3D poster fallback](3d-poster-fallback.md),
   [Video-led pages](../../frameworks/video-led-pages.md),
   [Micro](cap-micro.md), [Motion choreography](layout-motion.md).
-- To match it, our agent needs: a Blender-style hero diorama rendered
-  to a short seamless loop via the GPU studio route; character art set;
+- To match it, our agent needs: a hero diorama as a short seamless
+  loop (generated film, or renders of supplied models); character art;
   lazy-loaded muted recordings with posters; CSS idle loops;
   a small interactive demo built in plain JS; weight and phone checks.
 - Grade: weekend, for the page with a rendered-loop hero (the article
@@ -176,8 +176,8 @@ design or assets.
   [poster fallback](3d-poster-fallback.md).
 - To match it, our agent needs: for the gaze effect, one portrait plus
   an eye-region cut-out or a few pre-rendered gaze frames, switched by
-  pointer angle; for the object field, a set of rendered 3D objects
-  (ordered via the GPU studio route) drawn on a canvas; a still
+  pointer angle; for the object field, a set of generated pictures of
+  objects, or renders of supplied models, drawn on a canvas; a still
   fallback; touch and reduced-motion handling.
 - Grade: agency-scale, because the current hero depends on an authored
   3D object set; the older gaze portrait alone would be weekend.

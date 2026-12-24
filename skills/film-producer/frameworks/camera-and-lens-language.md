@@ -110,7 +110,8 @@ A family is chosen once for the film; change it only for a reason
   and stretched back. Signs: oval out-of-focus discs, horizontal blue
   or amber flares across lights, a touch of barrel distortion at the
   edges, a cinematic 2.39:1 frame. Shallower apparent depth: a 50 mm
-  anamorphic reads about 25 mm wide and 50 mm deep. [S-p1-3][S-p1-4]
+  anamorphic frames about like a 25 mm across and a 50 mm up and down.
+  [S-p1-3][S-p1-4]
 - Vintage (Cooke Speed Panchro, Zeiss Super Speed, Canon K35,
   Baltar): lower contrast, soft corners, halation round highlights,
   flare. Use for period, nostalgia and warmth; use sparingly on

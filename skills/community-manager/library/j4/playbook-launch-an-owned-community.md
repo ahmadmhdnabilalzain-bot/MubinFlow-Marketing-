@@ -6,8 +6,8 @@ Verified: 2026-12-14
 
 Brief to hand-in. The input is a client's wish for "a community". The
 hand-in is a one-page community plan the Account Manager signs off
-before anything is opened. Opening a space is public: it waits for a
-person's release.
+before anything is opened. Opening a space is public: it waits for the
+client's release.
 
 ## Steps
 
@@ -34,7 +34,7 @@ person's release.
 8. **Plan the first event** and the reward rule
    ([events](events-and-amas.md), [rewards](rewards-and-gamification.md)).
 9. **Seed and recruit** 20 to 50 founding members by hand; seed 5 to
-   10 posts; hand over to the release person.
+   10 posts; hand to the client for release.
 10. **Day 30 and 90 review**: the six numbers, what changed, keep,
     change or close.
 
@@ -78,7 +78,7 @@ Instagram followers and about 400 repeat customers.
    no forum. Why not Discord: nobody uses it.
 5. Path and habit: a Thursday "what's in your oven" prompt; welcome in
    the language used.
-6. Roles: owner is the agency lead; two admins; helper thank-you list
+6. Roles: the client holds the owner account; two admins; helper thank-you list
    pinned.
 7. Rewards: first look at new flavours; no draw.
 8. Day 30: `health 40 24 12 5 80 30` gave active 60 per cent, activation
@@ -104,7 +104,7 @@ room six weeks later.
 
 ## Traps
 
-- Opening before a person releases it.
+- Opening before the client releases it.
 - Choosing a platform before the purpose.
 - No named staff for the first month.
 - A weekly habit not written.

@@ -176,11 +176,13 @@ Season block:
 - Idea locked on: YYYY-MM-DD, by the end of November.
 - Proposition: under 20 words; passes remove-the-month test, yes/no.
 - Phase plan: for each of the five phases, tone, hero asset, slot time.
-- Eid switch: owner (a named person), staged versions, release rule.
+- Eid switch: owner (the client's user who releases), staged versions,
+  release rule.
 - Sound plan: music yes/no per phase, licence status per track.
 - Food and drink rule: slot times, what may be shown by day.
 - Giving: charity name and licence, consent record, credit line.
 - Offer rules: price, end date, any price-cap check.
-- Arabic: written by copywriter, checked by arabic-editor, date.
+- Arabic, where the client chose it: written by copywriter, checked by
+  arabic-editor, date.
 - Dates used: estimates quoted from calendar-moving, retrieved date.
 - Last year's lessons: keep, change, drop, with the reason.
