@@ -1,5 +1,6 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { hostTeamSeat } from "./team-decide-step";
 import { jobPorts, reportJobs } from "./job-ports";
 import { commentsOf } from "./comment-wiring";
 import fs from "node:fs";
@@ -194,7 +195,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
   const readBack = await hostReadBack(env);
-  const wired: RunnerWiring = { env, mail, readBack,
+  const teamSeat = await hostTeamSeat(env);
+  const wired: RunnerWiring = { env, mail, readBack, teamSeat,
     ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,

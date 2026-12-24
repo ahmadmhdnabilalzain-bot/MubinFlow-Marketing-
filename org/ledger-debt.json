@@ -1479,5 +1479,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5ci",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The site's panels and product pages take their screens from one list",
+   "of files; a test refuses an Arabic screen of our apps in it."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
