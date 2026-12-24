@@ -22,9 +22,10 @@ FindingIn => ({ id, level, owner: "seo-specialist", count: p.length,
 const set = () => changeSetOf(SITE, "2026-12-21", [
   f("title-missing", "high", ["p1/", "gone/"]),
   f("desc-missing", "medium", ["p1/"]), f("h1-missing", "medium", ["p2/"]),
-  f("redirect-chain", "medium", ["p2/"])]);
+  f("redirect-chain", "medium", ["p2/"])], undefined, ["en", "ar"]);
 const order = (delivered = true) => ({ ...newOrder("S-9", CLIENT, SITE,
-  false), set: set(), done: delivered ? ["handover"] : [] });
+  false, undefined, ["en", "ar"]), set: set(),
+    done: delivered ? ["handover"] : [] });
 const ask: Ask = async (a) => (JSON.parse(a.task).now === "About us"
   ? "Demo Bakery | Fresh bread in Dubai" : "A line of words");
 async function door() {

@@ -13,10 +13,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { materialsText } from "./order-materials.mjs";
-import { open as openSegment, poolRecord, mapAt, PoolRefusal,
+import { carriedOf } from "./door-carried.mjs";
+import { SKILL_REF, open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
-import { retrieve, passageBlock } from "./pool-retrieve.mjs";
+import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
 import { isLean, leanRules } from "./rule-binding.mjs";
 import { forCall, judging } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
@@ -61,7 +62,7 @@ export function packIds(root, agent) {
   if (at < 0) return [];
   const ids = [];
   for (const l of head.slice(at + 1)) {
-    const m = /^\s+-\s+"?\.\.\/\.\.\/skills\/([\w-]+)"?\s*$/.exec(l);
+    const m = SKILL_REF.exec(l);
     if (!m) break;
     ids.push(m[1]);
   }
@@ -298,11 +299,13 @@ export function assemble(role, root = REPO, opts = {}) {
     kind: opts.stepKind, query: opts.query, root,
     // other crafts' pages only when the call's actions open them
     ...(had.size ? { opened: { actions: act.ids,
-      packs: new Set([...had].map(packOfFile)) } } : {}) })
+      packs: new Set([...had].map(packOf)) } } : {}) })
     .filter((p) => !had.has(p.path)) : [];
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
     sha: p.sha }));
+  pool.carried = carriedOf({ root, files, mods, lean, passages,
+    opened: act.record.opened });
   // the system text (prefix, the call's own system, this tail) must be
   // the same bytes on every call of a role, or the API's cache misses
   // all of it: the per-call passages go in the MESSAGE (`withPassages`)
@@ -320,7 +323,6 @@ export function assemble(role, root = REPO, opts = {}) {
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
-const packOfFile = (f) => /^skills\/([\w-]+)\//.exec(f)?.[1];
 
 function actionsOf(opts, root) {
   // a planted test repository with no action list declares nothing

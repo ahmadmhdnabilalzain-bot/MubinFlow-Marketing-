@@ -5,8 +5,8 @@ Verified: 2026-12-14
 Run before any Arabic or accented string leaves the copy file (a
 caption, a keyword list, a product title, a store field, a hashtag),
 and when an Arabic query, keyword or tag returns no results. The key
-and its script are the arabic-editor's [search rules](
-../../arabic-editor/library/m1/arabic-search-rules.md); this file is
+and its script are the arabic-editor's search rules (
+`../../arabic-editor/library/m1/arabic-search-rules.md`); this file is
 the order of the checks and what they may touch.
 
 When you need X, read from the line of Y:

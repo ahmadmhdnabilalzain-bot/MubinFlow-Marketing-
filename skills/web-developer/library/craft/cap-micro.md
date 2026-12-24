@@ -16,15 +16,12 @@ change can be followed by eye. Three layers, each cheap:
    that becomes a page, same-document routes.
 
 The working code is the starter at
-`skills/web-developer/templates/micro-starter/` (Vite, TypeScript, Motion; a
-real brand page, so the interactions sit in the content). Seed it with
-`site_workspace`, then install, build and preview through the same tool, and
-prove each width with `site_check` at every width of the list (320, 390, 768,
-1024, 1440, 1920 px and a phone held sideways). Edit the copy and tokens; keep
-the mechanisms. Stills of the starter are in its `shots/` folder. The build
-refuses the starter as it
-stands: `src/button.ts` and `src/inputs.ts` write SVG in code (5ad);
-swap those glyphs for our listed icons first.
+`skills/web-developer/templates/micro-starter/` (Vite, TypeScript,
+Motion; a real brand page, so the interactions sit in the content).
+Seed it with `site_workspace`, then install, build and preview through
+the same tool, and prove each width with `site_check` at every
+width of the list. Edit the copy and tokens; keep the mechanisms. Stills of the
+starter are in its `shots/` folder.
 
 ## Evidence from the references [S39540][S39541]
 

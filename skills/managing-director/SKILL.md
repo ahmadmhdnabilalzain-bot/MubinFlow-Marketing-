@@ -163,7 +163,7 @@ Operations Manager.
 - [Client report review](playbooks/client-report-review.md)
 - [Handle an escalation](playbooks/escalation-handling.md)
 - [Inherited account](playbooks/inherited-account-and-billing.md)
-- [Capacity](playbooks/resources-and-capacity.md): hires, freelancers, capacity.
+- [Capacity](playbooks/resources-and-capacity.md): capacity.
 - [Portfolio](playbooks/portfolio-management.md): concentration, key accounts.
 - [Partnerships](playbooks/partnerships-and-representation.md)
 - [Lead the senior team](playbooks/lead-senior-team.md)

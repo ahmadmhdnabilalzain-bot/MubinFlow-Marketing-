@@ -55,4 +55,12 @@ describe("a delivery that cannot go out", () => {
       expect(sent).toEqual(["J-b"]);
       expect(w.told).toEqual(["a"]);
     });
+  it("says on the order file that the files were handed over", async () => {
+    const w = world(["a"], () => "index.html");
+    await deliverDue(w.h, { ...w.d, builds: w.builds,
+      deliver: async () => ({ ok: true }) });
+    const file = w.d.files("a")["a"]!;
+    expect(JSON.parse(fs.readFileSync(file, "utf8")).delivered)
+      .toEqual({ at: "" });
+  });
 });

@@ -140,10 +140,10 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: a change that costs less than AED 10 in sheet terms is
-absorbed and logged; say so, so it does not set a habit. Trap: the
-"quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a new order.
+When to depart: a fact correction is free and logged; all other extra
+work, however small, is a new order the client places and pays first.
+Trap: the "quick favour": unpaid work becomes scope in the client's
+mind, so send the new order instead.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new

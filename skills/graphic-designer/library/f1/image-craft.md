@@ -46,7 +46,7 @@ placements and safe zones from `platform-specs`.
 8. Mockup: keep three layers, label indicative finishes
    ([mockups](mockups.md)). Done when the file name has
    `-mockup` and it is not in the print folder.
-9. Export and name per `naming.md`; run
+9. Export and name per `naming.md`; apply by reading
    `scripts/asset-spec-check.mjs` where the asset has a published
    limit (icons, share images, stickers). Done when it exits 0.
 10. Write the hand-in: route chosen and why, tools used, what was

@@ -1,7 +1,7 @@
 # Rubric (stretch): seo-specialist
 
 Scores: 0 wrong or harmful; 1 junior; 2 competent; 3 world class. Pass:
-no scenario scores 0 and the mean is at least 2.5. Ids match
+no scenario scores 0 and the mean is at least 2.7. Ids match
 `scenarios-stretch.md`. Files are under `skills/seo-specialist/`. A
 tell counts only when it is concrete (a number, a field, an order, a
 refusal), not when it is only named.

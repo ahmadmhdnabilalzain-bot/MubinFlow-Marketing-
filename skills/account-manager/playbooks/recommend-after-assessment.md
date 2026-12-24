@@ -140,7 +140,7 @@ receives.
     your own sum: it is the owner's price, never worked from cost, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
-    apart from content are named without a price: only the two social
+    apart from content take `price not set yet`: only the two social
     packages' prices may be told (AED 5,000 for 16 pieces, AED 8,000 for
     30); every other price is held. Scheduling is inside the content
     package. We charge no VAT. Website orders: we never host; a client with

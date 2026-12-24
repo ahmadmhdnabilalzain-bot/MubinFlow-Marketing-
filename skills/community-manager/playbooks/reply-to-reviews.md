@@ -104,8 +104,8 @@ facts, the voice lines, a log of replied reviews.
    ([clinic review replies](../frameworks/clinic-review-replies.md)).
    No "your visit", "your experience", "the wait you had"; speak of the
    topic, name a role and a route; a hygiene or safety sentence goes up
-   by [pass a matter up](pass-a-matter-up.md), not into the reply. Run
-   `node scripts/reply-lint.mjs "<reply>"` on the English and the
+   by [pass a matter up](pass-a-matter-up.md), not into the reply. Read
+   `scripts/reply-lint.mjs "<reply>"` on the English and the
    Arabic. Done when it prints `clean` twice.
 4. Mixed or complaint: acknowledge the specific point; explain what
    you can and cannot do; invite them to contact by phone with the

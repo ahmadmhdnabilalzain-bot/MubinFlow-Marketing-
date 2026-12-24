@@ -12,12 +12,12 @@ Languages: en and ar.
 
 Properties:
 
-- `mark` (list of text {text, lang}, 1 or 2, required): The wordmark; one
+- `mark` (list of text {text, lang}, 1 to 2, required): The wordmark; one
   entry or two.
-- `action` (list of text {text, lang}, 1 or 2, required): The action; one
+- `action` (list of text {text, lang}, 1 to 2, required): The action; one
   entry or two.
 - `address` (text {text, lang}, required): The address or number to act on.
-- `terms` (list of text {text, lang}, 1 or 2, required): The terms line; one
+- `terms` (list of text {text, lang}, 1 to 2, required): The terms line; one
   entry or two.
 
 Worked example (frames 0 to 119):

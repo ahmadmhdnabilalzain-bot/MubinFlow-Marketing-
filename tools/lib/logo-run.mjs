@@ -5,6 +5,7 @@
 // zip is made. Every model call is metered through the usage gateway
 // (a job folder with a cap). An order's facts sit in one folder.
 import './logo-tsx.mjs';
+import { languagesOf } from './social-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
@@ -137,7 +138,8 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
         fs.rmSync(path.join(st.dir, 'kit'), { recursive: true, force: true });
         for (const x of k.files) st.save(`kit/${x.path}`, x.bytes);
         st.put('kit-checks.json', k.checks);
-        return { ok: true, languages: ['en', 'ar'] };
+        return { ok: true,
+          languages: languagesOf(st.get('sheet.json')) };
       } catch (e) { return fail(e.message); }
     },
     gates: async () => gates(st, readBack),
@@ -147,7 +149,9 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       // every file is opened and looked at before the client gets it
       const faults = await openFaults(st.get('sheet.json'), files);
       if (faults.length) return fail(faults.join('; '));
-      const z = buildLogoZip(st.get('sheet.json').tradeName.en, files);
+      const sheet = st.get('sheet.json');
+      const z = buildLogoZip(sheet.tradeName.en, files,
+        languagesOf(sheet));
       st.save('delivery/logo-kit.zip', z.bytes);
       st.put('delivery/listing.json', { sha256: z.sha256, files: z.listing });
       return ok;
@@ -156,7 +160,7 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
 }
 
 async function openFaults(sheet, files) {
-  const ar = sheet.tradeName.ar;
+  const ar = languagesOf(sheet).includes('ar') && sheet.tradeName.ar;
   return [...await kitFileFaults(files), ...ar ? await arabicFaults(files,
     slugOf(sheet.tradeName.en), ar) : []];
 }

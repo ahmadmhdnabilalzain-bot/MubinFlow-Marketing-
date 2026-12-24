@@ -23,35 +23,35 @@ skills/web-library/sources.md	121	ed2393ad8300	-	0	Check where the web library e
 skills/web-library/webflow-effects.md	252	674100a3fbc5	4a52982d8293	4	Pick single interaction effects with phone and Arabic forms
 skills/web-library/webflow-product.md	164	b91d2976551e	-	0	Study product and fintech landing pages for scroll and video craft
 skills/web-library/webflow-story.md	92	2050897d2f34	-	0	Study editorial and timeline story pages for long-form layouts
-skills/web-library/webflow-studio.md	202	4cb3b3ed810e	9bf5ea04dbfe	2	Study studio and portfolio sites for work lists and menus
+skills/web-library/webflow-studio.md	202	b79ebd039f31	-	2	Study studio and portfolio sites for work lists and menus
 skills/website-guide/SKILL.md	58	aca88651dcaf	-	0	Load the shared website rules before any concept or build
 skills/website-guide/anti-patterns-2.md	215	35aac39b1865	5ccab2aaae00	1	Refuse banned motion, copy, tech and widget patterns by id
 skills/website-guide/anti-patterns.md	182	81fd700cc96c	30ad278c57e0	1	Refuse banned layout, surface and imagery patterns by id
 skills/website-guide/concept-lessons.md	46	d09de0d91ed3	-	0	Make five concepts that differ as whole page designs
-skills/website-guide/master-guide-2.md	217	56cb9684b3c3	8a2c14341250	1	Build layout, motion, 3D, cursor, audio and loading to G-ids
+skills/website-guide/master-guide-2.md	218	2b5be052ffff	-	1	Build layout, motion, 3D, cursor, audio and loading to G-ids
 skills/website-guide/master-guide-3.md	107	aa76bd345c12	-	0	Write microcopy, light panels, header and media to one grade
 skills/website-guide/master-guide.md	206	5b68fe5a7351	ae804c791f6f	1	Sets colour, spacing and type rules the builder self-checks
 skills/website-guide/minimum-bar.md	140	3bc255b7e7e9	-	0	Gives 21 pass or fail items against three showcases
 skills/website-guide/premium-brand-site.md	74	542b82e1a7b4	943768f8f873	1	Run the premium brand checklist from concept to review
 skills/website-guide/sources.md	68	cbcbe2427b85	-	0	Trace the website guide rules to their sources
-skills/zernio/SKILL.md	128	a1adaab86ce9	cbabed770b66	1	Load Zernio rules before connecting, scheduling or reporting accounts
+skills/zernio/SKILL.md	128	a1adaab86ce9	ad75192bfe62	1	Load Zernio rules before connecting, scheduling or reporting accounts
 skills/zernio/account-model.md	89	7b7298a4a76e	-	0	Set up one Zernio profile per client with a restricted key
 skills/zernio/advanced-methods.md	95	22a0630853d4	aea0b127b60a	1	builds the integration so nothing posts twice or fails unseen
 skills/zernio/analytics.md	131	5cbc24499a70	16bff04990b8	1	reads post metrics and best hours without tripping analytics caps
 skills/zernio/captions-and-first-comment.md	85	848a65f20f55	a92e7752dc14	1	Fit captions, links and first comments to each platform
-skills/zernio/comments-api.md	207	a476cd729ab0	e25fe3284849	1	Read and reply to comments and messages for ads clients
+skills/zernio/comments-api.md	212	2beb31f55ca1	860214a86b9a	2	Read and reply to comments and messages for ads clients
 skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link and fix failed connections
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
-skills/zernio/errors-and-retries.md	123	5dfef419571f	-	0	Retry failed posts safely with idempotency keys
+skills/zernio/errors-and-retries.md	124	78b472395e4a	-	0	Retry failed posts safely with idempotency keys
 skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	a052f1fcdcd8	2	copies worked scheduling months for a B2B firm and gym
-skills/zernio/examples-cafe-clinic.md	146	cce5397da15b	c7a42e7be69f	1	Follow worked scheduling examples for a cafe and clinic
+skills/zernio/examples-cafe-clinic.md	147	3da41f638b47	-	1	Follow worked scheduling examples for a cafe and clinic
 skills/zernio/facebook-posting.md	77	606b3df31318	-	0	Post to Facebook Pages within format and cap rules
 skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, reel and story to Instagram
 skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format
 skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	-	0	Upload media once and attach it within size limits
 skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, YouTube, Threads, X and other platforms
-skills/zernio/playbook-schedule-a-month.md	135	4a5f84bd1a5e	d3ef744d237c	3	runs a client's scheduling month from connect to monthly note
-skills/zernio/posting-request.md	100	62f659df126d	-	0	Build a post request and read its resulting status
+skills/zernio/playbook-schedule-a-month.md	139	5366a0e12330	7a825f4be3e0	4	runs a client's scheduling month from connect to monthly note
+skills/zernio/posting-request.md	101	54036937f928	-	0	Build a post request and read its resulting status
 skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
 skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps
 skills/zernio/scheduling-and-queues.md	105	486f80d70034	-	0	Enter the month grid as fixed times or queues

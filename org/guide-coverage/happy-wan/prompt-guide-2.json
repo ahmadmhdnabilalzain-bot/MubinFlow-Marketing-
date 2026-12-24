@@ -1,0 +1,241 @@
+{
+ "pages": [
+  {
+   "url": "ms:happywan-video-generation-prompt-guide.md",
+   "read": "2026-12-23",
+   "sha256": "3a80a71a6e35c7397475b3f3e36411575d2c37191a81b37bc079ebc8d206d112",
+   "advice": [
+    {
+     "say": "realism: person, place, natural reactions; detail to shot size",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "few representative details",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "do not overdo skin; soften with slight or faint",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "age, build, features, skin, expression",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "time, place, layout, materials, clothes, props and wear",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "keep same names, worn and held items; describe changes",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "distinct looks in crowds",
+     "in": "video-happy-wan.md#People, skin and clothes"
+    },
+    {
+     "say": "set circumstances, relations, intent and one or two reactions",
+     "in": "video-happy-wan.md#Acting"
+    },
+    {
+     "say": "performance style, intensity and rhythm",
+     "in": "video-happy-wan.md#Acting"
+    },
+    {
+     "say": "micro-expressions and gestures with timing",
+     "in": "video-happy-wan.md#Acting"
+    },
+    {
+     "say": "flow trigger, emotion, cues, overall style",
+     "in": "video-happy-wan.md#Acting"
+    },
+    {
+     "say": "overacting: name intensity, rule out exaggerations; nose tone",
+     "in": "video-happy-wan.md#Acting"
+    },
+    {
+     "say": "camera position, frame content, filming",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": [
+      "sizes, angles, positions, compositions, moves, depth, lenses, cuts,",
+      "transitions"
+     ],
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "term first then visible result; specify size of what",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "concrete words instead of cinematic",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "move: opening frame, method, attributes, end",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "chain moves in order with turning points; while for simultaneous",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "special moves by name plus subject and change",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "lens and time effects named and translated to what is seen",
+     "in": "video-happy-wan.md#Camera"
+    },
+    {
+     "say": "shot grid strict keyframes, storyboard loose, reading order",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "camera reference by seconds, do not also describe",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "composition reference: shot and subject mapping",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "coarse and fine clay render, blocking and layout references",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": [
+      "content references: grids, storyboards, product pages, manuals,",
+      "posters, slides"
+     ],
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "style, colour, light, material and font reference",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "motion, expression, camera, rhythm, VFX, transition reference",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "artificial look: check the asset and clash; avoid quality tags",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "unwanted parts copied: state keep and exclude",
+     "in": "video-happy-wan.md#References and their tags"
+    },
+    {
+     "say": "first, last, first and last frames",
+     "in": "video-happy-wan.md#First and last frames"
+    },
+    {
+     "say": "frames with references; keyframes and grids",
+     "in": "video-happy-wan.md#First and last frames"
+    },
+    {
+     "say": "say what changes, where and what stays; combine edits",
+     "in": "video-happy-wan.md#Editing"
+    },
+    {
+     "say": "target by time, shot or event and mind continuity",
+     "in": "video-happy-wan.md#Editing"
+    },
+    {
+     "say": "reference edits: role, detail, exact element, keeps",
+     "in": "video-happy-wan.md#Editing"
+    },
+    {
+     "say": [
+      "subjects, background, attributes, effects, style, expression,",
+      "quality, camera, audio edits"
+     ],
+     "in": "video-happy-wan.md#Editing"
+    },
+    {
+     "say": "added elements: timing, style, detail, placement, entrance",
+     "in": "video-happy-wan.md#Editing"
+    },
+    {
+     "say": "extend backward, forward or both; bridge up to 10 clips",
+     "in": "video-happy-wan.md#Extending"
+    },
+    {
+     "say": "one direction returns the new part; both return the whole",
+     "in": "video-happy-wan.md#Extending"
+    },
+    {"say": "remix: rework a storyline", "in": "video-happy-wan.md#Extending"},
+    {
+     "say": "who, why, setting, props, attack, ending",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "summarise routine exchanges, detail key moves; no limb script",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": [
+      "move, direction, speed, force, target, reaction, props, environment"
+     ],
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "stylised fights still need cause and effect",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "carry physical state, location and props into next move",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": [
+      "vary speed, pattern, momentum; distinct fighting styles; atmosphere"
+     ],
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "cutting pace, framing, camera and direction over cuts",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "choppy action: weight, mechanics, momentum, rhythm",
+     "in": "video-happy-wan.md#Action and fights"
+    },
+    {
+     "say": "vague or mixed style",
+     "in": "video-happy-wan.md#Faults and fixes"
+    },
+    {
+     "say": "too realistic for the style",
+     "in": "video-happy-wan.md#Faults and fixes"
+    },
+    {
+     "say": "animation or camera not working as intended",
+     "in": "video-happy-wan.md#Faults and fixes"
+    },
+    {
+     "say": "positions jump: anchors, facing, path, props",
+     "in": "video-happy-wan.md#Faults and fixes"
+    },
+    {
+     "say": "prompt optimisation and clay render skill installs",
+     "leftOut": [
+      "installs a maker skill; nothing from the pages is installed or run"
+     ]
+    },
+    {
+     "say": "building clay renders with a model and Blender",
+     "leftOut": [
+      "clay render with Blender is our own studio path, not this road"
+     ]
+    },
+    {
+     "say": "worked example prompts and sample films",
+     "leftOut": "example prompts and films are the maker’s; not copied"
+    }
+   ]
+  }
+ ]
+}

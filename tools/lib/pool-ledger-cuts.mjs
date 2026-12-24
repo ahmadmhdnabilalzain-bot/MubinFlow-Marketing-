@@ -11,7 +11,8 @@
 // An entry with no record is carried by every service.
 import fs from "node:fs";
 import path from "node:path";
-import { DIGEST_FILE, ledgerRows } from "./ledger-digest.mjs";
+import { DIGEST_FILE, digestOf, ledgerRows, ruleInputs }
+  from "./ledger-digest.mjs";
 import { recordClasses, isLeadRule } from "./pool-audit-ledger.mjs";
 import { scopeRows, carriedIds } from "./pool-rule-scope.mjs";
 
@@ -41,8 +42,11 @@ export function ledgerCuts(root) {
   const classes = recordClasses(root), seen = new Set(), out = [];
   const scope = new Map(scopeRows(root).map((r) => [r.id, r]));
   const carry = carriedIds(root);
-  for (const row of ledgerRows(fs.readFileSync(f, "utf8"))) {
-    if (seen.has(row.id)) continue;
+  const text = fs.readFileSync(f, "utf8");
+  const list = digestOf(text, ruleInputs(root));
+  for (const row of ledgerRows(text)) {
+    // an entry with nothing in force has no line to cut
+    if (seen.has(row.id) || !list.includes(`\n- ${row.id}: `)) continue;
     seen.add(row.id);
     const cut = cutOf(row, classes, scope, carry);
     if (cut) out.push({ file: DIGEST_FILE, item: `- ${row.id}:`, ...cut });

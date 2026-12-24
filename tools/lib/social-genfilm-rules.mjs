@@ -2,12 +2,13 @@
 // one plain reason. Checked with the prepared list, before any paid call.
 // Rules already refused elsewhere (a shot over 8 s, words asked on screen,
 // an end picture with tagged references) are not repeated here.
+import { CLASSES } from './frame-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 /** A reel or a story is 9:16; 21:9 is for a cinema film on a wide screen. */
 export const SHAPE = '9:16';
-export const FPS = 24;
+export const FPS = CLASSES.cinematic.deliver;
 /** Shorter shots are often skipped by the model: make and cut in edit. */
 export const MIN_MADE_SECONDS = 3;
 /** Our target for natural speech (the maker's limit is 5). */
@@ -50,8 +51,10 @@ export function shapeFaults(list, dir) {
   if (list.aspect !== SHAPE) return [`shape is ${SHAPE} for this platform, `
     + 'named on the list as `aspect`'];
   const rows = (x) => Array.isArray(x) ? x : [];
-  const files = [...rows(list.cast).map((c) => c?.sheet),
-    ...rows(list.places).map((c) => c?.picture),
+  const files = [...rows(list.cast).flatMap((c) => [c?.sheet,
+    ...Object.values(c?.views ?? {})]),
+    ...rows(list.places).flatMap((c) => [c?.picture,
+      ...rows(c?.sides).map((s) => s?.picture)]),
     ...rows(list.props).flatMap((c) => rows(c?.pictures))];
   return files.filter((f) => str(f) && path.basename(f) === f
     && isFile(path.join(dir, f)))

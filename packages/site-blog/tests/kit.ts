@@ -59,16 +59,42 @@ export const reply = (status: number, v: unknown = {}): Res => ({ status,
 export function scripted(serve = true) {
   const seen: Req[] = [];
   let deployed: SiteFile[] = [];
+  const uploads = new Map<string, Uint8Array>();
+  let production = "dpl_old", mark = "";
   const http: Http = async (r) => {
     seen.push(r);
+    if (r.method === "POST" && r.url.includes("/v2/files")) {
+      uploads.set(r.headers["x-vercel-digest"] ?? "",
+        r.body as Uint8Array);
+      return reply(200);
+    }
     if (r.method === "POST" && r.url.includes("/v13/deployments")) {
-      const sent = JSON.parse(String(r.body)) as
-        { files: { file: string; data: string }[] };
-      deployed = sent.files.map((f) => ({ path: f.file,
-        bytes: Uint8Array.from(Buffer.from(f.data, "base64")) }));
+      const sent = JSON.parse(String(r.body)) as { target?: string;
+        meta?: { mfMark: string }; files: { file: string; sha: string }[] };
+      if (sent.target === "production") production = "dpl_new";
+      mark = sent.meta?.mfMark ?? "";
+      deployed = sent.files.map((f) => {
+        const bytes = uploads.get(f.sha);
+        if (!bytes) throw new Error(`never uploaded: ${f.file}`);
+        return { path: f.file, bytes };
+      });
       return reply(200, { id: "dpl_new", url: "demo.vercel.example" });
     }
-    if (r.method === "POST" && r.url.includes("/promote/")) return reply(200);
+    const back = /\/v1\/projects\/prj\/rollback\/([^?]+)/.exec(r.url);
+    if (r.method === "POST" && back) {
+      production = back[1] ?? "";
+      return reply(200);
+    }
+    if (r.url.includes("/v9/projects/")) {
+      return reply(200, { id: "prj",
+        targets: { production: { id: production } } });
+    }
+    if (r.url.includes("/v7/deployments")) {
+      return reply(200, { deployments: [] });
+    }
+    if (r.url.includes("/v13/deployments/")) {
+      return reply(200, { readyState: "READY", meta: { mfMark: mark } });
+    }
     if (r.url.startsWith(SITE.baseUrl) && serve) {
       const path = new URL(r.url).pathname.replace(/^\//, "");
       const f = deployed.find((x) => x.path === path
@@ -103,6 +129,8 @@ export function live(planHash?: string) {
     rehearsal: { state: "platform-rollback" as const } },
   release: planHash ? { classId: "publish-page-or-site-change" as const,
     by: "client-owner" as const, at: "t", planHash } : undefined,
+  // the publish kit stands for our own site, the one that goes live
+  own: { order: "mubinflow-ae-site", ownerYes: "t" },
   preLaunch: passAll, stagingProved: true,
   now: Date.parse("2026-12-20T06:00:00Z") };
 }

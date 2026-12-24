@@ -67,3 +67,79 @@
 - `evals/trend-analyst/rubric.md` line 145: left the library check to "a person"
 - `evals/trend-analyst/rubric.md` line 151: sent a ruler portrait to "a person",
   not the compliance reviewer
+- evals/quality-reviewer/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/quality-reviewer/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/seo-specialist/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-assessment.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-judgement.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/social-media-manager/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/sound-designer/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/sound-designer/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/taste/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric-cu4.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/taste/questions.md
+  line 120. Said: mean 2.0 for hand-off, 2.5 for a pitch.
+  Now: mean 2.7 for every piece.
+  Why: one pass mark, 90, everywhere (4uc).

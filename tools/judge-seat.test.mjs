@@ -9,7 +9,7 @@ import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 
 const REASON = "Set B ranks last: the copy calls the client a small "
   + "shop and the offer modest, a basic site will do.";
-const svc = { service: "website" };
+const svc = { service: "seo-geo" };
 
 test("the judge seat resolves to the creative director's knowledge",
   () => {
@@ -78,7 +78,7 @@ test("the judge goes through the door as its own seat", async () => {
   try {
     const r = await barJudge({ sets: { ours: ["x"], fresh: ["y"] },
       seed: 3, vision: "a shop", job: "INT-judge-seat",
-      service: "website" }, { ensure: async () => {} });
+      service: "seo-geo" }, { ensure: async () => {} });
     assert.equal(typeof r.oursWins, "boolean");
     const lines = readUsage(jobDir(jobs, "INT-judge-seat"));
     assert.equal(lines.at(-1).role, "judge");

@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // Rules of ledger build-out unit U10 (LEDGER 4mx): 4hv, 4ic, 4ja, 4jn,
 // 4kg, 4kl, 4ku, 4kv, 4kx, 4kz, 4la. Each test fails when its rule breaks.
 import test from 'node:test';

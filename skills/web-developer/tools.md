@@ -84,8 +84,9 @@ program can do, pitfalls.
 - Security scanner: the MDN HTTP Observatory. [S128]
 - Structured data: Rich Results Test. [S36]
 - Program access: PageSpeed Insights and Lighthouse can run from the
-  command line or an API; Search Console has an API. Use for scheduled
-  checks; do not hammer production. [unverified]
+  command line or an API; Search Console has an API. Use for checks
+  before hand-over (after it we watch nothing); do not hammer
+  production. [unverified]
 
 ## WordPress
 

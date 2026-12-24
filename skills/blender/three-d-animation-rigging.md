@@ -115,7 +115,7 @@ for f in (1, 50, 100):
   ENVELOPE, CYCLES, NOISE, LIMITS, STEPPED, SMOOTH [S40]. Use CYCLES
   for a repeat, NOISE for a handheld camera (small amplitude, one
   curve per axis), STEPPED only for held switches, never
-  to animate on twos (5ai). [judgment]
+  to hold each pose for two frames (5ai). [judgment]
 - **Drivers**: `driver_add('scale', 0)` with a scripted expression such
   as `1 + frame/100` ties a property to the frame [S40]. Python
   drivers do not run unless autoexec is on, so prefer keyframes or a

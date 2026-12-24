@@ -8,6 +8,13 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-start-ads": {
+   "lawNote": [
+    "UAE consumer law (Federal Law 15 of 2020, article 26) asks for ",
+    "Arabic in adverts to consumers, with other languages beside it. ",
+    "This is not legal advice. The choice is yours."
+   ]
+  },
   "app-logo": {
    "title": [
     "Your logo"
@@ -197,6 +204,12 @@
    "form": [
     "Send it like this: \"words\" - Name (agree",
     "d)."
+   ]
+  },
+  "payFirst": {
+   "dialect-held": [
+    "Your dialect order waits: we check formal A",
+    "rabic only."
    ]
   },
   "signup-error": {
@@ -778,6 +791,10 @@
    "lines.window-changed-wait": [
     "Your answer time has changed. Nothing waiting for you is ",
     "approved without your answer."
+   ],
+   "ui.hint": [
+    "Tell us what to change. Each post has one free round of ",
+    "changes."
    ]
   },
   "ads-order": {
@@ -853,6 +870,7 @@
    ]
   },
   "order": {
+   "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."
@@ -1213,6 +1231,13 @@
    ]
   },
   "search": {
+   "form.err.arabic-not-ready": [
+    "Arabic only is not ready yet: some findings have no checked ",
+    "Arabic words. Choose English and Arabic, or wait."
+   ],
+   "form.language": [
+    "Language of the work"
+   ],
    "title.cro-cta-missing": [
     "No call to action found"
    ],
@@ -1383,6 +1408,14 @@
    ]
   },
   "intake-paid-search": {
+   "q.language": [
+    "Which language or languages should the ads be in: English, ",
+    "Arabic or both? Arabic is formal Arabic unless you want a ",
+    "dialect, and say which. UAE consumer law (Federal Law 15 of ",
+    "2020, article 26) asks for Arabic in adverts to consumers, ",
+    "with other languages beside it. This is not legal advice. ",
+    "The choice is yours."
+   ],
    "q.buyer": [
     "Who buys from you, exactly: what kind of person or company, ",
     "and who decides? A few words or a voice note is enough."
@@ -1643,6 +1676,11 @@
    "reminder-wait": [
     "A reminder: a piece is waiting for you. Sign in to approve it ",
     "or send your comments. It stays waiting until you answer."
+   ],
+   "preview": [
+    "A new piece is ready. Sign in to see it, then approve it or ",
+    "send your comments. You have one free round of changes on ",
+    "each piece. If we hear nothing in {hours} hours, we approve it."
    ]
   },
   "commerce-owner": {
@@ -1893,6 +1931,15 @@
    "unread": [
     "We could not read the figures of {list}, so they are not ",
     "counted here."
+   ]
+  },
+  "schedule-order": {
+   "postYourself": [
+    "The post \"{id}\" could not be published. Please post it ",
+    "yourself: the files and the caption are on your page."
+   ],
+   "slotMoved": [
+    "The post \"{id}\" has a new time: {when} (Gulf time)."
    ]
   }
  }

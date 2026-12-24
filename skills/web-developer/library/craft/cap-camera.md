@@ -6,9 +6,7 @@ When you need X, read from the line of Y: path and Theatre setup under
 "Minimal code"; the phone rule under "Portrait: the void rule"; the
 no-motion version under "Reduced motion". Starter code:
 `skills/web-developer/templates/cap-camera-starter/` (seed it with
-`site_workspace`; Vite, three r187, @theatre/core 0.7.2). The build
-refuses it as it stands (`src/lib/floor.js` builds a solid with
-`CircleGeometry`, 5ad): replace that floor before building.
+`site_workspace`; Vite, three r187, @theatre/core 0.7.2).
 
 ## Technique
 
@@ -37,7 +35,8 @@ Three builds of the same rig:
 
 The subjects are real: four CC0 Poly Haven glTF objects (ceramic vase,
 brass vase, brass diya lantern, marble bust) with their own PBR maps,
-normalised to a height and grounded on a reflective floor. Primitives
+normalised to a height and grounded by a contact shadow, with no floor
+plane (the build refuses one with no picture, 5ad). Primitives
 as subject matter fail the never list (placeholder art).
 
 ## Who uses it
@@ -89,7 +88,7 @@ renderer.setAnimationLoop((now) => {
   camera.position.set(v.pos.x, v.pos.y, v.pos.z);
   camera.lookAt(v.aim.x, v.aim.y, v.aim.z);
   camera.fov = v.fov; camera.updateProjectionMatrix();
-  applyLight(v, lights, scene, floor);     // colour, power, angle, bg
+  applyLight(v, lights, scene);            // colour, power, angle, bg
   dof.circleOfConfusionMaterial.worldFocusDistance =
     camera.position.distanceTo(focusPoint.set(v.fp.x, v.fp.y, v.fp.z));
   dof.circleOfConfusionMaterial.worldFocusRange = v.range;
@@ -157,7 +156,7 @@ Method, run per chapter on resize (`src/rig/frame.js`):
    void; the cloud found voids the box called fine.
 2. Pan the camera in its own plane so the object top sits just under
    the copy (top-anchor). The free space then falls below the object,
-   onto the floor, where it reads as ground, not as a gap.
+   below it, on the ground colour, where it reads as ground, not a gap.
 3. Measure `top` (copy to object) and `bottom` (object to viewport
    edge) as fractions of the height. Accept when both are at most 0.33
    and their sum is at most 0.42.
@@ -210,9 +209,9 @@ The page around the canvas must pass the same list. Built in
   still per chapter (`<picture>`, wide and tall sources) with the same
   copy, and never imports three.js or Theatre. The stills are renders
   of the same scene at each chapter's hold (`?still=N`).
-- Low tier (phones, 4 cores or fewer): no depth of field, no floor
-  reflection, no composer; DPR cap 1.25; the scene, light and ground
-  changes stay, because they are cheap and carry the story.
+- Low tier (phones, 4 cores or fewer): no depth of field, no composer; DPR cap
+  1.25; the scene, light and ground changes stay, because they are cheap and
+  carry the story.
 - Test: emulate reduced motion and shoot both widths; the shot must
   show copy over a still, not a blank canvas.
 
@@ -223,8 +222,8 @@ The page around the canvas must pass the same list. Built in
 - Bounding-box voids look fine and are not (above).
 - A view offset must melt to zero at settle, or the subject sits
   10% off centre and is cropped on one side.
-- Ground colour must change in the scene background and in the floor
-  shader together, or the floor shows as a pale patch on the dark one.
+- Ground colour is the scene background: change it per chapter with
+  the light, never one without the other.
 - Copy colour must follow the backdrop; light text on cream fails.
 - Theatre Studio in the production bundle: keep the import behind
   `import.meta.env.DEV`. The reference build is 779 KB (204 KB gzip) with

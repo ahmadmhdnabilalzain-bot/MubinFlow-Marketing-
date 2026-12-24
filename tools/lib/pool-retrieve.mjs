@@ -105,7 +105,8 @@ export function passagesOf(text, size = 1400) {
 
 const hits = (hay, w) => hay.split(w).length - 1;
 
-const packOf = (p) => /^skills\/([\w-]+)\//.exec(p)?.[1];
+export const packOf = (p) =>
+  /^skills\/((?:external\/)?[\w-]+)\//.exec(p)?.[1];
 
 const HEADS = new Map();
 /** What a file says about itself: its path, title and summary and the
@@ -171,7 +172,8 @@ function ownedPacks(root, role) {
 }
 
 // packs every craft may read from, beside those of the opened guides
-const SHARED = ["compliance", "uae-market", "industry-playbooks", "taste"];
+export const SHARED = ["compliance", "uae-market", "industry-playbooks",
+  "taste"];
 // pages of one craft inside a pack of many: the actions that need them
 const CRAFTS = [
   [/(^|[-/])(voice|sound|music|sonic)/,

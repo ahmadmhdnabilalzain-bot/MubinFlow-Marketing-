@@ -24,8 +24,8 @@ characters; no real person is shown without the consent rows.
 - Three to five: only far apart enough to read, or made in two halves.
 - Contact: by cuts (reach, cut, met, reaction), never one generated take.
 - A crowd: the client's own clip first; generated only from far.
-Near alternative: a composite of real extras; fits a hero crowd and
-needs a shoot day and releases.
+Near alternative: a composite of the client's own crowd footage, with
+releases; we book no shoot and no extras.
 
 ## Steps
 
@@ -49,7 +49,7 @@ needs a shoot day and releases.
    a wipe on a foreground object, or shoot wide and far so no face
    needs to read. Check that every face is distinct and no limb merges.
 5. A crowd, in this order:
-   - the client's or licensed crowd clip, with titles and grade added;
+   - the client's own crowd clip, with titles and grade added;
    - a wide generated crowd from far, faces blurred into light, with
      the camera behind or above, short (a few seconds);
    - a crowd of generic figures rendered in Blender for far shots;
@@ -114,7 +114,7 @@ the crowd source rows and licence rows, and the drift rows.
 - A contact take of one generation.
 - Five faces from one prompt with no sheets.
 - A crowd shown near, with faces that melt.
-- A licensed crowd with no licence row.
+- A client's crowd clip with no consent row.
 
 ## Effort
 

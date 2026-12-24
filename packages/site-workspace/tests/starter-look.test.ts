@@ -1,7 +1,7 @@
-// Unchanged starters go through the same check as agent code (5ad). The
-// real starters are seeded and looked at; one that builds a solid is
-// refused at the build, with the reason named.
-import { mkdtempSync, rmSync } from "node:fs";
+// Unchanged starters go through the same check as agent code (5ad). Every
+// starter folder is seeded and looked at, so none that is offered is
+// refused; only our stand-in model is, until it is replaced.
+import { mkdtempSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { readFileSync } from "node:fs";
@@ -23,42 +23,36 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
+const STARTERS = readdirSync(path.join(SKILL, "templates"),
+  { withFileTypes: true }).filter((e) => e.isDirectory())
+  .map((e) => e.name);
+const STAND_IN = "public/models/stand-in.glb";
+
+function supply(file: string) {
+  tree.write(file, "supplied");
+  record(home, [shaOf(Buffer.from("supplied"))]);
+}
+
 /** Seeds as the service does, supplies what is lacking, and looks. */
-function look(name: string): string {
+function look(name: string, keepStandIn = false): string {
   const from = `web-developer/templates/${name}`;
   const got = seed(tree, packs, from);
   record(home, got.copied.map((p) =>
     shaOf(readFileSync(path.join(tree.root, p)))), { from, to: "" });
-  for (const f of missingFor(tree.root, { from, to: "" })) {
-    tree.write(f, "supplied");
-    record(home, [shaOf(Buffer.from("supplied"))]);
-  }
+  for (const f of missingFor(tree.root, { from, to: "" })) supply(f);
+  if (!keepStandIn && got.copied.includes(STAND_IN)) supply(STAND_IN);
   try { lookBeforeBuild(tree, home); return ""; }
   catch (e) { return (e as Error).message; }
 }
 
-/** Refused starters and the reason each names. */
-const REFUSED: Record<string, RegExp> = {
-  "cap-camera-starter": /floor\.js: refused, .*CircleGeometry/,
-  "cap-transitions-starter": /world\.js: refused, .*CircleGeometry/,
-  "cap-physics-starter": /stage\.js: refused, .*flat panel/,
-  "cap-shaders-starter": /stage\.js: refused, .*points list/,
-  "hero-glass-starter": /refused, it builds a solid/,
-  "micro-starter": /refused, it writes SVG in the code/,
-  "spatial-starter": /refused, it builds a solid/,
-};
-const PASS = ["blender-products-starter", "cap-aiux-starter",
-  "cap-depth-starter", "cap-gpgpu-starter", "cap-perf-starter",
-  "cap-scrollseq-starter", "domgl-starter", "imagery-starter",
-  "kinetic-starter"];
-
 describe("an unchanged starter at the build", () => {
-  it.each(PASS)("builds %s", (name) => {
+  it.each(STARTERS)("builds %s", (name) => {
     expect(look(name)).toBe("");
   });
-  it.each(Object.keys(REFUSED))("refuses %s by name", (name) => {
-    expect(look(name)).toMatch(REFUSED[name]!);
-  });
+  it.each(["cap-physics-starter", "spatial-starter"])(
+    "refuses %s while it holds the stand-in model", (name) => {
+      expect(look(name, true)).toMatch(/stand-in\.glb: refused/);
+    });
   it("still checks a starter file the agent changed", () => {
     look("cap-gpgpu-starter");
     tree.write("src/lib/targets.js",

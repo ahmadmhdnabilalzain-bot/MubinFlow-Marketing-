@@ -78,8 +78,8 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
   giving the cut and holding cost the same. Let p be that chance and C
   the annual cost to serve. Giving the cut leaves F x (1 - d) - C.
   Holding leaves (1 - p) x (F - C). Setting them equal:
-  p = 1 - (F x (1 - d) - C) / (F - C). Run
-  `node scripts/agency-sums.mjs break-even-churn --fee F --cut d
+  p = 1 - (F x (1 - d) - C) / (F - C). Apply by reading
+  `scripts/agency-sums.mjs break-even-churn --fee F --cut d
   --cost C`; the script puts p back into both sides and shows them
   equal. Done when both sides print the same figure.
 - The answer is evidence only; no cut is given (4ml). It tells you how

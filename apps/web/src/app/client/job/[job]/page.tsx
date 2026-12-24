@@ -14,15 +14,6 @@ import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
 import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
-import { HostAccess } from "../../../../components/client/host-access";
-import { HostBackup } from "../../../../components/client/host-backup";
-import { backupCard, launchCopy, launchPaused, launchWaits }
-  from
-  "../../../../server/data/mine-backup";
-import { DomainSteps } from
-  "../../../../components/client/domain-steps";
-import { launchOf, launchOn } from
-  "../../../../server/data/mine-launch";
 import { JobScene } from "../../../../components/client/job-scene";
 import { sceneCard } from "../../../../server/data/mine-scene";
 import { pageTitle } from "../../../../lib/page-title";
@@ -57,21 +48,8 @@ export default async function JobPage({ params, searchParams }: {
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
-  const backup = await backupCard(seat, seat.client, job);
-  // closed for no reply: nothing of it goes live, so nothing is asked
+  // closed for no reply: nothing of it is handed over, nothing is asked
   const shut = v.ended === "closed";
-  const canLaunch = !shut && launchOn() && v.hosting !== null
-    && v.hosting !== undefined && v.hosting.host !== "none-yet"
-    && Boolean(v.hosting.domain);
-  const launch = canLaunch ? await launchOf(seat, seat.client, job) : null;
-  const waits = canLaunch
-    ? await launchWaits(seat, seat.client, job) : null;
-  const copy = canLaunch ? await launchCopy(seat, seat.client, job) : null;
-  const paused = canLaunch
-    && await launchPaused(seat, seat.client, job);
-  const onCloudflare = canLaunch && v.hosting?.host === "cloudflare"
-    && (!launch?.ok || (launch.value.hostType ?? "cloudflare")
-      === "cloudflare");
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -94,20 +72,7 @@ export default async function JobPage({ params, searchParams }: {
     <JobChanges {...p} typed={typed} />
     {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
       typed={typed} /> : null}
-    {backup.ok && backup.value ? <HostBackup card={backup.value} job={job}
-      outcome={q.hb} /> : null}
     <JobApproval {...p} />
-    {shut ? null : <JobHosting v={v} job={job} launched={onCloudflare}
-      typed={typed} />}
-    {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
-      owner={seat.signer.role === "client-owner"} outcome={q.la}
-      rights={q.rights} typed={typed} picked={q.on} waits={waits}
-      copy={copy} paused={paused} kept={
-        launch.value.hostType} named={v.hosting?.host ?? ""}
-      liveAt={!onCloudflare && launch.value.domain?.state === "live"
-        ? launch.value.domain.host : undefined} />
-    {onCloudflare ? <DomainSteps view={launch.value}
-      approved={v.approval !== null}
-      registrar={v.hosting?.registrar ?? ""} /> : null}</> : null}
+    {shut ? null : <JobHosting v={v} job={job} typed={typed} />}
   </div>;
 }

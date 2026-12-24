@@ -68,7 +68,7 @@ describe("keyword themes (S10)", () => {
     const s = make(findings, { ...BRIEF, sector: "other" });
     expect(s.themes).toEqual([]);
     expect(s.note).toMatch(/no sector pack/);
-    expect(themeFiles(s)).toEqual({});
+    expect(themeFiles(s, ["en", "ar"])).toEqual({});
   });
   it("invents no statistic: no volume, rank or number in a term", () => {
     const s = make();
@@ -78,7 +78,8 @@ describe("keyword themes (S10)", () => {
     for (const t of s.themes) {
       for (const x of t.terms) expect(`${x.en}${x.ar}`).not.toMatch(/\d/);
     }
-    expect(themeFiles(s)["themes/themes.en.md"]).toMatch(/No volume data/);
+    expect(themeFiles(s, ["en", "ar"])["themes/themes.en.md"])
+      .toMatch(/No volume data/);
   });
   it("takes every Arabic word from the client store", () => {
     const ar = marketingClientArabicLines("sectors").map((l) => l.ar)
@@ -119,7 +120,7 @@ describe("content briefs (S11)", () => {
     expect(b.areas.length).toBeGreaterThan(0);
   });
   it("writes the files in both languages, with the brief", () => {
-    const f = themeFiles(make());
+    const f = themeFiles(make(), ["en", "ar"]);
     expect(Object.keys(f).sort()).toEqual(["themes/themes.ar.md",
       "themes/themes.en.md", "themes/themes.json"]);
     expect(f["themes/themes.en.md"]).toMatch(/### Brief/);
@@ -137,7 +138,7 @@ const ports = (): SearchPorts => ({
 const rules = { seat: "performance-lead", escalateTo: "managing-director",
   maxReturns: 2 };
 const paid = (brief = BRIEF): SearchOrder => {
-  const o = newOrder("S-9", "c9", SITE, false, brief);
+  const o = newOrder("S-9", "c9", SITE, false, brief, ["en", "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "typed yes");
   clientStep(o, "payment", "evt-9");
   return o;
@@ -150,7 +151,7 @@ describe("the order reaches the themes", () => {
     expect(SEARCH_STEPS[ids.indexOf("themes")]!.who).toBe("agent");
   });
   it("is not run before payment", async () => {
-    const o = newOrder("S-8", "c8", SITE, false, BRIEF);
+    const o = newOrder("S-8", "c8", SITE, false, BRIEF, ["en", "ar"]);
     const r = await tick(o, ports(), "d", rules);
     expect(r.ran).not.toContain("themes");
   });
@@ -181,13 +182,13 @@ describe("who the pages are written for (4zd)", () => {
   it("heads both theme files with the client's positioning", () => {
     const s = make(findings, { ...BRIEF,
       positioning: ["Buyer: owners of small cafes"] } as typeof BRIEF);
-    const files = themeFiles(s);
+    const files = themeFiles(s, ["en", "ar"]);
     for (const l of ["en", "ar"]) {
       const sheet = files[`themes/themes.${l}.md`]!;
       expect(sheet).toContain("## Write for");
       expect(sheet).toContain("Buyer: owners of small cafes");
     }
-    expect(themeFiles(make())["themes/themes.en.md"])
+    expect(themeFiles(make(), ["en", "ar"])["themes/themes.en.md"])
       .not.toContain("Write for");
   });
 });

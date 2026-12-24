@@ -9,6 +9,7 @@ import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
+import { withOrderFile } from './sector-bar-door.mjs';
 import { allowance, BOUND, JUDGE, judgeStep, runBound }
   from './website-steps.mjs';
 import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
@@ -17,6 +18,7 @@ import { takePictureAsks } from './picture-again.mjs';
 import { isCardStep, runCardStep } from './card-steps.mjs';
 import { MATCH } from './build-match-key.mjs';
 import { buildMatchStep } from './build-match-step.mjs';
+import { BAR, barCompareStep } from './sector-bar-step.mjs';
 import { CARDS } from './card-deps.mjs';
 import { LAUNCH, LAUNCH_STEPS } from './site-launch-due.mjs';
 import { siteLaunchStep, watchLaunch } from './site-launch-step.mjs';
@@ -156,7 +158,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const view = launchView(readJson(files[id]));
     if (view) await picks?.report?.(c, jobNumberOf(files[id], id), view);
   };
-  return {
+  const port = {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
@@ -192,6 +194,11 @@ export function websiteOrderPort(client, files, flow, dry = false,
         return buildMatchStep({ file: files[id], flow, jobNumber,
           deps: makers[MATCH], maker: makers['website-build'] });
       }
+      // the finished site blind beside the sector's references (5af)
+      if (step === BAR) {
+        return barCompareStep({ file: files[id], flow, jobNumber,
+          deps: makers[BAR], maker: makers['website-build'] });
+      }
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council
       // (WL-5), the signed website documents before the design (WL-16)
@@ -208,4 +215,14 @@ export function websiteOrderPort(client, files, flow, dry = false,
         message: `${step} was refused by the flow` } : { ok: true };
     },
   };
+  return barred(port, files);
+}
+
+/** Every model call of an order's state, judge and run carries its
+ * sector bar (5af). */
+function barred(port, files) {
+  const wrap = (fn) => (c, id, step) => withOrderFile(files[id],
+    () => fn(c, id, step));
+  return { ...port, state: wrap(port.state), judge: wrap(port.judge),
+    run: wrap(port.run) };
 }

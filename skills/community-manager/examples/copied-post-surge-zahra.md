@@ -22,7 +22,7 @@ in part):
 - m04: account 900 days old, 2,300 followers, minute 30, "my cousin in
   Al Nahda got one of those kettles". No order on file.
 
-Run `node scripts/coordination-flags.mjs surge.json`:
+Apply by reading `scripts/coordination-flags.mjs surge.json`:
 m01 is copied, new-account, few-followers, in-surge: coordinated. m02
 is new-account, few-followers, in-surge, identical: coordinated. m03 has
 an order: customer. m04 has one flag (in-surge) and no order: other.

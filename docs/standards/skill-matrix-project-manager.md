@@ -133,8 +133,8 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Backed by: skills/project-manager/playbooks/change-control.md,
   skills/project-manager/frameworks/risk-register.md,
   packages/engine/tests/marketing/proposal.test.ts
-- Gap: sums proven; no live change run. `marketingChangeOrderPrice`
-  is reached by no service or tool, only by tests.
+- Gap: sums proven; no live change run. There are no change orders
+  (4qy): extra work is a new order.
 
 ### PM06. Client input chasing
 
@@ -176,7 +176,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Gap: no reader trial. The product's meeting is agents in two blind
   rounds and a close that writes notes and makes tasks (marketing
   mt1-meeting tests pass); the tasks carry an owner, not shown to
-  carry a date. The pack still describes a call with people.
+  carry a date.
 
 ### PM08. Pre-delivery gate and launch
 
@@ -266,6 +266,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   packages/queue/src/budget.ts,
   packages/marketing/src/marketing/services/queue-batch.ts,
   skills/project-manager/frameworks/critical-path-and-buffers.md
-- Gap: queue (34 pass, 2 skipped) passes on fakes; no run at the aim
-  of 50 new clients a day; no estimate of the day's load before it
-  starts; the schedule code does not read the queue.
+- Gap: queue (34 pass, 2 skipped) passes on fakes; no run against live
+  providers at launch size, one to two new clients a day (4wo); no
+  estimate of the day's load before it starts; the schedule code does
+  not read the queue.

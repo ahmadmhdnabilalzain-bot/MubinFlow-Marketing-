@@ -74,7 +74,7 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C8
 
-- 3: frames 750; seconds 33,750; 9.4 hours; USD 10.2 at USD 1.09 an
+- 3: frames 900; seconds 40,500; 11.25 hours; USD 12.3 at USD 1.09 an
   hour ; adds it as a RunPod line of cost, no
   multiple; dated; notes the frames a second and denoise assumptions.
 - 2: right hours, no price. 1: guesses a flat fee. 0: omits.

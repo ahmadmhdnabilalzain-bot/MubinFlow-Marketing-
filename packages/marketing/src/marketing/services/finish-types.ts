@@ -12,6 +12,8 @@ export type FinishRequest = {
   client: string; piece: string; act: FinishAct;
   pass: MarketingFinishingAct["pass"]; engine: FinishEngineId;
   timeline: string; profile?: string; times?: number[];
+  /** `export`: the film's frame-rate class (rule 5ai); none is refused. */
+  rateClass?: "animation" | "cinematic" | "film";
   /** `export-picture`: the placements, and what the host read of the
    * signed plan and design: the ratios designed, the brand colours. */
   profiles?: string[]; designedRatios?: string[];

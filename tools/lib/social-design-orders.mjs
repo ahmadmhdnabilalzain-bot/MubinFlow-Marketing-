@@ -19,7 +19,7 @@ export const liveOrders = {
   a: { client: 'souq-keepsakes', count: 5, art: ['#e8b04a', '#7a3b1d'],
   brand: { name: 'Souq Keepsakes', handle: '@souqkeepsakes.ae', colours: {
     ground: '#fbf4e8', ink: '#2a1b12', accent: '#a8431a' } },
-  brief: { business: 'Souq Keepsakes',
+  brief: { languages: ['en'], business: 'Souq Keepsakes',
     sector: 'gift and stationery shop, Al Karama, Dubai',
     goals: 'Five Instagram posts over the next two weeks for our winter '
       + 'gifting range of hand-bound journals, brass bookmarks and tea '
@@ -45,7 +45,7 @@ export const liveOrders = {
   c: { client: 'souq-keepsakes', count: 2, art: ['#e8b04a', '#7a3b1d'],
   brand: { name: 'Souq Keepsakes', handle: '@souqkeepsakes.ae', colours: {
     ground: '#fbf4e8', ink: '#2a1b12', accent: '#a8431a' } },
-  brief: { business: 'Souq Keepsakes',
+  brief: { languages: ['en'], business: 'Souq Keepsakes',
     sector: 'gift and stationery shop, Al Karama, Dubai',
     goals: 'Two Instagram posts for our brass bookmarks and tea tins. '
       + 'On the first post we want a halftone print look on the picture '
@@ -62,7 +62,7 @@ export const liveOrders = {
   b: { client: 'marina-nest', count: 2, art: ['#9ec3d9', '#274b63'],
   brand: { name: 'Marina Nest Properties', handle: 'marinanest.example',
     colours: { ground: '#f2f5f7', ink: '#16232e', accent: '#1b5e8c' } },
-  brief: { business: 'Marina Nest Properties',
+  brief: { languages: ['en'], business: 'Marina Nest Properties',
     sector: 'property agency, Dubai Marina',
     goals: 'Two Instagram posts, each for one listing the agency holds: '
       + 'a two-bedroom flat in Dubai Marina for sale and a one-bedroom '

@@ -11,7 +11,7 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, dub?, prepared }.
+`film` = { speaker?, shots, prepared }.
 
 `prepared` is the film's prepared list and every film carries it (the
 method is in `media-generation`, `film-method.md`). Settle the story
@@ -60,9 +60,9 @@ No paid call is made until every part is on file: never invent a file name.
 - A silent shot that follows another shot starts from the last frame of
   the shot before, so the film moves on from where it stopped. The first
   silent shot starts from the plate picture you describe.
-- `dub`: "ar" or "en", the other language than the voice. The spoken shot
-  is dubbed into it and the mouth is re-timed to the new sound. Ask for it
-  only when the client wants the same spoken reel in the other language.
+- Do not ask for `dub`: it moves a mouth on a finished clip, which no tool
+  of ours does (`org/settled/README.md`). The other language is its own
+  film, the speech made in the shot, or the voice is off screen.
 - The line is the client's own words and holds no price, offer, date or
   claim the brief does not hold.
 

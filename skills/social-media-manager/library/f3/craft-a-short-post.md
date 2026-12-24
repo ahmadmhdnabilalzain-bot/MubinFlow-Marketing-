@@ -26,8 +26,8 @@ transcript and the speaker's contact.
    B problem-method-result, C story, D loop), write the beat sheet, and
    fit the seconds. Done when each beat has an image and a line.
 3. **Write the caption.** Use the
-   [caption rules](caption-rules.md); run
-   `node skills/social-media-manager/scripts/caption-check.mjs
+   [caption rules](caption-rules.md); the gate runs
+   `skills/social-media-manager/scripts/caption-check.mjs
    --platform <p> --file caption.txt`; clear every flag or note why
    it stays.
 4. **Set accessibility.** Alt text (run `--alt`), captions proofed in

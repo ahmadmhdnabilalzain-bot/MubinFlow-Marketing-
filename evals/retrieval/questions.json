@@ -1567,10 +1567,10 @@
     "service": "website",
     "filters": {"kind":"website"},
     "q": [
-      "Hero glass starter rules: exact dependency versions, native",
-      "scroll, reduced motion one composed frame"
+      "Spatial starter stack: exact dependency versions, native",
+      "scroll driving the camera"
     ],
-    "expect": ["952da8b9f361"]
+    "expect": ["a27135d6504f"]
   },
   {
     "id": "wb-26", "type": "exact", "step": "make",

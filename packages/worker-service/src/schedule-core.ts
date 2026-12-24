@@ -21,7 +21,9 @@ import * as say from "./schedule-order-texts";
 export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
   & { caption: string; media?: MediaFile[];
     /** The slot the month's calendar gave the piece (4wm). */
-    publishAt?: string };
+    publishAt?: string;
+    /** The client's page showing the piece's files and caption. */
+    page?: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   /** The handle the client gave for each platform (lower case). */
   handles: Record<string, string>;
@@ -63,7 +65,11 @@ export type Planned = { accountId: string; publishAt: string };
 export type ScheduleState = { step: Step; since: string;
   linked: LinkedAccount[]; baseline?: Totals; planned: Record<string,
     Planned>; approvals: Record<string, ScheduleApproval>;
-  sent: Record<string, { postId?: string; at: string }>;
+  sent: Record<string, { postId?: string; at: string;
+    /** Its publish was read back. */
+    seen?: boolean }>;
+  /** The time a piece had before it was given a new one. */
+  was?: Record<string, string>;
   failures: Record<string, number>; held: Record<string, string[]>;
   /** Times a post was sent back to the queue after a refusal. */
   attempts: Record<string, number>; asked: string[];
@@ -84,6 +90,10 @@ export type ScheduleState = { step: Step; since: string;
 export const HOUR = 3_600_000;
 export const COLL = "schedule-order";
 export const MAX_TRIES = 3;
+/** A post: the first send and one retry, then the client's own hands. */
+export const POST_TRIES = 2;
+export const spent = (s: ScheduleState, id: string) =>
+  (s.attempts[id] ?? 0) - (s.freed?.[id] ?? 0) >= POST_TRIES;
 export const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
   linked: [], planned: {}, approvals: {}, sent: {}, failures: {}, held: {},
   attempts: {}, asked: [], shown: {},
@@ -91,10 +101,10 @@ export const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
 
 export type Run = { e: JobEnv; p: SchedulePorts; client: string; order: string;
   at: string; cfg: ScheduleConfig; s: ScheduleState };
-export const tell = (r: Run, key: string, w: say.Words) =>
+export const tell = (r: Run, key: string, w: say.Words, link?: string) =>
   queueClientMessage(r.e,
   { client: r.client, key: `schedule/${r.order}/${key}`, kind: "stage",
-    at: r.at, ...w });
+    at: r.at, ...w, ...(link ? { link } : {}) });
 export const gulf = (iso: string) => new Date(Date.parse(iso) + 4 * HOUR)
   .toISOString().slice(0, 16).replace("T", " ");
 

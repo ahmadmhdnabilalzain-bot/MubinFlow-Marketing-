@@ -17,6 +17,12 @@ export class UnseenPiece extends Error {}
  * without it the prompt is taken at four characters a token (English:
  * every viewing prompt is) and the rest is the piece. */
 function mediaReason({ tokensIn, mediaTokens, promptChars, piece }) {
+  // Under about 3.4 s the prompt's estimate alone can pass the floor.
+  if (mediaTokens == null && piece.kind === 'video'
+      && (piece.durationS ?? 0) * FILM_TOKENS_PER_S < STILL_TOKENS) {
+    return 'whether the model saw the piece is unknown: a film this short '
+      + 'needs the service\'s own count of its tokens';
+  }
   const prompt = promptChars ? Math.ceil(promptChars / 4) : PROMPT_FLOOR;
   const need = piece.kind === 'video' ? Math.max(STILL_TOKENS,
     FILM_TOKENS_PER_S * (piece.durationS ?? 0)) : STILL_TOKENS;

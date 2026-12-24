@@ -44,7 +44,9 @@ function typeOf(s: PropSpec): string {
       .join(' | ')}`;
     case 'ease': return 'an easing name, see the list above';
     case 'text': return 'text {text, lang}';
-    case 'texts': return 'list of text {text, lang}, 1 or 2';
+    case 'texts': return `list of text {text, lang}, ${
+      s.max === undefined ? `${s.min ?? 1} or more`
+        : `${s.min ?? 1} to ${s.max}`}`;
     case 'words': return 'list of {text, lang, from, to}';
     case 'color': return 'colour #rrggbb';
     case 'source': return 'source id';

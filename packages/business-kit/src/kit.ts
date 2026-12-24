@@ -23,11 +23,13 @@ import type { Rec } from "./print";
 import { profilePages, profilePdf } from "./profile-pdf";
 import { installGuide, sigRecs, signature } from "./signature";
 import type { SurfRec } from "./surface-rec";
-import { KitRefused, type DataSheet, type Lang, parseSheet } from "./types";
+import { KitRefused, type DataSheet, type Lang, langsOf, parseSheet }
+  from "./types";
 import { vcard } from "./vcard";
 import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
+import { qrPrintCheck } from "./print-scan";
 import { mm } from "./page";
 import { type FormRequest, formFiles } from "./kit-forms";
 import { htmlCards, htmlLetterheads, htmlProfiles, htmlWriterProblem }
@@ -98,31 +100,32 @@ async function editionFiles(id: Identity, v: View, held: string[],
   return out;
 }
 
-function contactFiles(id: Identity, en: View, ar: View | undefined,
+function contactFiles(id: Identity, main: View, other: View | undefined,
   sheet: DataSheet, held: string[]): Made[] {
   const out: Made[] = [];
-  en.people.forEach((p, i) => {
+  main.people.forEach((p, i) => {
     const n = i + 1;
-    const html = signature(id, en, ar, i, sheet.logoUrl);
-    const names = [p.name, ...(ar?.people[i] ? [ar.people[i]!.name] : [])];
+    const html = signature(id, main, other, i, sheet.logoUrl);
+    const names = [p.name, ...(other?.people[i]
+      ? [other.people[i]!.name] : [])];
     out.push({ path: `signature/email-signature-${n}.html`,
       bytes: Buffer.from(html), checks: [signatureCheck(`sig-${n}`, html,
         names), secretCheck(`sig-${n}`, html, held)] });
-    for (const v of [en, ...(ar ? [ar] : [])]) {
-      const page = cardPage(id, v, en, ar, i), pn = v.people[i]!.name;
+    for (const v of [main, ...(other ? [other] : [])]) {
+      const page = cardPage(id, v, main, other, i), pn = v.people[i]!.name;
       out.push({ path: `card/${n}-${v.lang}.html`, bytes: Buffer.from(page),
         checks: [cardPageCheck(`${n}-${v.lang}`, page, v.lang, [pn]),
           secretCheck(`card-${n}-${v.lang}`, page, held)] });
     }
     out.push({ path: `nfc/${n}.json`, checks: [], bytes: Buffer.from(
-      nfcRecord(en, ar, i)) });
-    const vc = vcard(en, ar, i);
+      nfcRecord(main, other, i)) });
+    const vc = vcard(main, other, i);
     out.push({ path: `vcard/${n}.vcf`, bytes: Buffer.from(vc),
       checks: [vcardCheck(`vcard-${n}`, vc, names),
         secretCheck(`vcard-${n}`, vc, held)] });
   });
-  if (en.people.length) out.push({ path: "signature/install.txt",
-    bytes: Buffer.from(installGuide(en.name)), checks: [] });
+  if (main.people.length) out.push({ path: "signature/install.txt",
+    bytes: Buffer.from(installGuide(main.name)), checks: [] });
   return out;
 }
 
@@ -133,38 +136,49 @@ function textChecks(id: Identity, vs: View[], held: string[]): Check[] {
     ...vs.map(linkCheck), secretCheck("text", lines.join("\n"), held)];
 }
 
-async function cardFiles(id: Identity, en: View, ar: View, inp: Input,
+async function cardFiles(id: Identity, vs: View[], inp: Input,
   notes: string[], html?: { held: string[]; date: string }):
   Promise<Made[]> {
-  const front = inp.front === "ar" ? ar : en;
-  const back = front === ar ? en : ar;
+  const front = vs.find((v) => v.lang === inp.front) ?? vs[0]!;
+  const back = vs.find((v) => v !== front);
   const plan = cardQr(front);
-  return [...(plan ? [plan.svg] : []), ...(html ?
+  const made = html ?
     await htmlCards(id, front, back, plan, html.held, html.date) :
-    await cards(id, front, back, plan, notes))];
+    await cards(id, front, back, plan, notes);
+  if (plan) await readBack(made, plan.qr.text);
+  return [...(plan ? [plan.svg] : []), ...made];
 }
 
-/** The records of every card face of a signed sheet, front then back
- * for each person (LEDGER 4tb): what the card gates read. */
+/** Every finished card back carries a code that reads as the address. */
+async function readBack(made: Made[], address: string): Promise<void> {
+  for (const f of made) {
+    const card = /^print\/(card-\d+-back-[\w-]+)\.pdf$/.exec(f.path)?.[1];
+    if (card) f.checks.push(await qrPrintCheck(card, f.bytes, address));
+  }
+}
+
+/** The views of the sheet's own languages, English first. */
+const sheetViews = (sheet: DataSheet) =>
+  views(sheet, langsOf(sheet.languages), []);
+
+/** The records of every card face of a signed sheet, for each person
+ * (LEDGER 4tb): front then back in two languages, one face in one. */
 export function cardRecords(id: Identity, sheet: DataSheet):
-  { front: Rec; back: Rec }[] {
-  const vs = views(sheet, ["en", "ar"], []);
-  const en = vs.find((v) => v.lang === "en")!;
-  const ar = vs.find((v) => v.lang === "ar")!;
-  return cardRecs(id, en, ar, cardQr(en));
+  { front: Rec; back?: Rec }[] {
+  const [main, other] = sheetViews(sheet);
+  return cardRecs(id, main!, other, cardQr(main!));
 }
 
 /** The records of the digital card pages and the email signatures of a
- * signed sheet, one entry per person: English then Arabic (LEDGER 4tb;
- * the card gates read them). */
+ * signed sheet, one entry per person, in the sheet's languages (LEDGER
+ * 4tb; the card gates read them). */
 export function surfaceRecords(id: Identity, sheet: DataSheet):
   { digital: SurfRec[][]; signature: SurfRec[][] } {
-  const vs = views(sheet, ["en", "ar"], []);
-  const en = vs.find((v) => v.lang === "en")!;
-  const ar = vs.find((v) => v.lang === "ar")!;
-  return { digital: en.people.map((_, i) => [cardRecOf(id, en, i),
-    cardRecOf(id, ar, i)]),
-  signature: en.people.map((_, i) => sigRecs(id, en, ar, i,
+  const vs = sheetViews(sheet);
+  const [main, other] = vs;
+  return { digital: main!.people.map((_, i) => vs.map((v) =>
+    cardRecOf(id, v, i))),
+  signature: main!.people.map((_, i) => sigRecs(id, main!, other, i,
     sheet.logoUrl)) };
 }
 
@@ -179,8 +193,7 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
     `not run on this machine (${problem})`);
   else if (useHtml) notes.push("HTML writer: profile, cards and " +
     "letterheads are RGB with 3 mm bleed and crop marks; no CMYK file");
-  const en = vs.find((v) => v.lang === "en"), ar = vs.find(
-    (v) => v.lang === "ar");
+  const [main, other] = vs;
   for (const v of vs) {
     files.push(...await editionFiles(id, v, held, inp.logo === false ?
       undefined : logoFor(id, v.lang), inp.photo));
@@ -190,9 +203,9 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
     inp.photo, inp.detail),
     ...await htmlLetterheads(id, vs, held, date));
   else files.push(...await letterheads(id, vs, notes));
-  if (en) files.push(...contactFiles(id, en, ar, sheet, held));
-  if (en && ar) files.push(...await cardFiles(id, en, ar, inp, notes,
-    useHtml ? { held, date } : undefined));
+  if (main) files.push(...contactFiles(id, main, other, sheet, held),
+    ...await cardFiles(id, vs, inp, notes,
+      useHtml ? { held, date } : undefined));
   if (inp.forms?.length) files.push(...await formFiles(id, sheet, vs,
     inp.forms, held));
   return files;
@@ -202,7 +215,7 @@ async function madeFiles(id: Identity, sheet: DataSheet, vs: View[],
 export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const id = parseIdentity(inp.identity);
   const sheet = parseSheet(inp.sheet);
-  const langs = inp.langs ?? ["en", "ar"];
+  const langs = langsOf(inp.langs ?? sheet.languages);
   const vs = views(sheet, langs, langs.flatMap((l) => identityGaps(id, l)));
   const held = heldValues(sheet);
   const checks = textChecks(id, vs, held), files: Made[] = [];
@@ -215,8 +228,10 @@ export async function buildBusinessKit(inp: Input): Promise<BusinessKit> {
   const arabic = arabicLines(vs.filter((v) => v.lang === "ar")
     .flatMap((v) => [...allText(v), ...v.people.flatMap(
       (p) => [p.name, p.title])]), "client");
-  arabic.push(...arabicLines([label("saveContact", "ar"),
-    label("scanToSave", "ar")], "label"));
+  if (langs.includes("ar")) {
+    arabic.push(...arabicLines([label("saveContact", "ar"),
+      label("scanToSave", "ar")], "label"));
+  }
   return finish(sheet, files, checks, vs, arabic, notes);
 }
 
@@ -224,7 +239,8 @@ function finish(sheet: DataSheet, files: Made[], checks: Check[],
   vs: View[], arabic: ArabicLine[], notes: string[]): BusinessKit {
   const held = [...new Set(vs.flatMap((v) => v.held))];
   files.push({ path: "data-sheet.json", checks: [], bytes: Buffer.from(
-    JSON.stringify(sheet, null, 2) + "\n") });
+    JSON.stringify(sheet, (k, v) => (k === "en" || k === "ar") &&
+      !vs.some((x) => x.lang === k) ? undefined : v, 2) + "\n") });
   const manifest = JSON.stringify({ kit: "business-kit",
     signedBy: sheet.signed!.by, signedOn: sheet.signed!.on,
     notice: "The agency laid out what the client supplied. The client " +

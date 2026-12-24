@@ -26,6 +26,8 @@ function sandbox(file) {
 
 async function rehearse(file) {
   await import('./gate-testkit.mjs');
+  // a rehearsal is no real order: it reads stand-in guides (5af)
+  await import('./sector-bar-testkit.mjs');
   const flow = await import('../visual-flow.mjs');
   const { plantBrief } = await import('./brief-fixture.mjs');
   const { cardConcept, pickedCard } = await import('./concept-expand.mjs');

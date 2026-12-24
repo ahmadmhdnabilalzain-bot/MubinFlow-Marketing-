@@ -653,7 +653,10 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema26"}
           },
-          "captionLanguages": {"type": "string", "enum": ["ar", "en", "both"]}
+          "captionLanguages": {
+            "type": "string",
+            "pattern": "^(both|[a-z]{2}(\\+[a-z]{2})*)$"
+          }
         },
         "required": ["logId", "formatAndLength", "assets", "captionLanguages"],
         "additionalProperties": false

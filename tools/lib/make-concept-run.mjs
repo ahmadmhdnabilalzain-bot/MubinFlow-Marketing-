@@ -52,6 +52,7 @@ import {
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
+import { withNo } from './sector-bar-concept.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -164,10 +165,13 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
     reviewContext(order, c.directions), earlier,
     c.before ? changedPaths(c.before, doc.record.body) : []), system);
-  fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
+  // a point the reviewer answers no is not approved, whatever the
+  // verdict says or the maker claimed (5af)
+  const said = withNo(r.text, r.barAnswers);
+  fs.writeFileSync(file, reviewFile({ text: said, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
-  return { text: r.text, verdict: verdictOf(r.text), costUsd: r.costUsd,
+  return { text: said, verdict: verdictOf(said), costUsd: r.costUsd,
     abs: file };
 }
 

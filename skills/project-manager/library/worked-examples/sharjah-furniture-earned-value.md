@@ -16,8 +16,8 @@ the rule" first among the next actions, through the Account Manager.
 
 ## Step 2: each item
 
-The statics are social pieces (`service: "social"` in `ev.json`): only
-they are approved by silence (4ry, 4rm).
+The statics are social pieces (`service: "social"` in `ev.json`), so an
+unanswered preview counts at hour 48; a website or logo never does.
 
 - Hero film: accepted. 24,000.
 - Static 1: accepted. 6,000.
@@ -29,7 +29,7 @@ they are approved by silence (4ry, 4rm).
 
 ## Step 3: run it
 
-`node scripts/earned-value.mjs ev.json` prints: PV 42,000; EV 41,400;
+`scripts/earned-value.mjs ev.json` prints: PV 42,000; EV 41,400;
 AC 38,000; SV -600; CV +3,400; SPI 0.99; CPI 1.09; ETC 7,000 (static 4
 revision, the logo shift, a spare day); EAC 45,000; VAC +3,000.
 

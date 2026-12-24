@@ -19,7 +19,7 @@ they own; every delivered file is derived from it, never the reverse.
    native file (Illustrator, Figma, Glyphs) only as an extra, and mark
    it for the Creative Director, who passes it to the
    managing-director agent to settle where the tool is paid.
-2. Run `scripts/master-check.mjs` on the SVG. It reports live text,
+2. Apply by reading `scripts/master-check.mjs` on the SVG. It reports live text,
    embedded raster, hidden items, filters, gradients, stroke use,
    default layer names and the count of colours. Done when the list is
    empty or each line is a written exception.

@@ -5,6 +5,7 @@
 // asked. Paid is only ever what the verified Stripe event recorded
 // (4qx): this file reads it, never writes it.
 import { orderIsPaid } from './order-wiring.mjs';
+import { intakeAnswer, unbuiltLanguages } from './scope-languages.mjs';
 import { readBackHolds } from './read-back.mjs';
 import { CARD_STEPS } from './card-path.mjs';
 
@@ -28,11 +29,20 @@ export function payHolds(order, step) {
     + 'full by the verified Stripe event (LEDGER 4re)'];
 }
 
+/** A language we do not build is said now, before any money (5bf). */
+function languageProblems(order) {
+  const named = unbuiltLanguages(intakeAnswer(order));
+  if (!named.length) return [];
+  return [`pay-ask: the client named ${named.join(', ')}, which is not `
+    + 'built: a site is built in English or Arabic, so the client is '
+    + 'told before paying and chooses among those (LEDGER 5bf)'];
+}
+
 /** Why payment may not be asked of the client yet; [] when it may.
  * It is asked after the signed brief is read back and confirmed, and
  * not before: the client pays for a brief they have confirmed. */
 export function askProblems(order) {
-  const out = [];
+  const out = languageProblems(order);
   if (order?.intake === undefined) {
     out.push('pay-ask: the intake is not complete (no signed intake)');
   }

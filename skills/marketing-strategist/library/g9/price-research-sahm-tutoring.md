@@ -18,7 +18,7 @@ values.
 
 1. Interviews: 9 of 12 compared the pack to a private tutor at AED 150
    an hour; they named the Arabic reading result as the reason to buy.
-2. Price meter on 40 replies, run with `node scripts/price-meter.mjs`:
+2. Price meter on 40 replies, apply by reading `scripts/price-meter.mjs`:
    the range ran from AED 1,150 to 1,620 for the pack, indifference
    point AED 1,380 (invented figures for the case).
 3. Margin check from the cost sheet: cost AED 790 a pack, so the

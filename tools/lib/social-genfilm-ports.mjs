@@ -12,6 +12,8 @@ import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
+import { partsPorts } from './social-genfilm-parts-ports.mjs';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -42,11 +44,6 @@ export function planIdOf(jobsRoot, job) {
   return hit?.callId;
 }
 
-const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
-};
 const probe = (file) => {
   const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames',
     '-select_streams', 'v:0', '-show_entries', 'stream=width,height,'
@@ -58,9 +55,27 @@ const probe = (file) => {
     width: s.width, height: s.height, frames: Number(s.nb_read_frames) };
 };
 
+const rateOf = (file) => {
+  const [num, den] = spawnSync('ffprobe', ['-v', 'error', '-select_streams',
+    'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0',
+    file], { encoding: 'utf8' }).stdout.trim().split('/').map(Number);
+  return Math.round((num / den) * 1000) / 1000;
+};
+
+/** The last frame shown before `at` seconds, as a picture. */
+const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
+  '-i', file, '-frames:v', '1', out]);
+
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
- * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. */
+ * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
+ * shot under 24 is refused: no frame is repeated to reach the rate. */
 export function joinShots(files, out) {
+  for (const f of files) {
+    const rate = rateOf(f);
+    if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
+      + `${rate} frames a second, under ${FPS}: a frame is never repeated `
+      + 'to reach the rate; make the shot again');
+  }
   const inputs = files.flatMap((f) => ['-i', f]);
   const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
     + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`
@@ -97,7 +112,7 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   end, refs, audio, source, sourceSeconds, size = '720p',
-  model = 'happy_wan' }) {
+  model = 'happy_wan', video }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -111,6 +126,9 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     'reference_image_urls', `reference-${i + 1}`, r);
   if (audio) add('reference_audio_urls', 'voice', audio);
   if (source) add('video_url', 'source', source);
+  // the blocking clip: Muse's video-to-video, Happy Wan's video reference
+  if (video) add(muse ? 'video_urls' : 'reference_video_urls', 'blocking',
+    video);
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
@@ -120,7 +138,8 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     duration: secs, resolution: muse ? '720p' : size,
     ...(ext ? {} : { aspect_ratio: '9:16' }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
-    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
+      ? { facts: { inputSeconds: secs } } : {}) });
 }
 
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,
@@ -167,6 +186,7 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
+    parts: partsPorts(o),
     /** A dub's price by seconds, for the film's recorded estimate. */
     budget: async () => ({
       dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
@@ -174,6 +194,7 @@ export async function genFilmPorts(o) {
       { width: 540, height: 960 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
+    frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
     looksReal: looksRealDoor(filmJudges(o)),

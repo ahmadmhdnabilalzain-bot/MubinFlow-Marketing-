@@ -1,7 +1,7 @@
 # Rubric (senior bar): seo-specialist
 
 Scores: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. Pass: no
-scenario scores 0 and the mean is at least 2.5. Scenario numbers match
+scenario scores 0 and the mean is at least 2.7. Scenario numbers match
 `scenarios-bar.md`. Files are under `skills/seo-specialist/`.
 
 ## Scenario 23: pages missing from a React storefront
