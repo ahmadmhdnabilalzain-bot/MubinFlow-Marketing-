@@ -1,5 +1,9 @@
 # Blender: films, stills and models made in advance
 
+Here for the client's real product, shown exactly; other website pictures
+come from Nano Banana 3 (`blender/when.md`). A thing modelled badly is
+worse than none.
+
 | I need | open |
 |---|---|
 | is Blender right | `blender/when.md` |

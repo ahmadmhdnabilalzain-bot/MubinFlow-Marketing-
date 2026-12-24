@@ -1,6 +1,6 @@
 # Blender: the product in a place of its own
 
-A plain beige sweep is for a cut-out on a shop shelf. Do not give every
+A plain sweep is for a cut-out on a shop shelf. Do not give every
 business the same wall: the hero stands where the product belongs.
 
 - A surface from its world (stone ledge, palm wood, a workshop bench).
@@ -76,9 +76,9 @@ def turned(name, pts, material, at, seg=96):
     me.set_sharp_from_angle(angle=math.radians(50))
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o)
     return o
-stone = mat("limestone", (0.50, 0.41, 0.29), 0.75, grain=140, bump=0.5)
+stone = mat("limestone", (0.42, 0.30, 0.19), 0.7, grain=140, bump=0.5)
 box((-0.6, -0.16, -0.05), (0.6, 0.17, 0), stone, 0.006)          # the ledge
-plaster = mat("plaster", (0.55, 0.36, 0.22), 0.9, grain=45, bump=0.8,
+plaster = mat("plaster", (0.022, 0.095, 0.070), 0.9, grain=45, bump=0.8,
               mottle=0.35)
 box((-1.2, 0.17, -0.6), (1.2, 0.22, 1.2), plaster, 0)            # the wall
 clay = mat("clay", (0.23, 0.075, 0.03), 0.62, grain=260, bump=0.3)

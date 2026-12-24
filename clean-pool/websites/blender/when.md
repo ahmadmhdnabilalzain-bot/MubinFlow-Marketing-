@@ -26,3 +26,13 @@ does not, the photo itself is used.
 
 No see-through liquid in live 3D until the recipe is right: use a film or
 stills.
+
+## Blender still or generated picture
+
+Website pictures come from Nano Banana 3 (`pictures/`), never drawn by
+code. A Blender still is allowed because it shows the real thing: a model of
+the client's own product that passed `blender/photo-test.md`. Choose it when
+the label, shape and words must be exactly theirs, or the same thing must be
+seen from several angles, moving, or over the page colour. All that is "Not
+for" above stays with the picture and film models. A thing modelled badly is
+worse than none: use their photo.

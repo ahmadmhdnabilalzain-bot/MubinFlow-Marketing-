@@ -97,3 +97,8 @@ unedited.
 Stills 2 and 3 are earlier runs, with default-serif stand-in labels and
 polygon outlines: they show liquid, not finish. Pages are split into
 `clean-pool/websites/blender/`.
+
+Before and after of each mend, left is before:
+`make-blender-stills/before-after-1-facets.jpg` (close crop),
+`-2-pale-base.jpg`, `-3-label.jpg`, `-4-place.jpg`. The place still's wall is
+now deep green, not beige.
