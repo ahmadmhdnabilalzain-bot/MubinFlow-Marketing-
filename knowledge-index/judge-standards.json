@@ -12,7 +12,7 @@
   ]},
   {"file":
    "guidelines.md",
-   "hash":"deab2bec94",
+   "hash":"c294b9142f",
    "tags":[
    "first","page","show","screen","button","phone","every","products"
   ],"sections":[
@@ -26,20 +26,20 @@
    [204,2,"education"],
    [225,2,"events"],
    [254,2,"fashion-jewellery"],
-   [278,2,"finance"],
-   [299,2,"fitness-wellness"],
-   [317,2,"food-drink"],
-   [340,2,"hardware"],
-   [369,2,"health"],
-   [400,2,"home-services"],
-   [418,2,"hotels-hospitality"],
-   [440,2,"industrial"],
-   [460,2,"interiors-architecture"],
-   [480,2,"law"],
-   [509,2,"logistics"],
-   [534,2,"property"],
-   [555,2,"software"],
-   [584,2,"travel-tourism"]
+   [277,2,"finance"],
+   [298,2,"fitness-wellness"],
+   [316,2,"food-drink"],
+   [339,2,"hardware"],
+   [368,2,"health"],
+   [399,2,"home-services"],
+   [417,2,"hotels-hospitality"],
+   [439,2,"industrial"],
+   [459,2,"interiors-architecture"],
+   [479,2,"law"],
+   [508,2,"logistics"],
+   [533,2,"property"],
+   [554,2,"software"],
+   [583,2,"travel-tourism"]
   ]},
   {"file":
    "reference-notes.md",

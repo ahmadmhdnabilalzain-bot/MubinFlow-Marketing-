@@ -3839,7 +3839,7 @@
   ]},
   {"file":
    "consumer.md",
-   "hash":"a2857c8277",
+   "hash":"4c84af2cfb",
    "tags":[
    "button","product","first","links","film","motion","page","cards"
   ],"sections":[
@@ -3907,7 +3907,7 @@
   ]},
   {"file":
    "fitness-wellness.md",
-   "hash":"bf6eeff301",
+   "hash":"37bec90d06",
    "tags":[
    "club","phone","button","menu","motion","type","book","films"
   ],"sections":[
@@ -3936,7 +3936,7 @@
   ]},
   {"file":
    "guidelines-automotive.md",
-   "hash":"358b4f8297",
+   "hash":"c6d089fb08",
    "tags":[
    "sites","gate","page-capture","turo","price","rivian","showing",
    "every"
@@ -3946,7 +3946,7 @@
   ]},
   {"file":
    "guidelines-beauty-salons.md",
-   "hash":"81277fb110",
+   "hash":"3a45545f89",
    "tags":[
    "gate","sites","pallmallbarbers","picture","ayasalon","booking",
    "blindbarber","colour"
@@ -3956,7 +3956,7 @@
   ]},
   {"file":
    "guidelines-construction.md",
-   "hash":"8000ba4a96",
+   "hash":"7008fff7c5",
    "tags":[
    "site","arup","gate","laingorourke","alec","page-capture","phone",
    "picture"
@@ -3966,7 +3966,7 @@
   ]},
   {"file":
    "guidelines-consultancy.md",
-   "hash":"f492ffc368",
+   "hash":"0ca3e8fecb",
    "tags":[
    "gate","sites","kearney","ideo","phone","picture","content","face"
   ],"sections":[
@@ -3975,7 +3975,7 @@
   ]},
   {"file":
    "guidelines-consumer.md",
-   "hash":"a54b5da356",
+   "hash":"d895ff31c3",
    "tags":[
    "gate","sites","product","page-capture","polene-paris","picture",
    "arcteryx","card"
@@ -3985,7 +3985,7 @@
   ]},
   {"file":
    "guidelines-education.md",
-   "hash":"901a8ce18c",
+   "hash":"718693c403",
    "tags":[
    "gate","lewagon","sites","page-capture","hyperisland","nyuad",
    "buttons","content"
@@ -3995,7 +3995,7 @@
   ]},
   {"file":
    "guidelines-events.md",
-   "hash":"8ef3dc639f",
+   "hash":"5e9fb1ffc5",
    "tags":[
    "gate","sites","events","jongjeonglee","offforum","wedding",
    "c2montreal","film"
@@ -4005,7 +4005,7 @@
   ]},
   {"file":
    "guidelines-fashion-jewellery.md",
-   "hash":"900dd7f9c1",
+   "hash":"40682925e9",
    "tags":[
    "gate","sites","mejuri","ounass","picture","tiffany","phone","colour"
   ],"sections":[
@@ -4014,7 +4014,7 @@
   ]},
   {"file":
    "guidelines-finance.md",
-   "hash":"1bf699b6cc",
+   "hash":"af5f59ca1b",
    "tags":[
    "gate","sites","wise","stripe","page-capture","ziina","action","sits"
   ],"sections":[
@@ -4023,7 +4023,7 @@
   ]},
   {"file":
    "guidelines-fitness-wellness.md",
-   "hash":"d638fd4769",
+   "hash":"1c7c1092cf",
    "tags":[
    "gate","remedyplace","sites","equinox","page-capture","first","never",
    "picture"
@@ -4033,7 +4033,7 @@
   ]},
   {"file":
    "guidelines-food-drink.md",
-   "hash":"44e4ed8af7",
+   "hash":"db45cf0e36",
    "tags":[
    "gate","sites","page-capture","content","thunderbuns","casamalka",
    "page","back"
@@ -4043,7 +4043,7 @@
   ]},
   {"file":
    "guidelines-general.md",
-   "hash":"4d3b3a8c34",
+   "hash":"50c6d2c5fd",
    "tags":[
    "site","gate","picture","page-capture","phone","every","first","turo"
   ],"sections":[
@@ -4058,11 +4058,11 @@
    [109,3,"interaction"],
    [128,3,"content"],
    [143,3,"speed"],
-   [156,3,"phone"]
+   [158,3,"phone"]
   ]},
   {"file":
    "guidelines-hardware.md",
-   "hash":"33628b7edf",
+   "hash":"e2692371db",
    "tags":[
    "gate","sites","nothing","page","seasats","tech","daylightcomputer",
    "picture"
@@ -4072,7 +4072,7 @@
   ]},
   {"file":
    "guidelines-health.md",
-   "hash":"96b4cdc240",
+   "hash":"08aaa74da8",
    "tags":[
    "gate","sites","page","asktia","first","health","page-capture",
    "parsleyhealth"
@@ -4082,7 +4082,7 @@
   ]},
   {"file":
    "guidelines-home-services.md",
-   "hash":"17803824a5",
+   "hash":"174350d712",
    "tags":[
    "gate","sites","orkin","button","fantasticservices","page-capture",
    "phone","bellhop"
@@ -4092,7 +4092,7 @@
   ]},
   {"file":
    "guidelines-hotels-hospitality.md",
-   "hash":"37a5c48820",
+   "hash":"d0b66a88c9",
    "tags":[
    "gate","sites","jumeirah","editionhotels","page-capture","checked",
    "colour","phone"
@@ -4102,7 +4102,7 @@
   ]},
   {"file":
    "guidelines-industrial.md",
-   "hash":"fb081edf1a",
+   "hash":"1dca47c5e5",
    "tags":[
    "gate","sites","hilti","mcmaster","first","page-capture","product",
    "step"
@@ -4112,7 +4112,7 @@
   ]},
   {"file":
    "guidelines-interiors-architecture.md",
-   "hash":"b2d1f6a1ba",
+   "hash":"bbd9219254",
    "tags":[
    "gate","sites","phone","picture","pictures","study","colour","entries"
   ],"sections":[
@@ -4121,7 +4121,7 @@
   ]},
   {"file":
    "guidelines-law.md",
-   "hash":"ba7cc26ac6",
+   "hash":"d9204ded49",
    "tags":[
    "gate","sites","alhlaw","podhurst","page-capture","bicklawllp","phone",
    "button"
@@ -4131,7 +4131,7 @@
   ]},
   {"file":
    "guidelines-logistics.md",
-   "hash":"cd8a57a348",
+   "hash":"9d47249a23",
    "tags":[
    "gate","sites","dpworld","flexport","project44","layout",
    "page-capture","picture"
@@ -4141,7 +4141,7 @@
   ]},
   {"file":
    "guidelines-property.md",
-   "hash":"6cbad0df0b",
+   "hash":"a6dbd92106",
    "tags":[
    "gate","sites","agentfrank","compass","first","picture","page-capture",
    "property"
@@ -4151,7 +4151,7 @@
   ]},
   {"file":
    "guidelines-software.md",
-   "hash":"b0656861c1",
+   "hash":"46938b14f8",
    "tags":[
    "gate","sites","baseten","page-capture","text","voiceflow","action",
    "content"
@@ -4161,7 +4161,7 @@
   ]},
   {"file":
    "guidelines-travel-tourism.md",
-   "hash":"f2f5b4a342",
+   "hash":"959e969607",
    "tags":[
    "gate","intrepidtravel","sites","study","cards","carries","files",
    "floor"
@@ -4171,7 +4171,7 @@
   ]},
   {"file":
    "hardware.md",
-   "hash":"88cd174f3a",
+   "hash":"8ccd1d7373",
    "tags":[
    "pages","screen","menu","product","phone","button","first","motion"
   ],"sections":[
@@ -4201,7 +4201,7 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"86a561b271",
+   "hash":"138434e8d5",
    "tags":[
    "button","phone","menu","review","book","service","first","cards"
   ],"sections":[
@@ -4347,7 +4347,7 @@
   ]},
   {"file":
    "software.md",
-   "hash":"da11249852",
+   "hash":"38e90db33e",
    "tags":[
    "button","product","first","screen","action","phone","headline","text"
   ],"sections":[

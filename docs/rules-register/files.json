@@ -16862,11 +16862,9 @@
     "card or check says ⏎ - **Money moved by hand** (DIR01 to ",
     "DIR03): never. No results bonus on top"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/floor-mend.test.mjs"
    ]
   },
   {
@@ -107716,7 +107714,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-general.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -107764,11 +107762,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-home-services.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand."
+    "files, never by hand. ⏎ but never poses as their people; ",
+    "no stock."
    ],
    "check": "review",
    "reasonKey": "guidance",
