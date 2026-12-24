@@ -117,7 +117,8 @@ budget and KPI sections for the optimisation plan.
 `marketing-analyst`: KPI tree to events, `measurement-plan` v2.
 `project-manager`: roadmap and plan. `social-media-manager`: calendar.
 `seo-specialist`, `ppc-specialist` and `cro-specialist`: channel
-sections for their own plans. Email and WhatsApp: the client's own.
+sections for their own plans. `crm-email-specialist`: advice only;
+email and WhatsApp are the client's own.
 `community-manager`: voice and boundaries for replies.
 `arabic-editor`: writes the Arabic brand sheet from the signed strategy.
 ```
