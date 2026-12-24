@@ -245,6 +245,38 @@ the README settles it.
 - **Which mix makes a rich black for large solids?** The mix the printer
   names. With none: 60/40/40/100 coated; uncoated within 280 per cent total.
   (Black text under 12 pt is always 100K only.)
+- **How long may an Arabic text line be on screen?** Aim for 40 to 70
+  characters, never above 75. Narrow phone layouts sit at 40 to 60. (Latin
+  screen text stays at 60 to 75.)
+- **May a licensed stock photograph be used?** No. No stock or free-library
+  photograph is used; use the client own photograph, a generated picture
+  within the fidelity rules, or an illustration or type.
+- **Which favicon and app icon files does a website get?** The files the brand
+  kit code makes: favicon.ico (head line says 48x48), favicon.svg, apple-
+  touch-icon-180.png, icon-192.png, icon-512.png, icon-maskable-512.png,
+  site.webmanifest. (A hand-built set uses the same names.)
+- **What colour difference is accepted on a brand colour at press?** The
+  tolerance agreed in writing before the run; with none, delta E 2000 of 3 or
+  under on the job stock. (A printer own stated tolerance may be agreed in
+  writing.)
+- **Is Affinity a paid tool?** No. Affinity is one free app (vector, pixel and
+  layout); it needs a free Canva account, and its AI tools need a paid Canva
+  plan. Adobe tools are paid and need the owner. (A step that uses the paid AI
+  tools still needs the owner.)
+- **Does a person or native reader check Arabic design work?** No. The agents
+  own Arabic quality: the Arabic gate and editor check it, and nothing says a
+  person or native speaker did.
+- **How large must a touch target be?** On a phone, 44 x 44 px or more for
+  anything tapped; 48 px preferred for icon-only buttons. 24 x 24 px is the
+  WCAG 2.2 AA floor, not the target. (Desktop-only controls may sit at the 24
+  px floor.)
+- **How thick must a spine be to carry text?** Only what the printer confirms;
+  with no figure, above about 5 mm. (A thinner spine may carry text when the
+  printer says so in writing.)
+- **Which tool may generate a picture?** Only the three allowed models through
+  fal, by kind of picture: Nano Banana 3, Flux 3.1 and Muse Image 2. No other
+  generator, including one inside a design tool connector. (A design tool may
+  still resize, export or remove a background.)
 
 ## films
 
@@ -801,6 +833,30 @@ the README settles it.
   advertising only. Under-13 data is collected only on the legal conditions,
   and never for marketing. (The Resolution duty is written for platforms; we
   apply it to our own campaign settings.)
+- **Who may wear Emirati national dress in an advertisement?** Emirati
+  citizens only. Men: kandura, ghutra and agal. Women: abaya and shayla, so an
+  abaya counts. (Written rule found for Dubai (Dubai Municipality manual 1.08,
+  section 2.2.6, outdoor and public advertising). Nationally it is a statement
+  by the NMA Secretary-General, reported by the press on 18 May 2026; no
+  federal decision number or legal text naming it was found. We apply it in
+  every emirate and channel.)
+- **Does the dress rule cover AI-generated people and voices?** No official
+  text found says so or says otherwise. Agency rule until it is confirmed: no
+  generated person in Emirati national dress and no generated Emirati-dialect
+  voice in an advertisement. (The NMA guide asks that AI content show the
+  Emirati persona and dress authentically and accurately, and that AI use on
+  national matters is disclosed.)
+- **May a person who is not Emirati speak the Emirati dialect in an advert?**
+  Do not write or voice it. No official page stating a citizens-only dialect
+  rule was found. (The NMA guide discourages distorted or mocking use of the
+  dialect. The ban is reported by the press and not confirmed as legal text.)
+- **What is the penalty for breaking the dress rule?** No fine naming national
+  dress was found. Federal schedule items that may apply: disrespect of
+  heritage and national identity AED 25,000 to 150,000; advertising not
+  respecting culture, identity or values AED 20,000 to 100,000; ignoring a
+  competent authority advert rule AED 10,000, doubled on repeat. (Which item
+  applies is for the regulator. A press or social-media figure of AED 30,000
+  was not found in any official page.)
 
 ## websites
 

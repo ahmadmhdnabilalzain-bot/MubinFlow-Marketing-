@@ -30,11 +30,13 @@ the topic files.
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
 - **Emirati national dress and dialect**: in advertising the dress is for
-  Emirati citizens only (minister, quoted in Khaleej Times, 2025). No
-  generated person wears the kandura, ghutra and agal, or is presented as
+  Emirati citizens only (Secretary-General of the National Media Authority,
+  quoted in Khaleej Times, 18 May 2026; Dubai Municipality's outdoor
+  advertising manual 1.08, 2.2.6.1). No generated person wears the kandura,
+  ghutra and agal, or the Emirati abaya and shayla, or is presented as
   Emirati, in any piece; no generated voice speaks Emirati dialect in an ad.
-  A client may supply their own Emirati people. The official text is still
-  to be read: until then this strict reading holds.
+  A client may supply their own Emirati people. No text was found that
+  covers generated people: this strict reading is ours until one is.
 - **Generated music**: ElevenLabs' music terms (read 24 December) keep Free
   to Pro for individual use; an organisation under 10 staff needs Scale.
   No client piece carries it before that plan is in place; film, TV and
