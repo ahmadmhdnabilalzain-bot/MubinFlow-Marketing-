@@ -16734,6 +16734,143 @@
    ]
   },
   {
+   "id": "org/owner-noes/client.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\", ⏎ \"licence document and personal details ",
+    "never in the repo\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/drawn.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/films.json",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\", ⏎ \"test\": \"no 4vz: refuses a 4K film\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/logo.json",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/looks.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\", ⏎ \"a neon look is banned\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/models.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\", ⏎ \"do not activate the speed mode\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/money.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/services.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/owner-noes/words.json",
+   "rules": 8,
+   "kinds": "all",
+   "words": [
+    "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
+    "yet and must\", ⏎ \"how many agents and the cost should ",
+    "never reach the client\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/pool-scope-allow/part-01.json",
    "rules": 1,
    "kinds": "all",
@@ -30653,6 +30790,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-chat-shown.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// LEDGER 4pi: the client is never shown a list of the ",
+    "sectors we cover."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/intake-chat-so",
     "cial.ts"
@@ -33577,20 +33729,6 @@
    "words": [
     "* shot id. Refuses, free, a voice that is missing, off its ",
     "script's"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/media-gen/src/first-shot.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* (4dc). Films are never 4K (5ay). */"
    ],
    "check": "review",
    "reasonKey": "guidance",

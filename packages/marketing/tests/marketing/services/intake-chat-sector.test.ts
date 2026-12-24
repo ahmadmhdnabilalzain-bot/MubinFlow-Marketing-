@@ -91,3 +91,15 @@ describe("the sector is asked first", () => {
     expect(SECTOR.id).toBe("food-drink");
   });
 });
+
+describe("no list of sectors reaches the client", () => {
+  it("no 4pi: refuses a reply that lists our sectors", async () => {
+    const list = "Which one are you: health, law, property, software or "
+      + "Food and drink?";
+    const rig = await rigRaw(() => ({ say: list }),
+      () => ({ say: "What does the business do?" }));
+    const r = await rig.chat.start(OPEN);
+    expect(JSON.stringify(r)).not.toContain("Which one are you");
+    expect(rig.seen[1]!.notice).toMatch(/never a list of sectors/);
+  });
+});

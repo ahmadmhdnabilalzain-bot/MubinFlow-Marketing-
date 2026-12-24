@@ -4,6 +4,7 @@
 // differ in mark family, idea, palette and type, and a second set must
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
+import { symbolFaults as drawnMarkFaults } from './lettering-craft.mjs';
 import './logo-tsx.mjs';
 import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
@@ -111,10 +112,13 @@ export function one(r, i, sector) {
   const out = [];
   const at = `route ${i + 1}`;
   const logo = OFFERED.find((l) => l.id === r?.mark);
+  const drawn = drawnMarkFaults(r?.mark);
   if (r?.symbol) {
     out.push(...symbolFaults(r.symbol).map((f) => `${at}: ${f}`));
-  } else if (!logo) out.push(`${at}: the mark "${r?.mark}" is not in
-  the library`);
+  } else if (drawn.length) out.push(`${at}: ${drawn[0]}`);
+  else if (!logo) {
+    out.push(`${at}: the mark "${r?.mark}" is not in the library`);
+  }
   else if (sector !== undefined) {
     out.push(...clicheFaults(logo, { sector }).map((f) => `${at}: ${f}`));
   }
