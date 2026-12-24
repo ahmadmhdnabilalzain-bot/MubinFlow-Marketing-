@@ -2171,3 +2171,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
   MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
   project, for developers, consultants and main contractors in the UAE).
+- 5bj: pictures for mubinflow.ae (order mubinflow-ae-site) may be paid for and
+  made with Nano Banana 3 without asking again, each call logged. It covers
+  pictures for this site only: no film, no other picture model, no other order.
+  The site still goes live only after his yes, its opening shown to him first
+  (5ad).

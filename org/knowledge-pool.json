@@ -617,67 +617,67 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14720715
+   "bytes": 14724093
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11296670
+   "bytes": 11300048
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12957730
+   "bytes": 12961109
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13897429
+   "bytes": 13900807
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11362391
+   "bytes": 11362533
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6253538
+   "bytes": 6253680
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10605534
+   "bytes": 10605676
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6690694
+   "bytes": 6690836
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11202671
+   "bytes": 11202813
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10242519
+   "bytes": 10242661
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427012
+   "bytes": 427109
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231332
+   "bytes": 231350
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 374987
+   "bytes": 375005
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146224
+   "bytes": 146242
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307299
+   "bytes": 307317
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258135
+   "bytes": 258153
   },
   "website/rules": {
    "files": 32,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5547609
+   "bytes": 5550988
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4614066
+   "bytes": 4617444
   },
   "social-content/rules": {
    "files": 33,
@@ -729,7 +729,7 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241476
+   "bytes": 241586
   },
   "ugc-photo-video/rules": {
    "files": 27,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "19bde8800a328439",
+   "d24abe5ab4666417",
    "rules",
-   282968
+   283406
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "671a5cbcc8da77f4",
+     "24ce9e79166d43a1",
      "order-steps",
      29092
     ]
@@ -10949,9 +10949,9 @@
     "media-repos-build.md": [
      "Build items from the media repositories",
      "Unit HS2, 2026-12-10. Items for our own code, f...",
-     "fc73e586a7cf1fe0",
+     "68c15219f045c599",
      "studies",
-     9988
+     9989
     ],
     "media-repos.md": [
      "Media repositories: what each one gives us",
@@ -11025,31 +11025,31 @@
     ],
     "s3-media-1.md": [
      "Stage 3 scout, media (part 1): ElevenLabs",
-     "Prefix D: = https://elevenlabs.io/docs/",
-     "ed84a3ff03d62a01",
+     "Since ruled: the video, image and dubbing model...",
+     "a4b8f5faf71afc5b",
      "studies",
-     10664
+     10879
     ],
     "s3-media-2.md": [
      "Stage 3 scout, media (part 2): Higgsfield",
-     "Prefix H: = https://docs.higgsfield.ai/docs/",
-     "ba7db92a73584983",
+     "Since ruled: the other video and image models l...",
+     "997cdf3b356fd2d2",
      "studies",
-     11153
+     11341
     ],
     "s3-media-3.md": [
      "Stage 3 scout, media (part 3): other tools",
-     "Same tags as part 1. All pages read 2026-12-06...",
-     "1edf73104166d87b",
+     "Since ruled: Remotion is not used, and no gener...",
+     "4de58c619f48295d",
      "studies",
-     14345
+     14480
     ],
     "s3-media.md": [
      "Stage 3 scout, media providers: contents",
-     "Scout report for `docs/briefs/s3-scouts-3.md`....",
-     "325a1433a8a9e5db",
+     "Since ruled: not used as a list of choices. Rem...",
+     "abe8a482b63d056b",
      "studies",
-     1194
+     1361
     ],
     "s3-meta-1.md": [
      "Stage 3 scout: Meta (part 1 of 3)",
@@ -11159,9 +11159,9 @@
     "s3-reference-marketplaces-6.md": [
      "S3 reference study: marketplaces, the closing l...",
      "Part 6 of 6. Read part 1 first. **No company's...",
-     "a15ca39deaf2d332",
+     "f19993c80166c484",
      "studies",
-     9272
+     9270
     ],
     "s3-reference-marketplaces.md": [
      "S3 reference study: online quote marketplaces (...",
@@ -11179,38 +11179,38 @@
     ],
     "s3-routes.md": [
      "Scout: routes (unified social APIs and token ha...",
-     "Read on 2026-12-06 through a page-reading tool....",
-     "d3491c2abb1d3bbf",
+     "Since ruled: the product publishes through Zern...",
+     "3d4938b7ac1227bc",
      "studies",
-     10902
+     11038
     ],
     "s3-scene-route.md": [
      "The scene route of the render service (unit SC1)",
      "A scene is a folder with an `index.html` and it...",
-     "b82b8e0ae61fa187",
+     "8b595235d1be2f70",
      "studies",
-     9816
+     9842
     ],
     "s3-schedulers-1.md": [
      "Scout: scheduling platforms, part 1 (Ayrshare,...",
-     "Read 2026-12-06. Gaps only: see `s3-routes.md`...",
-     "7c887d76719f0cee",
+     "Since ruled: the product publishes through Zern...",
+     "232b38e7d469540e",
      "studies",
-     9618
+     9754
     ],
     "s3-schedulers-2.md": [
      "Scout: scheduling platforms, part 2 (Blotato, M...",
-     "Read 2026-12-06. Summary table and \"Not found...",
-     "e077b0e52b8f6d8a",
+     "Since ruled: the product publishes through Zern...",
+     "284c15f7b31e6816",
      "studies",
-     10838
+     10974
     ],
     "s3-schedulers.md": [
      "Scout: scheduling platforms (round 4)",
-     "Read on 2026-12-06 with `curl`. Facts are `veri...",
-     "4bb0a8d7f12d7d4d",
+     "Since ruled: the product publishes through Zern...",
+     "467d4c1bae1bafe3",
      "studies",
-     7802
+     7938
     ],
     "s3-sound.md": [
      "S3 F7b: the sound engine, what was built and wh...",
@@ -11228,17 +11228,17 @@
     ],
     "s3-studio-effects-2-joins.md": [
      "Studio effects, family 2: transitions and scene...",
-     "Part of `s3-studio-effects.md`. 30 fps. Legend...",
-     "c9d3e68f46e3ebb4",
+     "Since ruled: Remotion and GSAP are not used; wh...",
+     "3058620a956a5d0f",
      "studies",
-     8936
+     9081
     ],
     "s3-studio-effects-3-camera.md": [
      "Studio effects, family 3: camera, depth and 3D",
      "Part of `s3-studio-effects.md`. 30 fps. Legend...",
-     "a8e28ac56847f71f",
+     "6e30a303334cfbdc",
      "studies",
-     9726
+     9742
     ],
     "s3-studio-effects-4-picture.md": [
      "Studio effects, family 4: picture treatment, ma...",
@@ -11264,9 +11264,9 @@
     "s3-studio-effects-7-core-sound.md": [
      "Studio effects, family 7: motion core and sound...",
      "Part of `s3-studio-effects.md`. 30 fps. Legend...",
-     "0e67e19bf18c5684",
+     "d4f8341b9901f262",
      "studies",
-     8983
+     9030
     ],
     "s3-studio-effects-8-bar-and-questions.md": [
      "Studio effects, part 8: the bar, and the open q...",
@@ -11291,17 +11291,17 @@
     ],
     "s3-studio-open-source-2.md": [
      "Studio survey, part 2: data, maps, brand, frame...",
-     "Part of `s3-studio-open-source.md`. Legend as i...",
-     "f7523be65d43df52",
+     "Since ruled: Remotion and GSAP are not used, th...",
+     "f3fdec47750aa6f0",
      "studies",
-     10957
+     11089
     ],
     "s3-studio-open-source-3.md": [
      "Studio survey, part 3: captions, sound, fonts,...",
-     "Part of `s3-studio-open-source.md`. Legend as i...",
-     "46b5cf9eb4c0d740",
+     "Since ruled: the GSAP and Remotion skills and p...",
+     "c511a9945635ff33",
      "studies",
-     12059
+     12141
     ],
     "s3-studio-open-source-4.md": [
      "Studio survey, part 4: proofs, licence traps, g...",
@@ -11319,17 +11319,17 @@
     ],
     "s3-three-d-2.md": [
      "S3 round two: the look of the 3D renderer",
-     "Unit S2b. The first round (`s3-three-d.md`) pro...",
-     "0f612ecea5853788",
+     "Since ruled: these were trials. Code draws lett...",
+     "faf4f9478eef11d5",
      "studies",
-     11206
+     11416
     ],
     "s3-three-d.md": [
      "S3 research: 3D and physics for the studio",
-     "Unit s3-s2. Code: `packages/studio/three-d/`. G...",
-     "10007af8292f7e2c",
+     "Since ruled: these were trials. Code draws lett...",
+     "f65d643250fe3c4e",
      "studies",
-     15054
+     15264
     ],
     "s3-toolbox.md": [
      "S3 toolbox: what was installed, rendered and le...",
@@ -11347,31 +11347,31 @@
     ],
     "s3-viewer-2.md": [
      "Scout report: viewer, part 2 of 2",
-     "Sections 3 to 5. Index in s3-viewer.md.",
-     "9d64944bea15c30a",
+     "Since then: the model that watches our films is...",
+     "d5769eb6426f2bfd",
      "studies",
-     10565
+     10675
     ],
     "s3-viewer.md": [
      "Scout report: a model that watches and listens",
-     "Read on 2026-12-06 from the makers' own pages....",
-     "f3a8c49beea8dcfe",
+     "Since then: the model that watches our films is...",
+     "d46ffcda618de0e2",
      "studies",
-     2846
+     2956
     ],
     "s4-sa-automation-tools.md": [
      "S4 scout SA, part 2: workflow-automation tools...",
-     "Read on 2026-12-06. The lead's addition to part...",
-     "ffa2923f33a9a913",
+     "Since ruled: not used. No workflow-automation t...",
+     "be1c142d35e35739",
      "studies",
-     13060
+     13190
     ],
     "s4-sa.md": [
      "S4 scout SA: publishing, results, replies and a...",
-     "Read on 2026-12-06. Part SA of",
-     "ea0d13c65e5fba72",
+     "Since ruled: the product publishes through Zern...",
+     "067f7eb95228cb7f",
      "studies",
-     17080
+     17216
     ],
     "s4-sb-leaders.md": [
      "S4 scout SB: the quality leaders for pictures,...",
@@ -11396,17 +11396,17 @@
     ],
     "s4-sc.md": [
      "S4 scout SC: trends, moments and what rivals pu...",
-     "Read 2026-12-06 by a worker. Research only: not...",
-     "03a7667c54889e70",
+     "Since ruled: Apify is not used (4bu) and no age...",
+     "86d6174ca4027245",
      "studies",
-     14137
+     14401
     ],
     "s4-sd-pieces.md": [
      "S4 scout SD: twenty pieces that earned unusual...",
      "Companion to `docs/research/s4-sd.md`. All addr...",
-     "8c44716446d2a193",
+     "da95af2d8c7768fd",
      "studies",
-     10527
+     10525
     ],
     "s4-sd.md": [
      "S4 scout SD: the bar in Dubai",
@@ -11438,10 +11438,10 @@
     ],
     "s4-sg-five-leaders.md": [
      "S4 scout SG: ranking \"the five leaders of a fi...",
-     "Companion to `s4-sg-rival-study.md` (read 2026-...",
-     "567f0abf9c3abc42",
+     "Since ruled: a website client's rivals are the...",
+     "bd2955914c8d29c6",
      "studies",
-     8235
+     8431
     ],
     "s4-sg-rival-study.md": [
      "S4 scout SG: can a rival study be run by machin...",
@@ -11452,10 +11452,10 @@
     ],
     "s4-sg-tools.md": [
      "S4 scout SG: the six tools, in detail",
-     "Companion to `s4-sg-rival-study.md` (read 2026-...",
-     "6f6769504b463d87",
+     "Since ruled: Apify is dropped (4bu). The facts...",
+     "1421d4a716dab4dd",
      "studies",
-     5655
+     5758
     ],
     "taste-and-anti-slop.md": [
      "Taste and anti-slop: research",
@@ -11497,9 +11497,9 @@
     "card-bans.md": [
      "Card bans: 100 things top brands never do in bu...",
      "The owner's flagship blacklist for business car...",
-     "e443998968dfee64",
+     "771b5e9787ba7451",
      "rules",
-     15295
+     15405
     ],
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
@@ -15283,9 +15283,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "6c61201695ff3091",
+     "bd0ded2963faa817",
      "craft",
-     13560
+     13531
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15349,9 +15349,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor Bakery, Mina...",
       "Invented clients. Intake agent's work on three...",
-      "bea843de4512d048",
+      "029d35c4a4b1266e",
       "studies",
-      2020
+      2089
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
@@ -15512,9 +15512,9 @@
      "question-banks.md": [
       "Question banks",
       "Use to pick questions by service line and secto...",
-      "24371d5731e4b562",
+      "055d18d4e5b558ea",
       "craft",
-      5204
+      5357
      ],
      "question-design.md": [
       "Question design",
@@ -15533,9 +15533,9 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "a2801f1ef41db2b1",
+      "0117426b164f1d3b",
       "order-steps",
-      9270
+      9281
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
@@ -15636,9 +15636,9 @@
       "brand-audit.md": [
        "Brand audit: logo, voice, claims, gaps and lice...",
        "Use when a client brings existing brand materia...",
-       "feb89cf5f8cf8ce4",
+       "5687dcad024454b3",
        "studies",
-       2798
+       2852
       ],
       "client-due-diligence.md": [
        "Client due diligence: identity, ownership, sanc...",
@@ -15657,9 +15657,9 @@
       "competitor-baseline.md": [
        "Competitor and market baseline: share of search...",
        "Use at intake, once the client names rivals, to...",
-       "5164da6929da3032",
+       "07518bb15b7498c1",
        "studies",
-       2525
+       2558
       ],
       "conflicts-log.md": [
        "Conflicts and exclusivity log at intake",
@@ -15727,9 +15727,9 @@
       "package-and-kickoff-choice.md": [
        "Choosing the package and the kickoff format",
        "Use at the end of triage, to decide what to off...",
-       "16c9d2661f8110fb",
+       "6999711125243ecb",
        "studies",
-       1261
+       1315
       ],
       "pulse-check.md": [
        "Pulse check at day 14 and day 45",
@@ -15835,9 +15835,9 @@
      "kickoff-meeting.md": [
       "Playbook: the kick-off note and the client's op...",
       "Verified: 2026-12-24. Trigger: paid, terms acce...",
-      "4fe83e547b0a9b7f",
+      "cbea1e1f0f40f5c2",
       "craft",
-      6672
+      6678
      ],
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
@@ -15884,9 +15884,9 @@
      "triage-qualify-enquiry.md": [
       "Playbook: triage and qualify an enquiry",
       "Trigger: a client submits the intake screen (fi...",
-      "d86f3c9884488678",
+      "76446137abca145e",
       "craft",
-      5589
+      5603
      ],
      "welcome-and-setup.md": [
       "Playbook: welcome sequence and set-up walk-through",
@@ -15921,9 +15921,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "beeaf4648f548012",
+      "98d27e339c79c55e",
       "order-steps",
-      9237
+      9316
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -33533,9 +33533,9 @@
      "change-price-sharjah.md": [
       "Worked example: the price of the out-of-scope h...",
       "Parked under 4qq and 4qy (pricing is parked; no...",
-      "a6fbf36fecdff4d2",
+      "09588862337a8535",
       "studies",
-      2493
+      2494
      ],
      "incident-wrong-post-sahaab.md": [
       "Example: a wrong broadcast at 17:40 on a Thursday",
@@ -33561,9 +33561,9 @@
      "ops-review-rimal.md": [
       "Operations review (`ops-review`)",
       "start; flow efficiency 30 per cent.",
-      "3378a6e610a5a615",
+      "7a33a8b73b2e7bee",
       "studies",
-      7097
+      7102
      ],
      "questionnaire-tharwa.md": [
       "Security questionnaire answers",
@@ -34014,16 +34014,16 @@
      "reviews-in-the-room.md": [
       "Leadership and client reviews in the room",
       "Verified: 2026-12-10",
-      "fbca51993cce694f",
+      "e2c13853827e579e",
       "craft",
-      7894
+      7892
      ],
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "4c12c6066e612c11",
+      "631bc525a007d048",
       "order-steps",
-      11243
+      11250
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",

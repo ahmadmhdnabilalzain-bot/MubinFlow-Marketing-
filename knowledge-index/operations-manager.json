@@ -340,7 +340,7 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"d3f03b6186",
+   "hash":"f54a6c3f07",
    "tags":[
    "cost","hours","price","orders","scope","owner's","out-of-scope",
    "client"
@@ -389,7 +389,7 @@
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"3415270330",
+   "hash":"85bbd878f1",
    "tags":[
    "items","days","review","cent","rework","time","agent","brand"
   ],"sections":[
@@ -1319,7 +1319,7 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"22a38cf140",
+   "hash":"34e6215fc4",
    "tags":[
    "decision","numbers","client","meeting","cost","first","hours","pack"
   ],"sections":[
@@ -1335,9 +1335,9 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"c7e5c4e418",
+   "hash":"e08d727997",
    "tags":[
-   "hours","client","rounds","order","work","scope","change","free"
+   "hours","client","order","rounds","work","scope","change","free"
   ],"sections":[
    [1,1,"Scope control and scope changes (the operations side)"],
    [39,2,"What a senior does, in order"],

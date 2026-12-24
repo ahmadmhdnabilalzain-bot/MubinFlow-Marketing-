@@ -30024,6 +30024,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bj",
+   "source": {
+    "ledger": "5bj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I am granting you approval to generate pictures with nano ",
+    "banana 3 for my website\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Record the go on the order through its own path, for ",
+    "pictures by Nano Banana 3 only; a film or another model ",
+    "stays refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

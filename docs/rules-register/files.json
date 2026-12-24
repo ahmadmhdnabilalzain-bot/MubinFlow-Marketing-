@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "all",
    "words": [
-    "> full audit line by line for the pool\"). Never say the ",
-    "pool is audited ⏎ > takes a day: do NOT run `npm run ",
-    "gen:text` before it lands; use"
+    "(draft, watched). The owner must never repeat himself ",
+    "(4zr). ⏎ 7,780 files at 01:53Z. Never say the pool is ",
+    "audited before it exits"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50850,12 +50850,12 @@
   },
   {
    "id": "skills/client-onboarding/SKILL.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "own sharing screen (never a password), set up the project, ",
-    "send the ⏎ after access, so it enters the brief as its ",
-    "next version. A step never asks for"
+    "send the ⏎ hold. Price or scope never delays either. ",
+    "[Detail]("
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50896,11 +50896,12 @@
   },
   {
    "id": "skills/client-onboarding/examples/noor-bakery-plain-intake.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "uses a generated voice in the languages chosen, never an ",
-    "Emirati-dialect"
+    "reshoot is never in the two revision rounds). The ",
+    "voice-over reel ⏎ uses a generated voice in the languages ",
+    "chosen, never an Emirati-dialect"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52020,7 +52021,7 @@
   },
   {
    "id": "skills/client-onboarding/templates/client-brief.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "has one row, `to: \"all\"`, never a row per agent (what each ",
