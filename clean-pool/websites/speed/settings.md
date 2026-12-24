@@ -11,8 +11,8 @@ refuses the site without it (`tools/lib/site-optimise.mjs`,
 | Page (HTML) | `max-age=300, must-revalidate` | fixes show | build |
 | `fonts/`, `img/` | 1 year, `immutable` | named by content | build |
 | `assets/`, manifest | `max-age=3600` | names do not change | build |
-| Text compression | gzip or better | far less to send | `hosts.md` |
-| Pictures, films | never compressed again | already are | `hosts.md` |
+| Text compression | gzip or better | far less to send | `speed/hosts.md` |
+| Pictures, films | never compressed again | already are | `speed/hosts.md` |
 | Byte ranges | on | a film can start and seek | host; `curl -r` |
 | HTTP/2 | on | many files, one line | host; `curl -sI` |
 
@@ -33,7 +33,7 @@ build does. A file you cannot rename that way goes in `assets/`.
 | A film that plays itself | `muted playsinline` | check |
 | Scripts | `defer`, `async` or module | check |
 | 3D file | Draco or Meshopt over 100 KB | check |
-| 3D library | `import()` when near (`heavy-pages.md`) | you |
+| 3D library | `import()` when near (`speed/heavy-pages.md`) | you |
 | Other companies' scripts | none unless the client asks | you |
 
 ## Marks on a slow phone (lab), refused over

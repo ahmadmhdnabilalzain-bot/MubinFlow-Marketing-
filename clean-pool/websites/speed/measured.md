@@ -16,7 +16,7 @@ load each; none refuses robots. Numbers per site:
 | Font preload | 6 of 10 | the first-screen face |
 | Films | every one seen muted and inline | the same |
 | Film before play | `preload="none"` on apple, rivian, lightship | the same |
-| Streaming (HLS) | nike, lightship | see `not-yet.md` |
+| Streaming (HLS) | nike, lightship | see `speed/not-yet.md` |
 | Script | 308 KB (oryzo) to 3.9 MB (nike) | far less |
 | Page weight | 2.0 MB (apple) to 15.7 MB (nike) | no target of theirs |
 | Other companies' hosts | 0 (apple) to 67 (seed) | none unasked |

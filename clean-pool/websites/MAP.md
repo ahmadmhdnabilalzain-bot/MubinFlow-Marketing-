@@ -17,7 +17,7 @@ A row names a folder and its pages: `blacklist/` colour is
 | Nano Banana 3: prompts, edits, people | `pictures/` |
 | copywriting, English and Arabic | `words/` |
 | tools, libraries, ready materials | `kit/` |
-| loading, caching, streaming | `speed/` first-content |
+| loading, caching, streaming | `speed/` index first-content measured settings hosts heavy-pages not-yet |
 | headers, forms, data, payments | `security/` |
 | the client's PDF and the hand-over | `hosting/` |
 

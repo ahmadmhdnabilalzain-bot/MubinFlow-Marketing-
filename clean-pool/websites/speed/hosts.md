@@ -7,7 +7,7 @@ by hand: change `tools/lib/site-headers.mjs`.
 |---|---|---|
 | Apache (much shared hosting) | `.htaccess` | yes, Apache 2.4.58 |
 | Their own nginx server | the block below | yes, nginx 1.24.0 |
-| Netlify, Cloudflare Pages | `_headers` | no: see `not-yet.md` |
+| Netlify, Cloudflare Pages | `_headers` | no: see `speed/not-yet.md` |
 
 ## Apache
 
@@ -49,7 +49,7 @@ location ~ (^/assets/|\.webmanifest$) {
 ```
 `sudo nginx -t` must say "successful" before a reload. The block is only
 what goes in `server`; their `listen`, name and certificate stay. HTTP/2 is
-not set here (`not-yet.md`): run the check and tell the client if the answer
+not set here (`speed/not-yet.md`): run the check and tell the client if the answer
 is HTTP/1.1.
 
 ## Check the live address

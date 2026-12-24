@@ -24,7 +24,8 @@ script in the head. The reading is a browser's own, not Lighthouse.
   width="360" height="450" data-src="assets/move.mp4"></video>
 <div id="live" style="height:80svh"></div>
 ```
-`assets/scene.js` is the three.js view (`3d/`, `blender/`); the page's import map
+`assets/scene.js` is the three.js view (`3d/`, `blender/`); the page's
+import map
 names `three`.
 The script expects both the film and `#live`; drop the lines of one you
 do not have.
@@ -48,4 +49,4 @@ near(live, () => import('./assets/scene.js').catch((e) => {
 Encode the film with `-movflags +faststart`, or it cannot start until it
 has all arrived. Style pictures and films `display:block;width:100%;height:auto` so their
 boxes hold before they arrive. Under reduced motion the poster stays. For a
-film tied to the scroll see `motion/` (M12): the same `data-src` rule.
+film tied to the scroll see `motion/camera.md` (M12): the same `data-src` rule.
