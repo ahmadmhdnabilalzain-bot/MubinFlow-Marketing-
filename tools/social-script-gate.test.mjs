@@ -42,7 +42,7 @@ function rig({ revised, repaired } = {}) {
       return { bytes: standInPng(), standIn: true }; },
     motion: { refusal: async () => [], render },
     describe: async () => ({ text: 'a film' }),
-    briefOf: async () => ({ business: 'K', sector: 'cafe',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm' }) });
   return { seams, paid };
 }

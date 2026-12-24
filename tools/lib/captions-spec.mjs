@@ -1,6 +1,7 @@
 // Timed captions for the social videos (W-CAPTIONS): the numbers and
 // the words that refuse a bad ask. The numbers each carry their source
-// or are marked as judgement. English and Arabic only (LEDGER 4fq).
+// or are marked as judgement. The language is the one the client chose
+// (LEDGER 5bf); the font is picked by its script.
 
 /** The loudness every caption pass brings the sound to: two-pass
  * ffmpeg loudnorm, measured first and then applied as a straight gain.
@@ -17,8 +18,8 @@ export const LOUDNESS_TARGET = Object.freeze({
     + 'platform states a target; measured as ITU-R BS.1770 / EBU R 128',
 });
 
-/** Reading limits for an upright phone, English and Arabic: the same
- * as LIMITS_TALL in packages/delivery-profiles/src/captions-limits.ts
+/** Reading limits for an upright phone. English and Arabic are the
+ * same as LIMITS_TALL in packages/delivery-profiles/src/captions-limits.ts
  * (a test keeps them equal). SOURCE: Netflix timed-text style guides,
  * a shortest event of 5/6 s; 17 characters a second, 32 characters a
  * line and a 5 s longest event are our own narrowing for phone-first
@@ -56,11 +57,28 @@ export const FONTS = Object.freeze({
 export const FONTS_DIR = new URL('../../packages/brand-kit/fonts',
   import.meta.url).pathname;
 
+/** The font of each script we ship one for. */
+const SCRIPT_FONT = { Latn: 'en', Cyrl: 'en', Grek: 'en', Arab: 'ar' };
+const scriptOf = (lang) => /^[a-z]{2}$/.test(lang ?? '')
+  ? new Intl.Locale(lang).maximize().script : undefined;
+
+/** The font a language is burned with, or undefined: we ship none. */
+export const fontOf = (lang) => FONTS[SCRIPT_FONT[scriptOf(lang)]];
+
+/** Why a language cannot be captioned, or null. */
+function languageRefusal(lang) {
+  const script = scriptOf(lang);
+  if (!script) return 'captions.lang is the two-letter language code '
+    + 'the client chose, such as "en", "ar" or "fr"';
+  return SCRIPT_FONT[script] ? null : `there is no caption font for the `
+    + `${script} script ("${lang}"): add one to packages/brand-kit/fonts `
+    + 'and name it in captions-spec before this language is captioned';
+}
+
 /** Whisper models the order may name; `.en` ones are English only. */
 export const MODELS = Object.freeze(['tiny', 'tiny.en', 'base',
   'base.en', 'small', 'small.en']);
 export const DEFAULT_MODEL = 'small';
-export const LANGS = Object.freeze(['en', 'ar']);
 export const KEYS = Object.freeze(['lang', 'audio', 'ratio', 'model',
   'burn']);
 
@@ -81,15 +99,15 @@ export function ratioOf(width, height) {
  * another. */
 export function captionsRefusal(c, film) {
   if (!obj(c)) return ['captions is { lang, audio, ratio?, model?, '
-    + 'burn? }: "lang" en or ar, "audio" the voice-over file kept '
-    + 'beside the film'];
+    + 'burn? }: "lang" the language the client chose, "audio" the '
+    + 'voice-over file kept beside the film'];
   const out = [];
   for (const k of Object.keys(c)) {
     if (!KEYS.includes(k)) out.push(`captions has no key "${k}"; its `
       + `keys are ${KEYS.join(', ')}`);
   }
-  if (!LANGS.includes(c.lang)) out.push('captions.lang is "en" or "ar"; '
-    + 'no other language is captioned');
+  const lost = languageRefusal(c.lang);
+  if (lost) out.push(lost);
   if (typeof c.audio !== 'string' || !AUDIO.test(c.audio)) {
     out.push('captions.audio names the voice-over file kept beside the '
       + 'film, a plain file name ending .wav, .mp3, .m4a, .aac, .ogg, '
@@ -99,8 +117,8 @@ export function captionsRefusal(c, film) {
     `captions.ratio is one of ${Object.keys(RATIOS).join(', ')}`);
   if (c.model !== undefined && !MODELS.includes(c.model)) out.push(
     `captions.model is one of ${MODELS.join(', ')}`);
-  if (c.model?.endsWith('.en') && c.lang === 'ar') out.push(
-    `captions.model "${c.model}" is English only; Arabic needs a `
+  if (c.model?.endsWith('.en') && c.lang !== 'en') out.push(
+    `captions.model "${c.model}" is English only; "${c.lang}" needs a `
     + 'model without .en');
   if (c.burn !== undefined && typeof c.burn !== 'boolean') out.push(
     'captions.burn is true or false');
