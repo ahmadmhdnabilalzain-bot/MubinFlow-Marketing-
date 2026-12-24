@@ -17,3 +17,14 @@ no picture shows stands on the first reading.
 | lightship | 1 | part 8: the phone's price bar shows once scrolled |
 | on-energy | 0 | nothing |
 | polestar | 0 | nothing |
+
+## Second six
+
+| Case | Faults | What was mended |
+|------|--------|-----------------|
+| rivian | 0 | nothing |
+| terminal-industries | 0 | nothing |
+| zettajoule | 1 | part 8: phone industry cards slide, they do not stack |
+| cartier-le-choeur-des-pierres | 0 | nothing |
+| cartier-watches-and-wonders | 0 | nothing |
+| chartogne-taillet | 0 | nothing |

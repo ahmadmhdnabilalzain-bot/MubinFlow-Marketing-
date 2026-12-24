@@ -128,7 +128,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -142,7 +145,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -173,7 +179,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -682,7 +691,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -812,7 +824,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -888,13 +903,16 @@
   },
   {
    "path": "clean-pool/websites/cases/zettajoule.md",
-   "sha256": "6e26523046312aa7b8a235d4857db70c76df3e67071cf723cfeadd174b0e19e5",
+   "sha256": "5fa4e22f84c56a42fb664dc52ea39591b12d55458d8c7cae7745c1ac53b2476a",
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: phone industry cards slide, they do not stack"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
