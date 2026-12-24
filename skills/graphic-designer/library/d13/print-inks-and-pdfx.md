@@ -36,8 +36,9 @@ the choice from "Choosing".
   media [S13200]. A file with no TrimBox cannot be imposed.
 - Forms, signatures, comments, sound and video are not allowed;
   annotations outside the BleedBox may pass [S13200].
-- Rule: supply the flavour the printer names. Starting point: X-1a
-  when the printer is silent (see print basics), X-4 when the job has
+- Rule: supply the flavour the printer names. Starting point: CMYK
+  PDF/X-3 from our kit when the printer is silent (see print
+  basics), X-4 when the job has
   live transparency or managed colour and the printer's RIP is known
   to take it. When to depart: a printer that asks for "PDF/X-4" by
   name gets X-4, whatever this pack prefers.
@@ -109,10 +110,11 @@ the choice from "Choosing".
 
 ## Choosing
 
-- X-1a, flattened by you: a flyer, card or poster with a plain
+- CMYK PDF/X-3 from our kit: a flyer, card or poster with a plain
   CMYK workflow and a printer who does not name a flavour. Misfit: a
   file with transparency effects you have not checked after
-  flattening; use X-4 if the printer takes it.
+  flattening; use X-4 if the printer asks for it. X-1a only when the
+  printer asks.
 - X-4: a printer that asks for it, or a file where transparency and
   managed colour matter. Misfit: an unknown RIP; ask first.
 - Rich black: a large dark solid on coated stock, backlit prints.

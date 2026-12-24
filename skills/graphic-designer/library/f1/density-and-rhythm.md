@@ -41,7 +41,7 @@ amount of empty space and the repeat of spacing.
 - Data table: row height 40 to 48 px; align numbers on the decimal
   point in both languages (`data-charts.md`).
 - Print brochure: margins 15 to 20 mm outer, 20 to 25 mm inner when
-  bound; text at 9 to 11 pt.
+  bound; text at 10 to 12 pt, never under 9 pt.
 
 ## Density
 
@@ -85,8 +85,7 @@ Trap: filling the space because the client paid for the format.
 - Web body line height 1.5 sits inside the 120 to 145 per cent
   range only at its top; WCAG 1.4.12 asks the layout to hold at 1.5
   [S17201][S17203]. Design at 1.4 to 1.5 and test at 1.5.
-- Print body 9 to 11 pt above is below Butterick's 10 to 12 pt
-  optimum at its low end [S17202]; use 10 pt or more unless the
-  piece is a reference table.
+- Print body: 10 to 12 pt for long text (Butterick's optimum
+  [S17202]); 9 pt is the floor, for a reference table.
 - Trap: tightening margins to fit more text breaks the rule above;
   cut words first.

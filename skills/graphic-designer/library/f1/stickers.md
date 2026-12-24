@@ -41,7 +41,7 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 5. Text in a sticker: short (one to three words), large, one
    language per sticker; check shaping and joining of Arabic letters
    (`arabic-type.md`) and write the phrase in the dialect the audience
-   speaks (Gulf for a UAE audience).
+   speaks (formal Arabic; a dialect only when the client asks).
 6. Religious phrases (a blessing, "mashallah") are used with care;
    never on a sticker that could be sent as mockery or in a sale
    context [judgment] (`../uae-market/SKILL.md`).

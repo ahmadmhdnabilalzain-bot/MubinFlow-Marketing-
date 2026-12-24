@@ -84,4 +84,4 @@ These are practice, not rules [judgment]; verify against the audience.
 - Brand elements unchanged; seasonal layer documented.
 - No flag, emblem, verse or phrase used without the check above.
 - Offer price is the final price.
-- Native-reader review recorded.
+- Arabic gate result recorded.

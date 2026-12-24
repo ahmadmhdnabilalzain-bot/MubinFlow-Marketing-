@@ -98,7 +98,7 @@ are in `cutouts-and-masters.md`; what may be changed honestly is in
 - Jar, bottle or tin on a shelf: product retouch plus a physical
   swatch. Not frequency separation, there is no texture to keep.
 - Several pictures in one hero: compositing; only if a shared plate
-  cannot be shot. If the budget allows a shoot, shoot.
+  cannot be shot. Ask the client for their own photograph first.
 - A set of 20 pictures for one grid: grade as a set. Not 20 separate
   corrections.
 
