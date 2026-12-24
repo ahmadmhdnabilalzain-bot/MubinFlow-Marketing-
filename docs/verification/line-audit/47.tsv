@@ -71,18 +71,16 @@ skills/web-developer/templates/cap-gpgpu-starter/LICENCE.txt	4	69a04072f65b	-	0	
 skills/web-developer/templates/cap-gpgpu-starter/README.md	13	90c849ca983b	-	0	Seeds tens of thousands of morphing points
 skills/web-developer/templates/cap-perf-starter/LICENCE.txt	6	30aebbec1b08	-	0	Lists poster renders and library licences for perf
 skills/web-developer/templates/cap-perf-starter/README.md	75	73c7f52fb324	-	0	Seeds a poster-first 3D hero within blocking budget
-skills/web-developer/templates/cap-physics-starter/LICENCE.txt	7	43b4be7633bc	-	0	States grain asset and physics library licences
-skills/web-developer/templates/cap-physics-starter/README.md	12	688f94ad9baa	-	0	Seeds magnetic buttons and a Rapier drag pile
+skills/web-developer/templates/cap-physics-starter/LICENCE.txt	9	08686353659c	-	0	States grain asset and physics library licences
+skills/web-developer/templates/cap-physics-starter/README.md	14	107c811a61f9	-	0	Seeds magnetic buttons and a Rapier drag pile
 skills/web-developer/templates/cap-scrollseq-starter/LICENCE.md	6	072d34c5326a	-	0	States that frames come from project renders
-skills/web-developer/templates/cap-scrollseq-starter/README.md	20	1c6cf75233bc	-	0	Seeds a pinned frame sequence driven by scroll
+skills/web-developer/templates/cap-scrollseq-starter/README.md	21	00a9fbabbff4	-	0	Seeds a pinned frame sequence driven by scroll
 skills/web-developer/templates/cap-shaders-starter/README.md	48	6b53d0783fc3	-	0	Seeds a reactive colour field behind a headline
-skills/web-developer/templates/cap-shaders-starter/licence.md	12	4c2965de648d	9d2537fc075b	1	States noise and poster licences of the shader starter
+skills/web-developer/templates/cap-shaders-starter/licence.md	10	01699e12d319	-	1	States noise and poster licences of the shader starter
 skills/web-developer/templates/cap-transitions-starter/LICENCE.md	8	14987231e9ed	-	0	States licences for the persistent world starter
 skills/web-developer/templates/cap-transitions-starter/README.md	11	adfdda3f0331	-	0	Seeds a three-page site with one unbroken scene
 skills/web-developer/templates/domgl-starter/LICENCE.md	5	8e5cab826eec	-	0	States that gallery images are generated and recorded
 skills/web-developer/templates/domgl-starter/README.md	17	24e20e220429	-	0	Seeds a DOM-tracked WebGL image gallery
-skills/web-developer/templates/hero-glass-starter/LICENCE.md	9	91a5707dcb8d	-	0	States font and code licences for glass hero
-skills/web-developer/templates/hero-glass-starter/README.md	45	7f672ee91731	-	0	Seeds a glass letter hero with flying camera
 skills/web-developer/templates/imagery-starter/LICENCE.md	6	f80ba63ccf27	-	0	States that no third-party image ships here
 skills/web-developer/templates/imagery-starter/README.md	16	a5b671d81e0b	433ed3bfd56c	1	Seeds photo slots graded by a shader
 skills/web-developer/templates/imagery-starter/assets/generated/README.md	5	95d9cfbe99d6	-	0	Holds finished photographs out of git
@@ -90,8 +88,8 @@ skills/web-developer/templates/kinetic-starter/LICENCE.md	9	b6f0e28664cf	-	0	Sta
 skills/web-developer/templates/kinetic-starter/README.md	41	79095226a93f	-	0	Seeds a kinetic type wall studio page
 skills/web-developer/templates/micro-starter/LICENCE.md	19	4a6ae2daa4f6	-	0	States that micro-starter assets are original work
 skills/web-developer/templates/micro-starter/README.md	45	ff0a02c9bb08	-	0	Seeds a brand page of purposeful microinteractions
-skills/web-developer/templates/spatial-starter/README.md	149	3b87eb9a6757	-	0	Starts every visual WebGL build from modules
-skills/web-developer/templates/spatial-starter/public/LICENCE.txt	4	ca3bd842a5a7	-	0	Names the HDRI source and font licence files
+skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	-	0	Starts every visual WebGL build from modules
+skills/web-developer/templates/spatial-starter/public/LICENCE.txt	5	b8288c0efb1f	-	0	Names the HDRI source and font licence files
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-noto-kufi.txt	93	631533375088	-	0	Carries the OFL text for Noto Kufi
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-playfair.txt	93	c052aafd2a71	-	0	Carries the OFL text for Playfair Display
 skills/web-library/SKILL.md	227	0d6744191607	6a1970224c7f	1	Looks up open techniques after the idea is chosen
@@ -99,4 +97,4 @@ skills/web-library/design-md.md	49	77df8966b6b3	-	0	Builds from the brand's gene
 skills/web-library/open-3d-drei.md	272	c2b5012dd2ad	31d58952252b	1	Studies drei glass, shadows, scroll and view blocks
 skills/web-library/open-3d-drei-2.md	248	ac0bea92bcf5	e9553cfb4eaf	1	Studies drei splats, masks, performance and instance blocks
 skills/web-library/open-3d-drei-3.md	36	0642a6fc38c0	ad291c5eb38c	1	Studies drei compressed textures and camera shake
-skills/web-developer/sources.md	10018	cdc7692d3dc1	-	0	Lets the builder trace each cited ID to its page and tier.
+skills/web-developer/sources.md	10002	3f1f6c7fe4cd	-	0	Lets the builder trace each cited ID to its page and tier.

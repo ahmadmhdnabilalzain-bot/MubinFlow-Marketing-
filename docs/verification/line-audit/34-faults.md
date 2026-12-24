@@ -455,3 +455,10 @@ Line numbers are those of the text as read.
   Now: notes for the client only.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+- `skills/operations-manager/examples/change-price-sharjah.md`:
+  'no new orders', against new orders paid first (4qs); 4qy bars change
+  orders. Mended.
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  step 4 named 'hire' as a decision; the agency hires nobody. Now add runs.
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  open items listed 'hire' as a decision; now more agent runs.

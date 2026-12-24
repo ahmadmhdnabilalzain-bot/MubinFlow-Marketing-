@@ -21,25 +21,25 @@ evals/motion-design/scenarios-hs.md	46	3448cf626152	-	0	Set briefs held to the r
 evals/motion-design/scenarios-judgement.md	154	d93f72ca65cb	-	0	Set paired motion candidates the agent must choose between
 evals/motion-design/scenarios-media-repos.md	39	5f43b8711d43	-	0	Set page briefs with a fixed clip weight budget
 evals/motion-design/scenarios.md	108	efb2b8ab8d9a	-	0	Set core motion briefs and pressure from the client
-evals/operations-manager/d17-questions.md	133	a4e83d2a59bb	-	0	Key which operating method to choose and why not others
-evals/operations-manager/d36-questions.md	154	8538b1af8bb2	-	0	Key operations continuation choices on capacity, vendors and records
-evals/operations-manager/g12-questions.md	201	bd29e3e6f814	ef9a85e1f85a	1	Key security, AI operations and admin without person review steps
+evals/operations-manager/d17-questions.md	133	f4fd809c50fd	-	0	Key which operating method to choose and why not others
+evals/operations-manager/d36-questions.md	154	0ba181497b96	-	0	Key operations continuation choices on capacity, vendors and records
+evals/operations-manager/g12-questions.md	200	ad292a924c83	-	1	Key security, AI operations and admin without person review steps
 evals/operations-manager/l5-questions.md	195	4a0bfb9086cf	-	0	Key improvement methods for fixing repeated operating faults
 evals/operations-manager/m4-questions.md	87	e61f3cdcb896	-	0	Key open-source operations tools, licences and running needs
 evals/operations-manager/qf-questions.md	8	9757dec6ecce	-	0	Key how an order gets its fixed price and payment
 evals/operations-manager/questions-bar.md	265	600dd1a1c042	4205d2603fa4	1	Key senior operations answers, written owner reports, no client talk
 evals/operations-manager/questions-website.md	56	06a386ccb252	-	0	Key website launch sign-off checks before going live
 evals/operations-manager/rubric-bar.md	127	8d20532f54ad	792fbcf413f0	1	Score senior operations work with written client updates only
-evals/operations-manager/rubric-stretch.md	182	86f1f5b8d2bd	2c7078307fc5	1	Score hard operations cases, account manager writing to client
+evals/operations-manager/rubric-stretch.md	181	e7cafab7ee41	-	1	Score hard operations cases, account manager writing to client
 evals/operations-manager/rubric-u09.md	14	ee54de6ffc7f	-	0	Score tools and access handling after the fix round
 evals/operations-manager/rubric-w3.md	19	f89397302ba9	-	0	Score finding exact operating facts in the named file
-evals/operations-manager/rubric.md	149	9bd47b2538c0	4523b48923c4	0	Score core operations scenarios and the refusals expected
-evals/operations-manager/scenarios-bar.md	79	b1166efb2da3	-	0	Set senior operations situations on money, people and tools
+evals/operations-manager/rubric.md	149	1704f0db301d	-	0	Score core operations scenarios and the refusals expected
+evals/operations-manager/scenarios-bar.md	79	34105b3c5578	-	0	Set senior operations situations on money, people and tools
 evals/operations-manager/scenarios-e1r2.md	61	5d2097938fc8	-	0	Set re-sit practice on form and completeness for operations
-evals/operations-manager/scenarios-stretch.md	147	690ae579c804	-	0	Set hardest operations incidents an agency could face
+evals/operations-manager/scenarios-stretch.md	145	a66eeefc4da9	-	0	Set hardest operations incidents an agency could face
 evals/operations-manager/scenarios-u09.md	29	9e7cf057feda	-	0	Set tool and access cases for the operations manager
 evals/operations-manager/scenarios-w3.md	10	cda5fc63a4fa	-	0	Set lookups testing that operations opens the right file
-evals/operations-manager/scenarios.md	136	c3f515c57124	-	0	Set core operations inputs the pack alone must answer
+evals/operations-manager/scenarios.md	136	7dbe9abc9827	-	0	Set core operations inputs the pack alone must answer
 evals/out-of-home/d26-questions-2.md	78	e4e00f375ae7	-	0	Key second outdoor depth round on formats and measurement
 evals/out-of-home/d26-questions.md	229	0f4849fb5c88	-	0	Key outdoor planning depth: sites, permits, proof of play
 evals/out-of-home/questions-gaps.md	8	643cdfea8dd1	-	0	Key shared gaps the outdoor pack must answer itself
@@ -145,7 +145,7 @@ evals/project-manager/d17-questions.md	169	92fbd5e4418c	-	0	Key which planning m
 evals/project-manager/d36-questions.md	245	d850ca651293	-	0	Key briefs, chasing, run-sheets and task state choices
 evals/project-manager/g10-questions.md	232	31a32d5d3a08	-	0	Key charters, levelling, simulation and delivery type answers
 evals/project-manager/m4-questions.md	71	f0b726d0e259	-	0	Key open-source project tools and when to migrate
-evals/project-manager/questions-bar.md	161	7ee549a21d05	1cd679fd0568	1	Key senior delivery answers, on-site lead is the client's
+evals/project-manager/questions-bar.md	161	dbddef981cc3	-	1	Key senior delivery answers, on-site lead is the client's
 evals/project-manager/rubric-bar.md	154	d1f07a168824	088dd61412d2	3	Score delivery cases where the client books and orders
 evals/project-manager/rubric-stretch.md	208	b311af10a95a	6de794ba2b8a	3	Score crisis, launch and activation plans without agency staff on site
 evals/project-manager/rubric-u09.md	30	c5943e98d7d5	-	0	Record before and after marks for delivery method tasks

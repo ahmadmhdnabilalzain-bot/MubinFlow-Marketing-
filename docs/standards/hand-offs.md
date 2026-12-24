@@ -199,8 +199,8 @@ Rulings where packs differed:
   it on is the release.
 - The agency sends no campaign or bulk email, and no WhatsApp
   marketing, for anyone at any level (`LEDGER.md` 4uf); the only mail
-  it sends is the order's own service mail. A one-off SMS to a list is
-  released by a person at every level.
+  it sends is the order's own service mail. No SMS goes to a list
+  either; what the packs know of list sends is advice.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's

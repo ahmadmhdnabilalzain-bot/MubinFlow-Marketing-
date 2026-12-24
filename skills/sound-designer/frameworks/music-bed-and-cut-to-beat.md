@@ -6,7 +6,7 @@ Read when a short ad needs a music bed made or chosen, when a cut
 must follow a beat, or when a bed must be fitted to a new length. It
 extends [beat grid and sync](beat-grid-and-sync.md) (frame arithmetic,
 finding a grid) and [music direction](../../video-editing/music-direction.md)
-(genre, motifs, rights). Lines carry ids (`MUS1`). Numbers assume 30 fps.
+(genre, motifs, rights). Lines carry ids (`MUS1`). Films are 24 fps.
 [judgment]
 
 ## Pick the tempo before the track

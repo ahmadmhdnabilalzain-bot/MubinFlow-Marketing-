@@ -83,7 +83,7 @@ full load, not at the edge of 80 to 90. Next step: capacity planning,
 3. Compare with the queue age at that stage (flow-metrics). A stage
    above 80 per cent with a growing queue confirms the cause.
 4. Present both numbers together to the client or manager: load and
-   wait. Done when the decision (hire, reroute, defer) is named.
+   wait. Done when the decision (add runs, reroute, defer) is named.
 
 ## Worked mini-example
 

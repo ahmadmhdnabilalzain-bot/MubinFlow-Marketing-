@@ -74,8 +74,6 @@ skills/web-developer/templates/cap-transitions-starter/LICENCE.md
 skills/web-developer/templates/cap-transitions-starter/README.md
 skills/web-developer/templates/domgl-starter/LICENCE.md
 skills/web-developer/templates/domgl-starter/README.md
-skills/web-developer/templates/hero-glass-starter/LICENCE.md
-skills/web-developer/templates/hero-glass-starter/README.md
 skills/web-developer/templates/imagery-starter/LICENCE.md
 skills/web-developer/templates/imagery-starter/README.md
 skills/web-developer/templates/imagery-starter/assets/generated/README.md
