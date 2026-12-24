@@ -60,7 +60,7 @@ Interests, the BATNA, a written reservation point and a ranked list of tradeable
 items. File: negotiation-moves.md.
 
 ### QM12 [core]: what is the trade form for a concession?
-If-then: 'if payment is 50% on signing, we can include two rounds'. Never
+If-then: 'if the brief is signed today, we can start this week'. Never
 concede twice before the first is traded. File: negotiation-moves.md.
 
 ### QM13 [core]: what goes in the first minutes of a creative presentation?
