@@ -112,6 +112,20 @@ export async function expandFilm(film) {
   return { film: out, cut, faults: filmRefusal(out) };
 }
 
+// each shot is ordered, and paid for, with its second of handle
+const ordered = (shots) => shots.map((s) => ({ ...s,
+  seconds: s.seconds + handleOf(s) }));
+
+/** What the film's approved cost leaves for its shots, in USD: every
+ * planned shot at the table price, made twice. A take past it is not
+ * paid for (5as). */
+export function shotsApproved(film, { plan, list }) {
+  const { lines } = filmCost({ shots: ordered(plan.shots), list,
+    size: plan.size });
+  return lines.shots * 2
+    + sourceSeconds(plan) * RATES[plan.size] * 4 / 1e6;
+}
+
 /** The film's whole cost in USD millionths before anything is made
  * (social-genfilm-cost): parts, test take, shots (a spoken one at the
  * length its voice will fit it to) and voice; on top, a second make of
@@ -125,10 +139,7 @@ export function estimate(film, { voiceSeconds, list } = {}) {
     return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
-  // each shot is ordered, and paid for, with its second of handle
-  const asked = shots.map((s) => ({ ...s,
-    seconds: s.seconds + handleOf(s) }));
-  const whole = filmCost({ shots: asked, list, size: plan.size });
+  const whole = filmCost({ shots: ordered(shots), list, size: plan.size });
   // an extension bills its source's seconds as well
   const source = sourceSeconds(plan) * RATES[plan.size] * 2;
   const again = film.retry ? whole.lines.shots * 1e6 : 0;

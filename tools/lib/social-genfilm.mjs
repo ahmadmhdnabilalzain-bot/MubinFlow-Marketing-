@@ -12,8 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
-import { expandFilm, longRecord, spendRefusal }
+import { expandFilm, longRecord, shotsApproved, spendRefusal }
   from './social-genfilm-long.mjs';
+import { faceGate, faceRef } from './social-genfilm-face.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
 import { finishOf, matchLook } from './social-genfilm-finish.mjs';
@@ -134,7 +135,7 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
 }
 
 async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
-  d }) {
+  d, approved }) {
   const made = [];
   let start = plate;
   let prev;
@@ -148,11 +149,16 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
       guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
     fs.writeFileSync(file, got.bytes);
-    const took = film.retry ? await retake({ s: one, got, file, id,
-      speaker, d, make: (extra) => makeShot({ s: { ...one, scene:
-        `${one.scene} ${extra}` }, film, start, speaker, voice, guest,
-      plate, prev, d }) }) : undefined;
-    if (took) got = took.got;
+    const make = (extra) => makeShot({ s: { ...one, scene: `${one.scene} `
+      + extra }, film, start, speaker, voice, guest, plate, prev, d });
+    const ladder = film.retry ? await retake({ s: one, got, file, id,
+      speaker, d, make }) : undefined;
+    if (ladder) got = ladder.got;
+    const gated = await faceGate({ s, got, took: ladder, file, d, make,
+      ref: faceRef({ s, speaker, dir }), approved,
+      spent: made.reduce((a, m) => a + m.costUsd, 0) });
+    got = gated.got;
+    const took = gated.took;
     const ext = s.extends ? await settle({ prev, file, seconds: secs, d })
       : undefined;
     if (ext?.holdsSource) made.at(-1).absorbed = true;
@@ -261,7 +267,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const again = voice ? spendRefusal(film, voice.seconds) : [];
   if (again.length) throw new Error(again.join('; '));
   const made = await shots({ plan, film, plate, speaker, voice, guest, id,
-    dir, d });
+    dir, d, approved: shotsApproved(film, { plan, list }) });
   const unreal = await shotsLookMade(made, d);
   if (unreal) throw new Error(unreal);
   const grade = await matchLook({ made, id, dir, d });
