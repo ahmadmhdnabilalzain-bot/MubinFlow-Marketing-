@@ -1438,5 +1438,14 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to every agent; the list and its blocks are briefed"
+ },
+ {
+  "id": "5bd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the blocks are briefed in w-every-no"
  }
 ]

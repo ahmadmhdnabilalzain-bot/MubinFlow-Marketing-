@@ -990,7 +990,8 @@
   "5bb": [
    "website"
   ],
-  "5bc": "all"
+  "5bc": "all",
+  "5bd": "all"
  },
  "card": {
   "3g": [
@@ -1698,6 +1699,10 @@
   "5bc": [
    "What the owner has refused is blocked. Never use it and never look",
    "for a way round the block: choose an allowed way or report it."
+  ],
+  "5bd": [
+   "Code may make lettering only, at top craft; a name just typed in a",
+   "font fails. Objects, logo symbols, any picture: never drawn by code."
   ]
  },
  "more": {

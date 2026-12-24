@@ -2144,3 +2144,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   his noes stand in one list, each with its block and a real attempt that was
   refused; a no without both fails the checks. A no he takes back leaves the
   list and its block together (5bb).
+- 5bd: code may make lettering only (a logo made of letters, a monogram, a
+  headline, moving or 3D type), and only at top craft: a name merely typed in a
+  font fails. Objects and every other picture are never drawn by code, a logo's
+  symbol included. His own 4sf keeps the small one-colour icons of a menu; bars
+  and lines of real figures are data, not pictures.
