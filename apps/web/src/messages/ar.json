@@ -1690,6 +1690,8 @@
     "action": "ادفع المبلغ كاملًا",
     "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
     "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+    "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "باب الدفع لم يُفتح بعد. يبقى طلبك هنا.",
     "no-price": "لم يُحدَّد السعر بعد. يبقى طلبك هنا."
