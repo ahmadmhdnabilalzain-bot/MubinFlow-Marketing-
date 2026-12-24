@@ -95,7 +95,7 @@ dated search note, Arabic transliteration fixed as "Rimal".
   [S15244][S19151]; if the master name does not, do not endorse.
 - Names, letters, drawings, shapes and colours can be registered
   [S36]; UAE filing runs through the ministry, with a clearance search
-  and a Nice class [S25]; the agent files.
+  and a Nice class [S25]; a registration agent files.
 
 ## Choosing
 

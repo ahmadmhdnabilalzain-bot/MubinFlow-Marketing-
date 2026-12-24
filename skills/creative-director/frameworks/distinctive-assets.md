@@ -120,5 +120,5 @@ keep the wordmark simple until fame builds.
   sound from the first frame.
 - Changing an asset to follow a trend before testing what it holds.
 - Claiming a colour as ownable in the UAE without a trade mark filing;
-  the agent files and the registration route is in the rights playbook
+  a registration agent files; the route is in the rights playbook
   [S25].
