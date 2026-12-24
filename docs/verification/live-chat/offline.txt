@@ -1,6 +1,20 @@
-[28s] server KILLED
-[29s] the screen says it after 97 ms
-[46s] server up
+[30s] server KILLED
+[30s] the screen says it after 95 ms
+[45s] server up
 [46s] the restart signed the client out; signing in again
-[56s] sent by itself, with no press of send
-[56s] answered; still typed: half typed while offline
+[55s] sent by itself, with no press of send
+[74s] answered; still typed: half typed while offline
+[74s] server KILLED again
+[74s] the screen keeps the answer and the file
+[90s] server up
+[91s] the restart signed the client out; signing in again
+[100s] sent by itself; the next question: 
+[107s] server KILLED mid-turn
+[122s] server up
+[123s] the restart signed the client out; signing in again
+[203s] turn taken up after the kill; the words are on the record: 1
+[203s] server KILLED once more
+[204s] the screen keeps the confirming word
+[219s] server up
+[220s] the restart signed the client out; signing in again
+[228s] confirmed by itself, with no second press

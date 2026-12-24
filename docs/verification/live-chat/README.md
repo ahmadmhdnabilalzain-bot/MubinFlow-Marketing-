@@ -34,6 +34,9 @@ Times in `offline.txt`.
 - 14: the screen says there is no connection, keeps what was sent and
   what is half typed
 - 15: back, signed in again, sent by itself and answered
+- 16: the team's question and a file kept with the server gone
+- 17: the server killed mid-turn: the turn is taken up again
+- 18, 19: the confirming word kept, then confirmed with no second press
 
 Real agents in the browser, one made-up client to an approved list:
 `NODE_USE_ENV_PROXY=1 tsx scripts/live-chat-proof.ts <folder>`. The
