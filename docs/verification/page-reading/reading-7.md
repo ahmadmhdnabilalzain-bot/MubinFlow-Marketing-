@@ -1225,7 +1225,5 @@ point left for the lead or judged no fault. Clean: 385 pages.
 
 Three fresh readers read the 124 changed pages whole. Two faults were
 planted in the scratch copy and both were found. Their points were
-judged and mended on 33 pages. Left for the lead:
-`creative-director/frameworks/handling-client-notes.md` says new pages
-and extra languages are inside the order, beside its own line that a
-wider scope is a new order.
+judged and mended on 33 pages. The lead's ruling on pages and languages
+in handling-client-notes is applied.

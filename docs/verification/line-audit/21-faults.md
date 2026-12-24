@@ -664,3 +664,6 @@ Line numbers are those of the text as read.
   ship files.
 - skills/creative-director/frameworks/freelancers-studios-talent.md the agency
   hires no one.
+
+- skills/creative-director/frameworks/handling-client-notes.md new pages
+  and languages read as free after payment; now a new order (4qy).
