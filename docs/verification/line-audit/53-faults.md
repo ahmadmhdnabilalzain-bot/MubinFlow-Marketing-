@@ -26,3 +26,9 @@
   `skills/ecommerce/reviews-ugc.md`).
 - `evals/elevenlabs/questions.md` Q30: keyed settings, dictionaries,
   isolation as missing; the code holds them (adapter-and-gaps).
+- `evals/film-editor/d30-questions.md` D34: logo reveal built by a person with
+  After Effects; the pack has our agents build it.
+- `evals/film-editor/questions-bar.md` Q10: "a person films"; we shoot
+  nothing, the client's own staff film.
+- `evals/film-editor/rubric-bar.md` B1, B2, B4: offered a hired seat holder or
+  After Effects person; no person of ours works a shot.

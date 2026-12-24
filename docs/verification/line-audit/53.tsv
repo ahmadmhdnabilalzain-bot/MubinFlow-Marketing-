@@ -61,3 +61,30 @@ evals/elevenlabs/d55-questions.md	254	94f40c231e2c	-	0	Choose dubbing, recovery,
 evals/elevenlabs/questions-2.md	125	5c04d2a0ce09	-	0	Recall cloning, alignment, isolation and dubbing limit facts
 evals/elevenlabs/questions-gaps.md	6	1d1b18924b4e	-	0	Route noisy voice to isolation and accent limits
 evals/elevenlabs/questions.md	239	273db961fae3	ed6edd2f85ec	1	Recall models, settings, plan prices, terms and adapter
+evals/film-editor/d30-questions.md	227	df100b119ac8	60c779e98f05	1	Answer interchange files, voice handover and cutting judgments
+evals/film-editor/d48-questions.md	102	a716a68e221a	-	0	Recall Premiere, Resolve and Final Cut hand-over facts
+evals/film-editor/d8-questions.md	108	b4d4c52f5e73	-	0	Answer retiming, captions, trailer and picture lock rules
+evals/film-editor/h4-questions.md	160	6d051f2ba78f	-	0	Recall timecode, montage, multicam and editing seat mechanics
+evals/film-editor/h9-questions.md	186	0b57251629f6	-	0	Answer open tool interchange, detection and measuring behaviour
+evals/film-editor/m10-questions.md	177	43e272bf876e	-	0	Answer premix, music fit, upscale and flash rules
+evals/film-editor/questions-bar.md	128	1f07537f4051	5ea9463fbf97	1	Recall seat rulings, hand-over packages and caption routes
+evals/film-editor/questions.md	53	8ba6f153ab39	-	0	Answer creator cut and dubbing frame rules
+evals/film-editor/rubric-a18.md	22	66d8351424d9	-	0	Mark subtitle timing and split render merge answers
+evals/film-editor/rubric-bar.md	129	3f54c30763ac	0ea05fa11b7a	3	Mark hand-over, archive, supervision and launch day judgments
+evals/film-editor/rubric-fm.md	94	930c0db8a562	-	0	Mark full film continuity checks by entity and scale
+evals/film-editor/rubric-fx4.md	33	0702a3021640	-	0	Mark brief return and voice frame arithmetic
+evals/film-editor/rubric-stretch.md	213	5093c431878d	-	0	Mark trailer, errata, poem, bilingual and batch challenges
+evals/film-editor/rubric-u04.md	15	2fd68d32a716	-	0	Check subtitle limit answers and dating
+evals/film-editor/rubric-u10.md	63	5aea051092df	-	0	Mark cut rules, source retention and claim answers
+evals/film-editor/rubric.md	300	4587f4531481	-	0	Mark twenty editing cases with exact frame arithmetic
+evals/film-editor/scenarios-2.md	93	d3d15ae081aa	-	0	Pose lock change, Ramadan, draft and dissolve cases
+evals/film-editor/scenarios-3.md	19	44521811e415	-	0	Pose founder cut and Arabic dub conforming cases
+evals/film-editor/scenarios-a18.md	19	75af231edce1	-	0	Pose subtitle timing and render noise facts
+evals/film-editor/scenarios-bar.md	80	934d8b1b1e14	-	0	Pose project requests, hand-overs and launch day cases
+evals/film-editor/scenarios-fm.md	53	ddf5ef9e2a1a	-	0	Pose continuity faults across a generated film
+evals/film-editor/scenarios-fx4.md	17	cdf450f18b5f	-	0	Pose an uncuttable brief and overlong voice lines
+evals/film-editor/scenarios-retrieval.md	42	5ffcc760f52e	-	0	Ask which pack file answers editing requests
+evals/film-editor/scenarios-stretch.md	160	4b59dd84db70	-	0	Pose trailer, wrong wall word and batch builds
+evals/film-editor/scenarios-u04.md	15	0cf15a2bbb72	-	0	Ask subtitle limits for streaming deliverables
+evals/film-editor/scenarios-u10.md	53	87fd6d8d5dba	-	0	Pose cut consistency, source deletion and claim questions
+evals/film-editor/scenarios.md	72	87447a6498c1	-	0	Pose short footage, pass returns and clip cropping
