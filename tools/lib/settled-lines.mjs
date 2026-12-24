@@ -21,7 +21,8 @@ export const HELD = [
       + '[^.;]{0,30}\\blip[- ]?sync (tool|model|pass(es)?)\\b|'
       + '\\blip[- ]?sync (pass(es)?|'
       + 'before|after)\\b|\\bre-?run (the )?lip[- ]?sync\\b|\\blipsync studio'
-      + '\\b', 'i') },
+      + '\\b|\\bsync on existing footage\\b|'
+      + '\\blip[- ]?sync is switched on\\b', 'i') },
   { id: 'film-makers', says: 'film is made with Muse Video 2 or Happy Wan',
     bad: { test: (t) => /\b(generate|make|render)\b[^.;]{0,30}\b(with|in|on) /i
       .test(t) && [...OFF_LIST, /higgsfield/i].some((r) => r.test(t)) } },
@@ -39,6 +40,11 @@ export const HELD = [
       + 'make|draw)\\b[^.;]{0,50}\\b(8|9|10|12|15|18)( to (10|12|15))? ?(fps|'
       + 'frames? (a|per) second)\\b|\\b(8|9|10|12|15) drawings a second\\b|'
       + '\\bon twos\\b', 'i') },
+  { id: '4k-on-request', says: 'no written ask opens 4K (5ay, 4wf)',
+    exams: true, forbids: true, bad: new RegExp('\\b4K\\b[^.;]{0,50}'
+      + '\\b(asks?( for it)? in writing|written (brief|ask))\\b', 'i') },
+  { id: 'copy-reference', says: 'a reference is studied, never copied (4pk)',
+    bad: /\b(start from|reuse)\b[^.;]{0,50}\b(original|full) prompt\b/i },
   { id: 'neon-look', says: 'a neon look is banned (4sd)',
     bad: /\b(use|add|build|make|give|choose|offer)\b[^.;]{0,40}\bneon\b/i },
   { id: 'generated-music', says: 'no generated music in a client piece yet',

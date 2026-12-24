@@ -29,7 +29,7 @@ Six small dark photos fail quality for a hero piece. We sell no shoots,
 so ask for brighter photos of the food. Source per piece: menu pieces,
 made by smart tools from the menu and the client's own dish photos; the
 opening announcement, from the logo and graphics. No shoot is booked (a
-reshoot is never in the two revision rounds). The voice-over reel
+reshoot is never part of the one free round). The voice-over reel
 uses a generated voice in the languages chosen, never an Emirati-dialect
 voice in an advert.
 

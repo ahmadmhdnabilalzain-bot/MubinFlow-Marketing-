@@ -18,6 +18,8 @@ const WRONG = {
   'stock-video': 'Buy stock footage for the street.',
   'stock-element': 'Price one stock aerial for the opening.',
   'low-fps': 'Animate the mascot at 12 frames a second.',
+  '4k-on-request': 'A still goes to 4K when the client asks in writing.',
+  'copy-reference': 'Start from the full original prompt of the closest look.',
   'neon-look': 'Give the arcade a neon sign wall.',
   'generated-music': 'Say so and offer lively generated music.',
   'pure-black': 'Never use pure black as a ground.',
