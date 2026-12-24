@@ -97,8 +97,8 @@ asks for loudness in the file.
 
 - Measured: -23.1 LUFS integrated, LRA 5.2, true peak -1.4 dBTP.
 - Time reference: start at 10:00:00:00, 25 fps, 48 kHz: 10 x 3,600 x
-  48,000 = 1,728,000,000 samples. Over 32 bits (4,294,967,295), so
-  the high word is 0, the low word 1,728,000,000.
+  48,000 = 1,728,000,000 samples. Under the 32-bit limit
+  (4,294,967,295), so the high word is 0, the low word 1,728,000,000.
 - Fields written (x 100): -2310, 520, -140. Verified by reading back; the
   delivered file (after the broadcaster's upload tool) was read again.
 

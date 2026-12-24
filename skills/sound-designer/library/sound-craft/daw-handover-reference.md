@@ -30,7 +30,7 @@ what was not.
 - Project: title, version, date, the person who owns the session.
 - Rate and depth: 48 kHz, 24-bit, WAV (or BWF). [judgment] Never 44.1
   for a film.
-- Frame rate and start time: for example 25 fps, start 01:00:00:00;
+- Frame rate and start time: for example 24 fps, start 01:00:00:00;
   2-pop one frame, two seconds before the first picture frame.
 - Reference picture: file name, codec, burnt-in timecode yes or no.
 - Tracks by name: dialogue (one per speaker), voice-over, music,

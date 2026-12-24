@@ -23,7 +23,7 @@ as a patch sheet for a person.
   equal temperament) reads as resolved. [judgment]
 - A sound under 0.4 s cannot take an integrated loudness: the
   loudness gate works in 400 ms blocks [S6902]. Set UI sounds by peak
-  and by ear on a phone speaker.
+  and check them with the listening tool on a phone-band fold.
 
 ## Method: write a sound as code
 
@@ -41,8 +41,9 @@ All were normalised to -6 dBFS peak. The centroid is the brightness
 check: a tick under 2 kHz sounds dull on a phone, and an error above 600
 Hz stops sounding like an error. [judgment]
 
-Start: set the three numbers above, listen on a phone speaker, then
-change one number at a time. Depart: a brand tied to a maqam sets the
+Start: set the three numbers above, run the listening tool on a
+phone-band fold, then change one number at a time. Depart: a brand tied to a
+maqam sets the
 pitches from its steps ([UAE angle](../../uae.md)), not from equal
 temperament. Trap: raising the index until the sound turns harsh; a
 phone speaker folds highs into noise.
@@ -103,8 +104,8 @@ Wahat Fitness Studio's app (fictional) needs three sounds: a tap, a
 
 Hand in: the code or patch sheet, the numbers, the peak and centroid,
 the playback check, the licence line for any tool shipped. Gate: each
-sound under 400 ms or its loudness set by ear with a note; peak at the
-stated figure; heard on a phone speaker; no unlicensed sample inside.
+sound under 400 ms or its loudness set by peak with a note; peak at the
+stated figure; heard by the listening tool; no unlicensed sample inside.
 
 Sources: [S6902][S6931][S6932][S6933][S6934][S6935][S6936][S6945].
 
