@@ -65,9 +65,9 @@ test('code holds a written prompt to the facts and the guides', () => {
   const bad = (more, why) => assert.match(promptFaults({ ...answer(),
     ...more }, brief).join(), why);
   bad({ followed: ['a line no guide holds at all'] }, /quote at least/);
-  bad({ crops: [] }, /no close crop/);
-  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 1, 1] })) },
-    /no close crop/);
+  bad({ crops: [] }, /no nearly whole view/);
+  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5] })) },
+    /no nearly whole view/);
   bad({ prompt: answer().prompt.replace(card.headline, 'Monay') },
     /not quoted exactly/);
 });
