@@ -46,11 +46,13 @@ function read(at, n) {
   return { ...e, made: { ...e.made, content, files } };
 }
 
+/** Makes counted for `key`, less those that turned out to be tries. */
 function counted(dir, key) {
   const log = path.join(dir, "makes.jsonl");
   if (!fs.existsSync(log)) return 0;
   return fs.readFileSync(log, "utf8").split("\n").filter(Boolean)
-    .filter((l) => JSON.parse(l).key === key).length;
+    .map((l) => JSON.parse(l)).filter((l) => l.key === key)
+    .reduce((n, l) => n + (l.tried ? -1 : 1), 0);
 }
 
 /** The shelf of one job: { take, count(entry), last(), put(n, entry) }. */
@@ -60,14 +62,19 @@ export function shelfOf(job) {
   const key = keyOf(job);
   const at = dir && path.join(dir, "made", key);
   const refused = dir && path.join(dir, "refused", crypto.randomUUID());
+  const log = (entry) => {
+    if (!dir) return;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(path.join(dir, "makes.jsonl"),
+      `${JSON.stringify({ ...entry, key })}\n`);
+  };
   return {
     take,
-    count(entry) {
-      if (!dir) return;
-      fs.mkdirSync(dir, { recursive: true });
-      fs.appendFileSync(path.join(dir, "makes.jsonl"),
-        `${JSON.stringify({ ...entry, key })}\n`);
-    },
+    /** Where one run at a time is held; null where each run buys. */
+    lock: take ? path.join(dir, "locks", `${key}.lock`) : null,
+    count: log,
+    /** The counted call was never accepted: it is taken back. */
+    tried: (entry) => log({ ...entry, tried: true }),
     /** { n bought over every run, filed: the newest filed thing }. */
     last() {
       const n = take ? counted(dir, key) : 0;
