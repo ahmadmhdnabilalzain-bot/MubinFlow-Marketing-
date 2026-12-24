@@ -59,7 +59,7 @@ mask, text-based editing and more [S39]. Free Resolve is therefore
 unsuitable for: 10-bit grading deliveries, over 60 fps, and noise
 reduction. Rule: before moving a film to free Resolve, say which of
 those limits it hits; if it needs any, the answer is Blender plus a
-separate pass, or the lead decides to buy Studio.
+separate pass; Studio is not bought (above).
 
 ## Premiere
 

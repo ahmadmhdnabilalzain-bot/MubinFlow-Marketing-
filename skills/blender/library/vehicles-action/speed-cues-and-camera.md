@@ -73,7 +73,7 @@ Speed is read from the background, not the car. In order of effect:
   the story is "filmed on a phone".
 - Wagon-wheel trap: a wheel turning near a multiple of the frame rate
   looks still or backward when there is no blur. Keep motion blur on
-  for wheels; if a client turns it off, render at 48 or 60 fps.
+  for wheels; if a client turns it off, render at 60 fps.
   [judgment]
 - Trap: blur on a camera cut. Blur needs frames before and after;
   render two extra frames at each end of a shot.
@@ -96,36 +96,35 @@ Speed is read from the background, not the car. In order of effect:
 ## Speed ramps and slow motion
 
 - Decision rule: slow motion needs real frames. Render the slow part
-  at 3 to 5 times the final frame rate (120 fps for a 5x ramp to 24
+  at 3 to 5 times the final frame rate (150 fps for a 5x ramp to 30
   fps). Keep the shutter at 0.5 frame: Blender counts shutter in frames
-  of the scene rate, so 0.5 at 120 fps is 1/240 s, the blur of real
-  high-speed footage played slowly. Do not stretch 24 fps blur.
+  of the scene rate, so 0.5 at 150 fps is 1/300 s, the blur of real
+  high-speed footage played slowly. Do not stretch 30 fps blur.
   [judgment]
 - Cost: frames scale with the slow-down. A 2 second shot slowed 5x at
-  24 fps needs 240 frames, not 48; budget before promising it (see
+  30 fps needs 300 frames, not 60; budget before promising it (see
   [sim-caches-and-cost.md](sim-caches-and-cost.md)).
 - Simulation time: scale Mantaflow Time Scale (low is slow motion)
   [S600], or the rigid body world Speed [S607], then bake again; do not
   retime a baked cache by stretching it unless the sim is smooth.
-- FFmpeg ramp, tested (FFmpeg 6.1.1): a source at 120 fps, normal for
-  1 s, 5x slow for 1 s, normal for 1 s. Output was 168 frames at 24 fps
-  (24 + 120 + 24) [S617]:
+- FFmpeg ramp, tested (FFmpeg 6.1.1): a source at 150 fps, normal for
+  1 s, 5x slow for 1 s, normal for 1 s. Output was 210 frames at 30 fps
+  (30 + 150 + 30), run 2026-12-24 [S617]:
   ```
-  ffmpeg -i in120.mp4 -filter_complex \
-  "[0:v]trim=start_frame=0:end_frame=120,setpts=PTS-STARTPTS,\
-  select='not(mod(n,5))',setpts=N/(24*TB)[a];\
-  [0:v]trim=start_frame=120:end_frame=240,setpts=PTS-STARTPTS,\
+  ffmpeg -i in150.mp4 -filter_complex \
+  "[0:v]trim=start_frame=0:end_frame=150,setpts=PTS-STARTPTS,\
+  select='not(mod(n,5))',setpts=N/(30*TB)[a];\
+  [0:v]trim=start_frame=150:end_frame=300,setpts=PTS-STARTPTS,\
   setpts=PTS*5[b];\
-  [0:v]trim=start_frame=240:end_frame=360,setpts=PTS-STARTPTS,\
-  select='not(mod(n,5))',setpts=N/(24*TB)[c];\
-  [a][b][c]concat=n=3:v=1[v]" -map "[v]" -r 24 out.mp4
+  [0:v]trim=start_frame=300:end_frame=450,setpts=PTS-STARTPTS,\
+  select='not(mod(n,5))',setpts=N/(30*TB)[c];\
+  [a][b][c]concat=n=3:v=1[v]" -map "[v]" -r 30 out.mp4
   ```
 - Synthetic blur from high-rate frames: `tmix=frames=5` then keep
-  every fifth frame turned 360 frames into 72 (re-run 2026-12-14)
-  [S617]. The chain must end in `setpts=N/(24*TB)`: without it the
-  same command gave 359 frames, the dropped ones refilled by
-  duplication. Use it
-  to build a 180 degree look from 120 fps renders, with weights "1 1
+  every fifth frame turned 450 frames into 90 (run 2026-12-24)
+  [S617]. The chain must end in `setpts=N/(30*TB)`: without it the
+  dropped frames are refilled by duplication. Use it
+  to build a 180 degree look from 150 fps renders, with weights "1 1
   1" for a shorter shutter.
 - Interpolation: `minterpolate` makes new frames by blending,
   duplicating, or motion compensation (`mi_mode=mci`) [S617]. Tested

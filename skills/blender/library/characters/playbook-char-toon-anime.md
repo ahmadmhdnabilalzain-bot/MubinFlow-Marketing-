@@ -30,7 +30,8 @@ asks to copy a named game or series' character or shader.
 1. **Style sheet.** Tone ramp steps (2 or 3), shadow hue shift, rim
    colour, outline thickness range, eye design; one hero frame
    mocked on a plain model.
-2. **Model and rig** (see modelling and rigging files); face by shape
+2. **Model and rig** a generated, scanned or supplied model
+   (`LEDGER.md` 5bd; see modelling and rigging files); face by shape
    keys [S707]; hair as clumps.
 3. **Shader.** EEVEE: Shader to RGB plus a Color Ramp [S726]; Cycles:
    Toon BSDF [S722]. Outline by inverted hull or Line Art [S724].

@@ -2,8 +2,8 @@
 // The plan is computed here; the headless bpy job is written out for
 // `blender -b scene.blend --python apply.py`.
 //
-//   node viseme-keys.mjs --cues cues.json --fps 24 --dry-run
-//   node viseme-keys.mjs --cues cues.json --fps 24 --object Face \
+//   node viseme-keys.mjs --cues cues.json --fps 30 --dry-run
+//   node viseme-keys.mjs --cues cues.json --fps 30 --object Face \
 //     --out apply.py [--save talk.blend]
 //
 // Cues: Rhubarb JSON {"mouthCues":[{"start":0,"end":0.2,"value":"X"}]}.
