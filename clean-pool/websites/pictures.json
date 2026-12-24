@@ -250,5 +250,39 @@
     "stored": "20261224-204744-a-navigate-2-motion.webp"
    }
   ]
+ },
+ "artis-milky-way": {
+  "sheets": [
+   {
+    "file": "artis-milky-way-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "79b53634b2e51d987af5071c86b2381ee9c61b0e811d651b4647fa3a082e3adc",
+    "bytes": 486792,
+    "stored": "20261224-205109-a-artis-milky-way-1-visit.webp"
+   },
+   {
+    "file": "artis-milky-way-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "cd9c18cc6926137d7bd7db5208a915eab9c4ef454132301091f8bbd56d78da8b",
+    "bytes": 383656,
+    "stored": "20261224-205120-a-artis-milky-way-2-motion.webp"
+   },
+   {
+    "file": "artis-milky-way-3-phone.webp",
+    "stills": [
+     31,
+     35
+    ],
+    "sha256": "f29774c6945064a8499a7e15dcaf262bac555bb53868297c4a361dcc08251a90",
+    "bytes": 216008,
+    "stored": "20261224-205121-a-artis-milky-way-3-phone.webp"
+   }
+  ]
  }
 }
