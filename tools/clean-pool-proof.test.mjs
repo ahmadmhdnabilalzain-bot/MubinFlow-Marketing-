@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { add, servedFiles } from './lib/clean-pool-entry.mjs';
+import { claimProblems } from './lib/clean-pool-pages.mjs';
 import { CASE, check, enter, git, PAGE, pool, put, R, rows, save, W }
   from './lib/clean-pool-testkit.mjs';
 
@@ -88,4 +89,11 @@ test('a page beside the fetched pictures is a file of the pool', () => {
   put(root, 'clean-pool/websites/pictures/zentry/notes.md', 'fetched\n');
   assert.equal(check(root),
     'clean-pool/websites/pictures/prompts.md: no row');
+});
+test('a CSS snippet of several declarations is not a setting', () => {
+  const root = pool();
+  put(root, 'clean-pool/a.md', '`position:sticky; top:0`\n');
+  put(root, 'clean-pool/b.md', '`position:relative;overflow:hidden`\n');
+  assert.deepEqual(claimProblems(root,
+    ['clean-pool/a.md', 'clean-pool/b.md']), []);
 });
