@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e03c880914",
+   "hash":"b7ae2325e7",
    "tags":[
    "frameworks","read","playbooks","builds","plans","tests","meta","lead"
   ],"sections":[
@@ -485,7 +485,7 @@
  {"dir":"checklists","files":[
   {"file":
    "brief-edge-checks.md",
-   "hash":"cf1a41708f",
+   "hash":"b84be001ba",
    "tags":[
    "match","broad","cost","read","search","break-even","figure","limits"
   ],"sections":[
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "sahaab-plan.md",
-   "hash":"09f04d56f9",
+   "hash":"c2229cb5f3",
    "tags":[
    "booked","month","meta","conversions","approval","arabic","clicks",
    "consultations"
@@ -632,7 +632,7 @@
   ]},
   {"file":
    "tharwa-linkedin.md",
-   "hash":"93cd81a0ef",
+   "hash":"06fdb689c7",
    "tags":[
    "leads","month","qualified","client","call","return","linkedin","role"
   ],"sections":[
@@ -657,7 +657,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-health-scorecard.md",
-   "hash":"2a1c5e37b9",
+   "hash":"3b67de56ca",
    "tags":[
    "page","campaigns","line","points","signals","account","meta","score"
   ],"sections":[
@@ -665,11 +665,11 @@
    [11,2,"How to score"],
    [19,3,"Signals: 30 points"],
    [29,3,"Structure: 25 points"],
-   [39,3,"Creative supply: 20 points"],
-   [49,3,"Waste: 25 points"],
-   [58,2,"Bands and what to say"],
-   [69,2,"Worked mini-example: Daleel Home Care, inherited account"],
-   [84,2,"Failure modes"]
+   [38,3,"Creative supply: 20 points"],
+   [48,3,"Waste: 25 points"],
+   [57,2,"Bands and what to say"],
+   [68,2,"Worked mini-example: Daleel Home Care, inherited account"],
+   [83,2,"Failure modes"]
   ]},
   {"file":
    "ad-ops-glossary.md",
@@ -684,7 +684,7 @@
   ]},
   {"file":
    "api-automation.md",
-   "hash":"56a32b8425",
+   "hash":"809b5b0b6a",
    "tags":[
    "rules","limits","access","request","scripts","account","conversions",
    "edit"
@@ -699,9 +699,9 @@
   ]},
   {"file":
    "arabic-ad-copy.md",
-   "hash":"1ee25e7728",
+   "hash":"c0d6899360",
    "tags":[
-   "original","arabic","transcreated","words","every","line","text",
+   "original","arabic","transcreated","line","words","every","text",
    "cleaning"
   ],"sections":[
    [1,1,"Arabic ad copy: dialect, script variants, policy words,…"],
@@ -714,7 +714,7 @@
    [128,2,"Quality gate"],
    [134,2,"Failure modes"],
    [143,2,"Worked set: Safwa Home Cleaning (invented, Dubai and Sh…"],
-   [276,2,"Worked example: Daleel Home Care"]
+   [280,2,"Worked example: Daleel Home Care"]
   ]},
   {"file":
    "attribution.md",
@@ -764,7 +764,7 @@
   ]},
   {"file":
    "automation-controls.md",
-   "hash":"dbc159d853",
+   "hash":"e1cab5eba4",
    "tags":[
    "text","s116","campaigns","search","brand","match","language",
    "controls"
@@ -772,7 +772,7 @@
    [1,1,"Automation controls: AI Max, Performance Max and what e…"],
    [15,2,"What changed in 2026"],
    [34,2,"The controls, one by one"],
-   [83,2,"Defaults a person must see before launch"],
+   [83,2,"Defaults the client must see before launch"],
    [90,2,"Decide per client: switch on, constrain or leave off"],
    [110,2,"Performance Max controls"],
    [123,2,"Paid placements in AI answers"],
@@ -911,10 +911,9 @@
   ]},
   {"file":
    "conversion-signals.md",
-   "hash":"7f515715f1",
+   "hash":"1210daf849",
    "tags":[
-   "events","conversion","data","server","match","click","consent",
-   "counted"
+   "events","conversion","data","server","match","counted","name","need"
   ],"sections":[
    [1,1,"Conversion signals: events, server-side, offline, conse…"],
    [10,2,"Principle"],
@@ -1032,7 +1031,7 @@
   ]},
   {"file":
    "guardrails.md",
-   "hash":"ed7c64535f",
+   "hash":"a53390b7f4",
    "tags":[
    "budget","limits","rules","client","daily","levels","never","plan"
   ],"sections":[
@@ -1440,15 +1439,15 @@
   ]},
   {"file":
    "meta-build-cafe.md",
-   "hash":"ae4dac14f9",
+   "hash":"8109c9bf43",
    "tags":[
-   "chat","goal","booked","build","cafe","click","cost","week"
+   "chat","booked","goal","brunch","build","cafe","click","cost"
   ],"sections":[
    [1,1,"Meta build example: Zaytoun Corner Cafe, beachfront bru…"],
    [17,2,"Every setting chosen"],
-   [39,2,"The non-expert's version"],
-   [54,2,"Traps in this case"],
-   [66,2,"Choosing"]
+   [41,2,"The non-expert's version"],
+   [56,2,"Traps in this case"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "meta-build-clinic.md",
@@ -1465,39 +1464,39 @@
   ]},
   {"file":
    "meta-build-gym.md",
-   "hash":"7896234f76",
+   "hash":"5499705bcc",
    "tags":[
-   "profile","visits","trial","goal","traffic","engagers","lead","link"
+   "profile","visits","trial","goal","traffic","engagers","lead","like"
   ],"sections":[
    [1,1,"Meta build example: Iron Oasis Fitness, new studio"],
    [17,2,"Every setting chosen"],
-   [36,2,"The non-expert's version"],
-   [48,2,"Traps in this case"],
-   [60,2,"Choosing"]
+   [38,2,"The non-expert's version"],
+   [50,2,"Traps in this case"],
+   [62,2,"Choosing"]
   ]},
   {"file":
    "meta-build-home-services.md",
-   "hash":"d4e3989b39",
+   "hash":"ec159bcbd8",
    "tags":[
-   "chat","area","budget","client","answers","districts","feed","home"
+   "chat","area","budget","client","answers","booked","cost","districts"
   ],"sections":[
    [1,1,"Meta build example: Najd Home Services, AC cleaning"],
    [14,2,"Every setting chosen"],
-   [32,2,"The non-expert's version"],
-   [45,2,"Traps in this case"],
-   [57,2,"Choosing"]
+   [34,2,"The non-expert's version"],
+   [47,2,"Traps in this case"],
+   [59,2,"Choosing"]
   ]},
   {"file":
    "meta-build-salon.md",
-   "hash":"3ba9bbfdc6",
+   "hash":"b346f6a174",
    "tags":[
-   "bookings","goal","page","cost","pixel","salon","week","creative"
+   "bookings","goal","page","salon","cost","pixel","week","creative"
   ],"sections":[
    [1,1,"Meta build example: Nour Salon and Spa, ladies' salon"],
    [14,2,"Every setting chosen"],
-   [36,2,"The non-expert's version"],
-   [50,2,"Traps in this case"],
-   [63,2,"Choosing"]
+   [37,2,"The non-expert's version"],
+   [51,2,"Traps in this case"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "meta-build-shop.md",
@@ -1545,30 +1544,30 @@
   ]},
   {"file":
    "rimal-meta-concepts.md",
-   "hash":"38f09aabee",
+   "hash":"f2abc86681",
    "tags":[
-   "concept","offer","orders","arabic","first","budget","text","cost"
+   "concept","offer","orders","first","arabic","budget","cost","text"
   ],"sections":[
    [1,1,"Example: Meta concept plan for Rimal Roastery (fictiona…"],
    [7,2,"Budget and learning check"],
    [15,2,"Concepts (each differs in at least two ways)"],
-   [28,2,"Enhancement decisions"],
-   [36,2,"Reading the first month"],
-   [47,2,"Traps in this case"],
-   [60,2,"Choosing"]
+   [31,2,"Enhancement decisions"],
+   [39,2,"Reading the first month"],
+   [50,2,"Traps in this case"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "snapchat-build-gym.md",
-   "hash":"8be6faa026",
+   "hash":"9e5a9091b3",
    "tags":[
    "cost","lead","goal","form","s4230","build","target","auto"
   ],"sections":[
    [1,1,"Snapchat build example: Ironhive Gym, January joiners"],
    [14,2,"Every setting chosen"],
-   [29,2,"The build as JSON (the checker passes it)"],
-   [40,2,"The non-expert's version"],
-   [51,2,"Traps in this case"],
-   [65,2,"Choosing"]
+   [30,2,"The build as JSON (the checker passes it)"],
+   [41,2,"The non-expert's version"],
+   [52,2,"Traps in this case"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "tamkeen-bilingual-institute.md",
@@ -1587,16 +1586,16 @@
   ]},
   {"file":
    "tiktok-build-cafe.md",
-   "hash":"31ef1b756e",
+   "hash":"3fc3a7a896",
    "tags":[
-   "cost","booking","event","results","target","arabic","budget","build"
+   "booking","cost","event","results","target","arabic","budget","build"
   ],"sections":[
    [1,1,"TikTok build example: Noor Beach Cafe, weekend brunch"],
    [16,2,"Every setting chosen"],
-   [32,2,"The build as JSON (the checker passes it)"],
-   [45,2,"The non-expert's version"],
-   [57,2,"Traps in this case"],
-   [70,2,"Choosing"]
+   [34,2,"The build as JSON (the checker passes it)"],
+   [47,2,"The non-expert's version"],
+   [59,2,"Traps in this case"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "tiktok-build-salon.md",
@@ -1918,7 +1917,7 @@
   ]},
   {"file":
    "tiktok-ads-reference.md",
-   "hash":"9f9480389d",
+   "hash":"c331dd728b",
    "tags":[
    "smart","leads","tiktok","budget","campaign","learning","result",
    "days"
@@ -2221,9 +2220,9 @@
   ]},
   {"file":
    "google-ads-pmax-demand-gen-build.md",
-   "hash":"bc88fb051a",
+   "hash":"285af617ca",
    "tags":[
-   "search","demand","conversion","video","brand","youtube","assets",
+   "search","demand","conversion","video","youtube","assets","brand",
    "default"
   ],"sections":[
    [1,1,"Playbook: Performance Max, Demand Gen and YouTube build"],
@@ -2429,7 +2428,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"5dd9cdc1fa",
+   "hash":"59caa57246",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"
@@ -2440,17 +2439,17 @@
    [16,2,"Steps"],
    [39,2,"Format shortlist by job"],
    [56,2,"Idea bank: formats worth testing (paraphrased)"],
-   [91,2,"Rules the formats must obey (named rejections)"],
-   [119,2,"Design rules for feed and Reels ads [judgment]"],
-   [131,2,"Flexible, dynamic and multi-asset ads"],
-   [147,2,"The test order"],
-   [158,2,"Value proposition and call to action"],
-   [168,2,"Decision points"],
-   [175,2,"Quality gate"],
-   [180,2,"Output"],
-   [184,2,"Failure modes"],
-   [191,2,"Spend guardrail"],
-   [196,2,"Effort"]
+   [94,2,"Rules the formats must obey (named rejections)"],
+   [122,2,"Design rules for feed and Reels ads [judgment]"],
+   [134,2,"Flexible, dynamic and multi-asset ads"],
+   [150,2,"The test order"],
+   [161,2,"Value proposition and call to action"],
+   [171,2,"Decision points"],
+   [178,2,"Quality gate"],
+   [183,2,"Output"],
+   [187,2,"Failure modes"],
+   [194,2,"Spend guardrail"],
+   [199,2,"Effort"]
   ]},
   {"file":
    "meta.md",
@@ -2656,10 +2655,10 @@
   ]},
   {"file":
    "testing.md",
-   "hash":"5e9fa8ed72",
+   "hash":"5f1e5856f6",
    "tags":[
-   "test","results","budget","learning","weeks","audience","audiences",
-   "bids"
+   "test","results","budget","learning","audience","audiences","bids",
+   "cannot"
   ],"sections":[
    [1,1,"Playbook: test creative and audiences inside a learning…"],
    [3,2,"Trigger"],
@@ -2720,7 +2719,7 @@
   ]},
   {"file":
    "tracking-check.md",
-   "hash":"75373783e9",
+   "hash":"646386d0f3",
    "tags":[
    "event","check","form","page","test","confirm","launch","tracking"
   ],"sections":[
@@ -2728,12 +2727,12 @@
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [14,2,"Steps"],
-   [57,2,"Decision points"],
-   [65,2,"Quality gate"],
-   [70,2,"Output"],
-   [74,2,"Failure modes"],
-   [80,2,"Spend guardrail"],
-   [85,2,"Effort"]
+   [58,2,"Decision points"],
+   [66,2,"Quality gate"],
+   [71,2,"Output"],
+   [75,2,"Failure modes"],
+   [81,2,"Spend guardrail"],
+   [86,2,"Effort"]
   ]},
   {"file":
    "tracking-incident-and-overspend.md",
@@ -2773,7 +2772,7 @@
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"d354ad71fa",
+   "hash":"465bca2395",
    "tags":[
    "form","leads","reply","answers","whatsapp","window","chats",
    "client's"

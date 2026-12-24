@@ -127,7 +127,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"10162c2279",
+   "hash":"3a928cf65f",
    "tags":[
    "dates","read","trend","account","another","country","foreign",
    "source"
@@ -356,9 +356,9 @@
   ]},
   {"file":
    "ramadan-hours.md",
-   "hash":"ba314fc397",
+   "hash":"7858f64c6f",
    "tags":[
-   "hours","table","ramadan","read","work","chain","times","clock"
+   "hours","table","ramadan","read","work","chain","clock","dayparts"
   ],"sections":[
    [1,1,"Ramadan hours: dayparts, timetables and the \"by\" chain"],
    [7,2,"The timetable first"],
@@ -369,7 +369,7 @@
   ]},
   {"file":
    "ramadan-time.md",
-   "hash":"abd9c514fb",
+   "hash":"8ff8bb8a7e",
    "tags":[
    "date","days","ramadan","windows","estimate","hours","announcement",
    "even"
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"6c9bca6cd3",
+   "hash":"64ef6f53f0",
    "tags":[
    "read","stop","post","reader","clears","compliance","hour","screen"
   ],"sections":[
@@ -440,7 +440,7 @@
   ]},
   {"file":
    "series-join-and-post-mortem.md",
-   "hash":"cef211eb40",
+   "hash":"589771b292",
    "tags":[
    "rides","export","read","query","series","week","join","window"
   ],"sections":[
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "speed-and-timing.md",
-   "hash":"6206a23d39",
+   "hash":"721716698a",
    "tags":[
    "hours","chain","ride","time","window","gulf","call","days"
   ],"sections":[
@@ -1004,7 +1004,7 @@
   ]},
   {"file":
    "moments-next-30-days.md",
-   "hash":"5761192e9b",
+   "hash":"d842a952e7",
    "tags":[
    "date","announced","moments","page","calendars","window","days",
    "holiday"
@@ -1169,9 +1169,9 @@
   ]},
   {"file":
    "ride-a-trend.md",
-   "hash":"b37413d9a7",
+   "hash":"26b8f21da9",
    "tags":[
-   "ride","posts","hour","done","screen","cleared","manager","named"
+   "ride","posts","hour","done","screen","cleared","format","manager"
   ],"sections":[
    [1,1,"Playbook: ride a trend on its day"],
    [3,2,"Trigger"],
@@ -1185,7 +1185,7 @@
   ]},
   {"file":
    "set-a-trend.md",
-   "hash":"b2fc599047",
+   "hash":"8abcdb16c0",
    "tags":[
    "hours","format","client","creator","weeks","client's","done",
    "collaboration"

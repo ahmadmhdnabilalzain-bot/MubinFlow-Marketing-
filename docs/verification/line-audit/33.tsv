@@ -11,7 +11,7 @@ skills/motion-design/animated-data.md	150	de9cead0d79a	d431ee519170	2	Animate ch
 skills/motion-design/callouts-and-highlights.md	145	2311855ad9b0	1ae834f450da	1	Point at one part of the frame with a mark
 skills/motion-design/catalogue/canvas-and-3d-1.md	293	b1f315837b95	deab3f81f890	3	Choose a canvas or three-dimensional effect for a page
 skills/motion-design/catalogue/canvas-and-3d-2.md	243	3c7893a61241	799aaac85e6a	3	Choose further drawn surface effects, with their limits
-skills/motion-design/catalogue/choosing.md	185	c16d5f22a18a	85078a362c44	2	Pick a catalogue effect by what it must do
+skills/motion-design/catalogue/choosing.md	186	8c34a631245e	93e96e2d4b61	3	Pick a catalogue effect by what it must do
 skills/motion-design/catalogue/index.md	300	03a376c0c525	2a8665687f0d	2	Find which catalogue file holds a named effect
 skills/motion-design/catalogue/interface-controls-1.md	271	30db75b8b6bc	0bfd6ba749ef	1	Animate buttons, toggles and fields on a page
 skills/motion-design/catalogue/interface-controls-2.md	240	c966ac8d5f0b	5528531d6e2e	1	Animate menus, dialogs and notices that open and close
@@ -29,11 +29,11 @@ skills/motion-design/character-and-rigs.md	166	c2ae98ebc859	-	1	Plan a character
 skills/motion-design/choreography.md	153	65e0b9b925c2	-	0	Order several movements so one leads at a time
 skills/motion-design/code-or-generation.md	172	6ce1222b3ce4	bdd05cfb1bd5	3	Decide whether code, a model or footage makes each part
 skills/motion-design/compositing-basics.md	158	b54f277a8d26	-	0	Stack layers with matching light, edges and grain
-skills/motion-design/craft-faults-and-fixes.md	154	59705c24ed5a	e2d34799bfa9	2	Match a named craft fault to its fix
-skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	-	0	Set the grid, margins and timing before building
-skills/motion-design/craft-lines.md	214	db73cd1fbe2f	23e19ae3520d	1	Check a piece against numbered motion craft lines
-skills/motion-design/craft-plates-by-model.md	189	1e9476efe05c	-	0	prompt picture and film models for plates with empty zones
-skills/motion-design/depth-and-richness.md	179	4d0320588960	b070f09da473	2	Judge whether a frame has enough depth and tone
+skills/motion-design/craft-faults-and-fixes.md	155	e2d34799bfa9	0de66c40f0d2	3	Match a named craft fault to its fix
+skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	5bd9aeedc74f	1	Set the grid, margins and timing before building
+skills/motion-design/craft-lines.md	214	23e19ae3520d	4539678cb7a7	2	Check a piece against numbered motion craft lines
+skills/motion-design/craft-plates-by-model.md	195	03179d2905bb	76b5f40411b1	1	prompt picture and film models for plates with empty zones
+skills/motion-design/depth-and-richness.md	179	b070f09da473	d7f126ee4cb8	3	Judge whether a frame has enough depth and tone
 skills/motion-design/device-frames.md	138	2832e1cd153f	d9fb2c100824	7	Show a client's screen capture inside a phone or laptop
 skills/motion-design/easing-and-springs.md	133	dc535f1f92b6	-	0	Choose a curve or spring and compute its progress
 skills/motion-design/end-cards.md	156	d0c1f3d92e8a	9907d6b5532d	1	Build a last card with time enough to read it
@@ -69,7 +69,7 @@ skills/motion-design/recipes.md	95	00c68e40feda	-	0	Pick a shot recipe by the jo
 skills/motion-design/reduced-motion-and-lottie-weight.md	130	83a9551dbe5d	-	0	Give a calm variant and keep animation files light
 skills/motion-design/repo-patterns.md	238	697808f12c62	df7ffc782ff9	1	Borrow public repository patterns for generated and scroll films
 skills/motion-design/restraint.md	161	6b4dd17c4a1a	-	0	Set a motion level and keep the rest still
-skills/motion-design/sample-patterns.md	140	498312b183d9	-	1	Avoid faults seen in sampled generated animation
+skills/motion-design/sample-patterns.md	144	5b409a8ccd55	f8e272859e5f	2	Avoid faults seen in sampled generated animation
 skills/motion-design/scoring-sheet.md	230	7591f9f9ce49	7ba57d4b94f3	1	Score motion work line by line with hard gates
 skills/motion-design/sources.md	1583	8e300d88732b	-	0	Look up the source behind each motion fact
 skills/motion-design/studied-motion.md	222	c6a3c83d4947	-	0	Learn from studied pages how restraint and proof move

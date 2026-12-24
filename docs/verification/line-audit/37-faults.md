@@ -305,3 +305,10 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+
+## Missed-kinds hunt, part 5
+
+- skills/ppc-specialist/playbooks/tracking-check.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/ppc-specialist/playbooks/whatsapp-lead-forms.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).

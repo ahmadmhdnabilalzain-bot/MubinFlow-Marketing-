@@ -122,7 +122,7 @@
   ]},
   {"file":
    "craft-faults-and-fixes.md",
-   "hash":"461c002728",
+   "hash":"4f4225022f",
    "tags":[
    "line","seen","checks","frame","frames","faults","plate","word"
   ],"sections":[
@@ -139,7 +139,7 @@
   ]},
   {"file":
    "craft-grid-and-timing.md",
-   "hash":"8b5a776261",
+   "hash":"88c20c56f0",
    "tags":[
    "frame","bands","frames","hook","read","zone","craft-lines","lines"
   ],"sections":[
@@ -150,11 +150,11 @@
    [72,2,"One edge, two directions"],
    [85,2,"Timing by format (30 fps) [judgment]"],
    [110,2,"Worked layouts"],
-   [132,2,"Checks"]
+   [142,2,"Checks"]
   ]},
   {"file":
    "craft-lines.md",
-   "hash":"af83e1a4ab",
+   "hash":"19c5d7ec28",
    "tags":[
    "frame","lines","frames","word","read","type","zone","card"
   ],"sections":[
@@ -164,31 +164,30 @@
    [60,2,"Logo and brand marks (L)"],
    [80,2,"Lower thirds and name cards (T)"],
    [98,2,"Data and counters (D)"],
-   [116,2,"Interface and device shots (U)"],
-   [129,2,"Joins and transitions (X)"],
-   [146,2,"Easing and timing (E)"],
-   [164,2,"Grids and layout (G)"],
-   [181,2,"Plates and model pictures (P)"],
-   [200,2,"Review (R)"]
+   [115,2,"Interface and device shots (U)"],
+   [128,2,"Joins and transitions (X)"],
+   [145,2,"Easing and timing (E)"],
+   [163,2,"Grids and layout (G)"],
+   [180,2,"Plates and model pictures (P)"],
+   [199,2,"Review (R)"]
   ]},
   {"file":
    "craft-plates-by-model.md",
-   "hash":"8f93b2d13e",
+   "hash":"6284ec0378",
    "tags":[
-   "plate","patterns","muse","banana","frame","happy","model","nano"
+   "plate","muse","banana","happy","nano","video","word","frame"
   ],"sections":[
    [1,1,"Plates and elements by model"],
    [31,2,"What each model is asked for"],
-   [51,2,"Nano Banana 3: still plates and elements"],
-   [103,2,"Muse Video 2.0: plates that move"],
-   [141,2,"Happy Wan: plates that move, with one fault to respect"],
-   [163,2,"Chaining and reference"],
-   [174,2,"UAE examples"],
-   [187,2,"Checks on a plate before it goes in"]
+   [54,2,"Nano Banana 3: still plates and elements"],
+   [106,2,"Muse Video 2.0: plates that move"],
+   [144,2,"Happy Wan: plates that move, with one fault to respect"],
+   [166,2,"Chaining and reference"],
+   [177,2,"Checks on a plate before it goes in"]
   ]},
   {"file":
    "depth-and-richness.md",
-   "hash":"ee2e03ba5f",
+   "hash":"2850746135",
    "tags":[
    "cent","light","shadow","frame","hero","depth","object","grain"
   ],"sections":[
@@ -735,7 +734,7 @@
   ]},
   {"file":
    "sample-patterns.md",
-   "hash":"002e43fe4f",
+   "hash":"5763ffea70",
    "tags":[
    "model","motion","animation","film","sound","code","beat","lines"
   ],"sections":[
@@ -746,7 +745,7 @@
    [83,2,"Motion graphics patterns"],
    [106,2,"First-check list (24 MG and 125 animation samples) [S81]"],
    [116,2,"How to reach the bar"],
-   [128,2,"Choosing"]
+   [129,2,"Choosing"]
   ]},
   {"file":
    "scoring-sheet.md",
@@ -1261,7 +1260,7 @@
   ]},
   {"file":
    "vertical-composition.md",
-   "hash":"b3201a59be",
+   "hash":"52c15d7a2f",
    "tags":[
    "hero","cent","floors","frame","zones","bottom","grounds","hook"
   ],"sections":[
@@ -1342,18 +1341,18 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"e4f70172f9",
+   "hash":"8eecc0958a",
    "tags":[
-   "reveal","line","move","page","motion","arabic","read","scroll"
+   "line","reveal","move","motion","page","read","stagger","arabic"
   ],"sections":[
    [1,1,"Choosing and combining catalogue techniques"],
    [21,2,"The job a move does"],
    [54,2,"How much motion one screen can carry"],
    [84,2,"Invented UAE examples"],
-   [121,2,"What works together and what clashes"],
-   [149,2,"Arabic and right to left"],
-   [162,2,"No technique is a default"],
-   [170,2,"The review before a motion goes out"]
+   [112,2,"What works together and what clashes"],
+   [140,2,"Arabic and right to left"],
+   [153,2,"No technique is a default"],
+   [161,2,"The review before a motion goes out"]
   ]},
   {"file":
    "index.md",

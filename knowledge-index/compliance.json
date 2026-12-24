@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"66323ddf50",
+   "hash":"0adb2c616b",
    "tags":[
    "read","claims","rules","client","data","media","client's","permits"
   ],"sections":[
@@ -16,23 +16,23 @@
   ]},
   {"file":
    "ads-in-ai-answers.md",
-   "hash":"65411f13ff",
+   "hash":"05f0fc7c16",
    "tags":[
-   "page","categories","s127","google","listings","market","overviews",
-   "rules"
+   "page","categories","s127","listings","market","answer","google",
+   "overviews"
   ],"sections":[
    [1,1,"Ads inside AI assistants and AI search"],
    [14,2,"1. OpenAI (ChatGPT ads)"],
-   [67,2,"2. Google (AI Overviews and AI Mode)"],
-   [90,2,"3. Microsoft (Copilot and Bing AI Overviews)"],
-   [113,2,"4. Check before planning such a buy"],
-   [133,2,"5. Failure modes"],
-   [141,2,"6. Worked example (fictional)"],
-   [148,2,"Choosing"]
+   [66,2,"2. Google (AI Overviews and AI Mode)"],
+   [88,2,"3. Microsoft (Copilot and Bing AI Overviews)"],
+   [111,2,"4. Check before planning such a buy"],
+   [131,2,"5. Failure modes"],
+   [139,2,"6. Worked example (fictional)"],
+   [146,2,"Choosing"]
   ]},
   {"file":
    "advertiser-and-creator-permits.md",
-   "hash":"4264adddae",
+   "hash":"2be464c8f7",
    "tags":[
    "permits","licence","media","accounts","creators","posts","activity",
    "need"
@@ -56,7 +56,7 @@
   ]},
   {"file":
    "ai-generated-content.md",
-   "hash":"3a1ab26a39",
+   "hash":"90b75aa219",
    "tags":[
    "labels","page","consent","real","rules","content","s101","file"
   ],"sections":[
@@ -190,7 +190,7 @@
   ]},
   {"file":
    "content-provenance-c2pa-iptc.md",
-   "hash":"9617a585e9",
+   "hash":"34b360192c",
    "tags":[
    "c2pa","manifests","file","content","tool","s30814","binding","edits"
   ],"sections":[
@@ -200,7 +200,7 @@
    [59,2,"3. Update manifests"],
    [79,2,"4. Actions that matter in agency work [S30814] 16.4"],
    [101,2,"5. IPTC digital source types in use [S30815]"],
-   [130,2,"6. Text set by a person over a generated image"],
+   [130,2,"6. Text typeset over a generated image"],
    [157,2,"7. Checks and traps"]
   ]},
   {"file":
@@ -333,10 +333,10 @@
   ]},
   {"file":
    "education-advertising.md",
-   "hash":"549b8a79eb",
+   "hash":"a35eda96da",
    "tags":[
-   "khda","approval","dubai","school","advert","approving","needs",
-   "advertising"
+   "khda","approval","dubai","school","advert","approving","client",
+   "needs"
   ],"sections":[
    [1,1,"Education advertising"],
    [10,2,"1. First check: which regulator"],
@@ -353,9 +353,9 @@
   ]},
   {"file":
    "electronic-marketing-choosing.md",
-   "hash":"e0ec939c07",
+   "hash":"54cfc509ad",
    "tags":[
-   "consent","section","calls","picks","channel","record","rules","send"
+   "consent","section","calls","picks","record","rules","send","window"
   ],"sections":[
    [3,1,"Electronic marketing: choosing the channel and the send"],
    [12,2,"Choosing"],
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "electronic-marketing.md",
-   "hash":"f593cd09a4",
+   "hash":"af1f9c75a9",
    "tags":[
    "marketing","calls","number","consent","text","sending","senders",
    "messages"
@@ -480,9 +480,9 @@
   ]},
   {"file":
    "ip-and-likeness-more.md",
-   "hash":"98c72dec7e",
+   "hash":"8718892782",
    "tags":[
-   "judgment","flag","public","rule","client","films","person","without"
+   "judgment","client","flag","public","rule","films","person","without"
   ],"sections":[
    [3,1,"Likeness, places, drones, national symbols; AI and owne…"],
    [10,2,"1. AI-generated imagery and IP"],
@@ -490,17 +490,17 @@
    [67,2,"3. Photographing and filming people"],
    [122,2,"4. Minors"],
    [137,2,"5. Filming permits, public places and government sites"],
-   [171,2,"6. Drones"],
-   [193,2,"7. National symbols, rulers and emblems"],
-   [242,2,"8. Stop rules for this topic"],
-   [256,2,"9. Worked example (fictional)"],
-   [274,2,"Choosing"]
+   [173,2,"6. Drones"],
+   [195,2,"7. National symbols, rulers and emblems"],
+   [244,2,"8. Stop rules for this topic"],
+   [258,2,"9. Worked example (fictional)"],
+   [276,2,"Choosing"]
   ]},
   {"file":
    "ip-and-likeness.md",
-   "hash":"f560ba6e4e",
+   "hash":"15231664c9",
    "tags":[
-   "judgment","client","licence","marks","music","asset","writing",
+   "client","judgment","licence","marks","music","asset","writing",
    "image"
   ],"sections":[
    [3,1,"Intellectual property: marks, copyright, music, stock, …"],
@@ -510,14 +510,14 @@
    [109,2,"4. Stock images, templates and fonts"],
    [134,2,"5. Music in social videos"],
    [176,2,"6. UGC, reposts and influencer content"],
-   [194,2,"7. Landmarks and branded buildings"],
-   [217,2,"8. Decision rules"],
-   [243,2,"9. Worked example (fictional)"],
-   [264,2,"Choosing"]
+   [193,2,"7. Landmarks and branded buildings"],
+   [216,2,"8. Decision rules"],
+   [242,2,"9. Worked example (fictional)"],
+   [263,2,"Choosing"]
   ]},
   {"file":
    "labour-and-admin-dates.md",
-   "hash":"a6c9773854",
+   "hash":"88d3ef26aa",
    "tags":[
    "years","client","creator","dates","days","freelancer","gratuity",
    "packs"
@@ -530,9 +530,9 @@
   ]},
   {"file":
    "licence-record.md",
-   "hash":"3b22477dbc",
+   "hash":"8c7f6bbf2c",
    "tags":[
-   "licence","asset","paid","record","date","client","term","logos"
+   "licence","asset","paid","record","client","date","term","logos"
   ],"sections":[
    [1,1,"The licence record: what to log for every asset"],
    [16,2,"1. Why the record matters"],
@@ -548,10 +548,9 @@
   ]},
   {"file":
    "map-of-regulators.md",
-   "hash":"4ab17d46db",
+   "hash":"d9600d40c4",
    "tags":[
-   "media","authority","files","zone","council","licensed","content",
-   "name"
+   "media","authority","files","zone","council","content","name","rules"
   ],"sections":[
    [1,1,"Map of regulators: who regulates a marketer, and where"],
    [9,2,"Settled wording: how to name the regulator and the law"],
@@ -559,14 +558,14 @@
    [47,2,"Layer 1: federal media regulator"],
    [67,2,"Layer 2: the instruments, in order of authority"],
    [80,2,"Layer 3: local \"competent authority\" for licensing"],
-   [100,2,"Layer 4: sector authorities (\"concerned authorities\")"],
-   [121,2,"Layer 5: financial free zones"],
-   [143,2,"What a marketer does, and who is watching"],
-   [156,2,"Decision rules"],
-   [171,2,"Failure modes"],
-   [178,2,"Worked example: Tharwa Advisory (fictional)"],
-   [199,2,"Limits of this file"],
-   [223,2,"Choosing"]
+   [101,2,"Layer 4: sector authorities (\"concerned authorities\")"],
+   [122,2,"Layer 5: financial free zones"],
+   [144,2,"What a marketer does, and who is watching"],
+   [157,2,"Decision rules"],
+   [172,2,"Failure modes"],
+   [179,2,"Worked example: Tharwa Advisory (fictional)"],
+   [200,2,"Limits of this file"],
+   [224,2,"Choosing"]
   ]},
   {"file":
    "media-access-and-retention.md",
@@ -588,10 +587,10 @@
   ]},
   {"file":
    "media-content-standards.md",
-   "hash":"efcbe5c7d4",
+   "hash":"790af97567",
    "tags":[
    "content","article","client","media","judgment","rules","claims",
-   "item"
+   "writing"
   ],"sections":[
    [1,1,"Media and advertising content standards"],
    [9,2,"Legal basis and how current it is"],
@@ -623,10 +622,10 @@
   ]},
   {"file":
    "music-and-broadcast-rights.md",
-   "hash":"39ba1b2774",
+   "hash":"3f517b77e7",
    "tags":[
-   "music","licence","venue","fees","rights","libraries","licenses",
-   "s157"
+   "music","licence","venue","licenses","fees","libraries","rights",
+   "track"
   ],"sections":[
    [1,1,"Music rights bodies, broadcast and platform music libra…"],
    [11,2,"Who licenses music in the UAE"],
@@ -641,7 +640,7 @@
   ]},
   {"file":
    "national-symbols-and-sacred-text.md",
-   "hash":"9a46f34cf5",
+   "hash":"24dce84832",
    "tags":[
    "flag","emblem","items","read","rules","client","name","national"
   ],"sections":[
@@ -688,24 +687,23 @@
   ]},
   {"file":
    "people-consent-in-media.md",
-   "hash":"fbb72b97a3",
+   "hash":"db146da742",
    "tags":[
-   "person","voice","consent","release","judgment","never","recorded",
-   "form"
+   "person","voice","consent","release","judgment","never","form","real"
   ],"sections":[
    [1,1,"People in media: releases, children, vulnerable adults,…"],
    [16,2,"1. Who is \"identifiable\", and does a release follow"],
    [39,2,"2. What a release must say"],
    [65,2,"3. Children and vulnerable adults"],
    [118,2,"4. Voice and likeness: a real person's voice is never c…"],
-   [160,2,"5. An edit never changes what a person meant"],
-   [178,2,"6. Failure modes"],
-   [191,2,"7. Worked example (fictional)"],
-   [205,2,"Choosing"]
+   [152,2,"5. An edit never changes what a person meant"],
+   [170,2,"6. Failure modes"],
+   [183,2,"7. Worked example (fictional)"],
+   [197,2,"Choosing"]
   ]},
   {"file":
    "permit-chain-check.md",
-   "hash":"7df3424385",
+   "hash":"0fd507b8a7",
    "tags":[
    "number","permit","account","record","date","licence","client",
    "creator"
@@ -733,7 +731,7 @@
   ]},
   {"file":
    "platform-ad-policies-meta-google-more.md",
-   "hash":"04c4d85cf6",
+   "hash":"4b1f7bf1ea",
    "tags":[
    "pages","answer","listings","account","google","content","appealed",
    "opened"
@@ -750,11 +748,11 @@
    [129,3,"Children and teens (answer 15416897)"],
    [136,2,"6. Financial services: UAE routes"],
    [162,2,"7. Personalised advertising and sensitive categories"],
-   [180,2,"8. Merchant Center and Shopping basics"],
-   [197,2,"9. YouTube ads"],
-   [209,2,"10. Disapprovals and appeals"],
-   [223,2,"11. Hold the item and ask the client in writing"],
-   [236,2,"Choosing the first check when an account is at risk"]
+   [181,2,"8. Merchant Center and Shopping basics"],
+   [198,2,"9. YouTube ads"],
+   [210,2,"10. Disapprovals and appeals"],
+   [224,2,"11. Hold the item and ask the client in writing"],
+   [237,2,"Choosing the first check when an account is at risk"]
   ]},
   {"file":
    "platform-ad-policies-meta-google.md",
@@ -785,7 +783,7 @@
   ]},
   {"file":
    "platform-ad-policies-other.md",
-   "hash":"6af359911a",
+   "hash":"7b6d3368d2",
    "tags":[
    "pages","tiktok","allowed","approval","snap","content","need","s105"
   ],"sections":[
@@ -819,7 +817,7 @@
   ]},
   {"file":
    "private-data-in-media.md",
-   "hash":"ba046302c7",
+   "hash":"c5f529f4a2",
    "tags":[
    "recordings","data","number","name","check","file","screen","shows"
   ],"sections":[
@@ -852,7 +850,7 @@
   ]},
   {"file":
    "promotions-and-competitions.md",
-   "hash":"bddb95d3ff",
+   "hash":"5b8e0f1d3c",
    "tags":[
    "permit","prize","promotions","draws","date","judgment","needs",
    "dubai"
@@ -891,7 +889,7 @@
   ]},
   {"file":
    "restricted-categories-more.md",
-   "hash":"dd7f73e31f",
+   "hash":"99f536d366",
    "tags":[
    "client","rule","gaming","judgment","gcgra","lotteries","alcohol",
    "federal"
@@ -910,7 +908,7 @@
   ]},
   {"file":
    "restricted-categories.md",
-   "hash":"a8302eed42",
+   "hash":"eb43328182",
    "tags":[
    "tobacco","judgment","alcohol","promotion","advertising","media",
    "client","licensed"

@@ -564,3 +564,10 @@ Line numbers are those of the text as read.
   approved spending money.
 - skills/quality-reviewer/library/measured-qc/web-qa.md a pass waited on the
   owner.
+
+## Missed-kinds hunt, part 5
+
+- skills/scrapecreators/recipes-trends.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/scrapecreators/uae-use.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).

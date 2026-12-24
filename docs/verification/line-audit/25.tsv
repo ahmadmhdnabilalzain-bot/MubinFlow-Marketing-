@@ -88,7 +88,7 @@ skills/external/status-report/SKILL.md	66	8af8835874cc	-	0	Report status, metric
 skills/external/sound-effects/LICENSES.md	132	4e917f4899db	-	0	Credits and licences of sounds left out
 skills/external/sound-effects/PROVENANCE.md	54	e75d82f7e2f5	-	0	sound-effects: record source, licence and file hashes
 skills/external/sound-effects/SKILL.md	112	e621636ef2dc	-	0	Cue, beat-grid, place effects and measure loudness
-skills/ffmpeg/SKILL.md	224	79ff8363c5c2	-	0	load before FFmpeg work; probe, map, tag, measure, judge output
+skills/ffmpeg/SKILL.md	224	79ff8363c5c2	50effb58b1e2	1	load before FFmpeg work; probe, map, tag, measure, judge output
 skills/ffmpeg/alpha-and-sequences.md	159	651d50fa1ba4	-	0	keep alpha in ProRes 4444, PNG or VP9, verify data
 skills/ffmpeg/analysis-ffprobe.md	166	c75d407359da	94dbc57510e7	1	probe inputs and outputs as JSON; count frames
 skills/ffmpeg/analysis-filters-detectors.md	173	b637726fb171	0c13cad3366a	1	detect black, freeze, silence, scenes; then look
@@ -106,9 +106,9 @@ skills/ffmpeg/encoding-h265.md	150	0b6563b545c0	-	0	HEVC only on stated need, ta
 skills/ffmpeg/encoding-prores-and-masters.md	157	21d6e281b99d	-	0	one ProRes 422 HQ master, variants from it
 skills/ffmpeg/encoding-vp9-av1.md	157	175368b9670a	-	0	VP9 for WebM alpha; AV1 on request only
 skills/ffmpeg/filtergraphs.md	159	b60e54fafd39	-	0	label pads, use filter_complex for two inputs
-skills/ffmpeg/frame-rate-conversion.md	159	0e1411dab30d	-	0	one rate per job; true in-between frames only
-skills/ffmpeg/gif-webp-avif.md	136	aab9c7c8a5e6	-	0	video first, WebP next, GIF last, 30 fps
-skills/ffmpeg/hardware-encoders-and-licence.md	138	0c9a33d09c43	-	0	software for delivery; no licence claims
+skills/ffmpeg/frame-rate-conversion.md	159	0e1411dab30d	c35a202ba2a0	1	one rate per job; true in-between frames only
+skills/ffmpeg/gif-webp-avif.md	136	bd7710f47a10	7447a0e38ad7	1	video first, WebP next, GIF last, 30 fps
+skills/ffmpeg/hardware-encoders-and-licence.md	138	0c9a33d09c43	d0f2acb957f3	1	software for delivery; no licence claims
 skills/ffmpeg/headless-at-scale.md	171	8bf9a9fe3226	-	0	nostdin, own log, temp name, check output
 skills/ffmpeg/joining-concat.md	183	620af5a7fac8	-	0	normalise then concat filter; probe every join
 skills/ffmpeg/judging-an-ffmpeg-output.md	130	3fb8660f3ac2	-	0	measure, hold judged items for reviewing agent
@@ -121,9 +121,9 @@ skills/ffmpeg/playbook-bilingual-captioned-master.md	133	67a477cb362f	-	0	soft t
 skills/ffmpeg/playbook-generated-assembly.md	129	ea079c5e44f9	-	0	probe, detect, normalise, join generated clips
 skills/ffmpeg/playbook-podcast-audiogram.md	129	a0ffcd751f41	-	0	level speech, cut clips, waveform plus captions
 skills/ffmpeg/playbook-social-cutdown.md	137	f29824660204	-	0	cut lengths, reframe, caption, check each file
-skills/ffmpeg/prores-data-rates.md	125	a43344a5067a	-	0	budget disk from rate table and sample
+skills/ffmpeg/prores-data-rates.md	130	e5c6f29219fc	0fe2e1f81bb1	1	budget disk from rate table and sample
 skills/ffmpeg/rate-control-and-gop.md	150	c3c92aba2bf5	-	0	CRF by default, cap on stated ceiling, 2 s GOP
-skills/ffmpeg/reframing-social-ratios.md	160	abc5f7cc5b59	-	0	crop people, blurred fit graphics, safe areas
+skills/ffmpeg/reframing-social-ratios.md	164	ce16972a91fc	23fa0481d34a	1	crop people, blurred fit graphics, safe areas
 skills/ffmpeg/scaling-and-aspect.md	162	b5c082104f4e	-	0	lanczos once, setsar 1, pad or crop
 skills/ffmpeg/scripts/readme.md	45	45f9ebd4931c	-	0	run spec checker and loudnorm second-pass helper
 skills/ffmpeg/seeking-and-keyframes.md	133	d7d1e37589f3	-	0	input -ss when encoding; keyframes before copy

@@ -310,7 +310,7 @@
   ]},
   {"file":
    "property-permit-ask-worked.md",
-   "hash":"4061aa8a79",
+   "hash":"3d5f28f739",
    "tags":[
    "piece","held","permit","client","three","numbers","pieces","post"
   ],"sections":[
@@ -357,27 +357,27 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"2b26adbdf6",
+   "hash":"7f22419788",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
   ],"sections":[
    [1,1,"Client brief (client-brief)"],
    [16,2,"1. Snapshot"],
-   [37,2,"2. People"],
-   [47,2,"3. Business goal"],
-   [53,2,"4. Goal, target, ceiling, lead definition"],
-   [68,2,"5. Budget"],
-   [82,2,"6. Customers"],
-   [94,2,"7. Competitors"],
-   [101,2,"8. Offer and sales process"],
-   [119,2,"9. Brand and assets"],
-   [133,2,"10. Channels and history"],
-   [144,2,"11. Baseline"],
-   [155,2,"12. Constraints and permits"],
-   [167,2,"13. Questions for the client"],
-   [195,2,"Open items"],
-   [203,2,"Hand-off"]
+   [36,2,"2. People"],
+   [46,2,"3. Business goal"],
+   [52,2,"4. Goal, target, ceiling, lead definition"],
+   [67,2,"5. Budget"],
+   [81,2,"6. Customers"],
+   [93,2,"7. Competitors"],
+   [100,2,"8. Offer and sales process"],
+   [118,2,"9. Brand and assets"],
+   [132,2,"10. Channels and history"],
+   [143,2,"11. Baseline"],
+   [154,2,"12. Constraints and permits"],
+   [166,2,"13. Questions for the client"],
+   [194,2,"Open items"],
+   [202,2,"Hand-off"]
   ]},
   {"file":
    "takeover-worked.md",
@@ -510,9 +510,10 @@
   ]},
   {"file":
    "data-protection-at-intake.md",
-   "hash":"f1599a0c43",
+   "hash":"2d7a98ecee",
    "tags":[
-   "client","collect","customer","data","list","email","fields","account"
+   "client","collect","customer","data","list","email","fields",
+   "client's"
   ],"sections":[
    [1,1,"Data protection at intake"],
    [7,2,"What the law says"],
@@ -683,9 +684,9 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"853b73902c",
+   "hash":"da22bab51a",
    "tags":[
-   "question","clients","first","content","margin","sector","banks",
+   "clients","question","first","content","margin","sector","banks",
    "permit"
   ],"sections":[
    [1,1,"Question banks"],
@@ -731,7 +732,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"df64770263",
+   "hash":"f489d00c2e",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","proposal",
    "order"
@@ -752,9 +753,9 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"a82e7d0215",
+   "hash":"47f9cece7c",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","client","mail"
+   "domain","records","dmarc","sending","dkim","report","check","client"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
@@ -936,7 +937,7 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"cdb025e17a",
+   "hash":"d69a26c9a7",
    "tags":[
    "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[
@@ -948,7 +949,7 @@
   ]},
   {"file":
    "client-due-diligence.md",
-   "hash":"5c0b786980",
+   "hash":"091bbd81e1",
    "tags":[
    "list","client","name","record","checks","licence","date","number"
   ],"sections":[
@@ -960,7 +961,7 @@
   ]},
   {"file":
    "client-education.md",
-   "hash":"5913d27c43",
+   "hash":"2de8fc9844",
    "tags":[
    "rounds","client","feedback","guide","agency","check","comments",
    "frameworks"
@@ -973,7 +974,7 @@
   ]},
   {"file":
    "competitor-baseline.md",
-   "hash":"296aa4ef2d",
+   "hash":"73fe5c1c06",
    "tags":[
    "search","brand","libraries","tool","share","date","client","record"
   ],"sections":[
@@ -1011,7 +1012,7 @@
   ]},
   {"file":
    "data-migration.md",
-   "hash":"9832b50538",
+   "hash":"6efa02873e",
    "tags":[
    "email","lists","client","consent","loads","cleaning","imported",
    "rows"
@@ -1024,7 +1025,7 @@
   ]},
   {"file":
    "discovery-workshop.md",
-   "hash":"cd1ee1e123",
+   "hash":"264ce8b579",
    "tags":[
    "done","decider","decision","workshop","brief","output","person",
    "brand"
@@ -1032,11 +1033,11 @@
    [1,1,"Playbook: run a half-day discovery workshop"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [42,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [61,2,"Hand-in"],
-   [66,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [45,2,"Decision points"],
+   [55,2,"Quality gate"],
+   [64,2,"Hand-in"],
+   [69,2,"Failure modes"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "government-vendor-registration.md",
@@ -1052,7 +1053,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0ed493be57",
+   "hash":"e617862f8d",
    "tags":[
    "read","client","checked","discovery","planning","risk","workshop",
    "file"
@@ -1083,7 +1084,7 @@
   ]},
   {"file":
    "intake-risk-screen.md",
-   "hash":"2d8058f27a",
+   "hash":"ad630eaa72",
    "tags":[
    "client","data","done","list","budget","checks","decline","hold"
   ],"sections":[
@@ -1098,7 +1099,7 @@
   ]},
   {"file":
    "nda-dpa-clause-set.md",
-   "hash":"776d01683e",
+   "hash":"2938ce2fca",
    "tags":[
    "data","terms","client","customer","lists","access","agency","claim"
   ],"sections":[
@@ -1248,7 +1249,7 @@
   ]},
   {"file":
    "blocked-account-recovery.md",
-   "hash":"43a61e98c7",
+   "hash":"534e28d22e",
    "tags":[
    "client","account","owner","agency","assets","done","portfolio",
    "record"
@@ -1314,7 +1315,7 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"2e6762f509",
+   "hash":"3607f192eb",
    "tags":[
    "client","account","card","method","agency","agency's","client's",
    "date"
@@ -1346,7 +1347,7 @@
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"8edd3edbb3",
+   "hash":"07a9cbf457",
    "tags":[
    "client","done","intake","plan","words","answer","piece","source"
   ],"sections":[
@@ -1411,9 +1412,9 @@
   ]},
   {"file":
    "remove-a-former-agency.md",
-   "hash":"dbe1a61103",
+   "hash":"2be1a0fb60",
    "tags":[
-   "path","agency","client","shared","removal","every","exports","logins"
+   "path","client","agency","shared","removal","every","exports","logins"
   ],"sections":[
    [1,1,"Playbook: remove a former agency from every access path"],
    [14,2,"Steps"],

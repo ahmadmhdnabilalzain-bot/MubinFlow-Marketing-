@@ -104,3 +104,18 @@
   Now says so, with its source. (maker pages re-read 2026-12-24).
 - skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+
+## Missed-kinds hunt, part 5
+
+- skills/ffmpeg/SKILL.md: 1 place(s) brought to the settled rules (twelve
+  missed kinds).
+- skills/ffmpeg/frame-rate-conversion.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/ffmpeg/gif-webp-avif.md: 3 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/ffmpeg/hardware-encoders-and-licence.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/ffmpeg/prores-data-rates.md: 2 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/ffmpeg/reframing-social-ratios.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).

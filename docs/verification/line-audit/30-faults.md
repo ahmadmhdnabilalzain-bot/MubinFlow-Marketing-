@@ -676,3 +676,42 @@ Line numbers are those of the text as read.
 ## Fresh read of the mended pages
 
 - skills/logo-designer/uae.md languages only as the client chose them (5bf).
+
+## Missed-kinds hunt, part 5
+
+- skills/managing-director/SKILL.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/managing-director/checklists/proposal-checks.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/managing-director/checklists/sign-off-checks.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/managing-director/checklists/uae-hiring-and-exit-steps.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/frameworks/agency-economics.md: 2 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/managing-director/frameworks/client-ai-policy-template.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/frameworks/contract-terms.md: 2 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/managing-director/frameworks/procurement-and-spec-work.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/library/l5/annual-plan.md: 2 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/managing-director/library/l5/culture.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/managing-director/library/l5/pay-and-incentives.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/playbooks/ai-package-pricing.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/managing-director/playbooks/monthly-agency-review.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/playbooks/org-design-and-succession.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/playbooks/pricing-and-packaging.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/playbooks/resources-and-capacity.md: 6 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/managing-director/templates/agency-scorecard.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/managing-director/templates/proposal.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).

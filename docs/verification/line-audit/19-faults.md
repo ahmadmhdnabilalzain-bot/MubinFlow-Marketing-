@@ -172,3 +172,22 @@ Files mended:
 - skills/compositor/library/m9/comfyui-repair.md an open model and an upscaler
   were offered for paid work (4pa).
 - skills/compositor/tools.md work waited on an outside operator.
+
+## Missed-kinds hunt, part 5
+
+- skills/compliance/people-consent-in-media.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/permit-chain-check.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/platform-ad-policies-meta-google-more.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/compliance/platform-ad-policies-other.md: 4 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/private-data-in-media.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/promotions-and-competitions.md: 3 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/restricted-categories-more.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/restricted-categories.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).

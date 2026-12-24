@@ -28,7 +28,7 @@
   ]},
   {"file":
    "arabic-web-typography.md",
-   "hash":"38868ea1bf",
+   "hash":"f7c61cb527",
    "tags":[
    "arabic","licence","weight","font","file","latin","noto","check"
   ],"sections":[
@@ -431,16 +431,16 @@
   ]},
   {"file":
    "tone-imagery.md",
-   "hash":"fd8bcd00dd",
+   "hash":"41e1de8f68",
    "tags":[
    "arabic","compliance","right","wrong","flag","national","never",
    "portrait"
   ],"sections":[
    [1,1,"Tone and imagery"],
    [8,2,"Right and wrong"],
-   [30,2,"Tone dials [judgment]"],
-   [38,2,"Choosing the register"],
-   [55,2,"Done when"]
+   [31,2,"Tone dials [judgment]"],
+   [39,2,"Choosing the register"],
+   [56,2,"Done when"]
   ]},
   {"file":
    "working-week.md",

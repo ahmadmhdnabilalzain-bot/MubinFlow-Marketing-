@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0765ab9881",
+   "hash":"a74a934e02",
    "tags":[
    "read","file","command","film","platform","ffmpeg","loudness","needs"
   ],"sections":[
@@ -301,9 +301,9 @@
   ]},
   {"file":
    "frame-rate-conversion.md",
-   "hash":"4047ef124f",
+   "hash":"bd30308337",
    "tags":[
-   "frames","rate","slow","film","motion","source","drop","judgment"
+   "frames","rate","slow","film","source","drop","judgment","motion"
   ],"sections":[
    [1,1,"Frame rate conversion"],
    [8,2,"Choosing one rate"],
@@ -319,9 +319,10 @@
   ]},
   {"file":
    "gif-webp-avif.md",
-   "hash":"6597aec629",
+   "hash":"f29fbdc7b5",
    "tags":[
-   "webp","avif","still","animated","looping","palette","dither","ffmpeg"
+   "webp","avif","still","animated","looping","dither","ffmpeg",
+   "judgment"
   ],"sections":[
    [1,1,"GIF, WebP and AVIF"],
    [8,2,"When to use which"],
@@ -331,11 +332,11 @@
    [78,2,"Animated AVIF"],
    [89,2,"Decision rules"],
    [98,2,"Advanced: sizes on one clip (2026-12-14)"],
-   [127,2,"Choosing"]
+   [125,2,"Choosing"]
   ]},
   {"file":
    "hardware-encoders-and-licence.md",
-   "hash":"208b0696f2",
+   "hash":"2e014408e7",
    "tags":[
    "nvenc","build","encoders","hardware","ffmpeg","h264","licence","rule"
   ],"sections":[
@@ -343,10 +344,10 @@
    [8,2,"Hardware encoders: what they trade"],
    [45,2,"Hardware decode and scaling"],
    [54,2,"The licence rule"],
-   [91,2,"AAC encoder choice"],
-   [98,2,"Decision rules"],
-   [107,2,"Advanced: what this build shows (2026-12-14)"],
-   [129,2,"Choosing"]
+   [90,2,"AAC encoder choice"],
+   [97,2,"Decision rules"],
+   [106,2,"Advanced: what this build shows (2026-12-14)"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "headless-at-scale.md",
@@ -552,17 +553,17 @@
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"146b003a89",
+   "hash":"a9b77fe32a",
    "tags":[
    "rates","frame","flavour","table","reads","file","proxy","target"
   ],"sections":[
    [1,1,"ProRes data rates and storage budgets"],
-   [14,2,"Flavours and tags"],
-   [29,2,"Apple's target data rates, Mb/s (no alpha)"],
-   [55,2,"FFmpeg is not Apple's encoder"],
-   [74,2,"Check a file's bitrate against its flavour"],
-   [101,2,"Worked storage budget"],
-   [126,2,"Done when"]
+   [13,2,"Flavours and tags"],
+   [28,2,"Apple's target data rates, Mb/s (no alpha)"],
+   [54,2,"FFmpeg is not Apple's encoder"],
+   [73,2,"Check a file's bitrate against its flavour"],
+   [100,2,"Worked storage budget"],
+   [125,2,"Done when"]
   ]},
   {"file":
    "rate-control-and-gop.md",
@@ -582,7 +583,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"2a72d77765",
+   "hash":"00c2b7c1fb",
    "tags":[
    "cropped","frame","blurred","scale","subject","shot","ffmpeg","rule"
   ],"sections":[

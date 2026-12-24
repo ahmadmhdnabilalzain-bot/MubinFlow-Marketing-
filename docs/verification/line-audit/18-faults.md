@@ -846,3 +846,54 @@ joined across line breaks and cut short where long.
 
 - `skills/community-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Missed-kinds hunt, part 5
+
+- skills/community-manager/library/j4/events-and-amas.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/community-manager/library/j5/opening-the-majlis-server.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/community-manager/library/m11/playbook-run-a-member-content-month.md:
+  1 place(s) brought to the settled rules (twelve missed kinds).
+- skills/community-manager/library/m11/worked-examples.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/community-manager/playbooks/reply-to-reviews.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/community-manager/playbooks/test-a-keyword-filter.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/community-manager/playbooks/triage-the-shift.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/community-manager/playbooks/write-reply-sets-and-holding-line.md: 1
+  place(s) brought to the settled rules (twelve missed kinds).
+- skills/compliance/SKILL.md: 1 place(s) brought to the settled rules (twelve
+  missed kinds).
+- skills/compliance/ads-in-ai-answers.md: 4 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/advertiser-and-creator-permits.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/compliance/ai-generated-content.md: 2 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/content-provenance-c2pa-iptc.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/education-advertising.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/electronic-marketing-choosing.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/compliance/electronic-marketing.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/ip-and-likeness-more.md: 4 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/ip-and-likeness.md: 2 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/labour-and-admin-dates.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/licence-record.md: 3 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/compliance/map-of-regulators.md: 2 place(s) brought to the settled
+  rules (twelve missed kinds).
+- skills/compliance/media-content-standards.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/music-and-broadcast-rights.md: 3 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/compliance/national-symbols-and-sacred-text.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).

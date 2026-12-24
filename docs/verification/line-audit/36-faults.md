@@ -325,3 +325,48 @@ Line numbers are those of the text as read.
 - `skills/ppc-specialist/library/examples/snapchat-build-gym.md` line 25: said
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
+
+## Missed-kinds hunt, part 5
+
+- skills/ppc-specialist/SKILL.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/ppc-specialist/checklists/brief-edge-checks.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/ppc-specialist/examples/sahaab-plan.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/ppc-specialist/examples/tharwa-linkedin.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/account-health-scorecard.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/api-automation.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md: 2 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/automation-controls.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/conversion-signals.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/frameworks/guardrails.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/meta-build-cafe.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/meta-build-gym.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/meta-build-home-services.md: 1
+  place(s) brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/meta-build-salon.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/rimal-meta-concepts.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/snapchat-build-gym.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/examples/tiktok-build-cafe.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/library/l2/tiktok-ads-reference.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md: 1
+  place(s) brought to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/playbooks/meta-creative-formats.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/ppc-specialist/playbooks/testing.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).

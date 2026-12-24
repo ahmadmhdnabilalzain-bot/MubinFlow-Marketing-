@@ -227,3 +227,31 @@ faults each; 8 of 8 found. Their real findings are mended above.
   payment, with no count and no order (5by).
 - sector-bar-depth-choice fixture and the line audit's long-history
   crash: already mended on the lead's branch.
+
+## Missed-kinds hunt, part 5 (twelve kinds)
+
+941 pages of the part, from 19e63f6f9. Eight fresh readers, four at a
+time; the third missed its planted fault and its pages were read again
+in full by a fresh reader. Planted: 5 of 5 found in the end.
+
+A page is "hit" when a search word of the kind appears in it. A page is
+"real" when its section, read by meaning, held a fault; all were mended.
+One page can stand under more than one kind.
+
+| Kind | Pages hit | Real | Mended |
+|---|---|---|---|
+| 1 only services we sell | 518 | 9 | 9 |
+| 2 no agent contacts people | 466 | 32 | 32 |
+| 3 no person of ours | 637 | 40 | 40 |
+| 4 spending is the owner's | 449 | 5 | 5 |
+| 5 how work was made | 457 | 3 | 3 |
+| 6 no generated music | 121 | 1 | 1 |
+| 7 default faces, templates | 155 | 5 | 5 |
+| 8 slogan card, age gate | 390 | 0 | 0 |
+| 9 test and reel length | 155 | 4 | 4 |
+| 10 opt-in before tags | 191 | 2 | 2 |
+| 11 page fights itself | 892 | 20 | 20 |
+| 12 piece without a reason | 400 | 17 | 17 |
+| outside the twelve | - | 10 | 10 |
+
+Changed pages: 131, each with its row in the line audit.

@@ -218,3 +218,22 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+
+## Missed-kinds hunt, part 5
+
+- skills/client-onboarding/playbooks/inherited-account-and-billing.md: 1
+  place(s) brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/playbooks/lead-a-non-marketer.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/playbooks/remove-a-former-agency.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/community-manager/SKILL.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/community-manager/examples/cover-hours-nadra-optics.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/community-manager/frameworks/cover-budget-and-honest-figure.md: 2
+  place(s) brought to the settled rules (twelve missed kinds).
+- skills/community-manager/frameworks/escalation-speed.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/community-manager/frameworks/instagram-controls-and-spam-folder.md: 2
+  place(s) brought to the settled rules (twelve missed kinds).

@@ -213,3 +213,38 @@ Line numbers are those of the text as read.
   was a fixed batch of questions with ticks.
 - skills/client-onboarding/examples/sahaab-client-brief.md the price was held
   back and worked from cost.
+
+## Missed-kinds hunt, part 5
+
+- skills/client-onboarding/examples/property-permit-ask-worked.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/examples/sahaab-client-brief.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/client-onboarding/frameworks/data-protection-at-intake.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/frameworks/question-banks.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/client-onboarding/frameworks/scope-and-rounds.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/client-onboarding/frameworks/setup-domain-email.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/brand-audit.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/client-due-diligence.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/client-education.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/competitor-baseline.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/data-migration.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/discovery-workshop.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/index.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/intake-risk-screen.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/library/l4/nda-dpa-clause-set.md: 2 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/client-onboarding/playbooks/blocked-account-recovery.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).

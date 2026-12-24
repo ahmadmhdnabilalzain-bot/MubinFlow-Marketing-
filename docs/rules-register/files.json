@@ -54503,7 +54503,7 @@
    "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
-    "hand it up for a person to read; do not judge the law ⏎ - ",
+    "hand it to the client to read; do not judge the law ⏎ - ",
     "Level 3 and 4: our own replies wait. One holding line at ",
     "most, in the"
    ],
@@ -54963,11 +54963,12 @@
   },
   {
    "id": "skills/community-manager/library/j4/events-and-amas.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
     "the invitation. A guest who is a doctor, lawyer or adviser ",
-    "must not ⏎ must attend live."
+    "must not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55302,6 +55303,23 @@
   },
   {
    "id": [
+    "skills/community-manager/library/j5/opening-the-majlis-s",
+    "erver.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "> Advice only: not a service we sell. Do not offer it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "skills/community-manager/library/j5/ramadan-rumour-tamar",
     "-bakery.md"
    ],
@@ -55527,6 +55545,23 @@
   },
   {
    "id": [
+    "skills/community-manager/library/m11/playbook-run-a-memb",
+    "er-content-month.md"
+   ],
+   "rules": 1,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "> Advice only: not a service we sell. Do not offer it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "skills/community-manager/library/m11/posts-pins-and-star",
     "ters.md"
    ],
@@ -55536,6 +55571,20 @@
     "4. Notice: one change, its date, what the member must do, ",
     "where to ask. ⏎ halves, never a blend in one sentence ",
     "[judgment]. When to depart:"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/community-manager/library/m11/worked-examples.md",
+   "rules": 1,
+   "kinds": "social-content social-campaigns",
+   "words": [
+    "> Advice only: not a service we sell. Do not offer it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55664,8 +55713,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "- A reply posts as the business, never your personal name; ",
-    "the ⏎ QR code; never screen by satisfaction first, which ",
-    "the policy bars."
+    "the ⏎ link or QR code; never screen by satisfaction first, ",
+    "which the policy"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55973,7 +56022,7 @@
   },
   {
    "id": "skills/compliance/ads-in-ai-answers.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "The UAE rules on content, claims and permits do not change ",
@@ -56605,7 +56654,7 @@
   },
   {
    "id": "skills/compliance/people-consent-in-media.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "sections 3 and 4; do not restate it here. The labels for ",
@@ -69803,7 +69852,7 @@
   },
   {
    "id": "skills/ffmpeg/hardware-encoders-and-licence.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Rule: software x264 or x265 for every deliverable. ",
@@ -79946,9 +79995,9 @@
    "rules": 10,
    "kinds": "all",
    "words": [
-    "a model of the agency, or when deciding hires. Do not copy ",
-    "a benchmark ⏎ - A test line is a test of the sheet, never ",
-    "a price input. It is measured,"
+    "a model of the agency, or when planning capacity. Do not ",
+    "copy a benchmark ⏎ - A test line is a test of the sheet, ",
+    "never a price input. It is measured,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80950,7 +80999,7 @@
   },
   {
    "id": "skills/managing-director/playbooks/pricing-and-packaging.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "> never quoted to a client; the owner sets it later. All ",
@@ -86492,7 +86541,7 @@
   },
   {
    "id": "skills/motion-design/catalogue/choosing.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "toggle switch (4), checkbox tick draw (5). 80 to 200 ms; ",
@@ -86806,7 +86855,7 @@
   },
   {
    "id": "skills/motion-design/craft-plates-by-model.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
@@ -87407,7 +87456,7 @@
   },
   {
    "id": "skills/motion-design/sample-patterns.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
@@ -91263,7 +91312,7 @@
    "kinds": "social-campaigns",
    "words": [
     "`assessment-paid`. You work from exports, never a client ",
-    "login, with the ⏎ 3. Stay inside the limits a person ",
+    "login, with the ⏎ 3. Stay inside the limits the client ",
     "released. Speed is never a reason"
    ],
    "check": "review",
@@ -91384,7 +91433,7 @@
   },
   {
    "id": "skills/ppc-specialist/frameworks/arabic-ad-copy.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "social-campaigns",
    "words": [
     "where it runs, fits it to the platform, and refuses what ",
@@ -92237,9 +92286,9 @@
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "## Concepts (each differs in at least two ways) ⏎ 4. ",
-    "Subscription: \"never run out\"; a man tapping a phone; ",
-    "Arabic text on"
+    "## Concepts (each differs in at least two ways) ⏎ 4. For ",
+    "repeat buyers who run out, to subscribe: a man on his ",
+    "phone, \"never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93056,12 +93105,12 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/meta-creative-formats.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-campaigns",
    "words": [
     "- Cold (never met the brand): show the problem and a ",
-    "reason to care; ⏎ [S171][judgment]. Use the list as input ",
-    "to test, never as evidence:"
+    "reason to care; ⏎ Make none without a reason: whom it is ",
+    "for, what it must change in them,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96950,12 +96999,12 @@
     "skills/seo-specialist/frameworks/programmatic-seo-guardr",
     "ails.md"
    ],
-   "rules": 16,
+   "rules": 15,
    "kinds": "seo-geo",
    "words": [
-    "policy; output may hold hallucinations, so all of it must ",
-    "be fact-checked ⏎ A set passes only if all four answers ",
-    "are yes for a random sample of ten"
+    "A set passes only if all four answers are yes for a random ",
+    "sample of ten ⏎ pages. If question 1 fails, do not build; ",
+    "the set is a doorway."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104061,7 +104110,7 @@
   },
   {
    "id": "skills/uae-market/arabic-web-typography.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "are kept. Two families at most. The list below is for a ",

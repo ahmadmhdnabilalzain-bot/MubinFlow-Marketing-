@@ -532,3 +532,20 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+## Missed-kinds hunt, part 5
+
+- skills/motion-design/catalogue/choosing.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/motion-design/craft-faults-and-fixes.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/motion-design/craft-grid-and-timing.md: 6 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/motion-design/craft-lines.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).
+- skills/motion-design/craft-plates-by-model.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/motion-design/depth-and-richness.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/motion-design/sample-patterns.md: 1 place(s) brought to the settled
+  rules (twelve missed kinds).

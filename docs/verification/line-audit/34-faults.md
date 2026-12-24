@@ -537,3 +537,8 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+## Missed-kinds hunt, part 5
+
+- skills/motion-design/vertical-composition.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).

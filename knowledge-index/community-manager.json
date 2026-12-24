@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0248b78f02",
+   "hash":"962a9fafea",
    "tags":[
    "frameworks","read","playbooks","replies","reviews","rules","examples",
    "comments"
@@ -322,7 +322,7 @@
   ]},
   {"file":
    "cover-hours-nadra-optics.md",
-   "hash":"6088e03b1f",
+   "hash":"c0bcf41f65",
    "tags":[
    "hours","week","list","alerts","check","contact","cover","funds"
   ],"sections":[
@@ -533,7 +533,7 @@
   ]},
   {"file":
    "cover-budget-and-honest-figure.md",
-   "hash":"d6a0f19fb8",
+   "hash":"400c7b3f0e",
    "tags":[
    "hour","figure","windows","first","class","cover","inside","block"
   ],"sections":[
@@ -546,16 +546,16 @@
    [81,2,"5. The open list"],
    [87,2,"6. Cover design for a part-time budget"],
    [108,2,"7. The headline figure"],
-   [123,2,"Worked example"],
-   [127,2,"Failure modes"],
-   [134,2,"Platform facts that affect the figure (read 2026-12-14)"],
-   [142,2,"Advanced method: the range"],
-   [150,2,"Traps"],
-   [158,2,"Choosing (additional)"]
+   [124,2,"Worked example"],
+   [128,2,"Failure modes"],
+   [135,2,"Platform facts that affect the figure (read 2026-12-14)"],
+   [143,2,"Advanced method: the range"],
+   [151,2,"Traps"],
+   [159,2,"Choosing (additional)"]
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"e275d65d1b",
+   "hash":"426dca1a92",
    "tags":[
    "levels","account","alert","line","manager","names","public","minutes"
   ],"sections":[
@@ -678,7 +678,7 @@
   ]},
   {"file":
    "instagram-controls-and-spam-folder.md",
-   "hash":"f186e79669",
+   "hash":"808f144f14",
    "tags":[
    "hidden","comments","spam","words","folder","hide","requests",
    "account"
@@ -1041,20 +1041,20 @@
   ]},
   {"file":
    "events-and-amas.md",
-   "hash":"7e215f5452",
+   "hash":"ff98c278d9",
    "tags":[
    "events","question","members","hour","time","live","answer",
    "community"
   ],"sections":[
    [1,1,"Framework: events, AMAs and live sessions"],
-   [5,2,"When to use"],
-   [11,2,"The rule"],
-   [44,2,"UAE care"],
-   [55,2,"Choosing"],
-   [66,2,"Platform behaviour of an event (read 2026-12-14)"],
-   [77,2,"Advanced method: the question bank"],
-   [86,2,"Traps"],
-   [94,2,"Choosing (additional)"]
+   [7,2,"When to use"],
+   [13,2,"The rule"],
+   [46,2,"UAE care"],
+   [57,2,"Choosing"],
+   [68,2,"Platform behaviour of an event (read 2026-12-14)"],
+   [79,2,"Advanced method: the question bank"],
+   [88,2,"Traps"],
+   [96,2,"Choosing (additional)"]
   ]},
   {"file":
    "health-metrics.md",
@@ -1429,14 +1429,14 @@
   ]},
   {"file":
    "opening-the-majlis-server.md",
-   "hash":"bc38574203",
+   "hash":"cec335b65e",
    "tags":[
    "members","comments","discord","example","games","administrator",
    "customers","invented"
   ],"sections":[
    [1,1,"Example: Majlis Games opens a Discord server"],
-   [31,2,"Notes on the example"],
-   [40,2,"Choosing (additional)"]
+   [33,2,"Notes on the example"],
+   [42,2,"Choosing (additional)"]
   ]},
   {"file":
    "ramadan-rumour-tamar-bakery.md",
@@ -1655,19 +1655,19 @@
   ]},
   {"file":
    "playbook-run-a-member-content-month.md",
-   "hash":"c91b1860d6",
+   "hash":"d0ac30ca92",
    "tags":[
    "format","consent","posting","members","content","plan","creator",
    "done"
   ],"sections":[
    [1,1,"Playbook: plan a month of member-made content"],
-   [9,2,"Steps"],
-   [32,2,"Quality gate"],
-   [41,2,"Output"],
-   [46,2,"Choosing"],
-   [55,2,"Advanced method: the consent route per format"],
-   [64,2,"Traps"],
-   [72,2,"Choosing (additional)"]
+   [11,2,"Steps"],
+   [34,2,"Quality gate"],
+   [43,2,"Output"],
+   [48,2,"Choosing"],
+   [57,2,"Advanced method: the consent route per format"],
+   [66,2,"Traps"],
+   [74,2,"Choosing (additional)"]
   ]},
   {"file":
    "posts-pins-and-starters.md",
@@ -1685,17 +1685,17 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"b6be496437",
+   "hash":"09eba2b971",
    "tags":[
    "answers","channel","member","client","discord","inbox","manager",
    "monthly"
   ],"sections":[
    [1,1,"Worked examples (invented businesses)"],
-   [6,2,"Habbat, a home bakery in Sharjah: choosing the channel"],
-   [17,2,"Nakhla Fit, a gym in Abu Dhabi: member content month"],
-   [27,2,"Zaytoon Pharmacy, regulated: what not to run"],
-   [35,2,"How to use these examples"],
-   [44,2,"Choosing (additional)"]
+   [8,2,"Habbat, a home bakery in Sharjah: choosing the channel"],
+   [19,2,"Nakhla Fit, a gym in Abu Dhabi: member content month"],
+   [29,2,"Zaytoon Pharmacy, regulated: what not to run"],
+   [37,2,"How to use these examples"],
+   [46,2,"Choosing (additional)"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -1818,7 +1818,7 @@
   ]},
   {"file":
    "reply-to-reviews.md",
-   "hash":"d33ad68a58",
+   "hash":"dbc6c2bd94",
    "tags":[
    "reviews","reply","flag","client","policies","offering","name",
    "complaint"
@@ -1913,7 +1913,7 @@
   ]},
   {"file":
    "test-a-keyword-filter.md",
-   "hash":"39dba6577e",
+   "hash":"3a1e538c06",
    "tags":[
    "list","terms","words","free","rule","test","matching","caught"
   ],"sections":[
@@ -1930,7 +1930,7 @@
   ]},
   {"file":
    "triage-the-shift.md",
-   "hash":"57086b86ca",
+   "hash":"7e078f35ed",
    "tags":[
    "item","class","replies","answer","read","client","time","windows"
   ],"sections":[
@@ -2022,7 +2022,7 @@
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"6f347ab316",
+   "hash":"43ef9a1db1",
    "tags":[
    "reply","arabic","line","sets","write","holding","client","first"
   ],"sections":[

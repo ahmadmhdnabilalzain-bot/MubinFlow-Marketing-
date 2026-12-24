@@ -342,3 +342,20 @@ Line numbers are those of the text as read.
 
 - `skills/seo-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Missed-kinds hunt, part 5
+
+- skills/seo-specialist/frameworks/programmatic-seo-guardrails.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/seo-specialist/frameworks/pruning-consolidation.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/seo-specialist/library/l6/vendor-scorecard.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/seo-specialist/playbooks/competitive-gap-analysis.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/seo-specialist/playbooks/digital-pr-data-studies.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/seo-specialist/playbooks/penalty-security-recovery.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/seo-specialist/uae.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).

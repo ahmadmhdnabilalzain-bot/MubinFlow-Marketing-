@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e3ec38f1d",
+   "hash":"a6617bd446",
    "tags":[
    "frameworks","playbook","agency","read","client","proposals",
-   "checklist","price"
+   "checklist","pricing"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
@@ -273,7 +273,7 @@
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"82b1e31f01",
+   "hash":"994c5947d2",
    "tags":[
    "client","checks","fixed","price","terms","claim","compliance","date"
   ],"sections":[
@@ -301,7 +301,7 @@
   ]},
   {"file":
    "sign-off-checks.md",
-   "hash":"3113960088",
+   "hash":"9a5a2fcb3b",
    "tags":[
    "date","checks","client","owner","release","terms","budget","channel"
   ],"sections":[
@@ -344,15 +344,15 @@
   ]},
   {"file":
    "uae-hiring-and-exit-steps.md",
-   "hash":"7414d71357",
+   "hash":"f332fcf047",
    "tags":[
    "notice","contract","working","wage","years","days","permit","person"
   ],"sections":[
    [1,1,"Checklist: UAE hiring and exit steps for the person who…"],
-   [13,2,"Before the offer"],
-   [33,2,"Visa, permit and onboarding (person does each)"],
-   [54,2,"Exit"],
-   [74,2,"Check before you send it on"]
+   [15,2,"Before the offer"],
+   [35,2,"Visa, permit and onboarding (person does each)"],
+   [56,2,"Exit"],
+   [76,2,"Check before you send it on"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -474,7 +474,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"d96fdbd3bf",
+   "hash":"7e69277028",
    "tags":[
    "margin","cost","agency","revenue","targets","price","profit",
    "delivery"
@@ -561,9 +561,9 @@
   ]},
   {"file":
    "client-ai-policy-template.md",
-   "hash":"abb632c92a",
+   "hash":"1cd11a560c",
    "tags":[
-   "tool","data","client","register","checked","claim","days","answered"
+   "tool","data","client","checked","claim","days","answered","client's"
   ],"sections":[
    [1,1,"Client-facing AI policy (template)"],
    [11,2,"1. What we use AI for"],
@@ -623,7 +623,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"20ce8581d8",
+   "hash":"3b8352a777",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -844,7 +844,7 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"20063137f8",
+   "hash":"8d5f269b2b",
    "tags":[
    "buyer","certificate","free","decline","supplier","first","paid",
    "pitch"
@@ -1107,35 +1107,35 @@
   ]},
   {"file":
    "annual-plan.md",
-   "hash":"dad0bd9db8",
+   "hash":"c7063726f6",
    "tags":[
-   "plan","quarterly","gates","page","scenario","cash","client","cost"
+   "plan","quarterly","gates","page","scenario","cash","cost","dates"
   ],"sections":[
    [1,1,"Annual and quarterly agency plan"],
    [10,2,"Trigger"],
    [17,2,"Steps"],
-   [50,2,"Template (the plan on four pages)"],
-   [56,2,"Quality gate"],
-   [65,2,"Traps"],
-   [73,2,"Choosing"]
+   [46,2,"Template (the plan on four pages)"],
+   [52,2,"Quality gate"],
+   [61,2,"Traps"],
+   [69,2,"Choosing"]
   ]},
   {"file":
    "culture.md",
-   "hash":"63c72b7bfb",
+   "hash":"ae13cd25c0",
    "tags":[
-   "client","rules","works","team","behaviours","culture","agent",
-   "blameless"
+   "client","rules","team","working","behaviours","culture","blameless",
+   "decisions"
   ],"sections":[
    [1,1,"Culture, rhythm and internal communication"],
-   [13,2,"Rule"],
-   [19,2,"Values as behaviours (example)"],
-   [31,2,"Blameless learning"],
-   [40,2,"The rhythm"],
-   [55,2,"Internal communication"],
-   [65,2,"Recognition"],
-   [72,2,"Remote and multi-office work"],
-   [82,2,"Traps"],
-   [90,2,"Choosing"]
+   [12,2,"Rule"],
+   [18,2,"Values as behaviours (example)"],
+   [30,2,"Blameless learning"],
+   [39,2,"The rhythm"],
+   [54,2,"Internal communication"],
+   [64,2,"Recognition"],
+   [71,2,"Remote and multi-office work"],
+   [81,2,"Traps"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1156,18 +1156,18 @@
   ]},
   {"file":
    "pay-and-incentives.md",
-   "hash":"2b8de5ba23",
+   "hash":"bc485335ae",
    "tags":[
-   "bands","bonus","role","person","cost","level","market","offer"
+   "bands","bonus","role","person","agency","cost","level","market"
   ],"sections":[
    [1,1,"Pay bands, bonus design and the review cycle"],
-   [14,2,"Rule"],
-   [23,2,"Building a band"],
-   [41,2,"Placing a person"],
-   [49,2,"Bonus design"],
-   [65,2,"Review cycle"],
-   [75,2,"Traps"],
-   [83,2,"Choosing"]
+   [16,2,"Rule"],
+   [25,2,"Building a band"],
+   [43,2,"Placing a person"],
+   [51,2,"Bonus design"],
+   [67,2,"Review cycle"],
+   [77,2,"Traps"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "rival-watch.md",
@@ -1302,19 +1302,19 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"a57884de05",
+   "hash":"48f02eeff4",
    "tags":[
    "price","sheet","package","costing","done","pricing","check","fixed"
   ],"sections":[
    [1,1,"Playbook: price an output package or hybrid fee"],
    [14,2,"Steps"],
-   [71,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [87,2,"Output"],
-   [91,2,"Failure modes"],
-   [97,2,"Effort"],
-   [102,2,"Choosing"],
-   [119,2,"Traps"]
+   [70,2,"Decision points"],
+   [80,2,"Quality gate"],
+   [86,2,"Output"],
+   [90,2,"Failure modes"],
+   [96,2,"Effort"],
+   [101,2,"Choosing"],
+   [118,2,"Traps"]
   ]},
   {"file":
    "client-report-review.md",
@@ -1423,9 +1423,9 @@
   ]},
   {"file":
    "monthly-agency-review.md",
-   "hash":"efa15b1683",
+   "hash":"d19afe9f20",
    "tags":[
-   "account","monthly","done","read","decisions","first","metric",
+   "account","monthly","done","read","first","decisions","metric",
    "review"
   ],"sections":[
    [1,1,"Playbook: run the monthly agency review"],
@@ -1455,20 +1455,20 @@
   ]},
   {"file":
    "org-design-and-succession.md",
-   "hash":"34f71309ea",
+   "hash":"d100336a76",
    "tags":[
-   "role","covers","client","bands","work","done","manager","senior"
+   "role","client","covers","bands","work","done","manager","senior"
   ],"sections":[
    [1,1,"Playbook: design the organisation, bands and succession"],
-   [13,2,"What a senior does and refuses"],
-   [23,2,"Steps: structure"],
-   [49,2,"Steps: salary bands"],
-   [66,2,"Steps: hiring decision"],
-   [83,2,"Steps: succession and key-person cover"],
-   [98,2,"Exits"],
-   [106,2,"Failure modes"],
-   [113,2,"Worked example: Sahaab and the Arabic-check risk"],
-   [122,2,"Output"]
+   [15,2,"What a senior does and refuses"],
+   [25,2,"Steps: structure"],
+   [51,2,"Steps: salary bands"],
+   [68,2,"Steps: hiring decision"],
+   [85,2,"Steps: succession and key-person cover"],
+   [100,2,"Exits"],
+   [108,2,"Failure modes"],
+   [115,2,"Worked example: Sahaab and the Arabic-check risk"],
+   [124,2,"Output"]
   ]},
   {"file":
    "partnerships-and-representation.md",
@@ -1522,26 +1522,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"a7faaf450d",
+   "hash":"8419762b27",
    "tags":[
-   "price","sheet","costing","client","owner's","package","never",
+   "price","costing","sheet","client","owner's","package","never",
    "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [29,2,"Steps"],
    [68,2,"Decision points"],
-   [85,2,"Services sold"],
-   [96,2,"Internal sheet"],
-   [103,2,"Sign off a request-routing"],
-   [114,2,"The small-client ladder"],
-   [144,3,"Equity for fees"],
-   [152,3,"Food and health claims at small scale"],
-   [163,3,"The reply"],
-   [169,2,"Quality gate"],
-   [176,2,"Output"],
-   [181,2,"Failure modes"],
-   [190,2,"Effort"],
-   [194,2,"Choosing"]
+   [86,2,"Services sold"],
+   [97,2,"Internal sheet"],
+   [104,2,"Sign off a request-routing"],
+   [115,2,"The small-client ladder"],
+   [145,3,"Equity for fees"],
+   [153,3,"Food and health claims at small scale"],
+   [164,3,"The reply"],
+   [170,2,"Quality gate"],
+   [177,2,"Output"],
+   [182,2,"Failure modes"],
+   [191,2,"Effort"],
+   [195,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1561,19 +1561,18 @@
   ]},
   {"file":
    "resources-and-capacity.md",
-   "hash":"740bf93000",
+   "hash":"2fc387384d",
    "tags":[
-   "capacity","hours","months","role","freelancer","plan","proposal",
-   "check"
+   "capacity","hours","check","load","months","plan","proposal","role"
   ],"sections":[
    [1,1,"Playbook: decide resources and capacity with operations"],
    [11,2,"Steps"],
-   [35,2,"Decision points"],
-   [46,2,"Capacity facts to keep"],
-   [54,2,"Quality gate"],
-   [59,2,"Output"],
-   [65,2,"Failure modes"],
-   [73,2,"Effort"]
+   [33,2,"Decision points"],
+   [41,2,"Capacity facts to keep"],
+   [49,2,"Quality gate"],
+   [54,2,"Output"],
+   [60,2,"Failure modes"],
+   [66,2,"Effort"]
   ]},
   {"file":
    "rooms-and-representation.md",
@@ -1645,9 +1644,9 @@
  {"dir":"templates","files":[
   {"file":
    "agency-scorecard.md",
-   "hash":"0221fe4f3c",
+   "hash":"43bdaa8924",
    "tags":[
-   "monthly","accounts","date","client","rows","agent","days","delivery"
+   "monthly","date","accounts","client","rows","agent","days","delivery"
   ],"sections":[
    [1,1,"Template: agency-scorecard"]
   ]},
@@ -1662,7 +1661,7 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"dfe278c873",
+   "hash":"b326663cd6",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
    "costed"

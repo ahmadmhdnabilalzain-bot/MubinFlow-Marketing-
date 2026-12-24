@@ -212,3 +212,28 @@ One entry a fault. Line numbers are those before the mend.
 
 - skills/uae-market/tone-imagery.md Ramadan greeting allowed before the month;
   now once the month is announced, never before.
+
+## Missed-kinds hunt, part 5
+
+- skills/trend-analyst/frameworks/ramadan-hours.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/trend-analyst/frameworks/ramadan-time.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/trend-analyst/frameworks/sensitivity-screen.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/trend-analyst/frameworks/series-join-and-post-mortem.md: 1 place(s)
+  brought to the settled rules (twelve missed kinds).
+- skills/trend-analyst/frameworks/speed-and-timing.md: 1 place(s) brought to
+  the settled rules (twelve missed kinds).
+- skills/trend-analyst/playbooks/moments-next-30-days.md: 1 place(s) brought
+  to the settled rules (twelve missed kinds).
+- skills/trend-analyst/playbooks/ride-a-trend.md: 1 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/trend-analyst/playbooks/set-a-trend.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/trend-analyst/uae.md: 1 place(s) brought to the settled rules (twelve
+  missed kinds).
+- skills/uae-market/arabic-web-typography.md: 2 place(s) brought to the
+  settled rules (twelve missed kinds).
+- skills/uae-market/tone-imagery.md: 1 place(s) brought to the settled rules
+  (twelve missed kinds).
