@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15667080
+   "bytes": 15667076
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -47335,9 +47335,9 @@
       "weight-ledger-from-teardowns.md": [
        "Weight ledger: read a page's bytes, then set ours",
        "Use when a rich page needs a budget, when a ref...",
-       "b283a67b7494c520",
+       "ba509763957faec0",
        "studies",
-       6342
+       6338
       ]
      }
     },
