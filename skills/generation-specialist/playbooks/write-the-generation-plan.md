@@ -10,7 +10,9 @@ prompt of every asset then, and a month's pieces of one kind are planned
 in one run ([a month in one run](plan-a-month-in-one-run.md)). No
 asset is made, and no paid request is submitted, until the
 `generation-plan` is signed and the client has accepted
-`agency-recommendation`.
+`agency-recommendation`. A film also needs the prepared list ([film
+method](../../media-generation/film-method.md)) and a complete guide
+record for its model (5ax, 5aw) before any paid request.
 
 ## Inputs
 
