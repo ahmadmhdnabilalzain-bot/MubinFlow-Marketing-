@@ -48,6 +48,10 @@ export const scenarioFaults = (s) => (s
   ? missing(s, SCENARIO_FIELDS, 'the scenario')
   : ['the piece has no scenario']);
 
+// a slide holds its words under the language keys, beside what it shows
+const slideWords = ({ picture, screen, monitors, people, ...words }) =>
+  words;
+
 /** The words and the pictures of a written piece, as the judge reads them
  * and as the verdict is tied to them. */
 export function madeOf(w) {
@@ -55,9 +59,10 @@ export function madeOf(w) {
   const slides = w.design?.slides ?? [];
   const script = { caption: w.caption, copy: w.design?.copy,
     lines: film.map((s) => [s.line, s.text]),
-    slides: slides.map((s) => s.copy), motion: w.motion };
+    slides: slides.map(slideWords), motion: w.motion };
   const shown = { picture: w.picture, scenes: film.map((s) => s.scene),
-    slides: slides.map((s) => s.picture) };
+    slides: slides.map((s) => ({ picture: s.picture, screen: s.screen,
+      monitors: s.monitors })) };
   return { script: JSON.parse(JSON.stringify(script)),
     shown: JSON.parse(JSON.stringify(shown)) };
 }

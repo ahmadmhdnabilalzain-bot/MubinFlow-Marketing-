@@ -182,3 +182,12 @@ test('a rivals study read but not answered sends the strategy back',
     await assert.rejects(chainSeats(ask).strategy({ brief: {},
       languages: ['en'], studies: { rivals: {} } }), /rivals all show/);
   });
+
+test('the judge reads every slide of a carousel', () => {
+  const w = { kind: 'carousel', caption: { en: 'c' }, design: {
+    copy: { en: { headline: 'cover' } },
+    slides: [{ en: { headline: 'second slide' }, picture: 'a sofa seam' }] } };
+  const { script, shown } = madeOf(w);
+  assert.equal(script.slides[0].en.headline, 'second slide');
+  assert.equal(shown.slides[0].picture, 'a sofa seam');
+});
