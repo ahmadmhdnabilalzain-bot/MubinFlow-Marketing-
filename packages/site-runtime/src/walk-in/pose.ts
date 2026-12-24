@@ -13,6 +13,8 @@ export interface Surface {
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Viewport { width: number; height: number }
 export interface Pose { position: Vec3; target: Vec3; up: Vec3 }
+/** How far in front of its resting place a screen is walked into. */
+export const FORWARD = 1.42;
 
 const add = (a: Vec3, b: Vec3, k: number): Vec3 =>
   [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
@@ -33,11 +35,27 @@ export function targetRect(viewWidth: number, aspect: number): Rect {
   return { x: 0, y: 0, w: viewWidth, h: viewWidth / aspect };
 }
 
-/** The part of the recess a picture covers without being stretched. */
-export function surfaceSize(imgW: number, imgH: number, recessW: number,
-  recessH: number): { width: number; height: number } {
-  const k = Math.min(recessW / imgW, recessH / imgH);
-  return { width: imgW * k, height: imgH * k };
+/** A part of a picture, as fractions of it, from its top left. */
+export interface Crop { x: number; y: number; w: number; h: number }
+
+/** The part a screen of `aspect` shows, never stretched: the close crop
+ * named by `focus`, or, with none, all it can cover from the top left,
+ * where a screen's reading starts (`object-fit: cover` at `0 0`). */
+export function cropOf(imgW: number, imgH: number, aspect: number,
+  focus: readonly [number, number, number] | null): Crop {
+  // a close crop keeps its width: past the foot the last row repeats
+  const w = focus ? Math.min(focus[2], 1) :
+    Math.min(1, (aspect * imgH) / imgW);
+  const h = (w * imgW) / (aspect * imgH);
+  if (!focus) return { w, h, x: 0, y: 0 };
+  return { w, h, x: Math.min(focus[0], 1 - w),
+    y: h > 1 ? focus[1] : Math.min(focus[1], 1 - h) };
+}
+
+export function mixCrop(a: Crop, b: Crop, t: number): Crop {
+  const m = (p: number, q: number) => p * (1 - t) + q * t;
+  return { x: m(a.x, b.x), y: m(a.y, b.y), w: m(a.w, b.w),
+    h: m(a.h, b.h) };
 }
 
 /** The camera, square to the screen, that draws it into `rect`. */

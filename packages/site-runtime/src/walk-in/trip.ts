@@ -2,7 +2,7 @@
 import { ease, mixPose } from "./rig";
 import type { Pose } from "./pose";
 
-export const TRAVEL_MS = 1150;
+export const TRAVEL_MS = 900;
 
 export interface Trip {
   leaf: number;
@@ -16,6 +16,9 @@ export interface Trip {
 export function step(trip: Trip, dt: number, rest: Pose): {
   pose: Pose; over: boolean } {
   trip.t = Math.min(1, Math.max(0, trip.t + (trip.dir * dt) / TRAVEL_MS));
-  return { pose: mixPose(rest, trip.end, ease(trip.t)),
+  // the aim runs ahead of the walk: the pressed screen is what the eye
+  // is on from the first moment
+  return { pose: mixPose(rest, trip.end, ease(trip.t),
+    1 - (1 - trip.t) ** 3),
     over: trip.t === (trip.dir === 1 ? 1 : 0) };
 }

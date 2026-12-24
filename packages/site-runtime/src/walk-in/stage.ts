@@ -4,19 +4,19 @@ import { Raycaster, Vector2 } from "three";
 import { leafMotion } from "./motion";
 import { arrivalPose, projectPoint, type Pose, type Rect,
   type Viewport } from "./pose";
-import { restCamera } from "./rest";
+import { oneLeaf, restCamera } from "./rest";
 import { orbit, place } from "./rig";
 import { step, type Trip } from "./trip";
 import { buildScene, type Built, type SceneFiles } from "./view";
-
-const FOV = 28;
 
 export interface StageOptions extends SceneFiles {
   calm: boolean;
   /** Where the folio may stand, in canvas pixels. */
   slot(): Rect;
   /** Name plates follow their leaf: canvas pixels. */
-  plate(leaf: number, x: number, y: number): void;
+  plate(leaf: number, x: number, y: number, turn: number): void;
+  /** Whether the outer leaves open as the visitor arrives. */
+  folded: boolean;
 }
 
 interface State {
@@ -34,27 +34,33 @@ interface State {
 function plates(o: StageOptions, b: Built, s: State): void {
   b.leaves.forEach((l, i) => {
     const f = l.surface;
-    const at = [0, 1, 2].map((k) => f.centre[k]! - f.up[k]! *
-      (l.recess / 2 + 0.17)) as [number, number, number];
-    o.plate(i, ...projectPoint(at, s.shown!, s.view, FOV));
+    // under the middle of the leaf, the same distance for each
+    const under = l.recess - f.height / 2 + 0.85;
+    const on = (along: number) => projectPoint([0, 1, 2].map((k) =>
+      f.centre[k]! + f.right[k]! * along - f.up[k]! * under) as
+      [number, number, number], s.shown!, s.view, b.view.fov);
+    const [ax, ay] = on(-1), [bx, by] = on(1);
+    o.plate(i, ...on(0), Math.atan2(by - ay, bx - ax));
   });
 }
 
 /** Returns one frame's drawing and the loop that keeps it going. */
 function animator(o: StageOptions, b: Built, s: State) {
-  const rest = restCamera(o.calm, FOV);
-  const motion = leafMotion(b.leaves, b.mirrored, o.calm);
+  const rest = restCamera(o.calm, b.view);
+  const motion = leafMotion(b.leaves, o.calm, o.folded);
   const pointer = new Vector2(), eased = new Vector2();
   function camera(dt: number, now: number): Pose {
-    eased.lerp(pointer, 0.06);
-    const sway = o.calm ? 0 : Math.sin(now / 3600) * 0.018;
-    const still = rest(o.slot(), s.view,
-      b.leaves[s.facing]!.surface.centre[0]);
-    const seen = orbit(still, sway - eased.x * 0.07,
-      0.045 + eased.y * 0.025);
+    // one movement at a time: the lean holds while a leaf answers
+    if (s.hovered === null) eased.lerp(pointer, 0.06);
+    // a very slow drift, until there is a pointer to lean with
+    const sway = o.calm || pointer.lengthSq() ? 0 :
+      Math.sin(now / 3600) * 0.018;
+    const still = rest(o.slot(), s.view, b.leaves[s.facing]!.surface);
+    const seen = orbit(still, sway - eased.x * 0.12, eased.y * 0.03);
     const trip = s.trip;
     if (!trip) return seen;
     const at = step(trip, dt, seen);
+    b.leaves[trip.leaf]!.open(trip.t);
     if (at.over) {
       s.trip = null;
       s.inside = trip.dir === 1;
@@ -66,7 +72,8 @@ function animator(o: StageOptions, b: Built, s: State) {
     const dt = Math.min(64, now - (s.last || now));
     s.last = now;
     motion(dt, { facing: s.facing, hovered: s.hovered,
-      travelling: s.trip?.leaf ?? null, inside: s.inside });
+      travelling: s.trip?.leaf ?? null, inside: s.inside,
+      middle: oneLeaf(s.view) });
     s.shown = camera(dt, now);
     place(b.camera, s.shown);
     b.renderer.render(b.scene, b.camera);
@@ -81,7 +88,7 @@ function animator(o: StageOptions, b: Built, s: State) {
     s.last = 0;
     s.raf = requestAnimationFrame(loop);
   };
-  return { wake, pointer };
+  return { wake, pointer, through: motion.through };
 }
 
 // the canvas scrolls away with the opening: window to canvas
@@ -111,8 +118,11 @@ function pointing(o: StageOptions, b: Built, s: State, sway: Vector2) {
 function walking(o: StageOptions, b: Built, s: State, wake: () => void) {
   const walk = (leaf: number, rect: Rect, dir: 1 | -1, from: number) =>
     new Promise<void>((done) => {
-      const end = arrivalPose(b.leaves[leaf]!.surface,
-        { ...rect, y: rect.y - top(o) }, s.view, FOV);
+      // the screen covers the top of the page's picture, at its width
+      const face = b.leaves[leaf]!.surface;
+      const end = arrivalPose(face, { x: rect.x, y: rect.y - top(o),
+        w: rect.w, h: rect.w * face.height / face.width }, s.view,
+        b.view.fov);
       s.trip = { leaf, t: from, dir, end, done };
       wake();
     });
@@ -132,11 +142,11 @@ function walking(o: StageOptions, b: Built, s: State, wake: () => void) {
 }
 
 export async function createStage(o: StageOptions) {
-  const b = await buildScene(o, FOV);
+  const b = await buildScene(o);
   const s: State = { view: { width: 1, height: 1 }, facing: 0,
     hovered: null, inside: false, trip: null, frames: 0, raf: 0,
     last: 0, shown: null };
-  const { wake, pointer } = animator(o, b, s);
+  const { wake, pointer, through } = animator(o, b, s);
   return {
     ...pointing(o, b, s, pointer),
     ...walking(o, b, s, wake),
@@ -152,7 +162,11 @@ export async function createStage(o: StageOptions) {
     /** For the proof: what the scene is doing. */
     state: () => ({ inside: s.inside, frames: s.frames,
       travelling: s.trip !== null, facing: s.facing, hovered: s.hovered,
-      memory: { ...b.renderer.info.memory } }),
+      memory: { ...b.renderer.info.memory },
+      drawn: { ...b.renderer.info.render },
+      leaves: b.leaves.map((l, i) => ({ scale: l.group.scale.x,
+        turn: l.group.quaternion.angleTo(l.turned),
+        screen: through(i) })) }),
     destroy() {
       cancelAnimationFrame(s.raf);
       return b.destroy();

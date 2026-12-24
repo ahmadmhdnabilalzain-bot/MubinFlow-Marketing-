@@ -37,7 +37,8 @@ export function screenOf(page, lang, ctx) {
     ?? Object.keys(ctx.screens)[0];
   // only a capture made in Arabic is read from its right-hand side
   return id ? { ...screenIn(ctx, id, lang),
-    rtl: lang === 'ar' && Boolean(ctx.screens[`${id}-ar`]) } : null;
+    rtl: lang === 'ar' && ctx.screensLanguage !== 'en'
+      && Boolean(ctx.screens[`${id}-ar`]) } : null;
 }
 
 /** The head fields of a page's card, for the technical layer. */

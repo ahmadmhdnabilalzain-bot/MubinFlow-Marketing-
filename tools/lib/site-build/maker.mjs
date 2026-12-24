@@ -35,6 +35,7 @@ import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
 import { prepareMedia } from './media.mjs';
 import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
+import { screenLanguageFaults } from './pages/panel.mjs';
 import { filedStories, prepareStories, storyFaults }
   from './story/file.mjs';
 
@@ -121,6 +122,8 @@ const preparedScreens = async (out, whole, ids, captures) => typed(
  * out, cache, ask, check (a page's gates), textCheck (the words' gates),
  * origin, brand, hero, board, qa, layout, harden }. */
 export async function buildSite(d) {
+  const wrong = screenLanguageFaults(d.order);
+  if (wrong.length) return { ok: false, code: 'failed', faults: wrong };
   const brief = docOf(d.order, 'website-brief', d.read);
   const filed = withWording(docOf(d.order, 'website-copy', d.read),
     d.order);
@@ -142,6 +145,7 @@ export async function buildSite(d) {
     icon: iconSource(d.order, d.brandDir, d.concept),
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
+    screensLanguage: d.order.screensLanguage,
     captures: d.order.screenAssets ?? [], facts: factsOf(d.order),
     onFile: onFileOf(d.order),
     social: d.order.socialLinks,
@@ -161,7 +165,8 @@ export async function buildSite(d) {
   const stories = filedStories(base.captures);
   const unfiled = storyFaults(stories);
   if (unfiled.length) return { ok: false, code: 'failed', faults: unfiled };
-  const told = await prepareStories(d.out, stories);
+  const told = await prepareStories(d.out, stories,
+    d.order.screensLanguage);
   if (told.faults.length) {
     return { ok: false, code: 'failed', faults: told.faults };
   }

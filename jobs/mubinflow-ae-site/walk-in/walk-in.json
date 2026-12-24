@@ -1,6 +1,8 @@
 {
  "brand": "MubinFlow",
  "headline": "Complete business systems built for the work you do.",
+ "note": "MubinFlow demo: fictional data",
+ "thread": true,
  "lead": "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic.",
  "colours": {
   "ink": "#10151C",
@@ -11,61 +13,70 @@
  "links": [
   {
    "label": "Start Marketing",
-   "href": "#/marketing"
+   "href": "marketing.html",
+   "kind": "button"
   },
   {
    "label": "Book a demo",
-   "href": "#contact"
-  },
-  {
-   "label": "Book a walkthrough",
-   "href": "#contact"
+   "href": "contact.html",
+   "kind": "outline"
   }
  ],
- "contact": "Ask us for a demo of the system built for your work.",
  "model": "../../../packages/site-runtime/src/walk-in/assets/folio.glb",
  "leaves": [
   {
    "id": "insurance-brokers",
    "name": "MubinFlow - Insurance Brokers",
-   "summary": "One system for an insurance brokerage, from the first quote to renewal.",
-   "points": [
-    "Quotes, policies, renewals and claims in one place",
-    "A portal for each client",
-    "English and Arabic"
-   ],
+   "page": "insurance-brokers.html",
    "screen": {
-    "wide": "screens/broker-home.webp",
-    "narrow": "screens/broker-home-phone.webp"
+    "file": "screens/broker-home.webp",
+    "focus": [
+     0.156,
+     0.037,
+     0.66
+    ]
    }
   },
   {
    "id": "marketing",
    "name": "MubinFlow - Marketing",
-   "summary": "Marketing work from the order to the report.",
-   "points": [
-    "Order, concepts and approvals on one timeline",
-    "A content calendar and results",
-    "English and Arabic"
-   ],
+   "page": "marketing.html",
    "screen": {
-    "wide": "screens/marketing-concepts.webp",
-    "narrow": "screens/marketing-concepts-phone.webp"
+    "file": "screens/marketing-home.jpg",
+    "focus": [
+     0.09,
+     0,
+     0.82
+    ]
    }
   },
   {
    "id": "projects",
    "name": "MubinFlow - Projects",
-   "summary": "For developers and their consultants, from design to handover.",
-   "points": [
-    "Drawings, submittals and site questions",
-    "Meetings, reviews and signatures",
-    "English and Arabic"
-   ],
+   "page": "projects.html",
    "screen": {
-    "wide": "screens/projects-project-home.webp",
-    "narrow": "screens/projects-project-home-phone.webp"
+    "file": "screens/projects-project-home.webp",
+    "focus": [
+     0.19,
+     0.075,
+     0.47
+    ]
    }
+  }
+ ],
+ "wordmark": "brand/mubinflow-wordmark-paper.svg",
+ "fonts": [
+  {
+   "weight": 400,
+   "file": "brand/inter-400.woff2"
+  },
+  {
+   "weight": 500,
+   "file": "brand/inter-500.woff2"
+  },
+  {
+   "weight": 600,
+   "file": "brand/inter-600.woff2"
   }
  ]
 }

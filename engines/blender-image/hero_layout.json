@@ -1,0 +1,20 @@
+{
+ "about": "Traced from the picked picture, in its pixels at 2576x1449",
+ "size": [2576, 1449],
+ "lens_degrees": 28,
+ "leaves": [
+  {"corners": [[335, 583], [955, 712], [932, 1290], [250, 1192]],
+   "turn": 20, "screen": "insurance-brokers/broker-home.webp",
+    "crop": [0.156, 0.037, 0.66]},
+  {"corners": [[968, 711], [1610, 711], [1632, 1292], [946, 1292]],
+   "turn": 0, "screen": "marketing/marketing-home.jpg",
+    "crop": [0.09, 0.0, 0.82]},
+  {"corners": [[1622, 712], [2252, 583], [2327, 1205], [1645, 1290]],
+   "turn": -20, "screen": "projects/projects-project-home.png",
+    "crop": [0.19, 0.075, 0.47], "rest": "engraved"}
+ ],
+ "slots": [0, 2],
+ "notch": 1,
+ "frame": [250, 583, 2327, 1365],
+ "hinges": [[958, 818], [944, 1170], [1618, 818], [1632, 1170]]
+}

@@ -96,12 +96,12 @@ async function sizes(out, from, name, crop) {
 const arabic = (dir, id) => found(dir, `${id}-ar`)
   ?? found(dir, `${id.replace(/-phone$/, '')}-ar-phone`);
 
-async function screens(out, s) {
+async function screens(out, s, only) {
   const all = {};
   for (const id of idsOf(s)) {
     const { from, crop, cropAr } = source(s, id);
     const en = await sizes(out, found(s.dir, from), id, crop);
-    const local = arabic(s.dir, from);
+    const local = only === 'en' ? null : arabic(s.dir, from);
     all[id] = { en, ar: local
       ? await sizes(out, local, `${id}-ar`, cropAr) : en };
   }
@@ -119,11 +119,11 @@ const hollow = (s, pictures) => Object.entries(pictures).flatMap(([id, p]) =>
 
 /** { stories: { product name: story with its pictures under `out` },
  * faults: the screens too empty to show }. */
-export async function prepareStories(out, stories) {
+export async function prepareStories(out, stories, screensLanguage) {
   const all = {};
   const faults = [];
   for (const s of stories) {
-    const pictures = await screens(out, s);
+    const pictures = await screens(out, s, screensLanguage);
     faults.push(...hollow(s, pictures));
     all[s.product] = { ...s, pictures };
   }

@@ -4,11 +4,12 @@ import { Vector3, type PerspectiveCamera } from "three";
 import type { Pose } from "./pose";
 
 export const ease = (t: number): number =>
-  t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 
-export function mixPose(a: Pose, b: Pose, t: number): Pose {
+export function mixPose(a: Pose, b: Pose, t: number,
+  aim = t): Pose {
   const v = (p: readonly [number, number, number]) => new Vector3(...p);
-  const target = v(a.target).lerp(v(b.target), t);
+  const target = v(a.target).lerp(v(b.target), aim);
   const from = v(a.position).sub(v(a.target)),
     to = v(b.position).sub(v(b.target));
   const d = from.length() * (to.length() / from.length()) ** t;

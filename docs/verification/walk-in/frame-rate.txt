@@ -1,0 +1,18 @@
+Frames a second of the walk-in folder, measured 24 Dec 2026 in headless
+Chromium drawing in software (SwiftShader, 4 cores, no graphics card).
+These are not figures for a real laptop or phone: that is unproved.
+
+laptop view 1440x900, no throttle        7.1
+laptop view 1440x900, processor 4x slow  5.5
+phone view 390x844, processor 4x slow   12.8
+
+What the page costs, counted on the trial folder (24 Dec 2026). Counts do
+not depend on the machine's drawing speed. Starting budget for one model
+(tools/lib/asset-3d/budgets.mjs): 40,000 triangles, 1.5 MB, 8 materials.
+
+triangles drawn a frame   laptop 37,222   phone 20,328
+draw calls a frame        laptop 74       phone 38
+model file                1.38 MB, 2 materials
+textures on the card      about 40 MB (model) and up to 83 MB (screens,
+                          with mipmaps): high for an older phone
+page scripts run          about 0.4 s of main thread in the first load

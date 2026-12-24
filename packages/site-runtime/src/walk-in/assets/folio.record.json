@@ -1,6 +1,6 @@
 {
  "file": "folio.glb",
- "made_by": "engines/blender-image/folio.py",
+ "made_by": "engines/blender-image/hero_export.py",
  "tool": "Blender (bpy 5.3.0)",
  "licence": "our own work",
  "checks": "tools/lib/model-checks.mjs: no problems"

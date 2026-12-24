@@ -1,10 +1,11 @@
-// Joins the page, the scene and the address.
+// Joins the page, the scene and the way to each product's page.
 import { pixelRatioCap, detectEnv } from "../capabilities";
-import { createFlow, slugOfHash, type Flow } from "./flow";
-import { createStage, type Stage } from "./stage";
 import { listen } from "./input";
-import { openPage, closePage } from "./inside";
+import { PAGE_ASPECT } from "./model";
+import { targetRect } from "./pose";
 import type { WalkInSpec } from "./spec";
+import { createStage, type Stage } from "./stage";
+import { createWalk, type Walk } from "./walk";
 
 export interface WalkInFiles {
   glb: ArrayBuffer;
@@ -14,12 +15,38 @@ export interface WalkInFiles {
 export interface WalkInView {
   root: HTMLElement;
   stage: Stage | null;
-  flow: Flow;
+  walk: Walk;
   destroy(): void;
 }
 
 const all = <T extends Element>(s: string): T[] =>
   [...document.querySelectorAll<T>(s)];
+
+function placer(root: HTMLElement) {
+  const slot = root.querySelector<HTMLElement>(".wi-slot")!;
+  const canvas = root.querySelector("canvas")!;
+  const plates = all<HTMLElement>(".wi-leaf");
+  return {
+    canvas,
+    slot: () => {
+      const r = slot.getBoundingClientRect();
+      const y = r.y - canvas.getBoundingClientRect().y;
+      return { x: r.x, y, w: r.width, h: r.height };
+    },
+    plate: (i: number, x: number, y: number, turn: number) => {
+      plates[i]!.style.transform =
+        `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ` +
+        `translate(-50%, -50%) rotate(${turn.toFixed(4)}rad)`;
+    },
+  };
+}
+
+/** The leaves open once in a visit, not on every way back. */
+function firstVisit(): boolean {
+  const seen = sessionStorage.getItem("walk-in-opened") !== null;
+  sessionStorage.setItem("walk-in-opened", "1");
+  return !seen;
+}
 
 async function stageFor(spec: WalkInSpec, files: WalkInFiles,
   root: HTMLElement): Promise<Stage | null> {
@@ -28,31 +55,14 @@ async function stageFor(spec: WalkInSpec, files: WalkInFiles,
     root.classList.remove("wi-3d");
     return null;
   }
-  // the words are painted before the scene's heavy work begins
-  await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
-  const narrow = env.width / window.innerHeight < 0.9;
-  const slot = root.querySelector<HTMLElement>(".wi-slot")!;
-  const plates = all<HTMLElement>(".wi-leaf");
   root.classList.add("wi-3d");
   try {
-    return await createStage({
-      canvas: root.querySelector("canvas")!, glb: files.glb,
-      screens: spec.leaves.map((l) => files.pictures[
-        narrow ? l.screen.narrow : l.screen.wide]!),
-      colours: spec.colours, pixelRatio: pixelRatioCap(env),
-      calm: env.reducedMotion,
-      slot: () => {
-        const r = slot.getBoundingClientRect();
-        const y = r.y - root.querySelector("canvas")!
-          .getBoundingClientRect().y;
-        return { x: r.x, y, w: r.width, h: r.height };
-      },
-      plate: (i, x, y) => {
-        plates[i]!.style.transform =
-          `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ` +
-          "translate(-50%, -50%)";
-      },
-    });
+    return await createStage({ ...placer(root), glb: files.glb,
+      screens: spec.leaves.map((l) => ({
+        url: files.pictures[l.screen.file]!, focus: l.screen.focus })),
+      pixelRatio: pixelRatioCap(env), paper: spec.colours.paper,
+      folded: firstVisit(),
+      calm: env.reducedMotion });
   } catch (error) {
     // the plain page stays; the reason is logged for whoever runs it
     console.error("walk-in: the 3D could not start", error);
@@ -61,11 +71,56 @@ async function stageFor(spec: WalkInSpec, files: WalkInFiles,
   }
 }
 
-function mark(leaf: number | null): void {
-  all<HTMLElement>(".wi-leaf").forEach((el, i) => {
-    el.classList.toggle("on", i === leaf);
-    el.classList.toggle("off", leaf !== null && i !== leaf);
+function mark(leaf: number): void {
+  all<HTMLElement>(".wi-leaf").forEach((el, i) =>
+    el.classList.toggle("on", i === leaf));
+}
+
+function walkOf(spec: WalkInSpec, root: HTMLElement,
+  stage: Stage | null): Walk {
+  // the page's picture: the window's width, at its top
+  const rect = () => targetRect(document.documentElement.clientWidth,
+    PAGE_ASPECT);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let turn = 0;
+  return createWalk(spec.leaves.length, {
+    enter(i) {
+      delete root.dataset.leaving;
+      if (!stage || calm) return Promise.resolve();
+      turn++;
+      root.dataset.inside = String(i);
+      return stage.enter(i, rect(), false);
+    },
+    leave(i) {
+      const mine = ++turn;
+      delete root.dataset.inside;
+      root.dataset.leaving = "";
+      void Promise.resolve(stage?.leave(i, rect())).then(() => {
+        if (mine === turn) delete root.dataset.leaving;
+      });
+    },
+    face: (i) => { stage?.face(i); mark(i); },
+    open(i) {
+      // so that the browser's back comes back to this panel
+      history.replaceState({ walkIn: i }, "");
+      location.assign(spec.leaves[i]!.page);
+    },
   });
+}
+
+/** The panel to come back to, when this visit has been here before. */
+function returned(): number | null {
+  const at = (history.state as { walkIn?: unknown } | null)?.walkIn;
+  return typeof at === "number" ? at : null;
+}
+
+function comeBack(walk: Walk, count: number, ids: string[]): void {
+  const leaf = returned();
+  const named = ids.indexOf(location.hash.slice(1));
+  if (leaf !== null && leaf < count) {
+    history.replaceState(null, "");
+    walk.back(leaf);
+  } else if (named > 0) walk.show(named);
 }
 
 export async function mountWalkIn(spec: WalkInSpec,
@@ -73,23 +128,19 @@ export async function mountWalkIn(spec: WalkInSpec,
   const root = document.querySelector<HTMLElement>("[data-walk-in]")!;
   const stage = await stageFor(spec, files, root);
   history.scrollRestoration = "manual";
-  const flow = createFlow(spec.leaves.map((l) => l.id), {
-    go: (hash) => {
-      history.pushState(null, "", hash);
-      flow.route(slugOfHash(hash));
-    },
-    back: () => history.back(),
-    enter: (i, instant) => void openPage(root, stage, i, instant),
-    leave: (i) => void closePage(root, stage, i),
-    face: (i) => { stage?.face(i); mark(i); },
-  });
+  const walk = walkOf(spec, root, stage);
   mark(0);
-  const stop = listen({ root, stage, flow, mark,
+  root.dataset.ready = stage ? "3d" : "plain";
+  const stop = listen({ root, stage, walk, mark,
     count: spec.leaves.length });
-  flow.route(slugOfHash(location.hash), true);
+  const ids = spec.leaves.map((l) => l.id);
+  comeBack(walk, ids.length, ids);
+  // a page kept whole by the browser comes back as it was left
+  addEventListener("pageshow", (e) => {
+    if (e.persisted) comeBack(walk, ids.length, ids);
+  });
   const destroy = (): void => { stop(); stage?.destroy(); };
   addEventListener("pagehide", (e) => { if (!e.persisted) destroy(); },
     { once: true });
-  root.dataset.ready = stage ? "3d" : "plain";
-  return { root, stage, flow, destroy };
+  return { root, stage, walk, destroy };
 }
