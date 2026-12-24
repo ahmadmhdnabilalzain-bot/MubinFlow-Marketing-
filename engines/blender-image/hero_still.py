@@ -15,6 +15,7 @@ sys.path.append(HERE)
 from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
 from hero_light import light, material, shine  # noqa: E402
+from hero_light import gold  # noqa: E402
 
 def detail(i, spec, plan, w, h, mats):
     """The finger slot in an outer frame, the notch under the middle."""
@@ -76,9 +77,9 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.1, 0.1, 0.104), 0.5),
+    mats = {"metal": material("metal", (0.07, 0.07, 0.074), 0.46),
             "edge": material("edge", (0.42, 0.43, 0.45), 0.34),
-            "hinge": material("hinge", (0.24, 0.245, 0.255), 0.48),
+            "hinge": material("hinge", (0.2, 0.2, 0.21), 0.42),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
@@ -94,6 +95,7 @@ def build(shots, samples, width):
                                   mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
     light(low - 0.04)
+    gold(made[0]["parts"])
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = samples

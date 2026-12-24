@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
 
-THICK, RIM = 0.34, 0.25
+THICK, RIM = 0.34, 0.29
 
 
 def rounded(w, h, r, seg=10):
@@ -159,10 +159,10 @@ def cylinder(name, radius, z0, z1, mat):
     return link(name, mesh)
 
 
-def screw(name, mat, dark):
+def screw(name, mat, dark, size=1.35):
     """A button screw head with its socket, facing the camera."""
     def circle(r):
-        return [(r * math.cos(a), r * math.sin(a)) for a in
+        return [(size * r * math.cos(a), size * r * math.sin(a)) for a in
                 (2 * math.pi * i / 32 for i in range(32))]
     profile = [(0.05, 0.0), (0.052, -0.01), (0.046, -0.019),
                (0.034, -0.024), (0.022, -0.022), (0.018, -0.012)]
@@ -176,13 +176,13 @@ def hinge(name, x, z, y, metal, dark):
     """A small plate hinge: two screwed plates and a knuckled barrel."""
     parts = []
     for side in (-1, 1):
-        plate = slab(f"{name}p{side}", 0.22, 0.66, 0.05, 0, 0.035, 0.01,
+        plate = slab(f"{name}p{side}", 0.27, 0.74, 0.05, 0, 0.035, 0.01,
                      metal)
-        plate.location = (x + side * 0.15, y - 0.04, z)
+        plate.location = (x + side * 0.175, y - 0.04, z)
         parts.append(plate)
         for k in (-0.22, 0.22):
             head = screw(f"{name}s{side}{k}", metal, dark)
-            head.location = (x + side * 0.15, y - 0.045, z + k)
+            head.location = (x + side * 0.175, y - 0.045, z + k * 1.15)
             parts.append(head)
     for k in range(3):
         pin = cylinder(f"{name}k{k}", 0.045, -0.33 + k * 0.224,

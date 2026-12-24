@@ -217,3 +217,11 @@ describe("the words on the opening", () => {
     expect(html).toMatch(/Go<svg class="wi-arrow"[^>]*aria-hidden="true"/);
   });
 });
+
+describe("the thread beside the wordmark", () => {
+  it("is drawn only for a brand that asks for it", () => {
+    const html = pageHtml(parseWalkIn({ ...spec(), thread: true }));
+    expect(html).toContain('<svg class="wi-thread"');
+    expect(pageHtml(parseWalkIn(spec()))).not.toContain("wi-thread");
+  });
+});

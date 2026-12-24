@@ -2,6 +2,7 @@
  "brand": "MubinFlow",
  "headline": "Complete business systems built for the work you do.",
  "note": "MubinFlow demo: fictional data",
+ "thread": true,
  "lead": "One family for insurance brokerages, marketing teams, and developers with their consultants. Each system covers the work of its sector, in English and Arabic.",
  "colours": {
   "ink": "#10151C",
@@ -46,11 +47,11 @@
    "name": "MubinFlow - Marketing",
    "page": "marketing.html",
    "screen": {
-    "file": "screens/marketing-month.webp",
+    "file": "screens/marketing-dashboard.png",
     "focus": [
+     0.194,
      0,
-     0,
-     1
+     0.612
     ]
    }
   },

@@ -27,17 +27,21 @@ const links = (s: WalkInSpec): string => s.links.map((l) =>
 const note = (s: WalkInSpec): string =>
   s.note === undefined ? "" : `<p class="wi-note">${esc(s.note)}</p>`;
 
+const THREAD = '<svg class="wi-thread" viewBox="0 0 170 80" ' +
+  'aria-hidden="true"><path d="M4 14H120Q152 14 152 46V76" fill="none" ' +
+  'stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/></svg>';
+
 const brand = (s: WalkInSpec): string => s.wordmark ?
   `<img src="${esc(s.wordmark)}" alt="${esc(s.brand)}">` : esc(s.brand);
 
 export function pageHtml(s: WalkInSpec): string {
   // the 3D layout is set before first paint, so nothing jumps later
-  return `<main class="wi" data-walk-in>
+  return `<main class="wi${s.thread ? " wi-warm" : ""}" data-walk-in>
 <script>if(window.WebGL2RenderingContext)
 document.currentScript.parentElement.classList.add("wi-3d")</script>
 <section class="wi-opening"><div class="wi-pin">
 <canvas class="wi-canvas" aria-hidden="true"></canvas>
-<header class="wi-head"><p class="wi-brand">${brand(s)}</p>
+<header class="wi-head"><p class="wi-brand">${brand(s)}${s.thread ? THREAD : ""}</p>
 <div class="wi-intro"><h1>${esc(s.headline)}</h1>
 <div><p class="wi-lead">${esc(s.lead)}</p>
 <nav class="wi-links" aria-label="Actions">${links(s)}</nav></div></div>

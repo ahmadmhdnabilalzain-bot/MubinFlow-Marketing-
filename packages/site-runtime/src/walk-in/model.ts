@@ -13,6 +13,9 @@ import type { Focus } from "./spec";
 /** The shape of the picture at the top of a product page. */
 export const PAGE_ASPECT = 1.6;
 
+/** How far the glass comes forward on the way in: past the hinges. */
+const CLEAR = 1.4;
+
 export interface Leaf {
   group: Object3D;
   /** The leaf's turn at rest. */
@@ -71,17 +74,16 @@ type Shot = Awaited<ReturnType<typeof texture>>;
 
 export interface Screen { url: string; focus: Focus }
 
-/** The glass grows or shrinks at its foot, from its own shape to the
- * page picture's, so the hand-over has no jump. */
+/** The glass widens from its own shape to the page picture's, coming
+ * clear of the frame, so the hand-over has no jump and no bare foot. */
 function opener(screen: Mesh, shot: Shot, w: number, h: number,
   focus: Focus) {
   const { map, width, height } = shot;
   const drawn = height / (map.image as HTMLCanvasElement).height;
   return (t: number): void => {
     const aspect = w / h + (PAGE_ASPECT - w / h) * t;
-    const tall = w / aspect;
-    screen.scale.y = tall / h;
-    screen.position.y = (h - tall) / 2;
+    screen.scale.x = (h * aspect) / w;
+    screen.position.z = 0.02 + CLEAR * Math.min(1, t * 3);
     const a = cropOf(width, height, aspect, focus),
       b = cropOf(width, height, aspect, null);
     const mix = (p: number, q: number) => p + (q - p) * t;
@@ -96,12 +98,22 @@ function surfaceOf(mark: Object3D, w: number, h: number): Surface {
   const q = mark.getWorldQuaternion(new Quaternion());
   const axis = (x: number, y: number, z: number) =>
     new Vector3(x, y, z).applyQuaternion(q);
-  const tall = w / PAGE_ASPECT;
   const centre = mark.getWorldPosition(new Vector3())
-    .addScaledVector(axis(0, 1, 0), (h - tall) / 2);
+    .addScaledVector(axis(0, 0, 1), 0.02 + CLEAR);
   return { centre: centre.toArray(), right: axis(1, 0, 0).toArray(),
     up: axis(0, 1, 0).toArray(), normal: axis(0, 0, 1).toArray(),
-    width: w, height: tall };
+    width: h * PAGE_ASPECT, height: h };
+}
+
+/** Small text on a turned screen blurs in a full mipmap step: read one
+ * a little finer than the graphics card would pick. */
+function sharp(m: MeshBasicMaterial): MeshBasicMaterial {
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <map_fragment>",
+      "diffuseColor *= texture2D(map, vMapUv, -0.9);");
+  };
+  return m;
 }
 
 /** The baked parts of one leaf, drawn as they were rendered. */
@@ -129,9 +141,8 @@ async function leafOf(root: Object3D, i: number, from: Screen,
   const shot = await texture(from.url, look.aniso, look.paper, w / h,
     from.focus);
   const map = shot.map;
-  const glass = new MeshBasicMaterial({ map, toneMapped: false });
+  const glass = sharp(new MeshBasicMaterial({ map, toneMapped: false }));
   const screen = new Mesh(rounded(w, h, 0.1), glass);
-  screen.position.z = 0.02;
   mark.add(screen);
   const open = opener(screen, shot, w, h, from.focus);
   open(0);

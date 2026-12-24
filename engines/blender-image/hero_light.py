@@ -102,3 +102,13 @@ def light(floor_z):
     area("cool", (0.5, 0.68, 1.0), 1000, (3, 9), (-17, -7, 3))
     area("top", (1.0, 0.97, 0.93), 600, (20, 3), (0, -6, 12))
     area("front", (0.85, 0.88, 0.95), 350, (16, 6), (-3, -22, 3))
+
+
+def gold(receivers):
+    """The warm light on the left frame's edges, and on nothing else."""
+    lamp = area("gold", (1.0, 0.64, 0.28), 700, (1.5, 9), (-1, -5, 7),
+                (-9, 0, -2))
+    group = bpy.data.collections.new("gold")
+    for obj in receivers:
+        group.objects.link(obj)
+    lamp.light_linking.receiver_collection = group

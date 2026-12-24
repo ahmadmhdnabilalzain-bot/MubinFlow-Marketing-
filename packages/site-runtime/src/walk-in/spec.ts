@@ -23,6 +23,8 @@ export interface WalkInSpec {
   wordmark?: string;
   /** Said under the screens, as the rule on example figures asks. */
   note?: string;
+  /** A thread of the accent beside the wordmark, and its warm glow. */
+  thread?: boolean;
   fonts: { weight: number; file: string }[];
   links: { label: string; href: string; kind: LinkKind }[];
   /** The folio model, a glb file. */
@@ -109,6 +111,7 @@ export function parseWalkIn(v: unknown): WalkInSpec {
     brand: text(o.brand, "brand"), headline: text(o.headline, "headline"),
     lead: text(o.lead, "lead"), model: text(o.model, "model"),
     ...(o.note === undefined ? {} : { note: text(o.note, "note") }),
+    ...(o.thread === true ? { thread: true } : {}),
     ...(o.wordmark === undefined ? {} :
       { wordmark: text(o.wordmark, "wordmark") }),
     fonts: fontsOf(o.fonts),
