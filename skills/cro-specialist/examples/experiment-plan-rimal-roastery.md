@@ -126,5 +126,5 @@
 |----|-------------------|----|
 | `web-developer` | builds the variant, split and events | 2027-01-08 |
 | `ppc-specialist` | holds campaign changes on the five pages | 2027-02-01 |
-| Client (own sends) | keeps sends equal across arms | 2027-02-01 |
+| `crm-email-specialist` | notes the client's own send dates | 2027-02-01 |
 | `marketing-analyst` | confirms events; runs sample-ratio check | 2027-01-14 |

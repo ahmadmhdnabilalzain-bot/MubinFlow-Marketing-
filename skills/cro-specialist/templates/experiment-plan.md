@@ -109,7 +109,7 @@ found, or "Not applicable:" and why.
 |----|-------------------|----|
 | `web-developer` | builds and checks variant, split, events | date |
 | `ppc-specialist` | holds ad and budget changes on tested pages | date |
-| Client (own sends) | holds sends that touch the test | date |
+| `crm-email-specialist` | notes the client's own sends on tested pages | date |
 | `marketing-analyst` | confirms events; runs sample-ratio check | date |
 | `copywriter` | writes the variant copy | date |
 | `graphic-designer` | makes the variant design | date |
