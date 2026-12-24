@@ -10,6 +10,7 @@ import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
 import { warnOver } from './size-warn.mjs';
+import { CARD_ASK, cardMomentFaults } from './opening-moments.mjs';
 
 /** The spend step of the writers (its own line on the job's usage). */
 export const STEP_CARDS = 'concept-cards';
@@ -49,7 +50,7 @@ export const writerSystem = (seat) => 'You are a senior art director '
 export const writerTask = (sheet, seat) => `${sheet}\n\n## Your lens: `
   + `${seat.lens}\n${seat.angle}\n\nAnswer JSON only: {"cards": [ ${
     PER_WRITER} objects, each with exactly the keys ${FIELDS.join(', ')}, `
-  + `every value a string ]}. ${SUITS_ASK}`;
+  + `every value a string ]}. ${SUITS_ASK}${CARD_ASK}`;
 
 /** The four cards out of a writer's text, or a thrown reason. */
 export function parseCards(text) {
@@ -70,6 +71,8 @@ export function parseCards(text) {
     if (!SUITS.includes(c.suits.trim())) {
       throw new Error(`a card suits none of ${SUITS.join(', ')}`);
     }
+    const unnamed = cardMomentFaults(c.motion);
+    if (unnamed.length) throw new Error(unnamed.join('; '));
     return Object.fromEntries(FIELDS.map((f) => [f, c[f].trim()]));
   });
 }

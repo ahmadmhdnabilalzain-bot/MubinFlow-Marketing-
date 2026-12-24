@@ -51,7 +51,7 @@ import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
-import { studiesFor } from './studies-choice.mjs';
+import { lookFor } from './studies-choice.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -238,7 +238,7 @@ export function buildMaker(deps = {}) {
     const opening = await openingFor(ctx, deps, ACTIONS);
     if (opening.refusal) return opening.refusal;
     // the studied moves reach the builder and, with it, its review
-    const studied = await studiesFor(ctx, deps, 'build');
+    const studied = await lookFor(ctx, deps, 'build', opening.note);
     if (studied.refusal) return studied.refusal;
     const { actions } = opening;
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};

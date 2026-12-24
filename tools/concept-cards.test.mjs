@@ -13,6 +13,8 @@ import { MODELS, otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
 import { usageContext } from './lib/usage.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
+const MOVES = 'Arrival: a. Pointer: b. Hover: c. Press: d.';
+
 const deps = (order, ask) => ({ ask: ask ?? standInAsk(order),
   models: MODELS, job: 'J1', jobsRoot: 'jobs' });
 
@@ -88,7 +90,7 @@ test('a writer that fails does not stop the others', async () => {
 test('a reply is four cards of seven string fields, or it is refused',
   () => {
     const c = { idea: 'a', firstScreen: 'b', headline: 'c', lead: 'd',
-      look: 'e', motion: 'f', suits: 'film', sectorPattern: 'g' };
+      look: 'e', motion: MOVES, suits: 'film', sectorPattern: 'g' };
     assert.equal(parseCards(JSON.stringify({ cards: [c, c, c, c] }))
       .length, 4);
     assert.throws(() => parseCards(JSON.stringify({ cards: [c] })),

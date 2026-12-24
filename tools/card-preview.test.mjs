@@ -18,6 +18,8 @@ import { planOf } from './lib/card-preview-plan.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 
+const MOVES = 'Arrival: a. Pointer: b. Hover: c. Press: d.';
+
 const card = { id: 'c1', headline: 'One name. A system.',
   lead: 'Choose your system.',
   firstScreen: 'Real company fleet and client home screens rise.',
@@ -174,7 +176,7 @@ test('a card with no plan call is held before any call', async () => {
 test('a writer\'s call id is filed on each of its cards', async () => {
   const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
     .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
-      .map((f) => [f, f === 'suits' ? 'film' : 'x']))) }) });
+      .map((f) => [f, f === 'suits' ? 'film' : MOVES]))) }) });
   const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
     'mubinflow-ae-site', 'order.json'), 'utf8'));
   const cwd = process.cwd();

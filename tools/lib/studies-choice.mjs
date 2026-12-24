@@ -18,6 +18,8 @@ import { barData, barRoot, rowFor } from './sector-bar.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withoutHousekeeping } from './sector-bar-studies.mjs';
 import { withUsage } from './usage.mjs';
+import { MOMENTS, momentFaults, MOMENTS_TASK, NAMES }
+  from './opening-moments.mjs';
 
 export const TAKEN_DOC = path.join('docs', 'studies-taken.json');
 export const OPEN = [2, 4];
@@ -64,7 +66,7 @@ export function openFaults(said, list, own) {
 
 const flat = (s) => String(s).replace(/\s+/g, ' ').toLowerCase();
 const NUMBERS = /\d+(?:[.,]\d+)*/g;
-const holds = (text, figure) => new RegExp(`(?<![\\d.,])${flat(figure)
+export const holds = (text, figure) => new RegExp(`(?<![\\d.,])${flat(figure)
   .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d]|[.,]\\d)`).test(text);
 const COPY_WORDS = 10;
 
@@ -130,7 +132,7 @@ const takeTask = (seat, ids, bodies, known) => `You are about to ${SEATS[seat]
   + 'Answer {"taken":[{"study":"<id>","move":"...","figures":["..."],'
   + `"where":"..."}]}\nOpened: ${ids.join(', ')}\n\n${known}\n\n${bodies}`;
 
-function caller(ctx, deps, seat, calls) {
+export function caller(ctx, deps, seat, calls) {
   const { role } = SEATS[seat];
   return async (name, model, task) => {
     const actions = ['website-studies'];
@@ -149,7 +151,7 @@ function caller(ctx, deps, seat, calls) {
 }
 
 /** Asks, and once more naming the faults; throws when they stay. */
-async function gated(ask, name, model, task, check) {
+export async function gated(ask, name, model, task, check) {
   let sent = task;
   let bad = [];
   for (const attempt of [name, `${name}-repair`]) {
@@ -189,6 +191,15 @@ const noteOf = (kept) => `\n\n${data('moves taken from studied sites: use '
   + 'them as principles, never a scene, text or layout of theirs',
   JSON.stringify(kept.taken))}`;
 
+/** The study choice and the moments written from it, one note. */
+export async function lookFor(ctx, deps, seat, plan) {
+  const studied = await studiesFor(ctx, deps, seat);
+  if (studied.refusal || !studied.note) return studied;
+  const moments = await momentsFor(ctx, deps, seat, plan);
+  return moments.refusal ? moments : { note: studied.note + moments.note,
+    costUsd: studied.costUsd + moments.costUsd };
+}
+
 /** The seat's choice: { note, costUsd } or { refusal }. Kept in the
  * order's folder. A test's stand-in seat is not a chooser: with
  * `deps.ask` set and no `studiesAsk`, nothing is asked. */
@@ -216,4 +227,49 @@ export async function studiesFor(ctx, deps, seat) {
     return { refusal: { ok: false, code: 'failed',
       message: `website-studies (${seat}): ${e.message}` } };
   }
+}
+
+/** The four moments of the opening, written from the studies the seat
+ * opened and carried whole to it: { note, costUsd } or { refusal }. */
+export async function momentsFor(ctx, deps, seat, plan = '') {
+  const file = path.join(dirOf(ctx.file), TAKEN_DOC);
+  if (!deps.live || (deps.ask && !deps.studiesAsk)) {
+    return { note: '', costUsd: 0 };
+  }
+  const all = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const ids = [...new Set((all[seat]?.opened ?? []).map((x) => x.id))];
+  const list = studyList();
+  const bodies = new Map(ids.map((i) => [i, list.find((e) => idOf(e) === i)
+    ?.body]));
+  const has = (study, figure) => Boolean(bodies.get(study))
+    && holds(flat(bodies.get(study)), figure);
+  const calls = [];
+  let kept = all.moments;
+  try {
+    if (!kept) {
+      const ask = caller(ctx, deps, seat, calls);
+      const task = `${MOMENTS_TASK}\nOpened: ${ids.join(', ')}\n\n${data(
+        'the concept', JSON.stringify(conceptOf(ctx.order, deps.read)
+          ?? null))}${plan}\n\n${[...bodies].map(([i, b]) =>
+        `### study:${i}\n${withoutHousekeeping(b)}`).join('\n\n')}`;
+      const got = await withOrderFile(ctx.file, () => gated(ask, 'moments',
+        ctx.models?.draft ?? 'claude-sonnet-5-6', task,
+        (x) => momentFaults(x.moments, has)));
+      kept = got.moments;
+      writeAtomic(file, `${JSON.stringify({ ...all, moments: kept }, null,
+        1)}\n`);
+    }
+    // whatever is on file, a build is never given less than all four
+    const lost = MOMENTS.filter((m) => !kept[m]);
+    if (lost.length) {
+      throw new Error(lost.map((m) => `the "${NAMES[m]}" moment is missing`)
+        .join('; '));
+    }
+  } catch (e) {
+    return { refusal: { ok: false, code: 'failed',
+      message: `website-moments (${seat}): ${e.message}` } };
+  }
+  return { costUsd: calls.reduce((n, c) => n + c.costUsd, 0),
+    note: `\n\n${data('the four moments of the opening: build every one, '
+      + 'with its phone and reduced-motion answers', JSON.stringify(kept))}` };
 }

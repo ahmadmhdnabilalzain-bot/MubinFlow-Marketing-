@@ -135,3 +135,44 @@ Taken:
   a bottom bar on phone, mirrored in Arabic. Its label rolls on hover and it
   presses in on touch. It never covers the text, which avoids the study's
   phone fault of text sliding under the header.
+
+## The four moments (same order, build seat, USD 0.67)
+
+- arrival: The acetate frame is on the sand from the first paint, in real
+  workshop light, with its front and two arms lying slightly apart, ready for
+  the scroll to join them. Beside it the headline rises line by line out of a
+  clip, then the lead. The action is in place and usable from the start, and
+  nothing waits on the movement.
+  phone: Recomposed upright: the frame spans the width in the upper part and
+  the headline rises below it, with no words over the frame.
+  reduced: Headline, lead and action are simply there, beside one still of the
+  assembled frame.
+  figure: 0.4 to 0.6 s (casa-momo)
+- pointer: At the top of the page, moving the pointer across the frame turns
+  it a little from side to side through views rendered in advance from a model
+  of the client's real frame. The light stays fixed, so the acetate catches it
+  differently. The turn lags slightly, then settles. Once scrolling starts,
+  the scroll alone drives the frame.
+  phone: A sideways drag on the frame turns the same views. An up or down
+  swipe scrolls the page as normal.
+  reduced: The frame holds one still view and does not follow the pointer or
+  finger.
+  figure: about 0.5 s (forge-automotive)
+- hover-focus: On the primary action, the whole label rolls up and a copy
+  follows it in from below. Keyboard focus gives the same roll plus a clear 3
+  px outline offset 2 px. The label moves as one piece, so joined scripts
+  never break apart.
+  phone: There is no hover. The button is at least 44 px high and reads as a
+  button at rest, and an attached keyboard gets the same focus ring.
+  reduced: No roll: the button's fill changes tone, and the focus outline
+  stays.
+  figure: 0.2 s (casa-momo)
+- press: The button dips at once (under 50 ms, to 0.985 scale). The panel for
+  the client's first action then slides in from the side over the dimmed page,
+  on a soft spring, with a visible close control. In a right-to-left language
+  it enters from the opposite side.
+  phone: The same dip, then the panel rises from the foot as a sheet, with the
+  close control in thumb reach.
+  reduced: No dip or slide: the button brightens and the panel appears with a
+  fade of 150 ms or less.
+  figure: about 0.3 s (seed)
