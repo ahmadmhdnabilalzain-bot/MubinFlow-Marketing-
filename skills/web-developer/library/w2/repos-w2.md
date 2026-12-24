@@ -22,15 +22,16 @@ Method files: [index](../../w2-index.md).
   licence; free for commercial use, bars no-code animation builders
   that compete with Webflow. [S600][S607] Last activity 2026-12-11.
   Gives: timelines, ScrollTrigger, SplitText, Flip, MorphSVG and more.
-  Verdict: study only under LEDGER 4dx; use on a client site that
-  already runs it. See [GSAP core](gsap-core.md).
+  Verdict: study only (LEDGER 4dx); not used in any build.
+  See [GSAP core](gsap-core.md).
 - **Lenis** (lenis 1.3.30). MIT, LICENSE read. [S609] Last activity
   2026-12-01. Gives: smooth scroll on native scroll, anchors,
-  nested-scroll handling, snap package. Verdict: **use**, for
-  camera-led pages. Run. [S608]
+  nested-scroll handling, snap package. Verdict: **reject** for our
+  builds: native scroll only ([smooth scroll](smooth-scroll.md), LEDGER
+  4sh item 103). Run for study. [S608]
 - **Locomotive Scroll** (5.1.2). MIT, LICENSE read. [S638] Last
   activity 2026-12-02. Gives: Lenis plus parallax helpers; depends on
-  Lenis 1.3.27. [S607] Verdict: study only; Lenis alone is enough.
+  Lenis 1.3.27. [S607] Verdict: study only, like Lenis.
 - **Motion** (motion 15.0.2). MIT, LICENSE read. [S636] Last activity
   2026-12-08. Gives: `animate`, `stagger`, `scroll`, `inView`,
   springs, layout animation in React. Verdict: **use**. Run. [S610]

@@ -65,14 +65,15 @@ Sites' own code is never copied.
 - Latest, released: 1.3.30, 2026-12-01
 - Seen on: 11
 - Gives: smooth scroll with a raf hook, small
-- Verdict: use where commercial use is allowed
+- Verdict: reject for our builds: native scroll only, never taken over
+  (LEDGER 4sh item 103)
 
 ## Locomotive Scroll 5
 - Licence: MIT [S738]
 - Latest, released: 5.1.2, 2026-12-02
 - Seen on: not matched
 - Gives: smooth scroll and scroll triggers on Lenis
-- Verdict: use where commercial use is allowed
+- Verdict: reject for our builds, as Lenis
 
 ## Motion (motion.dev)
 - Licence: MIT [S739]
@@ -93,9 +94,8 @@ Sites' own code is never copied.
 - Latest, released: 3.15.1, 2026-11-04
 - Seen on: 22 text, 18 ScrollTrigger
 - Gives: timelines, ScrollTrigger, Flip, SplitText
-- Verdict: study only: owner rule 4dx keeps it out of our builds; the licence
-  page now reads as permissive, the lead may revisit; open map in gsap-to-open-
-  map.md
+- Verdict: study only: owner rule 4dx keeps it out of every build,
+  whatever the licence says; open map in gsap-to-open-map.md
 
 ## OGL
 - Licence: Unlicense [S740]
@@ -272,13 +272,14 @@ Sites' own code is never copied.
 ## By verdict
 
 - Use: three.js, React Three Fiber, drei, postprocessing, Rapier,
-  cannon-es, Theatre.js, Lenis, Locomotive Scroll, Motion, anime.js,
+  cannon-es, Theatre.js, Motion, anime.js,
   OGL, PixiJS, Babylon.js, PlayCanvas, Rive, lottie-web, dotLottie,
   Barba, Swup, glTF Transform, meshoptimizer, Draco, gltfjsx,
   lil-gui, Tweakpane, three-mesh-bvh, troika-three-text, Howler,
   Tone.js, r3f-scroll-rig, three-globe.
 - Study only: GSAP (owner rule 4dx), Spline runtime.
-- Reject: LYGIA for client work.
+- Reject: LYGIA for client work; Lenis and Locomotive Scroll in any
+  build (they take over scroll).
 
 Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
 

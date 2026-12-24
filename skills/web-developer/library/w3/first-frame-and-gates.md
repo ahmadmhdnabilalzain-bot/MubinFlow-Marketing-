@@ -16,29 +16,30 @@ our run); one reached 100 and stayed. [S724]
 
 ## 1. Decide what the first screen is
 
-- **Rule**: the first screen is always one of three things: the
-  finished hero, the poster of the hero, or a gate with a reason. Never
-  an empty frame with a counter.
+- **Rule**: the first screen is always the finished hero or the poster
+  of the hero, with the headline and main action usable. A short designed
+  opening may play if it delays neither and can be skipped. Never an
+  empty frame with a counter.
 - **Default**: poster first (a real image of the hero, the largest
   element, loaded with priority), scene on demand behind it, the
   reservation or enquiry button already usable. Done when the poster is
   the LCP and the page works with script off.
-- **Depart when**: the idea is the entrance (a world you walk into) and
-  the client signs the gate in the brief; then use rule 2.
+- **Depart when**: the client's trade needs an age gate, or the idea is
+  an entrance that offers sound; then use rule 2.
 - **Trap**: a gate that hides a 40 MB download behind a branded counter.
   Hiding weight is not removing it (see
   [weight ledger](weight-ledger-from-teardowns.md)).
 
 ## 2. A gate must earn its place
 
-- **Rule**: a gate (an "Enter" button) is allowed for two reasons only:
-  sound must start on a user gesture, or the scene cannot be shown
-  without a large download the visitor should choose. Otherwise no gate.
-- **Default** when allowed: the button is a real `<button>` in the first
-  HTML, a skip link comes first, the visitor can press Enter, the gate
-  names what it unlocks ("Enter with sound / Without sound"), and a
-  timeout of 8 seconds on a slow link shows the poster page instead.
-  [judgment]
+- **Rule**: no gate or wait holds the content; long counters are
+  refused. The one gate that stays is an age gate the client's trade
+  needs. An "Enter with sound" or "Load the 3D" button is an offer over a
+  page already readable and usable, never the way in.
+- **Default**: the button is a real `<button>` in the first HTML, names
+  what it unlocks ("Play with sound", "Load 3D, 4 MB"), and the page
+  works if it is never pressed. Sound starts only from a control that
+  names sound, with a visible switch on every screen. [judgment]
 - **Trap**: one site in the teardown shows a counter that stays at 100
   per cent and a second never leaves 00. A counter that is not tied to
   real loading is a lie; use rule 3.
@@ -234,18 +235,17 @@ stopping off-screen. [S724]
 ## Fits and does not fit
 
 Poster-first fits any page with a heavy scene and a booking or enquiry action;
-it does not fit an entrance-is-the-idea world that the client signed with a gate
-(use section 2). A gate fits sound-led or very large scenes; it does not fit a
-menu or a clinic. The governor and pause fit live scenes; they do nothing for a
+it does not fit a trade that needs an age gate (use section 2). An offer
+button fits sound-led or very large scenes; no gate holds a menu or a
+clinic. The governor and pause fit live scenes; they do nothing for a
 video-only page. Say why this fits the brief and why the near alternative (gate,
 no gate, video loop) does not.
 
 ## Choosing
 
-- **Poster first, or a gate**: poster first for every page with a heavy
-  scene and an enquiry or booking action. A gate only when sound must
-  start on a gesture or the download is large enough that the visitor
-  should choose it; the client signs it in the brief.
+- **Poster first, or an offer button**: poster first for every page. A
+  button offers sound or a large scene over the usable page; only an age
+  gate may stand in front of content.
 - **Skip the loader, or show progress**: skip it unless the scene cannot
   appear sooner; a loader shows real progress or nothing.
 - **Pause the scene off screen, or let it run**: pause; nobody sees it.
