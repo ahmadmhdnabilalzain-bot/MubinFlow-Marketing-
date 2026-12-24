@@ -1132,12 +1132,12 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S6222
 - title: Retention overview
 - publisher: Google Analytics Help
-- url: https://support.google.com/analytics/answer/9267568
+- url: https://support.google.com/analytics/answer/11004084
 - published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: retention and cohort reports (URL listed, not read)  (listed, not
-  read this session `[unverified]`)
+- retrieved: 2026-12-24
+- tier: P
+- supports: retention overview report: new and returning users, user
+  retention and engagement by cohort
 
 ## S6223
 - title: Controlling the false discovery rate
@@ -1385,7 +1385,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S12405
 - title: Audiences in GA4 (Google Analytics Help)
 - publisher: Google
-- url: https://support.google.com/analytics/answer/9267568
+- url: https://support.google.com/analytics/answer/9267572
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -1758,7 +1758,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - url: https://en.wikipedia.org/wiki/Cohen%27s_kappa
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: P
+- tier: X
 - supports: agreement corrected for chance, Landis and Koch bands, magnitude
   guidelines contested, prevalence and number of codes affect kappa
 ## S14131
@@ -1798,7 +1798,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - url: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: P
+- tier: X
 - supports: step-down procedure controlling family-wise error rate, sorted
   p-values against alpha over m minus k, uniformly more powerful than
   Bonferroni, no independence needed

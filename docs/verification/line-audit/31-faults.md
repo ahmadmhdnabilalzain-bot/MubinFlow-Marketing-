@@ -51,3 +51,11 @@
 - `skills/marketing-analyst/uae.md` line 61: pointed to a dashboard with no link
 - `skills/marketing-analyst/uae.md` line 83: told the agent to train people; we
   sell no training
+- `skills/marketing-analyst/sources.md` line 1136: "Retention overview" pointed
+  at the key events page, unread; now the retention report, read
+- `skills/marketing-analyst/sources.md` line 1388: "Audiences in GA4" pointed at
+  the key events page; limits read on the audiences page
+- `skills/marketing-analyst/sources.md` line 1761: Wikipedia marked primary; the
+  standard marks it X
+- `skills/marketing-analyst/sources.md` line 1801: Wikipedia marked primary; the
+  standard marks it X
