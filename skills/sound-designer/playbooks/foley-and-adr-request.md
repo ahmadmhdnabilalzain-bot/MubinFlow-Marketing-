@@ -43,7 +43,8 @@ and a slate, 10 seconds of room tone of the same space.
 ## ADR, Arabic and English
 
 - The `arabic-editor` signs the Arabic line, the number and the name
-  before the booth. A voice actor reads the line to picture; mouths
+  before the booth. The line is generated (ElevenLabs) or read by the
+  client's own speaker to picture; mouths
   are graded by frame (A within 3 frames, B within 6; see
   [dub an Arabic film](dub-an-arabic-film.md)).
 - Founder or presenter ADR: written consent for the new take, scoped

@@ -200,7 +200,7 @@ Frameworks:
 - [Hybrid shoot and quotes](frameworks/hybrid-shoot-and-quotes.md):
   read for plates, quote validity, contingency and handling fees.
 - [Field-work card](frameworks/field-work-card.md): read when a piece
-  needs a shoot, models, a voice-over artist, a stylist, drone, a
+  needs a shoot, models, a stylist, drone, a
   permit, travel, printing, or a product set with extras.
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
