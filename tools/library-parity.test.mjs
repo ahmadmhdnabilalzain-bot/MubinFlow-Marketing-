@@ -53,8 +53,9 @@ test('5ad: a holder takes the client\'s files and is no design', () => {
     const b = blocks.find((x) => x.id === id);
     assert.ok(b?.needs?.some((n) => n === 'picture' || n === 'video'), id);
     // no look of its own to choose: a path or a description only
-    assert.ok(Object.values(b.props.properties ?? b.props)
-      .every((p) => p.type === 'string'), id);
+    const types = Object.values(b.props.properties ?? b.props)
+      .map((p) => p.type);
+    assert.deepEqual([...new Set(types)], ['string'], id);
   }
   assert.equal(ourCounts('.').component, blocks.length - HOLDERS.length);
 });
