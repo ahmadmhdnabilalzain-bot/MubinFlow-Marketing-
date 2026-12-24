@@ -430,6 +430,18 @@
 "line": 95,
 "says": "Arabic body line height 1.6.",
 "becomes": "No change."
+},
+{
+"file": "skills/design-foundations/type/arabic-latin-pairing.md",
+"line": 53,
+"says": "Arabic block line height 1.8.",
+"becomes": "1.6 to 1.8 on screen."
+},
+{
+"file": "skills/design-foundations/type/measure-leading-tracking.md",
+"line": 62,
+"says": "Arabic body 1.7 to 1.9.",
+"becomes": "1.6 to 1.8 on screen."
 }
 ]
 },
@@ -1856,6 +1868,48 @@
 "line": 115,
 "says": "One page up to six fields.",
 "becomes": "Up to 7."
+}
+]
+},
+{
+"question": "What is the smallest Arabic body size on a phone?",
+"answer": "16 px; 17 or 18 px for a face whose x-height is under 0.45 em.",
+"condition": "Pick the size from the face table, then render it.",
+"authority": "Type scales floors and phone size table",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/design-foundations/type/type-scales.md",
+"line": 97,
+"says": "17 px where x is under 0.45 em.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/fonts/choose-by-register.md",
+"line": 94,
+"says": "Arabic body 16 px or larger.",
+"becomes": "Add: more for small-bodied faces."
+},
+{
+"file": "skills/design-foundations/fonts/catalogue-arabic-sans.md",
+"line": 92,
+"says": "Mada needs 17 px or more.",
+"becomes": "18 px, the next scale step."
+}
+]
+},
+{
+"question": "Who checks the order of mixed Arabic and Latin text?",
+"answer": "The automated Arabic gate; no human reader is engaged.",
+"condition": "Render, read back, then run the gate.",
+"authority": "Owner, LEDGER.md 4r, 4er and 4me",
+"date": "2026-12-13",
+"places": [
+{
+"file": "skills/design-foundations/space/rtl-mirroring.md",
+"line": 68,
+"says": "Read with a bilingual reader.",
+"becomes": "Run the automated Arabic gate."
 }
 ]
 }
