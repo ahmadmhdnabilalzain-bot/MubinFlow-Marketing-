@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-122 commits touched the pool's map, scope, cards or door in the last day:
+123 commits touched the pool's map, scope, cards or door in the last day:
+- Line sweep 8: seven changed files read whole, two faults mended
 - Refreshed files
 - Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
@@ -17,18 +18,17 @@ token is counted as four characters unless a line says it was measured.
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
-- Regenerate after the merge
 
-Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 285 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12689 KB.
+2103 sources, 12688 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 207 KB |
+| rules | 27 | 205 KB |
 | craft | 963 | 6543 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4517 KB |
@@ -44,7 +44,7 @@ Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10639 KB) are common to every service and copied into this one;
+1793 sources (10638 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78145 |
-| review | 214 KB | 54749 |
-| plan | 182 KB | 46610 |
-| study | 290 KB | 74234 |
-| all | 179 KB | 45925 |
+| make | 304 KB | 77862 |
+| review | 213 KB | 54465 |
+| plan | 181 KB | 46327 |
+| study | 289 KB | 73950 |
+| all | 178 KB | 45642 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279618 | 69905 |
+| stable door prefix (cached) | 278484 | 69621 |
 | pack list after it | 462 | 116 |
 
-By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

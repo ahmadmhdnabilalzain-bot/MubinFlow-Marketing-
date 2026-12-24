@@ -2,25 +2,6 @@
 
 Part 8 of 9.
 
-#### `engagement-log`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.
-
-#### `social-report`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: publishing-log, measurement-plan, engagement-log
-(agency-handles-replies).
-
-#### `assessment-paid`
-Service: paid. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
 Client approval: always. Release: yes, by client.
@@ -87,7 +68,7 @@ Needs: marketing-strategy, measurement-plan, access-checklist.
 Service: email-and-messaging. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: none.
-Needs: lifecycle-map, email-campaign.
+Needs: lifecycle-map.
 
 #### `assessment-conversion`
 Service: conversion. Cadence: once.
@@ -277,10 +258,27 @@ Client approval: none. Release: no.
 Screen: not in the product.
 Needs: measurement-plan, client-report.
 
-#### `email-campaign`
-Service: agency-only. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by client.
-Screen: not in the product.
-Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
-copy-deliverable (email-carries-copy), design-deliverable
-(email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
+#### `logo-routes`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: concepts.
+Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
+
+#### `business-kit`
+Service: logo-identity. Cadence: once.
+Client approval: unless-standing, waived by template-reexport-rules. Release:
+yes, by client.
+Screen: queue, with the action it feeds.
+Needs: brand-guidelines, logo-routes, usage-report.
+
+#### `service-plan`
+Service: standalone. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: order.
+Needs: client-brief.

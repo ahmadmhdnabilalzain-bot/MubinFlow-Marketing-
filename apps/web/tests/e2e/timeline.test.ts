@@ -80,8 +80,9 @@ describe("the real order's timeline on the client's home", () => {
       expect(times).toEqual([...times].sort().reverse());
       const names = steps.map((s: Step) => s.step);
       expect(names).toContain("brief-amended");
-      const amended = names.filter((n) => n === "brief-amended");
-      expect(amended.length).toBeLessThan(3);
+      // 4yg: changes in a row are one row; one signed in between is not
+      expect(names.filter((n, i) => n === "brief-amended"
+        && names[i - 1] === n)).toEqual([]);
       expect(text).toMatch(/\d+ changes, last on/);
       expect(text).not.toMatch(/USD|AED|agent|council|claude|refus/i);
     }, 180_000);

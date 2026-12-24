@@ -40,7 +40,7 @@ describe("MARKETING_TOOLS", () => {
       "intake_read", "learning_note", "lesson_decide", "lesson_list",
       "lesson_propose", "media_make", "media_render",
       "meeting_call", "meeting_close", "meeting_contribute",
-      "meeting_read", "message_send", "platform_read", "public_read",
+      "meeting_read", "platform_read", "public_read",
       "release_request",
       "reply_send", "review_record", "signoff_decide", "site_check",
       "site_look", "site_speed", "site_survey", "site_workspace",

@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-122 commits touched the pool's map, scope, cards or door in the last day:
+123 commits touched the pool's map, scope, cards or door in the last day:
+- Line sweep 8: seven changed files read whole, two faults mended
 - Refreshed files
 - Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
@@ -18,18 +19,17 @@ measured.
 - Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
-- Regenerate after the merge
 
-Ingest journal: 402 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 416 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2831 sources, 17235 KB.
+2831 sources, 17234 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 200 KB |
+| rules | 27 | 199 KB |
 | craft | 1513 | 10042 KB |
 | taste | 41 | 131 KB |
 | studies | 988 | 5432 KB |
@@ -45,7 +45,7 @@ Ingest journal: 402 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10639 KB) are common to every service and copied into this one;
+1793 sources (10638 KB) are common to every service and copied into this one;
 835 (5268 KB) are shared with some services; 203 (1343 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 360 KB | 92132 |
-| review | 208 KB | 53343 |
-| plan | 177 KB | 45301 |
-| study | 303 KB | 77454 |
-| all | 173 KB | 44177 |
+| make | 359 KB | 91848 |
+| review | 207 KB | 53060 |
+| plan | 176 KB | 45018 |
+| study | 301 KB | 77170 |
+| all | 171 KB | 43894 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355223 | 88806 |
+| stable door prefix (cached) | 354089 | 88522 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

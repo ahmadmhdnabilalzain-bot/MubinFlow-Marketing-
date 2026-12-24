@@ -121,3 +121,9 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `client.order.step.hosting` and `client.piece.preview` were taken out
   after their groups' gate run; every line still shown is the approved
   one (4wa). The next run of `order` and `piece` drops them.
+
+## Added by w-host-sites, awaiting the Arabic record gate (4me)
+
+- `payFirst.form-not-filled`, `payFirst.arabic-logo-not-ready` and
+  `payFirst.dialect-held`: the Arabic file held the English. Plain
+  Modern Standard wording; no record yet.

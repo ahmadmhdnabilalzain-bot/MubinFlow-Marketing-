@@ -78,7 +78,6 @@ export const RULES: Record<MarketingToolName, Rule> = {
   web_read: { kinds: SEE },
   web_capture: { kinds: SEE, roles: MARKETING_WEB_CAPTURE_CALLERS },
   brand_kit: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.brand_kit },
-  message_send: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.message_send },
   ad_build: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.ad_build },
   reply_send: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.reply_send },
   comment_moderate: { kinds: MAKE,

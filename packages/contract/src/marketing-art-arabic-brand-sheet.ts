@@ -1,3 +1,4 @@
+import { MarketingArabicRegister } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
@@ -12,8 +13,7 @@ const Channel = z.strictObject({
   channel: text(1, 120),
   // formal Arabic unless the client asked for a dialect (4rh), then any
   // one they asked for (4um); a "white dialect" is never one
-  register: text(1, 40).refine((v) => !/white/i.test(v),
-    "a white dialect is not a register").default("msa"),
+  register: MarketingArabicRegister,
   whereAndWhy: marketingProse(500),
   sampleLine: text(1, 300),
 });

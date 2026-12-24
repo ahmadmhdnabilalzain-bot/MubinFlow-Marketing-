@@ -51,7 +51,15 @@ test('no 5ap: Remotion in a client site or in our own packages', async () => {
   }
   const manifests = execFileSync('git', ['ls-files', '*package.json'],
     { encoding: 'utf8' }).split('\n').filter(Boolean);
-  assert.deepEqual(manifests.filter((f) => /"(@remotion\/|remotion")/
+  const names = (re, files) => files.filter((f) =>
+    re.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(names(/"(@remotion\/|remotion")/, manifests), []);
+  // Lenis: the workspace's packages and apps
+  assert.deepEqual(names(/"lenis"/,
+    manifests.filter((f) => /^(packages|apps)\//.test(f))), []);
+  const code = execFileSync('git', ['ls-files', 'packages/*.ts'],
+    { encoding: 'utf8' }).split('\n').filter((f) => f && fs.existsSync(f));
+  assert.deepEqual(code.filter((f) => /(from|import\()\s*["']lenis["']/
     .test(fs.readFileSync(f, 'utf8'))), []);
 });
 
