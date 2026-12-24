@@ -526,18 +526,18 @@
   ]},
   {"file":
    "performance-report-rimal.md",
-   "hash":"73eead9cc3",
+   "hash":"a1b057f0f0",
    "tags":[
    "revenue","pace","orders","weekly","days","mean","meta","sale"
   ],"sections":[
    [1,1,"Weekly performance analysis (performance-report)"],
-   [11,2,"Verdict"],
-   [19,2,"Scorecard"],
-   [36,2,"What changed and why"],
-   [57,2,"Recommendations"],
-   [72,2,"Data caveats"],
-   [80,2,"Open items"],
-   [87,2,"Hand-off"]
+   [12,2,"Verdict"],
+   [20,2,"Scorecard"],
+   [37,2,"What changed and why"],
+   [58,2,"Recommendations"],
+   [73,2,"Data caveats"],
+   [81,2,"Open items"],
+   [88,2,"Hand-off"]
   ]},
   {"file":
    "quality-tile-rihla.md",
@@ -2100,7 +2100,7 @@
   ]},
   {"file":
    "performance-report.md",
-   "hash":"0eda4733d3",
+   "hash":"bae29b7a65",
    "tags":[
    "yyyy-mm-dd","week","confidence","change","changes","client","days",
    "effort"

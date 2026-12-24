@@ -4,7 +4,7 @@ Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read for: the check a senior runs on every file before it leaves for a
 client or a platform, and what the agent can and cannot say about it.
@@ -16,9 +16,9 @@ yields, and the boundary between measured and judged.
 ## Measured by the agent, and judged by a reviewing agent
 
 A viewer or listener in this pack is a reviewing agent (the Gemini watching
-note,
-the listening tool, the Arabic gate with an Opus second check), not a
-person. No agency step waits for a person [judgment].
+note and the listening tool; Gemini never reads Arabic, which the Arabic
+gate judges with an Opus second check), not a person. No agency step waits
+for a person [judgment].
 
 - Measured (name the input for each): container, codecs, profile, pixel
   format, size, SAR, frame rate and count, duration, colour tags, GOP

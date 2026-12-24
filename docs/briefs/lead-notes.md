@@ -833,3 +833,14 @@ He asked. The causes, so the next lead does not repeat them:
 - Two sessions mended one fault in two ways: name one owner per red file.
 - The client picks the depth of a website; we advise one and say why.
 - "Most are mended" is no report: found, mended, left, each a number.
+
+## 24 December, 19:40Z
+
+- He called it an endless loop, and he was right: 5,042 pages cannot be
+  kept clean, and only about 850 are named in any record of work. The
+  answer is a small new pool, not more reading of the old one.
+- A search for faults under-reads; a page counts only when read whole.
+- push.sh checks the types of every package when tools/lib changed: 15
+  minutes with another load beside it. Never run a second one.
+- regen.sh during a merge drops the other branch's spend rows: commit the
+  merge first (mended on w-no-operator).

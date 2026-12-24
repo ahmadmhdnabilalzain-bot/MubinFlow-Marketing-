@@ -256,11 +256,11 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"8b1705cb64",
+   "hash":"e4c2a6f70c",
    "tags":[
-   "client","maktab","guide","live","pages","approval","events","owner"
+   "client","guide","maktab","live","pages","approval","events","owner"
   ],"sections":[
-   [1,1,"Website launch: go-live sign-off and client approval (w…"],
+   [1,1,"Website hand-over: release zip, guide and client approv…"],
    [10,2,"Go-live"],
    [18,2,"Signed versions"],
    [23,2,"Checklist"],
@@ -327,20 +327,21 @@
   ]},
   {"file":
    "tamar-service-update.md",
-   "hash":"3f46be4900",
+   "hash":"127758db7a",
    "tags":[
-   "routes","client","five","items","logo","next","open","route"
+   "routes","client","five","account-manager","items","logo","next",
+   "open"
   ],"sections":[
    [1,1,"Service update (service-update)"],
-   [13,2,"Headline"],
-   [17,2,"Done"],
-   [22,2,"Next"],
-   [26,2,"Needed from you"],
-   [30,2,"Approvals waiting"],
-   [34,2,"Rounds"],
-   [38,2,"New orders"],
-   [42,2,"Open items"],
-   [48,2,"Hand-off"]
+   [14,2,"Headline"],
+   [18,2,"Done"],
+   [23,2,"Next"],
+   [27,2,"Needed from you"],
+   [31,2,"Approvals waiting"],
+   [35,2,"Rounds"],
+   [39,2,"New orders"],
+   [43,2,"Open items"],
+   [49,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1443,10 +1444,10 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"044ab5dc79",
+   "hash":"92f4213b25",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
-   "least"
+   "account-manager"
   ],"sections":[
    [1,1,"Template: service-update"]
   ]},
@@ -1469,10 +1470,10 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"e5005e0467",
+   "hash":"26c9a72616",
    "tags":[
-   "yyyy-mm-dd","client","check","approval","guide","live","releases",
-   "times"
+   "client","yyyy-mm-dd","approval","check","guide","live","name",
+   "releases"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

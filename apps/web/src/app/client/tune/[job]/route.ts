@@ -11,10 +11,9 @@ import {
 import { withBase } from "../../../../lib/base-path";
 import { requireClientPerson } from "../../../../server/seat";
 import { kit } from "../../../../server/host";
-import { jobFacts } from "../../../../server/release-facts";
 import { orderOfJob } from "../../../../server/data/mine-concepts";
-import { mayGoClean, release }
-  from "../../../../../../../tools/lib/release.mjs";
+import { releaseFacts, releaseTool }
+  from "../../../../server/release-load";
 
 const HEADERS = { "cache-control": "no-store, private",
   "x-content-type-options": "nosniff" };
@@ -46,6 +45,8 @@ export async function GET(req: NextRequest,
   if (r.status === 200 && (work || isExport)) {
     const k = await kit();
     const orderNo = await orderOfJob(seat, seat.client, job);
+    const { jobFacts } = await releaseFacts();
+    const { mayGoClean, release } = await releaseTool();
     const facts = await jobFacts(k.ports.store, seat.client, job, orderNo);
     if (!mayGoClean(facts)) {
       if (isExport) return refuse(403, "the export opens once you have "

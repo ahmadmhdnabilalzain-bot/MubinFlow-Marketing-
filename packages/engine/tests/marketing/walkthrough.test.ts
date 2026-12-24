@@ -178,8 +178,9 @@ describe("the walk fails when one step is altered", () => {
   const needing = pick((id) => row(id)?.clientApproval === "always"
     && row(id)?.release === true && live(id)?.inProduct === true
     && live(id)?.signOff != null);
-  const reviewed = pick((id) => (MARKETING_ARTIFACTS.find((a) => a.id === id)
-    ?.reviewers.length ?? 0) > 0);
+  // The walk takes a document to review only on its way to a signer.
+  const reviewed = pick((id) => MARKETING_ARTIFACTS.some((a) => a.id === id
+    && a.signOff !== null && a.reviewers.length > 0));
   const gated = pick((id) => MARKETING_ARTIFACTS.some((a) =>
     a.id === id && a.inProduct)
     && MARKETING_ARTIFACTS.some((a) => a.id === row(id)?.needs[0]?.artifact

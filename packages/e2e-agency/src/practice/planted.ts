@@ -31,7 +31,8 @@ async function watched(f: Fault) {
   const watch = await asSeat("account-manager", "website", () => read({
     service: "website", turns, reply,
     brief: { Business: f.brief }, deliverables: f.deliverables,
-    ready: f.ready, again: false, sold: marketingSoldServices() }));
+    ready: f.ready, again: false, sold: marketingSoldServices(),
+    figures: [] }));
   return { watch, watchMs: Date.now() - t0 };
 }
 

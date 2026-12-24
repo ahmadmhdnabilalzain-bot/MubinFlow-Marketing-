@@ -1288,6 +1288,7 @@
   "5ci": "lead",
   "5cj": "lead",
   "5cl": "lead",
+  "5cn": "lead",
   "5cm": [
    "website",
    "social-content",
@@ -4190,6 +4191,7 @@
   "5cc": "one order: the lead carries it; build-match holds every client",
   "5ch": "our own app: read by its makers in docs/standards/app-look-2.md",
   "5cg": "our own app: read by its makers in docs/standards/app-look.md",
+  "5cn": "order of work; the new pool's own files carry its content",
   "5cl": "the order of our own work: the lead carries it",
   "5cf": "our own app: a later job of its own, carried by the lead",
   "5ce": "our own example screens: the lead carries it to their maker",

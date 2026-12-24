@@ -12,6 +12,7 @@ never a cost, model or price.
 - Author: `project-manager`
 - Status: draft | in review | signed off | released
 - Built from: `service-plan` v<n>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Release: who, YYYY-MM-DD, level <n>, standing release name when one
 
 - Route: logo, website or profile

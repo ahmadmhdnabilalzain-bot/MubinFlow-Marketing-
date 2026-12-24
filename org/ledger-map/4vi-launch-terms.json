@@ -1731,6 +1731,16 @@
   "why": "the audit is still open; the app look follows it"
  },
  {
+  "id": "5cn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-cases.md",
+   "docs/briefs/w-clean-pool-rules.md"
+  ],
+  "why": "the website part is being written; no agent reads it yet"
+ },
+ {
   "id": "5cm",
   "class": "rule",
   "grade": "partial",

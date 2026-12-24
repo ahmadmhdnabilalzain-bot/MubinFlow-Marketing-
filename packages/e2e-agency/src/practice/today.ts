@@ -7,7 +7,7 @@ import {
   type MarketingSocialAnswers, type MarketingWatchNotice,
 } from "@payroll/marketing/marketing";
 import {
-  newStats, runnerIntakeAgent, runnerIntakeReviewer, runnerIntakeWatch,
+  runnerIntakeSeats,
   type IntakeAgentsConfig,
 } from "@payroll/marketing-runner";
 import { createIntakeReader, sdkSee }
@@ -18,7 +18,8 @@ import { asSeat } from "./sessions";
 
 export function todaysInterview(cfg: IntakeAgentsConfig,
   client: PracticeClient, watched: boolean) {
-  const stats = newStats();
+  const seats = runnerIntakeSeats(cfg);
+  const { stats } = seats;
   const host = marketingMemoryHost({ start: new Date().toISOString() });
   const social = new Map<string, MarketingSocialAnswers>();
   const notices: MarketingWatchNotice[] = [];
@@ -28,15 +29,15 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
   const seat = <A extends unknown[], R>(role: string,
     run: (...a: A) => Promise<R>) => (...a: A) =>
     asSeat(role, client.service, () => run(...a));
-  const read = seat("account-manager", runnerIntakeWatch(cfg, stats));
+  const read = seat("account-manager", seats.watch);
   const timed: typeof read = async (i) => {
     const t0 = Date.now();
     try { return await read(i); } finally { watchMs.push(Date.now() - t0); }
   };
   const chat = marketingIntakeChat({ ports: host.ports,
-    agent: seat("client-onboarding", runnerIntakeAgent(cfg, stats)),
+    agent: seat("client-onboarding", seats.agent),
     reviewer: seat("account-manager",
-      runnerIntakeReviewer(cfg, stats)),
+      seats.reviewer),
     release: marketingIntakeRelease({ kindOf: () => "practice",
       problems: async () => [] }),
     reader: createIntakeReader({ see: sdkSee(cfg.model) }).reader,
