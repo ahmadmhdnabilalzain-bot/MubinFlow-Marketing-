@@ -335,10 +335,10 @@ replaced is left out. The full entry is in LEDGER.md
   \"www.mubinflow.ae\" as an app extension" - **Owner, same day**: "MubinFlow -
   Marketing This way": the name is confirmed with these capitals.
 - 4dv: Standalone services and two new agents: the web developer masters website
-  design (webgl, gsap, three.js) and takes help with media; the logo designer
-  works in every common business file format; an agent makes company profiles
-  and media and business kits; reporting and approvals differ by service; we
-  take no host access. (Replaced in part by 4ml, 4qt, 4rz.)
+  design (webgl, three.js) and takes help with media; the logo designer works in
+  every common business file format; an agent makes company profiles and media
+  and business kits; reporting and approvals differ by service; we take no host
+  access. (Replaced in part by 4ml, 4qt, 4rz, 4dx, 4ep.)
 - 4dw: Build award-level websites, 3D and animated, from the client's colours
   and a short brief, with Shopify and the usual integrations; the client pays
   the full price before work starts. (Replaced in part by 4qs, 4qy.)
@@ -531,12 +531,10 @@ replaced is left out. The full entry is in LEDGER.md
   the client's business which documents, footage, images and answers it needs,
   and collects all of it before it closes; it never comes back for something
   forgotten.
-- 4fv: Order of work: agents first, the app after (owner, 2026-12-13) | -
-  **Owner**: the app is not built out or launched until the agents are proven
-  good enough to run the best marketing agency in the UAE: exams 1, 2 and 3
-  passed with their gaps closed. Only then come the app features of 4fs, 4ft and
-  4fu and the visuals; the owner calls those the easy part. The handover states
-  this order.
+- 4fv: Order of work: the app is not launched until the agents are proven good
+  enough to run the best marketing agency in the UAE: exams 1, 2 and 3 passed
+  with their gaps closed. The client app itself is built now (4qu). (Replaced in
+  part by 4qu.)
 - 4fw: The exams move to the owner's other account (owner, 2026-12-13) | -
   **Owner**: the exam 1 re-sit, exams 2 and 3 and their fixes run on the owner's
   other account. Once the open work here is merged, the lead writes a handover
@@ -837,10 +835,9 @@ replaced is left out. The full entry is in LEDGER.md
   website (mubinflow.ae), not the HR app.
 - 4if: Logo and colour palette stay the same (owner, 14 Dec) | - **Owner**: the
   MubinFlow logo and colour palette remain as they are.
-- 4ih: mubinflow.ae is a full rework: the product family (owner, 14 Dec) | -
-  **Owner**: mubinflow.ae is reworked as a whole, not upgraded. The brand
-  started as one CRM and ERP app; it is now a family of dedicated systems, one
-  per UAE sector. A visitor to mubinflow.ae sees every product under the brand.
+- 4ih: mubinflow.ae is reworked as a whole, not upgraded: the brand is a family
+  of dedicated systems, one per UAE sector, and the site shows only the live
+  products (4ya, 5bi). (Replaced in part by 4ya, 5bi.)
 - 4ii: One trade licence; base, claims and VAT (owner, 14 Dec) | - **Owner**:
   there is no HR or payroll product. Every MubinFlow product trades under the
   one company and trade licence already shown in the mubinflow.ae footer. Yes to
@@ -901,30 +898,27 @@ replaced is left out. The full entry is in LEDGER.md
 - 4iy: Lab visuals scored 1 out of 10 (owner, 14 Dec) | - **Owner**: "The
   pictures are horrible. 1 out of 10 for me", on the layout-system demo shots
   (flat arches, suns and waves in bento tiles).
-- 4iz: Layout lab rebuilt as an immersive hero (owner, 14 Dec) | - **Owner**:
-  delete the CSS-grid layout demo and rebuild it from scratch at Awwwards level.
-  Rules: no CSS terms as copy; no flat SVG clip-art; no stacked colour-block
-  bands; full-viewport dark or editorial canvas with depth, grain and
+- 4iz: Delete the CSS-grid layout demo and rebuild it from scratch at Awwwards
+  level: no CSS terms as copy, no flat SVG clip-art, no stacked colour-block
+  bands; a full-viewport dark or editorial canvas with depth, grain and
   atmospheric light; a 3D WebGL hero with mouse-reactive light or shader
-  distortion and edge-to-edge kinetic type; Lenis plus GSAP ScrollTrigger
-  pinning, horizontal galleries and split-text reveals; magnetic links, a cursor
-  follower and hairline glass borders. Build the hero and navigation first and
-  lock the visual quality before going further. - **Owner, also**: "I mentioned
-  GSAP by mistake. Avoid it."
+  distortion and edge-to-edge kinetic type; pinning, horizontal galleries and
+  split-text reveals on native scroll; magnetic links, a cursor follower and
+  hairline glass borders. Build the hero and navigation first and lock the
+  visual quality before going further. (Replaced in part by 4sh.)
 - 4ja: Every owner rule is the agent's rule (owner, 14 Dec) | - **Owner**: all
   the avoid rules the owner shares (the 12-item list, the placeholder-art ban,
   the hero rules, the earlier anti-slop lists) must be rules the web agent
   itself follows, not only the training units. The owner is not sure the agent
   follows them.
-- 4jb: No 2D SaaS widgets; the 3D scene is the page (owner, 14 Dec) | -
-  **Owner**: stop generating 2D HTML/CSS dashboard boxes, mock browser windows,
-  pill buttons and flat SaaS widgets. Wanted: a spatial, Awwwards-calibre WebGL
-  experience. Three, React Three Fiber and drei; a full-screen interactive
-  canvas as the centrepiece; a sculptural hero object with GLSL distortion,
-  environment light, specular reflections and mouse-tilt physics; Lenis scroll
-  driving the camera through Z depth; massive editorial type, clamp(3rem, 8vw,
-  9rem), with mix-blend-mode and magnetic cursor over the canvas. Show the live
-  hero first.
+- 4jb: No 2D HTML/CSS dashboard boxes, mock browser windows, pill buttons or
+  flat SaaS widgets: a spatial, Awwwards-calibre WebGL experience with Three,
+  React Three Fiber and drei; a full-screen interactive canvas as the
+  centrepiece; a sculptural hero object with GLSL distortion, environment light,
+  specular reflections and mouse-tilt physics; native scroll driving the camera
+  through Z depth; massive editorial type, clamp(3rem, 8vw, 9rem), with
+  mix-blend-mode and a magnetic cursor over the canvas. Show the live hero
+  first. (Replaced in part by 4sh.)
 - 4jc: Do whatever is needed to upgrade the agent (owner, 14 Dec) | - **Owner**:
   "Do whatever is needed. Our agent need to be upgraded big time." Given in
   answer to the Secure-cloud GPU question.
@@ -1378,19 +1372,9 @@ replaced is left out. The full entry is in LEDGER.md
   that made it, with the judge's reasons, per-aspect shortfalls and
   creative-director notes in its next input, and is judged again, up to the
   round limit, then held for the operator.
-- 4oj: "i think we need to hold on judging for a while". Building and fixture
-  tests go on; work that needs a judged round stops at "ready to judge".
-- 4ok: "i dont want judging anymore until i am confident the wiring is done
-  correctly and the other agents are briefed based on the judge parameters and
-  benchmark".
 - 4ol: the judge and the agents who make and review a piece draw on the same
   knowledge (the same packs, standards, references and benchmark); the judge
   differs only in running on the Opus seat.
-- 4om: "once all currents builds are passed, green and merged update me again.
-  no more judging till i say so" and "current builds wont hold their job for
-  judging. instead the skip that part". Current units skip their judging steps,
-  finish the build with its tests and an unjudged live run, and report done;
-  rows that needed a verdict stay gaps marked "not judged (4oj)".
 - 4on: an agent opens only the packs of the job's services plus the shared ones;
   no fallback to all packs.
 - 4oo: "whatever you told you will fix now do it then prove it".

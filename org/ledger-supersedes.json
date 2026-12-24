@@ -681,17 +681,20 @@
    "by": [
     "4ml",
     "4qt",
-    "4rz"
+    "4rz",
+    "4dx",
+    "4ep"
    ],
    "gone": [
     "x ?5",
     "access to the host",
-    "upload"
+    "upload",
+    "gsap"
    ],
-   "why": "no host access is taken; no cost multiple",
+   "why": "no host access is taken; no cost multiple; GSAP is out (4dx, 4ep)",
    "stands": [
     "Standalone services and two new agents: the web developer masters",
-    "website design (webgl, gsap, three.js) and takes help with media; the",
+    "website design (webgl, three.js) and takes help with media; the",
     "logo designer works in every common business file format; an agent",
     "makes company profiles and media and business kits; reporting and",
     "approvals differ by service; we take no host access."
@@ -1444,6 +1447,97 @@
     "creative director's reviews and sign-off run as usual, then the",
     "owner has the final word."
    ]
+  },
+  "4iz": {
+   "by": [
+    "4sh"
+   ],
+   "gone": [
+    "gsap",
+    "lenis"
+   ],
+   "why": "no GSAP, no smooth-scroll library",
+   "stands": [
+    "Delete the CSS-grid layout demo and rebuild it from scratch at",
+    "Awwwards level: no CSS terms as copy, no flat SVG clip-art, no",
+    "stacked colour-block bands; a full-viewport dark or editorial",
+    "canvas with depth, grain and atmospheric light; a 3D WebGL hero",
+    "with mouse-reactive light or shader distortion and edge-to-edge",
+    "kinetic type; pinning, horizontal galleries and split-text reveals",
+    "on native scroll; magnetic links, a cursor follower and hairline",
+    "glass borders. Build the hero and navigation first and lock the",
+    "visual quality before going further."
+   ]
+  },
+  "4jb": {
+   "by": [
+    "4sh"
+   ],
+   "gone": [
+    "lenis"
+   ],
+   "why": "no smooth-scroll library",
+   "stands": [
+    "No 2D HTML/CSS dashboard boxes, mock browser windows, pill buttons",
+    "or flat SaaS widgets: a spatial, Awwwards-calibre WebGL experience",
+    "with Three, React Three Fiber and drei; a full-screen interactive",
+    "canvas as the centrepiece; a sculptural hero object with GLSL",
+    "distortion, environment light, specular reflections and mouse-tilt",
+    "physics; native scroll driving the camera through Z depth; massive",
+    "editorial type, clamp(3rem, 8vw, 9rem), with mix-blend-mode and a",
+    "magnetic cursor over the canvas. Show the live hero first."
+   ]
+  },
+  "4ih": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "every product"
+   ],
+   "why": "only live products are shown",
+   "stands": [
+    "mubinflow.ae is reworked as a whole, not upgraded: the brand is a",
+    "family of dedicated systems, one per UAE sector, and the site",
+    "shows only the live products (4ya, 5bi)."
+   ]
+  },
+  "4fv": {
+   "by": [
+    "4qu"
+   ],
+   "gone": [
+    "not built"
+   ],
+   "why": "the client app is built now",
+   "stands": [
+    "Order of work: the app is not launched until the agents are proven",
+    "good enough to run the best marketing agency in the UAE: exams 1,",
+    "2 and 3 passed with their gaps closed. The client app itself is",
+    "built now (4qu)."
+   ]
+  },
+  "4oj": {
+   "by": [
+    "4vx"
+   ],
+   "gone": "all",
+   "why": "the hold is lifted; 4sm carries the condition"
+  },
+  "4ok": {
+   "by": [
+    "4vx"
+   ],
+   "gone": "all",
+   "why": "the hold is lifted; 4sm carries the condition"
+  },
+  "4om": {
+   "by": [
+    "4vx"
+   ],
+   "gone": "all",
+   "why": "the hold is lifted; 4sm carries the condition"
   }
  },
  "noRule": {
