@@ -101,3 +101,30 @@ not edited. Faults to mend at source:
 - docs/standards/seo-geo-bans.md ruling 8: own bar "LCP within 1 s" and
   "pages under 2 MB" -> pass 2.5 s, 1 s a target, no page-weight ceiling.
   Why: 5bb, settled websites.
+- docs/standards/skill-matrix-account-manager.md AM03: priced added work,
+  netted credits, "every change has a signed order". Now: a new order paid
+  first, no change order or hand-set price. Why: settled RULINGS "asks for
+  more than the order holds". Code: engine `proposal-change.ts`,
+  `marketingChangeOrderPrice` still price changes. Packs:
+  `skills/account-manager/playbooks/scope-change.md` to check.
+- Same file AM05: "weekly update and a monthly report" to the client. Now:
+  content once per period, ads monthly; weekly stays internal. Why: settled
+  report cadence. Packs: `playbooks/weekly-meeting.md` and `SKILL.md` still
+  send a weekly update to the client's inbox.
+- Same file AM08: negotiated price, "holds the floor". Now: scope only, no
+  price changed. Why: no price set or adjusted by hand. Packs:
+  `library/g8/chase-payment.md`, `crm-log.md`, `client-satisfaction.md`,
+  `renewal.md` tell the agent to make calls and hold meetings, against "no
+  meeting, call or human review".
+- docs/standards/skill-matrix-app-marketing.md: gave no word that store
+  listings are outside our services. Added: advice only. Why: settled
+  "App-store listings and outdoor adverts" (4vi).
+- docs/standards/skill-matrix-app.md A05: "every line priced", state built.
+  Now: only the two content packages priced; partly built; summary counts
+  moved. Why: 4ro, 4vf. Code: `apps/web` plan and tiers pages and their
+  tests price every line.
+- Same file A06: "no refund or dispute path" -> reversal or dispute; we
+  issue no refund (4no).
+- Same file A13: "Gulf business Arabic" -> formal Arabic (MSA). Why: 4rh.
+- Same file line 3: linked `docs/assessment/audit-49/web.md`, which does
+  not exist. Link removed, "audit 49" kept.
