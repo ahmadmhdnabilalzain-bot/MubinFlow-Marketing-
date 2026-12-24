@@ -134,7 +134,7 @@ says the new words.
   when the client asks.
 - ws5 200, 296: review "by a person". Now the claims check.
 
-## zouhair_benghano
+## reference-filmmaker
 
 - md 76: montage "10 to 60 s"; our reels are 30 to 45 s, 60 s at most.
 - md 79: Seedance 2.5 text-to-video. Now Muse Video 2 or Happy Wan.
@@ -204,7 +204,7 @@ Their faults are in the sections above, under the short names.
 - docs/benchmarks/words/ws3-direct-response.md
 - docs/benchmarks/words/ws4-arabic-gulf-copy.md
 - docs/benchmarks/words/ws5-creator-founder-scripts.md
-- docs/benchmarks/zouhair_benghano.md
+- docs/benchmarks/reference-filmmaker.md
 - docs/ledger/rules-in-force.md
 - docs/references/ad-captions/captions-craft.md
 - docs/references/common/rv-k-roi-wording.md
@@ -248,6 +248,28 @@ Their faults are in the sections above, under the short names.
   camera; now: native scroll drives it; why: No scroll capture.
 - docs/ledger/rules-in-force.md line 1377 (old): said: 4oj, 4ok, 4om hold
   judging; now: left out; why: 4vx lifted the hold.
+- docs/benchmarks/standard.md
+- docs/benchmarks/reference-filmmaker.md
+- docs/benchmarks/reference-filmmaker-pieces-1.md
+- docs/benchmarks/reference-filmmaker-pieces-2.md
+- docs/benchmarks/reference-filmmaker-pieces-3.md
+- docs/benchmarks/reference-filmmaker-pieces-4.md
+- docs/benchmarks/reference-filmmaker-pieces-5.md
+  Said (the files above): a source address or title that spells a
+  person's name.
+  Now: a neutral name for the source, with the post code.
+  Why: the repository is public.
+
+Renamed sources in this unit: the rows carry the hash after a scripted
+name substitution on the text audited earlier; they were not reread.
+- docs/benchmarks/words/ws1-hooks-first-seconds.md
+- docs/benchmarks/words/ws2-story-for-ads.md
+- docs/benchmarks/words/ws3-direct-response.md
+- docs/benchmarks/words/ws4-arabic-gulf-copy.md
+- docs/benchmarks/words/ws5-creator-founder-scripts.md
+  Said (the files above): a passage that does not belong in a public file.
+  Now: removed.
+  Why: the repository is public.
 
 ## Sweep 9
 

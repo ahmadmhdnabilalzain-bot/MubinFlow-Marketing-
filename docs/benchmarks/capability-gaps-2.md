@@ -41,7 +41,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G13. Sound effects and the final mix
 
 - Pieces: 141 of 827, 22 of 25 accounts. Most: binghatti 17,
-  melissaortarealtor 14, bmwmiddleeast 11, papajohnsuae 11.
+  reference-realtor 14, bmwmiddleeast 11, papajohnsuae 11.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DgFi6OFBHuV/
   https://www.instagram.com/reel/Dd_mF2ogJFd/
@@ -58,7 +58,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G14. Vocal, hit and trending music
 
 - Pieces: 139 of 827, 20 of 25 accounts. Most: etihadarena.ae 18,
-  melissaortarealtor 18, 2pdesigners 14, zouhair_benghano 14.
+  reference-realtor 18, 2pdesigners 14, reference-filmmaker 14.
 - Piece links: https://www.instagram.com/reel/Df4WRl_N8S8/
   https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/Dgigx1eKexy/
@@ -80,7 +80,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G15. Arabic type on screen and in stills
 
 - Pieces: 111 of 827, 16 of 25 accounts. Most: dopaminetravels 33, binghatti
-  15, bmwmiddleeast 9, advocatesabdullaalawadi 8.
+  15, bmwmiddleeast 9, uae-law-firm-a 8.
 - Piece links: https://www.instagram.com/reel/De1ALQmIVxz/
   https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DgKpBYDBd2_/
@@ -97,7 +97,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G16. Aerial, drone and time-lapse
 
 - Pieces: 94 of 827, 20 of 25 accounts. Most: binghatti 16, dopaminetravels
-  14, melissaortarealtor 11, emaardubai 10.
+  14, reference-realtor 11, emaardubai 10.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/De1ALQmIVxz/
   https://www.instagram.com/reel/DgFi6OFBHuV/
@@ -112,7 +112,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G17. Two to five people, contact and crowds
 
 - Pieces: 68 of 827, 20 of 25 accounts. Most: etihadarena.ae 11, adidasuae 8,
-  zouhair_benghano 7, fitnglamgym 6.
+  reference-filmmaker 7, fitnglamgym 6.
 - Piece links: https://www.instagram.com/reel/DgZc_UbzMzd/
   https://www.instagram.com/reel/DewcraeI6Tf/
   https://www.instagram.com/reel/DQUyVjhjg8E/
@@ -162,7 +162,7 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 ## G20. Arabic and Gulf voice-over and lip-sync
 
 - Pieces: 38 of 827, 10 of 25 accounts. Most: dopaminetravels 11, starbucksuae
-  6, zouhair_benghano 6, advocatesabdullaalawadi 5.
+  6, reference-filmmaker 6, uae-law-firm-a 5.
 - Piece links: https://www.instagram.com/reel/De1ALQmIVxz/
   https://www.instagram.com/reel/DgayiYFA4uc/
   https://www.instagram.com/reel/DQUyVjhjg8E/
@@ -184,7 +184,7 @@ the client's real material, so the app cannot generate it alone.
 ## A1. Named real people
 
 - Pieces: 230 of 827 (keyword count; includes executives), 25 accounts.
-  Most: etihadarena.ae 24, melissaortarealtor 22, zouhair_benghano 16,
+  Most: etihadarena.ae 24, reference-realtor 22, reference-filmmaker 16,
   binghatti 15.
 - Piece links: https://www.instagram.com/reel/DgZc_UbzMzd/
   https://www.instagram.com/reel/Dfmgrc0uw1h/
@@ -199,7 +199,7 @@ the client's real material, so the app cannot generate it alone.
 ## A2. Licensed and third-party footage and music
 
 - Pieces: 64 of 827, 17 accounts. Most: etihadarena.ae 14,
-  melissaortarealtor 10, dopaminetravels 9, bmwmiddleeast 6.
+  reference-realtor 10, dopaminetravels 9, bmwmiddleeast 6.
 - Piece links: https://www.instagram.com/reel/Df4WRl_N8S8/
   https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/De1ALQmIVxz/
