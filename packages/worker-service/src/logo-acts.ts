@@ -63,7 +63,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       ...marketingClientLine("order.fact-noted", {
         fact: marketingClientLine(
           `order.fact.${fact.toLowerCase().replaceAll(" ", "-")}`).en,
-        value: quoted(text.slice(0, 300)) }) });
+        value: quoted(text) }) });
     return { ok: true };
   }
   if (a.kind === "more") {
