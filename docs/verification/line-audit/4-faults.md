@@ -106,3 +106,10 @@ Files: `docs/benchmarks/higgsfield/samples-pictures.md`, `-5`, `-6`, `-7`,
 - `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`, last section. Was:
   "what our adapter covers/lacks" for adapter files that do not exist. Now:
   section removed (it described code, not the maker).
+
+## `docs/benchmarks/melissaortarealtor.md`
+
+- "What the app must make". Was: Remotion, Seedance 2.5, lip-sync as a
+  separate step and ElevenLabs music as routes, and a character holding her
+  face. Now: Muse Video 2 or Happy Wan; no lip-sync; no generated music; an
+  invented character, never a real face.
