@@ -1,0 +1,737 @@
+{
+ "topic": "websites",
+ "about": [
+  "One answer per question; places give the file and line that answers",
+  "it, and what each becomes in the mending round. Study sources:",
+  "docs/briefs/attachments/study-sources.txt."
+ ],
+ "items": [
+  {
+   "question": [
+    "How much may a whole page weigh?"
+   ],
+   "answer": [
+    "No fixed whole-page ceiling. Budget what must arrive before the first",
+    "words and picture show; the rich scene or film loads after that under",
+    "its own written budget, and both are measured."
+   ],
+   "condition": [
+    "Booking, enquiry and buying pages without 3D keep the landing and",
+    "store budgets. References run from about 1 MB to about 70 MB."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/web-developer/frameworks/performance-budget.md:20",
+     "says": "Pages under 2 MB",
+     "becomes": "Scope to plain booking and buying pages"
+    },
+    {
+     "at": "skills/web-developer/frameworks/performance-budget.md:51",
+     "says": "500 KB landing, 1.5 MB store",
+     "becomes": "Same condition"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/website-standard.md:96",
+     "says": "Hero 1 MB, first load 3 MB or less",
+     "becomes": "Cap the first view only; scene on own budget"
+    },
+    {
+     "at": "org/floor-guidelines.json:799",
+     "says": "First page under 2 MB on phone",
+     "becomes": "Measure first view, not the whole page"
+    },
+    {
+     "at": "skills/judge-standards/standards-page.md:92",
+     "says": "First page under 2 MB on phone",
+     "becomes": "Regenerate from the guideline above"
+    },
+    {
+     "at": "skills/website-guide/premium-brand-site.md:65",
+     "says": "Pages under 2 MB",
+     "becomes": "Same condition"
+    },
+    {
+     "at": "skills/web-developer/playbooks/core-web-vitals.md:22",
+     "says": "Pages under 2 MB",
+     "becomes": "Same condition"
+    },
+    {
+     "at": "skills/cro-specialist/library/f5/video-on-page.md:50",
+     "says": "Hero loop under 1.5 MB",
+     "becomes": "Loop for the first view only"
+    }
+   ]
+  },
+  {
+   "question": [
+    "How fast must the largest paint be?"
+   ],
+   "answer": [
+    "Pass line: LCP 2.5 s or less on the throttled phone, with INP 200 ms",
+    "and CLS 0.1 or less. 1 s unthrottled is a target for text and poster."
+   ],
+   "condition": [
+    "A scene, film or opening never holds back the headline or main action."
+   ],
+   "authority": [
+    "web.dev/articles/defining-core-web-vitals-thresholds (modified",
+    "2025-05-07, read 2026-12-23); LEDGER 4tc"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/web-developer/frameworks/performance-budget.md:19",
+     "says": "LCP 1 s unthrottled",
+     "becomes": "State it as a target"
+    },
+    {
+     "at": "org/floor-guidelines.json:769",
+     "says": "LCP 1 s or less, unthrottled",
+     "becomes": "Target"
+    },
+    {
+     "at": "skills/judge-standards/standards-page.md:88",
+     "says": "LCP 1 s or less, unthrottled",
+     "becomes": "Target"
+    },
+    {
+     "at": "skills/website-guide/master-guide-2.md:147",
+     "says": "Scene fades in within 1 s budget",
+     "becomes": "Text and poster carry the LCP"
+    },
+    {
+     "at": "tools/lib/site-vitals.mjs:18",
+     "says": "LCP 2500 ms",
+     "becomes": "Stays"
+    },
+    {
+     "at": "tools/lib/site-build/gates.mjs:12",
+     "says": "LCP 2500 ms",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/website-standard.md:95",
+     "says": "LCP 2.5 s throttled",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/minimum-bar.md:75",
+     "says": "First screen within about 2 s",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "How big may a 3D model or scene be?"
+   ],
+   "answer": [
+    "No fixed ceiling on a scene. The concept writes a budget per scene, it",
+    "is measured, and the model loads after the first words with a poster."
+   ],
+   "condition": [
+    "1.5 MB and 100,000 triangles are a starting point for one mid-phone",
+    "hero object; 40,000 triangles is for one exported prop. Reference",
+    "scenes run to about 28 MB."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/web-developer/frameworks/3d-asset-rules.md:40",
+     "says": "Model 1.5 MB, 100k triangles",
+     "becomes": "Starting point, not a ceiling"
+    },
+    {
+     "at": "skills/web-developer/scripts/check-glb-budget.mjs:9",
+     "says": "Fails over 1.5 MiB or 100k",
+     "becomes": "Take the written scene budget"
+    },
+    {
+     "at": "tools/lib/asset-3d/budgets.mjs:5",
+     "says": "Prop: 40k, 1.5 MB",
+     "becomes": "Label as one prop; scenes use own budget"
+    },
+    {
+     "at": "skills/web-developer/library/rich/playbook-3d-menu.md:55",
+     "says": "Menu item: 20k",
+     "becomes": "One item starting point"
+    },
+    {
+     "at": "skills/web-developer/library/rich/playbook-3d-configurator.md:106",
+     "says": "150k triangles, 100 draws",
+     "becomes": "Starting point, not a ceiling"
+    },
+    {
+     "at": "skills/web-developer/library/rich/loading-order.md:182",
+     "says": "1.5 MB cap",
+     "becomes": "Starting point"
+    }
+   ]
+  },
+  {
+   "question": [
+    "May a site open with a loading screen or intro?"
+   ],
+   "answer": [
+    "Yes, a short designed opening that delays neither the headline nor the",
+    "main action, and can be skipped. Long counters, waits and gates that",
+    "hold the content are refused."
+   ],
+   "condition": [
+    "An age gate stays where the client's trade needs one."
+   ],
+   "authority": [
+    "Owner: ui-bans-3 item 117 (curtains that delay access unnecessarily);",
+    "studies list short brand openings as strengths, long waits as faults"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-2.md:141",
+     "says": "No counter or curtain at all",
+     "becomes": "Refuse only what delays content"
+    },
+    {
+     "at": "skills/website-guide/minimum-bar.md:108",
+     "says": "Gate: nothing covers the page",
+     "becomes": "Allow a short, skippable opening"
+    },
+    {
+     "at": "docs/standards/ui-bans-3.md:223",
+     "says": "No curtain that delays unnecessarily",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:38",
+     "says": "No intro without a skip",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "When may a website make sound?"
+   ],
+   "answer": [
+    "Only after the visitor presses a control that names sound; a visible",
+    "switch stays on every screen, phone included."
+   ],
+   "condition": [
+    "A plain first press or scroll is not consent. Muted video may",
+    "autoplay."
+   ],
+   "authority": [
+    "Owner: ui-bans-3 items 77, 183; studies agree"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "docs/standards/ui-bans-3.md:359",
+     "says": "No sound without explicit consent",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:38",
+     "says": "No sound before the visitor asks",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/master-guide-2.md:130",
+     "says": "Muted at load; starts on a tap",
+     "becomes": "Stays"
+    },
+    {
+     "at": "tools/lib/ui-bans-more.mjs:127",
+     "says": "No autoplay with sound",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "May a page use pure black (#000000)?"
+   ],
+   "answer": [
+    "Today no: dark grounds use #070709 to #0D0D11."
+   ],
+   "condition": [
+    "Video and photographs are not touched by this rule."
+   ],
+   "authority": [
+    "Owner: LEDGER 4jg; ui-bans-3 item 44 (no pure black void without tonal",
+    "elevation). Several references use #000000."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/minimum-bar.md:107",
+     "says": "Gate refuses black fills",
+     "becomes": "Stays for now"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:182",
+     "says": "Never opaque #000 or #fff",
+     "becomes": "Stays for now"
+    },
+    {
+     "at": "tools/lib/ui-bans.mjs:33",
+     "says": "No #000000 background",
+     "becomes": "Stays for now"
+    },
+    {
+     "at": "tools/lib/ui-bans.mjs:36",
+     "says": "Voids in #070709-#0D0D11",
+     "becomes": "Stays for now"
+    },
+    {
+     "at": "docs/standards/ui-bans-3.md:83",
+     "says": "Black allowed only with tonal elevation",
+     "becomes": "Stays"
+    }
+   ],
+   "ownerToDecide": [
+    "Allow #000000 where surfaces are lifted from it (his item 44 says so),",
+    "as several references do? Recommended: yes."
+   ]
+  },
+  {
+   "question": [
+    "How many font families?"
+   ],
+   "answer": [
+    "Two at most."
+   ],
+   "condition": [
+    "A logo lettering is not counted as a family."
+   ],
+   "authority": [
+    "Owner: ui-bans-3 item 21. Some references use three."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "docs/standards/ui-bans-3.md:42",
+     "says": "Two families at most",
+     "becomes": "Stays"
+    },
+    {
+     "at": "tools/lib/ui-bans-more.mjs:98",
+     "says": "Fails a third family",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/website-standard.md:89",
+     "says": "Two faces at most",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/design-foundations/type/hierarchy-and-numerals.md:21",
+     "says": "Two families, 150 KB",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/design-foundations/experience/senior-page-review.md:26",
+     "says": "Two families, three weights",
+     "becomes": "Stays"
+    }
+   ],
+   "ownerToDecide": [
+    "Allow a third, monospaced face for small labels, as several references",
+    "do? Recommended: keep two."
+   ]
+  },
+  {
+   "question": [
+    "May the page take over the scroll (stepped or captured scrolling)?"
+   ],
+   "answer": [
+    "No: native scroll is read, never taken over. Pinned chapters that keep",
+    "the visitor's speed are allowed."
+   ],
+   "condition": [
+    "Applies to pages; a game-like experience the client asks for is the",
+    "open point."
+   ],
+   "authority": [
+    "Owner: ui-bans-3 item 103. Several references step or capture the",
+    "wheel."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "docs/standards/ui-bans-3.md:198",
+     "says": "No scroll-jacking",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:45",
+     "says": "Read scroll, never take it",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/master-guide-2.md:48",
+     "says": "Native scroll",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/scene-fallbacks-and-rtl.md:59",
+     "says": "No scroll-jacking in web views",
+     "becomes": "Stays"
+    }
+   ],
+   "ownerToDecide": [
+    "Allow stepped, one-screen experiences (as several references are)",
+    "where the client asks for one? Recommended: yes, with a skip and keys."
+   ]
+  },
+  {
+   "question": [
+    "Must a brand page carry a live WebGL scene?"
+   ],
+   "answer": [
+    "Today yes (gate). Many references reach the look with film, stills or",
+    "sequences instead of live 3D."
+   ],
+   "condition": [
+    "The website standard already counts 3D as not applicable when the idea",
+    "needs none."
+   ],
+   "authority": [
+    "Owner: LEDGER 4in, 5ad, 5af. Studies show both routes."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/minimum-bar.md:105",
+     "says": "Brand page needs a large canvas",
+     "becomes": "Depends on the owner"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/website-standard.md:84",
+     "says": "3D or rendered depth; may be N/A",
+     "becomes": "Depends on the owner"
+    }
+   ],
+   "ownerToDecide": [
+    "Let a film or rendered sequence of real models count in place of live",
+    "3D? Recommended: yes, where the study for the sector shows that route."
+   ]
+  },
+  {
+   "question": [
+    "Are simple or low-poly shapes allowed in 3D?"
+   ],
+   "answer": [
+    "Plain primitives as the subject are refused. A modelled, lit, low-poly",
+    "world made as one style is allowed."
+   ],
+   "condition": [
+    "Objects a client sells are real models with real materials."
+   ],
+   "authority": [
+    "Owner: LEDGER 5ad and ruling 4iy; studies include low-poly worlds"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/anti-patterns.md:139",
+     "says": "No primitive shapes as subject",
+     "becomes": "Add the low-poly condition"
+    },
+    {
+     "at": "tools/lib/ui-bans.mjs:57",
+     "says": "No code-drawn spheres or blobs",
+     "becomes": "Stays"
+    }
+   ],
+   "ownerToDecide": [
+    "Confirm that a styled low-poly world is not a \"simple shape\".",
+    "Recommended: it is not."
+   ]
+  },
+  {
+   "question": [
+    "Are flat colour sections allowed?"
+   ],
+   "answer": [
+    "Stacked flat bands of rounded boxes are refused; one full-screen",
+    "colour field as a chapter, with real imagery or motion on it, is",
+    "allowed."
+   ],
+   "condition": [
+    "Flat two-stop gradients stay refused."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah; LEDGER",
+    "4iz"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/anti-patterns.md:52",
+     "says": "No stacked flat colour bands",
+     "becomes": "Add the chapter case"
+    }
+   ]
+  },
+  {
+   "question": [
+    "What frame rate must web motion hold?"
+   ],
+   "answer": [
+    "At least 30 new frames a second and at most 60; cinematic film 24."
+   ],
+   "condition": [
+    "A scene under 30 on a phone is made lighter until it holds."
+   ],
+   "authority": [
+    "Owner: LEDGER 5ai"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-2.md:157",
+     "says": "60 fps budget",
+     "becomes": "60 is the aim, 30 the floor"
+    },
+    {
+     "at": "skills/web-developer/frameworks/video-led-pages.md:61",
+     "says": "Scrub holds 30 or falls back",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/scene-craft-techniques.md:42",
+     "says": "30 or better on a mid phone",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/motion-design/character-and-rigs.md:28",
+     "says": "12 drawings a second as a style",
+     "becomes": "At least 30 new frames a second"
+    }
+   ]
+  },
+  {
+   "question": [
+    "At which screen widths is a site checked?"
+   ],
+   "answer": [
+    "320, 390, 768, 1024, 1440 and 1920 px, plus a phone held sideways."
+   ],
+   "condition": [
+    "A gate may run a subset; the release check runs all of them."
+   ],
+   "authority": [
+    "Union of our own checks"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "tools/lib/site-build/gates.mjs:11",
+     "says": "320, 390, 768, 1024, 1440",
+     "becomes": "Add 1920"
+    },
+    {
+     "at": "tools/lib/site-qa.mjs:25",
+     "says": "390 and 1440",
+     "becomes": "Use the full list"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns.md:73",
+     "says": "Eight widths, 320 to 1920",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/responsive-layout.md:61",
+     "says": "Phone and tablet ranges",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "How large must a tap target be?"
+   ],
+   "answer": [
+    "44 px for main actions and primary controls; never under 24 by 24."
+   ],
+   "condition": [
+    "24 px is the standard's floor for small inline controls."
+   ],
+   "authority": [
+    "WCAG 2.2 target size; our own main-action rule"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/anti-patterns.md:63",
+     "says": "Main action 44 px",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/website-standard.md:110",
+     "says": "Targets 44 px",
+     "becomes": "Say main targets"
+    },
+    {
+     "at": "skills/quality-reviewer/frameworks/accessibility-rows.md:153",
+     "says": "24 by 24 minimum",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "May a consent box or pop-up sit over the first screen?"
+   ],
+   "answer": [
+    "A consent box may, if small, even-handed and clear of headline and",
+    "main action. No sales pop-up, chat window or banner over the first",
+    "screen."
+   ],
+   "condition": [
+    "Consent law still applies before anything non-essential fires."
+   ],
+   "authority": [
+    "Studies count covering boxes as faults; minimum-bar item 3"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/minimum-bar.md:20",
+     "says": "No pop-up, banner or cookie wall",
+     "becomes": "Add the small consent box case"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:119",
+     "says": "Even-handed consent",
+     "becomes": "Stays"
+    }
+   ]
+  },
+  {
+   "question": [
+    "Must price, terms and proof be on the first screen?"
+   ],
+   "answer": [
+    "On booking and buying pages yes. A brand or experience page may open",
+    "on the claim with proof and terms further down, before the action."
+   ],
+   "condition": [
+    "Never show a price or proof the client did not supply."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "org/floor-guidelines.json:741",
+     "says": "Proof near the first button",
+     "becomes": "Booking and buying pages"
+    },
+    {
+     "at": "org/floor-guidelines.json:755",
+     "says": "Price and terms before commit",
+     "becomes": "Same condition"
+    }
+   ]
+  },
+  {
+   "question": [
+    "What lab score must a page reach?"
+   ],
+   "answer": [
+    "Today 0.9 on performance, search and accessibility."
+   ],
+   "condition": [
+    "The score is for the booking and listing pages in any case."
+   ],
+   "authority": [
+    "Owner: LEDGER 4nj; reference experience pages load far past it"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "tools/lib/site-vitals.mjs:21",
+     "says": "Performance, SEO, access 0.9",
+     "becomes": "Depends on the owner"
+    }
+   ],
+   "ownerToDecide": [
+    "For rich experience pages, report the performance score instead of",
+    "failing on it? Recommended: yes; keep search and access at 0.9."
+   ]
+  },
+  {
+   "question": [
+    "What kind of menu does a site use?"
+   ],
+   "answer": [
+    "Booking, buying and paid landing pages show a full bar from 1200 px.",
+    "Brand and experience pages may use a menu button with a full-screen",
+    "drawer at every width. The main action stays visible in both."
+   ],
+   "condition": [
+    "Phone: always a menu button and a visible main action."
+   ],
+   "authority": [
+    "Finished website studies (study-sources.txt); LEDGER 5af, 5ah"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-3.md:73",
+     "says": "Full-screen menu drawer",
+     "becomes": "Add where it applies"
+    },
+    {
+     "at": "skills/web-developer/frameworks/responsive-layout.md:102",
+     "says": "Full bar from 1200",
+     "becomes": "Booking and buying pages"
+    },
+    {
+     "at": "skills/web-developer/frameworks/responsive-layout.md:118",
+     "says": "Never a hamburger on desktop",
+     "becomes": "Same condition"
+    }
+   ]
+  },
+  {
+   "question": [
+    "How many fields does a first enquiry form ask?"
+   ],
+   "answer": [
+    "Three to five; more only where each answer changes what happens next."
+   ],
+   "condition": [
+    "A quote or application that needs files or a specification may be",
+    "longer."
+   ],
+   "authority": [
+    "Pool rule; reference forms run from none (mail addresses) to long",
+    "quote forms with uploads"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/cro-specialist/library/j8/b2b-pages.md:37",
+     "says": "Three to five fields",
+     "becomes": "Add the longer-form case"
+    },
+    {
+     "at": "skills/cro-specialist/checklists/pre-handoff.md:48",
+     "says": "Each field has a reason",
+     "becomes": "Stays"
+    }
+   ]
+  }
+ ]
+}
