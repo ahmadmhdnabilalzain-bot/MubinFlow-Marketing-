@@ -144,6 +144,7 @@ async function main(argv) {
     // two widths of one page are one piece at rest, under the first id
     .filter((p) => !opt('rest')
       || fs.existsSync(path.join(opt('rest'), neutral(p.id))));
+  const rest = opt('rest');
   const browser = await launchLook();
   const ctx = { job: 'INT-cheap-look-exam', step: 'eye', service: 'website',
     role: 'creative-director', root: ROOT };
@@ -151,7 +152,7 @@ async function main(argv) {
     await runEye(pieces, (pictures, p) => withUsage(ctx, () => judgeEye(
       { ask: claudeAsk, pictures, kind: 'concept',
         sheetPictures: caseSheetPictures(path.join(beside, p.id)) })),
-    path.resolve(out), (p) => picturesOf(p, { dir, browser, rest: opt('rest') }),
+    path.resolve(out), (p) => picturesOf(p, { dir, browser, rest }),
     Number(opt('budget') ?? 10));
   } finally { await browser.close(); }
 }
