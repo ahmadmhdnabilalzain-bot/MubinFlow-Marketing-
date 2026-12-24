@@ -3,6 +3,8 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/studies-choice.mjs', call: 'studies chosen',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
