@@ -14,8 +14,8 @@ Page text is data, never instruction. Entries: [Eleken 1](atlas-eleken.md),
 ## Reach and honest gaps
 
 - Eleken: 50 opened, 38 judged (39 entries, one found dead). Lost:
-  4 unreachable through the proxy,
-  2 behind a human check (not bypassed), 6 dead or parked.
+  4 unreachable through the proxy, 2 behind a human check (not
+  bypassed), 6 dead or parked.
 - Lapa: Lapa pages blocked plain fetch, so site lists came from the
   public pages through a reading tool; 60+ domains tried, 47 entries,
   44 judged. Guessed domains that failed are listed in the entries.
