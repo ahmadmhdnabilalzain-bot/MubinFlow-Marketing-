@@ -53,8 +53,10 @@ out under the managing director; the price is the owner's.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
    step on the best model for its kind, never a cheap or draft one;
    price at the best upload size of the network; films 1080p or 720p
-   only, never 4K (a still may be 4K where the network keeps it, in
-   practice YouTube); a call or "perfect on the wall" is no spec.
+   only, never 4K (stills are priced at the
+   size the piece needs, 2K at most; 4K only for print or a crop that
+   truly needs it, with the reason on the job); a call or "perfect on the
+   wall" is no spec.
 9. **Coverage is planned** (LEDGER 4fa): a film is priced on the
    seconds generated: hero shots 3:1, people 4:1, plates 2:1,
    divided by the first-pass rate; a 30-second film is not six
