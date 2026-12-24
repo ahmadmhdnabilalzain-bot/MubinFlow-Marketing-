@@ -35,16 +35,6 @@
   have none, so it was not run.
 - No player is installed, so no page names one.
 
-## Fresh reader (Sonnet 5.6, given only `motion/` and an invented business)
-"Dar Al Noor", a candle workshop in Sharjah. It built one page with
-headlines by word, a spring button, scroll-driven cards and bar and a
-drawn line: no errors, no sideways scroll, Arabic joined, reduced motion
-at rest, at 1440 and 390, without asking anything. It changed one range:
-a first-screen card rested half arrived.
-Mended from its report: that trap, the starting faintness, two recipes
-on one class, the heading selector, what the codes mean, how to start a
-line when reached. Its page is in `motion-reader/`.
-
 ## The page moment (`motion-moment/`)
 - Jars: rendered here with `product.py` and `studio.py` from the blender
   branch at d91e0fc9c (Blender 5.3.1, sum checked), three honey colours,

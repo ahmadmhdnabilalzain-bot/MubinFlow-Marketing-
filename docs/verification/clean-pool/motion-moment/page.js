@@ -58,9 +58,9 @@ function draw() {
     const shown = k <= i ? 1 : k === i + 1 ? t : 0;
     // a slanted edge that crosses from the right
     const x = 112 - shown * 124;
-    p.style.clipPath = shown === 1 ? 'none'
-      : `polygon(${x + 12}% 0,112% 0,112% 100%,${x}% 100%)`;
-    p.inert = k !== Math.round(i + t);
+    p.style.setProperty('--cut', shown === 1 ? 'none'
+      : `polygon(${x + 12}% 0,112% 0,112% 100%,${x}% 100%)`);
+    words(p, i + t - k);
   });
   const { front, wait, gone } = place(w <= 700, w, h);
   const off = { ...wait, x: w * 1.4 };
@@ -69,16 +69,24 @@ function draw() {
   if (i + 2 < names.length) jar(i + 2, off, wait, t);
   const now = Math.round(i + t);
   tabs.forEach((b, k) => b.setAttribute('aria-current', k === now));
-  paintHeader(i, t, w);
+  paintHeader(now);
 }
-// each header word takes the ink of the colour it is standing on
-function paintHeader(i, t, w) {
-  const edge = (112 - t * 124 + 12) * w / 100;
-  for (const el of head.querySelectorAll('b, button, #basket')) {
-    const r = el.getBoundingClientRect();
-    const under = t > 0 && r.left + r.width / 2 > edge ? i + 1 : i;
-    el.style.color = getComputedStyle(panes[under]).getPropertyValue('--ink');
+// two names are never read together: the old one is gone before half way,
+// the new one comes after; lines and button swap whole at the half
+function words(p, u) {
+  for (const el of p.querySelectorAll('.name, .ar, .say')) {
+    el.style.opacity = clamp(1 - Math.abs(u) / 0.45);
   }
+  p.querySelector('.name').style.translate = `0 ${-u * 14}svh`;
+  const on = u > -0.5 && u <= 0.5;
+  p.classList.toggle('on', on);
+  p.inert = !on;
+}
+// the header is one band: it takes the next colour whole, never in halves
+function paintHeader(k) {
+  const s = getComputedStyle(panes[k]);
+  head.style.background = s.getPropertyValue('--ground');
+  head.style.color = s.getPropertyValue('--ink');
 }
 function ask() {
   if (!calm && !queued) {

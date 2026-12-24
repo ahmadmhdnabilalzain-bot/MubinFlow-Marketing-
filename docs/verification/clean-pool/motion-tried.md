@@ -5,8 +5,8 @@ and a real phone were not used. Each demo is the page's recipe written as a
 whole page, not pasted from it, unless a line says "word for word".
 
 ## How it was run (from `docs/verification/clean-pool/`)
-- `motion-demos/`: `node build.mjs && node run.mjs`: 16 demos, each at 1440,
-  390 and reduced motion. All 42 runs: no page errors.
+- `motion-demos/`: `node build.mjs && node run.mjs`: 15 demos, each at 1440,
+  390 and reduced motion. No page errors.
 - `motion-demos/verbatim.mjs`: the CSS blocks of `springs.md` and
   `scroll-driven.md`, word for word. Sheet: `motion-sheets/verbatim.jpg`.
 - `motion-moment/`: `node record.mjs`: 1440, 390, reduced motion, both
@@ -16,14 +16,14 @@ whole page, not pasted from it, unless a line says "word for word".
 - choose: the weights and 390 frame times are read off the demos
   (`motion-sheets/cost.json`, measured the first time, not again today).
   The browser table is MDN's data, not run.
-- product-states: the page moment ran in all four ways; the press gave
-  "Basket 1". 390, processor slowed four times: median and 95th frame
-  17 ms, 16 of 556 over 33 ms. Stills are in `motion-moment/`.
+- product-states: re-recorded after the mid-change mend. Frames at nine
+  scroll places, 1440 and 390, looked at: no two names together, buttons
+  whole. Press gave "Basket 1". 390, processor slowed four times: median
+  and 95th frame 17 ms, 15 of 540 over 34 ms. Stills in `motion-moment/`.
 - springs: word for word, the card was 3 px past its place at 250 ms, then
   at rest; at rest from the start under reduced motion. Press not re-run.
 - scroll-driven: word for word, scale .96 and opacity .6 entering, 1 and 1
-  further up, at 1440 and 390; no movement under reduced motion. The old
-  `scroll.html` demo shows a bar and cards the page no longer gives.
+  further up, at 1440 and 390; no movement under reduced motion.
 - page-changes: `view.html` went to `view2.html` and back.
 - lists: `waapi.html` sorted, took a second press mid-move, ended in order.
 - svg: line drawn (dash offset 0); shape script ran.
@@ -45,5 +45,6 @@ whole page, not pasted from it, unless a line says "word for word".
 
 ## Not shown by any of this
 That a recipe looks worth paying for, or holds with a client's pictures.
-The full-size sheets in `motion-demos/out/` are the first recording's; the
-re-run's copies were looked at and not filed.
+The full-size sheets in `motion-demos/out/` are the first recording's.
+`canvas`, `letters` and `react` had a sentence of prose reworded after the
+run; their code blocks are byte-identical to commit 6b9b79259.

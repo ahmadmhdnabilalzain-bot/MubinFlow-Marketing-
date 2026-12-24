@@ -16,13 +16,6 @@ export const ACTS = {
     await wait(p, 1600);
     return { translate: await style(p, '.card', 'translate') };
   },
-  async scroll(p) {
-    const e = await end(p);
-    await down(p, e);
-    const full = await style(p, '.bar', 'scale');
-    await down(p, 0, 12);
-    return { barAtEnd: full, barAtTop: await style(p, '.bar', 'scale') };
-  },
   async view(p) {
     await wait(p, 500);
     await p.click('#t');

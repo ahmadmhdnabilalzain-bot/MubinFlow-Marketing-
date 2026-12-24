@@ -1,7 +1,7 @@
 # CSS keyframes and springs
 
 When: arrivals, press and hover. The first tool to reach for.
-The shape of an arrival is `arrival.md` M2.
+The shape of an arrival is `panels.md` M2.
 
 A spring is one `linear()` list: points on a curve that passes 1 and
 comes back. Print one with `motion-demos/spring.mjs` (0.62 gives one soft
