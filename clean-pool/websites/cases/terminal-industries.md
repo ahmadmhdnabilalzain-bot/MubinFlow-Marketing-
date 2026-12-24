@@ -26,14 +26,15 @@ second of its recording.
 | 13-18 | home, 489-522 | change: truck view swings up into yard |
 | 19-24 | home, 525-567 | change: real yard becomes data |
 | 25-30 | home, 435-450 | change: top view swaps wire and daylight |
-| 31-36 | phone recordings | truck, typed line, yard, logos, menu, quote |
+| 31-36 | phone, 8, 16, 20, 44, 3, 111 | truck, text, yard, logos, menu, quote |
 ## 4. What happens, second by second
-- 0 to 2 s: pale grey with faint route lines.
+- 0 to 2 s: a mauve-grey screen with a large "100%" bottom right; white
+  at 2.5 s, plain pale grey from 2.75 s.
 - 3.9 to 5.5 s: the T mark, then the name grows out of it.
 - 6.1 to 6.8 s: a thin dark slot opens into the whole screen with the
   truck in it. Menu pill at 6.8 s.
-- The truck waits side on; after about 10 s idle "scroll to explore"
-  types in.
+- The truck waits side on. On the phone "scroll to explore" shows by 8 s;
+  the desktop walk idles from 6.8 to 28 s without it.
 - Scroll: the camera swings behind and up, words type letter by letter,
   the newest in lime; the yard appears.
 - A scan turns trucks and containers into pale points and lines, all
@@ -43,36 +44,40 @@ second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Slot opening | load | 0.7 s | from middle | timed |
-| Film camera | scroll | about 80 s of hand | with hand | timed |
+| Slot opening | load | about 0.8 s | from middle | timed |
+| Film camera | scroll | about 80 s of hand | with hand | study |
 | Typed words | scroll | letter by letter | with hand | seen |
-| Fast rewind | wheel | about 2 s | replays | timed |
-| Idle hint | waiting | after about 10 s | types in | timed |
-| Top view swap | itself | about every 5 s | circle opens | timed |
-| Menu panel | pointer | about 1 s | drops | timed |
-| Page change | link | about 4 s | logo and slot | timed |
+| Fast rewind | wheel | about 2 s | replays | study |
+| Idle hint, phone | waiting | after about 10 s | types in | study |
+| Top view swap | itself | about every 5 s | circle opens | study |
+| Menu panel | pointer | about 1 s | drops | study |
+| Page change | link | about 4 s | logo and slot | study |
 | Section words | scroll | with the hand | grey to lime | seen |
-Easing curves were not measured.
+| Name grows from the mark | load | about 0.7 s | after the mark | timed |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Scrubbed film: the hand runs the camera forward and back and the words
+- **Scrubbed film**: the hand runs the camera forward and back and the words
   follow. A prepared film from a real 3D yard, scrubbed by scroll.
-- Real into data: the same trucks gain points and lines, then lose their
+- **Real into data**: the same trucks gain points and lines, then lose their
   surfaces. Two matched renders of one model, cross-faded.
-- Truck fly-through: the camera passes through a wire trailer. Prepared
+- **Truck fly-through**: the camera passes through a wire trailer. Prepared
   film.
-- Living top view: trucks drive on a lime path and tags name their spot.
+- **Living top view**: trucks drive on a lime path and tags name their spot.
   Prepared film looped beside plain text.
-- Notched sheets: pages and cards share one corner notch, the brand's own
+- **Notched sheets**: pages and cards share one corner notch, the brand's own
   shape. Plain layout.
-- Words filling in: unread words pale, the newest lime. Real text coloured
+- **Words filling in**: unread words pale, the newest lime. Real text coloured
   by scroll.
 ## 7. Light, material, colour, type, layout
 - Light: one low warm sun, long soft shadows, dock lamps and headlights.
 - Material: matte metal and containers; glass and chrome catch the sun.
 - Colour: sky #d3cbd2 to #e8b66e, ground #050303, scan #0e1012, page
   #f0f0f0 to #ffffff, card dark green #042523, lime #abff02.
-- Type: a neutral grotesque with a small spaced mono. At 1440 wide film
-  and section lines about 40 px, body 13 to 18 px.
+- Type: a neutral grotesque with a small spaced mono.
+- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
+  section headline capitals 87 px (6.0 percent of screen height), film
+  line capitals about 105 px (7.3), body 18 px (1.25).
 - Layout: film full bleed with words in the dark lower half; then a centred
   column, three cards, inputs beside a dark result card.
 ## 8. Pointer, sound, phone, load
