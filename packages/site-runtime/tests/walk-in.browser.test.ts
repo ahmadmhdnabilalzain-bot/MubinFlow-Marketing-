@@ -225,6 +225,29 @@ describe("how the leaves move", () => {
   });
 });
 
+describe("an engraved leaf", () => {
+  const shown = (p: Page, n: number, v: number) => p.waitForFunction(
+    ([i, at]) => Math.abs(
+      window.walkIn!.stage!.state().leaves[i!]!.screen - at!) < 0.02,
+    [n, v]);
+  it("shows its plan at rest and its screen when focused", async () => {
+    const { page } = await open();
+    await shown(page, 2, 0);
+    await shown(page, 0, 1);
+    await page.getByRole("link", { name: "Product c" }).focus();
+    await shown(page, 2, 1);
+    await page.getByRole("link", { name: "Product a" }).focus();
+    await shown(page, 2, 0);
+  });
+  it("shows its screen when a phone brings it to the middle", async () => {
+    const { page } = await open("", PHONE);
+    await shown(page, 2, 0);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("ArrowRight");
+    await shown(page, 2, 1);
+  });
+});
+
 describe("the release bar", () => {
   it("draws nothing while still, under reduced motion", async () => {
     const { page } = await open("", { ...LAPTOP,

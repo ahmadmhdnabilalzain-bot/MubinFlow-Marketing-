@@ -36,3 +36,12 @@ Leaves show in list order; each `page` is a file beside the data file.
   carried on in the brand's paper. Keep it equal to the layout's crop.
 - `arrivalFaults(page)` in `checks.ts` asks a built site for a soft
   picture, a missing way back and a keyboard trap.
+
+## Engraved leaves and the order's still
+
+- A leaf with `"rest": "engraved"` in `hero_layout.json` shows a relief
+  (`hero_relief.py`) at rest; its screen comes through on hover, focus,
+  the walk in, or in the middle of a phone.
+- `node tools/record-opening-still.mjs <order.json> <still.png>` records
+  the still as `order.openingStill.file` (the one here:
+  `docs/verification/walk-in/opening.png`).

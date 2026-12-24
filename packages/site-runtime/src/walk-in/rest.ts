@@ -4,10 +4,13 @@ import { arrivalPose, type Pose, type Rect, type Surface, type Viewport }
   from "./pose";
 import type { View } from "./model";
 
+/** A window so narrow that one leaf stands in it at a time. */
+export const oneLeaf = (w: Viewport): boolean => w.width / w.height < 0.9;
+
 export function restCamera(calm: boolean, view: View) {
   let pan: number | null = null;
   return (slot: Rect, window: Viewport, leaf: Surface): Pose => {
-    const one = window.width / window.height < 0.9;
+    const one = oneLeaf(window);
     const [x, y, wide, high] = view.box;
     const goal = one ? leaf.centre[0] : x;
     pan = pan === null || calm ? goal : pan + (goal - pan) * 0.09;

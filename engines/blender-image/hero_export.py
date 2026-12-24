@@ -18,6 +18,7 @@ from mathutils import Matrix
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
 from hero_still import build  # noqa: E402
+from hero_relief import flatten  # noqa: E402
 
 
 
@@ -143,9 +144,13 @@ def main(shots, out, samples, width):
         leaf = empty(f"leaf{i}_pose", pose)
         bpy.context.view_layer.update()
         for obj in m["parts"]:
+            if "relief" in obj:
+                flatten(obj)
             project(obj, baked, d, plan["size"])
         mark = empty(f"mark{i}", pose, w=float(m["glass"][1]),
-                     h=float(m["glass"][2]))
+                     h=float(m["glass"][2]),
+                     engraved=int(plan["leaves"][i].get("rest")
+                                  == "engraved"))
         for obj in m["parts"] + [mark]:
             adopt(leaf, obj)
         leaf.name = f"leaf{i}"

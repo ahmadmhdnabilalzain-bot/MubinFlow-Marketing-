@@ -20,11 +20,6 @@
    "label": "Book a demo",
    "href": "contact.html",
    "kind": "outline"
-  },
-  {
-   "label": "Book a walkthrough",
-   "href": "contact.html",
-   "kind": "link"
   }
  ],
  "model": "../../../packages/site-runtime/src/walk-in/assets/folio.glb",

@@ -18,7 +18,7 @@ def material(name, colour, rough):
     noise = nodes.new("ShaderNodeTexNoise")
     noise.inputs["Scale"].default_value = 1.0
     bump = nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.22
+    bump.inputs["Strength"].default_value = 0.05
     bump.inputs["Distance"].default_value = 0.02
     links.new(where.outputs["Object"], stretch.inputs["Vector"])
     links.new(stretch.outputs["Vector"], noise.inputs["Vector"])
@@ -93,22 +93,25 @@ def floor(z):
 
 
 def light(floor_z):
+    """Cool grey all round; warmth only from high on the left and from
+    the right, each falling off."""
     room()
     floor(floor_z)
-    area("warm", (1.0, 0.62, 0.3), 1900, (5, 9), (17, -7, 4))
-    area("warm-rim", (1.0, 0.7, 0.4), 1300, (2, 9), (14, 2, 3))
-    area("warm-in", (1.0, 0.66, 0.32), 230, (0.8, 6), (1.5, -6, -2),
-         (-5, 0, -2))
-    area("cool", (0.5, 0.68, 1.0), 1000, (3, 9), (-17, -7, 3))
-    area("top", (1.0, 0.97, 0.93), 600, (20, 3), (0, -6, 12))
-    area("front", (0.85, 0.88, 0.95), 350, (16, 6), (-3, -22, 3))
+    area("warm", (1.0, 0.82, 0.64), 900, (5, 9), (17, -7, 4))
+    area("warm-rim", (1.0, 0.68, 0.36), 800, (2, 6), (14, 2, 3))
+    area("warm-left", (1.0, 0.66, 0.32), 520, (6, 0.8), (-9, -1.5, 5.5),
+         (-7, 0, 1))
+    area("cool", (0.6, 0.74, 1.0), 1100, (3, 9), (-17, -7, 3))
+    area("top", (0.96, 0.97, 1.0), 650, (20, 3), (0, -6, 12))
+    area("front", (0.82, 0.87, 0.97), 420, (16, 6), (-3, -22, 3))
 
 
-def gold(receivers):
-    """The warm light on the left frame's edges, and on nothing else."""
-    lamp = area("gold", (1.0, 0.64, 0.28), 700, (1.5, 9), (-1, -5, 7),
-                (-9, 0, -2))
-    group = bpy.data.collections.new("gold")
+def graze(receivers):
+    """A low light from the right that only the engraving takes: it
+    shows the depth of the cuts."""
+    lamp = area("graze", (1.0, 0.9, 0.8), 520, (1, 8), (15, -3.5, 2),
+                (5, 0, -2))
+    group = bpy.data.collections.new("graze")
     for obj in receivers:
         group.objects.link(obj)
     lamp.light_linking.receiver_collection = group

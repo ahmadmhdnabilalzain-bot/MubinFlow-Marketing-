@@ -159,34 +159,37 @@ def cylinder(name, radius, z0, z1, mat):
     return link(name, mesh)
 
 
-def screw(name, mat, dark, size=1.35):
-    """A button screw head with its socket, facing the camera."""
+def screw(name, mat, dark, turn):
+    """A slotted screw head, facing the camera."""
     def circle(r):
-        return [(size * r * math.cos(a), size * r * math.sin(a)) for a in
+        return [(r * math.cos(a), r * math.sin(a)) for a in
                 (2 * math.pi * i / 32 for i in range(32))]
-    profile = [(0.05, 0.0), (0.052, -0.01), (0.046, -0.019),
-               (0.034, -0.024), (0.022, -0.022), (0.018, -0.012)]
-    obj = loft(name, [(circle(r), y) for r, y in profile], mat)
-    obj.data.materials.append(dark)
-    obj.data.polygons[-1].material_index = 1  # the floor of the socket
-    return obj
+    profile = [(0.062, 0.0), (0.064, -0.01), (0.056, -0.021),
+               (0.03, -0.027), (0.008, -0.028)]
+    head = loft(name, [(circle(r), y) for r, y in profile], mat)
+    slot = slab(name + "s", 0.1, 0.022, 0.006, -0.031, 0.008, 0.002, dark)
+    slot.rotation_euler = (0, turn, 0)
+    return [head, slot]
 
 
 def hinge(name, x, z, y, metal, dark):
-    """A small plate hinge: two screwed plates and a knuckled barrel."""
+    """Two rounded plates let into the frames and a knuckled barrel."""
     parts = []
     for side in (-1, 1):
-        plate = slab(f"{name}p{side}", 0.27, 0.74, 0.05, 0, 0.035, 0.01,
+        plate = slab(f"{name}p{side}", 0.22, 0.72, 0.085, 0, 0.03, 0.012,
                      metal)
-        plate.location = (x + side * 0.175, y - 0.04, z)
+        plate.location = (x + side * 0.145, y - 0.012, z)
         parts.append(plate)
-        for k in (-0.22, 0.22):
-            head = screw(f"{name}s{side}{k}", metal, dark)
-            head.location = (x + side * 0.175, y - 0.045, z + k * 1.15)
-            parts.append(head)
-    for k in range(3):
-        pin = cylinder(f"{name}k{k}", 0.045, -0.33 + k * 0.224,
-                       -0.115 + k * 0.224, metal)
-        pin.location = (x, y - 0.045, z)
+        for n, k in enumerate((-0.24, 0.24)):
+            for piece in screw(f"{name}s{side}{n}", metal, dark,
+                               0.5 + 0.7 * side + n):
+                piece.location.x += x + side * 0.155
+                piece.location.y += y - 0.014
+                piece.location.z += z + k
+                parts.append(piece)
+    for k in range(5):
+        pin = cylinder(f"{name}k{k}", 0.062, -0.38 + k * 0.154,
+                       -0.38 + k * 0.154 + 0.142, metal)
+        pin.location = (x, y - 0.04, z)
         parts.append(pin)
     return parts

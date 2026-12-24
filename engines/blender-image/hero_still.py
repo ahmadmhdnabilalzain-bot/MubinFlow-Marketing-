@@ -15,7 +15,8 @@ sys.path.append(HERE)
 from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
 from hero_light import light, material, shine  # noqa: E402
-from hero_light import gold  # noqa: E402
+from hero_light import graze  # noqa: E402
+from hero_relief import plate  # noqa: E402
 
 def detail(i, spec, plan, w, h, mats):
     """The finger slot in an outer frame, the notch under the middle."""
@@ -26,10 +27,13 @@ def detail(i, spec, plan, w, h, mats):
         side = -1 if i == plan["slots"][0] else 1
         out.append((slot, (side * (w / 2 - RIM / 2 + 0.01), 0, 0)))
     if i == plan["notch"]:
-        notch = slab("notch", 1.8, 0.085, 0.04, 0, 0.02, 0.006,
-                     mats["dark"])
-        out.append((notch, (0, 0, -h / 2 + RIM / 2)))
-    return [(o, (x, -THICK / 2 - 0.006, z)) for o, (x, _, z) in out]
+        lip = slab("notch", 1.9, 0.2, 0.08, 0, 0.09, 0.025,
+                   mats["metal"], edge=mats["edge"])
+        out.append((lip, (0, -0.06, -h / 2 + 0.02)))
+        gap = slab("notchgap", 1.55, 0.045, 0.02, 0, 0.02, 0.006,
+                   mats["dark"])
+        out.append((gap, (0, 0, -h / 2 + 0.17)))
+    return [(o, (x, -THICK / 2 - 0.006 + y, z)) for o, (x, y, z) in out]
 
 
 def leaf(i, plan, q, mats, shots):
@@ -50,6 +54,11 @@ def leaf(i, plan, q, mats, shots):
     glass = screen(f"screen{i}", iw, ih, shine(f"shot{i}", img),
                    spec["crop"], img)
     place(glass, q, (0, -THICK / 2 + 0.08, 0))
+    if spec.get("rest") == "engraved":  # the screen waits behind the plan
+        glass.hide_render = True
+        cut = plate(f"plate{i}", iw, ih, mats["plate"])
+        place(cut, q, (0, -THICK / 2 + 0.072, 0))
+        parts.append(cut)
     return parts + [line], (glass, iw, ih)
 
 
@@ -77,9 +86,10 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.07, 0.07, 0.074), 0.46),
-            "edge": material("edge", (0.42, 0.43, 0.45), 0.34),
-            "hinge": material("hinge", (0.2, 0.2, 0.21), 0.42),
+    mats = {"metal": material("metal", (0.12, 0.128, 0.14), 0.4),
+            "edge": material("edge", (0.5, 0.52, 0.55), 0.3),
+            "hinge": material("hinge", (0.24, 0.25, 0.27), 0.36),
+            "plate": material("plate", (0.3, 0.31, 0.33), 0.4),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
@@ -95,7 +105,7 @@ def build(shots, samples, width):
                                   mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
     light(low - 0.04)
-    gold(made[0]["parts"])
+    graze([o for o in made[2]["parts"] if o.name.startswith("plate")])
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = samples

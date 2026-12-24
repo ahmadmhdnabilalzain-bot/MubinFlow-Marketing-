@@ -79,10 +79,10 @@ const block = (text: string): string => {
   return `<ul>\n${items.join("\n")}\n</ul>`;
 };
 
-const written = (w: PageWords): string => `<article>
+const written = (w: PageWords, ask: string): string => `<article>
 <h1>${esc(w.heading)}</h1>
 ${w.english.split(/\n{2,}/).map(block).filter(Boolean).join("\n")}
-<p><strong>${esc(w.ctaLabel)}</strong></p>
+<p><a href="${esc(ask)}">${esc(w.ctaLabel)}</a></p>
 </article>`;
 
 const unwritten = (l: WalkInLeaf): string => `<h1>${esc(l.name)}</h1>
@@ -95,7 +95,8 @@ export const stubPage = (s: WalkInSpec, l: WalkInLeaf,
   words?: PageWords): string =>
   frame(s, l.name, `<img data-walk-screen decoding="sync"
 src="${esc(l.screen.file)}" alt="The ${esc(l.name)} screen">
-${words ? written(words) : unwritten(l)}
+${words ? written(words, s.links.at(-1)?.href ?? "index.html")
+  : unwritten(l)}
 <p><a data-walk-back href="index.html#${l.id}">Back to all systems</a></p>`);
 
 /** A trial's stand-in for any other page the actions lead to. */

@@ -10,6 +10,8 @@ export interface Attention {
   /** The leaf the camera is travelling to or from. */
   travelling: number | null;
   inside: boolean;
+  /** A narrow window: the facing leaf is the one in the middle. */
+  middle: boolean;
 }
 
 const FOLD = (35 * Math.PI) / 180;
@@ -25,6 +27,11 @@ function goals(i: number, a: Attention): { lift: number; light: number } {
   if (a.hovered === null) return { lift: 0, light: 1 };
   return a.hovered === i ? { lift: 1, light: 1 } : { lift: 0, light: 0.72 };
 }
+
+/** Whether an engraved leaf should give way to its real screen. */
+const wanted = (i: number, a: Attention): boolean =>
+  a.hovered === i || a.travelling === i ||
+  ((a.inside || a.middle) && a.facing === i);
 
 /** Which side of the folio a leaf hangs on: -1, 0 or 1. */
 const sideOf = (l: Leaf): number =>
@@ -48,8 +55,9 @@ function pose(l: Leaf, up: number, fold: number): void {
 
 export function leafMotion(leaves: Leaf[], calm: boolean, folded: boolean) {
   const lift = leaves.map(() => 0), dim = leaves.map(() => 1);
+  const through = leaves.map((l) => l.engraved ? 0 : 1);
   const fold = { x: folded && !calm ? 1 : 0, v: 0 };
-  return (dt: number, a: Attention): void => {
+  const move = (dt: number, a: Attention): void => {
     const k = calm ? 1 : 1 - Math.exp(-dt / 140);
     spring(fold, 0, dt);
     leaves.forEach((l, i) => {
@@ -57,8 +65,13 @@ export function leafMotion(leaves: Leaf[], calm: boolean, folded: boolean) {
       lift[i]! += (goal.lift - lift[i]!) * k;
       dim[i]! += (goal.light - dim[i]!) * k;
       pose(l, calm ? 0 : lift[i]!, fold.x);
+      if (l.engraved) {
+        through[i]! += ((wanted(i, a) ? 1 : 0) - through[i]!) * k;
+        l.reveal(through[i]!);
+      }
       l.light(dim[i]! * (1 - 0.6 * Math.max(0, fold.x)),
         1 + 0.4 * Math.max(0, lift[i]!));
     });
   };
+  return Object.assign(move, { through: (i: number) => through[i]! });
 }

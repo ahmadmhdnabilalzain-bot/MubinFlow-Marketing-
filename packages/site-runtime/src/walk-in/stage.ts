@@ -4,7 +4,7 @@ import { Raycaster, Vector2 } from "three";
 import { leafMotion } from "./motion";
 import { arrivalPose, projectPoint, type Pose, type Rect,
   type Viewport } from "./pose";
-import { restCamera } from "./rest";
+import { oneLeaf, restCamera } from "./rest";
 import { orbit, place } from "./rig";
 import { step, type Trip } from "./trip";
 import { buildScene, type Built, type SceneFiles } from "./view";
@@ -72,7 +72,8 @@ function animator(o: StageOptions, b: Built, s: State) {
     const dt = Math.min(64, now - (s.last || now));
     s.last = now;
     motion(dt, { facing: s.facing, hovered: s.hovered,
-      travelling: s.trip?.leaf ?? null, inside: s.inside });
+      travelling: s.trip?.leaf ?? null, inside: s.inside,
+      middle: oneLeaf(s.view) });
     s.shown = camera(dt, now);
     place(b.camera, s.shown);
     b.renderer.render(b.scene, b.camera);
@@ -87,7 +88,7 @@ function animator(o: StageOptions, b: Built, s: State) {
     s.last = 0;
     s.raf = requestAnimationFrame(loop);
   };
-  return { wake, pointer };
+  return { wake, pointer, through: motion.through };
 }
 
 // the canvas scrolls away with the opening: window to canvas
@@ -145,7 +146,7 @@ export async function createStage(o: StageOptions) {
   const s: State = { view: { width: 1, height: 1 }, facing: 0,
     hovered: null, inside: false, trip: null, frames: 0, raf: 0,
     last: 0, shown: null };
-  const { wake, pointer } = animator(o, b, s);
+  const { wake, pointer, through } = animator(o, b, s);
   return {
     ...pointing(o, b, s, pointer),
     ...walking(o, b, s, wake),
@@ -162,8 +163,9 @@ export async function createStage(o: StageOptions) {
     state: () => ({ inside: s.inside, frames: s.frames,
       travelling: s.trip !== null, facing: s.facing, hovered: s.hovered,
       memory: { ...b.renderer.info.memory },
-      leaves: b.leaves.map((l) => ({ scale: l.group.scale.x,
-        turn: l.group.quaternion.angleTo(l.turned) })) }),
+      leaves: b.leaves.map((l, i) => ({ scale: l.group.scale.x,
+        turn: l.group.quaternion.angleTo(l.turned),
+        screen: through(i) })) }),
     destroy() {
       cancelAnimationFrame(s.raf);
       return b.destroy();

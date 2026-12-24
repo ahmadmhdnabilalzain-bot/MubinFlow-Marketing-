@@ -12,7 +12,7 @@ const lettered = (name: string): string =>
 
 const card = (l: WalkInLeaf, i: number): string =>
   `<li class="wi-leaf" data-leaf="${i}">` +
-  `<a class="wi-card" href="${esc(l.page)}" tabindex="-1" ` +
+  `<a class="wi-card" data-mf-panel href="${esc(l.page)}" tabindex="-1" ` +
   `aria-hidden="true"><img src="${esc(l.screen.file)}" alt=""></a>` +
   `<a class="wi-name" href="${esc(l.page)}">${lettered(l.name)}</a></li>`;
 

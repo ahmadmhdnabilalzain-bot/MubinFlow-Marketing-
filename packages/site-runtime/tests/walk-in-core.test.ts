@@ -171,6 +171,7 @@ describe("a trial page with a product's filed words", () => {
       "<h2>More</h2>", "<li>one</li>", "<li>two</li>", "data-walk-back"]) {
       expect(page).toContain(part);
     }
+    expect(page).toContain(`>Book</a>`);
     expect(page).not.toContain(UNWRITTEN);
     expect(page.match(/<h1>/g)).toHaveLength(1);
   });
@@ -247,5 +248,16 @@ describe("the thread beside the wordmark", () => {
     const html = pageHtml(parseWalkIn({ ...spec(), thread: true }));
     expect(html).toContain('<svg class="wi-thread"');
     expect(pageHtml(parseWalkIn(spec()))).not.toContain("wi-thread");
+  });
+});
+
+describe("the opening's panels", () => {
+  it("mark each leaf as a link to its page, holding its screen", () => {
+    const s = parseWalkIn(spec());
+    const html = pageHtml(s);
+    for (const l of s.leaves) {
+      expect(html).toMatch(new RegExp(`<a[^>]*data-mf-panel[^>]*href="${
+        l.page}"[^>]*><img src="${l.screen.file}"`));
+    }
   });
 });

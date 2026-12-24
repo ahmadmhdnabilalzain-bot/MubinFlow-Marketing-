@@ -25,6 +25,10 @@ export interface Leaf {
   surface: Surface;
   /** Height of the glass, for placing the name under it. */
   recess: number;
+  /** At rest the metal shows its engraving and the screen waits. */
+  engraved: boolean;
+  /** How far an engraved leaf's screen has come through, 0 to 1. */
+  reveal(t: number): void;
   /** 0 shows the close crop in the glass, 1 the page's own picture. */
   open(t: number): void;
   /** `edge` lifts the metal alone, over the screen's own level. */
@@ -141,12 +145,20 @@ async function leafOf(root: Object3D, i: number, from: Screen,
   const shot = await texture(from.url, look.aniso, look.paper, w / h,
     from.focus);
   const map = shot.map;
-  const glass = sharp(new MeshBasicMaterial({ map, toneMapped: false }));
+  const engraved = Boolean(mark.userData.engraved);
+  const glass = sharp(new MeshBasicMaterial({ map, toneMapped: false,
+    transparent: engraved }));
   const screen = new Mesh(rounded(w, h, 0.1), glass);
   mark.add(screen);
   const open = opener(screen, shot, w, h, from.focus);
   open(0);
-  return { group, open, recess: h, home: group.position.clone(),
+  const reveal = (t: number): void => {
+    glass.opacity = t;
+    screen.visible = t > 0.002;
+  };
+  reveal(engraved ? 0 : 1);
+  return { group, open, engraved, reveal, recess: h,
+    home: group.position.clone(),
     turned: group.quaternion.clone(), surface: surfaceOf(mark, w, h),
     light: (level, edge) => {
       glass.color.setScalar(level);

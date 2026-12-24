@@ -14,7 +14,8 @@ export interface SceneFiles {
 export async function buildScene(o: SceneFiles) {
   const renderer = new WebGLRenderer({ canvas: o.canvas, antialias: true,
     alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(o.pixelRatio);
+  // supersampled a little: the frames' edges against the dark stay clean
+  renderer.setPixelRatio(Math.min(2, o.pixelRatio * 1.5));
   const scene = new Scene();
   const { root, leaves, view } = await loadFolio(o.glb, o.screens,
     { paper: o.paper,
