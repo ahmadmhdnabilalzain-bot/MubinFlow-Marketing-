@@ -23,8 +23,8 @@ to the dollar, rounded to the dollar.
   valid 14 days.
 - Location: commission fee USD 681 [S6000], applied for by the
   production house; fines are never a line.
-- Talent: two instructors, session USD 327 each; use fee for UAE
-  and GCC, 12 months to 2028-03-01, USD 218 each.
+- Talent: two instructors, session USD 327 each; use fee for the
+  UAE, 12 months to 2028-03-01, USD 218 each.
 - Music: library tier, social licence, USD 68.
 - Stock aerial: standard licence, below 500,000 views [S6001],
   USD 49 in the club's name.

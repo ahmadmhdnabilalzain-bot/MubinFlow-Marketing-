@@ -40,6 +40,8 @@ Arabic stays judgment (no Arabic sample is shown anywhere).
 
 ## Choice
 
+No generated music goes in a client piece until the ElevenLabs plan that
+covers agency use is in place.
 | Job | Use |
 |---|---|
 | English or Arabic voice-over, brand | ElevenLabs direct, our code |

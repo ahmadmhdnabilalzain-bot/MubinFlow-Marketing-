@@ -42,8 +42,8 @@ offset is doubtful leave sound at zero or slightly late, never early.
   tk1`). Wild tracks (sound recorded with no picture) are marked `WT`
   with the location and are logged like clips.
 - Timecode: all devices on one master at start, jam-synced; log the
-  frame rate and whether drop-frame is in use (conform-and-
-  interchange.md).
+  frame rate and whether drop-frame is in use
+  (conform-and-interchange.md).
 
 ## Several cameras on one scene
 

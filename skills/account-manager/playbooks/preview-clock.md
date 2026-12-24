@@ -62,7 +62,7 @@ rules, not examples.
    written answer.
 8. **Feedback on the final preview** is not a third round.
    Offer a new order (paid first) or the piece as it stands; the
-   24 hours keep running while the client chooses.
+   48 hours keep running while the client chooses.
 9. **A reshoot is asked.** Write the new order
    ([present the plan](present-the-plan-and-field-work.md)). Unpaid:
    nothing is booked and no work starts; the clock is not paused. If
@@ -91,10 +91,11 @@ it stands.
 ## Refunds and credits
 - We give no refund and no credit, on any service, and no agent may
   offer one: the API cost is already paid (LEDGER 4no). The client
-  gets what the chat records they chose and asked for, plus one minor
-  revision [S37601].
+  gets what the chat records they chose and asked for, plus the free
+  rounds above [S37601].
 - A final "no", cancelled work or a lost slot earns no refund.
-- UGC is one open request to every matching creator. The client's
+- UGC is not sold until talent registers. When it is, a request is one open
+  request to every matching creator. The client's
   payment is held, not taken, while it is open; when a creator
   accepts it is taken, and when none accepts by the deadline the hold
   is let go: the card was never debited, so it is not a refund

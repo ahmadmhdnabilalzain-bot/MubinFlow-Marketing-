@@ -116,7 +116,7 @@ Verified: 2026-12-11
   or a short loop when the idea is a diagram; a 3D scene only when the
   visitor changes the object (try-it-on-a-floor, configurators);
   otherwise a loop is lighter. [judgment]
-- **Do not carry a smooth-scroll hijack onto a product page** where the
-  visitor compares and reads; keep it for a story page.
+- **Carry no smooth-scroll hijack over**, on a product or a story page:
+  scroll stays native (4sh item 103).
 - **Trap**: reading "awards claimed" as evidence the site performs on
   a phone. Part C is the only part where sites were loaded.

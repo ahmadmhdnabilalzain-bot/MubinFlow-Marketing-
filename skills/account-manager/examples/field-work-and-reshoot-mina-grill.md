@@ -1,6 +1,8 @@
 # Example: presenting field work and a reshoot (Mina Grill, Zahra)
 
-Advice only: not a service we sell (we sell no shoots).
+Advice only: not a service we sell. Do not send either message now: no shoot
+can be ordered until talent is registered; offer generated pictures or the
+client's own photos instead.
 
 Invented clients, invented figures.
 
@@ -14,7 +16,7 @@ your opening date. Your package has one round of changes on each piece:
 wording, colour, order, a swap of a photo. A reshoot, such as a new
 day or a new look, is not in it; it is priced separately and paid
 before we book it. One line, the voice-over for the Arabic reel, is
-waiting for a price; the rest of the quotation is ready."
+waiting for a price; the rest is ready."
 
 What the page leaves out: the shooter's price, the 20%, the sources.
 

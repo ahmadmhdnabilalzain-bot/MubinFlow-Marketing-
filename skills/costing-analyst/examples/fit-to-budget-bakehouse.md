@@ -49,23 +49,22 @@ The model, the pass rate and the Claude runs are as for the brief.
 Method: recommend on what the client keeps, in one sentence.
 
 ## 6. The voice artist
-An artist's fee is apart, at the artist's own quote from the
-Account Manager, `[unverified]` until it arrives, outside the
-budget, and the client is told now. The generated voice line is
-USD 0.06 a film, too small to move a price either way: the sheet
-keeps it unless the client drops generated voice by agreement.
-Method: a third-party fee is a quote, not an estimate, and never
-sits in a service line.
+An artist's fee is apart, at the artist's own quote from the Account
+Manager, `[unverified]` until it arrives, outside the budget; the client
+price is that quote plus 20% (4hp), told now. The generated voice line is
+USD 0.06 a film, too small to move a price either way: the sheet keeps it
+unless the client drops generated voice by agreement. Method: a third-party
+fee is a quote, not an estimate, and never sits in a service line.
 
 ## 7. The line for the Account Manager
 ```
-نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
+نقترح لكم باقة من ١٦ منشوراً: ٥ صور، و٣ كاروسيل (٥ شرائح)،
+و٨ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
 ولا نحتسب ضريبة قيمة مضافة. أتعاب المعلّق الصوتي تُدفع بشكل
-منفصل بحسب عرضه.
+منفصل بحسب عرضه مضافاً إليه ٢٠٪.
 ```
-We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
+We propose 16 posts: 5 pictures, 3 carousels (5 slides) and 8 short
 films of 20 seconds each, in Arabic and English, and we charge no VAT.
-The voice artist's fee is paid separately at the artist's quote.
+The voice artist's fee is paid separately: the quote plus 20 per cent.
 Method: counts from the proposal digit for digit, no VAT, apart lines
 apart; see [the Arabic line](../frameworks/arabic-client-line.md).
