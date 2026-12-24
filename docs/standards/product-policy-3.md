@@ -176,13 +176,6 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
-#### `apply-low-risk-site-fixes`
-Apply listed low-risk fixes under mandate
-Agent: web-developer. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: maintenance-mandate.
-Person: client.
-
 #### `publish-page-or-site-change`
 Release a landing page or site change
 Agent: web-developer. Kind: public. In product: yes.
@@ -205,21 +198,21 @@ Standing release: none.
 Person: client.
 
 #### `make-tier-2-site-change`
-Tier 2 site change
+Tier 2 change to our own site
 Agent: web-developer. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
 #### `restart-stopped-page-or-form`
-Bring a stopped page or form back
+Bring back a stopped page or form of our own site
 Agent: web-developer. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
 #### `roll-back-to-last-release`
-Roll a site back to the last released version
+Roll our own site back to its last released version
 Agent: web-developer. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
@@ -285,4 +278,11 @@ Send a reply of a listed class
 Agent: community-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: reply-rules.
+Person: client.
+
+#### `send-reply-outside-listed-classes`
+Send a reply outside the classes
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.

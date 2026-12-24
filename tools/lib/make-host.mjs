@@ -8,7 +8,7 @@ import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
-import { inScope } from './scope-languages.mjs';
+import { orderLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -295,7 +295,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: inScope(order.languages), links: [] });
+    languages: orderLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

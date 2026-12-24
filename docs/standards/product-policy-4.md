@@ -2,13 +2,6 @@
 
 Part 4 of 9.
 
-#### `send-reply-outside-listed-classes`
-Send a reply outside the classes
-Agent: community-manager. Kind: public. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
 #### `moderate-comment-in-listed-classes`
 Hide or delete a comment of a class the rules list
 Agent: community-manager. Kind: live-change. In product: yes.
@@ -66,12 +59,6 @@ Released paid plan.
 Agent: ppc-specialist. In product: yes.
 Based on: paid-media-plan. From level 2.
 Must state: platforms, campaigns, limits, owner, end date.
-
-#### `maintenance-mandate`
-Maintenance mandate for a site.
-Agent: web-developer. In product: yes.
-Based on: seo-change-set. From level 2.
-Must state: sites, listed fixes, limits, owner, end date.
 
 #### `routine-client-updates`
 Routine client updates.
@@ -286,3 +273,14 @@ Person: no-one (the product never does it, whoever asks).
 #### `send-report-or-export-without-release`
 Report or export to anyone but the client's users, unreleased
 Person: client.
+
+#### `change-domain-ownership-or-transfer`
+Change a domain's owner, contacts, transfer, code or registrar
+Person: client.
+
+## Settings
+
+#### `replies`
+Options: client, agents. Default: none chosen.
+Until chosen at set-up, no reply is sent.
+Creates reply-rules on the plan screen only when the setting is "agents".

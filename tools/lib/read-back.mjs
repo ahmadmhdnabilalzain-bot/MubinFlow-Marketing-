@@ -54,8 +54,9 @@ export function factsOf(order) {
   const i = intakeOf(order) ?? {};
   const text = `${i.brief?.Scope ?? ''} ${(i.deliverables?.list ?? [])
     .join(' ')}`;
-  const base = [/english/i.test(text) ? 'en' : '', /arabic/i.test(text)
+  const named = [/english/i.test(text) ? 'en' : '', /arabic/i.test(text)
     ? 'ar' : ''].filter(Boolean);
+  const base = order.languages?.length ? order.languages : named;
   let suite;
   try { suite = suiteRecordOf(order); } catch { suite = undefined; }
   const dated = Object.entries(i.brief ?? {}).find(([k, v]) =>
