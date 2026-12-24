@@ -1523,6 +1523,21 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5co",
+  "grade": "partial",
+  "unit": "w-clean-pool-cheap",
+  "plan": [
+   "The whole list of cheap looks, stopped by code or by a reviewer who",
+   "sees the picture; and the door that makes website seats read the pool."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-cheap.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cm",
   "grade": "partial",
   "unit": "w-picture-direction",
