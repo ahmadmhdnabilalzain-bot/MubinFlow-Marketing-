@@ -124,8 +124,9 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       say(r, `FILED floor ${v.subject} round ${v.round} on the job`);
     } else if (cmd === 'file-visual-floor') {
       const v = JSON.parse(fs.readFileSync(arg, 'utf8'));
-      const r = await w.m.marketingFileVisualVerdict(w.env,
-        { ...v, client: w.client });
+      // a page is the job's own, whatever number the reviewer was given
+      const r = await w.m.marketingFileVisualVerdict(w.env, { ...v,
+        client: w.client, ...(v.kind === 'page' ? { subject: w.job } : {}) });
       say(r, `FILED visual floor ${v.kind} ${v.subject} ${v.version} on `
         + 'the job');
     } else if (cmd === 'adjust') {

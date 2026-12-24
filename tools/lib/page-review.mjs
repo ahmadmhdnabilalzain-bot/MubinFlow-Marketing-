@@ -1,0 +1,124 @@
+// The reviewer before approval (LEDGER 4mg, 4nt, 4lc): a seat that did
+// not build judges the running site as walked, on a laptop and a phone,
+// beside the sector's references bar-compare shows (5af), and the
+// creative director's rubric (4oh). It files the verdict itself; nobody
+// types one. On our own site the owner's own "passes" answers instead.
+import fs from 'node:fs';
+import path from 'node:path';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
+import { ownerJudges } from './judge-by.mjs';
+import { readOrderFile as readOrder, writeOrderFile as writeOrder }
+  from './hand-edit.mjs';
+import { uae } from './make-util.mjs';
+import { seatModel } from './floor-run.mjs';
+import { barData, barFor } from './sector-bar.mjs';
+import { blindSet } from './sector-bar-compare.mjs';
+import { walkSite } from './sector-bar-record.mjs';
+import { referenceSheets } from './sector-bar-sheets.mjs';
+import { pageWords } from './page-review-words.mjs';
+import { withUsage } from './usage.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const LEAST = 3;
+
+/** True while the newest build of a client's order has no passing review
+ * of the version the client would approve. */
+export function pageReviewDue(order) {
+  const build = buildRecordOf(order);
+  if (!build || ownerJudges(order)) return false;
+  return !list(order.pageReviews).some((r) => r.record === build.stamp
+    && r.outcome === 'pass');
+}
+
+const otherRows = (id) => barData().sectors.filter((r) => r.id !== id)
+  .map((r) => barFor({ sector: r.id }));
+
+/** The sector's own references with pictures, then other sectors' until
+ * there are three; the named ones with none. */
+export function pageReferences(bar, deps = {}) {
+  const sheets = deps.frames ?? referenceSheets;
+  const got = [];
+  const missing = [];
+  const add = ({ row, studies }) => {
+    const found = sheets(row.id, studies);
+    got.push(...found.filter((r) => !got.some((g) => g.name === r.name)));
+    missing.push(...studies.filter((s) => s.store && !found.some(
+      (r) => r.name === s.store)).map((s) => s.store));
+  };
+  add(bar);
+  for (const next of (deps.others ?? otherRows)(bar.row.id)) {
+    if (got.length >= LEAST) break;
+    add(next);
+  }
+  return { got, missing: missing.filter((n) => !got.some((g) =>
+    g.name === n)) };
+}
+
+const metered = ({ file, jobNumber, deps }) => (q) => withUsage({
+  job: jobNumber, step: 'page-review', role: 'creative-director',
+  service: 'website', root: deps.jobsRoot,
+  spend: readOrder(file).spend }, () => deps.ask({
+  model: deps.model ?? seatModel(), ...q }));
+
+/** The verdict of the newest build: the scores, then the rubric. */
+async function judge(ctx, got, ask) {
+  const v = await import('./page-review-verdict.mjs');
+  const cd = await import('./cd-judge.mjs');
+  const { file, deps } = ctx;
+  const order = readOrder(file);
+  const rec = buildRecordOf(order);
+  const dir = path.resolve(path.dirname(file), buildOf(order, file).dir);
+  const ours = await (deps.walk ?? walkSite)(dir);
+  const set = blindSet(ours, got.got, `${order.orderId}|${rec.stamp}|page`);
+  const names = got.got.map((r) => r.name);
+  const arabic = fs.existsSync(path.join(dir, 'ar'));
+  const said = await ask({ step: 'score', files: set.files,
+    task: v.scoreTask(set.labels, arabic) });
+  const words = (deps.words ?? pageWords)(dir, order);
+  const rubric = await cd.judgeCd({ kind: 'page', lang: 'en',
+    judge: said.model, piece: words.piece, brief: words.brief,
+    files: set.files, ask: (task, files) => ask({ step: 'rubric', task,
+      files }) });
+  return v.pageVerdict({ scores: v.readScores(said.text, set.labels, arabic),
+    ourLabel: set.ourLabel, arabic, cd: rubric, judge: said.model,
+    refs: names.map((name, i) => ({ name, label: set.labelOf[i] })),
+    missing: got.missing, client: order.client ?? 'client',
+    subject: ctx.jobNumber, version: `v${rec.rec.version ?? rec.n}`,
+    costUsd: (said.costUsd ?? 0) + rubric.costUsd, at: new Date()
+      .toISOString() });
+}
+
+/** Keeps the verdict on the order and files it on the job. */
+async function keep(ctx, verdict) {
+  const { file, deps } = ctx;
+  const order = readOrder(file);
+  const stamp = buildRecordOf(order).stamp;
+  writeOrder(file, { ...order,
+    visualFloor: [...list(order.visualFloor), verdict],
+    pageReviews: [...list(order.pageReviews), { record: stamp,
+      outcome: verdict.outcome, at: uae(Date.now()) }] });
+  const given = path.join(path.dirname(file), 'page-review.json');
+  fs.writeFileSync(given, JSON.stringify(verdict));
+  await (deps.fileVerdict ?? (async (...a) => (await import(
+    './delivery-dispatch.mjs')).deliveryCommand(...a)))(
+    'file-visual-floor', file, given, {});
+}
+
+/** { ok: true } when the page passed or none is due; { ok: false,
+ * returns } with the reasons for the builder; else why it waits. */
+export async function pageReviewStep(ctx) {
+  const order = readOrder(ctx.file);
+  if (!pageReviewDue(order)) return { ok: true };
+  const got = pageReferences(barFor(order), ctx.deps);
+  if (got.got.length < LEAST) {
+    return { ok: false, code: 'not-connected', message: 'page review: the '
+      + `pictures of ${got.got.length} reference(s) are on file, at least `
+      + `${LEAST} are needed (MF_BAR_FRAMES; tools/bar-sheets.mjs)` };
+  }
+  const verdict = await judge(ctx, got, metered(ctx));
+  await keep(ctx, verdict);
+  if (verdict.outcome === 'pass') return { ok: true };
+  const why = [...verdict.notes.slice(1), ...(verdict.cd.pass ? []
+    : [`creative director: ${verdict.cd.notes.art}`])];
+  return { ok: false, returns: why.length ? why : ['below the references'] };
+}

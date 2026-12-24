@@ -2,7 +2,7 @@
 // under `node --import tsx`, so the packages' TypeScript is loaded only
 // when one of them is asked for.
 const DELIVERY = ['hosting', 'adjust', 'approve', 'live-check', 'launch',
-  'file-build', 'file-visual-floor'];
+  'file-build'];
 
 /** Commands whose first argument after the order file is a flag. */
 export const NO_FILE = ['approve', 'live-check', 'launch'];
