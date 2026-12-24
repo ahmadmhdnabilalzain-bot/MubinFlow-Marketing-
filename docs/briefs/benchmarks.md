@@ -21,9 +21,9 @@ able to make, and whether it can today.
 - BM3 food, coffee and an agency: starbucksuae, costacoffeeuae,
   pizzahutuae, papajohnsuae, digitaldunes.ae.
 - BM4 real estate: drivenproperties, emaardubai, binghatti,
-  melissaortarealtor (reels), zouhair_benghano (reels).
-- BM5 law, jewellery, design: advocatesabdullaalawadi,
-  albanna_advocates, damasjewellery, damianiofficial, 2pdesigners
+  reference-realtor (reels), reference-filmmaker (reels).
+- BM5 law, jewellery, design: uae-law-firm-a,
+  uae-law-firm-b, damasjewellery, damianiofficial, 2pdesigners
   (reels).
 
 ## How to study an account

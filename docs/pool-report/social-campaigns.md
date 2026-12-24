@@ -6,33 +6,33 @@ measured.
 
 ## What was upgraded (from git)
 
-108 commits touched the pool's map, scope, cards or door in the last day:
+131 commits touched the pool's map, scope, cards or door in the last day:
+- The owner lifts the review hold for his own site (5bl)
 - Refreshed files
+- Bound guides by step, and cut the design and social design seats
+- The owner approves his site's brief, with one word off (5bk)
+- Send the concept step its own rules, once, under a cap
+- Two stale rows out of the lists
+- Leave the line audit's registry out of the pool, with a reason
+- Line sweep 8: seven changed files read whole, two faults mended
+- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
-- Refreshed files after eight joins; handover
-- Revert "Remove the list-send classes and the approved message flow"
-- Remove the list-send classes and the approved message flow
-- A type, and refreshed files after seven joins
-- Settle client-host classes, hiring exams and the 4K still price
-- Refresh generated files
-- Handover, chat record, two types and refreshed files
-- Mend pool audit checks 3, 4 and 5
 
-Ingest journal: 822 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 842 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4805 sources, 26596 KB.
+4800 sources, 26540 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 220 KB |
-| craft | 1698 | 10956 KB |
+| craft | 1693 | 10917 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13640 KB |
+| studies | 2706 | 13622 KB |
 | review-bar | 251 | 1249 KB |
 | order-steps | 45 | 301 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 822 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1792 sources (10637 KB) are common to every service and copied into this one;
-2477 (12983 KB) are shared with some services; 536 (2982 KB) are this
+2477 (12968 KB) are shared with some services; 531 (2940 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,10 +66,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 408 KB | 104404 |
+| make | 407 KB | 104246 |
 | review | 236 KB | 60442 |
 | plan | 198 KB | 50753 |
-| study | 548 KB | 140380 |
+| study | 548 KB | 140215 |
 | all | 193 KB | 49302 |
 
 - make opens: rules, craft, taste

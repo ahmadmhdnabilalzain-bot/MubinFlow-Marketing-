@@ -55,8 +55,7 @@ Controls:
    clinic's front desk to correct the booking by another route.
 4. A complaint from a stranger is an incident: pause sends to that
    number, keep the send log and the consent proof, tell the client
-   the same hour, and let the client decide any reply to the person
-   ([incident playbook](../playbooks/incident-misend-deliverability.md)).
+   the same hour, and let the client decide any reply to the person.
 5. Add "Reply WRONG if this is not for you" to the reminder
    template; treat the reply as an opt-out of everything.
 6. Watch the block and report signals in WhatsApp's quality view; a
@@ -69,8 +68,8 @@ Controls:
 Reminders follow the booking: one at 48 hours and one at 3 hours is
 common [judgment]. Recall nudges are marketing: keep to the
 WhatsApp marketing cap in [frequency and sunset](frequency-sunset.md).
-Send marketing inside the SMS and calling windows in the
-[SMS playbook](../playbooks/sms-marketing.md).
+Send marketing inside the SMS and calling windows in
+[uae](../uae.md).
 
 ## Worked case: Sahaab Skin Clinic (fictional)
 

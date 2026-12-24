@@ -1,7 +1,7 @@
 # BM4 summary: real estate, the standard and the gaps
 
-Accounts: drivenproperties, emaardubai, binghatti, melissaortarealtor
-(reels), zouhair_benghano (reels, a filmmaker not a broker). All 114
+Accounts: drivenproperties, emaardubai, binghatti, reference-realtor
+(reels), reference-filmmaker (reels, a filmmaker not a broker). All 114
 pulled reels and 24 pulled posts were watched or looked at in full on
 2026-12-10; records are in `docs/benchmarks/<handle>-pieces-N.md`, the
 account files are `<handle>.md`. Nothing was generated; verdicts are

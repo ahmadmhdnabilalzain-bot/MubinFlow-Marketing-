@@ -25,22 +25,22 @@
     "adidasuae-pieces-7.md": "a68db4422b1ed23d",
     "adidasuae-pieces-8.md": "5601a1aa454de046",
     "adidasuae.md": "a0e04de654267937",
-    "advocatesabdullaalawadi-pieces-1.md": "9a35e92aedbdfbeb",
-    "advocatesabdullaalawadi-pieces-2.md": "c51efcb39f09b164",
-    "advocatesabdullaalawadi-pieces-3.md": "0fc653e16883bc0f",
-    "advocatesabdullaalawadi-pieces-4.md": "779a5eec6528d321",
-    "advocatesabdullaalawadi-pieces-5.md": "2901ae00b8bafc7d",
-    "advocatesabdullaalawadi-pieces-6.md": "f9d38057b0d78761",
-    "advocatesabdullaalawadi.md": "650071857fac5ea6",
+    "uae-law-firm-a-pieces-1.md": "9a35e92aedbdfbeb",
+    "uae-law-firm-a-pieces-2.md": "c51efcb39f09b164",
+    "uae-law-firm-a-pieces-3.md": "0fc653e16883bc0f",
+    "uae-law-firm-a-pieces-4.md": "779a5eec6528d321",
+    "uae-law-firm-a-pieces-5.md": "2901ae00b8bafc7d",
+    "uae-law-firm-a-pieces-6.md": "f9d38057b0d78761",
+    "uae-law-firm-a.md": "650071857fac5ea6",
     "agency-ops": {
      "operating-model-b.md": "4a718a033e8a105a",
      "operating-model.md": "0c5ffbabf773b01a"
     },
-    "albanna_advocates-pieces-1.md": "8b510c792c27c12e",
-    "albanna_advocates-pieces-2.md": "7ad635ac1144465a",
-    "albanna_advocates-pieces-3.md": "ea308757acce16d2",
-    "albanna_advocates-pieces-4.md": "0ee7ca44533dbed4",
-    "albanna_advocates.md": "0164b093d0dcd13f",
+    "uae-law-firm-b-pieces-1.md": "8b510c792c27c12e",
+    "uae-law-firm-b-pieces-2.md": "7ad635ac1144465a",
+    "uae-law-firm-b-pieces-3.md": "ea308757acce16d2",
+    "uae-law-firm-b-pieces-4.md": "0ee7ca44533dbed4",
+    "uae-law-firm-b.md": "0164b093d0dcd13f",
     "apple-pieces-1.md": "02ab2ae9bf6d02e8",
     "apple-pieces-2.md": "e1e2ce0d706ffee4",
     "apple-pieces-3.md": "c96011ed411e6778",
@@ -257,14 +257,14 @@
      "video-kling.md": "85eb80acc14a2ed8",
      "video-minimax.md": "02d3456b2d186ec9"
     },
-    "melissaortarealtor-pieces-1.md": "f1d8b4b3570806c4",
-    "melissaortarealtor-pieces-2.md": "7f6753856cbaf5dd",
-    "melissaortarealtor-pieces-3.md": "6e9b4b3dbe250c92",
-    "melissaortarealtor-pieces-4.md": "a5183aeeeb93d597",
-    "melissaortarealtor-pieces-5.md": "b62a32a8999884a2",
-    "melissaortarealtor-pieces-6.md": "8b6a786e0aa608fb",
-    "melissaortarealtor-pieces-7.md": "bfffa4c59a13214e",
-    "melissaortarealtor.md": "d1cb095691fdad17",
+    "reference-realtor-pieces-1.md": "f1d8b4b3570806c4",
+    "reference-realtor-pieces-2.md": "7f6753856cbaf5dd",
+    "reference-realtor-pieces-3.md": "6e9b4b3dbe250c92",
+    "reference-realtor-pieces-4.md": "a5183aeeeb93d597",
+    "reference-realtor-pieces-5.md": "b62a32a8999884a2",
+    "reference-realtor-pieces-6.md": "8b6a786e0aa608fb",
+    "reference-realtor-pieces-7.md": "bfffa4c59a13214e",
+    "reference-realtor.md": "d1cb095691fdad17",
     "nike-pieces-1.md": "947d124e760bce19",
     "nike-pieces-2.md": "573b339910326f12",
     "nike-pieces-3.md": "fe6bc6de87c0f482",
@@ -402,7 +402,7 @@
        "DgubV2XET6Y.md": "c3b5da43fa45296c"
       }
      },
-     "advocatesabdullaalawadi": {
+     "uae-law-firm-a": {
       "cost.md": "629729dfc7f90862",
       "gemini": {
        "C-CMjcuzCqo-v1.md": "16a0674931c0bfee",
@@ -456,7 +456,7 @@
        "DTWK3JdkzRL.md": "aa164e467f5a115a"
       }
      },
-     "albanna_advocates": {
+     "uae-law-firm-b": {
       "cost.md": "3cf1a4970b441bb2",
       "gemini": {
        "DZ_zVetDs2r.md": "531cffd179908189",
@@ -1039,7 +1039,7 @@
        "DgsQouyTZY4.md": "baf5bf89a773941f"
       }
      },
-     "melissaortarealtor": {
+     "reference-realtor": {
       "cost.md": "278e95c712bb088d",
       "gemini": {
        "DYew3pYN9Gs.md": "f6cbea9ed4decd42",
@@ -1385,7 +1385,7 @@
        "Dgxyka_o0Tk.md": "8afffc4931b3546c"
       }
      },
-     "zouhair_benghano": {
+     "reference-filmmaker": {
       "cost.md": "8320946aea2740b6",
       "gemini": {
        "CSxoGw3Ijej.md": "4e71b3445bbd4325",
@@ -1547,12 +1547,12 @@
      "ws4-arabic-gulf-copy.md": "5d613bbb667a7eb3",
      "ws5-creator-founder-scripts.md": "0f3e34702201cda1"
     },
-    "zouhair_benghano-pieces-1.md": "f23b60a8827a2a1b",
-    "zouhair_benghano-pieces-2.md": "719366c04800de0d",
-    "zouhair_benghano-pieces-3.md": "8bb6de1b1ec8c747",
-    "zouhair_benghano-pieces-4.md": "46156abe28ffc54f",
-    "zouhair_benghano-pieces-5.md": "8676c0edafa9069f",
-    "zouhair_benghano.md": "918a3e64a229e735"
+    "reference-filmmaker-pieces-1.md": "f23b60a8827a2a1b",
+    "reference-filmmaker-pieces-2.md": "719366c04800de0d",
+    "reference-filmmaker-pieces-3.md": "8bb6de1b1ec8c747",
+    "reference-filmmaker-pieces-4.md": "46156abe28ffc54f",
+    "reference-filmmaker-pieces-5.md": "8676c0edafa9069f",
+    "reference-filmmaker.md": "918a3e64a229e735"
    },
    "references": {
     "owner-concepts": {

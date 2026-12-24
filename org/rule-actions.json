@@ -60,7 +60,8 @@
       "web-copy", "headline-hook", "web-concept", "diagram-icon",
       "app-screen", "arabic-wording", "web-arabic", "picture-person",
       "picture-place", "picture-product"],
-    "social-design": ["colour-type", "page-layout", "headline-hook",
+    "social-design": ["buyer-reading", "stranger-reading",
+      "colour-type", "page-layout", "headline-hook",
       "caption", "carousel", "arabic-wording", "picture-person",
       "picture-place", "picture-product"]
   },

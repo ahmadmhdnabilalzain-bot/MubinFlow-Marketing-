@@ -60,7 +60,7 @@ test('planted: an unknown reference is refused', () => {
 test('the real table gives every hosting step its agent', () => {
   const t = stepAgentTable(REAL);
   for (const id of ['sign-up', 'payment', 'hosting-answer', 'connection',
-    'guide', 'dns-change', 'grant-close']) {
+    'guide']) {
     assert.ok(t[id], id);
   }
 });

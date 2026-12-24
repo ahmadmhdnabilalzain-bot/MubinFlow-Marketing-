@@ -1531,5 +1531,23 @@
    "org/gen-loop.json",
    "tools/generation-lift.test.mjs"
   ]
+ },
+ {
+  "id": "5bm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/model-ids.test.mjs"
+  ],
+  "why": "5.5 is refused; the app default and one check are being moved"
+ },
+ {
+  "id": "5bn",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/runtime.json",
+   "tools/runtime-models.test.mjs"
+  ]
  }
 ]

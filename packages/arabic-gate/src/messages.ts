@@ -1,7 +1,7 @@
 // The strings of a messages file as lines for the gate, and the gate on
 // them (LEDGER 4me): a part of the Arabic messages is shown only when
 // the record of that part passes; otherwise the English is shown.
-import { marketingArabicRecordPasses } from "./record";
+import { marketingArabicRecordCovers } from "./record";
 import type { MarketingArabicLine } from "./types";
 
 type Tree = { [k: string]: Tree | string | number | boolean | null };
@@ -41,7 +41,7 @@ export function marketingGateMessages(ar: Tree, en: Tree,
   Tree {
   const out = structuredClone(ar);
   for (const p of gated) {
-    if (!marketingArabicRecordPasses(records[p],
+    if (!marketingArabicRecordCovers(records[p],
       marketingMessageLines(ar, en, p))) put(out, p, at(en, p));
   }
   return out;

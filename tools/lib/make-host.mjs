@@ -205,7 +205,7 @@ export function metered(inner, spec, deps, lc) {
 function sentOf(spec, r, k) {
   const system = withKnowledge(r.system, k);
   const all = withPassages(r.first, k);
-  if (spec.artifact !== 'website-concept' || spec.kind === 'sign-off') {
+  if (spec.artifact !== 'website-concept' || barJudged(spec)) {
     return { system, first: all };
   }
   const first = unrepeated(all, system);
