@@ -20,3 +20,4 @@ animation.md and materials.md: lines rewrapped after the run, no word
 changed.
 Then five pages were reworded (no code changed) to satisfy the pool's
 checker.
+arabic.md: one line wrapped after that.
