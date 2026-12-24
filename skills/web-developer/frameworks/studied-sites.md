@@ -114,9 +114,9 @@ decision it asks of you, the piece to open, and when to leave it.
 7. **One action, always in the same place.** Decide the action and
    its fixed seat; a second path only if it is the cheaper yes. Open
    `cat-labs.md`, `weflash-studio.md`.
-8. **Real and specific beats stock.** Decide what can be
-   photographed or filmed at the client's own place this month. Open
-   `made-good.md`, `breakpoint-club.md`.
+8. **Real and specific beats stock.** Decide what real pictures or
+   film the client can supply from their own place; we shoot nothing.
+   Open `made-good.md`, `breakpoint-club.md`.
 9. **The hero lives inside a frame.** Decide frame or full bleed.
    Open `factura.md`, `nether.md`.
 10. **Voice and honesty reach the small print.** Decide the voice of

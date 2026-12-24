@@ -1,0 +1,34 @@
+skills/web-developer/frameworks/consent-and-trust-design.md	155	e9242cd1c690	580a73efe4a2	1	Designs consent banners and data forms, rejecting as easy as accepting
+skills/web-developer/frameworks/cro-page-design.md	250	56139e577c60	-	0	Lays out converting pages: one goal, proof beside doubt, short forms
+skills/web-developer/frameworks/delivery-pipeline-policy.md	91	2c650ed6b360	-	0	Keeps secrets, preview keys, budgets and release owners per environment
+skills/web-developer/frameworks/design-system-and-tokens.md	171	e4a7cafd43f6	-	0	Sets layered tokens, component states and governance for multi-template sites
+skills/web-developer/frameworks/form-spam-controls.md	87	ab4cfd0de95b	-	0	Layers honeypot, time check, rate limit and challenge against form junk
+skills/web-developer/frameworks/frontend-feasibility.md	157	376db5b3c5aa	-	0	Rates each design element's build cost before anyone promises it
+skills/web-developer/frameworks/gsap-to-open-map.md	109	cfefe24ac9d7	264d07e467c0	1	Maps GSAP effects to open tools and splits Arabic by word
+skills/web-developer/frameworks/gulf-commerce.md	131	94aaaeaa1821	-	0	Configures AED checkout, pay later, cash on delivery and UAE couriers
+skills/web-developer/frameworks/headless-and-spa.md	194	44469909fff9	-	0	Checks framework apps for crawlable HTML, INP and lost tags
+skills/web-developer/frameworks/html-css-foundations.md	191	85668fcef920	-	0	Writes semantic markup and logical responsive CSS that survives Arabic
+skills/web-developer/frameworks/locale-routing-and-i18n.md	119	6bc4b0400339	-	0	Routes languages by URL and handles Arabic plurals and switching
+skills/web-developer/frameworks/media-and-fonts.md	202	cbdafcd047ca	5386973e19ea	1	Places images, video and subset fonts within the loading budget
+skills/web-developer/frameworks/motion-design.md	250	f1c2f9f0d6d1	20278aedc776	2	Gives every animation a job, a cheap property and reduced-motion state
+skills/web-developer/frameworks/navigation-speed-and-field-data.md	115	cfe1e2d3ec3c	-	0	Keeps back-forward cache and prerender honest and reads field vitals
+skills/web-developer/frameworks/never-ship-may-bend.md	229	1ff85ba1e757	-	0	Filters finished pages by twelve hard lines and reasoned bends
+skills/web-developer/frameworks/open-motion-stack.md	107	084040505531	e2edd376fbbf	1	Picks the lightest open motion tool and pins licensed versions
+skills/web-developer/frameworks/page-patterns-from-teardown.md	127	ed6c529aabaf	-	0	Builds sticky bars, snap carousels and big numerals with plain CSS
+skills/web-developer/frameworks/performance-budget.md	201	3e7711101d89	-	0	Sets weight and vitals budgets per page type and splits LCP
+skills/web-developer/frameworks/platform-limits.md	203	ca705c6ac096	-	0	Sizes bulk jobs and plans against Shopify, Woo, Webflow, Framer caps
+skills/web-developer/frameworks/premium-brand-sites.md	110	22174ce6aa13	-	0	Gives premium brands depth by default and treats speed as gate
+skills/web-developer/frameworks/prerender-and-passkeys.md	84	3f3aac2d17ad	-	0	Adds speculation rules and passkeys only as safe enhancements
+skills/web-developer/frameworks/responsive-layout.md	190	de951a6f2501	-	0	Decides fluid or adaptive layout, breakpoints and touch targets phone first
+skills/web-developer/frameworks/scene-craft-techniques.md	143	a2d945d7d3c3	-	0	Builds award-style 3D pages with live text, tiers and poster fallback
+skills/web-developer/frameworks/scene-fallbacks-and-rtl.md	159	731b69f62af8	-	0	Designs fallback ladder, in-app tier, reduced motion and Arabic motion
+skills/web-developer/frameworks/scroll-and-frame-budgets.md	177	1e46acc0ae80	-	0	Requires a trace before fixing jank and budgets heavy visuals
+skills/web-developer/frameworks/security-basics.md	170	ff7c00152767	-	0	Sets headers, CSP, cookies, front-end safety and an OWASP floor
+skills/web-developer/frameworks/server-side-and-dedup.md	148	72ca080f6f4e	-	0	Sends server events and deduplicates them against browser pixels
+skills/web-developer/frameworks/staging-and-rollback.md	99	2cb4db8217e2	-	0	Stages, releases, smoke tests and rolls back every live change
+skills/web-developer/frameworks/structured-data-redirects.md	199	9810d918ef64	-	0	Writes schema, redirect maps, URL changes and hreflang repairs
+skills/web-developer/frameworks/studied-sites.md	219	9a036c8bc1d3	6ce6d3115a24	1	Points each client kind and decision to studied site files
+skills/web-developer/frameworks/style-materials.md	221	abdaffde465d	3f227e5cfc3a	1	Defines a site's look by five materials before layout
+skills/web-developer/frameworks/token-governance.md	90	0a1ed2edc3ea	-	0	Reviews, versions and drift-checks design tokens across editors
+skills/web-developer/frameworks/ux-writing-and-content.md	148	941cc5d1629f	-	0	Structures page hierarchy and microcopy for copy and Arabic owners
+skills/web-developer/frameworks/video-led-pages.md	127	218c57870109	-	0	Builds loops, scrubbed clips and sequences with still fallbacks
