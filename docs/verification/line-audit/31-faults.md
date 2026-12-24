@@ -59,3 +59,40 @@
   standard marks it X
 - `skills/marketing-analyst/sources.md` line 1801: Wikipedia marked primary; the
   standard marks it X
+- `skills/marketing-strategist/SKILL.md` line 59: two reviews required; its own
+  line 24, the template and the hand-off list name one
+- `skills/marketing-strategist/examples/audience-survey-daleel-home-care.md`
+  line 25: the poll to a list did not say who sends; we send to no list
+- `skills/marketing-strategist/examples/creator-programme-rimal-roastery.md`
+  line 18: six at AED 350 plus twelve bags at AED 57.96 came to AED 2,796, not
+  2,520
+- `skills/marketing-strategist/examples/creator-programme-rimal-roastery.md`
+  line 45: saves "inside" a multiple; the framework measures cost per saved view
+- `skills/marketing-strategist/examples/dossier-daleel-home-care.md` line 198:
+  gave the agent interviews to hold; the client makes such calls
+- `skills/marketing-strategist/examples/dossier-daleel-home-care.md` line 120:
+  one leader in a signed dossier where five, or a trail of twelve, are due
+- `skills/marketing-strategist/examples/dossier-website-only-wadi-dental.md`
+  line 102: three leaders signed off where five, or a trail of twelve, are due
+- `skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md`
+  line 96: a send to a list did not say whose it is; we send to no list
+- `skills/marketing-strategist/examples/offline-plan-daleel-home-care.md` line
+  34: read as a weekly meeting with the client's dispatcher; none is held
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 38: a
+  list platform shown as ours; sends are the client's own
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 57:
+  planned a monthly email as our format
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 107: a
+  four-email campaign listed as our idea
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 111: a
+  four-email campaign to the CRM; we offer no email service
+- `skills/marketing-strategist/examples/plan-for-a-non-marketer-noor-bakery.md`
+  line 14: mix summed to 7 pieces of 8
+- `skills/marketing-strategist/examples/roadmap-daleel-home-care.md` line 33: a
+  "mystery call" with no caller; we call nobody
+- `skills/marketing-strategist/examples/strategy-sahaab-clinic.md` line 77:
+  basis "25,000 / bookings" gives 357 and 227 for floor and stretch
+- `skills/marketing-strategist/examples/win-plan-rimal-roastery.md` line 40:
+  counted all five leaders' posts though Leader 3 was not read
+- `skills/marketing-strategist/examples/win-plan-rimal-roastery.md` line 61:
+  planned a mail to a list as our work
