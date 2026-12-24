@@ -1022,6 +1022,10 @@ Pages read: 469 of 469.
 - Page line 76: said "campaigns in a client's account, through
   `release_request`;"; now "campaigns in a client's account, through
   `ad_build`;"; lead's ruling b: ad_build is the tool the seat is given.
+- Page line 42: said "run the dry run, read every printed change,"; now "list
+  every change, read the list,"; lead's ruling b: no dry-run tool.
+- Page line 79: said "inside a signed test reserve (from level 1)."; now
+  "inside a signed test reserve."; lead's ruling a: level 1 proposes.
 
 ### skills/ppc-specialist/checklists/pre-launch.md
 
@@ -1327,6 +1331,14 @@ Pages read: 469 of 469.
   not sound: pause our live activity on it and tell the client
   ([guardrails](../../frameworks/guardrails.md), rule 5). Judge no campaign on
   those counts."; lead's ruling c: nothing changed before the account is ours.
+- Page line 59: said "Connected and tracking not sound: pause our live activity
+  on it"; now "Connected and tracking not sound: pause its live campaigns, now
+  ours,"; lead's ruling c: broken tracking pauses once the account is ours.
+- Page line 66: said "- Do not cut total spend by more than 30% in the first
+  week unless the cause is proved waste;"; now "- Do not cut total spend by
+  more than 30% in the first week unless the cause is proved waste or tracking
+  is broken (rule 5);"; lead's ruling c: broken tracking pauses once the
+  account is ours.
 
 ### skills/ppc-specialist/playbooks/audit.md
 
@@ -1385,6 +1397,20 @@ Pages read: 469 of 469.
 - Page line 51: said "goes in as paused through `release_request`;"; now "goes
   in as paused through `ad_build`;"; lead's ruling b: ad_build is the tool the
   seat is given.
+- Page line 8: said "plus the dry-run print."; now "plus the list of changes.";
+  lead's ruling b: no dry-run tool.
+- Page line 14: said "sent: the Google connector only reads, and the dry run
+  only prints."; now "sent while you write it: the list is made by hand.";
+  lead's ruling b: no dry-run tool.
+- Page line 71: said "The dry run does not check"; now "The plan check does not
+  cover"; lead's ruling b: no dry-run tool.
+- Page line 106: said "The printed dry run says ready;"; now "The plan check
+  finds no fault;"; lead's ruling b: no dry-run tool.
+- Page line 112: said "Treating a clean dry run as a safe campaign."; now
+  "Treating a clean plan check as a safe campaign."; lead's ruling b: no
+  dry-run tool.
+- Page line 115: said "Change the plan, run the dry run"; now "Change the plan,
+  redo the list"; lead's ruling b: no dry-run tool.
 
 ### skills/ppc-specialist/playbooks/craft-comparison.md
 
@@ -1441,6 +1467,13 @@ Pages read: 469 of 469.
   release; at level 2 the agent acts inside the standing release "budget and
   bid limits"."; lead's ruling a: level 1 proposes, level 2 acts inside the
   release.
+- Page line 50: said "with tracking confirmed firing, pause."; now "with
+  tracking confirmed firing, pause at the client's release level
+  ([guardrails](../frameworks/guardrails.md))."; lead's ruling a: level 1
+  proposes.
+- Page line 55: said "add negatives right away; that is a safe change."; now
+  "propose the negatives at once; they go in at the client's release level.";
+  lead's ruling a: level 1 proposes.
 
 ### skills/ppc-specialist/playbooks/linkedin.md
 

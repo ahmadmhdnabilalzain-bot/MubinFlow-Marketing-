@@ -6,7 +6,7 @@ skills/platform-specs/quick-reference.md	89	e667b0e53f76	1a614b3645d4	2	Look up 
 skills/platform-specs/refresh-procedure.md	116	fb4b297f2df9	3d4ec1f2af3c	1	Re-read official pages and update stale platform figures
 skills/platform-specs/sms-segments.md	95	f71e8a6a33ab	c62ec760bed0	2	Count SMS segments and cost wording for the client
 skills/platform-specs/sources.md	3039	2bcb783e6f32	-	0	Resolve platform-spec source ids to official pages and dates
-skills/ppc-specialist/SKILL.md	250	569bf4cb22cf	7f5009a8ed46	2	Run paid media work: which file, order and limits
+skills/ppc-specialist/SKILL.md	250	569bf4cb22cf	7f5009a8ed46	4	Run paid media work: which file, order and limits
 skills/ppc-specialist/checklists/brief-edge-checks.md	87	a0e68b259e85	-	0	Catch missing or risky facts before accepting an ads brief
 skills/ppc-specialist/checklists/io-and-traffic-sheet.md	38	7cd526c3f989	-	0	Fill the insertion order and traffic sheet for buys
 skills/ppc-specialist/checklists/pre-launch.md	78	3458e879b016	003b7c42a4d5	1	Pass every tracking, page and policy check before launch
@@ -111,12 +111,12 @@ skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	0751563
 skills/ppc-specialist/library/m17/index.md	28	6933f169dd5a	-	0	Open the rescue, scorecard or tool method
 skills/ppc-specialist/library/m17/options-rejected-record.md	62	a0a9e6479fe2	fe6bb73da3bf	1	Record each rejected option with a reverse trigger
 skills/ppc-specialist/library/m17/paid-tool-stack.md	71	467ee1ebcf0c	-	0	Try free tools before asking for paid ones
-skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	1c3f1c52ad2a	14	Secure, stop waste and repair a failing account
+skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	1c3f1c52ad2a	16	Secure, stop waste and repair a failing account
 skills/ppc-specialist/owner-terms.md	38	70357ee11de3	-	1	Refuse every concession on payment and revisions
 skills/ppc-specialist/playbooks/ai-max-and-search-automation.md	143	cc62ecc6890a	-	0	Adopt AI Max through a controlled experiment
 skills/ppc-specialist/playbooks/assess-from-outside.md	174	88510408d832	56e529d1f9b8	1	Judge paid media from public pages and ads
 skills/ppc-specialist/playbooks/audit.md	117	f6c413de604d	73a9b3fcaeea	5	Audit an inherited account into a fix list
-skills/ppc-specialist/playbooks/build-from-plan.md	134	a8ba8a651792	b2d4e945d530	8	Turn a signed plan into a paused Search build
+skills/ppc-specialist/playbooks/build-from-plan.md	134	a8ba8a651792	b2d4e945d530	14	Turn a signed plan into a paused Search build
 skills/ppc-specialist/playbooks/craft-comparison.md	91	bc0ddfc884a2	55356bc4a905	2	Test a plan blind against published case technique
 skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md	175	6118bd7211ed	4bfcca6cd5b1	2	Advise on creator ads without selling creator work
 skills/ppc-specialist/playbooks/demand-gen-youtube.md	101	30eaee23217a	f1266987f4a8	1	Build Demand Gen and YouTube reach campaigns
@@ -127,7 +127,7 @@ skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md	178	e3f6c913
 skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md	96	dfaa21794c87	c268c7097ea3	1	Verify the Google advertiser and gate restricted sectors first
 skills/ppc-specialist/playbooks/google-search.md	111	b525aabd58e2	-	0	Build or rebuild Google Search from the keyword map
 skills/ppc-specialist/playbooks/high-ticket-launch.md	136	800df32daea6	ebda3e98e24d	1	Plan a long-lag high-ticket launch on cost per sale
-skills/ppc-specialist/playbooks/launch-72h.md	86	8b8045b551e3	5374f1066ed3	1	Launch a signed build and watch the first three days
+skills/ppc-specialist/playbooks/launch-72h.md	86	8b8045b551e3	5374f1066ed3	3	Launch a signed build and watch the first three days
 skills/ppc-specialist/playbooks/linkedin.md	101	f7530d2d7925	c837dd6ed9ef	1	Build LinkedIn campaigns only when B2B economics allow them
 skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md	104	980948cfeae9	e5ec699acbf8	1	Pair marketplace and outdoor buys with paid search and social
 skills/ppc-specialist/playbooks/media-flowchart.md	74	14f8990f5313	6fd55e971a2b	7	Draw a weekly media flowchart with marked planning assumptions

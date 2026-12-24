@@ -754,3 +754,19 @@ One line a fault: file, line after mending, said, now, why.
   results over at least 30 days [judgment]. With tracking not sound, once the
   account is connected, pause and tell the client; before that, change
   nothing."; lead's ruling c: nothing changed before the account is ours.
+- `evals/ppc-specialist/m17-questions.md` line 60: said "Expected: No. Pausing
+  on false zeros can remove the campaigns that produce leads which never
+  reached the count. Fix tracking first."; now "Expected: Once the account is
+  connected, yes: a safe stop for broken tracking, told to the client, with no
+  verdict on the campaign. Before that, change nothing and tell them. Fix
+  tracking first."; lead's ruling c: broken tracking pauses once the account is
+  ours.
+- `evals/ppc-specialist/m17-questions.md` line 114: said "A client refuses
+  tracking fixes and any stop-loss. Rescue, rebuild or resign?"; now "A client
+  refuses tracking fixes and any stop-loss. Rescue, rebuild or stop?"; the
+  page: stop the spend (4gi).
+- `evals/ppc-specialist/m17-questions.md` line 116: said "Expected: Resign
+  after asking what proof of waste the client would accept; rescue and rebuild
+  both need tracking and stop rights."; now "Expected: Stop the spend and say
+  why, what would restart it, and offer that way forward; rescue and rebuild
+  both need tracking and stop rights."; the page: stop the spend (4gi).

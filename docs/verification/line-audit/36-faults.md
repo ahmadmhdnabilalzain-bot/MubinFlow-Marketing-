@@ -704,3 +704,43 @@ Line numbers are those of the text as read.
   in the first 72 hours waits for the client's release; at level 2 the agent
   acts inside the standing release "budget and bid limits"."; lead's ruling a:
   level 1 proposes, level 2 acts inside the release.
+- `skills/ppc-specialist/SKILL.md` line 42: said "run the dry run, read every
+  printed change,"; now "list every change, read the list,"; lead's ruling b:
+  no dry-run tool.
+- `skills/ppc-specialist/SKILL.md` line 79: said "inside a signed test reserve
+  (from level 1)."; now "inside a signed test reserve."; lead's ruling a: level
+  1 proposes.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 59: said
+  "Connected and tracking not sound: pause our live activity on it"; now
+  "Connected and tracking not sound: pause its live campaigns, now ours,";
+  lead's ruling c: broken tracking pauses once the account is ours.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 66: said "- Do
+  not cut total spend by more than 30% in the first week unless the cause is
+  proved waste;"; now "- Do not cut total spend by more than 30% in the first
+  week unless the cause is proved waste or tracking is broken (rule 5);";
+  lead's ruling c: broken tracking pauses once the account is ours.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 8: said "plus the
+  dry-run print."; now "plus the list of changes."; lead's ruling b: no dry-run
+  tool.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 14: said "sent: the
+  Google connector only reads, and the dry run only prints."; now "sent while
+  you write it: the list is made by hand."; lead's ruling b: no dry-run tool.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 71: said "The dry
+  run does not check"; now "The plan check does not cover"; lead's ruling b: no
+  dry-run tool.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 106: said "The
+  printed dry run says ready;"; now "The plan check finds no fault;"; lead's
+  ruling b: no dry-run tool.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 112: said "Treating
+  a clean dry run as a safe campaign."; now "Treating a clean plan check as a
+  safe campaign."; lead's ruling b: no dry-run tool.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 115: said "Change
+  the plan, run the dry run"; now "Change the plan, redo the list"; lead's
+  ruling b: no dry-run tool.
+- `skills/ppc-specialist/playbooks/launch-72h.md` line 50: said "with tracking
+  confirmed firing, pause."; now "with tracking confirmed firing, pause at the
+  client's release level ([guardrails](../frameworks/guardrails.md))."; lead's
+  ruling a: level 1 proposes.
+- `skills/ppc-specialist/playbooks/launch-72h.md` line 55: said "add negatives
+  right away; that is a safe change."; now "propose the negatives at once; they
+  go in at the client's release level."; lead's ruling a: level 1 proposes.
