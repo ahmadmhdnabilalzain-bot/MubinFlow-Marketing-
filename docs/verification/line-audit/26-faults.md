@@ -104,3 +104,15 @@
   give back a project file; the pack cannot make one.
 - skills/film-editor/examples/wahat-batch-plan.md line 4: ran a price template
   at 24 fps without saying why; 24 is for cinematic film only (5ai).
+- skills/film-editor/playbooks/review-and-brief-another-editor.md line 51: used
+  the English 0.25 s a word on an Arabic hook; Arabic takes 0.3.
+- skills/film-editor/playbooks/same-day-event-edit.md line 104: a 20 s cut with
+  no named use read as a reel, which is 30 to 60 s (4wi).
+- skills/film-editor/playbooks/take-in-the-assets.md line 41: told the editor
+  to conform every clip with no word on 5ai.
+- skills/film-editor/playbooks/versions-and-cover.md line 64: said "retime at
+  the source's own rate", which converts nothing; the example retimes to the
+  screen's rate.
+- skills/film-editor/playbooks/write-a-film-brief.md line 52: barred the
+  client's own people; a named or real person is shown by their own photo or
+  footage.
