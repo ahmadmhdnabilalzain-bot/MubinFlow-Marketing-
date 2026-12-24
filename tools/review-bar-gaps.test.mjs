@@ -77,7 +77,7 @@ test('an agent sign-off is judging and its no is recorded', async () => {
   await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-sign',
     root, role: 'creative-director', step: 'website-design',
     service: 'website' }, () => gatedCommand({ provider: 'anthropic',
-    estimateUsd: 0.1, model: 'claude-sonnet-5-6', stepKind: 'review',
+    estimateUsd: 0.1, model: 'claude-sonnet-5-6', barJudge: true,
     query: 'sign off the design' }, async (k) => {
     seen.push(k);
     const said = barAnswer(k, ['any-2']).replace(/<\/?bar>/g, '').trim();
@@ -92,7 +92,7 @@ test('an agent sign-off is judging and its no is recorded', async () => {
 test('the runner hands a sign-off to the gateway as a review', () => {
   const src = fs.readFileSync(new URL('./lib/make-host.mjs',
     import.meta.url), 'utf8');
-  assert.match(src, /stepKind: \['sign-off', 'review'\]\.includes/);
+  assert.match(src, /barJudge: \['sign-off', 'review'\]\.includes/);
 });
 
 test('the expected tokens and the estimate count the block', async () => {

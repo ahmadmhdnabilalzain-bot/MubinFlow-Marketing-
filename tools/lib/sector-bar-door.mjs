@@ -74,7 +74,7 @@ const JUDGING = /(^|[-_ :])(judge|review|reviewer|sign-off)([-_ :]|$)/i;
 /** The blind ranking is of several sites at once: it reads the bar but
  * answers no point; each point is answered of our site alone. */
 const ranking = (c) => c.askStep === 'rank';
-const judges = (c) => !ranking(c) && (c.stepKind === 'review'
+const judges = (c) => !ranking(c) && (c.barJudge || c.stepKind === 'review'
   || c.askStep === 'review' || JUDGING.test(c.step ?? ''));
 const studies = (c) => !GUIDE_ONLY.includes(c.role);
 

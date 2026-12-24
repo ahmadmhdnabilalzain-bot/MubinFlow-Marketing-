@@ -244,7 +244,7 @@ discount for attention or an email. On the return visit the product page
 showed $37.50 beside a struck $49.99 and a first-month code line, and the
 cart applied the code by itself. Two presses from the hero to the cart
 (shop link, then start). Checkout stands under "Unseen": nothing was bought
-or sent.
+or sent. [judgment]
 
 ## 17. Phone
 

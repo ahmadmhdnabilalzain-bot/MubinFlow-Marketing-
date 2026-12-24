@@ -175,8 +175,9 @@ function metered(inner, spec, deps, lc) {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
-      stepKind: ['sign-off', 'review'].includes(spec.kind) ? 'review'
-        : undefined },
+      // judged by the sector bar only: the door's own review rules and
+      // the judging hold are `stepKind`'s
+      barJudge: ['sign-off', 'review'].includes(spec.kind) },
     async (k) => {
       const said = [];
       const end = await barless(guideless(inner), said).run({ ...r, model,
