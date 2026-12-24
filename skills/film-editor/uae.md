@@ -41,10 +41,15 @@ cut.
 
 ## People, dress and gesture
 
-- A generated person is judged for dress, gesture and setting: national
-  dress is shown correctly (kandura, ghutra, abaya, shayla), not as a
-  costume; modest framing by default [judgment]. Return a shot that gets it
-  wrong; do not cut round it.
+- A generated person is judged for dress, gesture and setting: modest
+  framing by default [judgment]. In advertising, Emirati national dress is
+  for Emirati citizens only (Secretary-General of the National Media
+  Authority, reported by Khaleej Times, 18 May 2026; Dubai Municipality
+  outdoor manual 1.08, 2.2.6.1), and no official text covers generated
+  people, so the agency reads it strictly (5az): no generated person in a
+  kandura, ghutra and agal, or an Emirati abaya and shayla, and none
+  presented as Emirati, in any piece. A client's own Emirati people may
+  appear. Return a shot that breaks this; do not cut round it.
 - Food and money are handled with the right hand in frame. [judgment]
 - The UAE advertising guide asks for respect for God, other heavenly
   religions, the government and its emblems, the heritage and public
@@ -75,16 +80,18 @@ What the scout read as shared in the pieces that travelled is in
 
 ## Language of the voice
 
-The voice's dialect (Gulf or standard) is the `sound-designer`'s and the
-`copywriter`'s call; you cut to what is recorded and flag any word that
-does not match the approved text.
+Arabic is formal Modern Standard unless the client asks for a dialect, then
+the one asked (4rh, 4um). No generated voice speaks Emirati dialect in an ad
+(5az). You cut to what is recorded and flag any word that does not match the
+approved text.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
 ## Choosing
 
-- **Arabic on screen**: one language per version on a phone; the hold is
+- **Arabic on screen**: the order's language answer rules (5bf); one
+  language per version on a phone; the hold is
   the longer of the word hold and the character hold, with 20 frames as
   the floor, and two languages together only when the brief says so.
 - **Digits** follow the brand sheet; one style in the whole film.
@@ -93,6 +100,5 @@ date read before acting.
   `social-media-manager` for the calendar.
 - **Caption as spoken** for code-switching; never cut inside a
   code-switched phrase.
-- **The dialect of the voice** is the `sound-designer`'s and the
-  `copywriter`'s call; flag any word that does not match the approved
-  text.
+- **The dialect of the voice**: formal Modern Standard unless the client
+  asks for another; flag any word that does not match the approved text.

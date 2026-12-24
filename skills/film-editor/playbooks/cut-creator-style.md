@@ -1,7 +1,7 @@
 # Playbook: cut in the creator style
 
-> Held (4so): UGC, photo and video are held. A creator brief is not
-> sent and no creator is contacted. Read this as reference only.
+> Advice only: not a service we sell. UGC, influencer and shoot orders are
+> held (4so). A creator brief is not sent and no creator is contacted.
 
 Verified: 2026-12-14
 
@@ -38,7 +38,7 @@ generated (`sound-pass` when it exists).
    [judgment] TikTok asks for the proposition in the first 3 seconds and
    the hook in the first 6 [S2]; this is the stricter reading for a face.
 2. **The hook is spoken and written.** Say the hook aloud and put it on
-   screen as the same words, 4 words or fewer, held for its reading time
+   screen as the same words, 4 to 6 words, held for its reading time
    ([reading time](../frameworks/reading-time.md)). A muted viewer then
    gets what the listener gets ([sound off](../frameworks/sound-off.md)).
 3. **Tighten speech, keep the person.** Remove silence gaps longer than 6
@@ -54,7 +54,8 @@ generated (`sound-pass` when it exists).
    a deliberate cut and not a glitch. [judgment]
 5. **Punch-ins obey pixels.** Every punch-in keeps a pixel ratio of 1.0
    or more ([reframing](../frameworks/reframing.md)). A 1080-wide source
-   allows no punch-in; ask for a 2160-wide source, or use cutaways.
+   allows no punch-in; use cutaways, or the creator's own larger file.
+   No generated clip is requested above 1080p (5ay).
 6. **Captions are part of the look, with a floor.** Burn captions of
    speech, 2 to 4 words a block, 1 or 2 lines, inside the platform's safe
    zone ([platform-specs](../../platform-specs/SKILL.md)). An emphasised
@@ -77,8 +78,8 @@ generated (`sound-pass` when it exists).
 9. **Audio and picture stay locked.** A creator's footage is cut by
    frames at the film's rate; a jump cut moves the voice with the picture,
    never the picture alone.
-10. **One call to action, held.** The last 1.0 to 1.5 seconds hold one
-    action, spoken and written; a creator-style film that ends on a logo
+10. **One call to action, held.** The end holds one action, spoken and
+    written, at least 2 s if it is an end card; a creator-style film that ends on a logo
     sting reads as an advertisement at the worst moment. [judgment]
 
 TikTok itself advises a DIY, not overly polished style, people such as
@@ -216,11 +217,11 @@ over 8 frames (0.25 s at 30 fps) are 6 in number; four go, two stay as
 breaths. No punch-in is possible (1080 source, ratio 1.0 at 100 per
 cent), so scale changes come from three cutaways of the beans (generated,
 accepted, 24 to 36 frames each) and a caption style change at the turn.
-The hook, "Roasted this week, not last year", is 6 words: too long for
-the first two seconds, so the written hook is "Roasted this week" (3
-words, hold 0.3 + 3 x 0.25 = 1.05 s, 32 frames at 30 fps, and 17
-characters / 14 = 1.21 s, 37 frames, so 37 rules); the spoken
-line stays whole. The longest still stretch is 66 frames at 30 fps
+The hook, "Roasted this week, not last year", is 6 words and 32
+characters: its character hold (2.3 s) overruns the first two seconds, so
+the written hook is "Roasted just this week" (4 words, hold 0.3 + 4 x
+0.25 = 1.3 s, 39 frames at 30 fps, and 22 characters / 14 = 1.57 s, 47
+frames, so 47 rules); the spoken line stays whole. The longest still stretch is 66 frames at 30 fps
 (2.2 s), under the 90-frame limit. One claim ("roasted within five days
 of delivery") is in the log; the filler "honestly, the best coffee" is
 cut, since the log holds no superlative. The label is set on the post

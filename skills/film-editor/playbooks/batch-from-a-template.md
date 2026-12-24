@@ -21,8 +21,9 @@ languages and ratios. Number of files = rows x languages x ratios.
 3. Fix the file names: sku, language, ratio, version, in that order; no
    spaces; one name per file; the version rises on a re-render.
 4. Compute the hold for each price card per row, in frames, from the
-   [reading time](../frameworks/reading-time.md) rule: 0.3 s plus 0.3 s a
-   word in Arabic (0.25 in English), plus 12 frames for a number. Compare
+   [reading time](../frameworks/reading-time.md) rules: a title or price
+   card at least 1.5 s plus 0.3 s a word, plus 12 frames for a number; an
+   end card its reading time plus 1 s, never under 2 s. Compare
    with the template's card (frames from the first to the last). A row
    whose hold does not fit is held and sent to the `copywriter` to shorten
    the line, or the template gets a longer card in a new version. The
