@@ -27,8 +27,8 @@ decide, this one produces the evidence. Verified: 2026-12-14.
    ([regression review](regression-review.md)).
    Done when the two-column change list and the impact map are written and
    the "found, not stated" list is answered.
-6. **Run the mechanical checks:** the Arabic lint, the probe and caption
-   scripts where they apply ([Arabic proof rows](arabic-proof-rows.md),
+6. **Read the mechanical checks:** the output of the Arabic lint, probe
+   and caption scripts where they apply (you have no command line) ([Arabic proof rows](arabic-proof-rows.md),
    [measured QC](../measured-qc/measured-qc-run.md)). Done when each
    finding is fixed or marked intended with a reason.
 7. **Run the language checks:** back-translation of every number, name,
@@ -76,7 +76,7 @@ Arabic and English; 10 musts. A first round exists.
 - Lint: a Latin question mark in the hero line and mixed digits in the
   hours; fixed.
 - Back-translation: the Arabic price line reads "from" as "only": 0, a
-  critical. Panel of five: three mark the same word as stiff.
+  critical. Panel of three: two mark the same word as stiff.
 - Register: 12 of 16 with a 0 on steadiness. One change: formal Arabic
   throughout.
 - Causes: three of the six faults trace to one cause, the price copied

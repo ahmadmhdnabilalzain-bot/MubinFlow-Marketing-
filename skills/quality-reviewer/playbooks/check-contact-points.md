@@ -10,9 +10,9 @@ verdict, on the export that will be released, never the master.
 You cannot dial or message: contacting people is not ours. You read
 the string on the piece and compare it with the approved string; the
 web reader (`web-read`) opens each address on a phone profile
-(`site-runtime`), and the frame viewer (`viewer-frames`) decodes each
-QR from the export. A contact point with no contact test is
-`held: contact test`, never `pass`. A typo in a digit is critical, as a
+(`site-runtime`). No tool of yours decodes a QR: ask for the decoded
+string from the export, with its tool and date. A contact point with
+no contact test is `held: contact test`, never `pass`. A typo in a digit is critical, as a
 changed price is.
 
 ## Inputs
@@ -68,8 +68,8 @@ link check if present.
   banner, offer matches the piece, and the form or booking works to
   the thank-you page. Tracking parameters, if any, equal the media
   plan's.
-- QR: decoded from the exported file by the frame viewer, at screen
-  size and, for print, from the proof image; the decoded string
+- QR: the supplied decode of the exported file, at screen size and,
+  for print, of the proof image; the decoded string
   equals the approved URL, and the destination is the same page as above.
 - WhatsApp: the link's target and opening message equal the sheet;
   we send nothing.

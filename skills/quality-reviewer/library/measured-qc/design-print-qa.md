@@ -19,9 +19,9 @@ not a finding. The eye pass names the fault, the measure confirms it.
   text over a photograph is measured on the lightest patch behind it, not
   the average.
 - Size: body text on a phone at least 16 CSS px; below it, iOS zooms a
-  form field on focus [judgment]. In print, body at 8 pt or more for
-  English and 9 pt or more for Arabic, which needs more height for the
-  same legibility [judgment].
+  form field on focus [judgment]. In print, body at 9 pt or more in
+  every language (10 to 12 pt for long running text); Arabic needs more
+  height than Latin for the same legibility [judgment].
 - Line length: 45 to 75 characters for running text; 30 to 40 for a
   narrow column; over 90 loses the reader's return [judgment]. Count the
   longest line.
@@ -102,8 +102,8 @@ A preflight reads a file's technical facts before a printer does. A
 supplier's own preflight is authoritative; this one is a first check so a
 bad file never reaches them. Tools: `pdfinfo`, `pdffonts`, `pdfimages` and
 pypdf, all free; veraPDF checks PDF/A and PDF/UA, not PDF/X [S6823], so
-a PDF/X pass needs the printer's preflight or Acrobat's (paid tools; the
-managing-director agent settles).
+a PDF/X pass needs the printer's preflight or Acrobat's (a paid tool
+we do not have needs the owner).
 
 Commands, run on a one-page test PDF made by ImageMagick [run here]:
 
@@ -130,10 +130,10 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
 - Fonts: every font embedded, or converted to outlines. A missing font
   substitutes and re-flows the text, which for Arabic breaks the shaping.
 - Colour: CMYK for offset print with the printer's profile; spot colours
-  named; no RGB images unless the printer converts them. FOGRA39 is the
-  usual coated-paper reference characterisation for European offset print
-  [S6827] [unverified: the page did not load]; ask the printer which
-  profile their press uses. A total ink limit near 300 per cent
+  named; no RGB images unless the printer converts them. Ask the printer which
+  profile the press uses; when none is named, PSO Coated v3 (FOGRA51)
+  for coated and PSO Uncoated v3 (FOGRA52) for uncoated (FOGRA39 is the
+  older coated reference [S6827] [unverified: the page did not load]). A total ink limit near 300 per cent
   for coated stock is a common rule [judgment, recalled; confirm with the
   printer]; 280 for uncoated, 240 when the stock is unknown [judgment].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
@@ -164,8 +164,8 @@ only for screens: none of this, check the pixel size and colour space.
 - A web page or app screen: 24 by 24 is the pass line [S6824]; 44 by 44
   is the target for primary actions [S18618].
 - A print job: the printer's profile and bleed win over any figure here;
-  FOGRA39 is a reference, not a rule [S6827] [unverified: the page
-  returned 404 on 2026-12-14].
+  with none named, use the profile in section 4; FOGRA39 is the older
+  reference [S6827] [unverified: the page returned 404 on 2026-12-14].
 - A set of pieces: compare the set, not each piece alone.
 
 ## Traps
