@@ -135,8 +135,8 @@ the spec:
 
 Tharwa Advisory portal, 16:9, 30 fps, rebuilt. Demo company "Sample
 Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
-(1480, 820) to the Submit button at (760, 540): distance 640 px, so 12
-+ 21 = 33 frames, arc offset 10 per cent. Hover 6, press 6, ripple
+(1480, 820) to the Submit button at (760, 540): distance 772 px, so 12
++ 26 = 38, capped at 36 frames, arc offset 10 per cent. Hover 6, press 6, ripple
 12. Then a push to the confirmation screen, 12 frames, hold 54.
 
 ## Failure modes

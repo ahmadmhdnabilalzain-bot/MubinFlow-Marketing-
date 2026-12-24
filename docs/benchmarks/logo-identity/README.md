@@ -5,6 +5,12 @@ tagged `[S:url]` or `[judgment]`. "re-read" means the page was seen
 only through a search summary and must be opened before the build
 relies on it.
 
+Superseded in part. The logo service is now `skills/logo-designer`: five
+routes with the recommended one first, two rounds, and a symbol drawn by
+our picture models from a written idea, then made a clean vector master.
+The kit writes most files this study lists as missing
+(`packages/brand-kit/src/file-matrix.ts`); no native AI file.
+
 ## Files
 
 - `01-process.md`: the craft from discovery to rounds.
@@ -58,8 +64,8 @@ relies on it.
 
 ## Top ten the build must include
 
-1. A logo process with fixed stages, two concept routes shown, a
-   round limit and a signed acceptance, written for a client who buys
+1. A logo process with fixed stages, five concept routes shown, a
+   two-round limit and a signed acceptance, written for a client who buys
    the logo alone.
 2. Search before design: look-alike marks in the client's field,
    domain and handle check, and the trade mark step handed to the
@@ -82,7 +88,7 @@ relies on it.
    the existing twelve-heading artifact for a full identity.
 10. A hand-over with licences: font licence texts, the rights line
     (we claim no registrability or uniqueness), the editable source,
-    and a note on what a paid tool would add (native AI).
+    and a note that no native AI file is written.
 
 ## Owner decisions raised
 

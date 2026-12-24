@@ -7,8 +7,8 @@ or a culture reset. Coaching:
 [coaching-makers](../../frameworks/coaching-makers.md);
 vendors and talent:
 [freelancers-studios-talent](../../frameworks/freelancers-studios-talent.md).
-Hiring staff belongs to the managing director agent; the creative
-director supplies the craft criteria and the review.
+**Advice only.** We have no staff and hire, interview or employ nobody:
+use this to advise a client on their own creative hire.
 
 ## What a top practitioner holds
 

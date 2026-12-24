@@ -73,8 +73,8 @@ a clip); the shot's camera move; `brand-guidelines`.
   shot with the pack already in the hand and fix the pack's label by
   texture replacement on the pack (track it), or change the shot.
 - Product moves or rotates in the shot: a still cut-out will not do.
-  Use footage of the product, a 3D model from the supplied photographs
-  (a person's task), or change the shot to a locked camera.
+  Use the client's footage of the product or their own 3D model, or
+  change the shot to a locked camera.
 - Plate light is soft and overcast: the shadow is a faint, wide dip;
   do not draw a hard shadow.
 - Plate is a narrow lens, product from a wide lens: perspective

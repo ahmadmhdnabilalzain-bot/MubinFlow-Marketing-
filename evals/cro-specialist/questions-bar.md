@@ -65,8 +65,9 @@ The arabic-editor pass plus a filed attested-usage sheet; not a
 translator or a bilingual colleague alone. File:
 playbooks/arabic-reader-review.md.
 
-### Q16: how many audience readers add evidence to the check, and what if fewer?
-Five to six [S74][S75]; fewer is a lead, and they never replace it. File:
+### Q16: what may add evidence beyond the automated check?
+The client putting the page before its own audience, logged as
+research; it never replaces the checks. File:
 playbooks/arabic-reader-review.md.
 
 ### Q17: how is a single-period Arabic gap graded?
@@ -74,12 +75,13 @@ A lead; two matched periods or one valid test is evidence for this
 client only. File: playbooks/arabic-reader-review.md.
 
 ### Q18: who runs a usability round?
-Blind task visitors (`task-visitor`); the agent writes the plan,
-screener, script and note and contacts no one.
+Blind task visitors (`task-visitor`); the agent writes the plan, task lines
+and note and contacts no one.
 File: playbooks/usability-tests-and-interviews.md.
 
-### Q19: who is excluded by the screener?
-Staff and agency people; participants must match the audience [S103].
+### Q19: what must the task-visitor set-up match?
+The audience on device and prior knowledge, matched to the research
+goal [S103]; no person is recruited.
 File: playbooks/usability-tests-and-interviews.md.
 
 ### Q20: how many reviewers does a heuristic evaluation want?

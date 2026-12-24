@@ -159,7 +159,8 @@ competent authority specifies [S2].
   rules in full; confirm with the free zone authority that its licence
   allows the advertising activity. [judgment]
 - Business in DIFC or ADGM selling a financial product: stop; this is
-  a financial-promotion question for a licensed compliance person.
+  a financial-promotion question for the client's own licensed
+  compliance officer, in writing.
 - The person responsible for a digital media activity answers for what
   it publishes, whether or not the activity is permitted [S1]. Agency
   accounts therefore carry responsibility; do not publish on a client's

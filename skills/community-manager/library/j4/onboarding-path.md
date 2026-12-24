@@ -51,7 +51,7 @@ is answered as in [mixed languages](../../frameworks/arabic-english-mixed.md).
 Do not ask for a phone number, Emirates ID or employer in the welcome
 (see compliance for personal data). Do not post a welcome that tags a
 woman's name or photo without her yes; use her display name only.
-Avoid prayer times and Friday midday for the human reply sweep.
+Keep Friday 12:30 to 14:00 clear of the human reply sweep.
 
 ## Choosing
 

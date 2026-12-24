@@ -96,8 +96,8 @@ Arabic ad language listed by Google today; see
 - Brief: UAE clinic with Arabic and English patients. Real Arabic
   pages, parity table, four query forms. Why not an auto-translate
   plugin: facts drift and the wording is unnatural.
-- Brief: tourism brand with many nationalities. Add languages the
-  buyers use, one URL each; do not add languages that cannot be
+- Brief: tourism brand with many nationalities. Add the languages the
+  client chooses (5bf), one URL each; do not add languages that cannot be
   checked before release.
 - Brief: B2B firm, English-only buyers. Keep Arabic brand names for
   entity matching, not a full Arabic site. Why not a full site: no

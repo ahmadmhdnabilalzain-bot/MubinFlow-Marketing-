@@ -15,8 +15,8 @@ below its tier norm for product posts, so creators add trust.
 ## Budget (month 2 to 4)
 
 Media AED 35,000 a month; programme 12 per cent = AED 4,200.
-- Fees and product: AED 2,520 (six micro-creators at AED 350 plus
-  beans at cost AED 57.96 a bag, two bags each)
+- Fees and product: AED 2,520 (six micro-creators at AED 350, AED
+  2,100, plus AED 420 of gifted beans)
 - Amplification: AED 1,260
 - Production, tracking, permit checks: AED 420
 - Held until four posts are read: AED 840 of fees
@@ -42,8 +42,8 @@ on signature, 50 per cent on posting; insights screenshots at 7 and
 - Unique link and code per creator with the UTM convention.
 - Scale a creator when cost per new customer is inside AED 60 (first
   order contribution AED 53.59; the extra AED 6.41 is paid back by the
-  34 per cent who reorder within 90 days) and saves plus shares per
-  thousand views are inside 1.5 times the account's paid-social average.
+  34 per cent who reorder within 90 days) and cost per saved-or-shared
+  view is inside 1.5 times the account's paid-social average.
 - Whitelisting test: best post as a partnership ad against the
   founder's best Meta ad for seven days at equal spend; pass if cost
   per purchase is 15 per cent lower. Result: to measure in the first

@@ -4,6 +4,7 @@
 // from a table. Nothing is paid and no image is made.
 import fs from 'node:fs';
 import path from 'node:path';
+import { recordMade } from './picture-record.mjs';
 import { run } from './concept-flow-kit.mjs';
 
 /** A previewOne that answers `outcomes[concept id]` ('passed' by
@@ -16,6 +17,10 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'prompt.txt'), '=== round 1, attempt 1 '
     + `===\nThe page of ${c.id}.\n`);
+  if (passed) {
+    fs.writeFileSync(path.join(dir, 'preview.png'), `stand-in ${c.id}`);
+    recordMade(path.join(dir, 'preview.png'), { model: 'stand-in seat' });
+  }
   return { concept: c.id, headline: c.headline,
     ...(passed ? { image: `${at}/preview.png` } : {}),
     prompt: `${at}/prompt.txt`, verdict: `${at}/verdict.json`,

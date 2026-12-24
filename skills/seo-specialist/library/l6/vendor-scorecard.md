@@ -2,7 +2,8 @@
 
 Use when the client or the agency is asked to hire, keep or replace an
 SEO vendor, a link seller, a freelancer or a tool provider, or when
-someone promises page-one rankings.
+someone promises page-one rankings. A new paid tool or service for the
+agency needs the owner's approval, whatever the score.
 
 Verified: 2026-12-14.
 

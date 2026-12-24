@@ -13,7 +13,7 @@ evidence; a fail blocks sending.
 ## Economics
 
 - [ ] Costing Analyst's dated sheet attached; fee = the owner's fixed price,
-      rounded up to AED 10, no margin of your own.
+      with no margin of your own.
 - [ ] Permits, licences and printing listed apart, at cost. Ad spend is
       the client's own: on no line or total; the planned budget is
       shown as information only.
@@ -25,8 +25,8 @@ evidence; a fail blocks sending.
 
 - [ ] Every deliverable has a count and frequency.
 - [ ] One free round on a social piece (5ba), two on a website or logo
-      (4qr), never a third; a new direction after the pick is refused:
-      the pick is locked (4rk).
+      (4qr), never a third; after the pick a logo locks at 5 minutes
+      (4rn); a website pick may change that day (4yc).
 - [ ] Assumptions and exclusions listed; media spend excluded.
 - [ ] Change control route (new order, the owner's price, paid first)
       attached.

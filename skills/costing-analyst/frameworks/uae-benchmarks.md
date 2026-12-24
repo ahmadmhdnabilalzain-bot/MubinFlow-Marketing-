@@ -22,4 +22,5 @@ moves an amount toward a benchmark.
 
 - A rival's rate card is asked for: not recorded; say pricing is parked.
 - A supplier's range for work we buy: three dated sources, the higher
-  end, nothing added.
+  end. Outside talent goes to the client at its price + 20% (4hp);
+  permits, licences, travel and printing with nothing added.

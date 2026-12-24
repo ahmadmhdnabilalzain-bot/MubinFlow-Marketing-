@@ -20,7 +20,7 @@ the earlier `learning-log`. Template: `learning-log`.
    variable, the variants, the audience and the dates. Done when each
    test has an id.
 2. Read each result by the sample and test rules of the
-   the `measurement` pack pack and the method in
+   `measurement` pack and the method in
    [creative test reading](../frameworks/creative-test-reading.md).
    Write whether the sample is enough. Done when no test names a winner
    from a sample that is not enough.

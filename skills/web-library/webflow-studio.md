@@ -170,7 +170,7 @@ uses Lenis it is studied only: our builds keep native scroll.
 - Idea: a development studio page with a canvas hero and twelve vector marks
   over a work list
 - Techniques: webgl-image, hover-reveal
-- Built with: likely OGL or Three.js canvas, inline SVG
+- Built with: likely three.js canvas, inline SVG
 - Speed: 12 MB; one canvas, stills for work thumbnails; first read about 1611 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: mirror card order and arrows; Arabic text scaled to match Latin
@@ -194,7 +194,7 @@ uses Lenis it is studied only: our builds keep native scroll.
 - Idea: a freelance designer page 'Designer of Web Pages' with six canvases,
   smooth scroll and sticky layers
 - Techniques: smooth-scroll, scroll-pinned, 3d-hero
-- Built with: likely Lenis, Three.js or OGL canvases
+- Built with: likely Lenis, three.js canvases
 - Speed: 3.3 MB; six canvases, so create them lazily; first read about 2700 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: split by word, never by letter, so joined Arabic stays joined; check

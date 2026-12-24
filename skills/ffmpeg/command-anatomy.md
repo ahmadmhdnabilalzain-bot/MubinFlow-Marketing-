@@ -123,7 +123,7 @@ The last two lines are `progress=continue` and `progress=end`.
 
 - Rule: when two options conflict, the later one for the same file
   wins; when one is unknown to the build, FFmpeg stops with
-  `Unrecognized option` and exit 1 (this is good: it is loud).
+  `Unrecognized option` and exit 8 (this is good: it is loud).
 - Default: one output per command unless the same decode feeds
   several outputs (it then saves time; see headless-at-scale.md).
 - Depart when: the source is huge and each output is slow; then run
@@ -140,7 +140,7 @@ ffmpeg manual [S13900].
 All of these ran:
 
 - A bad `-map` (stream not present) returned 234; an unknown filter
-  returned 8; a missing input returned 183. A job script reads the
+  returned 8; a missing input returned 254. A job script reads the
   code; the text of the error changes between builds.
 - `-n` (never overwrite) printed `already exists. Exiting.` and
   returned 0: a script that tests only the code believes the file

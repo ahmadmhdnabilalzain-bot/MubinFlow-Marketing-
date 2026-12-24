@@ -1,0 +1,115 @@
+skills/seo-specialist/frameworks/geo-aeo-strategy.md	260	1cea7bfbe748	c8571cda3c2e	2	Set up and measure getting named and cited by generative assistants
+skills/seo-specialist/frameworks/google-updates-december-2026.md	126	60184c2ad91e	-	0	Read ranking moves against Google's confirmed late-2026 update dates
+skills/seo-specialist/frameworks/html-css-basics.md	124	868fa381df87	704598911635	2	Read templates and write exact HTML and CSS changes for developers
+skills/seo-specialist/frameworks/indexing-triage.md	152	55ecc6f3418b	-	0	Rank likely causes when pages are crawled but left unindexed
+skills/seo-specialist/frameworks/kpis-share-of-search.md	153	368b8ce8dcb5	-	0	Choose ranking report measures and compute a share of search
+skills/seo-specialist/frameworks/link-quality-spam.md	190	0aaaa16ce8ed	-	0	Judge links, outreach tactics and vendor offers against spam policy
+skills/seo-specialist/frameworks/locale-redirect-testing.md	133	69c2b0357539	b3afbfb61f33	1	Test language and location redirects without hiding pages from Google
+skills/seo-specialist/frameworks/multi-channel-search-alignment.md	183	8fbd8ec9bd2a	c6dd05d08fc4	3	Align web search with app, video, social and marketplace findability
+skills/seo-specialist/frameworks/other-engines.md	112	8a15651ba15b	-	0	Decide whether Bing or other surfaces deserve any work
+skills/seo-specialist/frameworks/programmatic-seo-guardrails.md	227	03f9b3ff346b	-	0	Refuse or gate template-built page sets before they become spam
+skills/seo-specialist/frameworks/pruning-consolidation.md	156	99437ee5b1a1	-	0	Decide whether to keep, merge or remove weak pages
+skills/seo-specialist/frameworks/scope-under-a-cut.md	132	1418dd15ffe9	-	0	Restate what search work fits when the budget is cut
+skills/seo-specialist/frameworks/search-console-reports.md	183	95de17b39ddd	-	0	Pick the Search Console and analytics reports that answer questions
+skills/seo-specialist/frameworks/search-experience-sxo.md	162	95eaf80a8273	-	0	Improve the landing page when visitors leave without acting
+skills/seo-specialist/frameworks/search-intent-serp.md	139	66025dd690d2	ad21cee79d9b	1	Read the results page to choose page type for each keyword
+skills/seo-specialist/frameworks/seo-for-3d-and-scroll-sites.md	114	b4052c5dde0d	194a1e5e80b1	1	Keep scripted three-dimensional scroll sites readable by search engines
+skills/seo-specialist/frameworks/seo-test-designs.md	197	db6b8f3d3f58	c266d52cec10	1	Design split tests for titles, links and template modules
+skills/seo-specialist/frameworks/structured-data-entity-graph.md	165	e04c9978f1d6	-	0	Connect several markup blocks into one entity graph
+skills/seo-specialist/frameworks/structured-data.md	146	170bc6c428cb	-	0	Choose structured data types for each kind of page
+skills/seo-specialist/frameworks/the-bar-to-beat.md	23	63799c3ebd1f	-	0	Set the quality bar each piece of search work must clear
+skills/seo-specialist/frameworks/titles-media.md	152	adffbf511519	25dde9df181c	2	Write titles, descriptions, image and video fields for change sets
+skills/seo-specialist/frameworks/youtube-and-video-seo.md	198	cbb64e26048d	bdccaa7a717d	1	Make client videos findable on YouTube and in Google results
+skills/seo-specialist/frameworks/zero-click-ai.md	141	2cfb518e72db	-	0	Explain fewer clicks despite steady rankings and decide what to do
+skills/seo-specialist/library/d21/case-study-evidence.md	67	a857e4c3d4e6	a2b132c6b465	1	Publish case studies only with evidence and client permission
+skills/seo-specialist/library/d21/case-study-template.md	44	52fb396eb8f0	-	0	Lay out a case-study page with fields to fill
+skills/seo-specialist/library/d21/index.md	16	938381f4393f	-	0	Point to the right depth note from unit D21
+skills/seo-specialist/library/d21/log-file-analysis-methods.md	50	2df24e80d219	-	0	Choose a method for reading server logs about crawlers
+skills/seo-specialist/library/d21/migration-protection-methods.md	67	e267a048367b	-	0	Protect rankings during a move by settings and method choice
+skills/seo-specialist/library/d21/reviews-capture-display.md	56	de6ac3d1134c	-	0	Collect and show reviews without gating or incentives
+skills/seo-specialist/library/examples/index.md	7	c0a893df0b3a	-	0	Point to the three worked tooling plans
+skills/seo-specialist/library/examples/seo-tooling-cafe.md	78	1bf609e28430	e524b5f49979	1	Plan tooling for a small fictional cafe client
+skills/seo-specialist/library/examples/seo-tooling-clinic.md	86	b393081626cb	e2b476d1d0c4	1	Plan tooling for a fictional dental clinic with regulated copy
+skills/seo-specialist/library/examples/seo-tooling-home-services.md	77	a94f7554e9d6	342ec8945c8d	3	Plan tooling for a fictional home repair company
+skills/seo-specialist/library/l6/arabic-url-design.md	78	743cc44ae3a5	38f0476e3d3f	1	Choose Arabic URL slugs, encoding and canonical handling
+skills/seo-specialist/library/l6/brand-mentions.md	97	06fbb785b834	1173d74dae85	1	Find unlinked mentions and ask for links politely
+skills/seo-specialist/library/l6/category-page-craft.md	107	2c96adf89d3c	-	0	Improve thin shop category pages and handle filter URLs
+skills/seo-specialist/library/l6/devtools-rich-results-workflow.md	78	00e09baf99b1	0c1fa1f34f73	1	Ask the developer to check what crawlers receive on a page
+skills/seo-specialist/library/l6/discover-and-news.md	75	c76dbee9ed2b	-	0	Answer requests for Google Discover traffic honestly
+skills/seo-specialist/library/l6/edge-seo.md	95	542e1bf50934	78a4b867dcc6	1	Set caching and edge rules that keep search behaviour safe
+skills/seo-specialist/library/l6/image-font-script-recipes.md	84	1f4ed5e5ea84	ca15586a9441	1	Fix heavy images, shifting Arabic fonts and blocking scripts
+skills/seo-specialist/library/l6/index.md	57	cb7472e85b51	-	0	Point to the right local or technical recipe
+skills/seo-specialist/library/l6/local-example-bait-al-khair.md	42	45dd47762189	-	0	Show a worked local brief for an invented cleaning firm
+skills/seo-specialist/library/l6/local-pack-and-citations.md	80	b8d824bf44e4	-	0	Brief local pack and citation work for one business
+skills/seo-specialist/library/l6/local-pack-weighting.md	113	99f1dd917532	a98b0f5d41b7	1	Explain why a rival leads the local pack and test ideas
+skills/seo-specialist/library/l6/mobile-first-parity.md	70	65926560932e	dc21172d280b	1	Check phone and desktop pages carry the same content
+skills/seo-specialist/library/l6/open-graph-and-sharing.md	73	a0016295791f	-	0	Fix link previews shared in messaging and social apps
+skills/seo-specialist/library/l6/pagination-and-urls.md	92	76b635c59929	4473b2e356b5	1	Choose pagination, load-more and URL rules for long lists
+skills/seo-specialist/library/l6/rank-tracking-design.md	108	b0eaa6a4f8f8	591dafb38215	1	Design which terms, places and devices a rank report tracks
+skills/seo-specialist/library/l6/reviews-for-seo.md	81	d2a23de4f35e	-	0	Ask for, reply to and handle reviews that affect local results
+skills/seo-specialist/library/l6/screaming-frog-reference.md	116	6b884cfbe99e	ba2725f6632e	1	Brief a desktop crawl configuration to whoever runs it
+skills/seo-specialist/library/l6/service-area-pages.md	112	57d968ac4eda	-	0	Build area pages for businesses that visit customers
+skills/seo-specialist/library/l6/technical-example-souq-basma.md	37	3b6ff83a8d20	693006b4dc6c	1	Show a worked technical brief for an invented online shop
+skills/seo-specialist/library/l6/technical-recipes-brief.md	85	38e52c277cd6	f98e90680d39	1	Brief technical fixes with evidence and after-release checks
+skills/seo-specialist/library/l6/uae-citation-directories.md	114	64a31031e74a	-	0	Audit name, address and phone across UAE directories
+skills/seo-specialist/library/l6/vendor-scorecard.md	107	b886671f7566	0deb813652c3	1	Score a search vendor on evidence and stop at disqualifiers
+skills/seo-specialist/library/s3/bigquery-for-seo.md	109	c9bc39246b21	-	0	Query Search Console bulk exports kept beyond sixteen months
+skills/seo-specialist/library/s3/demand-forecasting.md	175	b3f8c30ba8be	d4c8bf316cdd	1	Forecast seasonal search demand with stated uncertainty
+skills/seo-specialist/library/s3/google-trends-craft.md	105	267741e72a8e	1c509799e36b	1	Read Trends shapes and compare spellings for UAE demand
+skills/seo-specialist/library/s3/index.md	35	8d8775347c7a	1be56ef8d7f4	1	Point to the right research note from unit M3
+skills/seo-specialist/library/s3/log-analyser-tools.md	121	5e04668fdd39	2ef4a760084b	1	Pick a log analyser and run it through the developer
+skills/seo-specialist/library/s3/python-for-seo.md	105	d05b95f83240	f8dc15db86ef	1	Hand repetitive large-data jobs to scripts the developer runs
+skills/seo-specialist/library/s3/question-mining.md	139	1c108b9c7ad8	46f251143f35	1	Collect real customer questions for a cluster or brief
+skills/seo-specialist/library/s3/research-depth-brief.md	121	19060ed236c9	-	0	Size a content plan to real demand and questions
+skills/seo-specialist/library/s3/research-example-hamsa-cooling.md	55	4847aea89ad3	-	0	Show a demand study for an invented cooling company
+skills/seo-specialist/library/s3/scaled-content-policy.md	134	3fb3d8cc6db3	-	0	Decide when tool-made pages would breach Google's spam policy
+skills/seo-specialist/owner-terms.md	37	1cc82ceec72c	-	0	Refuse concessions when a client pushes on payment or rounds
+skills/seo-specialist/playbooks/assess-from-outside.md	217	75bad87272ef	ac4bc5a6c479	2	Assess a new client's search presence before any access
+skills/seo-specialist/playbooks/competitive-gap-analysis.md	205	8ddf2a62d0cb	fc1aff2778d0	4	Compare named rival agencies or firms on search coverage
+skills/seo-specialist/playbooks/content-gap-brief.md	128	03407dc732b0	a50d1ac4ba23	1	Find missing topics and write the search content brief
+skills/seo-specialist/playbooks/content-refresh-decay.md	176	132c496cf930	cdefe10aef02	1	Spot decaying pages and decide how to refresh them
+skills/seo-specialist/playbooks/crawl-audit-settings.md	170	7b2e5704fd3b	32618858abb8	3	Set crawl settings or use the free route for audits
+skills/seo-specialist/playbooks/cross-functional-alignment.md	181	124bbef3d0e8	99c55fa8730f	2	Agree search needs with design, development and writing from start
+skills/seo-specialist/playbooks/digital-pr-data-studies.md	201	2437312bb022	5388e66978a3	3	Earn links with original data studies published honestly
+skills/seo-specialist/playbooks/first-90-days.md	189	1848dacf6707	7beb2b84186d	2	Order the first ninety days of work for a new client
+skills/seo-specialist/playbooks/governance-and-training.md	181	332372747d64	70be3f07bcb2	3	Keep search rules current and train the people who publish
+skills/seo-specialist/playbooks/hreflang-pairs.md	165	90196a16a24e	8452f7f5723b	2	Pair English and Arabic pages with correct return tags
+skills/seo-specialist/playbooks/javascript-rendering-diagnostics.md	187	d260b5748813	71f20c35893b	4	Diagnose what rendering hides from search engines
+skills/seo-specialist/playbooks/keyword-competitor-data.md	135	7016e2336401	2a2e72c1947a	2	Get keyword and rival figures from permitted data routes
+skills/seo-specialist/playbooks/keyword-research.md	141	6e14ca8d5660	408eab58ce9d	1	Cluster keywords by shared results and map them to pages
+skills/seo-specialist/playbooks/link-building.md	114	1d73414e379f	2758061e208f	1	Win links through outreach that follows the spam policies
+skills/seo-specialist/playbooks/local-seo-multi-location.md	195	fcb592074ba8	9d53b63ea055	2	Run local search for many branches consistently
+skills/seo-specialist/playbooks/local-seo.md	197	79ac597fc9f3	b24096091434	1	Improve one business's map and local results presence
+skills/seo-specialist/playbooks/log-file-analysis.md	286	e377b15fb215	c6a9fc84af93	2	Analyse server logs to see what crawlers actually fetch
+skills/seo-specialist/playbooks/marketplace-and-feed-seo.md	99	a7867333899c	-	0	Advise marketplace, product feed and store search listings
+skills/seo-specialist/playbooks/migration-protection.md	264	bb9ab40c49be	880a1f356b97	1	Keep search traffic through a redesign or platform change
+skills/seo-specialist/playbooks/monitoring-report.md	135	05763e4c567e	898547c19d8a	1	Watch results and write the monthly ranking report
+skills/seo-specialist/playbooks/multilingual-seo.md	150	ec43176996d3	542caf5fe7f2	1	Plan separate Arabic and English search work and pages
+skills/seo-specialist/playbooks/on-page-change-set.md	145	ac42485de8d2	-	0	Write on-page and template changes for release
+skills/seo-specialist/playbooks/penalty-security-recovery.md	218	821bb0b088d1	37d9b54a5a65	5	Recover from manual actions, hacks and spam attacks
+skills/seo-specialist/playbooks/read-site-audit.md	142	93bb1eeaacfd	-	0	Turn a finished site audit into a prioritised fix list
+skills/seo-specialist/playbooks/revenue-attribution-forecast.md	185	093319d13f6c	05b6debf0471	4	Connect organic visits to leads and forecast revenue with caveats
+skills/seo-specialist/playbooks/search-console-settings.md	235	df1f87d94e9f	e407713bc21d	3	Walk Search Console report by report with the client team
+skills/seo-specialist/playbooks/seo-audit-run.md	156	c5969fd4ce13	8fc10014148a	2	Run the technical and content audit end to end
+skills/seo-specialist/playbooks/seo-tool-build.md	110	1e16c329672b	0ed18966338f	1	Take an internal search tool from brief to hand-in
+skills/seo-specialist/playbooks/site-move-redirects.md	203	a88033209761	745dadbb4c71	1	Plan a domain or URL move with a redirect map
+skills/seo-specialist/playbooks/site-order-seo-brief.md	116	c93c32ce3f62	ab173d58bd29	1	Write the search brief that starts a website order
+skills/seo-specialist/playbooks/speed-schema-bing-tools.md	124	ce2692779710	35106f4aab40	3	Test speed, markup and Bing with available tools
+skills/seo-specialist/playbooks/store-seo.md	122	e440d5b99959	-	0	Improve shop category, product and filter pages
+skills/seo-specialist/playbooks/traffic-drop-diagnosis.md	197	c7925900b920	89227e13baa7	1	Find why organic traffic fell and what to do
+skills/seo-specialist/playbooks/update-and-spam-watch.md	108	b45fd8fcc700	-	0	Watch Google updates and policy changes and report them
+skills/seo-specialist/sources.md	3191	8cea29abe3fc	-	0	Hold the dated source record behind every tagged fact
+skills/seo-specialist/templates/assessment-search.md	101	7e9aff678856	-	0	Lay out the outside-only search assessment of a new client
+skills/seo-specialist/templates/keyword-map.md	77	5b2359836a58	-	0	Lay out clusters, targets and hand-offs as a keyword map
+skills/seo-specialist/templates/ranking-report.md	96	73c42368ea6d	-	0	Lay out the monthly ranking and traffic report
+skills/seo-specialist/templates/seo-audit.md	102	dbc6521915ca	-	0	Lay out the audit document with findings and verdicts
+skills/seo-specialist/templates/seo-change-set.md	97	6119d184313f	-	0	Lay out change rows, checks and rollback for releases
+skills/seo-specialist/tools.md	264	8638ddff55cc	7be80575ca73	11	List which tools this role holds and how to use them
+skills/seo-specialist/uae.md	213	e1511832d026	f225ef240c13	4	Adapt search work to UAE language, places, calendar and rules
+skills/social-design/SKILL.md	114	373f42373dea	70de8f3253a1	1	Design a social post with families, looks, sizes and people
+skills/social-listening/SKILL.md	114	19e464e2eb97	223168f9a5ed	2	Route listening work: test queries and sentiment before trusting
+skills/social-listening/arabic-news-monitoring.md	97	ca548079bfa3	121fb9b8f91f	1	Watch Arabic and English news and de-duplicate coverage
+skills/social-listening/arabic-query-variants.md	125	e2260c5389f0	-	0	Catch Arabic spellings, Arabizi and hashtags in queries
+skills/social-listening/arabic-sentiment-research.md	71	48051fa7d997	-	0	Cite Arabic language studies only as priors, not results
+skills/social-listening/crisis-thresholds.md	113	9252fb4f7e5a	0f6cbe101b6a	1	Set alert thresholds and escalate spikes by severity
+skills/social-listening/labelling-guide.md	124	6ce686952ea9	-	0	Label Gulf posts by one set of sentiment rules

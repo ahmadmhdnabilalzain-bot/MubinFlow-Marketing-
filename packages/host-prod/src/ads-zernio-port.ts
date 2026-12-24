@@ -50,6 +50,9 @@ const plusDays = (day: string, n: number) => new Date(
 const GOAL = { followers: "engagement", awareness: "awareness",
   visits: "traffic" } as Record<string, string>;
 
+/** Meta's button by goal, never "Learn more"; else "Contact us". */
+const BUTTON: Record<string, string> = { sales: "SHOP_NOW" };
+
 /** The goal asked of the service and what it needs, or nothing: a goal
  * is never turned into another. Leads need the client's instant form. */
 function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
@@ -110,7 +113,8 @@ async function partsOf(d: ZernioPortDeps, client: string,
   return { parts: { ...made, body, ...(c.platform === "x" ? {}
     : { headline: b.name }),
   ...(b.site ? { linkUrl: b.site } : {}),
-  ...(c.platform === "meta" ? { callToAction: "LEARN_MORE" } : {}),
+  ...(c.platform === "meta"
+    ? { callToAction: BUTTON[form.goal] ?? "CONTACT_US" } : {}),
   },
   // the file's own name stands in what is remembered: its address is
   // new at every call

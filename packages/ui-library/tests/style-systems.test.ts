@@ -27,16 +27,11 @@ describe("the style systems", () => {
         .toBeGreaterThanOrEqual(4.5);
     }
   });
-  it("keep the bans: no pure black or white, the dark void in band", () => {
+  it("keep the bans: no pure white; black is free (5bb)", () => {
     for (const { theme: t, dark, id } of S) {
       for (const c of [t.ink, t.paper, t.accent, t.onAccent])
-        expect(c.toLowerCase(), id).not.toMatch(/^#(000000|ffffff)$/);
-      if (dark) {
-        const n = parseInt(t.paper.slice(1), 16);
-        const ch = [n >> 16, (n >> 8) & 255, n & 255];
-        expect(ch.every((x) => x >= 7 && x <= 17), id).toBe(true);
-        expect(lum(t.ink), id).toBeGreaterThan(lum(t.paper));
-      }
+        expect(c.toLowerCase(), id).not.toBe("#ffffff");
+      if (dark) expect(lum(t.ink), id).toBeGreaterThan(lum(t.paper));
     }
   });
   it("name a real font, never Arial, Roboto or Times, two families at most",

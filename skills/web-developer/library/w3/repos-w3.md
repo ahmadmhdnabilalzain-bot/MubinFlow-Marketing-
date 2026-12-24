@@ -8,6 +8,8 @@ not read. "Seen on" counts the 41 sites of the
 teardown (`docs/benchmarks/web-award-sites/libraries-seen.md`).
 Verdicts: use where commercial use is allowed; study only; reject.
 Sites' own code is never copied.
+A verdict of use is about the licence: `site_workspace` installs only
+its allowlist, so report any other package as not built.
 
 ## three.js (mrdoob/three.js)
 - Licence: MIT [S730]

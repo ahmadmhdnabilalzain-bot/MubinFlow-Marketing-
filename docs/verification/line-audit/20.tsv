@@ -4,9 +4,9 @@ skills/copywriter/examples/noura-micro-business.md	146	e70b12a9771f	17969020d3d4
 skills/copywriter/examples/optician-implied-defects.md	36	5677ec3ae236	e264cf02e184	3	Read a draft ad's implied claims and rewrite without unproved ones.
 skills/copywriter/examples/raha-reopening-platform.md	180	fef7d52a6669	8f093caa5dd8	1	Model a reopening platform: line, boards, film timing, claim statuses.
 skills/copywriter/examples/rasid-instalment-strings.md	170	5dda3a9b788b	39d29705fbb2	1	Model instalment strings showing every fee beside the choice.
-skills/copywriter/examples/rimal-instagram-captions.md	291	5b9617646353	234ba18f49e8	3	Model four bilingual Instagram captions with hooks and claim checks.
+skills/copywriter/examples/rimal-instagram-captions.md	291	5b9617646353	ca40978c68ea	3	Model four bilingual Instagram captions with hooks and claim checks.
 skills/copywriter/examples/rimal-ramadan-emails.md	297	b4a5c90e000a	20c76890357c	3	Model three advice-only Ramadan and Eid emails the client sends.
-skills/copywriter/examples/rimal-ramadan-whatsapp.md	179	a9f771dfff77	90b47f4e00ca	6	Model two WhatsApp templates the client sends: utility and marketing.
+skills/copywriter/examples/rimal-ramadan-whatsapp.md	179	a9f771dfff77	1bedf95660f4	6	Model two WhatsApp templates the client sends: utility and marketing.
 skills/copywriter/examples/sahaab-landing-page.md	250	ce14ac8e1416	c47ee88199d5	2	Model a bilingual clinic landing page with regulated claims held back.
 skills/copywriter/examples/tharwa-article.md	183	763e64fbd1af	-	0	Model a tax article that states no figure until the client confirms.
 skills/copywriter/frameworks/ad-script-craft.md	267	2c362dde786b	c340cd016662	3	Write ad scripts: one job, proof first, hook by two seconds, loop.
@@ -22,7 +22,7 @@ skills/copywriter/frameworks/copy-structures.md	110	b8d170d8c3e2	-	0	Pick PAS, A
 skills/copywriter/frameworks/editing-passes.md	171	4b771e48deba	-	0	Edit in five ordered passes and read aloud, keeping the writer's voice.
 skills/copywriter/frameworks/headlines-hooks-ctas.md	213	4a79ab6e4c2d	33af32ad0459	1	Write first lines, subjects and buttons to stage, limits and proof.
 skills/copywriter/frameworks/hook-starter-bank.md	115	e6299b7c7ba7	9f2c3f0dd5d7	1	Seed hooks for local trades, marking the ones that need proof.
-skills/copywriter/frameworks/localisation-transcreation.md	98	833eb7e42a70	083de72746c4	2	Decide translate, localise, transcreate or write fresh, and brief it.
+skills/copywriter/frameworks/localisation-transcreation.md	98	833eb7e42a70	51e1e0407fdd	2	Decide translate, localise, transcreate or write fresh, and brief it.
 skills/copywriter/frameworks/machine-text-marks.md	88	359c2fa443d9	-	0	Remove hollow machine-text signs and add one client-only detail.
 skills/copywriter/frameworks/opening-situation.md	202	fa0e39b04c88	-	0	Decide blank brief, real voice or point edit before touching words.
 skills/copywriter/frameworks/persuasion-and-manipulation.md	190	9a56194e0b62	-	0	Keep every urgency, scarcity and proof device tied to a truth source.
@@ -43,7 +43,7 @@ skills/copywriter/frameworks/testing-copy.md	173	88ad21c50422	-	0	Plan one-varia
 skills/copywriter/frameworks/ux-writing-and-content-design.md	168	621122d3757f	-	0	Build the bilingual string table for flows with the designer.
 skills/copywriter/frameworks/verbal-hooks-retention.md	274	bf9e09b90823	aeafd66b505d	2	Write and test first-second hooks, then rewrite by retention drop.
 skills/copywriter/frameworks/voice-of-customer.md	138	bd997f88e491	-	0	Mine and code customers own words before drafting selling copy.
-skills/copywriter/frameworks/website-copy-kit.md	164	de0b76c18d3b	a47f56c76bb5	1	Write value line, first screen, cards, buttons and proof.
+skills/copywriter/frameworks/website-copy-kit.md	164	de0b76c18d3b	18ab5a76c4a3	2	Write value line, first screen, cards, buttons and proof.
 skills/copywriter/frameworks/website-system-copy.md	147	1e6e497f599c	d2d38e32658d	1	Write errors, empty states, notices and search tags for sites.
 skills/copywriter/frameworks/writing-for-screen.md	116	71ce39ad57c9	-	0	Write on-screen, spoken and title words against the clock.
 skills/copywriter/frameworks/writing-for-search-and-ai.md	179	20bd9eee8cca	-	0	Write search-facing pages that answer, date facts and cite sources.
@@ -63,7 +63,7 @@ skills/copywriter/library/g2/copy-learning-log.md	90	da710017816a	-	0	Log each c
 skills/copywriter/library/g2/g2-marketplace-rimal.md	59	d7c63988619c	-	0	Model a marketplace title and bullets within checked rules.
 skills/copywriter/library/g2/g2-message-house.md	58	3040c0613195	-	0	Model a message house and cut unmapped, unproved lines.
 skills/copywriter/library/g2/g2-offer-frames.md	69	96b825292496	-	0	Model choosing one price frame per clients first doubt.
-skills/copywriter/library/g2/g2-paid-social-rimal.md	57	5c6763c1a3a3	cf0666cdd59c	2	Model paid social text in set limits with a claims log.
+skills/copywriter/library/g2/g2-paid-social-rimal.md	57	5c6763c1a3a3	9a9c1144f088	2	Model paid social text in set limits with a claims log.
 skills/copywriter/library/g2/guarantees-and-risk-reversal.md	98	9f4427e17962	-	0	Word a guarantee only the client can honour, beside the price.
 skills/copywriter/library/g2/idea-methods.md	110	328c38c5e7fd	-	0	Generate and score campaign ideas against truth and safety.
 skills/copywriter/library/g2/index.md	23	a4478e221289	-	0	List the files of the offer and strategy unit.
@@ -104,7 +104,7 @@ skills/copywriter/playbooks/assess-new-client.md	177	08fba95ed136	-	0	Assess a c
 skills/copywriter/playbooks/brand-platform-and-launch-film.md	159	5dea7d36ef27	-	0	Propose a platform, three boards and a timed film, honestly.
 skills/copywriter/playbooks/brand-voice-and-messaging.md	162	2b41f64e2660	0c64425d8a56	4	Build voice traits, tone table and proofed messaging pillars.
 skills/copywriter/playbooks/creator-scripts.md	287	92f0e12aaca0	d60b94697405	1	Advise on creator scripts by level, hooks and disclosure.
-skills/copywriter/playbooks/crisis-and-recall-copy.md	178	36930b1b8c7e	-	0	Advise a client on a recall: hazard first, one wording.
+skills/copywriter/playbooks/crisis-and-recall-copy.md	178	36930b1b8c7e	aac3123dce80	1	Advise a client on a recall: hazard first, one wording.
 skills/copywriter/playbooks/edit-proof-self-check.md	131	a8c670de18cb	-	0	Run five edit passes, checks and the AI-tells pass last.
 skills/copywriter/playbooks/email-and-whatsapp.md	195	331cc1d98cd1	be0ac378c69e	2	Advise on a clients own email and WhatsApp; send nothing.
 skills/copywriter/playbooks/fintech-instalment-copy.md	188	a204a8d593fe	1a6ac16d2c20	2	Write instalment strings showing fee and cost at choice.
@@ -123,4 +123,4 @@ skills/copywriter/playbooks/seasonal-copy.md	171	8713aeb4ad71	85b1b1376576	4	Set
 skills/copywriter/playbooks/seo-article.md	149	ae0405ae237c	-	0	Turn a keyword brief into a cited, dated, expert article.
 skills/copywriter/playbooks/social-captions.md	171	5be0c11dbee0	303bfc84ed37	1	Write one-message captions per platform with alt text.
 skills/copywriter/playbooks/video-and-reel-scripts.md	255	db3a4537a8f7	fc3fbe231752	1	Script hook, beats, voice and on-screen text within zones.
-skills/copywriter/playbooks/website-order-copy-run.md	118	f6068e5f60a9	c0d29c9eb25c	5	Run website copy from page table to proofed bilingual deck.
+skills/copywriter/playbooks/website-order-copy-run.md	118	f6068e5f60a9	368d389a343c	6	Run website copy from page table to proofed bilingual deck.

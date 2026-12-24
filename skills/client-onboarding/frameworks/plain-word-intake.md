@@ -97,7 +97,8 @@ message; tell me if you would rather show your team instead."
 
 - Client names a format ("a reel"): the clear request wins; confirm
   the goal behind it in one line.
-- Client says "I don't know": offer two plain options.
+- Client says "I don't know": choose for them and say it in one plain
+  line.
 - Client is a marketer: skip the plain-word set, never the language
   question.
 

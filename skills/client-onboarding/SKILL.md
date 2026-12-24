@@ -154,8 +154,8 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
   when a plan must fit a fixed window, partial client hours or closures.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
-- [Kick-off meeting](playbooks/kickoff-meeting.md): read when
-  preparing the written kick-off note.
+- [Kick-off note](playbooks/kickoff-meeting.md): read when preparing
+  the written kick-off.
 - [Regulated launch path](playbooks/regulated-launch-path.md): read
   when a permit gates a dated public launch.
 - [Blocked account recovery](playbooks/blocked-account-recovery.md):
@@ -211,12 +211,12 @@ Examples:
 - [Access list: Daleel Home Care](examples/daleel-access-checklist.md):
   access checklist, password offered.
 - [Plain intake](examples/noor-bakery-plain-intake.md): three
-  non-marketers: vague, wrong format, no footage.
+  non-marketers (vague, wrong format, no footage) and a product set.
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
   finished welcome and set-up.
 - [Triage: Tharwa Advisory](examples/tharwa-triage.md): qualify.
 - [Baseline: Sahaab](examples/visibility-baseline-worked.md): search.
-- [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
+- [Launch path: Sidra Dental](examples/regulated-launch-worked.md):
   permit-gated launch, worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
   first 24 hours of a recovery.

@@ -8,7 +8,7 @@ To check a business read, read from "Quality gate".
 
 A client is new, or a business read, positioning or website concept
 is about to be written, and the client has said something about who
-they are or how they want to be seen: in the order, a call, a voice
+they are or how they want to be seen: in the order, a voice
 note, a message or a document. Inputs: everything the client has said
 or supplied, the [business read](../../industry-playbooks/know-the-business.md)
 template, the client's site and materials.

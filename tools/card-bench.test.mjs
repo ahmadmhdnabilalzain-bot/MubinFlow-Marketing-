@@ -1,6 +1,7 @@
 // On the card path the blind bench of five written concepts is replaced
 // by the cards' own blind ranking and fresh read (LEDGER 4yg): the pick
 // is checked against the card record. Never a skip.
+import { recordMade } from './lib/picture-record.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -17,6 +18,7 @@ function order(rec = record) {
   const pictureFile = path.join(dir, 'preview.png');
   const cards = path.join(dir, 'concept-cards.json');
   fs.writeFileSync(pictureFile, 'png');
+  recordMade(pictureFile, { model: 'picture seat' });
   fs.writeFileSync(cards, JSON.stringify(rec));
   return { ownerPick: { card: { id: 'card-s-1', cards, pictureFile,
     picture: pictureFingerprint(pictureFile) } } };

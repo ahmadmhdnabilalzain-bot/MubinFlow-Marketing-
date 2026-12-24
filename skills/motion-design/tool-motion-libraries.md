@@ -50,10 +50,13 @@ either engine:
 ## three: depth and 3D
 
 Vendor `three.module.js` and `three.core.js` into `lib/` (the first
-imports the second by relative path) and load as a module:
+imports the second by relative path), and any add-on from
+`examples/jsm/` into `lib/addons/`, and load as a module:
 
 ```
 <canvas id="th" width="1080" height="480"></canvas>
+<script type="importmap">{"imports": {"three":
+  "./lib/three.module.js", "three/addons/": "./lib/addons/"}}</script>
 <script type="module">
 import * as THREE from "./lib/three.module.js";
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';

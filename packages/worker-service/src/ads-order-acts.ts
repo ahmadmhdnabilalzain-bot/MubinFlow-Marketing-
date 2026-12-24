@@ -86,7 +86,7 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   const search = a.search ? { search: a.search } : {};
   if (r.s.built[c.creative.platform] || r.s.money
     || adWordsWhy({ en: a.en, ar: a.ar, ...search }, [],
-      marketingAdLanguages(r.cfg.form.languages))) return;
+      marketingAdLanguages(r.cfg.form.languages), r.s.claims)) return;
   c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;

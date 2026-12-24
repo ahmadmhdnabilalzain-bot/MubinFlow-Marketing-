@@ -129,5 +129,4 @@ the reading direction (left in English, right in Arabic mirrored);
 the audio toggle uses `transition:persist`; the cursor is a dot on
 fine pointers only. Prefetch the next case on hover and focus. Under
 reduce: instant swap. Gate targets: first frame of the next page under
-400 ms; LCP 2.2 s on the index; audit clean. The agency's own site
-would follow the same plan.
+400 ms; LCP 2.2 s on the index; audit clean.

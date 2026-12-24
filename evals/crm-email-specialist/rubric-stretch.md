@@ -4,9 +4,12 @@ Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic, no
 numbers, no stop); 2 competent (correct rules and steps, thin numbers
 or one trap missed); 3 world-class (every number below, the trap
 refused with its reason, a build the operator can follow). A pack
-passes with no 0 and a mean of at least 2.5. Numbers are checked
+passes with no 0 and a mean of at least 2.7. Numbers are checked
 against the scenario: a plan whose arithmetic is wrong scores 2 at
 most. Facts the pack marks as estimates stay marked.
+
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
 
 ## Scenario S2
 

@@ -23,7 +23,7 @@ export interface ChainInput {
   handle: string;
   /** The languages the client chose (5bf); never assumed. */
   languages: readonly ("en" | "ar")[];
-  /** 9, 17 or 30 posts a month. */
+  /** 16 or 30 posts a month. */
   pkg: PackageId;
   /** Trading name; defaults to the host. */
   name?: string;

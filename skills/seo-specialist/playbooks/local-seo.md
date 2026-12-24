@@ -151,9 +151,9 @@ reporting separates map, organic and call data.
 
 ## Advanced methods
 
-1. Grid check. Read the local pack from 9 points around the business
-   at 1 km spacing, in Arabic and English, on a UAE phone; the shape of
-   where you appear shows distance limits.
+1. Grid check. Read the local pack from 9 points around the business at 1 km
+   spacing, in Arabic and English, on a UAE phone (the client's team runs it
+   and sends screenshots); the shape of where you appear shows distance limits.
 2. Category test. Change one category at a time, log the date, and
    read profile views over 4 weeks; never change several together.
 3. Review velocity. Count new reviews per month and reply time in both

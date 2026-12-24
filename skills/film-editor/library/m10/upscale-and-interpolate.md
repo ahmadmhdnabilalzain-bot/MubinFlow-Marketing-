@@ -73,5 +73,6 @@ cut note; the delivery file is resized, not captured.
   frame; it does not stand in for a conform.
 - **minterpolate mci** fits a slow pan or a product turn; does not fit
   crowds, hands or lettering.
-- **Regenerate or reshoot** fits anything where the fault is in the
-  source; the cheapest repair is sometimes a new attempt.
+- **Regenerate, or ask the client for new footage,** fits anything where
+  the fault is in the source; the cheapest repair is sometimes a new
+  attempt.

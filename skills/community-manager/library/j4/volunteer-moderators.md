@@ -53,7 +53,7 @@ Unpaid but promised rewards, regular hours set by the brand, and
 targets make a volunteer look like an employee. Keep perks small and
 open (a badge, early access), set no hours or targets, and put the
 arrangement in writing. If a client wants paid moderation, it is a
-staff or contractor job; the owner decides on pay, and the compliance
+staff or contractor job; the client decides on pay, and the compliance
 pack's [labour dates](../../../compliance/labour-and-admin-dates.md)
 point to the checks. The pack gives no legal opinion. Volunteers sign
 the same confidentiality line as staff: no screenshots of private

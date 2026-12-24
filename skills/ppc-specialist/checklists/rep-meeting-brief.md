@@ -1,17 +1,16 @@
-# Template: platform rep meeting brief and log
+# Template: platform rep questions and log
 
 Verified: 2026-12-10
 
-Use before a call or review with a Google, Meta, TikTok, LinkedIn,
-Snapchat or marketplace representative, and after it. The agent cannot
-join a call. A person from the agency (the performance lead or account
-manager) attends; the agent writes the brief they carry in and the log
-they send back. The performance lead's own rep framework
-(performance-lead pack, platform rep advice file) holds the incentive
-check, the dated notes on programmes and the way to weigh an offer; this
-template is the paid-account side: facts, questions, tests, record.
+Use when a Google, Meta, TikTok, LinkedIn, Snapchat or marketplace
+representative makes a recommendation or offer, or asks to meet. Nobody
+of ours meets or calls a rep: answer with written questions only, and
+log the reply. The performance lead's pack holds the written-questions
+playbook and, in its platform rep advice file, the incentive check, the
+dated notes on programmes and the way to weigh an offer; this template
+is the paid-account side: facts, questions, tests, record.
 
-Rules for the meeting [judgment]:
+Rules for the exchange [judgment]:
 - The optimisation score is a diagnostic, not a KPI: it measures
   adherence to the platform's list, not business results. Accept a
   step on it only if it passes our test.
@@ -20,17 +19,17 @@ Rules for the meeting [judgment]:
 - The brief carries only numbers the account or client supplied. If a
   figure is missing, write "not supplied: pull it from the account",
   never an estimate.
-- Nothing is accepted in the room. Every recommendation becomes a
+- Nothing is accepted in a reply. Every recommendation becomes a
   testable claim, a test and a read date.
-- No login, card, billing change or budget raise is agreed on a call.
+- No login, card, billing change or budget raise is agreed by message.
 - The rep never briefs the client alone; the account manager owns that.
 - No client name, figure or customer data leaves the agency except what
   the client's access note allows.
 
-## 1. Brief (write before the call)
+## 1. Brief (write before the questions)
 
-- Meeting: platform, rep's name and role, date, who attends, the
-  rep's stated agenda.
+- Request: platform, rep's name and role, date, the rep's stated
+  agenda.
 - Account snapshot (one paragraph each, with source and window):
   spend, platform result, business result, break-even, tracking
   state, last disapproval, health score
@@ -54,13 +53,13 @@ Rules for the meeting [judgment]:
   [bidding](../frameworks/bidding.md) range), "fix your optimisation
   score" (accept only what passes our test).
 
-## 2. During the call (notes for the attendee)
+## 2. The written reply
 
 For each recommendation write one line: the claim, the number they
 quote, the source (sample, period, control), who gains if we accept.
 A claimed lift with no sample or control is marketing copy.
 
-## 3. Log (agent writes within one working day)
+## 3. Log (write within one working day)
 
 | Claim | Number and source | Gains whom | Test | Exposure | Read date |
 | --- | --- | --- | --- | --- | --- |
@@ -73,7 +72,7 @@ A claimed lift with no sample or control is marketing copy.
 - Offers (credit, beta, partner status): price of the credit
   (minimum spend, period, target), what it takes away, term in
   writing, test size, date logged.
-- Promises made by the rep: wording, date, who heard it.
+- Promises made by the rep: wording, date, who wrote it.
 
 ## 4. After the test
 
@@ -89,6 +88,7 @@ is as wrong as blind acceptance.
 - A beta on a client's critical campaign.
 - No record of what was promised.
 - A rep emailing the client directly about results.
+- Agreeing to a call or meeting.
 
 ## Worked example: Daleel Home Care
 

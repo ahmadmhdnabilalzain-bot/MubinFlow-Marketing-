@@ -85,9 +85,8 @@ an earlier one.
 - One folder per job, linked to the sign-up, with its whole history
   (4ki). The app is programmatic: the dashboard shows each step done,
   such as "concept approved" (4yn).
-- The client may choose static, 3D or animated (4lo); a brand site
-  still carries depth (5bb). Payment comes first (4re replaces 4lo's
-  order).
+- The client picks one of live 3D, film or 3D made in advance (5bb).
+  Payment comes first (4re replaces 4lo's order).
 - Where the client has a host or domain, they pay it and we guide the
   settings (4dy, 4qt).
 - No days are promised: build straight away and show a progress bar

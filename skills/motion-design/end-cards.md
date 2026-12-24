@@ -98,7 +98,8 @@ shorten a mandatory line yourself.
 
 1. **Fewer words.** Ask the copy owner for a shorter approved form of
    each line. A promise cut from 9 to 5 words in each language removes
-   4 x 0.25 s = 1.0 s in English and 1.2 s in Arabic. The case: W_en
+   4 x 0.25 s = 1.0 s in English; an Arabic cut from 8 to 5 words
+   removes 0.9 s. The case: W_en
    11, W_ar 11: `R_ar = 3.6 s`; needed = 0.8 + 3.6 + 0.5 = 4.9 s =
    147 frames. Shortfall 57.
 2. **A longer card**, taking the frames from the shots before it, while the

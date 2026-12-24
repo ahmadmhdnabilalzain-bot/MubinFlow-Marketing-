@@ -48,7 +48,8 @@ the fault by coincidence of timing; it does not fix it [S7].
 
 ## The same rules in the other tools
 
-- HyperFrames: one paused GSAP timeline per scene, seeked to each frame;
+- HyperFrames: one paused timeline per scene (anime.js; GSAP is never
+  used), seeked to each frame;
   the value at time `t` depends on `t` alone; no clock, no unseeded
   random, no timers, no `repeat: -1`; a library that animates by itself
   breaks the rule [S52].

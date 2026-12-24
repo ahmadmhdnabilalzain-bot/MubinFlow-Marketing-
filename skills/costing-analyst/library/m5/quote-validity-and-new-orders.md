@@ -3,25 +3,25 @@
 Verified: 2026-12-14
 
 The agency sends no client quote: a price is shown and paid in full.
-Use the validity rules for supplier quotes and internal sheets.
+Use the validity rules for supplier quotes and internal sheets only.
 
 A figure with no end date is an open offer against moving vendor
 prices. A change with no price is free work. This file sets the
 dates and the change rule so neither happens.
 
-## Validity of a client quote
+## Validity of a sheet
 
-1. A client quote is valid for the shortest of: 14 days, the
+1. A sheet is valid for the shortest of: 14 days, the
    earliest lapse date of any supplier quote in it, and the next
    dated vendor price change known on the day (for example the
    Gemini cache-write change on 12 January 2027) [S10403].
-2. The quote states the date it was made, the date it lapses and
+2. The sheet states the date it was made, the date it lapses and
    the rate-card date it uses ([rate card](
    ../../frameworks/rate-card.md)).
 3. After the lapse the sheet is re-read: rates refreshed, quotes
    re-asked, then a new figure. Never re-send a lapsed figure.
 4. Vendor prices that moved 10% or more in the validity window are
-   reported to the Managing Director before the client signs
+   reported to the Managing Director before the client pays
    ([tracking](ai-model-pricing-rules.md)).
 
 ## New orders
@@ -52,8 +52,8 @@ only. Delivery moves by the film run. Paid first, then run.
 - Payment before work for changes and for pass-throughs apart.
 - Currency, and no VAT charged (the proposal adds none)
   ([client price](../../frameworks/client-price-and-vat.md)).
-- Lapse and re-quote text in the client's language
-  ([Arabic line](../../frameworks/arabic-client-line.md)).
+- No lapse date goes to a client; the price line's wording is the
+  [Arabic line](../../frameworks/arabic-client-line.md).
 
 ## Traps
 

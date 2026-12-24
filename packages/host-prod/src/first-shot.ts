@@ -41,7 +41,8 @@ export function rulesOf(s: ShotSpec): RulesRequest | undefined {
     fields: fieldsOf(s.size) ?? {} };
 }
 
-/** The best model of a kind (4db, 4pc): every picture is Nano Banana 3.
+/** The best model of a kind (4db, 4pc): a shot's still is Nano
+ * Banana 3 (4zm: the model goes by picture kind).
  * A film's model is one of two by what the clip needs (the rule of
  * org/gen-models.json and hf-routing.ts), which the gate checks as the
  * allow-list, not as one best row. */
@@ -125,13 +126,12 @@ export const ruleWords = (s: ShotSpec): string[] => {
  * the client's locks and signed brief read before each admission. The
  * gate itself stays closed until the owner opens `org/gate.json`. */
 export function hostFirstShot(book: LockBook,
-  written4k?: FirstShotDeps["written4k"],
   more: HostShotExtras = {}): FirstShotGate {
   const briefs = more.store ? briefBook(more.store) : undefined;
   const deps: FirstShotDeps = { rules: rulesOf, best: bestOf,
     locks: (client, s) => locksOf(book, client, s),
     ...(briefs ? { brief: (c: string) => briefs.get(c) } : {}),
-    ...(written4k ? { written4k } : {}), ...(more.deps ?? {}) };
+    ...(more.deps ?? {}) };
   const gate = createFirstShot(deps);
   return { ...gate, admit: async (client, spec) => {
     await book.load(client);

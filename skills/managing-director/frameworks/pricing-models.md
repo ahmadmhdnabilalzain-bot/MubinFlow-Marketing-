@@ -5,10 +5,10 @@ Verified: 2026-12-06
 Use when choosing how to charge, or when a model is failing. Agency
 health measures: [agency economics](agency-economics.md).
 
-The amount, whatever the model, is the owner's fixed price for the
-exact package, in AED, never worked from cost (4ml).
-The model decides how that amount is billed (monthly, in milestones),
-not how large it is. No margin of your own; no minimum price (4cl).
+The amount, whatever the model, is the owner's fixed price for the exact
+package, in AED, never worked from cost (4ml). The model decides the shape
+of the scope, not the billing (the full price is paid before work, 4qs) or
+the amount. No margin of your own; no minimum price (4cl).
 
 ## The models and how each fails
 
@@ -16,7 +16,7 @@ not how large it is. No margin of your own; no minimum price (4cl).
 |---|---|---|
 | Package | work is ongoing | scope creep, silent drift |
 | Project | one outcome, clear end | estimate overrun |
-| Time and materials | scope unknown | client fears open bill |
+| Time and materials (not offered) | scope unknown | open bill |
 | Performance | clean, owned result | metric gaming, thin base |
 | Value-based | result worth a lot | hard to prove value |
 | Hybrid | base plus bonus (not offered) | complexity, disputes |
@@ -77,7 +77,7 @@ for the next renewal, so none is given.
 
 Fictional: Rimal Roastery asks for a package of AED 8,000 for the
 full scope, and the owner's fixed price gives AED 11,000. Offer a smaller
-scope (no film, one report) costed by a new sheet at AED 8,000 or
+scope (no film, one report) at the owner's price of AED 8,000 or
 less, or the full scope at AED 11,000 with a three-month term; do not
 accept the full scope at AED 8,000.
 
@@ -90,15 +90,14 @@ is billed and who carries the risk. Pick by the brief [judgment].
   fees restart the sale each month.
 - **One outcome, a known end, stable scope**: Project. Why not the others: A
   package invites drift with no end date.
-- **Scope unknown, discovery first**: T&M for a capped discovery, then a
-  project. Why not the others: A fixed fee prices a guess.
+- **Scope unknown**: ask in writing until the scope is countable; T&M
+  is not offered. Why not the others: A fixed fee prices a guess.
 - **Result owned, or worth far more than the work**: the catalogue
   price, with a reporting line on the client's own data. No bonus.
 
 - Package fits a content calendar or a monthly report. It does not fit
   a launch with a fixed end: use a project.
 - Performance and value fees are market knowledge only; not offered.
-- T&M fits an audit. It does not fit a client who fears an open bill
-  unless a cap and a weekly count come with it.
+- T&M is market knowledge only; not offered.
 - Trap: choosing the model to lower the price. The price does not move;
   change the scope by a new sheet (see Discounts above).

@@ -46,7 +46,8 @@ respect. Limits for ad fields live in
 ## Ad platform copy fields
 
 Ask the PPC Specialist or Social Media Manager for the current
-field list; this pack does not restate limits.
+field list. The figures below were read on the dates shown; check
+`platform-specs` on the day.
 
 - **Google responsive search ads**: 3 to 15 headlines of 30
   characters and 2 to 4 descriptions of 90, two paths of 15; assets
@@ -73,7 +74,8 @@ field list; this pack does not restate limits.
   @ or hashtags; display name 20 characters [S20123].
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
-- **WhatsApp Business templates**: authored in WhatsApp Manager or via
+- **WhatsApp Business templates** (advice only; the client submits and
+  sends them): authored in WhatsApp Manager or via
   API; each template needs a category (marketing, utility or
   authentication); only approved ones send [S16]. Read 14 December
   2026: utility must be non-promotional and tied to the user's order,
@@ -95,8 +97,8 @@ client's own tool.
   low spam-complaint rates [S21][S22]. Read 14 December 2026: spam rate
   under 0.3% for all senders; 5,000 a day to Gmail adds DMARC and
   one-click unsubscribe with a visible link [S17507]; Yahoo wants
-  unsubscribes honoured within 2 days [S17508]. The CRM Specialist
-  sets headers; you supply the visible unsubscribe copy.
+  unsubscribes honoured within 2 days [S17508]. The client's own tool
+  sets headers; advise the visible unsubscribe copy.
 - Vendor subject-line studies are correlational or give no method
   [S23][S24]; test locally.
 
@@ -142,12 +144,12 @@ client's own tool.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: 120 looks a task at the client's pages and 30 at a rival's
-  own website, a failed look counted; 45 seconds a look; up to four
-  pictures. Only the client's own site, a link given at intake, and a
-  rival's own website that a signed research dossier or competitor
-  watch names. The assessments come before the dossier, so they look at
-  no rival's site. Private and local addresses are refused.
+- Limits: 120 looks a task at the client's pages; at a rival's own website
+  only a loop guard of 300 (4za); a failed look counts; 45 seconds a look;
+  up to four pictures. Only the client's own site, a link given at intake,
+  and a rival's own website that a signed research dossier or competitor
+  watch names. The assessments come before the dossier, so they look at no
+  rival's site. Private and local addresses are refused.
 - Does not: type, log in, send a form or keep a cookie. A page behind a
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact

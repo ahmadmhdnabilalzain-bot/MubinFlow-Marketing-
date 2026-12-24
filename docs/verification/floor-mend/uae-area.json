@@ -1,0 +1,36 @@
+{
+ "settled": "about UAE only. Ignore any other country",
+ "study": [
+  {
+   "file": "skills/web-developer/library/floor/fitness-wellness.md",
+   "line": 29,
+   "old": "a postcode field",
+   "new": "an area search"
+  },
+  {
+   "file": "skills/web-developer/library/floor/fitness-wellness.md",
+   "line": 176,
+   "old": "a postcode field",
+   "new": "an area search"
+  },
+  {
+   "file": "skills/web-developer/library/floor/home-services.md",
+   "line": 21,
+   "old": "a ZIP, area or service",
+   "new": "an area or service"
+  },
+  {
+   "file": "skills/web-developer/library/floor/home-services.md",
+   "line": 76,
+   "old": "location or ZIP field",
+   "new": "location or area field"
+  }
+ ],
+ "guidelines": [
+  {
+   "id": "home-zip-first-control",
+   "old": "A ZIP, area or price-check",
+   "new": "An area or price-check"
+  }
+ ]
+}

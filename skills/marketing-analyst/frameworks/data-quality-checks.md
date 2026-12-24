@@ -48,7 +48,7 @@ Each test: what to check, pass rule, what a fail means.
     phones to +971 form without spaces, Arabic names never used as a
     key. Merge, never delete, and keep the older consent record. A
     merge where two records disagree on consent (one opted in, one
-    out) is held: the compliance owner decides, reading the
+    out) is held: the `compliance` role decides, reading the
     compliance pack's electronic-marketing and data-protection
     files; the analyst never resolves it. Set a dated retest of the list.
 16. **Invalid and risky addresses.** Hard bounces suppressed after the
@@ -114,8 +114,8 @@ export: count distinct IDs, repeated IDs and empty IDs, and compare
 distinct IDs to the store's order count.
 
 ## Decision rules
-1. **Block on a fail, caveat on a warn.** A fail in tests 1 to 6 blocks
-   the report; tests 7 to 14 give a caveat with the share affected.
+1. **Block on a fail, caveat on a warn.** A fail in tests 1, 3, 5, 8 or
+   11 blocks outcome claims; other fails give a caveat with the share.
 2. **Tolerances are quoted from the shared table**, never retyped.
 3. **Order of operations**: completeness, freshness, duplicates, then
    reconciliation; a reconciliation on incomplete data wastes the run.

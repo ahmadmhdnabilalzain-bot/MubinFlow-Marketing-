@@ -51,8 +51,8 @@ lists, public reviews, search results, search-interest tools.
   deception and puts the client's name at risk), and offer the routes
   below. [judgment]
 - **Routes that stay open**: public pages and price lists, ad
-  libraries, reviews, search results; interviews, with consent, of
-  the client's own customers who also use the rival; the client's own
+  libraries, reviews, search results; interviews the client runs,
+  with consent, with its own customers who also use the rival; the client's own
   plain enquiry in its own name, identified, which is the client's
   act and not ours.
 - Copy no words or pictures. Describe what is seen and restate the idea

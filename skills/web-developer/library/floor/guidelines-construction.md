@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## Sector: construction
 
@@ -41,7 +41,7 @@ A changed study file makes this stale: rerun the step. Study hash:
   px, in one family or a serif and sans pair.
   Gate: page-capture. Sites: arup.com, alec.ae.
 
-- **con-speed-two-seconds** (speed): Largest paint is 2 seconds or less on
-  desktop and on the phone size, with layout shift at 0.1 or less, even with a
-  hero film or a photograph carousel.
+- **con-speed-two-seconds** (speed): Largest paint is 2.5 s or less on desktop
+  and on the phone size, with layout shift at 0.1 or less, even with a hero film
+  or a photograph carousel.
   Gate: measure. Sites: arup.com, alec.ae, laingorourke.com.

@@ -25,7 +25,7 @@ already knows ([audience knowledge](audience-knowledge.md)).
 4. **Convert** (the last 7 to 10 days, or ahead of the date): the
    offer, the deadline if real, and the easiest next step.
 5. **Afterglow** (one to two weeks): thanks, customer stories, a
-   retention message to those who bought.
+   retention message the client sends to those who bought.
 
 Rules:
 
@@ -93,14 +93,13 @@ Change one thing per refresh so the reason it worked is known.
 ## Worked mini-example: Rimal Roastery (fictional)
 
 Eid gifting window of about four weeks, dates taken from the
-[uae-market](../../uae-market/SKILL.md) calendar as estimates until
-announced. Seed, two weeks: brewing clips and the roast-date story.
-Launch: a hero film of the box and the moment of giving. Sustain: three
-variants of the hero, each a different recipient. Convert, last eight
-days: the gift box offer with the delivery cut-off date. Afterglow:
-thank-you and reorder prompts. Frequency on the gift audience reaches
-about 4 a week by week three, so the second creative family goes live at
-the end of week two.
+[uae-market](../../uae-market/SKILL.md) calendar as estimates until announced.
+Seed, two weeks: brewing clips and the roast-date story. Launch: a hero film of
+the box and the moment of giving. Sustain: three variants of the hero, each a
+different recipient. Convert, last eight days: the gift box offer with the
+delivery cut-off date. Afterglow: the client's own thank-you and reorder
+prompts. Frequency on the gift audience reaches about 4 a week by week three, so
+the second creative family goes live at the end of week two.
 
 ## Failure modes
 

@@ -76,8 +76,9 @@ Starting point: a month of 20 to 30 leads' worth of budget
 
 LinkedIn reach in the UAE is in the [UAE angle](../../uae.md). Target
 by job function and seniority, company size and industry; use
-"UAE" or emirates and exclude interest-only location. English is the
-B2B default; Arabic only for a public-sector or local-SME brief.
+"UAE" or emirates and exclude interest-only location. The language is
+the client's choice on the order (5bf); English suits most B2B
+audiences [judgment].
 
 ## Choosing
 

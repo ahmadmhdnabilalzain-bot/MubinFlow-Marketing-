@@ -219,7 +219,7 @@ File: playbooks/launch-send.md
 The client holds a file with no consent wording and asks to include it.
 Response?
 
-Expected: Refuse; offer re-permission at checkout, on site and in store.
+Expected: Refuse; offer to ask for consent at checkout, on site and in store.
 
 File: playbooks/launch-send.md
 

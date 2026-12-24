@@ -78,8 +78,8 @@ recommendation has a metric; no finding rests on one item.
 - Review as ritual: detect by the same action carried over twice.
   Close it or say why not.
 
-**Effort:** two to four hours of agent time and one hour of a
-person's reading.
+**Effort:** two to four hours of agent time and one hour of the
+Managing Director's reading.
 
 [dash]: ../frameworks/flow-metrics.md#design-a-dashboard-from-a-log
 

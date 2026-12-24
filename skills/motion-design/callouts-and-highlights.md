@@ -17,7 +17,7 @@ camera shot it needs a track ([tracking-and-repair.md](tracking-and-repair.md)).
 A callout is the lead of its beat. One at a time; the previous one is
 gone or dimmed before the next begins.
 
-- In: the label's in-frame is the word's start frame minus 2, as for
+- In: the label's in-frame is the word's start frame minus 3, as for
   any title. Dwell: the reading time of the label, never less than
   18 frames at 30 fps. Out: 6 frames. [judgment]
 - The callout never covers the thing it points to. The leader line

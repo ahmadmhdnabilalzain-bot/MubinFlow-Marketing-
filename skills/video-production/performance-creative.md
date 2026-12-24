@@ -9,6 +9,8 @@ file turns ideas into a batch the ad system can use and reads the
 results back. Rights for creator posts and the Arabic and screen
 cut-downs are in
 [performance-rights-and-screens.md](performance-rights-and-screens.md).
+We sell no shoot: any shoot below is the client's own; without one, the
+concepts are generated.
 
 ## What the platform asks for
 
@@ -58,7 +60,7 @@ Worked example, Rimal Roastery (fictional), one month's batch:
 - Angles (from reviews and the customer's own words): freshness
   (roast date on the bag), the morning ritual, gifting before Eid,
   the subscription (never run out), brewing at home without a machine.
-- Structures: customer in kitchen (creator voice), roaster at work
+- Structures: the client's customer in a kitchen (with consent), roaster at work
   (founder), side-by-side comparison, pack-shot and pour (no face),
   Q and A from comments.
 - Fill eight cells, not twenty-five. Choose cells that differ on two
@@ -225,7 +227,8 @@ Deepened 2026-12-14.
 - A small test budget: fewer concepts, each above the floor (about
   five times the target cost per result per week); not many concepts
   each too thin to read.
-- A fatigued concept: a new hook and cover first; not a new film.
+- A fatigued concept: rest it and ship a new concept; not a new cut
+  of it.
 - Many variants of one film: the modular shoot and generated
   variants; not a new shoot for each.
 - Reading results: by concept, with a floor on impressions and

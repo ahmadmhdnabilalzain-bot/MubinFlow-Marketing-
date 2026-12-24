@@ -144,11 +144,10 @@ strategy. Findings that change nothing are cut. See
 
 ## Worked mini-example: Daleel Home Care (fictional)
 
-Question: why do Al Ain households book later than Abu Dhabi ones?
-Budget AED 6,000. Method: 12 phone interviews (6 Arabic, 4 English,
-2 Urdu) with past quote requesters who gave consent to the client's
-follow-up, plus a 5-question WhatsApp poll to the client's own opted-in
-list of 600 (client sends; the agency drafts). Read: poll n of about
-90 is indicative; interviews give reasons ("I wait for the quote
-form to ask for a villa number"). Change: shorter form for Al Ain.
-Result: to measure in the first real job.
+Question: why do Al Ain households book later than Abu Dhabi ones? Budget AED
+6,000. Method: 12 phone interviews the client's team runs (6 Arabic, 4 English,
+2 Urdu) with past quote requesters who gave consent to the client's follow-up,
+plus a 5-question WhatsApp poll to the client's own opted-in list of 600 (client
+sends; the agency drafts). Read: poll n of about 90 is indicative; interviews
+give reasons ("I wait for the quote form to ask for a villa number"). Change:
+shorter form for Al Ain. Result: to measure in the first real job.

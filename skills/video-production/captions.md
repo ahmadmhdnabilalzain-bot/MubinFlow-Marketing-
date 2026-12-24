@@ -44,9 +44,9 @@ Verified: 2026-12-13
 3. Time the lines: no more than 2 lines. Take the limit from the
    delivery table below when the film goes to a streaming platform;
    for a phone-first social cut use 24 to 28 characters a line in Arabic,
-   28 to 32 in English
-   aim 14 characters a
-   second, limit 17 [judgment]. The BBC
+   28 to 32 in English; aim 14 characters a second, limit 17
+   [judgment]. An upright subtitle stays up 5 s at most, a wide one
+   7 s. The BBC
    guideline suggests 160 to 180 words a minute and at least about 0.3
    seconds per word [S21]. Done when every line passes the table row of
    its destination.

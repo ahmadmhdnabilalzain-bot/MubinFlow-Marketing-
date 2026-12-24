@@ -7,6 +7,8 @@ carousel, or when you must choose a creative treatment. Each section:
 when it fits, the steps in order with who does each (`Agent` or
 `Person: <role>`), what is delivered, the usual failure. Stories,
 people and events: [format-methods-stories.md](format-methods-stories.md).
+`Person:` steps are the client's side (we sell no shoot); editing,
+build, retouching, grading and checks are our agents' work.
 Short-form social: [structure.md](structure.md) and
 [decision-frameworks.md](decision-frameworks.md). Sector rules stay in
 [industry-playbooks](../industry-playbooks/SKILL.md) and
@@ -27,9 +29,10 @@ the method with no named client.
   client approves claims; for regulated sectors the route in
   [quality-checklist.md](quality-checklist.md); (4) Agent: shot list
   with the product's state and label
-  ([production-design.md](production-design.md)); (5) Person: shoot;
-  (6) Agent: variants plan (hooks, lengths, shapes; sizes in
-  [platform-specs](../platform-specs/SKILL.md)); (7) Person: edit
+  ([production-design.md](production-design.md)); (5) Person: the client
+  films or photographs; (6) Agent: variants plan (hooks, lengths,
+  shapes; sizes in [platform-specs](../platform-specs/SKILL.md)); (7)
+  Agent: edit
   (`video-editing`); (8) Agent: the sign-off checks; (9) Person:
   release and spend.
 - **Delivered**: the ad in 2 to 4 variants and shapes, captions, a
@@ -49,7 +52,7 @@ the method with no named client.
   ([script-formats.md](script-formats.md), format 7) and storyboard
   with live action, diagrams and, for software,
   [software-demos.md](software-demos.md); (4) Person: capture; (5)
-  Agent: the diagram and caption text; (6) Person: motion and edit;
+  Agent: the diagram and caption text; (6) Agent: motion and edit;
   (7) Agent: the short extracts plan.
 - **Delivered**: the explainer (45 to 90 seconds), 2 to 3 short
   extracts, captions, stills.
@@ -65,14 +68,14 @@ the method with no named client.
   and a frame list: each frame names what enters, how, where, how long
   (the graphic fields in
   [storyboards-and-shot-lists.md](storyboards-and-shot-lists.md));
-  (3) Person: the creative director approves the style frames (colour,
+  (3) Agent: the creative director approves the style frames (colour,
   type, motion rules, Arabic and Latin type) from the brand;
-  (4) Person: the voice is recorded
+  (4) Agent: the voice is generated, or the client's speaker records
   ([capture-sound-and-voice.md](capture-sound-and-voice.md)); (5)
-  Person: animation and build (`video-editing`, motion files); (6)
+  Agent: animation and build (`video-editing`, motion files); (6)
   Agent: checks the text, numbers and spelling on every frame and the
-  Arabic as text; (7) Person: confirms shaping and motion
-  (`viewer-or-check`).
+  Arabic as text; (7) Agent: the viewer's report confirms shaping and
+  motion (`viewer-or-check`).
 - **Delivered**: the animated explainer, stills of key frames,
   captions, source files.
 - **Usual failure**: too much on screen, motion for its own sake,
@@ -88,10 +91,11 @@ the method with no named client.
   Agent: a shot list by setup with the product and set checklist
   ([production-design.md](production-design.md),
   [photography.md](photography.md));
-  (3) Person: creative director approves a look reference; (4)
-  Person: photographer and stylist shoot, with colour reference in
-  frame for accuracy; (5) Agent: selects from contact sheets on
-  stills (focus, clipped highlights, label, glare); (6) Person:
+  (3) Agent: creative director approves a look reference; (4)
+  Person: the client has it photographed, with a colour reference in
+  frame for accuracy, or the stills are generated; (5) Agent: selects
+  from contact sheets on stills (focus, clipped highlights, label, glare); (6)
+  Agent:
   retouch (dust, blemishes; never change a product's shape, colour or
   label to flatter it); (7) Agent: crop plan and file list; (8)
   Person: client approves and releases.
@@ -119,7 +123,7 @@ the method with no named client.
   or approved), shoot with verticals straight
   ([framing-composition.md](framing-composition.md)); (5) Agent:
   checks stills for the true look: wide lenses make rooms look larger,
-  so keep to a measured angle; (6) Person: edit, no virtual change
+  so keep to a measured angle; (6) Agent: edit, no virtual change
   to the building or view unless marked; (7) Agent: social edits plan;
   (8) Person: listing owner approves; release.
 - **Delivered**: a property film or walkthrough, stills, social cuts,
@@ -140,12 +144,12 @@ the method with no named client.
   with macro details, scale shots, on-body shots, and lighting
   per material (soft source for fabric, small sparkle source plus soft
   body light for stones, black and white cards for metal,
-  [production-design.md](production-design.md)); (4) Person: shoot
+  [production-design.md](production-design.md)); (4) Person: the client films
   with a grey and colour card in the first frame; focus-stack or
   smaller aperture for macro
   ([capture-fundamentals.md](capture-fundamentals.md));
   (5) Agent: compares stills with the real item's reference photograph
-  for colour and texture; (6) Person: grade for accuracy (`video-editing`,
+  for colour and texture; (6) Agent: grade for accuracy (`video-editing`,
   colour); (7) Agent: crops and cut-downs; (8) Person: client
   approves and releases.
 - **Delivered**: editorial film, product cuts, stills, a colour

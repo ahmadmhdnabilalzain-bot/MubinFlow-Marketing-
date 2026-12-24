@@ -30,9 +30,10 @@ as an impersonator.
 
 1. **Evidence first**: screenshot the comment, the profile, the handle
    and its link, the follower count, the time. Done when stored.
-2. **Phone the Account Manager at once.** Money at risk is level 4, and
-   a bank account asked for is money at risk. Do not wait for loss to be
-   proved.
+2. **Hand up to the Account Manager at once, marked urgent; alert the
+   client's named person in the app and by email.** Money at risk is level
+   4, and a bank account asked for is money at risk. Do not wait for loss to
+   be proved.
 3. **Report to the platform as impersonation**, from the client's
    account, with the evidence; Instagram has a report route for
    impersonating accounts [S44]; Google Maps bars impersonation in
@@ -73,7 +74,7 @@ as an impersonator.
 
 ## Failure modes
 
-- Treating it as spam and hiding it with no evidence and no call.
+- Treating it as spam and hiding it with no evidence and no alert.
 - Leaving it to the morning because nobody has lost money yet.
 - A warning line that names the fake handle.
 
