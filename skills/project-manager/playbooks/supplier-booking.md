@@ -1,7 +1,8 @@
 # Supplier and vendor booking
 
-We book no shoots, UGC or influencers until talent signs up; the parts of
-this file about them are advice only.
+This page is advice for the client's own buying: the client books, signs,
+checks and pays its suppliers. We book no shoots, UGC or influencers until
+talent signs up, and no printer, fabricator or event build.
 
 **Trigger:** a plan task needs a supplier outside the agency:
 photographer, videographer, production house, printer,
@@ -80,9 +81,9 @@ provider [S24].
 9. **Reconcile.** Each invoice against the order: number, scope, price, VAT and
    tax registration number shown, supplier name and bank details as on the
    vendor record, delivery accepted. Variance to the quote is a flag, not a
-   payment. A change of bank details is checked by the managing director, who
-   pays, on a known number; the FTA's TRN verification service can check a tax
-   registration number [S28]. Update actual and committed cost
+   payment. The client checks any change of bank details and pays; the
+   FTA's TRN verification service can check a tax registration number
+   [S28]. Update actual and committed cost
    ([budget](../frameworks/budget-and-commercials.md)).
 10. **Close.** Rate the supplier (on time, first-pass yield, rework);
     return rates and times to the vendor record; release access.
@@ -97,7 +98,7 @@ supplier "confirmed" by phone is not booked.
 
 ## Events and installations: route
 
-On-site build and live-event work needs people in the room. See
+Not a service we sell: advice for the client only. See
 [person-in-the-room routes](../frameworks/person-in-the-room-routes.md)
 for the suppliers' day-of rules, venue permits and who attends.
 

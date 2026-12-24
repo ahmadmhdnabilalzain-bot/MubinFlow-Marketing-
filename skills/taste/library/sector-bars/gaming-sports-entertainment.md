@@ -40,6 +40,7 @@ A reviewer answers each on desktop and on phone, with what they saw. Any
     envelope, usable at 8 s; Star Atlas emblem and loading line, 3 to 6 s;
     Tracing Art ribbon of works that bursts, about 10 s; Siena shutter bars,
     about 5 s)
+    The times over 2.5 s and the loading lines fail this point.
 5. Page and chapter changes: is every change drawn for this site, about 0.3 to
    3 s? (Lando Norris a lime 4 covers and bursts, about 2.8 s; Messenger
    slanted sheet, 0.5 to 1.3 s; Siena black then the header slides down, 1.3 s;

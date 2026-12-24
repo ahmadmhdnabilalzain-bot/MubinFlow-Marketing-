@@ -21,8 +21,8 @@ not a bad client.
    "support", "optimise"): each hides a quantity. Done when each verb
    has a number, a format or a cut-off date, or is on the question list.
 2. Ask who else will use the output, not only the signer. Brief the
-   Account Manager to ask the client's end users and the person who
-   pays; senior-only answers miss needs [S29].
+   Account Manager to ask the client who else uses it; the client asks
+   them; senior-only answers miss needs [S29].
 3. Ask four questions of every deliverable: what is it for (the
    outcome), who accepts it, what would make them refuse it, what
    is explicitly not included. Done when all four are written.
@@ -85,10 +85,9 @@ accepted [S24]. Write criteria so two people reach the same verdict.
    the client places and pays first. No change order, no price set or
    adjusted by hand.
 4. Grey area (a verb with no number): the Account Manager decides with
-   the client, using the scope line as written; a "concession" (accepting
-   something outside the specified requirement) is recorded as one [S24].
-5. Small free favours are creep too: log them in the decision log
-   with the Account Manager's name, so goodwill is visible and finite.
+   the client, using the scope line as written; no concession is
+   given outside the specified requirement.
+5. No free favours: extra work is a new order.
 
 ## Common failures and how to catch them
 
@@ -108,13 +107,13 @@ verbs and nouns hide: anonymised by whom, how long, how many words,
 whose consent. Baseline written: two case studies, each 450 to 600
 words, English, one page each; excluded: Arabic version, photography,
 video. Assumptions: two past clients agree to be used (owner Arjun,
-confirm by 22 January; if false, replace with a composite case study
+confirm by 22 January; if false, drop the case study
 and tell Hessa); Hessa accepts within one working day. Acceptance:
 tax statements dated and reviewed (accuracy review task), no client
 name or identifying figure (checked against Arjun's consent note),
 Hessa's recorded approval. Hessa then asks for an Arabic version: not in
-the baseline, so a change request with days and AED goes to the Account
-Manager; the plan does not move until it is signed.
+the baseline, so it is a new order the client places and pays first; the plan
+does not move until then.
 
 ## Choosing
 

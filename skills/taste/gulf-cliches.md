@@ -70,5 +70,5 @@ Traps: replacing a cliché by its twin; erasing the audience's real
 symbols in the name of freshness. A reference suits ideas for what to
 avoid; it does not tell you what a given audience loves.
 
-Guidance for marketers, not legal advice; confirm with counsel and the
-regulator before acting.
+Guidance for marketers, not legal advice; the client confirms with its own
+counsel before acting.

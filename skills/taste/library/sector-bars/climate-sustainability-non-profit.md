@@ -24,6 +24,7 @@ back. [judgment]
     (No Fishing Net globe, logo, headline, button by 5 s; Floema sentence
     with flying photographs by 2 s; Animal Futures year and stake in three
     lines)
+    No Fishing Net's button at 5 s is late: not to copy.
 3. Chapters: does the visitor travel through at least 4 distinct states of
    the story? (No Fishing Net entry, film, globe, fleet, donation; Animal
    Futures five worlds then heal; Floema five home chapters on film, then

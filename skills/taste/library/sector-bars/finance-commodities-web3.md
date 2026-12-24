@@ -81,6 +81,7 @@ back. All thresholds are our own bar. [judgment]
     (M: 5.7 s; Z: about 9 s, the mark as loader; I: about 7 s, a wireframe
     dome that becomes the scene; E: about 8.4 s, a diamond that becomes a
     window. K took 31 s once and about 10 s later: a fault, not a model.)
+    These times and loaders fail this point: not to copy.
 14. Made for this client: are all models, paintings, photographs and film
     made for this business, in one hand? (All five.)
 15. Phone: is it the same world recomposed for a tall screen, every
@@ -131,13 +132,13 @@ how we would make it and is not known from the site.
 screens tall under one real scrollbar; a wheel push glides 4 to 6 s with a
 soft tail; six model files (globe 6.7 MB, mountains 1.5 MB) and one 110 KB
 light map; 60 frames a second. Our reading: terrain from one eye point,
-cloud as layered planes or volumes that drift on their own and thicken at
-chapter joins, eased scroll, text fading line by line.
+cloud pictures from a model or picture model that drift and thicken at
+chapter joins (code only moves them), eased scroll, text fading line by line.
 
 **A living sculpture behind huge type (Z).** Seen: fine lines with added
 light, violet to cyan to pink along the folds, on pure black; no model
-files loaded. Our reading: a subdivided surface drawn as lines, noise
-displacement in the vertex shader, additive blending, type in the page
+files loaded. Our reading: a modelled or generated net that code only moves
+and lights, additive blending, type in the page
 above it.
 
 **One material world that parts and reassembles (I).** Seen: dome of

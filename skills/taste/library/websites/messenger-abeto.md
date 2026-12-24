@@ -276,7 +276,8 @@ on a large screen, and a camera that enters walls and the character.
 - Recipe: a few modular street pieces on a sphere; toon material with a
   two-step light and an outline pass; a follow camera with lag and
   collision; a walk and run cycle; a drag stick for touch; speech boxes
-  that type; a shared-presence server for other players. The client would
+  that type; no shared
+  presence (we host nothing). The client would
   supply the story, the places that mean something and brand colours.
 - A small client: a short scripted scene with three places to click, a
   plain button to the offer and the contact always visible.

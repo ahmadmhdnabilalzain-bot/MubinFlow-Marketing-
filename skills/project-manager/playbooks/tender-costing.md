@@ -33,9 +33,9 @@ List, with clause or page reference:
   the compliance pack and the Managing Director; do not answer them.
 - **Government and semi-government:** registration on the buyer's
   portal, tender fees or bonds, local-supplier preferences: read the
-  document, and name the person who files. A tender from outside the
+  document, and say that the owner files our own bid. A tender from outside the
   UAE is outside the agency's scope: pass it to the Account Manager.
-  Portal steps are a person's, not the agent's.
+  Portal steps are the owner's, not the agent's.
 
 Write the clarification questions (maximum ten, ranked) for the Account
 Manager to send before the cut-off. Each question names the clause and
@@ -59,9 +59,8 @@ the cost it moves.
 6. Pass-through: media and permit fees shown separately, never
    marked into the day rate silently.
 7. Contingency: see section 3.
-8. Convert days to AED at the agency rate card, which the Managing
-   Director holds; if you lack it, give days and ask. Never invent a
-   rate.
+8. Do not convert days to AED: only the two social packages are priced,
+   at their listed figures; anything else is "price not set yet".
 
 Day figures in a costing are never shown without a source: the
 reference class, the three-point estimate or the logged actual. An
@@ -153,5 +152,5 @@ and a live dashboard, 4wz: say so), media AED
 days (reference class, 85th percentile 15), creative 14 days, paid build 6,
 monthly reports 3 at 1, PM 12 per cent, contingency 15 per cent as the
 dispatcher may be slow with price lists. Result: a costing note in days with the
-line items and a "go with changes" view; the Managing Director prices it.
-Illustrative only; the agency rate card governs.
+line items and a "go with changes" view; price "not set yet".
+Illustrative only.

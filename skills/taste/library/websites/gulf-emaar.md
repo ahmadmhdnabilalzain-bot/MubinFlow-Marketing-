@@ -66,7 +66,7 @@ the English layout with text pasted in.
 
 ## Lessons for our agent
 
-- Put the search or filter on the first screen of a hotel-group site.
+- Put the search or filter on the first screen of a property developer's site.
 - Print place, bedrooms and from-price on the picture itself.
 - Where the client already uses an Arabic name, draw it as a mark in the
   weight of the Latin one.
@@ -77,7 +77,8 @@ the English layout with text pasted in.
 
 ## Suits and does not suit
 
-- Suits: a hotel-group site with search or filter on the first screen and
+- Suits: a property developer's site with search or filter on the first
+  screen and
   place, rooms and "from" price on the picture
 - Does not suit: a group with only one venue; a consent bar must not
   cover the search

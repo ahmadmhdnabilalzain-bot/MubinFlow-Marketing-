@@ -145,8 +145,8 @@ Floors that most sites pass, so they are not the bar:
 - Main content within 2.5 s on a fresh load, the visitor able to act as
   soon as it shows
   ([Good Meat][goodmeat]: about 1 s;
-  [Forge][forge]: about 5 s. Not to copy: [Hubtown][hubtown], about 64 s
-  cold).
+  not to copy: [Forge][forge], about 5 s, or [Hubtown][hubtown], about
+  64 s cold).
 - If something is offered, the next step at most two presses from any
   screen ([Rivian][rivian]: one press); if nothing is sold, the end says
   what to do next ([Tracing Art][tracing]: the index linked at the end).

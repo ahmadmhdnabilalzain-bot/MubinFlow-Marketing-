@@ -1,5 +1,7 @@
 # Business cards by business category: studied library
 
+Studied only: we put no slogan, tagline or line of wit on a client's card.
+
 Fifty-seven cards, each looked at in captured pictures on 2026-12-11 and
 written up in our own words: what is on the card, the idea, why it works,
 why it sells, what the average version does, and what our agents can

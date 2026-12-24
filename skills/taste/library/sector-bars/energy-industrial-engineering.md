@@ -128,8 +128,9 @@ Blender and play it by scroll; draw callouts in the page.
 
 **One live vessel on water (HO).** Seen: live 3D with a reflective rippling
 sea, soft flat daylight, about 3 MB, 60 frames a second; the camera swings
-by itself, then scroll takes over. Our reading: one model, a water shader,
-saved camera views.
+by itself, then scroll takes over. Our reading: one model and a supplied or
+generated water plate or Blender render (a shader only lights or bends
+it), saved camera views.
 
 **A viewer with hotspots (AN).** Seen: black airframe, one raking light,
 free drag, rows and arrows that fly the camera to each part; 60 frames a

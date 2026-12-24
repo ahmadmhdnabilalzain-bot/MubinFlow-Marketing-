@@ -30,6 +30,7 @@ their own host, and we answer questions in the chat. Needs `website-build` and
 - QA: `qa-report` v<n>
 
 ## Checklist
+The client checks these; we have no host access.
 | Check | What is confirmed | Ready |
 |-------|-------------------|-------|
 | domain | DNS, certificate, www and non-www | yes or no |

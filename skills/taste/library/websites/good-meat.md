@@ -270,7 +270,8 @@ page visited has it. The footer year is 2022.
 2. Very large wide type on a single strict left column.
 3. Real documentary pictures of the product being made and eaten.
 4. One sentence stays and one word changes: the picture does the arguing.
-5. The wait between pages is drawn in the brand's own line.
+5. The page change is drawn in the brand's own line, never delaying the new
+   page.
 
 A cheap version would be a three-column feature grid with stock food.
 

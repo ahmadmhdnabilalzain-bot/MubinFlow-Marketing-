@@ -31,8 +31,9 @@ This file holds only what changes scheduling.
     Thursday case [S5].
   - Retail and clinics open on weekends: staff reply, but the decider
     often does not.
-- Plan agency work Monday to Friday. Treat Friday afternoon as a poor
-  slot for client approvals and for launches [judgment].
+- Agents work any day; the client's people's week is Monday to Friday.
+  Treat Friday afternoon as a poor slot for client approvals and for
+  launches [judgment].
 - Fixture checks: Daleel's dispatcher works through the weekend (peak
   demand); Sahaab's front desk takes bookings on Saturday; neither
   helps approvals, which come from the owner or doctor.
@@ -65,11 +66,11 @@ scheduling rules below.
   month; companies may use flexible or remote work within those hours
   [S1].
 - Planning rules [judgment]: convert durations to hours and use
-  reduced capacity (about 75 per cent of normal output) for agencies
-  and clients; send client asks in the morning; move approvals to
-  the first half of the day; expect evening spikes in consumer
-  engagement (Rimal's buying moves to the evening) so that
-  publishing and paid pacing change, not production.
+  reduced capacity (about 75 per cent) for the client's people only;
+  send client asks in the morning; move approvals to the first half of
+  the day; expect evening spikes in consumer engagement (Rimal's buying
+  moves to the evening) so that publishing and paid pacing change, not
+  production.
 - Content and campaigns for Ramadan and Eid are produced two to three
   weeks before the month starts, because approvals slow during it.
 

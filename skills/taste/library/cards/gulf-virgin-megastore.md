@@ -42,7 +42,8 @@ set shown is English only and could be from any country.
 - Applying a logo neatly is the floor, not the work.
 - A regional office of a global brand still needs its Arabic name on
   the card it hands out here.
-- Short spoken lines ("Hello!") are a cheap way to add voice.
+- Short spoken lines ("Hello!") add voice on envelopes and letterhead,
+  never on the card.
 - Use this piece as the benchmark of "tidy but anywhere".
 
 ## Suits and does not suit

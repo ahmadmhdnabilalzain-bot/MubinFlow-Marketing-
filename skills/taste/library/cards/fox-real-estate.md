@@ -47,6 +47,8 @@ local market without a photograph of a house.
 A roofline or key logo, a portrait of the agent, a strip of five phone
 numbers, and "Your dream home awaits" in italics.
 
+Studied only: we put no slogan, tagline or line of wit on a client's card.
+
 ## Lessons for our agent
 
 - Look for the line hiding in the client's name before any symbol.

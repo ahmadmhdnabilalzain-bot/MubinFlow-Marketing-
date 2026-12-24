@@ -47,6 +47,8 @@ compliment.
 Mission words such as "backing bold founders" in thin grey type, a compass or
 mountain logo and the partner's title in capitals.
 
+Studied only: we put no slogan, tagline or line of wit on a client's card.
+
 ## Lessons for our agent
 
 - Write the card before drawing it; if the line would work for a rival,

@@ -51,7 +51,7 @@ Tracks the status of (does not read): `access-checklist`.
    ([capacity and flow](../frameworks/capacity-and-flow.md)); lay the
    weekend, holidays, Ramadan and summer on the schedule
    ([UAE](../uae.md)). Done when no agent is over 90 per cent in any
-   week and no task sits on a non-working day.
+   week and no client task sits on a non-working day.
 7. **Log risks and assumptions.** At least five risks, each with owner
    and trigger ([risk register](../frameworks/risk-register.md)).
 8. **Write the `project-plan`** with

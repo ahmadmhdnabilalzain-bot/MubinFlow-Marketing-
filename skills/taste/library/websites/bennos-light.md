@@ -255,8 +255,8 @@ the tablet crop; no page for a wrong address.
 ## 21. For our agents
 
 - We sell no shoots or talent: the client supplies the footage.
-- For a story with a real voice: film the person, cut them out, keep the
-  frame fixed and let evidence arrive beside them.
+- For a story with a real voice: use the client's film of the person,
+  cut out, keep the frame fixed and let evidence arrive beside them.
 - Give every chapter a written page with the script and pictures.
 - Show progress and let people choose a chapter.
 - A small client (a family business's heritage): three chapters, real

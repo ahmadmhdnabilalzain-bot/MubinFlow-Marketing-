@@ -50,6 +50,8 @@ without showing off.
 A circuit or cloud icon, a blue gradient, a list of technologies, and a QR
 code larger than the name.
 
+Studied only: we put no slogan, tagline or line of wit on a client's card.
+
 ## Lessons for our agent
 
 - Decide which single line must be readable in bad light and print that; other

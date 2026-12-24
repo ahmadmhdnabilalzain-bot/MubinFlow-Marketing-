@@ -86,7 +86,7 @@ how little it rests on [judgment]:
   instead [judgment].
 - Gate fails twice for the same owner on the same item: check the
   brief, then escalate to the signer.
-- Weekend or holiday delivery: the gate runs the working day before.
+- Weekend or holiday delivery: the gate runs whenever the item is ready.
 
 ## Quality gate
 

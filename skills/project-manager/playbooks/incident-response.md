@@ -21,8 +21,8 @@ evidence while you do it [S32].
    12:30 is 72 minutes away at 11:18; paid spend runs at about
    AED 1,200 an hour (2,760 over 2.3 hours) with about 20 orders an
    hour; a creator grid post stays up until removed; orders are the
-   client's. So: push first, paid second, post third. A story that
-   lapses on its own would rank last.
+   client's. So: push first (the client holds its own send), paid
+   second, post third. A story that lapses on its own would rank last.
 3. **Alert the channel owners, each on their own channel.** One
    message each: item, owner, fault, impact, the action asked, a time.
    The owner pauses or holds; you never do (one urgent `stop-rule`

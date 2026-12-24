@@ -36,6 +36,7 @@ back. [judgment]
     2.7 s push through the door; Penderecki dust settles into a garden in
     about 4 s; Benno title rises in about 3.7 s; ARTIS starfield on the
     first frame)
+    Only ARTIS meets 2.5 s; the times of about 4 s miss it.
 4. Chapters: are there at least 3 distinct places, rooms or chapters to
    move through, each with its own name shown? (Penderecki 7 rooms; ARTIS 7
    scales; Benno 6 chapters; Monet film 3 chapters plus 4 statements;
@@ -84,12 +85,12 @@ back. [judgment]
 15. Control of time: can every film, reading or long part be skipped, paused
     or moved past? (Monet Skip; Benno pause and space bar; ARTIS Continue
     and scroll; Penderecki arrows between rooms)
-16. Sound: where a room, journey or testimony is told, is there sound made
-    for it, heard only after a press on a control that names it, with a
-    visible way to stop it?
-    (Penderecki play button and track list; ARTIS slider with mute; Benno
-    bars; Monet 'Sound on' and dots; an event listing such as Eclipse Trio
-    may be silent)
+16. Sound: where a room, journey or testimony is told, is there the client's own
+    sound (no generated music; else silent), heard only after a press on
+    a control that names it, with a visible way to stop it? (Penderecki
+    play button and track list; ARTIS slider with mute; Benno bars;
+    Monet 'Sound on' and dots; an event listing such as Eclipse Trio may
+    be silent)
 17. Words for the record: can the facts be read as text, not only watched?
     (Benno script page per chapter; Monet title, year, size and story; ARTIS
     side cards; Penderecki quote drawer; Eclipse Trio type and visibility)

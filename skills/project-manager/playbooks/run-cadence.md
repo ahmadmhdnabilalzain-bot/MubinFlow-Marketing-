@@ -72,9 +72,8 @@ week's holidays, and queue the Monday briefs.
   [judgment].
 - Nothing changed: still send the short form (three lines); silence
   reads as a problem.
-- Ramadan: shift the daily check to 09:30 and the digest to 10:00;
-  hours are reduced by two a day for private sector staff, so book
-  review slots early in the day [S1].
+- Ramadan: agent checks keep their times; the client's staff have two
+  hours less a day, so put client asks and approvals early [S1].
 
 ## Quality gate
 

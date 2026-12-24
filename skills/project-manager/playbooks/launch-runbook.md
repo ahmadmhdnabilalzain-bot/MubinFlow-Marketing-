@@ -46,40 +46,42 @@ Tracks the status of (does not read): `campaign-build`,
    **Choose the hour, not only the day.** Two checks before the hour
    is fixed: (a) when the audience is awake and reachable in this
    period (Ramadan: evening and late-night peaks; summer; school
-   days); (b) when the people who watch the first 24 hours are working,
-   with their own reduced Ramadan hours. The go-live hour must satisfy
-   both, or the plan shows the gap and the watch handover (who watches
-   which hours, named, with the time of hand-over). Reason: a launch at
-   the wrong hour spends the first measured hours on an audience that
-   is not there and leaves no one watching. Read
-   [working week](../../uae-market/working-week.md) and
-   [UAE, Ramadan](../uae.md#ramadan). Worked case, outside Ramadan: a
+   days); (b) when the client's own people who answer enquiries are
+   working, with their reduced Ramadan hours (agents run at any hour).
+   The go-live hour must satisfy both, or the plan shows the gap and who
+   at the client answers which hours. Reason: a launch at the wrong hour
+   spends the first measured hours on an audience that is not there and
+   leaves no one watching. Read [working
+   week](../../uae-market/working-week.md) and [UAE,
+   Ramadan](../uae.md#ramadan). Worked case, outside Ramadan: a
    school-term campaign for parents set live at 06:00 because the
-   team starts at 07:00 reaches parents before the school run, but the
-   team is not in; move it to 07:30 or name an early watcher, and
-   judge the first count against the hours that were live [judgment].
-   **Time from own data.** Set each channel's time by these steps
-   (worked case: [Dubai grocery push](
-../library/worked-examples/dubai-grocery-push-hour.md)):
+   client's desk starts at 07:00 reaches parents before the school run,
+   but the desk is not in; the client moves it or staffs the hour, and judge the
+   first count against the hours that were live [judgment]. **Time from
+   own data.** Set each channel's time by these steps (worked case:
+   [Dubai grocery push](
+   ../library/worked-examples/dubai-grocery-push-hour.md)):
    1. Pull four weeks of the client's own sends, orders or sessions
       by hour; in Ramadan use the Ramadan weeks only.
    2. For every channel (push, paid start, public opening) pick two possible
-      windows and test them on the client's list or history before the full
-      send. Done when a test is planned with its read time.
+      windows and the client tests them on its own list or history before its
+      full send. Done when a test is planned with its read time.
    3. Write the chosen time as an assumption until the test is read.
    4. A vendor's "best time" figure is a starting hypothesis only: it
       can pick a window to test, and is never promised.
    5. No channel starts in the audience's quietest hours. The
       agency's working window for messages is a limit, not a target.
-7. **Launch hour: production check on the live address.** Staging
+7. **Launch hour: production check on the live address.** For a website
+   these are the client's own checks, listed in the guide (we host
+   nothing); for ads the Marketing Analyst checks. Staging
    passing is not the live site passing. The web developer's `qa-report`
    and `landing-page-build` are staging evidence; they are not this
    check. On the live URL, in this order: the page loads in every
    chosen language on a phone; a real form submission lands in the inbox of
    the person who answers, with its source; the tags fire once; no
    "keep out of search" setting or staging address survives; redirects,
-   consent banner and thank-you page work. Done when the web developer
-   and the Marketing Analyst each sign the live result with the time.
+   consent banner and thank-you page work. Done when the client
+   confirms each result with the time.
 8. **T+0 to T+3: watch.** Check the first hours for delivery, spend
    pacing and lead routing; second check at 24 hours; third at 72
    hours. Done when the PPC Specialist and Marketing Analyst confirm
@@ -117,7 +119,7 @@ window and what it can and cannot tell. Next check at 72 hours and at
 - Lead routing untested: no-go; a lead that nobody answers wastes the
   budget the plan was written to protect.
 - Date before a long weekend: launch earlier in the week so that
-  problems are fixable while staff are present ([UAE](../uae.md)).
+  problems are fixable while the client's staff are present ([UAE](../uae.md)).
 - Client requests a launch on the eve of Eid or a closed day: show the
   response-time cost; propose the next working day.
 - Capacity-limited business (Daleel in summer): set budget caps to the
@@ -134,7 +136,7 @@ Worked case in [Sahaab permit chain](../examples/sahaab-permit-chain.md).
 
 ## Failure modes
 
-- Launching on a Friday afternoon with nobody to fix errors.
+- Launching on a Friday afternoon with nobody at the client to act.
 - Testing in a staging environment but not the live tags.
 - Budget set to the full monthly figure on day one with no pacing.
 - Nobody owns the 24-hour check.
