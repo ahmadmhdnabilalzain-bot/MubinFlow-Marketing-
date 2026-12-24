@@ -18,6 +18,18 @@ const FILM = /\.(mp4|webm|mov)$/i;
 const STILL = /\.(webp|avif|jpe?g|png)$/i;
 const LIVE = /getContext\(\s*['"](webgl2?|experimental-webgl)|WebGLRenderer/;
 const list = (v) => (Array.isArray(v) ? v : []);
+const CODE = /\.(m?js|html)$/i;
+const MODEL = /\.(glb|gltf)$/i;
+
+/** Live 3D is a WebGL scene showing a real model: a glTF file of the
+ * build that its pages or scripts name. A colour field drawn by a shader
+ * is not one (5bb, 5bc). */
+export function liveModel(files) {
+  const code = files.filter((f) => CODE.test(f))
+    .map((f) => fs.readFileSync(f, 'utf8'));
+  return code.some((t) => LIVE.test(t)) && files.filter((f) => MODEL.test(f))
+    .some((f) => code.some((t) => t.includes(path.basename(f))));
+}
 
 /** The further pages a design may name; the opening page always counts. */
 function pageProblems(pages) {
@@ -137,10 +149,9 @@ export function planFromRecords(order, dir) {
   const problems = [];
   const routes = choice.routes.map(({ kind, why }) => {
     if (kind === 'live-3d') {
-      if (!all.some((f) => /\.(m?js|html)$/i.test(f)
-        && LIVE.test(fs.readFileSync(f, 'utf8')))) {
+      if (!liveModel(all)) {
         problems.push('website-build: the design says live-3d and the build '
-          + 'holds no WebGL scene');
+          + 'holds no WebGL scene of a real model');
       }
       return { kind, why };
     }

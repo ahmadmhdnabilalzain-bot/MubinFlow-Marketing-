@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8aac00d5f7",
+   "hash":"37a8325ab6",
    "tags":[
-   "page","block","client","props","budget","every","json","kind"
+   "page","client","block","props","budget","every","json","kind"
   ],"sections":[
    [11,1,"Web blocks"],
    [18,2,"How a block is placed"],
@@ -12,14 +12,14 @@
   ]},
   {"file":
    "background.md",
-   "hash":"1584b71214",
+   "hash":"45982a1758",
    "tags":[
-   "default","values","words","frame","bolt","border","integer","mount's"
+   "default","values","bolt","border","picture","frame","integer","words"
   ],"sections":[
    [1,1,"Web blocks: background"],
    [5,2,"bg-liquid"],
-   [26,2,"bg-retro"],
-   [48,2,"electric"]
+   [12,2,"bg-retro"],
+   [34,2,"electric"]
   ]},
   {"file":
    "camera.md",
@@ -43,10 +43,10 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"0fdc6e8a40",
+   "hash":"37c64e8775",
    "tags":[
-   "number","string","integer","scale","colour1","colour2","intensity",
-   "maxdpr"
+   "number","string","integer","scale","boolean","product","colour1",
+   "colour2"
   ],"sections":[
    [1,1,"Web block props and enums"],
    [7,2,"alpha-loop"],
@@ -60,39 +60,35 @@
    [81,2,"distort-effects"],
    [87,2,"distort-feedback"],
    [96,2,"embed-target"],
-   [108,2,"env-scene"],
-   [117,2,"explode-product"],
-   [127,2,"gallery-fx"],
-   [136,2,"glow-surfaces"],
-   [144,2,"hls-film"],
-   [152,2,"image-look"],
-   [175,2,"layer-stack"],
-   [182,2,"mark-3d"],
-   [189,2,"msdf-text"],
-   [199,2,"paper-fx"],
-   [208,2,"particle-form"],
-   [220,2,"portal-scene"],
-   [228,2,"post-grade"],
-   [236,2,"scene-sequence"],
-   [245,2,"scene-variables"],
-   [257,2,"screen-device"],
-   [266,2,"shader-extra"],
-   [277,2,"shader-fabric"],
-   [288,2,"shader-light"],
-   [300,2,"shader-lines"],
-   [314,2,"shader-particles"],
-   [328,2,"shader-pattern"],
-   [340,2,"shader-ripples"],
-   [354,2,"shader-sky"],
-   [365,2,"shader-solid"],
-   [377,2,"shader-vortex"],
-   [389,2,"shader-water"],
-   [401,2,"shader-waves"],
-   [415,2,"site-utils"],
-   [422,2,"style-system"],
-   [428,2,"text-marks"],
-   [436,2,"text-preset"],
-   [444,2,"ui-motion-piece"]
+   [108,2,"explode-product"],
+   [118,2,"gallery-fx"],
+   [127,2,"glow-surfaces"],
+   [135,2,"hls-film"],
+   [143,2,"image-look"],
+   [166,2,"layer-stack"],
+   [173,2,"mark-3d"],
+   [180,2,"msdf-text"],
+   [190,2,"paper-fx"],
+   [199,2,"particle-form"],
+   [210,2,"portal-scene"],
+   [218,2,"post-grade"],
+   [226,2,"scene-sequence"],
+   [235,2,"scene-variables"],
+   [247,2,"screen-device"],
+   [256,2,"shader-extra"],
+   [267,2,"shader-fabric"],
+   [278,2,"shader-light"],
+   [289,2,"shader-lines"],
+   [303,2,"shader-particles"],
+   [317,2,"shader-pattern"],
+   [329,2,"shader-ripples"],
+   [343,2,"shader-vortex"],
+   [355,2,"shader-waves"],
+   [367,2,"site-utils"],
+   [374,2,"style-system"],
+   [380,2,"text-marks"],
+   [388,2,"text-preset"],
+   [396,2,"ui-motion-piece"]
   ]},
   {"file":
    "form.md",
@@ -105,7 +101,7 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"8dffaa23e2",
+   "hash":"8415439673",
    "tags":[
    "default","values","string","bytes","motion","package","budget",
    "fallback"
@@ -113,17 +109,17 @@
    [1,1,"Web blocks: interact"],
    [5,2,"audio-bed"],
    [30,2,"cursor-piece"],
-   [54,2,"glow-surfaces"],
-   [77,2,"lanyard"],
-   [84,2,"live-cursors"],
-   [110,2,"loader-intro"],
-   [131,2,"micro-tactile"],
-   [153,2,"paper-fx"],
-   [179,2,"scene-events"]
+   [53,2,"glow-surfaces"],
+   [76,2,"lanyard"],
+   [83,2,"live-cursors"],
+   [109,2,"loader-intro"],
+   [130,2,"micro-tactile"],
+   [152,2,"paper-fx"],
+   [178,2,"scene-events"]
   ]},
   {"file":
    "layers.md",
-   "hash":"29515c11fa",
+   "hash":"a5a80d0b0a",
    "tags":[
    "default","frame","values","effects","layers","number","picture",
    "canvas"
@@ -177,7 +173,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"de12fb0e2b",
+   "hash":"2d7fd11b79",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -188,25 +184,25 @@
   ]},
   {"file":
    "scene.md",
-   "hash":"fe3e4a170b",
+   "hash":"a61139e75e",
    "tags":[
-   "default","string","model","values","frame","needs","picture","text"
+   "default","model","picture","string","values","needs","frame","page"
   ],"sections":[
    [1,1,"Web blocks: scene"],
    [5,2,"atmos-hero"],
    [23,2,"clip-scrub"],
    [47,2,"env-scene"],
-   [74,2,"explode-product"],
-   [101,2,"fluid-ink"],
-   [122,2,"fx-piece"],
-   [142,2,"globe"],
-   [149,2,"ktx2-model"],
-   [168,2,"msdf-text"],
-   [198,2,"portal-scene"],
-   [223,2,"post-grade"],
-   [245,2,"sdf-solid"],
-   [252,2,"shatter-shards"],
-   [273,2,"strands-hair"]
+   [54,2,"explode-product"],
+   [81,2,"fluid-ink"],
+   [88,2,"fx-piece"],
+   [108,2,"globe"],
+   [115,2,"ktx2-model"],
+   [134,2,"msdf-text"],
+   [164,2,"portal-scene"],
+   [189,2,"post-grade"],
+   [211,2,"sdf-solid"],
+   [218,2,"shatter-shards"],
+   [239,2,"strands-hair"]
   ]},
   {"file":
    "scroll.md",
@@ -247,7 +243,7 @@
   ]},
   {"file":
    "shaders.md",
-   "hash":"19ecdb4216",
+   "hash":"32605f8539",
    "tags":[
    "default","values","shaders","string","number","still","palette",
    "frame"
@@ -256,17 +252,17 @@
    [5,2,"scene-variables"],
    [41,2,"shader-aurora"],
    [76,2,"shader-extra"],
-   [104,2,"shader-fabric"],
-   [135,2,"shader-light"],
-   [166,2,"shader-lines"],
-   [202,2,"shader-particles"],
-   [237,2,"shader-pattern"],
-   [268,2,"shader-ripples"],
-   [303,2,"shader-sky"],
-   [334,2,"shader-solid"],
-   [365,2,"shader-vortex"],
-   [396,2,"shader-water"],
-   [428,2,"shader-waves"]
+   [103,2,"shader-fabric"],
+   [134,2,"shader-light"],
+   [165,2,"shader-lines"],
+   [201,2,"shader-particles"],
+   [236,2,"shader-pattern"],
+   [267,2,"shader-ripples"],
+   [302,2,"shader-sky"],
+   [309,2,"shader-solid"],
+   [316,2,"shader-vortex"],
+   [347,2,"shader-water"],
+   [353,2,"shader-waves"]
   ]},
   {"file":
    "style.md",
@@ -293,13 +289,14 @@
   ]},
   {"file":
    "type.md",
-   "hash":"90843b17c8",
+   "hash":"88a8acb9d0",
    "tags":[
-   "default","word","string","values","form","number","path","headline"
+   "default","values","string","number","word","form","headline",
+   "scatter"
   ],"sections":[
    [1,1,"Web blocks: type"],
    [5,2,"particle-form"],
-   [35,2,"text-preset"]
+   [33,2,"text-preset"]
   ]},
   {"file":
    "ui.md",

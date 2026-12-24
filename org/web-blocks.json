@@ -993,8 +993,6 @@
               "rope",
               "squish",
               "cloth",
-              "fluid-smoke",
-              "ink-fluid",
               "ascii-field",
               "magnet-lines",
               "dot-grid-warp",
@@ -2418,9 +2416,8 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, landscape, text or colour laid",
-        "over one canvas with blend modes, masks and effect",
-        "passes."
+        "Layers of picture, video, text or colour laid over one",
+        "canvas with blend modes, masks and effect passes."
       ],
       "props": {
         "type": "object",
@@ -2464,31 +2461,13 @@
                     "image",
                     "video",
                     "text",
-                    "solid",
-                    "scene"
+                    "solid"
                   ]
                 },
                 "colour": {
                   "type": "string",
                   "default": "#10151c",
                   "pattern": "^#[0-9a-fA-F]{6}$"
-                },
-                "scene": {
-                  "type": "string",
-                  "default": "env-scene",
-                  "enum": [
-                    "env-scene"
-                  ]
-                },
-                "family": {
-                  "type": "string",
-                  "default": "sky",
-                  "enum": [
-                    "sky",
-                    "coast",
-                    "dunes",
-                    "terrain"
-                  ]
                 },
                 "effect": {
                   "type": "string",
@@ -3282,9 +3261,8 @@
       "kind": "mount",
       "mount": "mountParticleForm",
       "what": [
-        "Particles that form a word or an SVG path (shaped at",
-        "build time; a set path wins over the word), scatter from",
-        "the pointer and flow home."
+        "Particles that form a word (lettering only, shaped at",
+        "build time), scatter from the pointer and flow home."
       ],
       "props": {
         "type": "object",
@@ -3292,11 +3270,6 @@
           "word": {
             "type": "string",
             "default": "دبي"
-          },
-          "path": {
-            "type": "string",
-            "default": "",
-            "maxLength": 6000
           },
           "colour": {
             "type": "string",
@@ -4538,21 +4511,19 @@
       "kind": "mount",
       "mount": "extraMountShader",
       "what": [
-        "Full-frame WebGL2 shaders: metaballs, colour panels, dot",
-        "orbits, a pulsing border and faceted smoke."
+        "Full-frame WebGL2 shaders: colour panels, dot orbits and",
+        "a pulsing border."
       ],
       "props": {
         "type": "object",
         "properties": {
           "shader": {
             "type": "string",
-            "default": "melt-metaballs",
+            "default": "slide-colour-panels",
             "enum": [
-              "melt-metaballs",
               "slide-colour-panels",
               "grid-dot-orbit",
-              "frame-pulsing-border",
-              "facet-gem-smoke"
+              "frame-pulsing-border"
             ]
           },
           "speed": {
@@ -4721,8 +4692,7 @@
             "enum": [
               "searchlight-sweep",
               "louver-laser",
-              "solar-flare",
-              "ember-plume"
+              "solar-flare"
             ]
           },
           "speed": {
@@ -5576,10 +5546,8 @@
         "properties": {
           "shader": {
             "type": "string",
-            "default": "swell-layers",
+            "default": "cymatic-plate",
             "enum": [
-              "swell-layers",
-              "dune-bands",
               "cymatic-plate"
             ]
           },
@@ -5631,12 +5599,6 @@
             "default": "",
             "enum": [
               "",
-              "swell-layers-rose",
-              "swell-layers-lagoon",
-              "swell-layers-dune",
-              "dune-bands-dune",
-              "dune-bands-rose",
-              "dune-bands-night",
               "cymatic-plate-cool",
               "cymatic-plate-lagoon",
               "cymatic-plate-dune"

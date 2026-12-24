@@ -74,14 +74,23 @@ export const shownCards = (order: string): string[] => JSON.parse(
 export function designSaid(q: { unit: string; task: string;
   model: string }) {
   let last = "";
+  // the product's model stands in one section that may show it (5bb)
+  const screen = /Product screens \(real, shown unaltered\): ([^,.\n]+)/
+    .exec(q.task)?.[1]?.trim();
+  let shown = false;
   const sections = [...q.task.matchAll(/^section \d+: .*may use: (.+?)"?$/gm)]
     .map((m) => {
       const can = m[1]!.trim().split(" ");
+      if (!shown && screen && screen !== "none" && can.includes("object")) {
+        shown = true;
+        last = "object";
+        return { layout: last, screen };
+      }
       last = can.find((l) => l !== last) ?? can[0]!;
       return { layout: last, screen: null };
     });
   const said = q.unit === "system" ? { ground: "dark", accent: "#C9A227",
-    scene: "shader-light", css: "" } : q.unit === "design-pass" ? { faults: [] }
+    scene: "none", css: "" } : q.unit === "design-pass" ? { faults: [] }
     : { hero: "type", heroScreen: null, sections, css: "" };
   return { text: JSON.stringify(said), model: q.model, costUsd: 0 };
 }

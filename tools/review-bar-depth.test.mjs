@@ -32,7 +32,7 @@ function world(depth, files = {}, records = []) {
 const faults = (w) => builtDepthProblems(w.order, w.file);
 
 test('planted: a flat build is refused whatever was declared', () => {
-  for (const [depth, miss] of [['live-3d', /WebGL scene/],
+  for (const [depth, miss] of [['live-3d', /WebGL scene of a real model/],
     ['film', /no film/], ['pre-made-3d', /rendered from a model/]]) {
     assert.match(faults(world(depth)).join(' '), miss, depth);
   }
@@ -40,7 +40,13 @@ test('planted: a flat build is refused whatever was declared', () => {
 
 test('each declared depth passes on a build that carries it', () => {
   assert.deepEqual(faults(world('live-3d', {
-    'js/scene.js': "c.getContext('webgl2');" })), []);
+    'js/scene.js': "c.getContext('webgl2'); load('m.glb');",
+    'm.glb': 'a supplied model' })), []);
+  // a shader's colour field alone, or a model never loaded, is not depth
+  for (const files of [{ 'js/scene.js': "c.getContext('webgl2');" },
+    { 'js/scene.js': "c.getContext('webgl2');", 'm.glb': 'unused' }]) {
+    assert.match(faults(world('live-3d', files)).join(' '), /real model/);
+  }
   assert.deepEqual(faults(world('film', { 'media/a.mp4': 'film',
     'index.html': '<video src="media/a.mp4"></video>' })), []);
   const made = (put) => ({ artifact: 'website-images', kind: 'make',

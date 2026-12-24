@@ -58,11 +58,11 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (29): aero-arrow, custom-pointer, bit-arrow,
+- cursor:string="silky", one of (27): aero-arrow, custom-pointer, bit-arrow,
   ghost, silky, swirl, stardust, pixel-trail, dot-trail, text-flag,
   click-burst, shockwave, flashlight, particle-web, rope, squish, cloth,
-  fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp, crosshair,
-  dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail, variable-type
+  ascii-field, magnet-lines, dot-grid-warp, crosshair, dot-ring, figma,
+  magnetic, liquid-glass, liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -104,15 +104,6 @@ takes. A value outside a list is refused.
 - fragment:string="scene.frag"
 - fallback:string="#e9d3a6"
 - loop:number=8
-
-## env-scene
-
-- family:sky|coast|dunes|terrain="sky"
-- time:dawn|noon|dusk|night="noon"
-- accent:string="#2b3fff"
-- rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"
-- finish:matte|satin|gloss|chrome|frosted|brushed="satin"
-- seed:number=1
 
 ## explode-product
 
@@ -208,7 +199,6 @@ takes. A value outside a list is refused.
 ## particle-form
 
 - word:string="دبي"
-- path:string=""
 - colour:string="#ffffff"
 - size:number=1.5
 - radius:number=60
@@ -265,8 +255,8 @@ takes. A value outside a list is refused.
 
 ## shader-extra
 
-- shader:melt-metaballs | slide-colour-panels | grid-dot-orbit |
-  frame-pulsing-border | facet-gem-smoke="melt-metaballs"
+- shader:slide-colour-panels | grid-dot-orbit |
+  frame-pulsing-border="slide-colour-panels"
 - speed:number=1
 - scale:number=1
 - intensity:number=1
@@ -287,8 +277,7 @@ takes. A value outside a list is refused.
 
 ## shader-light
 
-- shader:searchlight-sweep | louver-laser | solar-flare |
-  ember-plume="searchlight-sweep"
+- shader:searchlight-sweep | louver-laser | solar-flare="searchlight-sweep"
 - speed:number=1
 - scale:number=1
 - intensity:number=1
@@ -351,29 +340,6 @@ takes. A value outside a list is refused.
   pond-rings-rose, rain-glass-night, rain-glass-lagoon, rain-glass-warm,
   heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
 
-## shader-sky
-
-- shader:dawn-sky | stellar-sky | mist-horizon | arc-horizon="dawn-sky"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-solid
-
-- shader:crystal-hopper | origami-fold | fresnel-lens |
-  frost-glaze="crystal-hopper"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
 ## shader-vortex
 
 - shader:spiral-vortex | bloom-vortex | kelvin-shear |
@@ -386,21 +352,9 @@ takes. A value outside a list is refused.
 - colour1:string="#3a2f6b"
 - colour2:string="#d9822b"
 
-## shader-water
-
-- shader:caustic-lagoon | depth-lagoon | wave-tank | ribbon-wave |
-  mercury-pool | oil-film | lava-lamp | ink-marble="caustic-lagoon"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
 ## shader-waves
 
-- shader:swell-layers|dune-bands|cymatic-plate="swell-layers"
+- shader:cymatic-plate="cymatic-plate"
 - speed:number=1
 - scale:number=1
 - intensity:number=1
@@ -408,9 +362,7 @@ takes. A value outside a list is refused.
 - pointer:off|follow|hold="off"
 - colour1:string="#3a2f6b"
 - colour2:string="#d9822b"
-- look:string="", one of (10): , swell-layers-rose, swell-layers-lagoon,
-  swell-layers-dune, dune-bands-dune, dune-bands-rose, dune-bands-night,
-  cymatic-plate-cool, cymatic-plate-lagoon, cymatic-plate-dune
+- look: | cymatic-plate-cool | cymatic-plate-lagoon | cymatic-plate-dune=""
 
 ## site-utils
 

@@ -130,11 +130,6 @@ scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 is always full; one column on a phone, two on a tablet, four on a desktop.
 props: three or more children, each one card; the first is the large one; give
 the cards no width of their own. Budget: 1.4 KB gzip. RTL: yes.
-- bg-liquid: A slow liquid background behind the words: metaballs, a ferrofluid,
-or metal paint that fills the mount's own words. props:
-kind:metaballs|ferro|metal="metaballs", seed:integer=7 draws behind the words;
-give the mount a min-height and keep the words short. Budget: 7.0 KB gzip. RTL:
-yes.
 - bg-retro: A retro screen behind the words: CRT glass, a radar scope, grey
 glyph columns or a dithered field that loops without a seam. props:
 kind:crt|radar|glyphs|dither="crt", intensity:number=0.8, cell:integer=3 draws
@@ -180,7 +175,7 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 29 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 27 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -206,9 +201,6 @@ min-height. Budget: 3.5 KB gzip. RTL: yes.
 prop names, kept in the build's handoff folder for the client's developer; the
 page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
 Budget: 3.0 KB gzip. RTL: yes.
-- env-scene: A real-time three.js world behind text, lit by a chosen rig and
-finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
-mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
 each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
@@ -221,9 +213,6 @@ words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
 class=fs-words> and <figure data-slot=id> holding one <img src alt width height>
 of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
-- fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
-sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
-force:number=1. Budget: 8.0 KB gzip. RTL: yes.
 - fx-piece: The order's pictures on moving cards, or falling light beams. props:
 name:tunnel|helix|tilt|beams="beams", colours:array=[]. Budget: 20.0 KB gzip.
 RTL: yes.
@@ -262,8 +251,8 @@ props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
 KTX2 textures fall back to the plain copy. props:
 url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, landscape, text or colour laid over one
-canvas with blend modes, masks and effect passes. props: <3 props in
+- layer-stack: Layers of picture, video, text or colour laid over one canvas
+with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
 <p> per text layer (the client's words), in layer order; a scene layer (scene
@@ -310,12 +299,12 @@ skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
 data-face=back; tear: the mount is the card with a stub on its start edge;
 corner: the mount is the sticker whose corner peels; props.flap is a grey or
 brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
-- particle-form: Particles that form a word or an SVG path (shaped at build
-time; a set path wins over the word), scatter from the pointer and flow home.
-props: <9 props in skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB
-gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only to
-form the brand's own word or mark (the `word` prop) or the content; particles
-never fill a section as a field (owner ban 4se).
+- particle-form: Particles that form a word (lettering only, shaped at build
+time), scatter from the pointer and flow home. props: <8 props in
+skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB gzip. RTL: yes. Rule:
+Place it only when the concept asks for it, and only to form the brand's own
+word or mark (the `word` prop) or the content; particles never fill a section as
+a field (owner ban 4se).
 - path-scrub: A line drawn down the page through its milestones as the visitor
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
@@ -361,9 +350,9 @@ RTL: yes.
 and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
 its GLSL source is kept in the build. props: brief:string="Warm light moving
 across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
-- shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits,
-a pulsing border and faceted smoke. props: <7 props in
-skills/web-blocks/enums.md#shader-extra>. Budget: 36.5 KB gzip. RTL: yes.
+- shader-extra: Full-frame WebGL2 shaders: colour panels, dot orbits and a
+pulsing border. props: <7 props in skills/web-blocks/enums.md#shader-extra>.
+Budget: 36.5 KB gzip. RTL: yes.
 - shader-fabric: A full-frame WebGL2 fabric shader. props: <8 props in
 skills/web-blocks/enums.md#shader-fabric>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-light: A full-frame WebGL2 light shader. props: <8 props in
@@ -376,14 +365,8 @@ skills/web-blocks/enums.md#shader-particles>. Budget: 31.0 KB gzip. RTL: yes.
 skills/web-blocks/enums.md#shader-pattern>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
 skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-sky: A full-frame WebGL2 sky shader. props: <8 props in
-skills/web-blocks/enums.md#shader-sky>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-solid: A full-frame WebGL2 solid shader. props: <8 props in
-skills/web-blocks/enums.md#shader-solid>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-vortex: A full-frame WebGL2 vortex shader. props: <8 props in
 skills/web-blocks/enums.md#shader-vortex>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-water: A full-frame WebGL2 water shader. props: <8 props in
-skills/web-blocks/enums.md#shader-water>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-waves: A full-frame WebGL2 waves shader. props: <9 props in
 skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:

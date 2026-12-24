@@ -14,7 +14,7 @@ import { docOf, sitePlanOf } from './inputs.mjs';
 import { uiWords } from './ui-words.mjs';
 import { orgFacts } from './org.mjs';
 import { themeOf } from './theme.mjs';
-import { SYSTEM, SCENE_WORLD } from './design.mjs';
+import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds, HELD } from './gate-rounds.mjs';
@@ -108,8 +108,6 @@ const sceneOf = (json, theme) => {
   if (s === 'shader-light') return { block: s, props: { shader:
     'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
     colour2: theme.accent } };
-  if (s === 'env-scene') return { block: s, props: { family: SCENE_WORLD,
-    time: 'night', accent: theme.accent, rig: 'moonlit', finish: 'matte' } };
   return null;
 };
 

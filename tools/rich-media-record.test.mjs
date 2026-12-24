@@ -56,7 +56,8 @@ test('a build that differs from the design is refused', () => {
   assert.match(film.problems.join('\n'), /no film file made for this order/);
   assert.match(film.problems.join('\n'), /no record of this order made/);
   const live = planFromRecords({ records: [design('live-3d')] }, site);
-  assert.match(live.problems.join('\n'), /holds no WebGL scene/);
+  assert.match(live.problems.join('\n'),
+    /holds no WebGL scene of a real model/);
   assert.equal(fs.existsSync(path.join(site, PLAN_FILE)), false);
 });
 

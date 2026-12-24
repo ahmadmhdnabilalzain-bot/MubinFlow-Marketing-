@@ -68,6 +68,21 @@ const docIn = (f: string, name: string, body: object) => {
 function filed(f: string, cmd: string, step?: string) {
   const o = readOrder(f);
   const add = (r: object) => { o.records = [...(o.records ?? []), r]; };
+  // 5bb: live 3D shows a real model; the client's product model is a
+  // model of the starters, filed on the order as their own
+  if (!o.productModel) {
+    const model = path.join(path.dirname(f), "product.glb");
+    fs.copyFileSync(path.resolve("skills/web-developer/templates/"
+      + "blender-products-starter/public/models/bottle.glb"), model);
+    o.productModel = { file: model };
+    // the model's poster: a picture of the product, filed the same way
+    const shot = path.join(path.dirname(f), "product-shot.jpg");
+    fs.copyFileSync(path.resolve("skills/web-developer/templates/"
+      + "cap-shaders-starter/public/posters/hero-desktop.jpg"), shot);
+    o.screenAssets = [{ id: "product-shot", product: "Demo cake",
+      file: shot }];
+    writeOrder(f, o);
+  }
   if (cmd === "council") {
     add(stamp({ artifact: "council-record" }));
     // the strategy chain's sign-offs the build needs: their seats are
@@ -141,7 +156,7 @@ const PAGE = [`<!doctype html>`,
 /** The design seat's recorded answer to which depth the site carries
  * (5bb): live 3D, which its design unit then asks the build for. */
 const RICH = JSON.stringify({ routes: [{ kind: "live-3d",
-  why: "warm light behind the cakes answers the visitor's cursor" }],
+  why: "the product is a shape the visitor turns" }],
   references: ["https://example.com/"] });
 
 /** What a tick threw while the walk went on, kept for the story. */
