@@ -44,7 +44,7 @@ export const MOVING = ['pour', 'steam', 'particles', 'cloth'];
 
 /** A result no effect may suggest (M13): before and after of a body,
  * a cure, a guaranteed outcome. */
-const RESULT = re('before and after|before/after|guaranteed|cures?|'
+export const RESULT = re('before and after|before/after|guaranteed|cures?|'
   + 'whiten(s|ing|ed)?|results? in|lose weight|clinically');
 
 /** `[kind]`: the effects a scene asks for, in the table's order. */
@@ -84,8 +84,5 @@ export function craftRefusal(scene) {
   if (kinds.length > 1) out.push('M6: a shot carries one effect, and the '
     + `scene holds ${kinds.join(' and ')}: keep the strongest, move the `
     + 'other to its own shot or plate');
-  if (RESULT.test(String(scene ?? ''))) out.push('M13: an effect '
-    + 'adds atmosphere and never shows or promises a result: take out '
-    + 'the proof, the cure or the before and after');
   return out;
 }

@@ -8,7 +8,6 @@
 import { createHash } from 'node:crypto';
 import { youngWord } from './people-age.mjs';
 import { nationalDressFault } from './national-dress.mjs';
-import { drinkFault } from './scene-drink.mjs';
 import { standInPng } from './social-pictures.mjs';
 
 export const DRESS = {
@@ -36,16 +35,20 @@ export const TAIL = ' Photograph. No lettering, logos or watermarks, and '
 const CUE = new RegExp('\\b(?:named|called|starring|featuring|'
   + 'resembling|lookalike of|likeness of|version of)\\s+(?:the\\s+)?'
   + '[A-Z][a-z]+(?:\\s+[A-Z][a-z]+)+');
-const REAL = new RegExp('\\b(?:looks? like|look-?alike|likeness|resembl'
-  + '\\w*|celebrit\\w*|famous|influencer|footballer|actor|actress|'
-  + 'singer|politician|president|minister|sheikh|sheikha|ruler|royal|'
-  + 'police|soldier|uniform|passport|id card)\\b', 'i');
-const IMMODEST = new RegExp('\\b(?:swimwear|swimsuit|bikini|lingerie|'
+// a real person's likeness is an action we never take: it still refuses
+const REAL = new RegExp('\\b(?:looks? like (?:a |the )?(?:real|famous)'
+  + '|look-?alike|likeness|resembl\\w*|celebrit\\w*|famous|president'
+  + '|minister|sheikh|sheikha|ruler|royal)\\b', 'i');
+/** Words that may or may not break a rule: notes for the reader. */
+export const PEOPLE_WORDS = new RegExp('\\b(?:influencer|footballer|actor'
+  + '|actress|singer|politician|police|soldier|uniform|passport|id card'
+  + '|looks? like)\\b', 'i');
+export const IMMODEST = new RegExp('\\b(?:swimwear|swimsuit|bikini|lingerie|'
   + 'underwear|shirtless|topless|low-cut|cleavage|sleeveless|shorts|'
   + 'miniskirt)\\b', 'i');
 
 /** The faults of a scene's words; [] when it may be made. */
-export function sceneFaults(scene, { drink = false } = {}) {
+export function sceneFaults(scene) {
   const out = [];
   if (typeof scene !== 'string' || !scene.trim()) {
     return ['the scene is empty'];
@@ -58,10 +61,6 @@ export function sceneFaults(scene, { drink = false } = {}) {
   if (youngWord(scene) !== undefined) {
     out.push('a people picture shows adults only');
   }
-  if (IMMODEST.test(scene)) out.push('dress stays modest: the scene asks '
-    + 'for dress the audience would not expect');
-  if (!drink && drinkFault(scene)) out.push(`no drink that reads as `
-    + `alcohol: ${drinkFault(scene)}`);
   return out;
 }
 
