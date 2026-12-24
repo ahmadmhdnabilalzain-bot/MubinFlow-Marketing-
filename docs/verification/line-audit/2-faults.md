@@ -86,14 +86,14 @@
   photos | same
 - docs/benchmarks/capability-gaps.md:77 | music bed, no condition | none in a
   client piece before the plan | music ruling
-- docs/benchmarks/capability-gaps.md:96 | Soul and Seedance | Nano Banana 3, then
-  Muse or Happy Wan | allowed models
-- docs/benchmarks/capability-gaps.md:148 | Seedance for pours | Muse or Happy Wan
-  | film models
+- docs/benchmarks/capability-gaps.md:96 | Soul and Seedance | Nano Banana 3,
+  then Muse or Happy Wan | allowed models
+- docs/benchmarks/capability-gaps.md:148 | Seedance for pours | Muse or Happy
+  Wan | film models
 - docs/benchmarks/capability-gaps.md:167 | film a real person | client's own
   footage or cut-away | no shoot
-- docs/benchmarks/capability-gaps-2.md:14 | ask the client to film | AI character
-  never in Emirati dress, or client footage | dress ruling
+- docs/benchmarks/capability-gaps-2.md:14 | ask the client to film | AI
+  character never in Emirati dress, or client footage | dress ruling
 - docs/benchmarks/capability-gaps-2.md:63 | ElevenLabs tracks, no condition |
   only once the agency plan is in place | music ruling
 - docs/benchmarks/capability-gaps-2.md:102 | Seedance or Veo | Muse or Happy Wan
@@ -108,3 +108,11 @@
   MSA, automated gate, never Emirati voice in ads | Arabic rulings
 - docs/benchmarks/capability-gaps-2.md:187 | named star not made | never
   generated; own photograph only | named-person ruling
+- docs/benchmarks/costacoffeeuae.md:94 | Seedance 2.5 image-to-video | Muse
+  Video 2 or Happy Wan | film models
+- docs/benchmarks/costacoffeeuae.md:103 | ElevenLabs music bed, no condition |
+  only once the agency plan is in place | music ruling
+- docs/benchmarks/costacoffeeuae.md:123 | Seedance handles fluid motion | Muse
+  or Happy Wan, review each take | film models
+- docs/benchmarks/costacoffeeuae.md:128 | English first; Arabic speech
+  unreliable | order sets language; formal, Arabic gate | 5bf, Arabic rulings
