@@ -20,19 +20,18 @@ growth section of [the account plan](../../templates/account-plan.md).
 3. Name the next step on the same logic: "the next gain is in
    Arabic-language search, where you have no coverage".
 4. Size it small first: a pilot with a stop rule and a result date.
-5. Price from the account's economics
-   ([account financials](../../frameworks/account-financials.md));
-   present options with a recommendation.
+5. Name the fixed-price package or a new order; no price is made by hand.
+   Present options with a recommendation.
 6. Time it: after a QBR, after a win, 60 to 90 days before renewal.
    Not during a complaint or an unpaid invoice.
 7. Ask the right person: the sponsor for scope and budget; finance for
-   terms. Put the ask in a one-page note
+   payment. Put the ask in a one-page note
    ([executive notes](executive-notes.md)).
 8. Record outcome and reason in the CRM ([CRM log](crm-log.md)).
 
 ## Types
 
-- Upsell: more of the same service, higher tier or volume.
+- Upsell: more of the same service, the larger package.
 - Cross-sell: a different service to the same client.
 - Expansion: a new brand, branch or market in the same group
   ([group clients](group-clients.md)).

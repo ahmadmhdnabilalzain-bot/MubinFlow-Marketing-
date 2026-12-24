@@ -2,6 +2,8 @@
 
 Advice only: we hold no meetings or calls with clients; updates are written in
 the client's app and email.
+Read this only to understand the client's culture; never arrange or run a
+meeting, call or WhatsApp.
 
 Verified: 2026-12-13
 
@@ -40,7 +42,7 @@ Treat both as starting hypotheses about a person, never a verdict.
    ([approvals](../../frameworks/approvals-trail.md)).
 7. After: send the written recap in English and, if the client uses it
    day to day, Arabic ([bilingual memo](../../frameworks/bilingual-memo.md))
-   within hours, not days. Thank the host on WhatsApp.
+   within hours, not days. Thank the host by email.
 
 ## Departures
 
