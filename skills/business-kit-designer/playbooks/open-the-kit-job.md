@@ -142,6 +142,7 @@ Set by the kit list and the client's answers.
 - Open from the kit list line by line: every kit sale. Misfit: a job
   with no signed identity, which waits for the logo service.
 - New order for extras: items beyond the plan. Misfit: a
-  client who drops an item; swap, never add free.
+  client who drops an item: no swap; they take the
+  listed plan or a lower listed one.
 - PDF, SVG, DOCX, PPTX, fonts and licences: the promised sources.
   Misfit: IDML of a client job or INDD, which are not promised.

@@ -135,8 +135,7 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Triage and qualify](playbooks/triage-qualify-enquiry.md): read when
-  an enquiry, form or booking arrives and you must qualify, redirect or
-  decline.
+  an enquiry, form or booking arrives and you must qualify, redirect or decline.
 - [Intake questions](playbooks/discovery-interview.md): read when
   reading the intake: ask once or assume.
 - [Lead a non-marketer](playbooks/lead-a-non-marketer.md): read when

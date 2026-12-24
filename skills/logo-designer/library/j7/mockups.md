@@ -32,10 +32,9 @@ Starting point: the scene is a picture or a model that already exists.
   with the mark set in afterwards.
 - A supplied 3D model with a record, rendered with the mark as its
   texture through `media_render` route `shot`.
-- No downloaded mock-up set: a ready-made scene is a stock picture and
-  a template (4sg); make the surface with one of the routes above.
-Depart to a paid set (needs the owner) only when a scene the client
-must see cannot be built any other way.
+- No downloaded mock-up set: a ready-made scene is a stock picture and a
+  template (4sg); make the surface with one of the routes above. Depart to a
+  simpler scene where no route can build the one asked; no ready-made set.
 Trap: a mock-up with photographs of real brands or real people puts
 their marks and likenesses in the deck. Use neutral scenes.
 Trap: a perfectly lit render makes weak contrast look fine. Reduce

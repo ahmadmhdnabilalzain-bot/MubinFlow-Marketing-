@@ -63,7 +63,7 @@ board is rented space. Work is the use made of the rights.
 
 ## Worked example
 
-Sadaf Motors (invented dealer) and Wadi Trails (invented hiking club)
-pair on "First Light": a monthly dawn drive-and-hike. Fit: audience 3,
-values 1, freedom from conflict 2 (score 5 of 9); redesign: swap the club for a
+Sadaf Motors (invented dealer) and Wadi Trails (invented hiking club) pair on
+"First Light": a monthly dawn drive-and-hike. Fit: audience 3, values 1,
+freedom from conflict 1 (score 5 of 9); redesign: swap the club for a
 larger outdoor retailer or stop. Activation: content plus a route app.

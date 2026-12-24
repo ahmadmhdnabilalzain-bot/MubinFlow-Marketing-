@@ -652,3 +652,23 @@ Line numbers are those of the text as read.
   included unless the buyer's sheet asks otherwise."; now "cinema included; a
   sheet that asks for 4K is told we do not supply it (5ay).". Why: films 720p
   or 1080p only, no 4K; contradicts L11.
+
+## Lead rulings after reading-7
+
+- skills/creative-director/examples/rimal-brand-guidelines.md burnt orange
+  replaced the client's green as core; the green stays first (4lu).
+
+## Fresh read of the mended pages
+
+- skills/creative-director/examples/rimal-brand-guidelines.md no templates; we
+  ship files.
+- skills/creative-director/frameworks/freelancers-studios-talent.md the agency
+  hires no one.
+
+- skills/creative-director/frameworks/handling-client-notes.md new pages
+  and languages read as free after payment; now a new order (4qy).
+
+## Page reading, part D
+
+- skills/creative-director/frameworks/ai-asset-direction.md upscaling was a
+  last step.

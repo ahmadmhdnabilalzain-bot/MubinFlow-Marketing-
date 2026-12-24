@@ -6,17 +6,16 @@ links hold.
 
 **Trigger:** the `content-calendar` (16 or 30 pieces, by package) and the
 `production-plan` of each film piece are signed. You write the final prompt of
-every
-voice line and music bed of a kind of piece (all the generated-footage
-reels, all the motion-graphics reels) in one run. Nothing is
+every voice line, and the brief of every music bed, of a kind of piece (all the
+generated-footage reels, all the motion-graphics reels) in one run. Nothing is
 generated or bought yet: audio is made once the plan is approved, and the
-client's approval of `agency-recommendation` is that gate.
-**Inputs:** the calendar rows and `production-plan` of the kind,
-`video-brief`, the final `copy-deliverable` (the order's languages),
-`creative-brief`, `brand-guidelines`, `arabic-brand-sheet` where a
-film speaks Arabic, the client's rights for any voice or track.
-**Output:** the voice and music rows the `generation-plan` carries for
-each piece: model, final prompt, length, settings, accept rows.
+client's approval of `agency-recommendation` is that gate. **Inputs:** the
+calendar rows and `production-plan` of the kind, `video-brief`, the final
+`copy-deliverable` (the order's languages), `creative-brief`,
+`brand-guidelines`, `arabic-brand-sheet` where a film speaks Arabic, the
+client's rights for any voice or track. **Output:** the voice and music rows
+the `generation-plan` carries for each piece: for voice the model, final
+prompt, length, settings and accept rows; for music the brief and its right.
 
 ## Steps
 
@@ -32,11 +31,10 @@ each piece: model, final prompt, length, settings, accept rows.
    the direction of the take, pronunciation notes for names and
    numbers. Done when each line fits its shot's seconds with room for
    the breath.
-4. Write the music prompt per piece or per series, as in
-   [music for the piece](music-for-the-piece.md), steps 1 to 3: the
-   job, mood words, instruments, tempo, energy shape, length plus a
-   tail, instrumental, and the route with its right. Done when each
-   fits the model's limit and its right is recorded.
+4. Write the music brief (no prompt) per piece or per series, as in [music for
+   the piece](music-for-the-piece.md), steps 1 to 3: the job, mood words,
+   instruments, tempo, energy shape, length plus a tail, instrumental, and the
+   route with its right. Done when each right is recorded.
 5. Write the sound lines of the muted version: what a viewer with no
    sound still gets ([sound off](sound-off-and-silence.md)). Done when
    every claim has a visible carrier.
@@ -50,7 +48,7 @@ each piece: model, final prompt, length, settings, accept rows.
 
 - A track offered by the client: record its right before any prompt.
 - A film with no speech: write the music and effects lines only.
-- Two pieces share a bed: one prompt, both piece ids on the row.
+- Two pieces share a bed: one track, both piece ids on the row.
 
 ## Failure modes
 

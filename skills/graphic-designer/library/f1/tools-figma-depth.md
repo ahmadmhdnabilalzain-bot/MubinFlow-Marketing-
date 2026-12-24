@@ -19,14 +19,14 @@ work.
 
 ## Plans
 
-- The Starter (free) plan: one team, one folder and three files at the
-  time of reading [S5114]. Plans and limits change; read the page
-  before promising a client work on the free tier. Dev Mode and
-  advanced sharing controls sit on paid plans: needs the owner [S5114].
-- Rule: do not build the agency's only copy of a client kit in a
-  free file you may have to delete to stay within limits; keep an
-  export of the kit (tokens as JSON, assets as SVG) in the client's
-  own project folder, never a public repository.
+- The Starter (free) plan: one team, one folder and three files at the time of
+  reading [S5114]. Plans and limits change; read the page before promising a
+  client work on the free tier. Dev Mode and advanced sharing controls sit on
+  paid plans, the client's own spend; nothing here needs the owner [S5114].
+- Rule: advise the client not to keep the only copy of a kit in a free file
+  they may have to delete to stay within limits; keep an export of the kit
+  (tokens as JSON, assets as SVG) in the client's own project folder, never a
+  public repository.
 
 ## Variables
 

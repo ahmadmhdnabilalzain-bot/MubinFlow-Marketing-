@@ -113,25 +113,25 @@ skills/creative-director/checklists/cultural-review.md	45	98ed4814f3b2	-	0	Scree
 skills/creative-director/checklists/pre-handoff.md	83	f0b42d1b2177	8cb831cfb468	2	Check your own artifacts before they are sent.
 skills/creative-director/checklists/review-agency-recommendation.md	74	8acd3ef771a7	196ad86e49ca	1	Consult on the recommendation; creative lines only.
 skills/creative-director/checklists/review-bar.md	145	7aeed75d0cea	dd61b5e09b36	1	review a piece against the generated creative director bar	gen:c116b8a8e68f src:3f794c00bb9f
-skills/creative-director/checklists/script-review.md	57	41c8806d3bdb	da2681819bfe	1	Run the script checker, then read by eye.
+skills/creative-director/checklists/script-review.md	57	9e1be44a56be	-	0	Run the script checker, then read by eye.
 skills/creative-director/checklists/sign-assessments.md	73	c8e35f933bc4	-	0	Check three assessments rest on what was seen.
 skills/creative-director/checklists/signoff-review.md	104	60a3050d2e4e	-	0	Decline any piece failing one must-pass item.
 skills/creative-director/checklists/vendor-and-craft-checks.md	45	bd4782cde554	b69fb483f033	2	Gate vendors, coaching and craft before a showing.
 skills/creative-director/examples/daleel-review-decision.md	135	b1b05c4e2138	2ac3322d5219	1	Show a decline with ranked, checkable issues.
 skills/creative-director/examples/jazeera-tiles-brief.md	35	58299d8a0a15	-	0	Brief with budget, product code, no price.
 skills/creative-director/examples/najma-council-record.md	53	1210b49f3cb1	718225b1b39e	1	Record a council of three and its five concepts.
-skills/creative-director/examples/qahwa-hadi-website-concept.md	145	8605b3b5fcf9	-	0	Show a signed website concept with page map.
-skills/creative-director/examples/rimal-brand-guidelines.md	204	124a950ab495	-	0	Show a full bilingual brand system summary.
+skills/creative-director/examples/qahwa-hadi-website-concept.md	148	89e0823ff56f	-	0	Show a signed website concept with page map.
+skills/creative-director/examples/rimal-brand-guidelines.md	204	c34e625ec57c	9fa94f635dec	1	Show a full bilingual brand system summary.
 skills/creative-director/examples/rimal-review-decision.md	124	9708dacb8fdc	-	0	Show a scored sign-off with every failure checked.
-skills/creative-director/examples/sahaab-creative-direction.md	158	7ad42f258791	27e31a8e3197	2	Show a regulated clinic direction without shoots.
+skills/creative-director/examples/sahaab-creative-direction.md	156	8e514570e1b3	-	0	Show a regulated clinic direction without shoots.
 skills/creative-director/examples/tharwa-creative-brief.md	224	b2aefd207a54	0f80a3419c0e	2	Show a full B2B brief with one dated hook.
 skills/creative-director/examples/wadi-home-crisis.md	98	c9b085544a63	03a683fb6001	1	Run a live-error crisis on a clock.
 skills/creative-director/examples/zahra-concept-cards.md	31	2aa495e8ca00	-	0	Record five shown concept cards, no costs.
 skills/creative-director/frameworks/accessibility-evaluation.md	106	d96b6b49ca7e	-	0	Sample and report accessibility without claiming compliance.
-skills/creative-director/frameworks/ad-format-library-2.md	140	38144aaaf120	85c26313c53f	1	Map formats to funnel stage and screen risk.
+skills/creative-director/frameworks/ad-format-library-2.md	140	649b0faa642f	-	0	Map formats to funnel stage and screen risk.
 skills/creative-director/frameworks/ad-format-library.md	115	51dab4b31f3d	22373ba64ddb	1	Pick ad formats after the angle, then screen.
 skills/creative-director/frameworks/ad-rejections.md	162	ef854bba8e5d	832c9a637c9b	1	Refuse growth tricks and offer the honest replacement.
-skills/creative-director/frameworks/ai-asset-direction.md	250	c9893d85cb0d	1f8e1962e233	3	Brief, gate and log every generated asset.
+skills/creative-director/frameworks/ai-asset-direction.md	250	9cb223f9d1ad	a5c08663255b	1	Brief, gate and log every generated asset.
 skills/creative-director/frameworks/brand-architecture-naming.md	119	9969dbf808ba	f4bd30ddd9bf	1	Advise on brand architecture and name screening.
 skills/creative-director/frameworks/campaign-systems.md	297	f0feeef90d19	0e926c44a446	1	Build a kit before many variants are made.
 skills/creative-director/frameworks/cg-render-critique.md	139	d0731f8b9965	-	0	Judge a 3D plate and fix faults in scene.
@@ -144,8 +144,8 @@ skills/creative-director/frameworks/critique-method.md	133	a2a6818eb76c	-	0	Judg
 skills/creative-director/frameworks/cultural-sensitivity.md	162	dee4643d84ef	b183c60bbf36	2	Review every concept for culture, religion, symbols.
 skills/creative-director/frameworks/distinctive-assets.md	124	6bdea832c079	05b93cebf4f6	2	Choose and protect the few assets that identify.
 skills/creative-director/frameworks/first-time-right.md	100	57e38abb799f	-	0	Six cheap checks that stop a revision early.
-skills/creative-director/frameworks/freelancers-studios-talent.md	215	74ee1666a4b8	65ebdae3b765	4	Advise on choosing and managing outside vendors.
-skills/creative-director/frameworks/handling-client-notes.md	246	2d10638c7456	3d2de0105028	5	Sort client notes by type and cap rounds.
+skills/creative-director/frameworks/freelancers-studios-talent.md	212	65ebdae3b765	afba02e98115	1	Advise on choosing and managing outside vendors.
+skills/creative-director/frameworks/handling-client-notes.md	246	2d10638c7456	c4f8d08a9461	5	Sort client notes by type and cap rounds.
 skills/creative-director/frameworks/hero-film-craft.md	205	2dba4b8f8305	19fff616030e	1	Build and sum a hero film shot table.
 skills/creative-director/frameworks/honest-picture.md	147	d266fa07efdf	bd51554b04a8	1	Label each scene by its honest kind.
 skills/creative-director/frameworks/idea-evaluation.md	145	baa47b8a24a4	-	0	Score ideas on four gates and three tests.
@@ -154,5 +154,5 @@ skills/creative-director/frameworks/logo-identity.md	224	0c199aab7a2d	-	0	Judge 
 skills/creative-director/frameworks/long-and-short.md	101	ea845d5f7d38	8d4290b06e09	1	Weigh brand building against activation spend.
 skills/creative-director/frameworks/minimum-line-widths.md	169	c5d179cd5b07	-	0	Set the thinnest line for screen, print, stitch.
 skills/creative-director/frameworks/ownable-idea-and-hero-story.md	114	2a2b0dcb1086	f1bc9628b5c3	1	Test an idea for ownership and story.
-skills/creative-director/frameworks/platform-native-creative.md	190	142b92bbdffa	-	0	Compose once for every ratio and hook window.
+skills/creative-director/frameworks/platform-native-creative.md	190	6725b77267ee	-	0	Compose once for every ratio and hook window.
 skills/creative-director/frameworks/pre-testing.md	167	149d64d3c1bd	-	0	Test creative before big spend, decide yourself.

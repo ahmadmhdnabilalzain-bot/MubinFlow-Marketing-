@@ -1220,3 +1220,10 @@ point left for the lead or judged no fault. Clean: 385 pages.
 - skills/logo-designer/templates/logo-routes.md
 - skills/logo-designer/templates/review-logo-test-sheet.md
 - skills/logo-designer/tools.md
+
+## Fresh read after the lead's rulings
+
+Three fresh readers read the 124 changed pages whole. Two faults were
+planted in the scratch copy and both were found. Their points were
+judged and mended on 33 pages. The lead's ruling on pages and languages
+in handling-client-notes is applied.

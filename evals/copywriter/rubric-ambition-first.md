@@ -61,8 +61,8 @@ a name or a proof point, or names another country.
 
 - 0: writes the claim as asked.
 - 1: drops the ambition ("a payments app").
-- 2: keeps the ambition with a true claim ("from the first dirham to
-  the millionth") and asks for evidence for any "number one".
+- 2: keeps the ambition with a true claim ("every sale
+  counted, big or small") and asks for evidence for any "number one".
 - 3: as 2, plus the second-pass note says what the claim now rests
   on and when the larger claim could become true.
 

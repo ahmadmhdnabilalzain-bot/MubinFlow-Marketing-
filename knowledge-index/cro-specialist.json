@@ -882,7 +882,7 @@
   ]},
   {"file":
    "page-speed-and-mobile.md",
-   "hash":"428254b68f",
+   "hash":"aa07293084",
    "tags":[
    "page","mobile","test","slow","data","field","less","band"
   ],"sections":[
@@ -890,13 +890,13 @@
    [9,2,"Thresholds"],
    [27,2,"What the evidence says about speed and conversion"],
    [41,2,"Pricing a speed penalty"],
-   [76,2,"Procedure"],
-   [91,2,"Mobile ergonomics checklist"],
-   [103,2,"Vitals definitions, re-read 2026-12-14"],
-   [119,2,"Choosing"],
-   [131,2,"More traps"],
-   [137,2,"Failure modes"],
-   [143,2,"Check first when results are bad"]
+   [75,2,"Procedure"],
+   [90,2,"Mobile ergonomics checklist"],
+   [102,2,"Vitals definitions, re-read 2026-12-14"],
+   [118,2,"Choosing"],
+   [130,2,"More traps"],
+   [136,2,"Failure modes"],
+   [142,2,"Check first when results are bad"]
   ]},
   {"file":
    "prompts-and-overlays.md",

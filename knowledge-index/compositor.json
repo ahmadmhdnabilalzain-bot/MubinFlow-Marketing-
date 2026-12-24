@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"678051d70b",
+   "hash":"42520edf11",
    "tags":[
    "reads","playbooks","framework","shot","work","checked","product",
    "pass"
@@ -149,9 +149,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"49c1ba9be0",
+   "hash":"bf7e28dd34",
    "tags":[
-   "tools","track","draft","work","agent","engine","file","finished"
+   "tools","track","work","draft","agent","engine","finished","host"
   ],"sections":[
    [1,1,"Tools of the compositor"],
    [10,2,"The edit bench (this repository)"],
@@ -210,9 +210,9 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"2437e7712d",
+   "hash":"0d8cf8abca",
    "tags":[
-   "frame","asset","right","edge","look","reads","written","cent"
+   "frame","asset","reads","right","edge","look","written","cent"
   ],"sections":[
    [1,1,"Checklist: reviewing a composite"],
    [11,2,"At normal speed, phone size"],
@@ -225,9 +225,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-composite-pass.md",
-   "hash":"c629371e26",
+   "hash":"4cb382f33d",
    "tags":[
-   "frames","generated","panel","reads","rejected","shots","tracked",
+   "frames","reads","generated","panel","rejected","shots","tracked",
    "patch"
   ],"sections":[
    [1,1,"Composite pass (composite-pass)"],
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "rimal-composite-pass.md",
-   "hash":"ab51b57c8a",
+   "hash":"b3c8841eb9",
    "tags":[
    "frames","cent","reads","label","rejected","generated","limit",
    "supplied"
@@ -391,10 +391,10 @@
   ]},
   {"file":
    "enlargement-and-added-frames.md",
-   "hash":"52646eeb3e",
+   "hash":"295a23c92c",
    "tags":[
-   "frames","face","enlargement","added","source","film","inserts",
-   "judgment"
+   "frames","face","enlargement","added","reads","source","film",
+   "inserts"
   ],"sections":[
    [1,1,"Enlargement and added frames"],
    [9,2,"When to use"],
@@ -425,10 +425,10 @@
   ]},
   {"file":
    "landmarks-and-the-dead.md",
-   "hash":"730b42454b",
+   "hash":"55594d3b83",
    "tags":[
-   "real","compliance","landmarks","reads","building","effect","face",
-   "owner"
+   "real","reads","compliance","landmarks","building","effect","face",
+   "never"
   ],"sections":[
    [1,1,"Framework: landmarks, and the likeness of the dead"],
    [9,2,"When to use"],
@@ -549,9 +549,9 @@
   ]},
   {"file":
    "phone-and-encode-test.md",
-   "hash":"13de67cd52",
+   "hash":"75e7420589",
    "tags":[
-   "band","encode","phone","test","master","blacks","cent","edge"
+   "band","encode","phone","test","master","reads","blacks","cent"
   ],"sections":[
    [1,1,"Framework: the encode and phone test"],
    [9,2,"When to use"],
@@ -581,7 +581,7 @@
   ]},
   {"file":
    "safe-areas-and-bands.md",
-   "hash":"ca7e36b0a8",
+   "hash":"2ff989df84",
    "tags":[
    "areas","cent","lines","edge","safe","broadcast","graphic","bands"
   ],"sections":[
@@ -610,9 +610,9 @@
   ]},
   {"file":
    "who-does-the-work.md",
-   "hash":"439238fde7",
+   "hash":"29ae0b28c6",
    "tags":[
-   "bench","work","frames","agent","reads","result","service","shot"
+   "bench","work","frames","reads","agent","result","service","shot"
   ],"sections":[
    [1,1,"Who does the work"],
    [9,2,"When to use"],
@@ -803,7 +803,7 @@
   ]},
   {"file":
    "qamar-matte-and-clean.md",
-   "hash":"1842cd3fe6",
+   "hash":"0f0c27a410",
    "tags":[
    "edge","model","reads","hand","wall","frame","matte","patch"
   ],"sections":[
@@ -832,7 +832,7 @@
   ]},
   {"file":
    "set-and-elements-job.md",
-   "hash":"abbe596642",
+   "hash":"69ef6daa1c",
    "tags":[
    "reads","elements","real","plate","camera","card","background",
    "claims"
@@ -902,16 +902,16 @@
   ]},
   {"file":
    "tools-open-code.md",
-   "hash":"dc92aceb24",
+   "hash":"8c534876f0",
    "tags":[
-   "model","opencv","alpha","ffmpeg","frames","here","python","default"
+   "opencv","alpha","ffmpeg","frames","model","python","default","green"
   ],"sections":[
    [1,1,"Open code: FFmpeg matte filters, OpenCV, Python, ComfyUI"],
    [11,2,"When to use"],
    [17,2,"FFmpeg"],
    [43,2,"OpenCV and Python"],
    [62,2,"ComfyUI and open models"],
-   [74,2,"Choosing"]
+   [73,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m9","files":[
@@ -945,16 +945,16 @@
   ]},
   {"file":
    "comfyui-repair.md",
-   "hash":"9306192ff1",
+   "hash":"6621701e06",
    "tags":[
-   "models","still","frame","image","mask","comfyui","hole","node"
+   "models","frame","image","mask","comfyui","hole","still","node"
   ],"sections":[
    [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
    [15,2,"What it is"],
    [25,2,"Inpaint"],
    [44,2,"Upscale"],
    [59,2,"Licences"],
-   [70,2,"Choosing"]
+   [69,2,"Choosing"]
   ]},
   {"file":
    "compositing-colour-viewing.md",
@@ -1064,7 +1064,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-returned-work.md",
-   "hash":"bf70865091",
+   "hash":"eb219d2fdb",
    "tags":[
    "returned","frame","frames","accept","numbers","check","note","reads"
   ],"sections":[
@@ -1097,9 +1097,9 @@
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"91d15b6a79",
+   "hash":"28ebb133f2",
    "tags":[
-   "face","generated","shot","rate","filmed","frames","resize","size"
+   "face","generated","shot","rate","filmed","frames","never","reads"
   ],"sections":[
    [1,1,"Playbook: brief enlargement and generated-footage repair"],
    [9,2,"Trigger"],
@@ -1131,7 +1131,7 @@
   ]},
   {"file":
    "clean-up-and-remove.md",
-   "hash":"1a44f06799",
+   "hash":"52650dc545",
    "tags":[
    "shot","patch","object","rung","still","check","frame","plate"
   ],"sections":[
@@ -1164,7 +1164,7 @@
   ]},
   {"file":
    "cut-out-a-subject.md",
-   "hash":"682f19113e",
+   "hash":"aa0318dfe3",
    "tags":[
    "edge","matte","shot","frame","plate","hair","background","hand"
   ],"sections":[
@@ -1181,9 +1181,9 @@
   ]},
   {"file":
    "deadline-clock.md",
-   "hash":"4021f0859f",
+   "hash":"b1079c94ee",
    "tags":[
-   "hour","shots","step","plate","repair","reserve","returns","rungs"
+   "hour","shots","step","never","plate","repair","reserve","returns"
   ],"sections":[
    [1,1,"Playbook: the deadline clock"],
    [9,2,"When to use"],
@@ -1216,7 +1216,7 @@
   ]},
   {"file":
    "glass-caustics-and-hero-finish.md",
-   "hash":"b0b33ed011",
+   "hash":"5e5039e713",
    "tags":[
    "bottle","glass","light","photographs","plate","step","caustics",
    "cent"
@@ -1237,7 +1237,7 @@
   ]},
   {"file":
    "graphics-over-film.md",
-   "hash":"c65c4852ce",
+   "hash":"588a9916ce",
    "tags":[
    "graphics","space","arabic","logo","screen","tracked","type","code"
   ],"sections":[
@@ -1272,7 +1272,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"1478ed7431",
+   "hash":"7c0889dfb2",
    "tags":[
    "shots","work","task","needs","product","frame","inserts","plate"
   ],"sections":[
@@ -1290,7 +1290,7 @@
   ]},
   {"file":
    "put-a-product-in-a-scene.md",
-   "hash":"420b3ad1b7",
+   "hash":"7bb4f80c9b",
    "tags":[
    "product","plate","shadow","shot","light","surface","generated",
    "label"
@@ -1377,7 +1377,7 @@
   ]},
   {"file":
    "track-and-attach.md",
-   "hash":"b66d460037",
+   "hash":"5defa8c674",
    "tags":[
    "track","frame","frames","shot","point","width","judgment","plate"
   ],"sections":[
@@ -1468,9 +1468,9 @@
  {"dir":"templates","files":[
   {"file":
    "composite-pass.md",
-   "hash":"9597457ef7",
+   "hash":"ee00ad8c31",
    "tags":[
-   "shot","count","signed","file","frame","frames","reads","work"
+   "shot","count","reads","signed","file","frame","frames","work"
   ],"sections":[
    [1,1,"Template: composite-pass"]
   ]}

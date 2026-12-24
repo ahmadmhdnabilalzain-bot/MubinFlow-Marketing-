@@ -5,6 +5,7 @@
 - Author: `project-manager`
 - Status: draft
 - Built from: `service-plan` v1
+- Sign-off: `account-manager`, not yet given
 
 - Route: logo
 - Week: 2027-W06

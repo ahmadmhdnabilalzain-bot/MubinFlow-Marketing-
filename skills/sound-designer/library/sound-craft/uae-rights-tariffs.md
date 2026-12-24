@@ -62,9 +62,8 @@ inside each range was not published in the summary.
 
 ## Who pays, by brief
 
-- A venue (cafe, gym, shop, hotel) plays background music: the venue
-  pays the tariff. The agency's music for that venue should say so in
-  the hand-off.
+- A venue (cafe, gym, shop, hotel) plays background music: the venue pays the
+  tariff. A piece handed to that venue says so in the hand-off.
 - A broadcaster airs an advert: the radio or TV channel pays on its
   revenue; the advertiser pays sync, master and talent fees to the
   right-holders directly [judgment].
@@ -97,8 +96,8 @@ inside each range was not published in the summary.
 
 ## Worked example, invented
 
-Barsha Bean Roastery (fictional), a cafe of 48 seats in Al Barsha,
-with a background playlist the agency curates.
+Barsha Bean Roastery (fictional), a cafe of 48 seats in Al Barsha, with a
+background playlist it curates itself.
 
 - Use: venue, playlist, no DJ. Range for restaurants and cafes: AED
   1,500 to 6,000 a year; exact figure from the CMO's schedule, not read.

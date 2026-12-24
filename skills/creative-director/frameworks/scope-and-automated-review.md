@@ -19,10 +19,10 @@ Arabic gate (4me) sit behind it. Scope in full:
 ## 1 UAE only
 
 The agency serves UAE businesses marketing in the UAE. Work for
-another country is declined in one line, then passed on:
+another country gets one kind line, and the UAE part goes on:
 
-> Outside the agency's scope: it serves UAE businesses marketing in
-> the UAE. Passed to the account manager, who will tell the client.
+> We work in the UAE, so we will carry on with the UAE part of your
+> request.
 
 Stays in scope: UAE residents of every nationality, in any language
 they read in the UAE; a UAE client's UAE campaign that mentions

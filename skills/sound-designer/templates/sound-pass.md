@@ -45,11 +45,10 @@ State the count of accents and the smallest gap between two in
 seconds. Beds: one row per place, with its crossfade in frames.
 
 ## Music
-The track: asset; source (client file, library, generated); model and
-prompt or plan, or the licence line; tempo in bpm measured, its method
-and its confidence; first beat frame; the cuts on a beat and the cuts
-off it with their distance in frames; start frame; tail; level in dB;
-right (plan row and use when generated, or licence line). When there is
+The track: asset; source (client file or library); the licence line; tempo in
+bpm measured, its method and its confidence; first beat frame; the cuts on a
+beat and the cuts off it with their distance in frames; start frame; tail;
+level in dB; right (licence line). When there is
 no music write "Not applicable:" and the reason.
 
 ## Mix

@@ -40,14 +40,14 @@ The five approved concepts of `website-concept` v1 (eight were written).
 - concept: drum-glow
 - route: picture-model
 - prompt: a roasting drum cut open to show a glowing bed of beans, sparks
-  of heat, deep copper glass, dark room, one small brass plate on the
-  drum reading "BATCH 07", wide framing with calm ground on the left
+  of heat, deep copper glass, dark room, one small plain brass plate on
+  the drum, no words, wide framing with calm ground on the left
 - model: Nano Banana 3
 - file: `concepts/drum-glow.png`
 - preview file: `previews/drum-glow.jpg`
 - size: 16:9, 2400 px long edge
-- words in the picture: BATCH 07
-- spelling: checked
+- words in the picture: none
+- spelling: Not applicable: no words
 
 ### Picture cup-layers
 - concept: cup-layers

@@ -29,10 +29,11 @@ measure clears one.
 2. **Source in the record.** The voice was made from a sample of a
    real person, a clone, or a prompt that describes one. A reference
    photo of a real person is a face source.
-3. **Output.** The viewer's report or the transcript says the voice
-   is the person's. A similarity score, where the host has one, is
-   a flag only: a low score is never consent and never clears.
-Any one is a stop until the consent row below is filled.
+3. **Output.** The viewer's report or the transcript says the voice is the
+   person's. A similarity score, where the host has one, is a flag only: a low
+   score is never consent and never clears. Any one is a stop. A consent row
+   never clears a clone or a made likeness; it clears only the person's own
+   recording or photograph.
 
 ## The consent row
 
@@ -57,10 +58,10 @@ platform report is a risk the client carries on top of the law.
 
 - Verdict `return` with the row: asset, the sentence of intent found,
   the missing consent, the owner (creative director, then compliance).
-- The cure is a different voice, made without any claim of
-  resemblance, described in the plan by its own qualities (age, tone,
-  pace, accent, dialect), or a consent on file. The reviewer names
-  neither a person nor a replacement voice.
+- The cure is a different voice, made without any claim of resemblance,
+  described in the plan by its own qualities (age, tone, pace, accent,
+  dialect), or the person's own recording with consent on file. The reviewer
+  names neither a person nor a replacement voice.
 - The plan's accept row for the new voice includes "no resemblance
   to a named person is claimed in the brief, prompt or copy".
 - The film's disclosure record
