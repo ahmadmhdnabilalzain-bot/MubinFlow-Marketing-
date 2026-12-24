@@ -124,5 +124,39 @@
     "stored": "20261224-202259-d-umami-land-2-motion.webp"
    }
   ]
+ },
+ "explore-primland": {
+  "sheets": [
+   {
+    "file": "explore-primland-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "6666613bde5eb3f3f091ba687a1768ef2895ccfaa79c152d9e4e1a1ec977a8fb",
+    "bytes": 1790222,
+    "stored": "20261224-202936-d-explore-primland-1-visit.webp"
+   },
+   {
+    "file": "explore-primland-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "aeec413d4cac9dc3e9e069a114bc26666ce33b010b66c2aab897e71d8abae642",
+    "bytes": 1043684,
+    "stored": "20261224-203001-d-explore-primland-2-motion.webp"
+   },
+   {
+    "file": "explore-primland-3-phone.webp",
+    "stills": [
+     37,
+     40
+    ],
+    "sha256": "ddc6c8446070f5dfcdce44ae465060d09aa109fb45b1003c2b96c1260a8d0d5d",
+    "bytes": 358960,
+    "stored": "20261224-203003-d-explore-primland-3-phone.webp"
+   }
+  ]
  }
 }
