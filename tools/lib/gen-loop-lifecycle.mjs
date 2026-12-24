@@ -16,6 +16,15 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { activeConfig } from "./gen-loop-session.mjs";
 import { liftFor } from "./review-lift.mjs";
 
+/** The seat's own model when it wins over 4ty (the lead's ruling of
+ * 2026-12-24): an Opus seat of org/runtime.json makes and signs on Opus,
+ * the account manager (5bn) is always on its own. */
+function seatRules(agent) {
+  const m = JSON.parse(fs.readFileSync(new URL("../../org/runtime.json",
+    import.meta.url), "utf8")).models[agent];
+  return m && (agent === "account-manager" || isOpus(m)) ? m : null;
+}
+
 const STAGE = { start: "draft", submit: "adjust", "sign-off": "review" };
 
 /** What one runner step needs of the loop. `services`: the job's. */
@@ -31,8 +40,9 @@ export function lifecycleOf(spec, deps, services) {
     held: sign && reviewHeld(cfg) && !lift,
     /** The segments of the pool, to go before the first message. */
     block: `[pool segments (4ty, 4tz)]\n${block}`,
-    /** A trial's own model wins; else a maker is Sonnet, a signer Opus. */
-    modelFor: (asked) => deps.model ?? (sign
+    /** A trial's own model wins, then the seat's rule; else a maker is
+     * Sonnet, a signer Opus (4ty). */
+    modelFor: (asked) => deps.model ?? seatRules(spec.agent) ?? (sign
       ? (isOpus(asked) ? asked : cfg.models.review)
       : (isSonnet(asked) ? asked : cfg.models.draft)),
     /** The record of this step. */
