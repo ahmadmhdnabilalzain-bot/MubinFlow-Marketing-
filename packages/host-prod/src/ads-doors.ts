@@ -8,8 +8,6 @@
 // An ads order without a form record is a named hold too.
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
-import fs from "node:fs";
-import path from "node:path";
 import { createZernio } from "@payroll/marketing-connect-zernio";
 import { zernioRunDoor } from "./ads-run-door";
 import { adsLine } from "../../worker-service/src/ads-lines";
@@ -48,7 +46,7 @@ import {
 import { adsMaker, type AdsChain, panelReadOver, preflightedMaker }
   from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, load, readerOf, REPO } from "./model-ask";
+import { askOf, directorOf, load, readerOf } from "./model-ask";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -252,14 +250,6 @@ Promise<AdsChain> {
     "ads-chain", `${c}/${o}/${x.piece}`, x) });
 }
 
-async function judgeOf(): Promise<Ask | null> {
-  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
-    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
-  return readerOf(process.env, { job: "INT-ads-chain-judge",
-    capEnv: "MARKETING_ADS_READ_CAP_USD",
-    model: models["creative-director"]! }).catch(() => null);
-}
-
 /** The creative maker of this host (WLA-01): a seam for a test, else
  * the real one over the host's model door, with the ranked preflight in
  * front of the client. With no door the maker throws and the order is
@@ -277,7 +267,8 @@ Promise<CreativeMaker> {
   const assets = clientAssets(h);
   // a test's own writer brings its own judge, never a paid one
   const judge = s.judge !== undefined ? s.judge
-    : s.ask !== undefined ? null : await judgeOf();
+    : s.ask !== undefined ? null
+      : await directorOf(process.env, "INT-ads-chain-judge");
   const chain = ask ? await chainOf(h, ask, judge) : undefined;
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
     media: assets.media, ...(chain ? { chain } : {}),

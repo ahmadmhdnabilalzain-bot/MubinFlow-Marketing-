@@ -91,3 +91,13 @@ Promise<Ask | null> {
     job, step: role, role, root }, () => c.claudeAsk({
     model: o.model ?? "claude-sonnet-5-6", system, task }))).text;
 }
+
+/** The creative director's judging door (5cm): the seat's model in
+ * org/runtime.json, one metered call and no generation loop. */
+export async function directorOf(env: Env, job: string):
+Promise<Ask | null> {
+  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
+  return readerOf(env, { job, capEnv: "MARKETING_ADS_READ_CAP_USD",
+    model: models["creative-director"]! }).catch(() => null);
+}

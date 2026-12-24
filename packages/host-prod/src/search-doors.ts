@@ -23,7 +23,9 @@ import {
   memoryFixLog, type FixDoor, type FixLog, type FixPorts,
 } from "../../worker-service/src/search-fixes";
 import type { FixDoors } from "../../worker-service/src/search-fix-step";
-import { proposeForOrder, type PageReader } from "./search-reach";
+import { load } from "./model-ask";
+import { proposeForOrder, type PageReader, type SearchChain }
+  from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
 export type Ask = (a: { role: string; system: string; task: string;
@@ -119,7 +121,9 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   wordpress?: (client: string) =>
   Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null>;
   /** The client's profile (4zq) as the block a writer's task carries. */
-  profile?: ProfileOf };
+  profile?: ProfileOf;
+  /** The creative director who judges the new words (5cm). */
+  judge?: Ask };
 
 export type ProfileOf = (client: string) => Promise<string>;
 
@@ -134,10 +138,32 @@ export function fixesOf(o: DoorOpts): FixDoors | undefined {
     if (!w) return null;
     const ports = fixDoor({ wp: w.wp, now: o.now ?? (() =>
       new Date().toISOString()), ...(w.log ? { log: w.log } : {}) });
-    return { ports, propose: (order) => proposeForOrder({ fix: ports,
-      read: w.wp, ask: o.ask, order,
+    return { ports, propose: async (order) => proposeForOrder({ fix: ports,
+      read: w.wp, ask: o.ask, order, chain: await chainOf(o, order),
       ...(o.profile ? { profile: o.profile } : {}) }) };
   };
+}
+
+// the strategy seat and its pages; the judge is the other door
+async function chainOf(o: DoorOpts, order: SearchOrder):
+Promise<SearchChain> {
+  const judge = o.judge;
+  if (!judge) throw new Error("no fix without a judge of its words: no "
+    + "creative director door is joined (5cm)");
+  const { chainSeats } = await load<{ chainSeats: (ask: (c: {
+    system: string; task: string }) => Promise<{ text: string }>) =>
+    unknown }>("tools/lib/social-chain-seats.mjs");
+  const { briefChain } = await load<{ briefChain: (a: object) =>
+    SearchChain }>("tools/lib/brief-chain.mjs");
+  const seats = chainSeats(async ({ system, task }) => {
+    const judging = /you are the creative director/i.test(task);
+    return { text: await (judging ? judge : o.ask)({ system, task,
+      ...(judging ? { role: "creative-director" }
+        : { role: "marketing-strategist", actions: ["strategy"] }) }) };
+  });
+  return briefChain({ service: "search", seats,
+    dir: path.join(o.out, "chain", order.client, order.id),
+    metered: (_step: string, _role: string, fn: () => unknown) => fn() });
 }
 
 /** The ports of the search machine over the real audits and the door. */

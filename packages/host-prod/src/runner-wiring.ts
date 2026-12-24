@@ -22,7 +22,7 @@ import { reportMail } from "./runner-mail";
 import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
-import { askOf, REPO } from "./model-ask";
+import { askOf, directorOf, REPO } from "./model-ask";
 import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
@@ -180,7 +180,9 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const social = await socialOf(h, env).catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT
     ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
+  const judge = ask ? await directorOf(env, "INT-search-judge") : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
+    ...(judge ? { judge } : {}),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h),
     profile: (c) => profileDoors(h).block(c) }),
   open: openSearch(h) } : undefined;

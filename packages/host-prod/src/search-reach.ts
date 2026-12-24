@@ -66,7 +66,7 @@ export function wordsOf(text: string, max: number): string {
  * each page of the site where the audit saw it. A page the connector
  * does not show is left out, and said so in `left`. */
 export async function wishesOf(o: { ask: Ask; pages: Page[];
-  order: SearchOrder; profile?: ProfileOf }):
+  order: SearchOrder; profile?: ProfileOf; above?: string }):
 Promise<{ wants: Want[]; left: string[] }> {
   const known = await o.profile?.(o.order.client) ?? "";
   const wants: Want[] = [];
@@ -83,7 +83,7 @@ Promise<{ wants: Want[]; left: string[] }> {
           + `at most ${rule.max} characters, no quotation marks.`,
         task: JSON.stringify({ site: o.order.site, page: e.url,
           now: page.title, ...(o.order.brief ? { brief: o.order.brief }
-            : {}) }) + known });
+            : {}) }) + known + (o.above ? `\n\n${o.above}` : "") });
       wants.push({ kind: rule.kind, type: "page", id: page.id,
         finding: item.id, to: wordsOf(text, rule.max) });
     }
@@ -91,10 +91,37 @@ Promise<{ wants: Want[]; left: string[] }> {
   return { wants, left };
 }
 
+/** The strategy and its judge of one order's new words (5cm,
+ * tools/lib/brief-chain.mjs). */
+export type SearchChain = {
+  above(brief: string, sector?: string): Promise<string>;
+  faults(name: string, script: unknown, shown: unknown):
+  Promise<string[]>;
+};
+
+// the words written under the strategy; sent back once with the
+// reason, then refused: no line that any business could carry is shown
+async function chainedWishes(o: Parameters<typeof wishesOf>[0]
+  & { chain: SearchChain }) {
+  const brief = JSON.stringify(o.order.brief ?? { site: o.order.site });
+  const above = await o.chain.above(brief, o.order.brief?.sector);
+  let why: string[] = [];
+  for (let tries = 0; tries < 2; tries++) {
+    const got = await wishesOf({ ...o, above: why.length
+      ? `${above}\nSent back: ${why.join("; ")}` : above });
+    if (!got.wants.length) return got;
+    why = await o.chain.faults("fixes", got.wants.map((w) => w.to),
+      got.wants.map((w) => w.finding));
+    if (!why.length) return got;
+  }
+  throw new Error(`refused: ${why.join("; ")}`);
+}
+
 /** The fixes of a delivered order, worked out as a diff for the client
  * to see. It reads the site and writes nothing. */
 export async function proposeForOrder(o: { fix: FixPorts;
-  read: PageReader; ask: Ask; order: SearchOrder; profile?: ProfileOf }):
+  read: PageReader; ask: Ask; order: SearchOrder; profile?: ProfileOf;
+  chain?: SearchChain }):
 Promise<Ans<{
   fix: Fix; shown: Shown[]; left: string[] }>> {
   const set = o.order.set;
@@ -103,8 +130,11 @@ Promise<Ans<{
     + "delivered; fixes are made only from a delivered set" };
   const read = await sitePages(o.read, o.order.client);
   if (!read.ok) return read;
-  const { wants, left } = await wishesOf({ ask: o.ask, pages: read.pages,
-    order: o.order, ...(o.profile ? { profile: o.profile } : {}) });
+  const asked = { ask: o.ask, pages: read.pages, order: o.order,
+    ...(o.profile ? { profile: o.profile } : {}) };
+  const { wants, left } = o.chain
+    ? await chainedWishes({ ...asked, chain: o.chain })
+    : await wishesOf(asked);
   if (wants.length === 0) return { ok: false, code: "nothing-to-fix",
     message: "no finding of this set is one a fix can make alone" };
   const r = await proposeFix(o.fix, o.order.client, set, wants);

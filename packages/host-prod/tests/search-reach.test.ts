@@ -1,6 +1,9 @@
 // LEDGER 4vy, 4rw, 4kg: a delivered search order reaches the fix door.
 // The connector is the real one over a local WordPress that keeps its
 // pages in memory; the copywriter seat's answer is the one stand-in.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   CLIENT, rec, rig,
@@ -11,7 +14,8 @@ import { changeSetOf, type FindingIn }
   from "../../worker-service/src/search-set";
 import { newOrder } from "../../worker-service/src/search-order";
 import {
-  fixDoor, proposeForOrder, shownLines, wishesOf, wordsOf, type Ask,
+  fixDoor, proposeForOrder, searchDoors, shownLines, wishesOf, wordsOf,
+  type Ask,
 } from "../src";
 
 const SITE = "https://demo.example/";
@@ -94,5 +98,49 @@ describe("a delivered order reaches the fix door", () => {
     expect(done).toMatchObject({ ok: true, done: true });
     expect(x.r.fake.db.get("page:1")!.title.raw)
       .toBe("Demo Bakery | Fresh bread in Dubai");
+  });
+});
+
+// the order's own door (5cm): the chain wire is built by searchDoors, so
+// a loose one lets the planted case through
+const STRATEGY = { objective: "they visit", pillars: [{ pillar: "Fresh",
+  purpose: "bread goes stale", proofSources: ["none"], formats: ["title"],
+  topics: ["dawn"], constraints: ["none"] }],
+notMaking: [{ item: "generic lines", reason: "fit any bakery" }],
+rivals: { allShow: ["shelves"], weDoNot: "the oven" }, plain: {} };
+
+async function proposed(anyFirm: boolean, judged = true) {
+  const x = await door();
+  x.r.fake.db.set("page:1", rec(1, { link: `${SITE}p1/` }));
+  const seen: string[] = [];
+  const writer: Ask = async (a) => {
+    seen.push(a.task);
+    if (a.task.includes("file a short strategy")) {
+      return JSON.stringify(STRATEGY);
+    }
+    return "A line of words";
+  };
+  const fixes = searchDoors({ ask: writer, out: fs.mkdtempSync(
+    path.join(os.tmpdir(), "search-chain-")),
+  wordpress: async () => ({ wp: x.r.wp as never }),
+  ...(judged ? { judge: async () => JSON.stringify({ follows: true,
+    anyFirm, why: anyFirm ? "any bakery" : "" }) } : {}) }).fixes!;
+  const tools = (await fixes(CLIENT))!;
+  return { seen, run: tools.propose(order() as never) };
+}
+
+describe("the chain of a search order's new words", () => {
+  it("hands the writer the strategy and shows good words", async () => {
+    const x = await proposed(false);
+    await expect(x.run).resolves.toMatchObject({ ok: true });
+    expect(x.seen.at(-1)).toContain("willNotMake: generic lines");
+  });
+  it("planted: words any bakery could carry are not shown", async () => {
+    const x = await proposed(true);
+    await expect(x.run).rejects.toThrow(/any business of the trade/);
+  });
+  it("planted: with no judge nothing is proposed", async () => {
+    const x = await proposed(false, false);
+    await expect(x.run).rejects.toThrow(/no fix without a judge/);
   });
 });
