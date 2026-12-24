@@ -135,9 +135,9 @@ A target and the percentile it came from are one number. State both.
   so Monday to Thursday overlap shrinks to 09:00 to 15:00. Put no review
   window where the reviewer is away.
 - A tier 1 promise outside service hours exists only with a named
-  on-call rota: a primary and a secondary, a phone number each, and
-  paging response times agreed in advance (typically minutes for a
-  user-facing system) [S89]. With nobody on call the promise is
+  on-call rota: a primary and a secondary who get the app alert and
+  email, and paging response times agreed in advance (typically
+  minutes for a user-facing system) [S89]. With nobody on call the promise is
   "next service hour", and the sheet says so. A one-in-three miss with
   nobody on call (52 minutes at 22:10) is the evidence.
 - Acknowledge 30 minutes and update every 2 hours for tier 1; tier 2

@@ -32,7 +32,7 @@ headings and one real paragraph in each language.
    client: the cover picture, the colours, the chart style, the
    Arabic treatment, the card layout. Use the "weak version" section
    of the studies and `topshelf-reports.md` as the benchmark, and
-   `skills/taste/defaults.md` once it is in the repository. Done when
+   `skills/taste/defaults.md`. Done when
    the list is specific enough that you could recognise it in a
    draft.
 4. Look for the idea in three places, in this order: the signed

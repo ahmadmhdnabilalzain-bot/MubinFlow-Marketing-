@@ -50,10 +50,9 @@ engagement. [unverified] See
 
 Keep one dated calendar: trade licence renewal, office lease (the
 tenancy contract), establishment card and labour file renewals, VAT
-returns and payments, corporate tax return nine months after period
-end (UAE tax), economic
-substance and ultimate-beneficial-owner filings where they apply to
-the licence, audit where the licence authority requires it. Which
+returns and payments (once registered), corporate tax return nine months
+after period end (UAE tax), ultimate-beneficial-owner filings where they
+apply to the licence, audit where the licence authority requires it. Which
 apply depends on activity, emirate and free zone: the licence authority
 and adviser confirm each line and date. [unverified] See
 [corporate admin calendar](../../frameworks/corporate-admin-calendar.md).

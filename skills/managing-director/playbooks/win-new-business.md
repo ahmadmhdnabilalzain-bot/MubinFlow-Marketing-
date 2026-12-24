@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: an enquiry, referral, tender notice or invitation to pitch.
 
 Inputs: the enquiry, any brief, catalogue and price list, capacity view,

@@ -17,7 +17,7 @@ members, 2 GB storage and 2 projects; Pro at $15 per member per month
 with up to 5 members and 2 TB; Team at $25 per member per month with up
 to 15 members and 3 TB; Enterprise on request. Reviewers can be given
 access free through share links without signing up, and appear as
-Reviewers in the account [S11427]. Paid plans go to the managing-director agent.
+Reviewers in the account [S11427]. A new paid plan needs the owner.
 
 Figma lets viewers comment on files for free [S11424]; Penpot and
 Excalidraw are open source ([design tools](design-and-whiteboard-tools.md)),
@@ -42,7 +42,7 @@ owner and one status, and is copied into the record the same day.
 
 - Free Frame.io: 2 GB. At 50 Mbit/s one minute of video is 375 MB, so
   five minute-long versions fill the account; compress review copies,
-  or use Pro (the managing-director agent settles) [judgment on bitrate].
+  or use Pro (it needs the owner) [judgment on bitrate].
 - Rounds: state the number in the brief; the pack tracks the average per
   asset ([operations](../../frameworks/creative-operations.md)).
 
@@ -68,7 +68,7 @@ measured.
 
 - Frame.io Free: fits one small project with few versions; does not
   fit a studio with several films.
-- Pro or Team: fits repeated video work; the managing-director agent settles.
+- Pro or Team: fits repeated video work; it needs the owner.
 - Figma comments: fits layouts and a client who already uses it; does
   not fit video.
 - A PDF with annotations: fits a one-off static; does not fit a

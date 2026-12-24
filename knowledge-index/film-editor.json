@@ -211,12 +211,12 @@
   ]},
   {"file":
    "rights-scope-check.md",
-   "hash":"6286e70cb9",
+   "hash":"4b5c2279d5",
    "tags":[
    "cover","film","licence","every","mark","client's","dates","elements"
   ],"sections":[
    [1,1,"Checklist: rights scope"],
-   [52,2,"Choosing"]
+   [53,2,"Choosing"]
   ]},
   {"file":
    "rough-cut-check.md",
@@ -236,7 +236,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-rough-cut.md",
-   "hash":"ac5b9d900c",
+   "hash":"82b98d7e21",
    "tags":[
    "frame","c0233","frames","assets","seconds","technician","clip",
    "draft"
@@ -246,11 +246,11 @@
    [30,2,"Structure"],
    [44,2,"Length"],
    [48,2,"Rhythm"],
-   [60,2,"Timeline"],
-   [66,2,"Draft"],
-   [71,2,"Open issues"],
-   [74,2,"Open items"],
-   [81,2,"Hand-off"]
+   [61,2,"Timeline"],
+   [67,2,"Draft"],
+   [72,2,"Open issues"],
+   [75,2,"Open items"],
+   [82,2,"Hand-off"]
   ]},
   {"file":
    "najd-trailer-cut.md",

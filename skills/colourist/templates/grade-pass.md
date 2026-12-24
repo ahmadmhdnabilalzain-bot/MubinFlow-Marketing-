@@ -37,6 +37,8 @@ block heading for heading.
 - Reference frames: face, product or space, dark shot, by reference.
 - Delivery checks: peak, floor, clipped share, probe of tags, phone
   views at two brightnesses.
+- Rejected alternatives: at most five, each as chosen, rejected, why,
+  evidence, reopen if (`../library/m8/alternatives-rejected.md`).
 
 ## Per shot
 One list item per shot of the rough cut, in cut order: Shot (the

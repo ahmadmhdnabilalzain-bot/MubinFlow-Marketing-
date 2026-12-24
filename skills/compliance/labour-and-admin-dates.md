@@ -17,14 +17,13 @@ not drift apart.
   probation, notice, gratuity, wages and visas; its admin calendar entry
   covers VAT, corporate tax, licence, wages and staff document dates.
   Do not copy them here.
-- The client uses the same text for licences, visas and
-  corporate renewals.
+- The owner's licences, visas and corporate renewals use the same text.
 
 ## What a marketing agent may and may not do with it
 
 - Quote a date or a period only from that pack's file, with its tag.
   Never from memory.
-- Never file, pay, sign or contact a regulator or bank. The client does,
+- Never file, pay, sign or contact a regulator or bank. The owner does,
   with their accountant and the corporate service provider.
 - Employee versus freelancer status of a creator or editor changes
   permits and contracts. Raise it as a question for the client; see

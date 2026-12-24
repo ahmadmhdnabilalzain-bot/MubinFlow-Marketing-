@@ -330,3 +330,6 @@ Line numbers are those of the text as read.
 - skills/social-listening/crisis-thresholds.md, line 66: said "levels 0 and 1
   wait for the morning shift"; now "logged for the next morning's digest". The
   agency has no shifts or staff.
+- skills/seo-specialist/tools.md, line 243: said "no files: use
+  `site_survey` and `site_look`"; now a supplied `audit.json` or `not run`,
+  and those reads are never reported as the audit.

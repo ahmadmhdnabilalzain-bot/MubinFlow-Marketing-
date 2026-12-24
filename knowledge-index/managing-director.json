@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b7983bf996",
+   "hash":"0b38f419fc",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
-   [25,2,"Task words, then file"],
-   [89,2,"Operating principles"],
-   [113,2,"Definition of done"],
-   [121,2,"Acting alone"],
-   [145,2,"Escalation Nothing goes to the owner (4gi) and no one i…"],
-   [155,2,"Router"],
-   [156,3,"Playbooks"],
-   [176,3,"Frameworks"],
-   [200,3,"Templates"],
-   [205,3,"Examples"],
-   [214,3,"Checklists"],
-   [226,3,"Reference"]
+   [24,2,"Task words, then file"],
+   [88,2,"Operating principles"],
+   [112,2,"Definition of done"],
+   [120,2,"Acting alone"],
+   [144,2,"Escalation Nothing goes to the owner (4gi) and no one i…"],
+   [154,2,"Router"],
+   [155,3,"Playbooks"],
+   [175,3,"Frameworks"],
+   [199,3,"Templates"],
+   [204,3,"Examples"],
+   [213,3,"Checklists"],
+   [225,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -623,16 +623,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"7608fd981c",
+   "hash":"2a716f9354",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","change"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
    [17,2,"What the 2026 civil law changes for drafting"],
    [57,2,"Structure"],
-   [92,2,"Choosing a contract structure for a brief"],
-   [120,2,"New orders"],
-   [152,2,"Termination and handover"]
+   [93,2,"Choosing a contract structure for a brief"],
+   [121,2,"New orders"],
+   [153,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -756,9 +756,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"6c06c63108",
+   "hash":"3ac085b1c2",
    "tags":[
-   "client","months","cash","date","days","forecasting","weight","agency"
+   "client","cash","months","date","days","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -768,9 +768,9 @@
    [80,2,"Chase ladder"],
    [89,2,"Read the invoice dates before the cash plan"],
    [129,2,"Fee receivable at net 90"],
-   [142,2,"Pass-through and float"],
-   [148,2,"Worked mini-example"],
-   [156,2,"Failure modes"]
+   [141,2,"Pass-through and float"],
+   [147,2,"Worked mini-example"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -1362,31 +1362,31 @@
   ]},
   {"file":
    "escalation-handling.md",
-   "hash":"05977ff00f",
+   "hash":"20661b2231",
    "tags":[
-   "client","hours","rule","client's","money","account","done","post"
+   "client","hours","rule","client's","money","same","done","post"
   ],"sections":[
    [1,1,"Playbook: handle an escalation"],
-   [17,2,"When to step in, and when not"],
-   [25,2,"Steps"],
-   [54,2,"Remedies by class"],
-   [70,2,"Public incident sequence"],
-   [77,3,"Who speaks"],
-   [90,3,"The first hour"],
-   [109,3,"Next 48 hours"],
-   [121,3,"A cultural error in a sensitive season"],
-   [149,3,"An agent's wrong offer, live"],
-   [160,3,"A wrong offer sent to a prospect"],
-   [178,3,"Worked: two cases"],
-   [205,3,"Release level and the 30-day look-back"],
-   [220,3,"Evidence rules"],
-   [230,3,"Money rule"],
-   [237,3,"Press line"],
-   [242,2,"Decision rights"],
-   [250,2,"Quality gate"],
-   [255,2,"Failure modes"],
-   [262,2,"Effort"],
-   [266,2,"Choosing"]
+   [20,2,"When to step in, and when not"],
+   [28,2,"Steps"],
+   [57,2,"Remedies by class"],
+   [73,2,"Public incident sequence"],
+   [80,3,"Who speaks"],
+   [93,3,"The first hour"],
+   [112,3,"Next 48 hours"],
+   [124,3,"A cultural error in a sensitive season"],
+   [152,3,"An agent's wrong offer, live"],
+   [163,3,"A wrong offer sent to a prospect"],
+   [181,3,"Worked: two cases"],
+   [209,3,"Release level and the 30-day look-back"],
+   [224,3,"Evidence rules"],
+   [234,3,"Money rule"],
+   [241,3,"Press line"],
+   [246,2,"Decision rights"],
+   [254,2,"Quality gate"],
+   [259,2,"Failure modes"],
+   [266,2,"Effort"],
+   [270,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1487,10 +1487,10 @@
   ]},
   {"file":
    "portfolio-management.md",
-   "hash":"7c687e1f14",
+   "hash":"79a6765186",
    "tags":[
    "accounts","client","revenue","sector","concentration","done","days",
-   "review"
+   "price"
   ],"sections":[
    [1,1,"Playbook: manage the portfolio"],
    [17,2,"Steps"],
@@ -1522,9 +1522,9 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"b5c487d49d",
+   "hash":"9f8acf1a8a",
    "tags":[
-   "price","sheet","costing","client","owner's","package","periods",
+   "price","sheet","costing","client","package","owner's","periods",
    "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
@@ -1627,19 +1627,19 @@
   ]},
   {"file":
    "win-new-business.md",
-   "hash":"ee88b2fb7e",
+   "hash":"37b961f214",
    "tags":[
    "proposal","pitch","done","first","price","date","decision","enquiry"
   ],"sections":[
    [1,1,"Playbook: win new business"],
-   [11,2,"Steps"],
-   [48,2,"Decision points"],
-   [59,2,"Numbers to track"],
-   [66,2,"Quality gate"],
-   [71,2,"Output"],
-   [75,2,"Failure modes"],
-   [82,2,"Effort"],
-   [86,2,"Choosing"]
+   [14,2,"Steps"],
+   [51,2,"Decision points"],
+   [62,2,"Numbers to track"],
+   [69,2,"Quality gate"],
+   [74,2,"Output"],
+   [78,2,"Failure modes"],
+   [85,2,"Effort"],
+   [89,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

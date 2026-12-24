@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: a client threatens to leave, complains about results, money or
 conduct; a team flags a quality or legal risk; a platform bans an
 account; an agent breaches a limit.
@@ -179,8 +182,9 @@ work outside the catalogue. The prospect has it in writing.
 Case A: Sharjah furniture retailer, fasting month. A scheduled post
 shows a family lunch at midday and has been live four hours.
 1. Unpublish through the organic owner; check the queue.
-2. Message the client's marketing lead within the hour, in Arabic.
-3. Keep the sent time and text in the account record.
+2. Write to the client's marketing lead within the hour, in the order's
+   language, no call (4wd).
+3. Note afterwards, the same hour, what was sent.
 4. Account plan gains the rule "no food or drink shown in daylight
    hours in the fasting month" and a posting window of after sunset.
 5. Fourteen scheduled items re-checked against rule and window: nine
@@ -272,8 +276,8 @@ tone [judgment].
   reply. Why not the others: Waiting loses the day the client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
-- **A client threat to leave**: You write, with an alternative ready. Why not
-  the others: A written reply alone reads as a shutter.
+- **A client threat to leave**: You write at once, with an alternative ready.
+  Why not the others: A late or bare reply reads as a shutter.
 
 - Step in fits a limit breach, a request for you by name, or a top
   three account. It does not fit a first complaint the Account Manager

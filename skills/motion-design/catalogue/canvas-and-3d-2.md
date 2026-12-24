@@ -1,7 +1,7 @@
 # Three dimensions and canvas (2)
 
-Techniques 70 to 75 of the [catalogue](index.md): tilt, orbit, particles,
-shader distortion, image hover warp.
+Techniques 70 to 75 of the [catalogue](index.md): noise gradient, turntable
+orbit, depth layers, burst, path morph, follower.
 
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
@@ -11,11 +11,11 @@ test stand-ins. A real piece takes the client's or generated artwork.
 
 When you need one of these, read from its line:
 - noise gradient background: line 20
-- turntable with drag orbit: line 70
-- depth layers follow cursor: line 108
-- burst on success: line 141
-- svg path morph: line 173
-- cursor follower: line 200
+- turntable with drag orbit: line 71
+- depth layers follow cursor: line 112
+- burst on success: line 146
+- svg path morph: line 181
+- cursor follower: line 209
 
 ## 70. Noise gradient background
 
@@ -92,6 +92,7 @@ canvas{border-radius:14px;touch-action:none}
 ```
 ```js
 import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const r=new THREE.WebGLRenderer({canvas:c3,antialias:true});
 r.setPixelRatio(Math.min(devicePixelRatio,2));
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,320/220,.1,50);

@@ -11,8 +11,9 @@ you own the direction and the sign-off.
 1. **Greeting forms.** "Ramadan Kareem" and "Ramadan Mubarak" before
    and during the month; "Eid Mubarak" for Eid
    ([uae-market](../../uae-market/SKILL.md)). Arabic is
-   written natively; never a translation of the English line. Pieces
-   use the languages the client chose for the order (5bf).
+   written natively; never a translation of the English line. The
+   language or languages are the client's answer on the order (5bf);
+   assume, add and drop none.
 2. **Address the table, not the hunger.** Speak to gathering,
    giving, evenings and time. Avoid copy that teases a fasting
    reader with craving ("you must be starving") [judgment].

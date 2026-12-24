@@ -11,7 +11,7 @@ When you need X, read from the line of Y:
 ## When to use
 
 Free tools that run here. They make drafts and measures; the final
-composite is done in a node tool or by a person. `tools.md` has the
+composite is done in Blender or a connected service. `tools.md` has the
 host's own tools; this file is the code route.
 
 ## FFmpeg

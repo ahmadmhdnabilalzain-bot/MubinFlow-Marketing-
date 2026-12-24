@@ -17,12 +17,12 @@ Server events and de-duplication are in
 - Lines 65-84: GA4 set-up.
 - Lines 85-101: pixels and server counterparts.
 - Lines 102-119: enhanced conversions.
-- Lines 120-143: consent mode.
-- Lines 144-162: server-side tagging.
-- Lines 163-187: offline conversion import.
-- Lines 188-208: call and chat tracking.
-- Lines 209-220: build order for a new client.
-- Lines 221-233: what usually goes wrong.
+- Lines 120-141: consent mode.
+- Lines 142-160: server-side tagging.
+- Lines 161-196: offline conversion import.
+- Lines 197-217: call and chat tracking.
+- Lines 218-229: build order for a new client.
+- Lines 230-265: what usually goes wrong.
 
 ## The stack in one view
 

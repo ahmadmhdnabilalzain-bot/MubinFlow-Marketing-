@@ -88,7 +88,8 @@ channels and need no inference. Use listening for the rest.
 - A tool for UAE brands: ask for UAE sources and Arabic varieties
   first; platform lists next.
 - A cheap or free route (a platform's own search, Google Alerts)
-  covers a small brand; a paid tool earns its cost only after it
+  covers a small brand; a paid tool needs the owner's approval and
+  earns its cost only after it
   passes the query and sentiment tests.
 - A platform page that blocks reading: log the failure with the date
   and mark the claim [unverified]; retry before the next report.

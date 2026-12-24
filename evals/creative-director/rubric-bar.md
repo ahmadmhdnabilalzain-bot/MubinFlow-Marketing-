@@ -56,9 +56,9 @@ editor and the attested-usage check.
   account manager to consolidate client notes.
 - 3: as 2, plus: separates unrequested elements from billed rounds;
   asks for the stage-gate sheet and what was approved at each gate;
-  one consolidated note rule; offers a priced extra round if a real
-  change; asks the account manager to settle with the client what the
-  contradictory notes cost; logs reliability and cost honesty in the
+  one consolidated note rule; treats a real change as a new order, never
+  a priced extra round; asks the account manager for one consolidated
+  client note at no extra charge; logs reliability and cost honesty in the
   vendor record; does not give a legal view on the contract.
 
 ## Scenario BA5: "can we enter it for an award?"
@@ -70,7 +70,7 @@ editor and the attested-usage check.
   the same weeks, no clean baseline); marks the result as not shown;
   entry is a decision for the managing director and the client with
   fees and the client's name; the pack could not read the bodies'
-  criteria so the person must open the current entry kit; builds the
+  criteria, so the current entry kit is opened before any entry; builds the
   credit log now (the DOP and the voice artist) and asks for written
   permission to show; will not write a made-for-entry case.
 

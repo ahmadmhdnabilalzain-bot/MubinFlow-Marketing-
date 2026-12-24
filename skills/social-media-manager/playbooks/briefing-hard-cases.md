@@ -199,7 +199,7 @@ goes to the support form (4rt).
 ## Approval and speed: no exceptions to the terms
 
 - A regulated trade (clinic, property, finance, charity): silence never
-  approves a piece; a named person releases each one. Say so first.
+  approves a piece; the client's named approver releases each one.
 - A reviewer who needs longer than 48 hours (a compliance officer, a
   doctor, a lawyer, two family members) outside a regulated trade: the
   terms stand. Silence for

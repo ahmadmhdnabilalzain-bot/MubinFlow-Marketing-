@@ -108,8 +108,8 @@ Worked case (invented): Jazeera Tiles, a Ras Al Khaimah tile maker,
 asks for a brief with the headline "بلاط JT-4400 للأرضيات" and a
 budget of AED 60,000. Step 16: "JT-4400" is a Latin run; wrap it in a
 left-to-right isolate, check the Arabic text alone, clear the flag.
-Step 17: the sheet for the creative is AED 7,000 and the owner's
-price is AED 35,000; media is AED 25,000, 42 per cent. Step 18: what is
+Step 17: AED 60,000 is recorded as the client's own figure and the
+brief quotes no price of ours. Step 18: what is
 being made (one film or a carousel), formats, audience, dates. Step
 19: carousel 4:5 for the catalogue, with its reason. Full case:
 [Jazeera Tiles](../examples/jazeera-tiles-brief.md).

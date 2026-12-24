@@ -12,7 +12,8 @@ time, so results compare like with like. Start from the starter:
 `site_workspace` act `seed` with `templates/cap-transitions-starter`
 gives the client-routing version (world, router, words, magnet links, smooth
 scroll). Put a real model in `public/models/<name>/` and name it in
-`src/config.js`.
+`src/config.js`. The build refuses the starter as it stands (`src/world.js`
+builds a floor with `CircleGeometry`, 5ad): replace that floor first.
 
 ## What the reference does
 
@@ -37,7 +38,8 @@ cannot quote its timings; ours are our own.
 - No cards, pills, thumbnails or boxed panels. The nav is a hairline
   rule with text links that lean toward the pointer. The sound control
   is a text link too.
-- Grain over everything (an SVG noise tile whose transform steps),
+- Grain over everything (a grain picture whose transform steps; SVG
+  grain is refused at the build),
   fog that dissolves distant stations, a ground colour per page.
 - Entrance choreography: words rise out of a clip, one by one; rules
   draw in; small print follows. The exit reverses it, faster.
