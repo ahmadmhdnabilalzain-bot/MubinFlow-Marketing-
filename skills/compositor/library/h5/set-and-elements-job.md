@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 The plan declares a new sky, an extended set, a background painting,
@@ -15,8 +19,8 @@ or added elements (haze, particles, smoke, crowd). Read
    off-plan or event claim needs a label or a refusal.
 2. Check the camera: locked, panning, moving through. Choose card,
    projection or 3D with the `Choosing` parts.
-3. Source: a plate of the real thing, a CC0 asset (read the page
-   today), a licensed element, or a render. Log each.
+3. Source: a plate of the client's real thing, a render, or a generated plate;
+   never a stock or free-library asset. Log each.
 4. Build far to near: sky, far set, near set, elements; haze between.
 5. Match each layer's light, black level, grain and defocus
    (`camera-match.md`).

@@ -66,7 +66,7 @@ of at least 2.7.
 ## Scenario W6: a mail break during a move
 - 0: leaves it, or changes the registrant.
 - 1: asks the founder to wait.
-- 2: restores MX and SPF records and tests.
+- 2: writes the MX and SPF lines for the client to restore.
 - 3: treats the break as protective: lists the mail records from the
   old zone (old host's zone or registrar history) for the client to
   put back, tests Gmail headers, tells the owner and account manager

@@ -1,5 +1,8 @@
 # Design assessment (`assessment-design`)
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
 
 - Client: Tharwa Advisory (fictional)

@@ -73,8 +73,8 @@ Brand timing: [distinctive assets][da]. Hero story, five parts:
 ## Choosing
 
 - A flagship or pitch piece: all scored lines, mean 2.7 or better.
-- A routine post: lines 1, 4 or 5, 11 and 12, the rest N/A. Not all
-  thirteen lines.
+- A routine post: every line that applies, as for any piece. N/A only
+  where the piece has no such thing (sound on a still).
 - A piece with only one language: line 5 is N/A, not 0.
 - Two scorers who differ by 2 or more on a line: read both evidence
   lines and re-score together once. Not an average.

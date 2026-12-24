@@ -131,8 +131,9 @@ ROAS 9.0) is as given in scenario briefs.
   - 2027-02-14: below 0.85, check the Ramadan evening weights and ad
     schedule, then the cause as on 02-07; above 1.10, lower the daily
     budget on the evening-weighted campaigns first.
-  - 2027-02-21: below 0.85, move AED 500 a day from the weakest
-    capture line to Shopping if its marginal ROAS is above 2.58; above
+  - 2027-02-21: below 0.85, move AED 90 a day from the weakest
+    capture line to Shopping, within its ceiling, if its marginal ROAS
+    is above 2.58; above
     1.10, cut the daily budget 10 per cent on the line that overspends.
   - 2027-02-25: below 0.85, add no new spend and report the
     month-end shortfall as unspent; above 1.10, lower every daily budget

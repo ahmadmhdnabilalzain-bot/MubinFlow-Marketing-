@@ -22,6 +22,7 @@ import { designRich } from './rich-media-record.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
+import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
 import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
   from './interaction-index.mjs';
@@ -136,6 +137,13 @@ const planTask = (c) => `${P.PLAN_TASK}\n\n${data('the intent',
   JSON.stringify(c.intent))}\n\n${c.known}\n\n${data('what was opened',
   c.got.text)}`;
 
+/** The words noticed in a plan, for the reader to judge by meaning. */
+const noted = (plan) => {
+  const notes = planNotes(plan);
+  return notes.length ? `\n\n${data('words a script noticed: judge each '
+    + 'by its meaning where it stands', JSON.stringify(notes))}` : '';
+};
+
 /** Scores the plan and adjusts it until 90, at most ROUNDS times. */
 async function reviewed(ask, ctx, c, plan, record) {
   const faults = (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id),
@@ -146,7 +154,7 @@ async function reviewed(ask, ctx, c, plan, record) {
       model: ctx.models.review, review: true,
       actions: ['judge:opening-interaction', 'judge:live-3d-scene'],
       task: `${P.REVIEW_TASK}\n\n${c.known}\n\n${data('the plan',
-        JSON.stringify(now))}` });
+        JSON.stringify(now))}${noted(now)}` });
     const score = Number(jsonOf(text, 'the review').score);
     const { adjustments } = parseReview(text, []);
     record.reviews.push({ score, adjustments });

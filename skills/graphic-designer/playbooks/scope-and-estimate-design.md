@@ -1,5 +1,8 @@
 # Playbook: scope, estimate and phase design work
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 > Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
 > held data, never quoted to a client; the amount is set later by the
 > owner, paid in full in advance with no deposit, and nobody sets or
@@ -69,10 +72,11 @@ reviewers.
 7. Phase the work so value lands early:
    - Phase 1 (minimum useful): direction, one hero asset, the template.
    - Phase 2: the variants and sizes.
-   - Phase 3: the extras (animated, print, extra languages).
+   - Phase 3: the extras (animated, print). Every language the client
+     chose is in phase 1 (5bf).
    Each phase has a release point the client can approve.
 8. State assumptions and what is out of scope (number of rounds,
-   number of concepts, file formats, stock cost, printing cost).
+   number of concepts, file formats, printing cost).
 9. Write dates as ranges with the first date the client's approval is
    due; every slip is traced to a waiting task, not to the designer.
 
@@ -186,9 +190,8 @@ shop cannot sell without comes first.
 | | Total | 18.0 |
 
 Check: 1.0 + 3.5 + 1.0 + 1.5 + 4.0 + 1.5 + 2.5 = 15.0; 15.0 + 3.0 =
-18.0. If the hours run out, build three posts from
-the template, not five, and say so plainly (each post saved is 0.5 h,
-so a short week still holds the buffer).
+18.0. If the hours run out, use the buffer; all five
+posts ordered are made (each post is 0.5 h).
 
 Label layout: trim 100 x 70 mm, 3 mm bleed (106 x 76 mm), live area 3
 mm inside trim. Reserve a data panel for every mandatory word: net

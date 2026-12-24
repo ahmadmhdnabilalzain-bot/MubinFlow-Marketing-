@@ -27,7 +27,8 @@ File: frameworks/holding-statement.
 ### QD36-md4 [selection]
 Q: A rebate arrives tied to a client's spend. Keep, disclose and keep, or pass
 on?
-Key: Credit it to the client. Keeping it, even with consent, breaks at-cost.
+Key: It is the client's: it goes to their own account and we keep none.
+Keeping it, even with consent, breaks at-cost.
 Disclose before signing and show it on the money line.
 File: frameworks/client-honesty.
 
@@ -138,12 +139,12 @@ File: frameworks/quality-governance.
 
 ### QD36-md22 [selection]
 Q: The signer is absent from a pitch. Present or not?
-Key: Do not present; agree a short follow-up with the signer first.
+Key: Do not present; send the signer a short written follow-up first.
 File: frameworks/presenting-and-pitching.
 
 ### QD36-md23 [expert]
 Q: Why protect the last five minutes?
-Key: Decisions are made then; a dated next step must close the meeting.
+Key: Decisions are made then; end with a dated next step in writing.
 File: frameworks/presenting-and-pitching.
 
 ### QD36-md24 [expert]
@@ -178,8 +179,8 @@ File: frameworks/proposal-and-sow-anatomy.
 
 ### QD36-md29 [expert]
 Q: What defines approved in a scope?
-Key: Who approves, in what time, and what a second round costs; counts and
-rounds stated.
+Key: Who approves, in what time, and that a change beyond the free ones
+is a new order; counts and rounds stated.
 File: frameworks/proposal-and-sow-anatomy.
 
 ### QD36-md30 [expert]
@@ -257,8 +258,8 @@ File: playbooks/lead-senior-team.
 
 ### QD36-md43 [selection]
 Q: Cash is under two months of fixed costs. Where do you start?
-Key: Step 3, money first: freeze hiring, chase receivables, review
-prepayments.
+Key: Step 3, money first: freeze new spend and review prepayments; no
+client money is owed, as work starts only once paid.
 File: playbooks/monthly-agency-review.
 
 ### QD36-md44 [expert]

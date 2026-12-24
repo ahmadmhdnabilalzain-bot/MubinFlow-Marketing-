@@ -83,7 +83,8 @@ Section 5: Reviews.
   named reviews of up to 40 words (permission held); Arabic beside
   English.
 - Owner: `copywriter`.
-- Component notes: static markup refreshed monthly, no review widget.
+- Component notes: static dated markup, updated by the client's
+  team; no review widget.
 
 Section 6: Questions.
 - Visitor question: "Is it safe, and how many sessions will I need?"
@@ -116,7 +117,7 @@ Section 7: Booking.
 |------|-------|--------|-----------------|
 | Licence line | first screen, footer | Faisal, as given | Not known: |
 | Doctor profiles | section 3 | Dr Reem | Dr Reem, 2026-12-07 |
-| Google rating | first screen, 5 | live data | Not applicable: |
+| Google rating | first screen, 5 | Google profile, dated | Not applicable: |
 | Named reviews | section 5 | written permission | Not known: |
 - Local trust signals: licence line "Licensed healthcare facility,
   Jumeirah, Dubai" with the authority and number as given by the

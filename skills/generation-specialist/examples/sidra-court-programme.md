@@ -1,5 +1,9 @@
 # Example: a bulk programme (invented client)
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Sidra Motors, a new three-brand showroom in Abu Dhabi, 6 weeks,
 reserve USD 9,000.00. Every figure is invented; the code gives the real
 estimate of each asset.

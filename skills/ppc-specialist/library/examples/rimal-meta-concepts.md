@@ -29,9 +29,8 @@ Variants (headline, crop) sit inside a concept and do not count.
 
 - Text improvements, text generation, translations: off; Arabic copy is
   approved native text.
-- Image touch-ups, background generation: off for concepts with Arabic
-  type on the pack; on only for concept 2 stills, after the account
-  manager checks each placement [judgment].
+- Image touch-ups, background generation: off on every concept; a real
+  person and place are shown by their own photograph.
 - Dynamic overlays: off until the price in the feed matches the page.
 
 ## Reading the first month

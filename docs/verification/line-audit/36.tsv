@@ -9,29 +9,29 @@ skills/platform-specs/sources.md	3039	2bcb783e6f32	-	0	Resolve platform-spec sou
 skills/ppc-specialist/SKILL.md	250	0a2d9b7865c7	569bf4cb22cf	3	Run paid media work: which file, order and limits
 skills/ppc-specialist/checklists/brief-edge-checks.md	87	a0e68b259e85	-	0	Catch missing or risky facts before accepting an ads brief
 skills/ppc-specialist/checklists/io-and-traffic-sheet.md	38	7cd526c3f989	-	0	Fill the insertion order and traffic sheet for buys
-skills/ppc-specialist/checklists/pre-launch.md	77	a7c7908ee10b	3458e879b016	1	Pass every tracking, page and policy check before launch
+skills/ppc-specialist/checklists/pre-launch.md	78	3458e879b016	003b7c42a4d5	1	Pass every tracking, page and policy check before launch
 skills/ppc-specialist/checklists/rep-meeting-brief.md	104	368b2d227aa1	9515f6289de3	1	Send platform reps written questions and log answers
 skills/ppc-specialist/checklists/sign-off.md	39	fbdc804e350e	-	0	Get the client release recorded before money moves
-skills/ppc-specialist/examples/daleel-assessment-paid.md	94	21c1fb8049e2	-	0	Assess a home care ads account from outside
-skills/ppc-specialist/examples/daleel-build.md	150	1b713ae2c0d2	-	0	Build a lead campaign for a home care client
-skills/ppc-specialist/examples/rimal-report.md	137	2ae52660bff9	b5c498dfbe49	3	Report a coffee seller month with budget moves proposed
+skills/ppc-specialist/examples/daleel-assessment-paid.md	94	21c1fb8049e2	df7aabf18d42	1	Assess a home care ads account from outside
+skills/ppc-specialist/examples/daleel-build.md	150	1b713ae2c0d2	f4dfbded8ae5	2	Build a lead campaign for a home care client
+skills/ppc-specialist/examples/rimal-report.md	138	b5c498dfbe49	a26f2986aa86	2	Report a coffee seller month with budget moves proposed
 skills/ppc-specialist/examples/sahaab-plan.md	182	0eea84c53d36	6a7de7a5b12d	2	Plan a skin clinic paid budget with test reserve
 skills/ppc-specialist/examples/tharwa-linkedin.md	156	85eb02d585a6	101536747738	1	Plan LinkedIn and Meta spend for an advisory firm
 skills/ppc-specialist/frameworks/account-health-scorecard.md	88	082a8c2eff71	-	0	Score an ad account and rank its fixes
 skills/ppc-specialist/frameworks/ad-ops-glossary.md	110	c332fe034061	85c6320d7ddd	1	Use ad operations terms with their exact meanings
 skills/ppc-specialist/frameworks/api-automation.md	101	e7e2f18b7806	-	0	Decide what the ads APIs may change automatically
-skills/ppc-specialist/frameworks/arabic-ad-copy.md	283	405906928447	204aa2423f06	3	Write Arabic ad text within each character limit
+skills/ppc-specialist/frameworks/arabic-ad-copy.md	284	204aa2423f06	7212a771e1ba	1	Write Arabic ad text within each character limit
 skills/ppc-specialist/frameworks/attribution.md	115	85b4edd28b5a	-	0	Set and read attribution windows without double counting
 skills/ppc-specialist/frameworks/auction.md	72	17a745f0e09a	-	0	Explain how auctions price and rank an ad
 skills/ppc-specialist/frameworks/audiences.md	88	53a0701a75a5	-	0	Choose audiences, exclusions and retargeting windows per platform
 skills/ppc-specialist/frameworks/automation-controls.md	141	3c310559ab97	d0e0a177b33e	1	Switch Google automation on, off or constrain it
 skills/ppc-specialist/frameworks/bidding.md	122	9b34c71f0eb4	326ec38700f7	1	Pick a bid strategy and decide change or wait
-skills/ppc-specialist/frameworks/bilingual-tests-and-khda.md	83	c619a605da79	-	0	File training ads with KHDA and read small tests
-skills/ppc-specialist/frameworks/billing.md	112	23fbf992d640	bc1b23485a25	2	Set billing, tax and publisher payment terms correctly
+skills/ppc-specialist/frameworks/bilingual-tests-and-khda.md	83	c619a605da79	34e202071d99	1	File training ads with KHDA and read small tests
+skills/ppc-specialist/frameworks/billing.md	113	bc1b23485a25	c636886f5d51	2	Set billing, tax and publisher payment terms correctly
 skills/ppc-specialist/frameworks/brand-bidding.md	89	befd488fc7a5	006ba36177d0	1	Decide whether to bid on brand or rivals
 skills/ppc-specialist/frameworks/break-even-incremental-share.md	80	b12fb3a77f62	-	0	Test if a line pays before moving its money
 skills/ppc-specialist/frameworks/break-even.md	137	3b40f457ea52	-	0	Turn client costs into highest affordable result cost
-skills/ppc-specialist/frameworks/channel-rejections.md	91	171b7f6ad9af	-	0	Refuse risky paid tactics and offer a safe swap
+skills/ppc-specialist/frameworks/channel-rejections.md	91	171b7f6ad9af	78f757439f8f	1	Refuse risky paid tactics and offer a safe swap
 skills/ppc-specialist/frameworks/claim-words.md	82	3f45964025ba	-	0	Demand dated evidence before any claim word runs
 skills/ppc-specialist/frameworks/conversion-signals.md	113	ce2ba3c7314b	-	0	Feed platforms the deepest event that happens often enough
 skills/ppc-specialist/frameworks/delivery-pacing.md	79	4ebcb3894579	91037c349594	1	Track booked delivery and name the shortfall cause
@@ -50,7 +50,7 @@ skills/ppc-specialist/frameworks/match-negatives.md	83	d1e87f0ba948	-	0	Choose m
 skills/ppc-specialist/frameworks/media-maths.md	77	14b2e7aaacf1	-	0	Check rates, invoices and delivery with simple sums
 skills/ppc-specialist/frameworks/message-match.md	90	bd7547719d1f	-	0	Keep the landing page promise identical to the ad
 skills/ppc-specialist/frameworks/meta-automated-rules.md	102	90c06335f80c	69ae42e169b6	1	Run safe Meta rules inside ceilings, notify first
-skills/ppc-specialist/frameworks/meta-automation-controls.md	120	9cd354ae8140	-	0	Turn Meta creative enhancements off where claims matter
+skills/ppc-specialist/frameworks/meta-automation-controls.md	120	9cd354ae8140	196627ff299d	1	Turn Meta creative enhancements off where claims matter
 skills/ppc-specialist/frameworks/meta-bid-and-budget.md	169	2174e735b1f3	-	0	Pick Meta bid strategy, budget type and spend limit
 skills/ppc-specialist/frameworks/meta-lead-routes.md	60	0e8afba7b60e	79adf0ae9897	1	Choose instant form or WhatsApp click for leads
 skills/ppc-specialist/frameworks/meta-retargeting-ladder.md	68	4b9634b0a55c	c376624b8254	1	Sequence creative per funnel step and exit buyers
@@ -61,10 +61,10 @@ skills/ppc-specialist/frameworks/seasonal-shape.md	135	c4b64ce38a68	-	0	Shape bu
 skills/ppc-specialist/frameworks/structure.md	79	808cb146ebf0	-	0	Split or merge campaigns only for named reasons
 skills/ppc-specialist/frameworks/test-sample-arithmetic.md	69	bb8e3ffcb241	c2acdbb9f601	1	Size a paid test and budget before launch
 skills/ppc-specialist/frameworks/trademark-policy.md	113	9016039a4cea	-	0	Handle rival, reseller and own trademark disputes in Search
-skills/ppc-specialist/frameworks/whatsapp-message-costs.md	131	82251490a434	-	0	Price WhatsApp messaging into a chat funnel plan
+skills/ppc-specialist/frameworks/whatsapp-message-costs.md	131	82251490a434	84458927154a	2	Price WhatsApp messaging into a chat funnel plan
 skills/ppc-specialist/library/examples/daleel-ai-max-test.md	75	a47b9ffc7dfa	-	0	Run a controlled AI Max trial with a pass line
-skills/ppc-specialist/library/examples/fanar-tracking-incident.md	87	bb3ba0d5819a	-	0	Handle a doubled tag and overspend within the hour
-skills/ppc-specialist/library/examples/google-build-clinic.md	84	67e808470606	cbe4e36e3eb7	2	Build clinic Search for booked consultations, two languages
+skills/ppc-specialist/library/examples/fanar-tracking-incident.md	87	bb3ba0d5819a	33380efd3a94	1	Handle a doubled tag and overspend within the hour
+skills/ppc-specialist/library/examples/google-build-clinic.md	87	cbe4e36e3eb7	b2af23feb611	1	Build clinic Search for booked consultations, two languages
 skills/ppc-specialist/library/examples/google-build-home-services.md	79	064b4769203f	e8099cfd8cc3	2	Build call-only Search for an AC repair firm
 skills/ppc-specialist/library/examples/google-build-shop.md	82	95b93ee94715	5edb7743f86f	2	Build Performance Max for a decor shop safely
 skills/ppc-specialist/library/examples/index.md	31	4bdffc5a3aec	-	0	Point to the nearest worked paid case
@@ -72,13 +72,13 @@ skills/ppc-specialist/library/examples/khayal-geo-test.md	81	f24134c0bbe8	-	0	De
 skills/ppc-specialist/library/examples/meta-build-cafe.md	73	29c82e27788c	7fa41b3123b0	1	Build a chat campaign for a beach brunch cafe
 skills/ppc-specialist/library/examples/meta-build-clinic.md	70	e5d44af6a02b	32b469decee8	2	Build approved chat ads for a dental clinic
 skills/ppc-specialist/library/examples/meta-build-gym.md	67	c5160107d97f	0517bc66da95	1	Build profile-visit ads for a new gym opening
-skills/ppc-specialist/library/examples/meta-build-home-services.md	63	09f7ddff1d41	83de35e71d2c	2	Build chat ads for an AC cleaning service
+skills/ppc-specialist/library/examples/meta-build-home-services.md	63	83de35e71d2c	937784e661b1	1	Build chat ads for an AC cleaning service
 skills/ppc-specialist/library/examples/meta-build-salon.md	70	c3062ee0ddd0	-	0	Build booking-link ads for a ladies salon
 skills/ppc-specialist/library/examples/meta-build-shop.md	67	da1321766ea6	7c4f16ad8410	1	Build sales ads for an online decor shop
 skills/ppc-specialist/library/examples/mirsal-sidra-heights.md	85	a302faa33974	7c68e107a204	1	Plan a long-lag school launch to enrolments
-skills/ppc-specialist/library/examples/rakan-small-budget.md	65	083a50c5d366	65326210584a	1	Plan one Search campaign around van capacity
-skills/ppc-specialist/library/examples/rimal-meta-concepts.md	67	de9aefe8a1cd	-	0	Plan four distinct Meta concepts for coffee
-skills/ppc-specialist/library/examples/snapchat-build-gym.md	72	3f2de453d687	-	0	Build Snapchat lead-form ads for a gym
+skills/ppc-specialist/library/examples/rakan-small-budget.md	65	65326210584a	4403a11728f6	1	Plan one Search campaign around van capacity
+skills/ppc-specialist/library/examples/rimal-meta-concepts.md	67	de9aefe8a1cd	b754c1cb0235	1	Plan four distinct Meta concepts for coffee
+skills/ppc-specialist/library/examples/snapchat-build-gym.md	72	3f2de453d687	5fc5ab6ef1bb	1	Build Snapchat lead-form ads for a gym
 skills/ppc-specialist/library/examples/tamkeen-bilingual-institute.md	64	ec12f23a08a4	9252009a8bf2	1	Plan bilingual institute ads around KHDA approval dates
 skills/ppc-specialist/library/examples/tiktok-build-cafe.md	76	59b0f2b2e370	8fdea2edf684	1	Build TikTok website ads for cafe table requests
 skills/ppc-specialist/library/examples/tiktok-build-salon.md	73	da16f446008c	e34ecd24f87f	2	Build TikTok instant-form ads for a salon

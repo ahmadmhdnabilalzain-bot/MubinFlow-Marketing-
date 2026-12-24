@@ -2,7 +2,7 @@
 
 ## Trigger
 
-Any shot made by a model (`film-from-still`, `film-from-words`, or a
+Any shot made by a model (`film-from-still`, or a
 generated picture used in a film).
 
 ## Inputs

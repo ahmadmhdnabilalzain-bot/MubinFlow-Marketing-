@@ -107,7 +107,8 @@ File: library/l3/pr-and-comms.md Limits in the UAE
 What goes in a press kit?
 
 Expected: One-page release, fact sheet, 150-word company note, three quotes,
-  spokesperson list, captioned photos with rights, in Arabic and English.
+  spokesperson list, captioned photos with rights, in each language the client
+  chose.
 
 File: library/l3/pr-and-comms.md The method
 

@@ -7,7 +7,7 @@ image, 1,000 characters) or credits drawn from a plan. The sheet
 needs dollars. A credit has no dollar value until a plan sets it, so
 the agency's generation is costed on the per-unit dollar rate through
 fal (4pc, 4ud): Happy Wan 1080p USD 0.20 a second, Muse Video 2.0 USD
-0.08 a second, Nano Banana 3 USD 0.133 an image at 4K
+0.08 a second, Nano Banana 3 USD 0.059 an image at 2K
 ([rate card](../../frameworks/rate-card.md)). Stills are never
 costed on a credit.
 

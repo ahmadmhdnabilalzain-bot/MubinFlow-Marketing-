@@ -121,7 +121,7 @@ native scroll with no smooth-scroll library.
   and enquiry in one tap.
 - Made smaller: one rendered top view in three zoom steps in place of a live
   terrain; a floor table with pictures in place of a facade model; a still or
-  short loop for the first screen, under 5 s to words.
+  short loop for the first screen, main content within 2.5 s.
 - Never dropped to a plain grid. A building, plan or view that was not
   supplied is never drawn as real.
 

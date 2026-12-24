@@ -35,8 +35,8 @@ another role's) before sign-off.
 - [ ] Recommendations have owner, cost, expected effect, date.
 - [ ] Appendix holds definitions and data sources.
 - [ ] Length: eight to ten pages plus appendix.
-- [ ] An Arabic summary, where the client asked for one, matches the
-      English meaning.
+- [ ] The whole report is in the language the client chose (5bf); an
+      Arabic summary matches the meaning of the figures.
 
 ## Is it safe?
 - [ ] No personal data; no claims without client approval about outcomes of

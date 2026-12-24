@@ -27,7 +27,7 @@ Expected answer: A call the host's meter shows as failed or nsfw (not
 charged), a request cancelled while queued, a full queue; also choosing a voice
 from free previews and the product's own transcription. For a provider's
 charge on a failed call, ask the host. After two failed or refused calls on a
-step, stop and tell the operator.
+step, stop and report it on the order.
 File: `attempt-budget.md`
 
 ### Q4
@@ -268,8 +268,8 @@ What must exist before the first request, and what after the render?
 
 Expected answer: Before: a reference sheet of three to five named pieces by
 the leading companies of the field, with observed craft. After: a
-side-by-side of matching frames and sound with them, made by the viewer or a
-person. Until then, craft is not scored.
+side-by-side of matching frames and sound with them, made by the viewer or
+a second agent. Until then, craft is not scored.
 File: `reference-method.md`
 
 ### Q31

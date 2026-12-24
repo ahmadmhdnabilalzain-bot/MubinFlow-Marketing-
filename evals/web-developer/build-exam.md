@@ -20,7 +20,7 @@ The build has:
 - the sections the brief's story needs: hero, proof, how it works,
   offer, action;
 - at least three real product shots, screens or work samples made for
-  the brief (drawn, rendered or built; never stock photos, never a
+  the brief (rendered, generated or built; never stock photos, never a
   grey box);
 - a still fallback for any motion or 3D when reduced motion is on.
 

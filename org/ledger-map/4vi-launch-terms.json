@@ -1713,6 +1713,15 @@
   "why": "the new home and the examples of several trades are being made"
  },
  {
+  "id": "5ci",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "why": "told to the makers of the screens; the check is being built"
+ },
+ {
   "id": "5cf",
   "class": "rule",
   "grade": "partial",

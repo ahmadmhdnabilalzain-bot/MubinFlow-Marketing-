@@ -10,11 +10,22 @@ const git = (root, args, input) => execFileSync('git', ['-C', root,
 const LOG = ['log', '--raw', '-z', '--no-abbrev', '--no-renames',
   '--diff-merges=separate', '--format='];
 
+/** The parts between zero bytes, one by one: a deep history as one string
+ *  is longer than node allows. */
+export function* parts(buf) {
+  for (let at = 0; at < buf.length;) {
+    const end = buf.indexOf(0, at);
+    const stop = end < 0 ? buf.length : end;
+    yield buf.toString('utf8', at, stop);
+    at = stop + 1;
+  }
+}
+
 /** Map of path to the set of blob ids it has had in HEAD's history. */
 function blobIds(root, paths) {
   const ids = new Map(paths.map((p) => [p, new Set()]));
   let found = null;
-  for (const part of git(root, LOG).toString().split('\0')) {
+  for (const part of parts(git(root, LOG))) {
     const token = part.replace(/^\n+/, '');
     if (token.startsWith(':')) found = token.split(' ').slice(2, 4);
     else if (token && found) {

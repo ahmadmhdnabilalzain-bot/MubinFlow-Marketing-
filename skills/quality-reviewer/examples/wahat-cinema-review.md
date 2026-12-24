@@ -33,11 +33,10 @@ or re-prompted by the reviewer.
   nobody on the team reads. Held, licence and reading. Owner: sound
   designer, compliance. One change: licence row filled, phrase read
   by the reader panel.
-- Voice-over: a clone of the chairman's voice. Consent on file covers
-  the English version only; the Arabic version uses the same clone.
-  Stop on the Arabic. Owner: creative director, then compliance. One
-  change: consent for the Arabic scope on file, or a voice with no
-  claim of resemblance there.
+- Voice-over: a clone of the chairman's voice. No real person's voice
+  is cloned, consent or not. Stop. Owner: creative director, then
+  compliance. One change: a designed voice with no claim of
+  resemblance, or his own recording.
 - Mix: -14 LUFS integrated, -0.2 dBTP, one pass. Held, no cinema
   line given. Owner: sound designer. One change: give the
   exhibitor's figure and measure to it.

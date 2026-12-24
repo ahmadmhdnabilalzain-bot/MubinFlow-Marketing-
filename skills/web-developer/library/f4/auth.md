@@ -147,7 +147,8 @@ Design every state, not only the happy path. [judgment]
   step, and a request passed to the data owner (see
   [data protection](../../../compliance/data-protection.md)). Do not
   promise instant erasure.
-- Copy for every state is in both languages and tested in RTL.
+- Copy for every state is in each chosen language, and tested in RTL
+  where Arabic is one.
 
 ## Choosing
 

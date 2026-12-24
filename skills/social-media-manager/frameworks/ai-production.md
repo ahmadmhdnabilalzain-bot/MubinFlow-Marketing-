@@ -12,8 +12,8 @@ checks. Disclosure rules are in [brand safety](brand-safety.md).
 
 The app gives the agent these (see its product policy and operating
 protocol): generated pictures, clips, voice lines and music through the
-media tools, at most two attempts per step and a cost cap (no
-generated music on a client piece until the Scale plan is in place); renders of
+media tools, at most two attempts per step and a cost cap (no generated music
+goes into a client piece); renders of
 scenes made by code; the agent cannot watch or hear
 a file, so sound is measured by code and heard by the listening tool.
 Desktop editing is the film-editor's. Where an AI feature is only in a

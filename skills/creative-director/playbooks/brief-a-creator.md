@@ -139,8 +139,8 @@ A film where a smart-made person plays the creator, a spokesperson or a
 customer is allowed only inside the compliance rules; read
 `ai-generated-content.md` and `people-consent-in-media.md` first.
 
-- Never model the face or voice on a real person without written
-  consent covering AI use, platforms, term and territory.
+- Never clone a voice; never model a face on a real person without written
+   consent covering AI use, platforms, term and territory.
 - A realistic AI human is labelled on the picture and in the post, and
   the platform's own AI toggle is set; the brief records both.
 - No synthetic person presents a testimonial, a result or a sector

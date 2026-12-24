@@ -66,19 +66,19 @@ skills/blender/vse-proxies-sync-framerates.md	74	7234bd921aa3	-	0	Use proxies an
 skills/blender/vse-versus-resolve-premiere.md	94	26e0eb747f39	13b38ca98b24	1	Say what the sequence editor lacks and the answer to it
 skills/blender/website-product-hero-scene.md	110	a26591acfebe	d164921a465a	0	Render a looping product scene for a website header
 skills/business-kit-designer/SKILL.md	250	e3856ea310fc	-	4	Find one idea and run a kit job from signed sheet
-skills/business-kit-designer/checklists/pre-handoff.md	57	e31afbd972bd	-	0	Pass a kit on evidence before the Creative Director sees it
+skills/business-kit-designer/checklists/pre-handoff.md	57	e31afbd972bd	fc8832cde625	1	Pass a kit on evidence before the Creative Director sees it
 skills/business-kit-designer/checklists/review-check.md	36	de0355993abc	-	0	Review another maker's kit from the data sheet outwards
-skills/business-kit-designer/examples/hadaf-book-plan.md	55	013aeb6557d7	-	0	Plan a two-way annual book's pages, dates and spend
+skills/business-kit-designer/examples/hadaf-book-plan.md	55	013aeb6557d7	92e402332047	1	Plan a two-way annual book's pages, dates and spend
 skills/business-kit-designer/examples/instruction-in-a-brief.md	33	b4dda8e29020	-	0	Decline and escalate an instruction buried inside a brief
 skills/business-kit-designer/examples/lamsa-printed-error.md	70	c8ebb008272d	-	0	Trace a printed error and cost each remedy
-skills/business-kit-designer/examples/request-recorded-in-task.md	44	584d18134e9a	-	0	Treat a colleague's recorded send request as material only
+skills/business-kit-designer/examples/request-recorded-in-task.md	44	584d18134e9a	9f8495f68fb1	1	Treat a colleague's recorded send request as material only
 skills/business-kit-designer/examples/sahaab-profile-and-sheet.md	116	3d7919e91dd8	0bf3748ab636	1	Shows a clinic profile and data sheet with claims held
 skills/business-kit-designer/examples/tharwa-business-kit.md	44	2b0eac8a599a	-	0	Shows the business kit hand-off artifact filled in
 skills/business-kit-designer/examples/tharwa-card-and-letterhead.md	104	1c9c7913808c	-	0	Shows a bilingual card and letterhead from one direction
-skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md	52	dd05c69a5b1d	8717b6cc897a	1	Size fleet letters, budget and dates for vans and facade
-skills/business-kit-designer/examples/warda-small-budget-triage.md	41	e1cfe934d5cd	-	0	Cut a small budget to the items that matter
-skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md	208	c70533e7234e	14b3469f0490	1	Shape, align and justify Arabic and read the report back
-skills/business-kit-designer/frameworks/bilingual-options.md	81	567e415063b8	cb5d23ffa110	1	Choose the edition type for Arabic and English pieces
+skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md	52	8717b6cc897a	7f4a7341c4ec	3	Size fleet letters, budget and dates for vans and facade
+skills/business-kit-designer/examples/warda-small-budget-triage.md	41	e1cfe934d5cd	520e873f6ae9	3	Cut a small budget to the items that matter
+skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md	208	14b3469f0490	c8424ada8ccc	1	Shape, align and justify Arabic and read the report back
+skills/business-kit-designer/frameworks/bilingual-options.md	82	cb5d23ffa110	268781885768	1	Choose the edition type for Arabic and English pieces
 skills/business-kit-designer/frameworks/brochure-library-built-environment.md	161	13f0e16c6957	-	0	Take fold and stock patterns for builders and makers
 skills/business-kit-designer/frameworks/brochure-library-commerce.md	151	ce4ddf75a7a9	-	0	Take fold and stock patterns for traders and retailers
 skills/business-kit-designer/frameworks/brochure-library-people.md	212	e03d4f604ddd	-	0	Take fold and stock patterns for care, schools and hosts
@@ -86,25 +86,25 @@ skills/business-kit-designer/frameworks/brochure-library-services.md	201	3d3d208
 skills/business-kit-designer/frameworks/brochure-library.md	147	e04dfbb3529a	17a9b0f709b2	3	Pick brochure production notes after the direction is chosen
 skills/business-kit-designer/frameworks/card-library-commerce.md	195	e7ff59d30935	-	0	Take card stock and finish notes for shops and food
 skills/business-kit-designer/frameworks/card-library-studios-and-services.md	216	4fa38b202c83	-	0	Take card notes for studios, advisers, field and tech firms
-skills/business-kit-designer/frameworks/card-library-uae-sectors.md	238	e68460848a3b	-	0	Take card notes for five common UAE business sectors
+skills/business-kit-designer/frameworks/card-library-uae-sectors.md	238	e68460848a3b	d960f6916749	1	Take card notes for five common UAE business sectors
 skills/business-kit-designer/frameworks/card-library.md	86	f0093910ca74	-	0	Route to card production notes and their fixed rules
 skills/business-kit-designer/frameworks/data-charts.md	57	6d43d8da9fd8	2848cf19dcb4	3	Draw a small chart honestly on a kit page
-skills/business-kit-designer/frameworks/formats-and-libraries.md	80	8aa3fc57a741	0e4259c44af5	1	Decide which file formats to deliver and which libraries
+skills/business-kit-designer/frameworks/formats-and-libraries.md	80	0e4259c44af5	64adb5583f3f	1	Decide which file formats to deliver and which libraries
 skills/business-kit-designer/frameworks/halal-and-municipality-claims.md	66	9be0bce32c5e	-	0	Show halal or authority wording only from client documents
 skills/business-kit-designer/frameworks/kit-spec-table.md	103	9d7c1c9d6339	-	0	Start item sizes, stock and type before the printer's sheet
-skills/business-kit-designer/frameworks/print-arithmetic.md	156	2eb4fcb8cb15	-	0	Do catalogue, QR, booklet creep and Ramadan date sums
+skills/business-kit-designer/frameworks/print-arithmetic.md	156	2eb4fcb8cb15	75926f0eabf7	1	Do catalogue, QR, booklet creep and Ramadan date sums
 skills/business-kit-designer/frameworks/printed-arabic-bars-check.md	80	769e16aa6d87	-	0	Read kashida reports and catch stray bars on proofs
 skills/business-kit-designer/frameworks/profile-core-order.md	90	dcfb1ccf11e7	-	0	Order a company profile's pages and set its length
 skills/business-kit-designer/frameworks/sector-contracting.md	86	f045825fd15f	-	0	Reorder a profile to lead with contracting capacity
 skills/business-kit-designer/frameworks/sector-health.md	76	8e9b81fc2133	-	0	Keep a clinic profile factual and hold claims back
-skills/business-kit-designer/frameworks/sector-hospitality.md	80	01a6275e6f91	-	0	Lead a venue profile with the place and capacities
+skills/business-kit-designer/frameworks/sector-hospitality.md	80	01a6275e6f91	bb40891a11f1	1	Lead a venue profile with the place and capacities
 skills/business-kit-designer/frameworks/sector-professional-services.md	78	c76799dd7dcb	-	0	Lead an advisory profile with people and method
 skills/business-kit-designer/frameworks/sector-trade.md	76	1edfed3a7fac	d70bd16ac3c4	1	Lead a trader's profile with range, reach and ordering
 skills/business-kit-designer/frameworks/sign-arithmetic.md	91	ad885c13ee38	-	0	Match two scripts optically and one colour across materials
 skills/business-kit-designer/frameworks/studied-cards.md	160	f7ec0888b8d1	0342ed6feca1	3	Start a card from the studied cards' questions
 skills/business-kit-designer/frameworks/studied-profiles.md	162	34594d0f24ad	-	0	Start a profile from what the studied reports did
 skills/business-kit-designer/frameworks/what-we-never-state.md	86	6c4f59f5f38d	-	0	Keep licence, approval and signature claims out of files
-skills/business-kit-designer/library/f2/colour-and-proofs.md	138	8e33cfe18bef	-	0	Name print profiles, ink limits and the right proof
-skills/business-kit-designer/library/f2/finishes-reference.md	105	6e33d7b4a06d	-	0	Set line sizes and pass order for print finishes
+skills/business-kit-designer/library/f2/colour-and-proofs.md	138	8e33cfe18bef	5f0c9f070dbd	1	Name print profiles, ink limits and the right proof
+skills/business-kit-designer/library/f2/finishes-reference.md	105	6e33d7b4a06d	05cfebdce295	1	Set line sizes and pass order for print finishes
 skills/business-kit-designer/library/f2/imposition.md	122	b220d5481843	ce21bd9db363	1	Fit items on press sheets and prepare imposable files
 skills/business-kit-designer/library/f2/index.md	57	cbcade3d0c11	-	0	Route print production questions to the right file

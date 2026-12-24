@@ -17,7 +17,8 @@ follows [regulated ads](../../frameworks/regulated-ads-routing.md).
 
 - Campaign: Search, Search network only, Display expansion off, search
   partners off under AED 3,000 [S809].
-- Structure: one campaign per language (Arabic, English); AED 150 a day
+- Structure: one campaign per language (Arabic and English,
+  the client's choice); AED 150 a day
   each is above 10 x 15 [judgment]; AED 150 x 30.4 = 4,560 a campaign.
 - Conversions: primary = booked consultation (imported); enquiry form
   secondary [S4273]. Enhanced conversions on; GCLID in every upload;

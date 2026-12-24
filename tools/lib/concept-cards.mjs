@@ -12,7 +12,9 @@ import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
 import { warnOver } from './size-warn.mjs';
-import { ARABIC_FIELDS, CARRIES, EXTRA, hasArabic, STUDIES,
+import { CARD_ASK, cardExactFaults } from './opening-moments.mjs';
+import { studyIndex } from './study-lines.mjs';
+import { ARABIC_FIELDS, CARRIES, EXTRA, hasArabic,
 } from './card-text-rules.mjs';
 
 /** The spend step of the writers (its own line on the job's usage). */
@@ -53,8 +55,8 @@ export const writerSystem = (seat) => 'You are a senior art director '
 
 /** What is asked beside the seven fields (5af, 5ag, 5bb, 4qg). */
 const beside = (arabic) => 'reaches: how it reaches the reference sites of '
-  + 'its sector; studyLines: the lines of the study notes '
-  + `(${STUDIES}) it used, word for word, parted by ||; phone: what the `
+  + 'its sector; studyLines: the words you took from the studied sites '
+  + `listed below, as written there, parted by ||; phone: what the `
   + `phone does.${arabic
     ? ' headlineAr, leadAr: the headline and lead in Arabic.' : ''}`;
 
@@ -69,7 +71,7 @@ export const writerTask = (sheet, seat, { arabic, turned } = {}) =>
   + `\n\nAnswer JSON only: {"cards": [ ${PER_WRITER} objects, each with `
   + `exactly the keys ${[...FIELDS, ...ASKED, ...(arabic ? ARABIC_FIELDS
     : [])].join(', ')}, every value a string ]}. ${beside(arabic)} `
-  + SUITS_ASK;
+  + `${SUITS_ASK}${CARD_ASK}`;
 
 /** The four cards out of a writer's text, or a thrown reason. */
 export function parseCards(text) {
@@ -128,10 +130,12 @@ export async function draftCards(order, d, round = 1, turned) {
   const sheet = conceptSheet(order);
   warnOver('the concept sheet', sheet.bytes, SHEET_MAX_BYTES);
   const arabic = hasArabic(order);
+  // one index of the studies, a line each, goes with the sheet (4yg)
+  const sent = `${sheet.text}\n\n${studyIndex(order).text}`;
   // a later round asks only the seats that lost cards, with the reasons
   const seats = await Promise.all(seatsOf(d.models)
     .filter((s) => !turned || turned.some((x) => x.lens === s.lens))
-    .map((s) => writeOne(s, sheet.text, round, d, { arabic,
+    .map((s) => writeOne(s, sent, round, d, { arabic,
       turned: turned?.filter((x) => x.lens === s.lens) })));
   return { sheet, seats, cards: seats.flatMap((s) => s.cards) };
 }
@@ -139,13 +143,14 @@ export async function draftCards(order, d, round = 1, turned) {
 /** The cards that stand the gates and the faults of those that do not:
  * { kept, dropped: [{ id, faults }], again }. Each card meets every gate
  * by itself; `again` names the later of two that say one thing. */
-export function gateCards(order, cards) {
+export function gateCards(order, cards,
+  studies = studyIndex(order).studies) {
   const dropped = [];
   const stands = cards.filter((c) => {
     const faults = gateFindings(CARD_ART, { order, body: { cards: [c] } })
       // a word found is a note for the rule reader, not a drop (5br)
       .filter((f) => f.gate !== 'card-distinct' && !NOTE_GATES.has(f.gate))
-      .map((f) => f.fault);
+      .map((f) => f.fault).concat(cardExactFaults(c, studies));
     if (faults.length > 0) dropped.push({ id: c.id, faults });
     return faults.length === 0;
   });

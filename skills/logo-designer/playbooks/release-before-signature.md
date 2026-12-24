@@ -92,8 +92,8 @@ Thirty minutes; the wait is for the approver.
   no file: why not, the deadline then pushes someone to use a
   screenshot.
 - Hold the file until payment and signature: fits a client who has not
-  paid. A release against a written purchase order: fits a client with
-  a finance process; the file is still a placeholder until signed.
+  paid. Full payment comes first (4qs); no purchase order stands in for
+  it.
 - Release the small form only: fits a favicon or a stamp needed first;
   the decision still rests on the signed route.
 

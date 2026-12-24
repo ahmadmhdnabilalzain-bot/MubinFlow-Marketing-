@@ -38,8 +38,9 @@ A slot that needs art gets one of four things, in this order:
   file.
 - Recorded or composed sound: the sound designer, via the plan; ogg,
   mp3 or wav.
-- A diagram, chart, icon, logo or words: HTML, SVG or the client's
-  file; nothing is ordered.
+- A chart of real figures, a small menu icon or words: HTML, SVG or the
+  client's file; nothing is ordered. A logo is the client's file, or a
+  picture model's symbol made into a vector master (5be).
 
 A real person's likeness or a real brand's logo is never ordered:
 use the client's own photograph or file (ask the account manager).
