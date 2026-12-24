@@ -75,8 +75,10 @@ times are those of our walk, not the site's own.
 - Material: ink hatching and stipple on paper grain; glass and liquid.
 - Colour: charcoal #1a1a1a, paper #fafafa, comic red #b4241a; tan robe;
   pastel blue, green and yellow for the drinks.
-- Type: a display serif with joined round letters, gate words 13% of the
-  height; captions a small grotesque about 1.3% of the height.
+- Type: a display serif with joined round letters; a small grotesque for
+  captions. Sizes are page pixels at 1920
+  wide: gate word capitals 143 px (13% of the height), captions 12 px
+  (1.1%).
 - Layout: one ruled panel with wide margins, insets over its edges; brand top
   left, two-word menu top right, sound bars bottom right.
 
