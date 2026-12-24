@@ -30125,7 +30125,8 @@
     "the concepts can start?\""
    ],
    "applies": [
-    "flow"
+    "flow",
+    "copy"
    ],
    "check": "review",
    "reasonKey": "open",
@@ -30134,6 +30135,28 @@
     "Sign version 11 with his words and open the new round; a ",
     "test fails when Projects or Insurance Brokers does not ",
     "lead to the form."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bp",
+   "source": {
+    "ledger": "5bp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Which concept should we build the opening from?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the pick with his words; a round of concepts cannot ",
+    "be shown until a reader's check against the rules is on ",
+    "record."
    ],
    "kinds": "all"
   },
