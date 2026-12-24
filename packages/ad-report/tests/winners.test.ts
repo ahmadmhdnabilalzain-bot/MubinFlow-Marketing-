@@ -61,14 +61,24 @@ describe("rankAds", () => {
       .map((x) => [x.row.adId, x.value])).toEqual([["z", null]]);
   });
   it("flags fatigue at the stated frequency, not before", () => {
-    const r = rankAds([base({ adId: "p", frequency: 2.9 }),
-      base({ adId: "q", frequency: 3 }),
-      base({ adId: "u", frequency: null })]);
+    // Cost per result is 100 / 5 = 20 now, 10 before: it has risen.
+    const rose = { costPerResultBefore: 10 };
+    const r = rankAds([base({ adId: "p", frequency: 2.9, ...rose }),
+      base({ adId: "q", frequency: 3, ...rose }),
+      base({ adId: "u", frequency: null, ...rose })]);
     const t = Object.fromEntries(r.ranked.map((x) =>
       [x.row.adId, x.tired]));
     expect(t).toEqual({ p: false, q: true, u: false });
-    expect(rankAds([base({ frequency: 2 })],
+    expect(rankAds([base({ frequency: 2, ...rose })],
       { maxFrequency: 2 }).ranked[0]!.tired).toBe(true);
+  });
+  it("is not tired unless cost per result has risen too", () => {
+    const tired = (o: object) => rankAds([base({ frequency: 5, ...o })])
+      .ranked[0]!.tired;
+    expect([tired({}), tired({ costPerResultBefore: null }),
+      tired({ costPerResultBefore: 20 }),
+      tired({ costPerResultBefore: 19, conversions: 0 })])
+      .toEqual([false, false, false, true]);
   });
 });
 
@@ -110,7 +120,7 @@ describe("briefSeeds", () => {
   });
   it("skips a tired winner and rows with no traits", () => {
     const s = briefSeeds(rankAds([base({ adId: "t", frequency: 5,
-      traits: { hook: "offer" } }), base({ adId: "e" })]));
+      costPerResultBefore: 10, traits: { hook: "offer" } }), base({ adId: "e" })]));
     expect(s).toEqual([]);
   });
 });

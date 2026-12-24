@@ -26,6 +26,9 @@ export const CreativeRow = z.strictObject({
   conversions: Count,
   /** Average times one person saw the ad; null when not reported. */
   frequency: z.number().nonnegative().nullable(),
+  /** Cost per result over the 7 days before; null or absent when not
+   * known. TODO: no reader of the ad accounts fills it yet. */
+  costPerResultBefore: z.number().nonnegative().nullable().optional(),
 }).refine((r) => r.impressions === null || r.clicks === null
   || r.clicks <= r.impressions,
 { message: "clicks are more than impressions" });
