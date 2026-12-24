@@ -28,3 +28,13 @@ gate, unasked sound or taken-over scroll; no private name or contact.
 | gucci-dive | ok (films only, and says so) |
 | hanwha-ocean | added loader |
 | hubtown | added loader, sound, scroll; recipe mended |
+| kombu | added loader, scroll; recipe mended |
+| kpr | added loader, sound |
+| kriss-ai | added loader, scroll; recipe mended |
+| lightship | added loader; principle mended |
+| m2-clinic | ok (libraries named as found on the page) |
+| messenger-abeto | added gate, loader, sound; principle mended |
+| moncler-mondogenius | ok (films only, and says so) |
+| montfort | added sound, scroll; recipe mended |
+| navigate | ok (clips only, and says so) |
+| on-energy | ok |

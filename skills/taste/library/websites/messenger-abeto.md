@@ -36,6 +36,12 @@ no not-found page.
 - 7.2 to 7.9 s: a yellow block, "BEGIN", pops up and settles with a bounce.
 One can act from about 8.0 s (phone 5.5 s). Nothing needs to be typed or chosen.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The page is played, not scrolled. Times are on rec-037.
@@ -194,6 +200,9 @@ Read from levels and spectrograms beside the film, not heard by a person.
 - Phone title left untouched (rec-049): silent for 11.6 s, then soft notes
   in short phrases, though nothing was tapped in that recording.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 First person, warm, plain: she slept in, has five on the list, had better
@@ -262,7 +271,8 @@ on a large screen, and a camera that enters walls and the character.
 - When a brand wants to be remembered, give the visitor something to do
   and show the count of what is left.
 - Pick one drawing rule and draw the controls with it too.
-- Make the loading mark part of the story (an envelope for a messenger).
+- If there is an opening, keep it short and skippable and make its mark part of
+  the story (an envelope for a messenger).
 - Recipe: a few modular street pieces on a sphere; toon material with a
   two-step light and an outline pass; a follow camera with lag and
   collision; a walk and run cycle; a drag stick for touch; speech boxes

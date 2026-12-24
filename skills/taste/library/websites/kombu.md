@@ -32,6 +32,9 @@ first frame; price and "add to cart" are usable at once. The home screen
 left alone stays still (7 s on the desktop walk, 7.6 s on the phone, 12 s
 in a later take): no idle loop on home. Inner pages do move (section 4).
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 No camera; each screen is a flat composition. One wheel step = one flavour.
@@ -91,6 +94,9 @@ Inner pages, from the return visit:
 - Not-found (the site's own, under /en/): a tiled "404" pattern that changes
   colour about once a second, a white card, one yellow button (French on the
   English page) and the four cans.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -270,10 +276,10 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
 - For three or four products: a screen each, own colour, price, button.
 - Design the change between products as one motion of about 2 s.
 - A small client: this structure with three products and no 3D.
-- Recipe: product photos on transparent ground, fruit or ingredient
-  cut-outs, a band layer distorted by a short wave shader or SVG filter, text
-  fade, a wheel-step controller, a shop cart. The client supplies product
-  photos, one line per flavour, price.
+- Recipe: product photos on transparent ground, fruit or ingredient cut-outs, a
+  band layer distorted by a short wave shader or SVG filter, text fade, arrows
+  and dots that change the flavour while scroll stays native, a shop cart. The
+  client supplies product photos, one line per flavour, price.
 
 Unseen:
 

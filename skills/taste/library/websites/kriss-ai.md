@@ -42,6 +42,9 @@ icons, privacy and terms. Social links not followed.
 - 2 to 3 s later the house rises into the lower half and clouds appear.
 - No gate, sound question or cookie wall on home; scroll works at once.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The page never scrolls: the wheel or a swipe steps a camera between set
@@ -70,6 +73,9 @@ views. One block per view, in order.
 
 A line along the top fills as the tour goes. Shares: equal steps, one per
 view (estimate).
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -245,9 +251,9 @@ list of features.
   split, compressed build.
 - Recipe: one cut-away building modelled in rounded solids with baked soft
   light; faceless figures with short loops; a camera with one saved view per
-  room and eased dives; cards in the page over the scene; typed greeting; a
-  percentage loader. The client supplies room list, one short card per use,
-  price, booking link.
+  room and eased dives; cards in the page over the scene; typed greeting; no
+  loader. The client supplies room list, one short card per use, price, booking
+  link.
 - A small client's site instead: a still cut-away picture of its own shop
   with three tappable spots, each a short card, price line and a booking
   button that works, readable without 3D.

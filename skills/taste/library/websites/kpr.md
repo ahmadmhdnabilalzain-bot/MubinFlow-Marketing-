@@ -76,6 +76,9 @@ Kinds seen:
   such time: recording began after the page had opened, with the loader
   already running; the line stands 5 s into the recording.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Normal scroll; the page is about 16 screens. Each chapter is painted art with
@@ -257,6 +260,9 @@ site when palette and light agree.
   minute). So: nothing plays before a gesture, and one mark turns it off.
 - Unseen: what the music and effects sound like: no person has listened;
   only loudness over time was read.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

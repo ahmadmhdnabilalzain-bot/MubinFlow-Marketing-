@@ -151,6 +151,9 @@ of small blue light dots and a two-line headline (49 s), then barrels drawn
 as blue wire outlines in a diagonal row that turn as you scroll (55 to 61 s;
 page-trading-barrels.jpg).
 
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
+
 ## 4. Models and scenes
 
 - Peaks: detailed terrain, snow with gullies and blue shade; three at three
@@ -315,6 +318,9 @@ first phone recording is silent; on the return visit the phone recording
 carries sound (peak -12 dB) after presses, and the tablet one is silent.
 Any first press on the page starts it.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 Plain, corporate, confident. One sentence of who they are, one of what they
@@ -408,12 +414,12 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
   one button; alternate sides; no card grid.
 - Principle: let marks flip colour with the chapter, and bring a solid header
   back as soon as the reader turns round.
-- Recipe: a detailed terrain seen from one eye; layered cloud planes that
-  drift alone and thicken at chapter changes; one vehicle model on a water
-  plane with a wake; a globe with office points; a looped film of light
-  through leaves for the last chapter; eased scroll with a long tail; line by
-  line text fade; a white footer sheet wiping over the last scene. The client
-  supplies statements, office list, partner logos and real photographs.
+- Recipe: a detailed terrain seen from one eye; layered cloud planes that drift
+  alone and thicken at chapter changes; one vehicle model on a water plane with
+  a wake; a globe with office points; a looped film of light through leaves for
+  the last chapter; native scroll driving the camera; line by line text fade; a
+  white footer sheet wiping over the last scene. The client supplies
+  statements, office list, partner logos and real photographs.
 - A small business would keep: contact and phone on the first screen, body
   text of 16 px or more with real contrast over pictures, a picture that
   stands without WebGL, fewer chapters and a designed not-found page.

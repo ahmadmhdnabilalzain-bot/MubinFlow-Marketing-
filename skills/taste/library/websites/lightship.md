@@ -59,6 +59,9 @@ Ever Before" slide apart in about 0.6 s. The header
 starts transparent over the film (white mark and links); the frosted
 plate appears once the page is scrolled. One can scroll at once.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Seconds are at our reading pace. Nothing was seen to snap or pin for
@@ -386,7 +389,7 @@ white-background render, with a spinner for a page change.
 - Show the product in two real states with one switch; keep the camera
   still so only the product moves (about 1 to 1.5 s).
 - Hotspots on one picture, each opening the same panel, beat a list.
-- One brand shape for loader and page change ties the pages.
+- One brand shape for the short opening and page change ties the pages.
 - Preload every paint so a choice answers within 0.3 s; theirs did not.
 - Do not set body text in pale grey.
 
