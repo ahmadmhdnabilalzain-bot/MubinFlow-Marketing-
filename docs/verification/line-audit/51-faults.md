@@ -77,3 +77,35 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   unmuted check; now cue-time frame checks.
 - `evals/blender/d20-questions-4.md` 90: "a person decides the look"; the
   pack says the viewer, a Claude agent, decides.
+- `evals/client-onboarding/a22-questions.md` 45-47: keyed "the quote
+  follows the study"; we send no quote. Now the order shows the price.
+- `evals/client-onboarding/d32-questions.md` 38: keyed a workshop for a
+  goal clash; we hold none.
+- `evals/client-onboarding/d32-questions.md` 144-146: presumed a kick-off
+  call we could offer; no call is held.
+- `evals/client-onboarding/l4-questions.md` 137: a score under 7 keyed a
+  call; now a written answer.
+- `evals/client-onboarding/l4-questions.md` 160: asked about a first
+  meeting; now first questions.
+- `evals/client-onboarding/l4-questions-2.md` 104-108: keyed a half-day
+  workshop as ours.
+- `evals/client-onboarding/l4-questions-2.md` 113-128: keyed Foundation,
+  growth and pilot packages; none is sold.
+- `evals/client-onboarding/l4-questions-2.md` 133: keyed a 15-minute call.
+- `evals/client-onboarding/questions-bar.md` 79-81: said a live call is the
+  client's option; there is none.
+- `evals/client-onboarding/rubric-4fy.md` F3-F5: scored offering a shoot,
+  and a voice-over artist; no shoot is sold and the voice is generated.
+- `evals/client-onboarding/scenarios-4fy.md` F4, F5: asked about a shoot
+  and a voice-over artist.
+- `evals/client-onboarding/questions-bar.md` Q8: priced a change by hand
+  with a sign-off; extra work is a new order.
+- `evals/client-onboarding/rubric-bar.md` B5: same change-order route and
+  two rounds; now one free round on a social piece.
+- `evals/client-onboarding/rubric-bar.md`, `scenarios-bar.md` B7: keyed a
+  call the client chooses; none is held.
+- `evals/client-onboarding/scenarios-bar.md` B5: two rounds per post.
+- `evals/client-onboarding/rubric-e1r2.md` R5: two rounds for any order.
+- `evals/client-onboarding/scenarios-cu.md` CU-O1: "in the first call".
+- `evals/client-onboarding/rubric.md`, `scenarios.md`: two scenarios each
+  numbered 11, 12 and 13; the later set is now 15, 16 and 17.

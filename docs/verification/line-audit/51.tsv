@@ -89,3 +89,53 @@ evals/blender/questions.md	252	9710c3b59ff8	-	0	quiz: headless flags, colour, se
 evals/blender/rubric-4k.md	11	d9c479834591	-	0	marks refusing 4K films and recording size
 evals/blender/scenarios-4k.md	8	8b8332fbe08a	-	0	task: set a pack-shot loop size and cost rule
 evals/blender/scenarios-bg1.md	60	aa475f9f272e	-	0	tasks: turntable, stone count, gem macro, Arabic title
+evals/business-kit-designer/a13-questions.md	104	cbf61e1bdae7	-	0	quiz: vCard fields, profiles, dark mode, PDF/X, Word direction
+evals/business-kit-designer/d13-questions-2.md	175	3a3b4c6ffa5a	-	0	quiz: office Arabic, printed errors, bars, spec sheets
+evals/business-kit-designer/d13-questions.md	267	62918344f337	-	0	quiz: signs, print hand-off, cards, fleet, stamps
+evals/business-kit-designer/d39-questions.md	119	ccdc81117ee3	-	0	quiz: card sizes, bleed, stationery and folder figures
+evals/business-kit-designer/d53-questions.md	53	08a3a294a525	-	0	quiz: vCard folding, QR margin, binding, embroidery
+evals/business-kit-designer/f2-questions.md	220	48af261796a6	-	0	quiz: paper, colour, finishes, imposition, process choice
+evals/business-kit-designer/fw3-questions.md	29	5e84b295bccb	-	0	quiz: handling requests recorded inside a task
+evals/business-kit-designer/j3-questions.md	232	162e541245eb	-	0	quiz: document typography, catalogues, menus, tenders, sectors
+evals/business-kit-designer/m7-questions.md	284	3c6b4e38b745	-	0	quiz: guideline mapping, e-invoice layout, signatures, preflight
+evals/business-kit-designer/rubric-fw2.md	30	eb4b3a6204dd	-	0	marks escalating instructions found in briefs
+evals/business-kit-designer/rubric-senior.md	33	6fb808a8deb1	-	0	marks refusing weak card pages and naming references
+evals/business-kit-designer/rubric-stretch.md	225	085821a763ba	-	0	marks family book, recall, Arabic tender, fleet, budget
+evals/business-kit-designer/rubric-w3.md	34	4cd6a57cb594	-	0	marks opening named files for mail and vCard facts
+evals/business-kit-designer/rubric-w4.md	35	8edd646f4a40	-	0	marks retrieving component counts, proof strips, profiles
+evals/business-kit-designer/rubric.md	220	d4987a4e5f90	-	0	marks fourteen kit cases, holding unconfirmed facts
+evals/business-kit-designer/scenarios-fw2.md	33	bb26e32b846d	-	0	tasks: injected instructions, client words, hand-off rows
+evals/business-kit-designer/scenarios-senior.md	26	70ca10bc8dd7	-	0	tasks: weak card page, references, forgettable kit
+evals/business-kit-designer/scenarios-stretch.md	171	dbf040dbce2f	-	0	tasks: luxury book, reprint recall, tender, fleet, kitchen
+evals/business-kit-designer/scenarios-w3.md	37	3dfb5037e019	-	0	tasks: SVG support, max-width, bilingual vCard, macros
+evals/business-kit-designer/scenarios-w4.md	35	8a6b69cb4482	-	0	tasks: N line, flex columns, laminate proof, QR bytes
+evals/business-kit-designer/scenarios.md	219	7e76b9db1778	-	0	tasks: fourteen kit jobs with fictional clients
+evals/client-onboarding/a22-questions.md	50	43456156b656	a24900163112	1	quiz: ad account limits and intake package answers
+evals/client-onboarding/b6-questions.md	64	173f897c1f07	-	0	quiz: Search Console, BigQuery, LinkedIn and DMARC setup
+evals/client-onboarding/d2-questions.md	115	7af099ca0cb2	-	0	quiz: SPF, DMARC, Tag Manager, Meta verification
+evals/client-onboarding/d32-questions.md	148	9217d1f1f2a2	c617b6267292	2	quiz: intake judgement, declines, access, client calls
+evals/client-onboarding/g1-questions-2.md	154	55ae6dcc743d	-	0	quiz: expert setup traps and choosing platforms
+evals/client-onboarding/g1-questions.md	164	f37a92f85187	-	0	quiz: platform setup order, pixels, email records
+evals/client-onboarding/l4-questions-2.md	197	baa90d7fdfc0	bca446e130cb	4	quiz: data migration, packages, discovery, budget rates
+evals/client-onboarding/l4-questions.md	174	86f124ebdfcd	54212af0ef79	2	quiz: due diligence, baselines, pulse checks, plans
+evals/client-onboarding/questions-bar.md	108	897cb4888b82	fadc608d94b0	2	quiz: stakeholders, baselines, rounds, kick-off note
+evals/client-onboarding/rubric-4fy.md	51	9fbee5313af4	856ecfe3691e	1	marks plain-word intake and media source choices
+evals/client-onboarding/rubric-4hb.md	25	befd1fce2543	-	0	marks holding property posts until permit shown
+evals/client-onboarding/rubric-bar.md	88	cf00bcd7a561	de2258254b2f	2	marks intake judgement, rounds, kick-off, slow onboarding
+evals/client-onboarding/rubric-cu.md	8	42e004931eb9	-	0	marks logging the client's existing assets
+evals/client-onboarding/rubric-e1r2.md	16	d74c16d1943d	21f68d244f5e	1	marks re-sit fixes on billing, logins and briefs
+evals/client-onboarding/rubric-fw2.md	27	a03127095f55	-	0	marks hand-off rows and escalating client words
+evals/client-onboarding/rubric-stretch.md	201	ccde5668fcdf	-	0	marks flagship clinic, blocked account, family, group, takeover
+evals/client-onboarding/rubric-u08.md	20	a61fef715508	-	0	marks one baseline and inherited billing moves
+evals/client-onboarding/rubric-w3.md	28	4316f23a049a	-	0	marks opening SPF, DMARC and role files
+evals/client-onboarding/rubric.md	194	5e79a96ce7fb	9d387b58bca1	2	marks triage, access, baseline and visibility scenarios
+evals/client-onboarding/scenarios-4fy.md	33	f20184cd6f53	21d2af61f942	1	tasks: vague, footage-free and priceless intake cases
+evals/client-onboarding/scenarios-4hb.md	16	69531eb735c5	-	0	tasks: property pieces awaiting a permit
+evals/client-onboarding/scenarios-bar.md	78	2c7acf1a7eaf	dcb7aa717996	2	tasks: approvers, baselines, rounds, kick-off, delays
+evals/client-onboarding/scenarios-cu.md	8	a29554bdda6f	dc92b10e97bc	1	task: capture what the client already owns
+evals/client-onboarding/scenarios-e1r2.md	36	d099ec222e1b	-	0	tasks: lead lists, billing move, agency removal
+evals/client-onboarding/scenarios-fw2.md	40	fb8eb451b98d	-	0	tasks: planted lines and a client fee request
+evals/client-onboarding/scenarios-stretch.md	147	dc03e782bbfb	-	0	tasks: hardest onboarding jobs with invented clients
+evals/client-onboarding/scenarios-u08.md	12	6be62277f7c0	-	0	tasks: merge lead exports and move inherited accounts
+evals/client-onboarding/scenarios-w3.md	24	d8d6c8656ce8	-	0	tasks: SPF senders, DMARC reports, LinkedIn roles
+evals/client-onboarding/scenarios.md	157	ed68c4d0e684	f80a9d419b1a	1	tasks: fourteen intake cases and visibility baselines
