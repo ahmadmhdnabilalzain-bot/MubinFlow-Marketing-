@@ -51,11 +51,10 @@ own (its value); the part that uses it is "not connected" without it.
 - `LANGUAGETOOL_HEAP_MB`: memory limit of LanguageTool. Without it: 768 MB.
 - `MARKETING_BUILDS_DIR`: folder of the built sites. Without it: no live check
   and no zip delivery.
-- `MARKETING_SERVICE_RESTART`: the command that starts the worker service
-  again, run by a senior seat when it stops answering, three times at most.
-  Without it: no seat can restart it.
 - `MARKETING_HOST_IP`: address a live site must point at. Without it: no live
   check.
+- `MARKETING_SERVICE_RESTART`: command that restarts the service. Without it:
+  no seat can restart it.
 - `MARKETING_BRAND_DIR`: folder of the brand files for the makers. Without it:
   the makers use each order's own.
 - `MARKETING_MOTION_MAKER`: the motion maker to join. Without it: motion is

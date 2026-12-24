@@ -59,6 +59,8 @@ const HOST = rows("optional", [
     "no live check and no zip delivery"],
   ["MARKETING_HOST_IP", "address a live site must point at",
     "no live check"],
+  ["MARKETING_SERVICE_RESTART", "command that restarts the service",
+    "no seat can restart it"],
   ["MARKETING_BRAND_DIR", "folder of the brand files for the makers",
     "the makers use each order's own"],
   ["MARKETING_MOTION_MAKER", "the motion maker to join",

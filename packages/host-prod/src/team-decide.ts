@@ -31,7 +31,8 @@ type Choice = { act: Act; why: string; en?: string; ar?: string;
 type Done = Work &
   { tries?: number; again?: string };
 
-const system = (acts: string[], fix?: Fix) => "A matter is waiting on the agency's "
+const system = (acts: string[], fix?: Fix) => "A matter is waiting on "
+  + "the agency's "
   + "queue and no person will look at it: you decide and it is done. "
   + `Choose one act of: ${acts.join(", ")}, unsettled. `
   + (fix ? `"${fix.act}" ${fix.says}. ` : "")
