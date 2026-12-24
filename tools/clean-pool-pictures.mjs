@@ -10,9 +10,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rowProblems } from './lib/clean-pool-rows.mjs';
 import { outDir } from './lib/visit/client.mjs';
 import { keep, keepCommand, store } from './lib/visit/keep-cli.mjs';
-import { fetchKept } from './lib/visit/kept.mjs';
+import { fetchKept, upload } from './lib/visit/kept.mjs';
 import { needsProxy } from './site-visit.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,6 +21,7 @@ export const STORE_SITE = 'clean-pool';
 export const MAX_WIDTH = 2000;
 const GAP = 4;
 const PARTS = 9;
+const PICTURE = /\.(jpe?g|png|webp)$/i;
 const base = (root) => path.join(root, 'clean-pool', 'websites');
 const index = (root) => path.join(base(root), 'pictures.json');
 
@@ -42,7 +44,12 @@ export function checkSpec(spec) {
       throw new Error(`${name}: ${wide} px is over ${MAX_WIDTH}`);
     }
     for (const s of stills) {
-      if (path.basename(s.video ?? '') !== s.video || !(s.t >= 0)) {
+      const picture = PICTURE.test(s.video ?? '');
+      if (picture && s.t !== undefined) {
+        throw new Error(`${s.video}: a still picture has no time`);
+      }
+      if (path.basename(s.video ?? '') !== s.video
+        || !(picture || s.t >= 0)) {
         throw new Error(`${name}: a still needs a video name and a time`);
       }
     }
@@ -53,14 +60,16 @@ export function checkSpec(spec) {
 
 function still(src, { video, t }, number, width, to) {
   const size = Math.max(16, Math.round(width / 40));
-  const label = `${number} · ${t.toFixed(1)}s`;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i',
+  const picture = PICTURE.test(video);
+  const label = `${number} · ${picture ? 'still' : `${t.toFixed(1)}s`}`;
+  const seek = picture ? [] : ['-ss', String(t)];
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...seek, '-i',
     path.join(src, video), '-frames:v', '1', '-vf',
     `scale=${width}:-2,drawtext=text='${label}':fontcolor=yellow`
     + `:box=1:boxcolor=black@0.75:boxborderw=4:fontsize=${size}`
     + ':x=w-tw-8:y=h-th-8', to]);
   if (!fs.existsSync(to)) {
-    throw new Error(`${video} has no picture at ${t} s`);
+    throw new Error(`${video} has no picture at ${t ?? 0} s`);
   }
 }
 
@@ -105,18 +114,52 @@ function writeIndex(root, site, list) {
 
 const stopStore = (lane) => keepCommand('kept', ['stop'], lane, {});
 
+/** A machine that has just started may answer 404 for a short while:
+ * run again for up to a minute, then fail. */
+async function patient(d, what, run) {
+  const clock = d.clock ?? Date.now;
+  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const end = clock() + 60_000;
+  for (;;) {
+    try {
+      return await run();
+    } catch (e) {
+      if (!/answered 404/.test(e.message)) throw e;
+      if (clock() >= end) {
+        throw new Error(`${e.message}, still after 60 s: ${what}`);
+      }
+      await sleep(5000);
+    }
+  }
+}
+
+/** Uploads the files, sending again only those the store refused. */
+async function keepAll(d, s, files, lane) {
+  const read = (...a) => patient(d, a[1], () => d.fetchKept(...a));
+  const names = new Map();
+  await patient(d, 'upload', async () => {
+    const left = files.filter((f) => !names.has(f));
+    const r = await d.keep(s, STORE_SITE, left, lane,
+      { upload: d.upload, fetchKept: read });
+    const refused = new Set(r.failed.map((x) => x.file));
+    left.filter((f) => !refused.has(f))
+      .forEach((f, i) => names.set(f, r.kept[i].name));
+    if (r.failed.length) throw new Error(`not kept: ${r.failed[0].why}`);
+  });
+  return files.map((f) => names.get(f));
+}
+
 /** Uploads the built sheets and notes the store's name for each. */
 export async function keepSheets(site, lane, root = REPO,
-  d = { store, keep, stop: stopStore }) {
+  d = { store, keep, stop: stopStore, upload, fetchKept }) {
   const list = readIndex(root)[site]?.sheets;
   if (!list) throw new Error(`${site} has no sheets: run "sheet" first`);
   const files = list.map((s) => path.join(base(root), 'pictures', site,
     s.file));
   const s = await d.store(lane);
   try {
-    const r = await d.keep(s, STORE_SITE, files, lane);
-    if (r.failed.length) throw new Error(`not kept: ${r.failed[0].why}`);
-    const named = list.map((x, i) => ({ ...x, stored: r.kept[i].name }));
+    const stored = await keepAll(d, s, files, lane);
+    const named = list.map((x, i) => ({ ...x, stored: stored[i] }));
     writeIndex(root, site, named);
     return named.map((x) => `${STORE_SITE}/${x.stored}`);
   } finally {
@@ -139,7 +182,9 @@ export async function fetchSheets(site, lane, root = REPO,
     const temp = outDir(`${lane}-sheets`);
     const got = [];
     for (const x of rows) {
-      const from = await d.fetchKept(s, `${STORE_SITE}/${x.stored}`, temp);
+      const which = `${STORE_SITE}/${x.stored}`;
+      const from = await patient(d, which,
+        () => d.fetchKept(s, which, temp));
       if (sha256(from) !== x.sha256) {
         throw new Error(`${x.file}: sha256 differs from pictures.json`);
       }
@@ -160,8 +205,9 @@ const part = (text, n) => text.split(/^## /m)
 const dataRows = (text) => text.split('\n')
   .filter((l) => l.startsWith('|')).length - 2;
 
-/** What is wrong with one case; empty when nothing is. */
-export function caseProblems(text, sheetList = []) {
+/** What is wrong with one case; empty when nothing is. With the sheet
+ * plan, part 3's numbers and seconds are compared with it. */
+export function caseProblems(text, sheetList = [], spec) {
   const lines = text.replace(/\n$/, '').split('\n');
   const found = [];
   if (lines.length < 60 || lines.length > 130) {
@@ -184,6 +230,10 @@ export function caseProblems(text, sheetList = []) {
       found.push(`part 3 does not name ${s.file}`);
     }
   }
+  if (spec) {
+    found.push(...rowProblems(part(text, 3), spec)
+      .map((p) => `part 3: ${p}`));
+  }
   return found;
 }
 
@@ -193,9 +243,16 @@ export function check(root = REPO) {
     ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
   if (!cases.length) throw new Error('no cases to check');
   const all = readIndex(root);
-  return cases.flatMap((f) => caseProblems(
-    fs.readFileSync(path.join(dir, f), 'utf8'),
-    all[f.slice(0, -3)]?.sheets).map((p) => `${f}: ${p}`));
+  return cases.flatMap((f) => {
+    const site = f.slice(0, -3);
+    const plan = path.join(base(root), 'sheets', `${site}.json`);
+    const spec = fs.existsSync(plan)
+      ? JSON.parse(fs.readFileSync(plan, 'utf8')) : undefined;
+    const found = caseProblems(fs.readFileSync(path.join(dir, f), 'utf8'),
+      all[site]?.sheets, spec);
+    if (!spec) found.push('no sheet plan to compare part 3 with');
+    return found.map((p) => `${f}: ${p}`);
+  });
 }
 
 export async function main(argv, root = REPO) {
