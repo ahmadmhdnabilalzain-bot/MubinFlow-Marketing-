@@ -84,10 +84,8 @@ hold. Tie the cap to fees, and to cover only if cover is held.
 - A service credit (a refund in effect) is declined for the same
   reason; the nearest alternative is re-performance of the deficient
   work within 5 working days.
-- Where a buyer's paper insists on liquidated damages, accept only a
-  figure from a written genuine estimate of the buyer's loss, capped
-  at 5% of the SOW fee `[judgment]`, and state it is the sole remedy
-  for that delay.
+- Where a buyer's paper insists on liquidated damages, decline: it moves
+  money by hand. Offer re-performance, or do not bid.
 
 ## Insurance
 
