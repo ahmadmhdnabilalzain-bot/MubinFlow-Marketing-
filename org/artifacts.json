@@ -11,7 +11,7 @@
       "reviewers": [
         "quality-reviewer"
       ],
-      "signOff": "account-manager"
+      "signOff": null
     },
     {
       "id": "proposal",
@@ -28,7 +28,7 @@
         "costing-analyst",
         "quality-reviewer"
       ],
-      "signOff": "account-manager"
+      "signOff": null
     },
     {
       "id": "security-questionnaire-answers",

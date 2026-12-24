@@ -13,7 +13,6 @@ after the cost model is signed off, and holds the fees.
 - Version: v<n>, <YYYY-MM-DD> issued
 - Author: `managing-director`
 - Status: draft | in review | superseded
-- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Built from: discovery notes
 
 ## Situation

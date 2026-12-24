@@ -435,7 +435,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: false,
     consumers: ["client-onboarding", "account-manager"],
     reviewers: ["quality-reviewer"],
-    signOff: "account-manager",
+    signOff: null,
     approval: null,
   },
   {
@@ -446,7 +446,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: false,
     consumers: ["account-manager", "client-onboarding", "operations-manager"],
     reviewers: ["costing-analyst", "quality-reviewer"],
-    signOff: "account-manager",
+    signOff: null,
     approval: null,
   },
   {
