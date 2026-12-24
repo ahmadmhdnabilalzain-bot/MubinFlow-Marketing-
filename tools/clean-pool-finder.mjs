@@ -282,7 +282,7 @@ export function problems(root = REPO) {
   return out;
 }
 
-function write(root = REPO) {
+export function write(root = REPO) {
   const file = path.join(base(root), 'standard.md');
   const [head, tail] = fs.readFileSync(file, 'utf8').split(START);
   const after = tail.split(END)[1];
