@@ -11,9 +11,8 @@ export const DIR = 'docs/standards';
 const STALE = /^product-policy(-\d+)?\.md$/;
 // We send no list e-mail for clients (org/settled/README.md, 4uf): the
 // host still holds these rows, the map of what we do leaves them out.
-const NOT_DONE = ['send-in-approved-flow', 'send-one-off-campaign',
-  'go-live-flow', 'send-above-release-gate', 'restart-sends-or-flows',
-  'use-new-segment-for-send', 'approved-message-flow'];
+const NOT_DONE = ['go-live-flow', 'send-above-release-gate',
+  'restart-sends-or-flows', 'use-new-segment-for-send'];
 
 /** `x` without any row or name of what is not done. */
 function done(x) {

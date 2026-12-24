@@ -161,6 +161,24 @@
     "file": "tools/film-cut-rate.test.mjs",
     "test": "the restyle road refuses a result that lost frames"
    }
+  },
+  {
+   "id": "films-never-moves",
+   "no": "5ai",
+   "words": [
+    "a film that never moves is not a film unless the plan names it a still"
+   ],
+   "instead": [
+    "move it, or name the hold in the shot list"
+   ],
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "a film that never moves is refused"
+   }
   }
  ]
 }

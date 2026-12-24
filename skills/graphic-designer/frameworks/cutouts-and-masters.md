@@ -53,12 +53,12 @@ background.
 
 ## Resizing and sharpening
 
-1. Never upscale a raster for production; if it is too small, ask for
-   a larger source, rebuild as vector, or change the placement. An AI
-   upscaler invents detail: if one is used, state it in the edit log
-   and never use it on a product, a face of a real person, a document
-   or a chart, since invented detail is a false record (AI images
-   playbook).
+1. A raster too small for production: ask for a larger source, rebuild as
+   vector, or change the placement. Make a still at the size needed. Upscale
+   only a finished still, for print past the model's largest size, last,
+   inventing no detail; never a face or a film. Never on a product, a document
+   or a chart either, since invented detail is a false record; state any
+   upscale in the edit log.
 2. Downscale from the largest master once for each size, with a
    resampling method suited to reduction (bicubic or Lanczos) and
    sharpen the result lightly at output size. Sharpen last (photography

@@ -1,0 +1,51 @@
+// The team's open question a client can answer on the message thread
+// once the intake is signed: a logo order's missing fact first, then the
+// signed brief's unanswered questions. The answer is kept with the
+// business facts and its date; more work is a new order, not an answer.
+import { tooLong } from "@payroll/marketing-client-api/limits";
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
+import { asksNewWork } from "../lib/new-work";
+import { saveAnswersOf } from "./data/mine-answers";
+import { questionsOf } from "./data/mine-questions";
+import { seatFor } from "./data/common";
+import { logoDo, orderAskingFact } from "./logo-view";
+import { profileStoreForSeat } from "./profile-view";
+import { remember } from "../../../../tools/lib/client-dossier.mjs";
+import type { Seat } from "./seat";
+
+export type OpenQuestion = { job: string;
+  /** The words of the question; a logo fact is asked in the thread. */
+  ask: string | null };
+
+export async function openQuestionFor(seat: Seat, client: string):
+Promise<OpenQuestion | null> {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return null;
+  const order = await orderAskingFact(seat, client);
+  if (order) return { job: order, ask: null };
+  const qs = await questionsOf(seat, client);
+  const next = qs.ok ? qs.value?.groups.flatMap((g) => g.questions)
+    .find((q) => q.answer === "") : undefined;
+  return next ? { job: next.field, ask: next.ask } : null;
+}
+
+/** "ok", or the code of the refusal. */
+export async function answerQuestion(seat: Seat, client: string,
+  job: string, text: string): Promise<string> {
+  const q = await openQuestionFor(seat, client);
+  if (!q || q.job !== job) return "not-open";
+  if (!text.trim()) return "say-what";
+  if (tooLong(text, "chat")) return "too-long";
+  if (marketingCardRefusal(text)) return "card";
+  if (asksNewWork(text)) return "new-order";
+  const kept = q.ask === null
+    ? await logoDo(seat, client, job, { kind: "facts", text })
+    : await saveAnswersOf(seat, client, { [job]: text })
+      .then((r) => (r.ok ? "ok" : r.code ?? "refused"));
+  if (kept !== "ok") return kept;
+  await remember(await profileStoreForSeat(), client, [{
+    area: "answer", key: job.slice(0, 60),
+    say: `${q.ask ?? "Asked for this order"}: ${text}`.slice(0, 4000),
+    source: { kind: "chat", ref: "your message thread" } }]);
+  return "ok";
+}

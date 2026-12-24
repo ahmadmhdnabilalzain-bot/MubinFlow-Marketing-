@@ -46,7 +46,7 @@ describe("the prompt and tools", () => {
       "utf8");
       const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
         .map((m) => m[1]);
-      expect(custom).toHaveLength(43);
+      expect(custom).toHaveLength(42);
       const got = r.tools.map((t) => t.name);
       expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
         "knowledge_search"]);

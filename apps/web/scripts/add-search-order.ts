@@ -39,7 +39,8 @@ const ports: SearchPorts = {
   tell: async (_o, key, kind, _l, _a, link) => {
     said.push({ key, kind, ...(link ? { link } : {}) });
   } };
-const o = newSearchOrder(id, client, "https://demo-bakery.example/", false);
+const o = newSearchOrder(id, client, "https://demo-bakery.example/", false,
+  undefined, ["en", "ar"]);
 o.done.push("brief", "readback", "payment"); o.paid = true;
 await tickSearchOrder(o, ports, at, rules);
 await records.put("search-order", `${client}/${id}`, o);

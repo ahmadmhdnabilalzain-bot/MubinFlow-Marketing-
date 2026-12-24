@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  chooseTier, pixelRatioCap, smoothScrollAllowed, type Env,
+  chooseTier, pixelRatioCap, type Env,
 } from "../src/capabilities";
 import {
   effectiveMode, groupByTop, hasArabic, isCursive, splitGraphemes,
@@ -42,12 +42,7 @@ describe("fallback ladder", () => {
   });
 });
 
-describe("smooth scroll and pixel ratio", () => {
-  it("is off for reduced motion and for touch", () => {
-    expect(smoothScrollAllowed(env())).toBe(true);
-    expect(smoothScrollAllowed(env({ reducedMotion: true }))).toBe(false);
-    expect(smoothScrollAllowed(env({ coarsePointer: true }))).toBe(false);
-  });
+describe("pixel ratio", () => {
   it("caps the pixel ratio lower on phones", () => {
     expect(pixelRatioCap(env({ dpr: 3 }))).toBe(2);
     expect(pixelRatioCap(env({ dpr: 3, width: 390 }))).toBe(1.5);

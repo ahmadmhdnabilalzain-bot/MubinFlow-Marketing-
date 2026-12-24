@@ -18,8 +18,7 @@
     "qa-report",
     "website-build",
     "website-launch",
-    "lifecycle-map",
-    "email-campaign"
+    "lifecycle-map"
   ],
   "artifacts": {
     "website-build": {
@@ -305,46 +304,8 @@
         { "artifact": "measurement-plan", "status": "signed-off" },
         { "artifact": "access-checklist", "status": "signed-off" }
       ],
-      "startsOn": [{ "when": "signed-off", "starts": ["email-campaign"],
-        "each": { "path": ["flows", "flows"], "name": "flow" } }],
       "cadence": "quarterly",
       "clientApproval": "always",
-      "release": true,
-      "releasedBy": "client"
-    },
-    "email-campaign": {
-      "needs": [
-        { "artifact": "marketing-strategy", "status": "signed-off" },
-        { "artifact": "measurement-plan", "status": "signed-off" },
-        { "artifact": "lifecycle-map", "status": "signed-off" },
-        { "artifact": "usage-report", "status": "signed-off" }
-      ],
-      "needsWhen": [
-        {
-          "artifact": "copy-deliverable",
-          "status": "signed-off",
-          "when": "the email carries a piece's copy",
-          "whenId": "email-carries-copy",
-          "holdsWhen": "agent"
-        },
-        {
-          "artifact": "design-deliverable",
-          "status": "signed-off",
-          "when": "the email carries designed assets",
-          "whenId": "email-carries-designs",
-          "holdsWhen": "agent"
-        },
-        {
-          "artifact": "arabic-brand-sheet",
-          "status": "signed-off",
-          "when": "the piece carries Arabic",
-          "whenId": "piece-carries-arabic",
-          "holdsWhen": "plan"
-        }
-      ],
-      "cadence": "per-campaign",
-      "clientApproval": "unless-standing",
-      "waivedBy": ["approved-message-flow"],
       "release": true,
       "releasedBy": "client"
     }

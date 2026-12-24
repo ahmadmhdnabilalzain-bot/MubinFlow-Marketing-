@@ -100,13 +100,17 @@ const fakeRender = async (s, out) => {
   const { width, height } = s.canvas;
   const size = `${width / 10}x${height / 10}`;
   const n = s.camera.views[0].count;
-  // a box on the ground; with `edge`, something also reaches the side
-  // rgb in the source: 4:2:0 crops an odd width on some ffmpeg
+  // a box on the ground that moves as an orbit does; with `edge`,
+  // something also reaches the side
+  const [w, h] = [width / 10, height / 10];
+  // rgb throughout: 4:2:0 crops an odd width on some ffmpeg
   ff(['-f', 'lavfi', '-i',
-    `color=c=0x101010:size=${size}:rate=1:duration=${n},format=rgb24`,
-    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill'
-      + (edge ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
-    path.join(out, 'f%d.png')]);
+    `color=c=0x101010:size=${size}:rate=24,format=rgb24`,
+    '-f', 'lavfi', '-i', `color=c=white:size=${Math.round(w / 3)}x${Math
+      .round(h / 3)}:rate=24`, '-filter_complex',
+    'overlay=format=rgb:x=W/4+mod(n\\,4)*2:y=H/3' + (edge
+      ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
+    '-frames:v', String(n), path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
 };

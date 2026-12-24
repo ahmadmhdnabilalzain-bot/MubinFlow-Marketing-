@@ -64,8 +64,7 @@
     },
     "lifecycle-report": {
       "needs": [
-        { "artifact": "lifecycle-map", "status": "signed-off" },
-        { "artifact": "email-campaign", "status": "signed-off" }
+        { "artifact": "lifecycle-map", "status": "signed-off" }
       ],
       "cadence": "monthly",
       "clientApproval": "none",

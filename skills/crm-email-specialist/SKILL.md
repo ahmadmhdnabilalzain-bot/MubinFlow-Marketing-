@@ -218,7 +218,6 @@ performance lead has the sign-off request with checks attached.
 - [Refused practices](frameworks/refused-practices.md): read when a tactic
   looks deceptive, bought or unconsented
 - [Lifecycle map template](templates/lifecycle-map.md): read for `lifecycle-map`
-- [Campaign template](templates/email-campaign.md): read for `email-campaign`
 - [Report template](templates/lifecycle-report.md): read for `lifecycle-report`
 - [Assessment template](templates/assessment-lifecycle.md): outside look
 - [Raha Kids launch](examples/raha-kids-launch-send.md): finished launch plan

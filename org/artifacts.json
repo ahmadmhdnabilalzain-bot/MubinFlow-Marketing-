@@ -1178,21 +1178,6 @@
       "signOff": "performance-lead"
     },
     {
-      "id": "email-campaign",
-      "name": "Email or WhatsApp campaign build sheet",
-      "stage": "execution",
-      "inProduct": false,
-      "producer": "crm-email-specialist",
-      "consumers": [
-        "marketing-analyst"
-      ],
-      "signOff": "performance-lead",
-      "reviewers": [
-        "arabic-editor",
-        "gulf-reader"
-      ]
-    },
-    {
       "id": "optimisation-plan",
       "name": "Weekly optimisation decisions across channels",
       "stage": "optimisation",

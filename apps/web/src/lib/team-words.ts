@@ -25,6 +25,10 @@ export const KINDS: Record<string, L> = {
   "schedule-config-fault": l("The settings of a scheduling order cannot "
     + "be read, so nothing is planned for it",
     "تتعذر قراءة إعدادات طلب جدولة، فلا يُخطط له شيء"),
+  "read-back-waiting": l("A paid website order waits for the page "
+    + "that reads its brief back to the client. Make that page",
+    "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "
+    + "الصفحة"),
   "form-flood": l("A website form is far busier than usual. Look whether "
     + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
     + "بكثير. تحققوا إن كان هجومًا"),

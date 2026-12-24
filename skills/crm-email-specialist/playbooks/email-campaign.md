@@ -68,7 +68,7 @@ sign-off from the performance lead before scheduling.
 
 ## Output
 
-`email-campaign` ([template](../templates/email-campaign.md)).
+`email-campaign`.
 
 ## Failure modes
 

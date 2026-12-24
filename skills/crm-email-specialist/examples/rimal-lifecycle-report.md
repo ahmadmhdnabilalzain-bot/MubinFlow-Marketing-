@@ -6,7 +6,7 @@
 - Version: v1, 2027-02-04
 - Author: `crm-email-specialist`
 - Status: signed off
-- Built from: `lifecycle-map` v1, `email-campaign` v1
+- Built from: `lifecycle-map` v1
 - Sign-off: `performance-lead`, 2027-02-05
 
 ## Period
