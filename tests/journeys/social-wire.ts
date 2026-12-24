@@ -23,6 +23,7 @@ import { noPicture } from "./no-picture";
 import type { World } from "./world";
 import { withPositioning } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { withNeeds } from "./with-needs";
 
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },
@@ -76,8 +77,8 @@ export async function briefByChat(w: World, client: string,
       sector: SECTOR, ready: true, social: { nothingElse: true } }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => withNeeds(withPositioning(
+      turns[Math.min(n++, turns.length - 1)] as never, {}, false)),
     reviewer: async () => ({ enough: true, gaps: [] }),
     social: socialChatPort(rec) });
   const ref = `${client}/organic-social`;

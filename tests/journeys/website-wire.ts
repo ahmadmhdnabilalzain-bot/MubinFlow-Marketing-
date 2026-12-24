@@ -9,6 +9,7 @@ import type { Lang } from "./kit";
 import type { World } from "./world";
 import { withPositioning } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { withNeeds } from "./with-needs";
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
@@ -63,8 +64,8 @@ export async function briefChat(w: World, client: string, order: string,
       brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => withNeeds(withPositioning(
+      turns[Math.min(n++, turns.length - 1)] as never, {}, false)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];

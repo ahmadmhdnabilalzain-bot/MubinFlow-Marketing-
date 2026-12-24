@@ -27,6 +27,7 @@ import { confirmLogoBrief, payAndStart, signUp, world, type World }
   from "./world";
 import { withPositioning } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
+import { withNeeds } from "./with-needs";
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
 const SECTOR = { id: "food-drink", words: "A home bakery with custom cakes" };
@@ -68,8 +69,8 @@ async function logoForm(w: World, client: string, order: string, l: Lang) {
     sector: SECTOR, directionPick: "refined-wordmark", ready: true }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => withNeeds(withPositioning(
+      turns[Math.min(n++, turns.length - 1)] as never, {}, false)),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const ref = `${client}/logo-identity`;
   expect((await chat.start({ client, order, service: "logo-identity" }))
