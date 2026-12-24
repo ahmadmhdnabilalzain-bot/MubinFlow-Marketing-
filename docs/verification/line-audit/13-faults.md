@@ -1730,3 +1730,10 @@ joined across line breaks and cut short where long.
 - skills/app-marketing/store-listing.md line 3: store work not marked advice
   only. Said: "Verified: 2026-12-14. Limits" Now: "Advice only: app store work
   is not a service we sell (4vi). Verified: 2026-12-14. Limits"
+
+## skills/arabic-editor/SKILL.md
+
+- skills/arabic-editor/SKILL.md line 104: sent the sheet through a reader
+  panel; the file says elsewhere the Arabic gate passes it. Said: "passed by
+  the reader panel and client-approved," Now: "passed by the Arabic gate (4me)
+  and client-approved,"
