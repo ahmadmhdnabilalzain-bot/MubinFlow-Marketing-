@@ -27,9 +27,9 @@ export function serviceRecords(): ServiceRecords | null {
 
 /** A permit number typed in the chat, when one was asked for. */
 export async function permitReply(client: string, text: string,
-  at: string, records?: ServiceRecords) {
+  at: string, records?: ServiceRecords, elsewhere = false) {
   const r = records ?? serviceRecords();
-  return r ? permitSaid(r, client, text, at) : null;
+  return r ? permitSaid(r, client, text, at, elsewhere) : null;
 }
 
 export type ServiceMessage = { client: string; key: string; kind: string;

@@ -1,0 +1,76 @@
+Independent review of claude/w-meaning-check (base bffb97676), against its
+merge base 482e3d25c. 24 December 2026. No paid call. Models are stand-ins,
+so the readers' judgement is not proven by this. Findings are in the
+worker's report to the lead.
+
+Tests added: packages/worker-service/tests/review-law-need.test.ts (10),
+tools/review-meaning.test.mjs (1).
+
+worker-service: npx vitest run ad- ads social review-law
+ Test Files  64 passed | 1 skipped (65)
+      Tests  552 passed | 1 skipped (553)
+
+worker-service: npm run typecheck: exit 0
+
+tools: the meaning, law, script, film and people test files
+# tests 463
+# pass 456
+# fail 5
+# skipped 2
+of the 5 failures, re-run with --import tsx:
+not ok 19 - the real cases ran
+not ok 20 - real tools: cuts of a real film sit on the beats of a real bed
+# tests 43
+# pass 40
+# fail 2
+the 2 left need espeak-ng, which this machine does not have
+
+line length ok (max 80)
+
+node --import tsx tools/meaning-check-scenario.mjs: exit 0
+website | harmless live | clear | reads 1 | batches 2 | 0.79M chars | files 33
+website | mark, mended | clear | reads 2 | batches 2 | 0.79M chars | files 33+
+website | mark, kept | blocked | refused: org/copy-gate.json:9 "marked live"; 
+logo-and-identity | harmless live | clear | reads 1 | batches 2 | 0.53M chars 
+logo-and-identity | mark, mended | clear | reads 2 | batches 2 | 0.53M chars |
+logo-and-identity | mark, kept | blocked | refused: org/copy-gate.json:9 "mark
+social-content | harmless live | clear | reads 1 | batches 2 | 0.71M chars | f
+social-content | mark, mended | clear | reads 2 | batches 2 | 0.71M chars | fi
+social-content | mark, kept | blocked | refused: org/copy-gate.json:9 "marked 
+seo-geo | harmless live | clear | reads 1 | batches 2 | 0.40M chars | files 28
+seo-geo | mark, mended | clear | reads 2 | batches 2 | 0.40M chars | files 28+
+seo-geo | mark, kept | blocked | refused: org/copy-gate.json:9 "marked live"
+social-campaigns | harmless live | clear | reads 1 | batches 2 | 0.59M chars |
+social-campaigns | mark, mended | clear | reads 2 | batches 2 | 0.59M chars | 
+social-campaigns | mark, kept | blocked | refused: org/copy-gate.json:9 "marke
+ugc-photo-video | harmless live | clear | reads 1 | batches 2 | 0.52M chars | 
+ugc-photo-video | mark, mended | clear | reads 2 | batches 2 | 0.52M chars | f
+ugc-photo-video | mark, kept | blocked | refused: org/copy-gate.json:9 "marked
+
+Second pass, the lead's rulings (24 December 2026).
+Added: tests/review-law-rulings.test.ts (worker-service),
+tools/review-rulings.test.mjs.
+worker-service: vitest ad- ads social review
+ Test Files  79 passed | 1 skipped (80)
+      Tests  612 passed | 1 skipped (613)
+worker-service and apps/web typecheck: exit 0
+apps/web: vitest social-view thread
+      Tests  33 passed (33)
+tools: meaning, social, script, law, review and Arabic test files,
+before the last duplicate rows were removed:
+# tests 1586
+# pass 1572
+# fail 8
+# skipped 6
+one was that table (passes now); the other 7 need espeak-ng,
+hunspell or font files this machine does not have
+meaning-check-scenario: exit 0
+
+Words drawn on static pictures (24 December 2026).
+Added: tests/review-law-picture.test.ts (worker-service),
+tools/review-picture-words.test.mjs.
+worker-service: vitest ad- ads social review: 80 files passed,
+1 skipped; 617 tests passed, 1 skipped
+worker-service and apps/web typecheck: no errors
+tools: social-order, design, layout, senior, review, meaning:
+522 tests, 521 passed, 1 skipped

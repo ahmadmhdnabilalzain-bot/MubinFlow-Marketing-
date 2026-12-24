@@ -38,7 +38,8 @@ export const waitingReadBack = async (client: string,
 export const replyReadBack = async (...a: Parameters<
   typeof Node.replyReadBack>) => (await node()).replyReadBack(...a);
 export const permitReply = async (client: string, text: string,
-  at: string) => (await node()).permitReply(client, text, at);
+  at: string, elsewhere = false) => (await node()).permitReply(client, text,
+  at, undefined, elsewhere);
 export const socialDelivery = async (client: string, order: string) =>
   (await node()).socialDelivery(client, order);
 export const logoDelivery = async (client: string, order: string) =>

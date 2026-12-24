@@ -15,6 +15,10 @@
    " send your {name} number. The rest goes on ",
    "meanwhile."
   ],
+  "filed": [
+   "We filed {name} as your permit number. If that ",
+   "is wrong, send the word permit and the number."
+  ],
   "late": [
    "Your number is in. That ad's campaign was already ",
    "set up, so the ad joins the next one we set up on ",
@@ -33,6 +37,10 @@
   "post": [
    "يحتاج منشور إلى رقم قبل نشره. يرجى إرسال رقم ",
    "{name}. ويستمر العمل على الباقي."
+  ],
+  "filed": [
+   "سجلنا {name} رقماً لتصريحكم. إن كان غير صحيح،",
+   " فأرسلوا كلمة تصريح ثم الرقم الصحيح."
   ],
   "late": [
    "وصل الرقم. كانت حملة ذلك الإعلان جاهزة مسبقاً، لذا",

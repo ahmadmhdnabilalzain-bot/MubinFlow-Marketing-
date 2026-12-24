@@ -98,7 +98,8 @@ export function drawingDoors(k) {
     if (sameDesign(w, old) && !repictured) return p;
     const r = await picture(c, o, id, w, repictured ? undefined
       : artOf(c, o, id, p));
-    return { ...p, files: r.files, design: designOf(w, r) };
+    return { ...p, files: r.files, design: designOf(w, r),
+      onPicture: r.onPicture };
   };
   // the judge sees the words as kept, drawn: a check that stopped after
   // new words were kept left old slides under them (22 December). A
@@ -106,7 +107,8 @@ export function drawingDoors(k) {
   const asWritten = async (c, o, w, p) => {
     if (!lay || !usesLayout(w)) return p;
     const r = await picture(c, o, p.id, w, artOf(c, o, p.id, p));
-    return { ...p, files: r.files, design: designOf(w, r) };
+    return { ...p, files: r.files, design: designOf(w, r),
+      onPicture: r.onPicture };
   };
   const designOf = (w, r) => r.design
     ?? (w.designSkipped ? { skipped: w.designSkipped } : undefined);

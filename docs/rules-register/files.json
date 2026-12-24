@@ -43563,14 +43563,16 @@
   },
   {
    "id": "packages/worker-service/src/ad-law.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// number is asked of the client once and never guessed; ",
-    "words that are"
+    "words that are ⏎ // words changed while waiting were never ",
+    "read: read them"
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/review-law-need.test.ts",
     "packages/worker-service/tests/social-law.test.ts"
    ]
   },
@@ -44394,11 +44396,12 @@
   },
   {
    "id": "packages/worker-service/src/permit-said.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** A permit number's form only: it is the client's own, ",
-    "never made. */"
+    "never made. */ ⏎ * never while the chat waits on another ",
+    "question (`elsewhere`)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44855,6 +44858,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/review-law-rulings.test.ts",
     "packages/worker-service/tests/social-caption-gate.test.ts"
    ]
   },
@@ -44911,11 +44915,10 @@
     "passed. ⏎ // reading of its meaning: a word alone refuses ",
     "nothing"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-law-picture.test.ts",
+    "packages/worker-service/tests/review-law-rulings.test.ts"
    ]
   },
   {
@@ -45009,17 +45012,16 @@
   },
   {
    "id": "packages/worker-service/src/social-order-make.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// and a retry must not make them again ⏎ * asked again ",
-    "once a day, never every tick. */"
+    "// the permit number counts in the limit, and is never ",
+    "what is cut ⏎ // and a retry must not make them again"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/review-law-picture.test.ts",
+    "packages/worker-service/tests/review-law-rulings.test.ts"
    ]
   },
   {

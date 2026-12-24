@@ -15,7 +15,8 @@ import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
-import { motionWords, takes } from './social-script-words.mjs';
+import { motionWords, scriptWords, takes }
+  from './social-script-words.mjs';
 import { passedTakes } from './social-genfilm-prepared.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
@@ -40,10 +41,16 @@ function motionLines(m) {
       (w) => `On-screen text: ${w}`)];
 }
 
+const titleLines = (t) => (t ? [t, t.mark, ...t.cards ?? [], t.closing]
+  .flatMap((p) => [p?.words, p?.sub]).filter(Boolean)
+  .map((x) => `On-screen text: ${x}`) : []);
+
 /** The script a client reads and may edit, from a written video: the
  * length, then each scene, voice line and on-screen text. */
 export function scriptOf(w) {
   const lines = w.film ? filmLines(w.film) : motionLines(w.motion ?? {});
+  lines.push(...titleLines(w.film?.title),
+    ...scriptWords(w.adScript).map((x) => `Ad words: ${x}`));
   if (w.shape) lines.push(`Shape: ${w.shape}`);
   const text = lines.join('\n');
   return { en: text, ar: text };

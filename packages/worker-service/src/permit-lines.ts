@@ -7,7 +7,7 @@ import {
 import { quoted } from "./client-messages";
 import type { Words } from "./platform-names";
 
-export function permitLine(key: "form" | "ad" | "post" | "late",
+export function permitLine(key: "form" | "ad" | "post" | "late" | "filed",
   name?: Words): Words {
   const id = `permit.${key}`;
   const e = marketingClientLine(id,

@@ -42,6 +42,9 @@ export function designTexts(d) {
     .filter((x) => typeof x === 'string');
 }
 
+// the words drawn on a designed picture, to be law-read with its caption
+const onPicture = (d) => ({ onPicture: [...new Set(designTexts(d))] });
+
 /** The owner terms gate on the words of a design (post-copy). */
 export function gateDesign(d) {
   for (const t of designTexts(d)) gateClientText(t, 'post-copy');
@@ -107,13 +110,15 @@ export async function finishPost({ id, w, r, dir, draw, layout,
   if (layout && usesLayout(w)) {
     const l = await layout({ id, w, art: r.bytes,
       scenes: r.scenes, dir });
-    return { files: l.files, standIn: r.standIn, design: l.design };
+    return { files: l.files, standIn: r.standIn, design: l.design,
+      ...onPicture(w.design) };
   }
   const d = await draw({ id, d: w.design, art: r.bytes, standIn:
     r.standIn, dir, ...ctx });
   if (!d.ok) return { files: plain(), standIn: r.standIn,
     design: { skipped: d.reasons } };
-  return { files: d.files, standIn: r.standIn, design: {
+  return { files: d.files, standIn: r.standIn, ...onPicture(w.design),
+    design: {
     ...d.design, ...(w.design.seed ? { seed: w.design.seed } : {}),
     ...(w.design.people ? { people: r.character ?? true } : {}) } };
 }

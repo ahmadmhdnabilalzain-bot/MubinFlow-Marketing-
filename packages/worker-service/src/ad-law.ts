@@ -10,6 +10,8 @@ import {
   askNumber, numberOf, PERMITS, type ClientPermit,
 } from "./permit-said";
 import { tell, type AdsRun, type CreativeState } from "./ads-core";
+import { adWordsWhy } from "./ads-words-gate";
+import { marketingAdLanguages } from "@payroll/contract";
 
 type Line = { page: string; line: number; quote: string };
 export type AdLawVerdict = { verdict: "fine" }
@@ -32,7 +34,11 @@ export type AdLawPort = {
 /** Where a creative stands with the law reading. */
 export type AdLawState = {
   /** The words that passed, hashed: a change is read again. */
-  ok?: string; tries?: number; need?: string };
+  ok?: string; tries?: number; need?: string;
+  /** The number put into the words. */
+  number?: string;
+  /** The words the number was asked for, hashed. */
+  asked?: string };
 /** Two rewrites, then two other roads, then the ad stays held. */
 const REWRITES = 2, ROADS = 2;
 
@@ -77,6 +83,7 @@ export async function lawPass(r: AdsRun): Promise<void> {
     && !lawCleared(c) && !c.law?.need).map((c) => ({ client: r.client,
     platform: c.creative.platform, words: wordsOf(c.creative) })));
   for (const [id, c] of Object.entries(r.s.creatives)) {
+    if (!r.s.built[c.creative.platform]) await correct(r, c);
     if (c.status === "rewriting" || r.s.built[c.creative.platform]
       || lawCleared(c)) continue;
     const law = r.p.law;
@@ -91,7 +98,9 @@ export async function lawPass(r: AdsRun): Promise<void> {
 async function one(r: AdsRun, law: AdLawPort, id: string,
   c: CreativeState) {
   const st = c.law ??= {};
-  if (st.need && await release(r, id, c)) return;
+  // words changed while waiting were never read: read them
+  if (st.need && st.asked !== hash(wordsOf(c.creative))) delete st.need;
+  if (st.need && await release(r, law, id, c)) return;
   if (st.need) return;
   const q = { client: r.client, platform: c.creative.platform,
     words: wordsOf(c.creative) };
@@ -101,7 +110,8 @@ async function one(r: AdsRun, law: AdLawPort, id: string,
     delete r.s.held[id];
   } else if (v.verdict === "number") {
     st.need = v.need;
-    if (await release(r, id, c)) return;
+    st.asked = hash(q.words);
+    if (await release(r, law, id, c)) return;
     await askNumber(r.e.records, r.client, v.need, r.at);
     r.s.held[id] = [`waiting for your ${v.name.en} number`];
     await tell(r, `permit/${v.need}`, permitLine("ad", v.name));
@@ -109,15 +119,49 @@ async function one(r: AdsRun, law: AdLawPort, id: string,
     reasons: `${v.why} (${v.page} line ${v.line}: "${v.quote}")` });
 }
 
-/** The number filed for this client goes into the ad, which goes on. */
-async function release(r: AdsRun, id: string, c: CreativeState) {
-  const had = await r.e.records.get<ClientPermit>(PERMITS,
-    `${r.client}/${c.law!.need}`);
+const filed = (r: AdsRun, need: string) =>
+  r.e.records.get<ClientPermit>(PERMITS, `${r.client}/${need}`);
+const tellFiled = (r: AdsRun, need: string, n: string) => tell(r,
+  `permit-filed/${need}/${n}`, permitLine("filed", { en: n, ar: n }));
+
+/** The number filed for this client goes into the ad, which goes on;
+ * an ad it makes too long goes back to its writer first. */
+async function release(r: AdsRun, law: AdLawPort, id: string,
+  c: CreativeState) {
+  const { need } = c.law!;
+  const had = await filed(r, need!);
   if (!had) return false;
-  c.creative = withNumber(c.creative, had.number);
-  c.law = { ok: hash(wordsOf(c.creative)) };
+  await tellFiled(r, need!, had.number);
+  const next = withNumber(c.creative, had.number);
+  const long = adWordsWhy({ ...next.text, ...(next.search
+    ? { search: next.search } : {}) }, [],
+  marketingAdLanguages(r.cfg.form.languages), r.s.claims);
+  if (long) {
+    await refuse(r, law, id, c, { client: r.client,
+      platform: c.creative.platform, words: wordsOf(c.creative),
+      reasons: `${long} once the permit number line is added: write it `
+        + "shorter, leaving room for the number" });
+    return true;
+  }
+  c.creative = next;
+  // `asked` now names the need the number answered
+  c.law = { asked: need!, number: had.number, ok: hash(wordsOf(next)) };
   delete r.s.held[id];
   return true;
+}
+
+/** A corrected number replaces the old one before the ad is built. */
+async function correct(r: AdsRun, c: CreativeState) {
+  const st = c.law;
+  if (!st?.number || !st.asked || !lawCleared(c)) return;
+  const had = await filed(r, st.asked);
+  if (!had || had.number === st.number) return;
+  const swap = (s: string) => s.replace(st.number!, had.number);
+  c.creative = { ...c.creative, text: { en: swap(c.creative.text.en),
+    ar: swap(c.creative.text.ar) } };
+  st.number = had.number;
+  st.ok = hash(wordsOf(c.creative));
+  await tellFiled(r, st.asked, had.number);
 }
 
 async function refuse(r: AdsRun, law: AdLawPort, id: string,
@@ -127,7 +171,7 @@ async function refuse(r: AdsRun, law: AdLawPort, id: string,
     r.s.held[id] = [`not allowed as written: ${q.reasons}`.slice(0, 300)];
     return;
   }
-  const note = n < REWRITES ? `Not allowed: ${q.reasons}. Write it again.`
+  const note = n < REWRITES ? `Not as written: ${q.reasons}. Write it again.`
     : `Take another road, chosen by the managing director: ${
       await law.road(q)}. The last words were not allowed: ${q.reasons}.`;
   c.law!.tries = n + 1;

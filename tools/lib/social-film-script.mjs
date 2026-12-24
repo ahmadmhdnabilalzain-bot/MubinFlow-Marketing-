@@ -145,10 +145,14 @@ export const readScript = ({ ask, brief, script, door = bare }) => door(
 async function faultsFor({ script, f, ask, door }) {
   const code = settled(scriptChecks(script, f));
   if (code.length) return code;
-  return door('social-script-meaning', 'quality-reviewer',
+  const read = await door('social-script-meaning', 'quality-reviewer',
     () => readPiece({ kind: 'script', ask,
       model: loopModels(loopConfig()).draft,
       piece: { facts: { drinkAllowed: f.drink }, script } }));
+  if (!Array.isArray(read)) {
+    throw new Error('the meaning reading did not run: no script goes on');
+  }
+  return read;
 }
 
 /** `ask` the seat, `write(task)` the loop's text, `onFile` an idea filed
@@ -197,7 +201,7 @@ export async function mendScript({ ask, write, brief, got,
 /** A reviewer's changes, written by the writer and held to the same
  * checks, then read by the buyer's seat again. */
 export async function reviseScript({ ask, write, brief, got, notes,
-  door }) {
+  door = bare }) {
   const f = filmOrder(brief);
   let script = got.script, why = [];
   for (let n = 0; n < 3; n += 1) {
