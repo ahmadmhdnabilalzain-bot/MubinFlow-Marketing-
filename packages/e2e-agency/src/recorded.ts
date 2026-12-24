@@ -77,7 +77,9 @@ const line = (words: string, from: any, gloss?: string) => ({ ...from,
 function copyAssets(assets: any[]) {
   const en = assets.find((a) => a.language === "en") ?? assets[0];
   const ar = assets.find((a) => a.language === "ar") ?? en;
+  // a post, not the fixture's search ad: its place says which gates read it
   const block = (b: any, lang: "en" | "ar") => ({ ...b, language: lang,
+    placement: "Instagram feed post.",
     headline: [line(lang === "en" ? POST.hookEn : POST.hookAr,
       b.headline[0], lang === "ar" ? POST.hookEn : undefined)],
     body: [line(lang === "en" ? `${POST.bodyEn} ${POST.ctaEn}`
@@ -101,7 +103,11 @@ export function recordedDocument(d: Doc): Doc {
   if (a === "content-calendar") r.body = calendar(r.body);
   if (PIECE_ARABIC.has(a)) r.body = arabise(r.body);
   if (a === "production-plan") r.body = picturePlan(r.body);
-  if (a === "copy-deliverable") r.body.assets = copyAssets(r.body.assets);
+  if (a === "copy-deliverable") {
+    // the search-ad ids are renamed wherever the document cites them
+    r.body = JSON.parse(JSON.stringify(r.body).replaceAll("_rsa_", "_post_"));
+    r.body.assets = copyAssets(r.body.assets);
+  }
   return r;
 }
 

@@ -929,42 +929,27 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `assessment-search` (you sign): maker `seo-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `assessment-paid` (you sign): maker `ppc-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `assessment-conversion` (you sign): maker `cro-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `assessment-lifecycle` (you sign): maker `crm-email-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
+Where you sign, you are the signer, under `managing-director`.
+
+- `assessment-search` (you sign): maker `seo-specialist`
+- `assessment-paid` (you sign): maker `ppc-specialist`
+- `assessment-conversion` (you sign): maker `cro-specialist`
+- `assessment-lifecycle` (you sign): maker `crm-email-specialist`
 - `win-plan` (you review): maker `marketing-strategist`; signer
   `managing-director`; signer's manager none
-- `seo-audit` (you sign): maker `seo-specialist`; signer `performance-lead`;
-  signer's manager `managing-director`
-- `keyword-map` (you sign): maker `seo-specialist`; signer `performance-lead`;
-  signer's manager `managing-director`
-- `seo-change-set` (you sign): maker `seo-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `paid-media-plan` (you sign): maker `ppc-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `campaign-build` (you sign): maker `ppc-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `cro-audit` (you sign): maker `cro-specialist`; signer `performance-lead`;
-  signer's manager `managing-director`
-- `experiment-plan` (you sign): maker `cro-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `landing-page-spec` (you sign): maker `cro-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `lifecycle-map` (you sign): maker `crm-email-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `learning-log` (you sign): maker `marketing-analyst`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `ranking-report` (you sign): maker `seo-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
-- `paid-report` (you sign): maker `ppc-specialist`; signer `performance-lead`;
-  signer's manager `managing-director`
-- `lifecycle-report` (you sign): maker `crm-email-specialist`; signer
-  `performance-lead`; signer's manager `managing-director`
+- `seo-audit` (you sign): maker `seo-specialist`
+- `keyword-map` (you sign): maker `seo-specialist`
+- `seo-change-set` (you sign): maker `seo-specialist`
+- `paid-media-plan` (you sign): maker `ppc-specialist`
+- `campaign-build` (you sign): maker `ppc-specialist`
+- `cro-audit` (you sign): maker `cro-specialist`
+- `experiment-plan` (you sign): maker `cro-specialist`
+- `landing-page-spec` (you sign): maker `cro-specialist`
+- `lifecycle-map` (you sign): maker `crm-email-specialist`
+- `learning-log` (you sign): maker `marketing-analyst`
+- `ranking-report` (you sign): maker `seo-specialist`
+- `paid-report` (you sign): maker `ppc-specialist`
+- `lifecycle-report` (you sign): maker `crm-email-specialist`
 
 ### Classes of other roles
 

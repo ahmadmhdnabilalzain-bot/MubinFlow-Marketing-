@@ -7,14 +7,25 @@
 import type {
   MarketingConnector, MarketingStore,
 } from "@payroll/marketing/marketing";
-import type { MarketingPost } from "@payroll/contract";
+import {
+  marketingOrderPlanKey, type MarketingPost,
+} from "@payroll/contract";
 import { isOwnOrder } from "@payroll/marketing-worker-service/own-order";
 
 const SILENCE_HOURS = 48;
 type Post = Pick<MarketingPost, "id" | "builtFrom">;
 
+async function periodOrders(store: MarketingStore, client: string,
+  period: string | undefined): Promise<string[]> {
+  if (!period) return [];
+  const got = await store.list(client, "signup-order",
+    (o) => marketingOrderPlanKey(o) === period);
+  return got.ok ? got.records.map(({ record }) => record.id) : [];
+}
+
 /** The orders behind a post: by the released documents it is built from
- * and the jobs those were made for. */
+ * and the jobs those were made for. A document of no job (the monthly
+ * calendar) belongs to the sign-up order for its period. */
 export async function ordersOfPost(store: MarketingStore, client: string,
   post: Post): Promise<string[]> {
   const docs = await store.list(client, "document", (d) =>
@@ -24,7 +35,12 @@ export async function ordersOfPost(store: MarketingStore, client: string,
   if (!docs.ok) return [];
   const orders = new Set<string>();
   for (const { record } of docs.records) {
-    if (!record.jobNumber) continue;
+    if (!record.jobNumber) {
+      for (const id of await periodOrders(store, client, record.period)) {
+        orders.add(id);
+      }
+      continue;
+    }
     const job = await store.get(client, "job", record.jobNumber);
     if (job.ok && job.record.order) orders.add(job.record.order);
   }

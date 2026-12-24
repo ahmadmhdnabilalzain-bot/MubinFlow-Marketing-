@@ -58,6 +58,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   release?: MarketingIntakeChatDeps["release"];
   /** What the client typed into the order's forms (5ca). */
   form?: MarketingIntakeChatDeps["form"];
+  /** Reads each reply before it goes; the app may not run without. */
+  watch?: MarketingIntakeChatDeps["watch"];
   /** The client's one profile (4zq). */
   profile?: MarketingIntakeChatDeps["profile"];
   /** Told what a turn is doing, as it starts. */

@@ -10,7 +10,6 @@
 - Built from: intake notes from Hessa and Arjun
 - Client approval: Hessa, managing partner, 2026-11-27, signed copy in
   the client folder
-- Sign-off: `account-manager`, 2026-11-18
 - Release: `managing-director`, 2026-11-18, level 1
 
 ## Situation

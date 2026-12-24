@@ -834,7 +834,7 @@ For every task:
 - `proposal-draft`: Proposal draft: scope of work only, no prices or figures
   - stage onboarding; cadence once
   - reviewed by: `quality-reviewer`
-  - signed off by: `account-manager`
+  - signed off by: none
   - client approval: none
   - needs first: nothing
   - hands off to: `client-onboarding`, `account-manager` (one Hand-off row for
@@ -845,7 +845,7 @@ For every task:
 - `proposal`: Costed proposal with pricing and scope of work
   - stage onboarding; cadence once
   - reviewed by: `costing-analyst`, `quality-reviewer`
-  - signed off by: `account-manager`
+  - signed off by: none
   - client approval: always
   - needs first: `cost-model` (signed-off)
   - hands off to: `account-manager`, `client-onboarding`, `operations-manager`
@@ -936,30 +936,21 @@ Not in the product, so never request them: `owner-scorecard-release`.
 
 ### Artifacts you review or sign
 
-- `security-questionnaire-answers` (you sign): maker `operations-manager`;
-  signer `managing-director`; signer's manager none
-- `win-plan` (you sign): maker `marketing-strategist`; signer
-  `managing-director`; signer's manager none
-- `agency-recommendation` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
-- `cost-model` (you sign): maker `costing-analyst`; signer `managing-director`;
-  signer's manager none
-- `budget-allocation` (you sign): maker `performance-lead`; signer
-  `managing-director`; signer's manager none
-- `request-routing` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
+Where you sign, you are the signer, under none.
+
+- `security-questionnaire-answers` (you sign): maker `operations-manager`
+- `win-plan` (you sign): maker `marketing-strategist`
+- `agency-recommendation` (you sign): maker `account-manager`
+- `cost-model` (you sign): maker `costing-analyst`
+- `budget-allocation` (you sign): maker `performance-lead`
+- `request-routing` (you sign): maker `account-manager`
 - `client-report` (you review): maker `marketing-analyst`; signer
   `account-manager`; signer's manager `managing-director`
-- `effectiveness-case` (you sign): maker `marketing-analyst`; signer
-  `managing-director`; signer's manager none
-- `account-plan` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
-- `ops-review` (you sign): maker `operations-manager`; signer
-  `managing-director`; signer's manager none
-- `usage-report` (you sign): maker `operations-manager`; signer
-  `managing-director`; signer's manager none
-- `sop` (you sign): maker `operations-manager`; signer `managing-director`;
-  signer's manager none
+- `effectiveness-case` (you sign): maker `marketing-analyst`
+- `account-plan` (you sign): maker `account-manager`
+- `ops-review` (you sign): maker `operations-manager`
+- `usage-report` (you sign): maker `operations-manager`
+- `sop` (you sign): maker `operations-manager`
 
 ### Classes of other roles
 

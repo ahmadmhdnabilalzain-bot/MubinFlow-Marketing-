@@ -1,0 +1,36 @@
+{
+ "igloo-inc": {
+  "sheets": [
+   {
+    "file": "igloo-inc-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "2f50ffd22751a18a5f4a857472ba56b8dc570da22428954fa5acd145db50f5f6",
+    "bytes": 329536,
+    "stored": "20261224-195222-model-igloo-inc-1-visit.webp"
+   },
+   {
+    "file": "igloo-inc-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "91b67fb029729def3802808b8d4bf59ea7aea119052ddec449d36daa6425ca9c",
+    "bytes": 298408,
+    "stored": "20261224-195232-model-igloo-inc-2-motion.webp"
+   },
+   {
+    "file": "igloo-inc-3-phone.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "1d807a18315232966e52de5a16f36f90dbfc983d6f78973a2628799d67410504",
+    "bytes": 205502,
+    "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
+   }
+  ]
+ }
+}

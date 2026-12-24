@@ -63,7 +63,8 @@ beforeAll(async () => {
   fs.writeFileSync(nodePath.join(orders, CLIENT, "order.json"), "{}");
   process.env["MARKETING_ORDERS_DIR"] = orders;
   setChatPeople({ agent: async () => ({ say: "Thank you, tell me more." }),
-    reviewer: noChatReviewer });
+    reviewer: noChatReviewer, watch: { notify: async () => {},
+      read: async () => ({ ok: true, lost: false, reason: "" }) } });
   setAdjustAgent(async () => ({ say: "I will make it larger. Shall I?" }));
   seeded = await seedThread(w, { build: true });
   siteReport = await seedSiteLive(w, seeded.later);
