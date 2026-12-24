@@ -1128,9 +1128,6 @@
  "tools/element-library.test.mjs": [
   "loop-only:ce51ab1576"
  ],
- "tools/env-scene-library.test.mjs": [
-  "source-search:f0707eb94e"
- ],
  "tools/floor-added.test.mjs": [
   "loop-only:f96981bb6b"
  ],
