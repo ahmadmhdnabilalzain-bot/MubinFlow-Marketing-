@@ -22,7 +22,9 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
 ## iOS limits (SKAdNetwork and AEM)
 
 - Per Meta app ID, for iOS 14 and later: 9 campaigns, across up to 9
-  ad accounts, and 5 ad sets. [S36]
+  ad accounts, and 5 ad sets. The same page also refuses a SKAdNetwork
+  campaign for an app already promoted in another ad account, so plan on
+  one ad account per app (read 2026-12-24). [S36]
 - The promoted app must be an App Store app; the Meta Business SDK
   must be at least version 8.0 (or the partner SDK updated). [S36]
 - Once an SKAdNetwork campaign is live, the promoted object and the

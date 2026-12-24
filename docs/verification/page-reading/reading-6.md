@@ -448,9 +448,6 @@ Mended (old and new text are in the branch diff):
 - skills/ai-search/third-party-citations.md
 - skills/app-marketing/google-app-campaigns.md
 - skills/app-marketing/launch-and-audit-playbook.md
-- skills/app-marketing/meta-app-promotion.md
-- skills/app-marketing/push-and-in-app-messages.md
-- skills/app-marketing/store-listing.md
 - skills/app-marketing/uae-app-sectors.md
 
 Named, not mended:
@@ -597,8 +594,5 @@ Mended after that read: tharwa-assessment-search, first-90-days,
 migration-protection, google-app-campaigns, store-listing,
 experiment-qa.
 
-Named, not mended:
-
-- skills/app-marketing/meta-app-promotion.md
-  - 9 ad accounts per app against no second SKAdNetwork campaign in
-    another account; needs the platform page read again
+Settled later: meta-app-promotion. Meta's page (read 2026-12-24) states
+both lines; the page now says to plan on one ad account per app.

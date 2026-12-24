@@ -47067,12 +47067,12 @@
   },
   {
    "id": "skills/app-marketing/meta-app-promotion.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "`advantage_state`. [S35] A team that builds through the ",
-    "API must ⏎ - The promoted app must be an App Store app; ",
-    "the Meta Business SDK"
+    "API must ⏎ ad accounts, and 5 ad sets. The same page also ",
+    "refuses a SKAdNetwork"
    ],
    "check": "review",
    "reasonKey": "guidance",

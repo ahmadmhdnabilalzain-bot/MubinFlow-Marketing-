@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676135
+   "bytes": 15676404
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249012
+   "bytes": 11249187
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,15 +848,15 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523682
+   "bytes": 10523904
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571235
+   "bytes": 6567066
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167490
+   "bytes": 11167905
   },
   "ugc-photo-video/craft": {
    "files": 1495,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491482
+   "bytes": 4491515
   },
   "social-content/rules": {
    "files": 34,
@@ -13286,9 +13286,9 @@
     "google-app-campaigns.md": [
      "Google app campaigns",
      "Verified: 2026-12-14.",
-     "59f77f95ca5c7dd3",
+     "423ce80c2c1c4751",
      "craft",
-     6093
+     6111
     ],
     "in-app-events.md": [
      "In-app events (Apple) and promotional content (...",
@@ -13307,9 +13307,9 @@
     "meta-app-promotion.md": [
      "Meta app promotion",
      "Verified: 2026-12-14.",
-     "30e3c60da4a36b9d",
+     "47faec7b60f4a53c",
      "craft",
-     4979
+     5137
     ],
     "paywalls-and-upgrade-screens.md": [
      "Paywalls and upgrade screens",
@@ -13356,9 +13356,9 @@
     "store-listing.md": [
      "Store listing: fields, limits and assets",
      "Advice only: app store work is not a service we...",
-     "68cc398e8b3b871b",
+     "b4e4b92cc4c32cf2",
      "craft",
-     8332
+     8396
     ],
     "store-review-privacy.md": [
      "Store review, privacy labels and tracking consent",
@@ -22467,9 +22467,9 @@
      "landing-page-spec-sahaab-skin-clinic.md": [
       "Landing page requirements (`landing-page-spec`)",
       "approval filed in the client folder",
-      "c9ac479b67b3ddac",
+      "28bff35d16dc43b6",
       "studies",
-      11139
+      11286
      ],
      "low-traffic-plan-falak-pottery.md": [
       "Example: a one-person site, 520 visits a month...",
@@ -22747,9 +22747,9 @@
       "experiment-qa.md": [
        "Experiment QA: the test script before launch",
        "Use before every test goes live, after any chan...",
-       "9a698c8682ddcf32",
+       "d457f04caa48cf44",
        "studies",
-       3700
+       3789
       ],
       "feature-flags.md": [
        "Feature flags as the test engine",
@@ -23643,9 +23643,9 @@
     "payments.md": [
      "Payments for UAE merchants",
      "Verified: 2026-12-14. Fees and availability are...",
-     "40a0c18bcff43e81",
+     "8a9a1457904b1a81",
      "craft",
-     6326
+     6369
     ],
     "pricing-promotions.md": [
      "Pricing and promotions",
@@ -23741,9 +23741,9 @@
     "unit-economics.md": [
      "Store KPIs and unit economics",
      "Verified: 2026-12-14.",
-     "5af5dde6a1c42fe9",
+     "14a1f611aa869576",
      "craft",
-     4331
+     4463
     ]
    },
    "elevenlabs": {
@@ -38444,9 +38444,9 @@
      "tharwa-assessment-search.md": [
       "Search assessment (`assessment-search`)",
       "2026-12-06 09:00",
-      "0715b7bb2860541d",
+      "8e8501122b0d1264",
       "studies",
-      5791
+      5824
      ],
      "tharwa-ranking-report.md": [
       "Organic search ranking and traffic report (`ran...",
@@ -38614,9 +38614,9 @@
      "scope-under-a-cut.md": [
       "Framework: scope under a cut",
       "Verified: 2026-12-14.",
-      "1418dd15ffe93b32",
+      "b47beacbf24f03a8",
       "craft",
-      5900
+      1538
      ],
      "search-console-reports.md": [
       "Framework: Search Console and analytics reports...",
@@ -39060,9 +39060,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "746b7445a2234e3e",
+      "9a7ec03e1a526386",
       "craft",
-      9122
+      9063
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -39137,9 +39137,9 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "833ffd9848b48a7e",
+      "099d6ccd94f1d378",
       "craft",
-      13333
+      13363
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
