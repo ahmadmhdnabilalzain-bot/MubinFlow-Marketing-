@@ -165,7 +165,13 @@ export function mailDiff(before: DnsRecord[], after: DnsRecord[]) {
 export type ApplyInput = {
   plan: Plan; snap: Snapshot; webRelease?: ReleaseRecord;
   mailRelease?: ReleaseRecord; at: string;
+  /** Our own site's recorded order and the owner's yes; no other DNS
+   * is ever written by us. */
+  own?: { order: string; ownerYes: string };
 };
+
+/** The one order whose DNS we may write: our own site's. */
+export const OWN_SITE_ORDER = "mubinflow-ae-site";
 
 /** Applies the plan the client owner released. The web part and the
  * mail part each need their own release. After it the mail records
@@ -174,6 +180,11 @@ export type ApplyInput = {
 export async function applyPlan(
   p: DnsProvider, i: ApplyInput,
 ): Promise<Answer<Applied>> {
+  if (i.own?.order !== OWN_SITE_ORDER || !i.own.ownerYes.trim()) {
+    return refuse("client-dns", "we do not change a client's DNS: hand "
+      + "over the files and the guide, and the client makes every change",
+    "client");
+  }
   const cur = await snapshot(p, i.plan.zone, i.at);
   if (cur.hash !== i.plan.base) {
     return refuse("zone-changed-since-copy", "the zone changed after the "
