@@ -234,3 +234,12 @@ not edited. Faults to mend at source:
   `playbooks/people-and-consent.md` to check.
 - Same file G15: "one picture model". Now three picture models. Why:
   settled models.
+- docs/standards/skill-matrix-graphic-designer.md: linked
+  `docs/assessment/audit-49/brand.md`, not there. Removed.
+- Same file G02: 24 px floor without the Story size. Added 40 px.
+- Same file G13, G14: outdoor artwork and packaging with no word that
+  neither is sold. Added: advice only. Why: 4vi, settled "exceptions to
+  matching every rival feature". Packs: `playbooks` and `frameworks` on big
+  format and packaging in `skills/graphic-designer/` to check.
+- docs/standards/skill-matrix-copywriter.md C14: naming, not sold. Added:
+  advice only. Same settled answer.

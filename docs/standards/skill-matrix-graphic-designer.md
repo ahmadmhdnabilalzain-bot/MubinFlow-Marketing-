@@ -31,8 +31,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 Every row was re-marked against code run in this audit: `pnpm
 install`, Ghostscript added to the host, OCR data fetched for
-arabic-check, then the named package tests (see
-`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+arabic-check, then the named package tests. Where a row names
 a second reader, reviewer or panel of people, read automated model
 readers (`LEDGER.md` 4er): they run on recorded answers until the key
 (4eg), so a pass line that needs them is at most `partly built`. A
@@ -80,7 +79,7 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Proof task: set a post, a banner and a one-page flyer from one scale.
 - Measured by: layout check minimum size and a scale test.
 - Pass line: every size is a step of the scale; no text under 24 px on
-  a 1080 px canvas; zero off-scale values. Reference: Bringhurst
+  a 1080 px canvas (running text in a Story 40 px); zero off-scale values. Reference: Bringhurst
   and Tim Brown's modular scale, technique only.
 - State: partly built
 - Backed by: skills/graphic-designer/frameworks/type.md,
@@ -292,6 +291,8 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Backed by: skills/graphic-designer/frameworks/screens-at-distance.md,
   skills/graphic-designer/frameworks/print.md
 - Gap: Pack text only; print preflight is built for card and A4 sizes. Size M.
+  Outdoor adverts are not a service we sell (4vi): advice only, or a size shown
+  inside an identity order.
 
 ### G14. Packaging and labels
 
@@ -305,7 +306,8 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - State: not built
 - Backed by: skills/graphic-designer/frameworks/packaging-and-finishing.md,
   skills/graphic-designer/frameworks/sector-fmcg.md
-- Gap: Pack text only; no dieline or label writer. Size L.
+- Gap: Pack text only; no dieline or label writer. Size L. Packaging is not a
+  service we sell (settled): advice only.
 
 ### G15. Editable layered sources
 

@@ -341,7 +341,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-sensitive.ts
 - Gap: no register search tool, a short
-  sensitive list. M.
+  sensitive list. M. Naming is not a service we sell (settled): advice only.
 
 ### C15. Paid copy to platform limits
 
