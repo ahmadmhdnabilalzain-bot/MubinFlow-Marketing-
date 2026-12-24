@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250176
+   "bytes": 11249853
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129041
+   "bytes": 6128971
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10524512
+   "bytes": 10524189
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565842
+   "bytes": 6565772
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11169009
+   "bytes": 11168686
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174240
+   "bytes": 10173917
   },
   "website/order-steps": {
    "files": 61,
@@ -32852,9 +32852,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "25bb4e254978a47f",
+     "2288704452a03d40",
      "craft",
-     9224
+     9154
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32915,9 +32915,9 @@
     "fallbacks.md": [
      "Fallbacks and what the client is told",
      "Fallbacks run in order of cost, cheapest first....",
-     "fd936abec7dbe114",
+     "6f68c4f42b38d8a5",
      "craft",
-     4349
+     4202
     ],
     "film-method.md": [
      "A film is prepared before any request is written",
@@ -33090,16 +33090,16 @@
     "voice.md": [
      "Voice",
      "Verified: 2026-12-06",
-     "e7f4bb2c69367100",
+     "1d63e0cef70ccbf9",
      "craft",
-     8502
+     8436
     ],
     "worked-decisions.md": [
      "Worked decisions",
      "Frames of a video: no Claude agent reads them (...",
-     "37bb1bfeacf7ad79",
+     "55a31fe2a73954dd",
      "craft",
-     5874
+     5834
     ]
    },
    "motion-design": {

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7b2085a217",
+   "hash":"0eb9ed1cab",
    "tags":[
    "read","request","shot","generation","piece","model","never","judging"
   ],"sections":[
@@ -12,7 +12,7 @@
    [55,2,"Operating principles"],
    [84,2,"Definition of done"],
    [89,2,"Acting alone"],
-   [103,2,"Router"]
+   [102,2,"Router"]
   ]},
   {"file":
    "attempt-budget.md",
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "fallbacks.md",
-   "hash":"c66406c3dc",
+   "hash":"3a65a14f4d",
    "tags":[
    "piece","template","fallbacks","client's","real","shot","words",
    "attempt"
@@ -161,9 +161,9 @@
    [10,2,"The order"],
    [25,2,"When to go straight to a template (no generation)"],
    [42,2,"When a second attempt fails"],
-   [56,2,"What the client is told"],
-   [77,2,"Failure modes"],
-   [83,2,"Choosing"]
+   [54,2,"What the client is told"],
+   [75,2,"Failure modes"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "film-method.md",
@@ -614,7 +614,7 @@
   ]},
   {"file":
    "voice.md",
-   "hash":"d020ff929a",
+   "hash":"2bb5a5dc12",
    "tags":[
    "voice","part","models","script","read","requested","step","judgment"
   ],"sections":[
@@ -627,13 +627,13 @@
    [93,2,"Controls"],
    [107,2,"Rewriting the script for the ear"],
    [123,2,"One voice across a series or several clips"],
-   [162,2,"Cloning"],
-   [169,2,"Judging speech"],
-   [174,2,"Failure modes"]
+   [161,2,"Cloning"],
+   [168,2,"Judging speech"],
+   [173,2,"Failure modes"]
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"8b1aa013cd",
+   "hash":"cd66a86e8f",
    "tags":[
    "senior","junior","options","situation","words","attempt","clip",
    "generate"
