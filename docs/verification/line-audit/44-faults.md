@@ -118,3 +118,15 @@ Line numbers are those of the text as read.
   client.
 - skills/video-production/ugc-and-rights.md 110-111: offered a paid shoot
   with actors; now a generated scene or the client's own shoot.
+
+## Web blocks
+
+These files are generated from the packages and were not edited. What is
+wrong in each goes to the lead in the report.
+- skills/web-blocks/media.md: generated; left as read.
+- skills/web-blocks/pictures.md: generated; left as read.
+- skills/web-blocks/section.md: generated; left as read.
+- skills/web-blocks/shaders.md: generated; left as read.
+- skills/web-blocks/ui.md: generated; left as read.
+- skills/web-blocks/enums.md: generated; left as read.
+- skills/web-blocks/placeable.md: generated; left as read.
