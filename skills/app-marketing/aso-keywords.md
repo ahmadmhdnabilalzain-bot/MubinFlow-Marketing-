@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14.
 
+Advice only: app store work is not a service we sell (4vi).
+
 Use when choosing keywords, auditing why an app does not rank, or
 planning Arabic search. Field limits are in
 [store-listing](store-listing.md).
@@ -90,8 +92,8 @@ date read before acting.
 
 ## Choosing
 - New app, no ratings: target mid-traffic phrases of two or three
-  words with clear intent, reorder, not "food". Not the category head
-  term, which is owned by apps with thousands of ratings.
+  words with clear intent ("reorder coffee"), not "food" or another
+  category head term, which is owned by apps with thousands of ratings.
 - Bilingual market: Arabic and English fields hold 100 bytes
   each [S20005], so put Arabic spelling variants there [judgment]. Not a
   transliterated Arabic in the English field.

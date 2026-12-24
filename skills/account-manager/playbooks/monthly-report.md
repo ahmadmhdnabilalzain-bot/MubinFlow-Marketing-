@@ -65,8 +65,8 @@ notes on what changed in campaigns, invoice and media-spend status.
   date, and avoid a guess dressed as a finding.
 - Positive result from a short window: state the window and the noise (see
   [measurement](../../measurement/SKILL.md)); do not extrapolate.
-- Client wants a metric we do not measure: log it, propose how and what it
-  costs, do not fake it.
+- Client wants a metric we do not measure: log it, propose how, say whether
+  it needs a new order, and do not fake it.
 - Platform numbers conflict with the client's own system: reconcile in writing;
   the client's CRM or bookings count is the record for sales and bookings
   [judgment].

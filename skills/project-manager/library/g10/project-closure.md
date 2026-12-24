@@ -5,7 +5,7 @@ Verified: 2026-12-13
 ## Trigger
 
 All deliverables are accepted or the project is stopped; a phase of a
-package ends; the client asks for the final invoice. The
+package ends; the client asks for the closing account. The
 retrospective ([retrospective](../../playbooks/retrospective.md))
 collects what was learned; this playbook closes the work, the money
 and the records.
@@ -33,17 +33,16 @@ arranged, and that those who own benefits accept them [S6513].
 3. Final account: tally fee, approved changes, pass-through costs and
    supplier costs against the orders; reconcile each supplier invoice
    to its order and delivery; list unpaid items.
-4. Invoice-ready close: the final invoice lists each milestone and
-   change by reference, the approvals, and pass-through items with
-   receipts. The agency's accountant sets tax treatment; the PM supplies
-   the facts, not the invoice
+4. Close of account: the order was paid in full up front, so list each
+   change and client-paid item by reference, with approvals and
+   receipts. The accountant sets tax treatment; the PM supplies the
+   facts, not an invoice
    ([budget and commercials](../../frameworks/budget-and-commercials.md)).
    Release retained amounts to suppliers only on acceptance
-   ([procurement](procurement.md)). Any claim on the client for a
-   retention follows the contract; the agency's adviser confirms.
+   ([procurement](procurement.md)).
 5. Hand over to run: the access list, the asset library, the
    documentation, the open-issue list, the renewal dates (domain,
-   hosting: the client's own), licences, music, stock, permits, the
+   hosting: the client's own), licences, music, fonts, permits, the
    benefit reading date and its owner. The receiver signs that they
    have it.
 6. Archive: store the signed scope, changes, approvals, decision log,

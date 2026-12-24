@@ -1305,9 +1305,9 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"55483e56fb",
+   "hash":"6992090396",
    "tags":[
-   "page","idea","fails","line","never","evidence","bend","every"
+   "page","idea","fails","line","never","evidence","reviewer","bend"
   ],"sections":[
    [1,1,"Design review checklist"],
    [15,2,"The idea (judge this first)"],
@@ -1357,9 +1357,9 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"ed1c2dfa19",
+   "hash":"844203164c",
    "tags":[
-   "checks","test","build","every","first","line","pages","review"
+   "test","checks","build","every","first","line","pages","review"
   ],"sections":[
    [1,1,"Pre-handoff checklist"],
    [6,2,"Inputs and scope"],
@@ -1373,9 +1373,9 @@
    [75,2,"Checks with no person"],
    [97,2,"Launch gate (nothing goes live until every line passes)"],
    [118,2,"Right first time (before any paid media request)"],
-   [131,2,"Final creative review"],
-   [140,2,"Release"],
-   [147,2,"Choosing"]
+   [132,2,"Final creative review"],
+   [141,2,"Release"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "premium-brand-site.md",
@@ -1445,10 +1445,9 @@
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"2ecf09892e",
+   "hash":"7b7dbc29c8",
    "tags":[
-   "pass","none","tested","once","profile","web-developer","links",
-   "sign-up"
+   "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
    [1,1,"Pre-launch QA: tracking, links, speed, access (qa-repor…"],
    [13,2,"Scope"],
@@ -1467,11 +1466,11 @@
    [130,2,"Defects"],
    [138,2,"Automated UX checks"],
    [143,2,"Open items"],
-   [149,2,"Hand-off"]
+   [148,2,"Hand-off"]
   ]},
   {"file":
    "home-care-tracking-repair.md",
-   "hash":"3b10665cfc",
+   "hash":"881631d1bc",
    "tags":[
    "click","calls","form","containers","tracking","leads","none","page"
   ],"sections":[
@@ -1502,7 +1501,7 @@
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
-   "hash":"ba67302e85",
+   "hash":"5bd5d74f38",
    "tags":[
    "time","days","orders","rollback","copy","crawl","live","moves"
   ],"sections":[
@@ -1530,7 +1529,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"8ab6d64e32",
+   "hash":"887b0a4d91",
    "tags":[
    "model","judgment","scene","colour","draco","file","lighting",
    "textures"
@@ -1593,7 +1592,7 @@
   ]},
   {"file":
    "ai-assisted-design.md",
-   "hash":"656e1070ff",
+   "hash":"e03cd55daf",
    "tags":[
    "drafts","tool","client","generated","code","checked","arabic",
    "claims"
@@ -1627,7 +1626,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"ff8ba308d5",
+   "hash":"48abdb88eb",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1646,7 +1645,7 @@
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"fb1850a924",
+   "hash":"232cbbef73",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1682,9 +1681,9 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"9113c32367",
+   "hash":"234077096a",
    "tags":[
-   "done","scene","page","scroll","beat","judgment","motion","text"
+   "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
    [1,1,"Award-level techniques, with open tools and a test of d…"],
    [12,2,"1. The idea comes first"],
@@ -1706,7 +1705,7 @@
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"b0733c6c96",
+   "hash":"84d512c1c5",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1725,7 +1724,7 @@
   ]},
   {"file":
    "brand-design-references.md",
-   "hash":"cc26bca58a",
+   "hash":"bf969ff3d1",
    "tags":[
    "type","brand","reference","client","colour","site","page","arabic"
   ],"sections":[
@@ -2910,7 +2909,7 @@
   ]},
   {"file":
    "cap-imagery.md",
-   "hash":"07a9f24743",
+   "hash":"beeb396734",
    "tags":[
    "page","looks","slot","generated","real","grain","crop","prompt"
   ],"sections":[
@@ -2949,7 +2948,7 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"fcfacea788",
+   "hash":"c981f38c3c",
    "tags":[
    "lines","letter","widths","glass","light","cursor","fonts","first"
   ],"sections":[
@@ -3364,7 +3363,7 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"192f0073de",
+   "hash":"dd75db65c6",
    "tags":[
    "page","scene","build","first","another","file","fonts","less"
   ],"sections":[
@@ -3373,8 +3372,8 @@
    [18,2,"How to start"],
    [41,2,"Swap the subject"],
    [65,2,"Performance budget"],
-   [91,2,"Failure it prevents"],
-   [98,2,"Phone version"]
+   [92,2,"Failure it prevents"],
+   [99,2,"Phone version"]
   ]},
   {"file":
    "study-set-3d.md",
@@ -5758,25 +5757,25 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"bd4127f932",
+   "hash":"e464c02719",
    "tags":[
-   "pages","site","brand","default","hero","build","client","client's"
+   "pages","site","default","brand","hero","build","client's","client"
   ],"sections":[
    [1,1,"Playbook: from a short brief to a finished site"],
    [24,2,"1. Read the brief and ask once"],
-   [63,2,"2. Read the field"],
-   [99,2,"3. Name the default, then move off it"],
-   [112,2,"4. Write eight to twelve directions, one line each"],
-   [132,2,"5. Write the material sheet"],
-   [148,2,"6. Build the hero alone and review it cold"],
-   [156,2,"7. Write the spec, then build the rest"],
-   [184,2,"8. Render and look at eight widths"],
-   [190,2,"9. Filter"],
-   [200,2,"10. Show, release, hand over"],
-   [208,2,"Revision"],
-   [217,2,"Worked example: Wadi Falcon Tours (fictional)"],
-   [243,2,"Choosing"],
-   [257,2,"Failure modes"]
+   [64,2,"2. Read the field"],
+   [100,2,"3. Name the default, then move off it"],
+   [113,2,"4. Write eight to twelve directions, one line each"],
+   [133,2,"5. Write the material sheet"],
+   [149,2,"6. Build the hero alone and review it cold"],
+   [157,2,"7. Write the spec, then build the rest"],
+   [186,2,"8. Render and look at eight widths"],
+   [192,2,"9. Filter"],
+   [202,2,"10. Show, release, hand over"],
+   [210,2,"Revision"],
+   [219,2,"Worked example: Wadi Falcon Tours (fictional)"],
+   [245,2,"Choosing"],
+   [258,2,"Failure modes"]
   ]},
   {"file":
    "core-web-vitals.md",
@@ -5845,7 +5844,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"fa75313743",
+   "hash":"8edc22f15e",
    "tags":[
    "products","screen","headline","buttons","first","live","hero","lines"
   ],"sections":[
@@ -5853,13 +5852,13 @@
    [7,2,"Trigger"],
    [15,2,"Principle"],
    [24,2,"Anatomy"],
-   [54,2,"Product visual rules"],
-   [66,2,"Coming soon, without weakening the hero"],
-   [84,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [110,2,"Failure modes"],
-   [118,2,"Output"],
-   [124,2,"Effort"]
+   [56,2,"Product visual rules"],
+   [68,2,"Coming soon, without weakening the hero"],
+   [86,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [112,2,"Failure modes"],
+   [120,2,"Output"],
+   [126,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
@@ -6040,9 +6039,9 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"6a0cde1c5e",
+   "hash":"8a2c268029",
    "tags":[
-   "page","tests","done","tracking","form","step","content","every"
+   "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
    [1,1,"Playbook: pre-launch QA"],
    [15,2,"Order of the run (long tasks first)"],

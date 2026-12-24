@@ -777,6 +777,7 @@
 - tier: P
 - supports: brand and message in first 3 seconds, feed video under 15 seconds,
   design for sound off
+  (the address above is a home page; the page read was not kept)
 ## S113
 - title: Capturing Attention in Feed: The Role of Creative
 - publisher: Facebook IQ (Meta)
@@ -804,6 +805,7 @@
 - tier: P
 - supports: attract, brand, connect, direct; sound-on YouTube; brand early and
   often; Kantar lift claim
+  (the address above is a home page; the page read was not kept)
 ## S116
 - title: Video ad tips
 - publisher: LinkedIn Marketing Solutions
@@ -821,6 +823,7 @@
 - tier: P
 - supports: first few seconds, vertical, captions, always a call to action;
   about 5 to 6 seconds
+  (the address above is a home page; the page read was not kept)
 ## S118
 - title: Branded Content Policies
 - publisher: Meta Help Centre
@@ -839,6 +842,7 @@
 - tier: P
 - supports: commercial signals: codes, QR, brand mentions, product
   recommendations; label duty
+  (the address above is a home page; the page read was not kept)
 ## S120
 - title: Add paid product placements, sponsorships and endorsements
 - publisher: YouTube Help
@@ -856,6 +860,7 @@
 - tier: S
 - supports: 887 short ads, 92,000 viewers: creator ads hold attention, brand
   recognition lags; a logo is not a hook
+  (the address above is a home page; the page read was not kept)
 ## S122
 - title: The Upworthy Research Archive
 - publisher: Matias, Munger, Le Quere, Ebersole, Scientific Data
@@ -874,6 +879,7 @@
 - tier: P
 - supports: headline advice from past research does not always give the right
   direction; abstract read only
+  (the address above is a home page; the page read was not kept)
 ## S124
 - title: A Room with a Viewpoint: social norm messages and towel reuse
 - publisher: Goldstein, Cialdini and Griskevicius, Journal of Consumer Research

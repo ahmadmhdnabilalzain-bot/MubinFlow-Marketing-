@@ -1,5 +1,6 @@
 # Scoring a plan before money is spent
- Read before any video or photo plan is shot, generated or briefed to a creator:
+
+Read before any video or photo plan is shot or generated:
 score it, and send it back if it falls below the stated score. The agent scores;
 the creative director re-scores after changes and signs off; the client releases
 spend (release level, LEDGER 4a). A plan is a concept line, a script, a

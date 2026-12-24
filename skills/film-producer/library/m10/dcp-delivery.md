@@ -1,7 +1,5 @@
 # DCP delivery for cinema
 
-Advice only: not a service we sell. No DCP is made (5ay).
-
 Verified: 2026-12-14. Topic T60. The ad-slot specs are in
 `platform-specs/ads/broadcast-cinema-and-anghami.md`. This file covers
 making and checking a DCP (digital cinema package) with open software,
@@ -83,8 +81,8 @@ the test screening that audio and length changed.
 
 ## Choosing
 
-- **DCP-o-matic** fits one cinema ad or short, made once; needs a
-  person on the seat and time to encode; encoding can take hours [S10901].
+- **DCP-o-matic** is the client's or their mastering house's route, not
+  ours (5ay); encoding can take hours [S10901].
 - **The seller's own transcode** fits a cinema ad network that takes a
   ProRes or H.264 master; ask first: it saves the DCP step.
 - **A paid mastering house** fits a feature or a festival delivery;

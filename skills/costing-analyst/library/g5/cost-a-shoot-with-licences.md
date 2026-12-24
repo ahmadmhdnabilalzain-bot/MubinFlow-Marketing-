@@ -29,8 +29,9 @@ Do not use for an all-generated package: use
 7. Print and media: [print](print-runs-and-wastage.md), [OOH](
    ooh-press-net-from-card.md), [ad spend](ad-spend-rules.md).
 8. Write contingency by scope class; run `budget-check.mjs`.
-9. Hand in: sheet cost in USD for API lines; every quote
-   line at cost apart; lapse dates; reconfirm date.
+9. Hand in: sheet cost in USD for API lines; every quote line apart
+   (outside talent and shoot at + 20%, 4hp; permits, licences and print
+   at cost); lapse dates; reconfirm date.
 
 ## Quality gate
 

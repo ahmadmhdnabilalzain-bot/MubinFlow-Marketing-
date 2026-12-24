@@ -23,17 +23,17 @@ brief and judge. Know what each service gives so the brief asks for
 the right thing ([media](../../media-generation/SKILL.md) holds the
 request craft; a tool the app gives the agent is listed in `tools.md`).
 
-- **Pictures:** Nano Banana 3, Flux 3.1 or Muse Image 2, by kind
-  (Nano Banana 3 where parts are lifted out). **Films:** Muse Video 2
-  or Happy Wan, chosen per shot. No other generator. Ask for a rough
-  or a mood frame; judge it against the brief. Brief it like a photographer's
-  job: subject, setting, lens, light, HEX colours and a clean zone for words
-  [S17630] (official); approve one master, branch in one or two hops,
-  upscale last; words and Arabic are laid by the renderer (4qg).
-  Mockups: an evenly lit blank product shot plus the flat artwork,
-  wrapped with named surface physics [S17630] (official); the mark
-  stays the supplied file. Sets: see references-consistency.md.
-  The review checks are in `media-generation/judging.md`.
+- **Pictures:** Nano Banana 3, Flux 3.1 or Muse Image 2, by kind (Nano
+  Banana 3 where parts are lifted out). **Films:** Muse Video 2 or Happy
+  Wan, chosen per shot. No other generator. Ask for a rough or a mood frame;
+  judge it against the brief. Brief it like a photographer's job: subject,
+  setting, lens, light, HEX colours and a clean zone for words [S17630]
+  (official); approve one master, branch in one or two hops, upscale last;
+  words and Arabic are laid by the renderer (4qg). Mockups: an evenly lit
+  blank product shot plus the flat artwork, wrapped with named surface
+  physics [S17630] (official); the mark stays the supplied file. Sets: see
+  `media-generation/references-consistency.md`. The review checks are in
+  `media-generation/judging.md`.
 - **Google (Gemini family):** not a generator here; models that watch
   and listen to a finished film. Use the watching model to check a cut for
   picture and sound faults when the film is long; never for Arabic text (Claude
@@ -147,7 +147,7 @@ Rules that follow:
 - Check every frame of a clip, not the first: drift shows in the
   middle. Sample at least every 12th frame at 24 fps, and every frame
   across a cut.
-- Name the faults in the intern's or vendor's test by shot number and
+- Name the faults in a maker's or vendor's test by shot number and
   fault ("shot 3: 11 markers; shot 5: hands 4:37; shot 8: Arabic
   broken; shot 9: bezel melts"), so the next test is judged on the
   same list.
@@ -192,7 +192,7 @@ have no log: unclassified, default class "hard", one question sent.
 Cost per attempt AED 900; attempts 5 x 1.2 + 2 x 2 + 3 x 2 = 16 ->
 AED 14,400 against a reserve of AED 12,000: it does not fit. Report
 the 2,400 gap, name the cut (the three unclassified shots to one
-real plate, cheaper and lower risk), and do not drop any shot unsaid.
+real plate from the client's own picture), and drop no shot unsaid.
 
 ## Directing smart video
 

@@ -28,8 +28,9 @@ action (call, WhatsApp, booking, order), languages, pages, words and
 pictures in hand, integrations, host, deadline. Send the gaps as one
 message of at most ten questions through the account manager, each
 with the default you will use if no answer comes by a stated date.
-[judgment] A second round is only for an answer that came back
-unclear. Nothing paid starts before the spec is complete
+The language is asked and never defaulted (5bf). [judgment] A second
+round is only for an answer that came back unclear.
+Nothing paid starts before the spec is complete
 ([no dead ends](no-dead-ends.md)).
 
 Never invent what is missing. Proof, prices, names and photographs
@@ -157,7 +158,8 @@ is decided here, while changing direction still costs an hour.
 
 `site-spec` records what the hero proved: the idea, the material
 sheet, sitemap and templates, languages, ambition per page (a brand
-or sales site: 3D scene plus scroll choreography; restraint only for
+or sales site: depth, one of live 3D, film or 3D made in advance (5bb),
+plus scroll choreography; restraint only for
 content-heavy, form-heavy or very-low-budget pages, reason written), media
 list, budgets, host plan, integrations, tracking basics. The
 creative-director and the client approve it.
@@ -246,9 +248,8 @@ bookings by WhatsApp; like a calm film."
   decides the result. The default for "Website Design & Build".
 - **Landing-page path** (spec first, hero reviewed cold, short build):
   a paid page with an offer; message match beats originality.
-- **Template or builder with custom code**: a client with a small
-  budget and no need to stand out in the first screen; say so and keep
-  the hero review. Not for a brand that sells a premium service.
+- **Never a ready-made template** (4tj): every client's design is made
+  for them; a builder or CMS may carry a design of our own.
 - **Eight to twelve directions** are for new sites; for a rebuild,
   start from the assessment and the studied openings instead.
 - Decide by whether the page must be remembered or must convert, and by

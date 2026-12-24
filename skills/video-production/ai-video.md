@@ -33,8 +33,9 @@ count ([media-generation](../media-generation/SKILL.md), its
    shoots); AI cannot show the true product, treatment or
    result (see [compliance](../compliance/SKILL.md)).
 2. **Write the prompt** as subject, action, setting, camera, light,
-   style, duration, and the negatives (no text, no logos). Done when
-   the prompt names each.
+   style and duration, with clean space asked for in positive words
+   (a plain, unmarked surface): the video models take no negative
+   field. Done when the prompt names each.
 3. **Send one request per step**, written to the pre-flight and the
    request sheet of [media-generation](../media-generation/SKILL.md);
    at most two attempts, and the second only after its

@@ -36,8 +36,8 @@ flag line of 20%: the estimate may go.
 
 "For two languages, 20 posts and two 8-second films a month, the
 outline is valid 14 days; a brief fixes the scope." No cost, no
-multiple, no figure. Languages are an open assumption: one language
-costs less, as a package change.
+multiple, no figure. The languages are asked of the client, never
+assumed (5bf); this example costs two.
 
 ## Non-expert version
 

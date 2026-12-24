@@ -64,8 +64,9 @@ A deal memo, then a contract. Each has the same points.
 1. **No client deposit.** The client pays the full price before work
    starts (4qs). A deposit the agency pays a supplier or talent is a
    different matter: name the supplier and the sum. [judgment]
-2. **Kill-fee rule.** A kill fee is what the client pays if it
-   cancels after booking. Write it as steps by date: the nearer the
+2. **Kill-fee rule.** A kill fee is what a supplier or talent charges
+   the agency if a booking is cancelled; the client's payment is final
+   and nothing is cancelled for them. Write it as steps by date: the nearer the
    shoot day, the more of the booked cost is owed. Start: three steps
    (early, mid, late) agreed in writing; amounts come from each
    supplier's own terms. Trap: a kill fee that is not in the

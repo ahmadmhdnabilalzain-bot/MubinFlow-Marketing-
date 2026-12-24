@@ -38,7 +38,8 @@ for. Never mix the two in one table without saying which is which.
 ## Method
 
 Starting point: a classical ratio-to-moving-average index, because it
-can be done in a sheet and checked by eye.
+can be done in a sheet and checked by eye. You run no code: the
+marketing-analyst runs it from your series and settings.
 1. Put months in a row: sum clicks or impressions per month for the
    non-brand group, one series per cluster. Brand terms have their own
    rhythm (campaigns); keep them out.

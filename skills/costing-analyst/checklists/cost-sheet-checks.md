@@ -42,10 +42,10 @@ Each item passes or fails on evidence in the sheet.
       measured" (4ro); never AED times a number; no floor, no added
       margin, no discount.
 - [ ] Permits, licences, printing are apart, at cost; ad spend is on no
-      line (the client's own, 4gr); no
-      real-world service (crew, talent, voice, drone, travel) is "at
-      cost": each is its own line at the higher end of three dated
-      UAE sources.
+      line (the client's own, 4gr). Each real-world service (crew,
+      talent, voice, drone, travel) is its own line at the higher end
+      of three dated UAE sources; a shoot and outside talent show the
+      client price too, that figure + 20% (4hp).
 - [ ] A claude run that sends tools carries the tool-use overhead; a
       server-tool run carries its search charges ([tokens](
       ../frameworks/token-budgets.md)).
@@ -61,7 +61,8 @@ Each item passes or fails on evidence in the sheet.
       dated UAE sources. A quote far from the two earlier ones is
       flagged and explained, not forced.
 - [ ] Every other real-world service is its own line at the higher
-      end of three named, dated sources: no cost times a number, no margin.
+      end of three named, dated sources; outside talent + 20% (4hp),
+      nothing added to travel, permits, printing or licences.
 - [ ] A price that cannot be read leaves the quotation waiting, with
       what is missing named; no guessed figure.
 - [ ] The shoot has a booking date before the first piece that uses

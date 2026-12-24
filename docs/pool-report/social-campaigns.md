@@ -20,21 +20,21 @@ measured.
 - Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 - Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4799 sources, 26601 KB.
+4799 sources, 26607 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
-| craft | 1700 | 10946 KB |
+| craft | 1700 | 10947 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13575 KB |
+| studies | 2697 | 13579 KB |
 | review-bar | 251 | 1327 KB |
-| order-steps | 45 | 300 KB |
+| order-steps | 45 | 301 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,8 +45,8 @@ Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1794 sources (10710 KB) are common to every service and copied into this one;
-2468 (12917 KB) are shared with some services; 537 (2978 KB) are this
+1795 sources (10717 KB) are common to every service and copied into this one;
+2467 (12916 KB) are shared with some services; 537 (2979 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 405 KB | 103684 |
 | review | 233 KB | 59624 |
 | plan | 195 KB | 49935 |
-| study | 544 KB | 139267 |
+| study | 544 KB | 139238 |
 | all | 189 KB | 48484 |
 
 - make opens: rules, craft, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 295211 | 73803 |
+| stable door prefix (cached) | 295192 | 73798 |
 | pack list after it | 462 | 116 |
 
 By size, 91.5 per cent of a call is the stable prefix, which a warm call reads

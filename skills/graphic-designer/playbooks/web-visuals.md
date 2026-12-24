@@ -12,7 +12,8 @@ components for a page.
 
 `creative-brief`, `brand-guidelines`, `landing-page-spec` and `cro-audit`
 (goal, structure, findings), `copy-deliverable` in both languages,
-`lifecycle-map` when the visuals are for email or message flows,
+`lifecycle-map` when the visuals are for email or message flows the
+client runs,
 `review-decision`. Page goal and the one action come from the spec.
 
 ## Steps

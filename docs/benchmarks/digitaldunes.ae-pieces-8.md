@@ -94,7 +94,7 @@ https://www.instagram.com/reel/DPhBmfWD4Xx/
 - Edit pace: Fast-paced, roughly 10 to 15 visual cuts or major graphic
   transitions per 10 seconds.
 - Ending and CTA: Black end card with 'Digital Dunes' logo, 'WE HELP YOU build
-  hype AROUND YOUR BRAND', email ('connect@thedigitalnuts.com'), and Instagram
+  hype AROUND YOUR BRAND', email ('[email]'), and Instagram
   ('@digitaldunes.ae').
 - Aspect: 9:16 vertical
 - Language: English

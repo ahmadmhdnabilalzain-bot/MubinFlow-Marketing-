@@ -60,8 +60,9 @@ Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
 - Adds a margin, a risk buffer or a discount: uncertainty goes into
   a stated assumption (the 90% pass rate).
 - Floors a small package: a small mix costs small.
-- Adds a line for the two rounds: they are on the agency (LEDGER 4gg,
-  4qr); a third round is refused plainly.
+- Adds a line for the included rounds (two for a website or logo, one
+  for a social piece): they are on the agency (LEDGER 4gg, 4qr, 5ba);
+  a further round is refused plainly.
 - Costs on a stated average post: a film costs several times a
   picture on the worked sheets; use the mix.
 

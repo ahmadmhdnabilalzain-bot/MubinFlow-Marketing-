@@ -11,14 +11,15 @@ work for a sister company, "while you are at it".
 
 ## The rules that bind this playbook
 
-- Pricing is parked (4qq): never quote or hint at a price.
+- Never quote or hint at a price (4qq), except the two content packages'
+  told prices.
 - There are no new orders that carry a price and no manual price
   adjustment (4qy). A request outside the signed scope is a new order
   the client places, priced from the set price list when the owner sets
   it, paid in full in advance with no deposit (4qs). Nobody marks it
   paid: the provider's confirmation does (4qx).
-- Two revision rounds per order, no more; a third is refused plainly
-  (4qr).
+- One free round per social piece (5ba), two on a website or logo (4qr);
+  a further one is refused plainly.
 - No person from our side waits or confirms (4qp): the managing
   director agent signs off, and the flow carries the client's
   approval.
@@ -45,7 +46,7 @@ account health score.
    what slips. You hold no price.
 3. **Choose the response.** Options: (a) swap: add it and drop something equal,
    (b) a new order from the client, paid in full in advance, (c) defer to the
-   next quarter. A third revision round is refused plainly. No goodwill
+   next quarter. A round past the limit is refused plainly. No goodwill
    absorption: free work breaks the cost rule. Done when you have a
    recommendation and a reason in the client's terms.
 4. **Write the `request-routing`**
@@ -65,8 +66,8 @@ account health score.
 6. **Record the client approval** (who, when, where the proof is). Done when
    it sits in the project tool and the scope document reflects it.
 7. **Brief the work** only after client approval and, for a new order, after
-   the provider confirms payment (a WhatsApp "ok" from the approver counts
-   for the scope if it is saved; see
+   the provider confirms payment (a written "ok" from the approver in the app or
+   by email counts for the scope; see
    [Approvals and decision trail](../frameworks/approvals-trail.md)).
 8. **Review monthly.** Sum swaps and new orders against the signed scope. Done
    when a run of requests above 10 percent of the scope triggers a new-scope
@@ -123,8 +124,8 @@ Director. It lives in the project tool.
 
 ## Choosing
 
-- Small, inside the spirit of scope: absorb once and log; two in a row
-  becomes a swap or a new order.
+- Small: still a swap or a new order; a fix of our own miss is not a
+  change.
 - Larger or new channel: a new order from the client.
 - Client declines the new order: the swap option, a later date, or a
   smaller format; not a discount.

@@ -80,7 +80,8 @@ Traps:
 
 - Retouching a product or portrait on a free stack: GIMP, with the
   method in `retouching.md`.
-- Illustration, painted textures, a mascot: Krita.
+- Illustration, painted textures, a mascot: our picture models make
+  them (5bd); Krita is for a client's own artist.
 - 200 product images to resize and convert: a script (ImageMagick
   or GIMP batch), not an interface.
 - A cut-out from a hard-to-select subject (hair, glass): paid tools

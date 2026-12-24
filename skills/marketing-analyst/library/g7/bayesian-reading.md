@@ -45,9 +45,9 @@ crosses 95 percent.
   guaranteed false-positive rate.
 
 ## Own run on 2026-12-13
-numpy Beta draws, 200,000: A 120 of 10,000, B 150 of 10,000, flat
-prior. P(B > A) 0.966; mean relative lift 25.8 percent; 95 percent
-interval -1.6 to +58.7 percent. A p-value near 0.04 and a "96.6 percent
-chance" read the same way: likely better, wide range, not proof.
+numpy Beta draws, 200,000: A 120 of 10,000, B 150 of 10,000, flat prior. P(B >
+A) 0.966; mean relative lift 25.8 percent; 95 percent interval -1.6 to +58.7
+percent. A one-sided p-value near 0.03 and a "96.6 percent chance" read the same
+way: likely better, wide range, not proof.
 
 Sources: [S6208], [S6209].

@@ -10,8 +10,9 @@ price or version is stated.
 
 The agency holds no Avid seat (LEDGER 4bv). Read to brief a finishing
 house or broadcaster that works in Media Composer, to read an AAF they
-send, or to set a client's review route in Frame.io. Never write that
-the agency used either. References are ideas (4gx).
+send, or to read a client's own Frame.io review. Our review route is the
+preview link (5ba); we hold no Frame.io account. Never write that the
+agency used either. References are ideas (4gx).
 
 ## Avid: what a hand-over depends on
 
@@ -71,8 +72,8 @@ comment history; stack or say so.
 - AAF to Avid: fits a conform and a sound hand-over. Not for a cut with
   heavy effects; render those and send the media.
 - DNxHR HQX or 444: fit a grade or VFX hand-back; LB fits offline only.
-- Frame.io: fits review with timecoded comments; a file link fits a client
-  who only approves or rejects.
+- Frame.io: only where the client already reviews in it; otherwise our
+  preview link (5ba).
 - The nearest alternative to Avid for a finish is Resolve
   ([Resolve reference](resolve-edit-page.md)).
 
