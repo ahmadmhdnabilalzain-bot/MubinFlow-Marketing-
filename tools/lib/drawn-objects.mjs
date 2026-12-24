@@ -36,7 +36,6 @@ export const DRAWN_BLOCKS = {
   'shader-lines': shader('line fields'),
   'shader-particles': shader('embers, stars and dust'),
   'shader-pattern': shader('patterns'),
-  'shader-ripples': shader('water and rain'),
   'shader-sky': shader('a sky'),
   'shader-solid': shader('crystals, paper and glass'),
   'shader-vortex': shader('a vortex or a tunnel'),
@@ -129,8 +128,8 @@ export function drawnFaults(mounts, ctx = {}) {
     if (block) return [block];
     const props = propsOf(m);
     return [...valueFaults(m, props), ...layerFaults(m, props),
-      ...ribbonFaults(m, props),
-      ...(m.id === 'particle-form' ? pathFaults(props, ctx) : [])];
+      ...ribbonFaults(m, props), ...underFaults(m, ctx.files ?? []),
+      ...(m.id === 'particle-form' ? pathFaults(props) : [])];
   });
 }
 /** Shape classes and solid maths: what builds an object in code. A

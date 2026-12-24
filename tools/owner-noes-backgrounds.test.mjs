@@ -41,7 +41,7 @@ test('no drawn-world: a sky or a dune built by code', async () => {
   assert.match(r.faults.join(' '), /world drawn in code/);
 });
 
-test('no drawn-liquid: liquid, ink, bolts and smoke behind words',
+test('no drawn-liquid-block: liquid, ink, bolts and smoke behind words',
   async () => {
     for (const id of ['bg-liquid', 'bg-retro', 'fluid-ink', 'electric']) {
       await refused('liquid', id);
