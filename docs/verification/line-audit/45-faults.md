@@ -136,3 +136,30 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/craft/3d-showcase-patterns.md: taught
   emissive canvas textures and a code-built wire sphere, which the build
   refuses.
+- skills/web-developer/library/f4/email-templates.md: let the
+  managing-director settle a new paid preview service (it needs the owner);
+  spoke of campaigns and newsletters as template uses.
+- skills/web-developer/library/f4/headless-cms-modelling.md: let the
+  managing-director settle a new hosted CMS price; now the client approves
+  and the owner says yes to a new service.
+- skills/web-developer/library/f4/engineering-build-to-handoff.md: said both
+  that a recurring price needs the client and that it goes to the
+  managing-director; its steps ordered git, tests and type checks the
+  workspace tool cannot run.
+- skills/web-developer/library/f4/auth.md: timed scrypt as the login hash,
+  then forbade it in the gate; OWASP names it.
+- skills/web-developer/library/f4/rimal-order-webhook-email.md: said to
+  reject deliveries older than 5 minutes, which drops the store's own
+  retries and loses orders.
+- skills/web-developer/library/f4/react-and-nextjs.md: said to mark the hero
+  image priority, deprecated from Next.js 16 (read in the Next.js Image
+  page, 2026-12-24).
+- skills/web-developer/library/f4/wordpress-theme-code.md: showed theme.json
+  version 2 as the starting point without saying a new theme takes the
+  current version.
+- skills/web-developer/library/f4/index.md: did not say the builder installs
+  only listed packages, so MJML, Next, Astro and the rest cannot be built
+  here.
+- skills/web-developer/library/craft/css-anchor-positioning.md: dated anchor
+  positioning Baseline from January 2026; the data now says 8 December 2026
+  (web-features, read 2026-12-24).

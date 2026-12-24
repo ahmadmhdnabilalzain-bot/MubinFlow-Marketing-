@@ -62,7 +62,7 @@ skills/web-developer/library/craft/study-set-type.md	134	a489cd2cec7d	9fd99e52cc
 skills/web-developer/library/craft/study-set-3d.md	207	bbcc6c5b088d	-	0	Studies eight shader, authored 3D and custom engine sites
 skills/web-developer/library/craft/gpu-studio.md	161	32ba062165c4	11660b58ee66	1	Orders generated photography and Blender shots through host tools
 skills/web-developer/library/craft/licence-traps.md	52	2b7437001776	-	0	Checks tool and code licences before paid client work
-skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	-	0	Positions menus and tooltips with CSS anchors, sheet fallback
+skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	7cec0358e6b8	1	Positions menus and tooltips with CSS anchors, sheet fallback
 skills/web-developer/library/craft/css-sizing-text.md	97	7dcaa9e11b71	-	0	Animates auto height, grows textareas and balances headline wrapping
 skills/web-developer/library/craft/svg-for-sites.md	187	0d28c74922d8	34de199dd16d	1	Draws, animates, optimises and sanitises SVG safely on sites
 skills/web-developer/library/craft/spatial-starter.md	106	250849f6b2c3	009ebb3b93f2	3	Seeds a scroll-camera 3D hero and swaps its subject
@@ -96,3 +96,23 @@ skills/web-developer/library/craft/cap-scrollseq.md	197	8656fe40ca4c	a6b6af350da
 skills/web-developer/library/craft/cap-shaders.md	226	d9c6d4261b7c	699a296a3020	3	Writes backdrop, reveal, fluid and glass shader patterns
 skills/web-developer/library/craft/cap-transitions-routers.md	182	6a21e92b019a	0555ae7c9c4c	1	Codes page transitions for four kinds of router
 skills/web-developer/library/craft/cap-transitions.md	157	d3ddbb9aa621	9ca369066ada	2	Moves one camera through a persistent world between pages
+skills/web-developer/library/f4/index.md	70	4f694f62a9c4	117f63b10158	1	Routes engineering work to the right layer's guide
+skills/web-developer/library/f4/ai-features.md	137	330957da6907	-	0	Decides whether a client site gets AI and how safely
+skills/web-developer/library/f4/api-and-webhooks.md	161	f4d492cedb07	-	0	Times out, signs and de-duplicates calls and inbound hooks
+skills/web-developer/library/f4/astro-and-svelte.md	115	65645b455bff	-	0	Ships islands only where a content site needs script
+skills/web-developer/library/f4/auth.md	173	a173d568eb73	6be3d1ae3910	1	Chooses sign-in and stores passwords and sessions safely
+skills/web-developer/library/f4/build-tools.md	127	67da8181db68	-	0	Keeps secrets out of bundles and installs from the lock
+skills/web-developer/library/f4/email-templates.md	128	9887a96b9664	ced484c8f4ff	2	Builds service mail that renders and authenticates its sending domain
+skills/web-developer/library/f4/engineering-build-to-handoff.md	163	48286b14e2be	8f964face01b	2	Orders an engineering job from intake to hand-in gate
+skills/web-developer/library/f4/file-upload.md	101	a9898eecd781	-	0	Checks, stores and scans files that visitors send
+skills/web-developer/library/f4/headless-cms-modelling.md	127	7c00857a8f4c	cbc90d222cde	1	Models content types, two languages, previews and access rules
+skills/web-developer/library/f4/modern-css.md	166	ecf637412c4c	-	0	Picks cascade, container and anchor features with their fallbacks
+skills/web-developer/library/f4/pwa-and-offline.md	132	606ab82a1106	-	0	Decides on a service worker and caches each route type
+skills/web-developer/library/f4/react-and-nextjs.md	170	d42bc215acaa	620b81922ee6	1	Places server and client code, caching and public functions
+skills/web-developer/library/f4/rimal-order-webhook-email.md	94	a1bcc39dbdd7	874ba7ebfa46	1	Shows a worked fix for lost and doubled order emails
+skills/web-developer/library/f4/safina-booking-app-engineering.md	102	79013815e640	-	0	Shows a worked booking build with sign-in and offline check-in
+skills/web-developer/library/f4/serverless-and-databases.md	158	fc82f80b1fed	-	0	Sizes functions, picks a store and writes row-level policies
+skills/web-developer/library/f4/shopify-liquid-hydrogen.md	131	a5de01f2bdba	-	0	Writes theme code or decides when to go headless
+skills/web-developer/library/f4/testing-and-ci.md	155	3efc0a624488	-	0	Tests money paths and locks down the pipeline
+skills/web-developer/library/f4/typescript-for-sites.md	105	43196c8d3357	-	0	Sets strict types and parses every external payload
+skills/web-developer/library/f4/wordpress-theme-code.md	116	1a3edf4d071e	827a5c799e69	1	Builds block themes that escape output and check nonces
