@@ -823,48 +823,48 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2769,
-   "bytes": 14771765
+   "files": 2771,
+   "bytes": 14775975
   },
   "logo-and-identity/studies": {
-   "files": 2264,
-   "bytes": 11336000
+   "files": 2266,
+   "bytes": 11340340
   },
   "social-content/studies": {
-   "files": 2531,
-   "bytes": 13002664
+   "files": 2533,
+   "bytes": 13006874
   },
   "social-campaigns/studies": {
-   "files": 2700,
-   "bytes": 13947218
+   "files": 2702,
+   "bytes": 13951428
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11375682
+   "bytes": 11380388
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254933
+   "bytes": 6259508
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621185
+   "bytes": 10625851
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6695223
+   "bytes": 6699798
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216845
+   "bytes": 11221511
   },
   "ugc-photo-video/craft": {
-   "files": 1513,
-   "bytes": 10273194
+   "files": 1514,
+   "bytes": 10281157
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 428889
+   "bytes": 428891
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378774
+   "bytes": 378770
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,7 +880,7 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308872
+   "bytes": 308874
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559608
+   "bytes": 5559519
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624163
+   "bytes": 4624204
   },
   "social-content/rules": {
    "files": 33,
@@ -2675,12 +2675,26 @@
       "studies",
       4485
      ],
+     "video-muse-owner.md": [
+      "Muse Video 2: the owner's points beside the mak...",
+      "From the owner's film guide (5ax, 23 December),...",
+      "bb82ff1553354513",
+      "studies",
+      1992
+     ],
+     "video-muse-road.md": [
+      "Muse Video 2: fields and limits",
+      "fal's five endpoint pages and Meta's API pages,...",
+      "1eb4a4d894731177",
+      "studies",
+      2307
+     ],
      "video-muse.md": [
-      "Muse Video 2: the maker's guide and fal's pages",
-      "Read 2026-12-22 for people in film (4zi). Own w...",
-      "a2740ccd1ef4a7e0",
+      "Muse Video 2: how to write",
+      "Meta's guide and cookbook, read 2026-12-24, in...",
+      "f7583209ca664eea",
       "craft",
-      2192
+      6556
      ]
     },
     "melissaortarealtor-pieces-1.md": [
@@ -12040,9 +12054,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "0b01621098c0c271",
+     "2d4d7c47a84453eb",
      "craft",
-     13555
+     13539
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -26455,9 +26469,9 @@
      "fault-causes-film.md": [
       "Fault causes: film faults, code by code",
       "Dated 2026-12-11. Part of [fault causes](fault-...",
-      "825de81a57d1b026",
+      "c8a4bc36863b9c12",
       "craft",
-      12614
+      12662
      ],
      "fault-causes-pictures.md": [
       "Fault causes: picture faults, code by code",
@@ -26647,9 +26661,9 @@
       "code-rendered-video-remotion.md": [
        "Code-rendered video: Remotion",
        "Remotion code or licence enters a job. Code-ren...",
-       "ef91122cec731cee",
+       "7c779fcc08d63975",
        "studies",
-       5099
+       4969
       ],
       "index.md": [
        "Unit D35 library: vector animation and code-ren...",
@@ -29884,9 +29898,9 @@
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
       "Verified: 2026-12-06",
-      "cd5abed8625de0aa",
+      "ea89fd4cab0d4320",
       "craft",
-      7920
+      7959
      ],
      "pitch-qualification.md": [
       "Pitch qualification",
@@ -33064,9 +33078,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "f7bc4eb2b05ebfa4",
+     "0c92440c68993cf2",
      "craft",
-     12678
+     12744
     ],
     "animated-data.md": [
      "Animated data",
@@ -33248,7 +33262,7 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Read when writing the picture request or film c...",
-     "5ddebfecc4ed7fe5",
+     "1e9476efe05ce407",
      "craft",
      7680
     ],
@@ -33293,6 +33307,13 @@
      "4039deb5d459b35b",
      "craft",
      6057
+    ],
+    "film-titles.md": [
+     "Film titles and cards: the owner's set",
+     "Read when a film needs its studio mark, cards b...",
+     "cdf1f7d56f78be1c",
+     "craft",
+     3247
     ],
     "holds-and-ambient-motion.md": [
      "Holds and ambient motion",
@@ -33674,9 +33695,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "fa47df63883ab511",
+     "e06c732dbf74bf99",
      "craft",
-     14390
+     14418
     ],
     "checklists": {
      "access-review.md": [
@@ -33868,9 +33889,9 @@
      "agency-financials.md": [
       "Agency financials: P&L, margin, realisation, fo...",
       "Verified: 2026-12-10",
-      "a24a75aa7cdd537f",
+      "57a54f1808edcf06",
       "craft",
-      14820
+      14817
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -33889,9 +33910,9 @@
      "auto-adjust-ladder.md": [
       "Auto-adjust ladder",
       "Use before changing any workflow, assignment, s...",
-      "f63dcb606a4ed5b9",
+      "3cc4a89e1bfef72b",
       "craft",
-      5363
+      5396
      ],
      "business-continuity.md": [
       "Business continuity",
@@ -34004,9 +34025,9 @@
       "procure-to-pay.md": [
        "Procure to pay: purchase approval, payables and...",
        "Verified: 2026-12-14",
-       "4ce7b7849ebf70cb",
+       "bc61bfaf43011e0e",
        "studies",
-       2428
+       2469
       ],
       "prompt-and-eval-ops.md": [
        "Prompt, model and evaluation operations",
@@ -34207,9 +34228,9 @@
      "hiring-onboarding.md": [
       "Hiring and onboarding support",
       "above 80 per cent for six weeks [judgment]); a...",
-      "9e7bf2be41243e37",
+      "743bd7bdf06673ef",
       "craft",
-      8009
+      7993
      ],
      "incident-response.md": [
       "Incident response",
@@ -34305,9 +34326,9 @@
      "vendors.md": [
       "Vendors",
       "Verified: 2026-12-14. Seats, data terms and exi...",
-      "bd5e7d56ba579b0e",
+      "a678dd1d3a8f4dd4",
       "craft",
-      3906
+      4024
      ],
      "watch-rules.md": [
       "Watch rules: what is watched, when it alerts, w...",
@@ -37287,9 +37308,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "9078d4ec8e3aadd4",
+      "4fa2831acf5e4192",
       "craft",
-      6558
+      6586
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
@@ -40260,9 +40281,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "a01193251c62510e",
+      "9a79849bebfc7e99",
       "order-steps",
-      8053
+      8047
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -40732,9 +40753,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "a9a4cdc7b8a4d55e",
+      "a5e0ffdd9355ffb6",
       "craft",
-      6796
+      6821
      ],
      "pace-and-breath.md": [
       "Pace and breath",
@@ -44066,9 +44087,9 @@
     "edit-bench-steps.md": [
      "Edit bench steps",
      "Read when the edit runs on our own bench (`edit...",
-     "cfbe1a9cadab56d7",
+     "c776e040fa7d1766",
      "order-steps",
-     3773
+     3775
     ],
     "export-and-delivery.md": [
      "Export and delivery",
@@ -47406,9 +47427,9 @@
       "README.md": [
        "Spatial starter",
        "A Vite + React + TypeScript project for spatial...",
-       "def4188ae98d7a5f",
+       "f2a7eef3a676312a",
        "craft",
-       5542
+       5582
       ],
       "public": {
        "LICENCE.txt": [

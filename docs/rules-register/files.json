@@ -16631,6 +16631,20 @@
    ]
   },
   {
+   "id": "org/guide-coverage/muse-video-2/owner-points.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"say\": \"do not say what not to show\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/intake/conversion.json",
    "rules": 3,
    "kinds": "all",
@@ -24592,7 +24606,7 @@
   },
   {
    "id": "packages/edit/src/hls-pack.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// segment files, never guessed. Only FFmpeg is used, as a ",
@@ -34945,7 +34959,7 @@
   },
   {
    "id": "packages/media-gen/src/video-routing.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// Price never chooses: the model comes per shot from kept ",
@@ -73529,12 +73543,12 @@
     "skills/generation-specialist/library/d35/code-rendered-v",
     "ideo-remotion.md"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "that must be correct and live, prices, counters, charts, ",
-    "data-driven ⏎ - One poster or one short title: do not set ",
-    "up a project; a designer"
+    "data-driven ⏎ - We do not use Remotion, so no licence is ",
+    "bought. A new paid tool or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104331,7 +104345,7 @@
   },
   {
    "id": "skills/video-editing/edit-bench-steps.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "`at` must sit inside the clip, 0.05 s from either end. ⏎ ",
@@ -110900,9 +110914,9 @@
    "rules": 10,
    "kinds": "website",
    "words": [
-    "web build that has a visual hero from here, never from a ",
-    "blank HTML ⏎ build refuses until you replace it), with ",
-    "native scroll driving the"
+    "live 3D hero from here, never from a blank HTML page (a ",
+    "brand page ⏎ supplied 3D model (ours is a stand-in that ",
+    "the build refuses until you"
    ],
    "check": "review",
    "reasonKey": "guidance",
