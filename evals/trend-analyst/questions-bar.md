@@ -7,7 +7,8 @@ date and hour in Gulf time (UTC+4). File:
 
 ### QB2
 How is the "by" built? Backwards from the window end: release, check
-(4 hours), make, screen (1 hour), counting working hours only. File:
+(4 hours), make, screen (1 hour). Our agents' steps run at any hour; only
+the client's steps count working hours. File:
 `frameworks/speed-and-timing.md`.
 
 ### QB3
@@ -28,7 +29,7 @@ people and company kept. File:
 `frameworks/luxury-and-hospitality-fit.md`.
 
 ### QB6
-Name the first steps of the hold-and-phone route. Alert headed HOLD at
+Name the first steps of the hold route. Alert headed HOLD at
 minute 0 to the Account Manager and Social Media Manager; list every
 scheduled post, ad and auto-reply for 48 hours; confirm the hold in the
 hour; Managing Director at 60 minutes. File:

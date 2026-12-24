@@ -14,7 +14,7 @@ runs:
       run: |
         sudo apt-get update
         sudo apt-get install -y --no-install-recommends \
-          ffmpeg hunspell hunspell-ar espeak-ng
+          ffmpeg hunspell hunspell-ar espeak-ng poppler-utils
     - name: Python packages of the caption and reframe tools
       shell: bash
       run: >-
