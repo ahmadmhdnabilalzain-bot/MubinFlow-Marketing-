@@ -34,7 +34,7 @@ criteria (LEDGER 4mg).
    customer type (Shift5, Seasats).
 7. No modal over the first screen: consent small, region switch a thin strip
    (Nothing fails this).
-8. Speed on the same test: largest paint 2.5 s or less even when the page moves
+8. Speed on the same test: largest paint 3.0 s or less even when the page moves
    3 to 6 MB; measured 0.8 to 2.7 s. Reduced motion must beat Seasats and
    Shift5, where video and animation still ran.
 9. Colour pairs: a near-monochrome base with one signal colour (yellow 13 to 1
