@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -43719,7 +43719,7 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* order's step (`again`) is never closed by giving up: it ",
