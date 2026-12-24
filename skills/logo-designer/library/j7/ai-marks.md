@@ -25,7 +25,8 @@ to file or to rely on a mark is theirs and their agent's.
 
 ## Rule
 
-A logo symbol is designed by one of our picture models from a written
+Starting point: a logo symbol is designed by one of our picture models
+from a written
 idea for this brand, one colour first and without letters, then made a
 clean vector master, checked against the picture and set with the
 lettering code makes (5be, 5bd). The rule is stated once, in the
