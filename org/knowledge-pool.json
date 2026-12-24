@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637820
+   "bytes": 15637856
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194401
+   "bytes": 11194437
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873364
+   "bytes": 12873400
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837011
+   "bytes": 13837047
   },
   "website/craft": {
    "files": 1723,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424500
+   "bytes": 5424536
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487651
+   "bytes": 4487687
   },
   "social-content/rules": {
    "files": 32,
@@ -15612,9 +15612,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor, Jabal, Mina...",
       "Invented clients. Intake agent's work on four n...",
-      "7778cf7cd4b0456a",
+      "f04db57169d41875",
       "studies",
-      2075
+      2111
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
