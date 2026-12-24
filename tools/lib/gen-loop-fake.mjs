@@ -61,7 +61,7 @@ export function fakeClaude(log) {
       const step = stepOf(sys);
       log.push({ model, step });
       const result = ANSWER[step](task)
-        + (step === "rules" ? "" : standInBar(task));
+        + standInBar(task);
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };
