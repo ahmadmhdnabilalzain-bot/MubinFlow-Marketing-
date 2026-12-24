@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T17:58Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T17:48Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -68,8 +68,8 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
    second read: 2 (2eWRmhNfkH7PPhfbQG), 8 de8522b6b (2gGrFAmGhzRRxm4o16),
    9 (2gjGjSDmQxdtjThhAn). The 174 override pages are rewritten. The "659"
    were flagged LINES, all judged (a wrong figure given to him, corrected
-   17:50Z). Service pages: 2dakwh5asjG3Mb2v2x 833 of 833, reading 3 has 132.
-   STAMPS, 17:55Z: 921 files have no valid one here; joining every open
+   17:47Z). Service pages: 2dakwh5asjG3Mb2v2x 833 of 833, reading 3 has 132.
+   STAMPS, 17:47Z: 921 files have no valid one here; joining every open
    branch leaves 602: 407 free now (page-reading/left-407.md: A to 4, B to
    5, C to 6, D to 7), 193 after their branches join, 2 deleted pages.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
