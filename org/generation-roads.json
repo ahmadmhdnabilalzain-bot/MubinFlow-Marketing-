@@ -208,6 +208,16 @@
    "path": "tools/social-study-read.mjs",
    "status": "no-film",
    "why": "reads a video; makes none"
+  },
+  {
+   "path": "tools/lib/film-start.mjs",
+   "status": "refuses",
+   "why": "the one list of what a shot may start from"
+  },
+  {
+   "path": "tools/lib/usage.mjs",
+   "status": "refuses",
+   "why": "the gateway refuses a words-only film before it leaves"
   }
  ]
 }

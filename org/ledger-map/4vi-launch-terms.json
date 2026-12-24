@@ -1361,7 +1361,8 @@
    "packages/media-gen/tests/film-start.test.ts",
    "packages/contract/tests/marketing-film-start.test.ts",
    "packages/marketing/tests/marketing/services/mk-film-start.test.ts",
-   "packages/spec-cost/tests/film-start.test.ts"
+   "packages/spec-cost/tests/film-start.test.ts",
+   "tools/review-film-start.test.mjs"
   ],
   "why": "each missing part refuses the film before anything is paid"
  },

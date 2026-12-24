@@ -11,7 +11,8 @@ const list = JSON.parse(fs.readFileSync('org/generation-roads.json', 'utf8'));
 const ROAD = new RegExp('planFal(Op|Endpoint)?\\(|runFalOp\\(|'
   + 'queue\\.fal\\.run|[\'"](text|image|reference)-to-video[\'"]|'
   + '[\'"](extend|edit|continue)-video[\'"]|'
-  + '[\'"]film-from-(words|still)[\'"]|[\'"](t2v|i2v)[\'"]');
+  + '[\'"]film-from-(words|still)[\'"]|[\'"](t2v|i2v)[\'"]|'
+  + 'wordsOnlyCall');
 const SOURCE = /\.(mjs|ts|tsx|py)$/;
 const TEST = /(\.test\.|[\\/]tests?[\\/]|fal-types)/;
 const walk = (d, out = []) => {
@@ -44,7 +45,8 @@ test('5at: no stale row, and every row says how it keeps the rule', () => {
 });
 
 test('5at: a row that refuses carries the refusal in its source', () => {
-  const said = /never made from words|WORDS_ONLY|film-from-words|from words/i;
+  const said = new RegExp('never made from words|WORDS_ONLY|fromWordsOnly|'
+    + 'wordsOnlyCall|film-from-words', 'i');
   for (const r of list.roads.filter((x) => x.status === 'refuses')) {
     const src = fs.readFileSync(r.path, 'utf8');
     // the make routes refuse by holding no row for the kind
