@@ -55,10 +55,13 @@ export async function fakeRender(spec, out) {
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = spec.canvas;
   const n = spec.camera.views[0].count;
+  // the box moves as an orbit would: a still film is refused as frozen
+  const box = `${Math.round(width / 3)}x${Math.round(height / 3)}`;
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
-    `color=c=0x101010:size=${width}x${height}:rate=1:duration=${n}`,
-    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill',
-    path.join(out, 'f%d.png')]);
+    `color=c=0x101010:size=${width}x${height}:rate=24,format=rgb24`, '-f',
+    'lavfi', '-i', `color=c=white:size=${box}:rate=24,format=rgb24`,
+    '-filter_complex', 'overlay=x=W/4+mod(n\\,4)*2:y=H/3:format=rgb',
+    '-frames:v', String(n), path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
 }
