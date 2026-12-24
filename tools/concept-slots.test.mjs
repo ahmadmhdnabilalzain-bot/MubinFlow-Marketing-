@@ -20,7 +20,9 @@ test('the table holds the order\'s products, marks and actions', () => {
   assert.deepEqual(t.products.map((p) => p.name), [
     'MubinFlow - Insurance Brokers', 'MubinFlow - Marketing',
     'MubinFlow - Projects']); // 5bi
-  assert.deepEqual(t.products.map((p) => p.mark), ['Live', 'Live', 'Live']);
+  // 5bk: our own site marks no product, so no status slot is offered
+  assert.deepEqual(t.products.map((p) => p.mark), [null, null, null]);
+  assert.doesNotMatch(slotLines(t).join(), /status|Live/);
   assert.equal(t.actions.primary, 'Start Marketing');
   assert.ok(t.facts.includes('1633275'), 'the licence number is a fact');
   assert.equal(slotLines(t).length, 6);
@@ -57,7 +59,8 @@ test('slots fill from the records, never from a model', () => {
   const t = slotTable(ownOrder());
   const f = fillCard(card(), t);
   assert.match(f.idea, /MubinFlow - Insurance Brokers and MubinFlow - M/);
-  assert.equal(fillSlots('{status:2} {brand}', t).text, 'Live MubinFlow');
+  assert.equal(fillSlots('{brand}', t).text, 'MubinFlow');
+  assert.deepEqual(fillSlots('{status:2}', t).missing, ['{status:2}']);
   assert.deepEqual(fillSlots('{product:9}', t).missing, ['{product:9}']);
 });
 

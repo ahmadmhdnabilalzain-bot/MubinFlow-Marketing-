@@ -153,6 +153,12 @@ const fit = (cards) => cards.map((c) => (c.firstScreen.includes(
   ...c, firstScreen: `${c.firstScreen} Labelled {product:1} and `
     + '{product:2}.' }));
 
+/** 5bk: our own site has no status slot; the stand-in drops it. */
+const STATUS_SAID = new RegExp(String.raw`,? (?:each with its status )?`
+  + String.raw`\{status:\d\}(?: and \{status:\d\})?`, 'g');
+const unmarked = (order, cards) => (order.ownSite ? JSON.parse(
+  JSON.stringify(cards).replace(STATUS_SAID, '')) : cards);
+
 const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
@@ -168,8 +174,8 @@ export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
   if (lens && SETS[lens]) {
-    return { text: JSON.stringify({ cards: withThird(order,
-      SETS[lens](order)) }), costUsd: 0, model };
+    return { text: JSON.stringify({ cards: unmarked(order, withThird(order,
+      SETS[lens](order))) }), costUsd: 0, model };
   }
   if (/never heard of the/.test(q.system ?? '')) {
     const ids = [...q.task.matchAll(/^\[([^\]]+)\]$/gm)].map((m) => m[1]);

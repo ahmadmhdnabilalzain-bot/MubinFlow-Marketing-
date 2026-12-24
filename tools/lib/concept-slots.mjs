@@ -40,15 +40,17 @@ export function slotTable(order) {
     ...[...raw.matchAll(/Licen[cs]e No\.?\s*(\d{5,})/gi)].map((m) => m[1]),
     ...[...raw.matchAll(/\b([a-z0-9-]+\.ae)\b/gi)].map((m) => m[1]),
     ...[...raw.matchAll(/\u00a9\s*(\d{4})/g)].map((m) => m[1])])];
-  return { products: names.map((name) => ({ name, mark: mark(name) })),
+  // 5bk: a product of our own site carries no readiness mark
+  return { products: names.map((name) => ({ name,
+    mark: order?.ownSite ? null : mark(name) })),
     actions: actionLabels(order), brand: order?.names?.en ?? '', facts };
 }
 
 /** Where a slot points and what it says, one line each: the sheet's
  * list, so a writer sees what `{product:1}` stands for. */
 export const slotLines = (t) => [
-  ...t.products.map((p, i) => `{product:${i + 1}} = ${p.name}; `
-    + `{status:${i + 1}} = ${p.mark}`),
+  ...t.products.map((p, i) => `{product:${i + 1}} = ${p.name}`
+    + (p.mark ? `; {status:${i + 1}} = ${p.mark}` : '')),
   `{action:primary} = ${t.actions.primary}`,
   `{action:secondary} = ${t.actions.secondary}`,
   ...(t.brand ? [`{brand} = ${t.brand}`] : [])];

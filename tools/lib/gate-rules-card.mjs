@@ -92,9 +92,9 @@ export const CARD_GATES = [
   { id: 'card-facts', ledger: '4yg', by: 'code',
     checks: 'Every fact is a slot: product names, marks, the brief\'s '
       + 'actions and the client\'s name are written `{product:N}`, '
-      + '`{status:N}`, `{action:primary}`, `{action:secondary}`, '
-      + '`{brand}`; a year, a web address, a licence or a copyright line '
-      + 'is never typed.',
+      + '`{status:N}` (only where the offer lists one), '
+      + '`{action:primary}`, `{action:secondary}`, `{brand}`; a year, a '
+      + 'web address, a licence or a copyright line is never typed.',
     run: (c) => each(c, (card, id, x) => slotFaults({ ...card, id },
       x.t)) },
   { id: 'card-size', ledger: '4yg', by: 'code',
