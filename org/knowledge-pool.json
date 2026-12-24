@@ -625,7 +625,7 @@
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12971166
+   "bytes": 12971184
   },
   "social-campaigns/studies": {
    "files": 2697,
@@ -649,7 +649,7 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11214706
+   "bytes": 11214724
   },
   "ugc-photo-video/craft": {
    "files": 1512,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1326085
+   "bytes": 1326053
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1210630
+   "bytes": 1210598
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1313615
+   "bytes": 1313583
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1257070
+   "bytes": 1257038
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1360632
+   "bytes": 1360600
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1286450
+   "bytes": 1286418
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -18703,9 +18703,9 @@
      "ad-script-fields.md": [
       "Ad and video script fields",
       "The script step returns this, as one JSON objec...",
-      "b6ae55379c8fa5da",
+      "ea981ed18b79e14e",
       "craft",
-      5223
+      5241
      ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
@@ -20335,16 +20335,16 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "5740989e9334b469",
+      "85fdd7c87104e2ca",
       "review-bar",
-      7075
+      7025
      ],
      "script-review.md": [
       "Checklist: script review",
       "For the creative director (and any reviewer) re...",
-      "91e26a39fe450396",
+      "01f17b102f8c43bd",
       "review-bar",
-      2899
+      2917
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",

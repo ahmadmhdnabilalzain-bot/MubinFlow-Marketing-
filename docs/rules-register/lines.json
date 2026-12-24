@@ -45530,11 +45530,12 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:12",
+   "id": "skills/creative-director/checklists/review-bar.md:10",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 12,
+   "line": 10,
    "words": [
-    "gate passed). At most 3 focal points above the fold."
+    "Pass mark 90 of 100. A website headline never fails by its ",
+    "word count alone:"
    ],
    "kinds": "all",
    "check": "review",
@@ -45545,9 +45546,25 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:51",
+   "id": "skills/creative-director/checklists/review-bar.md:11",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 51,
+   "line": 11,
+   "words": [
+    "judge what it says and how it reads. At most 3 focal ",
+    "points above the fold."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/creative-director/checklists/review-bar.md:50",
+   "file": "skills/creative-director/checklists/review-bar.md",
+   "line": 50,
    "words": [
     "## Sign-off: must pass (a single failure is a decline)"
    ],
@@ -45560,9 +45577,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:100",
+   "id": "skills/creative-director/checklists/review-bar.md:99",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 100,
+   "line": 99,
    "words": [
     "- [ ] Where maker and signer must differ and no second ",
     "person exists,"
@@ -45576,9 +45593,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:143",
+   "id": "skills/creative-director/checklists/review-bar.md:142",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 143,
+   "line": 142,
    "words": [
     "([WCAG-EM](../frameworks/accessibility-evaluation.md)), ",
     "never a"
