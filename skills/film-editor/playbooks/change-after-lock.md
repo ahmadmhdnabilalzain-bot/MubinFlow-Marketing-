@@ -46,10 +46,11 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 The editor never sets or quotes a price (only the price list states one,
 4qq; no change orders and no price adjustment, 4qy). State the class, name
-the lines the change touches and hand them to the Creative Director, who takes them to
-the `account-manager`; say "prepared, stopped". [judgment] A social piece
-has one free round of changes (5ba): the preview link is emailed at once
-and 48 hours of silence approves it (never for a regulated client). Vague
+the lines the change touches and hand them to the Creative Director, who
+takes them to the `account-manager`; say "prepared, stopped". [judgment] A
+social piece has one free round of changes (5ba): the preview link is
+emailed at once and 48 hours of silence approves it (never for a regulated
+client). Vague
 feedback goes back for clarification first and does not use the round.
 There is no further round: a new piece comes only from what is left in the
 package or from a new order, paid in full in advance with no deposit (4qs),
