@@ -55,6 +55,17 @@ const plain = (status: number, body: string, id: string) =>
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     "Cache-Control": "private, no-store", "x-request-id": id } });
 
+/** With a cookie whose session may have died, the page is told which
+ * chat was asked for; a caller's own header never passes. */
+function passBack(req: NextRequest, headers: Headers) {
+  headers.delete("x-mf-back");
+  const { pathname, search } = req.nextUrl;
+  if (req.method === "GET" && req.cookies.has("mf_session")
+    && /^\/client\/(chat|job\/)/.test(pathname)) {
+    headers.set("x-mf-back", `${pathname}${search}`);
+  }
+}
+
 /** A chat asked for by someone signed out is where the next sign-in
  * lands (LEDGER 5bz); the chat page forgets it once it shows. */
 function keepChat(req: NextRequest, res: NextResponse) {
@@ -77,6 +88,7 @@ export function proxy(req: NextRequest) {
     /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname),
     stagingHosts());
   const headers = new Headers(req.headers);
+  passBack(req, headers);
   headers.set("x-nonce", nonce);
   headers.set("x-request-id", id);
   const lang = langOf(req.nextUrl);

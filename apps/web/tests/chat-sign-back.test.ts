@@ -1,6 +1,7 @@
 // A sign-in that ran out leads back to the chat asked for (LEDGER 5bz).
 import { NextRequest, NextResponse } from "next/server";
 import { describe, expect, it } from "vitest";
+import { GET as signBack } from "../src/app/sign-back/route";
 import { proxy } from "../src/proxy";
 
 const back = (path: string, cookie = "") => {
@@ -21,5 +22,33 @@ describe("signing in again leads back to the chat", () => {
   it("keeps nothing for other pages", () => {
     expect(back("/client/orders")).toBeUndefined();
     expect(back("/")).toBeUndefined();
+  });
+});
+
+// the cookie is still there but the session is not: the page learns
+// which chat was asked for, and the way to sign-in keeps it
+describe("a session that died with its cookie in place", () => {
+  const passed = (path: string, headers: Record<string, string>) => {
+    const res = proxy(new NextRequest(`http://localhost${path}`,
+      { headers }));
+    return res.headers.get("x-middleware-request-x-mf-back");
+  };
+  it("is told the chat asked for, never a caller's own word", () => {
+    expect(passed("/client/chat?service=website",
+      { cookie: "mf_session=old" })).toBe("/client/chat?service=website");
+    expect(passed("/client/orders", { cookie: "mf_session=old",
+      "x-mf-back": "https://evil.example" })).toBeNull();
+  });
+  it("goes to sign-in with the chat kept", () => {
+    const res = signBack(new NextRequest(
+      "http://localhost/sign-back?to=%2Fclient%2Fjob%2FJ1"));
+    expect(res.status).toBe(303);
+    expect(res.headers.get("location")).toMatch(/\/sign-in$/);
+    expect(res.cookies.get("mf_back")?.value).toBe("/client/job/J1");
+  });
+  it("keeps no address outside the client's chats", () => {
+    const res = signBack(new NextRequest(
+      "http://localhost/sign-back?to=%2F%2Fevil.example"));
+    expect(res.cookies.get("mf_back")).toBeUndefined();
   });
 });
