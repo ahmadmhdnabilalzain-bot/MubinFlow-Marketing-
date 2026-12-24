@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { forCall } from './actions.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { adjusted } from './website-interaction.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { entries } from './interaction-index.mjs';
@@ -137,10 +138,11 @@ function caller(ctx, deps, seat, calls) {
     const row = { step: `website-studies-${seat}-${name}`, role, model,
       taskChars: task.length, guideChars: guides.chars, costUsd: 0 };
     calls.push(row);
-    const said = await withUsage({ actions, job: ctx.jobNumber,
-      step: row.step, role, service: 'website', root: deps.jobsRoot,
-      spend: ctx.order.spend }, () => (deps.studiesAsk ?? claudeAsk)({
-      model, system: SYSTEM, task, actions, step: 'draft' }));
+    const said = await adjusted((sent) => withUsage({ actions,
+      job: ctx.jobNumber, step: row.step, role, service: 'website',
+      root: deps.jobsRoot, spend: ctx.order.spend },
+    () => (deps.studiesAsk ?? claudeAsk)({ model, system: SYSTEM,
+      task: sent, actions, step: 'draft' })), task);
     row.costUsd = said.costUsd ?? 0;
     return said.text;
   };
