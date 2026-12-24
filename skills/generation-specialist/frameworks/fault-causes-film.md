@@ -194,7 +194,6 @@ each; it never refuses.
 
 | Word | Fault it brings | Code | Write instead |
 |---|---|---|---|
-| "cinematic" | a genre word for a field | V11 | lens, light, one move |
 | "cinematic" | a genre word for a field | V11 | lens, light, a move |
 | "beautiful" | no part to draw, so soft detail | V12 | a part, a measure |
 | "perfect" | no test, nothing to check | V5 | the accept row |

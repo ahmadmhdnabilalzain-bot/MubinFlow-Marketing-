@@ -55,9 +55,9 @@ Rules of the lines (ids CAM-CR):
   keep the best 1.5 s [S31].
 - Shot held 3 s: ask for 4 s, keep 3 s.
 - A micro-scene of 2 connected beats: 8 s, then cut it at the action.
-- Happy Wan can make a short clip of 2 s or a shot from a frame; use
-  it for the shortest beats and for a clip that starts from a given
-  picture [S31].
+- A shot under 3 s is often skipped: make 4 s or more and cut it short
+  [judgment]. Only Happy Wan takes a start frame [S31]; otherwise the
+  model is chosen per shot from kept results (5av).
 - One long take is not a plan: more than 8 s in one clip invites
   drift; use a chain with end states instead.
 

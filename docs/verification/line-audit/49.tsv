@@ -1,0 +1,61 @@
+skills/generation-specialist/SKILL.md	235	aaaa5efed22e	2532196061f7	1	Plans generated pictures and film for a signed production plan.
+skills/generation-specialist/checklists/before-submit.md	64	1d9adf82776f	da8d7a9a2ecc	1	Gates each paid request on plan, fields, references and layers.
+skills/generation-specialist/checklists/camera-colour-review.md	83	06be4601150a	-	0	Reviews camera, light and colour of plans and made clips.
+skills/generation-specialist/checklists/plan-review.md	49	34fa28e803bb	-	0	Checks a generation plan before it goes to the reviewer.
+skills/generation-specialist/examples/daleel-technician-plate.md	108	fe079478d2c4	89274a992bf0	1	Worked plan: empty villa plate for a real technician's photograph.
+skills/generation-specialist/examples/dar-al-hilwa-sweets-film.md	45	71e1b2afe19a	-	0	Worked money table for a small sweets reel.
+skills/generation-specialist/examples/glass-ferry-trailer-plates.md	52	0503da309293	-	0	Budgets invented trailer plates and states three single repairs.
+skills/generation-specialist/examples/late-sign-film.md	32	8f10c6d9756d	-	0	Handles a late shop sign change as a new paid order.
+skills/generation-specialist/examples/najma-website-visuals.md	199	1565204ececd	-	0	Lays out a clinic's website layers, box render and icons.
+skills/generation-specialist/examples/qahwa-pictures.md	152	d5767d5dc3c5	fba9339c0c94	1	Shows five concept pictures, ranking and the client's pick.
+skills/generation-specialist/examples/rimal-film-three-shots.md	288	c52c8550baf8	c22562862398	1	Worked plan for a three-shot roastery film with voice.
+skills/generation-specialist/examples/sahaab-picture-set.md	174	f736f5e6d2ab	1fd7612a11a9	3	Worked clinic picture set with real products and a plate.
+skills/generation-specialist/examples/shot-plan-from-reports.md	16	8290b1b05f2d	-	0	Turns post and rival reports into a capped shot plan.
+skills/generation-specialist/examples/sidra-court-programme.md	53	c61c1abfbecd	-	0	Counts and waves a showroom bulk programme before spend.
+skills/generation-specialist/examples/sweets-attempts.md	34	1bdb56a6ab52	-	0	Works out attempts per shot and stops weak shots.
+skills/generation-specialist/examples/tharwa-vat-post.md	64	2f21d1559197	-	0	Plans one abstract background for a tax deadline post.
+skills/generation-specialist/examples/tin-photo-request.md	65	6500393eca6a	-	0	Times a photo request and prices plates for a tin.
+skills/generation-specialist/examples/zahra-card-preview.md	26	d0659b5348e3	-	0	Records two concept cards that passed the fact reader.
+skills/generation-specialist/examples/zahra-concept-preview.md	38	ea5801d037af	-	0	Records previews that passed or were held, with reasons.
+skills/generation-specialist/frameworks/accept-rows.md	129	d14d3c332e00	-	0	Writes pass or fail checks a reviewer can apply.
+skills/generation-specialist/frameworks/ai-production-chain.md	109	6abc59a354d8	de436ea6d88d	4	Names who owns and checks each step of a generated piece.
+skills/generation-specialist/frameworks/arabic-in-images.md	30	8277679cb631	-	0	States that no model draws Arabic; the renderer does.
+skills/generation-specialist/frameworks/automation-and-release-gate.md	112	24c46883f4ff	-	0	Automates queue and checks, never release or spend.
+skills/generation-specialist/frameworks/camera-and-motion-words.md	105	1bb6da2d0b96	-	0	Words a film move, speed and ending in prompts.
+skills/generation-specialist/frameworks/craft-camera-colour-index.md	87	b894fe24b9b1	-	0	Indexes numbered camera, light, colour and cut lines.
+skills/generation-specialist/frameworks/craft-camera-moves-by-model.md	127	d1793a05356b	-	0	Picks a camera move with a reason, worded per model.
+skills/generation-specialist/frameworks/craft-colour-and-looks.md	122	966b829d6a3d	-	0	Asks for gradable footage and matches shots to one look.
+skills/generation-specialist/frameworks/craft-continuity.md	116	2365288886c2	-	0	Keeps people, props and light the same across shots.
+skills/generation-specialist/frameworks/craft-cutting-rhythm.md	139	55901a053ba2	9c1dde90148b	1	Sets held seconds, cut points and end hold for reels.
+skills/generation-specialist/frameworks/craft-light-setups.md	119	9b212345f636	-	0	Words lighting set-ups and checks them on the clip.
+skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	200601fda083	-	0	Picks shot size and lens look for each frame.
+skills/generation-specialist/frameworks/cut-cues-and-carry-over.md	66	5dd6344b882d	-	0	Writes cut cues and carried elements into multi-shot prompts.
+skills/generation-specialist/frameworks/emirates-dress-settings.md	139	82163e4fe1ef	-	0	Sets dress, settings and gestures right for the Emirates.
+skills/generation-specialist/frameworks/fault-catalogue.md	123	1adf57337f4a	-	0	Names each generation fault with prevention and repair.
+skills/generation-specialist/frameworks/fault-causes-film.md	258	9ce6d0df964a	f51c727c16ef	1	Traces film fault codes to cause, repair and accept row.
+skills/generation-specialist/frameworks/fault-causes-pictures.md	180	ae4304ee517c	-	0	Traces still picture fault codes to layer and repair.
+skills/generation-specialist/frameworks/fault-causes.md	174	967e7769b7c9	-	0	Finds which of five layers caused a fault.
+skills/generation-specialist/frameworks/gulf-method-pictures.md	137	327c57285675	5b783ae0c4ab	2	Leaves clean space for Arabic and mirrors layout, not faces.
+skills/generation-specialist/frameworks/gulf-method-voice-calendar.md	173	6cb7f8e62913	5d5e56818d0e	1	Chooses Arabic voice and reshapes beats for Gulf dates.
+skills/generation-specialist/frameworks/gulf-method.md	148	fc5d1a096067	73f7a44d538b	2	Applies Gulf constraints at each of the prompt layers.
+skills/generation-specialist/frameworks/makers-finish-voice-sync.md	59	1994228cf8f9	f5187dcefa0d	2	Gives dubbing, voice changer and isolator limits.
+skills/generation-specialist/frameworks/makers-finish.md	31	2c94e7277e0b	-	0	Chooses a finishing tool and refuses accent promises.
+skills/generation-specialist/frameworks/makers-picture-nano-banana.md	134	579e295f70fd	c06fbe83cdc3	2	Lists Nano Banana 3 functions, fields and limits.
+skills/generation-specialist/frameworks/makers-picture.md	43	30c44380524e	d98300094b80	1	Chooses a picture job for Nano Banana 3.
+skills/generation-specialist/frameworks/makers-video.md	34	afd10300bfc1	4b7c6d2e3014	2	Chooses between the two film models per shot.
+skills/generation-specialist/frameworks/model-facts.md	67	528a2ca6c3c3	ebb8211887ed	2	Dated field table for the pictures and film models.
+skills/generation-specialist/frameworks/picture-lessons.md	200	8b02c454ba8c	cc075f48e2e7	1	Locks a still set's style and approves stills before motion.
+skills/generation-specialist/frameworks/picture-prompt-anatomy.md	101	e0098d11c398	-	0	Shapes a picture prompt as a described scene with references.
+skills/generation-specialist/frameworks/prompt-method-2.md	202	f28fee6c484d	73fbe0482c29	5	Turns a shot spec into grammar, dialect and lint.
+skills/generation-specialist/frameworks/prompt-method.md	228	a2e7ee4c8b86	360f0abd75e0	6	Builds intent, beats and shot spec before any prompt.
+skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	-	0	Records provenance actions when text is set over a picture.
+skills/generation-specialist/frameworks/ramadan-back-schedule.md	66	af7987f2861a	2c0dca1ceff3	2	Counts production days back from the estimated first day.
+skills/generation-specialist/frameworks/recipe-happy-wan.md	140	c2a896b76c32	a8045a20dc93	2	Structures a long multi-shot Happy Wan prompt and joins.
+skills/generation-specialist/frameworks/recipes-cars-fashion.md	128	06d501950fd1	-	0	Keeps real cars and garments exact in generated scenes.
+skills/generation-specialist/frameworks/recipes-food-and-interiors.md	132	87910764bc14	-	0	Lists safe food and interior shots and when to composite.
+skills/generation-specialist/frameworks/recipes-fragrance.md	81	bd7ab09fadf7	-	0	Generates liquid and smoke around a real photographed bottle.
+skills/generation-specialist/frameworks/reference-roles.md	93	bbbaaf610e4e	258868d28b6f	1	Gives every reference one role and a thing to exclude.
+skills/generation-specialist/frameworks/sound-method-arabic-voice.md	199	b8e4cbb513c3	0f7d799c0123	5	Routes and tests Arabic speech before a full run.
+skills/generation-specialist/frameworks/sound-method-beats-and-timing.md	189	8f29bd23af4c	3be02e07e519	3	Places sound beats and voice slots in frames.
+skills/generation-specialist/frameworks/sound-method-loudness.md	151	b386e5767126	-	0	Measures loudness of generated sound before and after mixing.
+skills/generation-specialist/frameworks/sound-method.md	188	adce55f021b8	-	0	Chooses native or separate sound for each layer.
