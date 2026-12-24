@@ -55,10 +55,9 @@ cut-off, the date and hour the pieces are needed.
 9. Write the hour plan backward from the deadline, with the authorised
    person's approval and order placed before the printer's cut-off. We
    do not contact the printer; the client's authorised person orders.
-10. Who pays is a money decision for the owner or Director: give the
-   record and a recommendation, make no promise to the client and do not
-   tell the printer it was their error. The printer printed the file
-   it was sent.
+10. Where the error is ours, our work is redone at no charge and the
+   note says so; no money is offered. Print costs follow the accepted
+   terms. Never say the printer erred: it printed the file it was sent.
 11. Archive the wrong version with its number in the file name. Keep the
    incident note free of blame and of a guessed cause.
 
@@ -74,8 +73,8 @@ cut-off, the date and hour the pieces are needed.
 
 Every field compared; controls recorded; cause as the record shows;
 remedy table with costs and dates;
-plan with hours; sticker refused and priced; payer left to the owner; no person
-said to have checked.
+plan with hours; sticker refused and priced; our fault redone at no
+charge; no person said to have checked.
 
 ## Output
 

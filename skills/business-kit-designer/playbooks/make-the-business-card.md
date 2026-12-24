@@ -125,9 +125,9 @@ panel is automated.
    company on a sample card) and the intended second (the way to reach
    the person). If two of three name the logo, a finish or the QR first,
    reduce that element or move it, render again and re-run the panel.
-5. Record the prompt, each reading and the verdict in the hand-off
-   note. Write "read by model readers"; never say a person tested it.
-6. Residual risk, written in the note: a model reader may not weigh
+5. Record the prompt, each reading and the verdict in the job record,
+   never in what the client gets; never say a person tested it.
+6. Residual risk, written in the job record: a model reader may not weigh
    finish or paper feel, so the finish is judged from the studied
    cards, not by the panel.
 To show which face leads for each holder, run steps 1 to 4 on the Arabic

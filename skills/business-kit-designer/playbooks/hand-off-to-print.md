@@ -18,10 +18,11 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
 
 ## Steps
 
-1. Ask the printer's twelve questions in writing before building, with
-   the printer's own sheet first: trim, bleed, safe margin, colour
-   profile, resolution, fonts, PDF/X flavour, finishes, proofs, file
-   transfer, quantity, lead time. Done when each answer is on file.
+1. Give the client the twelve questions to put to the printer in
+   writing before building, asking for the printer's own sheet first:
+   trim, bleed, safe margin, colour profile, resolution, fonts, PDF/X
+   flavour, finishes, proofs, file transfer, quantity, lead time. Done
+   when each answer is on file.
 2. Build to trim plus bleed. Bleed 3 mm and safe margin 5 mm are what one
    UAE printer states; the printer's own number wins. A business card
    keeps 6 mm inside the trim. Done when marks

@@ -124,6 +124,5 @@ Update is `PUT https://gmail.googleapis.com/gmail/v1/users/{userId}/
 settings/sendAs/{sendAsEmail}`, scope
 `https://www.googleapis.com/auth/gmail.settings.basic` [S40607]. Verify
 needs `gmail.settings.sharing`, and the alias status must be `pending`
-[S40607]. Setting a signature on a client's account needs the client's
-own consent and access; the owner decides before anything is sent
-[judgment].
+[S40607]. We never access the client's account: the client
+sets its own signature from the files we give.

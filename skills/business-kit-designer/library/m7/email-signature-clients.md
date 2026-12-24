@@ -55,10 +55,11 @@ Facts [S38300][S38301]:
 - Google Workspace central signatures: the admin help page loads by
   script and was not readable today [unverified]; do not state its
   steps.
-Choose: a client on Microsoft 365 with a signature vendor: set the
-tenant switch to `$true` and the registry value, then let the vendor
-manage. A client with no vendor and under a few dozen staff: leave
-roaming on and have each person paste the template once.
+Choose: a client on Microsoft 365 with a signature vendor: the
+client's IT sets the tenant switch to `$true` and the registry value,
+then lets the vendor manage. A client with no vendor and under a few
+dozen staff: leave roaming on and have each person paste the template
+once.
 
 ## Client by client
 

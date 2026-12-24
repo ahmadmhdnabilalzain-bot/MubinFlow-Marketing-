@@ -13,7 +13,10 @@ the platforms the client uses, the client's approved copy.
 
 ## Steps
 
-1. List the platforms and what each needs: profile picture (circle-safe),
+1. Write whom each piece is for, what it must change for them and the
+   scene it comes from, from the brief; a layout any business of the
+   trade could use is refused. Then list the platforms and what each
+   needs: profile picture (circle-safe),
    cover or banner, post and story templates in the order's languages, highlight
    covers. Sizes come from the
    [platform specs](../../platform-specs/SKILL.md); do not restate them.

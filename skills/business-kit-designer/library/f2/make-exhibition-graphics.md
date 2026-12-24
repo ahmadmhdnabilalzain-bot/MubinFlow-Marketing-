@@ -63,8 +63,9 @@ the date, the supplier's template per element.
 10. Pack list: tubes and cases for roll-ups, a bag of spare clips,
     a count of each element, a stand drawing with element numbers.
     Done when each file name carries the element number.
-11. Delivery and set-up: a set-up day, a person to hang, a fix-it
-    kit (tape, scissors, spare print). Done when the schedule has dates.
+11. Delivery and set-up are the client's or its contractor's: give
+    them the pack list and the stand drawing. Done when both are sent
+    with the files.
 
 ## Decision points
 

@@ -83,7 +83,7 @@ print-condition-data-sets.md), "Proof control strip") [S40605]; the
 standard was not opened here [unverified]. Starting point for a brand
 colour: delta E 2000 of 3 or less against the swatch is a close match
 to most eyes; 5 or more reads as a different colour [judgment]. A
-printer reads it; we ask for the reading and compare it.
+printer reads it; the client asks for the reading and we compare it.
 Light matters: judge under a standard daylight (5000 K, D50) booth, not
 a window or an office tube [judgment: ISO 3664, not opened].
 Paid items: a spectrophotometer, a Pantone swatch book, the ISO

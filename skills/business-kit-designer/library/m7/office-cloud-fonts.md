@@ -172,6 +172,6 @@ Arabic face and Calibri. On the sales team's laptops the body falls
 back to another face and the ligatures break. Checks in order: is the
 brand face installed; is it on the cloud list (it is not); can it be
 embedded (the licence says Editable: yes); is `fs.microsoft.com`
-reachable (it is). Fix: install on the five laptops, embed all
-characters, and name Dubai as the fallback in the style. Then run the
-test paragraph in the client's tool.
+reachable (it is). Fix: ask the client's IT to install it on the five laptops,
+embed all characters, and name Dubai as the fallback in the style. Then
+the client runs the test paragraph in its own tool.

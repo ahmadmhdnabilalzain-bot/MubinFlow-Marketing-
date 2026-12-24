@@ -113,12 +113,13 @@ Choose: printer names ISO Coated v2 or FOGRA39: FOGRA49 (matt) or
 FOGRA50 (gloss). Printer names PSO Coated v3 or FOGRA51: FOGRA56
 (matt, `PSO_Coated_v3_Matte_laminate.icc`) or FOGRA57 (gloss,
 `PSO_Coated_v3_Glossy_laminate.icc`) [S40603]. Printer names neither:
-ask, in writing, for the profile file name.
+have the client ask, in writing, for the profile file name.
 
 ## Pick the set
 
-1. Ask the printer, in writing, for the data set or profile name for
-   this stock and press. Done when the name is on the job sheet.
+1. Have the client ask the printer, in writing, for the data set or
+   profile name for this stock and press. Done when the name is on the
+   job sheet.
 2. Written name wins. If the printer's page says only "coated" and
    names ISO Coated v2, that is FOGRA39; if it names PSO Coated v3,
    that is FOGRA51 [S34404].
