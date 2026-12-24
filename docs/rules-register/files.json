@@ -32547,6 +32547,23 @@
   {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
+    "pictures.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A reviewer or signer must see what it judges: the ",
+    "pictures a document ⏎ * host holds for it. None found is ",
+    "said, never passed over. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
    ],
    "rules": 1,
