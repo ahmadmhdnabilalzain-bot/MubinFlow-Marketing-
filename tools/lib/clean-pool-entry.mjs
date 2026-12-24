@@ -188,7 +188,8 @@ function spentProofs(old, now) {
 }
 
 function fresh(root, row) {
-  for (const [kind, rel] of [['tried', row.tried?.out], ['used', row.used?.out]]) {
+  const given = [['tried', row.tried?.out], ['used', row.used?.out]];
+  for (const [kind, rel] of given) {
     if (rel && row.spent.includes(shaOf(root, rel))) {
       throw new Error(`${row.path}: ${kind} proof is for older text`);
     }
