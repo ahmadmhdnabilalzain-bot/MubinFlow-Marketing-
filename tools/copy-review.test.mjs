@@ -74,3 +74,9 @@ test('any other failure of the writer stops the run', async () => {
     rewrite: async () => { throw new Error('gateway down'); } }),
   /gateway down/);
 });
+
+test('an edit already applied is not asked for its words again', () => {
+  const done = { ...edit, applied: '2026-12-24' };
+  assert.equal(editFiled([page('B', 'rewritten')], [done])[0].en.english,
+    'rewritten');
+});
