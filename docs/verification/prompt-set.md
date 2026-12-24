@@ -12,17 +12,25 @@ same job number.
 
 The writer's cached text holds the picked model's guide pages, the
 realism guide and the lines that bind every film and picture (about
-41,000 characters for Nano Banana 3); the brand and brief follow. The
-agency's other rules no longer ride on a maker write (`media_make` and
-this command). The card and concept preview roads are unchanged.
+41,000 characters for Nano Banana 3); the brand and brief follow.
+
+The set is then read once by the shared rule reader (5br): the service's
+whole `rules` sections, `docs/standards/maker-refusals.md` and the
+maker's guides, judged by meaning. Only a prompt with a finding goes back
+to the writer and is read again; one still open is refused. Each record's
+`rulesHeld` counts the files and lines the reading held. On the single
+road (`media_make`) the second reading goes through the whole knowledge
+door. The card and concept preview roads are unchanged.
 
 ## Estimate, `prompt-set/furniture.json` (five pictures, no call made)
 
-- claude-opus-5-6: 0.28 US dollars, 0.056 a prompt
-- claude-sonnet-5-6: 0.14 US dollars, 0.028 a prompt
+- claude-opus-5-6 writing: 1.17 US dollars, 0.235 a prompt
+- the reading is most of it and is paid once a set, so it falls a prompt
+  as the set grows
 
 ## Not yet run
 
-The live set on both models has not been run: no actual cost or output is
-filed, so the seat's model is unchanged. Tests are with stand-ins:
-`tools/prompt-set.test.mjs`.
+No live run of this command is filed: no actual cost or output, and the
+seat's model is unchanged. The planted break is shown with a stand-in
+reader (`tools/prompt-set.test.mjs`), which proves the path, not the
+model's judgement.

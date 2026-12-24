@@ -12,6 +12,7 @@ import { buildRecord, fileRecord, recordFaults, requiredGuides }
   from './prompt-record.mjs';
 import { quoted, SYSTEM, writerSystem } from './maker-write.mjs';
 import { askRecords, onlyQuotes } from './prompt-set.mjs';
+import { isRuleSystem } from './rule-reader.mjs';
 
 export { SYSTEM };
 
@@ -22,25 +23,30 @@ export const guidesText = (maker) => requiredGuides(maker).map((f) =>
 /** The writer's seat as one metered call, inside the caller's `withUsage`:
  * its usage line is the call a record names. A call that carries an order
  * file is told that order first (4px). */
-export async function seatAsk({ system, task, maker, model }, stand) {
+export async function seatAsk({ system, task, maker, model, review },
+  stand) {
   const ask = stand ?? (await import('./claude-ask.mjs')).claudeAsk;
-  const order = orderInHand();
+  // a rule read goes with its own rules only (rule-door.mjs)
+  const order = isRuleSystem(system) ? null : orderInHand();
   const { models } = JSON.parse(fs.readFileSync(path.join(ROOT,
     'org/runtime.json'), 'utf8'));
-  // a maker's write carries its guides in the cached text, and only those
-  const pages = maker ? `${guidesText(maker)}\n\n` : '';
-  const said = maker && task.startsWith(pages)
+  // a maker's write carries its guides in the cached text, and only those;
+  // a second reading goes through the whole door, with the rules (5br)
+  const write = review ? undefined : maker;
+  const pages = write ? `${guidesText(write)}\n\n` : '';
+  const said = write && task.startsWith(pages)
     ? task.slice(pages.length) : task;
-  const carried = maker ? [writerSystem(maker),
-    ...(system === SYSTEM || system.startsWith(writerSystem(maker))
+  const carried = write ? [writerSystem(write),
+    ...(system === SYSTEM || system.startsWith(writerSystem(write))
       ? [] : [system])].join('\n\n') : system;
-  const r = await ask({ maker,
+  const r = await ask({ maker: write, step: review ? 'review' : undefined,
     model: model ?? models['generation-specialist'],
-    system: maker && system.startsWith(writerSystem(maker))
+    system: write && system.startsWith(writerSystem(write))
       ? system : carried,
     task: order ? `${orderContext(order)}\n\n${said}` : said });
   if (!r.callId) throw new Error("the writer's call left no usage line");
-  return { text: r.text, costUsd: r.costUsd, callId: r.callId };
+  return { text: r.text, costUsd: r.costUsd, callId: r.callId,
+    model: r.model };
 }
 
 const SHAPE = 'Answer JSON only: {"prompt":"the prompt with every '

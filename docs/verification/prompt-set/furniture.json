@@ -1,6 +1,9 @@
 {
  "job": "INT-marketing-showcase",
  "maker": "google/nano-banana-3",
+ "services": [
+  "social"
+ ],
  "out": "docs/verification/prompt-set/opus",
  "brand": [
   "Sidra Oak Interiors, a made-up furniture and interiors maker in",

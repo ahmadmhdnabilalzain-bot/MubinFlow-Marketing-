@@ -19,36 +19,80 @@ const JOBS = [{ id: 'sofa', brief: 'An oak sofa by a window.' },
   { id: 'lamp', brief: 'A brass lamp on a shelf.' }];
 const BRAND = 'Warm oak, soft daylight, Dubai homes.';
 const words = (id) => `${id}: photographed in soft daylight.`;
+const REFUSALS = 'docs/standards/maker-refusals.md';
+const BREAK = 'desk: a walnut desk with our gold award seal on it.';
 
 /** A writer and reader stood in; `bad`: ids whose lines are unusable. */
-const model = (seen, { bad = [], faulty = [] } = {}) => async (q) => {
-  seen.push(q);
-  const out = (o) => ({ text: JSON.stringify(o), costUsd: 0.01,
-    callId: `call-${seen.length}` });
+const model = (seen, { bad = [], breaks = {}, keeps = false } = {}) =>
+  async (q) => {
+    seen.push(q);
+    const out = (o) => ({ text: JSON.stringify(o), costUsd: 0.01,
+      callId: `call-${seen.length}`, model: 'claude-opus-5-6' });
   if (q.record) {
     return out({ records: q.record.map((id) => ({ id, followed: [2] })) });
   }
-  if (q.review) {
-    return out({ faulty: faulty.map((id) => ({ id,
-      prompt: `${words(id)} No text.`, why: 'adds no text' })) });
+  if (q.mend) {
+    return out({ prompt: keeps ? breaks[q.mend] : `${words(q.mend)} Mended.`
+    });
   }
-  return out({ prompts: q.set.map((id) => ({ id, prompt: words(id),
+  if (!q.set) return out(standInRead(q, breaks));
+  return out({ prompts: q.set.map((id) => ({ id,
+    prompt: breaks[id] ?? words(id),
     followed: bad.includes(id) ? [999999] : [1] })) });
+};
+
+/** A stand-in for the rule reader: it finds the planted breaks, citing
+ * the refusals page it was sent. */
+const standInRead = (q, breaks) => {
+  const ids = [...q.task.matchAll(/^--- draft (.+) ---$/gm)].map((m) => m[1]);
+  const parts = q.task.split(/^--- (?:the draft|draft .+) ---$/m).slice(1);
+  const found = (part) => Object.values(breaks).filter((b) => part
+  const ids = [...q.task.matchAll(/^--- draft (.+) ---$/gm)]
+    .map((m) => m[1]);
+    why: 'it asks for an invented mark', fix: 'take the mark out' }));
+  const row = (part) => ({ findings: found(part), notes: [],
+    setAside: null });
+  return ids.length ? { drafts: ids.map((id, i) => ({ id,
+    ...row(parts[i]) })) } : row(parts[0]);
 };
 
 test('one write and one reading make a set, a record each', async () => {
   const seen = [];
-  const got = await writeSet({ ask: model(seen, { faulty: ['desk'] }),
-    maker: MAKER, jobs: JOBS, brand: BRAND });
+  const got = await writeSet({ ask: model(seen), maker: MAKER, jobs: JOBS,
+    brand: BRAND });
   assert.equal(seen.length, 2);
   assert.deepEqual(got.faults, {});
-  assert.equal(got.prompts.sofa.prompt, words('sofa'));
-  assert.equal(got.prompts.desk.prompt, `${words('desk')} No text.`);
   for (const { prompt, record } of Object.values(got.prompts)) {
     assert.deepEqual(recordFaults(record, prompt, MAKER), []);
     assert.deepEqual(record.followed, [guideLines(MAKER)[0]]);
+    assert.equal(record.reviewCallId, 'call-2');
+    assert.ok(record.rulesHeld.files > 30, 'rules, refusals and guides');
+    assert.ok(record.rulesHeld.lines > 1000);
   }
-  assert.ok(seen.every((q) => q.task.includes(BRAND)));
+  for (const part of [REFUSALS, 'docs/standards/ui-bans.md',
+    'skills/media-generation/still-requests.md']) {
+    assert.ok(seen[1].system.includes(`### ${part}`), part);
+  }
+});
+
+test('a prompt that breaks a rule is stopped by the reading', async () => {
+  const seen = [];
+  const got = await writeSet({ ask: model(seen, { breaks: { desk: BREAK },
+    keeps: true }), maker: MAKER, jobs: JOBS, brand: BRAND });
+  assert.deepEqual(Object.keys(got.faults), ['desk']);
+  assert.match(got.faults.desk[0], /invented mark/);
+  assert.deepEqual(Object.keys(got.prompts), ['sofa', 'lamp']);
+});
+
+test('only the faulty one goes back, and is read again mended', async () => {
+  const seen = [];
+  const got = await writeSet({ ask: model(seen, { breaks: { desk: BREAK } }),
+    maker: MAKER, jobs: JOBS, brand: BRAND });
+  assert.deepEqual(seen.filter((q) => q.mend).map((q) => q.mend), ['desk']);
+  assert.equal(got.prompts.desk.prompt, `${words('desk')} Mended.`);
+  assert.deepEqual(got.prompts.desk.record.adjustments,
+    ['it asks for an invented mark']);
+  assert.equal(got.prompts.sofa.prompt, words('sofa'));
 });
 
 test('a refused record is asked for again alone', async () => {
@@ -99,11 +143,12 @@ test('the writer carries its guides in the cached text, not the task',
     };
     await writeForMaker({ ask: (q) => seatAsk(q, ask), maker: MAKER,
       brief: 'An oak sofa.' });
-    for (const q of heard) {
-      assert.equal(q.system, writerSystem(MAKER));
-      assert.equal(q.maker, MAKER);
-      assert.ok(!q.task.includes('## Guide '));
-    }
+    assert.equal(heard[0].system, writerSystem(MAKER));
+    assert.equal(heard[0].maker, MAKER);
+    assert.ok(!heard[0].task.includes('## Guide '));
+    // the second reading keeps the door's rules on it (5br)
+    assert.equal(heard[1].maker, undefined);
+    assert.equal(heard[1].step, 'review');
     assert.match(writerSystem(MAKER), /People who read as photographed/);
     assert.match(writerSystem(MAKER), /bind every film and picture/);
     assert.ok(writerSystem(MAKER).length < 60000);
