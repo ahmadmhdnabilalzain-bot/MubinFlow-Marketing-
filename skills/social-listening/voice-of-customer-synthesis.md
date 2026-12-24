@@ -34,8 +34,9 @@ measure sentiment share; for that use the
    fewer than 5 independent items on a theme, call it a lead, not a
    finding. [judgment]
 5. Keep both languages. Arabic, English and mixed text are read in
-   their own words, never run through a translator first. Note the
-   dialect where it shows (Gulf, Levantine, Egyptian). See
+   their own words, never run through a translator first. Note
+   whether it is Gulf dialect, Modern Standard or another variety,
+   and never infer where the writer is from. See
    [Arabic sentiment research](arabic-sentiment-research.md) for what
    tools miss.
 6. Done when a table lists source, count, date range and language mix.

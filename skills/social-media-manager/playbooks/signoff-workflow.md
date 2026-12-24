@@ -71,6 +71,9 @@ A live item outside the listed classes waits for the approver. See
   free round of changes on each piece (5ba), and 48 hours of silence
   approves it (4ry), never for a regulated client. A correction of the
   client's own facts is free and never a round (4rl).
+- Video scripts: in the social packages the client approves each script
+  before the video is made, within 2 UAE working days; no answer by then
+  approves it (4xa). Statics and carousels have no script step.
 - Reply templates go through the chain once, as rules; individual
   replies do not.
 

@@ -39154,21 +39154,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3620",
-   "file": "org/knowledge-map.json",
-   "line": 3620,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3624",
    "file": "org/knowledge-map.json",
    "line": 3624,
@@ -39211,6 +39196,133 @@
    "evidence": [
     "tools/gen-loop-services.test.mjs",
     "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3636",
+   "file": "org/knowledge-map.json",
+   "line": 3636,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5232",
+   "file": "org/knowledge-pool.json",
+   "line": 5232,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5796",
+   "file": "org/knowledge-pool.json",
+   "line": 5796,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5824",
+   "file": "org/knowledge-pool.json",
+   "line": 5824,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5838",
+   "file": "org/knowledge-pool.json",
+   "line": 5838,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6017",
+   "file": "org/knowledge-pool.json",
+   "line": 6017,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6059",
+   "file": "org/knowledge-pool.json",
+   "line": 6059,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6073",
+   "file": "org/knowledge-pool.json",
+   "line": 6073,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6241",
+   "file": "org/knowledge-pool.json",
+   "line": 6241,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
    ]
   },
   {
@@ -46133,9 +46245,9 @@
    ]
   },
   {
-   "id": "skills/film-producer/checklists/plan-check.md:74",
+   "id": "skills/film-producer/checklists/plan-check.md:75",
    "file": "skills/film-producer/checklists/plan-check.md",
-   "line": 74,
+   "line": 75,
    "words": [
     "- **A regulated client** adds the client's release; the ",
     "check never says"
@@ -46457,11 +46569,11 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:24",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:25",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 24,
+   "line": 25,
    "words": [
-    "(4er) before release; if it has not, say \"do not release\"."
+    "alone passes nothing. If it has not, say \"do not release\"."
    ],
    "kinds": "all",
    "check": "review",
@@ -46472,9 +46584,9 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:61",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:62",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 61,
+   "line": 62,
    "words": [
     "- Never write \"checked by a native Gulf reader\", ",
     "\"approved\", \"cleared"
@@ -52192,6 +52304,22 @@
    ]
   },
   {
+   "id": "skills/project-manager/checklists/brief-coverage.md:22",
+   "file": "skills/project-manager/checklists/brief-coverage.md",
+   "line": 22,
+   "words": [
+    "- [ ] A service we do not sell (creators, events, shoots) ",
+    "is written as"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/checklists/cross-document-gate.md:25",
    "file": "skills/project-manager/checklists/cross-document-gate.md",
    "line": 25,
@@ -53068,9 +53196,9 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/checklists/pre-publish.md:57",
+   "id": "skills/social-media-manager/checklists/pre-publish.md:58",
    "file": "skills/social-media-manager/checklists/pre-publish.md",
-   "line": 57,
+   "line": 58,
    "words": [
     "- [ ] A banked item posts only if the news check passes at ",
     "its slot;"
@@ -53084,9 +53212,9 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/checklists/pre-publish.md:58",
+   "id": "skills/social-media-manager/checklists/pre-publish.md:59",
    "file": "skills/social-media-manager/checklists/pre-publish.md",
-   "line": 58,
+   "line": 59,
    "words": [
     "if not, it is held, not edited; past its latest time it is ",
     "never"
@@ -53100,9 +53228,9 @@
    ]
   },
   {
-   "id": "skills/social-media-manager/checklists/pre-publish.md:59",
+   "id": "skills/social-media-manager/checklists/pre-publish.md:60",
    "file": "skills/social-media-manager/checklists/pre-publish.md",
-   "line": 59,
+   "line": 60,
    "words": [
     "submitted again and never offered as a new queue entry."
    ],

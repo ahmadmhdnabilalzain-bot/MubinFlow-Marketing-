@@ -101,8 +101,8 @@ cent of booked consultations attend; spend 15 per cent.
    AED 70 per first order.
 3. Cold traffic check. Global shopping CPC USD 4.14 and CVR 4.01 per
    cent [S1] give AED 15.2 per click and AED 379 per order, 5.4 times
-   the cap. Two of three comparisons differ by more than two: do not
-   buy cold traffic for the shop.
+   the cap. A gap that size on cost per order is enough: do not buy
+   cold traffic for the shop.
 4. Route the shop through the clinic. If 400 patients a month are seen
    and 15 per cent order at checkout or on WhatsApp, that is 60
    orders, AED 5,400 contribution, at close to no media cost. Retarget

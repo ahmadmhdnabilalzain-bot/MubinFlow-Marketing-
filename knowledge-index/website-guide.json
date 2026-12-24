@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"001536c720",
+   "hash":"165858444f",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -131,9 +131,9 @@
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"445d447b4f",
+   "hash":"c02bf44aa6",
    "tags":[
-   "checked","every","light","link","page","glass","media","button"
+   "checked","every","light","page","glass","link","media","button"
   ],"sections":[
    [1,1,"The master guide (part 3: copy, light, wayfinding, medi…"],
    [9,2,"Copy and microcopy"],

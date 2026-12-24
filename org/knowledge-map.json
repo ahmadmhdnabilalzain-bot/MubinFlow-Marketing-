@@ -3580,6 +3580,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
+  },
+  {
    "match": "org/gate.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },

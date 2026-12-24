@@ -19,10 +19,8 @@ the report limits; never say a voice "sounds right".
 
 - The script with time codes if it has them, the English or brief, the
   signed sheet, the reader and the channel (feed, TV, radio, in-store).
-- For audio: the generated voice's locale and name. Azure lists the
-  UAE locale `ar-AE` with two standard voices, `ar-AE-FatimaNeural` and
-  `ar-AE-HamdanNeural` [S9907]; a voice outside that locale is a limit
-  to name, not a fault.
+- For audio: the generated voice's name and locale tag (`ar-AE` is the
+  UAE locale tag [S9907]); a voice without it is a limit to name, not a fault.
 - Any on-screen text as its own list, with the frame it sits in.
 
 ## Steps

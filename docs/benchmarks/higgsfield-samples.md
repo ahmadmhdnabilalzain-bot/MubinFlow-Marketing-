@@ -142,6 +142,10 @@ samples are what creators chose to publish, and the counts are small.
 
 ## Model picks against ours (`best-tools.md`, `best-tools-2.md`)
 
+The picks of 2026-12-10, since replaced (`org/settled`): video is Muse
+Video 2 or Happy Wan only, pictures are the three models through fal, and
+no upscaler is used.
+
 - Film: our picks (Seedance 2.5, MAGI-2, with Kling 4.0 as fall-back) are
   not contradicted. The viewed marks do not separate them from Happy Wan,
   Cinema Studio 4.0 or MiniMax H3.

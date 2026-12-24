@@ -66,7 +66,7 @@ scheduling rules below.
   [S1].
 - Planning rules [judgment]: convert durations to hours and use
   reduced capacity (about 75 per cent of normal output) for agencies
-  and clients; book client calls in the morning; move approvals to
+  and clients; send client asks in the morning; move approvals to
   the first half of the day; expect evening spikes in consumer
   engagement (Rimal's buying moves to the evening) so that
   publishing and paid pacing change, not production.

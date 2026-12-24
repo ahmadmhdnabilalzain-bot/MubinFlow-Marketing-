@@ -1,10 +1,12 @@
 # Template: paid-report
 
-Use weekly (summary) or monthly (full report); same structure,
-different depth. The account manager prepares it for release to the
-client. Fill every field: a value, or "Not known:" and how it will be
-found, or "Not applicable:" and why. A repeated item (figure, change,
-test) gets every field on every item. The structure is the fenced block.
+The client gets one written report a month beside the live dashboard
+(LEDGER 4wz); a weekly summary is an internal read and is not sent.
+Same structure, different depth. The account manager prepares the
+monthly report for release. Fill every field: a value, or "Not known:"
+and how it will be found, or "Not applicable:" and why. A repeated
+item (figure, change, test) gets every field on every item. The
+structure is the fenced block.
 
 ```
 # Paid report (`paid-report`)
@@ -97,10 +99,10 @@ test) gets every field on every item. The structure is the fenced block.
 
 ## Choosing
 
-- **Weekly summary or monthly report.** Weekly for a campaign in
-  learning or a launch month: headline, scorecard, changes. Monthly
-  for the full structure with reconciliation. A client who reads one
-  page gets the Headline and Scorecard first.
+- **Weekly summary or monthly report.** Weekly, internal only, for a
+  campaign in learning or a launch month: headline, scorecard, changes.
+  Monthly, to the client, the full structure with reconciliation; a
+  client who reads one page gets the Headline and Scorecard first.
 - **Return or cost per result as the lead figure.** Return when the
   client sells goods and has order values; cost per result when
   value is not tracked (leads, bookings). Use the stage the client

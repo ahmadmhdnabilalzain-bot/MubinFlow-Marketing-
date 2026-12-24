@@ -72,7 +72,7 @@ passed, with the evidence. Shared method: the
 ## Row 4: reading order
 - Visual reading order equals the order a screen reader or keyboard
   user gets [S31][S33]. For a still, the order is the alt text and the
-  caption; for a web page or HTML email it is the document order.
+  caption; for a web page it is the document order.
 - Arabic pages are right to left: the first item sits on the right and
   the order runs right to left, with Latin brand names and digits
   inside the line in the right order
@@ -173,7 +173,7 @@ Arabic. The medical claims are a separate row (see
 - A social still or reel for a client's feed: rows 1, 2, 3 and 5; the
   platform controls the player, so skip pause controls.
   Near alternative, a full WCAG pass: it needs code you do not see.
-- The client's own landing page or HTML email: all rows plus reflow,
+- The client's own landing page: all rows plus reflow,
   text spacing and target size, measured in a browser, because the
   page is theirs to fix.
 - A paid banner with one fixed size: contrast, colour alone, flash and

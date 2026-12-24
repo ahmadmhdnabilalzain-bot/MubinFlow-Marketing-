@@ -148,8 +148,9 @@ exact movement. No Flash, Lite, Mini, Turbo or Draft variant.
 
 - Pick: the route in `speech-to-camera.md` (generation-specialist): Arabic,
   prices and names are voiced in the edit with the mouth closed or out of
-  frame; a Muse Video 2 or Happy Wan clip may follow the voice's pace.
-  Whether a lip-sync tool may touch a finished clip is open for the lead.
+  frame; a Muse Video 2 or Happy Wan clip may make the speech in the shot
+  with the recorded voice. No lip-sync tool moves a mouth on a finished
+  clip.
 
 ### 3d. Crowd, two to five people, contact
 

@@ -5,8 +5,8 @@ Verified: 2026-12-10
 Read before an Arabic voice or dub reaches a UAE audience, and when a
 dialect voice is chosen for a client who asked for it (never Emirati
 speech in an advert). No person listens (`LEDGER.md` 4er),
-and the agent cannot hear a voice; the read-back and the panel stand in. This
-sheet is step 5 of the gulf-reader's attested-usage check
+and the agent cannot hear a voice; the read-back and the listening tool
+stand in. This sheet is step 5 of the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`): Scribe transcribes
 the audio, no model rates the accent (the second check of Arabic is Claude
 Opus, `LEDGER.md` 4mn), and the sheet is the evidence. The
@@ -44,7 +44,7 @@ the accent.
 3. The brand name and one place name (Al Quoz, Jumeirah).
 4. A phone number in two groups.
 5. The call to action, last.
-6. One long line of 15 words or more, to hear breath and stress.
+6. One long line of 15 words or more, to test breath and stress.
 
 ## The sheet (floor: every row passes or says "not verified")
 

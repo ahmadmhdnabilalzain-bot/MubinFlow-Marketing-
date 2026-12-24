@@ -1645,3 +1645,137 @@ default'
 reader panel'
     1: 'skills/arabic-editor/templates/arabic-brand-sheet.md: white dialect 
 default'
+
+Shard 4, finished later:
+
+not ok 417 - scripts: earned value silence rule
+  location: 'tools/landed-project-manager.test.mjs:115:1'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 100
+    
+  expected: 100
+  actual: 0
+    TestContext.<anonymous> (tools/landed-project-manager.test.mjs:120:10)
+not ok 427 - every technique has the fields and a code block
+  location: 'tools/landed-web-w6.test.mjs:39:1'
+  error: 'Grid filter (GSAP Flip): Looks'
+  expected:
+  actual: |-
+    Grid filter (GSAP Flip)
+    
+    Not used: GSAP is never used on any site. Use the FLIP list reorder (20)
+    in plain JavaScript: read rects, filter, then animate the difference.
+    
+    TestContext.<anonymous> (file://tools/landed-web-w6.test.mjs:42:14)
+not ok 431 - sources S900 onward are registered and cited
+  location: 'tools/landed-web-w6.test.mjs:82:1'
+  error: 'S905 never cited'
+  expected:
+  actual: |-
+    # Motion catalogue
+    
+    87 named motion techniques, each with numbers, code that
+    was run here, a reduced-motion fallback and a phone cost. Link into
+    [motion design](../SKILL.md); read the judgement files first.
+    
+    Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).
+    
+    Two rules stand above every entry: GSAP is never used (skip 21, 41, 42 for
+    their near alternatives), and code draws only lettering, small menu icons
+    and figure bars; other pictures are supplied or generated, code moves 
+them.
+not ok 516 - 4qr: no pack or agent offers a free or single revision, or a 
+change order
+  location: 'tools/packs-match-rules.test.mjs:158:3'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   
+'skills/account-manager/examples/field-work-and-reshoot-mina-grill.md:7 
+single-round: "one round of changes"',
+    +   'skills/account-manager/frameworks/senior-method.md:40 single-round: 
+"one round of changes"',
+    +   'skills/account-manager/playbooks/feedback-rounds.md:48 single-round: 
+"one round of changes"',
+    +   'skills/account-manager/playbooks/feedback-rounds.md:68 single-round: 
+"one round of changes"',
+    +   
+'skills/account-manager/playbooks/present-the-plan-and-field-work.md:15 
+single-round: "one round of changes"',
+    +   'skills/video-production/budgets-and-roles.md:87 single-round: "one 
+round of changes"'
+    + ]
+    - []
+    
+not ok 523 - 4rk 4rn 4rq 4rr 4rs: the packs teach the order rules
+  location: 'tools/packs-match-rules.test.mjs:215:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'skills/account-manager/frameworks/inside-an-order.md: /EN and AR are 
+always included/i',
+    +   'skills/copywriter/frameworks/site-text-we-write.md: /English and 
+Arabic are always included/i'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'skills/account-manager/frameworks/inside-an-order.md: /EN and AR are 
+always included/i'
+    1: 'skills/copywriter/frameworks/site-text-we-write.md: /English and 
+Arabic are always included/i'
+not ok 556 - the website order carries the order rules it cites
+  location: 'tools/pool-fix-web.test.mjs:83:1'
+  error: 'website-order.md lacks 4rn'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/pool-fix-web.test.mjs:88:12)
+not ok 579 - the pack no longer pins x 20 for campaigns (4gr)
+  location: 'tools/prices.test.mjs:74:1'
+  error: |-
+    The input did not match the regular expression /price not set, quoted/. 
+Input:
+    
+    '---\n' +
+      'description: >-\n' +
+      "  Costing Analyst: prices a client's exact package. Lists every 
+paid\n" +
+      '  call the package needs (Claude tokens per agent, Gemini, fal,\n' +
+      '  ElevenLabs, ScrapeCreators, RunPod GPU time, Google APIs,\n' +
+      '  shared Cloudflare relays and hosting), counts retries and 
+rejected\n' +
+      '  outputs, costs each line from a dated rate card in USD,\n' +
+      '  and returns a cost sheet. It sets no price (pricing is parked, 
+4qq,\n' +
+      "  4qy) and shows cost only. Ad spend is the client's; permits,\n" +
+      '  licences, printing apart. Load when a package is offered, a rate 
+or\n' +
+      '  a package changes, or monthly spend runs over the estimate.\n' +
+      '---\n' +
+not ok 853 - 4jn: every manual rule maps to a pack heading
+  location: 'tools/site-rounds.test.mjs:41:1'
+  error: 'G2: heading text differs'
+  expected: true
+  actual: false
+    TestContext.<anonymous> (file://tools/site-rounds.test.mjs:56:12)
+not ok 983 - the repository has no new one and no stale entry
+  location: 'tools/weak-tests.test.mjs:50:1'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'packages/site-editor/tests/schema.test.ts:51 loop-only'
+    + ]
+    - []
+    
+  expected:
+  actual:
+    0: 'packages/site-editor/tests/schema.test.ts:51 loop-only'

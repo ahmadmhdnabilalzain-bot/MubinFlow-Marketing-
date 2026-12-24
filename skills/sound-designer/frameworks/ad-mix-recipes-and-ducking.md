@@ -82,8 +82,8 @@ extends [levels, ducking and bands](levels-ducking-and-bands.md) and
 3. Effects at their gaps.
 4. Whole-mix loudness to the target; the limiter takes at most about
    3 dB at the loudest peaks.
-5. Phone check: listen on a phone speaker or a band-limited
-   copy (the phone playback file); low effects must still read.
+5. Phone check: give a band-limited mono copy (the phone playback
+   file) to the listening tool; low effects must still read.
 6. Export and measure: integrated loudness, true peak, loudness
    range, clipping, the speech-window gap.
 

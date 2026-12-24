@@ -2706,7 +2706,7 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"346614c496",
+   "hash":"682d9512cc",
    "tags":[
    "page","arabic","copy","claims","every","done","reads","deck"
   ],"sections":[
@@ -2715,10 +2715,10 @@
    [13,2,"Map"],
    [18,2,"Inputs"],
    [31,2,"Order of writing"],
-   [68,2,"The copy deck format"],
-   [85,2,"Hand-offs and who reads what"],
-   [101,2,"Done when"],
-   [110,2,"Traps"]
+   [69,2,"The copy deck format"],
+   [86,2,"Hand-offs and who reads what"],
+   [102,2,"Done when"],
+   [111,2,"Traps"]
   ]}
  ]},
  {"dir":"templates","files":[

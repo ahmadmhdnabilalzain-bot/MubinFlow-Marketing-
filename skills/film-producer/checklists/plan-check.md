@@ -53,8 +53,9 @@ written in Open items.
 13. Rates are ratios with a slow factor; conforms name the runtime
     change. Evidence: the rate rows (`frame-rate-arithmetic.md`).
 14. A social film carries -14 LUFS, true peak -1 dBTP, within 2 LU;
-    broadcast or cinema takes the buyer's sheet, else -23 LUFS with
-    short-term max -18.0 and the QC tolerances; offload copies carry an
+    broadcast takes the buyer's sheet, else -23 LUFS, short-term max
+    -18.0 and the QC tolerances; cinema takes the exhibitor's sheet, else
+    stop and ask (`studio-standards.md`); offload copies carry an
     ascmhl generation; each deliverable has a synthetic-elements and
     a label cell. Evidence: the QC and disclosure rows.
 

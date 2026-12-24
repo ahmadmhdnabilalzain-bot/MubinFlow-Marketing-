@@ -116,3 +116,4 @@ button, website (dopaminetravel.com), and WhatsApp ([phone]).
 AI would struggle with exact Dopamine Travel logo/branding, consistent Emirati
 kandura/Dubai skyline integration, and accurate Arabic typography. Real agency
 branding and contact details are essential.
+(their answer; we never generate Emirati dress)

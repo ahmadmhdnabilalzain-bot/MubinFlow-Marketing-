@@ -39,7 +39,7 @@ Rules:
    delegate named in the charter" is.
 2. Put a figure on it: days lost, cost, rework count. A lesson with
    no figure cannot be ranked.
-3. Review within a week: a second person (the quality reviewer or
+3. Review within a week: a second agent (the quality reviewer or
    operations manager) checks the cause and the fix. Only reviewed
    lessons change a playbook.
 4. Apply it: the owner edits the playbook, checklist or template the

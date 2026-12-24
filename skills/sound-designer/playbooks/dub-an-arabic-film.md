@@ -76,9 +76,9 @@ cast, timing table, lip-sync grade per line, mix, rights line.
   seen from behind, wide, or not at all, or when many speakers talk
   fast. Cheapest, most forgiving, and keeps the source's tone.
 - Lip-synced: only when a speaker is in close-up for most lines, the
-  film runs a minute or more, and the client pays for the timing
-  table. A poor sync costs more trust than clean voice-over, so it
-  fits only when lines can be shortened to fit.
+  film runs a minute or more, enough to justify the timing table. A poor sync
+  costs more trust than clean voice-over, so it fits only when lines can be
+  shortened to fit.
 - UN-style (no mouths): for interviews and testimonials where the
   source voice stays audible under. Does not fit a spot that needs
   the speaker's feeling to carry.

@@ -24,9 +24,10 @@ Answer, unedited apart from line wrapping:
 - colour_grade: Clean, natural digital grade with slightly warm indoor tones.
 - texture: Smooth, sharp digital video with clean, modern surfaces.
 - people_as_ai_characters_what_they_must_hold: Man: beard, glasses, backwards
-  cap, white tee, beige shorts, watch, consistent lip-sync. Woman (Hind):
+  cap, white tee, beige shorts, watch, consistent lip-sync. Woman ([guest]):
   ponytail, black jumpsuit, sneakers, consistent face, body, and lip-sync.
   Instructor: dark hair, white wrap top, olive leggings.
+  (their answer; we never recreate a real person)
 - product_shots: Close-up of two green Costa Coffee Protein Iced Matcha cans on
   a glass table (1:27-1:30), plus cans on table in 1:18-1:42.
 - set_and_location: Outdoor Costa Coffee patio, paved park path, and House of
@@ -34,7 +35,7 @@ Answer, unedited apart from line wrapping:
 - transitions: Straight cuts throughout, with one whip pan at 1:14.
 - effects: None, aside from simple 2D animated doodles.
 - motion_graphics_and_onscreen_type: White hand-drawn style text and arrows:
-  'COSTA FITNESS CHALLENGE EPISODE 03', 'MEET HIND', location pin, fire icon,
+  'COSTA FITNESS CHALLENGE EPISODE 03', 'MEET [GUEST]', location pin, fire icon,
   'PROTEIN ICED MATCHA', '22G+ PROTEIN'.
 - captions_and_subtitles: None.
 - music_genre_tempo_beat_sync: Upbeat, cheerful pop/funky background track at
