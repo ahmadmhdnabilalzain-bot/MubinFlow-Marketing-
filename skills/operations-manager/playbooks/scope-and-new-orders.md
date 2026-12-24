@@ -163,7 +163,7 @@ complete.
    ways (by line and by client) and the margin two ways. A mismatch
    stops the memo. Done when the row shows zero difference.
 8. **Dependency risk.** Name any line resting on one supplier, one
-   creator network or one shooter, the day it fails, and the
+   creator network or one freelancer, the day it fails, and the
    fall-back with its cost.
 9. **One trigger.** A stated, measurable condition (for example burn at amber, a
    third pass on one piece) that holds the work and opens a scope record without
@@ -217,7 +217,7 @@ Pick the handling by what the extra work is [judgment].
 
 - Hold and release fits work waiting on payment. It does not fit an urgent
   safety or legal correction: do that first.
-- Never grant a discount to settle it; trade scope or term by a new
-  sheet (4ch).
+- Never grant a discount to settle it; more scope is a new order the
+  client places and pays first (4qy).
 - Trap: finding out at month end. Detect from hours and approvals
   weekly, not from the invoice.

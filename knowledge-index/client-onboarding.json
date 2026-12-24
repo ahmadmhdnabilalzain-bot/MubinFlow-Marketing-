@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3af44918d7",
+   "hash":"9db82bce93",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -627,16 +627,16 @@
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"1ef148c8e4",
+   "hash":"adae755624",
    "tags":[
    "account","client","admin","manager","agency","owner","page","request"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [140,2,"When the portfolio belongs to someone else"],
-   [148,2,"When a client offers a password"],
-   [166,2,"Failure modes"]
+   [142,2,"When the portfolio belongs to someone else"],
+   [150,2,"When a client offers a password"],
+   [168,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -717,7 +717,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"980c717908",
+   "hash":"1536ce7aa9",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","order",
    "proposal"
@@ -1484,7 +1484,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"3897b00b1f",
+   "hash":"7114d90664",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

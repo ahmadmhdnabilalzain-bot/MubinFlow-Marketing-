@@ -78,17 +78,6 @@ not become a note for later.
   [AI content](ai-generated-content.md). Done when the label decision
   is recorded.
 
-## Choosing the run
-
-- First item for a client or a new category: run all six gates in full
-  and file the record.
-- Repeat format, same category, same permits and terms: run gates 4 to 6
-  in full and gates 1 to 3 as a check of "nothing has changed", dated.
-- Paid media with a spend release: gate 3 and gate 5 first, because a
-  missing permit or consent turns a post problem into a spend problem.
-- Rule: never skip a gate to meet a date; shorten the gates only by
-  reusing a dated record that still holds.
-
 ## Gate 6: content standards and platform
 
 - Does the wording or imagery offend public order, religion, the
@@ -112,6 +101,17 @@ not become a note for later.
 - Arabic and English versions say the same thing. Done when the
   Arabic gate with its Opus second check passes (4me, 4mn); a reader
   panel alone passes nothing.
+
+## Choosing the run
+
+- First item for a client or a new category: run all seven gates in full
+  and file the record.
+- Repeat format, same category, same permits and terms: run gates 4 to 7
+  in full and gates 1 to 3 as a check of "nothing has changed", dated.
+- Paid media with a spend release: gate 3 and gate 5 first, because a
+  missing permit or consent turns a post problem into a spend problem.
+- Rule: never skip a gate to meet a date; shorten the gates only by
+  reusing a dated record that still holds.
 
 ## Record
 

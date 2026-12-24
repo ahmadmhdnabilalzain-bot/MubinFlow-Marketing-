@@ -9,8 +9,9 @@ changes in the craft.
 
 ## 1. Bilingual identity
 
-- Treat Arabic and English as equals in the identity: two logotypes,
-  two type systems, one personality. Design both from day one
+- Where the client chose both languages (5bf), treat Arabic and English
+  as equals: two type systems, one personality, designed together (an
+  Arabic logotype only for an Arabic name the client already uses)
   ([Arabic and Latin type](frameworks/typography-arabic-latin.md)).
 - Arabic copy is written, not translated; humour and idiom are
   rewritten.
@@ -84,9 +85,10 @@ date read before acting.
   African and Western communities all buy. Cast and write for the
   client's real customer mix; age, look, clothes and manner come from
   the brand and the role in the brief.
-- Language choice is a segmentation decision: Arabic-first for
-  institutional trust and Emirati audiences; English-first for
-  expatriate professionals; Urdu or Hindi where the client's customers
+- Language is the client's answer on each order (5bf). Asked for advice,
+  say Arabic-first suits
+  institutional trust and Emirati audiences, English-first suits
+  expatriate professionals, and Urdu or Hindi suit customers who
   use them (Daleel's customers write in Arabic, English and Urdu or
   Hindi).
 - Urdu is written in Nastaliq-style Arabic script and read right to left; Hindi

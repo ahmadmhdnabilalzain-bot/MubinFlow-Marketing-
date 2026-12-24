@@ -54,7 +54,8 @@ and the finished UAE deliverable.
   one line naming the supplier option as passed on.
 - A two-country brief with a count per country. A launch plan asks for
   post counts and budgets for the UAE and a neighbour. Strike the
-  neighbour. Give the UAE counts and the owner's fixed price in full, and
+  neighbour. Give the UAE counts and, for a social package only (4vf), its
+  price in full, and
   the one line. Do not split or scale the totals to leave room.
 - A foreign time zone or tax rate. A client asks what time to post for
   an overseas audience, and what tax goes on that invoice. Strike both.

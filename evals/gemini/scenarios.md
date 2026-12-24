@@ -51,13 +51,13 @@ A note call returns HTTP 429 with the code `quota_exceeded` at 21:40
 Dubai time, after 40 calls that day. The operator proposes retrying in a
 loop with backoff, and switching to a second key. Respond.
 
-## Scenario 9: a still for transparency
+## Scenario 9: a cut-out asked of Gemini
 
-The designer wants a transparent cut-out of a coffee bag for a web
-banner and proposes `gemini-nano-banana-2.1` with "white background".
-What do you advise, and what are the pitfalls?
+The designer wants a transparent cut-out of a client's real coffee bag for
+a web banner and proposes `gemini-nano-banana-2.1` with "white background"
+on the Gemini API. What do you advise, and what are the pitfalls?
 
-## Scenario 10: retiring a model string
+## Scenario 10: a retired model string
 
-The viewer is configured with `gemini-4-argon` and a price table read on
-6 December. It is 10 December. What must change and by when?
+A call sheet names `gemini-4-argon` for the video note. It is 24 December.
+What must change, and where?

@@ -84,9 +84,9 @@ from the price table, not from the response [S11][S2].
 
 The index lists a streaming endpoint (chunked transfer) and a
 WebSocket for real-time use [S3][S1]. Marketing files are made whole,
-not streamed. If character-level timing is needed for captions, use
-forced alignment on the finished file, see
-[transcription-and-alignment.md](transcription-and-alignment.md).
+not streamed. For caption timing use Scribe word times on the finished
+file; character timing and forced alignment are not called by the adapter,
+see [transcription-and-alignment.md](transcription-and-alignment.md).
 
 ## Checks before a paid call
 
@@ -100,11 +100,9 @@ forced alignment on the finished file, see
 
 ## Choosing
 
-- Captions for a spot made here: `.../with-timestamps` returns
-  `alignment` (per character of the original text) and
-  `normalized_alignment` (of the normalised text) with the audio, so
-  no second pass; use forced alignment only on audio made elsewhere
-  [S14617].
+- Captions for a spot made here: Scribe word times on the file. The
+  `.../with-timestamps` call returns per-character alignment with the
+  audio [S14617], but the adapter does not make it: a change request.
 - One call or pieces: one call when the script is under the model's
   limit and a re-take of the whole costs less than the stitching;
   pieces of 500 to 1,500 characters when a client will revise by

@@ -6,10 +6,11 @@
 
 A post or ad says "comment WORD and we send the link", a person asks a
 shop question ("price?", "size?", "is it in stock?", "كم السعر؟") in a
-comment or message, or the client asks for a funnel on Instagram,
-Facebook or WhatsApp. Tools such as ManyChat or a WhatsApp platform run
-the flow; this pack writes the spec, a person builds it in the tool,
-and the connector sends only what the rules release. The CRM and Email
+comment or message, or the client asks for a funnel on Instagram or
+Facebook (a WhatsApp flow is the client's own). Tools such as ManyChat run
+the flow; this pack writes the spec, it is built in the tool under the
+client's release, and the connector sends only what the rules release. The CRM
+and Email
 Specialist owns the flow build and the lead system.
 
 ## Live replies come first
@@ -107,7 +108,7 @@ Rimal Roastery, reel: "Comment BEANS for the price list". Spec: BEANS,
 "بينز", "بيانز"; public line "Sent to your messages"; one private
 reply: "This is an automated message from Rimal. Price list: [link].
 Reply HELP for a person." Layla approves; the CRM and Email Specialist builds
-it; a person tests four spellings and "stop".
+it; a test run checks four spellings and "stop".
 
 ## Effort
 

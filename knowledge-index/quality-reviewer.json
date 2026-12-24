@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"862bbc78c0",
+   "hash":"d11dec20ac",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -10,9 +10,9 @@
    [20,1,"Quality Reviewer"],
    [21,2,"Role in brief"],
    [35,2,"Operating principles"],
-   [71,2,"Definition of done"],
-   [83,2,"Acting alone"],
-   [101,2,"Router"]
+   [70,2,"Definition of done"],
+   [82,2,"Acting alone"],
+   [100,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",

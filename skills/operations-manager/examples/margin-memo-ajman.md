@@ -6,9 +6,9 @@ memo shape and the check row only.
 Invented client, invented figures. Use it with the memo steps 7 to 10
 in [scope and new orders](../playbooks/scope-and-new-orders.md).
 
-**Case.** Noor Fit-Out, an Ajman interiors brand, adds a monthly
+**Case.** Sadaf Interiors, an Ajman interiors brand, adds a monthly
 reels line to its social content. The line lifts the editor's hours by
-14 a month. Sadaf Interiors, the agency's client for the line, caps any
+14 a month. Sadaf caps any
 single order at AED 30,000 in its own procurement control. The memo
 goes to the Managing Director before the order is raised.
 

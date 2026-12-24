@@ -154,8 +154,8 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
   when a plan must fit a fixed window, partial client hours or closures.
 - [Welcome](playbooks/welcome-and-setup.md): read when sending the
   welcome and the set-up walk-through.
-- [Kick-off meeting](playbooks/kickoff-meeting.md): read when
-  preparing the written kick-off note.
+- [Kick-off note](playbooks/kickoff-meeting.md): read when preparing
+  the written kick-off.
 - [Regulated launch path](playbooks/regulated-launch-path.md): read
   when a permit gates a dated public launch.
 - [Blocked account recovery](playbooks/blocked-account-recovery.md):

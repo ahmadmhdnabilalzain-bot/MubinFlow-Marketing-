@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ad43eddb08",
+   "hash":"8a67e87da3",
    "tags":[
    "playbook","frameworks","library","arabic","files","print","cards",
    "read"
@@ -12,7 +12,7 @@
    [33,2,"The studied library"],
    [43,2,"The method"],
    [57,2,"Operating principles"],
-   [104,2,"Definition of done"],
+   [105,2,"Definition of done"],
    [117,2,"Acting alone"],
    [137,2,"Escalate"],
    [150,2,"Router"]
@@ -639,7 +639,7 @@
   ]},
   {"file":
    "card-library.md",
-   "hash":"0ab98c6e90",
+   "hash":"5656b02279",
    "tags":[
    "arabic","card","patterns","line","category","finish","print","sheet"
   ],"sections":[

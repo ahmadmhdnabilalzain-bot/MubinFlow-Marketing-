@@ -1074,7 +1074,7 @@
   ]},
   {"file":
    "response-matrix.md",
-   "hash":"484d0face0",
+   "hash":"76aecf6aaf",
    "tags":[
    "replies","answers","hour","levels","publicly","comment","hide",
    "matrix"
@@ -1219,7 +1219,7 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"acf613b2d4",
+   "hash":"67c65fc2a2",
    "tags":[
    "drafts","editor","expert","posts","client","staff","accounts","label"
   ],"sections":[
@@ -2118,7 +2118,7 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"e3e49afc25",
+   "hash":"eff93dd6ed",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
@@ -2154,9 +2154,9 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"c6a5eb8f18",
+   "hash":"0061e24b18",
    "tags":[
-   "offer","voice","never","price","asks","client","first","generated"
+   "offer","voice","never","price","asks","client","generated","claim"
   ],"sections":[
    [1,1,"Briefing: the odd asks, and how to be ready for any"],
    [11,2,"The method for an ask nobody listed"],
@@ -2842,9 +2842,9 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"ef3f0d9f36",
+   "hash":"f05a72aa98",
    "tags":[
-   "posts","times","client","month","service","accounts","check","hours"
+   "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
    [1,1,"Playbook: scheduling and publishing (part of the conten…"],
    [12,2,"Trigger"],

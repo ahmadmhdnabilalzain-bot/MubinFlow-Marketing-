@@ -9,10 +9,10 @@ A restaurant group's story offered a free dessert to the first 100
 guests; nobody approved it; branches have crowds.
 
 ## Scenario U2 (set A): contract rules in the message
-Rules: a social piece is approved after 48 hours of silence; one free
-round included; another version is a new order placed and paid first. At
-21:00 the client asks for
-a third round "only the music", wanted by morning. Draft the reply.
+Contract: a social piece is approved after 48 hours of silence; one free
+round of changes, no further round; other work is a new order, paid
+first. At 21:00 the client, whose free round is used, asks for one more
+change, "only the music", wanted by morning. Draft the reply.
 
 ## Scenario U3 (set A): two senior instructions
 The MD said hold the client's January fee flat; finance said invoice the

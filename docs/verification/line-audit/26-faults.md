@@ -344,3 +344,19 @@
   still open.
 - skills/film-producer/sources.md line 38: a source on the US film rating
   system (UAE only); nothing cites it now.
+- skills/film-producer/examples/daleel-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/examples/rimal-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/examples/tharwa-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/playbooks/write-the-production-plan.md line all: followed
+  the old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/templates/production-plan.md line all: followed the old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/checklists/plan-check.md line all: followed the old 7
+  7.5 gate; now 9 of 10 with no line under 8.

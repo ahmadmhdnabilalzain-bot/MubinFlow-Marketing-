@@ -55,6 +55,9 @@ description and seed with it.
 
 ## Use
 
+The adapter cannot make these calls: plan design as a change request, or
+ask the client for a voice id they designed in their own account.
+
 1. Write the description as a casting note: age feel, register, accent,
    pace, warmth, setting ("calm Gulf Arabic woman in her thirties,
    unhurried, clear consonants") [judgment].

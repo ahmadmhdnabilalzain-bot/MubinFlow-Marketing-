@@ -70,8 +70,8 @@ cuts values above 1.0, so do not clamp light elements [judgment].
   (Blender's own list says it gives common limits only) [S35609].
 - Photoshop and Mocha Pro: limits on layers, document size and
   tracking layers were not read today (the Adobe pages opened do not
-  state them; Boris FX documentation was not reachable). Ask the desk
-  person for the version's limits; never quote a figure from memory.
+  state them; Boris FX documentation was not reachable). Read the
+  version's limits on the day; never quote a figure from memory.
 - Nuke: the Merge and Transform pages read give no limit on inputs
   or nodes. A merge takes any number of A inputs (A1, A2 spawn as
   you connect) [S35606].

@@ -32,7 +32,8 @@ client's authorised user releases.
    boosts; check both.
 6. R6 Footage. Generated assets: the maker's terms for commercial use,
    and the client's use; assets made from a client's own image carry the
-   client's release. Stock: the licence's medium and term.
+   client's release. Stock video or photograph: none; a stock file is
+   replaced.
 7. R7 People and likeness. Real faces, voices and names need a written
    release of a named person with the medium named; a generated person
    resembling a real one is checked by `compliance`.
