@@ -1,7 +1,9 @@
 // A regulated client's post read against the law pages (ad-law.ts): the
 // number is asked once and put in the caption; words not allowed go back
 // to the writer. Unread words are held, never passed.
-import { numberOf, PERMITS, type ClientPermit } from "./ad-law";
+import {
+  askNumber, numberOf, PERMITS, type ClientPermit,
+} from "./permit-said";
 import { quoted } from "./client-messages";
 import { tell, type Ctx } from "./social-order-ctx";
 import type { ClientAct, SeniorAnswer, SocialPiece }
@@ -26,6 +28,7 @@ export async function lawOfPiece(c: Ctx, p: SocialPiece):
   const had = await c.e.records.get<ClientPermit>(PERMITS,
     `${c.client}/${v.need}`);
   if (had) return { ok: true, piece: withNumber(p, had.number) };
+  await askNumber(c.e.records, c.client, v.need, c.at);
   await tell(c, `permit/${v.need}`, "stage", {
     en: "A post needs a number before it can go out. Please send your "
       + `${quoted(v.name.en)} number. The rest goes on meanwhile.`,

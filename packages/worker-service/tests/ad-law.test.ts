@@ -1,7 +1,7 @@
 // A regulated ad's words are read against the law pages, by no person
 // of ours: fine, needs a number the client is asked for, or not allowed.
 import { describe, expect, it } from "vitest";
-import type { AdLawPort } from "../src";
+import { permitSaid, type AdLawPort } from "../src";
 import { at, C, ORDER, own, rig, START, type Rig } from "./ads-kit";
 
 const NEED = { verdict: "number", need: "medical-ad-permit",
@@ -137,5 +137,20 @@ describe("a waiting ad holds only itself", () => {
     await r.tick(at(4));
     expect(r.log).toContain("build:meta");
     expect(r.log).toContain("start:meta");
+  });
+});
+
+describe("the number typed in the client's chat", () => {
+  it("files it and releases the ad with no other act", async () => {
+    const r = rig({ regulated: true });
+    await toBuild(r, lawOf(one("meta")));
+    await r.tick(at(2));
+    const say = (text: string) => permitSaid(r.records, C, text, at(3));
+    expect(await say("when will my ads run?")).toBeNull();
+    expect(await say("its 12")).toBe("not-a-number");
+    expect(await say("Our licence number is MOH-48213")).toBe("filed");
+    await r.tick(at(3));
+    expect(r.log).toContain("build:meta");
+    expect(await say("MOH-99999")).toBeNull();
   });
 });

@@ -12,6 +12,7 @@ import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
 import { lawOfPiece } from "./social-law";
+import { PERMITS } from "./permit-said";
 import {
   announceScripts, planned, scripted, scriptWindow,
 } from "./social-script";
@@ -200,8 +201,13 @@ export async function releaseHeld(c: Ctx) {
     const held = p.status === "held" && p.check !== "todo"
       && p.check !== "passed" && p.check !== "script"
       && p.check !== "unprepared";
-    if (!held || (p.checkedAt !== undefined
-      && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
+    if (!held) continue;
+    // a piece waiting for a number goes on as soon as it is filed, and
+    // is not read again before
+    if (p.need) {
+      if (!await c.e.records.get(PERMITS, `${c.client}/${p.need}`)) continue;
+    } else if (p.checkedAt !== undefined
+      && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
     const a = await judge(c, plain(p));
     p.checkedAt = c.at;
     if (!a.ok) p.reasons = a.reasons;

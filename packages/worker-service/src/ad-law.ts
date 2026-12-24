@@ -6,6 +6,9 @@
 // and nothing here says a regulator accepted anything.
 import { createHash } from "node:crypto";
 import { quoted } from "./client-messages";
+import {
+  askNumber, numberOf, PERMITS, type ClientPermit,
+} from "./permit-said";
 import { tell, type AdsRun, type CreativeState } from "./ads-core";
 
 type Line = { page: string; line: number; quote: string };
@@ -24,8 +27,6 @@ export type AdLawPort = {
 export type AdLawState = {
   /** The words that passed, hashed: a change is read again. */
   ok?: string; tries?: number; need?: string };
-export type ClientPermit = { number: string; at: string; by: string };
-export const PERMITS = "client-permit";
 /** Two rewrites, then two other roads, then the ad stays held. */
 const REWRITES = 2, ROADS = 2;
 
@@ -41,14 +42,6 @@ export const mayGo = (r: AdsRun, c: CreativeState) =>
   !r.cfg.regulated || (lawCleared(c) && c.status === "approved");
 const hash = (w: string[]) => createHash("sha256")
   .update(JSON.stringify(w)).digest("hex").slice(0, 16);
-
-/** A permit number's form only: it is the client's own, never made. */
-export function numberOf(said: string): string | null {
-  const n = said.trim().replace(/[٠-٩]/g,
-    (d) => String(d.charCodeAt(0) - 0x660));
-  return /^[A-Za-z0-9][A-Za-z0-9/\-. ]{2,29}$/.test(n)
-    && (n.match(/\d/g)?.length ?? 0) >= 3 ? n : null;
-}
 
 function withNumber(c: CreativeState["creative"], n: string) {
   const add = (words: string, line: string) =>
@@ -103,6 +96,7 @@ async function one(r: AdsRun, law: AdLawPort, id: string,
   } else if (v.verdict === "number") {
     st.need = v.need;
     if (await release(r, id, c)) return;
+    await askNumber(r.e.records, r.client, v.need, r.at);
     r.s.held[id] = [`waiting for your ${v.name.en} number`];
     await tell(r, `permit/${v.need}`, {
       en: `Your ad needs a number before it can run. Please send your `

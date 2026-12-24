@@ -7,7 +7,7 @@ import { capacityCheck } from "./social-capacity-node";
 import {
   answerOpenReadBack, confirmFact, fileComment, fileRecords, liveFacts,
   liveWishes, openOrderReadBack,
-  offerFirstDay, openLessons, readBook, removeLine,
+  offerFirstDay, openLessons, permitSaid, readBook, removeLine,
   recordSocialAct, setFirstDay, setSplit,
   socialPieces,
   type PieceState, type ServiceRecords, type SocialRecord,
@@ -23,6 +23,13 @@ export function serviceRecords(): ServiceRecords | null {
   if (held) return held;
   const f = serviceFolder();
   return f ? fileRecords(path.join(f, "service")) : null;
+}
+
+/** A permit number typed in the chat, when one was asked for. */
+export async function permitReply(client: string, text: string,
+  at: string, records?: ServiceRecords) {
+  const r = records ?? serviceRecords();
+  return r ? permitSaid(r, client, text, at) : null;
 }
 
 export type ServiceMessage = { client: string; key: string; kind: string;
