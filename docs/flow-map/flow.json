@@ -1656,8 +1656,7 @@
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
-            "tools/asset-3d.mjs",
-            "tools/guide-proof.mjs"
+            "tools/asset-3d.mjs"
           ]
         },
         {

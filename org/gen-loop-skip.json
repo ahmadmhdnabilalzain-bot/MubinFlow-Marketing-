@@ -200,12 +200,6 @@
  ],
  "notGeneration": [
   {
-   "why": "5aw proof: builds calls with a recording model, nothing sent",
-   "files": [
-    "tools/guide-proof.mjs"
-   ]
-  },
-  {
    "why": "reads a client's comments or files; a read",
    "files": [
     "packages/host-prod/src/comment-wiring.ts",

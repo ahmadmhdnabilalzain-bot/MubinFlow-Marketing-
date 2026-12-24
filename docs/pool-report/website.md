@@ -5,22 +5,22 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-37 commits touched the pool's map, scope, cards or door in the last day:
-- Igloo study to the deeper level: shot by shot, figures, controls
-- Igloo study in full (21 points), linked from the library index
-- One Lando Norris study in the pool: study-a's full one
-- Studies of igloo.inc and landonorris.com, filed in the pool
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
+19 commits touched the pool's map, scope, cards or door in the last day:
+- Classify the guide proof, the replaced page and the coverage folder (5aw)
+- Happy Wan: set the owner's film-guide points beside the maker's pages (5aw)
+- Happy Wan: the maker's whole guide in the pool, with a coverage check (5aw)
+- Ledger 5az: audit the pool, conflicts first; brief
+- Ledger 5ay: films in 1080p and 720p only; brief
+- Ledger 5ax: the owner's film and motion-graphics guide; brief
+- Ledger 5aw: each model's whole maker guide in the pool; brief
+- Ledger 5av: a face close-up goes to Happy Wan
+- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
+- Ledger 5at and brief: a film is prepared before any request
+- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
+- Ledger 5ar: his 21 films are the bar for our films
 
-Ingest journal: 656 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 657 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
