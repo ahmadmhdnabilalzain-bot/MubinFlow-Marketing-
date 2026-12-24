@@ -44,7 +44,10 @@ export {
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
 export { runnerIntakeLooker } from "./intake-looker";
-export { INTAKE_WATCH_RULES, runnerIntakeWatch } from "./intake-watch";
+export {
+  INTAKE_WATCH_RULES, runnerIntakeWatch, runnerMailReader,
+} from "./intake-watch";
+export { runnerIntakeSeats } from "./intake-seats";
 export { runnerPositioningResearch } from "./positioning-seat";
 export {
   runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,

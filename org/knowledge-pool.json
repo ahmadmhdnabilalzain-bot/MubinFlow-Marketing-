@@ -828,15 +828,15 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199455
+   "bytes": 11199410
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12886124
+   "bytes": 12886079
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848506
+   "bytes": 13848461
   },
   "website/craft": {
    "files": 1722,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431225
+   "bytes": 431180
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434073
+   "bytes": 5434028
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491711
+   "bytes": 4491666
   },
   "social-content/rules": {
    "files": 34,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "716aaf20742b95f9",
+   "7123623c37ed7251",
    "rules",
-   305425
+   306618
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "8478f100e808922d",
+     "a62354303a12727b",
      "order-steps",
      32243
     ]
@@ -29749,9 +29749,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8c1979973041a985",
+      "c533da5af50a6a33",
       "order-steps",
-      3414
+      3369
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",

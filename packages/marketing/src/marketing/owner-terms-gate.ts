@@ -23,6 +23,7 @@ const SET = prices.items.filter((x) => x.price > 0
 /** Whether any price of ours is still to be named (5ca). */
 export const marketingPriceUnset = (): boolean =>
   (prices.items as { price: number }[]).some((x) => x.price === 0);
+export { statedSums as marketingStatedSums } from "./owner-terms-figures";
 const SET_PRICES = SET.map((x) => Number(x.replace(",?", "")));
 const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
   `\\baed\\s*(?:${SET.join("|")})\\b|\\b(?:${SET.join("|")})`

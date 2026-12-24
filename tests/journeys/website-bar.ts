@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { aspectsAsked } from "../../tools/lib/cd-judge.mjs";
 import { barFor } from "../../tools/lib/sector-bar.mjs";
 
 const KINDS = ["main", "menu", "phone"];
@@ -18,9 +19,23 @@ function sheets(dir: string, who: string) {
   }));
 }
 
+/** The page review's scores, for the points its task asks. */
+const site = (n: number, points: string[]) => ({ originality: n,
+  points: Object.fromEntries(points.map((p) => [p, { score: n, page: "home",
+    seen: "the first screen as it was walked" }])) });
+
+function rubric() {
+  const asked = aspectsAsked("page", []) as string[];
+  const each = <T>(v: T) => Object.fromEntries(asked.map((a) => [a, v]));
+  return JSON.stringify({ scores: each(9), critique: each({
+    visual: "the screens", copy: "the heading", critique: "clear" }),
+  template: { yes: false, reason: "its own layout" },
+  notes: { concept: "keep", copy: "keep", art: "keep" } });
+}
+
 /** Ours ranks above every reference and every point is answered yes. */
 const answer = (order: () => string) => async (q: { step: string;
-  files: { name: string; bytes: Buffer }[] }) => {
+  task?: string; files: { name: string; bytes: Buffer }[] }) => {
   const base = { model: "claude-opus-5-6", costUsd: 0 };
   if (q.step === "review") {
     const bar = barFor(JSON.parse(fs.readFileSync(order(), "utf8"))) as {
@@ -29,9 +44,18 @@ const answer = (order: () => string) => async (q: { step: string;
       .map((p) => [p.id, { yes: true,
         saw: "seen plainly on the sheets" }])) };
   }
+  if (q.step === "rubric") return { ...base, text: rubric() };
   const labelOf = (name: string) => name.split("-")[1]!;
   const ours = labelOf(q.files.find((f) => f.bytes.toString()
     .startsWith("ours"))!.name);
+  if (q.step === "score") {
+    const letters = /websites, ([A-Z, ]+), each/.exec(q.task!)![1]!
+      .split(", ");
+    const points = /each point: (.+?), and originality/.exec(q.task!)![1]!
+      .split(", ");
+    return { ...base, text: JSON.stringify({ sites: Object.fromEntries(
+      letters.map((l) => [l, site(l === ours ? 9 : 6, points)])) }) };
+  }
   const others = [...new Set(q.files.map((f) => labelOf(f.name)))]
     .filter((l) => l !== ours);
   return { ...base, text: JSON.stringify({ weakestFirst: [...others, ours],
