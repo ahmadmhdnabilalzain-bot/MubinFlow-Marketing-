@@ -74,7 +74,7 @@ confirmed?
 
 ## Quality gate
 
-Acknowledged inside 60 minutes in duty hours; a date or fix inside 24
+Acknowledged inside 15 minutes, any hour; a date or fix inside 24
 hours; no admission of unchecked fault; no promise beyond what the client
 contact confirmed.
 
@@ -95,7 +95,7 @@ contact confirmed.
   names the harm in the person's own words and a person and time. Depart
   when the facts are not in: send the holding line and nothing more.
   Trap: explaining the cause before the person feels heard.
-- Time boxes. Written in the quality gate: 60 minutes to acknowledge,
+- Time boxes. Written in the quality gate: 15 minutes to acknowledge,
   24 hours to a fix or a date. A miss is logged with the reason, and the
   weekly report counts misses, not averages.
 - One public ask. The public thread carries one request (an order

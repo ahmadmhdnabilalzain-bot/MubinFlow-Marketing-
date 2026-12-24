@@ -21,7 +21,7 @@ from "Choosing".
   shifts to evenings.
 - Eid: a few days off and surge in gift and delivery questions;
   agree holiday cover and an away message with the date back.
-- National Day (2 December) and Commemoration Day: patriotic content
+- National Day (2 and 3 December) and Commemoration Day: patriotic content
   draws strong feeling; moderate national symbols with care and refer
   anything about the state to a person.
 - Summer: many residents travel; slower hours; scam and fake-offer
