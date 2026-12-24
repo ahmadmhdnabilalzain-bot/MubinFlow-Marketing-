@@ -17,7 +17,6 @@ import { loopConfig } from "../lib/gen-loop-config.mjs";
 import { assertDeliverable } from "../lib/gen-loop.mjs";
 import { fakeClaude } from "../lib/gen-loop-fake.mjs";
 import { makePicture } from "../lib/social-pictures.mjs";
-import { standReason } from "../lib/picture-direction-testkit.mjs";
 import { writeCap } from "../lib/usage.mjs";
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "gen-loop-live-"));
@@ -92,8 +91,7 @@ async function pictureRun(name, config) {
   renders.length = 0;
   const before = calls.length;
   const r = await makePicture({ prompt: "a calm shop front at dawn",
-    job: `INT-${name}`, dir, config, render, premake: unpaused,
-    reason: standReason() });
+    job: `INT-${name}`, dir, config, render, premake: unpaused });
   say(`PICTURE job ${name}`);
   say(`  calls made: ${calls.slice(before).map((c) =>
     `${c.step}@${c.model}`).join(" ")}; renders: ${renders.join(", ")}`);

@@ -1,32 +1,7 @@
 // A test's stand-in for the creative director (USD 0): the two answers of
 // a direction, and a filed direction made of two real studies.
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { ASPECTS, studies, studySha }
   from './picture-direction-check.mjs';
-
-const FILES = path.join(path.dirname(fileURLToPath(import.meta.url)), '..',
-  'fixtures', 'reason');
-const link = (name, quote) => ({ file: path.join(FILES, `${name}.md`),
-  quote });
-
-/** A filed reason of a made-up corner table, judged by a stand-in. */
-export const standReason = (judgedBy = 'stand-d1') => ({
-  who: 'A couple who moved into a narrow flat last month',
-  thinksNow: 'No table will fit that corner, so why measure it',
-  mustChange: 'They see one that fits their exact width',
-  strategy: link('strategy', 'they cannot picture a table in a room'),
-  pillar: link('pillar', 'Show each piece fitted to a real narrow room'),
-  scenario: link('scenario', 'dinner is still eaten on the sofa'),
-  words: link('words', 'Your corner is 110 centimetres.'),
-  ideas: ['the tape still on the floor', 'the sofa dinner tray',
-    'the open table in the corner'].map((idea) => ({ idea,
-    why: 'weighed against the buyer\'s own day' })),
-  chosen: 0, whySo: 'The tape is the doubt the caption answers',
-  seen: 'Their feed, between two posts of friends',
-  next: 'They measure their own corner and send the width',
-  judged: { passed: true, callId: judgedBy, why: 'its own buyer' },
-});
 
 export const DIRECTOR_CALLS = ['stand-d1', 'stand-d2'];
 const ids = () => [...studies().keys()].slice(0, 2);
@@ -55,7 +30,6 @@ export function answerDirector(task) {
 /** A filed direction; its calls are `DIRECTOR_CALLS`. */
 export const standDirection = (leading = false) => ({
   ...written(ids(), leading), leading, calls: DIRECTOR_CALLS,
-  reason: standReason(),
   opened: ids().map((id) => ({ id, sha: studySha(studies().get(id)) })),
 });
 

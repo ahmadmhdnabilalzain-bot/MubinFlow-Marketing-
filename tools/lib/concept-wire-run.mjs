@@ -5,8 +5,19 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { runWire, wireConfig } from './concept-wire.mjs';
+import { briefChain } from './brief-chain.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import { withUsage } from './usage.mjs';
 import { wireCtx } from './concept-wire-ctx.mjs';
 import { json } from './make-util.mjs';
+
+/** The strategy and its judge for a website order (5cm). */
+async function websiteChain(deps, job, dir) {
+  const { chainSeats } = await import('./social-chain-seats.mjs');
+  return briefChain({ dir, service: 'website', seats: chainSeats(claudeAsk),
+    metered: (step, role, fn) => withUsage({ job, step, role,
+      service: 'website', root: deps.jobsRoot }, fn) });
+}
 
 /** The wire for this order: `{ cfg, ctx, wire }`; `wire.ok` is false
  * with `faults` when the directions fail the code checks. */
@@ -20,8 +31,12 @@ export async function wired(deps, order, run, job, file) {
     if (had.fingerprint === fp) return { cfg, ctx, wire: had };
   }
   // the bar test's answers are kept beside the wire's own file
+  // a test's own network asks no chain seat; the real one always does
+  const chain = deps.ask ? undefined
+    : await websiteChain(deps, job, path.dirname(file));
   const wire = await runWire({ ...deps, jobsRoot: deps.jobsRoot },
-    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept') }, cfg);
+    { ...ctx, keep: path.join(path.dirname(file), 'bar-kept'),
+      ...(chain ? { chain } : {}) }, cfg);
   if (wire.ok) {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, json({ ...wire, fingerprint: fp }));

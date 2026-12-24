@@ -12,6 +12,7 @@ import { seedLines, winnersOf } from './social-winners.mjs';
 import { peopleFrames } from './social-order-design.mjs';
 import { jobDir } from './social-pictures.mjs';
 import { keptAnswer } from './social-order-terms.mjs';
+import { chainText } from './piece-chain.mjs';
 import { formWords, mixOf, slotsOf } from
   '../../packages/worker-service/src/social-calendar.ts';
 
@@ -52,7 +53,7 @@ function earlierLines(k, c, o, n) {
 // each piece of the set gets an idea of its own, on a difference of its
 // own where the client has several: chosen one after another, each told
 // what the earlier ones took
-async function ideasOfSet(k, c, o, ns, comments) {
+async function ideasOfSet(k, c, o, ns, comments, month) {
   const lines = [];
   const used = [];
   const taken = [];
@@ -62,12 +63,32 @@ async function ideasOfSet(k, c, o, ns, comments) {
       if (was?.idea && !taken.includes(was.idea)) taken.push(was.idea);
     }
     const line = await k.chooseIdea?.(c, o, { id: `p${i + 1}`, used,
+      ...(month ? { plan: chainText({ strategy: month.strategy,
+        plan: month.rows[i] }) } : {}),
       ...(comments.length ? { request: comments.join(' ') } : {}),
       ...(taken.length ? { taken: [...taken] } : {}),
       onIdea: (x) => { taken.push(x.line); used.push(x.difference); } });
     if (line) lines.push({ n: i, line });
   }
   return lines;
+}
+
+// each piece's chain down to its scenario, handed whole to the writer (5cm)
+async function linksOfSet(k, c, o, ns, month, chosen, comments) {
+  const out = new Map();
+  for (const i of month ? ns : []) {
+    out.set(i, await k.scenarioOf(c, o, month, i, [chosen.find((x) => x.n
+      === i)?.line, ...comments].filter(Boolean).join(' ')));
+  }
+  return out;
+}
+
+// the judged piece: its chain must stand before anything is paid for
+async function judgedPiece(k, c, o, i, links, w, brief, line) {
+  const id = `p${i + 1}`;
+  return k.chained(c, o, id, links, w, async (x) => k.designed(c, o,
+    await k.vetted(c, o, gateCopy(x, languagesOf(brief))), undefined, id,
+    line ?? ''));
 }
 
 /** The month (or one piece of it) written and vetted, before anything
@@ -88,10 +109,17 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   // a comment may refuse a thing for good: sorted once, filed
   for (const x of one?.comments ?? []) await k.sortOf?.(c, o, x);
   // the ideas are chosen before a word is written
-  const chosen = await ideasOfSet(k, c, o, one ? [one.n]
-    : [...Array(n).keys()], one?.comments ?? []);
+  const ns = one ? [one.n] : [...Array(n).keys()];
+  const whole = asked(n, at, firstDay, mix);
+  const month = await k.monthPlan?.(c, o, whole.days, whole.forms);
+  const chosen = await ideasOfSet(k, c, o, ns, one?.comments ?? [], month);
+  const links = await linksOfSet(k, c, o, ns, month, chosen,
+    one?.comments ?? []);
+  const chains = [...links].map(([i, x]) => `For piece ${one ? 1 : i + 1}: ${
+    chainText(x)}`);
   const lineOf = (i) => chosen.find((x) => x.n === i)?.line;
-  const seeds = [...seedLines(win), ...notes, ...chosen.map((x) => (one
+  const seeds = [...seedLines(win), ...notes, ...chains,
+    ...chosen.map((x) => (one
     ? x.line : `For piece ${x.n + 1} (${days[x.n]}): ${x.line}`))];
   const ask = async () => k.door('social-write', 'copywriter', c, o,
     async () => k.agents.write(brief, days, k.platform,
@@ -105,18 +133,23 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
       platform: k.platform }, ask);
   const made = await inParallel(one ? ws.slice(0, 1) : ws, PARALLEL,
     async (w0, i) => withActions({ pieceId: `p${(one?.n ?? i) + 1}` },
-      async () => k.wished(c, o, await k.tagged(c, o, await k.designed(c, o,
-      await k.vetted(c, o, await k.fresh(c, o,
-        gateCopy(w0, languagesOf(brief)), `p${(one?.n ?? i) + 1}`)),
-      undefined, `p${(one?.n ?? i) + 1}`,
-      lineOf(one?.n ?? i) ?? '')))));
+      async () => {
+        const at0 = one?.n ?? i;
+        const id = `p${at0 + 1}`;
+        const w = await k.wished(c, o, await k.tagged(c, o, await k.designed(c,
+          o, await k.vetted(c, o, await k.fresh(c, o,
+            gateCopy(w0, languagesOf(brief)), id)), undefined, id,
+          lineOf(at0) ?? '')));
+        return month ? judgedPiece(k, c, o, at0, links.get(at0), w, brief,
+          lineOf(at0)) : w;
+      }));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
   // (one piece alone makes its own, from the same invented person)
   const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
-  return { made, people, win };
+  return { made, people, win, why: month?.strategy.plain };
 };
 
 /** Why a made piece is not what its kind names, or ''. */
@@ -142,9 +175,11 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
     }
     try {
       const piece = await forPiece(o, `p${n + 1}`, async () => {
-        const { made, people } = await writeMonth(c, o, month.count, at,
+        const { made, people, why } = await writeMonth(c, o, month.count, at,
           month.firstDay, month.mix, { n, comments });
-        return whole(c, o, made[0], `p${n + 1}`, people[0]);
+        const x = await whole(c, o, made[0], `p${n + 1}`, people[0]);
+        // the client reads the strategy with the first preview (5cm)
+        return n === 0 && why ? { ...x, why } : x;
       });
       const why = kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };

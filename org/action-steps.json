@@ -297,6 +297,23 @@
    "byPiece": true,
    "actions": ["buyer-reading"]},
   "social-stranger": {"does": "judge", "actions": ["stranger-reading"]},
+  "social-strategy": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["strategy"]},
+  "social-plan": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["strategy"]},
+  "social-scenario": {
+   "does": "make",
+   "artefact": "words",
+   "byPiece": true,
+   "actions": ["campaign-ideas"]},
+  "social-chain-judge": {
+   "does": "judge",
+   "byPiece": true,
+   "actions": ["idea-choice"]},
   "social-positioning": {
    "does": "make",
    "artefact": "positioning",
@@ -335,8 +352,6 @@
    "actions": ["picture-person", "picture-place", "picture-product"]},
   "direction": {"does": "make", "artefact": "direction",
     "actions": ["picture-person", "picture-place", "picture-product"]},
-  "reason": {"does": "make", "artefact": "direction",
-    "actions": ["campaign-direction"]},
   "takes-judge": {"does": "judge",
     "actions": ["picture-person", "picture-place", "picture-product"]},
   "social-people-read": {"does": "judge", "actions": ["picture-person"]},

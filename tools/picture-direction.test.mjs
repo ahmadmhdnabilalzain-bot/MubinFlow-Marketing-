@@ -11,8 +11,7 @@ import { directionFaults, studies } from './lib/picture-direction-check.mjs';
 import { directPicture } from './lib/picture-direction.mjs';
 import { judgeTakes } from './lib/picture-takes-judge.mjs';
 import { writeSet } from './lib/prompt-set.mjs';
-import { answerDirector, DIRECTOR_CALLS, directorSays, standDirection,
-  standReason }
+import { answerDirector, DIRECTOR_CALLS, directorSays, standDirection }
   from './lib/picture-direction-testkit.mjs';
 
 const NANO = 'google/nano-banana-3';
@@ -100,8 +99,7 @@ test('the judge reads takes beside the studies and refuses the ordinary',
 
 test('a director opens studies by meaning, then files moves', async () => {
   const seen = [];
-  const d = await directPicture({ brief: 'a chair', reason: standReason(),
-    ask: async (q) => {
+  const d = await directPicture({ brief: 'a chair', ask: async (q) => {
     seen.push(q);
     return directorSays(q);
   } });

@@ -51,7 +51,7 @@ const directTask = (ids, bodies, known, leading) => 'Direct this one '
  * { text, callId }. Returns the direction, or throws why there is none.
  * `order`: the order, when the road has one; `leading`: two takes. */
 export async function directPicture({ ask, brief, order, leading = true,
-  model = MODEL, reason }) {
+  model = MODEL }) {
   const calls = [];
   const step = async (_name, m, task) => {
     const r = await ask({ system: SYSTEM, task, model: m, director: true });
@@ -61,10 +61,7 @@ export async function directPicture({ ask, brief, order, leading = true,
   };
   const list = studyList();
   const own = order ? ownStudies(order) : new Set();
-  // 5cm: the director writes to the filed reason, never past it
-  const known = [data('the picture asked for', brief),
-    ...(reason ? [data('its filed reason', JSON.stringify(reason, null, 1))]
-      : [])].join('\n\n');
+  const known = data('the picture asked for', brief);
   const chosen = await gated(step, 'open', model, openTask(
     'direct one picture', list, own, known), (x) => openFaults(x, list, own));
   const filed = studies();
@@ -72,7 +69,7 @@ export async function directPicture({ ask, brief, order, leading = true,
   const opened = ids.map((id) => ({ id, sha: studySha(filed.get(id)) }));
   const bodies = ids.map((id) => `### study:${id}\n${
     withoutHousekeeping(filed.get(id))}`).join('\n\n');
-  const full = (x) => ({ ...x, opened, leading, reason,
+  const full = (x) => ({ ...x, opened, leading,
     ownerFilms: OWNER_FILMS });
   const said = await gated(step, 'direct', model, directTask(ids, bodies,
     known, leading), (x) => directionShapeFaults(full(x), filed));

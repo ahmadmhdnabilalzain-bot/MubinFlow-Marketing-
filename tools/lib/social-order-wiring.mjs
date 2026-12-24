@@ -11,6 +11,7 @@ import { guidesOfPiece } from './social-guides.mjs';
 import { strangerReader } from './social-stranger.mjs';
 import { buyerReader } from './social-buyer.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
+import { chainSeats } from './social-chain-seats.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
@@ -60,6 +61,8 @@ export async function socialOrderWiring({ records, profile = records, model,
   stranger = given ? undefined : strangerReader(claudeAsk),
   buyer = given ? undefined : buyerReader(claudeAsk),
   ideas = given ? undefined : ideaChooser(claudeAsk),
+  // strategy, plan, scenario and judge of each piece (5cm)
+  chain = given ? undefined : chainSeats(claudeAsk),
   // the parts of the buyer nobody gave: researched and drafted by the
   // marketing strategist (a test's own `positioner` stands in)
   positioner,
@@ -144,6 +147,7 @@ export async function socialOrderWiring({ records, profile = records, model,
     // client or the maker
     ...(designer ? { designer } : {}), ...(stranger ? { stranger } : {}),
     ...(buyer ? { buyer } : {}), ...(ideas ? { ideas } : {}),
+    ...(chain ? { chain } : {}),
     ...(sorter || !given ? { sorter: sorter ?? said.sort } : {}),
     ...(seeScreens ? { seeScreens } : {}),
     ...(directAsk ? { directAsk } : {}),

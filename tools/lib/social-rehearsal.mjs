@@ -35,7 +35,7 @@ async function setup(folder, fakes, say) {
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
       arabicGate: standInArabic, catalogue: 'CATALOGUE',
-      designer: fakes.designer } });
+      designer: fakes.designer, chain: fakes.chain } });
   return { ...run, tick: () => { now += MINUTE; return run.tick(); } };
 }
 
@@ -135,9 +135,8 @@ async function realWriter(records, say) {
 }
 
 /** Whether the whole order was delivered; `say` takes each line. */
-export async function rehearse(say) {
-  const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-'));
-  const fakes = standIns();
+export async function rehearse(say, fakes = standIns(),
+  folder = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-'))) {
   say('Social order 1, rehearsal on stand-ins (nothing spent or posted)');
   say('Posts and carousels are laid out per order (stand-in designer,');
   say('real renderer); the held design families are not used.');

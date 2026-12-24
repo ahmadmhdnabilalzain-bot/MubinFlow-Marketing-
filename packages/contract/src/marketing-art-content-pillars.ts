@@ -53,7 +53,8 @@ const PillarRow = z.strictObject({
   target: MarketingLooseMeasure,
 });
 
-const PillarDetail = z.strictObject({
+/** One pillar with why: also the pillar of one small order's strategy. */
+export const MarketingPillarDetail = z.strictObject({
   pillar: text(1, 120),
   purpose: marketingProse(500),
   proofSources: marketingTextList(400),
@@ -64,7 +65,7 @@ const PillarDetail = z.strictObject({
 
 const Pillars = marketingSection({
   list: marketingTable(PillarRow, { min: 1 }),
-  details: marketingTable(PillarDetail, { min: 1 }),
+  details: marketingTable(MarketingPillarDetail, { min: 1 }),
 }).superRefine((p, ctx) => {
   if (p.details.length !== p.list.length) {
     ctx.addIssue({ code: "custom", path: ["details"],
@@ -103,7 +104,7 @@ const Test = z.strictObject({
   stopRule: text(1, 200),
 });
 
-const NotMaking = z.strictObject({
+export const MarketingNotMaking = z.strictObject({
   item: text(1, 200),
   reason: text(1, 300),
 });
@@ -126,7 +127,7 @@ export const MarketingContentPillarsBody = z.strictObject({
   }),
   testSlate: marketingTable(Test, { min: 1 }),
   voiceNotes: VoiceNotes,
-  notMaking: marketingTable(NotMaking, { min: 1 }),
+  notMaking: marketingTable(MarketingNotMaking, { min: 1 }),
 });
 export type MarketingContentPillarsBody =
   z.infer<typeof MarketingContentPillarsBody>;
@@ -136,6 +137,18 @@ export const MarketingContentPillars =
   marketingArtifact("content-pillars", MarketingContentPillarsBody)
     .superRefine(marketingRequireProvisional);
 export type MarketingContentPillars = z.infer<typeof MarketingContentPillars>;
+
+/** The part of the pillars document one small social order needs (5cm):
+ * what must change, the pillars with why each, and what is not made. Who
+ * buys, the claim and its proof are the filed positioning. `plain` is the
+ * same said to the client, in the order's languages. */
+export const MarketingOrderStrategy = z.strictObject({
+  objective: marketingProse(800),
+  pillars: z.array(MarketingPillarDetail).min(1),
+  notMaking: z.array(MarketingNotMaking).min(1),
+  plain: z.strictObject({ en: z.string().trim().optional(),
+    ar: z.string().trim().optional() }),
+});
 
 /** Template heading -> body key. */
 export const MARKETING_CONTENT_PILLARS_SECTIONS = {

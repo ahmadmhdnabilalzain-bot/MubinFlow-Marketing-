@@ -1736,10 +1736,11 @@
   "grade": "partial",
   "evidence": [
    "tools/audit-hold.test.mjs",
-   "tools/picture-reason.test.mjs",
+   "tools/social-chain.test.mjs",
+   "tools/chain-gate.test.mjs",
    "docs/verification/w-audit-hold/door-scenario.md"
   ],
-  "why": "hold and filed reason built; no strategy is filed on an order"
+  "why": "held, and no media without its chain; social and ads file one"
  },
  {
   "id": "5ck",

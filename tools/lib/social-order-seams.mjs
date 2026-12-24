@@ -25,6 +25,7 @@ import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
+import { chainDoors } from './social-chain-steps.mjs';
 import { claimFolders } from './social-folder-owner.mjs';
 
 export { gateCopy, postingDays, writeBrief };
@@ -58,6 +59,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   ideas,
   // the reader of the client's comment: a mend or a no to the idea
   sorter,
+  // the seats that file each piece's chain before anything is paid (5cm)
+  chain,
   // the senior seat's fresh read after a last return (4er), and the root
   // its call runs from
   secondRead, root,
@@ -68,11 +71,12 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     motion, pictures, describe, genPorts, proof, brandOf, performanceOf,
     draw, trial, peopleDoor, metric, hashtags, memory, describePicture,
     filesGiven, arabicGate, directAsk, seeScreens, lockSeat, designer,
-    stranger, wishFaults, watchFor, buyer, ideas, sorter, standIns,
+    stranger, wishFaults, watchFor, buyer, ideas, sorter, standIns, chain,
     secondRead, root,
   };
   // each part adds its own doors; a later part may use an earlier one
   Object.assign(k, contextDoors(k));
+  Object.assign(k, chainDoors(k));
   Object.assign(k, drawingDoors(k));
   Object.assign(k, keepingDoors(k));
   Object.assign(k, judgingDoors(k));

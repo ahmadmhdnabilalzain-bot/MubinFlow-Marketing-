@@ -43,7 +43,8 @@ function faults(said, takes, leading) {
  * files })` answers { text }. Returns { passed: [ids], refused:
  * [{ id, ordinary, machine, change }] }; throws when the takes may not be
  * judged: no studies beside them, or a leading picture short of two. */
-export async function judgeTakes({ ask, direction, takes, model = MODEL }) {
+export async function judgeTakes({ ask, direction, takes, about,
+  model = MODEL }) {
   const bad = directionShapeFaults(direction, studies());
   if (bad.length) {
     throw new Error(`a take is not judged without its studies beside it: ${
@@ -55,7 +56,8 @@ export async function judgeTakes({ ask, direction, takes, model = MODEL }) {
   const files = takes.map((t) => ({ name: t.name, bytes: t.bytes }));
   const said = await gated(async (_n, m, sent) => (await ask({
     system: SYSTEM, task: sent, model: m, files, director: true })).text,
-  'takes', model, task(direction, takes), (x) => faults(x, takes,
+  'takes', model, `${task(direction, takes)}${about
+    ? `\n\nWhat the picture is for:\n${about}` : ''}`, (x) => faults(x, takes,
     direction.leading));
   const same = direction.leading && !said.differ;
   const rows = new Map(said.takes.map((r) => [r.id, r]));

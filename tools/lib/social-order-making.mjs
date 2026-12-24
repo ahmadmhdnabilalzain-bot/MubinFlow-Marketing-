@@ -12,13 +12,14 @@ export function makingDoors(k) {
     platform, jobsRoot, catalogue, motion, performanceOf, peopleDoor, metric,
     agents, jobOf, catFor, door, written, mem, briefOf, tagged, picture, dir,
     pictured, keep, asPiece, resume, sortOf, saidBefore, chooseIdea,
-    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles
+    designed, vetted, madeFilm, fresh, samePicture, wished, clientFiles,
+    monthPlan, scenarioOf, chained
   } = k;
   const writeMonth = monthWriter({ saidBefore, performanceOf, metric, keep,
     mem, door, chooseIdea, sortOf, resume,
     agents, briefOf, platform, catFor, tagged, designed, vetted, fresh,
     wished,
-    jobOf, jobsRoot, peopleDoor });
+    jobOf, jobsRoot, peopleDoor, monthPlan, scenarioOf, chained });
   // the piece being made, named for the owner's one-use lifts (4yv)
   const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
     runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') },

@@ -135,12 +135,14 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     // loaded here: the director's imports reach back to the gate rules
     const { directPicture } = await import('./picture-direction.mjs');
     const { judgedTakes } = await import('./social-takes.mjs');
-    const { reasonFor } = await import('./picture-reason.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { generateWith } = await import('./gen-loop-ports.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
+    const { withFiledChain } = await import('./social-takes.mjs');
     const { orderAsk } = await import('./order-context.mjs');
+    // 5cm: director, writer and judge read the piece's whole filed chain
+    const about = withFiledChain(prompt, dir);
     // the seat is given the order context first when the order is named
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ actions: ACTIONS,
@@ -163,19 +165,16 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       fixed: [d.people ? PEOPLE_TAIL : TAIL],
       shelf: { dir, take: true, refs: [ratio, d.people ?? null, take] },
       task: 'Write the full prompt of one picture for this art direction. '
-        + `Answer with the prompt only.\n\n${prompt}${direction
+        + `Answer with the prompt only.\n\n${about}${direction
           ? `\n\nTake: ${direction.takes[take].idea}` : ''}` }, ask,
     { config: d.config,
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
     // 5ck: a leading picture is directed, made in two takes of two ideas
     // and judged beside the studies; a test's stand-in seat asks neither
-    // 5cm: its reason first, from the filed documents `d.docs` names
-    const seatAsk = (step) => (c) => ask({ ...c, step, files: [] });
     const direction = d.direction ?? (directs(d) ? await directPicture({
-      brief: prompt, ask: seatAsk('direction'),
-      reason: d.reason ?? await reasonFor({ piece: prompt, docs: d.docs,
-        ask: seatAsk('reason') }) }) : undefined);
-    const got = direction ? await judgedTakes({ loop, direction,
+      brief: about, ask: (c) => ask({ ...c, step: 'direction', files: [] })
+    }) : undefined);
+    const got = direction ? await judgedTakes({ loop, direction, about,
       ask: (c) => ask({ ...c, step: 'takes-judge' }) })
       : { r: await loop(undefined, 0) };
     if (tooYoung) throw tooYoung;

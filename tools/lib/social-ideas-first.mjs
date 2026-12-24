@@ -98,7 +98,9 @@ async function choice(ask, n) {
   return { pick: 0, why: 'no readable choice was given' };
 }
 
-const toldOf = ({ request, passed, taken, opening, p, direction }) => [
+const toldOf = ({ request, passed, taken, opening, p, direction,
+  plan }) => [
+  plan && `The piece is planned; every idea follows from this:\n${plan}`,
   direction && `The campaign the client chose is binding: "${direction}". `
     + 'Every idea is made inside it, never another campaign.',
   request && `The client said of the last one: ${JSON.stringify(request)}. `
@@ -115,7 +117,7 @@ const toldOf = ({ request, passed, taken, opening, p, direction }) => [
  * positioning or no idea at all. */
 export const ideaChooser = (ask, { config } = {}) => async (
   { brief, request, passed, taken, kind, opening, used, wanted, things = [],
-    door, onChoice }) => {
+    door, onChoice, plan }) => {
   const p = brief.positioning;
   if (missingPositioning(p).length) return '';
   const call = async (task) => parseDoc((await ask({ task, system: '',
@@ -123,7 +125,7 @@ export const ideaChooser = (ask, { config } = {}) => async (
     step: 'review' })).text);
   const task = `${IDEA}\n\n${OFFER}\nThe piece is a ${kind
     ?? 'social post'}.\n${toldOf({ request, passed, taken, opening, p,
-      direction: brief.campaignDirection })}\n`
+      direction: brief.campaignDirection, plan })}\n`
     + `<brief>${JSON.stringify(brief)}</brief>`;
   const set = { opening, used, wanted, things, asked: request,
     passed: passed ? [passed] : [] };

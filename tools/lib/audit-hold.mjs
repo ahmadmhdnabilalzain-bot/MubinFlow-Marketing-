@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WATCHERS } from './usage-kind.mjs';
+import { chainFaults, readChain } from './piece-chain.mjs';
 
 const FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '../../org/audit-hold.json');
@@ -54,4 +55,17 @@ export function auditRefusal(r, model, gate, hold = readHold()) {
   const what = mediaOf(r, model);
   return what && `a paid ${what} call is refused: the audit is open `
     + `(LEDGER ${hold.ledger}): ${hold.why}`;
+}
+
+/** Why a paid media call may not go out for want of its chain, or null
+ * (5cm): the filed chain of the piece being made, read from the job
+ * folder `dir`. After the hold lifts no picture, film, 3D or sound goes
+ * without one. `gate.needChain`: a test of this block itself. */
+export function chainRefusal(r, model, dir, piece, gate) {
+  if (gate?.[AUDIT_OPEN] && !gate.needChain) return null;
+  const what = mediaOf(r, model);
+  if (!what) return null;
+  const why = chainFaults(piece ? readChain(dir, piece) : null);
+  return why.length ? `a paid ${what} call is refused: ${why.join('; ')}`
+    : null;
 }

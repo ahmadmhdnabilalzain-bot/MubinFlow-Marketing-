@@ -33,7 +33,7 @@ import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
 import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake, injectedGate } from "./pre-make.mjs";
-import { auditRefusal } from "./audit-hold.mjs";
+import { auditRefusal, chainRefusal } from "./audit-hold.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
@@ -632,6 +632,9 @@ export async function gatedFetch(url, init = {}) {
   const noProxy = proxyProblem(r.provider);
   if (noProxy) fail(noProxy);
   const dir = folder(c);
+  const chainless = chainRefusal(r, meterModelOf(r), dir,
+    actionContext().pieceId, c.premake ?? injectedGate());
+  if (chainless) fail(`job ${c.job ?? "none"}: ${chainless}`);
   // a render names the pool-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {
