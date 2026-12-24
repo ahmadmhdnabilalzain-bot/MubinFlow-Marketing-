@@ -86,7 +86,7 @@ function disk(start: Record<string, string>, foldCase = false) {
     remove: async (p) => { files.delete(real(p)); },
   };
   const host = fileHost({ type: "sftp", platform: "sftp", root: "/r", ops,
-    stagingDir: "_staging", stagingGuard: [], broad: false });
+    broad: false });
   return { files, host };
 }
 const nothing = { files: [], notes: [], limits: [] };
