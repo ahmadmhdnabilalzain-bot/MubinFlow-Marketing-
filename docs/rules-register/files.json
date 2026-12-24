@@ -28152,6 +28152,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/job-temp-files.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// once a day old. A made file is never listed, nothing ",
+    "goes to storage ⏎ // a link is neither: it is never ",
+    "followed and never removed"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/job-temp-files.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/job-usage.ts",
    "rules": 1,
    "kinds": "all",
@@ -43627,11 +43641,12 @@
   },
   {
    "id": "packages/worker-service/src/disk-clean.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// - only takes, joins and renders move; a final never, ",
-    "nor anything"
+    "nor anything ⏎ /** A leftover of an interrupted write: ",
+    "removed, never stored. */"
    ],
    "check": "code",
    "evidence": [
@@ -43685,7 +43700,7 @@
   },
   {
    "id": "packages/worker-service/src/jobs.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* order's step (`again`) is never closed by giving up: it ",
@@ -43896,6 +43911,21 @@
    "words": [
     "// leaves from here). Websites are never mailed this way ",
     "(4rm)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/port-matters.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A paid order whose job has no port on this host must ",
+    "not run as"
    ],
    "check": "review",
    "reasonKey": "guidance",
