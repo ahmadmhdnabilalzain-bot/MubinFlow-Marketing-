@@ -1,5 +1,6 @@
 // What the writer of our own order is given: facts with their sources,
 // and no instruction that belongs to the website.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

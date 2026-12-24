@@ -3,6 +3,7 @@
 // is made only from its approved or edited-and-checked script; a failing
 // edit is returned and never used; makeSet is never reached. The case
 // runs under tsx in a child, on recorded stand-ins (nothing is spent).
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

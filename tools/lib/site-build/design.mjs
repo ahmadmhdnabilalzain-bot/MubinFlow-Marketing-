@@ -9,9 +9,9 @@ import { BLOCKS, blockFits, blockGuide }
 import { FOOTER_RULE, FOOTERS } from './blocks/footer.mjs';
 import { DIRECTION_RULE, DIRECTIONS } from './blocks/direction.mjs';
 
-export const SCENES = ['shader-light', 'env-scene', 'none'];
-/** The world env-scene places behind a home hero. */
-export const SCENE_WORLD = 'dunes';
+/** What may sit behind the home hero: a plain colour light, or nothing.
+ * A scene, liquid or object drawn in code is never one (5bc). */
+export const SCENES = ['shader-light', 'none'];
 export const HEROES = ['stage', 'split', 'type'];
 
 export const SYSTEM = 'You are the Web Developer of a UAE marketing '
@@ -42,8 +42,9 @@ export function systemTask(c) {
     'JSON: {"direction":"precision"|"editorial"|"cinematic",'
     + '"footer":"plain"|"index","ground":"dark"|"light",'
     + '"accent":"#hex of the palette",'
-    + `"scene":one of ${SCENES.join('|')} (the light or landscape behind `
-    + 'the home hero),"css":"site-wide CSS that gives '
+    + `"scene":one of ${SCENES.join('|')} (a colour light behind the home `
+    + 'hero; the hero itself carries a real picture, film or render),'
+    + '"css":"site-wide CSS that gives '
     + 'this concept its own character over the base classes .hero '
     + '.hero-stage .hero-split .hero-type .lede .sec .prose .show .rows '
     + '.steps .faq .statement .band .frame .device .btn .top .foot"}']

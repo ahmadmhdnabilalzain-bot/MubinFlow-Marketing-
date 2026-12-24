@@ -203,7 +203,8 @@ export function marketingToolHost(ports: MarketingToolPorts,
   options: MarketingToolOptions) {
   const opts: MarketingToolOptions = { ...options, make: {
     attempts: options.make?.attempts ?? marketingMemoryMakeAttempts(),
-    routes: options.make?.routes ?? MARKETING_MAKE_ROUTES },
+    routes: options.make?.routes ?? MARKETING_MAKE_ROUTES,
+    ...(options.make?.film ? { film: options.make.film } : {}) },
   finish: { ...options.finish, jobs: options.finish?.jobs
     ?? marketingMemoryFinishJobs() },
   lessons: options.lessons ?? marketingMemoryLessonStore(),

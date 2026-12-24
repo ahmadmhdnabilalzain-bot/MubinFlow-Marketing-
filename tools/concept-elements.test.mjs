@@ -28,16 +28,19 @@ test('an invalid or missing value is refused in words', () => {
 
 test('the writer is told the valid values of both kinds', () => {
   const n = elementNote();
-  for (const w of ['buttons', 'navigation', 'world', 'lighting',
-    'finish', 'calm', 'bold']) assert.match(n, new RegExp(w));
+  for (const w of ['buttons', 'navigation', 'calm', 'bold']) {
+    assert.match(n, new RegExp(w));
+  }
+  // no family of scenes drawn in code is offered (5bc)
+  for (const w of ['world', 'lighting', 'finish']) {
+    assert.doesNotMatch(n, new RegExp(`\\b${w}\\b`), w);
+  }
 });
 
-test('the scene kind is registered and answers by family', async () => {
+test('a scene family drawn in code picks nothing', async () => {
   const r = await pickLines({ elementFamily: 'lighting',
     elementMood: 'calm' });
-  assert.equal(r.ok, true);
-  assert.match(r.text, /scene\/lighting\.\w+ \(lighting\)/);
-  assert.doesNotMatch(r.text, /ui-elements\//);
+  assert.doesNotMatch(r.text ?? '', /scene\//);
 });
 
 test('the maker input holds only the concept family', async () => {
@@ -45,7 +48,7 @@ test('the maker input holds only the concept family', async () => {
   const cf = path.join(dir, 'c.json');
   const c = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
     layout: ['hero'], heroTreatment: 'glass', lookAndFeel: 'calm',
-    elementFamily: 'finish', elementMood: 'bold' };
+    elementFamily: 'buttons', elementMood: 'bold' };
   fs.writeFileSync(cf, JSON.stringify({ body: { landingConcepts: [c] } }));
   const order = { client: 'c', brand: { kind: 'existing' }, picks: [],
     records: [{ artifact: 'website-concept', files: [cf] }] };
@@ -54,7 +57,7 @@ test('the maker input holds only the concept family', async () => {
   const lines = r.plan.task.split('[DATA elements')[1].split('\n')
     .filter((l) => l.startsWith('- '));
   assert.ok(lines.length > 0);
-  for (const l of lines) assert.match(l, /^- scene\/finish\.\w+ \(finish\)/);
+  for (const l of lines) assert.match(l, /\(buttons\)/);
 });
 
 // the style and look kinds (gap-lib-style): optional unless the order
