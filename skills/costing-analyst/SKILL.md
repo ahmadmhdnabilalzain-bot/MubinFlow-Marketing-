@@ -112,7 +112,7 @@ Open the file the words point to, and read it to its end:
   checklists/cost-sheet-checks.md), "If the load doubles"
 - "bronze, silver, gold", "tiers", "match their price", "35% cheaper",
   "cut the price": [price ladder and cuts](frameworks/price-ladder-and-cuts.md)
-- "we have no photos", "shoot", "studio", "models", "voice-over",
+- "we have no photos", "shoot", "studio", "models",
   "drone", "no set price", "reshoot": [field-work card](
   frameworks/field-work-card.md)
 - "the client did not choose formats", "you decide": cost the plan the
@@ -200,7 +200,7 @@ Frameworks:
 - [Hybrid shoot and quotes](frameworks/hybrid-shoot-and-quotes.md):
   read for plates, quote validity, contingency and handling fees.
 - [Field-work card](frameworks/field-work-card.md): read when a piece
-  needs a shoot, models, a voice-over artist, a stylist, drone, a
+  needs a shoot, models, a stylist, drone, a
   permit, travel, printing, or a product set with extras.
 - [Run counts for services](frameworks/service-run-counts.md): read
   for logo, website and kit runs.
@@ -222,11 +222,11 @@ Template, checklist, examples:
   sheets, a 4K ask for a network that compresses it, a client count
   that moves and a flat-price ask.
 - [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a
-  net budget, options and a voice artist apart.
+  net budget, options and a voice the client asks for.
 - [Hybrid shoot](examples/hybrid-shoot-surf.md): read for plates,
   quotes with validity and the owner's fee question.
 - [Field work](examples/field-work-restaurant-jewellery.md): read for a
-  venue shoot, a voice-over and a product set with extras.
+  venue shoot and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
   period that ran over on an old sheet, split into parts;
   [part period](examples/variance-part-month.md): mid-period.

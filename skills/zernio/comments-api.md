@@ -77,7 +77,7 @@ a posting-only account cannot call these routes (see
 |-|-|-|-|
 | Instagram | yes | any on own posts | private reply |
 | Facebook | yes | any on own posts | private reply |
-| X | replies in own threads | own | event needs inbox on |
+| X | replies in own threads | own | event: see below |
 | Threads | top-level replies | own | no like |
 | TikTok | yes | own | Business app only |
 | YouTube | no | yes | approve, reject, hold |
@@ -93,10 +93,13 @@ a posting-only account cannot call these routes (see
 `comment.received` arrives on the account's webhook [S14602].
 
 - Delivered for Instagram, Facebook, Threads, YouTube, LinkedIn,
-  Bluesky, Reddit and TikTok. X does not fire it. TikTok needs the
-  Business app connection [S14602].
+  Bluesky, Reddit and TikTok. For X the pages differ (the webhook
+  page says no event, the Comments page says only with the X inbox
+  on): poll X [S14600][S14602]. TikTok needs the Business app
+  connection [S14602].
 - Instagram, Facebook, Threads and TikTok are real time; the rest
-  are polled, so minutes late [S14600][S14602].
+  are polled: minutes late, hours on a quiet YouTube or LinkedIn
+  account [S14600][S14602].
 - `id` is the dedupe key (also `X-Zernio-Event-Id`), identical on
   every retry: store it and drop repeats [S14602].
 - Fields: `comment.id`, `postId` (null for posts made outside

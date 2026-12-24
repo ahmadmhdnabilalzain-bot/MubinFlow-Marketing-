@@ -21,7 +21,7 @@ about the demo.
 - Built with: Motion scroll(), CSS animation-timeline
 - Speed: fonts preloaded first; only transform and opacity move; set
   will-change only while the title is near the viewport
-- Phone: fewer chars animated; lerp-based smooth scroll off
+- Phone: fewer chars animated
 - Arabic: split by word, never by letter; joined script breaks if
   chars are separate; reverse the stagger so it starts at the right
 - Use for: agency, launch and editorial pages with a big headline

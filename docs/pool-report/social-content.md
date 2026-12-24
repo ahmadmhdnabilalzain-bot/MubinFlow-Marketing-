@@ -20,19 +20,19 @@ measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 638 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 650 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25102 KB.
+4539 sources, 25101 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
 | craft | 1614 | 10370 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12675 KB |
+| studies | 2528 | 12674 KB |
 | review-bar | 237 | 1202 KB |
 | order-steps | 50 | 367 KB |
 
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 428 KB | 109630 |
+| make | 428 KB | 109629 |
 | review | 265 KB | 67794 |
 | plan | 230 KB | 58753 |
 | study | 553 KB | 141441 |

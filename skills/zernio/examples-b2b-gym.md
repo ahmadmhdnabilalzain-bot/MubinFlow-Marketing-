@@ -13,8 +13,8 @@ YouTube, nothing on X. The firm's page is a company page; the
 partner's own profile is not connected.
 
 **Access.** One profile `mizan` (`externalId` MZ-01). LinkedIn:
-`scopes=posting,analytics` because the client said yes to the monthly
-report; the member administers the company page, so a
+`scopes=posting,analytics` because the client agreed to read-only
+numbers for the period report; the member administers the company page, so a
 `select_organization` step follows and the right page is picked
 [S2]. A personal profile would give limited analytics [S27].
 YouTube: the channel is a Brand Account owned by the Google identity
@@ -70,7 +70,8 @@ Brief: scheduling for April 2027, four posts a week on Instagram,
 TikTok and Facebook, plus Snapchat on request. The studio runs a
 class-booking page, and its posts promote class times.
 
-**Access.** Posting only on Instagram, TikTok and Facebook. Snapchat
+**Access.** Posting and read-only numbers on Instagram, TikTok and
+Facebook. Snapchat
 has a fixed consent screen that cannot be reduced, so the client is
 told that posting-only is not possible there, and it is left out by
 default [S2][S30]. The studio's TikTok account was connected to
