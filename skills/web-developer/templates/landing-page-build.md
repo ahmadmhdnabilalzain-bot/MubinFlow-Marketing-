@@ -44,7 +44,9 @@ than leave a field empty. Event rows answer the rows of the
 - Budget: third-party requests, a count.
 - Routes covered and device classes measured.
 - Network profile (name and figures) and lab method.
-- Field-monitoring method, or "Not known:" and when it starts.
+- Field-monitoring method, or "Not known:" and when it starts (our own site; a
+  client's
+  is theirs, 4rz).
 - Exceptions to budget: each with value to the visitor, measured cost
   and fallback, or "none".
 - Baseline, target and the figure that escalates to the
@@ -98,7 +100,8 @@ than leave a field empty. Event rows answer the rows of the
 
 ## Maintenance
 - Owner of the domain, of hosting, of tags and analytics, and of the
-  CRM: each an agent id, `client` or a named person with their role,
+  CRM: each `client` or their named person with role (an agent only on our
+  own site),
   or "Not known:" and how it will be found.
 - Renewal dates: domain and certificate (YYYY-MM-DD), or "Not known:".
 - Hand-over notes: where they are and in which languages.

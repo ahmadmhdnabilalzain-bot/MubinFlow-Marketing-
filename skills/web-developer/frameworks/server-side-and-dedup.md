@@ -48,8 +48,8 @@ Rules for the agent: [judgment unless tagged]
    forbids ([consent](consent-and-data-layer.md)).
 3. Do not promise a recovery figure. Google's pages read on the
    check date state no UAE figure; measure it: send test
-   conversions for 14 days before and after, compare counts against
-   the CRM, and record the result in the `qa-report`. To measure in
+   conversions before handover, compare them with the CRM test records, and
+   record the result in the `qa-report`. To measure in
    the first real job.
 4. Ownership: the edge rule lives in the client's CDN account, so it
    is a Tier 2 change ([auto-fix limits](auto-fix-limits.md)); keep a
@@ -123,7 +123,8 @@ in Node 20+; run in a secure context only.
 3. Check dedup: send both and verify the platform's count is one. Done
    when a test conversion adds 1, not 2. For Meta read the dedup view
    in Events Manager. [judgment on screen names; they change]
-4. Compare 7 days of counts against the order system or CRM. Done
+4. Compare the test counts against the order system or CRM, and tell
+   the client how to compare a week of their own (4rz). Done
    when the gap is inside the tolerance of the
    [measurement](../../measurement/SKILL.md) pack (its server-side and
    de-duplication file) and any excess is explained.

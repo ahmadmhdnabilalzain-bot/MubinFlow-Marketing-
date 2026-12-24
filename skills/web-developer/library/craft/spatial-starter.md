@@ -24,7 +24,7 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    It shows our stand-in model, which the build refuses: put a supplied
    or generated model in its place (below).
 2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
-   (stops, palette), `src/copy.ts` (every string, both locales) and
+   (stops, palette), `src/copy.ts` (every string, chosen languages) and
    `src/styles.css` (tokens). The nine modules are plumbing and stay.
    The layout, type and story are this client's own, never the demo's
    (4tj, 4rf); change the stops and styles until it is.
@@ -36,7 +36,8 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    matches it; the build stops until both are there.
 5. Act `build`, then `site_check` at every width of the list (320, 390, 768,
    1024, 1440, 1920 px and a phone held sideways), and fix what it reports. Also
-   open the page with `?webgl=off`, `?motion=reduce` and `?lang=ar`: each must
+   open the page with `?webgl=off`, `?motion=reduce` and, where Arabic is
+   chosen, `?lang=ar`: each must
    show a composed page.
 
 The project builds with Vite base `./`, so it runs from any folder.

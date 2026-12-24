@@ -21,8 +21,8 @@ playbook sets the limits it must meet.
 
 **Trigger**: a client wants a configurator or "build your own".
 **Inputs**: brief, the option list with prices and exclusions, brand,
-photographs, a model or the CAD source, the languages (Arabic and
-English), the quote and payment path, the budget and date.
+photographs, a model or the CAD source, the languages the client
+chose, the quote and payment path, the budget and date.
 **Output**: a built, measured, accessible site with a poster rung, a
 scene rung, a beacon and a launch record.
 
@@ -39,7 +39,7 @@ scene rung, a beacon and a launch record.
    [threads and budgets](threads-and-budgets.md), section 5. Done when it is in
    the build file, with the phone profile to test named.
 3. **Map the URLs**: home, one page per product line (bike, car), a
-   page per ready-made build, quote, contact, in both languages. A
+   page per ready-made build, quote, contact, in each chosen language. A
    configuration is a state, not a URL; a ready-made build is a URL.
    Done when each URL has a title, headline and unique text.
 4. **Design the rungs first**: poster per product (frame zero of the
@@ -68,11 +68,11 @@ scene rung, a beacon and a launch record.
 10. **Run the checks** (gate below) on the emulated phone and low tier
     (no real-device tool exists; say it is emulated); record each in the
     `qa-report`.
-11. **Launch** behind the usual [staging and
-    rollback](../../frameworks/staging-and-rollback.md); keep the previous page
-    one switch away for a week.
-12. **After two weeks**: read the beacon per rung at the 75th
-    percentile; compare to the gate; fix the largest miss first.
+11. **Hand over** the zip and the set-up guide; we never put a client's
+    site live ([staging and
+    rollback](../../frameworks/staging-and-rollback.md), our own site).
+12. **No watch after delivery** (4rz): the guide tells the client how to
+    read the beacon per rung against the gate.
 
 ## Quality gate
 

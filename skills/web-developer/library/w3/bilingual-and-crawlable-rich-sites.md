@@ -43,7 +43,7 @@ both languages, with the scene on top, is ahead of the field.
       </div>
     </section>
   </main>
-  <noscript><img src="poster.svg" alt="Configured bike, front view"></noscript>
+  <noscript><img src="poster.webp" alt="Configured bike, front view"></noscript>
 </body>
 </html>
 ```
@@ -132,7 +132,7 @@ it loads only when Arabic text appears was not checked. [S724]
    named buttons.
 4. Switch to Arabic: layout, scene composition and numbers are right;
    no text is drawn inside the canvas.
-5. Search console and structured data tools show no hreflang error after launch
+5. A structured data test on the built page shows no hreflang error
    ([structured data](../../frameworks/structured-data-redirects.md)).
 
 ## Fits and does not fit

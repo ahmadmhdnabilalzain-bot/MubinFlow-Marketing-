@@ -1,7 +1,7 @@
 # Platform limits: the numbers behind a build
 
 Read 2026-12-14 from each vendor's own page. Use these before a bulk
-job, an import, a plan choice or a quote. Each row is a rule: if the
+job, an import or a plan choice. Each row is a rule: if the
 job crosses the number, change the plan, the method or the scope. A
 vendor can lower limits without notice; a 429 is the final word.
 Prices are as listed by the vendor in dollars; confirm the dirham

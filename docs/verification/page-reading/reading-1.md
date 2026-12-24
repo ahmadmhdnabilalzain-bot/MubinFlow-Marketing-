@@ -1,0 +1,642 @@
+# Page reading: unit reading-1 (skills/web-developer)
+
+Readers took the pages in parts, each from first line to last. A row per mend:
+what the page said, what it says now, the rule. A page listed by name only had
+no fault found. Pages not listed are not signed.
+
+## Mended
+
+### frameworks/motion-design.md
+
+- said: "(a product configurator, a character)"; says: "(a product configurator
+  dial)" (4qt, 4rz)
+- said: "moves to the empty-cart state (feedback) as a 30 KB dotLottie that
+  loads on first cart open."; says: "leaves the hero. The empty cart gets a
+  short loop from the film model, never vector steam (5bc), loaded on first cart
+  open." (5bc)
+
+### frameworks/navigation-speed-and-field-data.md
+
+- said: "Send each metric once to your own endpoint or analytics with a short";
+  says: "Send each metric once to the site owner's analytics, never to us on a
+  client's site (4rz), with a short" (4rz)
+- said: "and names when it will be read."; says: "and that the client reads it
+  later." (4qt, 4rz)
+
+### frameworks/open-motion-stack.md
+
+- said: "(a button that reacts, a mascot)"; says: "(a button that reacts)" (5bc,
+  5bd)
+- said: "draw (the palm trunk)"; says: "draw of the headline lettering (5bd)"
+  (5bd)
+
+### frameworks/performance-budget.md
+
+- said: "who re-measures after each release and after any tag change."; says:
+  "who re-measures before each handover, and after release on our own site only
+  (4rz)." (4rz)
+- said: "4. Re-measure in field data after two weeks of traffic; the lab number
+  is a forecast."; says: "4. The lab number is a forecast. Re-measure in field
+  data after two weeks on our own site; on a client's, hand them the method
+  (4rz)." (4rz)
+
+### frameworks/platform-limits.md
+
+- said: "an import, a plan choice or a quote."; says: "an import or a plan
+  choice." (4ro, 4qs)
+
+### frameworks/responsive-layout.md
+
+- said: "three only for cards."; says: "never a row of equal cards." (4jg)
+
+### frameworks/scroll-and-frame-budgets.md
+
+- said: "A feature that fails twice goes to a later release."; says: "A feature
+  that fails twice is made cheaper; the depth stays (5bb)." (5bb)
+
+### frameworks/server-side-and-dedup.md
+
+- said: "send test conversions for 14 days before and after, compare counts
+  against the CRM,"; says: "send test conversions before handover, compare them
+  with the CRM test records," (4qt, 4rz)
+- said: "4. Compare 7 days of counts against the order system or CRM. Done when
+  the gap"; says: "4. Compare the test counts against the order system or CRM,
+  and tell the client how to compare a week of their own (4rz). Done when the
+  gap" (4rz)
+
+### frameworks/structured-data-redirects.md
+
+- said: "then watch the Search Console report for two weeks."; says: "then tell
+  the client which Search Console report to read (4rz)." (4rz)
+
+### frameworks/token-governance.md
+
+- said: "- Compare: weekly, a script"; says: "- Compare: before each handover
+  (weekly on our own site), a script" (4qt, 4rz)
+
+### library/bar/atlas-findings.md
+
+- said: "neutral everything else."; says: "neutral everything else; a client's
+  own brand keeps its colours (4lu)." (4lu)
+
+### library/bar/showcase-study.md
+
+- said: "mono dates, hand-drawn stroke)."; says: "mono dates, hand-drawn
+  stroke). We draw no stroke by hand or code (4sf); our accent is type." (4sf)
+
+### library/craft/3d-showcase-patterns.md
+
+- said: "Glows are additive planes with a radial-gradient texture at opacity
+  0.55; flat emissive spheres looked like discs."; says: "Code draws no glow or
+  light field (5bc): the light behind the glass is a generated or rendered
+  picture." (5bc)
+- said: "in a strict CSS grid with lower-case mono labels."; says: "in a CSS
+  grid with one lead picture larger (no rows of equal cards) and lower-case mono
+  labels." (4jg)
+
+### library/craft/art-ordering.md
+
+- said: "A diagram, chart, icon, logo or words: HTML, SVG or the client's file;
+  nothing is ordered."; says: "A chart of real figures, a small menu icon or
+  words: HTML, SVG or the client's file; nothing is ordered. A logo is the
+  client's file, or a picture model's symbol made into a vector master (5be)."
+  (5be)
+
+### library/craft/cap-layoutsys.md
+
+- said: "Add six additive light shafts behind them and fog (exp, .03)."; says:
+  "Add fog (exp, .03); code draws no light shaft (5bc)." (5bc)
+
+### library/craft/gpu-studio.md
+
+- said: "an SVG you can justify as a diagram, or"; says: "an SVG chart of real
+  figures, or" (5bc, 5bd)
+
+### library/craft/layout-bidi.md
+
+- said: "Build every page so it also loads in Arabic"; says: "Where the client
+  chose Arabic, the page loads in it" (5bf)
+
+### library/craft/spatial-starter.md
+
+- said: "(every string, both locales)"; says: "(every string, chosen languages)"
+  (5bf)
+- said: "and `?lang=ar`: each must"; says: "and, where Arabic is chosen,
+  `?lang=ar`: each must" (5bf)
+
+### library/craft/study-set-3d.md
+
+- said: "the shader starter's backdrop pattern tuned to three brand colours;";
+  says: "a generated or real backdrop picture in the brand colours;" (5bc, 5bd)
+- said: "a points globe from the field recipe;"; says: "a generated or rendered
+  globe picture;" (5bc, 5bd)
+
+### library/craft/study-set-art.md
+
+- said: "PNG or SVG cut-outs;"; says: "PNG cut-outs from a picture model;" (5bc,
+  5bd)
+- said: "(generate, then trace to SVG);"; says: "(made by a picture model, kept
+  as pictures);" (5bc, 5bd)
+- said: "generated and cleaned as SVG;"; says: "generated and cleaned;" (5bc,
+  5bd)
+- said: "looped video plus flat vectors, and generated clips graded"; says:
+  "looped video and generated clips graded" (5bc, 5bd)
+
+### library/f4/ai-features.md
+
+- said: "Arabic and English: answer"; says: "Where Arabic and English are both
+  chosen: answer" (5bf)
+
+### library/f4/astro-and-svelte.md
+
+- said: "a language field for Arabic and English entries."; says: "a language
+  field for the chosen languages." (5bf)
+- said: "Arabic and English entries share one schema;"; says: "entries in each
+  chosen language share one schema;" (5bf)
+
+### library/f4/auth.md
+
+- said: "in both languages and tested in RTL."; says: "in each chosen language,
+  and tested in RTL where Arabic is one." (5bf)
+
+### library/f4/build-tools.md
+
+- said: "in one pull request, not with every feature."; says: "in one pull
+  request, not with every feature (our own site; a client's is theirs, 4rz)."
+  (4rz)
+
+### library/m13/physics-on-the-web.md
+
+- said: "pushes 40 spheres is physics; spheres that float"; says: "pushes 40
+  modelled objects is physics; objects that float" (4qt, 4rz)
+- said: "say so in the quote."; says: "say so before payment." (4ro, 4qs)
+- said: "not in a web quote;"; says: "not in a web build;" (4ro, 4qs)
+
+### library/m13/playbook-interactive-feature-to-handoff.md
+
+- said: "on a site you build or maintain."; says: "on a site you build." (4qt,
+  4rz)
+
+### library/m13/technique-choice.md
+
+- said: "Shaders and post-processing for a look no model gives:"; says: "Shaders
+  that light, bend or grade a real picture or model, never draw one (5bc):"
+  (5bc)
+- said: ""Animated logo or icon": Lottie or Rive."; says: ""Animated menu icon
+  or lettering": Lottie or Rive; a logo moves as its own vector master (5be)."
+  (5be)
+- said: "shaders only if it must react to the pointer."; says: "shaders only to
+  move particles over a real picture, never to form one (5bc)." (5bc)
+
+### library/rich/field-measurement.md
+
+- said: "Decision rule: a rich page ships"; says: "After delivery we keep no
+  watch (4rz): the readings here are for our own site; on a client's they reach
+  the client's analytics and are theirs. Decision rule: a rich page ships" (4rz)
+
+### library/rich/playbook-3d-configurator.md
+
+- said: "the languages (Arabic and English),"; says: "the languages the client
+  chose," (5bf)
+- said: "contact, in both languages."; says: "contact, in each chosen language."
+  (5bf)
+- said: "11. **Launch** behind the usual [staging and
+  rollback](../../frameworks/staging-and-rollback.md); keep the previous page
+  one switch away for a week. 12. **After two weeks**: read the beacon per rung
+  at the 75th percentile; compare to the gate; fix the largest miss first.";
+  says: "11. **Hand over** the zip and the set-up guide; we never put a client's
+  site live ([staging and rollback](../../frameworks/staging-and-rollback.md),
+  our own site). 12. **No watch after delivery** (4rz): the guide tells the
+  client how to read the beacon per rung against the gate." (4rz)
+
+### library/rich/playbook-3d-menu.md
+
+- said: "in English and `/ar/menu/<dish>/`,"; says: "in each chosen language
+  (`/ar/menu/<dish>/` for Arabic)," (5bf)
+- said: "**Beacon, checks, launch**"; says: "**Beacon, checks, handover**" (4qt,
+  4rz)
+- said: "After two weeks, read:"; says: "The client may read after two weeks (we
+  keep no watch):" (4qt, 4rz)
+
+### library/rich/playbook-scroll-story.md
+
+- said: "sentences each, in both languages,"; says: "sentences each, in each
+  chosen language," (5bf)
+- said: "**Measure and launch**"; says: "**Measure and hand over**" (4qt, 4rz)
+
+### library/tools/index.md
+
+- said: "image search, generation, editing, vectors,"; says: "generation,
+  editing," (5bc, 5bd)
+
+### library/w1/3d-engine-choice.md
+
+- said: "say the same thing, ship those"; says: "say the same thing, make no
+  turn-it object; the site still carries one of the three depths (5bb)," (5bb)
+- said: "GSAP animation and object storage"; says: "GSAP animation (we use none,
+  4dx) and object storage" (4dx)
+
+### library/w1/3d-menu-site.md
+
+- said: "the dish list with Arabic and English names,"; says: "the dish list
+  with names in the chosen languages," (5bf)
+- said: "Shiny sauces and steam are shader work, not geometry."; says: "Shine
+  comes from the model's materials; steam is a generated plate, never drawn by
+  code (5bc)." (5bc)
+- said: "start side (the left)"; says: "end side (the left)" (4qt, 4rz)
+- said: "word for word, both languages;"; says: "word for word, in each chosen
+  language;" (5bf)
+- said: "(photo menu; say so)."; says: "(photo menu, with film or stills made in
+  advance as the depth, 5bb)." (5bb)
+
+### library/w2/gsap-plugins.md
+
+- said: "Rule: a plugin that adds under 4 KB for a job the page really has is
+  cheap; MotionPath, MorphSVG and Draggable need a real feature to justify them.
+  [judgment]"; says: "Rule: we add none of them (4dx, 4ep): the weights only
+  explain a reference site; build the open twin. [judgment]" (4dx, 4ep)
+
+### library/w2/playbook-case-study.md
+
+- said: "images and copy in both languages,"; says: "images and copy in the
+  languages the client chose," (5bf)
+- said: "forward transition moves right to left."; says: "forward transition
+  moves left to right." (4qt, 4rz)
+
+### library/w2/playbook-story-scroll.md
+
+- said: "Arabic and English copy,"; says: "copy in the chosen languages," (5bf)
+- said: "real text, Arabic and English,"; says: "real text, in each chosen
+  language," (5bf)
+
+### library/w2/rive-lottie.md
+
+- said: "Neither player is on"; says: "We author no mascot, illustration, smoke
+  or logo symbol as vector shapes (5bd, 4sf): those come from the picture or
+  film models. Neither player is on" (5bd, 4sf)
+
+### library/w3/bilingual-and-crawlable-rich-sites.md
+
+- said: "src="poster.svg""; says: "src="poster.webp"" (5bc, 5bd)
+- said: "Search console and structured data tools show no hreflang error after
+  launch"; says: "A structured data test on the built page shows no hreflang
+  error" (4qt, 4rz)
+
+### library/w3/first-frame-and-gates.md
+
+- said: "read it in the field with a `PerformanceObserver` for `mark` entries.";
+  says: "read it in our test runs with a `PerformanceObserver` for `mark`
+  entries (4rz)." (4rz)
+
+### library/w3/food-and-hospitality-3d.md
+
+- said: "Menus are bilingual. The dish rail mirrors;"; says: "Where the client
+  chose Arabic, the dish rail mirrors;" (5bf)
+- said: "are HTML text in both languages"; says: "are HTML text in each chosen
+  language" (5bf)
+- said: "location and hours. Say why"; says: "location and hours; the site still
+  carries one of the three depths (5bb). Say why" (5bb)
+
+### library/w3/playbook-3d-launch-or-story-site.md
+
+- said: "copy in both languages,"; says: "copy in the chosen languages," (5bf)
+
+### library/w3/playbook-restaurant-3d-menu-site.md
+
+- said: "Arabic and English copy,"; says: "copy in the chosen languages," (5bf)
+- said: "a bilingual site in"; says: "a site in the chosen languages in" (5bf)
+
+### library/w3/playbook-showroom-configurator-site.md
+
+- said: "Arabic and English copy."; says: "copy in the chosen languages." (5bf)
+- said: "a bilingual configurator page in"; says: "a configurator page in the
+  chosen languages in" (5bf)
+
+### library/w3/playbook-studio-showcase-site.md
+
+- said: "**Arabic and English**: separate URLs, mirrored layout,"; says:
+  "**Where Arabic and English are both chosen**: separate URLs, mirrored
+  layout," (5bf)
+
+### library/w3/playbook-tech-product-page.md
+
+- said: "Arabic and English copy."; says: "copy in the chosen languages." (5bf)
+- said: "a decorative object that explains nothing is the failure mode in the
+  teardown."; says: "a decorative object that explains nothing is the failure
+  mode in the teardown. A brand or sales page still carries one of the three
+  depths (5bb): film or 3D made in advance." (5bb)
+
+### library/w3/recurring-stacks-by-site-kind.md
+
+- said: "UAE only; Arabic and right-to-left in each."; says: "UAE only; where
+  Arabic is chosen, right-to-left." (5bf)
+
+### library/w3/weight-ledger-from-teardowns.md
+
+- said: "and the client signs a written cost line (weight, what waits, what the
+  visitor sees while it loads)."; says: "and it can be skipped and holds nothing
+  back: never a screen that makes the visitor wait." (4qt, 4rz)
+
+### playbooks/assess-client-site.md
+
+- said: "only after access is granted; it adds server logs, tag configuration
+  and database health."; says: "server logs, tag settings and database health,
+  only from exports the client supplies (we hold no sign-in, 4rz)." (4rz)
+
+### playbooks/bilingual-rtl-pages.md
+
+- said: "a pen stroke drawn under or behind the verse,"; says: "(removed)" (5bc,
+  5bd)
+- said: "Here is the same drama done by word, with a drawn line under the
+  verse.""; says: "Here is the same drama done by word."" (5bc, 5bd)
+
+### playbooks/core-web-vitals.md
+
+- said: "**Ship, then wait.** Field data lags 28 days; check Search Console's
+  validation."; says: "**Ship, then wait.** Field data lags 28 days; on our own
+  site check Search Console's validation, on a client's tell them to (4rz)."
+  (4rz)
+
+### playbooks/first-screen-category-leader.md
+
+- said: "the products as a row of cards"; says: "the products as cards, one lead
+  product larger" (4jg)
+- said: "show the interface as a clean rebuilt mock-up labelled as such in the
+  brief,"; says: "ask the client for screenshots and never rebuild a screen
+  (5bd, 5bv), and use no" (5bd, 5bv)
+
+### playbooks/forms-crm-whatsapp.md
+
+- said: "alert the operations-manager after three failures."; says: "alert the
+  client's named address after three failures (our own site: the
+  operations-manager)." (4qt, 4rz)
+
+### playbooks/handover-notes.md
+
+- said: "**English only, or both languages**: both whenever the staff read
+  Arabic; otherwise English with an Arabic headline of the three things not to
+  touch."; says: "**Which language**: the ones the client chose for the order
+  (5bf), none added." (5bf)
+
+### playbooks/hero-first.md
+
+- said: "a rendered hero in both languages"; says: "a rendered hero in each
+  chosen language" (5bf)
+- said: "390 and 1440 px in both languages."; says: "390 and 1440 px in each
+  chosen language." (5bf)
+- said: "(phone and desktop, both languages)"; says: "(phone and desktop, each
+  language)" (5bf)
+
+### playbooks/integrations-more.md
+
+- said: "(confirmations, reminders, replies)"; says: "(confirmations,
+  reminders)" (4qt, 4rz)
+- said: "confirmations, reminders and replies only."; says: "confirmations and
+  reminders only; the client's own people reply." (4qt, 4rz)
+- said: "we only wire the client's own account. It owns the lists. A flow";
+  says: "we set up no flow. The client's own account owns the lists; advise that
+  a flow" (4qt, 4rz)
+
+### playbooks/integrations.md
+
+- said: "runs on our server with the private token"; says: "runs on the client's
+  server with the private token" (4qt, 4rz)
+
+### playbooks/iterate-from-data.md
+
+- said: "Recordings of 20 sessions show"; says: "The field error counts and a
+  blind run on test data show" (4qt, 4rz)
+
+### playbooks/landing-page-build.md
+
+- said: "or a clean template on the client's existing platform"; says: "or a
+  page designed for them (4tj) on the client's existing platform" (4tj)
+- said: "When the client has released it (or a standing release covers it),
+  smoke test, watch for 60 minutes, and tell the ppc-specialist the URL is
+  live."; says: "Hand over the zip and guide; the client puts it live (4rz).
+  Tell the ppc-specialist the URL once the client reports it." (4rz)
+
+### playbooks/no-code-and-cms-builds.md
+
+- said: "**Build mobile first, then Arabic** as a real second locale, not a
+  translated copy."; says: "**Build mobile first, then any second chosen
+  language** as a real locale, not a translated copy." (5bf)
+- said: "design and code changes go through you."; says: "a later design or code
+  change is a new order (4rz)." (4rz)
+- said: "Configure a template when 80% of the page matches an existing one and
+  staff must edit often."; says: "Reuse an existing section when it fits and
+  staff must edit often; never sell a ready-made template as the site (4tj)."
+  (4tj)
+- said: "lock global styles, audit quarterly."; says: "lock global styles and
+  tell the client how to check them." (4qt, 4rz)
+
+### templates/blender-products-starter/LICENCE.md
+
+- said: "are invented; no real brand or figures."; says: "are invented; no real
+  brand or figures. They are build-test stand-ins and never ship (5bc, 5bd)."
+  (5bc, 5bd)
+
+### templates/kinetic-starter/README.md
+
+- said: "change only the content and brand tokens:"; says: "keep only the
+  plumbing; layout, type and story are the client's own (4tj). Edit:" (4tj)
+
+### templates/landing-page-build.md
+
+- said: "and when it starts."; says: "and when it starts (our own site; a
+  client's is theirs, 4rz)." (4rz)
+- said: "CRM: each an agent id, `client` or a named person with their role,";
+  says: "CRM: each `client` or their named person with role (an agent only on
+  our own site)," (4qt, 4rz)
+
+### templates/qa-report.md
+
+- said: "Tested where: staging or live."; says: "Tested where: staging or live
+  (live: our own site only)." (4qt, 4rz)
+
+### tools.md
+
+- said: "under [auto-fix limits](frameworks/auto-fix-limits.md)."; says: "under
+  [auto-fix limits](frameworks/auto-fix-limits.md), on our own site; on a
+  client's, the client publishes (4rz)." (4rz)
+- said: "## WordPress"; says: "## WordPress These commands run on our own site
+  or a copy the client gives us, never on a client's live site (4rz); the same
+  holds for Shopify below." (4rz)
+- said: "a motion designer makes the file;"; says: "the file is supplied by the
+  client or made as film by the film models;" (4qt, 4rz)
+
+### uae.md
+
+- said: "weekend alerts need a named owner (an agent or a client contact).";
+  says: "on a client's site, weekend alerts go to the client's own named person
+  (4rz)." (4rz)
+
+## Read, no fault found
+
+- frameworks/frontend-feasibility.md
+- frameworks/gsap-to-open-map.md
+- frameworks/headless-and-spa.md
+- frameworks/html-css-foundations.md
+- frameworks/locale-routing-and-i18n.md
+- frameworks/media-and-fonts.md
+- frameworks/never-ship-may-bend.md
+- frameworks/premium-brand-sites.md
+- frameworks/prerender-and-passkeys.md
+- frameworks/scene-craft-techniques.md
+- frameworks/scene-fallbacks-and-rtl.md
+- frameworks/security-basics.md
+- frameworks/staging-and-rollback.md
+- frameworks/studied-sites.md
+- frameworks/style-materials.md
+- frameworks/ux-writing-and-content.md
+- frameworks/video-led-pages.md
+- library/bar/atlas-eleken-2.md
+- library/bar/atlas-eleken.md
+- library/bar/atlas-lapa-2.md
+- library/bar/atlas-lapa-3.md
+- library/bar/atlas-lapa.md
+- library/bar/index.md
+- library/craft/3d-gaussian-splats.md
+- library/craft/3d-gltf-animation.md
+- library/craft/3d-gltf-assets.md
+- library/craft/3d-materials.md
+- library/craft/3d-object-craft.md
+- library/craft/3d-performance-tier.md
+- library/craft/3d-portrait-fit.md
+- library/craft/3d-poster-fallback.md
+- library/craft/3d-postprocessing.md
+- library/craft/3d-scroll-scene.md
+- library/craft/3d-studio-look.md
+- library/craft/cap-blender-export.md
+- library/craft/cap-blender-model.md
+- library/craft/cap-camera.md
+- library/craft/cap-depth.md
+- library/craft/cap-gpgpu-assemble.md
+- library/craft/cap-gpgpu-field.md
+- library/craft/cap-imagery.md
+- library/craft/cap-kinetic.md
+- library/craft/cap-perf.md
+- library/craft/cap-scrollseq-webcodecs.md
+- library/craft/cap-scrollseq.md
+- library/craft/cap-shaders.md
+- library/craft/cap-transitions-routers.md
+- library/craft/cap-transitions.md
+- library/craft/css-anchor-positioning.md
+- library/craft/css-sizing-text.md
+- library/craft/layout-beats.md
+- library/craft/layout-motion.md
+- library/craft/layout-phone.md
+- library/craft/layout-screens.md
+- library/craft/layout-states.md
+- library/craft/layout-techniques.md
+- library/craft/layout-tokens.md
+- library/craft/layout-type-signature.md
+- library/craft/licence-traps.md
+- library/craft/review-loop.md
+- library/craft/study-set-type.md
+- library/craft/study-set.md
+- library/craft/svg-for-sites.md
+- library/floor/guidelines-hardware.md
+- library/floor/guidelines-health.md
+- library/floor/guidelines-industrial.md
+- library/floor/guidelines-law.md
+- library/floor/guidelines-logistics.md
+- library/floor/guidelines-property.md
+- library/floor/guidelines-travel-tourism.md
+- library/floor/index.md
+- library/floor/interiors-architecture.md
+- library/floor/logistics.md
+- library/floor/software-2.md
+- library/floor/software-4.md
+- library/j10/award-jury-model.md
+- library/j10/edge-caching.md
+- library/j10/index.md
+- library/j10/screen-reader-tests.md
+- library/j10/secrets-and-config.md
+- library/legal/cookies.md
+- library/legal/index.md
+- library/legal/privacy.md
+- library/legal/terms.md
+- library/m13/example-gallery-sound.md
+- library/m13/example-showroom-ar.md
+- library/m13/fluid-type-and-fonts.md
+- library/m13/index.md
+- library/m13/js-modules-and-client-data.md
+- library/m13/web-audio.md
+- library/rich/accessibility-3d-motion.md
+- library/rich/fonts-arabic-english.md
+- library/rich/index.md
+- library/rich/loading-order.md
+- library/rich/search-visibility.md
+- library/rich/threads-and-budgets.md
+- library/tools/install-allowlist.md
+- library/tools/media-render.md
+- library/tools/shot-source.md
+- library/tools/site-check.md
+- library/tools/site-look.md
+- library/tools/site-speed.md
+- library/tools/site-survey.md
+- library/tools/site-workspace.md
+- library/tools/web-capture.md
+- library/tools/web-read.md
+- library/w1/3d-camera-and-picking.md
+- library/w1/3d-compression-2026.md
+- library/w1/3d-configurator-site.md
+- library/w1/3d-gltf-pipeline.md
+- library/w1/3d-post-and-budgets.md
+- library/w1/3d-r3f-patterns.md
+- library/w1/3d-shaders-glsl-tsl.md
+- library/w1/3d-three-core.md
+- library/w1/index.md
+- library/w1/our-effects-library.md
+- library/w1/repos-w1.md
+- library/w1/shadcn-base-layer.md
+- library/w2/css-scroll-vt.md
+- library/w2/cursor-micro.md
+- library/w2/gsap-core.md
+- library/w2/index.md
+- library/w2/open-twins.md
+- library/w2/page-transitions.md
+- library/w2/repos-w2.md
+- library/w2/scroll-recipes.md
+- library/w2/scroll-sequence.md
+- library/w2/smooth-scroll.md
+- library/w2/timing-easing.md
+- library/w2/type-and-arabic.md
+- library/w3/idea-patterns-from-the-best.md
+- library/w3/index.md
+- library/w3/probe-a-site.md
+- library/w3/repos-w3.md
+- library/w3/showroom-and-configurator-choices.md
+- playbooks/automated-ux-checks.md
+- playbooks/design-to-dev-handoff.md
+- playbooks/domains-dns-hosting.md
+- playbooks/eight-widths.md
+- playbooks/host-and-domain-setup.md
+- playbooks/measure-in-sandbox.md
+- sources.md
+- templates/assessment-website.md
+- templates/blender-products-starter/README.md
+- templates/cap-aiux-starter/LICENCE.md
+- templates/cap-aiux-starter/README.md
+- templates/cap-camera-starter/README.md
+- templates/cap-depth-starter/LICENCE.md
+- templates/cap-depth-starter/README.md
+- templates/cap-gpgpu-starter/README.md
+- templates/cap-perf-starter/README.md
+- templates/cap-scrollseq-starter/LICENCE.md
+- templates/cap-scrollseq-starter/README.md
+- templates/cap-transitions-starter/LICENCE.md
+- templates/cap-transitions-starter/README.md
+- templates/domgl-starter/LICENCE.md
+- templates/domgl-starter/README.md
+- templates/imagery-starter/LICENCE.md
+- templates/imagery-starter/README.md
+- templates/imagery-starter/assets/generated/README.md
+- templates/kinetic-starter/LICENCE.md
+- templates/micro-starter/LICENCE.md
+- templates/spatial-starter/README.md
+- templates/website-build.md
+- templates/website-motion.md
+- w2-index.md
+- w4-index.md
