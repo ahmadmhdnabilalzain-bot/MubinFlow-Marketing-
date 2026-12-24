@@ -73,6 +73,9 @@ Pointed to, never restated: loudness targets and mixing
     5be). Grey blocking that only plans a camera, never shown, stays.
     Where a file here builds a shape by script (bottle, tower, gem, car,
     mascot), use it for a test or a camera plan only.
+13. Frame rate: 24 fps is for cinematic film only; all other movement
+    is 30 to 60 new frames a second (`LEDGER.md` 5ai). Where a file's
+    loop, sting or turntable example says 24 or 25, build it at 30.
 
 ## Definition of done
 

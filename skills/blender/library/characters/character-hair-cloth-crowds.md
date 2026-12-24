@@ -31,7 +31,8 @@ cost in [render-engines-and-cost.md](../../render-engines-and-cost.md).
   strands, because nobody sees them.
 - A hero closeup with hair: fits strand curves with Principled Hair; does not
   fit cards, because they show at 100 per cent.
-- A long hem (never Emirati dress on a generated person): fits cloth simulation on the lower half;
+- A long hem (never Emirati dress on a generated person): fits cloth
+  simulation on the lower half;
   does not fit a rig alone, because it will not swing.
 - A tight uniform: fits body weights; does not fit cloth, because it adds cost
   and no motion.
