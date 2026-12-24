@@ -42390,9 +42390,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:267",
+   "id": "org/video-paths.json:272",
    "file": "org/video-paths.json",
-   "line": 267,
+   "line": 272,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -42403,9 +42403,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:272",
+   "id": "org/video-paths.json:277",
    "file": "org/video-paths.json",
-   "line": 272,
+   "line": 277,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -42416,9 +42416,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:357",
+   "id": "org/video-paths.json:362",
    "file": "org/video-paths.json",
-   "line": 357,
+   "line": 362,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""
