@@ -23,8 +23,8 @@ async function gather(spec: WalkInSpec, from: string, out: string) {
   const pictures: Record<string, string> = {};
   const local = async (file: string): Promise<string> => {
     const name = `screens/${path.basename(file)}`;
-    await copyFile(path.join(from, file), path.join(out, name));
-    pictures[name] = await dataUrl(path.join(from, file));
+    await copyFile(path.resolve(from, file), path.join(out, name));
+    pictures[name] = await dataUrl(path.resolve(from, file));
     return name;
   };
   const leaves = [];
@@ -57,7 +57,7 @@ export async function buildWalkIn(dataFile: string,
   const read = parseWalkIn(JSON.parse(await readFile(dataFile, "utf8")));
   await mkdir(path.join(out, "screens"), { recursive: true });
   const { spec, pictures } = await gather(read, from, out);
-  const model = (await readFile(path.join(from, read.model)))
+  const model = (await readFile(path.resolve(from, read.model)))
     .toString("base64");
   await writeFile(path.join(out, "index.html"), wrapLines(html(spec)));
   await writeFile(path.join(out, "assets.js"),

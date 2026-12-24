@@ -50,7 +50,8 @@ async function leafOf(root: Object3D, i: number, url: string,
     new MeshBasicMaterial({ map, toneMapped: false }));
   screen.position.z = 0.002;
   mark.add(screen);
-  return { group, screen, recess: mark.userData.h as number, home: group.position.clone(),
+  return { group, screen, recess: mark.userData.h as number,
+    home: group.position.clone(),
     yaw: group.rotation.y,
     surface: surfaceOf(screen, size.width, size.height) };
 }

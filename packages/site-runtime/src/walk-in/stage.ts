@@ -164,13 +164,13 @@ export async function createStage(o: StageOptions) {
     enter(leaf: number, rect: Rect, instant: boolean): Promise<void> {
       facing = leaf; hovered = null; inside = false;
       return new Promise((done) => {
-        trip = { leaf, t: instant ? 1 : trip?.t ?? 0, dir: 1,
+        trip = { leaf, t: instant || o.calm ? 1 : trip?.t ?? 0, dir: 1,
           end: end(leaf, rect), done };
         wake();
       });
     },
     leave(leaf: number, rect: Rect): Promise<void> {
-      const from = trip ? trip.t : 1;
+      const from = o.calm ? 0 : trip ? trip.t : 1;
       inside = false;
       return new Promise((done) => {
         trip = { leaf, t: from, dir: -1, end: end(leaf, rect), done };
