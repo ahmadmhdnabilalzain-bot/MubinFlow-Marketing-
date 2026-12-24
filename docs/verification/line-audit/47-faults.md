@@ -46,3 +46,29 @@ Line numbers are those of the text as read.
   asked to measure from a UAE mobile, check from two networks and send a
   test mail; we cannot, so field data and the client's own check and
   message.
+
+## Playbooks, E to P
+
+- skills/web-developer/playbooks/forms-crm-whatsapp.md:47:
+  gate asked for a screen-reader announcement; none can be run, so the
+  accessibility tree.
+- skills/web-developer/playbooks/handover-notes.md:71:
+  assumed we maintain client sites with access we never take; reworded.
+- skills/web-developer/playbooks/host-and-domain-setup.md:54:
+  read as the agent sending a test mail; the client sends it.
+- skills/web-developer/playbooks/monitor-and-maintain.md:9:
+  set up monitoring and rollbacks on client sites we never sign in to; now
+  our own site, advice for clients.
+- skills/web-developer/playbooks/no-dead-ends.md:42:
+  offered Stripe as a client shop second route; Stripe is our billing only
+  (4rj).
+- skills/web-developer/playbooks/no-dead-ends.md:67:
+  refunds and terms left to the account manager and managing director; the
+  owner's terms are final.
+- skills/web-developer/playbooks/no-dead-ends.md:90:
+  price and terms sent to the managing director to settle; they are the
+  owner's.
+- skills/web-developer/playbooks/pre-launch-qa.md:67:
+  asked to open phone apps; now check the link targets.
+- skills/web-developer/playbooks/pre-launch-qa.md:89:
+  asked for a screen-reader check by script; no such tool exists.
