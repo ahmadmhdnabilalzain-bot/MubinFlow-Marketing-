@@ -108,6 +108,12 @@ the walk-in:
 2fSHW2wf5vguEizvWB, `claude/w-walk-in`. He chose "live 3d"
 (5bt). Nothing waits on him; next he tries the opening.
 
+11:37Z: he asked what the agents would have done in 3D without his idea.
+Found: no step plans live 3D. The build may only choose a ready light or
+a ready landscape (`SCENES` in `tools/lib/site-build/design.mjs`) and
+opens no 3D guide. Being mended for every client by 2dA6Ng8JydKWHCLXun,
+`claude/w-live-3d-step` (120 min).
+
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. DONE at 11:01Z: `node tools/line-audit.mjs status` exits 0 on
