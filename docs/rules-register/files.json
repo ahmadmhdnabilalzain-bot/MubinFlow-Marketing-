@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "> WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 ",
-    "dollars at most); ⏎ The owner must never repeat himself ",
-    "(4zr). Everything he said and decided"
+    "> NEVER file a new entry `lead` when it binds client work. ",
+    "⏎ > dialect only when asked (4rh, 4um), Arabic posts and ",
+    "ads only when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16896,6 +16896,271 @@
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
     "\"First concepts must arrive in 2 to 3 minutes after\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1.json",
+   "rules": 9,
+   "kinds": "all",
+   "words": [
+    "\"2 UAE working days. Brief, website, logo, payment: ",
+    "never\", ⏎ \"Packs add: silence never approves for a ",
+    "regulated client. That\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-01.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) Buy at cost, and two attempts at most\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-02.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) What the media agents must master\", ⏎ \"(no ",
+    "quote) A field is a speciality and a grade, never a..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-04.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"and we will never generate 4k media unless c..\", ⏎ \"Weak ",
+    "quality is strictly forbidden. We are b..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-05.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"We don't do trial and error. ... It has to b..\", ⏎ \"you ",
+    "don't have to keep on writing a lot of m..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-06.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"what the client must give\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-07.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"packages/site-check/src/never.ts\", ⏎ \"we don't have VAT\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-08.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"If they don't understand the type of busines..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-09.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do the runs only when you are 100% sure ther..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-10.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"from now on never generate or build for me a..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-11.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"(no quote) Owner, amends 4ph: the intake agent never ",
+    "sh..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-12.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"No, we don't host. In case someone doesn't h..\", ⏎ \"if a ",
+    "client refuses to approve after the 7 d..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-13.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "[\"4sc\",\"2026-12-20\",\"at least something like ",
+    "this\",\"-\",0,\"\",\"none\"], ⏎ \"100 THINGS TOP BRANDS NEVER DO ",
+    "IN SEO & GEO ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-14.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"We don't do marketing campaigns for emails ...\", ⏎ \"Don't ",
+    "put any cap on anything now. Anything ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-15.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"I don't mind if you send one Fable subsessio..\", ⏎ \"Leave ",
+    "them for later. Don't exclude them tot..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-16.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"Questions will never be worded exactly. Keep..\", ⏎ ",
+    "\"Remove the spending cap. I don't want the wo..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-17.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"don't focus on Arabic. If there's one screen..\", ⏎ \"I ",
+    "don't mind if you use Muse 2 as well, and ..\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/owner-1/entries-18.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"all animation in general must be 30 fps at l..\","
    ],
    "check": "review",
    "reasonKey": "guidance",
