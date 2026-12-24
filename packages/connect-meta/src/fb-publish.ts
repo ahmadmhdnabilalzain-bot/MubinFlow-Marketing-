@@ -149,7 +149,7 @@ async function reel(c: Cx): Ans<Done> {
 /** Publishes one post to the Page; resumes from the steps noted. */
 export async function fbPublish(ctx: MetaCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, p.rateClass);
+  ctx = classed(ctx, p.rateClass, p.holds);
   const c: Cx = { ctx, client, token: s.pageToken, page: s.page, steps, x,
     p, w: { client, platform: "facebook" } };
   const k = p.kind, first = p.media[0];
