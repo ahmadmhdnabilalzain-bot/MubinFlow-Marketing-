@@ -76,3 +76,11 @@
 - evals/marketing-strategist/scenarios-bar.md
   Line: B8. Said: "prepare the Account Manager for the meeting".
   Now: prepare the written reply. Why: no meetings with clients.
+- evals/media-generation/d57-questions.md
+  Line: Q21. Said: answer generates a music bed for a client with no hold.
+  Now: adds that no client piece until the plan covers agency use. Why:
+  RULINGS music plan; none yet.
+- evals/media-generation/rubric.md
+  Line: S10. Said: level 3 lacks the music hold.
+  Now: says no generated music reaches a client piece until the plan. Why:
+  RULINGS music plan; none yet.
