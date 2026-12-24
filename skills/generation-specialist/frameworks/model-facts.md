@@ -24,12 +24,12 @@ code holds costs and returns an estimate per exact request.
   extend; 4 to 30 s; 720p only; image to video takes a start picture, no end
   frame (in reference to video a picture can be named as the opening
   keyframe); up to 20 pictures, 5 videos and 5 audio files as references.
-  The cheaper per second, so the default only where a person's realism is
-  not in question; each shot's model comes from kept results (5av).
+  The cheaper per second; each shot's model is chosen from kept results, else
+  one small test (5av).
 - Happy Wan: text and image to video, first and last frame, references,
   native sound, edit, extend and 1080p; 2 to 45 s; up to 50 pictures, 10
   videos and 10 audio files as references. Chosen when a shot needs an
-  end frame, 1080p, or a clip over 30 s.
+  end frame or runs over 30 s, or when kept results favour it.
 - UGC, influencer and shoot orders are held (`LEDGER.md` 4so); other
   film is made as planned.
 

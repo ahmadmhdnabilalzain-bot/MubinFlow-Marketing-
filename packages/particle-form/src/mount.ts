@@ -1,6 +1,9 @@
 // Put a formed shape on a canvas. The pointer scatters it and it flows
 // home. Reduced motion draws the formed shape once and nothing moves.
 // The loop sleeps when the shape is at rest or scrolled out of view.
+import {
+  nextFrame, stopFrame, share, onStep,
+} from "../../../tools/lib/governor.mjs";
 import { drawForm } from "./draw";
 import type { FormShape } from "./form";
 import { createSim, type SimOptions } from "./sim";
@@ -28,9 +31,14 @@ const reducedNow = () => typeof matchMedia === "function"
 export function mountParticleForm(canvas: HTMLCanvasElement,
   shape: FormShape, o: MountOptions = {}): FormHandle {
   const ctx = canvas.getContext("2d");
-  const dpr = Math.min(globalThis.devicePixelRatio || 1, o.dprCap ?? 2);
-  canvas.width = Math.round(shape.width * dpr);
-  canvas.height = Math.round(shape.height * dpr);
+  const full = () => Math.min(globalThis.devicePixelRatio || 1,
+    o.dprCap ?? 2);
+  const size = (share_: number) => {
+    canvas.width = Math.round(shape.width * full() * share_);
+    canvas.height = Math.round(shape.height * full() * share_);
+  };
+  size(share());
+  const dpr = full() * share();
   canvas.style.width = `${shape.width}px`;
   canvas.style.height = `${shape.height}px`;
   canvas.style.touchAction = "pan-y";
@@ -43,6 +51,8 @@ export function mountParticleForm(canvas: HTMLCanvasElement,
     width: shape.width, height: shape.height };
   let ptr: Pt | null = null, raf = 0, last = 0, visible = true, dead = false;
   const draw = () => { if (ctx) drawForm(ctx, sim, style); };
+  // a step down draws fewer pixels
+  const unstep = onStep((s) => { size(s); style.dpr = full() * s; draw(); });
 
   const frame = (t: number) => {
     raf = 0;
@@ -53,7 +63,7 @@ export function mountParticleForm(canvas: HTMLCanvasElement,
     if (ptr || !sim.settled()) wake(); else last = 0;
   };
   function wake() {
-    if (!raf && !still && visible && !dead) raf = requestAnimationFrame(frame);
+    if (!raf && !still && visible && !dead) raf = nextFrame(frame);
   }
   const local = (e: PointerEvent): Pt => {
     const r = canvas.getBoundingClientRect();
@@ -86,7 +96,7 @@ export function mountParticleForm(canvas: HTMLCanvasElement,
       running: raf !== 0 }),
     pointer: (p) => { if (!still) { ptr = p; wake(); } },
     dispose: () => {
-      dead = true; cancelAnimationFrame(raf); raf = 0;
+      dead = true; unstep(); stopFrame(raf); raf = 0;
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerdown", move);
       for (const k of ["pointerleave", "pointercancel", "pointerup"]) {

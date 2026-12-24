@@ -67,7 +67,7 @@ past test records, the decision and its owner.
 - **A series steps after a setting change** (attribution window,
   conversion definition, consent mode). Do not infer the cause from
   the shape: pull the same dates twice, from the source, on two days,
-  and run `node skills/marketing-analyst/scripts/pull-checks.mjs
+  and apply by reading `skills/marketing-analyst/scripts/pull-checks.mjs
   compare` with the tolerance quoted from the shared table (the
   platform export row of "Tolerances" in the measurement pack's
   data-quality checklist). If older dates moved, the history restates

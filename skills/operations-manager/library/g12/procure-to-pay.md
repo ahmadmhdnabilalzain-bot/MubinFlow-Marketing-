@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Read when buying anything, paying a supplier or freelancer, or chasing
+Read when buying anything, paying a supplier, or chasing
 a client. Tax treatment of a purchase is confirmed by the adviser. This
 is not legal advice.
 
@@ -27,7 +27,7 @@ Depart: lower the limits where fraud risk is high or budgets are tight
 1. Request: what, why, cost, which client or overhead, alternative
    (free or open-source option considered).
 2. Approve and issue a purchase order number.
-3. Receive: delivery proof; for freelancers, the accepted deliverable.
+3. Receive: delivery proof; for services, the accepted deliverable.
 4. Invoice: a valid tax invoice if the supplier is VAT registered
    (see UAE tax); three-way match.
 5. Pay: weekly run, by due date, from a payment file approved by a

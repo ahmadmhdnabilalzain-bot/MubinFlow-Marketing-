@@ -38,7 +38,7 @@ analytics; the workspace's account count (for cost).
    ([pricing](pricing-and-cost.md)).
 4. **Build the plan JSON.** One row per platform entry: time,
    `customContent`, media with size and length, key. Done when
-   `node skills/zernio/scripts/check-zernio-plan.mjs plan.json`
+   `skills/zernio/scripts/check-zernio-plan.mjs plan.json`
    prints no error.
 5. **Upload media once.** Presign, put, keep the `publicUrl` with the
    piece's sign-off record ([media](media-and-uploads.md)). Done when

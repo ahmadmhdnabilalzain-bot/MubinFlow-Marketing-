@@ -16,7 +16,7 @@ d("a shot on the studio", () => {
     const f = await media.renderPiece(CLIENT, { piece: "s1",
       route: "shot", source, mode: "final" });
     const o = await expectRendered(files, f, "final");
-    expect(o.measures.frameRate).toBeCloseTo(10, 0);
+    expect(o.measures.frameRate).toBeCloseTo(24, 0);
   }, 300_000);
 
   it("refuses a model the engine would draw from shapes", async () => {

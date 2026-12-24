@@ -4,6 +4,7 @@
 // document, or an article link with its own title and thumbnail. The
 // post goes out PUBLIC on the main feed; LinkedIn's pages show no
 // way to schedule one, so a post goes when this is called.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { isPost, send, type Ans } from "./api";
@@ -93,6 +94,7 @@ const KINDS = ["text", "image", "carousel", "infographic",
 /** Publishes one post; resumes from the steps noted. */
 export async function liPublish(ctx: LiCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, p.rateClass);
   if (!KINDS.includes(p.kind)) return no(`LinkedIn: no page read shows `
     + `how to publish "${p.kind}"`);
   if (p.platformFields.privacy !== undefined

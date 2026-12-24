@@ -18,7 +18,7 @@ of the agency's own records (release level, LEDGER 4a).
 **Inputs:** signed contract and its term, exit and data clauses
 (counsel reads them, not operations); `access-checklist`;
 `access-management` inventory; tool inventory; `task-log`; automations
-list; `freelancer-roster`; billing status.
+list; billing status.
 
 **Output:** an offboarding plan with dates and owners, a handback record
 the client signs, an access-removal log, a deletion list awaiting
@@ -93,9 +93,9 @@ release, and an exit review.
    held for the client, including service accounts, the same day access
    ends (see [access management](../frameworks/access-management.md)).
    Vault items are archived, not deleted, until release.
-7. **Freelancers and vendors.** Remove any freelancer from the client's
-   assets and the shared drive; settle payments through the usual route
-   (see [vendors](vendors-freelancers.md)).
+7. **Vendors.** Remove any vendor's access to the client's assets and
+   the shared drive; settle payments through the usual route (see
+   [vendors](vendors.md)).
 8. **Tools and money.** Cancel seats and subscriptions bought for this
    client at the right notice date (see
    [tool governance](tool-governance.md)); final invoice and unpaid

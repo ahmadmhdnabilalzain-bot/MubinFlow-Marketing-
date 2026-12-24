@@ -34,8 +34,8 @@ clients (or "unknown").
    For Arabic follow [RTL](rtl-email-build.md); for access follow
    [accessible email](accessible-email.md).
 4. **Compile and pin.** Record the tool version and the command.
-5. **Run the check script** on the output and fix each item:
-   `node skills/crm-email-specialist/scripts/email-check.mjs out.html`.
+5. **No gate reads the HTML**: apply this script by reading it, item by item:
+   `skills/crm-email-specialist/scripts/email-check.mjs out.html`.
 6. **Test send** through the live path to the seed set
    ([placement](inbox-placement-tests.md)); read headers and the
    one-click pair on a saved message.

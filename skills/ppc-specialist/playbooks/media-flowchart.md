@@ -6,8 +6,8 @@ plan: a buyer cannot read it against the calendar.
 
 ## Inputs
 
-Signed strategy and budget (one forecast: [strategist](
-../../marketing-strategist/SKILL.md): one forecast),
+Signed strategy and budget (one forecast: strategist (
+`../../marketing-strategist/SKILL.md`): one forecast),
 launch dates, markets, creative-ready dates, the pause list.
 
 ## The one-page flowchart

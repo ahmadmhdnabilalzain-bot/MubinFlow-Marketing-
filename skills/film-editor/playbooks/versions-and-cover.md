@@ -80,7 +80,7 @@ ceilings; the titles; the cover candidates.
 ## Worked example: safe name rule
 
 Invented: Asir Juice Bar, Dubai, a 12-second loop for a mall screen
-that plays at 25 fps, 1080 x 1920. The source loop is 24 fps. The
+that plays at 30 fps, 1080 x 1920. The source loop is 24 fps. The
 client's file list:
 
 ```

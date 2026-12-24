@@ -135,21 +135,6 @@
       "inProduct": false
     },
     {
-      "id": "freelancer-roster",
-      "name": "Freelancer roster",
-      "owner": "operations-manager",
-      "basedOn": null,
-      "mustState": [
-        "named freelancers",
-        "rate",
-        "monthly hour limit",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": false
-    },
-    {
       "id": "test-programme",
       "name": "Test programme",
       "owner": "cro-specialist",

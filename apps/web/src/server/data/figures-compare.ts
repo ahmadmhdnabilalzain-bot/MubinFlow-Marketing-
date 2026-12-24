@@ -7,6 +7,7 @@ import { MARKETING_DAY_FIGURES, type MarketingDayFigure }
   from "@payroll/contract";
 import {
   marketingChangeTone, marketingComparePeriods, marketingPacingRecords,
+  marketingSeasonsOver,
 } from "@payroll/engine/marketing";
 import type { CompareCard, PacingCard, Span } from "../../client/figures";
 import { dayPlus, type Loaded } from "./figures-load";
@@ -14,6 +15,13 @@ import { dayPlus, type Loaded } from "./figures-load";
 const hasData = (l: Loaded, platform: string, f: MarketingDayFigure,
   from: string) => (l.days.get(platform) ?? []).some((d) => d.state
   === "read" && d.day >= from && typeof d.figures?.[f] === "number");
+
+/** The seasons the compared days touch, where a figure moved. */
+const seasonsOf = (direction: CompareCard["direction"],
+  now: { from: string; to: string }): CompareCard["seasons"] =>
+  direction === "rose" || direction === "fell"
+    ? marketingSeasonsOver(now.from, now.to).map((s) => ({ id: s.id,
+      days: s.days, estimate: s.estimate })) : [];
 
 /** Each figure with data, per platform: now beside before. */
 export function compareCards(l: Loaded, today: string,
@@ -28,7 +36,8 @@ export function compareCards(l: Loaded, today: string,
         direction: c.direction, tone: marketingChangeTone(c.direction),
         now: c.now.value, previous: c.previous.value, change: c.change,
         changePct: c.changePct, daysNow: c.now.days,
-        daysPrevious: c.previous.days, minDays: c.minDays });
+        daysPrevious: c.previous.days, minDays: c.minDays,
+        seasons: seasonsOf(c.direction, c.now) });
     }
   }
   return out;

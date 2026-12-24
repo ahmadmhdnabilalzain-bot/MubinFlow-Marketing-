@@ -622,7 +622,7 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"e0be60bdac",
+   "hash":"311725ace1",
    "tags":[
    "shot","real","attempts","content","generated","smart","tool","arabic"
   ],"sections":[
@@ -723,7 +723,7 @@
   ]},
   {"file":
    "colour-accessibility.md",
-   "hash":"94722e7a0b",
+   "hash":"7a868f9d17",
    "tags":[
    "text","palette","colour","pairs","teal","contrast","fails","ratio"
   ],"sections":[
@@ -1114,7 +1114,7 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"cc458d26f5",
+   "hash":"a19c1ac2bf",
    "tags":[
    "client","plan","scope","budgets","location","real","refused","effort"
   ],"sections":[
@@ -1137,7 +1137,7 @@
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"c81bea8c63",
+   "hash":"9f31ce00cc",
    "tags":[
    "reserve","parts","scope","cropped","open","cut-down","film","plan"
   ],"sections":[
@@ -1240,7 +1240,7 @@
   ]},
   {"file":
    "render-plan-review.md",
-   "hash":"101147153e",
+   "hash":"3b150d93b4",
    "tags":[
    "defaults","codec","file","frames","render","audio","check","remotion"
   ],"sections":[
@@ -1376,7 +1376,7 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"882a621006",
+   "hash":"feccc3d4dd",
    "tags":[
    "dates","working","slot","calendar","hours","counting","days","seller"
   ],"sections":[
@@ -2135,7 +2135,7 @@
   ]},
   {"file":
    "playbook-line-review.md",
-   "hash":"12d70e7c61",
+   "hash":"97d3bfe892",
    "tags":[
    "lines","arabic","read","check","note","review","english","script"
   ],"sections":[
@@ -2150,7 +2150,7 @@
   ]},
   {"file":
    "playbook-route-for-brief.md",
-   "hash":"b124667b32",
+   "hash":"b60e1d233a",
    "tags":[
    "route","client","packs","budget","misfit","note","brief","chosen"
   ],"sections":[
@@ -2477,7 +2477,7 @@
   ]},
   {"file":
    "production-direction.md",
-   "hash":"dc9a7f1031",
+   "hash":"c81f76d15f",
    "tags":[
    "shot","frameworks","films","production","shoots","direct","fitted",
    "hero"

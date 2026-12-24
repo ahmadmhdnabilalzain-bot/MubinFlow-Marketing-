@@ -46,7 +46,7 @@ events to the analyst. `measurement-plan` follows plan approval.
    **Calendar shift check.** The fasting month starts about eleven days
    earlier each year, so its days fall in different months. Compare
    days per month inside the window this year and last
-   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   (`scripts/window-overlap.mjs`, four dates), then re-weight each
    month's phasing by the change instead of copying last year's
    shape; scale the other months so the year still sums to the
    budget. Done when a changed month shows before and after. Worked

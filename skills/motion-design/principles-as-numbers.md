@@ -134,9 +134,9 @@ width values do not scale. Worked line: the 2 px tracking tolerance on a
 
 ## Choosing
 
-- Frame rate: 24 fps for a film or brand-story look, 30 fps for social
-  and screen pieces, 60 fps only for interface capture or a scroll
-  demo the viewer will compare with a real app. [judgment] Every
+- Frame rate: 30 to 60 new frames a second for animation (30 by
+  default, 60 for interface motion); 24 exactly for a cinematic film
+  only; 30 for any other film. [judgment] Every
   duration in this file is the same in milliseconds at any rate.
 - Rung of the ladder: micro and small for feedback inside an interface
   piece; medium for cards and lines of type; large and hero for a

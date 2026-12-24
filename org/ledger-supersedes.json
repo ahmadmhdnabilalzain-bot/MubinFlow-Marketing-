@@ -14,7 +14,8 @@
   "4dc": {
    "by": [
     "4vz",
-    "4wf"
+    "4wf",
+    "5ay"
    ],
    "gone": [
     "unless[^.]*\\b4 ?k\\b",
@@ -182,10 +183,12 @@
   "4wm": {
    "by": [
     "4xa",
-    "4xb"
+    "4xb",
+    "5ba"
    ],
    "gone": [
-    "72 hours after payment"
+    "72 hours after payment",
+    "two revision rounds"
    ],
    "why": "five working days now; videos wait for approved scripts"
   },
@@ -244,7 +247,8 @@
   "4fn": {
    "by": [
     "4ge",
-    "4vd"
+    "4vd",
+    "4up"
    ],
    "gone": [
     "opus writes",
@@ -258,7 +262,9 @@
   },
   "4gg": {
    "by": [
-    "4ml"
+    "4ml",
+    "4qr",
+    "5ba"
    ],
    "gone": [
     "x ?5",
@@ -292,7 +298,9 @@
     "4qt",
     "4ro",
     "4ru",
-    "4vf"
+    "4vf",
+    "4un",
+    "4rz"
    ],
    "gone": [
     "\\bvat\\b",
@@ -442,7 +450,8 @@
   "4wr": {
    "by": [
     "4yu",
-    "4yy"
+    "4yy",
+    "4zu"
    ],
    "gone": [
     "16 pieces",
@@ -513,7 +522,8 @@
   },
   "4yu": {
    "by": [
-    "4yy"
+    "4yy",
+    "4zu"
    ],
    "gone": [
     "four pieces",
@@ -553,6 +563,636 @@
     "What cannot be finished without the owner (hosting, keys, invoice",
     "details, approvals) is named to them in plain words."
    ]
+  },
+  "4bm": {
+   "by": [
+    "5bf"
+   ],
+   "gone": "all",
+   "why": "the client is always asked the language"
+  },
+  "4be": {
+   "by": [
+    "4hg"
+   ],
+   "gone": "all",
+   "why": "the model rule was replaced"
+  },
+  "4kc": {
+   "by": [
+    "4na",
+    "4nb"
+   ],
+   "gone": "all",
+   "why": "the creative director is a Claude model"
+  },
+  "4qa": {
+   "by": [
+    "4sv"
+   ],
+   "gone": "all",
+   "why": "products are labelled MubinFlow - X"
+  },
+  "4vv": {
+   "by": [
+    "4xd",
+    "5ag",
+    "5am",
+    "5bh"
+   ],
+   "gone": "all",
+   "why": "a later order of work holds"
+  },
+  "4vw": {
+   "by": [
+    "4xd",
+    "5ag",
+    "5am",
+    "5bh"
+   ],
+   "gone": "all",
+   "why": "a later order of work holds"
+  },
+  "4xd": {
+   "by": [
+    "4xj",
+    "5ag",
+    "5am",
+    "5bh"
+   ],
+   "gone": "all",
+   "why": "a later order of work holds"
+  },
+  "4bo": {
+   "by": [
+    "4ro",
+    "4vf"
+   ],
+   "gone": [
+    "prices to follow"
+   ],
+   "why": "only the social prices are told"
+  },
+  "4br": {
+   "by": [
+    "4um",
+    "4ze"
+   ],
+   "gone": [
+    "five set questions"
+   ],
+   "why": "there are more than five questions"
+  },
+  "4cl": {
+   "by": [
+    "4wn",
+    "4nr"
+   ],
+   "gone": [
+    "no minimum package price"
+   ],
+   "why": "social is sold in packages"
+  },
+  "4db": {
+   "by": [
+    "5at",
+    "5av"
+   ],
+   "gone": [
+    "one best model"
+   ],
+   "why": "no film model is fixed to a kind of shot"
+  },
+  "4eb": {
+   "by": [
+    "5at",
+    "5ax"
+   ],
+   "gone": [
+    "no paid (test|attempt)"
+   ],
+   "why": "a small costed test is allowed"
+  },
+  "4dv": {
+   "by": [
+    "4ml",
+    "4qt",
+    "4rz"
+   ],
+   "gone": [
+    "x ?5",
+    "access to the host",
+    "upload"
+   ],
+   "why": "no host access is taken; no cost multiple"
+  },
+  "4ev": {
+   "by": [
+    "4kg"
+   ],
+   "gone": [
+    "no test run"
+   ],
+   "why": "live runs happen the same day",
+   "stands": [
+    "Search GitHub for further useful tools beyond logo and website",
+    "ones, and use parallel sub-sessions."
+   ]
+  },
+  "4fx": {
+   "by": [
+    "4ml"
+   ],
+   "gone": [
+    "x ?5"
+   ],
+   "why": "the cost multiple is cancelled",
+   "stands": [
+    "Costing is a structure, not a test spend: the intake asks",
+    "everything the cost depends on, each piece is broken into every",
+    "call it needs, and every call is priced and summed."
+   ]
+  },
+  "4gk": {
+   "by": [
+    "4un",
+    "4rw"
+   ],
+   "gone": [
+    "package with the ads"
+   ],
+   "why": "ads are their own service"
+  },
+  "4gl": {
+   "by": [
+    "4un"
+   ],
+   "gone": [
+    "content package now makes"
+   ],
+   "why": "content and ads are two separate services"
+  },
+  "4gq": {
+   "by": [
+    "4un",
+    "4rw",
+    "4ml"
+   ],
+   "gone": [
+    "its own service",
+    "x ?5",
+    "all.in.one"
+   ],
+   "why": "scheduling is part of content"
+  },
+  "4he": {
+   "by": [
+    "4re",
+    "4qs"
+   ],
+   "gone": [
+    "ends in a quot"
+   ],
+   "why": "payment in full comes before concepts"
+  },
+  "4ir": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "coming.soon",
+    "Projects Management, Legal"
+   ],
+   "why": "only live products are shown",
+   "stands": [
+    "mubinflow.ae is the brand site for mubinflow and covers its live",
+    "products; MubinFlow - Insurance Brokers offers a demo booking."
+   ]
+  },
+  "4is": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "coming.soon"
+   ],
+   "why": "no coming-soon product is shown",
+   "stands": [
+    "The insurance brokers product has a proper, fair description and a",
+    "book-a-demo button to the contact page; the marketing product has",
+    "a proper, fair description and a start button to the app."
+   ]
+  },
+  "4lm": {
+   "by": [
+    "4yg",
+    "4re",
+    "4qt",
+    "4rz"
+   ],
+   "gone": [
+    "deploy",
+    "council"
+   ],
+   "why": "card path; we never deploy"
+  },
+  "4lo": {
+   "by": [
+    "4re",
+    "4qt",
+    "4rz"
+   ],
+   "gone": [
+    "deploy it live",
+    "goes live",
+    "only then"
+   ],
+   "why": "paid before concepts; we never deploy"
+  },
+  "4no": {
+   "by": [
+    "4qr",
+    "5ba"
+   ],
+   "gone": [
+    "one minor revision"
+   ],
+   "why": "rounds are two, or one on social"
+  },
+  "4pe": {
+   "by": [
+    "5at",
+    "5av",
+    "5ax"
+   ],
+   "gone": [
+    "no test clip"
+   ],
+   "why": "a small costed test is allowed",
+   "stands": [
+    "Paid generation waits for a real job, apart from the small costed",
+    "test of a movement that kept results do not settle (5ax)."
+   ]
+  },
+  "4ph": {
+   "by": [
+    "4pi"
+   ],
+   "gone": [
+    "one of the 22"
+   ],
+   "why": "the sector list is open"
+  },
+  "4pl": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "eight products",
+    "coming.soon"
+   ],
+   "why": "only live products are shown",
+   "stands": [
+    "For the mubinflow.ae upgrade the lead answers the order chat as",
+    "the client from the owner's known decisions; it is a rework of",
+    "scope, not a refresh."
+   ]
+  },
+  "4ps": {
+   "by": [
+    "4sx",
+    "4xh"
+   ],
+   "gone": [
+    "opens Contact"
+   ],
+   "why": "Start opens the app",
+   "stands": [
+    "No Marketing app screenshots on mubinflow.ae until the app is",
+    "live; Insurance Brokers screens come from its live demo (fictional",
+    "data)."
+   ]
+  },
+  "4qr": {
+   "by": [
+    "5ba"
+   ],
+   "gone": [
+    "every client order includes two"
+   ],
+   "why": "social pieces carry one free round"
+  },
+  "4rw": {
+   "by": [
+    "4un"
+   ],
+   "gone": [
+    "scheduling and campaign management"
+   ],
+   "why": "scheduling sits with content",
+   "stands": [
+    "Five services launch together (4ri): website; logo with business",
+    "cards, email signatures and stamps; social media content creation",
+    "and scheduling; SEO, GEO and related services; paid ads campaign",
+    "management. Each has its own chat (4rk). UGC, photography and",
+    "videography launch later, after a talent recruiting campaign."
+   ]
+  },
+  "4tw": {
+   "by": [
+    "4un"
+   ],
+   "gone": [
+    "scheduling and campaign management"
+   ],
+   "why": "scheduling sits with content",
+   "stands": [
+    "The pool's top level is the services of 4rw as 4un splits them.",
+    "Each service section holds everything for that service in the same",
+    "segments: rules and bans, craft, taste, studies and references,",
+    "review bar, order steps. Shared knowledge sits once and is linked,",
+    "never copied."
+   ]
+  },
+  "4ox": {
+   "by": [
+    "5al"
+   ],
+   "gone": [
+    "frames cut from a video"
+   ],
+   "why": "website visits are read from shots",
+   "stands": [
+    "For client films no Claude call receives cut frames: it reads the",
+    "Gemini note and the code-measured figures, with one exception, a",
+    "cropped still of each on-screen Arabic caption (4na); a test fails",
+    "if a film input to Claude carries frames. Website visits follow",
+    "5al."
+   ]
+  },
+  "4sh": {
+   "by": [
+    "5bb"
+   ],
+   "gone": [
+    "black (is )?banned"
+   ],
+   "why": "black is free to use",
+   "stands": [
+    "The owner's 200 banned patterns are added to the agents'",
+    "guidelines, each verified, not taken blindly; item 44 on black no",
+    "longer applies."
+   ]
+  },
+  "4nj": {
+   "by": [
+    "5bb"
+   ],
+   "gone": [
+    "pass mark"
+   ],
+   "why": "the speed score is an aim"
+  },
+  "4sm": {
+   "by": [
+    "4va",
+    "4vh",
+    "4vr",
+    "4vx"
+   ],
+   "gone": [
+    "owner lifts it"
+   ],
+   "why": "the hold lifts when green",
+   "stands": [
+    "Judged live runs wait until the lead has seen all builds merged",
+    "and the checks green (4vx)."
+   ]
+  },
+  "4ts": {
+   "by": [
+    "4vx"
+   ],
+   "gone": [
+    "hold \\(4sm\\) stays"
+   ],
+   "why": "the hold lifts when green",
+   "stands": [
+    "The creative director's review is judging, and runs once the",
+    "builds are merged and the checks green (4vx)."
+   ]
+  },
+  "4ua": {
+   "by": [
+    "4va",
+    "4vx"
+   ],
+   "gone": [
+    "stays held"
+   ],
+   "why": "the hold lifts when green",
+   "stands": [
+    "The generation loop's review step runs once every pending unit is",
+    "built and the checks are green (4vx)."
+   ]
+  },
+  "4ty": {
+   "by": [
+    "4va",
+    "4vx",
+    "4zm"
+   ],
+   "gone": [
+    "hold stays",
+    "Nano Banana 3 for pictures"
+   ],
+   "why": "hold lifted; two more picture models"
+  },
+  "4te": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "seven",
+    "except the marketing",
+    "all but Marketing"
+   ],
+   "why": "only live products, Marketing included",
+   "stands": [
+    "The mubinflow.ae site has a Products section, each product with",
+    "its own detailed, professionally written page; the agents' written",
+    "content is upgraded."
+   ]
+  },
+  "4ux": {
+   "by": [
+    "4vd"
+   ],
+   "gone": [
+    "ceiling of 6",
+    "6 at once"
+   ],
+   "why": "the ceiling is 30, not 6",
+   "stands": [
+    "Before starting a unit the lead reads the machine's load: at or",
+    "above one per core the unit runs as a full cloud sub-session,",
+    "below that an in-session subagent is fine; a test timed out under",
+    "load is re-run once on a quiet machine."
+   ]
+  },
+  "4vu": {
+   "by": [
+    "4yg"
+   ],
+   "gone": [
+    "from the council record"
+   ],
+   "why": "the card path replaces written concepts for the site",
+   "stands": [
+    "One independent check stays: a seat that wrote no concept reads",
+    "them against the brief and the rules. The website concept path is",
+    "4yg."
+   ]
+  },
+  "4wq": {
+   "by": [
+    "4xe",
+    "4xl"
+   ],
+   "gone": [
+    "model judgement"
+   ],
+   "why": "the owner judges",
+   "stands": [
+    "The website service's judged run is our own site, ordered and made",
+    "through the coded flow (4lc) on the final code; no other website",
+    "test order is made for judging."
+   ]
+  },
+  "4ya": {
+   "by": [
+    "5bi"
+   ],
+   "gone": [
+    "two (live )?products"
+   ],
+   "why": "there are three live products",
+   "stands": [
+    "mubinflow.ae shows only live products: no coming-soon product,",
+    "roadmap or coming-soon mark on any page, concept or picture."
+   ]
+  },
+  "4yb": {
+   "by": [
+    "4yj",
+    "5bi"
+   ],
+   "gone": [
+    "two actions",
+    "Odoo"
+   ],
+   "why": "new rival set; three products",
+   "stands": [
+    "The mubinflow.ae brief carries the brand definition (an all-in-one",
+    "solution for business sectors), the Vision section (an aim, never",
+    "a claim of fact), smart first and AI only in context, every",
+    "company size in the UAE and no prices; rivals are found as 4yj",
+    "says and never named on the site."
+   ]
+  },
+  "4zl": {
+   "by": [
+    "4zo"
+   ],
+   "gone": [
+    "stops (the work|an order)"
+   ],
+   "why": "a missing guide never stops an order"
+  },
+  "5af": {
+   "by": [
+    "5ao"
+   ],
+   "gone": [
+    "\\b54\\b"
+   ],
+   "why": "the list is 53 sites"
+  },
+  "5ag": {
+   "by": [
+    "5bh"
+   ],
+   "gone": [
+    "social (media )?work"
+   ],
+   "why": "a later order of work holds"
+  },
+  "5am": {
+   "by": [
+    "5bh"
+   ],
+   "gone": [
+    "four steps"
+   ],
+   "why": "a later order of work holds",
+   "stands": [
+    "The website study counts as done when all the owner's sites have",
+    "passed the second look, the wiring is joined and agents given real",
+    "briefs are shown to use it; weaker lines are replaced line by line",
+    "with a check that fails when one returns; nothing goes live before",
+    "the owner approves."
+   ]
+  },
+  "4bp": {
+   "by": [
+    "4bq"
+   ],
+   "gone": [
+    "enquiries, capacity"
+   ],
+   "why": "figures the client holds are not asked"
+  },
+  "4mj": {
+   "by": [
+    "4mu"
+   ],
+   "gone": [
+    "other family check"
+   ],
+   "why": "narrowed for the guide step"
+  },
+  "4sq": {
+   "by": [
+    "4up",
+    "4uz",
+    "4vd"
+   ],
+   "gone": [
+    "30 sub"
+   ],
+   "why": "the session count changed"
+  },
+  "4xr": {
+   "by": [
+    "4ya"
+   ],
+   "gone": [
+    "coming.soon"
+   ],
+   "why": "the offer is the live products"
+  },
+  "4xs": {
+   "by": [
+    "4ya"
+   ],
+   "gone": [
+    "coming.soon"
+   ],
+   "why": "the offer is the live products"
   }
  }
 }

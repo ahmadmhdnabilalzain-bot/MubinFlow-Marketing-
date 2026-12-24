@@ -106,7 +106,7 @@ shooter's own price lines, never from the cost sheet (4gc, 4fz).
    no line.
 5. A service with no set price takes the higher end of three dated UAE
    sources (4fz); write the three dates beside the three figures.
-6. Run `scripts/price-lines.mjs <lines.json>`. Each line has a name, a
+6. Read `scripts/price-lines.mjs <lines.json>`. Each line has a name, a
    kind (sheet, generated, shoot, pass-through), a cost and an optional
    qty. It returns the price per kind and the total. Done when the
    total on the quote equals its output.

@@ -94,7 +94,7 @@ test("a clause a row replaced is known as replaced", () => {
 
 test("the real map is seeded with the 4K rule (4dc by 4vz and 4wf)", () => {
   const row = loadSupersedes(REPO)["4dc"];
-  assert.deepEqual(row.by, ["4vz", "4wf"]);
+  assert.deepEqual(row.by, ["4vz", "4wf", "5ay"]);
   assert.ok(row.gone.length > 0);
 });
 

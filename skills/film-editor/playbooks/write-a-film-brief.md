@@ -31,15 +31,15 @@ character sheets from the `generation-specialist`. The shared
 4. For every block give size, lens, height, move and the light (source,
    direction, hour). "Wide, slow push" is not a shot. Done when a shooter
    or a generator could frame it without asking. Name the craft lines
-   used in one line, "Craft lines used:", from the [craft index](
-   ../../generation-specialist/frameworks/craft-camera-colour-index.md).
+   used in one line, "Craft lines used:", from the craft index (
+   `../../generation-specialist/frameworks/craft-camera-colour-index.md`).
    Example: CAM-SZ-1, CAM-MV-2, CAM-LT-1, CAM-CT-3, CAM-CR-5, CAM-CR-7,
    CAM-CR-9 (cuts, sound joins and the held end frame).
 5. Set the voice against the picture line by line: first syllable at a
    frame, end at a frame, the picture under it, the word that lands on a
    cut ([cut to voice and music](cut-to-voice-and-music.md)). Arabic
-   reading time is longer than English ([reading
-   time](../frameworks/reading-time.md)). Done when each line has two
+   reading time is longer than English (reading
+   time (`../frameworks/reading-time.md`)). Done when each line has two
    frames.
 6. Write the sound as the film's music: bed, spot sounds with frames,
    silence with frames, loudness target. Done when a sound designer can

@@ -40,6 +40,7 @@ export type ThreadsOptions = {
 /** What a checker is asked, and answers. `kind` is `image` or
  * `video`. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "threads"; kind: string; file: string;
   bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

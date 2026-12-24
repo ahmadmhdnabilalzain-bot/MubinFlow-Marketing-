@@ -90,6 +90,6 @@ computed, not announced: remove the day or hold to the announcement.
 Dropping vowel marks, tatweel and hamza-seat variants for matching is
 a fixed mapping. The one letter that is not mechanical is yeh:
 `ي` and `ى` can be different words, and a blind merge changes
-meaning. Use the rules in [arabic-editor search rules](
-../../arabic-editor/library/m1/arabic-search-rules.md) and leave a
+meaning. Use the rules in arabic-editor search rules (
+`../../arabic-editor/library/m1/arabic-search-rules.md`) and leave a
 yeh decision to the editor.

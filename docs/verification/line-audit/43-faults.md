@@ -188,3 +188,5 @@ One entry a fault. Line numbers are those before the mend.
   Treated only rising as a lift, which one series never reads.
 - `skills/trend-analyst/library/l9/index.md` line 48.
   Listed the old verdict names of the signal script.
+- skills/uae-market/languages.md: read as if we reply on WhatsApp; now the
+  client's own replies.

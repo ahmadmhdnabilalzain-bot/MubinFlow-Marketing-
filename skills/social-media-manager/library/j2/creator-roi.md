@@ -51,7 +51,7 @@ appear in a report as a context line, never as the headline.
 
 ## Run here
 
-`node skills/social-media-manager/scripts/creator-roi.mjs roi --fee
+`skills/social-media-manager/scripts/creator-roi.mjs roi --fee
 5500 --usage 1000 --ad 3000 --views 52000 --engaged 14000 --results 9` prints
 the cost per engaged view and per result, and refuses a run with no total
 cost. Its test sits beside it.

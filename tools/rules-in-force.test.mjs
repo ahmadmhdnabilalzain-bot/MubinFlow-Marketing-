@@ -118,3 +118,10 @@ test("every id an exam case names is still listed", () => {
         .map((id) => `${c.id} ${id}`)));
   assert.deepEqual(lost, []);
 });
+
+test("a part-replaced entry with no stands or card keeps its rule", () => {
+  const r = root({ supersedes: { "5bb": { by: ["5ee"], why: "x",
+    gone: ["\\bnine\\b"] } } });
+  assert.match(listed(r),
+    /^- 5bb: six workers run and briefs stay short\. \(Replaced in part/m);
+});

@@ -51,6 +51,9 @@ export const MarketingPost = z.strictObject({
   /** When it went public, set at publish: figures are read from it. */
   publishedAt: Timestamp.optional(),
   platformFields: PlatformFields,
+  /** The frame-rate class of its film (rule 5ai); a film without one
+   * is refused at delivery. */
+  rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
 }).superRefine((p, ctx) => {
   if (p.state === "public" && !p.platformPostId) {
     ctx.addIssue({ code: "custom", path: ["platformPostId"],

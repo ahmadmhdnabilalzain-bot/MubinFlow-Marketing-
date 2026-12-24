@@ -7328,6 +7328,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "social-design",
         "sound-designer",
         "studio-catalogue",
         "studio-catalogue",
@@ -7336,6 +7337,7 @@
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "web-blocks",
         "web-developer",
         "web-library",
         "website-guide",
@@ -7448,6 +7450,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "social-design",
         "studio-catalogue",
         "studio-catalogue",
         "taste",
@@ -7637,6 +7640,7 @@
         "studio-catalogue",
         "taste",
         "uae-market",
+        "web-blocks",
         "web-library",
         "website-guide",
         "external/_blender-bridge",
@@ -8333,7 +8337,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 3,
         "frameworks": 42,
@@ -8598,6 +8602,21 @@
         }
       }
     },
+    "social-design": {
+      "id": "social-design",
+      "path": "skills/social-design",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "social-listening": {
       "id": "social-listening",
       "path": "skills/social-listening",
@@ -8714,6 +8733,21 @@
       "path": "skills/video-production",
       "exists": true,
       "validation": "PASS",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "web-blocks": {
+      "id": "web-blocks",
+      "path": "skills/web-blocks",
+      "exists": true,
+      "validation": "not-in-packs-json",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8857,6 +8891,20 @@
       "pack": "studio-catalogue",
       "gap": [
         "a role loads skills/studio-catalogue, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "social-design",
+      "gap": [
+        "a role loads skills/social-design, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "web-blocks",
+      "gap": [
+        "a role loads skills/web-blocks, which",
         "org/packs.json does not list: not validated"
       ]
     },

@@ -16,8 +16,8 @@ finding a grid) and [music direction](../../video-editing/music-direction.md)
   shots want 70 to 95 bpm. A retail offer reel is 115 to 128; a
   clinic or villa film 70 to 90.
 - MUS2. Prefer a tempo whose beat is a whole number of frames at the
-  film's 24 fps: 120 bpm is 12 frames, 96 bpm is 15, 90 bpm is 16, 72
-  bpm is 20. Then every cut lands on a frame with no rounding. Other
+  film's 24 fps: 120 bpm is 12 frames, 96 bpm is 15, 90 bpm is 16, 80
+  is 18, 72 is 20. Then every cut lands on a frame with no rounding. Other
   motion at 30 fps: 120 bpm is 15 frames, 100 bpm is 18, 90 bpm is 20,
   75 bpm is 24.
 - MUS3. A bar is 4 beats: 2 s at 120 bpm (48 frames), 2.5 s at 96

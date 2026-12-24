@@ -20,9 +20,9 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 
 1. Seed the project with `site_workspace` (act `seed`, template
    `spatial-starter`), then act `install`, then act `preview`. Check
-   the seeded scene renders before touching anything. The build refuses
-   it as it stands, because it extrudes a glyph from a font file: swap
-   that subject for a supplied or generated model first (below).
+   the seeded scene renders before touching anything.
+   It shows our stand-in model, which the build refuses: put a supplied
+   or generated model in its place (below).
 2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
    (stops, palette), `src/copy.ts` (every string, both locales) and
    `src/styles.css` (tokens). The nine modules stay as they are.
@@ -43,14 +43,13 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Swap the subject
 
-- The shipped subject is `GlyphSubject` (`Scene.tsx`), a glyph extruded
-  in code from an OFL typeface file [S39606][S39607]; the build refuses
-  it, so it never ships.
-- A product or a thing: replace `GlyphSubject` with a supplied, scanned
-  or generated glTF model (see [glTF assets](3d-gltf-assets.md)); keep
-  the material (`GlassMaterial` or `BrushedMetal`) and the `useTilt`
-  ref. The subject is a model with a record, never a shape built in
-  code (LEDGER 4ix, 5ad).
+- The shipped subject is `ModelSubject` (`Scene.tsx`), which loads
+  `public/models/stand-in.glb`. Put a supplied, scanned or generated
+  glTF model with its record beside it (see
+  [glTF assets](3d-gltf-assets.md)), point `MODEL` at it and delete the
+  stand-in. The subject is a model with a record, never a shape built
+  in code (LEDGER 4ix, 5ad), and lettering is real type, never an
+  extruded glyph.
 - Another material: `preset="crystal" | "frosted" | "tinted"`; for
   anything else, tune `glassPresets` in `materials/glass.tsx`.
   `applyDisplacement` adds simplex-noise vertex motion to a

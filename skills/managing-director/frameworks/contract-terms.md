@@ -140,9 +140,10 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-No change is absorbed, however small: only the free rounds (1 social,
-2 website or logo) carry no price (4no, 4ro). Trap: the "quick favour"
-that becomes the baseline; it is a new order the first time.
+When to depart: a fact correction is free and logged; all other extra
+work, however small, is a new order the client places and pays first.
+Trap: the "quick favour": unpaid work becomes scope in the client's
+mind, so send the new order instead.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new

@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14 (read in full; manual pages S809, S810, S811 re-read
 and 5.3.1 defaults read headless the same day; S817 to S819 are blogs,
-not vendor pages, and carry the lighting habits only). Run:
+not vendor pages, and carry the lighting habits only). Apply by reading:
 `scripts/turntable-loop.mjs` in Blender 5.3.1 headless, Cycles CPU,
 24 frames, 360 degrees, seam check passed ("turntable ok"). The other
 methods here were not run; their claims rest on the manual.

@@ -358,8 +358,9 @@ Each entry: file, line as read, what it said, what it says now, why.
   - said: a person's check
   - now: the reader panel check
   - why: same
+# Line audit unit 49, second half: faults
 
-## Second half
+One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/library/d35/code-rendered-video-remotion.md`
   line 1-111.

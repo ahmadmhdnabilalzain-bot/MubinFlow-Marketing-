@@ -79,8 +79,8 @@ brackets are ledger entries [S1]; "settled" points to
   would, with frequent screenshots; capture everything (5ag, 5aj, 5al,
   4nv). The study beats the pool where they clash (5ah).
 - Sector minimum sites: `org/sector-bar.json` (5af).
-- Run the [200-point checklist](
-  ../../docs/briefs/attachments/web-200.md) (4xn); he leaves fine
+- Run the 200-point checklist (
+  `../../docs/briefs/attachments/web-200.md`) (4xn); he leaves fine
   technical choices to the lead (4xq).
 - Judge by the floor; the judge reads the same knowledge as the designer
   (4mw, 4vc).

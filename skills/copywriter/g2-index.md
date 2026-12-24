@@ -46,7 +46,7 @@ starting point, when to depart, the trap, and a "Choosing" part.
 
 - [`scripts/title-check.mjs`](scripts/title-check.mjs): marketplace
   title length, banned characters, repeats, promotion words, brand
-  first. Run: `node scripts/title-check.mjs "<title>" "<brand>" [max]`.
+  first. Apply by reading: `scripts/title-check.mjs "<title>" "<brand>" [max]`.
 - [`scripts/tension-markers.mjs`](scripts/tension-markers.mjs): counts
   want-and-fear markers in buyer statements.
 

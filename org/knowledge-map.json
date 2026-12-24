@@ -2567,22 +2567,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4vv:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4vw:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4vx:",
    "services": [
     "lead"
@@ -2632,14 +2616,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4wu:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4xd:",
    "services": [
     "lead"
    ],
@@ -2971,7 +2947,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `optimise-bids-and-budgets`",
    "services": [
     "seo-geo",
@@ -3288,7 +3264,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-outside-listed-classes`",
    "services": [
     "social-campaigns"

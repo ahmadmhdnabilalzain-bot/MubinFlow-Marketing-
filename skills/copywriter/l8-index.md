@@ -50,7 +50,7 @@ only: we do not sell them.
 
 [`scripts/store-copy-check.mjs`](scripts/store-copy-check.mjs): store
 field lengths, Apple keyword bytes, repeated app name, short words.
-Run: `node scripts/store-copy-check.mjs apple|play fields.json [name]`.
+Apply by reading: `scripts/store-copy-check.mjs apple|play fields.json [name]`.
 
 ## Which file for which brief
 

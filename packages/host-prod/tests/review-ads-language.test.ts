@@ -38,12 +38,13 @@ describe("words sent to a platform", () => {
       "cr-meta": { message: `${EN}\n${AR}` } } } });
   });
   it("are refused while writing when both will not fit", () => {
-    const plan = { platforms: [{ platform: "tiktok" }] } as never;
-    const answer = JSON.stringify({ ads: [{ platform: "tiktok",
-      en: EN, ar: AR }] });
-    expect(creativesFrom(answer, plan, [], ["en", "ar"])).toMatchObject({
-      ok: false, why: expect.stringContaining("both languages") });
-    expect(creativesFrom(JSON.stringify({ ads: [{ platform: "tiktok",
-      en: EN, ar: "" }] }), plan, [], ["en"])).toMatchObject({ ok: true });
+    const read = (platform: string, en: string, ar: string) =>
+      creativesFrom(JSON.stringify({ ads: [{ platform, en, ar }] }),
+        { platforms: [{ platform }] } as never, [], ["en", "ar"]);
+    expect(read("x", EN.repeat(3), AR.repeat(3))).toMatchObject({
+      ok: false, why: expect.stringContaining("two languages") });
+    // TikTok: each language is its own ad, so each has the whole room
+    expect(read("tiktok", EN, AR)).toMatchObject({ ok: true });
+    expect(read("tiktok", EN.repeat(2), AR)).toMatchObject({ ok: false });
   });
 });

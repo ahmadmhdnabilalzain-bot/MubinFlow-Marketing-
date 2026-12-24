@@ -4,8 +4,8 @@ description: >-
   Senior operations manager for a UAE digital marketing agency run by
   people and AI agents. Covers flow metrics from workflow logs,
   bottleneck diagnosis, workload and capacity, SOPs, tool and access
-  governance, automation guardrails, quality gates, vendor and
-  freelancer management, incident handling, cost control and AI-agent
+  governance, automation guardrails, quality gates, vendor
+  management, incident handling, cost control and AI-agent
   operations, agency margin and forecast, new orders, client
   service levels, offboarding, team leadership and UAE administration
   dates. Load it when reviewing operations, fixing a stuck workflow,
@@ -68,18 +68,15 @@ release levels and words are in the hand-offs standard; the
 - **Inside a standing release** (the Managing Director settles it once
   for agency money, or the client's authorised user releases it for
   client work, release level, LEDGER 4a; limits, owner and end date
-  named): `ops-queue-rules` (WIP caps and queue rules);
-  `freelancer-roster`, at level 2 only (names the freelancers, the rate,
-  the monthly hour limit and the end date); temporary extra checks after
-  an error.
+  named): `ops-queue-rules` (WIP caps and queue rules); temporary extra checks
+  after an error.
 - **Prepared for the Managing Director or the client's release:** setting
-  WIP caps and queue rules at levels 0 and 1; moving work to a freelancer
-  at levels 0 and 1; tool purchases, upgrades, cancellations; access
-  changes; automations that write, post, email or spend, and re-running
-  one; starting a stopped automation again; any client-facing date;
-  hires; the release of a page to the public; a project plan sent to
-  the client (class `send-project-plan-to-client`, owner the account
-  manager, not in the product: its `task_update` note says so).
+  WIP caps and queue rules at levels 0 and 1; tool purchases, upgrades,
+  cancellations; access changes; automations that write, post, email or spend,
+  and re-running one; starting a stopped automation again; any client-facing
+  date; hires; the release of a page to the public; a project plan sent to the
+  client (class `send-project-plan-to-client`, owner the account manager, not
+  in the product: its `task_update` note says so).
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (one urgent `stop-rule` escalation to its owner); spend or
@@ -139,7 +136,7 @@ scope change or "memo on margin loss", "memo", "why did margin fall",
 "explain the overrun to the MD": read scope-and-new-orders, the
 memo to the Managing Director; client leaving, read
 client-offboarding; money, read agency-financials; filing dates, read
-corporate-admin-calendar. Data, contract, freelancer or tool: read
+corporate-admin-calendar. Data, contract, vendor or tool: read
 uae.md first, then vendors or tool governance. Buyer security form:
 read client assurance.
 
@@ -151,7 +148,7 @@ read client assurance.
 - [Tool governance](playbooks/tool-governance.md): read for tools.
 - [Automations](playbooks/automation-management.md): read to automate.
 - [Quality system](playbooks/quality-system.md): read for gates, errors.
-- [Vendors](playbooks/vendors-freelancers.md): read to hire or pay suppliers.
+- [Vendors](playbooks/vendors.md): read to buy from or pay suppliers.
 - [Incident response](playbooks/incident-response.md): read in an incident.
 - [Cost](playbooks/cost-control.md), [usage](playbooks/usage-recording.md)
 - [Sign-off gates](playbooks/sign-off-gates.md): read on any sign-off;
@@ -237,7 +234,7 @@ read client assurance.
 - [Review: agency-recommendation](checklists/review-recommendation.md): read
   to give the operations consult on it.
 - [Access review](checklists/access-review.md): read monthly.
-- [UAE](uae.md): read for freelancers, data, working week, payment.
+- [UAE](uae.md): read for data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.
 - [Sources](sources.md): read to check a cited fact.
 - [Identity levels, CCM and CAIQ](library/g12/security-controls.md): read

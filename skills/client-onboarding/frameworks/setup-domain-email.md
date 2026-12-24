@@ -84,7 +84,7 @@ passes only if the invoice mail is DKIM-signed as `zaitoon.example`.
   two quoted strings in one TXT record, which the receiver joins
   [S12150]. A panel that saves them as two records breaks it.
 - Allow up to 48 hours before judging it [S5618].
-- Count, do not guess: list the terms by hand or run
+- Count, do not guess: list the terms by hand or apply by reading
   `../scripts/dns-auth-check.mjs`, then add up the terms. At 8 or more
   [judgment], act before the next sender is added.
 Starting point: Google Workspace or Microsoft 365 mail plus the one

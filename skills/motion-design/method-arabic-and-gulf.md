@@ -102,7 +102,7 @@ panel confirm ([animated-data.md](animated-data.md)). [judgment]
   client's family once (`arabic-titles.md`, rule 9).
 - A price, a percentage and a currency mark are tested in both orders
   on a frame; the machine Arabic check
-  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
+  (the gate runs `skills/arabic-editor/scripts/text-hygiene.mjs`
   and `dialect-markers.mjs`; steps in
   `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
   and the panel confirm which is right

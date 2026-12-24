@@ -161,7 +161,9 @@ async function follow(c: Ctx, d: Doc, m: Made, had: Body):
 Promise<ApprovedPost | null> {
   const mine = c.actions.filter((a) => a.payload?.ref === had.id);
   const live = mine.find((a) => a.state !== "cancelled");
-  const next = { ...had, media: m.media, words: m.words, ...m.language,
+  // the newer release's language only: an old one is not carried over
+  const { language: _was, ...kept } = had;
+  const next = { ...kept, media: m.media, words: m.words, ...m.language,
     builtFrom: m.builtFrom };
   const same = hashOf(next) === hashOf(had);
   if (!live) {

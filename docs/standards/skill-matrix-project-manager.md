@@ -176,7 +176,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Gap: no reader trial. The product's meeting is agents in two blind
   rounds and a close that writes notes and makes tasks (marketing
   mt1-meeting tests pass); the tasks carry an owner, not shown to
-  carry a date. The pack still describes a call with people.
+  carry a date.
 
 ### PM08. Pre-delivery gate and launch
 

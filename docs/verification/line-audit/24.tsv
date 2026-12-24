@@ -4,7 +4,7 @@ skills/cro-specialist/library/j8/programme-review-sidra-logistics.md	42	b7ac1f46
 skills/cro-specialist/library/j8/programme-review.md	54	7f59decdd380	-	0	write the periodic review of tests run, wins and next steps
 skills/cro-specialist/library/j8/saas-activation.md	63	0ebfa09b01f6	b8c99883b75f	3	find where new software sign-ups stall before first value
 skills/cro-specialist/library/j8/sample-ratio-diagnosis.md	80	20434e6e307c	-	0	test the split with chi-square and void results that fail
-skills/cro-specialist/library/j8/sequential-testing.md	79	8537a3da5299	-	0	pick a stopping method when the client will look early
+skills/cro-specialist/library/j8/sequential-testing.md	79	8537a3da5299	194556d99930	0	pick a stopping method when the client will look early
 skills/cro-specialist/library/j8/statistics-readout.md	58	0f4347482537	40824e493865	1	state the interval, guardrails and decision when reading a result
 skills/cro-specialist/library/j8/stats-readout-souq-fresh.md	40	20917d595f14	4070595c8ead	3	shows a worked grocery read-out ending in a decision
 skills/cro-specialist/library/m14/choosing-research-method.md	98	4d31957c337b	-	0	match the question to a research method the agency can run
@@ -48,8 +48,8 @@ skills/cro-specialist/uae.md	234	b1113ef67b12	2b91e77b9ca9	5	keep conversion wor
 skills/design-foundations/SKILL.md	170	0b74003c982f	5672fad0fb98	1	load shared type, space and phone rules, then pick a file
 skills/design-foundations/experience/architecture-and-flows.md	115	ab70a2e5fea0	4c9d53912057	2	plan a sitemap or booking flow and cut its friction
 skills/design-foundations/experience/feedback-and-trust.md	95	0ed7461a1e61	d38967468a88	2	choose feedback per event and put real proof near actions
-skills/design-foundations/experience/heuristics.md	109	3e7d4664bb16	460adc567a38	3	score top tasks against ten heuristics and explain fixes
-skills/design-foundations/experience/senior-page-review.md	95	54a07d332978	-	0	run nine pass-or-fail passes before handing a page over
+skills/design-foundations/experience/heuristics.md	109	3e7d4664bb16	37f1aafeded0	3	score top tasks against ten heuristics and explain fixes
+skills/design-foundations/experience/senior-page-review.md	95	54a07d332978	4bc9bf408357	0	run nine pass-or-fail passes before handing a page over
 skills/design-foundations/fonts/catalogue-arabic-display-serif.md	136	813d2b37b946	e1d74e9e7f67	1	pick an Arabic headline or Naskh face from measured families
 skills/design-foundations/fonts/catalogue-arabic-sans.md	140	3ca6b0cae951	85755df0d13e	2	pick an Arabic body or interface sans from measured families
 skills/design-foundations/fonts/catalogue-latin-sans.md	213	f396c5e04c39	febf2d28332f	3	pick a Latin sans by sector fit and known weakness
@@ -66,7 +66,7 @@ skills/design-foundations/interface/icons-shadows-radii-borders.md	109	38f236d8a
 skills/design-foundations/interface/modals-and-states.md	100	97441eb21da6	81e54b061445	1	decide when to interrupt and write empty, loading, error states
 skills/design-foundations/interface/navigation-cards-tables.md	144	dc7b3a42b36c	244073207494	3	build headers, menus, cards, lists and tables that stay usable
 skills/design-foundations/interface/uae-design-system.md	158	2c930906b4b9	-	0	apply the federal design system only for government-bound clients
-skills/design-foundations/phone/desktop-to-phone.md	87	ce41b2e1628a	92d1ff456833	1	rebuild a desktop layout for a phone around its main job
+skills/design-foundations/phone/desktop-to-phone.md	87	ce41b2e1628a	bfa96582430e	1	rebuild a desktop layout for a phone around its main job
 skills/design-foundations/phone/forms-and-keyboards.md	123	57226d2071e6	fae1899d55ca	2	choose phone fields, keyboards and error messages that finish
 skills/design-foundations/phone/safe-areas-and-viewport.md	111	1df375421b1c	7ea0a359f37b	1	stop bars and heroes being hidden by notches or keyboards
 skills/design-foundations/phone/thumb-zones-and-targets.md	116	cb732323df84	7d891f704e46	1	place and size touch targets for one-handed use
