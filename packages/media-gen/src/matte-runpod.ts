@@ -176,7 +176,8 @@ Promise<Sent | MatteFail> {
   open.put({ unknown: true });
   // twice at most for one cut of an order, then held (ask-limit.ts)
   const sub = await limited({ jobs: ask.jobs, client: d.client,
-  (why) => fail(`runpod: ${why}`));
+    url: d.endpointId, body: ask.key },
+  () => call(d, "POST", `${BASE}/${d.endpointId}/run`, {
     input, policy: { executionTimeout: 1_200_000, ttl: 3_600_000 } }),
   (why) => fail(`runpod: ${why}`));
   if (!sub.ok) {
