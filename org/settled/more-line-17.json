@@ -1,0 +1,98 @@
+{
+ "topic": "more-line-17",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "holding-line-while-replies-wait",
+   "question": [
+    "At levels 3 and 4, may one public holding line go out, or do all",
+    "our replies in the thread wait?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: our own replies wait; the one line is the client's to",
+    "approve and post; an emergency-number line goes to a person in danger."
+   ],
+   "condition": [
+    "The settled answer says replies wait; the pack keeps one line."
+   ],
+   "authority": [
+    "org/settled/README.md urgent matter; LEDGER 5bh."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/community-manager/frameworks",
+     "file": "escalation-speed.md",
+     "line": 80,
+     "says": [
+      "Level 3 and 4: one public line at most, from the Account Manager's",
+      "wording."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cover-hours-against-fifteen-minutes",
+   "question": [
+    "Agents answer comments and DMs within 15 minutes, any hour. What is",
+    "a funded-cover budget and its longer windows for?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: it applies only where the client's own people answer;",
+    "say so at the top of the file and of the Hibr example."
+   ],
+   "condition": [
+    "The file and the example give 60 to 1,440 minute windows."
+   ],
+   "authority": [
+    "LEDGER 4hr, 4uo; settled reply window."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/community-manager/examples",
+     "file": "cover-budget-hibr.md",
+     "line": 7,
+     "says": [
+      "rules: emergency 15 minutes; complaint 60; buying 60; question 120;",
+      "praise 1,440; spam 240."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arabic-editor-duty-hours",
+   "question": [
+    "Is the Arabic Editor, an agent, off duty at night?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: the agent works any hour; at night the holding line waits",
+    "only for the client's release, not for a duty start."
+   ],
+   "condition": [
+    "Several files make a fresh Arabic draft wait for the next morning."
+   ],
+   "authority": [
+    "LEDGER 4me; settled: our agents answer any hour."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/community-manager/examples",
+     "file": "religion-error-post-nahla.md",
+     "line": 7,
+     "says": [
+      "the Arabic Editor is off until 09:00."
+     ]
+    }
+   ]
+  }
+ ]
+}
