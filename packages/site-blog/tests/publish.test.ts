@@ -109,7 +109,8 @@ describe("published through the site deploy", () => {
     async () => {
       const { r, host } = await run(posts(), true, false);
       expect(r).toMatchObject({ ok: false, code: "rolled-back" });
-      expect(host.seen.some((q) => q.url.includes("/promote/"))).toBe(true);
+      expect(host.seen.some((q) => q.url.includes("/rollback/dpl_old")))
+        .toBe(true);
     });
   it("the built pages are what the live check reads", async () => {
     const dir = path.join(mkdtempSync(path.join(tmpdir(), "blog-")));
