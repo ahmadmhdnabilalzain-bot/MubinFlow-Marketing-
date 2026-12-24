@@ -46,13 +46,27 @@ Re-read today: 2026-12-14 [S15711][S15712][S15714][S15717].
 
 ## What reaches the agent, and what does not
 
-No connector to GA4, Search Console, a CRM or Looker Studio is built
-for this role. The agent reads what the client or the analyst gives it:
-platform exports, the CRM or lead sheet, a dashboard the analyst
-built from the agent's spec. It writes the sheet, the formulas and
-the query or report spec; the client's user or the analyst runs it and
-pastes. Say this in the
-plan. The sheet is in
+Read from the code on 2026-12-24.
+
+- **Works:** `platform_read` with `google-ads`, when that connector is on
+  and the client has signed in. `site_speed` for one page's lab and
+  field figures.
+- **Search Console:** `packages/connect-google` has a reader. Only the
+  search order's month report calls it, and it needs the client's
+  `search-console` link and the Google application's secrets; no sign-in
+  in the code makes that link yet. No agent tool reads it.
+- **GA4 and Tag Manager:** `packages/connect-google` has readers;
+  nothing outside the package calls them. No agent tool reads either.
+- **CRM:** `packages/connect-crm` reads HubSpot and Zoho contacts and
+  deals, writes a lead and reads Klaviyo lists, with a key per client.
+  The host does not build it, so no agent and no site form reaches it.
+- **Looker Studio:** no connector exists.
+
+So the agent reads what the client or the analyst gives it: platform
+exports, the CRM or lead sheet, a dashboard the analyst built from the
+agent's spec. It writes the sheet, the formulas and the query or report
+spec; the client's user or the analyst runs it and pastes. Say this in
+the plan. The sheet is in
 [lead to revenue](playbooks/lead-to-revenue-reconciliation.md); cohort
 value is in [lifetime value](frameworks/ltv-and-payback.md).
 

@@ -31,7 +31,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"406d25d3dd",
+   "hash":"aa62e6672d",
    "tags":[
    "support","title","https","publisher","retrieved","published","tier",
    "google"
@@ -110,26 +110,26 @@
    [593,2,"S6327"],
    [602,2,"S6328"],
    [611,2,"S6329"],
-   [621,2,"S8806"],
-   [631,2,"S11000"],
-   [641,2,"S11001"],
-   [651,2,"S11002"],
-   [661,2,"S12170"],
-   [671,2,"S12171"],
-   [681,2,"S12172"],
-   [691,2,"S36400"],
-   [701,2,"S36401"],
-   [711,2,"S36402"],
-   [722,2,"S36403"],
-   [732,2,"S36404"],
-   [741,2,"S36405"],
-   [751,2,"S36406"],
-   [761,2,"S36407"],
-   [770,2,"S36408"],
-   [780,2,"S36409"],
-   [789,2,"S37600"],
-   [800,2,"S37601"],
-   [812,2,"S40306"]
+   [622,2,"S8806"],
+   [632,2,"S11000"],
+   [642,2,"S11001"],
+   [652,2,"S11002"],
+   [662,2,"S12170"],
+   [672,2,"S12171"],
+   [682,2,"S12172"],
+   [692,2,"S36400"],
+   [702,2,"S36401"],
+   [712,2,"S36402"],
+   [723,2,"S36403"],
+   [733,2,"S36404"],
+   [742,2,"S36405"],
+   [752,2,"S36406"],
+   [762,2,"S36407"],
+   [771,2,"S36408"],
+   [781,2,"S36409"],
+   [790,2,"S37600"],
+   [801,2,"S37601"],
+   [813,2,"S40306"]
   ]},
   {"file":
    "tools.md",
@@ -830,7 +830,7 @@
   ]},
   {"file":
    "clause-reading.md",
-   "hash":"7affa6cb04",
+   "hash":"d88e398f20",
    "tags":[
    "clients","work","payment","reading","terms","clause","wants",
    "counsel"
@@ -1372,7 +1372,7 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"9759ba505c",
+   "hash":"d30b711e61",
    "tags":[
    "clients","note","facts","write","date","first","offered","hold"
   ],"sections":[
@@ -1380,23 +1380,23 @@
    [6,2,"Trigger"],
    [13,2,"Inputs"],
    [22,2,"Steps"],
-   [58,2,"Decision points"],
-   [75,2,"First hour of a public error"],
-   [98,2,"A wrong offer posted by our own agent"],
-   [110,2,"A cultural error in a sensitive season"],
-   [121,2,"Clock targets"],
-   [135,2,"Follow-ups on working days"],
-   [144,2,"Prevention list for a money error in a live advert"],
-   [157,2,"Holding lines"],
-   [170,2,"The press rule"],
-   [179,2,"Evidence preservation"],
-   [188,2,"Liability cap and remedies"],
-   [201,2,"Cover when the Managing Director cannot be reached"],
-   [213,2,"Quality gate"],
-   [218,2,"Output"],
-   [222,2,"Failure modes"],
-   [234,2,"Effort"],
-   [238,2,"Choosing"]
+   [57,2,"Decision points"],
+   [74,2,"First hour of a public error"],
+   [97,2,"A wrong offer posted by our own agent"],
+   [109,2,"A cultural error in a sensitive season"],
+   [120,2,"Clock targets"],
+   [134,2,"Follow-ups on working days"],
+   [143,2,"Prevention list for a money error in a live advert"],
+   [156,2,"Holding lines"],
+   [169,2,"The press rule"],
+   [178,2,"Evidence preservation"],
+   [187,2,"Liability cap and remedies"],
+   [200,2,"Cover when the Managing Director cannot be reached"],
+   [212,2,"Quality gate"],
+   [217,2,"Output"],
+   [221,2,"Failure modes"],
+   [233,2,"Effort"],
+   [237,2,"Choosing"]
   ]},
   {"file":
    "feedback-rounds.md",
@@ -1748,7 +1748,7 @@
   ]},
   {"file":
    "escalation.md",
-   "hash":"3ea581115a",
+   "hash":"90b7a18877",
    "tags":[
    "client","note","yyyy-mm-dd","decision","unknown","cost","date",
    "escalation"

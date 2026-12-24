@@ -1,5 +1,9 @@
 # Open source: cursors, pixels, layers and tilt
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Read from published source code (public repositories), never from a
 title. Every licence file was read. MIT entries may be adapted with
 credit; code that needs GSAP is rebuilt with Motion, CSS or canvas,

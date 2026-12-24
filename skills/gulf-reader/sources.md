@@ -215,8 +215,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: a permit for property advertising through the Trakheesi system;
-  excerpt only, the service text was not fully read
+- supports: a permit for property advertising through the Trakheesi system, the
+  service text was not fully read; page opened 2026-12-24 and its terms found
 
 ## S5907
 - title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
@@ -225,8 +225,9 @@ Every volatile fact in this pack cites one of these.
 - published: 2019
 - retrieved: 2026-12-13
 - tier: P
-- supports: the regulator's Arabic name and the term real estate activities;
-  excerpt only
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: the regulator's Arabic name and the term
+  real estate activities
 
 ## S5908
 - title: قرار مجلس الوزراء بشأن نظام الإعلانات الصحية
@@ -265,7 +266,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: the regulator's Arabic name, mobile and 5G wording; excerpt only
+- supports: the regulator's Arabic name, mobile and 5G wording; page opened
+  2026-12-24 and its terms found
 
 ## S5918
 - title: مرسوم بقانون اتحادي بشأن تنظيم علاقات العمل
@@ -325,8 +327,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: hotels, holiday homes and time-share are the named classes;
-  excerpt only
+- supports: nothing confirmed: on 2026-12-24 the named classes were not in the
+  text read. Lines cite it as [unverified] for: hotels, holiday homes and
+  time-share are the named classes
 
 ## S5924
 - title: نظام الحلال الإماراتي (MOIAT halal page)
@@ -335,8 +338,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: halal certificate for final products under Cabinet Resolution 10
-  of 2014; excerpt only
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: halal certificate for final products
+  under Cabinet Resolution 10 of 2014
 
 ## S5926
 - title: المدارس (KHDA Education Directory, Arabic)
@@ -345,8 +349,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: the directory names curriculum, grades, fee card and school
-  calendar for each school; excerpt only
+- supports: nothing confirmed: on 2026-12-24 the named fields were not in the
+  text read. Lines cite it as [unverified] for: the directory names
+  curriculum, grades, fee card and school calendar for each school
 
 ## S5928
 - title: حماية ودعم ومساعدة أصحاب الهمم (u.ae, Arabic)
@@ -365,8 +370,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: a government service text calls the person served `المتعامل`;
-  excerpt only
+- supports: nothing confirmed: on 2026-12-24 only a page shell was returned.
+  Lines cite it as [unverified] for: a government service text calls the
+  person served `المتعامل`
 
 ## S5930
 - title: باقات تجوال الأعمال (e& business roaming page, Arabic)
@@ -375,8 +381,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: an operator's own plan words: `باقات تجوال`, `بيانات`, `دقائق`,
-  `رسوم الإيجار`; excerpt only
+- supports: nothing confirmed: on 2026-12-24 not all the words were on the
+  page. Lines cite it as [unverified] for: an operator's own plan words:
+  `باقات تجوال`, `بيانات`, `دقائق`, `رسوم الإيجار`
 ## S6600
 - title: United Arab Emirates, UNESCO intangible heritage listing
 - publisher: UNESCO
@@ -384,8 +391,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: UAE listings: Arabic kohl 2025, Al Sadu weaving 2025, Arabic
-  coffee 2024, falconry 2021, majlis 2015, Al-Ayyala 2014 (page excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the listings were not in the text
+  read. Lines cite it as [unverified] for: UAE listings: Arabic kohl 2025, Al
+  Sadu weaving 2025, Arabic coffee 2024, falconry 2021, majlis 2015, Al-Ayyala
+  2014
 
 ## S6601
 - title: Majlis, a cultural and social space
@@ -416,8 +425,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: S
 - supports: Dhul Hijjah is the Hajj month; its tenth day is Eid Al Adha, the
-  festival of sacrifice (2026: Wednesday 27 May); Arafat Day is the day before
-  (excerpt read)
+  festival of sacrifice (2026: Wednesday 27 May); Arafat Day is the day before;
+  page opened 2026-12-24 and its terms found
 
 ## S6608
 - title: Arab Youth Center study: family centrality 81.4, digital influence 59.4
@@ -426,9 +435,9 @@ Every volatile fact in this pack cites one of these.
 - published: 2026-11-18
 - retrieved: 2026-12-13
 - tier: S
-- supports: Family Centrality Index in major life decisions 81.4 of 100
-  against Digital Influence Index 59.4 among participants (excerpt read;
-  sample not read)
+- supports: Family Centrality Index in major life decisions 81.4 of 100 against
+  Digital Influence Index 59.4 among participants (sample not read); page
+  opened 2026-12-24 and its terms found
 
 ## S6609
 - title: Young Emiratis prioritise work-life balance
@@ -438,8 +447,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: S
 - supports: 46% of young Emiratis surveyed say parents and family are the
-  strongest influence on career; 53% put work-life balance first (excerpt
-  read)
+  strongest influence on career; 53% put work-life balance first; page opened
+  2026-12-24 and its terms found
 
 ## S6612
 - title: Travel tips
@@ -448,9 +457,10 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: modest dress advised; revealing clothing in public places to be
-  avoided; swimwear acceptable only at hotel pools, resorts and beaches
-  (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the address answered page not
+  found. Lines cite it as [unverified] for: modest dress advised; revealing
+  clothing in public places to be avoided; swimwear acceptable only at hotel
+  pools, resorts and beaches
 
 ## S6613
 - title: Guide for visitors, public conduct leaflet
@@ -460,8 +470,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: P
 - supports: acts that offend public decency prohibited; alcohol in public
-  places and while driving prohibited (excerpt read; older leaflet, check the
-  live page)
+  places and while driving prohibited (older leaflet, check the live page);
+  page opened 2026-12-24 and its terms found
 
 ## S6614
 - title: Frequently answered questions
@@ -471,7 +481,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: P
 - supports: visitors asked to dress conservatively in city and public areas;
-  smoking banned in closed public areas (excerpt read)
+  smoking banned in closed public areas; page opened 2026-12-24 and its terms
+  found
 
 ## S6615
 - title: Ramadan
@@ -481,8 +492,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: P
 - supports: children in traditional clothes visit neighbouring houses reciting
-  songs; meals at mosques and tents; Red Crescent counters for giving (excerpt
-  read)
+  songs; meals at mosques and tents; Red Crescent counters for giving; page
+  opened 2026-12-24 and its terms found
 
 ## S8700
 - title: UAE to change Friday prayer timings from January 2026
@@ -558,8 +569,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: quotation marks for an exact phrase; site: with no space after
-  the colon; minus to exclude a word (relevant excerpts read)
+- supports: quotation marks for an exact phrase; site: with no space after the
+  colon; minus to exclude a word; page opened 2026-12-24 and its terms found
 
 ## S9906
 - title: Build a query (search Posts)
@@ -568,8 +579,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: lang: filter, -is:retweet and has:media operators, OR grouping
-  and a worked build-up of a query (excerpts read; Arabic code not tested)
+- supports: lang: filter, -is:retweet and has:media operators, OR grouping and
+  a worked build-up of a query (Arabic code not tested); page opened 2026-12-24
+  and its terms found
 
 ## S9907
 - title: Language and region support, text to speech
@@ -660,8 +672,9 @@ Every volatile fact in this pack cites one of these.
 - published: 2022-11
 - retrieved: 2026-12-14
 - tier: P
-- supports: nothing yet; the file was found by search and could not be
-  downloaded, so no rule is taken from it
+- supports: nothing confirmed: on 2026-12-24 the file could not be downloaded
+  or parsed. Lines cite it as [unverified] for: nothing yet; the file was
+  found by search and could not be downloaded, so no rule is taken from it
 
 ## S15602
 - title: Gulf Arabic: recent data about the variety spoken in Dubai

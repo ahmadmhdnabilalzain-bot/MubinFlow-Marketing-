@@ -38,11 +38,9 @@ creative and landing page. A plan that fails step 1 is returned.
   cost per result and ROAS goals aim near a target without a
   guarantee; bid cap needs a known conversion rate [S34]. Ask why not
   the simpler setting.
-- [ ] **TikTok.** Lowest cost (maximum delivery) for volume; cost cap
-  where cost per result matters; cost cap bid is the target CPA
-  [S36]. Budget to bid ratio is written; articles differ (10, 20, 50
-  times the CPA), so use the one for the objective and say which
-  [S36]. One change at a time, two days apart [S36].
+- [ ] **TikTok.** Maximum Results for volume; Target Cost per Result where
+  cost per result matters; its daily budget is at least 10 times the CPA bid
+  [S36]. One change at a time, so its effect can be read [judgment].
 - [ ] **LinkedIn.** Maximum delivery (impression-charged, no bid),
   cost cap or manual bidding [S37]. Manual needs daily watching; say
   who watches.
@@ -78,9 +76,9 @@ creative and landing page. A plan that fails step 1 is returned.
 
 ## Step 4: audience
 
-- [ ] Meta Advantage+ audience: the hard limits (minimum age,
-  locations, languages, custom audience exclusions) are set as
-  controls; the rest are suggestions [S35]. Ask which a limit is.
+- [ ] Meta Advantage+ audience: the hard limits (minimum age, locations,
+  languages, custom audience exclusions) are set as controls; the rest are
+  suggestions [S35] [unverified]. Ask which a limit is.
 - [ ] Existing customers excluded from prospecting; consent on record
   for any list uploaded (compliance pack, data protection).
 - [ ] Location is the emirates served, not "UAE" by habit: a

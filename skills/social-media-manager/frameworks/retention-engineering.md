@@ -61,18 +61,17 @@ order, because the cheapest fix comes first.
 - Spike: rewatch or share, or a point viewers could not follow. Fix:
   clarify it, or clip it as its own post.
 
-A steady decline with no cliff is normal. Tell causes apart by
-changing one thing and reading the next post at the read date. [S153]
-On YouTube long form, "Intro" is the share still watching after 30
-seconds; it is explained by whether the opening matches the title and
-thumbnail, so a mismatch is the first leak. Spikes mean rewatch or
-share, dips mean skipping, and best content goes earlier because
-audiences shrink with length. The report needs 60 seconds and 100
-views. [S153] For Shorts, "stayed to watch" is the share who viewed
-rather than swiped away [S179]; figures such as "70 to 80 per cent
-or the feed stops" are forum claims, not YouTube's: not found.
-Whether a gap is real is the noise rule in
-[social metrics](social-metrics.md#noise-and-the-sample-floor).
+A steady decline with no cliff is normal. Tell causes apart by changing one
+thing and reading the next post at the read date. [S153] On YouTube long form,
+"Intro" is the share still watching after 30 seconds; it is explained by
+whether the opening matches the title and thumbnail, so a mismatch is the
+first leak. Spikes mean rewatch or share, dips mean skipping, and best content
+goes earlier because audiences shrink with length. The report needs 60 seconds
+and 100 views. [S153] For Shorts, "stayed to watch" is the share who viewed
+rather than swiped away [S179] [unverified]; figures such as "70 to 80 per
+cent or the feed stops" are forum claims, not YouTube's: not found. Whether a
+gap is real is the noise rule in [social
+metrics](social-metrics.md#noise-and-the-sample-floor).
 
 ## Tools and who operates them
 

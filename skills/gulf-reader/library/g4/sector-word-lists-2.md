@@ -41,9 +41,9 @@ line because the figures are right and ignoring the emphasis.
 
 ## Tourism, hospitality and events
 
-- The Dubai hospitality classes: `الفنادق`, `بيوت العطلات`, time-share
-  (`تايم شير`) [S5923] (excerpt). A holiday home is not a hotel; hotels
-  must apply for classification to operate [S5923] (excerpt), so a star
+- The Dubai hospitality classes: `الفنادق`, `بيوت العطلات`, time-share (`تايم
+  شير`) [S5923] (excerpt). A holiday home is not a hotel; hotels must apply
+  for classification to operate [S5923] [unverified] (excerpt), so a star
   claim is checked against the property's class.
 - `ضيافة` (hospitality), `إقامة` (stay), `منتجع` (resort), `إطلالة`
   (view): facts to match the property.
@@ -86,10 +86,10 @@ line because the figures are right and ignoring the emphasis.
 
 ## Telecom, tech and app language
 
-- Operators' own plan words: `باقة`, `بيانات`, `دقائق`, `رسوم`,
-  `تجوال` (roaming) [S5930] (excerpt). The regulator's name is
-  `هيئة تنظيم الاتصالات والحكومة الرقمية`; the generation word is
-  `الجيل الخامس` [S5917].
+- Operators' own plan words: `باقة`, `بيانات`, `دقائق`, `رسوم`, `تجوال`
+  (roaming) [S5930] [unverified] (excerpt). The regulator's name is `هيئة
+  تنظيم الاتصالات والحكومة الرقمية`; the generation word is `الجيل الخامس`
+  [S5917].
 - `غير محدود` (unlimited), `مجاني` (free), `بدون التزام` (no
   commitment): each is a claim a reader tests against the small print;
   a line where the small print contradicts it reads as a trap.

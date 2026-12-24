@@ -115,8 +115,8 @@ and the leading indicators that would tell which one is happening.
 
 ## Tools and how this agent gets the result
 
-- Search Console and GA4: read through `platform_read` where the client
-  linked them; otherwise the client's team exports. [tools](../tools.md)
+- Search Console and GA4: no agent tool reads them; the client's team
+  exports. [tools](../tools.md)
 - CRM and call logs: the client's export or its team's entry; you do not
   log into the CRM.
 - Looker Studio: the client's team builds or edits it from the spec; you

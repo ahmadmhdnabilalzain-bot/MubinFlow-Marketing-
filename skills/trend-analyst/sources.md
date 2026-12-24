@@ -272,8 +272,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: UAE listings: Arabic kohl 2025, Al Sadu weaving 2025, Arabic
-  coffee 2024, falconry 2021, majlis 2015, Al-Ayyala 2014 (page excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the listings were not in the text
+  read. Lines cite it as [unverified] for: UAE listings: Arabic kohl 2025, Al
+  Sadu weaving 2025, Arabic coffee 2024, falconry 2021, majlis 2015, Al-Ayyala
+  2014
 
 ## S6606
 - title: 2026 Social Commerce Trends
@@ -283,7 +285,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-13
 - tier: S
 - supports: UAE online shoppers who buy through: Facebook 68%, Instagram 67%,
-  TikTok 57%, YouTube 41%; 1,000 respondents a country (excerpt read)
+  TikTok 57%, YouTube 41%; 1,000 respondents a country; first an excerpt read;
+  page opened 2026-12-24 and its terms found
 
 ## S6607
 - title: Global AI Diffusion Report, June 2026
@@ -292,9 +295,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: 2026-06
 - retrieved: 2026-12-13
 - tier: P
-- supports: UAE first of 147 economies: 73.3% of the working-age population
-  used generative AI in June 2026, up from 70.1% in Q1 (excerpt
-  read)
+- supports: nothing confirmed: on 2026-12-24 the figures were not in the text
+  read. Lines cite it as [unverified] for: UAE first of 147 economies: 73.3%
+  of the working-age population used generative AI in June 2026, up from 70.1%
+  in Q1
 
 ## S6608
 - title: Arab Youth Center study: family centrality 81.4, digital influence 59.4
@@ -303,9 +307,9 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: 2026-11-18
 - retrieved: 2026-12-13
 - tier: S
-- supports: Family Centrality Index in major life decisions 81.4 of 100
-  against Digital Influence Index 59.4 among participants (excerpt read;
-  sample not read)
+- supports: Family Centrality Index in major life decisions 81.4 of 100 against
+  Digital Influence Index 59.4 among participants (sample not read); first an
+  excerpt read; page opened 2026-12-24 and its terms found
 
 ## S6609
 - title: Young Emiratis prioritise work-life balance
@@ -315,8 +319,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-13
 - tier: S
 - supports: 46% of young Emiratis surveyed say parents and family are the
-  strongest influence on career; 53% put work-life balance first (excerpt
-  read)
+  strongest influence on career; 53% put work-life balance first; first an
+  excerpt read; page opened 2026-12-24 and its terms found
 
 ## S6610
 - title: Formula 1 schedule, Abu Dhabi
@@ -326,7 +330,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-13
 - tier: P
 - supports: 2027 race weekend 10 to 12 December at Yas Marina, a sprint
-  weekend; the 2026 weekend ran 3 to 6 December (excerpts read)
+  weekend; the 2026 weekend ran 3 to 6 December; first an excerpt read; page
+  opened 2026-12-24 and its terms found
 
 ## S6611
 - title: Dubai Summer Surprises
@@ -335,8 +340,9 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: 2026
 - retrieved: 2026-12-13
 - tier: P
-- supports: 29th edition ran 2 July to 30 August 2026: shopping, dining,
-  family entertainment (excerpt read)
+- supports: 29th edition ran 2 July to 30 August 2026: shopping, dining, family
+  entertainment; first an excerpt read; page opened 2026-12-24 and its terms
+  found
 
 ## S6615
 - title: Ramadan
@@ -346,8 +352,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-13
 - tier: P
 - supports: children in traditional clothes visit neighbouring houses reciting
-  songs; meals at mosques and tents; Red Crescent counters for giving (excerpt
-  read)
+  songs; meals at mosques and tents; Red Crescent counters for giving; first an
+  excerpt read; page opened 2026-12-24 and its terms found
 
 ## S6601
 - title: Majlis, a cultural and social space
@@ -412,7 +418,7 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: an outlier may be bad data or a real extreme; do not delete without
-  a cause (excerpt read)
+  a cause; first an excerpt read; page opened 2026-12-24 and its terms found
 
 ## S9804
 - title: Explore results by region
@@ -421,9 +427,11 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: regional map shades by share of searches for the leading term;
-  popularity is relative to all searches at that time and place; metros only for
-  some countries; an unshaded region does not mean no interest (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 only a page shell was returned.
+  Lines cite it as [unverified] for: regional map shades by share of searches
+  for the leading term; popularity is relative to all searches at that time
+  and place; metros only for some countries; an unshaded region does not mean
+  no interest
 
 ## S9805
 - title: Compare Trends search terms (re-read for quotes and filters)
@@ -444,9 +452,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: pretest; open versus closed questions change answers; primacy and
-  recency order effects; double-barrelled questions;
-  agree-disagree acquiescence; social desirability; keep wording for
-  comparison over time. Method only: its figures are not UAE (excerpt read)
+  recency order effects; double-barrelled questions; agree-disagree
+  acquiescence; social desirability; keep wording for comparison over time.
+  Method only: its figures are not UAE; first an excerpt read; page opened
+  2026-12-24 and its terms found
 
 ## S9807
 - title: Diffusion of innovations
@@ -457,7 +466,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - tier: S
 - supports: Rogers adopter categories: innovators, early adopters, early
   majority, late majority, laggards; critical mass; the chasm between early
-  adopters and early majority (excerpt read)
+  adopters and early majority; first an excerpt read; page opened 2026-12-24
+  and its terms found
 
 ## S9808
 - title: Bass diffusion model
@@ -467,7 +477,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: adopters are innovators or imitators; coefficients p (innovation)
-  and q (imitation) set speed and timing of adoption (excerpt read)
+  and q (imitation) set speed and timing of adoption; first an excerpt read;
+  page opened 2026-12-24 and its terms found
 
 ## S9809
 - title: Exponential decay
@@ -477,7 +488,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: decay constant; mean lifetime; half-life as the time for a quantity
-  to fall by half; mean lifetime about 1.44 half-lives (excerpt read)
+  to fall by half; mean lifetime about 1.44 half-lives; first an excerpt read;
+  page opened 2026-12-24 and its terms found
 
 ## S9810
 - title: About Know Your Meme
@@ -497,9 +509,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: Dawkins's unit of culture spread by imitation; replication, mutation
-  and survival; Shifman on internet memes: no two instances are the same, all
-  are mimicry and remix (excerpt read)
+- supports: Dawkins's unit of culture spread by imitation; replication,
+  mutation and survival; Shifman on internet memes: no two instances are the
+  same, all are mimicry and remix; first an excerpt read; page opened
+  2026-12-24 and its terms found
 
 ## S9812
 - title: Semiotics
@@ -509,7 +522,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: study of signs and meaning; signifier and signified; code;
-  denotation and connotation; encoding and decoding (excerpt read)
+  denotation and connotation; encoding and decoding; first an excerpt read;
+  page opened 2026-12-24 and its terms found
 
 ## S9813
 - title: Roland Barthes
@@ -519,7 +533,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: Mythologies: ordinary cultural items read as myths; denotation and
-  connotation as two orders of meaning (excerpt read)
+  connotation as two orders of meaning; first an excerpt read; page opened
+  2026-12-24 and its terms found
 
 ## S9814
 - title: Scenario planning
@@ -530,7 +545,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - tier: S
 - supports: scenarios are alternative futures, not forecasts; factors must be
   genuinely variable and predictable ones go in the introduction; driving
-  forces; Shell's use; critics call it heuristic and unexamined (excerpt read)
+  forces; Shell's use; critics call it heuristic and unexamined; first an
+  excerpt read; page opened 2026-12-24 and its terms found
 
 ## S9815
 - title: Horizon scanning
@@ -539,9 +555,9 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: systematic examination of threats, opportunities and developments at
-  the margins of current planning; weak signals, trends, wild cards (excerpt
-  read)
+- supports: systematic examination of threats, opportunities and developments
+  at the margins of current planning; weak signals, trends, wild cards; first
+  an excerpt read; page opened 2026-12-24 and its terms found
 
 ## S9816
 - title: PEST analysis
@@ -551,7 +567,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: political, economic, social and technological factors; extended
-  forms PESTLE, STEEP and STEEPLE add legal and environmental (excerpt read)
+  forms PESTLE, STEEP and STEEPLE add legal and environmental; first an excerpt
+  read; page opened 2026-12-24 and its terms found
 
 ## S9817
 - title: Futures toolkit for policymakers and analysts
@@ -584,8 +601,10 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: timely, story-led content; no misleading titles; large images at
-  least 1200 px wide with max-image-preview:large (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the figures were not in the text
+  read. Lines cite it as [unverified] for: timely, story-led content; no
+  misleading titles; large images at least 1200 px wide with
+  max-image-preview:large
 
 ## S9820
 - title: Cohort effect
@@ -594,8 +613,9 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: a cohort effect is a difference tied to when a group was born or
-  came of age, apart from age itself (excerpt read)
+- supports: nothing confirmed: on 2026-12-24 the reader returned nothing.
+  Lines cite it as [unverified] for: a cohort effect is a difference tied to
+  when a group was born or came of age, apart from age itself
 
 ## S9821
 - title: Ethnography
@@ -605,7 +625,7 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: participant observation, thick description, reflexivity, emic and
-  etic views (excerpt read)
+  etic views; first an excerpt read; page opened 2026-12-24 and its terms found
 
 ## S12900
 - title: FAQ about Google Trends data
@@ -644,7 +664,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: smoothing factor, Holt linear, Holt-Winters seasonal (excerpt read)
+- supports: smoothing factor, Holt linear, Holt-Winters seasonal; first an
+  excerpt read; page opened 2026-12-24 and its terms found
 
 ## S12904
 - title: Diffusion of innovations
@@ -653,7 +674,8 @@ date in its `retrieved` line. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: adopter categories and the chasm (excerpt read)
+- supports: adopter categories and the chasm; first an excerpt read; page
+  opened 2026-12-24 and its terms found
 
 ## S12905
 - title: Public holidays

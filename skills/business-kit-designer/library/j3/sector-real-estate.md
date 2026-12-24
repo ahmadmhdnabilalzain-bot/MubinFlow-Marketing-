@@ -11,17 +11,16 @@ sales-office set and outdoor boards. Brochure library:
 
 ## Rule: the permit and the project facts come first
 
-1. Ask for the advertising permit before design. In Dubai, adverts
-   carry the RERA or Trakheesi permit number, and off-plan adverts
-   name the company, the developer, the project and the escrow
-   account number [S7914] [S7915]. Adverts carry a QR code that lets a
-   buyer verify the permit [S7915] [S7923]. In Abu Dhabi, online
-   property adverts need a permit through ADREC's portal; ADGM has
-   its own for Al Maryah and Al Reem [S7913]. The designer reserves
-   the space and the QR; the client or broker holds the permit and
-   its figures. This pack gives no ruling on what is required for a
-   given piece: ask the client to open the live rule on the day and
-   record the answer [judgment].
+1. Ask for the advertising permit before design. In Dubai, adverts carry the
+   RERA or Trakheesi permit number, and off-plan adverts name the company, the
+   developer, the project and the escrow account number [S7914] [S7915].
+   Adverts carry a QR code that lets a buyer verify the permit [S7915] [S7923]
+   [unverified]. In Abu Dhabi, online property adverts need a permit through
+   ADREC's portal; ADGM has its own for Al Maryah and Al Reem [S7913]. The
+   designer reserves the space and the QR; the client or broker holds the
+   permit and its figures. This pack gives no ruling on what is required for a
+   given piece: ask the client to open the live rule on the day and record the
+   answer [judgment].
 2. Facts block, in this order: project name, developer, location,
    permit number and QR, escrow or project number, handover date as
    the client states it, price as "from" with the date of the price.

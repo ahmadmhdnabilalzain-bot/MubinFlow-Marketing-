@@ -5,6 +5,7 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
+import { release } from "../../../../../tools/lib/release.mjs";
 import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { randomUUID } from "node:crypto";
@@ -135,7 +136,11 @@ export async function conceptImage(seat: Seat, client: string,
     .find((r) => r.concept === concept);
   if (!row?.image) return null;
   const f = await k.value.ports.files.read(client, row.image);
-  return f.ok ? f.bytes : null;
+  if (!f.ok) return null;
+  // a concept is shown before the work is approved: always marked (4kv)
+  const out = await release({ bytes: Buffer.from(f.bytes),
+    type: "image/jpeg", id: job }, { approved: false, paid: true });
+  return out?.bytes ?? null;
 }
 
 type Ground = { s: MarketingStoreOps; job: string; at: string;
