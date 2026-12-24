@@ -3,6 +3,7 @@
 // held here; a contradiction in other words is for a meaning check.
 import fs from 'node:fs';
 import path from 'node:path';
+import { OFF_LIST } from './gen-models.mjs';
 
 // A sentence that forbids the thing agrees with the answer.
 const NO = new RegExp('\\b(no|not|never|nothing|without|don\'?t|refused?|'
@@ -18,8 +19,8 @@ export const HELD = [
   { id: 'lip-sync', says: 'no lip-sync tool moves a mouth on a clip',
     bad: /\b(use|run|apply)\b[^.;]{0,30}\blip[- ]?sync (tool|model|pass)/i },
   { id: 'film-makers', says: 'film is made with Muse Video 2 or Happy Wan',
-    bad: new RegExp('\\b(generate|make|render)\\b[^.;]{0,30}\\b(with|in|on) '
-      + '(Kling|Veo|Sora|Seedance|Runway|Pika|Hailuo|Higgsfield)\\b', 'i') },
+    bad: { test: (t) => /\b(generate|make|render)\b[^.;]{0,30}\b(with|in|on) /i
+      .test(t) && [...OFF_LIST, /higgsfield/i].some((r) => r.test(t)) } },
   { id: 'remotion', says: 'Remotion is not used',
     bad: /\b(use|render (it )?with|build (it )?(in|with)) Remotion\b/i },
   { id: 'stock-video', says: 'no stock video',
