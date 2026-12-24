@@ -37,9 +37,9 @@ export const BLOCK_SHOWS = {
 
 /** Cursors that stay: type, dots, lines and light. */
 export const KEPT_CURSORS = ('aero-arrow custom-pointer bit-arrow ghost '
-  + 'silky swirl stardust pixel-trail dot-trail text-flag click-burst '
-  + 'shockwave flashlight particle-web rope squish ascii-field '
-  + 'magnet-lines dot-grid-warp crosshair dot-ring figma magnetic '
+  + 'silky dot-trail text-flag '
+  + 'shockwave flashlight rope squish '
+  + 'magnet-lines crosshair dot-ring figma magnetic '
   + 'liquid-glass liquid-glass-trail variable-type')
   .split(' ');
 

@@ -171,7 +171,7 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 26 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 19 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -210,9 +210,6 @@ skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
 height alt>; expand: children each hold <img alt> and a <figcaption>; panels:
 children are <div class=fx-panel> with a <button> and a <div class=fx-body>.
 Budget: 3.5 KB gzip. RTL: yes.
-- glow-surfaces: A soft spotlight or a glare band that follows the pointer over
-a card; its strength is capped so the text stays legible. props: <5 props in
-skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
 - hero: The opening of a page: the headline, one line of support, the actions,
 and a picture of the order beside them when there is one. Use it once, at the
 very top of the page, to say what the business does and what to do next. props:
@@ -286,12 +283,6 @@ skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
 data-face=back; tear: the mount is the card with a stub on its start edge;
 corner: the mount is the sticker whose corner peels; props.flap is a grey or
 brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
-- particle-form: Particles that form a word (lettering only, shaped at build
-time), scatter from the pointer and flow home. props: <8 props in
-skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB gzip. RTL: yes. Rule:
-Place it only when the concept asks for it, and only to form the brand's own
-word or mark (the `word` prop) or the content; particles never fill a section as
-a field (owner ban 4se).
 - path-scrub: A line drawn down the page through its milestones as the visitor
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of

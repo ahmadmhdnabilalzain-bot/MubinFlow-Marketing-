@@ -58,11 +58,10 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (26): aero-arrow, custom-pointer, bit-arrow,
-  ghost, silky, swirl, stardust, pixel-trail, dot-trail, text-flag,
-  click-burst, shockwave, flashlight, particle-web, rope, squish, ascii-field,
-  magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
-  liquid-glass, liquid-glass-trail, variable-type
+- cursor:string="silky", one of (19): aero-arrow, custom-pointer, bit-arrow,
+  ghost, silky, dot-trail, text-flag, shockwave, flashlight, rope, squish,
+  magnet-lines, crosshair, dot-ring, figma, magnetic, liquid-glass,
+  liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -111,14 +110,6 @@ takes. A value outside a list is refused.
 - maxColumns:integer=4
 - duration:integer=320
 - single:boolean=true
-
-## glow-surfaces
-
-- mode:spotlight|glare="spotlight"
-- radius:integer=220
-- text:string="#eef1f5"
-- base:string="#14181f"
-- glow:string="#c8a24a"
 
 ## hls-film
 
@@ -183,17 +174,6 @@ takes. A value outside a list is refused.
 - perforation:number=0.25
 - seed:integer=7
 - flap:string="#e6e6e6"
-
-## particle-form
-
-- word:string="دبي"
-- colour:string="#ffffff"
-- size:number=1.5
-- radius:number=60
-- push:number=1
-- start:scattered|formed="scattered"
-- seed:number=1
-- label:string="Dubai"
 
 ## portal-scene
 

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"af33ec3d2c",
+   "hash":"f4b7ecca8d",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -18,22 +18,20 @@
    [204,3,"Transitions and joins"],
    [238,3,"Camera and depth"],
    [274,3,"Picture"],
-   [310,3,"Finish"],
-   [334,3,"Graphics and data"],
-   [352,3,"Brand"],
-   [360,3,"Recipes"],
-   [391,3,"Write-on"],
-   [397,3,"Path and shape morph"],
-   [404,3,"Data race"],
-   [411,3,"Warped type"],
-   [417,3,"Stylise"],
-   [431,3,"Particles"],
-   [438,3,"Filter-built transitions"],
-   [458,3,"Baked 2D physics"],
-   [464,3,"Flow diagram"],
-   [472,3,"Track pin"],
-   [479,3,"Layers made for the order"],
-   [496,3,"Reel summary"]
+   [307,3,"Finish"],
+   [331,3,"Graphics and data"],
+   [349,3,"Brand"],
+   [357,3,"Recipes"],
+   [388,3,"Write-on"],
+   [394,3,"Path and shape morph"],
+   [401,3,"Data race"],
+   [408,3,"Warped type"],
+   [414,3,"Stylise"],
+   [428,3,"Filter-built transitions"],
+   [448,3,"Flow diagram"],
+   [456,3,"Track pin"],
+   [463,3,"Layers made for the order"],
+   [480,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -172,16 +170,6 @@
    [91,2,"pinned-label"]
   ]},
   {"file":
-   "particles.md",
-   "hash":"8f527f7f4d",
-   "tags":[
-   "default","number","confetti","frame","colour","dust","frames",
-   "particle"
-  ],"sections":[
-   [1,1,"Studio catalogue: Particles"],
-   [6,2,"particles"]
-  ]},
-  {"file":
    "path-morph.md",
    "hash":"34429947f6",
    "tags":[
@@ -191,37 +179,27 @@
    [6,2,"path-morph"]
   ]},
   {"file":
-   "physics2d.md",
-   "hash":"7eec570961",
-   "tags":[
-   "default","number","icons","drop","frame","seed","bounce","canvas"
-  ],"sections":[
-   [1,1,"Studio catalogue: Baked 2D physics"],
-   [6,2,"physics2d"]
-  ]},
-  {"file":
    "picture-2.md",
-   "hash":"fbcc6b9d32",
+   "hash":"dcb7f2525c",
    "tags":[
-   "default","number","frames","source","frame","tile","picture","whole"
+   "default","number","source","frames","picture","frame","plate","ramps"
   ],"sections":[
    [1,1,"Studio catalogue: Picture (part 2)"],
-   [6,2,"split-grid"],
-   [58,2,"speed-ramp"],
-   [116,2,"text-matte"],
-   [178,2,"cutout-in-scene"]
+   [6,2,"speed-ramp"],
+   [64,2,"text-matte"],
+   [126,2,"cutout-in-scene"]
   ]},
   {"file":
    "picture.md",
-   "hash":"05472687e4",
+   "hash":"f8d205aff0",
    "tags":[
-   "default","number","picture","frames","edge","source","opens","clip"
+   "default","number","picture","edge","frames","source","tile","opens"
   ],"sections":[
    [1,1,"Studio catalogue: Picture"],
    [6,2,"picture"],
    [64,2,"overlay"],
-   [111,2,"glow"],
-   [157,2,"mask-reveal"]
+   [111,2,"mask-reveal"],
+   [183,2,"split-grid"]
   ]},
   {"file":
    "recipes-2.md",
@@ -251,27 +229,25 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"eaf5240e33",
+   "hash":"689e5eee7b",
    "tags":[
-   "needs","line","word","text","frames","read","picture","marked"
+   "needs","line","word","text","frames","read","marked","picture"
   ],"sections":[
    [1,1,"Studio catalogue for reels and stories"],
    [18,3,"type-in-motion"],
    [53,3,"picture"],
-   [79,3,"graphics"],
-   [94,3,"brand"],
-   [101,3,"recipes"],
-   [127,3,"write-on"],
-   [133,3,"path-morph"],
-   [137,3,"data-race"],
-   [142,3,"text-warp"],
-   [146,3,"particles"],
-   [150,3,"physics2d"],
-   [154,3,"diagram"],
-   [159,3,"track-pin"],
-   [164,3,"made"],
-   [176,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [219,3,"The script of a spoken reel or story (optional key adSc…"]
+   [77,3,"graphics"],
+   [92,3,"brand"],
+   [99,3,"recipes"],
+   [125,3,"write-on"],
+   [131,3,"path-morph"],
+   [135,3,"data-race"],
+   [140,3,"text-warp"],
+   [144,3,"diagram"],
+   [149,3,"track-pin"],
+   [154,3,"made"],
+   [166,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [209,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",

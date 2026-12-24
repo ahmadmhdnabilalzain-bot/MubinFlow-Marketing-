@@ -40,9 +40,9 @@ says.
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target` (not on client pages)
 - [form](form.md): `site-form`
-- [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`,
-  `lanyard` (not on client pages), `live-cursors`, `loader-intro`,
-  `micro-tactile`, `paper-fx`, `scene-events`
+- [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`
+  (not on client pages), `lanyard` (not on client pages), `live-cursors`,
+  `loader-intro`, `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
@@ -75,7 +75,7 @@ says.
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`
-- [type](type.md): `particle-form`, `text-preset`
+- [type](type.md): `particle-form` (not on client pages), `text-preset`
 - [ui](ui.md): `ui-micro-accordion`, `ui-micro-breadcrumb`,
   `ui-micro-checkbox`, `ui-micro-input`, `ui-micro-modal`,
   `ui-micro-pagination`, `ui-micro-range`, `ui-micro-selector`,

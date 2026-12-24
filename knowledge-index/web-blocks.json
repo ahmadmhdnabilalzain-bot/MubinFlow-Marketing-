@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e32678bb4d",
+   "hash":"b2b59187c7",
    "tags":[
    "page","client","block","props","budget","every","json","kind"
   ],"sections":[
@@ -44,9 +44,9 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"e80ef061fa",
+   "hash":"ef4c51c54f",
    "tags":[
-   "string","number","integer","mode","product","boolean","media",
+   "string","number","integer","product","boolean","media","mode",
    "colour"
   ],"sections":[
    [1,1,"Web block props and enums"],
@@ -57,30 +57,28 @@
    [40,2,"cloth-layer"],
    [49,2,"cursor-image"],
    [59,2,"cursor-piece"],
-   [67,2,"depth-relight"],
-   [81,2,"distort-effects"],
-   [87,2,"distort-feedback"],
-   [96,2,"explode-product"],
-   [106,2,"gallery-fx"],
-   [115,2,"glow-surfaces"],
-   [123,2,"hls-film"],
-   [131,2,"image-look"],
-   [154,2,"layer-stack"],
-   [161,2,"mark-3d"],
-   [168,2,"msdf-text"],
-   [178,2,"paper-fx"],
-   [187,2,"particle-form"],
-   [198,2,"portal-scene"],
-   [206,2,"post-grade"],
-   [214,2,"scene-variables"],
-   [226,2,"screen-device"],
-   [235,2,"shader-ripples"],
-   [249,2,"site-film"],
-   [255,2,"site-utils"],
-   [262,2,"style-system"],
-   [268,2,"text-marks"],
-   [276,2,"text-preset"],
-   [284,2,"ui-motion-piece"]
+   [66,2,"depth-relight"],
+   [80,2,"distort-effects"],
+   [86,2,"distort-feedback"],
+   [95,2,"explode-product"],
+   [105,2,"gallery-fx"],
+   [114,2,"hls-film"],
+   [122,2,"image-look"],
+   [145,2,"layer-stack"],
+   [152,2,"mark-3d"],
+   [159,2,"msdf-text"],
+   [169,2,"paper-fx"],
+   [178,2,"portal-scene"],
+   [186,2,"post-grade"],
+   [194,2,"scene-variables"],
+   [206,2,"screen-device"],
+   [215,2,"shader-ripples"],
+   [229,2,"site-film"],
+   [235,2,"site-utils"],
+   [242,2,"style-system"],
+   [248,2,"text-marks"],
+   [256,2,"text-preset"],
+   [264,2,"ui-motion-piece"]
   ]},
   {"file":
    "form.md",
@@ -93,7 +91,7 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"493b703056",
+   "hash":"0022c2e365",
    "tags":[
    "default","values","string","bytes","motion","package","budget",
    "fallback"
@@ -101,13 +99,13 @@
    [1,1,"Web blocks: interact"],
    [5,2,"audio-bed"],
    [30,2,"cursor-piece"],
-   [53,2,"glow-surfaces"],
-   [76,2,"lanyard"],
-   [83,2,"live-cursors"],
-   [109,2,"loader-intro"],
-   [130,2,"micro-tactile"],
-   [152,2,"paper-fx"],
-   [178,2,"scene-events"]
+   [52,2,"glow-surfaces"],
+   [60,2,"lanyard"],
+   [67,2,"live-cursors"],
+   [93,2,"loader-intro"],
+   [114,2,"micro-tactile"],
+   [136,2,"paper-fx"],
+   [162,2,"scene-events"]
   ]},
   {"file":
    "layers.md",
@@ -168,7 +166,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"967c71ce64",
+   "hash":"2450534cfb",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -283,14 +281,14 @@
   ]},
   {"file":
    "type.md",
-   "hash":"88a8acb9d0",
+   "hash":"0241bb6d07",
    "tags":[
-   "default","values","string","number","word","form","headline",
-   "scatter"
+   "headline","default","presets","text","client's","generated","markup",
+   "pages"
   ],"sections":[
    [1,1,"Web blocks: type"],
    [5,2,"particle-form"],
-   [33,2,"text-preset"]
+   [12,2,"text-preset"]
   ]},
   {"file":
    "ui.md",

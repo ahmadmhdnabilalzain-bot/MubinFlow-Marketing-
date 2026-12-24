@@ -43,35 +43,19 @@ pointer.
 Props (JSON):
 
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, bit-arrow, ghost, silky, swirl, stardust, pixel-trail,
-  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web,
-  rope, squish, ascii-field, magnet-lines, dot-grid-warp, crosshair,
-  dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail, variable-type
+  custom-pointer, bit-arrow, ghost, silky, dot-trail, text-flag, shockwave,
+  flashlight, rope, squish, magnet-lines, crosshair, dot-ring, figma,
+  magnetic, liquid-glass, liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
 
 ## glow-surfaces
 
-A soft spotlight or a glare band that follows the pointer over a card;
-its strength is capped so the text stays legible.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountSpotlight`
-(mount)
-**Needs:** none
-**Budget:** 2500 bytes gzip
-**Reduced motion:** The light rests at one fixed point.
-**Right to left:** yes; No directional layout; text follows dir.
-**No-script fallback:** The card with its words on the base colour.
-
-Props (JSON):
-
-- `mode` (string, default `spotlight`): Which light. values: spotlight,
-  glare
-- `radius` (integer, default `220`): Spotlight radius in px. values: 80 to
-  500
-- `text` (string, default `#eef1f5`): Text colour of the card
-- `base` (string, default `#14181f`): Card colour under the light
-- `glow` (string, default `#c8a24a`): Colour of the light
+**Not on client pages:** it draws a light field and a glare band over
+a card; objects are never drawn in code, nor any picture or
+background: use a generated picture or film from the client's own
+idea, the client's own material or a supplied 3D model, or a plain
+ground. Withdrawn.
 
 ## lanyard
 
