@@ -158,10 +158,8 @@
   word that none can be ordered. Line added.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md: "a person
   releases". Now the client releases.
-- skills/graphic-designer/library/f1/slide-design.md:
-"bring the original; test on the venue's computer". Now the file is sent and the
-  client tests.
-- skills/graphic-designer/library/f1/tools-canva-depth.md,
-"Connector": said a Canva connector was listed and to use it. The app gives the
-  agent none; now the
-  agent specifies and the client's staff build."
+- skills/graphic-designer/library/f1/slide-design.md: "bring the original;
+  test on the venue's computer". Now the file is sent and the client tests.
+- skills/graphic-designer/library/f1/tools-canva-depth.md, "Connector": said
+  a Canva connector was listed and to use it. The app gives the agent none;
+  now the agent specifies and the client's staff build.
