@@ -121,9 +121,10 @@ column is what each channel can give you. Roles are in
 - **Audio:** reach by station and daypart; below three spots a week
   per listener the plan buys presence only [judgment]. Evidence: call
   or code counts and a time-based test.
-- **Creators:** each creator is a fixed fee with a variable result;
-  the curve is across creators, not within one. Evidence: codes and
-  links as a floor, plus search volume on the brand name.
+- **Creators** (advice only, not sold yet): each creator is a fixed fee
+  with a variable result; the curve is across creators, not within one.
+  Evidence: codes and links as a floor, plus search volume on the brand
+  name.
 
 Two rules follow. A channel with no click-based evidence is funded in
 a step the client can wait for and read; it is not tuned weekly. A

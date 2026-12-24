@@ -117,8 +117,8 @@ date read before acting.
   titles; do not paste translated titles over the English ones.
 
 ## Traps
-- A feed price that excludes VAT while the page includes it
-  (the UAE shows prices with 5 per cent VAT).
+- A feed price that differs from the final price the shopper pays on the
+  page (a client's consumer prices in the UAE include 5 per cent VAT).
 - Invented GTINs; use the manufacturer's real code or none.
 - Promotional text in titles ("sale", "free delivery").
 

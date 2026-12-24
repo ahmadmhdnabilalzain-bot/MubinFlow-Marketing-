@@ -147,8 +147,8 @@ Template: [optimisation-plan](../templates/optimisation-plan.md).
   - Report back: Nothing to report.
   - Dependencies: Nothing to report.
 - `crm-email-specialist`:
-  - Do this week: draft the review-request message for Khalid (owner) to
-    confirm by 2026-08-24; send nothing until he does.
+  - Do this week: draft the review-request message for Khalid (owner);
+    the client sends it itself (we sell no messaging campaigns).
   - Do not touch: the customer list.
   - Report back: the draft, 2026-08-24, in the shared plan.
   - Dependencies: Khalid's confirmation.
