@@ -5214,3 +5214,8 @@ The owner's words are in
   names what the visitor can do in its opening and what then moves. On
   mubinflow.ae each panel is pressed and the visitor goes in through its
   screen to that product.
+- **5bt** (2026-12-24) Owner, asked which of the three depths of 5bb
+  mubinflow.ae uses, with the difference explained: "live 3d". Rule: the
+  opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary
+  laptop and phone before the rest of the site is built.

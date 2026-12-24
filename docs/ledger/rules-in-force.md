@@ -2713,3 +2713,6 @@ replaced is left out. The full entry is in LEDGER.md
   website concept names what the visitor can do in its opening and what then
   moves. On mubinflow.ae each panel is pressed and the visitor goes in through
   its screen to that product.
+- 5bt: the opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary laptop and
+  phone before the rest of the site is built.

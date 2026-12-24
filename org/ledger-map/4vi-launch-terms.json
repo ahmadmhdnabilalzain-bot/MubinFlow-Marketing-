@@ -1594,5 +1594,14 @@
    "tools/lib/cards-run.mjs"
   ],
   "why": "the screen choice and the walk-in are being built"
+ },
+ {
+  "id": "5bt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "why": "the opening is being built on its own branch"
  }
 ]

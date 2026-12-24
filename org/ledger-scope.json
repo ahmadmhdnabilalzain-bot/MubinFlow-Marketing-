@@ -1268,7 +1268,8 @@
   "5bp": "lead",
   "5bq": "all",
   "5br": "all",
-  "5bs": "all"
+  "5bs": "all",
+  "5bt": "lead"
  },
  "card": {
   "3g": [
@@ -4201,6 +4202,7 @@
   "4ap": "the same bar stands in the card of 4qo, for every agent",
   "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
-  "5bp": "one order's pick and the check of its round"
+  "5bp": "one order's pick and the check of its round",
+  "5bt": "one order: the lead carries it to the own-site session"
  }
 }

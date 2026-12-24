@@ -30243,6 +30243,32 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5bt",
+   "source": {
+    "ledger": "5bt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked which of the three depths of 5bb mubinflow.ae ",
+    "uses, with the difference explained: \"live 3d\". Rule: the ",
+    "opening of mubinflow.ae is live 3D, its light made in ",
+    "advance, with a lighter version for weak phones; the owner ",
+    "tries it o"
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the choice on the order; the build refuses another ",
+    "depth for it; the owner tries the opening on laptop and ",
+    "phone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

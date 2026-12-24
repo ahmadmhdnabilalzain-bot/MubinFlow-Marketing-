@@ -105,8 +105,8 @@ what each system does, and an opening that is entered: press a panel and
 walk in through its screen. Concept 2 is "also fine". p-4 is not paid
 again. 2cdbK makes the full concept with his words; a new session builds
 the walk-in:
-2fSHW2wf5vguEizvWB, `claude/w-walk-in`. ASKED: live 3D for his site (the lead
-recommends it; his walk-in needs it).
+2fSHW2wf5vguEizvWB, `claude/w-walk-in`. He chose "live 3d"
+(5bt). Nothing waits on him; next he tries the opening.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -251,7 +251,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bt. A push of notes alone carries [skip ci].
+- Next ledger number: 5bu. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

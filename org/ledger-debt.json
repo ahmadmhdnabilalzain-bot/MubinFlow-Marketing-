@@ -1325,5 +1325,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bt",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "File the choice on the order; the build refuses another depth",
+   "for it; the owner tries the opening on laptop and phone."
+  ],
+  "files": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
