@@ -1,5 +1,5 @@
 // Muse Video 2.0 (Meta), written as sheet B and in line with Meta's
-// prompting guide and fal's pages, read 2026-12-22
+// prompting guide and fal's pages, read 2026-12-24
 // (docs/benchmarks/makers/video-muse.md): say what is in the picture,
 // never a ban list, since naming an unwanted thing can bring it in.
 // Request fields from the connector's models_get, read 2026-12-18.

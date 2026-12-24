@@ -7,7 +7,7 @@ import {
 import type { GoLiveInput, PreLaunch } from "../src/golive";
 import type { SftpClient } from "../src/adapters/sftp";
 import {
-  file, hostRef, on, opts, reply, scripted, vault, CLIENT, vercelHost,
+  file, hostRef, on, opts, reply, scripted, vault, CLIENT, vercelHost, OWN,
 } from "./kit";
 
 const NOW = Date.parse("2026-12-12T21:00:00Z");
@@ -23,6 +23,7 @@ const record = (over = {}) => ({ takenAt: "2026-12-12T20:30:00Z",
 const input = (over: Partial<GoLiveInput> = {}): GoLiveInput => ({
   host: hostRef("vercel"), files, config: null, backup: { files: [], notes: [],
     limits: [], liveRef: "dpl_old" }, record: record(), release: release(),
+  own: OWN,
   preLaunch: pass, stagingProved: true, now: NOW,
   smoke: { base: "https://demobakery.example", pages: ["/", "/contact"],
     marker: "Demo Bakery" }, ...over });

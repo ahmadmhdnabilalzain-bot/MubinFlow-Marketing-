@@ -1205,6 +1205,72 @@
     "coming.soon"
    ],
    "why": "the offer is the live products"
+  },
+  "4nr": {
+   "by": [
+    "4uo",
+    "4vf"
+   ],
+   "gone": [
+    "no monthly plans"
+   ],
+   "why": "packages are billed monthly",
+   "stands": [
+    "Sell per job and as our packages, with no cheap entry plan. A",
+    "monthly package is one order per month, billed monthly and paid in",
+    "full in advance (4uo)."
+   ]
+  },
+  "4gj": {
+   "by": [
+    "4un",
+    "4uo"
+   ],
+   "gone": [
+    "replies to comments only if the client says yes"
+   ],
+   "why": "replies belong to the ads service only",
+   "stands": [
+    "The dashboard shows each service on its own, with its own chat and",
+    "choices. Send people to the client's WhatsApp or booking link and",
+    "never answer those chats. In the ads service, reply to comments",
+    "when the client says yes, within confirmed details; a general",
+    "comment needs no reply."
+   ]
+  },
+  "4ke": {
+   "by": [
+    "4rh",
+    "5bf"
+   ],
+   "gone": [
+    "no dialect, no accent"
+   ],
+   "why": "a dialect the client asks for is written",
+   "stands": [
+    "The seats a website names (copy, Arabic, cultural read, pictures,",
+    "conversion, SEO, quality, sign-off) are all linked in, each with",
+    "senior knowledge; website Arabic is Modern Standard Arabic unless",
+    "the client asks for a dialect."
+   ]
+  },
+  "4pj": {
+   "by": [
+    "4um",
+    "4vk"
+   ],
+   "gone": [
+    "\\bTRN\\b",
+    "asks set questions"
+   ],
+   "why": "questions follow the business; no TRN",
+   "stands": [
+    "Each service's order chat asks in stages, adding what the business",
+    "needs. Show permit numbers as given, never as a compliance claim;",
+    "offer three style directions when no sites are named, flag missing",
+    "assets, and wait for the client's \"Confirmed\" on the deliverable",
+    "list before building."
+   ]
   }
  }
 }

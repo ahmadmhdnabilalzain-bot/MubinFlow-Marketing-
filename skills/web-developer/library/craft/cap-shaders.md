@@ -190,8 +190,9 @@ only for captures.
 - A wrong script path in the page hid the canvas and the wait ran 6
   minutes. Wait for `__ready` with a short timeout while iterating.
 - Lines over 80 characters crept into long uniform lists; split them.
-- Check the page at eight widths with `site_check`; the canvas must
-  fill the viewport with no horizontal scroll at 375.
+- Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways) with `site_check`; the canvas must fill the
+  viewport with no horizontal scroll at 390.
 
 ## Honest side by side
 
@@ -210,8 +211,8 @@ Compared with the Lusion and Unicorn captures [S39300][S39301]:
 
 Never list (LEDGER 4ix): no three-column grid, no centred hero, no
 alternating rows, no default shadows, no neon blue-purple (after the
-palette change), no stock or blob visuals, grain ground, scroll-linked
-uniforms, staged entrances, magnetic hover, transform-only motion.
+palette change), no stock or blob visuals. Done instead: grain ground,
+scroll-linked uniforms, entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
 are technique labs, not finished landing pages; the fluid is only partly
 teal. No placeholder art: the transition and the glass show real interface

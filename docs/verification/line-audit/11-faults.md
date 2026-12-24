@@ -354,3 +354,6 @@ not edited. Faults to mend at source:
 - `docs/standards/skill-matrix-account-manager.md`:
   AM13: "a part-paid month"; months are paid in full in advance. Now a paid
   month still running.
+- `docs/standards/hand-offs.md`:
+  Said a one-off SMS to a list is released by a person. Now: no SMS goes to
+  a list; settled, no sends to a list on any channel.

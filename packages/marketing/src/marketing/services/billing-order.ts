@@ -8,7 +8,8 @@ import {
   type MarketingServiceChange,
 } from "@payroll/contract";
 import {
-  marketingChangePrice, marketingInquiryGaps, marketingRevisionCheck,
+  MARKETING_ROUTE_ITEM, marketingChangePrice,
+  marketingPriceHeld, marketingInquiryGaps, marketingRevisionCheck,
   marketingServiceAmountOk, marketingServicePrice, marketingTermsGate,
 } from "@payroll/engine/marketing";
 import {
@@ -57,6 +58,11 @@ async function load(e: Env, client: string, id: string):
 /** Makes the estimate of an inquiry and stores it; the price stays
  * what it was when first made. An inquiry too thin to count gets
  * questions, not a guess. */
+/** Whether this live order's route has no price it may be told. */
+const unset = (e: Env, route: string): boolean =>
+  !e.dryOrders && marketingPriceHeld(MARKETING_ROUTE_ITEM[route] ?? "");
+const NOT_SET = "price not set yet";
+
 export async function marketingOrderEstimate(e: Env, input: unknown):
   Promise<MarketingBillingAnswer<{ order: Order; already: boolean }>> {
   const d = marketingDoor(MarketingOrderEstimateIn, input);
@@ -64,6 +70,7 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
   const i = d.value;
   const w = await who(e, i.session, i.client, ["client-owner", "operator"]);
   if (!w.ok) return w;
+  if (unset(e, i.route)) return marketingBillingRefuse("no-price", NOT_SET);
   const held = await e.ports.store.get(i.client, COLLECTION, i.id);
   if (held.ok) return marketingOk({ order: held.record, already: true });
   const gaps = marketingInquiryGaps(i.route, i.scope);
@@ -122,6 +129,7 @@ export async function marketingCreateOrderIn(tx: MarketingStoreOps,
 function judgeOrder(e: Env, o: Order, i: { expectedPrice: string;
   termsAccepted: boolean; termsHash: string }):
   MarketingBillingAnswer<{ terms: { version: string; wordingHash: string } }> {
+  if (unset(e, o.route)) return marketingBillingRefuse("no-price", NOT_SET);
   const held = e.serviceTerms?.();
   if (!held) return marketingBillingRefuse("no-terms",
     "the service terms are not set; the operator sets them");

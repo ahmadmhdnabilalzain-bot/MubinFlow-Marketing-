@@ -118,6 +118,15 @@ export function zipOf(entries: Entry[]): Buffer {
 
 const REJECTED = new Set(rejected.sha256);
 
+/** The file that carries our private invoice contact (4vl), or none.
+ * The contact is the host's setting and goes on invoices only. */
+function contactLeakIn(files: { name: string; bytes: Uint8Array }[]) {
+  const contact = process.env["MARKETING_INVOICE_CONTACT"]?.trim()
+    .toLowerCase();
+  return contact ? files.find((f) => Buffer.from(f.bytes).toString("utf8")
+    .toLowerCase().includes(contact))?.name : undefined;
+}
+
 /** The package for a client, or the reason it is not given: nothing
  * is handed over before the order is paid, and an empty package is no
  * package. */
@@ -131,5 +140,10 @@ export function contentZip(o: { paid: boolean; pieces: ContentPiece[] }):
     REJECTED.has(createHash("sha256").update(f.bytes).digest("hex")));
   if (refused) return { ok: false, reason: `${refused.name} is a picture `
     + "the owner refused, and it is not used again" };
-  return { ok: true, zip: zipOf(contentEntries(o.pieces)) };
+  const entries = contentEntries(o.pieces);
+  const leak = contactLeakIn(entries.map((e) =>
+    ({ name: e.name, bytes: e.data })));
+  if (leak) return { ok: false, reason: `${leak} carries our private `
+    + "invoice contact, which is not handed out" };
+  return { ok: true, zip: zipOf(entries) };
 }

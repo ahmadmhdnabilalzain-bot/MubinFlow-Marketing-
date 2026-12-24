@@ -723,10 +723,7 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "register": {
-            "type": "string",
-            "enum": ["msa", "white-dialect", "gulf", "emirati"]
-          },
+          "register": {"type": "string", "enum": ["msa", "gulf", "emirati"]},
           "whereAndWhy": {
             "type": "string",
             "minLength": 1,

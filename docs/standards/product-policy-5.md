@@ -2,33 +2,11 @@
 
 Part 5 of 9.
 
-#### `batch`
-Performed by: the client.
-Gesture: release.
-Release each post's copy, design and publish action.
-Documents: copy-deliverable, design-deliverable, video-deliverable.
-Actions: publish-post-made-after-calendar-release.
-Review: on.
-
-#### `campaign`
-Performed by: the client.
-Gesture: release.
-Release one campaign: build, launch, creative, boost.
-Documents: campaign-build (in-scope).
-Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
-Review: on.
-
-#### `queue`
-Performed by: the person the class names.
-Release or refuse prepared actions, one by one or all.
-People: client, operator.
-
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: maintenance-mandate (client), test-programme (client),
-research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
-(operator).
+Grants: test-programme (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
@@ -282,5 +260,30 @@ Holds when in scope: search-optimisation.
 
 #### `channel-runs-lifecycle`
 Row: performance-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-lifecycle`
+Row: optimisation-plan needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-paid`
+Row: optimisation-plan needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-search`
+Row: optimisation-plan needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: learning-log needs lifecycle-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: email-and-messaging.

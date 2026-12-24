@@ -5,7 +5,7 @@ advice, no client arithmetic); `2` competent (right call, partly
 quantified); `3` senior (right call, arithmetic from the client's own
 numbers, specifics only an expert includes). A pack passes when a
 fresh agent using only the pack scores no `0` and a mean of at least
-2.5.
+2.7.
 
 ## Scenario 1: allocation for Rimal Roastery
 

@@ -61,7 +61,7 @@ read.
 - A line that a rule would flag but a Gulf reader finds natural (a
   correct masculine imperative on a button): no finding.
 - Two reader groups in the brief that disagree (Emirati and another
-  resident group): keep Modern Standard (white dialect only if the
+  resident group): keep Modern Standard (a dialect only if the
   client asked) and name the trade-off.
 - Any legal, religious, royal, national or health line: whatever the
   verdict, mark it `refused-risky` with its span; it is avoided or

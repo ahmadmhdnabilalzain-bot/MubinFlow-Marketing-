@@ -16,8 +16,8 @@ the rule" first among the next actions, through the Account Manager.
 
 ## Step 2: each item
 
-The statics are social pieces (`service: "social"` in `ev.json`): only
-they are approved by silence (4ry, 4rm).
+The statics are social pieces (`service: "social"` in `ev.json`), so an
+unanswered preview counts at hour 48; a website or logo never does.
 
 - Hero film: accepted. 24,000.
 - Static 1: accepted. 6,000.

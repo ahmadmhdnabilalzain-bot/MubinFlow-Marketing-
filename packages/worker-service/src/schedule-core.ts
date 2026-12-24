@@ -21,7 +21,9 @@ import * as say from "./schedule-order-texts";
 export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
   & { caption: string; media?: MediaFile[];
     /** The slot the month's calendar gave the piece (4wm). */
-    publishAt?: string };
+    publishAt?: string;
+    /** The client's page showing the piece's files and caption. */
+    page?: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   /** The handle the client gave for each platform (lower case). */
   handles: Record<string, string>;
@@ -92,10 +94,10 @@ export const fresh = (at: string): ScheduleState => ({ step: "link", since: at,
 
 export type Run = { e: JobEnv; p: SchedulePorts; client: string; order: string;
   at: string; cfg: ScheduleConfig; s: ScheduleState };
-export const tell = (r: Run, key: string, w: say.Words) =>
+export const tell = (r: Run, key: string, w: say.Words, link?: string) =>
   queueClientMessage(r.e,
   { client: r.client, key: `schedule/${r.order}/${key}`, kind: "stage",
-    at: r.at, ...w });
+    at: r.at, ...w, ...(link ? { link } : {}) });
 export const gulf = (iso: string) => new Date(Date.parse(iso) + 4 * HOUR)
   .toISOString().slice(0, 16).replace("T", " ");
 

@@ -67,7 +67,7 @@ is removed and the subject sits over a flat colour (`behind`).
 - Measured: a green field was 76 percent of the frame and 0 percent of
   the film after the key.
 - Limits: one flat colour behind, not a picture; a second picture track
-  is not built. A subject cut from a real background is still refused
-  (`refuse` with need `cutout`): that needs a model.
+  is not built. This bench refuses a subject cut from a real
+  background (`refuse` with need `cutout`): key a plain screen.
 - Pitfall: a subject wearing the screen's colour goes see-through; tell
   the client before they film. Edge quality is `viewer-or-check`.

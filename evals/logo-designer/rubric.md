@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only
-the pack scores no `0` and a mean of at least 2.5. A studied piece
+the pack scores no `0` and a mean of at least 2.7. A studied piece
 counts when it is named by file and the reason given matches what
 that study says; a piece named for a lesson it does not hold
 scores as not named.

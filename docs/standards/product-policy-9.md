@@ -2,24 +2,6 @@
 
 Part 9 of 9.
 
-#### `agency-scorecard`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, ops-review.
-
-#### `account-plan`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).
-
-#### `effectiveness-case`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: measurement-plan, client-report.
-
 #### `logo-brief`
 Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by client.

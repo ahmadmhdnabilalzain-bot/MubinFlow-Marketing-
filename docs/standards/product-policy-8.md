@@ -2,25 +2,6 @@
 
 Part 8 of 9.
 
-#### `trend-watch`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier.
-
-#### `community-rules`
-Service: organic-social. Cadence: quarterly.
-Client approval: always. Release: yes, by client.
-Screen: plan.
-Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
-(piece-carries-arabic).
-
-#### `publishing-log`
-Service: organic-social. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, copy-deliverable, design-deliverable.
-
 #### `engagement-log`
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
@@ -285,3 +266,21 @@ Service: agency-only. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: not in the product.
 Needs: task-log, status-report.
+
+#### `agency-scorecard`
+Service: agency-only. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: client-report, ops-review.
+
+#### `account-plan`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).
+
+#### `effectiveness-case`
+Service: agency-only. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: measurement-plan, client-report.

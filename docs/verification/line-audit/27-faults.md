@@ -185,3 +185,10 @@
 - skills/graphic-designer/library/d13/print-inks-and-pdfx.md line 57. Said: 240
   on normal paper. Now: 300 coated, 280 uncoated, 240 unknown. Why: RULINGS ink
   limit.
+
+## gates-reach single-line mends
+
+- skills/film-producer/sources.md
+- skills/film-producer/templates/production-plan.md
+- skills/graphic-designer/library/f1/free-tool-route.md
+- skills/graphic-designer/library/f1/iconography.md

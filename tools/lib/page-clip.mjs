@@ -11,15 +11,16 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { someWidths }
   from '../../packages/contract/src/site-widths.mjs';
+import { sideways }
+  from '../../packages/contract/src/site-overflow.mjs';
 import { readText, textFaults } from './site-build/pages/unseen.mjs';
 
 export const WIDTHS = someWidths(320, 390, 1440);
 export const DIRS = ['ltr', 'rtl'];
 
 /** What to measure in the page: the clipped text elements. */
-function measure() {
+function measure(w) {
   document.getAnimations().forEach((a) => { try { a.finish(); } catch {} });
-  const w = window.innerWidth;
   const out = [];
   for (const el of document.body.querySelectorAll('*')) {
     const own = [...el.childNodes].some((n) => n.nodeType === 3
@@ -49,8 +50,7 @@ function measure() {
         left: Math.round(r.left), right: Math.round(r.right) });
     }
   }
-  const scrolls = document.documentElement.scrollWidth > w + 1;
-  return { out, scrolls };
+  return { out };
 }
 
 /** The faults of one page file; [] when no text is clipped. */
@@ -69,13 +69,15 @@ export async function clipFaults(file, d = {}) {
           if (x === 'rtl') document.documentElement.lang = 'ar';
         }, dir);
         await page.waitForTimeout(150);
-        const m = await page.evaluate(measure);
+        const m = await page.evaluate(measure, width);
         for (const c of m.out) faults.push(`${width} px ${dir}: text `
           + `"${c.text}" is clipped (${c.left} to ${c.right})`);
         faults.push(...textFaults(await page.evaluate(readText),
           `${width} px ${dir}`));
-        if (m.scrolls) faults.push(`${width} px ${dir}: the page `
-          + 'scrolls sideways');
+        const across = await page.evaluate(sideways, width);
+        if (across.over) {
+          faults.push(`${width} px ${dir}: the page scrolls sideways`);
+        }
         await page.close();
       }
     }

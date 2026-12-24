@@ -54,7 +54,8 @@ date of the first review by the client; the reason for the date.
 
 ## Open items
 | Item | Owner | Due |
-Decisions needed (hire, later start, smaller first phase), dependencies
+Decisions needed (more agent runs, later start, smaller first phase),
+dependencies
 (access not granted, tools awaiting purchase) and risks. Due is a date
 or a dash.
 

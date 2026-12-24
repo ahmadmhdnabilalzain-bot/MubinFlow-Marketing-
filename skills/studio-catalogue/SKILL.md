@@ -274,8 +274,8 @@ steps, by family. Open the file of the family you need.
 ### Picture
 
 - [picture](picture.md#picture): A photograph or a footage clip cover-fitted
-  under the type, with a slow eased push or drift and a simple grade. Text
-  clips carry their own soft plate measured from this picture.
+  under the type, with a slow eased push or drift and a simple grade. Type
+  over it reads by placing and weight, or on a clip's solid panel.
 - [overlay](picture.md#overlay): A picture placed over or under the rest: a
   numbered image sequence or a video with alpha (a 3D render, a particle pass,
   a product cut-out) or a still, positioned, scaled and blended. Transparent

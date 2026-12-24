@@ -79,10 +79,10 @@ const PROJECTS = {
   source: SPEC },
   today: spec('Drawings, approvals, site, quality, people and money are '
     + 'kept apart from one another'),
-  cost: spec('Each party works from its own copy of the same project'),
+  cost: spec('The whole project is not in one live record'),
   difference: spec('One live record of the whole project, instead of '
     + 'drawings, approvals, site, quality, people and money kept apart',
-  'Each party sees its own view of the same record, not its own copy',
+  'Each party sees its own view of the same record',
   'What was specified is set against what was submitted, clause by '
     + 'clause',
   'Every decision has a clock and is held by one company',

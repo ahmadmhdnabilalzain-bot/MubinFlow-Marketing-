@@ -2,24 +2,6 @@
 
 Part 4 of 9.
 
-#### `released-paid-plan`
-Released paid plan.
-Agent: ppc-specialist. In product: yes.
-Based on: paid-media-plan. From level 2.
-Must state: platforms, campaigns, limits, owner, end date.
-
-#### `maintenance-mandate`
-Maintenance mandate for a site.
-Agent: web-developer. In product: yes.
-Based on: seo-change-set. From level 2.
-Must state: sites, listed fixes, limits, owner, end date.
-
-#### `routine-client-updates`
-Routine client updates.
-Agent: account-manager. In product: no.
-Based on: client-update. From level 2.
-Must state: documents, recipients, frequency, limits, owner, end date.
-
 #### `test-programme`
 Test programme.
 Agent: cro-specialist. In product: yes.
@@ -282,3 +264,24 @@ Charges: content-creating-budget.
 Renews: A released, unchanged document continues; its release renews.
 A release is created only when its base document is on the screen for that
 client.
+
+#### `batch`
+Performed by: the client.
+Gesture: release.
+Release each post's copy, design and publish action.
+Documents: copy-deliverable, design-deliverable, video-deliverable.
+Actions: publish-post-made-after-calendar-release.
+Review: on.
+
+#### `campaign`
+Performed by: the client.
+Gesture: release.
+Release one campaign: build, launch, creative, boost.
+Documents: campaign-build (in-scope).
+Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
+Review: on.
+
+#### `queue`
+Performed by: the person the class names.
+Release or refuse prepared actions, one by one or all.
+People: client, operator.

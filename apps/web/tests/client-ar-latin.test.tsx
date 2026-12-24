@@ -235,6 +235,10 @@ const COMMERCE = /<p[^>]*data-testid="commerce-link"[\s\S]*?<\/p>/g;
 const COMMERCE_HELD =
   held.lines["commerce-owner"].pageTitle.join("");
 
+// The hand-over step's line is held too (we never host or launch a
+// client's site): that one line, word for word, and no other.
+const HANDOVER_HELD = held.lines.order["step.hosting"].join("");
+
 const strip = (html: string) => {
   let t = html.replace(COMMERCE, (s) => s.split(COMMERCE_HELD).join(" "))
     .replace(PERIOD, (s) =>
@@ -243,7 +247,7 @@ const strip = (html: string) => {
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"');
-  for (const d of DATA) t = t.split(d).join(" ");
+  for (const d of [...DATA, HANDOVER_HELD]) t = t.split(d).join(" ");
   return t.replace(/\s+/g, " ");
 };
 const ENGLISH = /[A-Za-z][A-Za-z'-]+(?:[\s,.;:!?-]+[A-Za-z][A-Za-z'-]+)+/g;

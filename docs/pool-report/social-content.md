@@ -6,37 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-68 commits touched the pool's map, scope, cards or door in the last day:
-- Brief for the second half of the red list; refresh generated files
+61 commits touched the pool's map, scope, cards or door in the last day:
+- Mend ten found faults, each with a test that fails if it returns
+- Mend two links of the packs; a worker refreshes the row of what it edits
 - Refresh generated files
-- Join unit 43 and the platforms lane; refresh generated files
-- Join the sweep of the leftovers; refresh generated files [skip ci]
-- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
-  ci]
-- Clear the hosting, waiting and matrix checks
-- Join the record mends and the noes; refresh generated files
-- Only social previews approve by silence; allow a later re-read date
-- Join unit 4, the mend road, the review of the noes and the record mends;
-  refresh generated files
-- Record the joined pool files
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
+- Handover rewritten whole; join the night's reviews
+- Ledger entries: rows for the rules a later entry replaced
+- Briefs for the rest of the language work; refresh generated files
+- Remove freelancer capacity: we hire nobody
+- Name the stock-word list in the map; refresh generated files
+- Give external and reference packs their seats; record files have reasons
+- Settle which pages carry the depth; refresh generated files
+- Rules in force: print only what still stands
+- Brief for the second half of the red list; refresh generated files
 
-Ingest journal: 723 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 761 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25106 KB.
+4546 sources, 25145 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 256 KB |
-| craft | 1614 | 10371 KB |
+| rules | 33 | 257 KB |
+| craft | 1614 | 10382 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12678 KB |
-| review-bar | 237 | 1202 KB |
-| order-steps | 50 | 368 KB |
+| studies | 2535 | 12704 KB |
+| review-bar | 237 | 1203 KB |
+| order-steps | 50 | 370 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,8 +45,8 @@ Ingest journal: 723 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10637 KB) are common to every service and copied into this one;
-2426 (12798 KB) are shared with some services; 318 (1682 KB) are this
+1796 sources (10654 KB) are common to every service and copied into this one;
+2432 (12819 KB) are shared with some services; 318 (1682 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -58,21 +56,21 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 48 rule and order-step files
+The door: every call of the service carries 49 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 279 cards of 177 owner rules (28204 characters) bind this service;
+Rule cards: 291 cards of 177 owner rules (29528 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 428 KB | 109480 |
-| review | 264 KB | 67653 |
-| plan | 229 KB | 58612 |
-| study | 552 KB | 141299 |
-| all | 223 KB | 56997 |
+| make | 434 KB | 111188 |
+| review | 271 KB | 69370 |
+| plan | 236 KB | 60329 |
+| study | 560 KB | 143256 |
+| all | 229 KB | 58715 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 439421 | 109855 |
+| stable door prefix (cached) | 447909 | 111977 |
 | pack list after it | 462 | 116 |
 
-By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 94.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

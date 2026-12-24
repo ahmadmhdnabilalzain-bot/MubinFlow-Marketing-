@@ -95,8 +95,9 @@ pipeline from "GitHub Actions"; the choice from "Choosing".
 - Trap: updating snapshots blindly (`--update-snapshots`) turns the
   test into a rubber stamp. Review the image diff in the pull request.
 - Depart when: the design is changing weekly (baselines churn) or the page is
-  mostly motion; check by eye at the
-  [eight widths](../../playbooks/eight-widths.md) instead.
+  mostly motion; check by eye at [every width of the
+  list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px and
+  a phone held sideways) instead.
 
 ## GitHub Actions
 

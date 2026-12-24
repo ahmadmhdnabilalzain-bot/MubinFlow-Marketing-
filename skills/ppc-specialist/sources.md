@@ -2642,6 +2642,16 @@
   Limited Access, Advanced Access is now Full Access); the platform-wide
   permission levels standard and advanced access are unrelated; Full access
   threshold 500 calls in 15 days; limited access is for development only
+## S39311
+- title: About message assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14888522
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: message assets (beta) open a chat from a Search or PMax ad,
+  WhatsApp among others; sensitive verticals are not eligible
+
 ## S9100
 - title: About campaign settings
 - publisher: Google Ads Help
@@ -3641,13 +3651,3 @@
 - supports: a special ad category must be specified; housing opportunities
   are in scope; audience limits named for US, Canada, some European
   countries
-
-## S39311
-- title: About message assets
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/14888522
-- published: n.d.
-- retrieved: 2026-12-24
-- tier: P
-- supports: message assets (beta) open a chat from a Search or PMax ad,
-  WhatsApp among others; sensitive verticals are not eligible

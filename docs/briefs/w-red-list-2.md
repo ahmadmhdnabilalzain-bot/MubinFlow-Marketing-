@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 # The red list, second half
 
 Read docs/briefs/attachments/lean-rules.md first.

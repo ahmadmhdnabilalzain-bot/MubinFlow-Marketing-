@@ -35,7 +35,8 @@ const meta: Adapter = (m, body) => {
   return f;
 };
 
-const PLATFORM: [RegExp, string][] = [[/google|search/i, "google"],
+const PLATFORM: [RegExp, string][] = [
+  [/google|^\s*(paid )?search\s*$/i, "google"],
   [/tiktok/i, "tiktok"], [/snap/i, "snapchat"]];
 /** Words of a bid strategy that are Smart Bidding. */
 const SMART = /conversion|cpa|roas|value/i;
@@ -91,7 +92,7 @@ export const BUILD_GATES: Record<string, Adapter> = {
   "measurement/check-tracking-plan": tracking,
 };
 
-export type BuiltFile = { path: string; content: string };
+export type BuiltFile = { path: string; content: string; unread?: true };
 type SiteGate = (mod: Parameters<Adapter>[0], files: BuiltFile[]) => Found;
 
 /** A page that only sends the reader on has nothing to check. */

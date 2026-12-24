@@ -3,6 +3,8 @@
 > Part of the ads management service (LEDGER 4uo), not content creation.
 >
 > Advice only: not a service we sell. Do not offer it.
+> Comment replies in our ads management service follow that service's
+> rules (LEDGER 4uo).
 
 ## Trigger
 

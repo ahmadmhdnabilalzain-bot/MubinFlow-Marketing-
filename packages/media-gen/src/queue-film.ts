@@ -12,6 +12,7 @@ import {
   unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
+import { makeRefusal } from "./make-gate";
 import type { Fault } from "./fault-types";
 import {
   readStatus, settleJob, submitOnce, type QueueJoin,
@@ -96,6 +97,11 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
   open: Claim): Promise<Done> {
+  const no = makeRefusal(c, s.noun, s.body);
+  if (no) {
+    open.drop();
+    return { ok: false, code: "render-refused", message: no };
+  }
   // noted before it is sent: a run killed now does not buy it again
   open.put({ unknown: true });
   // the error itself, before it is classified: it says if it ever left
