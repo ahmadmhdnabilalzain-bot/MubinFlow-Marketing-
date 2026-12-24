@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DISPLAY_NAMES, displayFaults, SHORT } from './site-fonts.mjs';
+import { secureFaults } from './site-secure.mjs';
 
 export const FAMILIES = ['inter', 'ibm plex sans arabic'];
 const SYSTEM = ['-apple-system', 'system-ui', 'blinkmacsystemfont',
@@ -163,5 +164,5 @@ export function siteFileFaults(dir) {
   const pages = walk(dir).filter((f) => /\.html?$/.test(f)
     && !/^(fonts|img|assets)\//.test(f));
   return [...headerFaults(dir, pages), ...iconFaults(dir, pages),
-    ...fontFaults(dir, pages)];
+    ...fontFaults(dir, pages), ...secureFaults(dir)];
 }

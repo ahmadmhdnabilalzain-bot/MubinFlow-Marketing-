@@ -7,6 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { secureFaults } from './lib/site-secure.mjs';
 import { siteFileFaults } from './lib/site-qa-files.mjs';
+import { permissions } from './lib/site-headers.mjs';
 
 const CSP = "default-src 'none'; script-src 'self'; base-uri 'none'";
 const page = (body, csp = CSP) => '<!doctype html><head><meta '
@@ -95,4 +96,8 @@ test('a policy that lets any script run fails', () => {
 test('the delivery gate reads these faults', () => {
   const d = folder({ 'index.html': page(''), '.env': 'A=1' });
   assert.match(siteFileFaults(d).join('\n'), /private file/);
+});
+
+test('the shipped policy names no feature a browser rejects', () => {
+  assert.doesNotMatch(permissions(), /interest-cohort/);
 });

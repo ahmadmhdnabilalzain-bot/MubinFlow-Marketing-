@@ -29,8 +29,8 @@ export const headerCsp = (meta) => `${meta ?? NO_SCRIPT}; `
 export function permissions(blocks = []) {
   const cam = blocks.includes('webcam-grid') ? '(self)' : '()';
   return `camera=${cam}, microphone=(), geolocation=(), payment=(), `
-    + 'usb=(), serial=(), interest-cohort=(), accelerometer=(self), '
-    + 'gyroscope=(self), fullscreen=(self)';
+    + 'usb=(), serial=(), accelerometer=(self), gyroscope=(self), '
+    + 'fullscreen=(self)';
 }
 
 const common = (blocks) => [['Strict-Transport-Security', HSTS],
