@@ -94,8 +94,8 @@ uses Lenis it is studied only: our builds keep native scroll.
 - Sector: studio
 - Idea: a studio showcase with inertia scrolling, five videos and a canvas
 - Techniques: smooth-scroll, video-hero, parallax
-- Built with: likely Lenis (in place of the Locomotive library it used),
-  compressed video
+- Built with: likely Locomotive Scroll (studied only; we keep native
+  scroll), compressed video
 - Speed: 5 videos and 8 MB; autoplay only on desktop; first read about 1419 ms
 - Phone: poster image instead of autoplay video; one column
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep

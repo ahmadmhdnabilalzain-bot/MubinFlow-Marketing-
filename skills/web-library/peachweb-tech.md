@@ -10,7 +10,7 @@ effects are inferred, not seen running. Technique only.
 - Techniques: 3d-hero, glb-model, scroll-pinned, smooth-scroll,
   dark-ui
 - Built with: Three.js, Lenis on desktop and native scroll on mobile
-- Speed: smooth scroll only on desktop; native scroll on phones
+- Speed: the source smooths desktop scroll only; we keep native scroll
 - Phone: native scroll, simpler tiles
 - Arabic: mirror; keep the demo button first in reading order
 - Use for: AI, software and fintech landing pages
