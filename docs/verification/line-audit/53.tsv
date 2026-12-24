@@ -88,3 +88,24 @@ evals/film-editor/scenarios-stretch.md	160	4b59dd84db70	-	0	Pose trailer, wrong 
 evals/film-editor/scenarios-u04.md	15	0cf15a2bbb72	-	0	Ask subtitle limits for streaming deliverables
 evals/film-editor/scenarios-u10.md	53	87fd6d8d5dba	-	0	Pose cut consistency, source deletion and claim questions
 evals/film-editor/scenarios.md	72	87447a6498c1	-	0	Pose short footage, pass returns and clip cropping
+evals/film-producer/a12-questions.md	35	5d3325849437	-	0	Recall camera drives, flicker, storage and partnership labels
+evals/film-producer/b16-questions.md	113	fcc5fd36991c	-	0	Compute flicker safety, camera limits, loudness and checksums
+evals/film-producer/d30-questions.md	89	4b9f13a9d32e	-	0	Scope estimates, songs, trailers and producer route choices
+evals/film-producer/d8-questions.md	88	13f922dd34c4	-	0	Recall sensor, sun angle, shutter and attempt budgets
+evals/film-producer/m10-questions.md	176	a1d30603a6c1	-	0	Answer cinema package advice, clearance and chain records
+evals/film-producer/money-development-questions-2.md	150	46130edbdff6	-	0	Recall weather, permits, treatments, tests and pricing forms
+evals/film-producer/money-development-questions.md	153	77b4877eaa65	ba50428a92f7	1	Recall shoot budget, rates, talent terms and schedules
+evals/film-producer/questions-p1.md	79	db1c066b5d03	-	0	Answer lens, light, angle and format questions
+evals/film-producer/questions-p2.md	78	346e26dacbc1	-	0	Plan generated coverage, attempts and previs rungs
+evals/film-producer/questions-p3.md	62	347e984aa8fb	-	0	Plan cut-downs, versions and estimate overruns
+evals/film-producer/questions-p4.md	79	b051655b4314	-	0	Answer trailer, cinema size and UAE launch questions
+evals/film-producer/questions.md	67	e519656c8b46	9d2a4e2af248	1	Recall producer hand-offs, sign-off and release limits
+evals/film-producer/rubric-p1.md	23	bad7c4acf1f1	-	0	Mark camera and light answers numerically
+evals/film-producer/rubric-p2.md	27	61a9932a291d	-	0	Mark coverage and attempt ceiling answers
+evals/film-producer/rubric-p3.md	23	352ccd17417d	-	0	Mark deliverable nesting and plan cap answers
+evals/film-producer/rubric-p4.md	26	0685b77c2368	-	0	Mark trailer, hero film and permit answers
+evals/film-producer/rubric-u10.md	78	624bcf3ce562	325d924478be	2	Mark scoping, QC timing, permits and song clearance
+evals/film-producer/rubric.md	17	ce2eb848313d	1230a19b0d99	1	Mark missing estimate, consent and release scenarios
+evals/film-producer/scenarios-r2.md	23	12002c45d37d	0d4ac7d644d2	1	Pose re-sit retrieval cases in client words
+evals/film-producer/scenarios-u10.md	66	e529447a04fc	-	0	Pose over-scope, permit, song and data cases
+evals/film-producer/scenarios.md	34	c6eb67981ab4	-	0	Pose eight role and hand-off situations

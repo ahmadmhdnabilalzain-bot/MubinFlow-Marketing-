@@ -32,3 +32,15 @@
   nothing, the client's own staff film.
 - `evals/film-editor/rubric-bar.md` B1, B2, B4: offered a hired seat holder or
   After Effects person; no person of ours works a shot.
+- `evals/film-producer/rubric-u10.md` P4, P6: planned a filmed shoot without
+  saying we do not sell shoots yet (4so); now says so.
+- `evals/film-producer/rubric-u10.md` P5: asked for a UK orphan-works scheme
+  (another country's law, not in the pack); now says no UAE route was found.
+- `evals/film-producer/rubric.md` real person line: rights rows with no word
+  that no shoot is sold yet; now said.
+- `evals/film-producer/questions.md` Q5: a shoot planned "when the brief calls
+  for one"; now advice only, no shoot sold yet.
+- `evals/film-producer/money-development-questions.md` M7: gave a client a day
+  rate; now says first we sell no shoot and it is not our price.
+- `evals/film-producer/scenarios-r2.md` case 2: client paid a "first
+  instalment"; full price is paid before work, so the words are gone.
