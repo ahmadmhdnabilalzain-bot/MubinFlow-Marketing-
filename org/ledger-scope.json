@@ -979,7 +979,14 @@
   "5at": "lead",
   "5au": "lead",
   "5av": "lead",
-  "5aw": "lead"
+  "5aw": "lead",
+  "5ax": "lead",
+  "5ay": "lead",
+  "5az": "lead",
+  "5ba": [
+   "social-content",
+   "social-campaigns"
+  ]
  },
  "card": {
   "3g": [
@@ -1425,8 +1432,8 @@
    "customer experience smoother."
   ],
   "4qr": [
-   "Include two revision rounds per order and no more; tell the client",
-   "up front and count them."
+   "A website or a logo carries two revision rounds and no more; a social",
+   "piece carries one (5ba). Tell the client up front and count them."
   ],
   "4qt": [
    "Never host client sites; deliver a zip and help with the link-up",
@@ -1675,6 +1682,10 @@
    "A reel order can make a film of up to 60 seconds; 30 to 45 seconds",
    "is the standard length. Spend stays capped per order and shown",
    "before making."
+  ],
+  "5ba": [
+   "Each social piece carries one free round of changes, told to the",
+   "client up front. After 48 hours of silence it is approved (4ry)."
   ]
  },
  "more": {

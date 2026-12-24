@@ -1,0 +1,55 @@
+# Settled answers (LEDGER 5az)
+
+One file per topic: question, the answer that holds, its condition and
+authority, and the places that must agree. Where a pack, card or check says
+otherwise, it is brought to the answer. The lead's rulings below stand above
+the topic files.
+
+## Rulings, 24 December
+
+- **Film models**: Muse Video 2 or Happy Wan, chosen per shot from kept
+  results; where they do not settle it, one small costed test of the exact
+  movement, never delivered (5at, 5av, 5ax: newer than 4db, 4eb).
+- **720p in a 1080p film**: allowed, enlarged to 1080p by a plain resize;
+  no generation upscaler, nothing past 1080p (5ay).
+- **Frame rate**: 24 for a cinematic film, 30 to 60 for all other movement,
+  drawn characters and GIFs included; prefer an MP4 to a GIF (5ai). A
+  television station's own sheet wins for its file only.
+- **Capture**: live footage may be shot larger to crop from; the export is
+  1080p or 720p. A still picture may be larger when print needs it.
+- **Headlines on a website**: aim for 2 to 4 words (4jh); words the client
+  or the owner approved stand as they are (4zc). On a static ad or post
+  picture: 7 at most.
+- **Arabic**: formal Modern Standard; a dialect only when the client asks,
+  then any dialect asked (4rh, 4um). Social pieces and ads are in English
+  unless the brief asks for Arabic (4yz); websites keep their own rule.
+- **Free changes**: one round on each social piece (5ba); two on a website
+  or a logo (4qr).
+- **Prices**: only the two content packages are told (4ro, 4vf).
+- **A named or real person** is shown by their own photograph; a client's
+  real product is held from their photograph and the scene is generated
+  (4cq, 4zb, 5ad).
+- **Emirati national dress and dialect**: in advertising the dress is for
+  Emirati citizens only (Secretary-General of the National Media Authority,
+  quoted in Khaleej Times, 18 May 2026; Dubai Municipality's outdoor
+  advertising manual 1.08, 2.2.6.1). No generated person wears the kandura,
+  ghutra and agal, or the Emirati abaya and shayla, or is presented as
+  Emirati, in any piece; no generated voice speaks Emirati dialect in an ad.
+  A client may supply their own Emirati people. No text was found that
+  covers generated people: this strict reading is ours until one is.
+- **Generated music**: ElevenLabs' music terms (read 24 December) keep Free
+  to Pro for individual use; an organisation under 10 staff needs Scale.
+  No client piece carries it before that plan is in place; film, TV and
+  radio need its enterprise terms.
+- **Music under speech**: 12 to 18 dB below the voice, never under 12.
+- **A client's existing brand** keeps its fonts and its logo's colours
+  (4lu); the logo and font lists (4sd, 4ta) bind what we design.
+- **Website, his rules kept as they are**: two fonts, no captured scroll,
+  three or four links in a header, no rows of equal cards.
+- **Ads**: where the answer is our own judgement and no platform page says
+  it, the line says so.
+
+## Open: leave the line as it is, and do not mend
+
+Pure black; a brand page without live 3D; the lab score of a rich page. The
+owner decides these three.
