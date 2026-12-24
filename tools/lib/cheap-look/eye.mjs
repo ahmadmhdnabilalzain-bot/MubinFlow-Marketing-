@@ -5,7 +5,7 @@
 // asked again. One broken line stops the piece, whatever its score.
 import fs from 'node:fs';
 import path from 'node:path';
-import { LIST, readList } from './list.mjs';
+import { LIST, listText, readList } from './list.mjs';
 
 export const REVIEWER_SYSTEM = 'You are the design reviewer of a UAE '
   + 'marketing agency. You did not make this work and you owe it nothing. '
@@ -117,7 +117,7 @@ export async function eyeReview({ ask, pictures, kind = 'concept',
       `cheap look: no ${missing.join(' and ') || 'picture'} to review`] };
   }
   const list = readList();
-  const md = fs.readFileSync(LIST, 'utf8');
+  const md = listText();
   let faults = [];
   let costUsd = 0;
   for (let n = 1; n <= EYE_TRIES; n += 1) {
