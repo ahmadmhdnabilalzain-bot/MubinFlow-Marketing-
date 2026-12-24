@@ -169313,6 +169313,135 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "docs/benchmarks/makers/picture-muse-image-2-owner.md",
+   "sha": "9c7bd55184a4a362",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 8,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/benchmarks/makers/picture-muse-image-2-road.md",
+   "sha": "d26d34f55ad28caf",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 8,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/benchmarks/makers/picture-muse-image-2.md",
+   "sha": "0c0052b1bfd1150c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 8,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
   }
  ]
 }

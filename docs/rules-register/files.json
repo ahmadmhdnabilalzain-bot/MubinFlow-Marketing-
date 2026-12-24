@@ -34445,7 +34445,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/prompt-dialect-flux.test.ts",
-    "packages/media-gen/tests/prompt-dialect-nano-banana.test.ts"
+    "packages/media-gen/tests/prompt-dialect-muse-image.test.ts"
    ]
   },
   {

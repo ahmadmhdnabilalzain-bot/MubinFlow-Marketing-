@@ -1,0 +1,39 @@
+{
+ "model": "muse_image_2",
+ "name": "Muse Image 2",
+ "match": "muse.?image|image-generation|image-series|image-editing",
+ "bases": {
+  "meta": "https://dev.meta.ai/docs/",
+  "fal": "https://fal.ai/models/"
+ },
+ "index": "meta:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/picture-muse-image-2.md",
+  "docs/benchmarks/makers/picture-muse-image-2-road.md",
+  "docs/benchmarks/makers/picture-muse-image-2-owner.md"
+ ],
+ "listed": [
+  "fal:meta/muse-image-2/llms.txt",
+  "fal:meta/muse-image-2/edit/llms.txt",
+  "meta:muse-image.md",
+  "meta:skills/image-generation.md",
+  "meta:cookbook/muse-image.md",
+  "meta:cookbook/muse-image-video.md",
+  "meta:cookbook/keep-characters-on-model.md",
+  "meta:cookbook/animate-an-explainer.md",
+  "meta:cookbook/single-image-product-ad.md",
+  "meta:cookbook/muse-code-image-video-tools.md",
+  "meta:cookbook/precise-multi-turn-edit.md",
+  "meta:cookbook/image-generation-basics.md",
+  "meta:cookbook/anchored-image-series.md",
+  "meta:cookbook/image-editing-with-reasoning.md",
+  "meta:cookbook/search-grounded-image-generation.md",
+  "meta:media-generation.md",
+  "meta:models.md",
+  "meta:pricing-rate-limits.md",
+  "meta:api-reference/images.md",
+  "meta:api-reference/images/create-image.md",
+  "meta:api-reference/images/edit-image.md",
+  "meta:api-reference/images/schemas.md"
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "about": "owner rules that reach Muse Image 2",
+ "points": ["5bd", "5ay", "5be", "dress", "4cq"],
+ "owner": [
+  {
+   "point": "5bd",
+   "say": "letters are code",
+   "verdict": "differs",
+   "page": "meta:muse-image.md"
+  },
+  {
+   "point": "5ay",
+   "say": "no 4k for screens",
+   "verdict": "silent",
+   "page": "meta:muse-image.md"
+  },
+  {
+   "point": "5be",
+   "say": "a logo symbol has no letters",
+   "verdict": "silent",
+   "page": "meta:muse-image.md"
+  },
+  {
+   "point": "dress",
+   "say": "no generated Emirati national dress",
+   "verdict": "silent",
+   "page": "meta:skills/image-generation.md"
+  },
+  {
+   "point": "4cq",
+   "say": "real person or product from their photo",
+   "verdict": "silent",
+   "page": "meta:cookbook/single-image-product-ad.md"
+  }
+ ]
+}

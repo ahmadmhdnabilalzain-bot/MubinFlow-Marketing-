@@ -616,44 +616,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2771,
-   "bytes": 14774634
+   "files": 2773,
+   "bytes": 14777318
   },
   "logo-and-identity/studies": {
-   "files": 2266,
-   "bytes": 11339745
+   "files": 2268,
+   "bytes": 11342429
   },
   "social-content/studies": {
-   "files": 2533,
-   "bytes": 13003337
+   "files": 2535,
+   "bytes": 13006021
   },
   "social-campaigns/studies": {
-   "files": 2702,
-   "bytes": 13948242
+   "files": 2704,
+   "bytes": 13950926
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11382725
+   "bytes": 11385706
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6261631
+   "bytes": 6264612
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10624506
+   "bytes": 10627487
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6701785
+   "bytes": 6704766
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11221029
+   "bytes": 11224010
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10263032
+   "bytes": 10266013
   },
   "website/order-steps": {
    "files": 61,
@@ -2328,12 +2328,26 @@
       "studies",
       2323
      ],
+     "picture-muse-image-2-owner.md": [
+      "Muse Image 2: the owner's rules beside the make...",
+      "From the owner's decisions, checked against the...",
+      "9c7bd55184a4a362",
+      "studies",
+      907
+     ],
+     "picture-muse-image-2-road.md": [
+      "Muse Image 2 on fal: fields, sizes and price",
+      "Read 2026-12-24 from fal's two endpoint pages,...",
+      "d26d34f55ad28caf",
+      "studies",
+      1777
+     ],
      "picture-muse-image-2.md": [
-      "Muse Image 2 (Meta): the maker's guide and fal",
-      "Read 2026-12-22 for people in pictures (4zi, 4z...",
-      "6cb52f4433e4af2c",
+      "Muse Image 2: how to write for it",
+      "Read 2026-12-24 from Meta's own pages (the Muse...",
+      "0c0052b1bfd1150c",
       "craft",
-      1260
+      4241
      ],
      "picture-nano-banana-3.md": [
       "Nano Banana 3 (Google): the maker's own facts",

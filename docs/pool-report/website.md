@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3287 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3298 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4946 sources, 27767 KB.
+4948 sources, 27773 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1745 | 11116 KB |
+| craft | 1745 | 11119 KB |
 | taste | 95 | 309 KB |
-| studies | 2771 | 14428 KB |
+| studies | 2773 | 14431 KB |
 | review-bar | 242 | 1214 KB |
 | order-steps | 61 | 418 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 3287 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1795 sources (10646 KB) are common to every service and copied into this one;
-2389 (12503 KB) are shared with some services; 762 (4619 KB) are this
+1795 sources (10648 KB) are common to every service and copied into this one;
+2391 (12506 KB) are shared with some services; 762 (4619 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121022 |
+| make | 473 KB | 121019 |
 | review | 292 KB | 74643 |
 | plan | 256 KB | 65532 |
-| study | 611 KB | 156348 |
+| study | 611 KB | 156423 |
 | all | 248 KB | 63615 |
 
 - make opens: rules, craft, taste

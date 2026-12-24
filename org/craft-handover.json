@@ -192,7 +192,9 @@
   ],
   [
    "muse.?image",
-   [["docs/benchmarks/makers/picture-muse-image-2.md", "Writing"]]
+   [["docs/benchmarks/makers/picture-muse-image-2.md"],
+    ["docs/benchmarks/makers/picture-muse-image-2-road.md"],
+    ["docs/benchmarks/makers/picture-muse-image-2-owner.md"]]
   ],
   [
    "nano.?banana",

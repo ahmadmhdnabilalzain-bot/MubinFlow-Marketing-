@@ -1,0 +1,420 @@
+{
+ "pages": [
+  {
+   "url": "meta:muse-image.md",
+   "read": "2026-12-24",
+   "sha256": "af2bb81de98bd64c3e847b7adbd2d620b0ec18c2f2d41deb48ef529d500ce408",
+   "advice": [
+    {
+     "say": "Generate and edit, up to 10 input images, clean lettering",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Name pictures @Image1, @Image2 and say what each is for",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Each request stands alone; send the edit back to change it",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Describe subject, setting, style, framing; quote the words",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Words to appear go in quotes",
+     "in": "picture-muse-image-2.md#Text in pictures"
+    },
+    {
+     "say": "Make character sheets and first frames before video",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Size WxH, 262,144 to 4,608,000 pixels, 1:4 to 4:1",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    },
+    {
+     "say": "A ratio as size returns an error",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    },
+    {
+     "say": "No size: the model picks the shape from the prompt",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    },
+    {
+     "say": "An edit of one picture keeps its shape, at its size or more",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    },
+    {
+     "say": "Content policy blocks famous people and film characters",
+     "in": "picture-muse-image-2-road.md#Price and safety"
+    },
+    {
+     "say": "Send a hashed end-user id",
+     "leftOut": "the maker's own API field; we call fal"
+    },
+    {
+     "say": "Zero data retention",
+     "leftOut": "a data matter, not advice on a picture"
+    },
+    {
+     "say": "Errors and rate limits",
+     "leftOut": "the maker's own API field; we call fal"
+    },
+    {
+     "say": "Muse Image 1: search, chained turns, no tags",
+     "leftOut": "another model"
+    }
+   ]
+  },
+  {
+   "url": "meta:skills/image-generation.md",
+   "read": "2026-12-24",
+   "sha256": "7b740b7015a7fb5a0648ad25ac2bbe75f0fac50bbeb4ee0fbee93c2627ce5d72",
+   "advice": [
+    {
+     "say": "No internet: attach every visual reference, tags in order",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "For a style picture name the qualities to carry over",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "A character view that shows the features needed",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Look up current facts first and put them in the prompt",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Realism advice only for photographs; keep other styles",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Preserve subject, genre, mood; compose round the subject",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Shot, scene, physical evidence, context, finish",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Genre first, viewpoint, distance, framing, light",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Show concrete physical relations; few details",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Exposure before texture, same light for people and place",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Put exposure effects on cheeks, hands and clothes",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Composition, tonal depth, restrained colour",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Realism words, skin lists, grain, blur are unreliable",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Anchor materials in surroundings; keep things coherent",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Connected paragraphs; emotion through actions",
+     "in": "picture-muse-image-2.md#Order and form"
+    },
+    {
+     "say": "Film-print look: 35 mm, restrained, lifted shadows",
+     "in": "picture-muse-image-2.md#Photographs: genre, light and texture"
+    },
+    {
+     "say": "Describe a ratio in words, or set size for a fixed one",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    },
+    {
+     "say": "Precise edits: keep framing, ask input size, crop first",
+     "in": "picture-muse-image-2.md#Edits"
+    },
+    {
+     "say": "Make GIFs from stills outside the API",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/muse-image.md",
+   "read": "2026-12-24",
+   "sha256": "299eb98fbcb4d0d76f6204b2dc5568d04564f0b20303893e5262c9ebadf70cfa",
+   "advice": [
+    {
+     "say": "Index of image recipes",
+     "leftOut": "an index; each recipe is listed"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/muse-image-video.md",
+   "read": "2026-12-24",
+   "sha256": "d4c5683abd4d2e361068cac612430136a942caa5918f1ee3dfddc4deaca85bc6",
+   "advice": [
+    {
+     "say": "Index of image and video recipes",
+     "leftOut": "an index; each recipe is listed"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/keep-characters-on-model.md",
+   "read": "2026-12-24",
+   "sha256": "b560213c403b91e946a5c956dc393294de8284a11617aaac2ab431e3da655c80",
+   "advice": [
+    {
+     "say": "A multi-view sheet with no labels on a plain ground",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Give non-human characters an explicit size",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Name each reference at first mention",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Video take, sound and repair",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/animate-an-explainer.md",
+   "read": "2026-12-24",
+   "sha256": "f29241d28bb5d2bdb6787c02af054592c231d0868d21f74c3e0c33f2410ae336",
+   "advice": [
+    {
+     "say": "Draw each stage, changing only the liquids and flames",
+     "in": "picture-muse-image-2.md#Edits"
+    },
+    {
+     "say": "Stages at the clip size, then animate",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/single-image-product-ad.md",
+   "read": "2026-12-24",
+   "sha256": "8d8d9eab87935ddd4a1b163b39fce03847a12f0f446da02a9e280df16dbf982b",
+   "advice": [
+    {
+     "say": "A product sheet keeps the product better than one photo",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Send the real photo first",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Build keyframes from the same pictures",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Quote every word, name the surface, blank the rest",
+     "in": "picture-muse-image-2.md#Text in pictures"
+    },
+    {
+     "say": "Video take of the advert",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/muse-code-image-video-tools.md",
+   "read": "2026-12-24",
+   "sha256": "12596c5bd13a9493697131ff36a36d5879576a06a24ccb79fd9a9ce368d251e3",
+   "advice": [
+    {
+     "say": "Keep part of a hero picture calm for a headline",
+     "leftOut": "a clean zone is our own rule in the request builder"
+    },
+    {
+     "say": "Name each reference and say what it is for",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Agent tooling and video",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/precise-multi-turn-edit.md",
+   "read": "2026-12-24",
+   "sha256": "d471571cb56c9c12df8e4b11db45a216343ad8fbf8db3c5bfb76ca8d72a1b68e",
+   "advice": [
+    {
+     "say": "One change a turn; say look and what stays, text too",
+     "in": "picture-muse-image-2.md#Edits"
+    },
+    {
+     "say": "Feed each output back as the only picture",
+     "in": "picture-muse-image-2.md#Edits"
+    },
+    {
+     "say": "Same size and png, then check what changed",
+     "in": "picture-muse-image-2.md#Edits"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/image-generation-basics.md",
+   "read": "2026-12-24",
+   "sha256": "a502ad0054ed672d7c96ecba6af9e289c96e5796d7b1f20ade12bae2d9685916",
+   "advice": [
+    {
+     "say": "Turns and references",
+     "leftOut": "a recipe for muse-image-1.0, another model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/anchored-image-series.md",
+   "read": "2026-12-24",
+   "sha256": "9cec7374563088b31c18951a2ce54e899a8bd5c3dbbab3b248fc0f0a92e60c97",
+   "advice": [
+    {
+     "say": "Series by chained turns",
+     "leftOut": "a recipe for muse-image-1.0, another model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/image-editing-with-reasoning.md",
+   "read": "2026-12-24",
+   "sha256": "8c79aff5d874b7588998f64be1d291fd88b3620ba024f18a2f56adb10b0eea7f",
+   "advice": [
+    {
+     "say": "Edit over turns",
+     "leftOut": "a recipe for muse-image-1.0, another model"
+    }
+   ]
+  },
+  {
+   "url": "meta:cookbook/search-grounded-image-generation.md",
+   "read": "2026-12-24",
+   "sha256": "b8fe770b1fa3b726c423b23fda00072feb9d6b9186505dc0fb70e4ec8166fe4c",
+   "advice": [
+    {
+     "say": "Web search before drawing",
+     "leftOut": "a recipe for muse-image-1.0, another model"
+    }
+   ]
+  },
+  {
+   "url": "meta:media-generation.md",
+   "read": "2026-12-24",
+   "sha256": "84be5b8065f0aaf65aa4638ff6676d5db4bf084f8c366dd744a36204ee0e3c65",
+   "advice": [
+    {
+     "say": "Settle the look as a picture, then make video",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Muse Video models",
+     "leftOut": "a video matter: not this model"
+    }
+   ]
+  },
+  {
+   "url": "meta:models.md",
+   "read": "2026-12-24",
+   "sha256": "7f51b4d08eb775e5e257001483213285a49ac48340dbbeb7b770aafaf4ee1365",
+   "advice": [
+    {
+     "say": "Muse Image 2: text and up to 10 pictures in",
+     "in": "picture-muse-image-2.md#References"
+    }
+   ]
+  },
+  {
+   "url": "meta:pricing-rate-limits.md",
+   "read": "2026-12-24",
+   "sha256": "11f642daf9ef04309653421f6521a568bebbb8c94c8417196520e02f84cd5867",
+   "advice": [
+    {
+     "say": "USD 0.01 a generated picture",
+     "in": "picture-muse-image-2-road.md#Price and safety"
+    },
+    {
+     "say": "Rate limits and token prices",
+     "leftOut": "their own API, not fal"
+    }
+   ]
+  },
+  {
+   "url": "meta:api-reference/images.md",
+   "read": "2026-12-24",
+   "sha256": "23d21cec3a26bcc989a5471462b19dd3ab72571ed80ff7803a0b3ee6b6886865",
+   "advice": [
+    {
+     "say": "Index of the image endpoints",
+     "leftOut": "an index; each page is listed"
+    }
+   ]
+  },
+  {
+   "url": "meta:api-reference/images/create-image.md",
+   "read": "2026-12-24",
+   "sha256": "5de0c30a463b86fce7897953be8cb2515fdf9155ef1402e0f0ae5df6f042ecd8",
+   "advice": [
+    {
+     "say": "Generation request",
+     "leftOut": "the maker's own API field; we call fal"
+    }
+   ]
+  },
+  {
+   "url": "meta:api-reference/images/edit-image.md",
+   "read": "2026-12-24",
+   "sha256": "2432446cd7efcb51982e410de276396d060de7a507711a6f0edeebb04e841cab",
+   "advice": [
+    {
+     "say": "Edit request",
+     "leftOut": "the maker's own API field; we call fal"
+    }
+   ]
+  },
+  {
+   "url": "meta:api-reference/images/schemas.md",
+   "read": "2026-12-24",
+   "sha256": "3a85e37b7be4bc05125d5e95eb4778fd729f5d8410bb22ff53763c9826287b0e",
+   "advice": [
+    {
+     "say": "Up to 10 pictures; a mention or untagged picture counts",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "A tag for a picture not sent is refused",
+     "in": "picture-muse-image-2.md#References"
+    },
+    {
+     "say": "Input file up to 50 MB; quality and background ignored",
+     "in": "picture-muse-image-2-road.md#Price and safety"
+    },
+    {
+     "say": "Size WxH or auto",
+     "in": "picture-muse-image-2-road.md#Sizes"
+    }
+   ]
+  }
+ ]
+}

@@ -24,6 +24,11 @@ const guide = guideOf(model);
 // each picture model: its guide, its own dialect's fields and fal plan
 const pictures = [{ model: 'flux_3_1', family: 'flux',
   head: '# Flux 3.1: how to write',
+  fields: { aspect_ratio: '4:5', enable_prompt_expansion: false },
+  plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] },
+{ model: 'muse_image_2', family: 'muse-image',
+  head: '# Muse Image 2: how to write for it',
+  fields: { aspect_ratio: '4:5' },
   plan: ['generate', (b) => ({ prompt: b.prompt, ...b.fields })] }];
 
 async function pictureCalls(model, out) {
@@ -108,8 +113,7 @@ for (const p of pictures) {
     assert.ok(log.length >= 2);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
     assert.ok(log[0].task.includes(p.head));
-    assert.equal(pictureRequest(p, out).fields.enable_prompt_expansion,
-      false);
+    assert.deepEqual(pictureRequest(p, out).fields, p.fields);
     const dir = process.env.GUIDE_PROOF_DIR;
     if (dir) fs.writeFileSync(`${dir}/guide-calls-${p.family}.txt`,
       `${out.join('\n')}\n`);

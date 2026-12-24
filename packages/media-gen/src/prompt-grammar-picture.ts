@@ -12,8 +12,7 @@ import {
   type PictureSpec,
 } from "./prompt-types";
 
-/** The family a picture kind goes to when a dialect does not take it.
- * TODO: none yet for Muse Image 2 (LEDGER 4zm). */
+/** The family a picture kind goes to when a dialect does not take it. */
 const ROUTE: Record<PictureKind, string> = {
   "photo": "nano-banana", "product": "nano-banana",
   "edit": "nano-banana", "background": "nano-banana",
