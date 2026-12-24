@@ -255,3 +255,55 @@
   86: the table holds five months, not every month.
 - skills/film-producer/library/money-development/uae-shoot-windows.md line 95:
   the table holds five months, not every month.
+- skills/film-producer/playbooks/clear-a-track.md line 58: commissioned a paid
+  composer with no approval.
+- skills/film-producer/playbooks/compress-the-chain.md line 27: "2 days each,
+  18 serial" clashed with a 10 working day permit wait.
+- skills/film-producer/playbooks/design-coverage.md line 78: stopped social
+  shorts at 30 s; our Reel standard is 30 to 45 (4wi).
+- skills/film-producer/playbooks/design-coverage.md line 37: cited S-p2-1,
+  which no file lists.
+- skills/film-producer/playbooks/design-coverage.md line 44: cited S-p2-2,
+  which no file lists.
+- skills/film-producer/playbooks/design-coverage.md line 95: cited S-p2-5,
+  which no file lists.
+- skills/film-producer/playbooks/design-coverage.md line 129: cited S-p2-1,
+  which no file lists.
+- skills/film-producer/playbooks/design-coverage.md line 131: cited S-p2-2,
+  which no file lists.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 21: named
+  a playbook that does not exist.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 47: cited
+  S-p2-1, which no file lists.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 56: cited
+  S-p2-1, which no file lists.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 82: cited
+  S-p2-1, which no file lists.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 132:
+  cited S-p2-1, which no file lists.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 70:
+  offered a longer attempt budget; a step stops at two.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 102:
+  planned a lip-sync pass and named a missing playbook.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md line 143: said
+  "the regulator approves outcomes elsewhere", which is not a rule.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 30: leaned on
+  another country's body; UAE only.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 50: allowed
+  generated music with no plan condition (README).
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 72: read as
+  leave to make four paid attempts.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 79: planned a US
+  band card; the UAE age rating applies.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 97: listed a TV
+  spot with no word that we make no broadcast master.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 110: used US
+  green and red bands.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md line 161: used US
+  green and red bands.
+- skills/film-producer/frameworks/studio-standards.md line 55: set US green,
+  yellow and red band cards in a UAE-only pack.
+- skills/film-producer/frameworks/studio-standards.md line 147: named the US
+  band card.
+- skills/film-producer/frameworks/studio-standards.md line 50: gave a foreign
+  pre-show figure as ours.

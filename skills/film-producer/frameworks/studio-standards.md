@@ -47,20 +47,19 @@ failed gate returns the plan; no gate is traded against another.
   where a viewer scrolls [S1].
 - A television spot runs 30 to 60 s [S1]. Plan 30 s, 15 s and 6 s from
   the trailer's master [judgment].
-- About 20 minutes after the posted showtime is trailers and ads [S1]:
+- About 20 minutes after the posted showtime is trailers and ads [S1;
+  unverified for the UAE]:
   the audience sits through your piece, so cinema work earns attention
   by craft, not by an early hook alone. Social work earns it in the
   first second.
 
-## The band card and the film's own rating
+## The film's own rating
 
-- A trailer carries a band card: green for all audiences, yellow for
-  age-restricted use online, red for restricted audiences [S3][S1].
-  Plan the green cut first; a red cut is a second edit, never the
-  master [judgment].
 - A film's age rating in the UAE follows the age rating system the
   media-content rules name (`compliance` pack, `media-content-standards.md`).
   The plan writes the rating the client states; it never guesses one.
+- A trailer carries a rating card only when the distributor supplies it;
+  the plan leaves a slot for it and writes no card of its own.
 
 ## Picture numbers
 
@@ -145,7 +144,7 @@ the estimate. Verdict: pass if the sum and the rights table exist.
 - **The eight gates in full** fit a hero film or a cinema trailer; a
   same-day social piece runs the gates it can and records the rest as
   `not checked`.
-- **The film's own rating** fits any film with a band card; a platform's
+- **The film's own rating** fits any film with a rating; a platform's
   limits come from [platform-specs](../../platform-specs/SKILL.md), not
   from this file.
 - **Craft ratios** are planning starts [judgment]; the estimate and the
