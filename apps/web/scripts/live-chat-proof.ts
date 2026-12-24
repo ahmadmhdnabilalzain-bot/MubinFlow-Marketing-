@@ -80,7 +80,7 @@ async function answered(p: Page, since: number): Promise<string> {
   }
   await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
   const last = await p.locator(
-    '[data-testid="thread-entry"]:has(svg)').allInnerTexts();
+    '[data-testid="thread-entry"]:has(svg.lucide-bot)').allInnerTexts();
   const text = last.slice(-2).join("\n").replace(/\n+/g, " ");
   note(`agent (${((Date.now() - since) / 1000).toFixed(0)}s, spent $${
     spentSince(t0).toFixed(2)}): ${text}`);
@@ -88,8 +88,16 @@ async function answered(p: Page, since: number): Promise<string> {
 }
 const shot = (p: Page, name: string) => p.screenshot({
   path: path.join(out, `${name}.png`), fullPage: true });
-const ready = (p: Page) => p.getByRole("button",
-  { name: /approve the list/i }).count().then((n: number) => n > 0);
+const ready = (p: Page) => p.getByTestId("approve").count()
+  .then((n: number) => n > 0);
+/** The same talk on a laptop, photographed. */
+async function laptop(name: string) {
+  const c = await browser.newContext({ viewport: { width: 1280,
+    height: 800 } });
+  const q = await open(c);
+  await shot(q, name);
+  await c.close();
+}
 
 await start();
 const browser = await chromium.launch();
@@ -118,6 +126,7 @@ for (let turn = 1; turn <= 9 && !(await ready(p)); turn += 1) {
     await start(`--import ${day}`);
     p = await open(phone);
     await shot(p, "23-real-next-day");
+    await laptop("23b-real-next-day-laptop");
   }
   const words = await answerAs(agent);
   if (turn === 3) {
@@ -148,10 +157,11 @@ for (let turn = 1; turn <= 9 && !(await ready(p)); turn += 1) {
 }
 await shot(p, "24-real-list");
 if (await ready(p)) {
-  await p.getByRole("button", { name: /approve the list/i }).click();
+  await p.getByTestId("approve").click();
   await p.waitForLoadState("networkidle");
   note("the client approves the list: the interview is finished");
   await shot(p, "25-real-approved");
+  await laptop("26-real-approved-laptop");
 } else note("NOT finished: no list to approve");
 note(`spent on chat calls: $${spentSince(t0).toFixed(2)}`);
 await browser.close();
