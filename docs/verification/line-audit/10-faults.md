@@ -1,0 +1,75 @@
+# Unit 10 faults
+
+- docs/research/media-repos.md:80 said "Items B1 and B6"; now "B1 and B2".
+  B6 is lint rules (other repos); higgsfield-client backs B2 (errors).
+- docs/research/media-repos.md:120 said "Items B7 and B9"; now "Item B10".
+  Orkas is cited only under B10 (narration timing) in the build list.
+- docs/research/media-repos.md:204 said "B5"; now "B9". B5 is the take log
+  (other repos); genmedia-mcp backs B9 (deletion and retention).
+- docs/research/media-repos.md:220 said "item B8"; now "item B7". The frame
+  extractor is in B7, B8 is the capability catalogue.
+- docs/research/media-repos.md:238-239 said "B10 (capability catalogue)";
+  now "B8". B10 is the narration gate.
+- docs/research/s3-sound.md:13-14 said "A person must listen before any of it
+  is used for a client"; now "The listening tool must hear it ...". The
+  settled answer: sound is heard by the listening tool; no step waits for a
+  person's ear.
+- CODE (not edited): packages/studio/src/scenes/cli.ts:36 and plan.ts:19
+  accept only 30 or 60 fps, so docs/research/s3-scene-route.md's route cannot
+  render the settled 24 fps cinematic film.
+- docs/research/s3-studio-effects-1-type.md:173-174: said "check by native
+  reader"; now says the Arabic gate and editor check it. Why: RULINGS, no
+  person or native reader checks Arabic.
+- docs/research/s3-studio-effects-4-picture.md:123: said a device holds "a
+  recording or a rebuilt screen"; now "the client's own screen capture".
+  Why: README, app screens are never rebuilt in code (5bd).
+- docs/research/s3-studio-effects-6-graphics.md:173: said "confirm by a
+  native reader"; now "the Arabic gate checks it". Why: as above.
+- docs/research/s3-studio-effects-8-bar-and-questions.md:93: Q3 said "Needs
+  a native reader"; now "The Arabic editor judges". Why: as above.
+- docs/research/s3-studio-effects.md:253-254: said GSAP may be built in
+  after a decision; now says the owner ruled no GSAP. Why: RULINGS.
+- docs/research/s3-studio-effects.md:288-289: said GSAP and Remotion are a
+  decision for the lead; now says both are ruled out. Why: RULINGS.
+- docs/research/s3-studio-open-source-1.md:58: said GSAP is study only
+  "until the owner decides"; now says the owner ruled no GSAP. Why:
+  RULINGS.
+- docs/research/s3-studio-open-source-4.md:83-84: said GSAP is "the
+  owner's and counsel's call"; now says ruled out. Why: RULINGS.
+- docs/research/s3-studio-open-source.md:42: said the GSAP decision is the
+  owner's; now says the owner ruled no GSAP. Why: RULINGS.
+- docs/research/s3-studio-open-source.md:172: said "The GSAP decision
+  touches..."; now "Leaving GSAP out touches...". Why: decided.
+- docs/research/s3-toolbox.md:154-156: said Remotion is the owner's
+  decision before use; now says Remotion and GSAP are ruled out. Why:
+  RULINGS.
+- docs/research/s4-sb-leaders.md:1-6: recommended GPT Image, Wan 3.0,
+  MiniMax and a native Arabic test as choices; now opens with a line
+  saying what was since ruled. Why: README and RULINGS.
+- docs/research/s4-sb.md:1-6: recommended Gemini, OpenAI and Lyria models
+  and native Gulf readers; same status line added. Why: as above.
+- docs/research/s4-sc-calendar-and-port.md:8-11: told a worker to add
+  Kuwait, Saudi, Oman, Bahrain and Qatar days to the calendar; now says
+  they are not added. Why: 4fq, UAE only.
+- docs/research/s4-sd.md:136-138: score sheet asked for a native reader
+  and a Gulf voice; now the Arabic gate. Why: RULINGS (no reader; MSA).
+- docs/research/s4-sd.md:141-142: asked a person to listen; now the
+  listening tool. Why: README, no step waits for a person's ear.
+- docs/research/s4-sd.md:179-180: advised pricing at the AED 6,000-15,000
+  tier; now states the ruled packages. Why: README, prices.
+- docs/research/s4-se-film.md:1: advised Omni, FLUX 3, Wan, Kling and
+  upscaling; a status line now says what was since ruled. Why: README.
+- docs/research/s4-se-pipeline.md:1: pipeline used other models, 4K and
+  upscalers; same status line. Why: README.
+- docs/research/s4-sg-rival-study.md:253-254: said a person confirms a
+  rival's Arabic register; now the Arabic pack judges. Why: RULINGS.
+- docs/research/taste-and-anti-slop.md:83: said Gulf tells need a native
+  reader; now the Arabic gate and editor. Why: RULINGS.
+- docs/standards/automated-review.md:63: let the three-reader panel pass
+  Arabic alone; now says it passes nothing alone, the Arabic gate with
+  the Opus second check does. Why: RULINGS (4me, 4mn).
+- docs/standards/app-design.md:41: "about 8 percent larger"; the CSS
+  is 6 to 17 percent; now says so. Why: app-tokens.css.
+- docs/standards/app-design-study.md:124-125: cited a design-foundations
+  "10 percent" rule that the pack does not have; now points to
+  app-design.md. Why: phone-sizes-arabic.md sizes by x-height.
