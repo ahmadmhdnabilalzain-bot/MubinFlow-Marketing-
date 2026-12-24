@@ -8,6 +8,13 @@
  "routes": [
   {
    "files": [
+    "tools/lib/motion-write.mjs"
+   ],
+   "kind": "website",
+   "why": "the website motion step's 3D scene and film script (5bb)"
+  },
+  {
+   "files": [
     "tools/lib/logo-symbol-ports.mjs"
    ],
    "kind": "picture",

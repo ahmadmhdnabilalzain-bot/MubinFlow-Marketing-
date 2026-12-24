@@ -10,6 +10,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { holdsOf } from './lib/film-holds.mjs';
 import { fileApproval } from './lib/social-script-approval.mjs';
 import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
@@ -20,6 +22,9 @@ import { main } from './visual-flow.mjs';
 import { stateOf } from './lib/website-state.mjs';
 
 register();
+/** The maker with the loop open and the stub as its draft seat. */
+const maker = (deps) => motionMaker({ loop: config(false), ...deps,
+  ...(deps.ask ? { ask: stepAsk(deps.ask) } : {}) });
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const design = (kind) => ({ artifact: 'website-design', kind: 'make',
@@ -63,7 +68,7 @@ function checkMade(order, rec) {
 
 test('film: the film road\'s take is compressed and recorded', async () => {
   const order = orderOf('film');
-  const r = await motionMaker({ motionFilm: film })(ctxOf(order));
+  const r = await maker({ motionFilm: film })(ctxOf(order));
   assert.equal(r.ok ?? true, true, r.message);
   const [rec] = r.records;
   assert.equal(rec.artifact, 'website-motion');
@@ -86,7 +91,7 @@ const fakeRender = async (s, out) => {
 
 test('made-3d: the scene is rendered and named as the source', async () => {
   const order = orderOf('made-3d');
-  const r = await motionMaker({ ask: writer, motionRender: fakeRender })(
+  const r = await maker({ ask: writer, motionRender: fakeRender })(
     ctxOf(order));
   const [rec] = r.records ?? [];
   assert.ok(rec, r.message);
@@ -110,7 +115,7 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
       + 'f 1 3 4\nf 2 3 4\n');
     order.records[1].files = [order.records[1].files[0]
       .replace(/glb$/, 'obj')];
-    const r = await motionMaker({ ask: writer })(ctxOf(order));
+    const r = await maker({ ask: writer })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });
@@ -122,7 +127,8 @@ test('the film port asks the writer and uses the film road', async () => {
   const order = { ...orderOf('film'), signed: ['website-visuals'],
     records: [design('film'), {
     artifact: 'website-visuals', kind: 'make', files: [png] }] };
-  const asked = { size: '720p', shots: [{ scene: 'a shelf', seconds: 4 }] };
+  const asked = { size: '720p', shots: [{ scene: 'a shelf', seconds: 4,
+    hold: { name: 'end card', seconds: 2 } }] };
   let paid = 0;
   let written = 0;
   const road = async ({ w, dir, id, approved }) => {
@@ -131,22 +137,24 @@ test('the film port asks the writer and uses the film road', async () => {
     paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
-    return { spendUsd: 0.7 };
+    return { spendUsd: 0.7, holds: holdsOf(w.film) };
   };
-  const maker = motionMaker({ filmRoad: road, filmPorts: async () => ({}),
+  const film4 = maker({ filmRoad: road, filmPorts: async () => ({}),
     ask: async () => { written += 1; return { text: JSON.stringify(asked),
       costUsd: 0.1 }; } });
   const ctx = ctxOf(order);
   // nothing is paid before the client approves the film's script (4xa)
-  const early = await maker(ctx);
+  const early = await film4(ctx);
   assert.match(early.message, /before its script is approved/);
   assert.equal(paid, 0);
   const dir = path.join(path.dirname(ctx.file), 'motion');
   fileApproval(dir, 'INT-motion-hero', { kind: 'reel', film: asked });
-  const r = await maker(ctx);
+  const r = await film4(ctx);
   assert.ok(r.records, r.message);
   // the approved script is the one filmed: not written a second time
   assert.equal(written, 1);
+  assert.deepEqual(r.records[0].holds,
+    [{ from: 2, to: 4, name: 'end card' }]);
   assert.ok(Math.abs(r.records[0].costUsd - 0.8) < 1e-9);
 });
 
@@ -173,16 +181,16 @@ test('the judge gets a film as its note, never as frames (4ox)', async () => {
 
 test('a scene that names a file is refused', async () => {
   const bad = { ...spec, objects: [{ id: 'x', model: '/etc/a.glb' }] };
-  const r = await motionMaker({ motionRender: fakeRender, ask: async () => (
+  const r = await maker({ motionRender: fakeRender, ask: async () => (
     { text: JSON.stringify(bad) }) })(ctxOf(orderOf('made-3d')));
   assert.match(r.message, /names a file/);
 });
 
 test('no render machine and no matching route are refused', async () => {
-  const none = await motionMaker({ ask: writer, motionRender: null,
+  const none = await maker({ ask: writer, motionRender: null,
     findBpy: () => undefined })(ctxOf(orderOf('made-3d')));
   assert.match(none.message, /no render machine/);
-  const other = await motionMaker({ motionFilm: film })(ctxOf({
+  const other = await maker({ motionFilm: film })(ctxOf({
     ...orderOf('film'), records: [design('live-3d')] }));
   assert.match(other.message, /design names no film/);
 });
