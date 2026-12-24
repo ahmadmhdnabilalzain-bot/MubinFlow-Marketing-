@@ -93,14 +93,12 @@ export function section(nodes, p) {
     + `\n</div>\n</section>`;
 }
 
-/** The opening screen of a page. `p`: { layout, screen, acts, scene }. */
+/** The opening screen of a page. `p`: { layout, screen, acts }. */
 export function hero(lead, p) {
   const [h1, ...rest] = lead;
   const text = `<div>${tagOf(h1)}\n${of(rest, 'p').map((n, i) => tagOf(n,
     i === 0 ? 'lede' : '')).join('\n')}\n${list(lead)}\n${p.acts}</div>`;
   const fig = figure(p.screen, h1.t, true);
   const inner = `<div class="wrap">\n${text}\n${fig}\n</div>`;
-  const body = p.scene ? mount(p.scene.block, p.scene.props, inner, 'scene')
-    : inner;
-  return `<section class="hero hero-${p.layout}">\n${body}\n</section>`;
+  return `<section class="hero hero-${p.layout}">\n${inner}\n</section>`;
 }

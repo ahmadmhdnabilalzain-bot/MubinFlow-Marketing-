@@ -89,15 +89,14 @@ different questions. Tie each to a call [judgment]:
 
 ## Who is driving it
 
-Read the first 30 accounts to use the tag: age band as stated in
-profiles, language, place, follower tier, and whether they know each
-other. Drivers are the people whose use the next group copies. A
-difference by age may be an age effect or a cohort effect: a group's
-habit can come from when it came of age, not its age now [S9820];
-do not extend it to older or younger groups without a base [S9820].
-Starting point: 30 accounts, written as counts. When to depart: a
-tag with one account of millions of followers, where the driver is
-that account. Trap: reading follower counts as the audience; use
+Read the first 30 accounts to use the tag: age band as stated in profiles,
+language, place, follower tier, and whether they know each other. Drivers are
+the people whose use the next group copies. A difference by age may be an age
+effect or a cohort effect: a group's habit can come from when it came of age,
+not its age now [S9820]; do not extend it to older or younger groups without a
+base [S9820] [unverified]. Starting point: 30 accounts, written as counts.
+When to depart: a tag with one account of millions of followers, where the
+driver is that account. Trap: reading follower counts as the audience; use
 engagement of copies.
 
 ## Choosing

@@ -66,9 +66,9 @@ evidence. Lines 7, 8 and 9 carry the measure.
 
 - Total: ___ of 20. If one line is dropped, scale: total over lines
   scored, times 20, rounded up from .5.
-- Pass line [judgment]: 16 or more, **and** no line at 0, **and**
+- Pass line (4uc, 90 of 100): 18 or more, **and** no line at 0, **and**
   lines 6 and 8 at 2.
-- 12 to 15: `return` with each fix named. Under 12: `return`, and
+- 12 to 17: `return` with each fix named. Under 12: `return`, and
   say it needs a new idea, not a tweak.
 - Stops, whatever the total: the Arabic reads a wrong word (decided
   by the machine read-back and the panel); the mark

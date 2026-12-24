@@ -15,8 +15,9 @@ agency, never marked up (owner, LEDGER 4ml).
   rights holder's own quote.
 - Printing: the higher end of three dated UAE sources.
 
-Real-world services the agency arranges (a shoot, models, a voice-over
-artist, a stylist, drone, travel) are not "at cost". Each is priced on the
+Real-world services (a shoot, models, a voice-over artist, a stylist,
+drone, travel) are advice only: we arrange none until enough talent is
+registered (4so, 4wc). When we do, they are not "at cost". Each is priced on the
 [field-work card](field-work-card.md): the higher end of three dated UAE
 sources, its own line outside the fixed-price total; a shoot or other
 outside talent adds the owner's 20% (4gc, 4hp). Statutory fees (permits,

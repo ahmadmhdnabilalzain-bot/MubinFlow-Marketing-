@@ -37,7 +37,7 @@ modes, 142.
 3. **Choose type for both scripts.** With no brand or concept font,
    use Inter (Inter Display from 20 px) and IBM Plex Sans Arabic; a
    client brand font is kept (4lu). At most two families and up to three
-   weights, to hold font weight under the 150 KB WOFF2 cap (the
+   weights, to hold font weight near the 150 KB WOFF2 aim (the
    performance budget). [judgment] See
    [media and fonts](media-and-fonts.md).
 4. **Build the type scale** (see

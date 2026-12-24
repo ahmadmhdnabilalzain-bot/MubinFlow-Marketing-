@@ -71,10 +71,10 @@ Measure with a ruler tool or a script, not by eye:
 - Safe areas: nothing important inside the platform's overlay zones
   (the caption, button and profile overlays of a vertical feed); see
   [platform specs](../../../platform-specs/SKILL.md).
-- Touch targets: 24 by 24 CSS px at least, or spaced so a 24 px circle
-  centred on each does not overlap another target [S6824]; 44 by 44 is the
-  level AAA figure of
-  2.5.5 [S18618], a comfortable thumb size [judgment].
+- Touch targets: anything tapped on a phone is 44 by 44 CSS px or more, 48
+  for the main action; only a link inside a running sentence is exempt.
+  WCAG's own AA figure is lower [S6824] and is not our pass line; 44 is its
+  AAA figure [S18618].
 - Image treatment: same crop ratio, same grade, same edge treatment
   across a set ([set consistency](../../checklists/set-consistency.md)).
 
@@ -162,8 +162,8 @@ only for screens: none of this, check the pixel size and colour space.
 
 - Reel or post for a phone: the touch row does not apply to a picture;
   apply the safe-area row.
-- A web page or app screen: 24 by 24 is the pass line [S6824]; 44 by 44
-  is the target for primary actions [S18618].
+- A web page or app screen on a phone: 44 by 44 is the pass line, 48 for the
+  main action [S18618].
 - A print job: the printer's profile and bleed win over any figure here;
   with none named, use the profile in section 4; FOGRA39 is the older
   reference [S6827] [unverified: the page returned 404 on 2026-12-14].
@@ -171,7 +171,8 @@ only for screens: none of this, check the pixel size and colour space.
 
 ## Traps
 
-- Reading 44 by 44 as the AA rule: it is AAA; 24 by 24 is AA.
+- Passing a phone target under 44 by 44 because WCAG AA allows less: our
+  line is 44.
 - Judging contrast by eye; compute it ([S1]).
 - Quoting the 300 per cent ink limit as a standard: it is recalled and
   held until the printer confirms [judgment].

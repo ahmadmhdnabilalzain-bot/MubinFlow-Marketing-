@@ -32,7 +32,7 @@
   ]},
   {"file":
    "callouts-and-highlights.md",
-   "hash":"5f96c58373",
+   "hash":"d3adc528fc",
    "tags":[
    "frames","callouts","label","ring","text","time","frame","arrow"
   ],"sections":[
@@ -48,22 +48,22 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"7673ad7927",
+   "hash":"5e6e2b441c",
    "tags":[
    "frames","character","poses","holds","frame","loops","lottie","parts"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
    [13,2,"Decide the scope first"],
    [24,2,"Limited animation: poses and holds"],
-   [36,2,"A rig"],
-   [59,2,"Object motion with numbers"],
-   [73,2,"Lip sync"],
-   [83,2,"Loops"],
-   [92,2,"Formats for delivery of the rig"],
-   [114,2,"Checks"],
-   [124,2,"Failure modes"],
-   [133,2,"Read today"],
-   [141,2,"Choosing"]
+   [39,2,"A rig"],
+   [62,2,"Object motion with numbers"],
+   [76,2,"Lip sync"],
+   [86,2,"Loops"],
+   [95,2,"Formats for delivery of the rig"],
+   [117,2,"Checks"],
+   [127,2,"Failure modes"],
+   [136,2,"Read today"],
+   [144,2,"Choosing"]
   ]},
   {"file":
    "choreography.md",
@@ -84,26 +84,26 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"cbd25efd77",
+   "hash":"e70f9fce72",
    "tags":[
-   "generation","code","real","client's","footage","product","shot",
+   "generation","code","client's","real","footage","product","shot",
    "never"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
-   [22,2,"What is judged, and what makes a render cheap"],
-   [40,2,"The ladder, cheapest first"],
-   [64,2,"What code draws well"],
-   [75,2,"What code may not draw"],
-   [83,2,"What generation must never be asked for"],
-   [90,2,"Deciding a shot"],
-   [103,2,"After a shot is generated"],
-   [121,2,"Worked mini-example"],
-   [131,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [27,2,"What is judged, and what makes a render cheap"],
+   [45,2,"The ladder, cheapest first"],
+   [69,2,"What code draws well"],
+   [80,2,"What code may not draw"],
+   [88,2,"What generation must never be asked for"],
+   [95,2,"Deciding a shot"],
+   [108,2,"After a shot is generated"],
+   [126,2,"Worked mini-example"],
+   [136,2,"Failure modes"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",
-   "hash":"9f0c27aa3f",
+   "hash":"307dffcd91",
    "tags":[
    "masks","matte","alpha","edge","layers","light","blends","colour"
   ],"sections":[
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "device-frames.md",
-   "hash":"380f0a2a0a",
+   "hash":"d00e299763",
    "tags":[
-   "screen","device","frame","picture","corner","frames","text","filmed"
+   "screen","device","frame","picture","corner","text","filmed","frames"
   ],"sections":[
    [1,1,"Device frames, screen replacement and perspective"],
    [10,2,"Frames: a picture of a device, or none"],
@@ -362,7 +362,7 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"c4f519b493",
+   "hash":"7829f9b981",
    "tags":[
    "frames","screens","zooms","product","capture","cursor","real","time"
   ],"sections":[
@@ -375,13 +375,13 @@
    [105,2,"Moves between screens"],
    [116,2,"Notifications and toasts"],
    [121,2,"Checks"],
-   [134,2,"Worked mini-example"],
-   [142,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [135,2,"Worked mini-example"],
+   [143,2,"Failure modes"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "keying-and-roto.md",
-   "hash":"736373b445",
+   "hash":"2cb132af36",
    "tags":[
    "screen","subject","shot","edge","green","hair","matte","checks"
   ],"sections":[
@@ -394,9 +394,9 @@
    [98,2,"Rotoscoping"],
    [120,2,"When to push back"],
    [129,2,"Checks"],
-   [142,2,"Failure modes"],
-   [150,2,"Read today"],
-   [159,2,"Choosing"]
+   [143,2,"Failure modes"],
+   [151,2,"Read today"],
+   [160,2,"Choosing"]
   ]},
   {"file":
    "kinetic-type.md",
@@ -687,34 +687,34 @@
   ]},
   {"file":
    "reduced-motion-and-lottie-weight.md",
-   "hash":"300c5d536f",
+   "hash":"7d094a7c45",
    "tags":[
    "motion","lottie","reduce","rule","judgment","setting","keeps","page"
   ],"sections":[
    [1,1,"Reduced motion and Lottie weight: the rule to point to"],
    [9,2,"The reduced-motion rule"],
    [38,2,"Lottie and Rive weight budget"],
-   [64,2,"Failure modes"],
-   [79,2,"Read again today (2026-12-14)"],
-   [102,2,"Choosing"]
+   [63,2,"Failure modes"],
+   [78,2,"Read again today (2026-12-14)"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"e126f2beb5",
+   "hash":"5e8ce993f5",
    "tags":[
-   "film","frame","shots","page","generated","scroll","text","product"
+   "shot","film","frame","page","generated","prompts","scroll","text"
   ],"sections":[
    [1,1,"Repository patterns: generated film looks, scroll sites…"],
    [13,2,"1. The ten looks and how to adapt one"],
-   [45,2,"2. Shot map and the meaning test"],
-   [61,2,"3. Review against the brief"],
-   [80,2,"4. Fast versus smooth, storyboard sheet, code motion"],
-   [99,2,"5. Scroll-driven pages"],
-   [148,2,"6. One technique per page"],
-   [164,2,"7. Gated film production"],
-   [194,2,"8. Ad craft notes from prompt packs"],
-   [209,2,"What to leave"],
-   [220,2,"Choosing"]
+   [46,2,"2. Shot map and the meaning test"],
+   [60,2,"3. Review against the brief"],
+   [79,2,"4. Fast versus smooth, storyboard sheet, code motion"],
+   [98,2,"5. Scroll-driven pages"],
+   [149,2,"6. One technique per page"],
+   [165,2,"7. Gated film production"],
+   [195,2,"8. Ad craft notes from prompt packs"],
+   [210,2,"What to leave"],
+   [221,2,"Choosing"]
   ]},
   {"file":
    "restraint.md",
@@ -735,7 +735,7 @@
   ]},
   {"file":
    "sample-patterns.md",
-   "hash":"8fd0c54a63",
+   "hash":"b32d15dd2b",
    "tags":[
    "model","motion","animation","film","sound","beat","code","lines"
   ],"sections":[
@@ -983,7 +983,7 @@
   ]},
   {"file":
    "three-d-literacy.md",
-   "hash":"d912915174",
+   "hash":"7aa4dbf25c",
    "tags":[
    "product","light","camera","frame","fits","judgment","model","gives"
   ],"sections":[
@@ -1018,20 +1018,20 @@
   ]},
   {"file":
    "tool-canvas-svg-webgl.md",
-   "hash":"2265d0719e",
+   "hash":"decff87494",
    "tags":[
-   "const","vec2","canvas","webgl","page","shader","time","drawing"
+   "const","canvas","webgl","page","drawing","shader","await","loop"
   ],"sections":[
    [1,1,"Canvas 2D, SVG and WebGL with GLSL: drawing frames by h…"],
-   [25,2,"The one rule"],
-   [34,2,"What was proved"],
-   [52,2,"Canvas 2D, SVG: the shape of the code"],
-   [81,2,"WebGL with GLSL: a helper, a background, a transition"],
-   [163,2,"A capture loop with no framework (30 lines)"],
-   [202,2,"What makes the output look expensive or cheap here"],
-   [244,2,"Failure modes met"],
-   [256,2,"Checks on the output"],
-   [262,2,"Choosing"]
+   [24,2,"The one rule"],
+   [33,2,"What was proved"],
+   [51,2,"Canvas 2D, SVG: the shape of the code"],
+   [80,2,"WebGL with GLSL: a helper and a transition"],
+   [150,2,"A capture loop with no framework (30 lines)"],
+   [189,2,"What makes the output look expensive or cheap here"],
+   [231,2,"Failure modes met"],
+   [243,2,"Checks on the output"],
+   [249,2,"Choosing"]
   ]},
   {"file":
    "tool-ffmpeg-assembly.md",
@@ -1312,9 +1312,9 @@
  {"dir":"catalogue","files":[
   {"file":
    "canvas-and-3d-1.md",
-   "hash":"fd0d8a7784",
+   "hash":"a3032ba99a",
    "tags":[
-   "const","judgment","texture","height","width","canvas","reduced",
+   "const","judgment","texture","width","height","reduced","canvas",
    "card"
   ],"sections":[
    [1,1,"Three dimensions and canvas (1)"],
@@ -1322,27 +1322,27 @@
    [50,2,"64. Card flip"],
    [82,2,"65. CSS 3D carousel"],
    [116,2,"66. Cursor spotlight"],
-   [147,2,"67. Particle field"],
-   [184,2,"68. Shader hover warp"],
-   [238,2,"69. Ripple displacement"]
+   [147,2,"67. Particle field (not used in client work)"],
+   [169,2,"68. Shader hover warp"],
+   [223,2,"69. Ripple displacement"]
   ]},
   {"file":
    "canvas-and-3d-2.md",
-   "hash":"f63621fb7e",
+   "hash":"c82316c1c7",
    "tags":[
-   "const","judgment","canvas","reduced","width","drag","height","still"
+   "judgment","reduced","const","drag","width","canvas","checked","still"
   ],"sections":[
    [1,1,"Three dimensions and canvas (2)"],
-   [20,2,"70. Noise gradient background"],
-   [71,2,"71. Turntable with drag orbit"],
-   [112,2,"72. Depth layers follow cursor"],
-   [146,2,"73. Burst on success"],
-   [181,2,"74. SVG path morph"],
-   [209,2,"75. Cursor follower"]
+   [20,2,"70. Noise gradient background (not used in client work)"],
+   [42,2,"71. Turntable with drag orbit"],
+   [83,2,"72. Depth layers follow cursor"],
+   [117,2,"73. Burst on success"],
+   [152,2,"74. SVG path morph"],
+   [180,2,"75. Cursor follower"]
   ]},
   {"file":
    "choosing.md",
-   "hash":"0294baed3a",
+   "hash":"e4f70172f9",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"996653147d",
+   "hash":"32427f47e6",
    "tags":[
    "scroll","motion","card","word","moves","fades","start","cent"
   ],"sections":[
@@ -1376,13 +1376,13 @@
    [163,3,"[Type motion (2)](type-2.md)"],
    [177,3,"[Three dimensions and canvas (1)](canvas-and-3d-1.md)"],
    [193,3,"[Three dimensions and canvas (2)](canvas-and-3d-2.md)"],
-   [206,3,"[Video motion for posts and ads (1)](video-1.md)"],
-   [221,3,"[Video motion for posts and ads (2)](video-2.md)"],
-   [239,2,"The checker"],
-   [255,2,"Not in the catalogue, and why"],
-   [266,2,"Related files"],
-   [280,2,"Licences to know before shipping"],
-   [291,2,"Choosing"]
+   [205,3,"[Video motion for posts and ads (1)](video-1.md)"],
+   [220,3,"[Video motion for posts and ads (2)](video-2.md)"],
+   [238,2,"The checker"],
+   [254,2,"Not in the catalogue, and why"],
+   [265,2,"Related files"],
+   [279,2,"Licences to know before shipping"],
+   [290,2,"Choosing"]
   ]},
   {"file":
    "interface-controls-1.md",
@@ -1529,10 +1529,10 @@
   ]},
   {"file":
    "vendor-reads.md",
-   "hash":"07154203f0",
+   "hash":"e5bb15c495",
    "tags":[
-   "available","widely","newly","s17812","transform","pointer","s17814",
-   "s17815"
+   "available","widely","newly","s17812","transform","pointer","s17815",
+   "s17806"
   ],"sections":[
    [1,1,"Catalogue: vendor reads for every kind"],
    [14,2,"Correction read today"],
@@ -1587,7 +1587,7 @@
   ]},
   {"file":
    "drawn-and-paper.md",
-   "hash":"bbabaea324",
+   "hash":"a8ba250ea8",
    "tags":[
    "judgment","layers","arabic","paper","frame","grain","s50001","build"
   ],"sections":[

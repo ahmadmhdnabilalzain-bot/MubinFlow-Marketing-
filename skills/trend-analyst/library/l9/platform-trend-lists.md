@@ -72,7 +72,7 @@ as "not trending" when the creators moved to a sister tag.
 
 ## Google Trends parameter reference
 
-All facts from Google's own help [S1][S2][S9804][S9805].
+All facts from Google's own help [S1][S2][S9804][S9805] [unverified].
 
 - Scale: each point is divided by total searches of the place and
   period, then scaled 0 to 100; two places with the same score can
@@ -90,9 +90,9 @@ All facts from Google's own help [S1][S2][S9804][S9805].
 - Time zone: 30 days or longer is UTC; 7 days or less uses the
   viewer's local time [S1]. Gulf time is UTC plus 4 [judgment]: say
   which you used.
-- Region: darker means a larger share of searches; an unshaded
-  region does not mean no interest; metros exist for some countries
-  only [S9804]. Whether UAE emirates are offered: check on the day.
+- Region: darker means a larger share of searches; an unshaded region does not
+  mean no interest; metros exist for some countries only [S9804] [unverified].
+  Whether UAE emirates are offered: check on the day.
 - It is a sample, not a poll or a count of people [S1].
 
 Parameters to set every time: region UAE, window, category (all or a

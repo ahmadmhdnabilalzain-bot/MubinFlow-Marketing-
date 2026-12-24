@@ -1,5 +1,8 @@
 # Proposal draft (`proposal-draft`)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 - Client: Tharwa Advisory (fictional fixture client), Dubai free zone
 - Version: v1, 2026-11-18
 - Author: `managing-director`
@@ -36,7 +39,7 @@ Deliverables:
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
-| Landing page update | 1 | monthly | live page |
+| Landing page update | 1 | monthly | zip and set-up guide |
 | Report | 1 | monthly | PDF, 5 pages |
 Set-up in weeks 1 to 3: tracking plan, lead definition, landing page.
 Languages: asked on the order; English chosen. Arabic is checked by the

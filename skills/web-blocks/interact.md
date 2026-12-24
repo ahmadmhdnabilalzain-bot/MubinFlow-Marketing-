@@ -45,7 +45,7 @@ Props (JSON):
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
   custom-pointer, bit-arrow, ghost, silky, swirl, stardust, pixel-trail,
   dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web,
-  rope, squish, cloth, ascii-field, magnet-lines, dot-grid-warp, crosshair,
+  rope, squish, ascii-field, magnet-lines, dot-grid-warp, crosshair,
   dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
@@ -76,9 +76,9 @@ Props (JSON):
 ## lanyard
 
 **Not on client pages:** it draws a badge on a rope in code; objects
-are never drawn in code: ask the picture seat for a generated picture
-or film, or use the client's own picture or a supplied 3D model.
-Withdrawn.
+are never drawn in code, nor any picture or background: use a
+generated picture or film from the client's own idea, the client's own
+material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## live-cursors
 

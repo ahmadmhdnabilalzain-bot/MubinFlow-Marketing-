@@ -10,12 +10,12 @@ legal content; the client's finance and legal staff own them.
 
 ## What a UAE listed company must publish is not ours to state
 
-Listed companies publish an annual report with the board report and
-audited statements, a governance report, an audit committee report and
-a sustainability report; the rules and the regulator's name have
-changed [S7919] [S7920]. This pack states no rule. The designer asks the
-client which parts are mandatory, who signs them and by when, and
-builds the layout around the answers [judgment].
+Listed companies publish an annual report with the board report and audited
+statements, a governance report, an audit committee report and a
+sustainability report; the rules and the regulator's name have changed [S7919]
+[S7920] [unverified]. This pack states no rule. The designer asks the client
+which parts are mandatory, who signs them and by when, and builds the layout
+around the answers [judgment].
 
 ## Rule: one spine, three layers
 

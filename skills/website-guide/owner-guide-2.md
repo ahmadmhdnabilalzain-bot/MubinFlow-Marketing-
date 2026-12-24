@@ -33,7 +33,8 @@ brackets are ledger entries [S1]; "settled" points to
   clone or ready-made template (4tj, 4mt).
 - A first enquiry form asks 3 to 5 fields; a quote with files may ask
   more.
-- Tap targets 44 px for main actions, never under 24 by 24.
+- Tap targets: on a phone ours is 44 x 44 px or more for anything tapped (48
+  for the main action); only a link inside a running sentence is exempt.
 - A consent box may be small and clear of the headline; no sales pop-up
   over the first screen.
 - Checked at 320, 390, 768, 1024, 1440 and 1920 px and a phone held

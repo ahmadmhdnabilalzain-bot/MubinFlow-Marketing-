@@ -35,8 +35,8 @@ on its packaging is three licences.
    a product that sells above the cap.
 2. **Editorial rule.** Reject an editorial asset for any advert.
 3. **Resale rule.** A product sold for the image needs extended.
-4. **Transfer rule.** Buy the licence in the client's name, or
-   transfer it once; a second client needs a second licence.
+4. **Transfer rule.** The client holds the licence on its own file
+   in its own name; we buy none. A second client needs a second one.
 5. **Font-count rule.** List each place the font appears and
    count the measure: users, views, titles, impressions. Ask for
    a quote scoped to that use [S6002]. Trap: a desktop licence
@@ -47,16 +47,16 @@ on its packaging is three licences.
    client's, and the agency asks for the file's terms.
 
 Run here: the Adobe page was read in full; font prices were not
-read (Monotype quotes per use). A paid stock plan or a font
-licence is `needs the owner`.
+read (Monotype quotes per use). A font licence is
+`needs the owner`; no stock plan is bought.
 
 ## Choosing
 
-- **Standard stock licence**: fits social, web and print under
-  500,000; why not extended: cost without need.
-- **Extended**: fits merchandise or a mass print run.
-- **Commissioned photography**: fits a brand needing exclusivity;
-  stock fits when many brands may share the look.
+- **Client's standard stock licence**: covers social, web and print
+  under 500,000 copies or views; why not extended: cost without need.
+- **Client's extended licence**: needed for merchandise or a mass run.
+- **Our pictures**: generated, or the client's own photographs; we
+  buy no stock photograph or video.
 - **Open font**: fits most briefs; a paid family fits a brand
   identity needing a distinct voice.
 

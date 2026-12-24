@@ -11,7 +11,7 @@ is invented to show the method; none is a UAE rate.
 
 A 40-second film for Instagram and the club's website, shot on
 one day at a public beach in Dubai with two instructors as talent,
-a licensed library track, one stock aerial clip and a printed
+a licensed library track, one generated aerial shot and a printed
 banner of 100 pieces. Flight three months.
 
 ## Lines
@@ -26,8 +26,8 @@ to the dollar, rounded to the dollar.
 - Talent: two instructors, session USD 327 each; use fee for the
   UAE, 12 months to 2028-03-01, USD 218 each.
 - Music: library tier, social licence, USD 68.
-- Stock aerial: standard licence, below 500,000 views [S6001],
-  USD 49 in the club's name.
+- Aerial: generated, so it sits on the agency cost sheet, not here; no
+  stock clip is bought.
 - Print: banner, three quantities quoted; the need chosen.
 - Contingency 10% (mixed scope).
 
@@ -39,6 +39,6 @@ as an option with a price on request. `budget-check.mjs` reports
 nothing once the usage lines carry an end and territory.
 
 ## Choosing
-Use for a film with talent, music, stock and print chained by their
+Use for a film with talent, music and print chained by their
 shortest term; not for an all-generated film. Trap: its 10% contingency
 belongs to the kept-apart shoot budget, never to the agency sheet.

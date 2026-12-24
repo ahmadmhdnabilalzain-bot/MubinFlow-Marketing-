@@ -19,10 +19,11 @@ fix and verify the Arabic).
 File: `ai-production-chain.md`
 
 ### QB5
-In what order are upscale, lip sync, reframe and audio done?
+In what order are content, voice, sound and format done?
 
-Expected answer: content, identity, audio (re-voice, lip sync), format,
-upscale last [S23].
+Expected answer: content and identity, then voice (made in the shot or off
+screen, no lip-sync tool), sound, format; a film is enlarged only by plain
+resize to 1080p, never a generation upscaler (5ay).
 File: `ai-production-chain.md`
 
 ### QB6

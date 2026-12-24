@@ -143,7 +143,6 @@ function body(page, lang, plan, ctx) {
     used.add(id);
     return ctx.screens[id];
   };
-  const scene = page.key === 'home' ? ctx.scene : null;
   if (page.key === 'home' && ctx.first) {
     const p = { lang, first: ctx.first, screens: ctx.screens,
       direction: ctx.direction,
@@ -163,7 +162,7 @@ function body(page, lang, plan, ctx) {
         doc.lead, ctx.home),
       stageClose(p, ctx.home)].join('\n');
   }
-  const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
+  const parts = [hero(doc.lead, { layout: plan.hero, acts,
     screen: screen(plan.heroScreen) })];
   let flip = false;
   doc.sections.forEach((nodes, i) => {

@@ -71,7 +71,7 @@ picture (5ad), so the camera starter has none.
 - Floating objects: no contact shadow, or the shadow decal clears to
   an opaque colour (set clear alpha to 0 during the shadow pass).
 - A visible floor edge: tone mapping on the floor shader changes the
-  backdrop colour; leave tone mapping out of that shader.
+  plain ground colour; leave tone mapping out of that shader.
 - A sparkle trail in the reflection: unclamped taps on small highlights.
 - A hard mirror: strength above about 0.2 or blur under 0.02 repeats
   every bright object, sharp, on the floor.

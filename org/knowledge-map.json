@@ -3229,6 +3229,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/deliverable-rubrics.json",
+   "why": "source of the reviewers' rubric page, which the pool carries"
+  },
+  {
    "match": "org/film-audits.json",
    "why": "the list of studied films paid for: data a gate reads"
   },
@@ -11786,13 +11790,6 @@
    ]
   },
   {
-   "match": [
-    "skills/social-media-manager/playbooks/social-comme",
-    "rce-and-dm-funnels.md"
-   ],
-   "services": []
-  },
-  {
    "match": "skills/zernio/SKILL.md",
    "segment": "order-steps",
    "inline": true,
@@ -12795,6 +12792,11 @@
   },
   {
    "match": "docs/standards/maker-refusals.md",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": "docs/standards/talk-rules.md",
    "services": "all",
    "segment": "rules"
   },

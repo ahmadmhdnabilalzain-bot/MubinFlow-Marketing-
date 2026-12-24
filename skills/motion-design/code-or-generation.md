@@ -19,6 +19,11 @@ or lines of real figures. No object, logo symbol, illustration, device,
 screen, steam or other picture is drawn by code. Particles may move over a
 real picture and never form one.
 
+**In place of a drawn picture or background** (5bc), always one of three:
+a generated picture or film from the client's own idea, the client's real
+material, or a plain ground (one or two colours). A shader only lights,
+bends or grades one of the first two.
+
 ## What is judged, and what makes a render cheap
 
 - **The result beside its references**: would the five leading

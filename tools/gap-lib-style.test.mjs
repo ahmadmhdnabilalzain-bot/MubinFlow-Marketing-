@@ -38,26 +38,22 @@ test('the catalogue lists the new blocks and their choices', () => {
   assert.ok(PICTURES_IN_MOUNT.includes('feature-story'));
 });
 
-test('a scene family is refused: a world drawn in code', async () => {
-  for (const f of SCENE_FAMILIES) {
-    assert.match(await said(scenePage(f)),
-      /env-scene: refused, it draws a whole world/);
-  }
-});
-
-test('an order can place a new shader family with a named look',
+test('a landscape drawn by code is refused for every scene family',
   async () => {
-    const r = await run(shaderPage('particles'));
-    assert.equal(r.ok, true, JSON.stringify(r.faults));
-    assert.deepEqual(r.blocks, ['shader-particles']);
+    for (const f of SCENE_FAMILIES) {
+      assert.match(await said(scenePage(f)),
+        /env-scene: refused, it builds a landscape or a world from code/, f);
+    }
   });
 
-test('a look the family does not hold is refused in words', async () => {
+test('a shader that draws its own picture is refused, whatever look it '
+  + 'is given', async () => {
+  assert.match(await said(shaderPage('particles')),
+    /shader-particles: refused, its shader draws embers, stars and dust/);
   const m = mount('shader-lines', { shader: 'contour-flow',
     look: 'ember-rise-dune' }, '<p>Words.</p>');
-  assert.match(await said(page('t', m)), /look/);
-  const n = mount('shader-lines', { shader: 'nope' }, '<p>Words.</p>');
-  assert.match(await said(page('t', n)), /shader/);
+  assert.match(await said(page('t', m)),
+    /shader-lines: refused, its shader draws line fields/);
 });
 
 test('an order can wear any style system, and a wrong one is refused',

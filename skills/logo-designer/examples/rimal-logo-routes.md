@@ -71,6 +71,10 @@ Moves log: left "bean in a badge" by mining the Arabic name.
 
 ## Routes
 
+Routes built from letters are lettering made by code (5bd). A shape that
+is not a letter (route C's nine grains) is drawn by a picture model, without
+letters, then turned into a clean vector master (5be).
+
 - Route A, the grain (recommended): the name in Arabic with the
   loop of the م filled as one round grain; the dot of the Latin i
   is the same grain at the same size. Found in the name: sands,

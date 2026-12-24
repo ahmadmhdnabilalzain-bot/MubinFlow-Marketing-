@@ -7,7 +7,7 @@ import path from "node:path";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
-import { withPositioning } from
+import { wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
 const SECTOR = { words: "A home bakery selling custom cakes.",
@@ -63,8 +63,8 @@ export async function briefChat(w: World, client: string, order: string,
       brief: BRIEF, brandSource: brand, ...GUARD, sector: SECTOR }];
   let n = 0;
   const chat = marketingIntakeChat({ ports: w.h.ports as never,
-    agent: async () => withPositioning(
-      turns[Math.min(n++, turns.length - 1)] as never, {}, false),
+    agent: async () => wholeTurn(
+      turns[Math.min(n++, turns.length - 1)] as never),
     reviewer: async () => ({ enough: true, gaps: [] }) });
   const started = await chat.start({ client, order, service: "website" });
   const said: { ok: boolean }[] = [started];

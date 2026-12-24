@@ -890,7 +890,7 @@
   ]},
   {"file":
    "repos-and-add-ons.md",
-   "hash":"1ea3f5cc38",
+   "hash":"b0ec42aa75",
    "tags":[
    "licence","read","buildings","verdict","add-ons","files","blender",
    "cities"
@@ -939,7 +939,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d11c4fb7d8",
+   "hash":"9773061d0a",
    "tags":[
    "blender","manual","supports","https","published","publisher",
    "retrieved","tier"
@@ -1467,10 +1467,10 @@
  {"dir":"library/characters","files":[
   {"file":
    "character-grease-pencil-2d.md",
-   "hash":"d559119f0c",
+   "hash":"8d919a5d1b",
    "tags":[
    "frame","line","object","characters","layers","drawing","frames",
-   "camera"
+   "render"
   ],"sections":[
    [1,1,"Characters: 2D animation and 2D in a 3D scene"],
    [25,2,"Choosing"],
@@ -1847,7 +1847,7 @@
   ]},
   {"file":
    "playbook-shooter-style.md",
-   "hash":"8d9e12a15c",
+   "hash":"7f1fb9dc37",
    "tags":[
    "flash","brief","frames","eevee","done","ffmpeg","fits","frame"
   ],"sections":[

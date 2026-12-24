@@ -149,7 +149,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"ed377091f0",
+   "hash":"49c1ba9be0",
    "tags":[
    "tools","track","draft","work","agent","engine","file","finished"
   ],"sections":[
@@ -159,11 +159,11 @@
    [48,2,"Desk compositors (knowledge; we hold no seat)"],
    [85,2,"Services (a model, a hosted API)"],
    [98,2,"Measures from frames"],
-   [115,2,"File and colour handling"],
-   [122,2,"Pitfalls across tools"],
-   [128,2,"filmfinish (the host's finishing tool)"],
-   [143,2,"Choosing"],
-   [166,2,"Decision rule"]
+   [116,2,"File and colour handling"],
+   [123,2,"Pitfalls across tools"],
+   [129,2,"filmfinish (the host's finishing tool)"],
+   [144,2,"Choosing"],
+   [167,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
@@ -445,9 +445,9 @@
   ]},
   {"file":
    "licensed-element-log.md",
-   "hash":"48a20e971b",
+   "hash":"ce0f3bb515",
    "tags":[
-   "element","term","licence","generated","media","used","cinema",
+   "element","term","generated","simulated","used","licence","media",
    "record"
   ],"sections":[
    [1,1,"Framework: the licensed-element log"],
@@ -455,8 +455,8 @@
    [14,2,"Rules"],
    [35,2,"The form"],
    [56,2,"Choosing"],
-   [69,2,"Checks"],
-   [79,2,"Failure modes"]
+   [68,2,"Checks"],
+   [78,2,"Failure modes"]
   ]},
   {"file":
    "light-shadow-reflection.md",
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "marsa-sky-and-extension.md",
-   "hash":"7f3a92fb95",
+   "hash":"2e46019eac",
    "tags":[
    "boats","cards","frame","hour","marina","blue","camera","extension"
   ],"sections":[
@@ -846,17 +846,17 @@
   ]},
   {"file":
    "set-extension.md",
-   "hash":"3018b5b30e",
+   "hash":"377f1838dd",
    "tags":[
-   "building","painting","camera","card","frameworks","plate","match",
-   "projection"
+   "building","painting","camera","card","frameworks","plate","generated",
+   "match"
   ],"sections":[
    [1,1,"Set extension, sky replacement, matte painting"],
    [13,2,"When to use"],
    [20,2,"Sky replacement"],
-   [46,2,"Set extension"],
-   [62,2,"Matte painting and projection"],
-   [79,2,"Choosing"]
+   [47,2,"Set extension"],
+   [63,2,"Matte painting and projection"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "tools-fusion.md",
@@ -1063,19 +1063,19 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-returned-work.md",
-   "hash":"87d8c0826c",
+   "hash":"8ab2b485e5",
    "tags":[
-   "returned","frame","frames","accept","numbers","check","briefed",
-   "hours"
+   "returned","frame","frames","accept","numbers","check","note",
+   "briefed"
   ],"sections":[
    [1,1,"Playbook: accept returned work"],
    [5,2,"Trigger"],
-   [15,2,"Order"],
-   [40,2,"Decision points"],
-   [51,2,"Choosing"],
-   [64,2,"Return note (template)"],
-   [74,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
-   [89,2,"Failure modes"]
+   [16,2,"Order"],
+   [41,2,"Decision points"],
+   [52,2,"Choosing"],
+   [65,2,"Return note (template)"],
+   [75,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
+   [90,2,"Failure modes"]
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",

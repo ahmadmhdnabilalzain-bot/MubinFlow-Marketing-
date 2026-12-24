@@ -11,6 +11,7 @@ import { tileOf } from "../../../../../server/preview-tiles";
 import {
   previewFolder, previewKey, readPreview,
 } from "../../../../../server/preview-files";
+import { release } from "../../../../../../../../tools/lib/release.mjs";
 
 const none = (status: number) => new NextResponse(null, { status,
   headers: { "cache-control": "no-store" } });
@@ -26,8 +27,13 @@ export async function GET(req: NextRequest,
   if (!key || !folder || !verifyPreviewLink(key, job, token, Date.now())) {
     return none(403);
   }
-  const bytes = await readPreview(folder, seat.client, job);
-  if (!bytes) return none(404);
+  const kept = await readPreview(folder, seat.client, job);
+  if (!kept) return none(404);
+  // the kept file is not trusted to carry its mark: it is marked here
+  const shown = await release({ bytes: kept, type: "image/jpeg", id: job },
+    { approved: false });
+  if (!shown) return none(404);
+  const bytes = Buffer.from(shown.bytes);
   const tile = await tileOf(bytes,
     Number(req.nextUrl.searchParams.get("i")));
   if (!tile) return none(400);

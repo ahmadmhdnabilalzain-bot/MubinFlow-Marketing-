@@ -126,12 +126,10 @@ state for older devices, behind `@supports (animation-timeline:view())`.
   [S17810]
 - 65 CSS 3D carousel: perspective, transform-style: widely available [S17810]
 - 66 Cursor spotlight: pointer events, hover query: widely available [S17815]
-- 67 Particle field: canvas, OffscreenCanvas: widely available;
-  devicePixelRatio: newly [S17814]
+- 67 Particle field: not used in client work (5bc)
 - 68 Shader hover warp: WebGL; three.js docs [S17814][S924]
 - 69 Ripple displacement: WebGL; three.js docs [S17814][S924]
-- 70 Noise gradient background: canvas: widely available [S17814]; the
-  entry draws with WebGL, not a conic gradient
+- 70 Noise gradient background: not used in client work (5bc)
 - 71 Turntable with drag orbit: three.js; pointer events [S924][S17815]
 - 72 Depth layers follow cursor: pointer events, transform: widely available
   [S17815]

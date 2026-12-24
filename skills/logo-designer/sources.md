@@ -1462,9 +1462,8 @@ thin the sentence also carries `[unverified]`.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: global brand consultancy; services include brand strategy,
-  architecture, visual identity of logo, colour, typography, motion; founded
-  1965 per a site search excerpt of its About us page, not read in full
+- supports: Wolff Olins calls itself a global brand consultancy; the founding
+  year was not on the page; opened again 2026-12-24
 
 ## S19116
 - title: Trademarks

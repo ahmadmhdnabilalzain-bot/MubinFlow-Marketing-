@@ -80,10 +80,10 @@ the topic files.
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
-- **Prices**: only the two content packages are told (4ro, 4vf).
-  Every other service's price is held until its real cost is measured and
-  the owner sets it: the figure may sit in the table marked held, a dry run
-  may use it, and no live order can be shown it or pay it.
+- **Prices**: no page or agent states a figure, the two content packages
+  included; the client is shown the price before paying (5ca, over 4vf).
+  A price is held until its real cost is measured and the owner sets it:
+  no live order can be shown it or pay it before then.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
@@ -219,5 +219,15 @@ the topic files.
 - **The review of a picture prompt** (5bq against 5bl): it is a part of
   making the picture and comes before the payment, on every order. The
   hold of 5bl is on the judging of finished work, and it stays.
+
+- **The talk and the set-up screen** (4br read with 5by; lead,
+  2026-12-24): what is taken once, and where.
+  - The set-up screen, ticked and never typed: the client's accounts,
+    language, permissions (who replies to messages and comments) and
+    approvals (review switch, silence window). No business fact is on it.
+  - The talk, open and led by the agent: everything about the business and
+    the work, offers, lead channel and area included. It asks no scripted
+    question and reads no list, and it does not ask again what the screen
+    already holds.
 
 Nothing is open any more.

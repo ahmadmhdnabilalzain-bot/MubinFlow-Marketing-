@@ -1,5 +1,9 @@
 # Open source: Codrops demos and open portfolio sites (WebGL)
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Each entry was written from published source read file by file, with
 the licence file read first. "Code can be adapted with credit" applies
 only to the MIT, ISC, BSD and Apache-2.0 repositories named. Not seen

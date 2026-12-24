@@ -34,8 +34,8 @@ price, no margin and no flag.
   kept results do not settle the model; it is never delivered (5at).
 - Delivery size: every piece at the best upload size of its network
   (1080p film and 2K pictures for vertical social). Films are never 4K;
-  a 4K still only when the client asks for a network that keeps it, in
-  practice YouTube; the sheet then names the line and its date
+  stills 2K at most for screens and social, 4K only for print or a crop
+  that truly needs it; the sheet then names the reason
   ([resolution](resolution-and-resizes.md)).
 
 ## One piece, every platform (LEDGER 4df)

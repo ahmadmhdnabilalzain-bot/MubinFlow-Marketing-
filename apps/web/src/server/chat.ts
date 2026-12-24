@@ -5,6 +5,7 @@
 import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
+import { guardedKit } from "./chat-desk-guard";
 import { kit } from "./host";
 import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
@@ -35,8 +36,9 @@ async function people(): Promise<Partial<ChatPeople>> {
   if (!model) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader } = m.runnerChatPeople(model);
-  return (slot.__mubinChat = { agent, reviewer, reader });
+  const { agent, reviewer, reader, looker } =
+    m.runnerChatPeople(model);
+  return (slot.__mubinChat = { agent, reviewer, reader, looker });
 }
 
 /** The service's records: the host's database on the production host,
@@ -74,7 +76,8 @@ async function releaseGate() {
   return m.hostRelease(process.env.MARKETING_CHAT_MODEL ?? "");
 }
 
-export async function runChat(a: ChatAct) {
+export async function runChat(a: ChatAct,
+  step?: ChatPeople["step"], wanted?: () => boolean) {
   const p = await people();
   // the call names its job, step and role: the door (4sk) needs them
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
@@ -83,7 +86,9 @@ export async function runChat(a: ChatAct) {
       service: (a as { service?: string }).service,
       preBrief: true },
     async () => {
-      const k = await kit();
+      const held = await kit();
+      // a stopped turn may run on, but writes nothing
+      const k = wanted ? guardedKit(held, wanted) : held;
       const social = (a as { service?: string }).service
         === SOCIAL_SERVICE ? await chatSocialPort(k.prod) : undefined;
       const profile = await profileFor(k, p);
@@ -92,11 +97,15 @@ export async function runChat(a: ChatAct) {
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
+      ...(p.looker ? { looker: p.looker } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
-      records: await records() }, a);
+      records: await records(), ...(step ? { step } : {}) }, a);
     });
 }
+
+/** Whether an agent holds the intake chat on this host at all. */
+export const chatReady = async () => (await people()).agent !== undefined;
 
 export async function viewChat(client: string, service?: string) {
   return chatView((await kit()).ports, client, service);

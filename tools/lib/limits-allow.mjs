@@ -37,6 +37,10 @@ export const ALLOW = [
     ['web-runtime/fx/checks.mjs', 'at most 12 pictures'],
     ['web-runtime/fx/fx-check.mjs', 'at most 12 pictures'],
   ]),
+  ...stays('file format: filed JSON keeps lines under 80 characters; a '
+    + 'long string is split and joined back whole on reading', [
+    ['practice-gate.mjs', 'chunks(v)'],
+  ]),
   ...stays('layout: wraps or cuts for the screen, nothing is lost', [
     ['site-harden.mjs', '78'], ['web-enums.mjs', 'next.length > 78'],
     ['floor-mend.mjs', 'lines[at].length > 80'],
@@ -124,6 +128,8 @@ export const ALLOW = [
     + 'passage of a researched page is carried into a prompt', [
     ['web-guide.mjs', 'MAX.text'],
   ]),
+  ...stays('the contract maximum of heroTreatment: over it the text goes '
+    + 'back to the writer, never cut', [['concept-expand.mjs', 'HERO_MAX']]),
   ...stays('the contract schema maximum for a concept\'s screens', [
     ['concept-expand.mjs', 'SCREENS_MAX'],
   ]),

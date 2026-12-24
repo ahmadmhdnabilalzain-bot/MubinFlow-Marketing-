@@ -17,7 +17,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e0002344d5",
+   "hash":"1dd379a525",
    "tags":[
    "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
@@ -26,7 +26,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b30cd08625",
+   "hash":"a743160150",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -38,42 +38,42 @@
    [36,2,"S40"],
    [45,2,"S41"],
    [54,2,"S94"],
-   [65,2,"S95"],
-   [75,2,"S97"],
-   [86,2,"S135"],
-   [99,2,"S15410"],
-   [109,2,"S15411"],
-   [119,2,"S15412"],
-   [129,2,"S15413"],
-   [138,2,"S15414"],
-   [148,2,"S15415"],
-   [157,2,"S15416"],
-   [166,2,"S15417"],
-   [176,2,"S33205"],
-   [186,2,"S38102"],
-   [196,2,"S38103"],
-   [206,2,"S40201"],
-   [219,2,"S40203"],
-   [231,2,"S40209"],
-   [244,2,"S40210"],
-   [256,2,"S40211"],
-   [269,2,"S40212"],
-   [282,2,"S40213"],
-   [292,2,"S40214"],
-   [302,2,"S40215"],
-   [312,2,"S40216"],
-   [322,2,"S40217"],
-   [332,2,"S40218"],
-   [342,2,"S40219"],
-   [352,2,"S40220"],
-   [361,2,"S17630"],
-   [370,2,"S17631"],
-   [379,2,"S17633"],
-   [388,2,"S17640"]
+   [66,2,"S95"],
+   [78,2,"S97"],
+   [89,2,"S135"],
+   [102,2,"S15410"],
+   [112,2,"S15411"],
+   [122,2,"S15412"],
+   [132,2,"S15413"],
+   [141,2,"S15414"],
+   [151,2,"S15415"],
+   [160,2,"S15416"],
+   [169,2,"S15417"],
+   [179,2,"S33205"],
+   [189,2,"S38102"],
+   [199,2,"S38103"],
+   [209,2,"S40201"],
+   [222,2,"S40203"],
+   [234,2,"S40209"],
+   [247,2,"S40210"],
+   [259,2,"S40211"],
+   [272,2,"S40212"],
+   [285,2,"S40213"],
+   [295,2,"S40214"],
+   [305,2,"S40215"],
+   [315,2,"S40216"],
+   [325,2,"S40217"],
+   [335,2,"S40218"],
+   [345,2,"S40219"],
+   [355,2,"S40220"],
+   [364,2,"S17630"],
+   [373,2,"S17631"],
+   [382,2,"S17633"],
+   [391,2,"S17640"]
   ]},
   {"file":
    "tools.md",
-   "hash":"20cba08f1d",
+   "hash":"2851e08833",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -163,15 +163,15 @@
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
-   "hash":"7a47d2d642",
+   "hash":"c65ce9ed1e",
    "tags":[
    "generations","shots","free","pass","card","estimate","first","limit"
   ],"sections":[
    [1,1,"Example: a 20 s film on a small reserve (invented clien…"],
-   [8,2,"Money (method: made seconds x estimate, then the hold)"],
-   [23,2,"Order of work"],
-   [31,2,"To the Creative Director"],
-   [41,2,"Accept rows per shot"]
+   [9,2,"Money (method: made seconds x estimate, then the hold)"],
+   [24,2,"Order of work"],
+   [32,2,"To the Creative Director"],
+   [42,2,"Accept rows per shot"]
   ]},
   {"file":
    "glass-ferry-trailer-plates.md",
@@ -199,9 +199,9 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"fdf2dcb94d",
+   "hash":"bb5a990434",
    "tags":[
-   "home-hero","edit","picture","asset","page","model","tooth","words"
+   "home-hero","edit","picture","asset","home","page","model","tooth"
   ],"sections":[
    [1,1,"Website visuals (website-visuals)"],
    [13,2,"Base"],
@@ -213,11 +213,11 @@
    [86,3,"Asset home-hero-phone"],
    [105,3,"Asset home-hero-ar"],
    [124,3,"Asset kit-packshot"],
-   [143,3,"Asset services-icons"],
-   [161,2,"Prompt review"],
-   [173,2,"Alternatives rejected"],
-   [188,2,"Open items"],
-   [193,2,"Hand-off"]
+   [145,3,"Asset services-icons"],
+   [163,2,"Prompt review"],
+   [175,2,"Alternatives rejected"],
+   [190,2,"Open items"],
+   [195,2,"Hand-off"]
   ]},
   {"file":
    "qahwa-pictures.md",
@@ -246,7 +246,7 @@
   ]},
   {"file":
    "rimal-film-three-shots.md",
-   "hash":"4bc2697772",
+   "hash":"ddb08e484d",
    "tags":[
    "frame","attempts","text","light","photograph","accept","hands",
    "setting"
@@ -392,7 +392,7 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"6bd082ffd8",
+   "hash":"4b8852b212",
    "tags":[
    "step","check","editor","generated","arabic","film","chain","model"
   ],"sections":[
@@ -400,10 +400,10 @@
    [11,2,"The chain, step by step"],
    [63,2,"The rule for every row"],
    [71,2,"What the agent cannot do in the chain"],
-   [77,2,"Worked example: Rimal Roastery, 15-second Reel"],
-   [87,2,"Failure modes"],
-   [95,2,"Choosing"],
-   [110,2,"Decision rule"]
+   [78,2,"Worked example: Rimal Roastery, 15-second Reel"],
+   [88,2,"Failure modes"],
+   [96,2,"Choosing"],
+   [111,2,"Decision rule"]
   ]},
   {"file":
    "arabic-in-images.md",
@@ -1179,9 +1179,9 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"8d0100c9fb",
+   "hash":"063dc2a50d",
    "tags":[
-   "variants","arabic","anchor","accepted","ratio","assets","crop",
+   "variants","anchor","arabic","accepted","ratio","assets","crop",
    "first"
   ],"sections":[
    [1,1,"Playbook: variants, resizes and Arabic and English vers…"],
@@ -1197,9 +1197,10 @@
   ]},
   {"file":
    "blender-scene-then-render.md",
-   "hash":"795269b179",
+   "hash":"2b8224b552",
    "tags":[
-   "model","layers","picture","mask","camera","object","reference","view"
+   "model","layers","picture","mask","camera","object","reference",
+   "still"
   ],"sections":[
    [1,1,"Playbook: Blender builds the scene, the picture model r…"],
    [5,2,"Trigger"],
@@ -1701,20 +1702,20 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"7f4d458a4a",
+   "hash":"2428c328da",
    "tags":[
-   "judgment","line","clip","voice","route","mouth","words","face"
+   "voice","clip","judgment","line","mouth","words","face","person"
   ],"sections":[
    [1,1,"Playbook: speech to camera"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [81,2,"Choosing"],
-   [95,2,"Decision points"],
-   [106,2,"Quality gate"],
-   [111,2,"Output"],
-   [117,2,"Failure modes"],
-   [135,2,"Effort"]
+   [72,2,"Choosing"],
+   [86,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [102,2,"Output"],
+   [107,2,"Failure modes"],
+   [125,2,"Effort"]
   ]},
   {"file":
    "stall-plan-no-photographs.md",
@@ -1735,7 +1736,7 @@
   ]},
   {"file":
    "trailer-plates.md",
-   "hash":"90181c19c6",
+   "hash":"bfbea6ac64",
    "tags":[
    "made","plates","editor","plate","first","frame","handles","seconds"
   ],"sections":[
@@ -1743,11 +1744,11 @@
    [5,2,"Trigger"],
    [13,2,"Inputs"],
    [19,2,"Steps"],
-   [65,2,"Choosing"],
-   [73,2,"Decision points"],
-   [83,2,"Output"],
-   [88,2,"Failure modes"],
-   [95,2,"Effort"]
+   [64,2,"Choosing"],
+   [72,2,"Decision points"],
+   [82,2,"Output"],
+   [87,2,"Failure modes"],
+   [94,2,"Effort"]
   ]},
   {"file":
    "website-pictures-from-concept.md",

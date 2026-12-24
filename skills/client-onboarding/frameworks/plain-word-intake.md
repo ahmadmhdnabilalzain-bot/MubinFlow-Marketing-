@@ -1,8 +1,8 @@
 # Plain-word intake: clients who are not marketers
 
-> Prices (4ro, 4vf): tell only the two content packages below. Every other
-> price is held. Payment is in full in advance, no deposit; nobody sets or
-> adjusts a price by hand.
+> Prices (5ca): no price is set yet. State no figure, no 0 and never
+> "free", the two content packages included. Asked, say at once that the
+> price is shown before anything is paid. Payment is in full in advance.
 
 Use when the client is a business owner, not a marketer (most are,
 LEDGER 4fy). Do not use to skip a number the work cannot start
@@ -69,9 +69,10 @@ only what your price tool gives; while it says not set, say the price is
 shown before they pay, never a figure, a 0 or "free". Both are
 billed monthly and paid in full in advance, no VAT is charged. Every
 piece is also shared as a story. The ads management service is a
-separate service with its own form; its price is not told.
+separate service with its own form. State no price figure for any of
+them: the price is shown before paying.
 Then say the study comes next. Do not send a menu of formats or
-a price table beyond those two lines, and do not recommend one before
+a price table, and do not recommend one before
 the study. Say in one line what the client gets: "Each piece is made
 for you in the languages you chose, ready to use." And the posting line:
 "We schedule and publish it through your connected accounts." Never

@@ -12,6 +12,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
+import { usableUploads } from './client-pictures.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { proofOf } from './site-proof.mjs';
 import { hostOf } from './host-settings.mjs';
@@ -81,7 +82,7 @@ function sourced(order, intake, brief, live, concept) {
   const src = sourceOf({ brief, order, live,
     deliverables: list(intake?.deliverables?.list) });
   const products = src.products.map((p) => {
-    const screens = screensIn(src, p.name, list(intake?.uploads),
+    const screens = screensIn(src, p.name, usableUploads(intake?.uploads),
       order.screenAssets);
     return { ...p, screens, used: usedIn(concept, screens) };
   });
@@ -152,6 +153,9 @@ function signedFacts(order) {
   const positioning = positioningOf(order, brief);
   const src = sourced(order, intake, brief, list(suite?.live), concept);
   return { ...src, ...oneLanguage(order),
+    // parts of a product that exist only as example pages (5cb)
+    ...(order.unbuilt ? { unbuilt: order.unbuilt } : {}),
+    ...(order.productFacts ? { productFacts: order.productFacts } : {}),
     client: brandName(order, list(suite?.live)),
     legal: legalOf(order), versions: versionsOf(order),
     names: order.names, sector: order.sector,
@@ -186,7 +190,9 @@ function signedFacts(order) {
     sourced: mentionedIn(sourceText(order)),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
-    amendments: list(order.amendments).map((a) => a.said),
+    // movement is for the design, not for the words
+    amendments: list(order.amendments).filter((a) => !a.changes?.every((c) =>
+      c.kind === 'opening')).map((a) => a.said),
     host: hostOf(order),
     concept: concept ? { id: concept.id,
       headline: headlineOf(withWording(concept, order)),

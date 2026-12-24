@@ -59,7 +59,7 @@ creative direction before any decoration is added. [judgment]
 The quality reviewer scores the finished site on its website sheet:
 ten lines, each 0 to 4: concept, craft, motion, 3D or depth (N/A
 allowed), type, detail, performance, accessibility, Arabic (N/A only
-if none was asked) and mobile. Pass line: a mean of 3.0, no line
+if none was asked) and mobile. Pass line (4uc): a mean of 3.6, no line
 under 2, lines 1 to 3 each 3 or more, lines 7 to 10 each 3 or more.
 Every 0, 1 and 4 needs one line of evidence; performance lines carry
 the number measured. A reviewer who did not make the page scores it.

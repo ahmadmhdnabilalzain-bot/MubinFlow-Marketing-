@@ -61,9 +61,9 @@ card).
    is hidden from a screen reader (the developer's markup, your note
    per icon).
 6. Contrast and size: a meaningful icon, a control's outline and a chart
-   mark need 3 to 1 against what is next to them [S33606]; a target is
-   at least 24 by 24 CSS pixels (WCAG 2.5.8; design to 44 for thumbs,
-   see [WCAG 2.2 design](../frameworks/wcag-22-design.md)).
+   mark need 3 to 1 against what is next to them [S33606]; a target
+   tapped on a phone is at least 44 by 44 CSS pixels (WCAG AA asks less,
+   2.5.8; see [WCAG 2.2 design](../frameworks/wcag-22-design.md)).
 7. Right to left: an icon that points or shows progress (an arrow,
    back, forward, a list marker, a progress bar) is mirrored in the
    Arabic edition by the developer's logical rules [S33607]; a clock, a

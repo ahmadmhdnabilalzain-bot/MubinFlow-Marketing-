@@ -5,8 +5,6 @@ import { redirect } from "next/navigation";
 import { requireClientPerson } from "../../../../../server/seat";
 import { moreConcepts, orderOfJob, pickConcept } from
   "../../../../../server/data/mine-concepts";
-import { sayConcepts } from
-  "../../../../../server/data/mine-concept-chat";
 
 export async function pickAction(f: FormData) {
   const seat = await requireClientPerson();
@@ -30,17 +28,4 @@ export async function moreAction(f: FormData) {
   const r = await moreConcepts(seat, seat.client, order,
     String(f.get("why") ?? ""));
   redirect(r.ok ? `${base}?r=more` : `${base}?e=${r.code}`);
-}
-
-/** One word to the account manager about the concepts (LEDGER 4rq). */
-export async function sayAction(f: FormData) {
-  const seat = await requireClientPerson();
-  const job = String(f.get("job") ?? "");
-  const order = await orderOfJob(seat, seat.client, job);
-  const base = `/client/job/${encodeURIComponent(job)}/concepts`;
-  if (!order) redirect(`${base}?e=not-found`);
-  const r = await sayConcepts(seat, seat.client, order,
-    String(f.get("text") ?? ""));
-  redirect(r.ok ? `${base}?r=said#concept-chat`
-    : `${base}?e=${r.code}#concept-chat`);
 }

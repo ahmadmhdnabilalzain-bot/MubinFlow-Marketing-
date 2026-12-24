@@ -13,6 +13,7 @@ import {
 } from '../../packages/contract/src/marketing-intake-chat.ts';
 import { readDossier } from './client-dossier.mjs';
 import { fileDocument } from './document-sheet.mjs';
+import { usableUploads } from './client-pictures.mjs';
 
 /** Every intake chat the client has, with its service. */
 export async function chatsOf(store, client) {
@@ -71,7 +72,8 @@ export async function fileOldUploads({ store, records, client, read,
   const held = new Set((await readDossier(records, client)).documents
     .map((d) => d.ref));
   for (const { service, chat } of await chatsOf(store, client)) {
-    for (const u of chat.uploads.filter((x) => !held.has(x.ref))) {
+    for (const u of usableUploads(chat.uploads)
+      .filter((x) => !held.has(x.ref))) {
       held.add(u.ref);
       const bytes = await read(client, u.ref);
       if (!bytes) continue;

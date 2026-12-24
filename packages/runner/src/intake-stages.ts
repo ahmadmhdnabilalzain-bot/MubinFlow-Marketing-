@@ -136,6 +136,8 @@ export function stagedChatRules(
     + "logo the client lacks (true = lacks): ask about all three and "
     + "never assume one; the build then writes placeholder copy and "
     + "makes the pictures, marked as placeholders for the client. "
+    + "A placeholder is never shown as the client's own: no invented "
+    + "screen of its product, no made-up photograph of its work. "
     + "The read-back comes last, in the one turn in which you set "
     + "`ready`: put the same lines in `deliverables`, show them in "
     + "`say` line by line, and ask the client to press Approve or say "
@@ -171,13 +173,19 @@ export function stagedChatRules(
     + "confirming word. When `refusedBecause` is given, the reviewer or "
     + "the host sent your last try back: put its gaps to the client in "
     + "your own words, as a person would.",
-    "Keep each turn short: one stage, at most 5 sentences and 3 "
+    "Keep each turn short: one matter (one thing asked, with why it is "
+    + "needed), at most 4 short sentences in plain words, no list of "
     + "questions, no running summary until the read-back before you set "
     + "`ready`. Keep the draft brief itself in `brief`, not in `say`. "
     + "Never write a \"Still to settle\" section: the system lists what "
     + "is unanswered. "
     + "When the client will check something, record it in the brief "
-    + "with who checks it and by when.", ""].filter((x) => x !== "")
+    + "with who checks it and by when.",
+    "Ask open questions that let the client talk and build on the answer; "
+    + "a yes-or-no only to confirm. Asked the price, answer at once: no "
+    + "price is set yet and they see it before paying anything; never a "
+    + "figure, a 0 or \"free\". Then carry on. A sign-in in the way: ask "
+    + "for screenshots, saying which and why.", ""].filter((x) => x !== "")
     .join("\n");
 }
 
@@ -193,6 +201,14 @@ export function stagedReviewRules(
     + "do the work, for its scenario"
     + (site ? ": an `upgrade` (the client has a site, shown in the "
       + "survey) or a `new` site (none)." : ".")
+    + " You are the stranger's check: play each of `laterSteps` in turn "
+    + "with only this brief, its `needs` and `materials`, and ask what "
+    + "that step would have to guess, invent or come back to ask the "
+    + "client. Each such thing that matters is a gap, named with the step "
+    + "and as one plain matter. A need marked `cannot` with a way round "
+    + "is settled, not a gap; a `met` need that claims a file must have "
+    + "one in `materials`. The client is never asked again after the "
+    + "concept pick, so include what the build and launch need."
     + " Four things must each be stated outright: what the business "
     + "is and does, who the work is for (its audience), what is to be "
     + "delivered (the deliverable list), and the position on brand and "

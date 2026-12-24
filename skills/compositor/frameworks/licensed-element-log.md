@@ -39,16 +39,16 @@ Copy into the pass, one block per element:
 ```
 Id: E-001
 What: fireball plate, 2 s, 2048 x 858
-Source kind: stock licensed
-Licensor: Library A      Licence id: L-17
+Source kind: simulated in Blender
+Licensor: own simulation  Licence id: none needed
 Media: cinema, online    Territory: worldwide
 Term to: 2028-12-31      Alterable: yes (colour, scale, combine)
-Cost: 0 USD micros (free licence)
+Cost: 0 USD micros (own simulation)
 Used in: T07, frames 1032 to 1055
 ```
 
-- Source kind: shot, simulated in Blender, stock licensed, generated
-  (with the model and generation id), client supplied.
+- Source kind: shot, simulated in Blender, generated (with the model
+  and generation id), client supplied. No stock element is added.
 - Cost: whole USD micros, matched to the asset id of the generation
   plan; "0" and the reason for an element with no charge.
 - Used in: shot ids and frame ranges.
@@ -57,8 +57,7 @@ Used in: T07, frames 1032 to 1055
 
 - Element simulated in Blender: fits a hero shot that needs exact
   media, term and alter rights.
-- Stock licensed: fits a quick atmosphere plate; read media, territory
-  and term first, since web use does not cover cinema.
+- Stock: not used. A quick atmosphere plate is simulated or generated.
 - Generated element: fits when the plan holds the asset and the model's
   terms allow client use; record model and generation id.
 - Client supplied: cheapest in paper; ask for the client's own proof of
@@ -78,6 +77,6 @@ can be shown and the log would carry a blank.
 
 ## Failure modes
 
-- A fire plate "from a free site" with no licence id.
+- A fire plate taken from a stock or free site.
 - A term that ends in the middle of the flight.
 - A cinema use under an online licence.

@@ -91,13 +91,13 @@ asir_c0004_loop_9x16_en_v2.mp4
 `safe-names.mjs` fails the first (space, reserved character, upper
 case) and proposes `asir_loop_final_mall_screen.mp4`; the table goes in
 the hand-over note. The second passes. The pan in shot 2 is the
-judder risk. Choice (a): retime 24 to 25 fps by speed, with no blended
-or repeated frames (a 4 per cent change,
-inside the 3 to 8 per cent range of [speed and
-time](../frameworks/speed-and-time.md)) and check the pan frame by
-frame: it passes. Shot 3 drifts at its end and will not loop: choice
+judder risk. The screen
+plays 30 and its owner's written spec asks no other rate, so the loop is
+made at 30. Choice (a): interpolate the 24 fps source to 30 and check the
+pan frame by frame by code: it passes. Shot 3 drifts at its end and will not
+loop: choice
 (b) fails because the shorter loop drops the product. Write the costed
-regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9
+regeneration line: 1080 x 1920 at 30 fps, unit price AED 1.80 / 0.9
 = AED 2.00, ours because the shot failed our own check; a client who
 asks for new content pays it as a new order, paid first.
 

@@ -9,19 +9,19 @@ numerals framework).
 
 ## What the issuing bodies say
 
-- There is no nationwide postcode. Emirates Post's FAQ lists the
-  shipping format as recipient, PO Box number, physical address,
-  emirate and phone number, with no postcode line. [S13709]
-  Read through a search summary: the Emirates Post pages answered
-  the reading tool with a bot challenge, so the exact wording on
-  the page is not quoted here. Recheck before a client relies on it.
-- Makani ("my location") is a smart addressing system: each building
-  is assigned a unique 10-digit number that can be used to search for
-  its location on Google and Here maps. [S13710] The u.ae page calls
-  it Dubai's system. Dubai Municipality is the official source of
-  Makani data. [S13711] Dubai Municipality's app page says the
-  system was adopted in Ajman, Umm Al Quwain, Fujairah and Ras Al
-  Khaimah too. [S13712] Abu Dhabi and Sharjah are not on that list.
+- There is no nationwide postcode. Emirates Post's FAQ lists the shipping
+  format as recipient, PO Box number, physical address, emirate and phone
+  number, with no postcode line. [S13709] [unverified] Read through a search
+  summary: the Emirates Post pages answered the reading tool with a bot
+  challenge, so the exact wording on the page is not quoted here. Recheck
+  before a client relies on it.
+- Makani ("my location") is a smart addressing system: each building is
+  assigned a unique 10-digit number that can be used to search for its
+  location on Google and Here maps. [S13710] The u.ae page calls it Dubai's
+  system. Dubai Municipality is the official source of Makani data. [S13711]
+  Dubai Municipality's app page says the system was adopted in Ajman, Umm Al
+  Quwain, Fujairah and Ras Al Khaimah too. [S13712] [unverified] Abu Dhabi and
+  Sharjah are not on that list.
 - The Makani number marks a building entrance, so a building with
   more than one entrance can carry more than one number.
   [judgment: from the Dubai Municipality description of entrances]
@@ -67,8 +67,8 @@ as one number. [judgment]
   not issued by Emirates Post. A form that insists: the PO Box
   number, or 00000, with the PO Box elsewhere in the address.
   [judgment]
-- **Makani promised for every emirate.** Say "where available";
-  Abu Dhabi and Sharjah are not on the app page's list. [S13712]
+- **Makani promised for every emirate.** Say "where available"; Abu Dhabi and
+  Sharjah are not on the app page's list. [S13712] [unverified]
 - **Makani read as a building.** It marks an entrance; a mall needs
   the one nearest the shop.
 - **Digits reordered** when Latin and Arabic-Indic digits meet in one
@@ -102,8 +102,8 @@ as one number. [judgment]
 - **Form with a mandatory postcode field:** the PO Box number or
   00000, and say so in the form's note. Why not a guessed code: a
   false code looks official and is not.
-- **Dubai or a northern emirate:** add the Makani number. **Abu Dhabi
-  or Sharjah:** area and building plus a map pin, not a Makani
-  number. Why: the app page lists where it is adopted. [S13712]
+- **Dubai or a northern emirate:** add the Makani number. **Abu Dhabi or
+  Sharjah:** area and building plus a map pin, not a Makani number. Why: the
+  app page lists where it is adopted. [S13712] [unverified]
 - **Arabic block beside the English:** two separate blocks, not one
   mixed line. Why not interleave: direction breaks at every switch.

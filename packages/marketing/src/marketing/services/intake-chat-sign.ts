@@ -10,6 +10,7 @@ import {
 import {
   marketingChatProblems, marketingChatReviewed, marketingChatScenario,
 } from "./intake-chat-fields";
+import { marketingNotAvailable } from "./intake-needs";
 
 /** The signed intake of a confirmed chat, or the reasons it cannot be
  * made: a floor fact missing, no survey for an upgrade, no reviewer's
@@ -33,7 +34,10 @@ export function marketingSignIntake(st: MarketingIntakeChatState,
     artifact: "client-brief", service: st.service, scenario,
     client: st.client, order: st.order, version: 2,
     signedBy: "client-onboarding", signedAt: at,
-    clientConfirmedAt: st.confirmedAt, floor: st.floor, brief: st.brief,
+    clientConfirmedAt: st.confirmedAt, floor: st.floor,
+    brief: { ...st.brief, ...marketingNotAvailable(st) },
+    ...(st.needs ? { needs: st.needs } : {}),
+    ...(st.materials ? { materials: st.materials } : {}),
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing, deliverables: st.deliverables,
     uploads: st.uploads, brandSource: st.brandSource,

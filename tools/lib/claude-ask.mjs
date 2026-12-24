@@ -15,7 +15,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { findingsOnly, isRuleRead } from "./rule-door.mjs";
+import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
 import { guidesText } from "./stable-guides.mjs";
@@ -123,11 +123,13 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, actionText, notesRoot, guides = [], maker }) {
+  step, actions, actionText, notesRoot, guides = [], maker, queries }) {
   const alias = aliasOf(model);
-  // a rule read goes with its own rules only (rule-door.mjs)
-  const ruleRead = isRuleRead({ system, task, files, guides })
-    ? { system, task, files, guides } : undefined;
+  // a rule read goes with its own rules only, a blind read with
+  // nothing but its line (rule-door.mjs)
+  const shape = { system, task, files, guides };
+  const rules = isRuleRead(shape);
+  const ruleRead = rules || isBlindRead(shape) ? shape : undefined;
   // a maker's write carries its own guides only (maker-write.mjs)
   const makerWrite = maker ? { system, task, files, guides, maker }
     : undefined;
@@ -137,9 +139,12 @@ export async function claudeAsk({ model, system = "", task, files = [],
     return k.prefix ? `${k.prefix}\n${system}` : system;
   };
   const passages = (k) => (own ? task : withPassages(task, k));
-  return gatedCommand({ provider: "anthropic", model, query: task,
+  // a run of several pages reads one text for its actions, so each of
+  // its calls is given the same guides and passages
+  const acted = queries ? queries.join("\n") : task;
+  return gatedCommand({ provider: "anthropic", model, query: task, queries,
     actions, actionText: actionText ?? `${unstable(system)}
-${task}`,
+${acted}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step, ruleRead, makerWrite,
     estimateUsd: (k) => { const full = systemOf(k);
@@ -157,7 +162,7 @@ ${task}`,
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     const served = Object.keys(j.modelUsage ?? {});
     const at = takenFrom(model, served);
-    const text = ruleRead ? findingsOnly(j.result) : j.result;
+    const text = rules ? findingsOnly(j.result) : j.result;
     return { text, costUsd: j.total_cost_usd ?? null, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
         // the pictures the call carried, for the usage line (fix-seat-sees)

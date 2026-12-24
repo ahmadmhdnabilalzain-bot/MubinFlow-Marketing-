@@ -13,7 +13,8 @@
    ],
    "status": "settled",
    "answer": [
-    "Ask the client which language on every order, with no default (5bf).",
+    "Arabic is written when the client chose it, never by default (5bf).",
+    "Ask the client which language on every order.",
     "In an ads order say plainly that Article 26 asks for Arabic. The",
     "client's answer rules."
    ],

@@ -1,5 +1,9 @@
 # Open source: WebGL and CSS page transitions
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Each entry was written from the published source of the Codrops
 "interlude" starter (a transition kit for Astro), read file by file.
 The repository carries an MIT licence, so its code can be adapted with

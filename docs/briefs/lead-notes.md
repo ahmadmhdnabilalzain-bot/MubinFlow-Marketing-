@@ -765,3 +765,12 @@ He asked. The causes, so the next lead does not repeat them:
   BEFORE the push: every CI job stops on "not in the map".
 - A field added to a writer's answer must be added to its record in
   packages/contract in the same change.
+
+## 24 December, 15:30Z
+
+- A join that adds a gate breaks every scripted agent: run the journeys
+  (`npx vitest run -c vitest.journeys.config.ts`) after a join that
+  touches the interview, not only the package's own tests.
+- `tools/lead/push.sh` is the only way to push: twice a file missing from
+  the knowledge map turned every GitHub job red.
+- One blind reader with a whole family finds nothing: at most 40 pages.

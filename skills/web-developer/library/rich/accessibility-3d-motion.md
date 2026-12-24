@@ -62,8 +62,8 @@ Rules:
 1. Keyboard reaches and works every control. [S838]
 2. Orbit by dragging needs a single-pointer alternative: rotate
    buttons or sliders. A drag-only gesture fails 2.5.7. [S850]
-3. Targets at least 44 CSS pixels in the pack's own rule; the minimum
-   the standard sets is 24 by 24. [S851]
+3. Targets at least 44 CSS pixels for anything tapped on a phone, 48 for the
+   main action; the standard's lower AA figure is not our line. [S851]
 4. Focus is visible (`:focus-visible` outline of 3 px) and never
    trapped inside a canvas; Tab leaves it.
 5. A change a visitor makes with a control is announced once: one

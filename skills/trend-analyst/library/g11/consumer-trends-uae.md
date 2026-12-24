@@ -27,13 +27,13 @@ UAE one; the UAE rows are often a small sample [judgment].
 
 ## Technology and AI
 
-- The UAE ranks first of 147 economies measured for generative AI
-  use: 73.3% of the working-age population in June 2026 (70.1% in
-  Q1) [S6607]. Read: AI is normal; "we use AI" is no
-  longer news; trust, quality and Arabic quality are the angles.
-- Method note: the figure is a usage estimate from telemetry and
-  surveys; the vendor publishes it, so cite it as "per Microsoft's
-  report" [S6607].
+- The UAE ranks first of 147 economies measured for generative AI use: 73.3%
+  of the working-age population in June 2026 (70.1% in Q1) [S6607]
+  [unverified]. Read: AI is normal; "we use AI" is no longer news; trust,
+  quality and Arabic quality are the angles.
+- Method note: the figure is a usage estimate from telemetry and surveys; the
+  vendor publishes it, so cite it as "per Microsoft's report" [S6607]
+  [unverified].
 - Arabic AI output is the weak point to check: hand any Arabic AI
   line to the gulf-reader before use.
 - Search is changing: see [ai-search](../../../ai-search/SKILL.md)

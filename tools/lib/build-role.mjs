@@ -302,15 +302,8 @@ const OWNER_RULES = [
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
 ];
 
-// Standing rules printed after the role section, which has to start high.
-const WORD_RULES = [
-  'Languages: asked of every client on every order, before work; none is'
-    + ' assumed, added or dropped. A page that says "both languages" or'
-    + ' "English and Arabic" means the ones this client chose (5bf).',
-  'We run no email or WhatsApp campaign and keep or send to no client list:'
-    + ' our words are advice the client sends itself. Never say such a'
-    + ' service is coming (4uf, 4ho).',
-];
+// One line after the role and order sections: the role has to start
+// within 100 lines and no body may pass 600.
 
 // The owner terms of a client push (money, rounds, threats; 4tx): one
 // source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
@@ -337,8 +330,8 @@ const OWNER_TERMS = [
    'A round past the free ones (the second on a social piece, the third on a'
      + ' website or logo) is refused plainly (4rq, 5ba). Correcting the'
      + ' client\'s own facts (phone, address, staff, prices, hours) is free and'
-     + ' never a round (4rl). A website pick has no lock window: the client'
-     + ' may pick again within the day (4yc).'],
+     + ' never a round (4rl). A website client picks when ready, within the'
+     + ' day; the build starts at the pick, which is then final (4yc).'],
   ['A cut budget or cut hours',
    'Restate the real work: show the hours or cost the work needs next to the'
      + ' hours offered. Never absorb a round into a reserve.'],
@@ -368,8 +361,8 @@ export function ownerLines() {
 }
 
 export function wordRuleLines() {
-  return ['## Owner rules on language and sending', '',
-    ...WORD_RULES.flatMap((t) => wrap(t, '- '))];
+  return ['- Chosen languages only (5bf). No email '
+    + 'or WhatsApp campaign (4uf, 4ho).'];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

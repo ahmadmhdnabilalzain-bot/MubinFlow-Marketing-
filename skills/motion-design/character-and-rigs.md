@@ -23,6 +23,9 @@ Character animation is the most expensive kind of motion. Ask:
 
 ## Limited animation: poses and holds
 
+Stylised 2D or toon character work only; everything else moves at 30 to
+60 new frames a second (5ai).
+
 - Work pose to pose: extremes first, then breakdowns, then
   in-betweens by curve.
 - Drawn characters show 30 to 60 new frames a second too (24 in a
@@ -113,7 +116,7 @@ or Lottie; a hand-off to an artist means the tool's own project.
 
 ## Checks
 
-From sampled frames and difference scores:
+From code measures and the watching note:
 
 1. Extremes frames (the pose list): no part detached at a joint.
 2. Loop closure as above.
@@ -142,7 +145,8 @@ judgment ([reduced motion](reduced-motion-and-lottie-weight.md)).
 
 Pick the character method by scope and delivery. [judgment]
 
-- Limited animation (poses and holds): fits a mascot or an explainer
+- Limited animation (poses and holds, stylised 2D or toon character work
+  only): fits a mascot or an explainer
   of under 60 seconds. It is the cheapest style that still looks
   designed. Does not fit a close-up acting scene.
 - A rigged character: fits a figure that appears in six or more shots

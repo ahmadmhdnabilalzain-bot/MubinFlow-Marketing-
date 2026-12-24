@@ -15,9 +15,9 @@ const roles = fs.readdirSync(path.join(ROOT, 'agents'))
 
 test('5bf, 4uf: the standing rules say both', () => {
   const rules = flat(wordRuleLines().join(' '));
-  assert.match(rules, /none is assumed, added or dropped/);
-  assert.match(rules, /the ones this client chose \(5bf\)/);
-  assert.match(rules, /run no email or WhatsApp campaign/);
+  assert.match(rules, /languages (only|the client chose)/i);
+  assert.match(rules, /\(5bf\)/);
+  assert.match(rules, /No email or WhatsApp/);
   assert.match(rules, /\(4uf, 4ho\)/);
 });
 

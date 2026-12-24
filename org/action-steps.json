@@ -321,6 +321,10 @@
    "does": "make",
    "artefact": "scenes",
    "actions": ["film-prepare"]},
+  "direct": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-shot", "film-prepare"]},
   "film-blocking": {
    "does": "make",
    "artefact": "scenes",

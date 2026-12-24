@@ -38,9 +38,9 @@ no pack file says an asset is "compliant".
 9. Captions and transcripts for video are set with `video-production`;
    design the caption style so it passes contrast on any background
    (box or outline).
-10. Touch targets: 24 x 24 CSS px is the AA floor [S19707], not our
-    target; on phones use 44 x 44 px or more (48 for icon-only)
-    [judgment].
+10. Touch targets: on phones 44 x 44 px or more, 48 for the main action and
+    icon-only buttons; the WCAG AA figure is lower [S19707] and is not our
+    line.
 11. Reading order in carousels and PDFs: number slides, keep text live
     in PDFs, tag the PDF where the tool supports it [judgment].
 
