@@ -10,8 +10,8 @@
     "footageNote": "4pa: the dearer of Muse (0.08 a s, 720p) and Happy Wan"
   },
   "cinematicReel": {
-    "seconds": 45, "shots": 9, "shotSeconds": 5, "takesPerShot": 2.5,
-    "generatedSeconds": 120
+    "seconds": 45, "shots": 9, "shotSeconds": 5, "takesPerShot": 2,
+    "generatedSeconds": 90
   },
   "packages": [
     {

@@ -7,9 +7,12 @@
 import { ALARM, AIM, type Report } from "@payroll/marketing-media-gen";
 import type { ShotClass, ShotLine } from "./shots";
 
-/** Hero and product 3:1, people 4:1, plates and backgrounds 2:1. */
+/** Paid takes of one clip, at most: a third is bought by nobody (4k). */
+export const MOST_TAKES = 2;
+
+/** Generated seconds for one second kept: two takes for every class. */
 export const RATIO: Record<ShotClass, number> = {
-  hero: 3, product: 3, people: 4, plate: 2,
+  hero: 2, product: 2, people: 2, plate: 2,
 };
 
 /** The longest single clip, seconds (media-gen's storyboard default). */
@@ -24,9 +27,9 @@ export function planningRate(report?: Report): number {
 }
 
 /** Takes of one shot's clip: the ratio over the first-pass rate,
- * rounded up (a take is a whole paid attempt). */
+ * rounded up (a take is a whole paid attempt), never over two. */
 export function takesFor(cls: ShotClass, rate: number): number {
-  return Math.ceil(RATIO[cls] / rate - 1e-9);
+  return Math.min(MOST_TAKES, Math.ceil(RATIO[cls] / rate - 1e-9));
 }
 
 export interface Coverage {

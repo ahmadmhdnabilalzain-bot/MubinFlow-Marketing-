@@ -64,11 +64,11 @@ export const SET = { hourlyRateAed: 120, rate: 0.9,
 export const sheetOf = (s: PieceSpec, network = "instagram.reel") =>
   costPiece(s, { ...SET, network });
 
-/** The planned faults: a blur, a wrong size and a short take for the
- * first shot, a frozen take for the second. */
+/** The planned faults, one take of a clip each, so the other is kept:
+ * a blur, a frozen take, a wrong size and a short one. */
 export const FAULTS: Record<string, Fault> = {
-  "nn-reel-1-s1:1": "blur", "nn-reel-1-s1:2": "size",
-  "nn-reel-1-s1:3": "short", "nn-reel-1-s2:2": "frozen",
+  "nn-reel-1-s1:1": "blur", "nn-reel-1-s2:2": "frozen",
+  "nn-reel-1-s3:1": "size", "nn-reel-1-s4:2": "short",
 };
 
 export function seams(spec: PieceSpec, o: { faults?: Record<string,

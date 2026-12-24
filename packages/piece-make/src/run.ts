@@ -8,6 +8,7 @@ import { getProfile, type DeliveryProfile }
 import type { GateResult, PieceMeasures } from "@payroll/marketing-beat-gate";
 import type { PieceCost, PieceSpec } from "@payroll/marketing-spec-cost";
 import { Ledger, SpendStop } from "./ledger";
+import type { Bought } from "./takes";
 import { Log } from "./log";
 import { PIECE_PARALLEL, Pool } from "./par";
 import type { Canvas } from "./overlay";
@@ -22,6 +23,8 @@ export interface Ctx {
   pool: Pool;
   /** The beat gate's fixes of the make before, for the next make. */
   fixes: string[];
+  /** Takes paid for so far: a remake reuses them. */
+  bought: Bought;
 }
 
 /** A stop at a stage, with what to change. */
@@ -48,7 +51,7 @@ export function context(spec: PieceSpec, sheet: PieceCost, refs: Refs,
   fs.mkdirSync(dir, { recursive: true });
   return { spec, sheet, refs, seams, profile, dir, log: new Log(),
     canvas: { width: d.w, height: d.h, fps: profile.frameRate?.deliver ?? 30 },
-    ledger: new Ledger(sheet.lines), fixes: [],
+    ledger: new Ledger(sheet.lines), fixes: [], bought: new Map(),
     pool: new Pool(refs.parallel ?? PIECE_PARALLEL) };
 }
 

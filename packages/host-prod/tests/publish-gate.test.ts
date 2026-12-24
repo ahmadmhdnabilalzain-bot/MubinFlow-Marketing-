@@ -92,10 +92,10 @@ describe("a post built from the monthly calendar", () => {
 describe("two months, June paid, July not", () => {
   const month = (start: string) => ({ period: `${start}-30d`, envelope: {
     status: "released", artifact: "content-calendar", version: 1 } });
-  const two = (extra: object[] = []) => {
+  const two = (extra: object[] = [], more: string[] = []) => {
     const rows: Rows = { action: person, document: [month("2026-06-01"),
       month("2026-07-01"), ...extra], "signup-order": ["2026-06-01",
-      "2026-07-01"].map((start) => ({ id: `c-${start}`, client: "c",
+      "2026-07-01", ...more].map((start) => ({ id: `c-${start}`, client: "c",
       period: { start, end: start, days: 30 } })) };
     const s = store(rows, theirs) as any;
     return { ...s, get: async (c: string, kind: string, id: string) =>
@@ -114,9 +114,11 @@ describe("two months, June paid, July not", () => {
       artifact: "content-calendar", version: 1 } };
     expect((await send(two([job]), "2026-06-10T08:00:00Z")).sent).toBe(1);
   });
+  // two orders stand behind a 10 June post: June's and one from 5 June
   it("planted, one unpaid order among two refuses", async () => {
-    const wide = { ...month("2026-07-01"), period: "2026-06-01-60d" };
-    expect((await send(two([wide, { ...month("2026-06-05"),
-      period: "2026-07-01-30d" }]), "2026-07-10T08:00:00Z")).sent).toBe(0);
+    const s = two([month("2026-06-05")], ["2026-06-05"]);
+    expect((await send(s, "2026-06-10T08:00:00Z")).sent).toBe(0);
+    // June's order alone would send it, so both were read
+    expect((await send(two(), "2026-06-10T08:00:00Z")).sent).toBe(1);
   });
 });

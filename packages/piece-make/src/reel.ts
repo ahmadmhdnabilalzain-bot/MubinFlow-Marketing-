@@ -30,7 +30,7 @@ async function shotFiles(c: Ctx, secs: number[]): Promise<string[]> {
   const out = await together(shots.map((s) => () => makeShot({
     maker: c.seams.takes, ledger: c.ledger, log: c.log, dir: c.dir,
     width: c.canvas.width, height: c.canvas.height, fps: c.canvas.fps,
-    rate: c.refs.rate, fixes: c.fixes, pool: c.pool }, s)));
+    rate: c.refs.rate, fixes: c.fixes, bought: c.bought, pool: c.pool }, s)));
   c.log.add("plan", `${shots.length} shots of ${secs.join(", ")} s`);
   return out;
 }

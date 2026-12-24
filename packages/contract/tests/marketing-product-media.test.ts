@@ -38,8 +38,8 @@ describe("output profile", () => {
 describe("media job (rules 2 and 3)", () => {
   checkRecord("media-job", MarketingMediaJob, [
     ["an attempt of zero", "attempt", 0],
-    ["a third attempt", "attempt", 3],
-    ["a fifth attempt", "attempt", 5],
+    ["a third attempt with no release or decision", "attempt", 3, "via"],
+    ["a fifth attempt with no release or decision", "attempt", 5, "via"],
     ["a step not declared with no release or decision", "beyondRules",
       ["undeclared-step"], "via"],
     ["a cost past the ceiling with no release or decision", "beyondRules",
@@ -116,11 +116,12 @@ describe("media job (rules 2 and 3)", () => {
     beyondRules: ["past-ceiling"], via });
   const third = (via: unknown) => withPath(withPath(
     product("media-job"), "attempt", 3), "via", via);
+  // the engine refuses a paid third make; the record must still read
   it.each([["an operator release", { release: OPREL }],
     ["an attempt decision", { decision: REL }],
     ["both together", { release: OPREL, decision: REL }],
-  ])("planted, refuses a third attempt even with %s", (_n, via) => {
-    expect(issuePath(MarketingMediaJob, third(via))).toBe("attempt");
+  ])("reads a stored third attempt with %s", (_n, via) => {
+    expect(MarketingMediaJob.safeParse(third(via)).success).toBe(true);
   });
   it("accepts an undeclared step or a cost past the ceiling with via", () => {
     for (const why of ["undeclared-step", "past-ceiling"]) {

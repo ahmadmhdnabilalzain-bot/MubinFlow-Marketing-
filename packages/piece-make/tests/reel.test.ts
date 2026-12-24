@@ -18,7 +18,7 @@ describe("a reel, end to end on the FFmpeg route", () => {
       if (!r.ok) throw new Error(`${r.stage}: ${r.reason} ${r.fixes}`);
       const log = r.log.map((l) => l.note).join("\n");
       fs.writeFileSync(`${dir}/log.txt`, log);
-      expect(log).toContain("nn-reel-1-s1 clip 1: kept take 4");
+      expect(log).toContain("nn-reel-1-s1 clip 1: kept take 2");
       expect(log).toContain("nn-reel-1-s2 clip 1: kept take");
       expect(r.gate.pass).toBe(true);
       expect(r.sha256[0]).toMatch(/^[0-9a-f]{64}$/);

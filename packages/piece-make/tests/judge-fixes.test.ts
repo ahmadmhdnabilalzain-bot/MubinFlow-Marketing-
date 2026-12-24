@@ -1,7 +1,7 @@
 // LEDGER 4oi: the beat gate's fixes reach the next make, and a clip's
 // takes are bounded. Recorded seams; nothing is paid.
 import { describe, expect, it } from "vitest";
-import { coverShot, planShots } from "@payroll/marketing-spec-cost";
+import { planShots } from "@payroll/marketing-spec-cost";
 import { Ledger, makePiece, type Fault, type PictureMaker } from "../src";
 import { Log } from "../src/log";
 import { Stop } from "../src/run";
@@ -56,6 +56,6 @@ describe("the takes of a clip", () => {
     expect((err as Stop).stage).toBe("takes");
     expect((err as Error).message).toContain("no more are asked for");
     expect((err as Stop).fixes.join()).toContain("wrong frame size");
-    expect(s.takes.calls).toHaveLength(coverShot(shot, SET.rate).takes);
+    expect(s.takes.calls).toHaveLength(1);
   });
 });

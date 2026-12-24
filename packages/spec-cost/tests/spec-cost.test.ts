@@ -38,11 +38,12 @@ describe("shots", () => {
 });
 
 describe("coverage", () => {
-  it("takes follow ratio over rate", () => {
-    expect(takesFor("hero", 1)).toBe(3);
-    expect(takesFor("people", 1)).toBe(4);
-    expect(takesFor("plate", 1)).toBe(2);
-    expect(takesFor("hero", 0.9)).toBe(4);
+  it("two takes of a clip, and never a third (4k)", () => {
+    for (const cls of ["hero", "people", "plate", "product"] as const) {
+      expect(takesFor(cls, 1)).toBe(2);
+      expect(takesFor(cls, 0.9)).toBe(2);
+      expect(takesFor(cls, 0.5)).toBe(2);
+    }
   });
   it("a 30 s reel generates more than 30 s, not six 5 s clips", () => {
     const gen = planShots(REEL).map((s) => coverShot(s, 0.9));
@@ -57,7 +58,7 @@ describe("coverage", () => {
     const c = coverShot(s, 1);
     expect(c.clips).toBe(3);
     expect(c.clipS).toBeLessThanOrEqual(MAX_CLIP_S);
-    expect(c.generatedS).toBe(60);
+    expect(c.generatedS).toBe(40);
   });
   it("uses a measured rate only with enough assets", () => {
     const r = (status: string, share: number) =>

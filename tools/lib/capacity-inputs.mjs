@@ -52,7 +52,7 @@ export const RESOURCE_OF = {
  * the console before launch. */
 export function defaultInputs(tier = "build") {
   return {
-    waits: { ...WAITS }, mix: structuredClone(MIX), takesPerShot: 2.5,
+    waits: { ...WAITS }, mix: structuredClone(MIX), takesPerShot: 2,
     shots: 9, carouselSlides: 4, motionPictures: 2, setupRuns: 3,
     tier, model: modelRow(tier),
     vendors: { model: { inflight: 32 }, picture: { inflight: 12,

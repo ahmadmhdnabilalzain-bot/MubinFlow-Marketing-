@@ -189,8 +189,10 @@ export function marketingMayAttempt(r: MarketingAttemptRequest):
   const mine = r.history.filter((a) => a.step === r.step);
   const { out, paid } = reasons(r, mine, led.cost);
   // a third paid make of a take is refused outright: no release, no
-  // decision and no setting allows it (4k)
-  if (paid >= MARKETING_MOST_MAKES) {
+  // decision and no setting allows it (4k). A free render costs nothing,
+  // so for that alone the operator's release still counts
+  const free = r.callEstimate === 0 && releaseOk(r, used(r.history));
+  if (paid >= MARKETING_MOST_MAKES && !free) {
     return marketingRefuse("third-attempt", MESSAGES["third-attempt"]);
   }
   if (out.length === 0) {

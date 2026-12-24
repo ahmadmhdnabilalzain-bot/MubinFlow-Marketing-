@@ -5,9 +5,11 @@ import { arrayIn, indexLines, PICK_SYSTEM, READER_MODEL }
   from "../../../../tools/lib/meaning-pick.mjs";
 import { withUsage } from "../../../../tools/lib/usage.mjs";
 
-/** The reader takes one index of this many; all the older lines are
- * read, a batch at a time, so none is left out without a word. */
+/** The reader takes one index of this many lines and characters; all
+ * the older lines are read whole, a batch at a time, so no line and no
+ * end of a long one is left out without a word. */
 const BATCH = 400;
+const BATCH_CHARS = 80_000;
 const PICKED = 5;
 
 type Ask = (system: string, prompt: string) => Promise<string>;
@@ -21,22 +23,39 @@ const reader = (client: string): Ask => async (system, prompt) => {
 };
 
 async function picked(asked: string, hits: string[], ask: Ask) {
-  const docs = hits.map((text) => ({ text, path: "earlier talk",
-    heading: "", headPath: [] }));
+  // the space keeps a message that opens with "#" from losing that line
+  const docs = hits.map((text) => ({ text: ` ${text}`,
+    path: "earlier talk", heading: "", headPath: [] }));
   const reply = await ask(PICK_SYSTEM,
-    `Question: ${asked}\n\nIndex:\n${indexLines(docs, 200)}`);
+    `Question: ${asked}\n\nIndex:\n${indexLines(docs, Infinity)}`);
   // none chosen is an answer: nothing old is being asked about
   return arrayIn(reply).flatMap((i) => hits[i - 1] ?? []);
 }
 
+/** Batches in order of age, the newest first; a line longer than a
+ * batch's characters has one to itself. */
+function batchesOf(lines: string[]): string[][] {
+  const out: string[][] = [];
+  let batch: string[] = [], size = 0;
+  for (let i = lines.length - 1; i >= 0; i -= 1) {
+    const line = lines[i]!;
+    if (batch.length && (batch.length === BATCH
+      || size + line.length > BATCH_CHARS)) {
+      out.push(batch.reverse());
+      batch = [];
+      size = 0;
+    }
+    batch.push(line);
+    size += line.length;
+  }
+  if (batch.length) out.push(batch.reverse());
+  return out;
+}
+
 export async function findLines(asked: string, lines: string[],
   client: string, ask: Ask = reader(client)): Promise<string[]> {
-  const batches: string[][] = [];
-  for (let end = lines.length; end > 0; end -= BATCH) {
-    batches.push(lines.slice(Math.max(0, end - BATCH), end));
-  }
   // the newest batch's picks come first
-  const found = (await Promise.all(batches.map((b) =>
+  const found = (await Promise.all(batchesOf(lines).map((b) =>
     picked(asked, b, ask)))).flat();
   // too many hits: the reader chooses again, none is dropped by its age
   return (found.length > PICKED ? await picked(asked, found, ask) : found)

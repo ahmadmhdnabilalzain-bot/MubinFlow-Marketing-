@@ -15,7 +15,6 @@ import {
   marketingData,
 } from "./marketing-product-ids";
 import { MarketingRefusal } from "./marketing-product-piece";
-import { MARKETING_MOST_MAKES } from "./marketing-product-operator";
 
 import {
   MarketingOutputProfile,
@@ -67,7 +66,9 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
   ctx.addIssue({ code: "custom", path, message });
 
 function checkAttempt(j: Job, ctx: Ctx) {
-  const needs = (j.beyondRules ?? []).length > 0;
+  // a third attempt is a free render under a release, or a job stored
+  // before 4k's limit: both must still read
+  const needs = j.attempt >= 3 || (j.beyondRules ?? []).length > 0;
   if (needs && !j.via) {
     fail(ctx, ["via"],
       "a job beyond the rules carries the operator's release or decision");
@@ -153,7 +154,7 @@ export const MarketingMediaJob = z.strictObject({
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
   sizing: MarketingJobSizing.optional(),
-  attempt: z.number().int().min(1).max(MARKETING_MOST_MAKES),
+  attempt: z.number().int().min(1),
   task: MarketingId.optional(),
   via: MarketingJobVia.optional(),
   beyondRules: z.array(MarketingRefusal).optional(),

@@ -4,7 +4,7 @@
 import { END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
-import { coverShot, type Coverage, type ShotLine }
+import { coverShot, MOST_TAKES, type Coverage, type ShotLine }
   from "@payroll/marketing-spec-cost";
 import { bestOf, judgeTakes, type Verdict } from "./choose";
 import { ffmpeg } from "./ff";
@@ -15,17 +15,23 @@ import type { Log } from "./log";
 import { measureTake } from "./measure";
 import type { TakeMaker, TakeRequest } from "./types";
 
-/** Most takes asked for one clip before the piece stops (LEDGER 4oi):
- * the planned takes and the extra ones together. */
-export const TAKES_MAX = 6;
+/** Most paid takes of one clip (LEDGER 4k), the planned and the extra
+ * ones together, over every make of the piece. */
+export const TAKES_MAX = MOST_TAKES;
+
+/** The takes already paid for, by clip, kept from make to make. */
+export type Bought = Map<string, { take: number; file: string;
+  measure: Awaited<ReturnType<typeof measureTake>> }[]>;
 
 export interface ShotCtx {
   maker: TakeMaker; ledger: Ledger; log: Log; dir: string;
   width: number; height: number; fps: number; rate: number;
   /** The beat gate's fixes of the make before; empty on the first. */
   fixes?: readonly string[];
-  /** Most takes for one clip; TAKES_MAX when unset. */
+  /** Fewer takes for one clip than TAKES_MAX; never more. */
   maxTakes?: number;
+  /** Shared by the makes of one piece, so a remake buys no third. */
+  bought?: Bought;
   /** The calls of the piece in flight; none: no limit. */
   pool?: Pool;
 }
@@ -57,13 +63,18 @@ function note(v: Verdict): string {
 async function bestClip(c: ShotCtx, shot: ShotLine, cover: Coverage,
   clip: number): Promise<string> {
   const want = { width: c.width, height: c.height, seconds: cover.clipS };
-  const made: Awaited<ReturnType<typeof oneTake>>[] = [];
+  const key = `${shot.id}:${clip}`;
+  const made: Awaited<ReturnType<typeof oneTake>>[] =
+    c.bought?.get(key) ?? [];
+  c.bought?.set(key, made);
   const base = { shot, clip, width: c.width, height: c.height,
     seconds: cover.clipS, fps: c.fps,
     ...(c.fixes?.length ? { fixes: c.fixes } : {}) };
-  const most = Math.max(cover.takes, c.maxTakes ?? TAKES_MAX);
-  made.push(...await together(Array.from({ length: cover.takes },
-    (_, i) => () => oneTake(c, { ...base, take: i + 1 }))));
+  const most = Math.min(c.maxTakes ?? TAKES_MAX, TAKES_MAX);
+  const had = made.length;
+  const planned = Math.max(0, Math.min(cover.takes, most) - had);
+  made.push(...await together(Array.from({ length: planned },
+    (_, i) => () => oneTake(c, { ...base, take: had + i + 1 }))));
   let verdicts = judgeTakes(made, want);
   while (!bestOf(verdicts)) {
     if (made.length >= most) {

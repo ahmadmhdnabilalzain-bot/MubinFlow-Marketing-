@@ -2,7 +2,7 @@ export type { PieceKind, PieceSpec } from "./shapes";
 export { classOf, planShots, beatSeconds } from "./shots";
 export type { ShotClass, ShotLine } from "./shots";
 export {
-  coverShot, MAX_CLIP_S, planningRate, RATIO, takesFor,
+  coverShot, MAX_CLIP_S, MOST_TAKES, planningRate, RATIO, takesFor,
 } from "./coverage";
 export type { Coverage } from "./coverage";
 export {

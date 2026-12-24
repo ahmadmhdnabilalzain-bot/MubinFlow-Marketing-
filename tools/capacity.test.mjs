@@ -28,7 +28,8 @@ test("a month holds every piece of its package, 16 and 30", () => {
     assert.equal(steps.filter((s) => s.type === "publish").length, n);
     const clips = steps.filter((s) => s.type === "clip").length;
     const reels = pkg === 1 ? 4 : 8;
-    assert.equal(clips, reels * 23);
+    // nine shots, two takes of each and never a third (4k)
+    assert.equal(clips, reels * 18);
   }
 });
 

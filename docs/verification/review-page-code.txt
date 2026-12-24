@@ -28,3 +28,14 @@ order 2026-12-07 planned - awaiting-payment replacedBy -
 order 2026-12-12 planned 2026-12-07-30d paid replacedBy -
 document stored: true 
 paid fact: false
+
+Second round (lead's rulings).
+
+Changed: two paid takes of a clip at most, a remake reuses them (piece-make,
+spec-cost, packages.json, capacity inputs). An operator's release still
+allows a third render that costs nothing; a stored third attempt reads. An
+earlier chat line is read whole. The two-orders gate test now resolves two.
+
+Live runs (recorded stand-ins, real FFmpeg, no paid call):
+piece-make review-two-takes: 3 passed; reel end to end: 1 passed.
+social-chain: 51 passed.
