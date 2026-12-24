@@ -109,6 +109,14 @@ const cardsOf = (id, { card, more }) => card?.[id] === undefined ? ""
   : [card[id], ...(more?.[id] ?? [])].map((c) => joined(c.text ?? c))
     .join(" ");
 
+/** A rule that is only a quoted aside left beside a pointer: a card,
+ * where the entry has one, says the rule instead. */
+const ASIDE = /^- \*\*Owner, (also|same day)\*\*: "[^"]*"$/;
+const stated = (r, inputs) => {
+  const t = fullRuleOf(r.body);
+  return ASIDE.test(t) ? cardsOf(r.id, inputs) || t : t;
+};
+
 /** What the list says after the id, or "" when nothing is in force. A
  * row replaced in part drops its title, which may state the old rule. */
 function inForce(r, inputs) {
@@ -116,7 +124,7 @@ function inForce(r, inputs) {
   if (sup?.gone === "all") return "";
   // the whole rule is the entry's own, unless part of it is replaced
   const text = sup ? joined(sup.stands ?? "") || cardsOf(r.id, inputs)
-    || fullRuleOf(r.body) : fullRuleOf(r.body) || cardsOf(r.id, inputs);
+    || stated(r, inputs) : stated(r, inputs) || cardsOf(r.id, inputs);
   if (!text) return "";
   if (sup) return `${text} (Replaced in part by ${sup.by.join(", ")}.)`;
   return r.derived || text === r.title ? text : `${r.title} | ${text}`;

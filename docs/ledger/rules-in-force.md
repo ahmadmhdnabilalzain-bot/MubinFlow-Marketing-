@@ -35,15 +35,9 @@ replaced is left out. The full entry is in LEDGER.md
   over to the next month.
 - 4k: Buy at cost, and two attempts at most (owner, 2026-12-06) | Write each
   generation request sharply enough to pass within two attempts.
-- 4l: A scheduling platform where needed (owner, 2026-12-06) | Each platform's
-  own interface stays the first route (4b).
-- 4m: The client's own keys (owner, 2026-12-06) | Every platform on the client's
-  screen has a box where the client can enter the credentials of its own
-  developer application for that platform (a key, a key and secret, or a token,
-  as the platform issues them), instead of linking through the operator's
-  application. It is a third way to reach a platform, beside the operator's own
-  application and a scheduling platform (4l), behind the same connector
-  interface.
+- 4l: A scheduling platform is a route to the platforms wherever the product
+  needs one; the connect tool and Meta approval order is as 4gn and 4go set it.
+  (Replaced in part by 4gn, 4go.)
 - 4n: Full access on each platform (owner, 2026-12-06) | The agents must be able
   to do on a platform what a senior specialist does in its advertising manager:
   choose the type of campaign, set every parameter, build and choose audiences,
@@ -114,8 +108,9 @@ replaced is left out. The full entry is in LEDGER.md
 - 4aw: A client's papers; a study of rivals (owner and lead, 2026-12-06) |
   Before planning, read the client's company profile, trade licence and website,
   and study competitors' content to lead the way.
-- 4ax: Rivals: the five leaders of the field in the city (owner, 2026-12-06) | -
-  **Owner, also**: "the top five companies of that field in the world"
+- 4ax: For websites the rivals are the biggest companies worldwide in the
+  client's kind of service; for other services study the five leaders of the
+  client's field in the city. (Replaced in part by 4yj.)
 - 4az: The client's part is the set-up only; full control (owner, 2026-12-06) |
   Set up Meta campaigns fully, as a senior Meta expert would, with audience and
   settings chosen wisely, never just a daily budget.
@@ -127,8 +122,9 @@ replaced is left out. The full entry is in LEDGER.md
   with pizza, new cars not used), never just the sector.
 - 4bd: Six phases, a proof at each, the best tools (owner, 2026-12-06) | -
   **Owner, also**: "It is not possible"
-- 4bh: The price, what a client sees, direct interfaces (owner, 2026-12-07) | -
-  **Owner, also**: "3 creator-style films of 30 seconds each"
+- 4bh: The price, what a client sees, direct interfaces (owner, 2026-12-07) |
+  Show the client what they get as totals by type (say 3 UGC videos of 30 s),
+  never model or tool names.
 - 4bk: Build to the end without stopping (owner, 2026-12-07) | - The owner's
   words: "You keep going and dont stop for any reason such as requesting the
   api. You need to finish the build fully. Api is basically for testing only."
@@ -154,11 +150,9 @@ replaced is left out. The full entry is in LEDGER.md
 - 4bt: Providers: sound (voice, music, effects) from ElevenLabs; editing in
   DaVinci Resolve Studio is deferred by the owner. (Replaced in part by 4or,
   4pa, 4ud.)
-- 4bu: Apify is dropped; rivals are read through Firecrawl (owner, 2026-12-10) |
-  - **Apify is cancelled entirely**, not kept as a fallback. The public figures
-  port gets a ScrapeCreators adapter reached through Firecrawl (paid per call;
-  Instagram, TikTok, Facebook, and X, YouTube, LinkedIn); the Apify adapter is
-  removed when it lands. The app takes its own Firecrawl key by paste.
+- 4bu: Apify is cancelled entirely, not kept as a fallback. Public profiles are
+  read our own way first, and through ScrapeCreators only if that fails.
+  (Replaced in part by 4ds, 4um.)
 - 4bv: Editing: Blender on rented machines, by the hour (owner, 2026-12-10) | -
   **Pay per use, no licence** (owner). The editor is Blender, driven by code, on
   a graphics-card machine rented from RunPod per second and stopped after each
@@ -353,18 +347,9 @@ replaced is left out. The full entry is in LEDGER.md
   Marketing This way": the name is confirmed with these capitals.
 - 4dv: Deliver the logo in every common business file format. (Replaced in part
   by 4ml, 4qt, 4rz.)
-- 4dw: Award-level websites from a short brief (owner, 2026-12-11) | - **Owner's
-  words**: "Our website builder should be easily able to generate any website
-  like these:" (twenty sites: Lando Norris, Igloo Inc., Messenger by abeto,
-  Lusion, Active Theory, Zentry, Apple AirPods Pro, Stripe, Linear, Raycast,
-  Vercel, Shopify Editions, Dropbox Brand Guidelines, Stripe Press, Monument by
-  SERIOUS.BUSINESS, Cartier, Locomotive, Unseen Studio, OFF+BRAND., Rive) "Apart
-  from that, he should have the ability to go even further when it comes to 3d
-  websites and animated content. The client will select the colors and tell us
-  briefly what he wants and the agent will do the whole thing. Payment will be
-  taken in advance once the client shares the inquiry so that can estimate the
-  cost. Integrations with shopify and typical stuff that clients might ask about
-  should be available too"
+- 4dw: Build award-level websites, 3D and animated, from the client's colours
+  and a short brief, with Shopify and the usual integrations; the client pays
+  the full price before work starts. (Replaced in part by 4qs, 4qy.)
 - 4dx: No GSAP; open tools of the same quality (owner, 2026-12-11) | - **Owner's
   words**: "Find an alternative with similar quality i dont mind"
 - 4dy: The client buys and pays for their own hosting and domain. (Replaced in
@@ -372,8 +357,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4dz: Names of the three services (owner, 2026-12-11) | - **Owner's words**:
   "Yea the service names are fine" - **Owner, also**: "Website Design & Build" -
   **Owner, also**: "Logo & Brand Identity"
-- 4ea: No cancellations (owner, 2026-12-11) | - **Owner, same day**: "There is
-  nothing called we cant deliver. Literally no excuse at all"
+- 4ea: No cancellations (owner, 2026-12-11) | Never say "we cannot deliver";
+  there is no excuse, find the way.
 - 4eb: Get it right the first time: weak quality is strictly forbidden, and a
   wasted paid call is a loss. (Replaced in part by 5at, 5ax.)
 - 4ec: A glance at linked social pages is allowed (owner, 2026-12-11) | -
@@ -536,10 +521,6 @@ replaced is left out. The full entry is in LEDGER.md
   automatically. We have plenty".
 - 4fn: To finish quickly, run more sessions in parallel; never the speed mode.
   (Replaced in part by 4ge, 4vd, 4up.)
-- 4fo: Report only when it is fully done (owner, 2026-12-13) | - **Owner**: "you
-  don't have to keep on writing a lot of messages here with me. [...] Just make
-  sure it's done. Update me when it's fully done. I don't need partial updates
-  because also you're burning a lot of tokens in the messages."
 - 4fq: UAE only (owner, 2026-12-13) | - **Owner**: "We can about UAE only.
   Ignore any other country"
 - 4fr: Keep the sessions, cut the waste; Haiku where simple (owner) | -
@@ -742,14 +723,9 @@ replaced is left out. The full entry is in LEDGER.md
   different effect. It always depends on the scenario. Reasoning, logic and the
   wise choice of what suits what matter most in this company: nothing in
   marketing is 1 + 1 = 2; what is good for one task may be bad for another.
-- 4gy: Overnight: carry on to perfection (owner, 13 Dec, 03:40 UAE) | -
-  **Owner**: the lead carries on without the owner as agreed: build the gaps
-  found, keep finding the gaps that improve the work, and proceed with the exam
-  too. The aim is perfection, not something merely operational; the owner will
-  not keep naming items. From 04:00 UAE time, the lead updates `HANDOVER.md` in
-  the repository every 30 minutes with what was done and what remains, so the
-  work survives a disconnection. Sub-sessions run Haiku or Sonnet as the task
-  needs, never more than 20 at once.
+- 4gy: The lead carries on without the owner as agreed, builds the gaps found
+  and keeps finding more; the aim is perfection. Sub-sessions run Haiku or
+  Sonnet. (Replaced in part by 4vd.)
 - 4gz: Hand over to the owner's other account (owner, 14 Dec, 10:10 UAE) | -
   **Owner**: once the tasks now running are green and merged, save the handover
   and give the owner a prompt to continue the work from another account.
@@ -776,8 +752,9 @@ replaced is left out. The full entry is in LEDGER.md
   either: the question is why the work would need that time at all.
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
-  effects. Agents run Sonnet; the managing director and the writers of final
-  generation prompts run Opus. (Replaced in part by 4ml.)
+  effects. Agents run Sonnet; the managing director, the writers of final
+  generation prompts and the client-facing agents run Opus. (Replaced in part by
+  4ml, 4lf.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)
@@ -881,11 +858,9 @@ replaced is left out. The full entry is in LEDGER.md
   **Owner**: do not ask the owner to pick taglines, wording or design; an agent
   that needs the owner's brief to do the obvious is not good enough. The owner
   expects a massive upgrade of the website.
-- 4il: Where each product card leads (owner, 14 Dec) | - **Owner**: on
-  mubinflow.ae, every product shows its description under it. Pressing Marketing
-  takes the visitor straight into the Marketing product: its services and the
-  sign-up. Pressing any other product, live or coming soon, takes the visitor to
-  the contact page to book a demo.
+- 4il: On mubinflow.ae every product shows its description under it; Marketing
+  opens its services and sign-up, and the other live products open the contact
+  page to book a demo. (Replaced in part by 4ya, 5bi.)
 - 4im: Trials skip the customer gates (owner, 14 Dec) | - **Owner**: in normal
   use a customer opens a verified account, pays at checkout, puts the request
   through the web developer and talks it through in the chat before an agent
@@ -1296,9 +1271,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4mz: "stripe done" (the public description now names the company as a software
   development company with its products, 4my) and "with opus and sonnet cost i
   have no issues".
-- 4na: "through testing lest finish everything with claude models. once app is
-  live we will switch creative director to neon", then "for image generations
-  its fine to use nano banana though".
+- 4na: Every seat that reasons, judges or decides is a Claude model; pictures
+  are made by the picture models. (Replaced in part by 4nb.)
 - 4nb: "actually even after testing. lets keep it claude models only for the
   reasoning, judgement and logic". 4na holds for good, not only until launch:
   every seat that reasons, judges or decides is a Claude model, the creative
@@ -1821,8 +1795,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4tw: The pool's top level is the services of 4rw as 4un splits them. Each
   service section holds everything for that service in the same segments: rules
   and bans, craft, taste, studies and references, review bar, order steps.
-  Shared knowledge sits once and is linked, never copied. (Replaced in part by
-  4un.)
+  Common knowledge is copied into every service that needs it. (Replaced in part
+  by 4un, 4tx, 4ut.)
 - 4tx: no shared section.
 - 4ty: Every generation, of any kind: open the service's pool, make, have it
   reviewed, apply the changes, then make the final version. One loop in code:
@@ -1968,14 +1942,10 @@ replaced is left out. The full entry is in LEDGER.md
   runs (tools/pool-exam.mjs) only; every other review and judge stays held. The
   lift is coded and tested: an exam-scoped lift that opens nothing else. Then
   the exams run and the results are reported, not options.
-- 4vb: "and do more sub-sessions, and make sure that the prompt caching is
-  always running how it's supposed to be, because it will save us a lot of
-  tokens." and "if there is anything that is not clear to you still about
-  anything in the app, ask me, and let's build in parallel as much stuff as
-  possible so we finish faster." Caching is guarded by a check that fails when
-  any model call path sends no cache boundary or a warm repeat call reads
-  nothing from the cache; the lead asks the owner the open business questions at
-  once and runs every independent unit in parallel (up to 20, 4uz).
+- 4vb: More sub-sessions, and prompt caching always running, guarded by a check
+  that fails when a model call sends no cache boundary or a warm repeat reads
+  nothing from the cache; the lead asks open business questions at once and runs
+  every independent unit in parallel, up to 30. (Replaced in part by 4vd.)
 - 4vc: "And make sure the judge review is having the same exact knowledge as the
   agent who is doing the design and whoever is involved, because otherwise it
   will be a review that is irrelevant." Every reviewer and judge of a piece
@@ -2113,9 +2083,9 @@ replaced is left out. The full entry is in LEDGER.md
   order UGC, influencer or shoot work until enough talent is registered (4so).
 - 4wd: we offer no edit-any-time-in-an-app feature and no studio brief or
   meetings; those rival rows are an exception, not a gap.
-- 4wf: from the launch no client can choose a 4K export; the export question
-  names no 4K and an answer asking for 4K gets 1920 wide, said so to the client.
-  Building 4K for clients stays after the launch (4we).
+- 4wf: No client can choose a 4K export; the export question names no 4K, and an
+  answer asking for 4K gets 1920 wide, said so to the client. (Replaced in part
+  by 5ay.)
 - 4wg: no end-to-end real-order runs until the owner says so;
   docs/briefs/w-e2e.md is held and no worker is started on it.
 - 4wh: rows video-a.higgsfield.trained-character,
@@ -2215,16 +2185,10 @@ replaced is left out. The full entry is in LEDGER.md
 - 4xc: nothing connects them from outside the app; the app's own connect button
   is tested with them in the staging run. Reads against the live account are
   allowed; no post, connect, move or disconnect without the owner's word.
-- 4xe: for our own site (order mubinflow-ae-site, 4wq, 4xd) no model judges: no
-  creative director seat mark, no floor judge against rival sites, no pass or
-  reject verdict from any model. The flow still makes the concepts and then the
-  site, runs its hard checks (4sd bans, dead links, covered or unclickable
-  controls, console errors, accessibility, speed), and stops at the owner for
-  every verdict: the owner picks, rejects with reasons, or asks for changes, and
-  that is the order's only judgement. Updates 4wq: the owner's verdicts on this
-  order stand as the website service's judged run. The order carries judgeBy
-  "owner"; a test fails if the judge seat or floor judge is called for such an
-  order.
+- 4xe: For our own site (order mubinflow-ae-site) no judge: no floor judge
+  against rival sites, no judged score or pass mark. The creative director's
+  reviews and sign-off run as usual, then the owner has the final word.
+  (Replaced in part by 4xl.)
 - 4xf: "and i have gemini key cause you need it". The key is saved as a network
   secret for the Gemini relay (mf-gemini-relay.mubinflow.workers.dev), sent as
   Authorization Bearer by the proxy; the relay answers 200. No key in code or
