@@ -38,9 +38,10 @@
 > NEXT: join in this order: rule cards, launch, ads, frame rate, no drawn
 > objects, study, video sources, film sizes, method, title kit, packs;
 > pull request 69 to green, merge; then mubinflow.ae through the flow.
-> ASKED, NO ANSWER YET: relax three website rules to match his 53 sites
-> (pure black with raised surfaces; film or stills count for live 3D;
-> speed score of a rich page reported, not failed), or only two of them.
+> ANSWERED (5bb): pure black is not a rule; a brand site carries live 3D,
+> film or 3D made in advance; speed 90 is an aim, but no page is slow. Unit
+> w-site-rules changes the checks. Every no of his is a block in code, not
+> text (5bc): unit w-every-no lists them all, with a refused attempt each.
 > WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
 > nothing paid before a yes. Sizes are settled: 1080p and 720p, no 4K
 > (5ay; the block in code is unit w-film-sizes).
