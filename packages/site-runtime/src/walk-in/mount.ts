@@ -1,6 +1,7 @@
 // Joins the page, the scene and the way to each product's page.
 import { pixelRatioCap, detectEnv } from "../capabilities";
 import { listen } from "./input";
+import { PAGE_ASPECT } from "./model";
 import { targetRect } from "./pose";
 import type { WalkInSpec } from "./spec";
 import { createStage, type Stage } from "./stage";
@@ -21,9 +22,6 @@ export interface WalkInView {
 const all = <T extends Element>(s: string): T[] =>
   [...document.querySelectorAll<T>(s)];
 
-/** The screen's shape on the folio and at the top of a product page. */
-const ASPECT = 1.6;
-
 function placer(root: HTMLElement) {
   const slot = root.querySelector<HTMLElement>(".wi-slot")!;
   const canvas = root.querySelector("canvas")!;
@@ -35,12 +33,19 @@ function placer(root: HTMLElement) {
       const y = r.y - canvas.getBoundingClientRect().y;
       return { x: r.x, y, w: r.width, h: r.height };
     },
-    plate: (i: number, x: number, y: number) => {
+    plate: (i: number, x: number, y: number, turn: number) => {
       plates[i]!.style.transform =
         `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) ` +
-        "translate(0, -50%)";
+        `translate(-50%, -50%) rotate(${turn.toFixed(4)}rad)`;
     },
   };
+}
+
+/** The leaves open once in a visit, not on every way back. */
+function firstVisit(): boolean {
+  const seen = sessionStorage.getItem("walk-in-opened") !== null;
+  sessionStorage.setItem("walk-in-opened", "1");
+  return !seen;
 }
 
 async function stageFor(spec: WalkInSpec, files: WalkInFiles,
@@ -55,7 +60,8 @@ async function stageFor(spec: WalkInSpec, files: WalkInFiles,
     return await createStage({ ...placer(root), glb: files.glb,
       screens: spec.leaves.map((l) => ({
         url: files.pictures[l.screen.file]!, focus: l.screen.focus })),
-      colours: spec.colours, pixelRatio: pixelRatioCap(env),
+      pixelRatio: pixelRatioCap(env), paper: spec.colours.paper,
+      folded: firstVisit(),
       calm: env.reducedMotion });
   } catch (error) {
     // the plain page stays; the reason is logged for whoever runs it
@@ -74,7 +80,7 @@ function walkOf(spec: WalkInSpec, root: HTMLElement,
   stage: Stage | null): Walk {
   // the page's picture: the window's width, at its top
   const rect = () => targetRect(document.documentElement.clientWidth,
-    ASPECT);
+    PAGE_ASPECT);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let turn = 0;
   return createWalk(spec.leaves.length, {

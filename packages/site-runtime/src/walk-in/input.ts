@@ -38,8 +38,18 @@ function pointers(o: Inputs, signal: AbortSignal): void {
     o.mark(leaf ?? o.walk.facing());
     canvas.style.cursor = leaf === null ? "" : "pointer";
   };
+  // a finger's first tap picks a leaf out; the second goes in
+  let armed: number | null = null;
+  const tap = (leaf: number) => {
+    if (armed === leaf && leaf === o.walk.facing()) return o.walk.press(leaf);
+    armed = leaf;
+    turnTo(o, leaf);
+    hover(leaf);
+    o.root.dataset.armed = String(leaf);
+  };
   addEventListener("pointermove", (e) => {
-    o.stage?.point(e.clientX, e.clientY);
+    // never the motion sensor, and a finger does not lean the folio
+    if (e.pointerType === "mouse") o.stage?.point(e.clientX, e.clientY);
     if (e.pointerType === "mouse" && e.target === canvas) {
       hover(o.stage?.pick(e.clientX, e.clientY) ?? null);
     }
@@ -54,10 +64,15 @@ function pointers(o: Inputs, signal: AbortSignal): void {
     const dx = e.clientX - start.x, dy = e.clientY - start.y;
     start = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      armed = null;
+      delete o.root.dataset.armed;
+      hover(null);
       turnTo(o, o.walk.facing() + (dx < 0 ? 1 : -1));
     } else if (Math.hypot(dx, dy) < 10) {
       const leaf = o.stage?.pick(e.clientX, e.clientY) ?? null;
-      if (leaf !== null) o.walk.press(leaf);
+      if (leaf === null) return;
+      if (e.pointerType === "touch") tap(leaf);
+      else o.walk.press(leaf);
     }
   }, { signal });
 }

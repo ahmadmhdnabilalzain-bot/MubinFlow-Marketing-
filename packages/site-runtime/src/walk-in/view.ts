@@ -1,43 +1,34 @@
-// The renderer, the lit room and the folio in it: built once, freed once.
-import {
-  ACESFilmicToneMapping, PerspectiveCamera, Scene, WebGLRenderer, type Texture,
-} from "three";
+// The renderer and the folio in it: built once, freed once. The page
+// paints the room behind, so the canvas is clear.
+import { PerspectiveCamera, Scene, WebGLRenderer } from "three";
 import { freeAll, loadFolio, type Screen } from "./model";
-import { backdrop, floor, keyLight, studioLight } from "./studio";
 
 export interface SceneFiles {
   canvas: HTMLCanvasElement;
   glb: ArrayBuffer;
   screens: Screen[];
-  colours: { ink: string };
   pixelRatio: number;
+  paper: string;
 }
 
-export async function buildScene(o: SceneFiles, fov: number) {
+export async function buildScene(o: SceneFiles) {
   const renderer = new WebGLRenderer({ canvas: o.canvas, antialias: true,
-    powerPreference: "high-performance" });
+    alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(o.pixelRatio);
-  renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
-  scene.background = backdrop(o.colours.ink);
-  scene.environment = studioLight(renderer);
-  const { root, leaves } = await loadFolio(o.glb, o.screens,
-    renderer.capabilities.getMaxAnisotropy());
-  const ground = floor(root, o.colours.ink);
-  scene.add(root, keyLight(), ground);
-  const mirrored = leaves.map((_, i) =>
-    ground.getObjectByName(`leaf${i}`)!);
-  const camera = new PerspectiveCamera(fov, 1, 0.05, 80);
+  const { root, leaves, view } = await loadFolio(o.glb, o.screens,
+    { paper: o.paper,
+      aniso: renderer.capabilities.getMaxAnisotropy() });
+  scene.add(root);
+  const camera = new PerspectiveCamera(view.fov, 1, 0.5, 600);
   /** Frees it all and says what the renderer still holds. */
   const destroy = (): typeof renderer.info.memory => {
     freeAll(scene);
-    scene.environment?.dispose();
-    (scene.background as Texture).dispose();
     renderer.dispose();
     const left = { ...renderer.info.memory };
     renderer.forceContextLoss();
     return left;
   };
-  return { renderer, scene, camera, leaves, mirrored, destroy };
+  return { renderer, scene, camera, leaves, view, destroy };
 }
 export type Built = Awaited<ReturnType<typeof buildScene>>;

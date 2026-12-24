@@ -155,21 +155,21 @@ def hinge(name, x, z, y, metal, dark):
     """A small plate hinge: two screwed plates and a knuckled barrel."""
     parts = []
     for side in (-1, 1):
-        plate = slab(f"{name}p{side}", 0.22, 0.66, 0.05, 0, 0.07, 0.022,
+        plate = slab(f"{name}p{side}", 0.22, 0.66, 0.05, 0, 0.035, 0.01,
                      metal)
         plate.location = (x + side * 0.15, y - 0.04, z)
         parts.append(plate)
         for k in (-0.22, 0.22):
-            head = slab(f"{name}s{side}{k}", 0.1, 0.1, 0.049, 0, 0.04,
-                        0.018, metal)
-            head.location = (x + side * 0.15, y - 0.06, z + k)
+            head = slab(f"{name}s{side}{k}", 0.1, 0.1, 0.049, 0, 0.022,
+                        0.01, metal)
+            head.location = (x + side * 0.15, y - 0.045, z + k)
             slot = slab(f"{name}t{side}{k}", 0.056, 0.016, 0.007, 0, 0.012,
                         0.004, dark)
-            slot.location = (x + side * 0.15, y - 0.066, z + k)
+            slot.location = (x + side * 0.15, y - 0.051, z + k)
             parts += [head, slot]
     for k in range(3):
-        pin = cylinder(f"{name}k{k}", 0.06, -0.33 + k * 0.224,
+        pin = cylinder(f"{name}k{k}", 0.045, -0.33 + k * 0.224,
                        -0.115 + k * 0.224, metal)
-        pin.location = (x, y - 0.07, z)
+        pin.location = (x, y - 0.045, z)
         parts.append(pin)
     return parts

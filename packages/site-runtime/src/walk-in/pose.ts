@@ -41,11 +41,13 @@ export interface Crop { x: number; y: number; w: number; h: number }
  * where a screen's reading starts (`object-fit: cover` at `0 0`). */
 export function cropOf(imgW: number, imgH: number, aspect: number,
   focus: readonly [number, number, number] | null): Crop {
-  const widest = Math.min(1, (aspect * imgH) / imgW);
-  const w = Math.min(focus ? focus[2] : widest, widest);
+  // a close crop keeps its width: past the foot the last row repeats
+  const w = focus ? Math.min(focus[2], 1) :
+    Math.min(1, (aspect * imgH) / imgW);
   const h = (w * imgW) / (aspect * imgH);
-  return { w, h, x: Math.min(focus ? focus[0] : 0, 1 - w),
-    y: Math.min(focus ? focus[1] : 0, 1 - h) };
+  if (!focus) return { w, h, x: 0, y: 0 };
+  return { w, h, x: Math.min(focus[0], 1 - w),
+    y: h > 1 ? focus[1] : Math.min(focus[1], 1 - h) };
 }
 
 export function mixCrop(a: Crop, b: Crop, t: number): Crop {

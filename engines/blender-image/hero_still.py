@@ -16,17 +16,40 @@ from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
 from hero_light import light, material, shine  # noqa: E402
 
-def leaf(i, spec, q, mats, shots):
-    w, h = q[6], q[7]
-    tray = slab(f"leaf{i}", w, h, 0.34, -THICK / 2, THICK, 0.09,
+def detail(i, spec, plan, w, h, mats):
+    """The finger slot in an outer frame, the notch under the middle."""
+    out = []
+    if i in plan["slots"]:
+        slot = slab(f"slot{i}", 0.075, 1.3, 0.035, 0, 0.02, 0.006,
+                    mats["dark"])
+        side = -1 if i == plan["slots"][0] else 1
+        out.append((slot, (side * (w / 2 - RIM / 2 + 0.01), 0, 0)))
+    if i == plan["notch"]:
+        notch = slab("notch", 1.8, 0.085, 0.04, 0, 0.02, 0.006,
+                     mats["dark"])
+        out.append((notch, (0, 0, -h / 2 + RIM / 2)))
+    return [(o, (x, -THICK / 2 - 0.006, z)) for o, (x, _, z) in out]
+
+
+def leaf(i, plan, q, mats, shots):
+    """One leaf; returns its parts and its screen with the glass size."""
+    spec, w, h = plan["leaves"][i], q[6], q[7]
+    tray = slab(f"tray{i}", w, h, 0.3, -THICK / 2, THICK, 0.028,
                 mats["metal"], rim=RIM, well=0.11)
+    parts = [tray]
     place(tray, q)
-    iw, ih = w - 2 * RIM - 0.06, h - 2 * RIM - 0.06
+    for obj, at in detail(i, spec, plan, w, h, mats):
+        place(obj, q, at)
+        parts.append(obj)
+    iw, ih = w - 2 * RIM - 0.1, h - 2 * RIM - 0.1
+    line = slab(f"line{i}", iw + 0.09, ih + 0.09, 0.12, 0, 0.01, 0.003,
+                mats["dark"])
+    place(line, q, (0, -THICK / 2 + 0.09, 0))
     img = bpy.data.images.load(os.path.join(shots, spec["screen"]))
-    lit = shine(f"shot{i}", img)
-    print(f"leaf{i} glass aspect {iw / ih:.3f}")
-    glass = screen(f"screen{i}", iw, ih, lit, spec["crop"], img)
-    place(glass, q, (0, -THICK / 2 + 0.085, 0))
+    glass = screen(f"screen{i}", iw, ih, shine(f"shot{i}", img),
+                   spec["crop"], img)
+    place(glass, q, (0, -THICK / 2 + 0.08, 0))
+    return parts + [line], (glass, iw, ih)
 
 
 def camera(size, degrees, width):
@@ -53,31 +76,22 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.36, 0.37, 0.39), 0.44),
-            "hinge": material("hinge", (0.55, 0.56, 0.58), 0.36),
-            "dark": material("dark", (0.02, 0.022, 0.026), 0.5)}
-    poses = []
+    mats = {"metal": material("metal", (0.33, 0.345, 0.37), 0.62),
+            "hinge": material("hinge", (0.45, 0.46, 0.48), 0.55),
+            "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
+    made = []
     for i, spec in enumerate(plan["leaves"]):
         q, miss = fit([unit(c) for c in spec["corners"]], spec["turn"], d)
-        print(f"leaf{i} miss {miss * 100:.1f} px", q.round(3).tolist())
-        leaf(i, spec, q, mats, shots)
-        poses.append(q)
+        print(f"leaf{i} miss {miss * 100:.1f} px")
+        parts, glass = leaf(i, plan, q, mats, shots)
+        made.append({"q": q, "parts": parts, "glass": glass})
     for i, at in enumerate(plan["hinges"]):
         x, z = unit(at)
         y = -THICK / 2 - 0.02
-        hinge(f"hinge{i}", x * (d + y) / d, z * (d + y) / d, y,
-              mats["hinge"], mats["dark"])
-    for i, (sx, sy, lean) in enumerate(plan["slots"]):
-        x, z = unit((sx, sy))
-        y = -THICK / 2 - 0.55
-        slot = slab(f"slot{i}", 0.13, 1.35, 0.06, 0, 0.05, 0.02,
-                    mats["dark"])
-        slot.location = (x * (d + y) / d, y, z * (d + y) / d)
-        slot.rotation_euler = (0, lean, 0)
+        made[1]["parts"] += hinge(f"hinge{i}", x * (d + y) / d,
+                                  z * (d + y) / d, y, mats["hinge"],
+                                  mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
-    x, z = unit(plan["notch"])
-    notch = slab("notch", 1.8, 0.11, 0.05, 0, 0.05, 0.02, mats["dark"])
-    notch.location = (x, -THICK / 2 - 0.03, z)
     light(low - 0.04)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
@@ -86,6 +100,7 @@ def build(shots, samples, width):
     scene.render.film_transparent = True
     scene.render.filter_size = 1.1
     scene.view_settings.view_transform = "Standard"
+    return plan, d, made
 
 
 if __name__ == "__main__":

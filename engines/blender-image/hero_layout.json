@@ -5,7 +5,7 @@
  "leaves": [
   {"corners": [[335, 583], [955, 712], [932, 1290], [250, 1192]],
    "turn": 20, "screen": "insurance-brokers/broker-home.webp",
-    "crop": [0.1752, 0.0, 0.544]},
+    "crop": [0.161, 0.04, 0.818]},
   {"corners": [[968, 711], [1610, 711], [1632, 1292], [946, 1292]],
    "turn": 0, "screen": "marketing/marketing-month.webp",
     "crop": [0.0, 0.0, 1.0]},
@@ -13,7 +13,8 @@
    "turn": -20, "screen": "projects/projects-project-home.png",
     "crop": [0.182, 0.0, 0.804]}
  ],
- "slots": [[283, 885, 0.2], [2288, 885, -0.2]],
- "notch": [1290, 1282],
+ "slots": [0, 2],
+ "notch": 1,
+ "frame": [250, 583, 2327, 1365],
  "hinges": [[958, 818], [944, 1170], [1618, 818], [1632, 1170]]
 }

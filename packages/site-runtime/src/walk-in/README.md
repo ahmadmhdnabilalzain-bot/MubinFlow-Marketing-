@@ -12,7 +12,8 @@ Leaves show in list order; each `page` is a file beside the data file.
 - prove it: `pnpm exec vitest run tests/walk-in` (SwiftShader, about
   8 minutes)
 - rebuild the folio model (needs Python 3.13 with `bpy==5.3.0`, numpy):
-  `python -I engines/blender-image/folio.py <out.glb>`
+  `python -I engines/blender-image/hero_export.py <screens dir> <out.glb>`
+  (the still itself: `hero_still.py`; positions: `hero_layout.json``
 
 ## What a product page must have (`pages.ts`, refused otherwise)
 
@@ -27,6 +28,10 @@ Leaves show in list order; each `page` is a file beside the data file.
 
 - A `file://` page may not fetch, so the model and screens travel in
   `assets.js`, added after the first picture. Rebuild after any change.
-- The model takes three leaves. More or fewer needs `folio.py` changed.
+- Metal and light are baked from the still's own camera and drawn unlit.
+  A new pose means a new export, and `hero_layout.json` holds three
+  leaves: more or fewer needs new corners there.
+- A screen's `focus` may run past the picture's foot; the foot is then
+  carried on in the brand's paper. Keep it equal to the layout's crop.
 - `arrivalFaults(page)` in `checks.ts` asks a built site for a soft
   picture, a missing way back and a keyboard trap.

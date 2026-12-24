@@ -22,7 +22,7 @@ const data = { brand: "Brand", headline: "A headline", lead: "A lead.",
   model: path.join(root,
     "packages/site-runtime/src/walk-in/assets/folio.glb"),
   leaves: [leaf("a", "insurance-brokers/broker-home.webp"),
-    leaf("b", "marketing/marketing-concepts.png"),
+    leaf("b", "marketing/marketing-month.webp"),
     leaf("c", "projects/projects-project-home.png")] };
 
 let dir = "", url = "", browser: Browser;
@@ -167,6 +167,11 @@ describe("other ways in", () => {
     await page.waitForFunction(() =>
       window.walkIn!.stage!.state().facing === 1);
     await page.waitForTimeout(1500);
+    // the first tap picks the leaf out and offers to open it
+    await page.touchscreen.tap(195, 560);
+    await page.waitForSelector("[data-walk-in][data-armed='1']");
+    await page.waitForTimeout(900);
+    expect(page.url()).toBe(url);
     await page.touchscreen.tap(195, 560);
     await arrived(page, "b");
   });

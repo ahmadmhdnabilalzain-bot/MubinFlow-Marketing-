@@ -34,9 +34,9 @@
    "screen": {
     "file": "screens/broker-home.webp",
     "focus": [
-     0.175,
-     0.499,
-     0.262
+     0.161,
+     0.04,
+     0.818
     ]
    }
   },
@@ -45,11 +45,11 @@
    "name": "MubinFlow - Marketing",
    "page": "marketing.html",
    "screen": {
-    "file": "screens/marketing-concepts.webp",
+    "file": "screens/marketing-month.webp",
     "focus": [
-     0.005,
      0,
-     0.668
+     0,
+     1
     ]
    }
   },
@@ -60,9 +60,9 @@
    "screen": {
     "file": "screens/projects-project-home.webp",
     "focus": [
-     0.668,
-     0.161,
-     0.304
+     0.182,
+     0,
+     0.804
     ]
    }
   }

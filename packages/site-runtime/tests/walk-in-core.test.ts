@@ -3,6 +3,7 @@ import { parseWalkIn } from "../src/walk-in/spec";
 import { arrivalPose, cropOf, mixCrop, projectPoint, targetRect }
   from "../src/walk-in/pose";
 import { createWalk } from "../src/walk-in/walk";
+import { spring } from "../src/walk-in/spring";
 import { pageFaults } from "../src/walk-in/pages";
 
 const leaf = (id: string) => ({ id, name: `MubinFlow - ${id}`,
@@ -93,6 +94,11 @@ describe("what a screen shows", () => {
     expect(low.x + low.w).toBeCloseTo(1, 6);
     expect(low.y + low.h).toBeCloseTo(1, 6);
   });
+  it("lets a close crop run past the foot, never cut at the side", () => {
+    const c = cropOf(2880, 1800, 1.2, [0.161, 0.04, 0.818]);
+    expect([c.x, c.y, c.w]).toEqual([0.161, 0.04, 0.818]);
+    expect(c.h).toBeGreaterThan(1);
+  });
   it("goes from the close crop to the whole", () => {
     const a = { x: 0.2, y: 0.4, w: 0.5, h: 0.5 };
     const b = { x: 0, y: 0, w: 1, h: 1 };
@@ -175,5 +181,25 @@ describe("an opening must end on a full product page", () => {
       .toEqual(["it has no way back to the opening"]);
     expect(pageFaults(full.replace("data-walk-screen ", "")))
       .toEqual(["its first picture is not the walked-in screen"]);
+  });
+});
+
+describe("the outer leaves opening on arrival", () => {
+  const run = (ms: number) => {
+    const s = { x: 1, v: 0 }, seen: number[] = [];
+    for (let t = 0; t < ms; t += 16) seen.push(spring(s, 0, 16));
+    return seen;
+  };
+  it("starts folded and settles at rest within a second", () => {
+    const seen = run(1200);
+    expect(seen[0]).toBeGreaterThan(0.9);
+    expect(Math.abs(seen.at(-1)!)).toBeLessThan(0.01);
+  });
+  it("is damped: it never swings past the rest angle", () => {
+    expect(Math.min(...run(2000))).toBeGreaterThan(-0.005);
+  });
+  it("holds together after a long stall between frames", () => {
+    const s = { x: 1, v: 0 };
+    expect(Math.abs(spring(s, 0, 2000))).toBeLessThan(0.05);
   });
 });
