@@ -8,6 +8,8 @@ import { servicesProblems, wiringProblems }
   from './lib/no-email-marketing.mjs';
 import { payHolds, CONCEPT_STEPS } from './lib/pay-first.mjs';
 import { assertJudgingOpen } from './lib/judging-hold.mjs';
+import { droppedServiceUses, productFiles }
+  from './lib/owner-noes-services.mjs';
 
 test('no 4pa: a video model off the list', async () => {
   const g = await ts('packages/media-gen/src/gen-models.ts');
@@ -71,4 +73,24 @@ test('no 4pk: a rival or stock input to a maker', () => {
   const r = premake({ kind: 'pictures', madeBy: 'gateway',
     inputs: [{ kind: 'rival', source: 'rival' }] });
   assert.ok(r.some((x) => x.rule === 'input'));
+});
+
+for (const [id, name, text] of [
+  ['4bu', 'apify', 'import { ApifyClient } from "apify-client";'],
+  ['4do', 'topaz', 'fetch("https://api.topazlabs.com/v1")'],
+  ['4ws', 'postiz', '{"dependencies":{"@postiz/node":"^1.0.0"}}']]) {
+  test(`no ${id}: ${name} used by product code`, () => {
+    const found = droppedServiceUses({ 'packages/x/src/a.ts': text });
+    assert.match(found.join(' '), /dropped by the owner/);
+    answered(id, found[0]);
+  });
+}
+
+test('no dropped-clean: the product uses no dropped service', () => {
+  assert.deepEqual(droppedServiceUses(productFiles()), []);
+});
+
+test('no 4eh: a paid template shop is shut to the web reader', async () => {
+  const d = await ts('packages/web-read/src/deny.ts');
+  assert.ok(d.shutOut('https://elements.envato.com/graphic-templates'));
 });

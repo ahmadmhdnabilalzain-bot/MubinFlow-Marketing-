@@ -1,0 +1,227 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4sd-neon",
+   "no": "4sd",
+   "words": [
+    "a neon look is banned"
+   ],
+   "instead": [
+    "a lit, quiet look"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4sd-neon:"
+   }
+  },
+  {
+   "id": "4sd-stock",
+   "no": "4sd",
+   "words": [
+    "stock pictures are not a source"
+   ],
+   "instead": [
+    "made pictures"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4sd-stock:"
+   }
+  },
+  {
+   "id": "4sd-emoji",
+   "no": "4sd",
+   "words": [
+    "no emoji icons"
+   ],
+   "instead": [
+    "the icon set"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4sd-emoji:"
+   }
+  },
+  {
+   "id": "4pk",
+   "no": "4pk",
+   "words": [
+    "a reference is never copied into a client piece"
+   ],
+   "instead": [
+    "our own work"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4pk:"
+   }
+  },
+  {
+   "id": "4oj",
+   "no": "4oj",
+   "words": [
+    "no judging anymore until i say so"
+   ],
+   "instead": [
+    "ready to judge"
+   ],
+   "block": {
+    "file": "tools/lib/judging-hold.mjs",
+    "fn": "assertJudgingOpen"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4oj:"
+   }
+  },
+  {
+   "id": "4sf",
+   "no": "4sd",
+   "words": [
+    "the 200 banned UI patterns"
+   ],
+   "instead": [
+    "the ui-bans rules"
+   ],
+   "gap": [
+    "check-ui-bans scans files; no door attempt here"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4nt",
+   "no": "4nt",
+   "words": [
+    "nothing below the reference list"
+   ],
+   "instead": [
+    "the floor"
+   ],
+   "gap": [
+    "only a judge can tell; judging is held (4oj)"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4se",
+   "no": "4se",
+   "words": [
+    "no one should guess it was made with AI"
+   ],
+   "instead": [
+    "made well"
+   ],
+   "gap": [
+    "judge question, held (4oj)"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zj",
+   "no": "4zj",
+   "words": [
+    "people must look real"
+   ],
+   "instead": [
+    "the realism steps"
+   ],
+   "gap": [
+    "people-judge refuses; attempt not wired here"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zk",
+   "no": "4zk",
+   "words": [
+    "no scene of a person without an accepted person on file"
+   ],
+   "instead": [
+    "cast first"
+   ],
+   "gap": [
+    "people tests check order; attempt not wired here"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "5ad",
+   "no": "5ad",
+   "words": [
+    "no worker session makes a visual"
+   ],
+   "instead": [
+    "our own seats"
+   ],
+   "gap": [
+    "library approval list only"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zs",
+   "no": "4zu",
+   "words": [
+    "rejected social pieces are never reused"
+   ],
+   "instead": [
+    "new ideas"
+   ],
+   "gap": [
+    "no record of the rejected files to refuse"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4mt",
+   "no": "4mt",
+   "words": [
+    "reference sites are never copied"
+   ],
+   "instead": [
+    "study only"
+   ],
+   "gap": [
+    "only the wording and input checks"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "5bb",
+   "no": "5bb",
+   "words": [
+    "a website is never slow"
+   ],
+   "instead": [
+    "optimise"
+   ],
+   "gap": [
+    "speed checks belong to the site unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-site-rules"
+  }
+ ]
+}

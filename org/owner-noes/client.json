@@ -1,0 +1,479 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4qt",
+   "no": "4qt",
+   "words": [
+    "No, we dont host"
+   ],
+   "instead": [
+    "a zip and a set-up guide"
+   ],
+   "block": {
+    "file": "tools/no-hosting.test.mjs",
+    "fn": "ROOT"
+   },
+   "attempt": {
+    "file": "tools/no-hosting.test.mjs",
+    "test": "4qt: the scan finds a planted offer"
+   }
+  },
+  {
+   "id": "4uf",
+   "no": "4uf",
+   "words": [
+    "We dont have that service: email marketing campaigns"
+   ],
+   "instead": [
+    "order mail only"
+   ],
+   "block": {
+    "file": "tools/lib/no-email-marketing.mjs",
+    "fn": "wiringProblems"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4uf:"
+   }
+  },
+  {
+   "id": "4wz",
+   "no": "4wz",
+   "words": [
+    "Yea exclude human call"
+   ],
+   "instead": [
+    "dashboard and monthly report"
+   ],
+   "block": {
+    "file": "tools/ads-no-call.test.mjs",
+    "fn": "offers"
+   },
+   "attempt": {
+    "file": "tools/ads-no-call.test.mjs",
+    "test": "4wz planted: a review call"
+   }
+  },
+  {
+   "id": "4pu",
+   "no": "4pu",
+   "words": [
+    "logos shouldnt be translated"
+   ],
+   "instead": [
+    "the brand in Latin letters"
+   ],
+   "block": {
+    "file": "tools/lib/brand-kept-text.mjs",
+    "fn": "brandKeptFaults"
+   },
+   "attempt": {
+    "file": "tools/brand-kept-text.test.mjs",
+    "test": "4pu: a transliteration"
+   }
+  },
+  {
+   "id": "4yz",
+   "no": "4yz",
+   "words": [
+    "dont focus on Arabic, unless the brief asks"
+   ],
+   "instead": [
+    "English"
+   ],
+   "block": {
+    "file": "tools/lib/social-languages.mjs",
+    "fn": "onlyAsked"
+   },
+   "attempt": {
+    "file": "tools/social-languages.test.mjs",
+    "test": "a lost language is refused"
+   }
+  },
+  {
+   "id": "4qg",
+   "no": "4qg",
+   "words": [
+    "No need for arabic in images"
+   ],
+   "instead": [
+    "Arabic as text beside it"
+   ],
+   "block": {
+    "file": "tools/lib/pre-make.mjs",
+    "fn": "premake"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4qg:"
+   }
+  },
+  {
+   "id": "4rq",
+   "no": "4rq",
+   "words": [
+    "no third set of concepts"
+   ],
+   "instead": [
+    "adjust one concept"
+   ],
+   "block": {
+    "file": "tools/lib/concept-more.mjs",
+    "fn": "moreSetProblems"
+   },
+   "attempt": {
+    "file": "tools/rules-4rq.test.mjs",
+    "test": "4rq: a third set is refused"
+   }
+  },
+  {
+   "id": "4yt",
+   "no": "4yt",
+   "words": [
+    "a visual without proof of an AI call is not done"
+   ],
+   "instead": [
+    "keep the check"
+   ],
+   "block": {
+    "file": "tools/lib/done-gate.mjs",
+    "fn": "recordProblems"
+   },
+   "attempt": {
+    "file": "tools/done-gate.test.mjs",
+    "test": "4yt: nothing a record says"
+   }
+  },
+  {
+   "id": "4ho",
+   "no": "4ho",
+   "words": [
+    "no WhatsApp marketing for now"
+   ],
+   "instead": [
+    "later, auto-replies"
+   ],
+   "gap": [
+    "connector wired in host-prod behind a switch; nothing refuses it"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4qw",
+   "no": "4qw",
+   "words": [
+    "Emails for otp. Phones for database only"
+   ],
+   "instead": [
+    "email code"
+   ],
+   "gap": [
+    "enforced by vitest tests; no attempt wired here"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4ft",
+   "no": "4ft",
+   "words": [
+    "no password at sign-in"
+   ],
+   "instead": [
+    "emailed code"
+   ],
+   "gap": [
+    "no refusal attempt"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4wb",
+   "no": "4wb",
+   "words": [
+    "We dont do self service generators so exclude"
+   ],
+   "instead": [
+    "agency work"
+   ],
+   "gap": [
+    "rival rows checked; no product door refuses one"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4wd",
+   "no": "4wd",
+   "words": [
+    "no edit-any-time app, no studio brief or meetings"
+   ],
+   "instead": [
+    "chat"
+   ],
+   "gap": [
+    "rival rows checked only"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4wy",
+   "no": "4wy",
+   "words": [
+    "logo service: no names, strategy, packaging or digital cards"
+   ],
+   "instead": [
+    "say so"
+   ],
+   "gap": [
+    "source scan in tools/logo-scope.test.mjs; no planted attempt"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4so",
+   "no": "4so",
+   "words": [
+    "clients cant use ugc or shoots yet, sign up only"
+   ],
+   "instead": [
+    "talent sign-up"
+   ],
+   "gap": [
+    "no order refusal tried"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4tj",
+   "no": "4tj",
+   "words": [
+    "no ready made sites"
+   ],
+   "instead": [
+    "tailored designs"
+   ],
+   "gap": [
+    "scan exists, no planted attempt"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4bn",
+   "no": "4bn",
+   "words": [
+    "how many agents and the cost should never reach the client"
+   ],
+   "instead": [
+    "a plain result"
+   ],
+   "gap": [
+    "no check on client views found"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4er",
+   "no": "4qp",
+   "words": [
+    "no human from the app side waits on a step"
+   ],
+   "instead": [
+    "agents or code"
+   ],
+   "gap": [
+    "scan has planted case; attempt not wired here"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4pi",
+   "no": "4pi",
+   "words": [
+    "never show the client a list of sectors"
+   ],
+   "instead": [
+    "an open question"
+   ],
+   "gap": [
+    "the order test does not try a shown list"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4ya",
+   "no": "4ya",
+   "words": [
+    "remove all coming soon products, live ones only"
+   ],
+   "instead": [
+    "two live products"
+   ],
+   "gap": [
+    "held in the order brief, no code refusal"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zg",
+   "no": "4zg",
+   "words": [
+    "never a promise about peoples jobs"
+   ],
+   "instead": [
+    "the need for a team"
+   ],
+   "gap": [
+    "no claim check"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zf",
+   "no": "4zf",
+   "words": [
+    "other brands are never named in public work"
+   ],
+   "instead": [
+    "our own claim"
+   ],
+   "gap": [
+    "no name refusal tried"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zd",
+   "no": "4zd",
+   "words": [
+    "nothing says the customer app is on a store until he says"
+   ],
+   "instead": [
+    "leave it out"
+   ],
+   "gap": [
+    "no claim check"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4yb",
+   "no": "4yb",
+   "words": [
+    "rivals are never named on the site"
+   ],
+   "instead": [
+    "none"
+   ],
+   "gap": [
+    "no name refusal tried"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4kl",
+   "no": "4kl",
+   "words": [
+    "try to avoid AI and mention smart"
+   ],
+   "instead": [
+    "smart"
+   ],
+   "gap": [
+    "site-v2 test only; no door for new copy"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4zc",
+   "no": "4zc",
+   "words": [
+    "remove the word see"
+   ],
+   "instead": [
+    "say it outright"
+   ],
+   "gap": [
+    "no copy refusal"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4rh",
+   "no": "4rh",
+   "words": [
+    "formal arabic always unless a client asked"
+   ],
+   "instead": [
+    "Modern Standard Arabic"
+   ],
+   "gap": [
+    "no dialect refusal"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4vl",
+   "no": "4vl",
+   "words": [
+    "licence document and personal details never in the repo"
+   ],
+   "instead": [
+    "host settings"
+   ],
+   "gap": [
+    "name check covers names, not documents"
+   ],
+   "due": "2026-12-28"
+  },
+  {
+   "id": "4um-music",
+   "no": "4um",
+   "words": [
+    "a client who wants no music gets none"
+   ],
+   "instead": [
+    "what the client asked"
+   ],
+   "gap": [
+    "refusal is briefed to the settled unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4um-dress",
+   "no": "4um",
+   "words": [
+    "Emirati national dress and dialect are never generated wrong"
+   ],
+   "instead": [
+    "approved references"
+   ],
+   "gap": [
+    "built on the other branch, not merged here"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4pg-general",
+   "no": "4pg",
+   "words": [
+    "there is no general sector"
+   ],
+   "instead": [
+    "a named sector"
+   ],
+   "gap": [
+    "tools/reference-index.test.mjs checks labels; order door not tried"
+   ],
+   "due": "2026-12-28"
+  }
+ ]
+}

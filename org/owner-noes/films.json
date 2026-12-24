@@ -1,0 +1,85 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4vz",
+   "no": "4vz",
+   "words": [
+    "We dont do 4k at the moment, 1080p and 720p (5ay)"
+   ],
+   "instead": [
+    "1080p or 720p"
+   ],
+   "gap": [
+    "4K goes round on a written ask (route-guard)"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-sizes"
+  },
+  {
+   "id": "5ai",
+   "no": "5ai",
+   "words": [
+    "animation at least 30 fps, at most 60; films 24"
+   ],
+   "instead": [
+    "the right rate"
+   ],
+   "gap": [
+    "makers and checks being brought to it"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-sizes"
+  },
+  {
+   "id": "5at",
+   "no": "5at",
+   "words": [
+    "no paid shot while the preparation is missing"
+   ],
+   "instead": [
+    "prepare first"
+   ],
+   "gap": [
+    "briefed to the film method unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-method"
+  },
+  {
+   "id": "5au",
+   "no": "5au",
+   "words": [
+    "no film watched for a summary"
+   ],
+   "instead": [
+    "every shot and aspect"
+   ],
+   "gap": [
+    "briefed to the film method unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-method"
+  },
+  {
+   "id": "5aw",
+   "no": "5aw",
+   "words": [
+    "no paid film with a model whose guide record is incomplete"
+   ],
+   "instead": [
+    "full record"
+   ],
+   "gap": [
+    "briefed to the film method unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-method"
+  }
+ ]
+}
