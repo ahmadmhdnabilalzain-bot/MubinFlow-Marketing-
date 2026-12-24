@@ -269,8 +269,12 @@
    "no": [
     "no paused visual making on the media road"
    ],
-   "words": [],
-   "instead": [],
+   "words": [
+    "visual making paused"
+   ],
+   "instead": [
+    "wait for the word to resume"
+   ],
    "block": {
     "file": "packages/media-gen/src/make-gate.ts",
     "fn": "makeRefusal"
@@ -285,8 +289,12 @@
    "no": [
     "no make by a path not approved, on any road"
    ],
-   "words": [],
-   "instead": [],
+   "words": [
+    "an unapproved path"
+   ],
+   "instead": [
+    "the approved path"
+   ],
    "block": {
     "file": "packages/media-gen/src/make-gate.ts",
     "fn": "makeRefusal"
@@ -301,8 +309,12 @@
    "no": [
     "no rival or captured picture sent to a maker"
    ],
-   "words": [],
-   "instead": [],
+   "words": [
+    "rival or captured input"
+   ],
+   "instead": [
+    "our own work"
+   ],
    "block": {
     "file": "packages/media-gen/src/make-gate.ts",
     "fn": "makeRefusal"
@@ -317,8 +329,12 @@
    "no": [
     "no make without the guideline checklist"
    ],
-   "words": [],
-   "instead": [],
+   "words": [
+    "skip guidelines"
+   ],
+   "instead": [
+    "list the guideline files read"
+   ],
    "block": {
     "file": "packages/media-gen/src/make-gate.ts",
     "fn": "makeRefusal"
