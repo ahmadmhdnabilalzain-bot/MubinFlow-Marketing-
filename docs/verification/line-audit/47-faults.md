@@ -72,3 +72,23 @@ Line numbers are those of the text as read.
   asked to open phone apps; now check the link targets.
 - skills/web-developer/playbooks/pre-launch-qa.md:89:
   asked for a screen-reader check by script; no such tool exists.
+
+## Playbooks, P to W
+
+- skills/web-developer/playbooks/scope-and-estimate.md:51:
+  said the law requires bilingual and tracked; only consent is law, the rest
+  is our bar.
+- skills/web-developer/playbooks/site-migration-cutover.md:54:
+  gave us a full backup of a client host we never sign in to (4qt, 4rz); the
+  client does it.
+- skills/web-developer/playbooks/site-migration-cutover.md:145:
+  Choosing said one week, Rollback said 30 days for the same old site; now
+  30 days.
+- skills/web-developer/playbooks/tracking-implementation.md:70:
+  published the tag container with no client release, though publishing is a
+  live change.
+- skills/web-developer/playbooks/whatsapp-lead-handoff.md:64:
+  asked to test WhatsApp app and web, which cannot be opened here; check the
+  link, client tries.
+- skills/web-developer/playbooks/wordpress-build-maintain.md:7:
+  asked for hosting access; we never take a client host login (4qt, 4rz).
