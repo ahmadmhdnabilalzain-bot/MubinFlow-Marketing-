@@ -77,7 +77,7 @@ vehicles, uniforms, stamps, e-mail signatures, online profiles).
 - Replace: fits a changed business, a harm, a merger; costs most;
   why not evolve: the old skeleton would pull the new meaning back.
 - Do nothing: fits a mark that works and a client with fashion pain;
-  the audit is the deliverable.
+  decline the redraw and say why.
 
 ## Worked example (invented)
 

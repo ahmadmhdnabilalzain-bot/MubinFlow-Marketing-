@@ -49,7 +49,7 @@ languages, the tools available.
 ## Worked example (invented)
 
 Marsa Physio, a physiotherapy clinic in Fujairah (invented). Type job:
-the name is five Latin letters and three Arabic ones, so custom
+the name is five Latin letters and four Arabic ones, so custom
 lettering, not a font; the face for copy is a licensed open one
 (under the SIL Open Font License [S8314]) chosen to match the lettering's
 stroke. Palette, run here: deep teal `#0f5257` on warm white `#f4ecdc`
