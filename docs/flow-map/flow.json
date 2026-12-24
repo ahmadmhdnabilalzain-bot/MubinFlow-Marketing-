@@ -7372,7 +7372,7 @@
       "id": "account-manager",
       "path": "skills/account-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 12,
         "frameworks": 18,
@@ -7417,7 +7417,7 @@
       "id": "arabic-editor",
       "path": "skills/arabic-editor",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 9,
         "frameworks": 23,
@@ -7449,7 +7449,7 @@
       "id": "business-kit-designer",
       "path": "skills/business-kit-designer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 27,
@@ -7537,7 +7537,7 @@
       "id": "copywriter",
       "path": "skills/copywriter",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 7,
         "frameworks": 38,
@@ -8045,7 +8045,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 3,
         "frameworks": 42,
@@ -8095,7 +8095,7 @@
       "id": "gulf-reader",
       "path": "skills/gulf-reader",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 14,
@@ -8269,7 +8269,7 @@
       "id": "project-manager",
       "path": "skills/project-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
         "frameworks": 18,
@@ -8344,7 +8344,7 @@
       "id": "sound-designer",
       "path": "skills/sound-designer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 4,
         "frameworks": 23,
@@ -8393,7 +8393,7 @@
       "id": "uae-market",
       "path": "skills/uae-market",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

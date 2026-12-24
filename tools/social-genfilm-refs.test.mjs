@@ -105,7 +105,8 @@ test('the film is made with its tagged pictures, its end frame and '
     'plate'), id: 'p8', dir, d: fakePorts(log) });
   assert.equal(r.error, undefined);
   assert.deepEqual(log.map((l) => l.name), ['animatic', 'portrait',
-    'faces', 'portrait', 'faces', 'speech', 'seconds', 'shot', 'lastFrame',
+    'faces', 'portrait', 'faces', 'speech', 'seconds', 'shot', 'face',
+    'lastFrame',
     'shot', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
     'face']);
   const [a, b, c] = shots(log);

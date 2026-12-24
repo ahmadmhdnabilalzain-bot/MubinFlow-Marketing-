@@ -843,3 +843,6 @@ joined across line breaks and cut short where long.
 - skills/community-manager/library/j5/code-and-report-comments.md
 - skills/community-manager/library/j5/comment-coding.md
 - skills/community-manager/playbooks/run-an-advocate-programme.md
+
+- `skills/community-manager/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

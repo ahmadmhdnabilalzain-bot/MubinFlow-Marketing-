@@ -235,3 +235,6 @@ Line numbers are those of the text as read.
 - skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
   line 58: said: a June 2026 verification "covers European markets, not the
   UAE"; now: paragraph removed; why: 4fq, no other market's rule in a pack.
+
+- `skills/ppc-specialist/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

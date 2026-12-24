@@ -824,123 +824,123 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15639601
+   "bytes": 15639302
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11196312
+   "bytes": 11196026
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12876519
+   "bytes": 12876129
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13838831
+   "bytes": 13838502
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11241891
+   "bytes": 11242386
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122396
+   "bytes": 6122830
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502630
+   "bytes": 10503268
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562771
+   "bytes": 6563144
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11149380
+   "bytes": 11149936
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146260
+   "bytes": 10146755
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431858
+   "bytes": 430316
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235770
+   "bytes": 233775
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 381491
+   "bytes": 378414
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 150111
+   "bytes": 148424
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 311547
+   "bytes": 308431
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 262447
+   "bytes": 259863
   },
   "website/rules": {
    "files": 31,
-   "bytes": 286027
+   "bytes": 286034
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5426281
+   "bytes": 5425982
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4489120
+   "bytes": 4488873
   },
   "social-content/rules": {
    "files": 32,
-   "bytes": 261798
+   "bytes": 261805
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 210360
+   "bytes": 210367
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 225021
+   "bytes": 225028
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520658
+   "bytes": 1520602
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404670
+   "bytes": 1404614
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1508033
+   "bytes": 1508009
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1451230
+   "bytes": 1451174
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1555007
+   "bytes": 1554951
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480872
+   "bytes": 1480816
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 239491
+   "bytes": 239498
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 203368
+   "bytes": 203375
   },
   "website/taste": {
    "files": 91,
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "9c825eb6eacf5268",
+     "5801d13e49c3f774",
      "order-steps",
-     33424
+     31882
     ]
    },
    "references": {
@@ -11809,9 +11809,9 @@
     "knowledge-pack.md": [
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
-     "d42e98a9f90b3849",
+     "0622537ef970e82c",
      "craft",
-     14574
+     14843
     ],
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",
@@ -11851,16 +11851,16 @@
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Row: website-concept-pictures needs brand-guide...",
-     "05438c7e92f249dc",
+     "3f0acaa5cf638cb8",
      "rules",
-     9416
+     9426
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: quarterly.",
-     "67100f9b7d4d2b92",
+     "3f97b54beca81411",
      "rules",
-     8537
+     8534
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
@@ -12970,9 +12970,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack, retrieved on th...",
-     "1ce2279a03aba832",
+     "28b15273e89496ca",
      "studies",
-     30338
+     30325
     ],
     "templates": {
      "account-plan.md": [
@@ -13960,9 +13960,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "2ee243ea21891f9b",
+     "9dfc8914a832c586",
      "studies",
-     48121
+     47991
     ],
     "templates": {
      "arabic-brand-sheet.md": [
@@ -15323,9 +15323,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -15500,9 +15500,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "ea492d6fbfbe684c",
+     "f15a799779be7a27",
      "studies",
-     63250
+     63185
     ],
     "templates": {
      "business-kit.md": [
@@ -17507,9 +17507,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "studies",
-     1912
+     1973
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -17642,9 +17642,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tiers: P primar...",
-     "f9ffea2d19823298",
+     "6c914e45ae80bd34",
      "studies",
-     49826
+     49787
     ],
     "templates": {
      "community-rules.md": [
@@ -19593,9 +19593,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -19777,9 +19777,9 @@
     "sources.md": [
      "Sources",
      "both pages must point at each other or the tags...",
-     "70db0faa977d5b40",
+     "6175e7b8f7d05723",
      "studies",
-     75528
+     75515
     ],
     "templates": {
      "assessment-copy.md": [
@@ -20523,9 +20523,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "a6d9decdd2ad3441",
+     "abf27d7f5fdac50e",
      "studies",
-     21401
+     21388
     ],
     "templates": {
      "cost-model.md": [
@@ -25332,9 +25332,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26672,9 +26672,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -26947,9 +26947,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on the d...",
-     "4dd40a8be2734c67",
+     "558fc41810ed04d4",
      "studies",
-     13151
+     13138
     ],
     "templates": {
      "card-preview.md": [
@@ -28605,9 +28605,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "0516804d4ab6e20d",
+     "149621e199394abf",
      "review-bar",
-     37883
+     37766
     ],
     "templates": {
      "review-attested-usage-sheet.md": [
@@ -29467,9 +29467,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -31182,9 +31182,9 @@
     "tools.md": [
      "Tools the Marketing Analyst operates",
      "Verified: 2026-12-14. Limits are the vendors' a...",
-     "5001b836a4e5537d",
+     "1c43ba3236f36065",
      "craft",
-     7482
+     7464
     ],
     "uae.md": [
      "UAE specifics for the Marketing Analyst",
@@ -35026,9 +35026,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -35203,9 +35203,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack carries a tag...",
-     "31a085ead4703be0",
+     "99fd0ca98ca5e12f",
      "studies",
-     74200
+     74174
     ],
     "templates": {
      "budget-allocation.md": [
@@ -36335,9 +36335,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -36617,9 +36617,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "335e74a9a4267dc0",
+     "6941d9813f7bdef2",
      "studies",
-     120691
+     120665
     ],
     "templates": {
      "assessment-paid.md": [
@@ -37288,9 +37288,9 @@
     "sources.md": [
      "sources.md",
      "daily during Ramadan",
-     "72fdf7b7dfbc66d1",
+     "bcd2e0de904d30ce",
      "studies",
-     26411
+     26372
     ],
     "templates": {
      "meeting-notes.md": [
@@ -37957,9 +37957,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "9f5c08e1e2af96a6",
+     "c9004dbf2f6a6f06",
      "review-bar",
-     2811
+     2872
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38947,9 +38947,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39420,9 +39420,9 @@
      "report-review.md": [
       "Checklist: report review",
       "Run before the internal weekly `social-report`...",
-      "e62293b6398810e3",
+      "160986388d58f5b5",
       "review-bar",
-      1187
+      1219
      ],
      "review-win-plan.md": [
       "Checklist: the social position on the win plan",
@@ -40133,9 +40133,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "480b3a9aea7fafea",
+     "fb84256ee047e49a",
      "craft",
-     4633
+     4694
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40484,17 +40484,17 @@
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",
       "The weekly read is internal and is not sent. A...",
-      "fb792f8d72cbfd1b",
+      "9327a260c57a7dc4",
       "craft",
-      4956
+      5045
      ]
     },
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tiers: P primar...",
-     "715a0836457c64d5",
+     "088a376b479ace4b",
      "studies",
-     101233
+     101207
     ],
     "templates": {
      "assessment-social.md": [
@@ -40521,9 +40521,9 @@
      "social-report.md": [
       "Template: social-report",
       "Produced by you weekly as the internal read; no...",
-      "b723b15fe0f6f897",
+      "9b9abb82ccc9ed3a",
       "craft",
-      2438
+      2492
      ],
      "video-brief.md": [
       "Template: video-brief",
@@ -40984,9 +40984,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "321c66463a39ee2d",
+     "3163022472dddb7d",
      "craft",
-     3350
+     3411
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -41175,9 +41175,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on 2026-...",
-     "8366725309a4911f",
+     "d96ae92b76b1d9aa",
      "studies",
-     40913
+     40848
     ],
     "templates": {
      "sound-pass.md": [
@@ -44067,9 +44067,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read by the p...",
-     "f514a06ce08d287e",
+     "8bf59c80cde793c2",
      "studies",
-     28561
+     28496
     ],
     "templates": {
      "trend-watch.md": [
@@ -44246,9 +44246,9 @@
     "sources.md": [
      "Sources",
      "Each block gives its own retrieval date. Quotes...",
-     "2643807a5891f911",
+     "80361001232a6a0b",
      "studies",
-     41218
+     41205
     ],
     "tone-imagery.md": [
      "Tone and imagery",
@@ -47302,9 +47302,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "1cc82ceec72c7c7e",
+     "70357ee11de3da1e",
      "craft",
-     1912
+     1973
     ],
     "playbooks": {
      "assess-client-site.md": [

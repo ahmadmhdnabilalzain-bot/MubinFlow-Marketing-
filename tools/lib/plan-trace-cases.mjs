@@ -4,6 +4,7 @@
 // real order seams, the film's doors faked, the describer faked with a
 // description that leaves one beat out. Nothing is sent, nothing spent.
 // Prints the transcript lines, then one JSON line of the findings.
+import { ruleAnswer } from './rule-read-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -53,7 +54,9 @@ const reelOf = (film) => ({ kind: 'reel', platform: 'instagram',
 
 /** A scripted ask: the draft is the pieces `make(firstId)` builds. */
 const askOf = (make) => async (c) => ({ model: c.model,
-  text: c.step === 'review' ? JSON.stringify({ adjustments: [],
+  // the loop's rule read (5br) gets the stand-in reader's answer
+  text: c.system?.includes('Rule read.') ? ruleAnswer(c.task)
+    : c.step === 'review' ? JSON.stringify({ adjustments: [],
     checked: ids(c.carried).map((s) => ({ segment: s, reason: 'read' })) })
     : JSON.stringify([make(ids(c.carried)[0])]) });
 

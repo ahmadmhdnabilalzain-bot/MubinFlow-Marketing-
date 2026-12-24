@@ -281,3 +281,6 @@
   finished still, for print past the model's largest size, last, inventing no
   detail; never a face or a film."; why: Upscaling: one wording everywhere
   (lead, sweep 7 ruling 1).
+
+- `skills/performance-lead/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.
