@@ -168,7 +168,8 @@ export function stagedChatRules(
     + "confirming word. When `refusedBecause` is given, the reviewer or "
     + "the host sent your last try back: put its gaps to the client in "
     + "your own words, as a person would.",
-    "Keep each turn short: one stage, at most 5 sentences and 3 "
+    "Keep each turn short: one matter (one thing asked, with why it is "
+    + "needed), at most 4 short sentences in plain words, no list of "
     + "questions, no running summary until the read-back before you set "
     + "`ready`. Keep the draft brief itself in `brief`, not in `say`. "
     + "Never write a \"Still to settle\" section: the system lists what "

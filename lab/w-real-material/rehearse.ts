@@ -24,7 +24,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..", "..");
 const OUT = path.join(ROOT, "docs", "verification");
 const MODEL = "claude-sonnet-5-6";
-const MAX = Number(process.env["MAX_TURNS"] ?? "18");
+const MAX = Number(process.env["MAX_TURNS"] ?? "30");
 const arg = process.argv[2] ?? "";
 
 function persona(): Persona {
@@ -94,6 +94,8 @@ if (held.ok) {
   const s = held.record;
   const yes = s.ready ? await chat.confirm(ref, "yes") : null;
   log("(end)", `ready=${s.ready} confirm=${yes ? yes.ok : "not offered"}`);
+  log("(password in the chat record)", String(JSON.stringify(s)
+    .includes("Mango-Falcon")));
   lines.push("NEEDS:", ...(s.needs ?? []).map((x) => `- [${x.status}${
     x.must ? ", must" : ""}, ${x.way}] ${x.what} (${x.step})${x.around
     ? ` / round: ${x.around}` : ""}`), "", "MATERIALS:",
@@ -103,6 +105,8 @@ if (held.ok) {
 }
 lines.push("", `CALLS ${stats.calls}, failed ${stats.failed}`);
 mkdirSync(OUT, { recursive: true });
-writeFileSync(path.join(OUT, `w-real-material-${who.id}.txt`),
-  `${lines.join("\n")}\n`);
+// the invented password never goes into a filed record
+const safe = lines.join("\n").replace(/Mango-Falcon-[0-9]+!/g,
+  "[invented password]");
+writeFileSync(path.join(OUT, `w-real-material-${who.id}.txt`), `${safe}\n`);
 console.log(`done ${who.id}`);
