@@ -60,8 +60,14 @@ export const titleOrder = (film, p) => ({ words: p.words,
   style: film.title.style, brand: film.title.brand,
   shape: shapeOfFilm(film).aspect, size: '1080p' });
 
+/** A piece still in the queue holds the film. */
+const notReady = (why) => Object.assign(new Error('film held: the title is '
+  + `still being made (${why}); run the film again (LEDGER 5ax)`),
+{ unprepared: true });
+
 /** Refuses, free and before any payment, a title that cannot be made or
- * that the film's cuts have no room for; starts its render. */
+ * that the film's cuts have no room for. Every piece is rendered before the
+ * first paid call, so a wait for one never buys a shot again. */
 export async function readyTitle({ film, shots, d, dir }) {
   const faults = titleRuleFaults(film, d.brief);
   if (faults.length) throw new Error(`${faults.join('; ')}; nothing was `
@@ -75,20 +81,22 @@ export async function readyTitle({ film, shots, d, dir }) {
   for (const p of parts) p.seconds = (await d.titleCheck(titleOrder(film,
     p))).seconds;
   kitPlan(parts, shots.map((s) => s.seconds));
-  for (const p of parts) await d.titleStart?.(titleOrder(film, p), dir);
+  const waiting = [];
+  for (const p of parts) {
+    const got = await d.title(titleOrder(film, p), dir);
+    if (got.pending) waiting.push(`${p.piece} ${got.why}`);
+  }
+  if (waiting.length) throw notReady(waiting.join(', '));
 }
 
 /** Every piece made and laid where it belongs on `out`. Returns the
- * record; `hitAt` is where the hero title lands, for the deep hit. A
- * render still queued holds the film: running it again takes it up. */
+ * record; `hitAt` is where the hero title lands, for the deep hit. */
 export async function laidTitle({ film, out, made, cut, dir, d }) {
   if (!film.title) return undefined;
   const parts = kitParts(film.title);
   for (const p of parts) {
     const got = await d.title(titleOrder(film, p), dir);
-    if (got.pending) throw Object.assign(new Error('film held: the title is '
-      + `still being made (${got.why}); run the film again, nothing is paid `
-      + 'twice (LEDGER 5ax)'), { unprepared: true });
+    if (got.pending) throw notReady(got.why);
     Object.assign(p, got);
   }
   const { lengthMs } = await d.probe(out);

@@ -207,8 +207,8 @@ test that fails when it is broken.
 - The writer is told the field and which kind calls for it (same file).
 - Mark, cards, hero and closing card are placed without overlap; the hero
   lands with a deep hit, and a hit that cannot be laid holds the film.
-- A render is a queued job, never waited on; a title not ready holds the
-  film, and running it again takes it up.
+- A render is a queued job, never waited on. Until every piece is made the
+  film holds before its first paid call; running it again takes it up.
 - Two or more people in a silent shot: each face found is paired with a
   cast sheet, closest first (`tools/social-genfilm-takes.test.mjs`,
   `packages/video-tools/tests/face-cast.test.ts`).
@@ -236,7 +236,12 @@ test that fails when it is broken.
   not expression, hands or movement, and close lookalikes can pass. A
   spoken shot still compares the speaker alone. No generated footage was
   measured.
-- No whole film with a title was run through the flow with real doors. The
-  writer's use of the field was not tried with a real model.
+- A whole film ran through the flow with the real title and sound steps and
+  only the paid makers faked (platform youtube): run 1 held with 0 shot
+  calls, run 9 delivered 1920x1080, 11 s, with 2 shot calls in all, hero at
+  4.5 s, closing card at 8 s, the hit laid at 5 s. The first try held after
+  payment and bought both shots twice (a kept shot is reused 4 times); that
+  is mended. The writer's use of the field was not tried with a real
+  model.
 - A card or closing card is not held for Blender; they need Chromium.
 - A render left by an older `hero.py` would reuse its frames.

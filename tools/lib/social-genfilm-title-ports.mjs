@@ -26,7 +26,6 @@ export function titlePorts() {
         + 'was made');
       return { seconds: plan.seconds };
     },
-    titleStart: async (order, dir) => { await job(order, dir); },
     async title(order, dir) {
       const got = await job(order, dir);
       if (got.pending) return got;

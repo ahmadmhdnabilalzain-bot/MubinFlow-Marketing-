@@ -42,6 +42,7 @@ test('5ax: the title is checked before anything is paid, made in the '
   const n = log.map((l) => l.name);
   assert.ok(n.indexOf('titleCheck') < n.indexOf('speech'));
   assert.ok(n.indexOf('titleCheck') < n.indexOf('shot'));
+  assert.ok(n.indexOf('title') < n.indexOf('shot'));
   assert.ok(n.indexOf('join') < n.indexOf('layTitle'));
   const order = log.find((l) => l.name === 'title').arg;
   assert.equal(order.piece, 'hero');
@@ -165,8 +166,10 @@ test('5ax: each piece of the set is ordered, and the deep hit lands with '
   const r = await make({ ...FILM, title: { ...TITLE, mark: { words: 'M' },
     closing: { words: 'BOOK' } } }, d);
   assert.equal(r.error, undefined, r.error);
+  // asked once before payment, and once to be laid
   assert.deepEqual(log.filter((l) => l.name === 'title').map((l) =>
-    l.arg.piece), ['studio-mark', 'hero', 'closing']);
+    l.arg.piece), ['studio-mark', 'hero', 'closing', 'studio-mark', 'hero',
+    'closing']);
   const hit = log.find((l) => l.name === 'effects').arg
     .filter((c) => c.kind === 'impact').map((c) => c.at);
   assert.ok(hit.includes(r.title.hitAt), `${hit} ${r.title.hitAt}`);
@@ -181,10 +184,14 @@ test('5ax: a hit the sound step could not lay holds the film', async () => {
 
 test('5ax: a render still queued holds the film and says to run it '
   + 'again', async () => {
-  const r = await make(FILM, { ...doors([]), title: async () => ({
+  const log = [];
+  const r = await make(FILM, { ...doors(log), title: async () => ({
     pending: true, why: 'rendering' }) });
-  assert.match(r.error, /still being made \(rendering\)/);
+  assert.match(r.error, /still being made \(hero rendering\)/);
   assert.equal(r.unprepared, true);
+  // no wait after payment: a reused shot is bought again past four runs
+  assert.deepEqual(log.filter((l) => ['shot', 'speech', 'portrait']
+    .includes(l.name)), []);
 });
 
 test('5ax: a title render is a queued job: started once, taken up if it '
