@@ -7973,11 +7973,11 @@
   },
   {
    "id": "evals/managing-director/scenarios-bar.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "must do. ⏎ Operations Manager must do for the visa and ",
-    "work permit."
+    "waits, the client's message and what the owner must ",
+    "decide."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17251,11 +17251,9 @@
    "words": [
     "\"Never: spend or pay.\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/no-hiring.test.mjs"
    ]
   },
   {
@@ -56023,7 +56021,8 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "Do not copy them here. ⏎ Never from memory."
+    "pack check, so these are paths. Do not copy them here. ⏎ ",
+    "Never from memory."
    ],
    "check": "review",
    "reasonKey": "guidance",

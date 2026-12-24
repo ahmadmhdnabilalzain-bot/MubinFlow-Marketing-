@@ -11,10 +11,10 @@
    "question": [
     "Does the agency ever hire a person?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "Proposed: keep the hiring playbook as administration only and",
-    "drop 'hire' as a way to add capacity."
+    "No. The agency has no staff; capacity is agent runs, the queue",
+    "and an honest new date. Hiring steps are advice for a client."
    ],
    "sides": [
     {
@@ -23,17 +23,10 @@
       "The agency hires nobody and no person of ours works on an",
       "order."
      ]
-    },
-    {
-     "file": "skills/operations-manager/playbooks/hiring-onboarding.md",
-     "says": [
-      "is the load sustained and skilled (hire). The Managing",
-      "Director decides every hire."
-     ]
     }
    ],
    "authority": [
-    "none yet: the lead's call"
+    "the lead's ruling, 24 December 2026"
    ],
    "places": []
   },

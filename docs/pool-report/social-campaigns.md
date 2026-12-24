@@ -6,30 +6,30 @@ measured.
 
 ## What was upgraded (from git)
 
-124 commits touched the pool's map, scope, cards or door in the last day:
-- Line sweep 8: seven changed files read whole, two faults mended
+108 commits touched the pool's map, scope, cards or door in the last day:
 - Refreshed files
-- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
+- Revert "Remove the list-send classes and the approved message flow"
+- Remove the list-send classes and the approved message flow
 - A type, and refreshed files after seven joins
+- Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
 - Handover, chat record, two types and refreshed files
 - Mend pool audit checks 3, 4 and 5
-- Apply the rulings: an aside is no rule; rivals by service
 
-Ingest journal: 814 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 822 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4806 sources, 26597 KB.
+4805 sources, 26596 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 220 KB |
+| rules | 28 | 220 KB |
 | craft | 1698 | 10956 KB |
 | taste | 77 | 230 KB |
 | studies | 2706 | 13640 KB |
@@ -45,7 +45,7 @@ Ingest journal: 814 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1792 sources (10637 KB) are common to every service and copied into this one;
 2477 (12983 KB) are shared with some services; 536 (2982 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 32 rule and order-step files
+The door: every call of the service carries 31 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 287 cards of 172 owner rules (29004 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 408 KB | 104409 |
-| review | 236 KB | 60446 |
-| plan | 198 KB | 50758 |
-| study | 548 KB | 140385 |
-| all | 193 KB | 49307 |
+| make | 408 KB | 104404 |
+| review | 236 KB | 60442 |
+| plan | 198 KB | 50753 |
+| study | 548 KB | 140380 |
+| all | 193 KB | 49302 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 299703 | 74926 |
+| stable door prefix (cached) | 299640 | 74910 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads
