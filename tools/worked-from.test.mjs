@@ -2,6 +2,9 @@
 // against what it sent and what was written, and records no words.
 import './lib/open-hold-for-tests.mjs';
 import { test, beforeEach } from 'node:test';
+import { barAnswer } from './lib/sector-bar-testkit.mjs';
+import { barFor } from './lib/sector-bar.mjs';
+import { withSectorBar } from './lib/sector-bar-door.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -47,8 +50,12 @@ test('the door records the checked claims, never the words', async () => {
   writeCap(dir, 1);
   const got = { text: 'An answer.\n<guides>G1: x\nworked: '
     + 'skills/nope/x.md :: a rule of four words</guides>', costUsd: 0.01 };
-  await withUsage({ job: 'INT-test', step: 'gate-1', role: 'arabic-seat',
-    service: 'website', root }, () => gatedCommand(spec, async () => got));
+  // a website call names its order and answers its sector bar (5af)
+  const order = { orderId: 'o-1', sector: 'software', signed: [] };
+  got.text += barAnswer({ bar: { points: barFor(order).points } });
+  await withSectorBar(() => order, () => withUsage({ job: 'INT-test',
+    step: 'gate-1', role: 'arabic-seat', service: 'website', root },
+  () => gatedCommand(spec, async () => got)));
   assert.equal(got.text, 'An answer.');
   const line = readUsage(dir).at(-1);
   assert.deepEqual(line.pool.worked, [{ file: 'skills/nope/x.md',

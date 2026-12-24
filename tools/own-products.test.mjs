@@ -2,6 +2,7 @@
 // for paid pictures covers Nano Banana 3 on this order only. Each
 // refusal is shown with a planted fault. Nothing is sent.
 import './lib/gate-testkit.mjs';
+import './lib/sector-bar-testkit.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -16,6 +17,7 @@ import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import { productSetFaults, projectFaults }
   from './lib/site-owner-facts.mjs';
 import { ownProductBlock } from './lib/site-product-sources.mjs';
+import { withSectorBar } from './lib/sector-bar-door.mjs';
 import { spendProblems } from './lib/spend-rule.mjs';
 import { gatedFetch, readUsage, withUsage } from './lib/usage.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
@@ -135,10 +137,14 @@ const call = async (model, orderId) => {
       { headers: { 'content-type': 'application/json' } });
   };
   try {
-    await withUsage({ job: 'INT-go', step: 's', role: 'r', root,
-      order: orderId, spend: ORDER.spend },
+    // a website call names its order (5af); the concept's own pictures
+    // are the ones made before the concept passes (4yh)
+    const order = { orderId, sector: 'software', signed: [] };
+    await withSectorBar(() => order, () => withUsage({ job: 'INT-go',
+      step: 'concept-card', role: 'r', root, order: orderId,
+      spend: ORDER.spend },
     () => gatedFetch(`https://queue.fal.run/${model}`, { method: 'POST',
-      body: '{"image_url":"https://x.test/a.png"}' }));
+      body: '{"image_url":"https://x.test/a.png"}' })));
     return { sent, lines: readUsage(dir).length };
   } catch (e) {
     return { sent, lines: readUsage(dir).length, why: e.message };

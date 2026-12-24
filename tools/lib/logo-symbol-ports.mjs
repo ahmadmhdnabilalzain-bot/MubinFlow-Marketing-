@@ -14,6 +14,7 @@ import { judgingOpenHere } from './judging-hold.mjs';
 import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
+import { orderAsk } from './order-context.mjs';
 import { sha } from './logo-symbol.mjs';
 import { roundMeter } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
@@ -29,14 +30,18 @@ async function metered({ job, dir }, step, role, fn) {
     service: 'logo-and-identity' }, fn);
 }
 
-/** One metered seat call; `d.ask` stands in for the network. */
-async function seat({ job, d, dir }, step, role, call) {
+/** One metered seat call; `d.ask` stands in for the network. Every
+ * seat is told the order (4px) but the letter reader: knowing the name
+ * would colour what it reads. */
+async function seat({ job, d, dir, order }, step, role, call) {
   if (!d.ask && !judgingOpenHere()) throw new Error(HELD);
   // every port of an order carries its folder (symbolPorts)
   if (dir) roundMeter(dir)('calls');
-  if (d.ask) return d.ask(call);
+  const told = (net) => (call.model === READER ? net
+    : orderAsk(net, order));
+  if (d.ask) return told(d.ask)(call);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return metered({ job, dir }, step, role, () => claudeAsk({ ...call,
+  return metered({ job, dir }, step, role, () => told(claudeAsk)({ ...call,
     actions: ACTIONS }));
 }
 
@@ -171,7 +176,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
 /** One candidate: the loop writes the prompt from the built request,
  * the render port is the fal call. One seed a candidate, so a prompt
  * the review leaves as it was is not paid for twice. */
-export function picturePort({ job, dir, maxUsd, model, d = {} }) {
+export function picturePort({ job, dir, maxUsd, model, d = {},
+  order }) {
   let n = 0;
   // the loop writes one prompt for an idea; each candidate is drawn of it
   const passed = new Map();
@@ -222,7 +228,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       const again = await render({ plan: passed.get(request.id) });
       return { bytes: again.content, costUsd };
     }
-    const r = await made({ job, d, dir }, { kind: 'picture',
+    const r = await made({ job, d, dir, order }, { kind: 'picture',
       madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
       premakeConfig: d.premake, model, task: request.body.prompt },
     'logo-symbol-prompt', 'media-generation', { render });
@@ -233,8 +239,9 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
-  rivals = [], d = {} }) {
-  return { model, maxUsd, rivals, judge: judgePort({ job, d, dir }),
-    read: readPort({ job, d, dir }), letter: letterPort({ job, d, dir }),
-    picture: picturePort({ job, dir, maxUsd, model, d }) };
+  rivals = [], d = {}, order }) {
+  const ctx = { job, d, dir, order };
+  return { model, maxUsd, rivals, judge: judgePort(ctx),
+    read: readPort(ctx), letter: letterPort(ctx),
+    picture: picturePort({ ...ctx, maxUsd, model }) };
 }
