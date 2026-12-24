@@ -54156,6 +54156,22 @@
    ]
   },
   {
+   "id": "skills/taste/library/logos/gota.md:55",
+   "file": "skills/taste/library/logos/gota.md",
+   "line": 55,
+   "words": [
+    "mark and send a scan; never pass off an imitation as a ",
+    "real one."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/logos/harpercollins.md:64",
    "file": "skills/taste/library/logos/harpercollins.md",
    "line": 64,

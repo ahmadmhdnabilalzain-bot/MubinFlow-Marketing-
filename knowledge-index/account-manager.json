@@ -1555,7 +1555,7 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"e52ef0861f",
+   "hash":"1a88f26c4f",
    "tags":[
    "piece","client","window","approval","preview","rounds","final",
    "first"
@@ -1565,8 +1565,8 @@
    [9,2,"The clock (read first)"],
    [26,2,"Numbered checks (run in order)"],
    [73,2,"Worked case"],
-   [91,2,"Refunds and credits"],
-   [110,2,"Linked facts"]
+   [92,2,"Refunds and credits"],
+   [111,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
