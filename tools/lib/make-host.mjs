@@ -22,6 +22,7 @@ import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
+import { byLanguage } from './site-page-text.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -119,8 +120,10 @@ export async function docOf(w, artifact, version) {
   const l = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact
     && (version === undefined || d.envelope.version === version));
-  return l.ok ? l.records.sort((a, b) => b.record.envelope.version
+  const found = l.ok ? l.records.sort((a, b) => b.record.envelope.version
     - a.record.envelope.version)[0] : undefined;
+  return found && { ...found, record: { ...found.record,
+    body: byLanguage(artifact, found.record.body) } };
 }
 
 /** The task of a step, made in the store (or taken again after a run
@@ -163,7 +166,7 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps, lc) {
+export function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,

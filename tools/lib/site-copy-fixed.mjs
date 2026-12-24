@@ -8,6 +8,7 @@ import { footerOf, lineOf } from './site-filed.mjs';
 import { quotedPrivacy } from './site-legal-subjects.mjs';
 import { withClaims } from './site-claims.mjs';
 import { LEGAL } from './site-facts.mjs';
+import { chosenOf } from './scope-languages.mjs';
 
 export const SWITCH = { ar: 'العربية', en: 'English' };
 
@@ -38,21 +39,30 @@ function oneLabel(pages) {
 const under = (text, lines) => `${text.split(/^-{3,}$/m)[0].trimEnd()}`
   + `\n\n---\n${lines.join('\n')}`;
 
+const withFooter = (text, foot) => Object.fromEntries(
+  Object.entries(text).map(([code, t]) =>
+    [code, { ...t, body: under(t.body, foot[code]) }]));
+
 function filedFooter(f, pages) {
   const foot = footerOf(f);
   if (!foot) return pages;
   return pages.map((p) => (p.path !== '/' ? p : { ...p,
-    english: under(p.english, foot.en), arabic: under(p.arabic, foot.ar) }));
+    text: withFooter(p.text, foot) }));
 }
+
+const filedLine = (f, p) => {
+  const filed = lineOf(f, p.product);
+  return filed ? chosenOf(f, filed) : p.line;
+};
 
 const filedLines = (f, home) => home && { home: { ...home,
   products: home.products.map((p) =>
-    ({ ...p, line: lineOf(f, p.product) ?? p.line })) } };
+    ({ ...p, line: filedLine(f, p) })) } };
 
 function legalSubject(f, form) {
   const said = quotedPrivacy(f);
   return form && { contactForm: { ...form,
-    privacy: { ...form.privacy, ...said } } };
+    privacy: chosenOf(f, { ...form.privacy, ...said }) } };
 }
 
 /** The fathatan is written before its alif, one way everywhere; a legal
@@ -73,5 +83,5 @@ export function withFixed(f, body) {
     body.firstScreen)));
   return oneTanwin(withClaims(f, { ...body, pages,
     ...filedLines(f, body.home), ...legalSubject(f, body.contactForm),
-    languageSwitch: SWITCH }));
+    languageSwitch: chosenOf(f, SWITCH) }));
 }

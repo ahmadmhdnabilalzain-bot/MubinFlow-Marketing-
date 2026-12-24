@@ -44,6 +44,16 @@ async function sameInk(a, b) {
   return left < massOf(y).area * 0.001;
 }
 
+/** A face we draw from: its dots change together and keep their air. */
+async function dotsAt({ master, name, font }) {
+  const { FACES, draw } = await import('./lettering-draw.mjs');
+  if (!Object.hasOwn(FACES, font)) return [];
+  const { dotFaults } = await import('./lettering-dots.mjs');
+  const { shapeName } = await import('./lettering-face.mjs');
+  return dotFaults(draw(font, name, null).d, pathsOf(master),
+    shapeName(font, name).cap);
+}
+
 const namedChange = (changes, name) => (changes ?? []).some((c) =>
   c?.letter && name.includes(c.letter) && String(c.what ?? '').length > 7);
 
@@ -62,6 +72,7 @@ export async function letteringFaults(rec) {
   if (await merelyTyped(rec)) {
     out.push('the name is merely typed in a font: draw it');
   }
+  out.push(...await dotsAt(rec));
   if (!namedChange(changes, name)) {
     out.push('no drawn change that belongs to this name is named');
   }

@@ -58,7 +58,8 @@ const WorkspaceActs = z.discriminatedUnion("act", [
     packages: z.array(MarketingWorkspacePackage)
       // bound: security: packages one install may add
       .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages) }),
-  /** Copy a client file (made by another tool) into the workspace. */
+  /** Copy a client file (made by another tool) into the workspace. A
+   * frame set (`.tar`) is unpacked into the folder `path`. */
   z.strictObject({ act: z.literal("import"), ref: MarketingFileRef,
     path: Path }),
   z.strictObject({ act: z.literal("build") }),

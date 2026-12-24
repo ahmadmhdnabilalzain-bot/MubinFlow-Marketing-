@@ -7,9 +7,9 @@ import { uiWords } from './lib/site-build/ui-words.mjs';
 
 const group = (name) => ({ product: { en: name, ar: name }, live: { ar: 'x' },
   note: { ar: 'x' }, action: { ar: 'x' }, screens: [] });
-const page = { key: 'home', name: 'Home', copy: { callsToAction: [], seo: {
-  titleAr: 't',
-  titleEn: 't', descriptionAr: 'd', descriptionEn: 'd' } },
+const page = { key: 'home', name: 'Home', copy: {
+  callsToAction: [], text: Object.fromEntries(
+  ['en', 'ar'].map((l) => [l, { seoTitle: 't', seoDescription: 'd' }])) },
 files: { en: 'en/index.html', ar: 'ar/index.html' },
 doc: Object.fromEntries(['en', 'ar'].map((l) => [l, { sections: [],
   footer: [], lead: [{ k: 'h1', t: 'أنظمة أعمال متكاملة' },

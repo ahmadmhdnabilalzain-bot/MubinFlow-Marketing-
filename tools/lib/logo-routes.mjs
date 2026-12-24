@@ -4,6 +4,7 @@
 // differ in mark family, idea, palette and type, and a second set must
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
+import { ROUNDS } from './logo-rounds.mjs';
 import { symbolFaults as drawnMarkFaults } from './lettering-craft.mjs';
 import './logo-tsx.mjs';
 import { LIB } from './logo-lib.mjs';
@@ -111,12 +112,14 @@ const gap = (a, b) => {
   return Math.min(d, 360 - d);
 };
 
-export function one(r, i, sector) {
+export function one(r, i, sector, { unmade = false } = {}) {
   const out = [];
   const at = `route ${i + 1}`;
   const logo = OFFERED.find((l) => l.id === r?.mark);
   const drawn = drawnMarkFaults(r?.mark);
-  if (r?.symbol) {
+  if (unmade) {
+    // the symbol is not made yet: its words were checked as an idea
+  } else if (r?.symbol) {
     out.push(...symbolFaults(r.symbol).map((f) => `${at}: ${f}`));
   } else if (drawn.length) out.push(`${at}: ${drawn[0]}`);
   else if (!logo) {
@@ -157,18 +160,19 @@ function markProblems(routes) {
 }
 
 /** What is wrong with a set: empty means the five are different. */
-export function routeProblems(routes, earlierMarks = [], sector) {
+export function routeProblems(routes, earlierMarks = [], sector,
+  { unmade = false } = {}) {
   if (routes.length !== SET_SIZE) {
     return [`a set is exactly ${SET_SIZE} routes, not ${routes.length}`];
   }
-  const out = routes.flatMap((r, i) => one(r, i, sector));
+  const out = routes.flatMap((r, i) => one(r, i, sector, { unmade }));
   if (out.length) return out;
-  out.push(...markProblems(routes));
+  if (!unmade) out.push(...markProblems(routes));
   if (new Set(routes.map((r) => r.font)).size < MIN_FONTS) {
     out.push(`fewer than ${MIN_FONTS} different faces`);
   }
   for (const r of routes) {
-    if (earlierMarks.includes(r.mark)) {
+    if (!unmade && earlierMarks.includes(r.mark)) {
       out.push(`${r.mark} was in the first set`);
     }
   }
@@ -185,7 +189,8 @@ export function routeProblems(routes, earlierMarks = [], sector) {
     }
   }
   // asked last, so that a set's own faults are told with them
-  routes.forEach((r, i) => out.push(...pantoneProblems(r)
+  // the colours of a mark are known only once it is made
+  if (!unmade) routes.forEach((r, i) => out.push(...pantoneProblems(r)
     .map((p) => `route ${i + 1}: ${p}`)));
   return out;
 }
@@ -275,7 +280,7 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
       + 'picture request (5be)'] };
   }
   let notes = [];
-  for (let n = 0; n < 3; n++) {
+  for (let n = 0; n < ROUNDS.words; n++) {
     const task = routesTask(brief, set, earlier, sector)
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
     const drafts = parseRoutes(await ask(task, SYSTEM));
@@ -283,10 +288,14 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
     notes = await ideaSetProblems(drafts, sector,
       { en: name, ar: nameAr });
     if (notes.length) continue;
+    notes = routeProblems(drafts.map((r) => ({ ...r, symbol: undefined,
+      mark: 'symbol' })), earlier, sector, { unmade: true });
+    if (notes.length) continue;
     const made = await symbolsFor(drafts, { symbols, sector,
       names: { en: name, ar: nameAr } });
     if (!made.ok) return { ok: false, set, problems: made.faults };
     const routes = made.routes;
+    // pictures are paid for once a set: what is wrong now ends it
     notes = routeProblems(routes, earlier, sector);
     if (notes.length === 0 || onlyPantone(notes)) {
       return { ok: true, set, routes: routes.map((r, i) => ({
@@ -294,6 +303,7 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
         svg: drawRoute(r, name),
         ...(sector === undefined ? {} : { sector }) })) };
     }
+    break;
   }
   return { ok: false, set, problems: notes };
 }
