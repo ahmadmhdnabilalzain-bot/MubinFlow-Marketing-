@@ -2704,3 +2704,27 @@ replaced is left out. The full entry is in LEDGER.md
   reviewed, before the picture is paid. The same five concepts are pictured
   again; he sees old and new prompts and pictures side by side. The pick of 5bp
   waits until he has seen them; nothing is built from it before.
+- 5br: a draft is held to the rules by an agent that reads the service's whole
+  pool section line by line and judges by meaning; a word found by code is only
+  a note to it, never a reason to drop, and a mend is made for every client,
+  never one case.
+- 5bs: a screen shown for a product is chosen by an agent because a stranger
+  would know from it what the product does, never a near-empty crop; and a
+  website concept names what the visitor can do in its opening and what then
+  moves. On mubinflow.ae each panel is pressed and the visitor goes in through
+  its screen to that product.
+- 5bt: the opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary laptop and
+  phone before the rest of the site is built.
+- 5bu: after the client's pick no step asks or waits for the client's ideas;
+  every choice still open is made by a named agent, from the brief, the pick and
+  the pool, with its reason on record; the depth of 5bb is chosen with the pick.
+- 5bv: before the concepts, the account manager gets from each client the real
+  material its kind of business must show (for an app, its screens), by asking,
+  or by capturing what is public with the client's yes; it is checked, filed on
+  the order and used; what is missing is asked for again by name, and never
+  invented.
+- 5bw: an interview is worked out from what the finished work and its later
+  steps need, for this client, never from a list by kind of business; it looks
+  before it asks, and ends when an agent who reads only the brief has nothing
+  left to guess; every step has a tool its agent can reach, checked by code.

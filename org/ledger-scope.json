@@ -1266,7 +1266,13 @@
   "5bo": "lead",
   "5bf": "all",
   "5bp": "lead",
-  "5bq": "all"
+  "5bq": "all",
+  "5br": "all",
+  "5bs": "all",
+  "5bt": "lead",
+  "5bu": "all",
+  "5bv": "all",
+  "5bw": "all"
  },
  "card": {
   "3g": [
@@ -2395,6 +2401,26 @@
   "5bq": [
    "An agent writes every picture prompt from the maker's guide, and",
    "it is reviewed, before the picture is paid. Code never writes it."
+  ],
+  "5br": [
+   "The rule check is an agent reading the whole pool section by",
+   "meaning. One word found by code never drops a draft."
+  ],
+  "5bs": [
+   "A product's screen must show a stranger what it does, never a bare",
+   "crop; a site concept names what the visitor does and what moves."
+  ],
+  "5bu": [
+   "After the client's pick never ask or wait for their ideas: decide",
+   "from the brief, the pick and the pool, and record the reason."
+  ],
+  "5bv": [
+   "Get the client's real material before concepts (an app: its real",
+   "screens): ask, or capture public pages with a yes; never invent."
+  ],
+  "5bw": [
+   "Work out what to ask from what the finished work needs, for this",
+   "client; look first; done when a stranger has nothing to guess."
   ]
  },
  "more": {
@@ -4191,6 +4217,7 @@
   "4ap": "the same bar stands in the card of 4qo, for every agent",
   "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
-  "5bp": "one order's pick and the check of its round"
+  "5bp": "one order's pick and the check of its round",
+  "5bt": "one order: the lead carries it to the own-site session"
  }
 }

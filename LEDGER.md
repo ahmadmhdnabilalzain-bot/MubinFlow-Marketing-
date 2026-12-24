@@ -5187,3 +5187,68 @@ The owner's words are in
   picture is paid. The same five concepts are pictured again; he sees old
   and new prompts and pictures side by side. The pick of 5bp waits until
   he has seen them; nothing is built from it before.
+- **5br** (2026-12-24) Owner, on the rule check that dropped ideas for a
+  word: "It doesn't have to be that sharp. It has to be by meaning. So
+  just because the word live is there, that is not an enough excuse to
+  exclude a full section. So I said I don't want this to go by code
+  straight away. We already splitted the pool as per what you confirmed
+  to me earlier by services ... even if the agent will actually go through
+  whatever is in there as a whole section and read it line by line, it
+  would be better than just excluding stuff from a single word". And:
+  "they have to be fixed permanently". Rule: a draft is held to the rules
+  by an agent that reads the service's whole pool section line by line
+  and judges by meaning; a word found by code is only a note to it, never
+  a reason to drop, and a mend is made for every client, never one case.
+- **5bs** (2026-12-24) Owner, having seen old against new: "I like concept
+  one. Still, it's my favorite concept out of them all." On its screens:
+  "is not the right picture, honestly ... there are many screenshots that
+  can be taken from the system or stuff like that that would represent the
+  system in a better way than just saying your work and one loader bar and
+  that's it". On its movement: "I'm gonna bring in my mouse and press on
+  any of those apps and it will be like a walk in, like it's zooming in
+  inside the screen ... as if I'm entering inside. That sort of effect
+  would be really nice", and "we don't do just pictures. There need to be
+  an animation". Concept 2 is fine too. Rule: a screen shown for a
+  product is chosen by an agent because a stranger would know from it
+  what the product does, never a near-empty crop; and a website concept
+  names what the visitor can do in its opening and what then moves. On
+  mubinflow.ae each panel is pressed and the visitor goes in through its
+  screen to that product.
+- **5bt** (2026-12-24) Owner, asked which of the three depths of 5bb
+  mubinflow.ae uses, with the difference explained: "live 3d". Rule: the
+  opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary
+  laptop and phone before the rest of the site is built.
+- **5bu** (2026-12-24) Owner: "I was the one who told you about the 3D.
+  Customers will not be chatting with you that far because at that part
+  already you would have taken the payments from them, and then the agents
+  will continue the rest of the process till they deliver the website ...
+  they have collected all the information they want, they showed the
+  concept, the client selected. So after that, it's purely the agents
+  working with each other. So definitely, this has to be thought of and
+  programmed properly with the right steps." Rule: after the client's
+  pick no step asks or waits for the client's ideas; every choice still
+  open is made by a named agent, from the brief, the pick and the pool,
+  with its reason on record; the depth of 5bb is chosen with the pick.
+- **5bv** (2026-12-24) Owner, on another tech company as the client: "Are
+  you sure the agent would have asked him for actual screenshots of the app
+  itself? If he doesn't, would the agent be able to access his app and take
+  screenshots? As I said, the agents need to know what to ask and how to
+  act and everything because I'm not gonna be there. It's fully automated."
+  Rule: before the concepts, the account manager gets from each client the
+  real material its kind of business must show (for an app, its screens),
+  by asking, or by capturing what is public with the client's yes; it is
+  checked, filed on the order and used; what is missing is asked for again
+  by name, and never invented.
+- **5bw** (2026-12-24) Owner: "It's not only about a tech company. You have
+  to generalize. I cannot keep on giving you example by example ... Every
+  client will be different. Every business will be different. So how would
+  the agent actually figure out what he needs to ask? And how will he
+  react? How he will take actions? What tools he has to actually go and
+  take screenshots and stuff like that? Is there any missing tool? These
+  are stuff you really need to confirm. And if they're not there, you need
+  to build them." Rule: an interview is worked out from what the finished
+  work and its later steps need, for this client, never from a list by
+  kind of business; it looks before it asks, and ends when an agent who
+  reads only the brief has nothing left to guess; every step has a tool
+  its agent can reach, checked by code.

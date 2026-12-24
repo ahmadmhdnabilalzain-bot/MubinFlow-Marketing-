@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -16984,6 +16984,22 @@
    "words": [
     "\"We do not reply to comments or DMs in this service ",
     "(4uo).\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/pool-scope-allow/part-07.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Fix by syncing feed and store on a schedule at least ",
+    "daily\" ⏎ \"Large catalogue with price changes: scheduled ",
+    "feed fetch at least\""
    ],
    "check": "review",
    "reasonKey": "guidance",

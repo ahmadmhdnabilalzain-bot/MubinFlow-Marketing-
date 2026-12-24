@@ -1297,5 +1297,89 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5br",
+  "grade": "partial",
+  "unit": "w-meaning-check",
+  "plan": [
+   "An agent reads the whole section and judges by meaning;",
+   "a test fails when a word alone drops a draft."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bs",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "An agent picks each screen by what it tells a stranger; the",
+   "opening's panels are pressed and entered; tests on each."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bt",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "File the choice on the order; the build refuses another depth",
+   "for it; the owner tries the opening on laptop and phone."
+  ],
+  "files": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bu",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The depth is chosen with the pick; a test fails on a step after",
+   "the pick that asks the client; blind runs prove the plan alone."
+  ],
+  "files": [
+   "tools/lib/card-path.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bv",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "The interview asks by kind of business, files what comes and",
+   "captures public pages; concepts wait for it; tests on each."
+  ],
+  "files": [
+   "org/intake/website.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bw",
+  "grade": "partial",
+  "unit": "w-agent-tools",
+  "plan": [
+   "A needs list worked backwards and a stranger's check; a table of",
+   "steps and tools that fails on a step with no reachable tool."
+  ],
+  "files": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
