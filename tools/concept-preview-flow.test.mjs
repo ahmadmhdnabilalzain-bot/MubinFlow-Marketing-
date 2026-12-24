@@ -356,3 +356,29 @@ test('am-36: preflight holds every concept while judging is held for '
   const ok = await withHold(order.orderId, true, pre);
   assert.match(ok.out, /PREFLIGHT concept-preview: 5 of 5 ready/);
 });
+
+// the chain wire of the previews (5cm): a loose one lets the planted
+// case through to a picture
+const chainModel = (anyFirm) => async ({ task }) => ({ text: JSON.stringify(
+  task.includes('file a short strategy') ? { objective: 'they enquire',
+    pillars: [{ pillar: 'Fit', purpose: 'p', proofSources: ['none'],
+      formats: ['page'], topics: ['t'], constraints: ['none'] }],
+    notMaking: [{ item: 'a laptop on a desk', reason: 'any firm' }],
+    rivals: { allShow: ['laptops'], weDoNot: 'no laptop' }, plain: {} }
+    : { follows: true, anyFirm, why: anyFirm ? 'any firm' : '' }) });
+
+test('a concept that follows its strategy gets its picture', async () => {
+  const f = await filed('previews-chain');
+  const k = fakes(f.ids);
+  const pv = await realMake(f, k, { chainAsk: chainModel(false) });
+  assert.match(pv.out, /5 of 5 passed/);
+  assert.equal(k.seen.image, 5);
+});
+
+test('planted: concepts any firm could carry reach no picture', async () => {
+  const f = await filed('previews-generic');
+  const k = fakes(f.ids);
+  const pv = await realMake(f, k, { chainAsk: chainModel(true) });
+  assert.equal(k.seen.image, 0, pv.out);
+  assert.match(pv.out, /any business of the trade/);
+});

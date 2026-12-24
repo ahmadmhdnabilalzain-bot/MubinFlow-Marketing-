@@ -7,20 +7,37 @@ import path from 'node:path';
 import { runWire, wireConfig } from './concept-wire.mjs';
 import { briefChain } from './brief-chain.mjs';
 import { claudeAsk } from './claude-ask.mjs';
-import { withUsage } from './usage.mjs';
+import { jobDir, withUsage } from './usage.mjs';
+import { contextParts } from './order-context.mjs';
 import { wireCtx } from './concept-wire-ctx.mjs';
 import { json } from './make-util.mjs';
 
 /** The strategy and its judge for a website order (5cm). */
-async function websiteChain(deps, job, dir) {
+async function websiteChain(deps, job, dir, filedAt) {
   const { chainSeats } = await import('./social-chain-seats.mjs');
-  return briefChain({ dir, service: 'website',
+  return briefChain({ dir, jobDir: filedAt, service: 'website',
     seats: chainSeats(deps.chainAsk ?? claudeAsk),
     // the strategist is handed the strategy's pages (5cm)
     metered: (step, role, fn) => withUsage({ job, step, role,
       service: 'website', root: deps.jobsRoot,
       ...(role === 'marketing-strategist' ? { actions: ['strategy'] }
         : {}) }, fn) });
+}
+
+/** The check of one concept before its preview picture (5cm): judged
+ * against the order's filed strategy and filed under the job folder,
+ * where the media gateway reads it. */
+export async function previewChain(deps, order, job, dir) {
+  // a test's own writer or picture maker brings its own chain model,
+  // never a paid one
+  if ((deps.ask || deps.image || deps.previewOne) && !deps.chainAsk) {
+    return undefined;
+  }
+  const chain = await websiteChain(deps, job, dir,
+    jobDir(deps.jobsRoot, job));
+  await chain.above(contextParts(order).brief, order.sector);
+  return (c) => chain.faults(c.id, { headline: c.headline,
+    message: c.message }, { hero: c.heroTreatment, layout: c.layout });
 }
 
 /** The wire for this order: `{ cfg, ctx, wire }`; `wire.ok` is false

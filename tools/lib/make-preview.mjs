@@ -29,6 +29,8 @@ import { limitsOf } from './spend-rule.mjs';
 import { jobDir, readUsage, withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { JUDGE, WRITER, writerModel, writerTask } from './preview-prompt.mjs';
+import { previewChain } from './concept-wire-run.mjs';
+import { withActions } from './actions.mjs';
 import { imageSeam, previewOne } from './preview-run.mjs';
 import {
   PREVIEW, previewOf, recordOf, supersedePreview, tmpDir,
@@ -115,6 +117,15 @@ async function factsOf(w, order, opts, deps, model) {
       : { wordmarkOf: (c) => wordmarkFile(order, opts, c) }) };
 }
 
+/** `one`, behind the concept's chain (5cm): a concept that does not
+ * follow is held before a picture, and a picture is made under its id. */
+const chained = (check, one) => (check ? async (c, i, d) => {
+  const why = await check(c);
+  if (why.length) throw new Error(`refused before any picture: ${
+    why.join('; ')}`);
+  return withActions({ pieceId: c.id }, () => one(c, i, d));
+} : one);
+
 /** One concept, never stopping the run: a failure holds that concept. */
 async function safely(c, i, d, one) {
   try { return await one(c, i, d); } catch (e) {
@@ -173,6 +184,8 @@ export async function makePreview(w, fileName, order, life, deps) {
   console.log(costLine(est));
   const started = uae(Date.now());
   const rows = [];
+  const behind = chained(await previewChain(deps, order, i.job, i.docs),
+    one);
   // The concepts run side by side (default 5); one ledger holds what
   // they have spent together, for the order's spend rule.
   const size = sizeOf(deps.concurrency ?? opts.concurrency);
@@ -180,7 +193,7 @@ export async function makePreview(w, fileName, order, life, deps) {
   const run = { ...i, ledger: { cost: 0 },
     noticeMicros: Math.round(3 * est.base * 1e6) };
   try {
-    rows.push(...await runPool(five, size, (c) => safely(c, run, d, one),
+    rows.push(...await runPool(five, size, (c) => safely(c, run, d, behind),
       progress));
   } finally { fs.rmSync(i.tmp, { recursive: true, force: true }); }
   const cost = runCost(rows, i, started);
