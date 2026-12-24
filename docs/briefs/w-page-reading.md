@@ -2,6 +2,7 @@
 
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 Read `CLAUDE.md` ("Worker", "Everyone"). The message that started you
 gives your list of pages and your branch. Searching for words has been
 tried and misses a rule broken in other words: here every page of your
