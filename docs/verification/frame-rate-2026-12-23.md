@@ -111,3 +111,15 @@ Chromium with its own frame limit switched off: the governor, an exported
 look, an exported background effect and an embed asked for 120 each draw
 at most 62 a second. `node --test tools/step-down.test.mjs`: after slow
 frames the layer stack and the cloth draw smaller pictures.
+
+## The built page again, after this round
+
+`node --import tsx tools/live/frame-rate/pages.mjs <out>`, run while the
+test suites were loading the container, so its rates are lower than
+above: the real run held the page (no graphics card); with the renderer
+probe replaced it refused 9 captures (desktop first screens at 4.9 to 6.1
+new frames a second); governed 57 a second against 58 raw; share 0.42
+after slow frames; the 24 film passed as cinematic and as film, was
+refused as animation and with no class.
+
+Not measured here: a host with a graphics card, and real phones.
