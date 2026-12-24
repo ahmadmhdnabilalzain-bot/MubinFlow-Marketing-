@@ -118,7 +118,7 @@ product-motion templates) [S81][S82]:
 3. Time the sound with the picture before the render; leave one beat of
    silence on purpose.
 4. Check the first and last frame of each beat against the design block;
-   check every word; play once with the picture off.
+   check every word; have the listening tool hear the sound alone.
 5. Redo one beat, not the whole piece.
 
 ## Choosing
