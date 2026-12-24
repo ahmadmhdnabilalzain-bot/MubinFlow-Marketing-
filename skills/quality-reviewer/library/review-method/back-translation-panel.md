@@ -69,60 +69,48 @@ translation reads well" says the English read well.
 
 ## 3. The reader panel
 
-Who: five to eight readers who are the line's audience (Arabic readers
-living in the UAE, in the age and spoken-register range the brief names),
-none of whom made or has seen the English [judgment]. For a general public
-line, mix those who read Arabic daily with those who mostly read English.
+Who: the blind reader panel of
+[automated review](../../../../docs/standards/automated-review.md):
+three model readers who read every word apart from each other and see
+only the piece, its audience and channel. No person reads or checks
+Arabic.
 
-Each reader, alone, silent first: reads the line, then answers:
-1. Say it in your own words (a paraphrase, spoken or written).
-2. Mark any word or phrase that is strange, stiff or unclear.
-3. How would you describe the voice: warm, formal, cold, pushy, funny?
-4. Would you say it like this? What would you change?
+1. The Arabic editor reader: spelling, grammar, brand sheet.
+2. The Gulf reader: register, dialect, address, sensitivity.
+3. A back-translation reader that sees only the Arabic and writes the
+   English meaning; a fourth call compares it with the brief's intent
+   and marks drift.
 
-Score the paraphrase against the source line: equal, shifted, wrong, as
-above. Count readers who marked each place.
-
-Rule of reading [judgment]:
-- Two or more readers marking the same place: a finding.
-- A paraphrase that shifts the meaning for two or more readers: the line is
-  unclear, whatever the translator intended.
-- One reader's mark: a note; do not rewrite on one voice.
-- Readers' suggested rewrites are material for the editor, never the
+Rule of reading:
+- The piece passes only when all three pass and there is no drift.
+- Any `failed` or `unsure` goes back to the writer: at most 2 rewrite
+  rounds, then the piece is refused with the findings.
+- Readers' suggested rewrites are material for the writer, never the
   fix itself.
 
-What the panel size can say: with five readers, five clean passes support
-"no common fault found" and not "the line is fine for the market". A clean
-5 of 5 leaves the plausible faulty share up to about 45 per cent in 95
-cases of 100 (the one-sided bound, 1 minus 0.05 to the power 1 over 5)
-[judgment, arithmetic]. For a decision that matters, widen the panel or
-accept the limit in writing.
-
-Agreement between readers is read as in [judge
-calibration](../../frameworks/judge-calibration.md). A panel in which half
-the readers pass and half fail a line needs a fourth reader and a look at
-whether the line is for two audiences.
+What the panel can say: three clean passes support "no common fault
+found" and not "the line is fine for the market" [judgment]. The
+readers are models: say so in the record.
 
 ## 4. The record
 
 Write per line: source id, forward text, back text, score, panel marks,
 decision (keep, change, reconcile) and the changed text with the score of
-its re-test. Keep the readers' paraphrases; they are the evidence that
-the line was understood. Names of readers are not kept in the record; the
-count and their profile are.
+its re-test. Keep the readers' findings and the back-translation; they are
+the evidence that the line was understood.
 
 ## 5. Choosing
 
 - **Legal, price, health or regulator lines in two languages:**
   back-translation by an independent second translator, a full score of
-  every line, and a human bilingual read. The cost of a 0 is high.
+  every line, and the panel. The cost of a 0 is high.
 - **A campaign line or tagline:** panel first (tone and feel), then a
   back-translation of the idea in one sentence, not word for word.
 - **A page of body copy:** a sample by the plan, back-translation on the
   numbers, names and claims in full, a panel read on the opening and the
   call to action.
-- **A caption or a story with a one-day life:** a single bilingual read
-  and the lint; a panel is not worth the delay.
+- **A caption or a story with a one-day life:** the lint and the panel,
+  which runs in minutes.
 - **A line in one language only, with no source text:** no back-
   translation; a panel and a register read
   ([register rubric](gulf-register-rubric.md)).
