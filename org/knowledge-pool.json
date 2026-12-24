@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249853
+   "bytes": 11249852
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128971
+   "bytes": 6128970
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10524189
+   "bytes": 10524188
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565772
+   "bytes": 6565771
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168686
+   "bytes": 11168685
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173917
+   "bytes": 10173916
   },
   "website/order-steps": {
    "files": 61,
@@ -32852,9 +32852,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "2288704452a03d40",
+     "3e99cdfded0186ec",
      "craft",
-     9154
+     9153
     ],
     "attempt-budget.md": [
      "The attempt budget",

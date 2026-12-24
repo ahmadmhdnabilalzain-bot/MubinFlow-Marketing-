@@ -92,7 +92,7 @@ piece, with its steps, worst case, route table and evidence.
   check requests, judge results from analysis, write the sheet.
 - Prepared for the client to release (release level, LEDGER 4a):
   anything public, any real person's likeness or voice, any
-  request the engine flags,  any generated piece going out
+  request the engine flags, any generated piece going out
   under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
   or logos; clone a real voice; use a real person's face without consent on
