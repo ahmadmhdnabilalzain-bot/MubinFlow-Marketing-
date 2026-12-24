@@ -55,3 +55,11 @@ test('with a baseline, a stand-in review is scored from the list',
     assert.deepEqual(got.baseline.A.faults, ['Opening is a list']);
     assert.equal(got.baseline.A.points, 8);
   });
+
+test('an answer wrapped over lines is read whole', () => {
+  const said = '## A\n1: mended\n2: mended\nNEW: "We are the best in\n'
+    + '  town."\n  | rule: no unproven claim';
+  const [r] = verdictsOf(said, pages, base);
+  assert.equal(r.added.length, 1);
+  assert.equal(r.score, 92);
+});
