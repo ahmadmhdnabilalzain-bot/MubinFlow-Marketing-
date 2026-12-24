@@ -48,7 +48,8 @@ describe("a post cannot publish without its approval (production "
   const bytes = (s: string) => new TextEncoder().encode(s);
   it("sends nothing without the approval, for another file, from a "
     + "stranger, or unpaid; sends once approved and paid", async () => {
-    const [spec] = await planPackage("twice-a-week", writer);
+    const [spec] = await planPackage("twice-a-week", writer, {},
+        ["x"], ["en", "ar"]);
     const file = bytes("the picture");
     const cover = spec!.kind === "reel" || spec!.kind === "motion"
       ? bytes("the cover") : null;

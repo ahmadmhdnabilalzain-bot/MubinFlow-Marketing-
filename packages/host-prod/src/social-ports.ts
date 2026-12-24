@@ -120,7 +120,7 @@ export function briefOfBook(h: ProdHost) {
         + "language they want; ask before any work starts");
     }
     // a dialect asked for goes to the writer, which holds (5bf)
-    const dialect = await socialDialect(h.ports.store, c, o);
+    const dialect = await socialDialect(h.ports.store, forms, c, o);
     return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
         ...(asked ? { languages: asked } : {}),

@@ -41,8 +41,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
      are drawn by the team or generated; never taken from a site.
    - Done when: the object holds its look at pixel ratio 1.5 on a
      mid phone at 30 frames a second or better.
-4. **Instanced particles.** Petals, dust or cubes as one
-   `InstancedMesh` of very small meshes (a few kilobytes), moved by
+4. **Instanced particles.** Dust or petals over a real picture as one
+   `InstancedMesh` of very small supplied meshes (a few kilobytes), moved by
    a vertex shader or a per-frame matrix update.
    - Tool: three.js `InstancedMesh`; count capped per tier.
    - Done when: draw calls stay at 30 or fewer and the count halves
@@ -124,7 +124,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
   unrelated blocks; separate small scenes, or video.
 - **Matcap or one small environment map**: a glossy hero object on a
   phone. Does not fit a scene where light must move or cast shadows.
-- **Instanced particles**: dust, petals, cubes; cap the count per tier.
+- **Instanced particles**: dust or petals over a picture; cap the count.
   Not for ten objects: a plain mesh is simpler.
 - **Noise-mask wipe**: a state change between two images; the CSS
   `mask-image` version when the browser list or budget forbids a shader.

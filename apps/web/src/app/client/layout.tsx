@@ -18,7 +18,7 @@ export default async function ClientLayout({ children }:
   const labels = { open: t("open"), title: t("title"), stuck: t("stuck"),
     complaint: t("complaint"), words: t("words"), send: t("send"),
     sent: agent("sent"),
-    assisted: t("assisted"), failed: t("failed"),
+    failed: t("failed"),
     card: refusal("card-number-refused"), lang };
   return <Shell kit seat={seat} home="/client" account="/client/account"
     nav={<DesktopNav />} bell={<Bell lang={lang} />}>

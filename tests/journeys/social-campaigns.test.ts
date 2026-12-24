@@ -84,7 +84,8 @@ describe("scheduling that exists", () => {
   };
   it("schedules a paid, approved piece at its Gulf time, and confirms",
     async () => {
-      const [spec] = await planPackage("twice-a-week", writer);
+      const [spec] = await planPackage("twice-a-week", writer, {},
+        ["x"], ["en", "ar"]);
       const p = pieceOf(spec!, "instagram");
       const { c, seams, log } = rig();
       const slot = periodSlots(PERIOD, 1)[0]!;
@@ -95,7 +96,8 @@ describe("scheduling that exists", () => {
       void confirmPublished;
     });
   it("refuses an unpaid period and an unapproved file", async () => {
-    const [spec] = await planPackage("twice-a-week", writer);
+    const [spec] = await planPackage("twice-a-week", writer, {},
+        ["x"], ["en", "ar"]);
     const p = pieceOf(spec!, "instagram");
     const slot = periodSlots(PERIOD, 1)[0]!;
     const unpaid = rig({ periodPaid: async () => false });

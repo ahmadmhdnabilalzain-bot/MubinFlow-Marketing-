@@ -24,7 +24,8 @@ export async function lettered(route, names, { letter, about }) {
   const out = {};
   for (const [l, face] of [['en', route.font], ['ar', 'arabic']]) {
     if (!names[l]) continue;
-    const got = await letter({ name: names[l], face, about });
+    const got = await letter({ name: names[l], face, about,
+      symbol: route.symbol?.master?.d });
     if (!got.ok) return { ok: false, faults: got.faults };
     out[l] = got.lettering;
   }

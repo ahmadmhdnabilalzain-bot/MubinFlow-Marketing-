@@ -22,6 +22,7 @@
    "music-sound"
   ],
   "tools/lib/website-makers.mjs": ["picture-place", "picture-product"],
+  "tools/lib/motion-write.mjs": ["motion-script"],
   "tools/lib/website-build-maker.mjs": [
    "page-layout",
    "web-copy",

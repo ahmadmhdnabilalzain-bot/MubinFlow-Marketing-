@@ -31,7 +31,7 @@ async function addSound(video: string, out: string, dur: number,
 
 /** Renders (or finds) one shot; returns the file. */
 export async function shot(name: string, look: Partial<Look>,
-  sound: Sound = null, fps = 30): Promise<string> {
+  sound: Sound = null, fps: 24 | 30 | 60 = 30): Promise<string> {
   const key = crypto.createHash("sha1").update(JSON.stringify(
     [look, sound, name, fps, 2])).digest("hex").slice(0, 10);
   const out = path.join(CACHE, `${name}-${key}.mp4`);

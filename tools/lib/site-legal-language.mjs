@@ -53,7 +53,7 @@ async function pageChanges(ctx, f, page, text) {
     step: `legal-language-${page}`, system: RULES, facts: f,
     task: JSON.stringify(filed) }, faultsOf(filed));
   return list(said.changes).filter((c) => c.from !== c.to).map((c) =>
-    ({ page, language: 'arabic', from: c.from, to: c.to,
+    ({ page, language: 'ar', from: c.from, to: c.to,
       names: ['plural address'], why: 'language' }));
 }
 

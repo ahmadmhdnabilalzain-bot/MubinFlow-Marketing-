@@ -36707,9 +36707,9 @@
    ]
   },
   {
-   "id": "org/craft-handover.json:411",
+   "id": "org/craft-handover.json:419",
    "file": "org/craft-handover.json",
-   "line": 411,
+   "line": 419,
    "words": [
     "\"skills/media-generation/never-in-a-request.md\","
    ],
@@ -52247,6 +52247,28 @@
   },
   {
    "id": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md:160"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md"
+   ],
+   "line": 160,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
     "eering.md:4"
    ],
@@ -53159,13 +53181,35 @@
   {
    "id": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
-    "ness.md:126"
+    "ness.md:104"
    ],
    "file": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
     "ness.md"
    ],
-   "line": 126,
+   "line": 104,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/healthcare-biotech-well",
+    "ness.md:128"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/healthcare-biotech-well",
+    "ness.md"
+   ],
+   "line": 128,
    "words": [
     "- Never dropped to stock photo and icon boxes."
    ],
@@ -53852,13 +53896,35 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:123"
+    "e-hospitality.md:98"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 123,
+   "line": 98,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/real-estate-architectur",
+    "e-hospitality.md:125"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/real-estate-architectur",
+    "e-hospitality.md"
+   ],
+   "line": 125,
    "words": [
     "- Never dropped to a plain grid. A building, plan or view ",
     "that was not"
@@ -53874,13 +53940,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:124"
+    "e-hospitality.md:126"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 124,
+   "line": 126,
    "words": [
     "supplied is never drawn as real."
    ],
@@ -53895,13 +53961,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:131"
+    "e-hospitality.md:133"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 131,
+   "line": 133,
    "words": [
     "- Body text at least 16 px on a solid backing over ",
     "pictures."
@@ -53947,9 +54013,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:185",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:116",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 185,
+   "line": 116,
+   "words": [
+    "Their libraries are their choice too: we never use GSAP, ",
+    "and we keep"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:187",
+   "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
+   "line": 187,
    "words": [
     "Never dropped to: one video at the top with rows of cards ",
     "below."
@@ -53963,9 +54045,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:198",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:200",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 198,
+   "line": 200,
    "words": [
     "- Body text readable; never draw it across a pale subject ",
     "(O does on phone)."
@@ -53979,9 +54061,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:200",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:202",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 200,
+   "line": 202,
    "words": [
     "once on A); never block a tablet held upright (A does)."
    ],
@@ -54556,9 +54638,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/artis-milky-way.md:305",
+   "id": "skills/taste/library/websites/artis-milky-way.md:306",
    "file": "skills/taste/library/websites/artis-milky-way.md",
-   "line": 305,
+   "line": 306,
    "words": [
     "second, at most eight pictures at a time, and counted with"
    ],
@@ -54571,9 +54653,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/artis-milky-way.md:322",
+   "id": "skills/taste/library/websites/artis-milky-way.md:323",
    "file": "skills/taste/library/websites/artis-milky-way.md",
-   "line": 322,
+   "line": 323,
    "words": [
     "| 17 | the phone menu's motion; what the phone walk never ",
     "reaches |"
@@ -55212,27 +55294,11 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/dior-dioriviera.md:192",
+   "id": "skills/taste/library/websites/dior-dioriviera.md:193",
    "file": "skills/taste/library/websites/dior-dioriviera.md",
-   "line": 192,
+   "line": 193,
    "words": [
     "- Use these as ideas to adapt, never a scene to copy."
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/dior-dioriviera.md:196",
-   "file": "skills/taste/library/websites/dior-dioriviera.md",
-   "line": 196,
-   "words": [
-    "23 December 2026, lane r23. From films; the site was never ",
-    "visited. Sheets"
    ],
    "kinds": "website",
    "check": "review",
@@ -55247,6 +55313,22 @@
    "file": "skills/taste/library/websites/dior-dioriviera.md",
    "line": 197,
    "words": [
+    "23 December 2026, lane r23. From films; the site was never ",
+    "visited. Sheets"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/dior-dioriviera.md:198",
+   "file": "skills/taste/library/websites/dior-dioriviera.md",
+   "line": 198,
+   "words": [
     "were opened at most eight at a time ",
     "(tools/sheets-seen.mjs)."
    ],
@@ -55259,9 +55341,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/dior-dioriviera.md:209",
+   "id": "skills/taste/library/websites/dior-dioriviera.md:210",
    "file": "skills/taste/library/websites/dior-dioriviera.md",
-   "line": 209,
+   "line": 210,
    "words": [
     "23 December 2026. Counted \"from films\", never as visited; ",
     "the site is"
@@ -55759,11 +55841,12 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/general-fusion.md:253",
-   "file": "skills/taste/library/websites/general-fusion.md",
-   "line": 253,
+   "id": "skills/taste/library/websites/google-cloud-healthcare.md:178",
+   "file": "skills/taste/library/websites/google-cloud-healthcare.md",
+   "line": 178,
    "words": [
-    "- Put a frosted band where text must sit over busy film."
+    "- Recipe: a supplied or Blender-made machine, never code ",
+    "primitives (5bc), in"
    ],
    "kinds": "website",
    "check": "review",
@@ -55774,9 +55857,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/google-cloud-healthcare.md:184",
+   "id": "skills/taste/library/websites/google-cloud-healthcare.md:185",
    "file": "skills/taste/library/websites/google-cloud-healthcare.md",
-   "line": 184,
+   "line": 185,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -56227,12 +56310,12 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/igloo-inc.md:298",
+   "id": "skills/taste/library/websites/igloo-inc.md:295",
    "file": "skills/taste/library/websites/igloo-inc.md",
-   "line": 298,
+   "line": 295,
    "words": [
-    "from random letters; wind loop plus effects, played only ",
-    "when a sound control"
+    "round product models; particles that drift over a picture ",
+    "and never form one"
    ],
    "kinds": "website",
    "check": "review",
@@ -56243,9 +56326,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/igloo-inc.md:303",
+   "id": "skills/taste/library/websites/igloo-inc.md:299",
    "file": "skills/taste/library/websites/igloo-inc.md",
-   "line": 303,
+   "line": 299,
+   "words": [
+    "played only when a sound control is pressed. The client ",
+    "supplies product"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/igloo-inc.md:304",
+   "file": "skills/taste/library/websites/igloo-inc.md",
+   "line": 304,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -56258,9 +56357,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/igloo-inc.md:324",
+   "id": "skills/taste/library/websites/igloo-inc.md:325",
    "file": "skills/taste/library/websites/igloo-inc.md",
-   "line": 324,
+   "line": 325,
    "words": [
     "The main walk and the phone walk opened again in full, at ",
     "most eight at"
@@ -56274,9 +56373,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/igloo-inc.md:358",
+   "id": "skills/taste/library/websites/igloo-inc.md:359",
    "file": "skills/taste/library/websites/igloo-inc.md",
-   "line": 358,
+   "line": 359,
    "words": [
     "The main walk and the phone walk were opened in full, at ",
     "most eight at"
@@ -56327,7 +56426,7 @@
    "line": 265,
    "words": [
     "- A site people must complete a task on (hospital, ",
-    "authority, bank):"
+    "authority, bank): the Gulf"
    ],
    "kinds": "website",
    "check": "review",
@@ -56415,9 +56514,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/kombu.md:286",
+   "id": "skills/taste/library/websites/kombu.md:287",
    "file": "skills/taste/library/websites/kombu.md",
-   "line": 286,
+   "line": 287,
    "words": [
     "- A filled cart and checkout: the cart panel never loaded, ",
     "and nothing may"
@@ -56899,9 +56998,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/moncler-mondogenius.md:152",
+   "id": "skills/taste/library/websites/moncler-mondogenius.md:153",
    "file": "skills/taste/library/websites/moncler-mondogenius.md",
-   "line": 152,
+   "line": 153,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -56914,9 +57013,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/moncler-mondogenius.md:157",
+   "id": "skills/taste/library/websites/moncler-mondogenius.md:158",
    "file": "skills/taste/library/websites/moncler-mondogenius.md",
-   "line": 157,
+   "line": 158,
    "words": [
     "were opened at most eight at a time ",
     "(tools/sheets-seen.mjs)."
@@ -57008,12 +57107,11 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/monet-100.md:381",
+   "id": "skills/taste/library/websites/monet-100.md:382",
    "file": "skills/taste/library/websites/monet-100.md",
-   "line": 381,
+   "line": 382,
    "words": [
-    "word-by-word reveal over them; one ambient loop that plays ",
-    "only when its"
+    "ambient loop that plays only when its switch is pressed."
    ],
    "kinds": "website",
    "check": "review",
@@ -57085,9 +57183,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/montfort.md:426",
+   "id": "skills/taste/library/websites/montfort.md:427",
    "file": "skills/taste/library/websites/montfort.md",
-   "line": 426,
+   "line": 427,
    "words": [
     "- An idea to adapt, never a scene to copy."
    ],
@@ -57132,9 +57230,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/navigate.md:170",
+   "id": "skills/taste/library/websites/navigate.md:171",
    "file": "skills/taste/library/websites/navigate.md",
-   "line": 170,
+   "line": 171,
    "words": [
     "- Client must supply: brand colours, what the character ",
     "may say, real"
@@ -57148,9 +57246,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/navigate.md:176",
+   "id": "skills/taste/library/websites/navigate.md:177",
    "file": "skills/taste/library/websites/navigate.md",
-   "line": 176,
+   "line": 177,
    "words": [
     "- Do not promise 3D that the reference does not show."
    ],
@@ -57163,9 +57261,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/navigate.md:186",
+   "id": "skills/taste/library/websites/navigate.md:187",
    "file": "skills/taste/library/websites/navigate.md",
-   "line": 186,
+   "line": 187,
    "words": [
     "- An earlier viewing of a studio film was never stored, so ",
     "nothing from"
@@ -57256,9 +57354,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/on-energy.md:465",
+   "id": "skills/taste/library/websites/on-energy.md:466",
    "file": "skills/taste/library/websites/on-energy.md",
-   "line": 465,
+   "line": 466,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -57276,6 +57374,21 @@
    "line": 46,
    "words": [
     "way a sustainability page never is."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/one-grain.md:57",
+   "file": "skills/taste/library/websites/one-grain.md",
+   "line": 57,
+   "words": [
+    "render, never drawn by code (5bc)."
    ],
    "kinds": "website",
    "check": "review",
@@ -57400,6 +57513,22 @@
    "line": 208,
    "words": [
     "Ours plays only when one is pressed."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/pendereckis-garden.md:281",
+   "file": "skills/taste/library/websites/pendereckis-garden.md",
+   "line": 281,
+   "words": [
+    "- Recipe: phone photogrammetry to a textured model ",
+    "rendered in Blender, never"
    ],
    "kinds": "website",
    "check": "review",
@@ -57736,29 +57865,10 @@
   {
    "id": [
     "skills/taste/library/websites/sea-shepherd-no-fishing-ne",
-    "t.md:342"
+    "t.md:367"
    ],
    "file": "skills/taste/library/websites/sea-shepherd-no-fishing-net.md",
-   "line": 342,
-   "words": [
-    "clears more sand. Film only if they have their own ",
-    "footage."
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": [
-    "skills/taste/library/websites/sea-shepherd-no-fishing-ne",
-    "t.md:366"
-   ],
-   "file": "skills/taste/library/websites/sea-shepherd-no-fishing-net.md",
-   "line": 366,
+   "line": 367,
    "words": [
     "- Play Film in \"the project\": its button was hovered, ",
     "never pressed."
@@ -57772,9 +57882,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/seed.md:304",
+   "id": "skills/taste/library/websites/seed.md:305",
    "file": "skills/taste/library/websites/seed.md",
-   "line": 304,
+   "line": 305,
    "words": [
     "- Never carry a health claim over; it must come from the ",
     "client and be"
@@ -57788,9 +57898,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/seed.md:306",
+   "id": "skills/taste/library/websites/seed.md:307",
    "file": "skills/taste/library/websites/seed.md",
-   "line": 306,
+   "line": 307,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -57849,9 +57959,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/siena-film.md:282",
+   "id": "skills/taste/library/websites/siena-film.md:283",
    "file": "skills/taste/library/websites/siena-film.md",
-   "line": 282,
+   "line": 283,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -57864,9 +57974,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/siena-film.md:301",
+   "id": "skills/taste/library/websites/siena-film.md:302",
    "file": "skills/taste/library/websites/siena-film.md",
-   "line": 301,
+   "line": 302,
    "words": [
     "of 8, each count with its sound picture. All opened by ",
     "worker r3, at most"
@@ -57886,6 +57996,21 @@
    "words": [
     "- The intro can be skipped, so the show never blocks an ",
     "investor in a hurry."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/simetra-bio.md:65",
+   "file": "skills/taste/library/websites/simetra-bio.md",
+   "line": 65,
+   "words": [
+    "them and never form the picture (5bc)."
    ],
    "kinds": "website",
    "check": "review",
@@ -57944,11 +58069,27 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/springs.md:258",
+   "id": "skills/taste/library/websites/springs.md:257",
    "file": "skills/taste/library/websites/springs.md",
-   "line": 258,
+   "line": 257,
    "words": [
     "- Use these as ideas to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/springs.md:261",
+   "file": "skills/taste/library/websites/springs.md",
+   "line": 261,
+   "words": [
+    "23 December 2026, lane r23. From films; the site was never ",
+    "visited. Sheets"
    ],
    "kinds": "website",
    "check": "review",
@@ -57963,22 +58104,6 @@
    "file": "skills/taste/library/websites/springs.md",
    "line": 262,
    "words": [
-    "23 December 2026, lane r23. From films; the site was never ",
-    "visited. Sheets"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/springs.md:263",
-   "file": "skills/taste/library/websites/springs.md",
-   "line": 263,
-   "words": [
     "were opened at most eight at a time ",
     "(tools/sheets-seen.mjs)."
    ],
@@ -57991,9 +58116,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/springs.md:270",
+   "id": "skills/taste/library/websites/springs.md:269",
    "file": "skills/taste/library/websites/springs.md",
-   "line": 270,
+   "line": 269,
    "words": [
     "What this pass changed: the residences pictures do not ",
     "slide, a hard edge"
@@ -58007,9 +58132,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/springs.md:275",
+   "id": "skills/taste/library/websites/springs.md:274",
    "file": "skills/taste/library/websites/springs.md",
-   "line": 275,
+   "line": 274,
    "words": [
     "23 December 2026. Counted \"from films\", never as visited; ",
     "the site is not to"
@@ -58117,9 +58242,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/star-atlas.md:345",
+   "id": "skills/taste/library/websites/star-atlas.md:346",
    "file": "skills/taste/library/websites/star-atlas.md",
-   "line": 345,
+   "line": 346,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -58498,6 +58623,22 @@
    "words": [
     "1. One startling object that never holds still, against ",
     "pure black."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/zentry.md:357",
+   "file": "skills/taste/library/websites/zentry.md",
+   "line": 357,
+   "words": [
+    "never a shape made in code (5bc); a window card with its ",
+    "own 3D inside that"
    ],
    "kinds": "website",
    "check": "review",

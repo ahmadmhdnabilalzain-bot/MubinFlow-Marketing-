@@ -4,8 +4,10 @@
 import fs from 'node:fs';
 import { CLIENT_APP } from '../lib/site-cta.mjs';
 import { SOURCE } from '../../docs/briefs/site-v3-client/source.js';
-import { briefFixture, copyFixture } from
+import { briefFixture, flatCopy } from
   '../lib/site-build-fixture.mjs';
+import { marketingCopyByLanguage }
+  from '../../packages/contract/src/marketing-website-copy-languages.ts';
 
 const AR = SOURCE.ar;
 const BROKERS = 'MubinFlow - Insurance Brokers';
@@ -253,14 +255,14 @@ function homeKeys(products) {
 
 /** The five-page fixture with the first screen and clean product pages. */
 export function pagesCopyFixture() {
-  const copy = copyFixture();
+  const copy = flatCopy();
   copy.firstScreen = firstScreenFixture();
   copy.contactForm = contactFixture();
   Object.assign(copy, homeKeys([BROKERS, MARKETING]));
   copy.pages = copy.pages.map((p) => signed(CLEAN[p.path]?.(p) ?? p));
   withFaq(copy.pages);
   copy.pages.push(...LEGAL());
-  return copy;
+  return marketingCopyByLanguage(copy);
 }
 
 export { briefFixture };

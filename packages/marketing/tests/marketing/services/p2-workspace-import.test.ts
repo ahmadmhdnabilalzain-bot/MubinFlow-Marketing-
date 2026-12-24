@@ -13,11 +13,20 @@ import { CLIENT, said } from "./m2a-kit";
 import { ask, t9Rig } from "./t9-kit";
 
 type Put = { path: string; bytes: Uint8Array };
+/** The source the fake frame set names. */
+const SOURCE = { ref: "" };
 
 function host(puts: Put[], n = 1): MarketingWorkspaceHost {
   return {
     act: async () => ({ ok: true, n, data: {} }),
     putBytes: async (_c, path, bytes) => {
+      puts.push({ path, bytes });
+      return { ok: true, n, data: { imported: path } };
+    },
+    putFrames: async (_c, path, bytes, held) => {
+      if (!await held(SOURCE.ref)) {
+        return { ok: false, n, code: "refused", message: "no such source" };
+      }
       puts.push({ path, bytes });
       return { ok: true, n, data: { imported: path } };
     },
@@ -126,5 +135,38 @@ describe("site_workspace import", () => {
     const ref = await put(CLIENT, "png", PNG);
     expect(said(ask(await call(env, ref, "a.png"))))
       .toBe("over-quota: this task has made 60 of 60 imports");
+  });
+});
+
+describe("site_workspace import of a frame set", () => {
+  const TAR = new Uint8Array([1, 2, 3]);
+  it("hands the set and its folder over once, its source held",
+    async () => {
+      const puts: Put[] = [];
+      const { env, put } = await rig(puts);
+      SOURCE.ref = await put(CLIENT, "mp4", PNG);
+      const ref = await put(CLIENT, "tar", TAR);
+      const a = ask(await call(env, ref, "public/seq"));
+      expect(a.ok, a.message).toBe(true);
+      expect(puts).toEqual([{ path: "public/seq", bytes: TAR }]);
+    });
+  it.each([
+    ["another client's", "other-client-9", "media"],
+    ["a list, not art", CLIENT, "customer-list"],
+  ] as const)("refuses a source that is %s", async (_n, who, purpose) => {
+    const puts: Put[] = [];
+    const { env, put } = await rig(puts);
+    SOURCE.ref = await put(who, "mp4", PNG, purpose);
+    const ref = await put(CLIENT, "tar", TAR);
+    expect(said(ask(await call(env, ref, "public/seq"))))
+      .toMatch(/^action-refused: no such source/);
+    expect(puts).toEqual([]);
+  });
+  it("refuses another client's set", async () => {
+    const puts: Put[] = [];
+    const { env, put } = await rig(puts);
+    const ref = await put("other-client-9", "tar", TAR);
+    expect(said(ask(await call(env, ref, "public/seq"))))
+      .toMatch(/^other-client/);
   });
 });
