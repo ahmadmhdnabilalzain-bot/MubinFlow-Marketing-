@@ -58,16 +58,13 @@ confirmed it.
 
 1. Delivered as asked: size, ratio, length, resolution.
 2. No text, lettering, logo, watermark or subtitle where none was
-   asked (frames). Portrait video can show subtitles even when not
-   asked. Frames are sampled: a clean sample does not prove the
-   frames between; say so.
-3. Product identity in the sampled frames (a hard rule: a frame in
-   which the product's shape, label or colour is wrong is a failed
-   attempt, product-fidelity.md): shape, colour family and
-   print position match the reference in first, middle and last
-   samples. Fidelity in motion is a viewer or panel item.
+   asked (a still: the picture; video: the watching note). Portrait
+   video can show subtitles even when not asked.
+3. Product identity (a hard rule: a wrong shape, label or colour is a
+   failed attempt, product-fidelity.md): in a still, against the
+   reference; in video, by the watching note, never by frames (4ox).
 4. No real person's likeness without consent on file.
-5. No sampled frame shows a refused or risky element.
+5. No refused or risky element in the still or the watching note.
 6. Speech: the transcript matches the script. A word wrong in the
    transcript is first a question about the sound, not an attempt:
    the transcriber may be wrong. Do not spend an attempt until the
@@ -76,7 +73,7 @@ confirmed it.
    that clips cannot be repaired by gain and fails. Loudness is not
    a gate on a raw generated file: a file that is only too loud or
    too quiet is set in the edit.
-8. Clean space is empty in every sampled frame.
+8. Clean space is empty (still, or the watching note).
 
 ## Layers and craft
 
@@ -87,11 +84,11 @@ confirmed it.
   side-by-side with the named reference pieces (reference-method.md).
   The checklist is the floor under the question, not the answer.
 
-## Step 2: checks the samples can show
+## Step 2: further checks
 
-- Count visible fingers in sampled frames with a hand; an extra or
-  fused finger fails a hero shot.
-- Difference scores and samples: sudden jumps, objects appearing, or
+- Count visible fingers in a still; in video ask the watching note; an
+  extra or fused finger fails a hero shot.
+- Difference scores: sudden jumps, objects appearing, or
   cuts where none were asked.
 - Light and style match the brief's sentence and the series. Exact
   brand colour is not judged on a generated frame.
@@ -105,28 +102,23 @@ in one frame" is not acceptance: the clip must hold for its full
 duration and fit the cut. Each defect names the input that can show
 it; where it is a viewer or panel item the marker says so.
 
-- Geometry, perspective and reflections that disagree (a table edge
-  that bends, a mirror that shows another room): sampled frames show
-  it where it is large; otherwise the viewer or the reader panel.
-- Objects that morph or vanish: compare each sampled frame to the one
-  before and to the plate; a jump in the difference scores marks the
-  frame to inspect; between samples, the viewer or the reader panel.
-- Warping and ghosting (doubled edges, smeared limbs): sampled
-  frames at the edges of moving things; difference scores that stay
-  high show instability; the viewer or the reader panel.
+For video each line below is read from the watching note and the
+code-measured figures, never from frames (4ox). What neither shows is
+`not checked`.
+
+- Geometry, perspective and reflections that disagree (a table edge that
+  bends, a mirror that shows another room): the note.
+- Objects that morph or vanish: the note; a jump in the difference
+  scores marks where to ask.
+- Warping and ghosting (doubled edges, smeared limbs): the note;
+  difference scores that stay high show instability.
 - Flicker and temporal inconsistency: difference scores at full frame
   rate show jumps; smoothness is the viewer's or the reader panel's.
-- Background changes between shots: first and last samples of each
-  shot against the continuity sheet (references-consistency.md).
-- Camera movement that was not asked for: the sampled frames' framing
-  against the request; shot boundaries; a locked-camera plate must
-  show the same framing in first, middle and last samples.
-- Watermarks and generation artefacts: sampled frames; a clean
-  sample does not prove the frames between; say so.
-- Text, logos, labels, UI: sampled frames (the existing gate).
-- Fit to the cut: duration and ratio from technical data; first and
-  last frames suit the neighbouring shots; the viewer or the reader panel for
-  rhythm.
+- Background changes between shots, and camera movement not asked for:
+  the note and shot boundaries.
+- Watermarks, artefacts, text, logos, labels, UI: the note.
+- Fit to the cut: duration and ratio from technical data; rhythm is the
+  viewer's or the reader panel's.
 
 ## People and movement: the performance signs
 
@@ -136,7 +128,7 @@ check the signs in
 (dead eyes, rubber limbs, floating feet, extra fingers, foot slide,
 label warp). The maker wrote the shot from the same file
 ([performance-prompts.md](../video-editing/performance-prompts.md)).
-A sign the samples cannot show and no report confirms is
+A sign no note or report confirms is
 `not checked`, never a pass.
 
 ## Step 3: the verdict
@@ -159,12 +151,12 @@ Check, input used, what it showed, verdict.
 
 ## Worked judgments
 
-1. Clip first result: first, middle and last frames show the cup in
-   place, steam present, no boundaries, 5.0 s, 9:16, no audio, no
-   subtitles in samples, no jump in the difference scores. The viewer
+1. Clip first result: the watching note has the cup in place, steam
+   present and no subtitles; code figures give no boundaries, 5.0 s,
+   9:16, no audio, no jump in the difference scores. The viewer
    is sure the steam moves smoothly. Verdict: accept.
 2. Same, viewer absent: hold; `automated check: smoothness`.
-3. Clip with a second cup at frame 4: the cause is an open scene; one
+3. Clip in which the note reports a second cup: the cause is an open scene; one
    change; retry.
 4. Voice transcript reads "three hundred and fifty" for "three
    hundred and fifteen": ask for the viewer's report or the reader panel on
@@ -228,7 +220,7 @@ still-requests.md. A failed check names the one change of attempt 2.
 
 FFmpeg 6.1.1 filters named in its filter reference [S14520], tried on
 synthetic 320 x 568 clips at 24 fps. These are the numbers behind the
-"checks the samples can show" step; the thresholds are [judgment] until
+further-checks step; the thresholds are [judgment] until
 the host's own analysis gives its own.
 
 - Frozen frames: `freezedetect=n=-60dB:d=0.5` printed `freeze_start`

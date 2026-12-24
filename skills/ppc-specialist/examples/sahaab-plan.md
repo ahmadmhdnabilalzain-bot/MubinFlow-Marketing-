@@ -151,8 +151,9 @@
   day.
 - Largest single change: budget 20% and bid or target 15%, once per
   learning period each.
-- Above them the performance lead signs the change off and a person
-  releases it ([guardrails](../frameworks/guardrails.md)).
+- Above them the performance lead signs the change off, the account
+  manager prepares it and the client releases it
+  ([guardrails](../frameworks/guardrails.md)).
 
 ## Test plan
 - Arabic against English message on Search; `experiment-plan` Not known:
