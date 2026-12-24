@@ -7,6 +7,9 @@ here claims compliance with any rule.
 
 ## 1. The calendar: what it lacks
 
+Since ruled (4fq): UAE only. The days of Kuwait, Saudi Arabia, Oman,
+Bahrain and Qatar listed below are not added to the calendar.
+
 `skills/uae-market/calendar-fixed.md`, `calendar-moving.md` and
 `planner-2027.md` were read. They cover national days, school
 terms, summer rules, Dubai festivals, trade shows, and Ramadan and

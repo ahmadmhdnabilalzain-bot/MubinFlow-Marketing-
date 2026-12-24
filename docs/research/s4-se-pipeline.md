@@ -1,5 +1,10 @@
 # S4 scout SE: how made films were built, and a costed pipeline
 
+Since ruled (history below, not an order): films use Muse Video 2 or
+Happy Wan only, with no generation upscaler and nothing past 1080p;
+pictures are Nano Banana 3, Flux 3.1 and Muse Image 2 via fal; no
+generated music in client pieces yet; no native reader checks Arabic.
+
 Read on 2026-12-06 from public pages; addresses are given. Prices are
 US dollars, list prices that day, unless named. "Not found" means the
 page did not say. Figures marked "mine" are my arithmetic or guess,

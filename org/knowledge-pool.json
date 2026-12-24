@@ -617,67 +617,67 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14717388
+   "bytes": 14717391
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11292783
+   "bytes": 11292786
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12954454
+   "bytes": 12954457
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13894199
+   "bytes": 13894202
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11347955
+   "bytes": 11348056
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6251792
+   "bytes": 6251893
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10603298
+   "bytes": 10603399
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6689319
+   "bytes": 6689420
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11200142
+   "bytes": 11200243
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10240760
+   "bytes": 10240861
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 426094
+   "bytes": 426090
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 230859
+   "bytes": 230855
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 374496
+   "bytes": 374492
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 145751
+   "bytes": 145747
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 306808
+   "bytes": 306804
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 257644
+   "bytes": 257640
   },
   "website/rules": {
    "files": 32,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5546195
+   "bytes": 5546198
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4612752
+   "bytes": 4612755
   },
   "social-content/rules": {
    "files": 33,
@@ -12073,9 +12073,9 @@
      "field-work-and-reshoot-mina-grill.md": [
       "Example: presenting field work and a reshoot (M...",
       "Advice only: not a service we sell (we sell no...",
-      "1eff9625c6b56713",
+      "621daa1d0fd35a64",
       "studies",
-      1507
+      1502
      ],
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
@@ -12124,9 +12124,9 @@
      "account-financials.md": [
       "Framework: account financials",
       "Verified: 2026-12-10.",
-      "10da0ff5ef26c493",
+      "a4366d417714592c",
       "craft",
-      7688
+      7756
      ],
      "account-health-metrics.md": [
       "Framework: account health, churn signals and gr...",
@@ -12463,9 +12463,9 @@
       "renewal.md": [
        "Renewal and retention motion",
        "Verified: 2026-12-14",
-       "4b28881b62ba953a",
+       "7fdb3fc27fc219d6",
        "studies",
-       5193
+       5201
       ],
       "upsell-method.md": [
        "Upsell, cross-sell and expansion",
@@ -12629,9 +12629,9 @@
      "present-the-plan-and-field-work.md": [
       "Playbook: present the plan and the field work t...",
       "Advice only: not a service we sell (we sell no...",
-      "57a7ac1710c94ff2",
+      "a04185919b246e2e",
       "craft",
-      3112
+      3145
      ],
      "preview-clock.md": [
       "Playbook: the preview clock",
@@ -12685,9 +12685,9 @@
      "standalone-service-orders.md": [
       "Playbook: standalone service orders",
       "A client asks for a website, a logo or a compan...",
-      "9f87a1085ec6ed14",
+      "f4f43096effa6f72",
       "order-steps",
-      3088
+      3084
      ],
      "team-leadership.md": [
       "Playbook: lead and mentor the account team",

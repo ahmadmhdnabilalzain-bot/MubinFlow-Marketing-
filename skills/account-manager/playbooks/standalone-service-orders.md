@@ -43,7 +43,7 @@ price; the terms of the order; the delivered items.
   the signed brief; if it matches, the round is the answer.
 - A refund or credit is asked for: there is none (LEDGER 4no). Show
   the client the chat record of what they chose and asked for, say
-  the price held two revision rounds, and offer a round left or a
+  the price held the free rounds, and offer a round left or a
   paid new order. If the client says a law gives them a right,
   pass the facts to the managing director; promise nothing.
 
