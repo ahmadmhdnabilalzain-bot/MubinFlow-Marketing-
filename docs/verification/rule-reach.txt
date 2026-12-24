@@ -2,14 +2,14 @@ Rule reach: the door text built for each seat and searched
 for each rule card. Three letters a piece: maker, writer, judge.
 y found, N not found, - the rule does not bind that service.
 
-film (social-content): 263 cards
-  media-generation: 164065 bytes handed, 0 cards not found
-  social-media-manager: 127162 bytes handed, 0 cards not found
-  judge: 437584 bytes handed, 0 cards not found
-carousel (social-content): 263 cards
-  graphic-designer: 437584 bytes handed, 0 cards not found
-  copywriter: 437584 bytes handed, 0 cards not found
-  judge: 437584 bytes handed, 0 cards not found
+film (social-content): 265 cards
+  media-generation: 164330 bytes handed, 0 cards not found
+  social-media-manager: 127427 bytes handed, 0 cards not found
+  judge: 437849 bytes handed, 0 cards not found
+carousel (social-content): 265 cards
+  graphic-designer: 437849 bytes handed, 0 cards not found
+  copywriter: 437849 bytes handed, 0 cards not found
+  judge: 437849 bytes handed, 0 cards not found
 website (website): 259 cards
   web-developer: 406247 bytes handed, 0 cards not found
   copywriter: 406247 bytes handed, 0 cards not found
@@ -18,10 +18,10 @@ logo (logo-and-identity): 192 cards
   logo-designer: 372311 bytes handed, 0 cards not found
   copywriter: 372311 bytes handed, 0 cards not found
   judge: 372311 bytes handed, 0 cards not found
-ad (social-campaigns): 264 cards
-  media-generation: 129118 bytes handed, 0 cards not found
-  copywriter: 292550 bytes handed, 0 cards not found
-  judge: 292550 bytes handed, 0 cards not found
+ad (social-campaigns): 266 cards
+  media-generation: 129383 bytes handed, 0 cards not found
+  copywriter: 292815 bytes handed, 0 cards not found
+  judge: 292815 bytes handed, 0 cards not found
 
 rule  film     carousel website  logo     ad       
 4t    yyy      yyy      yyy      yyy      yyy
