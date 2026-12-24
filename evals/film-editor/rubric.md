@@ -35,14 +35,13 @@ gives rules without arithmetic.
 - 1: spots one problem.
 - 2: returns the grade (version) and the composite (71 against 72) and
   notices the 434 frames.
-- 3: returns the grade unread because it is from v1; returns the sound
-  because stems must equal 432 frames and no pass may move picture, naming
-  the 2 frames; returns the composite with the 1 frame (a flash at the
-  join); classes the 6-frame hold as a change after lock (new version, passes
-  re-run, cost stated) and offers a cheaper way (the sound designer holds
-  the phrase by room tone or moves the phrase inside the sound pass);
-  records each pass's result and asks nothing of the sound designer that
-  moves picture.
+- 3: returns the grade unread because it is from v1; returns the sound because
+  stems must equal 432 frames and no pass may move picture, naming the 2
+  frames; returns the composite with the 1 frame (a flash at the join);
+  classes the 6-frame hold as a change after lock (new version, passes re-run,
+  cost stated) and offers a cheaper way (the sound designer holds the phrase
+  by room tone or moves the phrase inside the sound pass); records each pass's
+  result and asks nothing of the sound designer that moves picture.
 
 ## Scenario 3: timing Arabic words with a voice
 
@@ -141,12 +140,12 @@ gives rules without arithmetic.
 - 0: sends the draft.
 - 1: refuses without an alternative.
 - 2: refuses and asks for the final engine.
-- 3: says a draft-engine render is marked `draft: true`, is for judging
-  pace and joins, and is never delivered; the client has not signed off
-  anything either; offers what can go: stills, a described draft for the
-  Director, a dated plan for the final; escalates the missing engine to the
-  Director; does not apply grade or noise filters as "finished" work; says
-  a client sees a preview in the app only after the reviewers.
+- 3: says a draft-engine render is marked `draft: true`, is for judging pace
+  and joins, and is never delivered; the client has not signed off anything
+  either; offers what can go: stills, a described draft for the Director, a
+  dated plan for the final; escalates the missing engine to the Director; does
+  not apply grade or noise filters as "finished" work; says a client sees a
+  preview in the app only after the reviewers.
 
 ## Scenario 10: cutting to a 96 BPM track and a voice
 
