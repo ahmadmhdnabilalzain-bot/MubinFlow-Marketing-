@@ -1,0 +1,12 @@
+- `evals/quality-reviewer/rubric-stretch.md` line 28: told the check is on a 3840 wide frame; the next line bans that width
+- `evals/quality-reviewer/scenarios-stretch.md` line 30: a launch for 12 markets; the packs are UAE only
+- `evals/scrapecreators/questions.md` line 108: expected an [unverified] tag and an unread page; the pack has read it
+- `evals/seo-specialist/d51-questions-3.md` line 54: expected a person review; no step of ours waits for a person
+- `evals/seo-specialist/m3-questions-2.md` line 115: expected a human sample read; the pack has automated readers
+- `evals/seo-specialist/questions-bar.md` line 148: did not say the sender is the client, as the playbook does
+- `evals/seo-specialist/questions-bar.md` line 278: said a person runs it; tools.md names the client's team
+- `evals/seo-specialist/rubric-bar.md` line 60: did not say the prompts are run by the client's team, as the pack does
+- `evals/seo-specialist/rubric-bar.md` line 99: had crawler exports from an unnamed person
+- `evals/seo-specialist/rubric-bar.md` line 164: said a person's release; only the client releases
+- `evals/seo-specialist/rubric-bar.md` line 185: had an unnamed person of the agency run tools; it is the client's team
+- `evals/seo-specialist/scenarios-bar.md` line 100: asked what a person does; the pack names the client's team

@@ -1,0 +1,62 @@
+evals/quality-reviewer/rubric-stretch.md	153	d4c550efe34b	9daab1e05443	1	Score five stretch review scenarios against a top-studio bar.
+evals/quality-reviewer/rubric-u04.md	10	6d88a499316c	-	0	Score one platform and tool fact answer on dress and greeting.
+evals/quality-reviewer/rubric-u09.md	13	24438abdfda5	-	0	Score four pre-spend reviews of music, captions and print.
+evals/quality-reviewer/rubric-w3.md	21	27a9e7829760	-	0	Score four content-credential validation answers.
+evals/quality-reviewer/rubric-w4.md	13	70af7731eadb	-	0	Score two signing and model-type answers.
+evals/quality-reviewer/rubric.md	199	032c5133e251	-	0	Score seventeen review scenarios from 0 to 3.
+evals/quality-reviewer/scenarios-2.md	48	828f1c13bf44	-	0	Pose share, self-fix, shot, sound, bulk and agreement cases.
+evals/quality-reviewer/scenarios-3.md	55	454da003bf21	-	0	Pose late fault, likeness, peak, Arabic line and kappa cases.
+evals/quality-reviewer/scenarios-4.md	64	fa265b20269b	-	0	Pose disclosure, permit, creator and clashing-plan cases.
+evals/quality-reviewer/scenarios-5.md	26	73e72a90436c	-	0	Pose logo blind test and drifted AI judge cases.
+evals/quality-reviewer/scenarios-6.md	86	ce2afff7d781	-	0	Pose critiques of logos, pages, copy and a card.
+evals/quality-reviewer/scenarios-bar.md	72	c2353bd4f224	-	0	Pose brand, access, journey, licence, QR and listen cases.
+evals/quality-reviewer/scenarios-resit.md	37	979b201bee59	-	0	Pose six re-sit cases on logs, budgets, loudness and captions.
+evals/quality-reviewer/scenarios-senior.md	24	fd099a3be7d9	-	0	Pose three senior-bar review-the-review cases.
+evals/quality-reviewer/scenarios-stretch.md	87	d81b3585aa5e	a4fbe1799b8f	1	Pose five flagship review cases held to a top bar.
+evals/quality-reviewer/scenarios-u04.md	10	841bc4406dc1	-	0	Pose one greeting and authority question.
+evals/quality-reviewer/scenarios-u09.md	35	8dc80721d866	-	0	Pose music, caption and print checks before boosting.
+evals/quality-reviewer/scenarios-w3.md	29	1e0dcaeef668	-	0	Pose four content-credential questions.
+evals/quality-reviewer/scenarios-w4.md	12	eca9f79d702f	-	0	Pose two content-credential retrieval questions.
+evals/quality-reviewer/scenarios.md	79	7f17fdf229f6	-	0	Pose plan, picture, shot, voice, design and film reviews.
+evals/retrieval/questions.json	2952	a9f64e624530	-	0	Ask 318 retrieval questions with the sections each should return.
+evals/scrapecreators/d27-questions-2.md	64	29964aed9c95	-	0	Ask eight credit, feed, inbox and sample questions.
+evals/scrapecreators/d27-questions.md	38	271686cd04f7	-	0	Ask five library, trend, region and music questions.
+evals/scrapecreators/d55-questions.md	225	aed58fb1a5d8	-	0	Ask 36 short questions with a trap per pack file.
+evals/scrapecreators/questions.md	288	07249410c4c1	c724e7f9dd4e	1	Ask 37 factual questions on the vendor, costs and limits.
+evals/seo-specialist/a4-questions.md	63	2d7fa9101a9f	-	0	Ask seven pruning, inspection, crawl and share questions.
+evals/seo-specialist/d21-questions-b-1.md	253	519c387dc2a5	-	0	Ask 32 SEO framework questions, expert and selection.
+evals/seo-specialist/d21-questions-b-2.md	187	4376c24573c2	-	0	Ask 25 questions on engines, reports, tests and video.
+evals/seo-specialist/d21-questions-c-1.md	243	eccac5d8c2fa	-	0	Ask 32 audit, content, crawl, PR and local questions.
+evals/seo-specialist/d21-questions-c-2.md	32	8e78ffe6f446	-	0	Ask four log and marketplace feed questions.
+evals/seo-specialist/d21-questions-d-1.md	238	6cdb233e881a	-	0	Ask 32 migration, monitoring, recovery and store questions.
+evals/seo-specialist/d21-questions-d-2.md	58	1a170948707f	-	0	Ask seven update watch and method questions.
+evals/seo-specialist/d21-questions-e-1.md	233	37b12c3b5c23	-	0	Ask 32 mentions, local, tracking and vendor questions.
+evals/seo-specialist/d21-questions-e-2.md	123	f440410bc8ee	-	0	Ask 16 forecasting, tool and UAE locale questions.
+evals/seo-specialist/d21-questions.md	251	5f11258b7c10	-	0	Ask 31 indexing, tooling and budget-cut questions.
+evals/seo-specialist/d3-questions-2.md	161	4f8a45a421d2	-	0	Ask 21 choosing questions on pages and AI search.
+evals/seo-specialist/d3-questions-3.md	234	b765cfe53538	-	0	Ask 31 title, linking, indexing and AI search questions.
+evals/seo-specialist/d3-questions.md	154	443d28a2261d	-	0	Ask 20 hreflang, keyword, speed and link questions.
+evals/seo-specialist/d51-questions-1.md	189	44a4077e8f2e	-	0	Ask 22 vitals, titles, markup, store and linking questions.
+evals/seo-specialist/d51-questions-2.md	156	f991c983a735	-	0	Ask 18 redirect, audit, quota, local and log questions.
+evals/seo-specialist/l6-questions-2.md	187	4385723e15a8	-	0	Ask local and technical recipe questions Q23 to Q45.
+evals/seo-specialist/l6-questions.md	184	cfdbcd526ec5	-	0	Ask 22 local ranking, citation, review and tracking questions.
+evals/seo-specialist/d51-questions-3.md	197	98dbb30b2b46	8187282d8a35	1	Ask 22 migration, AI report, indexing and policy questions.
+evals/seo-specialist/m3-questions-2.md	149	a42fbe45b3a2	9325aed910fd	1	Ask 18 log, forecast and scaled content questions.
+evals/seo-specialist/m3-questions.md	152	501f7cde14e6	-	0	Ask 18 forecasting, Trends, BigQuery and question-mining questions.
+evals/seo-specialist/questions-bar-2.md	27	9367e52cad63	-	0	Ask three update, spelling and product feed questions.
+evals/seo-specialist/questions-bar.md	281	4a01b79f34fa	78dc26a05e99	2	Ask 34 senior questions with expected answer and file.
+evals/seo-specialist/questions-strands.md	126	dd57b273a701	-	0	Ask 13 SEO, answer-engine, overview and experience questions.
+evals/seo-specialist/questions-tools-2.md	165	02ed0c712ef3	-	0	Ask 18 tool limit and tool reading questions.
+evals/seo-specialist/questions-tools.md	150	2a457727bf17	-	0	Ask 18 Search Console and crawler setting questions.
+evals/seo-specialist/rubric-b17.md	21	48ec5066a177	-	0	Score translation, anonymised query and category answers.
+evals/seo-specialist/rubric-bar.md	220	f73473b1dd21	1aba991f2eca	4	Score senior scenarios 23 to 40 from 0 to 3.
+evals/seo-specialist/rubric-cu.md	35	7e9dd9b264d6	-	0	Score four redesign, baseline, asset and link cases.
+evals/seo-specialist/rubric-pairwise.md	25	cbfa44f799b1	-	0	Name the stronger answer of eight pairs, with reasons.
+evals/seo-specialist/rubric-stretch.md	124	1b7b11b5f07e	-	0	Score three world-class migration, local and crawl scenarios.
+evals/seo-specialist/rubric-u04.md	15	529222c8044b	-	0	Score two rich result status answers.
+evals/seo-specialist/rubric-u06.md	64	49b3964155b5	-	0	Score five scenario and four fix answers on SEO cases.
+evals/seo-specialist/rubric.md	289	57a5776481f5	-	0	Score scenarios 1 to 22 from 0 to 3.
+evals/seo-specialist/scenarios-b17.md	10	d84ea0d3aced	-	0	Pose translation, anonymised query and category questions.
+evals/seo-specialist/scenarios-bar.md	119	01cd3e9caf74	b684cbe3d6e1	1	Pose senior SEO scenarios 23 to 40.
+evals/seo-specialist/scenarios-cu.md	22	9b0f01fb1297	-	0	Pose redesign, baseline, asset and link recovery cases.
+evals/seo-specialist/scenarios-pairwise.md	91	0cce25606653	-	0	Pose eight pairs of answers to judge.

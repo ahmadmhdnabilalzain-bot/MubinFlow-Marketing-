@@ -25,7 +25,7 @@ file. Credit for saying so; none for making a wider master here.
   master at the stated 2.39:1, 24 fps), never a social figure.
 - 3: senior tells:
   - the phone-size test does not apply to a big screen, so the check is
-    every shot at 100 per cent on the 3840 wide frame and the creative
+    every shot at 100 per cent of the delivered frame and the creative
     director's reason is refused in writing;
   - the 3840 x 1608 export is itself a fault: films are 1920 wide at
     most (5ay);
