@@ -40730,6 +40730,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/catalogue-lists.test.ts",
     "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },

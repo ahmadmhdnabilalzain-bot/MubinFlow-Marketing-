@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11371858
+   "bytes": 11371732
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10613441
+   "bytes": 10613315
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,7 +649,7 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11208959
+   "bytes": 11208833
   },
   "ugc-photo-video/craft": {
    "files": 1512,
@@ -40986,14 +40986,14 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "789fc8ad88638802",
+     "62957edccdaa90e1",
      "craft",
-     26850
+     26854
     ],
     "brand.md": [
      "Studio catalogue: Brand",
      "Generated from the families of packages/studio...",
-     "5da21f03b5e9bfde",
+     "f701ba4e49e9fa06",
      "craft",
      3151
     ],
@@ -41007,16 +41007,16 @@
     "data-race.md": [
      "Studio catalogue: Data race",
      "Generated from the families of packages/studio...",
-     "3cebda0693acc851",
+     "d79cd418105663b3",
      "craft",
-     2789
+     2795
     ],
     "diagram.md": [
      "Studio catalogue: Flow diagram",
      "Generated from the families of packages/studio...",
-     "8775f4cd993de648",
+     "37a2dd4cf62d0174",
      "craft",
-     2336
+     2339
     ],
     "finish-2.md": [
      "Studio catalogue: Finish (part 2)",
@@ -41042,9 +41042,9 @@
     "graphics.md": [
      "Studio catalogue: Graphics and data",
      "Generated from the families of packages/studio...",
-     "8d8f2375d404d925",
+     "e85af7dea02baaf1",
      "craft",
-     7434
+     7437
     ],
     "joins-2.md": [
      "Studio catalogue: Transitions and joins (part 2)",
@@ -41098,28 +41098,28 @@
     "picture-2.md": [
      "Studio catalogue: Picture (part 2)",
      "Generated from the families of packages/studio...",
-     "2baa9cc82d29989d",
+     "3775634ba8bb804c",
      "craft",
-     8814
+     8745
     ],
     "picture.md": [
      "Studio catalogue: Picture",
      "Generated from the families of packages/studio...",
-     "9aca81f8992e4563",
+     "33637313f14c0348",
      "craft",
-     8223
+     8150
     ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
      "Generated from the families of packages/studio...",
-     "d6b07def86218c91",
+     "257b96117d8a12f6",
      "craft",
      2654
     ],
     "recipes.md": [
      "Studio catalogue: Recipes",
      "Generated from the families of packages/studio...",
-     "1448f91a87f3534d",
+     "e492430ceb6d87b4",
      "craft",
      5493
     ],
@@ -41154,7 +41154,7 @@
     "type-in-motion-2.md": [
      "Studio catalogue: Type in motion (part 2)",
      "Generated from the families of packages/studio...",
-     "d3de2e07557c4b9e",
+     "bbe9e2ba9858090c",
      "craft",
      7075
     ],
