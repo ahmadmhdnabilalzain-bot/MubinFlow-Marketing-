@@ -5,7 +5,7 @@ export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
 export {
-  doorSession, knowledgeSystem, knowledgeMessage,
+  doorSession, knowledgeSystem, knowledgeMessage, outsiderSession,
   type DoorSessionSpec,
 } from "./door-session";
 export type * from "./types";
