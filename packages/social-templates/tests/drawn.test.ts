@@ -3,6 +3,7 @@
 // pattern or ornament, and no ready-made family reaches a client (4tj).
 import { describe, expect, it } from "vitest";
 import { BASE_CSS } from "../src/base-css";
+import { checkDoc } from "../src/doc/check";
 import { DRAWN_FAMILIES, READY_MADE } from "../src/drawn";
 import { FAMILIES, familiesOf, familyOf } from "../src/families";
 import { ICONS } from "../src/icons";
@@ -46,5 +47,16 @@ describe("no family draws", () => {
     }
     expect(() => familyOf("listing")).toThrow(READY_MADE);
     expect(familyOf("listing", true).id).toBe("listing");
+  });
+});
+
+describe("a design document names no family", () => {
+  const frame = { ground: "dark" };
+  const planted = [{ v: 1, family: "poster", frames: [frame] },
+    { v: 1, frames: [{ ...frame, family: "hearth" }] }];
+
+  it.each(planted)("refuses a planted family name", (doc) => {
+    expect(checkDoc(doc, { frames: 1 } as never)).toEqual(
+      [expect.stringContaining("names no `family`")]);
   });
 });

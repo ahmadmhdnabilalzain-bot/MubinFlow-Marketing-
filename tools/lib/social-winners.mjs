@@ -12,7 +12,13 @@ const AD = new URL('../../packages/ad-report/src/index.ts',
 export async function winnersOf(raw, o = {}) {
   if (!Array.isArray(raw) || raw.length === 0) return null;
   const ad = await import(AD);
-  const { rows, notRead } = ad.readCreativeRows(raw, o.before);
+  const read = ad.readCreativeRows(raw, o.before);
+  const { notRead } = read;
+  // no ready-made family is a choice, so no seed or lift names one (4tj)
+  const rows = read.rows.map((r) => {
+    const { family: _f, ...traits } = r.traits;
+    return { ...r, traits };
+  });
   const metric = o.metric ?? 'ctr';
   const ranking = ad.rankAds(rows, { metric });
   return { metric, read: rows.length, notRead,

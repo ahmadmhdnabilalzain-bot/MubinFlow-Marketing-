@@ -266490,6 +266490,44 @@
    "prefixChanged": [
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/social-design/SKILL.md",
+   "sha": "9928f03f93191cb7",
+   "service": "social-content",
+   "segment": "rules",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
   }
  ]
 }

@@ -24,7 +24,7 @@ export const liveOrders = {
     goals: 'Five Instagram posts over the next two weeks for our winter '
       + 'gifting range of hand-bound journals, brass bookmarks and tea '
       + 'tins. We want the posts to look designed, not just a photo with '
-      + 'a caption: a keepsake photo-card on warm paper for the journals; '
+      + 'a caption: the photograph on warm paper for the journals; '
       + 'one post that tests two headlines against two buttons; one '
       + 'meme-style caption post; one post that also works as a '
       + 'landscape picture for LinkedIn; a little hand-drawn doodle over '

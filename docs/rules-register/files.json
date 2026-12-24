@@ -41033,11 +41033,9 @@
     "/** A carousel keeps one look: the wordmark never moves or ",
     "changes. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/drawn.test.ts"
    ]
   },
   {
@@ -98302,12 +98300,12 @@
   },
   {
    "id": "skills/social-design/SKILL.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "- family: none for a client. A ready-made layout is never ",
-    "offered (4tj): ⏎ over the picture (caption format: the ",
-    "headline is the caption, at most 70,"
+    "over the picture (caption format: the headline is the ",
+    "caption, at most 70, ⏎ variants or loop. It never names a ",
+    "real person: a capitalised"
    ],
    "check": "review",
    "reasonKey": "guidance",

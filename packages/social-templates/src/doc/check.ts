@@ -133,10 +133,21 @@ function threadFaults(thread: unknown, frames: FrameDoc[]): string[] {
   return frames.length < 3 ? ["a thread needs three frames or more"] : [];
 }
 
+/** A design is laid out for its order; it names no ready-made family,
+ * on the document or on a frame (4tj). */
+function familyFaults(doc: Any): string[] {
+  const at = [doc, ...(Array.isArray(doc.frames) ? doc.frames : [])];
+  return at.some((o) => isObj(o) && o.family !== undefined) ? [
+    "a design document names no `family`: lay out this order's own "
+    + "type, grid, picture and rule lines"] : [];
+}
+
 export function checkDoc(doc: unknown, want: Want): string[] {
   if (!isObj(doc) || doc.v !== 1 || !Array.isArray(doc.frames)) {
     return ["a design document is { v: 1, frames: [...] }"];
   }
+  const named = familyFaults(doc);
+  if (named.length) return named;
   if (doc.face !== undefined && !oneOf(doc.face, FACES)) return [
     `face is one of ${FACES.join(", ")}`];
   if (doc.frames.length !== want.frames) return [

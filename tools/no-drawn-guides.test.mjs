@@ -65,3 +65,21 @@ test('no page offers a money cap before launch', () => {
   assert.doesNotMatch(read('library/craft/gpu-studio.md'),
     /money\s+and attempt limits/);
 });
+
+test('no seed for the writer names a layout family', async () => {
+  const { winnersOf, seedLines } = await import('./lib/social-winners.mjs');
+  const { liveOrders } = await import('./lib/social-design-orders.mjs');
+  const rows = liveOrders.a.performance;
+  const got = await winnersOf(rows);
+  const said = JSON.stringify([got.lifts, got.seeds, seedLines(got)]);
+  assert.doesNotMatch(said, /family|poster|hearth/);
+  assert.match(JSON.stringify(rows), /poster/);
+});
+
+test('no order brief asks for a layout family by name', async () => {
+  const { liveOrders } = await import('./lib/social-design-orders.mjs');
+  assert.ok(Object.keys(liveOrders).length > 1);
+  for (const o of Object.values(liveOrders)) {
+    assert.doesNotMatch(o.brief.goals, /keepsake photo-card|\bfamily\b/);
+  }
+});

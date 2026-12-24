@@ -19,10 +19,10 @@ not as a photograph with a caption.
   most 70 characters, kicker 28, body 140, cta 24, stat 12. The words are the
   client's own and say only what the brief holds. Arabic is formal Modern
   Standard Arabic written for its reader, not a translation of the English.
-- family: none for a client. A ready-made layout is never offered (4tj):
-  leave `family` out and each post or carousel is laid out for its own
-  order. The families stay for studio proofs only; a family built around
-  a drawn object is refused to everyone.
+- No ready-made layout exists for a client (4tj): each post or carousel
+  is laid out for its own order with type, grid, picture and rule
+  lines. A design that names a layout family is refused. No plate
+  floats behind words on a picture, and no price circle or pill label.
 - shape: 4:5 (default) or 1:1.
 - Emphasis runs in the headline: *italic*, **heavy**, ==marker==, ~glow~.
   They nest. Arabic draws marker and heavy only. One or two marks, on the
@@ -84,6 +84,6 @@ not as a photograph with a caption.
 ## Winners
 
 When the client has earlier posts with results, the order reads them first
-and gives you seeds: traits to keep and one to try (hook, cta, picture,
-family). Follow one seed per post and name it in `design.seed`. A seed names
+and gives you seeds: traits to keep and one to try (hook, cta,
+picture). Follow one seed per post and name it in `design.seed`. A seed names
 traits only; write new words.
