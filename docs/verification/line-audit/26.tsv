@@ -51,3 +51,16 @@ skills/film-editor/library/h9/playbook-conform-by-otio.md	55	a7fb024ac6bb	5378d6
 skills/film-editor/library/h9/playbook-scripted-cutdown.md	50	df8d4941ae52	-	0	Renders many cut-downs from one master by rule
 skills/film-editor/library/h9/scene-and-shot-detection.md	80	639909f3b5ab	-	0	Finds shot boundaries and tests thresholds on known cuts
 skills/film-editor/library/h9/scripted-editing.md	74	992f3f002674	-	0	Scripts repeated cuts with MoviePy or melt
+skills/film-editor/library/m10/alternatives-rejected.md	54	bc111b3d4244	-	0	Records the choices not taken and what would reopen them
+skills/film-editor/library/m10/content-credentials-handoff.md	62	90b22287cdab	-	0	Keeps provenance honest through cuts and exports
+skills/film-editor/library/m10/dialogue-premix.md	86	d21041e00a9c	-	0	Evens dialogue with measured filters before the sound designer
+skills/film-editor/library/m10/ffmpeg-for-the-edit.md	58	704966c26d70	-	0	Sends each edit task to its FFmpeg page
+skills/film-editor/library/m10/index.md	51	c2c740408d14	1b46ca25056f	1	Points to the sixth wave editor files and runs
+skills/film-editor/library/m10/music-fitting.md	70	8c6b760894be	-	0	Fits music to length by bars, loops and tempo
+skills/film-editor/library/m10/photosensitivity-check.md	66	c607403637ff	-	0	Counts flashes in a cut against the three a second limit
+skills/film-editor/library/m10/playbook-premix-dialogue-and-music.md	59	98348b978de4	-	0	Premixes voice and fits music before lock
+skills/film-editor/library/m10/playbook-seasonal-cutdown.md	56	244193f97a13	-	0	Makes a seasonal version with a spare and dates read
+skills/film-editor/library/m10/seasonal-cutdowns.md	61	8d58ae7425d4	-	0	Plans seasonal slots in the master and holds spares
+skills/film-editor/library/m10/tool-route-choice.md	54	dcafa8337991	5170e2b4a7ff	1	Chooses the seat or script for each kind of brief
+skills/film-editor/library/m10/upscale-and-interpolate.md	77	ebf79c63e92e	60a9d00dcd02	1	Allows only plain resizes and measured interpolation
+skills/film-editor/owner-terms.md	37	1cc82ceec72c	-	0	Holds the client terms on payment, rounds and threats

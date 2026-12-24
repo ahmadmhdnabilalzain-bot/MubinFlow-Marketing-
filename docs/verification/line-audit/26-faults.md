@@ -73,3 +73,10 @@
 - skills/film-editor/library/h9/playbook-conform-by-otio.md line 49: worked
   example delivered at 25 fps; our film runs at 24 or 30 to 60 (5ai).
 - skills/film-editor/library/h9/playbook-conform-by-otio.md line 52: same.
+- skills/film-editor/library/m10/index.md line 4: the sources link had lost its
+  label and read as part of the date line.
+- skills/film-editor/library/m10/tool-route-choice.md line 26: sent a hero film
+  to Resolve; our editor is Blender with FFmpeg and free Resolve is only a
+  reserve (4bv).
+- skills/film-editor/library/m10/upscale-and-interpolate.md line 76: offered a
+  reshoot; we sell no shoot (4so).
