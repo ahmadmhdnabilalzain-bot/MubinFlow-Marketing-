@@ -39,6 +39,8 @@ test('5az: each held answer catches the line that says otherwise', () => {
 test('5az: a line that agrees with the answer passes, wrapped too', () => {
   assert.deepEqual(pageFaults('p.md', 'Never export a film in 4K. Do not\n'
     + 'generate it with Kling. Pure black is allowed.'), []);
+  assert.match(pageFaults('p.md', '- 4K only when the client asks for it\n'
+    + '  in writing.').join(), /4k-on-request/);
   assert.match(pageFaults('p.md', 'Export the\nmaster in 4K.').join(),
     /p\.md:1: film-4k/);
 });

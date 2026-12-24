@@ -42,7 +42,7 @@ export const HELD = [
       + '\\bon twos\\b', 'i') },
   { id: '4k-on-request', says: 'no written ask opens 4K (5ay, 4wf)',
     exams: true, forbids: true, bad: new RegExp('\\b4K\\b[^.;]{0,50}'
-      + '\\b(asks?( for it)? in writing|written (brief|ask))\\b', 'i') },
+      + '\\b(asks?( for it)? in writing|written (brief|ask|request))\\b', 'i') },
   { id: 'copy-reference', says: 'a reference is studied, never copied (4pk)',
     bad: /\b(start from|reuse)\b[^.;]{0,50}\b(original|full) prompt\b/i },
   { id: 'neon-look', says: 'a neon look is banned (4sd)',
@@ -68,7 +68,8 @@ function sentences(text) {
     }
     for (const part of line.split(/(?<=[.!?;])\s+/)) {
       if (!held) from = i + 1;
-      held = `${held} ${part}`.trim();
+      held = `${held} ${part}`.replace(/\s+/g, ' ')
+        .trim();
       if (/[.!?;]$/.test(part)) {
         out.push({ line: from, text: held });
         held = '';
