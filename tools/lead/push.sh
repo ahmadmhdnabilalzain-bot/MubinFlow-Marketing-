@@ -13,6 +13,9 @@ run gentext npm run -s gen:text:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
+# the two tests on HANDOVER.md: too long, or a unit called done unproved
+run handover node --import tsx --test tools/done-gate.test.mjs \
+  tools/rules-4up.test.mjs &
 # types: the packages that differ from what GitHub already has; every one
 # when tools/lib changed, for packages import from it
 base=origin/$(git rev-parse --abbrev-ref HEAD)
@@ -25,6 +28,7 @@ for f in "$T"/*.code; do
   [ "$(cat "$f")" = 0 ] && continue
   bad=1
   echo "REFUSED: $(basename "$f" .code)"
+  grep -A7 "^not ok" "${f%.code}.log" | head -20
   tail -5 "${f%.code}.log"
 done
 rm -rf "$T"

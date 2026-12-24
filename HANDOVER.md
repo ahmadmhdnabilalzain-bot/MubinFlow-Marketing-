@@ -88,7 +88,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
      logo, website, search, on stand-ins only; holds picture-direction
      (no generation at all; no picture without its chain). RESTS.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676 ACCEPTED; one
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676, not yet reviewed; one
      reader by meaning for site pages, films, people being added; word
      lists refuse until it is proved.
    - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
@@ -97,7 +97,7 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
    - 2dakwh5asjG3Mb2v2x `w-hunt-service` 3a746464a: final check.
    - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
      call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
-   - 2h15W48oRRzPv1Gu9j `w-rule-order` 37633fc305 ACCEPTED, rests.
+   - 2h15W48oRRzPv1Gu9j `w-rule-order` 37633fc305, not yet reviewed, rests.
    - 2ciitCvbN4zt2nGcSD `w-page-code` 91b2ef62a: whole suite running.
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
