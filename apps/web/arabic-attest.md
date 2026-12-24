@@ -121,3 +121,11 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `client.order.step.hosting` and `client.piece.preview` were taken out
   after their groups' gate run; every line still shown is the approved
   one (4wa). The next run of `order` and `piece` drops them.
+
+## Checkout lines held in English, awaiting the gate
+
+- `signup.checkoutHeld.*` (start day, number of days, the new-order tier
+  name, the service question): added or reworded after the checkout's
+  gate run. On the next run they move back into `signup.checkout`.
+- The records of `me.job` and `signup.checkout` are the gate's own
+  files again; a line taken out since a run leaves them standing.
