@@ -20,6 +20,7 @@ import { FPS } from './social-genfilm-rules.mjs';
 import { partsPorts } from './social-genfilm-parts-ports.mjs';
 import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
+import { meaningPort } from './meaning-port.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -209,6 +210,7 @@ export async function genFilmPorts(o) {
     probe: async (f) => probe(f),
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
+    meaning: meaningPort({ job: o.job, service: 'social-content' }),
     looksReal: looksRealDoor(filmJudges(o)),
     direct: directDoor(filmJudges(o)),
     compareBar: compareBarDoor(filmJudges(o)),

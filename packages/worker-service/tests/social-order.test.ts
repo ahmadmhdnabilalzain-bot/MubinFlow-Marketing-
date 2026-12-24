@@ -49,6 +49,10 @@ function stub(o: { facts?: Partial<SocialFacts>; count?: number;
     deliver: async () => { calls.deliver++;
       return fails-- > 0 ? { ok: false, message: "disk full" }
         : { ok: true, ref: "zips/c/x.zip", sha256: "a".repeat(64) }; } };
+  if (facts.regulated) {
+    ports.law = { read: async () => ({ verdict: "fine" }),
+      road: async () => "" };
+  }
   return { ports, facts, calls, acts };
 }
 

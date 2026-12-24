@@ -1,6 +1,7 @@
 // What the client does while the ads order waits for them: approving,
 // changing and writing the words, and approving the money.
 import { clearMatter, fileMatter } from "./team-matter";
+import { takeNumber } from "./ad-law";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
@@ -43,7 +44,8 @@ export async function acts(r: AdsRun): Promise<void> {
       r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
-    } else if (a.kind === "approve-money") money(r, a);
+    } else if (a.kind === "permit-number") await takeNumber(r, a);
+    else if (a.kind === "approve-money") money(r, a);
   }
 }
 

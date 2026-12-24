@@ -180,3 +180,22 @@ test('no old picture number is left in a shot with made files', async () => {
     if (s.shot === 's1') assert.equal(s.names[0], 'p1-cast-1.png');
   }
 });
+
+test('with the reader joined, it judges the shots, not a word', async () => {
+  const dir = tmp();
+  const list = textList(dir);
+  list.shotList[0].action = 'he turns, then nothing moves';
+  const run = async (faults) => {
+    const log = [];
+    const modelRecord = path.join(tmp(), 'record.json');
+    keptRecord(modelRecord);
+    const d = { ...fakePorts(log), prepared: undefined, modelRecord,
+      meaning: async (_kind, piece) => (piece.shotList ? faults : []),
+      parts: partsDoors(log, { list }) };
+    return makeGenFilm({ w: { film: FILM }, plate: Buffer.from('p'),
+      id: 'p1', dir: tmp(), d, approved: true });
+  };
+  assert.doesNotMatch(String((await run([])).error), /one action a shot/);
+  assert.match((await run(['the reader: two actions'])).error,
+    /the reader: two actions/);
+});

@@ -27878,6 +27878,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/ads-law-door.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// is: the ad is then held, never passed. ⏎ * reading ",
+    "throws, so the post is held and never passed. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/ads-maker.ts",
    "rules": 3,
    "kinds": "all",
@@ -28338,6 +28353,19 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/sessions.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/model-ask.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The door refuses a call that names no service (4tz). ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-model-service.test.ts"
    ]
   },
   {
@@ -32983,7 +33011,7 @@
     "packages/marketing/src/marketing/services/toolhost-pack-",
     "gates.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// one runner. A fault refuses the document with the ",
@@ -43520,6 +43548,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/ad-law.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// number is asked of the client once and never guessed; ",
+    "words that are"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-law.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/ads-act-gate.ts",
    "rules": 1,
    "kinds": "all",
@@ -43699,6 +43740,21 @@
    "words": [
     "* sign-in counts for nothing; money counts only when it ",
     "was asked and ⏎ // never counts as given after the ask"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-order-build.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* after its platform was built is said so, never silently ",
+    "dropped. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44323,6 +44379,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/permit-said.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A permit number's form only: it is the client's own, ",
+    "never made. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/piece-mail.ts",
    "rules": 1,
    "kinds": "all",
@@ -44761,12 +44832,12 @@
   },
   {
    "id": "packages/worker-service/src/social-caption-gate.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// hashtags, absolute promises, Arabic), the claims and ",
-    "banned phrases ⏎ /** Phrases the client said never to say. ",
-    "*/"
+    "// client sees it. Exact facts refuse: length and ",
+    "hashtags, Arabic form, ⏎ // the phrases the client said ",
+    "never to say, the languages they chose"
    ],
    "check": "code",
    "evidence": [
@@ -44815,6 +44886,22 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/social-calendar.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-law.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// to the writer. A regulated post unread is held, never ",
+    "passed. ⏎ // reading of its meaning: a word alone refuses ",
+    "nothing"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

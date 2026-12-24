@@ -51,6 +51,7 @@ async function world(maySpend = true) {
     creatives: async (_c, _o, plan) => plan.platforms.map((p) => ({
       id: `cr-${p.platform}`, platform: p.platform,
       text: { en: "Fresh bread", ar: "خبز" } })),
+    law: { read: async () => ({ verdict: "fine" }), road: async () => "" },
     maySpend: async () => maySpend ? { ok: true }
       : { ok: false, reason: "unpaid" } });
   const rec = pgRecords(h.db, h.time.iso);
@@ -72,22 +73,12 @@ async function world(maySpend = true) {
   return { h, ads, fz, log, act, approve, state, tick, run, rec };
 }
 
-/** A client not known to be unregulated: a person releases the words. */
-async function release(w: Awaited<ReturnType<typeof world>>) {
-  const [held] = await w.rec.list<{ at: string }>("senior-queue",
-    `${C}/${O}/ads-release/`);
-  await w.rec.put("senior-queue-work", held!.key,
-    { of: held!.value.at, done: { by: "team" } });
-  await w.tick(2);
-}
-
 /** Paid, linked, creatives approved, built paused, money asked. */
 async function toMoney(w: Awaited<ReturnType<typeof world>>) {
   await w.tick(0);
   await w.tick(1); // linked, the ads are shown
   await w.approve(1);
   await w.tick(2);
-  await release(w);
   return (await w.state())!;
 }
 
@@ -207,7 +198,7 @@ describe("a re-plan retires the old paused campaign, never deletes it",
         await w.tick(1); // linked, the ads are shown
         await w.approve(1);
         await w.tick(2);
-        await release(w);
+        await w.tick(2);
         const first = (await w.state())!;
         expect(first.built.meta?.campaignId).toBe("camp-1");
         // the client raises the budget: a new plan, a new campaign

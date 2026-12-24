@@ -194,6 +194,9 @@ export { adChanging, adMark } from "./ads-mark";
 export type { AdsMend } from "./ads-ports";
 export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
+export { numberOf, PERMITS, permitSaid } from "./permit-said";
+export type { ClientPermit } from "./permit-said";
+export type { AdLawAsk, AdLawPort, AdLawVerdict } from "./ad-law";
 export type { AdWords, ClaimProof } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
 export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }

@@ -25,6 +25,7 @@ function door(held, log) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-'));
   return falDoor({ job: 'INT-people', dir,
     media, check: {}, config: config(held), premake: openGate(), small,
+    meaning: async () => [],
     judge: async () => ({ believed: true, tells: [] }),
     ask: (c) => model({ ...c, segments: [...String(c.carried).matchAll(
       /## segment (\S+)/g)].map((m) => ({ id: m[1] })) }),

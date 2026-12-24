@@ -33,6 +33,7 @@ import { briefFacts, plain, socialRules, type FactsBody }
 
 /** The service id of the content package at sign-up. */
 export const SOCIAL_SERVICE = "organic-social";
+import { lawWhenAsked, sectorsIn } from "./ads-law-door";
 
 /** Where the client's acts are: the host's database, where the app on
  * this host files them (its `host-prod.ts`), whatever folder is set. */
@@ -62,7 +63,8 @@ export function piecesOf(o: { lines: { kind: string; quantity: number }[];
 }
 
 /** Whether a client's sector is regulated, as the profile says; a
- * profile that cannot be read counts as regulated (a person releases). */
+ * profile that cannot be read counts as regulated: each post is then
+ * read against the law pages. */
 const regulatedIn = (p: { regulated?: { verdict?: string } } | undefined) =>
   p?.regulated?.verdict !== "not-regulated";
 
@@ -181,6 +183,8 @@ SocialOrderPorts {
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
+    law: seams.law ?? lawWhenAsked(process.env, "social-content",
+      sectorsIn(store)),
     // what a caption is checked against: the order's signed-off brief
     captionRules: async (c, o) => await orderOf(c, o)
       ? captionRulesOf(await briefOfBook(h)(c, o))

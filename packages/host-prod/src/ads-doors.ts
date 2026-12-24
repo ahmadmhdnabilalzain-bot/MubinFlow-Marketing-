@@ -43,6 +43,7 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
+import { adLawOver, sectorsIn } from "./ads-law-door";
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, readerOf } from "./model-ask";
@@ -54,6 +55,7 @@ import { briefOfBook } from "./social-ports";
  * before the owner opens the platforms (4uo, 4lh). */
 export type AdsSeams = { http?: Http;
   accounts?: AdsPorts["accounts"]; writers?: AdsPorts["writers"];
+  law?: AdsPorts["law"];
   /** Meta's connector, held by the order machine alone. */
   meta?: MetaAdsDeps; run?: AdsRunPort;
   doors?: Partial<Record<AdsPlatform, ReplyDoor>>; model?: ReplyModel;
@@ -245,7 +247,8 @@ Promise<CreativeMaker> {
     job: "INT-ads-creatives", capEnv: "MARKETING_ADS_CAP_USD",
     service: "paid-social" }).catch(() => null);
   const read = s.read !== undefined ? s.read : await readerOf(process.env,
-    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      service: "paid-social" })
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
@@ -331,6 +334,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
+  const law = s.law ?? await adLawOver(process.env, "paid-social",
+    sectorsIn(h.ports.store));
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
@@ -340,6 +345,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: google.writers, run: google.run, replies,
+    ...(law ? { law } : {}),
     // no new spend while a comment alarm is open (the crisis hold)
     maySpend: guardSpend(s.maySpend ?? (async (client) => {
       const r = await gate({ client });
@@ -384,7 +390,8 @@ export type AdsActInput = Pick<AdsAct, "kind"> & (
   | { kind: "revise"; creative: string; note: string }
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
-  | { kind: "approve-money"; plan: string; totalAed: number });
+  | { kind: "approve-money"; plan: string; totalAed: number }
+  | { kind: "permit-number"; need: string; number: string });
 
 /** The client's act from the signed-in door: `signedInAs` is the
  * sign-in's own client, never typed. Written under the signed-in

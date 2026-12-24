@@ -178,6 +178,8 @@ export const RULES = [
     'the Arabic question mark a caption is split on; no words'),
   M('tools/lib/site-owner-facts.mjs',
     'compliance-claim words looked for on a built page; never shown'),
+  M('packages/worker-service/src/permit-said.ts',
+    'the words a permit number is found by; never shown'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   M(['tools/lib/social-languages.mjs', 'tools/social-asked.test.mjs'],
     'words a client asks a language with; never shown'),

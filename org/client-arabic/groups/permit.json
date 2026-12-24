@@ -1,0 +1,42 @@
+{
+ "en": {
+  "form": [
+   "That does not look like a permit or licence ",
+   "number. Please send it exactly as it is written on",
+   " your permit."
+  ],
+  "ad": [
+   "Your ad needs a number before it can run. Please ",
+   "send your {name} number. The rest goes on ",
+   "meanwhile."
+  ],
+  "post": [
+   "A post needs a number before it can go out. Please",
+   " send your {name} number. The rest goes on ",
+   "meanwhile."
+  ],
+  "late": [
+   "Your number is in. That ad's campaign was already ",
+   "set up, so the ad joins the next one we set up on ",
+   "that platform."
+  ]
+ },
+ "ar": {
+  "form": [
+   "لا يبدو هذا رقم تصريح أو ترخيص. يرجى إرساله كما هو",
+   " مكتوب في تصريحكم."
+  ],
+  "ad": [
+   "يحتاج إعلانكم إلى رقم قبل نشره. يرجى إرسال رقم ",
+   "{name}. ويستمر العمل على الباقي."
+  ],
+  "post": [
+   "يحتاج منشور إلى رقم قبل نشره. يرجى إرسال رقم ",
+   "{name}. ويستمر العمل على الباقي."
+  ],
+  "late": [
+   "وصل الرقم. كانت حملة ذلك الإعلان جاهزة مسبقاً، لذا",
+   " ينضم الإعلان إلى الحملة التالية على تلك المنصة."
+  ]
+ }
+}

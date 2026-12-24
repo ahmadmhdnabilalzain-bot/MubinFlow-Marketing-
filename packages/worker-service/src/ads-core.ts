@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { AdLawState } from "./ad-law";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -38,7 +39,8 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   note?: string;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
-  told?: string };
+  told?: string;
+  law?: AdLawState };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };
@@ -50,6 +52,8 @@ export type AdsState = { step: AdsStep; since: string;
   /** Claims proven for this order; "best" or "first" passes only with
    * one. TODO: no screen records them yet, so they stay refused. */
   claims?: ClaimProof[];
+  /** The ads each built campaign carries, by creative id. */
+  carried?: string[];
   baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
   /** The days the baseline was read over (inclusive). */
   baselineRange?: { from: string; to: string };

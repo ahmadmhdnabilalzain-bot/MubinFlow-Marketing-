@@ -51,7 +51,7 @@ test('a draft with no list of posts is refused', () => {
 });
 test('planted: a caption that breaks an owner term is refused after two '
   + 'repairs, never at the writer\'s first word', async () => {
-  const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
+  const bad = { ...post, caption: { en: 'Posts by MubinFlow Marketing today.',
     ar: post.caption.ar } };
   const badAsk = async (c) => ({ text: JSON.stringify([bad]),
     model: c.model });
@@ -71,7 +71,7 @@ test('planted: a caption that breaks an owner term is refused after two '
       ['2026-12-28'],
     'ig'), /4sv/);
   assert.equal(why.length, 2);
-  assert.match(why[0], /Posts by MubinFlow today/);
+  assert.match(why[0], /Posts by MubinFlow Marketing today/);
 });
 
 test('the studio catalogue is never in the task: it is in the system '

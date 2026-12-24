@@ -6,6 +6,7 @@
 // .mjs). This is the free part: what the ask must hold, the words it
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
+import { settled } from './meaning-reader.mjs';
 import { wordOf } from './social-genfilm-shape.mjs';
 import { holdFault } from './film-holds.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
@@ -105,7 +106,7 @@ export function filmRefusal(film) {
   out.push(...takesFaults(film), ...scoreFaults(film),
     ...assemblyFaults(film), ...titleFaults(film));
   if (film.dub !== undefined) out.push(DUB_REFUSED);
-  const plan = out.length ? null : planShots(film);
+  const plan = settled(out).length ? null : planShots(film);
   if (plan && plan.total > LIMITS.totalSeconds) out.push('the film is '
     + `${plan.total} s at the longest; ${LIMITS.totalSeconds} s is the `
     + 'limit');

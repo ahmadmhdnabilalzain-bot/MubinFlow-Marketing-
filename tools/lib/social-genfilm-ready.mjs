@@ -62,6 +62,9 @@ async function judged({ id, dir, d, plan }) {
 
 /** What the film still lacks is made, then the gate: a test take that
  * was judged opens the gate again; an unjudged one waits. */
+const listOf = (film, dir, id) => (readMade(madeFile(dir, id)).shotList
+  ?? film.prepared?.shotList ?? []);
+
 export async function readied({ film: asked, id, dir, d, files, approved }) {
   // where the flow makes the parts, a list the writer sends is not one:
   // its pictures were never judged
@@ -79,7 +82,10 @@ export async function readied({ film: asked, id, dir, d, files, approved }) {
     }
   }
   for (;;) {
+    const meant = d.meaning && !d.prepared
+      ? await d.meaning('shots', { shotList: listOf(film, dir, id) }) : null;
     const gate = preparedGate({ film, id, dir, check: d.prepared, plan,
+      meant,
       approved, record: d.modelRecord });
     if (!gate.test) return gate;
     const taken = await makeTestTake({ film, id, dir, d, ...gate.test });

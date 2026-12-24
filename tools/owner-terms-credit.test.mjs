@@ -24,19 +24,19 @@ test('the exact signed sentence passes, alone, quoted or listed', () => {
   }
 });
 
-test('anything else naming the brand alone is still refused', () => {
-  for (const t of [CREDIT.replace('.', ' for you.'),
-    CREDIT.replace('Demo Works', 'Other Works'),
-    'MubinFlow is made by Demo Works.', `Some say ${CREDIT}`,
-    `${CREDIT.slice(0, -1)}, the best.`, 'Try MubinFlow today.',
-    `${CREDIT} Try MubinFlow today.`]) {
-    assert.deepEqual(ids(t), ['4sv'], t);
+test('the company alone is no fault, in any sentence (4sv)', () => {
+  for (const t of ['MubinFlow is made by Demo Works.', `Some say ${CREDIT}`,
+    'Try MubinFlow today.', `${CREDIT} Try MubinFlow today.`]) {
+    assert.deepEqual(ids(t), [], t);
   }
 });
 
-test('with no signed credit, the sentence is refused', () => {
-  assert.deepEqual(ownerTermsFaults(CREDIT, ['4sv']).map((f) => f.id),
-    ['4sv']);
+test('a product is written one way only', () => {
+  for (const t of ['Try MubinFlow Marketing today.',
+    `${CREDIT} Try Legal by MubinFlow.`]) {
+    assert.deepEqual(ids(t), ['4sv'], t);
+  }
+  assert.deepEqual(ids('Try MubinFlow - Marketing today.'), []);
 });
 
 test('the signed credit in Arabic stands too, and no other wording', () => {

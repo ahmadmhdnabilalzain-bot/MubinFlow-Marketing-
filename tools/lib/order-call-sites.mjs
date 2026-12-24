@@ -165,6 +165,9 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/pool-exam-run.mjs',
     why: 'a pool exam case sits through the knowledge door; no order '
       + 'exists (4tz)' },
+  { file: 'tools/lib/meaning-port.mjs',
+    why: 'the reading of one finished piece: it gets the piece, its rules '
+      + 'and the product facts, not the order context (5br)' },
   { file: 'tools/lib/people-door.mjs',
     why: 'the picture writer gets the prompt its caller built for one '
       + 'AI character; it is not given the order itself (4vy)' },

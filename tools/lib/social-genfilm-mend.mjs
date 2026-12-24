@@ -5,6 +5,7 @@
 // then another planned shot of the same beat serves it. What the judge
 // said and what was decided are kept beside the paid answers, so a rerun
 // takes the same road and buys nothing.
+import { settled } from './meaning-reader.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -66,7 +67,11 @@ async function rewrite({ s, now, faults, d }) {
   if ((!scene || scene === now.scene) && (!model || model === now.model)) {
     throw held(`the director changed nothing in shot ${s.id}`);
   }
-  const wrong = scene ? [...sceneFaults(scene), ...lookRefusal(scene)] : [];
+  let wrong = scene ? [...sceneFaults(scene), ...lookRefusal(scene)] : [];
+  if (scene && d.meaning) {
+    wrong = settled(wrong);
+    if (!wrong.length) wrong = await d.meaning('shots', { scenes: [scene] });
+  }
   if (wrong.length) throw held(`the director's scene for shot ${s.id}: `
     + wrong.join('; '));
   return { ...(scene && scene !== now.scene ? { scene } : {}),

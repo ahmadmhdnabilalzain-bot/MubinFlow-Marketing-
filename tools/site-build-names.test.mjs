@@ -55,9 +55,9 @@ test('the brand rule reads a held title as one name', () => {
     assert.deepEqual(termFaults(page, []), [], name);
     assert.deepEqual(clientTextFaults(page, 'page-text'), [], name);
   }
-  assert.notDeepEqual(termFaults('<p>MubinFlow&nbsp;-<br></p>', []), []);
+  assert.notDeepEqual(termFaults('<p>MubinFlow&nbsp;Marketing</p>', []), []);
   assert.notDeepEqual(termFaults('<p>MubinFlow -<br>Marketing</p><p>'
-    + 'Mubin Flow</p>', []), []);
+    + 'Mubin Flow Legal</p>', []), []);
 });
 
 // a product page's closing already is the place the button lands on

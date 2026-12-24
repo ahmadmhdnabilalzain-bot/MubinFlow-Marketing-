@@ -30,7 +30,7 @@ const PLANT = process.env["SOC_GUARD_PLANT"] === "1";
  * results (4wm; it reads no public text), and the brief its captions are
  * checked against. Nothing else. */
 const ALLOWED_DOORS = ["acts", "bestHours", "captionRules", "deliver",
-  "facts", "makeSet",
+  "facts", "law", "makeSet",
   "orders", "repair", "revise", "senior", "settle"];
 /** A door name that reads or answers what the public wrote. */
 const REPLY_DOOR = new RegExp("reply|replies|respond|moderat|inbox|"
@@ -51,6 +51,7 @@ const piece = (id: string): SocialPiece => ({ id, kind: "post",
   standIn: false, caption: { en: `Bread ${id}` } });
 
 const seams = (): SocialSeams => ({
+  law: { read: async () => ({ verdict: "fine" }), road: async () => "" },
   makeSet: async (_c, _o, n) => ({ ok: true, pieces: Array.from(
     { length: n }, (_x, i) => piece(`p${i + 1}`)) }),
   senior: async () => ({ ok: true }),

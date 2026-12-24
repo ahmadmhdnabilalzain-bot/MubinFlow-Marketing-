@@ -16,7 +16,7 @@ import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
   logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
-  socialDelivery, waitingReadBack,
+  socialDelivery, waitingReadBack, permitReply,
 }
   from "../social-view";
 import { releaseFacts, releaseTool } from "../release-load";
@@ -205,6 +205,13 @@ export async function threadSay(seat: Seat, client: string,
   }
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
+  // a permit number we asked for is filed as typed; the ad goes on
+  const permit = await permitReply(client, text, new Date().toISOString());
+  if (permit === "filed") return yes(true);
+  if (permit === "not-a-number") {
+    return no("permit-form", "send the permit number exactly as it is "
+      + "written on your permit");
+  }
   const r = t.value.reply;
   if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);

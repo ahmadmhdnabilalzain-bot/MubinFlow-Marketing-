@@ -20,6 +20,7 @@ import {
 import { changedReady } from "./ads-changed";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
+import { lawCleared, lawHeld, lawPass, mayGo } from "./ad-law";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
 import type { AdsPorts } from "./ads-ports";
@@ -86,8 +87,9 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
   }
   await acts(r);
   await rewrite(r);
+  await lawPass(r);
   const open = Object.values(r.s.creatives).filter((c) =>
-    c.status !== "approved");
+    c.status !== "approved" && !lawHeld(r, c));
   for (const c of open.filter((x) => x.status === "shown")) {
     // silence counts only from the send of the message that says so
     const hours = chosenHours(r.cfg.silenceHours);
@@ -108,7 +110,8 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
         stamp(new Date(Date.parse(c.shownAt) + win(r) * HOUR))));
     }
   }
-  return open.every((c) => c.status === "approved") ? "next" : "wait";
+  return open.every((c) => c.status === "approved" || lawHeld(r, c))
+    ? "next" : "wait";
 }
 /** A changed ad is shown again: its own mail, whose key is returned.
  * The line that promises approval is said only where silence does. */
@@ -136,7 +139,7 @@ async function ask(r: AdsRun): Promise<AdsGo> {
   await acts(r);
   // a change asked for since the ads were approved holds the start
   return r.s.money && Object.values(r.s.creatives).every((c) =>
-    c.status === "approved") ? "next" : "wait";
+    c.status === "approved" || lawHeld(r, c)) ? "next" : "wait";
 }
 
 /** The start: after the approval and the payment gate, one platform at
@@ -153,7 +156,9 @@ async function launch(r: AdsRun): Promise<AdsGo> {
   await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   let all = true, there = false;
   for (const pp of p.platforms) {
-    const built = r.s.built[pp.platform]!;
+    const built = r.s.built[pp.platform];
+    // a platform whose ads all wait on the law reading starts later
+    if (!built) continue;
     await switchBuilt(r.e, r.client, r.order, built);
     await want(r.e, r.client, r.order, built.campaignId,
       (s) => { s.approval = m; });
@@ -175,7 +180,7 @@ async function launch(r: AdsRun): Promise<AdsGo> {
   if (!all) return "wait";
   // client memory: the approved creatives are what was delivered
   await fileHandOver(r.e.records, r.client, Object.values(r.s.creatives)
-    .filter((c) => c.status === "approved").map((c) => ({
+    .filter((c) => c.status === "approved" && mayGo(r, c)).map((c) => ({
       id: `${r.order}/${c.creative.id}`, date: gulfDate(r.at),
       channel: c.creative.platform, format: "ad",
       idea: marketingToldCut(wordsKept(c.creative.text), 120),
@@ -188,6 +193,19 @@ async function launch(r: AdsRun): Promise<AdsGo> {
 
 /** The ad's words as memory keeps them: the English, else the Arabic
  * when the client chose Arabic alone (5bf). */
+/** An ad still waiting, or a platform not yet built, after the start. */
+const waits = (s: AdsState) => Object.values(s.creatives).some((c) =>
+  !lawCleared(c)) || !!s.plan?.platforms.some((p) => !s.built[p.platform]);
+
+/** After the start, an ad that was waiting goes on by itself. */
+async function late(r: AdsRun) {
+  await acts(r);
+  await rewrite(r);
+  await lawPass(r);
+  await build(r);
+  await launch(r);
+}
+
 const wordsKept = (t: { en: string; ar: string }) => t.en || t.ar;
 
 const STEPS: [AdsStep, (r: AdsRun) => Promise<AdsGo>][] = [["link", link],
@@ -212,7 +230,9 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
     return { job, slot: NO_FORM, state: "held" };
   }
   const s = await e.records.get<AdsState>(COLL, key) ?? fresh(rec.paidAt);
-  if (s.step === "running") return { job, slot: "running", state: "done" };
+  if (s.step === "running" && !(cfg.regulated && waits(s))) {
+    return { job, slot: "running", state: "done" };
+  }
   await syncLaunched(e, client, order, s);
   const r: AdsRun = { e, p, client, order, at, s,
     cfg: { ...cfg, form: cfg.form } };
@@ -220,7 +240,8 @@ async function one(e: JobEnv, p: AdsPorts, client: string, order: string,
   const had = { plan: !!s.plan, build: Object.keys(s.built).length > 0 };
   let waiting: AdsStep | "" = "";
   try {
-    for (const [name, fn] of STEPS) {
+    if (s.step === "running") await late(r);
+    else for (const [name, fn] of STEPS) {
       s.step = name;
       if (await fn(r) === "wait") { waiting = name; break; }
       delete s.held[name]; delete s.failures[name];

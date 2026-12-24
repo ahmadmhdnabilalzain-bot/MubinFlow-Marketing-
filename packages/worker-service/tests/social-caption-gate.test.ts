@@ -1,8 +1,9 @@
 // A social caption meets the same gates as any copy before the seat or
 // the client sees it, and a piece that fails is held with the reason.
 import { describe, expect, it } from "vitest";
-import { captionFaults, type CaptionRules }
+import { captionFaults, captionNotes, type CaptionRules }
   from "../src/social-caption-gate";
+import type { AdLawPort } from "../src";
 import { piece, rig, stub } from "./social-order-kit";
 
 const RULES: CaptionRules = { languages: ["en", "ar"],
@@ -25,11 +26,13 @@ describe("the gates a caption passes", () => {
     expect((await faults("Artisan bread today")).join())
       .toMatch(/never to say "artisan"/);
   });
-  it("holds a claim and an absolute promise", async () => {
-    expect((await faults("The cheapest bread")).join())
-      .toMatch(/claim/);
-    expect((await faults("Always warm bread")).join())
-      .toMatch(/absolute promise "Always"/);
+  it("only notes a claim word and an absolute word (5br)", async () => {
+    expect(await faults("The cheapest bread")).toEqual([]);
+    expect(await faults("Always warm bread")).toEqual([]);
+    const note = async (en: string) => (await captionNotes(
+      { ...piece("p1"), caption: { en, ar: "خبز" } })).join();
+    expect(await note("The cheapest bread")).toMatch(/claim/);
+    expect(await note("Always warm bread")).toMatch(/Always/);
   });
   it("holds a missing language and one not chosen", async () => {
     expect((await faults("Warm bread", "")).join())
@@ -50,7 +53,7 @@ describe("the gates a caption passes", () => {
 
 describe("the order's door", () => {
   const bad = (id: string) => ({ ...piece(id),
-    caption: { en: "The cheapest bread", ar: "خبز" } });
+    caption: { en: "Artisan bread today", ar: "خبز" } });
 
   it("holds the piece with the reason and never asks the seat",
     async () => {
@@ -61,7 +64,7 @@ describe("the order's door", () => {
       await r.tick();
       const p = (await r.state())!.pieces[0]!;
       expect(p.check).toBe("returned");
-      expect(p.reasons!.join()).toMatch(/claim we do not make/);
+      expect(p.reasons!.join()).toMatch(/never to say/);
       expect(s.calls.senior).toBe(0);
       expect(s.calls.repair).toBe(2);
     });
@@ -75,5 +78,35 @@ describe("the order's door", () => {
     await r.tick();
     expect((await r.state())!.pieces[0]!.check).toBe("passed");
     expect(s.calls.senior).toBe(1);
+  });
+});
+
+describe("a noticed word is judged by meaning", () => {
+  const run = async (law: AdLawPort) => {
+    const s = stub({}, { count: 1 });
+    s.ports.makeSet = async () => ({ ok: true, pieces: [{ ...piece("p1"),
+      caption: { en: "Always warm bread", ar: "خبز طازج" } }] });
+    s.ports.captionRules = async () => RULES;
+    s.ports.law = law;
+    const r = rig(s);
+    await r.tick();
+    return (await r.state())!.pieces[0]!;
+  };
+  const road = async () => "say when it is baked";
+
+  it("passes when the reader finds nothing wrong", async () => {
+    const seen: string[] = [];
+    const p = await run({ road, read: async (q) => {
+      seen.push(`${q.general} ${q.notes?.join()}`);
+      return { verdict: "fine" }; } });
+    expect(p.check).toBe("passed");
+    expect(seen[0]).toMatch(/^true .*Always/);
+  });
+  it("goes back only when the reader rests on a page line", async () => {
+    const p = await run({ road, read: async () => ({
+      verdict: "not-allowed", why: "it misleads", page: "x.md", line: 3,
+      quote: "no misleading claim" }) });
+    expect(p.check).toBe("returned");
+    expect(p.reasons!.join()).toMatch(/x\.md line 3/);
   });
 });

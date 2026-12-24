@@ -102,7 +102,8 @@ export async function showMonth(c: Ctx) {
   const m = c.rec.making;
   if (!m || m.shownAt || c.rec.pieces.length === 0) return;
   const ready = passed(c);
-  const all = ready.length === c.rec.pieces.length;
+  // a piece waiting for the client's permit number holds back no other
+  const all = ready.length === c.rec.pieces.filter((p) => !p.need).length;
   if (ready.length === 0 || (!all && Date.parse(c.at)
     < Date.parse(showBy(c)))) return;
   for (const p of ready) {

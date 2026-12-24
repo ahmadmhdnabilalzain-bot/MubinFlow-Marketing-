@@ -41,11 +41,16 @@ function gather(all: Found, got: Found) {
 
 /** Runs every gate of an artifact on a body. A script that cannot load
  * or throws is the caller's error: it is never read as a pass. */
-export async function marketingRunPackGates(artifact: string, body: Body):
-  Promise<Found> {
+/** Checks that only find words: their findings are notes for a reader
+ * that judges by meaning, never a refusal of their own (5br). */
+export const MARKETING_WORD_CHECKS = ["copywriter/promise-check",
+  "arabic-editor/sector-claims-scan", "arabic-editor/dialect-markers"];
+
+export async function marketingRunPackGates(artifact: string, body: Body,
+  only: (script: string) => boolean = () => true): Promise<Found> {
   const all: Found = { faults: [], advice: [] };
   for (const g of MARKETING_PACK_GATES) {
-    if (!g.artifacts.includes(artifact)) continue;
+    if (!g.artifacts.includes(artifact) || !only(g.script)) continue;
     const run = RUNNERS[g.script];
     if (!run) throw new Error(`no runner for the pack gate ${g.script}`);
     gather(all, run(await loaded(g.script), body, artifact));

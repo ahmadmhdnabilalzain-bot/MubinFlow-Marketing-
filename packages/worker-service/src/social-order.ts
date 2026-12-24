@@ -11,6 +11,7 @@ import {
   answerOf, heardAt, keepStory, lineFor, previewOf, save, show, shownKey,
   slots, storyOf, tell, tellShown, type Ctx, type Kept,
 } from "./social-order-ctx";
+import { takeSocialNumber } from "./social-law";
 import { resumeHeld, tellHold, carry, makeFirstSet, plain, releaseHeld, vetted }
   from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
@@ -52,6 +53,10 @@ async function busy(c: Ctx, a: ClientAct) {
 async function takeAct(c: Ctx, a: ClientAct) {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
     await takeScriptAct(c, a);
+    return taken(c, a);
+  }
+  if (a.kind === "permit-number") {
+    await takeSocialNumber(c, a);
     return taken(c, a);
   }
   // a comment is read for what it teaches before anything is changed

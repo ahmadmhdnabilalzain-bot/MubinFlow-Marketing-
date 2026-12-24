@@ -1,3 +1,4 @@
+import type { AdLawPort } from "./ad-law";
 // The ports of the ads management order (LEDGER 4un). The machine
 // (`ads-order.ts`) knows only these doors; each later unit implements
 // ONE door and touches no shared file:
@@ -115,7 +116,9 @@ export type AdsAct = { id: string; at: string; by: string;
   /** The client's own change to the words, already gated at the door. */
   | { kind: "edit"; creative: string; en: string; ar: string;
     search?: AdsSearchWords }
-  | { kind: "approve-money"; plan: string; totalAed: number });
+  | { kind: "approve-money"; plan: string; totalAed: number }
+  /** The permit or licence number the client was asked for. */
+  | { kind: "permit-number"; need: string; number: string });
 export type AdsRevision = { ok: true; round: number }
   | { ok: false; why: string };
 
@@ -214,6 +217,8 @@ export interface AdsRepliesPort {
  * attach as their writers land. `maySpend` is the run budget's own
  * gate (`spendGates(...).unit`), asked before a start. */
 export interface AdsPorts {
+  /** Reads a regulated ad's words against the law pages. */
+  law?: AdLawPort;
   order: AdsOrderPort; accounts: AdsAccountsPort; preview: AdsPreviewPort;
   writers: Partial<Record<AdsPlatform, AdsCampaignPort>>;
   run: AdsRunPort; replies: AdsRepliesPort;
