@@ -344,3 +344,6 @@ the entries it rests on. The rest of the file stands as read before.
   To do: the lead checks the reference.
 - LEDGER.md 5bo: has no "Rule:" sentence, so the generated one-line list
   prints the whole exchange. To do: the lead adds one.
+
+Read again at 3669fb1d04: the reworded 5bo lines; both
+Sweep 12 faults above are mended.

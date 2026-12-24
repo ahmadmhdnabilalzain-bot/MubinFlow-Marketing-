@@ -296,3 +296,6 @@ around it.
   which 5bk does not speak of; generated, so it follows LEDGER.md.
 - docs/ledger/rules-in-force.md row 5bo: prints the question and answers, not
   a rule; generated, so it follows LEDGER.md.
+
+Read again at 3669fb1d04: the reworded 5bo lines; both
+Sweep 12 faults above are mended.
