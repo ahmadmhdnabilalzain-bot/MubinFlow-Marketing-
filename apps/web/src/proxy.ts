@@ -55,6 +55,16 @@ const plain = (status: number, body: string, id: string) =>
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
     "Cache-Control": "private, no-store", "x-request-id": id } });
 
+/** A chat asked for by someone signed out is where the next sign-in
+ * lands (LEDGER 5bz); the chat page forgets it once it shows. */
+function keepChat(req: NextRequest, res: NextResponse) {
+  const { pathname, search } = req.nextUrl;
+  if (req.method !== "GET" || req.cookies.has("mf_session")) return;
+  if (!/^\/client\/(chat|job\/)/.test(pathname)) return;
+  res.cookies.set("mf_back", `${pathname}${search}`,
+    { path: cookiePath(), sameSite: "lax", maxAge: 60 * 60 * 24 });
+}
+
 export function proxy(req: NextRequest) {
   const id = correlationOf(req.headers.get("x-request-id"));
   const down = maintenanceReply(req.nextUrl.pathname);
@@ -76,6 +86,7 @@ export function proxy(req: NextRequest) {
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("Content-Security-Policy", csp);
   res.headers.set("x-request-id", id);
+  keepChat(req, res);
   if (lang) res.cookies.set(LOCALE_COOKIE, lang, { path: cookiePath(),
     sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   return res;

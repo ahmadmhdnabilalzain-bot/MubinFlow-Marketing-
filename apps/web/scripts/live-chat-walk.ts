@@ -106,6 +106,7 @@ await sleep(5);
 await shot(L, "7-laptop-server-down");
 await start();
 await sleep(20);
+await L.reload({ waitUntil: "networkidle", timeout: 180_000 });
 await signInIfOut(L);
 await shot(L, "8-laptop-after-restart");
 await sleep(150);
@@ -137,11 +138,13 @@ await browser.close();
 kill();
 
 async function signInIfOut(p: Page) {
-  const gone = await p.locator('[data-testid="signed-out"]').count();
-  if (!gone) return log("still signed in after the restart");
+  if (new URL(p.url()).pathname !== "/sign-in") {
+    return log("still signed in after the restart");
+  }
   log("signed out by the restart; signing in again");
-  await shot(p, "8a-laptop-signed-out-words-kept");
+  await shot(p, "8a-laptop-signed-out");
   await signInAs(p, url, "owner");
-  log(`landed on ${new URL(p.url()).pathname}`);
-  if (!p.url().includes("/client/chat")) await open(p);
+  await p.waitForSelector('[data-testid="live-talk"]',
+    { timeout: 180_000 });
+  log(`signing in led back to ${new URL(p.url()).pathname}`);
 }
