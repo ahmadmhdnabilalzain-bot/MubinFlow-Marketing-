@@ -2,7 +2,8 @@
 
 - One move, one direction, one idea: start a little high and turned, settle
   level and square. Ease both ends (`smoothstep`); no bounce.
-- The page maps scroll 0..1 to the frame number (`build/scroll-scene.md`, H2), so
+- The page maps scroll 0..1 to the frame number (`build/scroll-scene.md`, H2),
+  so
   time is the visitor's. 24 frames made a short move; 48 to 72 for a long
   one.
 - EVERY frame must show the whole product and its name. Make a contact

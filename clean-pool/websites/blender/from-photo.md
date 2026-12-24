@@ -2,7 +2,7 @@
 
 | Their thing | What works | What to ask by name |
 |---|---|---|
-| Bottle, jar, round tin | turn a traced outline (`blender/turned.md`) | photo, mm, label |
+| Bottle, jar, tin | trace it (`blender/turned.md`) | photo, mm, label |
 | A thing they have a model of | clean the GLB or OBJ | the model file |
 | Anything else | the photo, or a film | photographs |
 

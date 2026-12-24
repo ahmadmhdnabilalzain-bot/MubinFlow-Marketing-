@@ -17,7 +17,8 @@ Then hold it beside the nearest case picture. Lower is not done (B45).
 
 ## Before you hand over
 
-- A model built from their photo passed the photo test (`blender/photo-test.md`).
+- A model built from their photo passed the photo test
+  (`blender/photo-test.md`).
 - Sheet of every move looked at; still looked at at full size.
 - Product matches their photo: shape, colours, label text, proportions.
 - Cheap list (the list above) passed, and held beside a case.

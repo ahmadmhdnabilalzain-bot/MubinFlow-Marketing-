@@ -12,7 +12,7 @@ beside them.
 | Perfect light or gloss | stills or film made before | kombu 13-18 |
 | The visitor turns a solid thing | clean model, live | m2-clinic 11-16 |
 | One object carries the story | film or stills on scroll | oryzo 19-24 |
-| A live model needs a soft floor shadow | bake it once (`blender/export.md`) | m2-clinic |
+| A live model needs a floor shadow | bake (`blender/export.md`) | m2-clinic |
 
 Not for: people, hands, food on a table, a real place or job (film or the
 picture models, B17, B18); air, water, smoke (B14); a policy or form page.

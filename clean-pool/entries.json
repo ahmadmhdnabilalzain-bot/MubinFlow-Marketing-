@@ -350,6 +350,294 @@
    "outSha": ""
   },
   {
+   "path": "clean-pool/websites/blender/camera.md",
+   "sha256": "6e5984640181840ac8b6e42406fcf1a436a0302c33ffcbff1b23fe24a4921c2e",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/clear-ground.md",
+   "sha256": "a8c1a82f8356f39acf18f24d7faf19c5296af7d25b494b0ebb08a80b2e43f7f8",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/export.md",
+   "sha256": "3766eaa871853bb324f3b2228244a484a6dda3747f7781d890248ddbc4b2bd25",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/faults.md",
+   "sha256": "5862c46c1c03390aff4689bc777e79efbe2c5dfd7be997d2f16301e6176e78e1",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/from-photo.md",
+   "sha256": "e79568269b43c4ba29312c6caabd668f84be5075928e4ba24e9d8d6f220d7fdc",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/index.md",
+   "sha256": "42f0bb71f9d1fa7cb426f1d013b41937d8388cff5953eaa9facdfdd1e4672e4d",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/look.md",
+   "sha256": "5fffecfe8e55897204dfe814adeb885c72ae077e00a4e0d7356ba5f32658c7e4",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/not-yet.md",
+   "sha256": "fa33f3f6ff8d7df52951b3ac5a1a22540597f72f09f09d56a9eaf4ba01407c6e",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/photo-test.md",
+   "sha256": "7587d82cc865d6a508135246c5af25b73c8359c4fa3d306828863d3ac1a4a638",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/place.md",
+   "sha256": "aa19c6980bed3191ad4d6afc6a30995fce1d0bc4ba7d840259ef12fe4146f7eb",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/render.md",
+   "sha256": "4176d486cfc87fd7c003640c67634cd2646d9318efdb868116b5969eebe34b88",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/run.md",
+   "sha256": "65680fa67bdff8190088d04a78c7bbbf8b50baa8ba14755f46bf2e982c317c89",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/studio.md",
+   "sha256": "7eb08194aee8aab8c8cacda3ff186ac072748507fcdf7c37f995b9f9ca4cba78",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/tracing.md",
+   "sha256": "811cbf8c9317880568cf8ecffc0bbf70475e63c8ee32eae1c377eabf45f74676",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/turned.md",
+   "sha256": "39b6ab5158fb6e765c46b63cac4094dcc2e1cb82dfbe64d204eb1c6e3006622c",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/blender/when.md",
+   "sha256": "ab47557a3baa1ab62e871dda6faa841abc64c345a228aa2949a6c62c83412cb7",
+   "writer": [
+    "session_013JoX2hBYo7KRZM45uJYybX"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-blender-sources.md",
+    "commit": "11c58a5000c6c9593ad49cd9a27715e43eb19f50",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "e3eebc66639a1232a40702808f05cbcd076076ca2804534e667d10d609eb0931",
+   "outSha": ""
+  },
+  {
    "path": "clean-pool/websites/build/arabic.md",
    "sha256": "51bf886ca466c8ae5f8089e4b7dc67084053d666f39aa678154113f6a3049f68",
    "writer": [

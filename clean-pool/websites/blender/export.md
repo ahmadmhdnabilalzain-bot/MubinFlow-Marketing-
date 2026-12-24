@@ -74,4 +74,5 @@ Seen in a headless browser at 640 x 800: the dark bottle read as a
 product photograph. See-through honey did NOT: three showed it flat and
 pinkish. No see-through liquid in live 3D until the recipe is right: use
 a film or stills.
-One hairline remained at the label's edge at 3x. Keep a still of the same view for no-WebGL.
+One hairline remained at the label's edge at 3x. Keep a still of the same view
+for no-WebGL.
