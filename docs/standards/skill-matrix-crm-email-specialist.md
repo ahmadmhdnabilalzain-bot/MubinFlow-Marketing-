@@ -158,11 +158,9 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
   traces 3 of 3 paths with no dead end or loop.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-lifecycle-map.ts,
-  packages/contract/src/marketing-art-email-campaign.ts,
-  packages/contract/tests/marketing-art-email-campaign.test.ts,
   skills/crm-email-specialist/playbooks/core-flows.md,
   skills/crm-email-specialist/frameworks/flow-timing.md
-- Gap: Records are checked (email campaign and lifecycle map tests); no path
+- Gap: Records are checked (lifecycle map tests); no path
   tracer finds a dead end or a loop, and the automated reader of the trace is
   not built (4er).
 - Reference: the Klaviyo and Mailchimp published flow guides.
