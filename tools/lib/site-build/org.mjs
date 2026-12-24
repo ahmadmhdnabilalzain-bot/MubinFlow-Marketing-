@@ -38,7 +38,7 @@ function contactOf(ctx) {
   const at = ctx.formKey && ctx.pages.find((p) => p.key === ctx.formKey);
   return at ? { contactPoint: { '@type': 'ContactPoint',
     contactType: 'customer service', availableLanguage: ctx.languages,
-    url: `${ctx.origin}${urlOf(at.files.en)}` } } : {};
+    url: `${ctx.origin}${urlOf(at.files[ctx.languages[0]])}` } } : {};
 }
 
 export function orgOf(ctx) {

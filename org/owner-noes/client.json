@@ -34,12 +34,12 @@
     "order mail only"
    ],
    "block": {
-    "file": "tools/lib/no-email-marketing.mjs",
-    "fn": "wiringProblems"
+    "file": "packages/marketing/src/marketing/services/toolhost-message.ts",
+    "fn": "marketingToolMessage"
    },
    "attempt": {
     "file": "tools/owner-noes-product.test.mjs",
-    "test": "no 4uf:"
+    "test": "no 4uf: an email campaign service or sender"
    }
   },
   {
@@ -52,12 +52,12 @@
     "dashboard and monthly report"
    ],
    "block": {
-    "file": "tools/ads-no-call.test.mjs",
-    "fn": "offers"
+    "file": "packages/worker-service/src/ads-lines.ts",
+    "fn": "refuseCallOffer"
    },
    "attempt": {
-    "file": "tools/ads-no-call.test.mjs",
-    "test": "4wz planted: a review call"
+    "file": "packages/worker-service/tests/ads-no-offer.test.ts",
+    "test": "no 4wz:"
    }
   },
   {
@@ -268,12 +268,12 @@
     "host settings"
    ],
    "block": {
-    "file": "tools/debt-w1.test.mjs",
-    "fn": "contactLeaks"
+    "file": "apps/web/src/server/content-zip.ts",
+    "fn": "contactLeakIn"
    },
    "attempt": {
-    "file": "tools/debt-w1.test.mjs",
-    "test": "planted 4vl: a leaked contact"
+    "file": "apps/web/tests/content-zip.test.ts",
+    "test": "no 4vl:"
    }
   },
   {

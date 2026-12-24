@@ -11,7 +11,7 @@ import test from 'node:test';
 const { makeGenFilm } = await import('./lib/social-genfilm.mjs');
 const { fakePorts, SPOKEN } = await import('./lib/genfilm-fakes.mjs');
 
-const BOUGHT = ['speech', 'shot', 'music', 'dubRelip'];
+const BOUGHT = ['speech', 'shot', 'music'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ref-'));
 let serial = 0;
 

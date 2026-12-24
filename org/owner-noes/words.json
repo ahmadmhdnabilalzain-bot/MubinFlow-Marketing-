@@ -306,6 +306,24 @@
     "file": "tools/rules-u08.test.mjs",
     "test": "4fq: no pack or agent gains a mention"
    }
+  },
+  {
+   "id": "5bf",
+   "no": "5bf",
+   "words": [
+    "language is always a question asked to the client"
+   ],
+   "instead": [
+    "ask the client"
+   ],
+   "block": {
+    "file": "tools/lib/social-languages.mjs",
+    "fn": "languagesOf"
+   },
+   "attempt": {
+    "file": "tools/social-languages.test.mjs",
+    "test": "a silent one is refused"
+   }
   }
  ]
 }

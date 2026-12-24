@@ -80,6 +80,7 @@ export {
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
+export { arabicAloneReady } from "./search-set";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
 export type { WeekFacts, WeeklyPorts, WeeklyState } from "./search-weekly";
@@ -172,7 +173,7 @@ export {
 } from "./error-log";
 export { orderClockOf, type OrderClock } from "./order-clock";
 export type { LogoEvent } from "./logo-order";
-export { logoState, mayAsk, pickState } from "./logo-order";
+export { logoState, mayAsk, openFact, pickState } from "./logo-order";
 export type { AdsStep } from "./ads-core";
 export {
   storeApprovedPosts, type ApprovedPost,

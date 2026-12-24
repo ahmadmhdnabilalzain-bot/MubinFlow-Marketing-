@@ -6,8 +6,10 @@
 // stands in its place. Pure: it fetches and writes nothing.
 import {
   marketingClientArabicLines, marketingClientArabicShown,
-  marketingClientLine, marketingClientLineHeld,
+  marketingClientLine, marketingClientLineHeld, type MarketingLang,
 } from "@payroll/contract";
+import { languagesOf } from "../../../tools/lib/social-languages.mjs";
+import held from "../../../org/client-arabic/held.json";
 import {
   SECTIONS, sectionOf, type Section,
 } from "../../site-audit/src/sections";
@@ -35,7 +37,9 @@ export type PageToWrite = { id: string; kind: "area" | "goal";
   key: string; title: Words; fix: Words; needs: string[] };
 
 export type ChangeSet = { site: string; at: string; items: ChangeItem[];
-  pages?: PageToWrite[]; arabicShown: boolean; approval?: Approval };
+  pages?: PageToWrite[]; arabicShown: boolean; approval?: Approval;
+  /** The client's answer (5bf): what is delivered, and nothing else. */
+  languages: MarketingLang[] };
 
 /** What the client's search form said: sector, UAE areas, goals. */
 export type BriefIn = { sector: string; areas: string[]; goals: string[];
@@ -108,7 +112,9 @@ export function pagesOf(b: BriefIn): PageToWrite[] {
  * impact first, then the most places, then the id (a stable order).
  * With the client's form it also lists the pages to write. */
 export function changeSetOf(site: string, at: string,
-  findings: FindingIn[], brief?: BriefIn): ChangeSet {
+  findings: FindingIn[], brief: BriefIn | undefined,
+  languages: MarketingLang[] | undefined): ChangeSet {
+  const chosen = languagesOf({ languages });
   const seen = new Set<string>();
   const items: ChangeItem[] = [];
   for (const f of findings) {
@@ -123,7 +129,8 @@ export function changeSetOf(site: string, at: string,
     || b.count - a.count || a.id.localeCompare(b.id));
   const pages = brief ? pagesOf(brief) : [];
   return { site, at, items, ...(pages.length ? { pages } : {}),
-    arabicShown: marketingClientArabicShown("search") };
+    arabicShown: marketingClientArabicShown("search"),
+    languages: chosen };
 }
 
 /** The findings no words exist for: they would be silently dropped. */
@@ -133,24 +140,42 @@ export const unwritten = (findings: FindingIn[]): string[] =>
 
 const ARABIC = /[\u0600-\u06FF]/;
 
+/** Whether an order in Arabic only can be written whole today: both
+ * groups passed the gate and none of the order's words is still held. */
+const HELD = /^(title|fix|themes|geo)\./;
+export const arabicAloneReady = (): boolean =>
+  marketingClientArabicShown("search")
+  && marketingClientArabicShown("search-weekly")
+  && !Object.keys(held.lines.search).some((k) => HELD.test(k));
+
 /** Why a change set is not ready for the approving seat; [] when it is.
- * Every item has English and Arabic words in the store, in a section,
- * with evidence; none is empty. */
+ * Every item has words in each chosen language, in a section, with
+ * evidence; none is empty. An order in Arabic only never carries an
+ * English stand-in. */
 export function setProblems(s: ChangeSet): string[] {
   const out: string[] = [];
+  const langs = languagesOf(s);
+  const en = langs.includes("en"), ar = langs.includes("ar");
+  const alone = ar && !en;
   if (s.items.length === 0 && (s.pages ?? []).length === 0) {
     out.push("the change set has no change");
+  }
+  if (alone && !s.arabicShown) {
+    out.push("the Arabic words have not passed their gate yet");
   }
   const arabic = new Map(store().map((l) => [l.id, l.ar]));
   for (const i of s.items) {
     const at = `change ${i.id}`;
     if (!SECTIONS.includes(i.section)) out.push(`${at}: no section`);
-    if (i.title.en.trim() === "" || i.fix.en.trim() === "") {
+    if (en && (i.title.en.trim() === "" || i.fix.en.trim() === "")) {
       out.push(`${at}: English is empty`);
     }
-    for (const k of ["title", "fix"]) {
+    for (const k of ar ? ["title", "fix"] : []) {
       // a held line is English in both languages until its gate run
-      if (!marketingClientLineHeld(`search.${k}.${i.id}`)
+      const held = marketingClientLineHeld(`search.${k}.${i.id}`);
+      if (held && alone) {
+        out.push(`${at}: the Arabic ${k} is not yet written`);
+      } else if (!held
         && !ARABIC.test(arabic.get(`client.search.${k}.${i.id}`) ?? "")) {
         out.push(`${at}: the Arabic ${k} is missing in the store`);
       }
@@ -159,10 +184,17 @@ export function setProblems(s: ChangeSet): string[] {
       out.push(`${at}: no place where it was seen`);
     }
   }
-  for (const p of s.pages ?? []) {
-    const lost = p.needs.filter((n) => !ARABIC.test(arabic.get(
-      `client.search.${n}`) ?? ""));
-    if (p.title.en.trim() === "" || p.fix.en.trim() === "") {
+  return [...out, ...pageProblems(s.pages ?? [], langs)];
+}
+
+function pageProblems(pages: PageToWrite[], langs: MarketingLang[]) {
+  const out: string[] = [];
+  const arabic = new Map(store().map((l) => [l.id, l.ar]));
+  for (const p of pages) {
+    const lost = langs.includes("ar") ? p.needs.filter((n) => !ARABIC.test(
+      arabic.get(`client.search.${n}`) ?? "")) : [];
+    if (langs.includes("en")
+      && (p.title.en.trim() === "" || p.fix.en.trim() === "")) {
       out.push(`page ${p.id}: English is empty`);
     }
     if (lost.length > 0) out.push(`page ${p.id}: the Arabic of `
@@ -171,14 +203,38 @@ export function setProblems(s: ChangeSet): string[] {
   return out;
 }
 
-/** The pack's files: the change set in both languages, the guide, and
- * the summary; with `geo` (made from pages the audit read) the four
+/** A value without the words of a language the client did not choose:
+ * every `en`/`ar` key of the others is left out. */
+export function onlyChosen<T>(v: T, langs: readonly string[]): T {
+  if (Array.isArray(v)) return v.map((x) => onlyChosen(x, langs)) as T;
+  if (!v || typeof v !== "object") return v;
+  return Object.fromEntries(Object.entries(v)
+    .filter(([k]) => !["en", "ar"].includes(k) || langs.includes(k))
+    .map(([k, x]) => [k, onlyChosen(x, langs)])) as T;
+}
+
+/** The pack's files without any sheet or words of a language the client
+ * did not choose. */
+export function inLanguages(files: Record<string, string>,
+  langs: readonly string[]): Record<string, string> {
+  return Object.fromEntries(Object.entries(files).flatMap(([n, t]) => {
+    const sheet = /\.(en|ar)\.md$/.exec(n)?.[1];
+    if (sheet && !langs.includes(sheet)) return [];
+    if (!n.endsWith(".json")) return [[n, t]];
+    return [[n, JSON.stringify(onlyChosen(JSON.parse(t), langs), null, 2)
+      + "\n"]];
+  }));
+}
+
+/** The pack's files: the change set in the chosen languages, the guide,
+ * and the summary; with `geo` (made from pages the audit read) the four
  * AI-visibility files under geo/. We guide; we do not host or sell
  * domains (LEDGER 4rz). */
 export function packFiles(s: ChangeSet,
   geo: Record<string, string> = {}): Record<string, string> {
   const files: Record<string, string> = {};
-  for (const lang of ["en", "ar"] as const) {
+  const langs = languagesOf(s);
+  for (const lang of langs) {
     const ws = (id: string) => line(id)[lang];
     const head = [`# ${ws("set.title")}`, "", ws("set.lead"), "",
       `${s.site} · ${s.at}`, ""];
@@ -202,12 +258,14 @@ export function packFiles(s: ChangeSet,
         i.title[lang]}: ${ws("guide.step")}`), "", ws("guide.verify"), ""];
     files[`guide.${lang}.md`] = guide.join("\n");
   }
-  files["change-set.json"] = JSON.stringify(s, null, 2) + "\n";
+  files["change-set.json"] = JSON.stringify(onlyChosen(s, langs), null, 2)
+    + "\n";
   Object.assign(files, geo);
   const ro = line("pack.readme");
-  files["README.md"] = [ro.en, ro.ar, "",
-    "- change-set.en.md, change-set.ar.md", "- guide.en.md, guide.ar.md",
-    "- change-set.json", ...Object.keys(geo).map((n) => `- ${n}`), ""]
-    .join("\n");
+  const both = (name: string) => langs.map((l) => `${name}.${l}.md`)
+    .join(", ");
+  files["README.md"] = [...langs.map((l) => ro[l]), "",
+    `- ${both("change-set")}`, `- ${both("guide")}`, "- change-set.json",
+    ...Object.keys(geo).map((n) => `- ${n}`), ""].join("\n");
   return files;
 }

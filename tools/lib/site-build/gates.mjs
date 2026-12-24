@@ -1,8 +1,10 @@
 // The browser reads the site QA gate does not do, on every page: no
 // sideways scroll from 320 to 1920 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
-import { pageHeight, PHONE, SIDEWAYS, SITE_WIDTHS, someWidths }
+import { PHONE, SIDEWAYS, SITE_WIDTHS, pageHeight, someWidths }
   from '../../../packages/contract/src/site-widths.mjs';
+import { sideways }
+  from '../../../packages/contract/src/site-overflow.mjs';
 import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
@@ -28,21 +30,21 @@ e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
 async function overflowOf(page, width, height = 900) {
   await page.setViewportSize({ width, height });
   await page.waitForTimeout(80);
-  return page.evaluate(() => {
+  const { by: over } = await page.evaluate(sideways, width);
+  return page.evaluate(({ over, width }) => {
     const root = document.documentElement;
-    const over = root.scrollWidth - root.clientWidth;
     if (over <= 1) return { over, by: [] };
     const rtl = getComputedStyle(root).direction === 'rtl';
     const past = [...document.querySelectorAll('body *')].filter((e) => {
       const b = e.getBoundingClientRect();
       return b.width && (rtl ? b.left < -1 - scrollX
-        : b.right > root.clientWidth + 1 - scrollX);
+        : b.right > width + 1 - scrollX);
     });
     const inner = past.filter((e) => !past.some((x) => x !== e
       && e.contains(x)));
     return { over, by: inner.slice(0, 3).map((e) =>
       `${e.localName}.${e.getAttribute('class') ?? ''}`) };
-  });
+  }, { over, width });
 }
 
 async function readPage(browser, url, known) {

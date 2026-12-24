@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"48e9021b94",
+   "hash":"2b853ab566",
    "tags":[
    "frameworks","trend","playbooks","ride","read","rising","weekly",
    "client"
@@ -202,33 +202,33 @@
   ]},
   {"file":
    "trend-watch-rimal.md",
-   "hash":"5755e5b58a",
+   "hash":"edabf84e0d",
    "tags":[
-   "accounts","posts","read","gift","seen","arabic","days","slots"
+   "posts","accounts","read","gift","days","rising","seen","slots"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
    [37,2,"Rising"],
-   [91,2,"Passed"],
-   [103,2,"Slots"],
-   [117,2,"Moments"],
-   [130,2,"Open items"],
-   [137,2,"Hand-off"]
+   [84,2,"Passed"],
+   [96,2,"Slots"],
+   [110,2,"Moments"],
+   [123,2,"Open items"],
+   [130,2,"Hand-off"]
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"a2c7d2ce42",
+   "hash":"f6cde06ec2",
    "tags":[
-   "read","slot","ramadan","none","posts","rising","arabic","days"
+   "read","slot","posts","ramadan","none","days","accounts","arabic"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
    [34,2,"Rising"],
-   [70,2,"Passed"],
-   [83,2,"Slots"],
-   [95,2,"Moments"],
-   [114,2,"Open items"],
-   [121,2,"Hand-off"]
+   [62,2,"Passed"],
+   [75,2,"Slots"],
+   [88,2,"Moments"],
+   [107,2,"Open items"],
+   [114,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"eb285f1aca",
+   "hash":"6c9bca6cd3",
    "tags":[
    "read","stop","post","reader","clears","compliance","hour","screen"
   ],"sections":[
@@ -675,7 +675,7 @@
   ]},
   {"file":
    "creator-trend-partnership.md",
-   "hash":"6e6f1769bd",
+   "hash":"2a720ba39e",
    "tags":[
    "creator","trend","brief","rule","brand","permit","account","posts"
   ],"sections":[
@@ -702,9 +702,9 @@
   ]},
   {"file":
    "example-deep-read-hayat-padel.md",
-   "hash":"6898792fee",
+   "hash":"7d377198e0",
    "tags":[
-   "days","read","club","counts","ratio","slot","turn","arabic"
+   "days","read","counts","second","turn","against","arabic","club"
   ],"sections":[
    [1,1,"Example: deep read for Hayat Padel Club (invented)"],
    [9,2,"Lead"],
@@ -714,8 +714,8 @@
    [38,2,"Meaning"],
    [46,2,"Insight"],
    [53,2,"Action and sum"],
-   [60,2,"Measure"],
-   [66,2,"Verdict and why-not"]
+   [59,2,"Measure"],
+   [64,2,"Verdict and why-not"]
   ]},
   {"file":
    "horizon-scanning.md",
@@ -732,10 +732,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2c78822f0f",
+   "hash":"195228253c",
    "tags":[
-   "trend","read","playbook","index","method","signs","activation",
-   "analysis"
+   "trend","read","playbook","index","method","activation","analysis",
+   "club"
   ],"sections":[
    [1,1,"Trend detection, activation and analysis: index (unit L…"],
    [7,2,"Detection (T2)"],
@@ -812,9 +812,9 @@
   ]},
   {"file":
    "trend-effect-and-category-map.md",
-   "hash":"83ed694d77",
+   "hash":"2ad4691eba",
    "tags":[
-   "post","trend","ride","against","branded","lift","read","category"
+   "post","trend","ride","against","branded","category","lift","read"
   ],"sections":[
    [1,1,"Trend effect and the category trend map"],
    [14,2,"Measuring a trend's effect"],
@@ -851,18 +851,18 @@
   ]},
   {"file":
    "trend-statistics.md",
-   "hash":"410c20e370",
+   "hash":"7e21e56ce0",
    "tags":[
-   "baseline","read","rules","days","lambda","points","ratio","trend"
+   "baseline","read","rules","days","lambda","points","trend","counts"
   ],"sections":[
    [1,1,"Trend statistics: baselines, change points, triangulati…"],
    [16,2,"The moving baseline"],
    [25,2,"The z-score of a week"],
    [35,2,"Smoothing and change points"],
-   [63,2,"Cross-platform triangulation"],
-   [74,2,"Sentiment and share of voice, tied to a decision"],
-   [89,2,"Who is driving it"],
-   [102,2,"Choosing"]
+   [64,2,"Cross-platform triangulation"],
+   [75,2,"Sentiment and share of voice, tied to a decision"],
+   [90,2,"Who is driving it"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "trend-to-insight.md",
@@ -885,7 +885,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-pile-on.md",
-   "hash":"f4da425f84",
+   "hash":"afe64ac869",
    "tags":[
    "hour","posts","read","client's","hold","items","replies","alert"
   ],"sections":[
@@ -969,7 +969,7 @@
   ]},
   {"file":
    "daily-scan.md",
-   "hash":"5edee7b27c",
+   "hash":"4bcb0dc8b0",
    "tags":[
    "read","alert","list","news","notes","sign","term","breaks"
   ],"sections":[
@@ -1255,9 +1255,9 @@
  {"dir":"templates","files":[
   {"file":
    "trend-watch.md",
-   "hash":"583d8b5315",
+   "hash":"fcd429086f",
    "tags":[
-   "yyyy-mm-dd","read","call","hour","ride","slots","thing","client"
+   "yyyy-mm-dd","read","call","hour","ride","rising","slots","thing"
   ],"sections":[
    [1,1,"Template: trend-watch"]
   ]}

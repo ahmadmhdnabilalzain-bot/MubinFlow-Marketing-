@@ -66,7 +66,6 @@ skills/operations-manager/library/g12/prompt-and-eval-ops.md
 skills/operations-manager/library/g12/restore-and-recovery-drill.md
 skills/operations-manager/library/g12/secrets-and-devices.md
 skills/operations-manager/library/g12/security-controls.md
-skills/operations-manager/library/g12/uae-hr-admin.md
 skills/operations-manager/library/g12/vendor-risk-register.md
 skills/operations-manager/library/g12/workflow-n8n-settings.md
 skills/operations-manager/library/l5/index.md
@@ -89,7 +88,6 @@ skills/operations-manager/playbooks/client-service-levels.md
 skills/operations-manager/playbooks/confirm-resources.md
 skills/operations-manager/playbooks/cost-control.md
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md
-skills/operations-manager/playbooks/hiring-onboarding.md
 skills/operations-manager/playbooks/incident-response.md
 skills/operations-manager/playbooks/meeting-retro.md
 skills/operations-manager/playbooks/ops-review.md
@@ -103,7 +101,6 @@ skills/operations-manager/playbooks/sop-writing.md
 skills/operations-manager/playbooks/team-leadership.md
 skills/operations-manager/playbooks/tool-governance.md
 skills/operations-manager/playbooks/usage-recording.md
-skills/operations-manager/playbooks/vendors-freelancers.md
 skills/operations-manager/playbooks/watch-rules.md
 skills/operations-manager/playbooks/website-launch-signoff.md
 skills/operations-manager/sources.md

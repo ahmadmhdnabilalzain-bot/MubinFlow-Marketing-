@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { WRITES } from "./worked-from.mjs";
 import { ANSWERS } from "./answer-keep.mjs";
 import { carriedOf } from "./door-carried.mjs";
 
@@ -20,8 +21,12 @@ const jsonLines = (f) => fs.readFileSync(f, "utf8").split("\n")
     try { return l ? [JSON.parse(l)] : []; } catch { return []; }
   });
 
-export const jobOf = (file, root) => path.relative(
-  path.join(root, "jobs"), file).split(path.sep)[0];
+/** An order's internal calls (jobs/internal/INT-<job>) are its own. */
+export const jobOf = (file, root) => {
+  const [top, next] = path.relative(path.join(root, "jobs"), file)
+    .split(path.sep);
+  return top === "internal" ? next.replace(/^INT-/, "") : top;
+};
 
 /** The answered calls that carried the pool, one row a call. */
 export function usageCalls(files, root) {
@@ -79,8 +84,6 @@ export function filesOfCall(call, segments) {
   return { ...got, lost };
 }
 
-const WRITES = new Set(["artifact_submit", "artifact_check",
-  "signoff_decide", "review_record", "consult", "escalate"]);
 const TOLD = new Set(["artifact_read", "web_fetch", "web_search"]);
 const asText = (v) => typeof v === "string" ? v : JSON.stringify(v ?? "");
 

@@ -251,7 +251,7 @@ describe("a signed paid event reaches each order machine", () => {
       // what the chat's hand-over files: the order, brief, read-back
       const rec = pgRecords(h.db, h.time.iso);
       await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
-        false);
+        false, undefined, ["en", "ar"]);
       await recordSearchStep(rec, CLIENT, OID, "brief");
       await recordSearchStep(rec, CLIENT, OID, "readback", "chat");
     });
@@ -269,7 +269,7 @@ describe("a signed paid event reaches each order machine", () => {
       async (h) => {
         const rec = pgRecords(h.db, h.time.iso);
         await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
-          false);
+          false, undefined, ["en", "ar"]);
         await recordSearchStep(rec, CLIENT, OID, "brief");
       });
     await w.round();

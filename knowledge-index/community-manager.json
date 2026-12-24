@@ -406,7 +406,7 @@
   ]},
   {"file":
    "review-strike-dental.md",
-   "hash":"b75e7f8a00",
+   "hash":"1bf27df376",
    "tags":[
    "wait","both","clean","clinic","look","review","step","times"
   ],"sections":[
@@ -1859,23 +1859,23 @@
   ]},
   {"file":
    "run-an-advocate-programme.md",
-   "hash":"0d9a16beda",
+   "hash":"f1a6f3061f",
    "tags":[
    "gift","advocate","client","post","thank","done","paid","consent"
   ],"sections":[
    [1,1,"Playbook: run an advocate programme"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Decision points"],
-   [59,2,"Quality gate"],
-   [64,2,"Failure modes"],
-   [70,2,"Worked example"],
-   [78,2,"Effort"],
-   [83,2,"Platform rules that touch advocates (read 2026-12-14)"],
-   [95,2,"Advanced method: the register review"],
-   [104,2,"Traps"],
-   [111,2,"Choosing"]
+   [9,2,"Trigger"],
+   [16,2,"Inputs"],
+   [22,2,"Steps"],
+   [50,2,"Decision points"],
+   [63,2,"Quality gate"],
+   [68,2,"Failure modes"],
+   [74,2,"Worked example"],
+   [82,2,"Effort"],
+   [87,2,"Platform rules that touch advocates (read 2026-12-14)"],
+   [99,2,"Advanced method: the register review"],
+   [108,2,"Traps"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",

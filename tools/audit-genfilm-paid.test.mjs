@@ -11,7 +11,7 @@ import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gfp-'));
 const paid = (log) => log.map((l) => l.name)
-  .filter((n) => ['speech', 'shot', 'dubRelip'].includes(n));
+  .filter((n) => ['speech', 'shot'].includes(n));
 const make = (dir, d, film = SPOKEN) => makeGenFilm({ w: { film },
   plate: Buffer.from('plate'), id: 'p2', dir, d });
 

@@ -2,6 +2,7 @@
 // row, a live run is refused while the hold stands, --dry files a
 // proof for each row through the real door with a stand-in command,
 // and no live-run file may reach a model except through the door.
+import './lib/order-testkit.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

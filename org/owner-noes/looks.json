@@ -123,10 +123,14 @@
    "instead": [
     "the floor"
    ],
-   "gap": [
-    "only a judge can tell; judging is held (4oj)"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/marketing/src/marketing/services/floor-gate.ts",
+    "fn": "marketingVisualProblems"
+   },
+   "attempt": {
+    "file": "packages/marketing/tests/marketing/floor-all-gate.test.ts",
+    "test": "refuses with no verdict, and accepts one"
+   }
   },
   {
    "id": "4se",
@@ -241,11 +245,14 @@
    "instead": [
     "optimise"
    ],
-   "gap": [
-    "speed checks belong to the site unit"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-site-rules"
+   "block": {
+    "file": "tools/lib/site-optimise.mjs",
+    "fn": "optimiseSite"
+   },
+   "attempt": {
+    "file": "tools/site-optimise.test.mjs",
+    "test": "each step left out is a fault"
+   }
   },
   {
    "id": "5bd-lettering",
@@ -263,6 +270,78 @@
    ],
    "due": "2026-12-28",
    "blockToBe": "claude/w-logo-symbol"
+  },
+  {
+   "id": "4tr-media-road",
+   "no": "4tr",
+   "words": [
+    "no paused visual making on the media road"
+   ],
+   "instead": [
+    "wait for the word to resume"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tr:"
+   }
+  },
+  {
+   "id": "4tp-media-road",
+   "no": "4tp",
+   "words": [
+    "no make by a path not approved, on any road"
+   ],
+   "instead": [
+    "the approved path"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tp:"
+   }
+  },
+  {
+   "id": "4pk-media-road",
+   "no": "4pk",
+   "words": [
+    "no rival or captured picture sent to a maker"
+   ],
+   "instead": [
+    "our own work"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4pk:"
+   }
+  },
+  {
+   "id": "4tn-media-road",
+   "no": "4tn",
+   "words": [
+    "no make without the guideline checklist"
+   ],
+   "instead": [
+    "list the guideline files read"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tn:"
+   }
   }
  ]
 }

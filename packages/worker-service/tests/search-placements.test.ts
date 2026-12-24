@@ -160,7 +160,8 @@ const ports = (pages?: PageRead[]): SearchPorts => ({
   ...(pages ? { placementPages: async () => pages } : {}),
 });
 async function handedOver(p: SearchPorts): Promise<SearchOrder> {
-  const o = newOrder("S-9", "c1", SITE, false, { ...BRIEF, goals: [] });
+  const o = newOrder("S-9", "c1", SITE, false, { ...BRIEF, goals: [] }, ["en",
+    "ar"]);
   clientStep(o, "brief"); clientStep(o, "readback", "yes");
   clientStep(o, "payment", "evt");
   await tick(o, p, AT, rules);

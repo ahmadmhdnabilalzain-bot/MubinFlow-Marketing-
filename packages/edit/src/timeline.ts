@@ -68,6 +68,8 @@ export const clipSchema = z.strictObject({
   reverse: z.boolean().default(false),
   /** Freeze the frame at `in` for this many seconds (out is ignored). */
   hold: z.number().min(0.1).max(30).optional(),
+  /** The shot list's name for the freeze: a hold is a chosen effect. */
+  effect: z.string().trim().min(1).max(80).optional(),
   grade: gradeSchema.optional(),
   reframe: reframeSchema.optional(),
   local: z.strictObject({ mask: maskSchema, grade: gradeSchema })
@@ -176,6 +178,9 @@ function structure(t: Timeline): Refusal[] {
   for (const c of vids.flatMap((v) => v.items)) {
     if (c.hold === undefined && c.out <= c.in) out.push({
       where: c.id, message: "out must be after in" });
+    if (c.hold !== undefined && !c.effect) out.push({ where: c.id,
+      message: "a hold is a chosen effect named in the shot list "
+        + "(effect), never padding for a short shot" });
   }
   return out;
 }

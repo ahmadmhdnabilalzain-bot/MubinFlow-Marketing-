@@ -1,0 +1,363 @@
+{
+ "pages": [
+  {
+   "url": "el:overview/capabilities/text-to-speech/best-practices.md",
+   "read": "2026-12-24",
+   "sha256": "9503e8b7619f9daf97c1fe23a62feb74db53f85535ce1831c4f7b48d915101e2",
+   "advice": [
+    {
+     "say": "pauses, breaks and tags",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "IPA and aliases",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "emotion, pace, speed",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "text normalisation",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "v4 audio tags, punctuation and voices",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "code samples, UI Enhance",
+     "leftOut": "request code and the Enhance button prompt are not advice"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/sound-effects.md",
+   "read": "2026-12-24",
+   "sha256": "45f9c5ea225f4e4c1fdb81ce3d8aec70b4b04e7b8fc3c6566c8dc4d8abece579",
+   "advice": [
+    {
+     "say": "describe action and setting",
+     "in": "sound-elevenlabs.md#Sound effects"
+    },
+    {
+     "say": "sequences and terms",
+     "in": "sound-elevenlabs.md#Sound effects"
+    },
+    {
+     "say": "duration, loop, influence, model removal",
+     "in": "sound-elevenlabs.md#Sound effects"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/music.md",
+   "read": "2026-12-24",
+   "sha256": "58d6e7ec0f6e11da8be7c767806744efc32017669c86368b4b548b9a0c9e1a30",
+   "advice": [
+    {
+     "say": "durations, models, reference audio",
+     "in": "sound-elevenlabs.md#Music"
+    },
+    {
+     "say": "finetunes, plans",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/music/best-practices.md",
+   "read": "2026-12-24",
+   "sha256": "ac68ea5993d6a8a30bcf8a41f4207367aea7aebcf3e5244311847f03f3d81af4",
+   "advice": [
+    {
+     "say": "five choices, studio words, BPM",
+     "in": "sound-elevenlabs.md#Music"
+    },
+    {
+     "say": "arrangement, vocals, loops",
+     "in": "sound-elevenlabs.md#Music"
+    },
+    {
+     "say": "stems",
+     "in": "sound-elevenlabs.md#Music"
+    },
+    {
+     "say": "sample prompts",
+     "leftOut": "the sample prompts are the maker’s own words"
+    },
+    {
+     "say": "composition plans",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/text-to-dialogue.md",
+   "read": "2026-12-24",
+   "sha256": "c3b1122488898e90768762cecd4a13f1394629474d765865434351242681bd4f",
+   "advice": [
+    {
+     "say": "dialogue voices and 2,000 characters",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "seed and variation",
+     "in": "sound-elevenlabs.md#Speech"
+    },
+    {
+     "say": "free regenerations, ownership",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/text-to-speech.md",
+   "read": "2026-12-24",
+   "sha256": "32391f73aea6010ce8d26628cba1e6290d109c829e91fde48b1b1bfb1250caa2",
+   "advice": [
+    {
+     "say": "overview",
+     "leftOut": "overview; the advice is on the best-practices page"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/text-to-speech/eleven-v4.md",
+   "read": "2026-12-24",
+   "sha256": "bd13500c7d874522c65f9858fc61396bb1ac0dc23a0e783e08b9f4e66ff137b4",
+   "advice": [
+    {
+     "say": "settings, variants, accents, clone audio",
+     "in": "sound-elevenlabs.md#Eleven v4"
+    },
+    {
+     "say": "showcase, language list",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-creative/voices/voice-design.md",
+   "read": "2026-12-24",
+   "sha256": "cc475a6691397bcc3de7fde3cabf119735394e678f56e76d06f553763c233ed9",
+   "advice": [
+    {
+     "say": "prompt order, pitfalls",
+     "in": "sound-elevenlabs.md#Voice design, remixing and voice changer"
+    },
+    {
+     "say": "audio quality and preview text",
+     "in": "sound-elevenlabs.md#Voice design, remixing and voice changer"
+    },
+    {
+     "say": "saving and slots",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/voice-remixing.md",
+   "read": "2026-12-24",
+   "sha256": "e8af86474b057aff163f789f2bc518fa0ba308e7398365c8bd9562625ddda979",
+   "advice": [
+    {
+     "say": "what remixing changes",
+     "in": "sound-elevenlabs.md#Voice design, remixing and voice changer"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/voice-changer.md",
+   "read": "2026-12-24",
+   "sha256": "0f8eb59650f39c71a537a3c618d7e7726301d68508d2835923fad0f91c00fa95",
+   "advice": [
+    {
+     "say": "takes and accents",
+     "in": "sound-elevenlabs.md#Voice design, remixing and voice changer"
+    },
+    {
+     "say": "file formats and fields",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/voices.md",
+   "read": "2026-12-24",
+   "sha256": "9230d0976aff9e110c50e49ed8b4a59e1424b7823e8347cb02696434575685a7",
+   "advice": [
+    {
+     "say": "voices",
+     "leftOut": "catalogue of voices"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/voice-isolator.md",
+   "read": "2026-12-24",
+   "sha256": "8b34ec88cd10d5758c99de785bdd84ea8b0e0863b3b77bd828491f0bb94cbae3",
+   "advice": [
+    {
+     "say": "isolator",
+     "leftOut": "no prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:overview/capabilities/music/marketplace.md",
+   "read": "2026-12-24",
+   "sha256": "fc4c204f0dfa06557ddcb32bfc64941dc24dc9b08a59be5f4e8124c37b7d60d4",
+   "advice": [
+    {
+     "say": "marketplace",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-creative/playground/text-to-speech.md",
+   "read": "2026-12-24",
+   "sha256": "519d1adc662bfadd8a45f79237a4ca2c3aa1d46e0fb4f3d6ace225022632485b",
+   "advice": [
+    {
+     "say": "older model settings, native voice",
+     "in": "sound-elevenlabs.md#Eleven v4"
+    },
+    {
+     "say": "screens, limits",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-creative/playground/sound-effects.md",
+   "read": "2026-12-24",
+   "sha256": "caa6ad4d1ef738bb55f24ea7e791638a04913357f826c3cad15ef6f39786169c",
+   "advice": [
+    {
+     "say": "prompt influence",
+     "in": "sound-elevenlabs.md#Sound effects"
+    },
+    {
+     "say": "sequences made in parts",
+     "in": "sound-elevenlabs.md#Sound effects"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-creative/products/music.md",
+   "read": "2026-12-24",
+   "sha256": "1f91e9374c5f185be2b20506818bf14e33f3ad818d2a637fc0990b50f41bedae",
+   "advice": [
+    {
+     "say": "layered descriptors",
+     "in": "sound-elevenlabs.md#Music"
+    },
+    {
+     "say": "screens and exports",
+     "leftOut": "app screens and plan features, not prompting"
+    }
+   ]
+  },
+  {
+   "url": "how:music/composition-plans.md",
+   "read": "2026-12-24",
+   "sha256": "a63e7411eda336c488233e14ac28227b9b77cc35acce6247dec7146979ca3d2d",
+   "advice": [
+    {
+     "say": "chunks, styles, lyrics",
+     "in": "sound-elevenlabs.md#Music"
+    }
+   ]
+  },
+  {
+   "url": "how:music/inpainting.md",
+   "read": "2026-12-24",
+   "sha256": "52d812f65a1648f093e1dbf810f5b8b69cc86282987ea689d9fb69f9bdbc1d28",
+   "advice": [
+    {
+     "say": "edit one part",
+     "in": "sound-elevenlabs.md#Music"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-api/concepts/voice-cloning.md",
+   "read": "2026-12-24",
+   "sha256": "ffd4a20b6ce0ba7e5bb962cae6b25c49caf53150e439797be7d3e024bd04af2e",
+   "advice": [
+    {
+     "say": "cloning",
+     "leftOut": "cloning needs the speaker’s consent and is not prompting"
+    }
+   ]
+  },
+  {
+   "url": "how:voices/voice-design.md",
+   "read": "2026-12-24",
+   "sha256": "e8bb4557634d5fc5db37441b9204e2dd03b7e80546a444611ef434ff76a4f44c",
+   "advice": [
+    {
+     "say": "code",
+     "leftOut": "request code"
+    }
+   ]
+  },
+  {
+   "url": "how:voices/remix-a-voice.md",
+   "read": "2026-12-24",
+   "sha256": "60814533891a2bdf43f2725676294de5300ecb79d286488dab1de73d6cdec8ad",
+   "advice": [
+    {
+     "say": "code",
+     "leftOut": "request code"
+    }
+   ]
+  },
+  {
+   "url": "how:text-to-speech/request-stitching.md",
+   "read": "2026-12-24",
+   "sha256": "11f9464af9e56549091279c4de03be01a2cef68b83a1f12d748b975f8256b677",
+   "advice": [
+    {
+     "say": "stitching",
+     "leftOut": "request joining, an adapter matter"
+    }
+   ]
+  },
+  {
+   "url": "how:text-to-speech/pronunciation-dictionaries.md",
+   "read": "2026-12-24",
+   "sha256": "ba14b0cb484b09da0c7fb3c1af0846db7a8fad8b64e9a837c3a4731e141a1e02",
+   "advice": [
+    {
+     "say": "pronunciation dictionaries",
+     "in": "sound-elevenlabs.md#Speech"
+    }
+   ]
+  },
+  {
+   "url": "how:music/inpainting-examples.md",
+   "read": "2026-12-24",
+   "sha256": "cc3999963315b24776cd923c9230dc83847815f78b236ae1312296fab9920c13",
+   "advice": [
+    {
+     "say": "examples",
+     "leftOut": "code walkthroughs"
+    }
+   ]
+  },
+  {
+   "url": "el:eleven-api/guides/cookbooks/sound-effects.md",
+   "read": "2026-12-24",
+   "sha256": "50498a0df80698dd95ece487cf579e21ebb2af4457d09549da7a0bf6b2e8ccff",
+   "advice": [
+    {
+     "say": "code",
+     "leftOut": "request code"
+    }
+   ]
+  }
+ ]
+}

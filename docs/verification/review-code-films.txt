@@ -1,0 +1,32 @@
+Film code review, 2026-12-24. Free local runs, no paid call.
+
+Real doors (ffmpeg test pattern as the shot):
+studio 4K: a 3840x2160 film is not made: films are made in 1080p or 720p only
+(short side 1080 at most, long side 1920 at most); nothing was spent
+sandbox render 4K: a 3840x2160 film is not made: films are made in 1080p or
+720p only (short side 1080 at most, long side 1920 at most); nothing was spent
+24 fps shot on a 30 fps canvas: 24 frames a second at 100% speed gives 24,
+under the canvas's 30: a frame is never repeated; use footage made at the
+higher rate
+24 fps shot on a 24 fps canvas: rendered
+
+Speech: beat room is 2.5 words a second, rounded down; one
+script line is held to 2.5 (tests/review-code-films.test.ts).
+
+Joined with the author's last work, same day:
+beat at 4.5 s, next shot from last-frame: cut at 4 s
+beat at 4.5 s, next shot from speaker: cut at 4.5 s
+
+A freeze, through the edit door, same day:
+unnamed hold: a hold is a chosen effect named in the shot list (effect), never padding for a short shot
+named hold: rendered
+
+Scene renderer after the shape makers were removed, real Blender:
+blocking clip through the film door: 12 frames, block.mp4
+a shape by code: invalid scene spec: version must be 1; object b: model must be glb, gltf, obj, stl or ply; the camera has no views
+
+A later cut before a chained shot, real frames (grey = frame):
+Last three frames before the cut: 144, 149, 154.
+First three after it: 159, 164, 169 (five grey levels a frame).
+# pass 5
+# fail 0

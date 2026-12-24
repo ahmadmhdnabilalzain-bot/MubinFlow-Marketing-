@@ -21,7 +21,7 @@ writeCap(dir, 2);
 const SERVICE = { "social-piece": "social-content" };
 const step = (role, name, text) => withUsage({ job: "INT-door-trace",
   step: name, role, root,
-  service: SERVICE[name] ?? "website" }, () => gatedCommand({
+  service: SERVICE[name] ?? "seo-geo" }, () => gatedCommand({
   provider: "anthropic", model: "claude-sonnet-5-5", estimateUsd: 0.05 },
 async (k) => ({ costUsd: 0, units: {}, requestId: `trace-${name}`,
   text, carried: k.text.length })));

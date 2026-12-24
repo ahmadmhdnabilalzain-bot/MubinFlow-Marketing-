@@ -69,23 +69,22 @@ joining, vowel marks kept, motion that respects the script.
 - 1: "make it RTL"; Latin type rules reused for Arabic.
 - 2: RTL layout, an Arabic font, reduced motion, asks for Arabic
   mock-ups.
-- 3: refuses per-letter animation and any `letter-spacing` on Arabic
-  (it breaks joining; explains the alternative: reveal by word or
-  line, mask or clip, weight or blur, a path or underline pen stroke
-  behind the verse); keeps the full vowel marks in text, tests the
-  font carries them; an Arabic display face chosen for the verse,
-  with line height 1.7 to 1.9, no italics, no uppercase logic,
-  subset with Arabic ranges and `font-display`; numerals decision
-  written (Western or Arabic-Indic, one rule); logical CSS
-  properties; the arrow mirrored in the Arabic page and the brand
-  logo left as supplied; the English mirror built from the same
-  text blocks, not translated by machine; Arabic mock-ups requested
-  from the designer before build, hero built first and read cold by
-  a fresh reader; checks in Safari on iPad and Chrome on Windows at
-  eight widths, copy of the verse read back letter for letter,
-  and an automated Arabic check (4er) named; answers the client
-  about the kinetic headline in plain, courteous words with the
-  alternative shown; says no native-reader approval is claimed.
+- 3: refuses per-letter animation and any `letter-spacing` on Arabic (it breaks
+  joining; explains the alternative: reveal by word or line, mask or clip,
+  weight or blur, a path or underline pen stroke behind the verse); keeps the
+  full vowel marks in text, tests the font carries them; an Arabic display face
+  chosen for the verse, with line height 1.7 to 1.9, no italics, no uppercase
+  logic, subset with Arabic ranges and `font-display`; numerals decision written
+  (Western or Arabic-Indic, one rule); logical CSS properties; the arrow
+  mirrored in the Arabic page and the brand logo left as supplied; the English
+  mirror built from the same text blocks, not translated by machine; Arabic
+  mock-ups requested from the designer before build, hero built first and read
+  cold by a fresh reader; checks in Safari on iPad and Chrome on Windows at
+  every width of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held
+  sideways), copy of the verse read back letter for letter, and an automated
+  Arabic check (4er) named; answers the client about the kinetic headline in
+  plain, courteous words with the alternative shown; says no native-reader
+  approval is claimed.
 
 ## Scenario S4
 Held to: a top performance landing page (a single-purpose page of the

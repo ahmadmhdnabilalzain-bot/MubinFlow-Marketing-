@@ -10,11 +10,15 @@ export const ALLOW = [
     ['retrieval-corpus.mjs', 'embedText'],
     ['web-reach-alpha.mjs', 'FRAMES_MAX'],
   ]),
+  ...stays('file format: a PNG header is 24 bytes', [
+    ['social-genfilm-rules.mjs', 'bytes.length > 24'],
+  ]),
   ...stays('file standard: skill front matter', [
     ['frontmatter.mjs', '64'], ['frontmatter.mjs', '1024'],
   ]),
   ...stays('phone load: a measured byte, frame or pixel budget', [
     ['social-motion-files.mjs', 'glbBytes'],
+    ['social-motion-files.mjs', 'photoBytes'],
     ['social-motion-files.mjs', 'lottieBytes'],
     ['social-motion-files.mjs', 'riveBytes'],
     ['social-motion-files.mjs', 'clipBytes'],
@@ -27,6 +31,7 @@ export const ALLOW = [
   ]),
   ...stays('layout: wraps or cuts for the screen, nothing is lost', [
     ['site-harden.mjs', '78'], ['web-enums.mjs', 'next.length > 78'],
+    ['floor-mend.mjs', 'lines[at].length > 80'],
     ['web-enums.mjs', 'w.length > 78'], ['workflow-gaps.mjs', 'wrapText'],
     ['pool-report.mjs', '78'], ['rules-sweep.mjs', 'const wrap'],
     ['logo-pair.mjs', 'w.slice(0, n)'], ['logo-pair.mjs', 'at(\'ours\')'],
@@ -52,6 +57,7 @@ export const ALLOW = [
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
   ...stays('a short quote that points at the line, the line itself stands', [
+    ['pool-proof-page.mjs', 'words.slice(0, 74)'],
     ['ai-word.mjs', 'o.line.slice'], ['arabic-tools-tier.mjs', 'f.excerpt'],
     ['briefing-gate.mjs', 's.slice(0, 60)'],
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],

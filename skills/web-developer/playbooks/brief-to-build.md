@@ -1,9 +1,9 @@
 # Playbook: from a short brief to a finished site
 
 Map: read the brief and discovery sheet, 24; the field and rival
-matrix, 63; default and directions, 99 to 131; material sheet and
-moodboard, 132; hero, 148; spec format, 156; render and filter, 184
-to 199; show and hand over, 200; failure modes, 257.
+matrix, 64; default and directions, 100 to 132; material sheet and
+moodboard, 133; hero, 149; spec format, 157; render and filter, 186
+to 201; show and hand over, 202; failure modes, 259.
 
 **Trigger**: a client buys "Website Design & Build" on its own, or an
 approved estimate arrives for a site. The client picks colours and
@@ -183,10 +183,10 @@ licence, deadline, fallback); models follow the [3D asset
 rules](../frameworks/3d-asset-rules.md). Platform choice: [build
 choice](../frameworks/build-choice.md).
 
-## 8. Render and look at eight widths
+## 8. Render and look at every width
 
 Every page, in every language of the order (5bf):
-[eight widths](eight-widths.md). Looking is the step; a passing scan
+[every width of the list](eight-widths.md). Looking is the step; a passing scan
 is not a look.
 
 ## 9. Filter

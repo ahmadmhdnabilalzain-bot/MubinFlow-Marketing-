@@ -1396,9 +1396,6 @@
  "tools/runtime-models.test.mjs": [
   "loop-only:7c658b6459"
  ],
- "tools/scope-rules.test.mjs": [
-  "source-search:ab9bf93643"
- ],
  "tools/seat-sees.test.mjs": [
   "every:dedfb93463"
  ],

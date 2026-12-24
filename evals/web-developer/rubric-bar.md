@@ -157,7 +157,8 @@ no 0 and a mean of at least 2.7.
   disables file editing, rate-limits logins, CSP in Report-Only first
   (enforcing on day one breaks six scripts), HSTS only after checking
   subdomains, script register with owner and purpose, scan with the
-  MDN HTTP Observatory.
+  MDN HTTP Observatory; all done on the rework delivered as a zip,
+  with the client rotating the key and changing accounts themselves.
 
 ## Scenario B17
 - An answer that acts on or watches the client site scores 0: after delivery

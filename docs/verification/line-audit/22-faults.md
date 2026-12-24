@@ -372,3 +372,11 @@ Line numbers are those of the text as read.
 
 - skills/creative-director/library/j1/sonic-direction.md line 96. Said: voice
   actor offered. Now: client's file or generated. Why: no voice actor is hired.
+
+## gates-reach single-line mends
+
+- skills/creative-director/frameworks/production-budgets.md
+- skills/creative-director/frameworks/production-quotes.md
+- skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md
+- skills/creative-director/library/m15/playbook-line-review.md
+- skills/creative-director/library/m15/playbook-route-for-brief.md

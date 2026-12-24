@@ -96,8 +96,9 @@ Rules of thumb:
 
 ## Checks every variant must pass
 
-Build and preview with `site_workspace`, then use `site_check` (eight
-widths) and `site_look` before and after each navigation:
+Build and preview with `site_workspace`, then use `site_check` (every width of
+the list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
+`site_look` before and after each navigation:
 
 - Canvas mark survives the navigation (not in cross-document).
 - Focus lands on `main` or its heading after a router navigation.

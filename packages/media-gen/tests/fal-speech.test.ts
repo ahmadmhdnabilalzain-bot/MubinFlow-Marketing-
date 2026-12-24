@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  dubThenRelip, planFalDub, planFalSpeech, runFalSpeech,
+  planFalDub, planFalSpeech, runFalDub, runFalSpeech,
 } from "../src";
 import type { CallContext } from "../src";
 import { CLIENT, enc, json, MP3, MP4, request, rig, scripted, sheet }
@@ -100,10 +100,8 @@ describe("a dub through fal", () => {
       const c = { client: "x", planId: "p-1", key: "k", http: s.http,
         timeoutMs: 1000, sleep: async () => {}, ceilings: {},
         filmDelivery: "inline", references: [] } as CallContext;
-      const bad: any = await dubThenRelip(c, { film: MP4,
-        seconds: 4, language: "ar", via: "fal",
-        check: { notes: [], sections: [] } });
-      expect(bad.ok).toBe(false);
+      const got: any = await runFalDub(c, p);
+      expect(got.ok).toBe(true);
       expect(s.seen.some((x) => x.url.includes("elevenlabs.io")))
         .toBe(false);
       expect(s.seen[0]!.url).toBe(`${FAL}/fal-ai/elevenlabs/dubbing`);

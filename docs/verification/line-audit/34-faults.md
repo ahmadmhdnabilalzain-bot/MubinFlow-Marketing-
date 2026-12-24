@@ -455,3 +455,58 @@ Line numbers are those of the text as read.
   Now: notes for the client only.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+- `skills/operations-manager/examples/change-price-sharjah.md`:
+  'no new orders', against new orders paid first (4qs); 4qy bars change
+  orders. Mended.
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  step 4 named 'hire' as a decision; the agency hires nobody. Now add runs.
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  open items listed 'hire' as a decision; now more agent runs.
+- `skills/operations-manager/SKILL.md`:
+  line 77 listed hires among actions prepared for release; removed
+- `skills/operations-manager/SKILL.md`:
+  line 73 did not say a new paid tool needs the owner; said now
+- `skills/operations-manager/frameworks/agency-financials.md`:
+  line 74 read 'and excluding media', garbled; 'and' removed
+- `skills/operations-manager/frameworks/auto-adjust-ladder.md`:
+  line 63 let a person release tool purchases without saying a new paid one
+  needs the owner; said now
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  line 86 named hire as a decision; now add runs
+- `skills/operations-manager/library/g12/procure-to-pay.md`:
+  lines 15-23 let agents approve any purchase by size; now a new paid tool,
+  plan or service needs the owner (4gi)
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  lines 12-19 said the Managing Director settles a hire for sustained load;
+  now the agency hires nobody for order work and any hire is the owner's
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 30 said the Managing Director decides every hire; now the owner does
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 152 said the same in the worked example; now the owner
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  line 57 listed hire as a decision; now more agent runs
+
+## gates-reach single-line mends
+
+- skills/operations-manager/examples/capacity-bias-abu-dhabi.md
+- skills/operations-manager/examples/kappa-dubai-agency.md
+- skills/operations-manager/examples/replay-dubai-clinic.md
+- skills/operations-manager/examples/signoff-draw-video.md
+- skills/operations-manager/library/g12/restore-and-recovery-drill.md
+- skills/operations-manager/library/l5/spc.md
+- skills/operations-manager/library/m4/m4-example-backup-status.md
+- skills/operations-manager/SKILL.md line 5: said: "agency run by people and AI
+  agents"; now: "run by AI agents"; why: we hire nobody.
+- skills/operations-manager/playbooks/team-leadership.md line 10: said: "our
+  reports may be people, HR acts"; now: "agents only; staff matters are advice
+  for a client"; why: we hire nobody.
+- skills/operations-manager/frameworks/ai-agent-operations.md
+  line 195. Said: a maintenance mandate is a standing limit.
+  Now: the example is gone.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/operations-manager/playbooks/sign-off-gates.md
+  line 23. Said: a mandate covers our fixes on the client site.
+  Now: the client makes them.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

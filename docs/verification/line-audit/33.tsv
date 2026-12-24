@@ -6,7 +6,7 @@ skills/measurement/tracking-stack.md	265	5a708640daa5	0d9de4052bd4	6	Set up tags
 skills/measurement/unit-economics.md	209	61f9839bec95	-	0	Compute cost per lead and what a customer is worth
 skills/measurement/utm-case-normalisation.md	58	67e7a2367041	-	0	Merge differently cased campaign tags before reporting
 skills/measurement/utm-convention.md	294	ac5f58225e7e	657321749257	7	Name campaign links the same way every time
-skills/motion-design/SKILL.md	249	6b8cf2e6c59a	f7bc4eb2b05e	3	Find the right motion file for the job at hand
+skills/motion-design/SKILL.md	249	0ac7f6ead3f2	671a430d6263	1	route motion design work from idea to measured render
 skills/motion-design/animated-data.md	150	de9cead0d79a	d431ee519170	2	Animate charts and counters without misleading anyone
 skills/motion-design/callouts-and-highlights.md	145	2311855ad9b0	1ae834f450da	1	Point at one part of the frame with a mark
 skills/motion-design/catalogue/canvas-and-3d-1.md	293	b1f315837b95	deab3f81f890	3	Choose a canvas or three-dimensional effect for a page
@@ -25,20 +25,20 @@ skills/motion-design/catalogue/type-2.md	222	5497769ac53b	4c0ce920fcb1	3	Use num
 skills/motion-design/catalogue/vendor-reads.md	159	7135f76dff5a	9ebdfca28041	1	Know what was read from each vendor's own pages
 skills/motion-design/catalogue/video-1.md	225	72259cdd30e6	040b19192f54	2	Lay captions and overlays on page video
 skills/motion-design/catalogue/video-2.md	196	af9b90b965a9	df5d7713fdd3	1	Play transparent and scroll-controlled video on a page
-skills/motion-design/character-and-rigs.md	166	13c3624e4549	ada2c342e858	1	Plan a character's parts, poses and mouth shapes
+skills/motion-design/character-and-rigs.md	166	c2ae98ebc859	-	1	Plan a character's parts, poses and mouth shapes
 skills/motion-design/choreography.md	153	65e0b9b925c2	-	0	Order several movements so one leads at a time
 skills/motion-design/code-or-generation.md	172	6ce1222b3ce4	bdd05cfb1bd5	3	Decide whether code, a model or footage makes each part
 skills/motion-design/compositing-basics.md	158	b54f277a8d26	-	0	Stack layers with matching light, edges and grain
 skills/motion-design/craft-faults-and-fixes.md	154	59705c24ed5a	e2d34799bfa9	2	Match a named craft fault to its fix
 skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	-	0	Set the grid, margins and timing before building
 skills/motion-design/craft-lines.md	214	db73cd1fbe2f	23e19ae3520d	1	Check a piece against numbered motion craft lines
-skills/motion-design/craft-plates-by-model.md	188	e89a2e932ccb	-	0	Ask a model for background plates lettering can sit on
+skills/motion-design/craft-plates-by-model.md	189	1e9476efe05c	-	0	prompt picture and film models for plates with empty zones
 skills/motion-design/depth-and-richness.md	179	4d0320588960	b070f09da473	2	Judge whether a frame has enough depth and tone
 skills/motion-design/device-frames.md	138	2832e1cd153f	d9fb2c100824	7	Show a client's screen capture inside a phone or laptop
 skills/motion-design/easing-and-springs.md	133	dc535f1f92b6	-	0	Choose a curve or spring and compute its progress
 skills/motion-design/end-cards.md	156	d0c1f3d92e8a	9907d6b5532d	1	Build a last card with time enough to read it
 skills/motion-design/faults-and-diagnosis.md	167	4a4bb6ddea67	ee58d5a79d09	1	Trace a fault seen in frames to its cause
-skills/motion-design/feedback-notes.md	138	68eb68de1039	70f84db65414	2	Write review notes a maker can act on by timecode
+skills/motion-design/feedback-notes.md	138	4039deb5d459	-	2	Write review notes a maker can act on by timecode
 skills/motion-design/holds-and-ambient-motion.md	148	c533f62213da	fefcc7a483e0	2	Keep a held frame alive with one slow element
 skills/motion-design/ideas-then-builds.md	126	c7a57c631241	-	0	Find motion ideas first, then choose how to build each
 skills/motion-design/in-code.md	241	834a3b07d100	f31b70ae6ccb	1	Write scenes that render the same frame every time
@@ -60,7 +60,7 @@ skills/motion-design/method.md	165	18e87e2b1262	-	0	Close five layers in order b
 skills/motion-design/motion-html-templates.md	192	c2358261ee3c	5e6fa72a3fe1	1	Choose a studio template or build the piece instead
 skills/motion-design/motion-judgement.md	185	d10a42c35c81	-	0	Decide the feeling first, then what may move
 skills/motion-design/motion-specification.md	181	b0b803be743b	a81fed549a85	18	Write every motion event as numbered rows with reasons
-skills/motion-design/principles-as-numbers.md	161	86f6a58459f1	-	0	Turn animation principles into frames, pixels and speed limits
+skills/motion-design/principles-as-numbers.md	161	03b7dcffbdbe	1fb36805e882	1	Turn animation principles into frames, pixels and speed limits
 skills/motion-design/product-and-hook-frame.md	154	c847baf494f1	-	0	Show the real product large in the opening seconds
 skills/motion-design/recipes-hook-product.md	133	086b1d0670da	-	0	Copy a worked shot for a hook or product
 skills/motion-design/recipes-proof-list-offer.md	134	84713e131313	-	0	Copy a worked shot for proof, lists or prices

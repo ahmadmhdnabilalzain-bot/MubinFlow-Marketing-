@@ -281,3 +281,7 @@ One entry a fault. Line numbers are those before the mend.
   Said: before the quote. Now: after payment and intake. Why: we send no quote.
 - skills/generation-specialist/tools.md line 32. Said: film held (4so). Now:
   film is made. Why: 4so holds UGC and shoots only.
+- docs/benchmarks/makers/video-muse.md line 138: said: "the dialect wanted ...
+  have a person check it"; now: "formal Arabic unless asked, never Emirati
+  voice, Arabic gate"; why: we hire no checker; dialect only when asked; no
+  Emirati voice in an ad.

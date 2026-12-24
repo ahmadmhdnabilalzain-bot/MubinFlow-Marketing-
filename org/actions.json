@@ -133,6 +133,11 @@
     }
    ]
   },
+  "film-prepare": {
+   "is": "the prepared list of a film before it is shot",
+   "makes": ["text", "film", "social"],
+   "why": "a film is never made from a prompt only",
+   "guides": [["skills/media-generation/film-method.md"]]},
   "film-shot": {
    "is": "the prompt for one film shot",
    "makes": ["text", "film", "social"],
@@ -212,6 +217,7 @@
     ["@motion/method.md"],
     ["@motion/holds-and-ambient-motion.md"],
     ["@motion/recipes-hook-product.md"],
+    ["@motion/film-titles.md"],
     ["@motion/library/styles/index.md"]
    ],
    "signals": ["\\b(motion[- ]graphics?|kinetic type|motion spec)"],
@@ -353,7 +359,8 @@
     ["@media/sound-and-music.md"],
     ["@sound/playbooks/music-for-the-piece.md"],
     ["@sound/frameworks/sound-prompt-patterns-by-model.md"],
-    ["@sound/playbooks/tie-sound-to-picture.md"]
+    ["@sound/playbooks/tie-sound-to-picture.md"],
+    ["@bench/makers/sound-elevenlabs.md"]
    ],
    "signals": ["\\b(music|sound effects?|sfx) (prompt|brief|bed)\\b"],
    "judgeGuides": [["@sound/checklists/sound-craft-review-bar.md"]]
@@ -816,6 +823,7 @@
    ]
   },
   "web-concept": {
+   "sectorBar": true,
    "is": "a website concept: the idea of a whole page design",
    "makes": ["text", "website"],
    "why": "a concept that is one more template loses to a plain chat",

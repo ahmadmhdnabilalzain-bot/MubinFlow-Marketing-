@@ -93,3 +93,14 @@
 - skills/film-editor/examples/daleel-rough-cut.md line 51: end card held 2 s
   for a two-word line and a number; settled: reading time of all on it plus 1 s
   (3.4 s); shots re-timed, end card 3.5 s
+
+## gates-reach single-line mends
+
+- skills/ffmpeg/playbook-ad-versions.md
+- skills/film-editor/checklists/caption-check.md
+- skills/elevenlabs/voices.md: Default voice expiry 2026-12-31 was not said.
+  Now says so, with its source. (maker pages re-read 2026-12-24).
+- skills/elevenlabs/music-api.md: music overview now says 10 minutes, not 5.
+  Now says so, with its source. (maker pages re-read 2026-12-24).
+- skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
+  Now says so, with its source. (maker pages re-read 2026-12-24).

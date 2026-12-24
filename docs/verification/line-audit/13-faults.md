@@ -1747,3 +1747,13 @@ joined across line breaks and cut short where long.
   Now: client release only.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+
+## gates-reach single-line mends
+
+- skills/account-manager/templates/client-update.md
+- skills/account-manager/playbooks/recommend-after-assessment.md line 147:
+  said: "a client with a host has it connected there, else we connect it
+  later"; now: "zip and guide, questions in chat"; why: 4qt 4rz: never put on a
+  host.
+- skills/account-manager/templates/agency-recommendation.md line 84: said: "the
+  same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.

@@ -1,6 +1,6 @@
 # Agency scorecard (`agency-scorecard`)
 
-- Client: none (agency-wide; a fictional agency of 11 staff and AI
+- Client: none (agency-wide; a fictional agency of AI
   agents, with the fixture clients as accounts)
 - Version: v1, 2026-11-06
 - Author: `managing-director`
@@ -69,10 +69,9 @@ Cause of approval misses: Arabic copy, four of the rejected items.
 | Tharwa Advisory | qualified leads | 11 | 12 |
 
 ## People and capacity
-Utilisation: paid media and copy 88%; design 71%; AI agents: copy agent
-64%. Hours over plan: Daleel 40. Unplanned work 9%. Freelancers AED
-14,000. Vacancies: none; paid media depends on one
-person.
+Utilisation of agent seats: paid media and copy 88%; design 71%; copy agent
+64%. Hours over plan: Daleel 40. Unplanned work 9%. No staff and no
+freelancers: we hire nobody.
 
 ## Pipeline
 | Stage | Count | Value a month | Probability |
@@ -100,7 +99,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `operations-manager` | act on utilisation and freelancer rows | 2026-11-12 |
-| `account-manager` | chase Sahaab; take Daleel price change up | 2026-11-10 |
+| `operations-manager` | act on the utilisation rows | 2026-11-12 |
+| `account-manager` | chase Sahaab; give Daleel the new sheet | 2026-11-10 |
 | `creative-director` | add the attested-usage step | 2026-11-20 |
 | `performance-lead` | read only: channel rows need no action | 2026-11-12 |

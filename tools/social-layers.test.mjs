@@ -1,5 +1,5 @@
 // The layers an order makes before a reel is filmed (LEDGER 4vy,
-// capability reach): a liquid shader, a lit 3D shot (model, extruded
+// capability reach): a liquid clip, a lit 3D shot (model, extruded
 // type, spline camera), a tracked pin on a clip of the plate, and a
 // painted rig. Each is in the catalogue the writer reads, is refused
 // in words when its props are wrong, is made by the order from the
@@ -31,15 +31,17 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 test('the cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('three components are made first, the rest are not', () => {
   assert.deepEqual(got.made, [true, true, true, false, false]);
-  assert.deepEqual(got.stubs, ['sequence', 'sequence', 'footage', null]);
+  assert.deepEqual(got.stubs, ['footage', 'sequence', 'footage', null]);
 });
-test('liquid: the shader of the look is drawn 5 s at 30 fps', () => {
+// Liquid is never drawn by code (5bc, 5bd): this turns the old shader case.
+test('liquid: the order\'s own clip is the layer, or it is refused', () => {
   assert.equal(got.liquid.ok, true);
-  assert.deepEqual(got.liquid.call, ['ink-marble']);
-  assert.deepEqual(got.liquid.size, { width: 540, height: 960, fps: 30,
-    seconds: 5 });
-  assert.equal(got.liquid.sources[0].kind, 'sequence');
-  assert.match(got.liquid.sources[0].path, /%05d\.jpg$/);
+  assert.equal(got.liquid.sources[0].kind, 'footage');
+  assert.match(got.liquid.sources[0].path, /liquid\.mp4$/);
+  assert.equal(got.liquidNone.ok, false);
+  assert.match(got.liquidNone.message, /not a file of this order/);
+  assert.equal(got.liquidShort.ok, false);
+  assert.match(got.liquidShort.message, /never held or repeated/);
 });
 test('3D: type on a spline, shot on a transparent ground', () => {
   assert.equal(got.three.ok, true);
@@ -87,7 +89,7 @@ test('the studio accepts each component and refuses a wrong prop', () => {
   for (const shut of ['threeDrawn', 'puppetOk']) {
     assert.match(x[shut].join(' '), /objects are never drawn in code/, shut);
   }
-  assert.match(x.liquidBad.join(' '), /look must be one of: mercury-pool/);
+  assert.match(x.liquidBad.join(' '), /unknown property look/);
   assert.match(x.threeBad.join(' '), /needs the line to extrude/);
   assert.match(x.pinBad.join(' '), /x is at most 0\.9/);
   assert.match(x.puppetBad.join(' '), /never drawn in code/);

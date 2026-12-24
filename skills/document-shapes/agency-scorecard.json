@@ -248,7 +248,6 @@
             }
           },
           "unplannedWork": {"$ref": "#/$defs/__schema22"},
-          "freelancerSpend": {"$ref": "#/$defs/__schema21"},
           "vacancies": {
             "type": "array",
             "items": {
@@ -272,7 +271,6 @@
           "utilisation",
           "hoursOverPlan",
           "unplannedWork",
-          "freelancerSpend",
           "vacancies",
           "keyPersonDependencies"
         ],

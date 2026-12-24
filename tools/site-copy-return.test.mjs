@@ -61,7 +61,7 @@ test('only the page a point names is written and gated', async () => {
   assert.match(s.seen.gated[0], /^contact\.arabic-/);
   const at = (doc, p) => doc.body.pages.find((x) => x.path === p);
   assert.deepEqual(at(v2, '/'), at(v1, '/'));
-  assert.match(at(v2, '/contact').arabic, /أهلًا بكم/);
+  assert.match(at(v2, '/contact').text.ar.body, /أهلًا بكم/);
   assert.equal(at(v2, '/contact').gloss, 'Welcome. Cakes.');
   assert.deepEqual(v2.body.contactForm, v1.body.contactForm);
   valid('website-copy', v2);

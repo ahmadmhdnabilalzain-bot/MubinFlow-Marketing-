@@ -26,6 +26,9 @@
 - Finish: the same composition holds on the phone with the name still filling
   the width.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
 ## The idea
 
 The poster is the door: one name, one object from the show, and a single

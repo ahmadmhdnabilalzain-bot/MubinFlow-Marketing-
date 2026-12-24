@@ -3,7 +3,7 @@ name: motion-design
 description: >-
   Shared knowledge pack on motion graphics at senior-designer level,
   rebuilt around judgement: a few motion rules each with its reason,
-  what seventy-six studied campaign pages and websites teach about
+  what eighty-eight studied campaign pages and websites teach about
   movement, how to explore many ideas, build few and choose between
   two candidates, and when to use the product's HTML motion templates
   (logo reveal, kinetic type in English and Arabic, lower third,
@@ -161,11 +161,11 @@ Craft, once an idea is chosen:
 - [Vertical frame](vertical-composition.md): read to lay out 9:16.
 - [Depth and richness](depth-and-richness.md): read when a piece
   looks flat.
-- [Holds and ambient motion](holds-and-ambient-motion.md): read
-  for holds.
+- [Holds and ambient motion](holds-and-ambient-motion.md): for holds.
 - [The product and the hook frame](product-and-hook-frame.md):
   read to plan the first seconds and show the product from a file.
 - [End cards](end-cards.md): read to design the last card.
+- [Film titles](film-titles.md): order a film's titles and cards.
 - [Transitions](transitions.md): read when joining scenes;
   [timings](transition-timings.md) for eight joins by job.
 - [Templates and systems](templates-and-systems.md): read for tokens

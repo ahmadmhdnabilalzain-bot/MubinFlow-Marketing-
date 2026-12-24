@@ -67,12 +67,14 @@ export const rootUrls = (html) => html.replace(
 /** The root address sends a visitor to the English home: the host does
  * it before any page loads; the page is for a host without that rule. */
 export function frontDoor(ctx) {
-  const to = urlOf(ctx.pages[0].files.en);
+  // the home page's first language is the site's first
+  const [[first, home]] = Object.entries(ctx.pages[0].files);
+  const to = urlOf(home);
   fs.writeFileSync(path.join(ctx.out, '_redirects'), `/ ${to} 301\n`);
   const canon = ctx.origin
     ? `<link rel="canonical" href="${ctx.origin}${to}">\n` : '';
   fs.writeFileSync(path.join(ctx.out, 'index.html'), '<!doctype html>\n'
-    + '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + `<html lang="${first}">\n<head>\n<meta charset="utf-8">\n`
     + `<meta http-equiv="refresh" content="0; url=${to}">\n${canon}`
     + `<title>${esc(ctx.brand)}</title>\n</head>\n<body>\n`
     + `<a href="${to}">${esc(ctx.brand)}</a>\n</body>\n</html>\n`);
@@ -120,25 +122,26 @@ export function productIn(page, ctx, lang, description) {
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
-    const seo = page.copy.seo;
+    const seo = page.copy.text[lang];
     const ar = lang === 'ar';
     // privacy and terms are not what an assistant is asked to read
     // markup may only say what the page shows (SEO gate 51): its own
     // first paragraph, not the separate meta description
     const description = page.doc[lang].lead.find((n) => n.k === 'p')?.t
-      ?? (ar ? seo.descriptionAr : seo.descriptionEn);
+      ?? seo.seoDescription;
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
       ...faqIn(ctx, file),
-      title: ar ? seo.titleAr : seo.titleEn,
+      title: seo.seoTitle,
       description, ...productIn(page, ctx, lang, description),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
-          [ar ? seo.titleAr : page.name, urlOf(file)]] }),
+          [ar ? seo.seoTitle : page.name, urlOf(file)]] }),
       // the page's own share card (share.mjs)
       ...shareOf(page, lang, ctx),
       ...(ctx.languages.length > 1 && !page.englishOnly
         ? { alternates: [...ctx.languages.map((l) => [l,
-          urlOf(page.files[l])]), ['x-default', urlOf(page.files.en)]] }
+          urlOf(page.files[l])]), ['x-default',
+          urlOf(page.files[ctx.languages[0]])]] }
         : {}) };
   });
   const home = pages[0];

@@ -117,8 +117,8 @@ Expected: An automated reader that is not the maker and has not seen
 File: score-sheet.md
 
 ### Q17: What is the pass mark?
-Expected: No 0 on any line; mean at least 2.0 for hand-off, 2.5 for a
-  pitch or flagship; lines 1 to 3 at least 2.
+Expected: No 0 on any line; mean at least 2.7 (90 of 100) for every
+  piece; lines 1 to 3 at least 2.
 File: score-sheet.md
 
 ### Q18: How many routes, and what must the first be?

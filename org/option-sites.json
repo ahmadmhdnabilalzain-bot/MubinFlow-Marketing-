@@ -109,6 +109,30 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "lettering-draw.mjs",
+   "export": "options",
+   "why": "the changes the lettering seat picks from; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "logo-symbol-redesign.mjs",
+   "export": "shownRoute",
+   "why": "the route as the agent reads it; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "scope-languages.mjs",
+   "export": "languageOptionProblems",
+   "why": "checks the command's --languages value; no set is shown to anyone"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "intake-chat-shown.ts",
+   "export": "marketingSectorListShown",
+   "why": "refuses a reply that lists sectors; no set is shown to anyone"
+  },
+  {
+   "dir": "tools/lib",
    "file": "owner-noes-services.mjs",
    "export": "DROPPED",
    "why": "the services the owner dropped; no set is shown to anyone"
@@ -118,12 +142,6 @@
    "file": "owner-noes-services.mjs",
    "export": "droppedServiceUses",
    "why": "the services the owner dropped; no set is shown to anyone"
-  },
-  {
-   "dir": "tools/lib",
-   "file": "logo-standin-routes.mjs",
-   "export": "PICKED_MARK",
-   "why": "the mark a stand-in answer names in tests; shows nothing"
   },
   {
    "dir": "apps/web/src/server",

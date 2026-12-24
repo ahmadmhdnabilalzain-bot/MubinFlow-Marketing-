@@ -206,7 +206,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"807d0c0892",
+   "hash":"73780e7147",
    "tags":[
    "check","file","host","film","gemini","read","page","viewer"
   ],"sections":[
@@ -393,7 +393,7 @@
   ]},
   {"file":
    "website-sheet.md",
-   "hash":"58b5f3e254",
+   "hash":"48c3fb6d38",
    "tags":[
    "line","check","gates","page","pass","evidence","fail","score"
   ],"sections":[
@@ -1046,7 +1046,7 @@
   ]},
   {"file":
    "the-critique.md",
-   "hash":"ae44ace1b9",
+   "hash":"4f23fbfef5",
    "tags":[
    "piece","pass","check","level","read","first","idea","three"
   ],"sections":[
@@ -1641,7 +1641,7 @@
   ]},
   {"file":
    "critique-rendered-work.md",
-   "hash":"fe01a58509",
+   "hash":"058241753a",
    "tags":[
    "level","piece","check","pass","moves","returns","done","critique"
   ],"sections":[
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"8ed0fddc40",
+   "hash":"3e18fc861a",
    "tags":[
    "film","arabic","page","read","check","stills","clipped","finding"
   ],"sections":[
@@ -1753,17 +1753,17 @@
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"706993b8b2",
+   "hash":"ddc17940d4",
    "tags":[
-   "page","checks","lines","done","pass","never","numbers","score"
+   "page","checks","lines","done","pass","arabic","never","numbers"
   ],"sections":[
    [1,1,"Review a website against the minimum standard"],
    [10,2,"Steps"],
-   [52,2,"After launch"],
-   [56,2,"Limits"],
-   [66,2,"Numbers behind the lines (read 2026-12-14)"],
-   [78,2,"Traps"],
-   [87,2,"Choosing"]
+   [51,2,"After launch"],
+   [55,2,"Limits"],
+   [65,2,"Numbers behind the lines (read 2026-12-14)"],
+   [77,2,"Traps"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "review-cinema-frames.md",

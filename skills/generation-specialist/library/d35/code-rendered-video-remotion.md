@@ -2,9 +2,8 @@
 
 **Study only. Remotion is not used in the product** (settled 5az): no
 Remotion code or licence enters a job. Code-rendered video is
-HyperFrames ([note](
-../../../film-editor/frameworks/code-rendered-video.md)). Read this
-for the ideas; "Remotion" under Choosing means HyperFrames.
+HyperFrames (the film-editor pack, code-rendered video). Read this for
+the ideas; "Remotion" under Choosing means HyperFrames.
 
 Verified: 2026-12-14. Read from Remotion's licence, FAQ, pricing,
 render, transparent-video and troubleshooting pages [S15413]
@@ -41,10 +40,8 @@ Read 2026-12-14 [S15413, S15414]:
   $0.01 a render, $100 a month minimum, for batch and automated
   products [S15414]. Prices change: re-read before a quote.
 - You may not copy or sell a derivative of Remotion itself [S15413].
-- A licence is a spend. Whether the agency needs one depends on its
-  size; the Creative Director takes it to the managing-director agent,
-  which settles it before any render for a client. Nothing is bought in
-  this pack.
+- We do not use Remotion, so no licence is bought. A new paid tool or
+  plan needs the owner.
 
 ## Rules of the code
 

@@ -4,10 +4,10 @@ Verified: 2026-12-14
 
 Recipe for a first screen where one canvas is the page. It has no
 starter: seed `spatial-starter` with `site_workspace`, bring the letter
-as a supplied or generated model, check with `site_check` at eight
-widths, make extra pictures with `media_make`. Technique only; the two
-references below are never copied. [S39524][S39525] No solid is built
-from shapes or hulls in code (5ad).
+as a supplied or generated model, check with `site_check` at every
+width of the list, make extra pictures with `media_make`. Technique
+only; the two references below are never copied. [S39524][S39525] No
+solid is built from shapes or hulls in code (5ad).
 
 ## What it is
 
@@ -110,8 +110,8 @@ Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
 -26 with an ease, drifting left 2.2 and up .6, looking ahead; the
 letter also turns by progress * 2.6 rad so it sweeps past. The headline
-fades and rises 9vh over the first .28. Fragments: 44 convex hulls of
-nine random points, flat shaded, scaled .8 to 2.3, set at depth -5 to
+fades and rises 9vh over the first .28. Fragments: the supplied pieces,
+flat shaded, scaled .8 to 2.3, set at depth -5 to
 -45. Material: transmission 1, thickness .4, ior 1.52, dispersion .8,
 roughness .04, clearcoat 1, strong reflection, plus an additive
 edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add six

@@ -6,9 +6,10 @@
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
+import { barless } from './sector-bar-door.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
-import { inScope } from './scope-languages.mjs';
+import { orderLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,6 +22,7 @@ import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
+import { byLanguage } from './site-page-text.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -118,8 +120,10 @@ export async function docOf(w, artifact, version) {
   const l = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact
     && (version === undefined || d.envelope.version === version));
-  return l.ok ? l.records.sort((a, b) => b.record.envelope.version
+  const found = l.ok ? l.records.sort((a, b) => b.record.envelope.version
     - a.record.envelope.version)[0] : undefined;
+  return found && { ...found, record: { ...found.record,
+    body: byLanguage(artifact, found.record.body) } };
 }
 
 /** The task of a step, made in the store (or taken again after a run
@@ -162,7 +166,7 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps, lc) {
+export function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,
@@ -173,15 +177,20 @@ function metered(inner, spec, deps, lc) {
   async () => {
     const model = deps.model ?? r.model;
     const got = await gatedCommand({ provider: 'anthropic', model,
-      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
+      query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
+      // judged by the sector bar only: the door's own review rules and
+      // the judging hold are `stepKind`'s
+      barJudge: ['sign-off', 'review'].includes(spec.kind) },
     async (k) => {
-      const end = await guideless(inner).run({ ...r, model,
+      const said = [];
+      const end = await barless(guideless(inner), said).run({ ...r, model,
         system: withKnowledge(r.system, k),
         first: withPassages(r.first, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
-        requestId: randomUUID(), answer: end };
+        requestId: randomUUID(), answer: end,
+        barSaid: said.join('\n') };
     });
     return got.answer;
   }) };
@@ -295,7 +304,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: inScope(order.languages), links: [] });
+    languages: orderLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

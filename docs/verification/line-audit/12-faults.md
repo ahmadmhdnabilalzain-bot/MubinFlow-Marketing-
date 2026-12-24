@@ -141,3 +141,6 @@ Line numbers are those of the text as read.
 - `docs/standards/skill-matrix-project-manager.md`:
   PM11: "the aim of 50 new clients a day"; launch size is one to two (4wo).
   Mended.
+- `docs/standards/skill-matrix-project-manager.md`:
+  line 136: named a change-order price function that no longer exists (no
+  change orders); gap line rewritten

@@ -12,7 +12,7 @@ import { urlOf } from '../inputs.mjs';
 export const MESSAGE_MAX = 1900;
 
 const navLabel = (page, lang) => (lang === 'en' ? page.name
-  : page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:\u060c]\s/)[0].trim());
+  : page.copy.text.ar.seoTitle.split(/\s+[|–—-]\s+|[:\u060c]\s/)[0].trim());
 
 export const contactFaults = (page, ctx) => (ctx.contactForm ? [] : [
   `website-copy holds no contactForm: page "${page.name}" cannot be built`]);
@@ -33,7 +33,8 @@ function subject(w, lang, groups) {
   return `${list('product', w.product[lang], [...products,
     ['privacy-request', w.privacy[lang]]])}\n<div class="ct-kind">\n${
     list('kind', w.question[lang],
-      ['demo', 'enquiry'].map((k) => [k, w[k][lang]]))}\n</div>`;
+      ['demo', 'enquiry', ...(w.walkthrough ? ['walkthrough'] : [])]
+        .map((k) => [k, w[k][lang]]))}\n</div>`;
 }
 
 /** What is said beside each field that is wrong. Where a line has no
@@ -59,7 +60,7 @@ export function consentWords(w, lang, ctx) {
   if (!page) return words;
   const name = lang === 'en' ? page.name : navLabel(page, lang);
   const link = (text) => `<a href="${urlOf(page.files[lang]
-    ?? page.files.en)}">${text}</a>`;
+    ?? Object.values(page.files)[0])}">${text}</a>`;
   return PHRASE(esc(name)).test(words)
     ? words.replace(PHRASE(esc(name)), link)
     : `${words} ${link(esc(name))}`;

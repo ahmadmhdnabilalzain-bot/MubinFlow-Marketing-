@@ -7,10 +7,9 @@ or agent joins, moves or leaves; a review is due; the Managing Director
 asks "who covers this?".
 
 **Scope.** The Operations Manager leads the project manager and the web
-developer (people, agents or a mix; see the router in `SKILL.md`). The
-method below holds for both; where a step needs a person with
-authority (a warning, pay, a dismissal) the agent prepares the facts
-and the Managing Director or HR with counsel acts. The agent never
+developer, both agents (see the router in `SKILL.md`). We have no staff
+and hire nobody: what concerns a person (a warning, pay, a dismissal, leave
+or probation) is advice for a client only. The agent never
 disciplines, dismisses, sets pay or tells a person their job is at
 risk. It can coach, measure, write expectations and plan cover.
 
@@ -101,8 +100,8 @@ Keep three or fewer objectives a quarter; more is a list, not a focus.
    cause is closed or listed as not the report's.
 3. **Skill or will**: a skill gap gets teaching, a checklist and
    supervised practice; a will gap gets a plain talk about
-   expectations. A missing skill the agency does not have is a hiring
-   decision, not a coaching one (see [hiring](hiring-onboarding.md)).
+   expectations. A missing skill the agency does not have is not a
+   coaching matter: name the gap to the Managing Director.
 4. **Written expectations**: what, by when, measured how, with the
    support offered. A 30-day plan with weekly check-ins is the normal
    starting length [judgment]. Done when the report has read and
@@ -136,7 +135,6 @@ threatens what only the Managing Director and counsel can do.
   during it is 14 days in writing [S74].
 - Employers with 50 or more staff must keep a grievance system and
   written work regulations [S75]. Check the headcount.
-Final pay and gratuity rules are in [hiring](hiring-onboarding.md).
 
 ## Succession and cover
 

@@ -53,3 +53,11 @@ test('5bb: page weight is an aim; a slow page is the fail', () => {
   assert.match(said('speed-layout-shift'), /200 ms/);
   assert.match(said('speed-lcp'), /2\.5 s or less/);
 });
+
+test('a kind that starts with a vowel sound takes "an"', () => {
+  for (const [name, text] of Object.entries(files)) {
+    assert.doesNotMatch(text, /\b[Aa] (ad|email)\b/, name);
+  }
+  assert.match(files['standards-ad.md'], /^# Standards for an ad$/m);
+  assert.match(files['standards-email.md'], /beside an email, in/);
+});

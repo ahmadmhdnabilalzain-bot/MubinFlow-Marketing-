@@ -11,7 +11,7 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, dub?, prepared }.
+`film` = { speaker?, shots, prepared }.
 
 `prepared` is the film's prepared list and every film carries it (the
 method is in `media-generation`, `film-method.md`). Settle the story
@@ -48,15 +48,15 @@ No paid call is made until every part is on file: never invent a file name.
   `seconds` is 2 to 8. The whole film is at most 60 seconds. A shot with
   `line` is a spoken shot; a shot without it is silent. At most one shot
   carries a line, in the speaker's language, at most 160 characters.
-- `speaker`: needed only when a shot has a `line`. { look, voice: { id,
+- `speaker`: needed only when a shot has a `line`. { look, voice: {
   language } }. `look` is one sentence about an invented adult, 21 or
   older, in modest dress (no name, no likeness of a real person, no
-  police, military or official uniform, no kandura, ghutra or agal, not
-  presented as Emirati).
+  police, military or official uniform, no kandura, ghutra, agal or
+  Emirati abaya and shayla, not presented as Emirati).
   `voice.language` is "en" or "ar": the line is written in that language.
-  The voice is bound to the speaker for every shot, so the person sounds
-  the same throughout. Voices you may use: EXAVITQu4vr4xnSDxMaL (a woman),
-  JBFqnCBsd6RMkjVDRZzb (a man); each speaks English or Arabic.
+  Name no voice id: the voice is cast for each film from the live list,
+  to the age, gender and accent the prepared list gives the speaker, and
+  is then held for every shot, so the person sounds the same throughout.
 - A silent shot that follows another shot starts from the last frame of
   the shot before, so the film moves on from where it stopped. The first
   silent shot starts from the plate picture you describe.
@@ -126,7 +126,7 @@ a shot the film does not show returns the piece with that reason.
 
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
 thirties in a plain long-sleeved blouse, at a bakery counter", "voice": {
-"id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":
+"language": "en" } }, "shots": [ { "scene":
 "She stands at the counter in morning light and greets the camera",
 "seconds": 5, "line": "Fresh from the oven at seven, come by." }, {
 "scene": "The tray of loaves slides onto the counter", "seconds": 3 } ] } }

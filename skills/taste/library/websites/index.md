@@ -1,6 +1,6 @@
 # Websites: studied library
 
-Forty-one live sites studied by eye on 2026-12-11, each from its own captured
+Live sites studied by eye on 2026-12-11, each from its own captured
 pictures and scroll video (desktop 1440, phone 390). Sources: the Awwwards 3D
 collection and the Made in Webflow 3D animation tag. The designs belong to
 their makers, named in each file; we describe and learn, and reuse techniques
@@ -10,19 +10,16 @@ How to read "Seen": D desktop stills, P phone stills, V scroll video. "door"
 means the site sits behind an enter or language control that the capture tool
 does not press, so only the opening screen was judged.
 
-Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
-web search and captured the same way on the same day. For these, "EN AR"
-means both language pages were seen; the scroll video is of the English page.
-Round 58 added three UAE government sites; round 59 added two more.
+Eleven UAE sites (files named `gulf-*`) were found by web search and
+captured the same way in rounds 52, 58 and 59. For these, "EN AR" means
+both language pages were seen; any scroll video is of the English page.
 
 ## Pieces
 
 | Piece | Kind | Seen |
 |---|---|---|
-| [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
-| [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
 | [Chef Masa](chef-masa.md) | chef brand site | D P V |
 | [Rasa Orchestrator](rasa-mantle.md) | software story page | D P V |
 | [Sail Racing](sail-racing.md) | clothing shop | D P V |
@@ -99,11 +96,10 @@ Round 58 added three UAE government sites; round 59 added two more.
    carrying the meaning.
    Seen in: the-great-harvest, breakpoint-club, rasa-mantle, content-software,
    factura, ventra-marketing, m-mode.
-6. **Waiting is designed and can be skipped.** Loaders and intros carry the
-   story (a year count, falling cubes, a headline-sized percentage) and offer
-   skip, sound and motion switches. Three candidates never got past their
-   loader in two minutes and were lost to us, as they would be to a hurried
-   visitor.
+6. **Nobody is made to wait.** Some tell the story in a loader or intro (a
+   year count, falling cubes, a headline-sized percentage): theirs. Ours is
+   short, skippable and holds nothing back. Three candidates never got past
+   their loader in two minutes and were lost to us.
    Seen in: monet-100, simetra-bio, slx-management, one-grain,
    wix-studio-agency, kvart-cafe.
 7. **One action, always in the same place.** A single button or field per
@@ -111,8 +107,9 @@ Round 58 added three UAE government sites; round 59 added two more.
    path (a film, a timed tour).
    Seen in: cat-labs, lexis-world, wix-studio-agency, breakpoint-club,
    slx-management, weflash-studio, rasa-mantle.
-8. **Real and specific beats stock.** Real members, a gutted room, a gloved
-   hand, a chef's own objects; places, weeks and prices attached to cases.
+8. **Real and specific beats stock.** (The client's own pictures: we sell
+   no shoots or talent.) Real members, a gutted room, a gloved hand, a
+   chef's own objects; places, weeks and prices attached to cases.
    Seen in: breakpoint-club, made-good, chef-masa, atlas-motion, woodbase,
    ventra-marketing.
 9. **The hero lives inside a frame.** An arch, a train window, a gilt frame, a
@@ -129,7 +126,7 @@ Round 58 added three UAE government sites; round 59 added two more.
 
 Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
-award entries, and are judged as such: two are kept as plain contrast
+award entries, and are judged as such: one is kept as a plain contrast
 piece (aldar) and two more are middling with one strong part
 (emirates-nbd, mashreq-neo). Government services were closed to the tool
 in round 52 and were studied in round 58: see "Gulf government services"
@@ -137,35 +134,38 @@ below.
 
 What the strong ones share:
 
-1. **Arabic is written, not converted.** Dialect in headings, a slogan that
-   rhymes only in Arabic, Eastern numerals chosen on purpose.
-   Seen in: gulf-emaar, gulf-jumeirah.
+1. **Arabic is written, not converted.** A hero is rebuilt around the Arabic
+   word and signs on figures are placed for Arabic.
+   Seen in: gulf-dmcc.
 2. **One type family for both scripts, or a pair matched in weight.** Where
    the Arabic falls to a system face the page changes character.
    Seen in: gulf-emirates-nbd; contrast: gulf-emaar.
 3. **The mark is drawn in both scripts.** An Arabic wordmark, or a lockup
-   carrying both names, so neither page shows a foreign logo.
+   carrying both names (ours only where the client already uses an Arabic
+   name).
    Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
-4. **The first screen is a tool.** A search strip, a calculator, a planner,
-   four task cards, pickup or delivery.
+4. **The first screen is a tool.** A property search strip, a loan
+   calculator, four task cards, a "patient who needs" line with a search.
    Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
 5. **Price and proof in figures on the picture.** From-price, units left,
-   per-person price, rate beside the result, homes and square metres.
+   rate beside the result.
    Seen in: gulf-emaar, gulf-emirates-nbd.
 6. **Contact the way people here make contact.** WhatsApp and a short phone
    number beside the booking button, fixed in reach.
    Seen in: gulf-ccad, gulf-emaar.
-7. **Local without cliché.** A logo pattern made into an object, a tile
-   motif in corners, arches used as picture frames, customers in their own
-   dress. No lanterns, no stock skyline.
-   Seen in: gulf-jumeirah.
+7. **Local without cliché.** Box patterns cut into step marks, arches used
+   as picture frames, a local face first. No lanterns, no stock skyline.
+   National dress only in the client's own photograph of Emiratis.
+   Seen in: gulf-bateel, gulf-jumeirah, gulf-ccad.
+
+Where a study films or casts real people, that is the client's own footage
+or photographs: we sell no shoots and no talent.
 
 Faults seen again and again, each a check for our own Arabic pages:
 
-- English left behind: a band, a button, a store badge, the whole cookie
-  notice (gulf-jumeirah, gulf-aldar).
-- Raw keys and empty states shipped live: "PLEASE_SELECT", "no items in
-  All", blank embeds (gulf-aldar).
+- English left behind: a band, a button, a footer link (gulf-jumeirah,
+  gulf-aldar), the whole cookie notice (gulf-dmcc).
+- An empty state shipped live: "no items in All" (gulf-aldar).
 - Full stops on the wrong side of right-to-left headings (gulf-jumeirah).
 - Consent with no plain refusal, or a consent box that covers the main
   action on a phone (gulf-emaar, gulf-aldar); fair buttons are in
@@ -191,16 +191,15 @@ What the better ones share:
 
 1. **Tasks on the first screen, as checks that need no account:** five
    cards, a search field, a planner (gulf-rta).
-2. **The awkward facts on the service card:** fee, speed and channel as
-   chips, "details" beside "start" (gulf-mohre).
-3. **Sorted by the citizen, not the department:** life events, audience
-   tabs, "most used" open by default (gulf-mohre).
-4. **Proof the site is real and kept:** a verification strip, a
-   last-changed date, sourced legal notes (gulf-rta, gulf-dmcc).
+2. **Each service says what it is** in two plain lines before "start"
+   (gulf-mohre).
+3. **Sorted by the citizen, not the department:** audience tabs, "most
+   used" open by default (gulf-mohre).
+4. **Proof the site is kept:** a last-changed date, sourced legal notes
+   (gulf-rta, gulf-dmcc).
 5. **People can be reached:** short numbers printed large, WhatsApp, a
    help bar fixed in reach (gulf-mohre, gulf-rta).
-6. **One kit across a family of sites, one face across two scripts**
-   (gulf-rta).
+6. **One face across two scripts** (gulf-rta).
 7. **Arabic designed, not flipped:** a hero rebuilt around the Arabic
    word (gulf-dmcc).
 8. **Fair consent:** accept and reject at equal size (gulf-dmcc).
@@ -210,8 +209,7 @@ Faults seen, each a check for our own service pages:
 - A slogan, mission or campaign carousel in the best space
   (gulf-mohre, gulf-rta).
 - Left-to-right dates dropped into right-to-left fields (gulf-rta).
-- English left in the Arabic page: consent text, events, a film frame
-  (gulf-dmcc).
+- English left in the Arabic page: consent text, events (gulf-dmcc).
 
 ## Not studied
 
@@ -264,8 +262,9 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 
 ## Choosing
 
-- A site people must complete a task on (hospital, authority, bank):
-  the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces.
+- A site people must complete a task on (hospital, authority, bank): the Gulf
+  studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces; a brand
+  website still carries one of the three depths (5bb).
 - A brand that sells on atmosphere: Kvart, Sail Racing, Estheet, with
   a budget for 3D and a plan for slow networks.
 - A professional-service firm: Kohen Avocats, XQL: object metaphor
@@ -276,3 +275,117 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 Each study's "Suits and does not suit" section says what the
 reference fits. They are ideas, not standards; check weight and
 contrast on a phone before borrowing.
+
+## The sector references (23 December 2026)
+
+The studies of the websites in `org/sector-bar.json`: each seen on film and
+on screen; the study wins where it differs from the pool.
+
+### gaming-sports-entertainment
+
+| Study | Kind |
+|---|---|
+| [Lando Norris](landonorris.md) | athlete site |
+| [Messenger by Abeto](messenger-abeto.md) | 3D game world |
+| [Star Atlas](star-atlas.md) | space game sites |
+| [Tracing Art](tracing-art.md) | museum story |
+| [Siena Film Foundation](siena-film.md) | film body site |
+
+### automotive-mobility
+
+| Study | Kind |
+|---|---|
+| [Forge Automotive](forge-automotive.md) | car workshop |
+| [Rivian](rivian.md) | electric car maker |
+| [Lightship](lightship.md) | electric trailer maker |
+| [Pebble](pebble.md) | electric trailer maker |
+| [Polestar](polestar.md) | electric car maker |
+
+### real-estate-architecture-hospitality
+
+| Study | Kind |
+|---|---|
+| [Hubtown](hubtown.md) | property developer |
+| [BBF](bbf.md) | investment firm |
+| [Explore Primland](explore-primland.md) | 3D resort map |
+| [Springs](springs.md) | residence tower sales |
+| [Casa Momo](casa-momo.md) | guest house |
+
+### luxury-fashion-watchmaking
+
+| Study | Kind |
+|---|---|
+| [Cartier Watches & Wonders](cartier-watches-and-wonders.md) | campaign world |
+| [Cartier](cartier-le-choeur-des-pierres.md) | jewellery story |
+| [Gucci Dive](gucci-dive.md) | browser game |
+| [Moncler Grenoble](moncler-mondogenius.md) | online fashion show |
+| [Dior Sauvage and Parfums](dior-dioriviera.md) | collection world |
+| [Rouge Dior](dior-rouge-dior.md) | product launch page |
+
+### finance-commodities-web3
+
+| Study | Kind |
+|---|---|
+| [Montfort](montfort.md) | trading group |
+| [Zentry](zentry.md) | gaming platform |
+| [Igloo Inc.](igloo-inc.md) | holding company world |
+| [KPR](kpr.md) | collectible world |
+| [EverSwap](everswap.md) | finance protocol |
+
+### tech-ai-saas
+
+| Study | Kind |
+|---|---|
+| [Oryzo AI](oryzo.md) | AI product story |
+| [Kriss.ai](kriss-ai.md) | AI product |
+| [Navigate](navigate.md) | data platform story |
+| [Terminal Industries](terminal-industries.md) | yard software |
+| [Autopilot](autopilot.md) | investing app launch |
+
+### healthcare-biotech-wellness
+
+| Study | Kind |
+|---|---|
+| [Vibrant Wellness](vibrant-wellness.md) | 3D body explorer |
+| [M2 Clinic](m2-clinic.md) | clinic |
+| [Seed](seed.md) | supplement brand |
+| [Google Cloud Healthcare](google-cloud-healthcare.md) | playable 3D demos |
+| [Anima Wellness](anima-wellness.md) | wellness brand |
+
+### energy-industrial-engineering
+
+| Study | Kind |
+|---|---|
+| [ON Energy](on-energy.md) | energy storage |
+| [ZettaJoule](zettajoule.md) | reactor developer |
+| [Hanwha Ocean FPSO](hanwha-ocean.md) | shipbuilder |
+| [Anduril](anduril.md) | defence technology |
+| [General Fusion](general-fusion.md) | fusion energy |
+
+### food-beverage-culinary
+
+| Study | Kind |
+|---|---|
+| [Santioni Spirits](santioni-spirits.md) | spirits launch story |
+| [Chartogne-Taillet](chartogne-taillet.md) | champagne grower |
+| [Umami Land](umami-land.md) | food theme park |
+| [GOOD Meat](good-meat.md) | food brand |
+| [Kombu](kombu.md) | drink shop |
+
+### museums-culture-education
+
+| Study | Kind |
+|---|---|
+| [Penderecki's Garden](pendereckis-garden.md) | virtual garden tribute |
+| [ARTIS](artis-milky-way.md) | science museum |
+| [ESA Solar Eclipses](esa-eclipse-trio.md) | eclipse outreach |
+| [Benno's Light](bennos-light.md) | testimony site |
+| [Monet 100](monet-100.md) | art tribute |
+
+### climate-sustainability-non-profit
+
+| Study | Kind |
+|---|---|
+| [Sea Shepherd](sea-shepherd-no-fishing-net.md) | campaign page |
+| [RSPCA, Animal Futures](rspca-animal-futures.md) | campaign game |
+| [Floema](floema.md) | materials maker |

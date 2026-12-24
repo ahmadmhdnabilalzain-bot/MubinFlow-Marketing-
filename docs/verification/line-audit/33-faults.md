@@ -518,3 +518,8 @@ One line a fault: file, line after mending, said, now, why.
   2 (f4, f73, f124, f193, f283);"; now: "in-frames 3 to 6 before the word
   start or on it, never after (minus 3: f3, f72, f123, f192, f282);"; why:
   README: words enter 0.1 to 0.2 s before the spoken word, never after.
+- `skills/motion-design/principles-as-numbers.md`:
+  Worked line scaled to a 3840-wide frame, past what a film is made at. Now
+  1920 wide.
+- skills/motion-design/SKILL.md line 6: said: "seventy-six studied pages and
+  websites"; now: "eighty-eight (35 plus 53 files)"; why: wrong count.

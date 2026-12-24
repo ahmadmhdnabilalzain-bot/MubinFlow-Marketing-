@@ -5,9 +5,13 @@
 // "made for this order" is proven by the record that made the file (its
 // spend), never claimed on the page. A design with none of the three, or
 // a build that differs from it, is refused.
+import { modelProblems } from './motion-model.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { motionPlaced } from './motion-placed.mjs';
+import { needsNone }
+  from '../../packages/site-check/src/bar/rich-media.mjs';
 
 export const KINDS = ['live-3d', 'film', 'made-3d'];
 export const PLAN_FILE = 'rich-media.json';
@@ -15,6 +19,16 @@ const FILM = /\.(mp4|webm|mov)$/i;
 const STILL = /\.(webp|avif|jpe?g|png)$/i;
 const LIVE = /getContext\(\s*['"](webgl2?|experimental-webgl)|WebGLRenderer/;
 const list = (v) => (Array.isArray(v) ? v : []);
+
+/** The further pages a design may name; the opening page always counts. */
+function pageProblems(pages) {
+  if (pages === undefined) return [];
+  if (!Array.isArray(pages) || !pages.every((x) => /^[a-z0-9-]+$/.test(x))) {
+    return ['website-design: "pages" is a list of page names (5bb)'];
+  }
+  return pages.filter(needsNone).map((x) => `website-design: the ${x} page `
+    + 'needs none of the three: do not name it (5bb)');
+}
 
 /** Why a design's choice is refused; [] when it stands. */
 export function richProblems(rich) {
@@ -31,6 +45,7 @@ export function richProblems(rich) {
       out.push(`website-design: ${r.kind} says no why`);
     }
   }
+  out.push(...pageProblems(rich.pages));
   const refs = list(rich.references);
   if (!refs.length || !refs.every((u) => /^https:\/\/\S+\.\S+/.test(u))) {
     out.push('website-design: name the reference sites it follows '
@@ -66,8 +81,9 @@ export function madeMedia(order) {
 }
 
 /** The made films a build is given to place. */
-export const madeFilms = (order) => [...madeMedia(order).values()]
-  .map((m) => m.file).filter((f) => FILM.test(f));
+/** Every file the motion step made: the films and their still. */
+export const motionFiles = (order) => [...madeMedia(order).values()]
+  .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
@@ -83,11 +99,36 @@ function filesOf(kind, dir, built, made) {
   return built.flatMap((f) => {
     const m = made.get(f.sha);
     if (!m) return [];
-    const fits = kind === 'film' ? FILM.test(f.path)
+    // a render from a model counts as made 3D, never as a film
+    const fits = kind === 'film'
+      ? FILM.test(f.path) && !m.rec.renderedFrom
       : Boolean(m.rec.renderedFrom);
     return fits ? [{ file: path.relative(dir, f.path).split(path.sep)
       .join('/'), from: origin(m.rec) }] : [];
   });
+}
+
+/** A made-3d render stands only on models that carry their record. */
+function sceneProblems(made) {
+  const scenes = [...made.values()].flatMap((m) => m.rec.renderedFrom ?? []);
+  return [...new Set(scenes)].flatMap((f) => {
+    if (!fs.existsSync(f)) return [`website-build: the scene ${f} is gone`];
+    const { objects = [] } = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!objects.length) return [`website-build: ${f} names no model`];
+    return objects.flatMap((o) => modelProblems(o.model ?? '')
+      .map((p) => `website-build: ${p}`));
+  });
+}
+
+/** The latest motion step's three files, as placed in the build. */
+function placedProblems(order, all, built) {
+  const rec = list(order?.records).findLast((r) => r.kind === 'make'
+    && r.artifact === 'website-motion');
+  // the maker files three: desktop film, phone film, still
+  if (list(rec?.files).length !== 3) return [];
+  const files = list(rec.files).map((f) => ({ name: path.basename(f),
+    sha: fs.existsSync(f) ? sha(f) : null }));
+  return motionPlaced(all, files, new Set(built.map((x) => x.sha)));
 }
 
 /** What the built folder's plan must say, and why the build differs from
@@ -106,7 +147,7 @@ export function planFromRecords(order, dir) {
   const all = walk(dir);
   const built = all.filter((f) => FILM.test(f) || STILL.test(f))
     .map((f) => ({ path: f, sha: sha(f) }));
-  const problems = [];
+  const problems = sceneProblems(made);
   const routes = choice.routes.map(({ kind, why }) => {
     if (kind === 'live-3d') {
       if (!all.some((f) => /\.(m?js|html)$/i.test(f)
@@ -135,7 +176,16 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
-  return { plan: { routes, references: choice.references }, problems };
+  problems.push(...placedProblems(order, all, built));
+  const pages = list(choice.pages);
+  for (const key of pages) {
+    if (!all.some((f) => path.basename(f) === `${key}.html`)) {
+      problems.push(`website-build: the design names the page ${key} and the `
+        + 'build holds none');
+    }
+  }
+  return { plan: { routes, ...(pages.length ? { pages } : {}),
+    references: choice.references }, problems };
 }
 
 const text = (plan) => `${JSON.stringify(plan, null, 1)}\n`;

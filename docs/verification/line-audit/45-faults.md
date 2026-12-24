@@ -236,3 +236,19 @@ Line numbers are those of the text as read.
   line 16. Said: line over 80 characters after the last mend.
   Now: rewrapped.
   Why: layout.
+- `skills/web-developer/library/craft/cap-layoutsys.md`:
+  Built 44 convex hulls of random points in code, which the same file and
+  the build refuse. Now the supplied pieces.
+- `skills/web-developer/library/craft/cap-shaders.md`:
+  The never list ran the things done into the things banned. Now the two are
+  apart.
+- skills/web-developer/frameworks/studied-sites.md line 14: said: "technique,
+  194; choosing, 202"; now: "technique, 195; choosing, 203"; why: the line map
+  pointed one line above each heading.
+- skills/web-developer/library/craft/cap-physics.md line 20: said: "all uses
+  have working code in the starter, plus an inertia page"; now: "starter ships
+  01, 03, 04 pages; 02 and inertia are library code only"; why: the cluster and
+  inertia pages are not in the starter.
+- skills/web-developer/library/craft/cap-scrollseq.md line 137: said: "AVIF
+  saves 26 to 36 percent over WebP"; now: "AVIF saves 6 to 26 percent over
+  WebP"; why: the table above gives 26, 6 and 13 percent.

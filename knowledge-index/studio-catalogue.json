@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e618cac6f",
+   "hash":"af33ec3d2c",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -13,27 +13,27 @@
    [116,2,"Fonts"],
    [131,2,"Easing names"],
    [137,2,"Rules the studio enforces, and rules it leaves to you"],
-   [155,2,"Families"],
-   [160,3,"Type in motion"],
-   [201,3,"Transitions and joins"],
-   [235,3,"Camera and depth"],
-   [271,3,"Picture"],
-   [307,3,"Finish"],
-   [331,3,"Graphics and data"],
-   [349,3,"Brand"],
-   [357,3,"Recipes"],
-   [388,3,"Write-on"],
-   [394,3,"Path and shape morph"],
-   [401,3,"Data race"],
-   [408,3,"Warped type"],
-   [414,3,"Stylise"],
-   [428,3,"Particles"],
-   [435,3,"Filter-built transitions"],
-   [459,3,"Baked 2D physics"],
-   [465,3,"Flow diagram"],
-   [473,3,"Track pin"],
-   [480,3,"Layers made for the order"],
-   [497,3,"Reel summary"]
+   [158,2,"Families"],
+   [163,3,"Type in motion"],
+   [204,3,"Transitions and joins"],
+   [238,3,"Camera and depth"],
+   [274,3,"Picture"],
+   [310,3,"Finish"],
+   [334,3,"Graphics and data"],
+   [352,3,"Brand"],
+   [360,3,"Recipes"],
+   [391,3,"Write-on"],
+   [397,3,"Path and shape morph"],
+   [404,3,"Data race"],
+   [411,3,"Warped type"],
+   [417,3,"Stylise"],
+   [431,3,"Particles"],
+   [438,3,"Filter-built transitions"],
+   [458,3,"Baked 2D physics"],
+   [464,3,"Flow diagram"],
+   [472,3,"Track pin"],
+   [479,3,"Layers made for the order"],
+   [496,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -135,16 +135,15 @@
   ]},
   {"file":
    "joins-fx.md",
-   "hash":"fe2388ecdd",
+   "hash":"c0fd94cb0c",
    "tags":[
-   "default","number","open","standard","join","clip-a","clip-b","ease"
+   "default","open","number","standard","join","bars","clip-a","clip-b"
   ],"sections":[
    [1,1,"Studio catalogue: Filter-built transitions"],
    [6,2,"ripple (join)"],
-   [47,2,"liquid (join)"],
-   [90,2,"slices (join)"],
-   [131,2,"iris (join)"],
-   [179,2,"checker (join)"]
+   [47,2,"slices (join)"],
+   [88,2,"iris (join)"],
+   [136,2,"checker (join)"]
   ]},
   {"file":
    "joins.md",
@@ -163,9 +162,9 @@
   ]},
   {"file":
    "made.md",
-   "hash":"5e593f3dcc",
+   "hash":"a0328ce51a",
    "tags":[
-   "default","text","order","picture","point","source","label","number"
+   "text","default","order","picture","point","clip","source","label"
   ],"sections":[
    [1,1,"Studio catalogue: Layers made for the order"],
    [6,2,"liquid-flow"],
@@ -252,27 +251,27 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"f3e27b3be5",
+   "hash":"eaf5240e33",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
    [1,1,"Studio catalogue for reels and stories"],
-   [16,3,"type-in-motion"],
-   [51,3,"picture"],
-   [77,3,"graphics"],
-   [92,3,"brand"],
-   [99,3,"recipes"],
-   [125,3,"write-on"],
-   [131,3,"path-morph"],
-   [135,3,"data-race"],
-   [140,3,"text-warp"],
-   [144,3,"particles"],
-   [148,3,"physics2d"],
-   [152,3,"diagram"],
-   [157,3,"track-pin"],
-   [162,3,"made"],
-   [173,3,"Steps of a motion (optional keys of motion, beside the …"],
-   [216,3,"The script of a spoken reel or story (optional key adSc…"]
+   [18,3,"type-in-motion"],
+   [53,3,"picture"],
+   [79,3,"graphics"],
+   [94,3,"brand"],
+   [101,3,"recipes"],
+   [127,3,"write-on"],
+   [133,3,"path-morph"],
+   [137,3,"data-race"],
+   [142,3,"text-warp"],
+   [146,3,"particles"],
+   [150,3,"physics2d"],
+   [154,3,"diagram"],
+   [159,3,"track-pin"],
+   [164,3,"made"],
+   [176,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [219,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",
@@ -318,9 +317,9 @@
   ]},
   {"file":
    "type-in-motion-3.md",
-   "hash":"af1096b1fe",
+   "hash":"668dcb01a1",
    "tags":[
-   "default","text","words","number","lines","colour","frames","whole"
+   "default","words","text","number","lines","colour","frames","whole"
   ],"sections":[
    [1,1,"Studio catalogue: Type in motion (part 3)"],
    [6,2,"line-rise"],

@@ -89,9 +89,6 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   `negotiation-scope.md`; the document in `request-routing.md` and the
   `request-routing-tharwa.md` example.
 - Gap: the sums are proven; the conversation has no scored run.
-  `marketingChangeOrderPrice` is called by no service or agent tool,
-  only by tests. The settled answer has no change order, so
-  `proposal-change.ts` does not match it.
 
 ### AM04. Feedback rounds and translation
 

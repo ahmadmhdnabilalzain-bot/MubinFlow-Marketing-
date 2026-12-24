@@ -22,6 +22,7 @@ import { withoutGone } from './client-dossier-gone.mjs';
 import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
+import { answeredLanguages } from './scope-languages.mjs';
 
 const PROFILE_ROOM = 12_000;
 
@@ -134,6 +135,12 @@ export function factsOf(order) {
   return withoutGone(dossierOfOrder(order), signedFacts(order));
 }
 
+/** Named only when the client chose one: facts without it are two. */
+const oneLanguage = (order) => {
+  const said = answeredLanguages(order);
+  return said.length === 1 ? { languages: said } : {};
+};
+
 function signedFacts(order) {
   const intake = intakeFile(order);
   const brief = docFrom(order, 'client-brief')?.body ?? null;
@@ -144,7 +151,8 @@ function signedFacts(order) {
   const now = currentWords(brief, val(intake, 'offer'), { notLive });
   const positioning = positioningOf(order, brief);
   const src = sourced(order, intake, brief, list(suite?.live), concept);
-  return { ...src, client: brandName(order, list(suite?.live)),
+  return { ...src, ...oneLanguage(order),
+    client: brandName(order, list(suite?.live)),
     legal: legalOf(order), versions: versionsOf(order),
     names: order.names, sector: order.sector,
     live: list(suite?.live),

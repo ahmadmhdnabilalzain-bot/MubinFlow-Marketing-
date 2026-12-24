@@ -1663,6 +1663,9 @@
     "action": "Pay the full amount",
     "waits": "Nothing after payment starts until it is paid.",
     "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+    "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
+    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
     "no-price": "The price is not set yet. Your order waits here."
   },

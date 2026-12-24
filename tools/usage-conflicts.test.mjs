@@ -22,7 +22,6 @@ const GATE = /lib\/usage\.mjs"/;
 // The default seams of the paid adapters, which must be the gateway.
 const SEAMS = ["packages/media-gen/src/http.ts",
   "packages/edit-remote/src/runpod.ts",
-  "packages/scene-kit/src/render/remote.ts",
   "packages/studio/three-d/src/blender-runpod.ts",
   "packages/scene-kit/scripts/proof-textures.ts"];
 

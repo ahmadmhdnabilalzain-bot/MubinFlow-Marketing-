@@ -21,10 +21,11 @@ applies any DNS change), security (headers, forms, bot protection), protected
 logins if
 any, phone testing, launch checks and hand-over. **We never host (4qt)**: a
 client with no host gets the finished site as a zip with plain EN/AR
-instructions, and the order is delivered and closed; once the client has a host,
-we help link it up. Our own client record keeps the history and raises the
-follow-up (for example "no host yet"). The domain and the host are the client's
-cost. Ask which the client has at the scope step and record the answer.
+instructions, and the order is delivered and closed; later questions about
+going live are answered in the chat (4rz). Our own client record keeps the
+history and raises the follow-up (for example "no host yet"). The domain and
+the host are the client's cost. Ask which the client has at the scope step and
+record the answer.
 
 Verified: 2026-12-13
 
@@ -112,7 +113,7 @@ Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
 | 6 to 10 | page without the scene; Arabic RTL |
 | 11 to 12 | the island, lazy, with its fallbacks |
 | 13 (day 17) | gate: pass, or ship poster and loop |
-| 14 to 16 | QA at eight widths, accessibility, tracking, consent |
+| 14 to 16 | QA at [every width](eight-widths.md), access, tracking, consent |
 | 17 | content freeze; rollback owner named |
 | 18 (day 24) | release |
 

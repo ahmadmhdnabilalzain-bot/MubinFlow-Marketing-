@@ -33,22 +33,28 @@ own loop.
 1. Pose function: one pure `pose(t)` for t in 0..1 (lid, rise,
    explode, camera) with eased, overlapping phases. It feeds the
    renderer and the beat timings.
-2. Frames: ask `media_render` (Blender Cycles, denoised) for 150
-   frames at 1440x900 and 60 phone frames at 450x900, or `media_make`
-   for a simpler film. Soft shadow on a shadow-catcher floor; flat
-   background equal to the page ground so frame edges vanish. A
-   headless three.js render with an HDRI works as a fast fallback but
-   looks synthetic.
-3. Encode (`media_make` makes, it does not re-encode: ask the video
-   editor): AVIF (aom, crf 28, still picture), WebP
-   (quality 84), and video as VP9 and H.264, each with every frame a
-   keyframe (and, only for comparison, a normal GOP of 60).
-4. Three art sets, not one resized: `desk-l` 1440x900, `desk-s`
-   720x450 (same 150 frames), `phone` 450x900 with 60 frames and a
-   tighter, taller composition (product high, copy below).
-5. In the site: `site_workspace` seed the starter, write frames to
-   `public/seq/`, set `BEATS`, build, preview, then `site_check` at
-   eight widths and `site_look` at progress 0, 0.4 and 1.
+2. Frames: ask `media_render` (Blender Cycles, denoised) for 120 to
+   150 frames at 1920x1080 and, from a second upright camera, 60 phone
+   frames at 450x900, or `media_make` for a simpler film. A set is made
+   once per order, so a long render is no reason for fewer frames. 24
+   frames at 1280 are a quick look only. Soft shadow on a
+   shadow-catcher floor; flat background equal to the page ground so
+   frame edges vanish. A headless three.js render with an HDRI works as
+   a fast fallback but looks synthetic.
+3. Encode the frames as AVIF (aom, crf 28, still picture) and pack
+   one frame set, as the starter's README shows. The import makes the
+   WebP copies, the 720 wide set and the stills; nothing else is
+   encoded by hand. A video source instead is VP9 and H.264, each with
+   every frame a keyframe (and, only for comparison, a GOP of 60).
+4. Two framings, not one cropped: the desk frames at 1920x1080 (the
+   import makes a 720 wide copy) and the phone frames from their own
+   upright camera, with a tighter, taller composition (product high,
+   copy below).
+5. In the site: `site_workspace` seed the starter, `import` the frame
+   set into `public/seq`, set `BEATS`, build, preview, then
+   `site_check` at every width of the list (320, 390, 768, 1024,
+   1440, 1920 px and a phone held sideways) and `site_look` at
+   progress 0, 0.4 and 1.
 
 ## Runtime (code pattern)
 
@@ -72,9 +78,9 @@ await seq.fetchAll();                      // keyframes first
   the first honest paint. Never paint a frame more than one keyframe
   step from the playhead; the cold test showed a 146 frame jump (the
   last frame, loaded second) before this guard, now at most 6.
-- Memory: decoded size is the trap. 150 bitmaps at 1440x900 are
-  about 780 MB. `maxPixels` 40e6 caps decoded frames at 30 for
-  `desk-l`, 123 for `desk-s`, all 60 for `phone`. Keep blobs, decode
+- Memory: decoded size is the trap. 150 bitmaps at 1920x1080 are
+  about 1.2 GB. `maxPixels` 40e6 caps decoded frames at 19 for
+  `desk-l`, 137 for `desk-s`, all 60 for `phone`. Keep blobs, decode
   on demand with `createImageBitmap` (off the main thread).
 - Draw only when the bitmap changes; cover-fit; `alpha: false`; DPR
   capped at 2.
@@ -133,7 +139,7 @@ frame with target each rAF (`exact` means within 1 frame).
 Reading: all-keyframe video is as smooth as frames at 1.9x the
 bytes of AVIF frames and 1.4x of WebP, with one request instead of
 150. A normal GOP is 10x lighter but stutters on any scrub, forward
-or back. AVIF saves 26 to 36 percent over WebP but costs decode time
+or back. AVIF saves 6 to 26 percent over WebP but costs decode time
 and loses frames in a fast flick at 1440 wide; below 800 px wide it
 kept up. H.264 clips were not run: Playwright's Chromium has no
 H.264. Ship an mp4 source for Safari; unless an iPhone is held, say it

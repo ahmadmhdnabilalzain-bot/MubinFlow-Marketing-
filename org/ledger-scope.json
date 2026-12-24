@@ -332,8 +332,7 @@
   "4go": "lead",
   "4gp": "lead",
   "4gq": [
-   "social-content",
-   "social-campaigns"
+   "social-content"
   ],
   "4gr": [
    "social-campaigns"
@@ -1637,8 +1636,8 @@
    "payment only on approval, else reverse it."
   ],
   "4nr": [
-   "Offer no monthly plans or cheap entry plan (USD 99 a month social",
-   "offers): sell per job and as our packages."
+   "Offer no cheap entry plan (USD 99 a month social offers): sell per",
+   "job and as our packages."
   ],
   "4nt": [
    "Never make anything whose visuals fall below the reference list;",
@@ -2388,6 +2387,57 @@
   ]
  },
  "more": {
+  "4nt": [
+   [
+    "The floor is the whole reference list, not three sites: every rival",
+    "and reference site the owner has named, grouped by the kind of work."
+   ],
+   [
+    "Every visual piece we make is judged beside the references of its",
+    "kind and must be at or above every one of them."
+   ],
+   [
+    "Every point at least the best reference; aesthetics, usability and",
+    "originality above it by the margin (4mg)."
+   ],
+   [
+    "Nothing visual is shown to the owner or a client, or delivered,",
+    "without a passing verdict; this holds for the lead too."
+   ],
+   [
+    "Who makes or reviews visual work thinks as the senior practitioner",
+    "the references show: name the references before you start."
+   ],
+   [
+    "Compare your draft to the references before hand-off; reject your",
+    "own beginner work: plain lists, default type, stock layouts."
+   ],
+   [
+    "Beginner work is also: no imagery, weak hierarchy."
+   ]
+  ],
+  "4ty": [
+   [
+    "One loop in code: (1) the seat opens its service's pool segments",
+    "(4tt-4tx) and the call carries them."
+   ],
+   [
+    "(2) Sonnet writes the draft, or for media the full plan and prompt",
+    "the media model renders from, then the render."
+   ],
+   [
+    "(3) Opus reviews the draft or render against the same segments and",
+    "returns a list of adjustments; (4) Sonnet applies every one."
+   ],
+   [
+    "(5) The final version is made from the adjusted draft or plan. No",
+    "step can be skipped."
+   ],
+   [
+    "A generation that did not pass all five is refused and not",
+    "delivered; the pre-make gate (4tp) runs before any spend."
+   ]
+  ],
   "4ul": [
    [
     "Share every piece, post or reel, also as a story, on every",
@@ -2585,8 +2635,8 @@
   ],
   "4ke": [
    [
-    "Write website Arabic as authentic Modern Standard Arabic, as a",
-    "newspaper is written: no dialect, no accent."
+    "Write website Arabic as Modern Standard Arabic unless the client",
+    "asks for a dialect."
    ],
    {
     "services": [
@@ -3435,8 +3485,8 @@
   ],
   "4gj": [
    [
-    "Reply to comments only if the client says yes, within confirmed",
-    "details; a general comment needs no reply."
+    "Only the ads service replies to comments, when the client says",
+    "yes, within confirmed details; a general comment needs no reply."
    ],
    [
     "The dashboard shows each service on its own, with its own chat and",

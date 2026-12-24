@@ -121,7 +121,7 @@
   ]},
   {"file":
    "models-and-limits.md",
-   "hash":"41541cc2ac",
+   "hash":"4486524594",
    "tags":[
    "eleven","models","characters","page","music","sound","text","audio"
   ],"sections":[
@@ -130,13 +130,13 @@
    [30,2,"Other audio models"],
    [43,2,"Defaults that bite"],
    [50,2,"Where the pages disagree"],
-   [66,2,"What changed recently [S27]"],
-   [78,2,"Choosing a model (rules)"],
-   [96,2,"Regions"]
+   [65,2,"What changed recently [S27]"],
+   [77,2,"Choosing a model (rules)"],
+   [95,2,"Regions"]
   ]},
   {"file":
    "music-api.md",
-   "hash":"fc49923fc8",
+   "hash":"5903c1235b",
    "tags":[
    "music","plan","chunks","prompt","models","composition","styles",
    "post"
@@ -259,7 +259,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"afa83c21ab",
+   "hash":"9feb192706",
    "tags":[
    "elevenlabs","retrieved","tier","https","published","publisher",
    "supports","title"
@@ -327,7 +327,11 @@
    [537,2,"S17405"],
    [546,2,"S17406"],
    [555,2,"S17407"],
-   [564,2,"S17408"]
+   [564,2,"S17408"],
+   [573,2,"S17440"],
+   [582,2,"S17441"],
+   [591,2,"S17442"],
+   [600,2,"S17443"]
   ]},
   {"file":
    "speech-request.md",
@@ -395,18 +399,18 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"893d765187",
+   "hash":"c6cf0a9384",
    "tags":[
-   "voice","design","description","previews","default","remix",
-   "generated","call"
+   "voice","design","description","previews","default","remix","eleven",
+   "generated"
   ],"sections":[
    [1,1,"Voice design and remix"],
    [9,2,"Design: POST /v1/text-to-voice/design"],
-   [34,2,"Remix: POST /v1/text-to-voice/{voiceid}/remix"],
-   [39,2,"From preview to voice"],
-   [56,2,"Use"],
-   [75,2,"Traps"],
-   [87,2,"Choosing"]
+   [36,2,"Remix: POST /v1/text-to-voice/{voiceid}/remix"],
+   [41,2,"From preview to voice"],
+   [58,2,"Use"],
+   [81,2,"Traps"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "voice-job-router.md",
@@ -441,19 +445,20 @@
   ]},
   {"file":
    "voices.md",
-   "hash":"c0ae275bc5",
+   "hash":"053947cc2f",
    "tags":[
-   "voice","clone","voices","line","models","clones","files","library"
+   "voice","clone","voices","library","line","models","cannot","clones"
   ],"sections":[
    [1,1,"Voices"],
-   [9,2,"Kinds of voice"],
-   [22,2,"Instant clones [S18]"],
-   [36,2,"Professional clones [S19][S10]"],
-   [50,2,"v4 accent rule"],
-   [58,2,"Choosing a voice (procedure)"],
-   [77,2,"Consent file for a cloned voice"],
-   [84,2,"Things the voice cannot fix"],
-   [92,2,"Traps"]
+   [9,2,"Default voices end on 2026-12-31"],
+   [16,2,"Kinds of voice"],
+   [29,2,"Instant clones [S18]"],
+   [43,2,"Professional clones [S19][S10]"],
+   [57,2,"v4 accent rule"],
+   [65,2,"Choosing a voice (procedure)"],
+   [84,2,"Consent file for a cloned voice"],
+   [91,2,"Things the voice cannot fix"],
+   [99,2,"Traps"]
   ]},
   {"file":
    "worked-examples.md",

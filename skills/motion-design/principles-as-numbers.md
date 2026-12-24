@@ -130,7 +130,7 @@ Every pixel size, speed and tolerance in this pack is measured on a frame
 (1080p) frame is 1920 pixels wide, 1.78 times that, not 1080.
 Rule: scale every pixel value by actual width over 1080. Per cent of
 width values do not scale. Worked line: the 2 px tracking tolerance on a
-3840-wide frame is 2 x 3840 / 1080 = 7.1 px (about 7 px).
+1920-wide frame is 2 x 1920 / 1080 = 3.6 px (about 4 px).
 
 ## Choosing
 

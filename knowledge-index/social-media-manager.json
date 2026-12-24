@@ -2313,7 +2313,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"5850fd67b3",
+   "hash":"285873c3b8",
    "tags":[
    "second","shoot","shot","brief","hook","tools","captions","edit"
   ],"sections":[
@@ -2331,9 +2331,9 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"9a25a90605",
+   "hash":"082a0b575e",
    "tags":[
-   "shots","film","second","line","words","scene","beat","camera"
+   "shots","film","second","line","words","name","scene","beat"
   ],"sections":[
    [1,1,"Generated film for reels and stories (the film ask)"]
   ]},

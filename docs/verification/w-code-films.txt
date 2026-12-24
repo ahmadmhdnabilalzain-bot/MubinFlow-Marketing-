@@ -61,3 +61,65 @@ CHECKS (24 December, after joining the lead branch)
   the lead branch (which shows 9).
   weak-tests: same output as the lead branch. check-lines: only the long
   lines of org/pool-ingests.json, as on the lead branch.
+
+LEAD RULINGS (liquid and smoke, words in time with speech)
+Live free run through renderMotion and motionRefusal; the clip is an
+ffmpeg test pattern standing in for a generated plate. No paid call.
+
+old shader look: ["clip \"motion\" (liquid-flow): property \"file\": file must
+  be text","clip \"motion\" (liquid-flow): unknown property look; allowed:
+  file, source, opacity, blend"]
+code-built bottle: ["scene-3d: subject \"bottle\" refused, it is built from
+  shapes; objects are never drawn in code: ask the picture seat for a
+  generated picture or film, or use the client's own picture or a supplied 3D
+caption lead 1: ["clip \"motion\" (active-caption): property \"lead\": lead is
+  at least 2"]
+liquid, no clip in the order: refused: liquid-flow: "ink-plate" is not a file
+  of this order (the order holds no client file)
+liquid from the order clip: ok, 150 frames
+filter joins offered: ripple, slices, iris, checker
+
+Scope: scene-3d already refused code-built subjects (kept). liquid-flow
+takes only a clip of the order. The `liquid` join is removed. Left as
+they are, for the lead to judge: the ripple and luma-matte joins (they
+bend or wipe real pictures), particles (sparks, dust, confetti over a
+picture) and physics2d (dropping one-colour icons).
+
+Checks: studio tests naming the changed files 101 pass; studio tsc clean;
+type-in-motion 21 pass; tools/social-layers 11 pass (with a real render).
+14 tool test files naming the changed files: 224 pass, 4 fail; the lead
+branch fails the same four by name without these changes (no guide
+offers a drawn thing; 4gl content hand-off zip; two social-film cases).
+gen-studio --check up to date; check-lines ok.
+
+SECOND ROUND (handles, no repeated frames, 1080p keeps Muse)
+Free runs on real files; the router line calls the pure rule.
+
+24 fps clip into a 30 fps film: "a" has 24.00 frames a second at 100 % for a
+  30 film: frames would repeat; keep the source's rate, slow less, or plan a
+  freeze (hold)
+24 fps clip into a 24 fps film: accepted
+web rung of the 24 fps clip: 24/1,96
+
+24/1,96
+router, 1080x1920 ask: muse_video_2_0: the default, nothing here needs Happy
+  Wan; a kept result or test take may name the other; made at 720p and resized
+  to 1080p at the export
+
+Handles, real tools (social-genfilm-assemble-cases: ffmpeg, beat grid,
+cut finder; paid calls stood in): 3 cuts, moves +0.25, -0.25, -0.25 s,
+all within 40 ms of a beat as fitted (share 100 %, bar 90 %). The first
+cut follows the spoken shot and moves later into its handle. Read back
+from the joined film: 2 cuts found, 1 within 40 ms (the other 42 ms).
+
+Checks: tools/social-genfilm*.test.mjs 192 pass, 2 fail, 1 skipped; both
+failures also fail on the lead branch (an owner-refused picture blocks
+delivery in the order fixtures). media-gen tests naming these changes 227
+pass. edit: no-repeat, hls-pack, film, more, time-tools pass; tsc clean.
+
+Limits: extension shots carry no handle. The shot after a cut moved later
+starts from the frame at the planned cut, up to 1 s of motion earlier.
+29.97 on a 30 canvas passes (1 frame in 1000 is doubled). Media-gen jobs
+on Muse return 720p; only the film road's export resizes to 1080p.
+edit/src/ff.ts only samples frames for measures and writes no film.
+

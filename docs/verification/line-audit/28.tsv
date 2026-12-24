@@ -9,7 +9,7 @@ skills/graphic-designer/library/j10/lettering-method.md	93	06271fa41b16	c8118683
 skills/graphic-designer/library/j10/marsa-pack-proof-and-lettering.md	64	8dd1b29de2a0	ae5bf3e289af	1	follow a label lettering and proof case
 skills/graphic-designer/library/j10/print-and-site-to-handoff.md	70	4218e356a615	74158442840e	0	run environmental and print jobs to hand-in
 skills/graphic-designer/library/j10/print-vendor-and-proofs.md	93	4fac421fe161	3a46435f6747	1	brief a printer and choose a proof
-skills/graphic-designer/library/j10/seasonal-visual-codes.md	87	e2f1403dfe63	-	0	plan Ramadan, Eid and National Day visuals
+skills/graphic-designer/library/j10/seasonal-visual-codes.md	87	e2f1403dfe63	886b8c564e8b	1	plan Ramadan, Eid and National Day visuals
 skills/graphic-designer/library/j10/stand-design.md	95	abc322db020e	90ab3a1acba2	1	plan an exhibition stand and its graphics
 skills/graphic-designer/library/j10/waha-clinic-wayfinding.md	61	29f1f98d1042	3d0435bf06b1	1	follow a clinic wayfinding and Ramadan case
 skills/graphic-designer/library/j10/wayfinding.md	105	0b1fd7d11725	c95583e1b3b9	1	map journeys and size a sign family
@@ -55,29 +55,29 @@ skills/graphic-designer/sources.md	2080	b59c356aadf8	c96ab6f1f0c1	1	record every
 skills/graphic-designer/templates/assessment-design.md	97	60ee37682d57	-	0	fill the design assessment fields
 skills/graphic-designer/templates/design-deliverable.md	130	187ef8448b19	-	0	fill the hand-off record for a job
 skills/graphic-designer/templates/website-design.md	56	a99df7506933	-	0	fill the page design record
-skills/graphic-designer/tools.md	284	e645f8221d88	825667cac2e5	1	choose and operate design tools and their limits
+skills/graphic-designer/tools.md	286	b9b84e924f73	-	0	pick design tools and image models within their limits
 skills/graphic-designer/uae.md	134	4886f6ff6ec1	-	0	apply UAE imagery, season and Arabic norms
 skills/gulf-reader/SKILL.md	223	d628fa9aad84	eea137a9679f	1	route an Arabic read to the right pack file
 skills/gulf-reader/checklists/gulf-read-before-release.md	68	f35d01d86d03	67ea247023f5	2	gate a launch set before release
 skills/gulf-reader/checklists/read-checklist.md	38	e02b73b03995	-	0	pass or fail a read report before return
-skills/gulf-reader/examples/anbar-award-entry-read.md	78	7173c04bd0ad	-	0	rank award lines without inventing puns
-skills/gulf-reader/examples/daleel-reel-read.md	58	0393359c6b38	579cd180682a	2	return unsure on a voiced reel line
-skills/gulf-reader/examples/hayyak-double-charge-reply-read.md	98	2e2482aabc40	c914e9f118c4	1	triage billing replies and hold legal lines
-skills/gulf-reader/examples/rimal-caption-read.md	59	077e3a6d9917	-	0	fail a caption on an unbriefed discount
-skills/gulf-reader/frameworks/address-and-honorifics.md	169	074db3113d13	-	0	check gender, titles and endearments in address
+skills/gulf-reader/examples/anbar-award-entry-read.md	78	79b104eda9b5	-	0	read award lines for spoken collisions, altered proverbs, unsourced verse
+skills/gulf-reader/examples/daleel-reel-read.md	59	8fc5bbe3f115	-	0	flag unlisted Emirati negator and unvoiced sounds on a reel
+skills/gulf-reader/examples/hayyak-double-charge-reply-read.md	99	355ce4b05326	-	0	hold billing replies naming a cause or refund day
+skills/gulf-reader/examples/rimal-caption-read.md	59	a1505a613529	-	0	strike unbriefed discounts and dialect words from a Ramadan caption
+skills/gulf-reader/frameworks/address-and-honorifics.md	169	910471f2e008	-	0	check gender, plural of respect and titles against client materials
 skills/gulf-reader/frameworks/attested-usage.md	126	5d7a152aac00	410ebd491ac2	2	prove a word's real use before keeping it
 skills/gulf-reader/frameworks/dialect-markers-by-country.md	15	e5a389962fcd	-	0	redirect old links to Emirati markers
-skills/gulf-reader/frameworks/emirati-markers.md	190	7f458902dd1f	a60559ebe331	1	judge whether markers read Emirati or untabled
+skills/gulf-reader/frameworks/emirati-markers.md	190	d443f27491bb	1ca174890300	1	read Emirati markers and return unsure for untabled words
 skills/gulf-reader/frameworks/humour-and-wordplay.md	184	e3fba953dd48	-	0	test jokes, proverbs and verse provenance
 skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md	95	3de75b690de6	de4ce31c73ea	0	cite week start, Hijri codes and tool releases
 skills/gulf-reader/frameworks/names-and-transliteration.md	124	096ee15a5685	-	0	match names to the owner's own forms
 skills/gulf-reader/frameworks/numerals-and-dates.md	159	57e4f92e7ed4	1ba10bae06ec	1	check figures, dates and unannounced holidays
 skills/gulf-reader/frameworks/ramadan-and-eid-tone.md	180	764cf9bbca17	-	0	judge seasonal tone across the month's beats
-skills/gulf-reader/frameworks/register-by-audience-and-channel.md	165	8d8d94d713d3	6b3510e6401e	1	fix the reader and expected register first
+skills/gulf-reader/frameworks/register-by-audience-and-channel.md	165	990700dd044e	-	0	fix the reader and expected register before reading a line
 skills/gulf-reader/frameworks/sector-readings.md	142	6ed84a9eef8d	-	0	find trade, religious and sound second meanings
 skills/gulf-reader/frameworks/sensitivities.md	214	3aeb33d18dfb	a96a79c295e8	1	route religious, royal, national and custom findings
 skills/gulf-reader/frameworks/website-culture-and-trust-cues.md	171	b0cd632da7e6	f847c9e69de6	2	read a site's pictures, trust lines and forms
-skills/gulf-reader/frameworks/words-that-shift-meaning.md	178	2122787cae65	24d86bd4e974	1	spot words read differently by resident groups
+skills/gulf-reader/frameworks/words-that-shift-meaning.md	178	4c3aabe74669	-	0	flag words with a second reading and test spoken collisions
 skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md	45	940ede8cf734	f3b052337781	1	model findings for a dated Eid post
 skills/gulf-reader/library/g11/index.md	29	5a56c0e2ce15	-	0	find the right culture reading file
 skills/gulf-reader/library/g11/playbook-read-a-culture-line.md	57	2b58877467fb	-	0	run heritage, values and date cue sweep
@@ -99,7 +99,7 @@ skills/gulf-reader/library/l10/usage-check-recipes.md	125	069bf54cb172	-	0	searc
 skills/gulf-reader/library/l10/worked-reads.md	84	d7e7f8bedb41	8118e7cd35b3	1	see voice, hashtag and split examples
 skills/gulf-reader/playbooks/mark-findings-and-unsure.md	139	99ae2cdcad2c	9af5c998a9a6	1	level findings and decide the verdict
 skills/gulf-reader/playbooks/read-a-crisis-reply-set.md	172	7e0ccbf47685	-	0	hold unapproved claims in crisis replies
-skills/gulf-reader/playbooks/read-a-piece.md	168	cdbd237f0a0e	aefee20793b6	1	run the five passes over a piece
+skills/gulf-reader/playbooks/read-a-piece.md	168	99600f2d6c58	-	0	read a finished Arabic piece in five passes and report
 skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md	105	ea3185cdfeb8	72a53770fc62	1	group and read incoming audience comments
 skills/gulf-reader/playbooks/work-with-the-editor.md	146	dc7160379575	-	0	return reads and keep reader independence
 skills/gulf-reader/templates/review-attested-usage-sheet.md	50	82ee508ede5f	-	0	record evidence for one piece's wording
@@ -119,4 +119,4 @@ skills/industry-playbooks/financial-services.md	213	e39dd200df20	-	0	plan regula
 skills/industry-playbooks/fmcg.md	167	9cadfcd9f6d6	31b018d0a7ae	1	plan packaged goods for shelf, retail media and Ramadan
 skills/industry-playbooks/food-and-delivery.md	234	c134b28ac6f9	5b0ae74a83b5	1	move delivery customers to direct orders, time Ramadan
 skills/industry-playbooks/government.md	184	ef13d68fb052	61027c47f3dd	3	run a public-sector campaign through procurement and approvals
-skills/graphic-designer/playbooks/image-prompts-after-intake.md	75	2fc15e33f836	-	1	write the month's image prompts after intake
+skills/graphic-designer/playbooks/image-prompts-after-intake.md	75	2fc15e33f836	-	0	write a month's image prompts after intake, generate after approval

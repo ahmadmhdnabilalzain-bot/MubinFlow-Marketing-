@@ -40,8 +40,9 @@ Pick the lightest option that carries the idea. [judgment]
   when reduced motion shows the end state.
 - **Try it on a surface.** Canvas 2D or an R3F plane with a texture.
   Done when the tool works with one finger.
-- **Particle or shader field.** three.js points and one fragment
-  shader. Done when the test phone holds 30 frames a second or better
+- **Particles or light over a picture.** three.js points and one
+  fragment shader over a real picture, never forming it. Done when the
+  test phone holds 30 frames a second or better
   (33 ms a frame), or the fallback shows.
 
 ## 3. Offline render, light delivery

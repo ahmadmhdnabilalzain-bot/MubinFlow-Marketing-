@@ -72,7 +72,14 @@ export function adWordsWhy(w: AdWords, never: readonly string[],
   }
   const lists = w.search && listFault(w.search, chosen);
   if (lists) return lists;
-  const all = [w.en, w.ar, ...Object.values(w.search ?? {}).flat()];
+  return wordsWhy([w.en, w.ar,
+    ...Object.values(w.search ?? {}).flat()], never, claims);
+}
+
+/** A claim we would not make, or a phrase the client said never to
+ * say, in any of these words; or null. */
+export function wordsWhy(all: readonly string[], never: readonly string[],
+  claims: readonly ClaimProof[] = []): string | null {
   const claim = all.find((x) => claimIn(x, claims));
   if (claim) return `a claim we do not make: "${claim}"`;
   const said = never.find((n) => n.trim() && all.some((x) =>

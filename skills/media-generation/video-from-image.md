@@ -92,10 +92,11 @@ scene; for turning points cut separate clips (segmented stitching).
 
 1. Plan shots on paper first: each shot one action, one camera
    move, 3 to 5 seconds, with the still it starts from. [judgment]
-2. Choose the route: one clip is one take, so each shot is its own
-   step with its own two attempts, and the piece's ceiling covers
-   the sum. Shots that share one scene may start from the same
-   still.
+2. Each shot is its own call, with its own two attempts, and the piece's
+   ceiling covers the sum. Shots that share one scene may start from the
+   same still. One call holds several shots only when the shot list plans
+   quick cuts of about 1.5 seconds and a kept result shows the model keeps
+   their order.
 3. Count the worst case before the first call (attempt-budget.md):
    two paid calls per step. Five clips each from its own still are
    ten steps: up to twenty calls. The ceiling stays twice the piece's

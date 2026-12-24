@@ -33,12 +33,14 @@
    "instead": [
     "the right rate"
    ],
-   "gap": [
-    "the frame-rate unit is not merged: no maker or delivery check",
-    "refuses a wrong rate yet"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-frame-rate"
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "planted: animation at 24"
+   }
   },
   {
    "id": "5at",
@@ -49,11 +51,14 @@
    "instead": [
     "prepare first"
    ],
-   "gap": [
-    "briefed to the film method unit"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-film-method"
+   "block": {
+    "file": "tools/lib/social-genfilm-prepared.mjs",
+    "fn": "preparedGate"
+   },
+   "attempt": {
+    "file": "tools/social-genfilm-prepared.test.mjs",
+    "test": "refuses the film before any paid call"
+   }
   },
   {
    "id": "5au",
@@ -101,6 +106,42 @@
    "attempt": {
     "file": "packages/media-gen/tests/film-sizes.test.ts",
     "test": "no 4wf: refuses a 4K still"
+   }
+  },
+  {
+   "id": "films-site-unapproved",
+   "no": "4xa",
+   "words": [
+    "no film paid for before its script is approved"
+   ],
+   "instead": [
+    "the script is shown and approved first"
+   ],
+   "block": {
+    "file": "tools/lib/website-motion-film.mjs",
+    "fn": "siteFilm"
+   },
+   "attempt": {
+    "file": "tools/website-motion-maker.test.mjs",
+    "test": "the film port asks the writer and uses the film road"
+   }
+  },
+  {
+   "id": "films-unnamed-freeze",
+   "no": "5ai",
+   "words": [
+    "no freeze in a film the shot list does not name"
+   ],
+   "instead": [
+    "name the hold on its shot"
+   ],
+   "block": {
+    "file": "tools/lib/film-cut-rate.mjs",
+    "fn": "rated"
+   },
+   "attempt": {
+    "file": "tools/film-cut-rate.test.mjs",
+    "test": "a freeze the shot list does not name is refused"
    }
   }
  ]

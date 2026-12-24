@@ -14,7 +14,9 @@ import {
 } from "../../../../../tools/check-picture-plan.mjs";
 import type { MarketingMediaRequest } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
-import { marketingMakeRoute, type MakeRoute } from "./make-routes";
+import {
+  marketingMakeRoute, marketingPictureRoute, type MakeRoute,
+} from "./make-routes";
 import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
@@ -79,11 +81,16 @@ async function make(env: MarketingToolEnv, i: Input,
     return marketingToolNo("plan-refused", "not-in-plan: the plan has "
       + "no such asset");
   }
-  const route = marketingMakeRoute(routes, asset.kind,
-    settingOf(asset, "need") ?? "any");
-  if (!route) {
+  const need = settingOf(asset, "need") ?? "any";
+  const row = marketingMakeRoute(routes, asset.kind, need);
+  if (!row) {
     return marketingToolNo("not-connected", `no route is set for a `
       + `${asset.kind}`, "unavailable");
+  }
+  const route = asset.kind === "picture"
+    ? marketingPictureRoute(row, asset.model, need, asset.why) : row;
+  if (typeof route === "string") {
+    return marketingToolNo("plan-refused", route);
   }
   const bad = siteCheck(asset, i);
   if (bad) return bad;

@@ -971,6 +971,7 @@
             "tools/lib/website-state.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/site-build-run.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
@@ -1992,6 +1993,7 @@
             "tools/lib/visual-flow-moves.mjs"
           ],
           "runners": [
+            "tools/handover-scenario.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"
@@ -8432,7 +8434,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 3,
         "frameworks": 42,
@@ -8611,7 +8613,7 @@
       "rules": {
         "checklists": 9,
         "frameworks": 16,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [

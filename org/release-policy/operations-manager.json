@@ -126,22 +126,6 @@
       "from": ["skills/operations-manager/SKILL.md"]
     },
     {
-      "id": "hire-or-exit",
-      "what": "Hire, engage or exit a person",
-      "owner": "operations-manager",
-      "kind": "paid",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "operator",
-      "inProduct": false,
-      "from": [
-        "skills/operations-manager/SKILL.md",
-        "skills/managing-director/SKILL.md"
-      ]
-    },
-    {
       "id": "restart-stopped-automation",
       "what": "Start a stopped automation again",
       "owner": "operations-manager",
