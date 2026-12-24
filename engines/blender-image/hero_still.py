@@ -14,35 +14,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(HERE)
 from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
-from hero_plan import mill  # noqa: E402
 from hero_light import light, material, shine  # noqa: E402
-
-FILES = {"broker": "insurance-brokers/broker-home.webp",
-         "marketing": "marketing/marketing-dashboard.png",
-         "projects": "projects/projects-project-home.png"}
-
 
 def leaf(i, spec, q, mats, shots):
     w, h = q[6], q[7]
     tray = slab(f"leaf{i}", w, h, 0.34, -THICK / 2, THICK, 0.09,
                 mats["metal"], rim=RIM, well=0.11)
     place(tray, q)
-    iw, ih = w - 2 * RIM - 0.14, h - 2 * RIM - 0.14
-    face = -THICK / 2 + 0.085
-    img = bpy.data.images.load(os.path.join(shots, FILES[spec["screen"]]))
+    iw, ih = w - 2 * RIM - 0.06, h - 2 * RIM - 0.06
+    img = bpy.data.images.load(os.path.join(shots, spec["screen"]))
     lit = shine(f"shot{i}", img)
-    top = 0.0
-    if spec.get("plan"):
-        sh = iw / 1.55
-        top = (ih - sh) / 2
-        ph = ih - sh - 0.08
-        plate = slab(f"plate{i}", iw, ph, 0.12, 0, 0.12, 0.02,
-                     mats["plate"])
-        mill(plate, iw, ph, 0.0, mats["cut"])
-        place(plate, q, (0, face - 0.04, -(ih - ph) / 2))
-        ih = sh
+    print(f"leaf{i} glass aspect {iw / ih:.3f}")
     glass = screen(f"screen{i}", iw, ih, lit, spec["crop"], img)
-    place(glass, q, (0, face, top))
+    place(glass, q, (0, -THICK / 2 + 0.085, 0))
 
 
 def camera(size, degrees, width):
@@ -69,9 +53,8 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.23, 0.24, 0.26), 0.34),
-            "plate": material("plate", (0.27, 0.28, 0.3), 0.4),
-            "cut": material("cut", (0.17, 0.18, 0.2), 0.3),
+    mats = {"metal": material("metal", (0.36, 0.37, 0.39), 0.44),
+            "hinge": material("hinge", (0.55, 0.56, 0.58), 0.36),
             "dark": material("dark", (0.02, 0.022, 0.026), 0.5)}
     poses = []
     for i, spec in enumerate(plan["leaves"]):
@@ -83,7 +66,7 @@ def build(shots, samples, width):
         x, z = unit(at)
         y = -THICK / 2 - 0.02
         hinge(f"hinge{i}", x * (d + y) / d, z * (d + y) / d, y,
-              mats["metal"], mats["dark"])
+              mats["hinge"], mats["dark"])
     for i, (sx, sy, lean) in enumerate(plan["slots"]):
         x, z = unit((sx, sy))
         y = -THICK / 2 - 0.55
