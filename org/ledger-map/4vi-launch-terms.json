@@ -1522,5 +1522,14 @@
    "docs/briefs/w-own-site-projects.md"
   ],
   "why": "his words are filed; the amendment and its test are being made"
+ },
+ {
+  "id": "5bl",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "org/gen-loop.json",
+   "tools/generation-lift.test.mjs"
+  ]
  }
 ]
