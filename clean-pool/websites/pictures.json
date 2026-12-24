@@ -134,5 +134,39 @@
     "stored": "20261224-202807-e-everswap-3-phone.webp"
    }
   ]
+ },
+ "hubtown": {
+  "sheets": [
+   {
+    "file": "hubtown-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "1d02cc9af3140449b371a5a0ff4a01f445aae0694127a17ce64276caadca9c15",
+    "bytes": 315220,
+    "stored": "20261224-203446-e2-hubtown-1-visit.webp"
+   },
+   {
+    "file": "hubtown-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "55181b6ac491cdef6f1c2bb47945e67d5758a9b2de37f59c2e783cc4117c473d",
+    "bytes": 239190,
+    "stored": "20261224-203455-e2-hubtown-2-motion.webp"
+   },
+   {
+    "file": "hubtown-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "d9cc9680a3c53aab3f99ab89bf7080a198a1ffc5b3a810b4a3891642d4b29ffe",
+    "bytes": 178062,
+    "stored": "20261224-203457-e2-hubtown-3-phone.webp"
+   }
+  ]
  }
 }
