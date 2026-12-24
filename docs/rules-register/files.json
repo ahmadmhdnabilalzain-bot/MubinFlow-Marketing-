@@ -30979,6 +30979,36 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and its shape is another check's to refuse."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pack-gate-words.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// says what must be mended, what is advice, and what it ",
+    "could not check. ⏎ /** Settled (ANSWERS.md): 7 words at ",
+    "most on a static ad or post"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/paid-request.ts",
    "rules": 1,
    "kinds": "all",
@@ -32086,6 +32116,25 @@
     "* reason; a cancelled task is never reopened. */ ⏎ /** The ",
     "effort row of the task just done; the host's, never an ",
     "agent's. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-pack-",
+    "gates.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// one runner. A fault refuses the document with the ",
+    "finding in plain ⏎ // words; a check without its input ",
+    "says so and never passes silently."
    ],
    "check": "review",
    "reasonKey": "guidance",
