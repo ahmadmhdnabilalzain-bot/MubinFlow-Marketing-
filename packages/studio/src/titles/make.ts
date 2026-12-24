@@ -1,0 +1,54 @@
+// The door the film flow calls: one order in, one ProRes 4444 file with
+// transparency out.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { capturePage, fillBlank, layTogether, toProres } from './frames';
+import { heroJob, renderSolid } from './hero';
+import { planOf, type Piece, type Plan, type TitleOrder } from './order';
+import { pageFor, type Layer } from './page';
+import { SHAPES, sizeOf } from './rules';
+
+export interface TitleFile {
+  piece: Piece; file: string; seconds: number; frames: number;
+  /** Seconds at which the words land, for the deep hit in the sound. */
+  landsAt: number;
+}
+
+async function pageFrames(
+  p: Plan, layer: Layer, work: string, subTop?: number,
+): Promise<string> {
+  const dir = path.join(work, layer);
+  fs.mkdirSync(dir);
+  await capturePage(pageFor(p, layer, subTop), dir);
+  return dir;
+}
+
+async function layersOf(p: Plan, work: string): Promise<string[]> {
+  if (p.piece !== 'hero') return [await pageFrames(p, 'words', work)];
+  const { job, subTop } = heroJob(p);
+  const solid = path.join(work, 'solid');
+  await renderSolid(job, solid);
+  const [w, h] = SHAPES[p.shape];
+  await fillBlank(solid, p.frames, w, h);
+  return [await pageFrames(p, 'back', work), solid,
+    await pageFrames(p, 'front', work, subTop)];
+}
+
+export async function makeTitle(
+  order: TitleOrder, outDir: string,
+): Promise<TitleFile> {
+  const p = planOf(order);
+  fs.mkdirSync(outDir, { recursive: true });
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'titles-'));
+  try {
+    const done = path.join(work, 'done');
+    await layTogether(await layersOf(p, work), done, p.fps,
+      sizeOf(p.shape, p.size));
+    const file = path.join(outDir, `${p.piece}-${p.shape.replace(':', 'x')}`
+      + `-${/[\u0600-\u06ff]/.test(p.words) ? 'ar' : 'en'}.mov`);
+    await toProres(done, file, p.fps);
+    return { piece: p.piece, file, seconds: p.seconds, frames: p.frames,
+      landsAt: p.hitFrames[0] / p.fps };
+  } finally { fs.rmSync(work, { recursive: true, force: true }); }
+}

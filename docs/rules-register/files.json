@@ -41800,10 +41800,12 @@
   },
   {
    "id": "packages/studio/src/scenes/capture.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Time the whole job must end by (ms since epoch). */"
+    "/** Keep the frames' transparency (the session must be ",
+    "transparent). */ ⏎ /** Time the whole job must end by (ms ",
+    "since epoch). */"
    ],
    "check": "code",
    "evidence": [
@@ -42023,6 +42025,139 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Amiri-700-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Archivo-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Cinzel-700-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Inter-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/Jost-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/NotoSansArabic-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/fonts/ReemKufi-600-OFL.txt",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "must be distributed entirely under this license, and must ",
+    "not be"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/page.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// ready() refuses it"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/audit-scene.test.ts",
+    "packages/studio/tests/review-fonts.test.ts"
+   ]
+  },
+  {
+   "id": "packages/studio/src/titles/rules.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** A title is never still: 1.00 to 1.05 over the whole ",
+    "piece. */ ⏎ /** Where an arrival starts: it grows to size, ",
+    "so never leaves safe. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/titles-rendered.test.ts",
+    "packages/studio/tests/titles-rules.test.ts"
    ]
   },
   {
@@ -86218,6 +86353,22 @@
    "words": [
     "spec. Do not fit an early idea stage; use a two-candidate ",
     "choice"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/film-titles.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Small words, cards, lower thirds and credits are made by ",
+    "code, never ⏎ - A title is never still: 1.00 to 1.05 over ",
+    "the piece."
    ],
    "check": "review",
    "reasonKey": "guidance",
