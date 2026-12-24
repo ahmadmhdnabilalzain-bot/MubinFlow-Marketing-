@@ -7,12 +7,17 @@ import {
 } from "./permit-said";
 import { permitLine } from "./permit-lines";
 import { captionNotes } from "./social-caption-gate";
-import { tell, type Ctx } from "./social-order-ctx";
+import { save, tell, type Ctx } from "./social-order-ctx";
+import { isVideo } from "./social-script";
 import type { ClientAct, SeniorAnswer, SocialPiece }
   from "./social-order-types";
 
-const wordsOf = (p: SocialPiece) => [p.caption.en, p.caption.ar,
-  ...p.hashtags ?? []].filter((w): w is string => !!w);
+// a video is read with what it says and writes on screen, too
+const wordsOf = (p: SocialPiece) => [...new Set([p.caption.en,
+  p.caption.ar, ...p.hashtags ?? [], p.script?.en, p.script?.ar])]
+  .filter((w): w is string => !!w);
+const unread = (p: SocialPiece) => isVideo(p)
+  && !(p.script?.en && p.script.ar);
 
 const askOf = (c: Ctx, p: SocialPiece, notes: string[]) => ({
   client: c.client, platform: p.platform, words: wordsOf(p),
@@ -24,7 +29,9 @@ export async function lawPrime(c: Ctx, pieces: SocialPiece[]) {
   const asks = [];
   for (const p of pieces) {
     const notes = await captionNotes(p);
-    if (c.regulated || notes.length) asks.push(askOf(c, p, notes));
+    if ((c.regulated || notes.length) && !unread(p)) {
+      asks.push(askOf(c, p, notes));
+    }
   }
   await c.p.law?.prime?.(asks);
 }
@@ -33,6 +40,10 @@ export async function lawOfPiece(c: Ctx, p: SocialPiece):
   Promise<SeniorAnswer> {
   const notes = await captionNotes(p);
   if (!c.regulated && !notes.length) return { ok: true, piece: p };
+  if (unread(p)) {
+    return { ok: false, reasons: ["the video's spoken and on-screen words "
+      + "are not with it: not judged"] };
+  }
   // with no law reader, an unregulated post stands on the senior seat's
   // reading of its meaning: a word alone refuses nothing
   if (!c.p.law) {
@@ -48,7 +59,11 @@ export async function lawOfPiece(c: Ctx, p: SocialPiece):
   }
   const had = await c.e.records.get<ClientPermit>(PERMITS,
     `${c.client}/${v.need}`);
-  if (had) return { ok: true, piece: withNumber(p, had.number) };
+  if (had) {
+    await tellFiled(c, v.need, had.number);
+    return { ok: true, piece: { ...withNumber(p, had.number),
+      permit: { need: v.need, number: had.number } } };
+  }
   await askNumber(c.e.records, c.client, v.need, c.at);
   await tell(c, `permit/${v.need}`, "stage",
     permitLine("post", v.name));
@@ -63,6 +78,29 @@ function withNumber(p: SocialPiece, n: string): SocialPiece {
   const ar = add(p.caption.ar, `№ ${n}`);
   return { ...p, caption: { ...(en ? { en } : {}),
     ...(ar ? { ar } : {}) } as SocialPiece["caption"] };
+}
+
+const tellFiled = (c: Ctx, need: string, n: string) => tell(c,
+  `permit-filed/${need}/${n}`, "stage",
+  permitLine("filed", { en: n, ar: n }));
+
+/** A number the client has since corrected replaces the old one in every
+ * post not yet approved. */
+export async function correctNumbers(c: Ctx) {
+  for (const p of c.rec.pieces) {
+    if (!p.permit || p.status === "approved") continue;
+    const had = await c.e.records.get<ClientPermit>(PERMITS,
+      `${c.client}/${p.permit.need}`);
+    if (!had || had.number === p.permit.number) continue;
+    const old = p.permit.number;
+    for (const l of ["en", "ar"] as const) {
+      const words = p.caption[l];
+      if (words) p.caption[l] = words.replace(old, had.number);
+    }
+    p.permit = { ...p.permit, number: had.number };
+    await tellFiled(c, p.permit.need, had.number);
+    await save(c);
+  }
 }
 
 /** The client's number: checked for form, filed, and the pieces that

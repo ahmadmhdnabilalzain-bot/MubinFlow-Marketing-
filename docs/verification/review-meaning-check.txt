@@ -46,3 +46,22 @@ social-campaigns | mark, kept | blocked | refused: org/copy-gate.json:9 "marke
 ugc-photo-video | harmless live | clear | reads 1 | batches 2 | 0.52M chars | 
 ugc-photo-video | mark, mended | clear | reads 2 | batches 2 | 0.52M chars | f
 ugc-photo-video | mark, kept | blocked | refused: org/copy-gate.json:9 "marked
+
+Second pass, the lead's rulings (24 December 2026).
+Added: tests/review-law-rulings.test.ts (worker-service),
+tools/review-rulings.test.mjs.
+worker-service: vitest ad- ads social review
+ Test Files  79 passed | 1 skipped (80)
+      Tests  612 passed | 1 skipped (613)
+worker-service and apps/web typecheck: exit 0
+apps/web: vitest social-view thread
+      Tests  33 passed (33)
+tools: meaning, social, script, law, review and Arabic test files,
+before the last duplicate rows were removed:
+# tests 1586
+# pass 1572
+# fail 8
+# skipped 6
+one was that table (passes now); the other 7 need espeak-ng,
+hunspell or font files this machine does not have
+meaning-check-scenario: exit 0

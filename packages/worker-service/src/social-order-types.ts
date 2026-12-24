@@ -53,6 +53,8 @@ export type SocialPiece = {
   /** Why it went on although a check or a buyer still said no; the
    * lead's report carries it (4zd). */
   left?: string[];
+  /** The permit number put in the caption, and what it was for. */
+  permit?: { need: string; number: string };
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
@@ -194,6 +196,8 @@ export type ClientAct = { id: string; piece: string; at: string } & (
  * the seat had it fixed on the way), or returned with reasons. */
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
   | { ok: false; reasons: string[];
+    /** Too long only once the permit number line is in. */
+    over?: boolean;
     /** Refused by the law reading, or waiting for a number. */
     refused?: boolean; need?: string };
 

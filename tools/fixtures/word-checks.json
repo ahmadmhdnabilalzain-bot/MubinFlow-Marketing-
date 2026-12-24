@@ -140,7 +140,6 @@
     "tools/lib/guide-coverage.mjs",
     "tools/lib/intake-plain.mjs",
     "tools/lib/interaction-plan.mjs",
-    "tools/lib/interaction-plan.mjs",
     "tools/lib/live-only.mjs",
     "tools/lib/logo-ban-colour.mjs",
     "tools/lib/logo-ban-svg.mjs",
@@ -245,10 +244,6 @@
     "tools/lib/web-rebuild.mjs",
     "tools/lib/web-runtime/section/checks.mjs",
     "tools/lib/website-build-maker.mjs",
-    "packages/marketing/src/marketing/services/intake-held-line.ts",
-    "tools/lib/drawn-lines.mjs",
-    "tools/lib/page-review-words.mjs",
-    "tools/lib/practice-gate.mjs",
     "tools/lib/site-product-page.mjs"
   ]
 }

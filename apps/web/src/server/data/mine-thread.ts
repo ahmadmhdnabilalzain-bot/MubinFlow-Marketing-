@@ -206,7 +206,9 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   // a permit number we asked for is filed as typed; the ad goes on
-  const permit = await permitReply(client, text, new Date().toISOString());
+  // while intake or the read-back asks, a bare figure is its answer
+  const permit = await permitReply(client, text, new Date().toISOString(),
+    t.value.reply?.chat === "intake" || t.value.reply?.chat === "readback");
   if (permit === "filed") return yes(true);
   if (permit === "not-a-number") {
     return no("permit-form", "send the permit number exactly as it is "

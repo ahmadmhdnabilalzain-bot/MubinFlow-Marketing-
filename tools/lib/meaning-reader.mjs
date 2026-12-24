@@ -27,17 +27,24 @@ const PEOPLE = "Only invented adults: never a real, named or official "
 const RESULT = "An effect or a picture never shows or promises a result, "
   + "a proof or a cure.";
 
+const APPS = "All apps are labelled this way: MubinFlow - Insurance "
+  + "Brokers, MubinFlow - Marketing. The bare name MubinFlow names the "
+  + "company only: an app or product named without its extension breaks "
+  + "this.";
+
 export const RULES = {
   page: [
     "The page claims only what the product covers: never that it does all.",
     "Nothing the facts list as not built is offered as ready.",
     "Nothing the facts list as never written of this product is said.",
     "Who approves the work is said once, not over again.",
+    APPS,
   ],
   script: [
     "No app store, price, compliance or certification claim.",
     NO_DRINK, DRESS, PEOPLE, RESULT,
     "No tired stand-in picture, such as keys, to mean something else.",
+    APPS,
   ],
   shots: [
     "One shot holds one action: never a chain of actions.",

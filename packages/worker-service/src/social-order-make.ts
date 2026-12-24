@@ -11,7 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
-import { lawOfPiece, lawPrime } from "./social-law";
+import { correctNumbers, lawOfPiece, lawPrime } from "./social-law";
 import { PERMITS } from "./permit-said";
 import {
   announceScripts, planned, scripted, scriptWindow,
@@ -34,7 +34,15 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.design ? { design: { ...p.design } } : {}),
   ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
   ...(p.form ? { form: p.form } : {}),
-  ...(p.left ? { left: [...p.left] } : {}) });
+  ...(p.left ? { left: [...p.left] } : {}),
+  ...scriptFor(p) });
+
+// the words the client approved, where the video has been through that
+function scriptFor(p: SocialPiece & Partial<Pick<PieceState,
+  "scripting">>) {
+  const s = p.scripting?.text ?? p.script;
+  return s ? { script: { ...s } } : {};
+}
 
 type Verdict = { piece: SocialPiece }
   | { reasons: string[]; unprepared?: boolean; need?: string };
@@ -51,7 +59,19 @@ async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
     const after = await captionFaults(a.piece, rules);
     if (after.length) return { ok: false, reasons: after };
   }
-  return lawOfPiece(c, a.piece ?? p);
+  const law = await lawOfPiece(c, a.piece ?? p);
+  if (!law.ok || !law.piece) return law;
+  // the permit number counts in the limit, and is never what is cut
+  const over = await captionFaults(law.piece, rules);
+  return over.length ? { ok: false, over: true, reasons: [...over, "the "
+    + "permit number line is added to the caption: leave room for it"] }
+    : law;
+}
+
+/** A repair keeps a video's script, so its words stay with it. */
+async function mended(c: Ctx, p: SocialPiece, why: string[]) {
+  const next = await c.p.repair(c.client, c.order, p, why);
+  return p.script ? { ...next, script: next.script ?? p.script } : next;
 }
 
 /** The senior seat judges a piece before the client sees it; a piece
@@ -68,7 +88,7 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
     const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
     if (a.need) return { reasons: a.reasons, need: a.need };
-    cur = await c.p.repair(c.client, c.order, cur, a.reasons);
+    cur = await mended(c, cur, a.reasons);
   }
   const no = held();
   if (no) return no;
@@ -78,8 +98,8 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
     const road = await c.p.law.road({ client: c.client,
       platform: cur.platform, words: [cur.caption.en ?? ""],
       reasons: last.reasons.join("; ") });
-    cur = await c.p.repair(c.client, c.order, cur, [`Take another road, `
-      + `chosen by the managing director: ${road}`, ...last.reasons]);
+    cur = await mended(c, cur, [`Take another road, chosen by the `
+      + `managing director: ${road}`, ...last.reasons]);
     last = await judge(c, cur);
   }
   return last.ok ? { piece: last.piece ?? cur } : { reasons: last.reasons,
@@ -200,6 +220,7 @@ export async function resumeHeld(c: Ctx) {
 /** A held piece the seat now passes goes to the client. The seat is
  * asked again once a day, never every tick. */
 export async function releaseHeld(c: Ctx) {
+  await correctNumbers(c);
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
       && p.check !== "passed" && p.check !== "script"
@@ -211,7 +232,12 @@ export async function releaseHeld(c: Ctx) {
       if (!await c.e.records.get(PERMITS, `${c.client}/${p.need}`)) continue;
     } else if (p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS) continue;
-    const a = await judge(c, plain(p));
+    let a = await judge(c, plain(p));
+    if (!a.ok && a.over) {
+      const cur = await mended(c, plain(p), a.reasons);
+      a = await judge(c, cur);
+      if (a.ok) a = { ok: true, piece: a.piece ?? cur };
+    }
     p.checkedAt = c.at;
     if (!a.ok) {
       p.reasons = a.reasons;
