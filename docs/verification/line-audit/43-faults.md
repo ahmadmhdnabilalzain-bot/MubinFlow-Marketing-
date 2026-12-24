@@ -46,3 +46,18 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/trend-analyst/frameworks/what-rising-means.md` line 89.
   "Counts 11 over 6 give 1.83" matched no figure in the case (1 earlier post);
   removed.
+- `skills/trend-analyst/library/g11/cultural-codes.md` line 77.
+  "Ask the agency's Emirati colleague": the agency has no such colleague; now
+  "ask one Emirati".
+- `skills/trend-analyst/library/g11/generations.md` line 64.
+  Interviews with members read as the agency's work; we hold no calls, the
+  client runs them.
+- `skills/trend-analyst/library/l9/audience-research-methods.md` line 55.
+  Interviews had no runner; agents hold no calls or meetings, so the client
+  runs them.
+- `skills/trend-analyst/library/l9/audience-research-methods.md` line 64.
+  "Watch a public place" cannot be done by an agent; online community, or the
+  client's staff.
+- `skills/trend-analyst/library/l9/creator-trend-partnership.md` line 60.
+  Starting point said two revision rounds; step 4 and the free-change rule
+  give one.
