@@ -121,6 +121,7 @@
    ]
   ],
   "film-judge": [
+   ["MAKER"],
    [
     "skills/media-generation/judging.md",
     "People and movement: the performance signs",
@@ -244,9 +245,10 @@
    "wan|happy",
    [
     [
-     "docs/benchmarks/makers/video-alibaba.md",
-     "Happy Wan (`happywan`, `happywan-prime`, `happywan-prime-us`)"
-    ]
+     "docs/benchmarks/makers/video-happy-wan.md"
+    ],
+    ["docs/benchmarks/makers/video-happy-wan-road.md"],
+    ["docs/benchmarks/makers/video-happy-wan-owner.md"]
    ]
   ],
   ["kling", [["docs/benchmarks/makers/video-kling.md"]]],
@@ -272,6 +274,12 @@
  },
  "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
  "notRead": [
+  {
+   "why": "replaced by the maker's whole guide (5aw); Wan 3.0 is not allowed",
+   "files": [
+    "docs/benchmarks/makers/video-alibaba.md"
+   ]
+  },
   {
    "why": "not about making a picture: print layout and accessibility",
    "files": [
