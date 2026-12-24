@@ -31,6 +31,7 @@ import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
+import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
@@ -591,6 +592,7 @@ export async function gatedFetch(url, init = {}) {
   // only a call that SENDS text can carry the pool: reading a batch's
   // results sends none, and its line files no pool (W-DOOR)
   const sends = r.method === "POST";
+  if (sends) barHttp(c, r.provider);
   const words = sends ? wordsOf(r.json) : "";
   const k = DOOR_PROVIDERS.has(r.provider) && sends
     ? await withGapsFilled(doorOf({ ...c,
@@ -718,11 +720,15 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
-  const k = await withGapsFilled(doorOf(c, dir), c);
+  // the sector bar (5af): refused before any spend when it is not there
+  const bar = barDoor(c);
+  const filled = await withGapsFilled(doorOf(c, dir), c);
+  const k = bar ? bar.into(filled) : filled;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -740,7 +746,12 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  try { a = await asked(run, k); } catch (err) {
+  let met;
+  try {
+    a = await asked(run, k);
+    if (bar) ({ answer: a, met } = await bar.take(a,
+      () => asked(run, k), path.join(dir, "order-file")));
+  } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
@@ -754,6 +765,7 @@ export async function gatedCommand(spec, run) {
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
     sentText(k));
+  if (met) door.bar = met;
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }

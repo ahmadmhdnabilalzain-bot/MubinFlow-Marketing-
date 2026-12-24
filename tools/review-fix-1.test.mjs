@@ -91,7 +91,7 @@ test('a breach carries the answer it refused', async () => {
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 1);
   const call = () => withUsage({ job: 'INT-fix-1', step: 'make', root,
-    role: 'creative-director', service: 'website' }, () => gatedCommand(
+    role: 'creative-director', service: 'seo-geo' }, () => gatedCommand(
     { provider: 'anthropic', model: MODEL, estimateUsd: 0.3 },
     async () => ({ text: 'VERDICT: approved\nA simple site for a small '
       + 'bakery.', costUsd: 0.01, model: MODEL, requestId: 'r',

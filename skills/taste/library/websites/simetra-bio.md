@@ -27,6 +27,9 @@
 - Finish: the timeline marker glows; the phone keeps counter and figure and
   trims the timeline.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## The idea
 
 Evolution has been running the laboratory for 300 million years; the company
