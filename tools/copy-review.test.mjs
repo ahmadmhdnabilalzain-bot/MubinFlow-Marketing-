@@ -52,3 +52,25 @@ test('a review the owner has not lifted is refused', () => {
   assert.match(reviewBlocked({ reviewHold: { held: true, lifts: [lift] } },
     'other'), /lift/);
 });
+
+test('a refused rewrite is recorded and the other pages still go',
+  async () => {
+    const saved = [];
+    const got = await reviewPages([page('A', 'a'), page('B', 'b')], {}, {
+      ask: async () => '## A\nSCORE: 50/100\nx\n## B\nSCORE: 60/100\ny',
+      rewrite: async (name) => {
+        if (name === 'A') throw new Error('still wrong after 2 repairs');
+        return page(name, 'new');
+      }, save: (record) => saved.push(structuredClone(record)) });
+    assert.equal(got.pages[0].en.english, 'a');
+    assert.equal(got.pages[1].en.english, 'new');
+    assert.match(got.record.refused.A, /still wrong/);
+    assert.deepEqual(saved[0].scores, { A: 50, B: 60 }, 'saved first');
+  });
+
+test('any other failure of the writer stops the run', async () => {
+  await assert.rejects(reviewPages([page('A', 'a')], {}, {
+    ask: async () => '## A\nSCORE: 50/100\nx',
+    rewrite: async () => { throw new Error('gateway down'); } }),
+  /gateway down/);
+});

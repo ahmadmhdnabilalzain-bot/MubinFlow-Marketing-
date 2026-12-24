@@ -34,7 +34,13 @@ function director(ctx, f, order) {
     { business: order.businessRead?.file });
   const system = withStable(text, sharedStable(ctx,
     { facts: f, shared: true }));
+  const kept = path.join(jobDir(ctx.jobsRoot, ctx.jobNumber),
+    'page-review.json');
   return async (pages) => {
+    // a review already paid for on these pages is read, not bought again
+    const of = keyOf(JSON.stringify(pages));
+    const had = read(kept, {});
+    if (had.of === of) return had.text;
     const task = reviewTask(pages, Object.fromEntries(pages.map((p) =>
       [p.name, briefOfPage(f, p.name)]))) + FORMAT_NOTE;
     const names = pages.map((p) => p.name);
@@ -51,6 +57,7 @@ function director(ctx, f, order) {
       text: r.text, inputTokens: r.units?.tokensIn ?? 0, outputTokens:
       r.units?.tokensOut ?? 0, thoughtTokens: 0 }, r.model ?? MODEL,
     r.costUsd.toFixed(4), ['skills/creative-director/SKILL.md']));
+    put(kept, { of, text: r.text });
     return r.text;
   };
 }
@@ -74,15 +81,28 @@ export async function reviewNamed({ ctx, f, order, orderFile, names }) {
     throw new Error('review: a named page has not been written');
   }
   const had = read(record, {});
-  if (had.of === keyOf(JSON.stringify(pages))) {
+  const of = keyOf(JSON.stringify(pages));
+  if (had.of === of) {
     console.log('already reviewed as these pages stand');
     return had.scores;
   }
   const got = await reviewPages(pages, had, {
     ask: director(ctx, f, order),
-    rewrite: (name, asks) => writePage(ctx, f, name, true, asks) });
-  put(out, { pages: filed.map((p) => got.pages.find((n) =>
-    n.name === p.name) ?? p) });
-  put(record, { ...got.record, of: keyOf(JSON.stringify(pages)) });
+    // a rewrite is a run of one page: its knowledge is cached, so a
+    // repair costs little
+    rewrite: (name, asks) => {
+      ctx.run = [name];
+      return writePage(ctx, f, name, true, asks);
+    },
+    save: (now, next) => {
+      put(record, now);
+      put(out, { pages: filed.map((p) => next.find((n) =>
+        n.name === p.name) ?? p) });
+    } });
+  // `of`, the pages as reviewed, is filed only once every page has gone
+  put(record, { ...got.record, of });
+  for (const [name, why] of Object.entries(got.record.refused)) {
+    console.log(`NOT REWRITTEN ${name}, the page stands: ${why}`);
+  }
   return got.record.scores;
 }

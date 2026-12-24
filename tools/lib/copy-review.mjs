@@ -36,18 +36,39 @@ export const reviewTask = (pages, briefs) => [
     + `${JSON.stringify(p.en)}\n[END PAGE]`),
 ].join('\n\n');
 
+/** The writer's own refusal of its answer (site-seat); anything else is
+ * a failure of the run. */
+const REFUSED = /still wrong after \d+ repairs/;
+
+/** One page back to its writer: the page as it now stands, and why the
+ * writer refused its own text, if it did. */
+async function sendBack(page, why, rewrite) {
+  try { return { page: await rewrite(page.name, why) }; } catch (e) {
+    if (!REFUSED.test(e.message)) throw e;
+    return { page, refused: e.message };
+  }
+}
+
 /** `io.ask(pages)` returns the review's text; `io.rewrite(name, why)`
- * the page written again. `had`: the record of an earlier review. */
+ * the page written again; `io.save(record, pages)` files both as they
+ * come. `had`: the record of an earlier review. */
 export async function reviewPages(pages, had, io) {
   const said = await io.ask(pages);
   const rows = scoresIn(said, pages.map((p) => p.name));
-  const sentBack = [...had.sentBack ?? []];
-  const next = [...pages];
-  for (const [i, row] of rows.entries()) {
-    if (row.score >= SCORE_FLOOR || sentBack.includes(row.name)) continue;
-    next[i] = await io.rewrite(row.name, row.reasons);
-    sentBack.push(row.name);
-  }
   const scores = Object.fromEntries(rows.map((r) => [r.name, r.score]));
-  return { pages: next, said, record: { scores, sentBack } };
+  const record = { scores, sentBack: [...had.sentBack ?? []],
+    refused: { ...had.refused } };
+  const next = [...pages];
+  io.save?.(record, next);
+  for (const [i, row] of rows.entries()) {
+    if (row.score >= SCORE_FLOOR || record.sentBack.includes(row.name)) {
+      continue;
+    }
+    const got = await sendBack(next[i], row.reasons, io.rewrite);
+    next[i] = got.page;
+    record.sentBack.push(row.name);
+    if (got.refused) record.refused[row.name] = got.refused;
+    io.save?.(record, next);
+  }
+  return { pages: next, said, record };
 }
