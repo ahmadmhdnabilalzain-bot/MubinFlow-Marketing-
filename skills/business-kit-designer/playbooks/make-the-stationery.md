@@ -48,7 +48,8 @@ maker's dieline and window position, the client's word processor.
    mark and details line, no signature block. Done when it sits correctly
    in a DL envelope.
 9. Proof: set a real letter in each chosen language, render it at
-   actual size (the client prints one on its own printer), and check the first page and the continuation page.
+   actual size (the client prints one on its own printer), and check
+   the first page and the continuation page.
    Done when model readers, shown the render at actual size with the
    panel in [the card playbook](make-the-business-card.md), name the
    sender and a reply route, and a script confirms every character
