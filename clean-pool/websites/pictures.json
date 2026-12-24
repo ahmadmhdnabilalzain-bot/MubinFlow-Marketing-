@@ -270,5 +270,39 @@
     "stored": "20261224-210016-b-on-energy-3-phone.webp"
    }
   ]
+ },
+ "hanwha-ocean": {
+  "sheets": [
+   {
+    "file": "hanwha-ocean-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "ba1b24185bb103d435d8f5ceb58fe5a634daedc592482c4d3f4d959e78714249",
+    "bytes": 884506,
+    "stored": "20261224-210704-b-hanwha-ocean-1-visit.webp"
+   },
+   {
+    "file": "hanwha-ocean-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "fedf4a2ee7dc2518699c933aa7f1cebc98ee581e4722f3c036649ab40c66879b",
+    "bytes": 496556,
+    "stored": "20261224-210714-b-hanwha-ocean-2-motion.webp"
+   },
+   {
+    "file": "hanwha-ocean-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "e0071cda5228031d04fe24e17702b8cd08f52ac51b846b1502656050d4870892",
+    "bytes": 299642,
+    "stored": "20261224-210716-b-hanwha-ocean-3-phone.webp"
+   }
+  ]
  }
 }
