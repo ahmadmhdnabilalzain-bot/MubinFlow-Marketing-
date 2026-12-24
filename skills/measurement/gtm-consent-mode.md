@@ -54,10 +54,10 @@ visitor chose.
 - Best practice from Google: load tags in all cases, set the default
   before any measurement command, show the choice at once, update on
   the visitor's choice, and give a choice per storage type [S4120].
-- Decision rule: advanced mode where the client's adviser accepts
-  cookieless pings; basic where the client wants nothing sent before
-  a choice. Default for a UAE small business: ask the client in the
-  onboarding intake and record it in the tracking plan [judgment].
+- Decision rule: basic mode (no tag loads before a yes) until the
+  client's lawyer accepts cookieless pings in writing; advanced mode is
+  allowed after that. Ask for the answer at intake and record it in the
+  tracking plan [judgment].
 - Cost of basic: no modelled data; consent-denied visits vanish. Cost
   of advanced: pings leave the site before a choice; some clients'
   advisers disallow that. Do not choose for them.
