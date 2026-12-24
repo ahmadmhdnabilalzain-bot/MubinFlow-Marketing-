@@ -28,29 +28,26 @@ recording.
 | 29-36 | 325 to 360 | change: line drawing to photograph |
 | 37-42 | phone 0.8 to 12 | hero, first chapter, catalogue card |
 ## 4. What happens, second by second
-- 0 to 3 s: cream page, one sentence, small photos flying outward, looping
-  every 10 s; a cookie box sits in the middle until answered.
+- 0 to 3 s: cream page, one sentence, small photos flying outward, drifting;
+  a cookie box sits in the middle until answered.
 - By scroll: a town film rises over it with a chip, a three-line claim, a
   button and a catalogue card; grass, boardwalk, clubhouse and spa films
   wipe up in turn.
 - Then cream sections, collection names with counts, and a green quote band.
 - Products: one line, nine filter tiles, a count, a grid of renders.
 - A product: object held left, text, drawings and files scrolling right.
-- Company page: a carved rock F with moss and snow, an owl, film, timeline.
+- Company page: a carved rock F with moss and snow, then a yellow timeline.
 - Sustainability: products drawn in line, one turns, then its photograph;
   then a turning material cube.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
-|------------------|------------|-------------|--------------------|--------|
-| Hero photos | by itself | 10 s a loop | fly out, fade | study |
-| Catalogue card | chapter | about 0.5 s | recolours | study |
-| Home to products | click | 2.4 s | slide off, pop in | study |
-| Product page | click | about 0.6 s | slides up | study |
-| Nav pill drop | pointer | 0.1 s | necks apart | study |
-| Phone menu | tap | 0.7 s | names one by one | study |
-| Cube | by itself | 33 s a turn | changing axis | study |
-| Cube by drag | drag | 0.6 s | a quarter turn | study |
-Frame rate measured: 61 desktop, 60 phone and tablet.
+|------------------|------------|--------------|----------------------|--------|
+| Home to products | click | about 2.5 s | slide off, pop in | timed |
+| Product page | click | about 0.8 s | text, then object | timed |
+| Material change | press | about 0.8 s | spin, new skin | timed |
+| Next film | scroll | with scroll | wipes up | seen |
+Hero photos, catalogue card, nav pills and the cube's slow turn: not timed.
+Frame rate measured in the study: 61 desktop, 60 phone and tablet.
 ## 6. Effects, and how each is made
 - **Flying photos.** Flat thumbnails at different depths grow from the centre
   and leave past the edges. Real product photos in three.js.
@@ -59,28 +56,29 @@ Frame rate measured: 61 desktop, 60 phone and tablet.
 - **Line to photograph.** The product drawn in thin lines turns with scroll,
   then a photograph of it in place takes over. We would export the lines from
   the maker's drawings and use real photography.
-- **Material cube.** A textured cube under one light; three materials; drag
-  to spin. A real 3D model with photographed material in three.js.
+- **Material cube.** A textured cube under one light; three materials, each
+  change with a spin. A real 3D model with photographed material in three.js.
 - **Drop-like buttons.** Pills touch; the pointed one pulls away, still
   joined by a thin neck.
-- **The rock.** A detailed stone, plants and snow scene that lifts away with
-  scroll; made as 3D or as prepared film.
+- **The rock.** A detailed stone, plants and snow scene over the big name;
+  made as 3D or as prepared film.
 ## 7. Light, material, colour, type, layout
 - Light: one soft studio light on renders; the cube's face brightens from
   dark ochre to pale tan.
-- Material: matte, rough; soft leaf shadows on cream.
-- Colour: cream #f1eeea, deep green #052b2a, pale yellow #e9e77a;
-  collections orange, green, blue, tan, grey.
-- Type: one grotesque (Zimula); hero sentence about 45 px at 1920, chapter
-  claim 30, filter labels and specs under 15.
+- Material: matte and rough.
+- Colour: cream, deep green, pale yellow; collections orange, green, blue,
+  tan, grey.
+- Type: one plain grotesque; a mid-sized hero sentence, smaller chapter
+  claims, very small filter labels and specs.
 - Layout: wide margins, pills top right, a catalogue card held bottom right;
   grid of four with cards of different heights.
 ## 8. Pointer, sound, phone, load
-- Pointer: system pointer; a round "drag" cursor on the timeline.
-- Sound: no switch; a quiet outdoor bed in stretches on two pages (from
-  levels, not by ear); phone silent.
+- Pointer: system pointer.
+- Sound: no switch in the pictures; the study read a quiet outdoor bed on
+  two pages from levels, not by ear.
 - Phone: one column, one menu-and-search pill, catalogue card last (37-42).
-- Load: first picture 1.1 s desktop, 0.5 s phone; 18.6 MB and 18.9 MB.
+- Load (measured in the study, not seen in pictures): 18.6 MB desktop, 18.9
+  MB phone.
 ## 9. Take this, go further, not ours
 Take this:
 - Give each product family its own ground and colour: buyers know where
@@ -94,7 +92,7 @@ Go further: show the price range or lead time on each card, so a buyer can
 shortlist without writing.
 Not ours:
 - A large cookie box over the hero until answered (B32).
-- Specification text under 15 px (B11).
+- Very small specification text (B11).
 - An eased scroll that takes over the wheel (B26).
 - Sound with no switch (B30).
 - A first load of about 19 MB (B31).
