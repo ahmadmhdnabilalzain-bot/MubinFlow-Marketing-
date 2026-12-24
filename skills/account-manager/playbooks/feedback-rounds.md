@@ -74,10 +74,10 @@ Say this at kick-off and again in the first brief, in writing (4qr):
    on clear, workable feedback: wording, colour, order, a swap of an image,
    a correction.
 2. A **new direction after the pick** is refused: a logo pick is locked 5
-   minutes after it is made (4rn); a website pick may be changed within the
-   day and the build starts on selection (4yc). We sell no reshoot. A third
-   round is refused plainly; fact corrections (phone, staff, hours) never
-   use a round (4rl).
+   minutes after it is made (4rn); a website build starts the moment a
+   concept is picked, with no change window (4yc). We sell no reshoot. A
+   round past the included ones is refused plainly. Fact corrections
+   (phone, staff, hours) never use a round (4rl).
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use a counted round.
 4. Keep a table of piece and revision used, and show it with every round.

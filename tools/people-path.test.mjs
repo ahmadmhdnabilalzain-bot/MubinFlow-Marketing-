@@ -37,12 +37,12 @@ test('the main path with people: the table, the sheet and dress', async () => {
   const him = await shot(who('man', 'smart-modest'));
   assert.equal(him.ok, true, him.why);
   assert.match(log.at(-1).endpoint, /muse-image-2/);
-  const her = await shot(who('woman', 'casual-modest'));
+  const her = await shot(who('woman', 'headscarf'));
   assert.equal(her.ok, true, her.why);
   const cast = fs.readdirSync(path.join(dir, 'cast')).filter((f) =>
     f.startsWith('char-1')).sort();
   assert.deepEqual(cast, ['char-1-man-40-smart-modest',
-    'char-1-woman-40-casual-modest']);
+    'char-1-woman-40-headscarf']);
   fs.rmSync(dir, { recursive: true });
 });
 

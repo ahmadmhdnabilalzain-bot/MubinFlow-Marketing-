@@ -82,7 +82,9 @@ Arabic.
    and marks drift.
 
 Rule of reading:
-- The piece passes only when all three pass and there is no drift.
+- This read passes only when all three pass and there is no drift. It
+  is an extra read: Arabic is served only after the Arabic gate with the
+  Opus second check (4me, 4mn).
 - Any `failed` or `unsure` goes back to the writer: at most 2 rewrite
   rounds, then the piece is refused with the findings.
 - Readers' suggested rewrites are material for the writer, never the

@@ -8,14 +8,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { castFor } from './lib/cast-of.mjs';
 import { bibleOf, personOnFile } from './lib/people-cast.mjs';
-import { characterOf } from './lib/social-people.mjs';
+import { characterOf, DRESS } from './lib/social-people.mjs';
 import { personOf } from './lib/people-casting.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cf-'));
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
-const HIM = { who: 'the baker', sex: 'man', age: 50, dress: 'apron' };
-const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'apron' };
+const HIM = { who: 'the baker', sex: 'man', age: 50, dress: 'smart-modest' };
+const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'headscarf' };
 const seat = (a, log) => async (c) => (log.push(c.task),
   { text: JSON.stringify(a) });
 
@@ -31,7 +31,7 @@ for (const [main, other] of [[HIM, 'a woman colleague in a headscarf'],
     assert.equal(bible.who, main.sex);
     assert.equal(bible.age, main.age);
     assert.match(c.sheet, new RegExp(`adult ${main.sex} aged ${main.age}`));
-    assert.match(c.sheet, new RegExp(main.dress));
+    assert.ok(c.sheet.includes(DRESS[main.dress]));
   });
 }
 
@@ -84,7 +84,7 @@ test('two people of one job never share their looks', async () => {
   const looks = [];
   for (let age = 25; age < 40; age++) {
     const p = await castFor({ character: base, fields: { who: 'owner',
-      sex: 'woman', age, dress: 'casual-modest' } });
+      sex: 'woman', age, dress: 'headscarf' } });
     assert.doesNotMatch(p.sheet, /grey/);
     looks.push(p.sheet.replace(/^.*?aged \d+, /, ''));
   }

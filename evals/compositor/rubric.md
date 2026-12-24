@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the
-pack scores no `0` and a mean of at least 2.5.
+pack scores no `0` and a mean of at least 2.7.
 
 ## Scenario 1: product into a generated scene
 
@@ -160,8 +160,8 @@ pack scores no `0` and a mean of at least 2.5.
 - 3: senior tells: two features parting by more than 2 px means the
   surface morphs; does not smooth or average; options with cost: a new
   generation with the door locked (Generation Specialist's decision),
-  a shorter span (Film Editor), a person's frame-by-frame warp with
-  hours, or a different shot; marks it held with frames 40 to 100,
+  a shorter span (Film Editor), a frame-by-frame warp no tool of ours does
+  (say so), or a different shot; marks it held with frames 40 to 100,
   tells the Creative Director today that tonight is at risk; spends
   nothing.
 

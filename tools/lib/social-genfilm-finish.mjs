@@ -73,6 +73,17 @@ async function oneShot({ m, ref, id, dir, d }) {
 }
 const rounded = (x) => ({ mean: round(x.mean), spread: round(x.spread) });
 
+/** The door to generated music: shut unless the setting that says the
+ * music plan covers client work is on (off by default). An owner's own
+ * test sets it; a client piece waits for the plan. */
+export function musicDoor({ music, musicPlanInPlace }) {
+  if (!music || musicPlanInPlace === true) return music;
+  return async () => {
+    throw new Error('generated music is refused: the music plan that '
+      + 'covers client work is not set as in place');
+  };
+}
+
 /** The music bed made and laid under the joined film; { error } and
  * the film left as it was when it cannot be made. */
 export async function laidScore({ film, out, seconds, d, bed }) {

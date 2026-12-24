@@ -50,7 +50,8 @@ Verified: 2026-12-14
    zero for a first read of a rare handle and up to 100 per cent for a
    repeat inside the window [judgment].
 4. Add a margin of 20 per cent for retries and duplicates [judgment].
-5. Compare with the budget the client set. Over it: stop and ask.
+5. Compare with the order's budget. Over it: stop; more spend is the
+   owner's decision (4gi).
 
 Worked example, fictional client Rimal Roastery: watch five rival
 roasters on Instagram weekly, 3 feed pages each, plus the 20 newest
@@ -92,8 +93,8 @@ already carries likes, comments and play counts (instagram.md).
 - Cache or fresh: cache (`cache_max_age` 7 days or more) for
   competitor profiles that change slowly; fresh only for a post being
   tracked this week.
-- A job that would pass its ceiling: stop at the ceiling and ask the
-  managing director; a top-up is a spend decision, never the agent's.
+- A job that would pass its ceiling: stop at the ceiling and report to the
+  managing director; a top-up is the owner's decision (4gi).
 - Machine payments (agents buying credits over 402): off. Only the
   owner buys credits.
 

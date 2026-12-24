@@ -44,9 +44,10 @@ studied pieces avoid.
    the cost of the technique. If the idea does not survive the phone
    form and the still form, pick a lighter technique.
 5. Build with open tools only: Three.js, React Three Fiber, Motion,
-   OGL, CSS scroll-driven animations, View Transitions, Theatre.js,
-   Web Audio. No GSAP. Every effect has a reduced-motion form, a phone
-   form, a no-WebGL form and a right-to-left form.
+   CSS scroll-driven animations, View Transitions, Theatre.js, Web
+   Audio. No GSAP, and no OGL (not on the install allowlist). Every
+   effect has a reduced-motion form, a phone form, a no-WebGL form and
+   a right-to-left form.
 6. One concept and at most two supporting techniques per page
    [judgment]. Never reproduce an entry's whole composition; the
    result is cut from the client's own materials.

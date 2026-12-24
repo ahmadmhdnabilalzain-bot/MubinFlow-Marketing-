@@ -59,7 +59,7 @@ qualifier and an Outside node for the rest of the frame
 with `signalstats` (worked example): all six within the tolerance,
 shot 3 one frame at the luma ceiling, listed by frame number. For the
 post house: CDL numbers per shot and one 33-point cube for the look.
-Ran here, the cube check on a test cube: a view LUT of 17 points had
+Ran here, the cube check on a test cube: a LUT of 17 points had
 2,998 of 4,913 rows outside 0 to 1 (a colour-space bake with no view
 transform) and failed `lut-check.mjs`; the agency's look cube was a
 CDL-style bake and the one with slope above 1 had 1,779 rows over 1

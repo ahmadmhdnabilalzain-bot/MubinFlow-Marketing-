@@ -18,7 +18,7 @@ The client wants the site entered for a design gallery after launch.
    the heaviest video was recompressed. Re-scored: usability 4, mobile
    4, speed 4.
 4. Entry pack: stable URL, idea paragraph, a 20 second recording,
-   Lighthouse and screen-reader records, client approval.
+   Lighthouse and accessibility-tree records, client approval.
 5. The shop's order rate is compared for two weeks after the intro
    change, so a conversion cost would show.
 

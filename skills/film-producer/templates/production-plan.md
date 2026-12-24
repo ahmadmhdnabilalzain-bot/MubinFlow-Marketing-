@@ -112,7 +112,8 @@ The sheet of the video-production pack (plan scoring).
   brand, platform, cost, risk. Each gives its score from 1 to 10, its
   evidence, and what would raise it.
 - Average: the mean of the seven scores, to one decimal.
-- Verdict: to sign-off or returned.
+- Verdict: to sign-off (average 9 or more, no line under 8) or
+  returned.
 
 ## Open items
 | Item | Owner | Due |
@@ -134,6 +135,6 @@ One row per consumer: `social-media-manager`, `creative-director`,
 - **Full plan** fits a hero film, a trailer or any piece with a paid call;
   a **short plan** (piece, routes, steps, rights) fits a single bumper
   that reads existing lines, with the rest written "Not applicable:".
-- **Every paid step is in the plan before the first call**; a step added
-  after is a change of scope, priced first.
+- **Every paid step is in the plan before the first call**; none is added
+  after it, and extra work is a new order.
 - **The score is the `creative-director`'s**, never the producer's.

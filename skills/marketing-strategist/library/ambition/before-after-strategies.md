@@ -39,7 +39,7 @@ the medical director and regulator; no outcome promises.
 Before: "As a small roastery, we recommend building a loyal community
 of coffee lovers on Instagram."
 Why flat: "small" and "community of lovers" fit any roastery.
-After: "Rimal becomes the coffee people in the Gulf set their mornings
+After: "Rimal becomes the coffee people in the UAE set their mornings
 by: roasted this week, at the door by Thursday, on subscription."
 Route: subscription first (next 90 days), a second city (12 months),
 wholesale to cafes (three years). Metric: subscribers retained at
@@ -47,14 +47,14 @@ month six. Second pass: delivery promise matched to real capacity.
 
 ## 3. Home care (Daleel)
 
-Before: "Offer affordable, compassionate care and build trust through
+Before: "Offer affordable, reliable maintenance and build trust through
 testimonials."
-After: "Daleel becomes the home-care brand families choose before a
-crisis, not after: one named carer, visit notes the same day, one
-number to call."
-Route: named-carer promise, notes on the phone, a family dashboard.
+After: "Daleel becomes the home-care brand families call before the
+summer breaks something: one named technician, visit notes the same
+day, one number to call."
+Route: named-technician promise, notes on the phone, a home record.
 Metric: share of enquiries booked within 48 hours. Second pass:
-licence and regulator wording; no health outcome claims.
+licence and regulator wording; no guaranteed-result claims.
 
 ## 4. One-van laundry, Sharjah
 
@@ -92,7 +92,7 @@ checked; no "safe" or "guaranteed".
 ## 7. Furniture maker (Dar Leen)
 
 Before: "Grow online sales by promoting our quality furniture."
-After: "Dar Leen is the furniture studio the Gulf commissions: made to
+After: "Dar Leen is the furniture studio the UAE commissions: made to
 your room, in the wood you choose, in your majlis by [date]."
 Route: made-to-measure on the website, a showroom visit booking, a
 design service for developers. Metric: commissions per month.
@@ -110,7 +110,7 @@ charger counts and speeds from the network list.
 ## 9. Restaurant group (Saffron Row)
 
 Before: "Increase footfall with social posts and offers."
-After: "Saffron Row becomes where Gulf families book their Friday: the
+After: "Saffron Row becomes where UAE families book their Friday: the
 table, the dishes and the occasion, sorted in one message."
 Route: group bookings first, a Friday set menu, a private-dining
 product. Metric: repeat bookings in 60 days. Second pass: offer and

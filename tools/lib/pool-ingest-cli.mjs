@@ -48,6 +48,22 @@ async function runGenerated(args) {
   process.exitCode = r.ok ? 0 : 1;
 }
 
+async function runChanged(args) {
+  const { ingestChanged } = await import("./pool-ingest-changed.mjs");
+  const { toRecord } = await import("./regen-record.mjs");
+  const started = Date.now();
+  // files with no seat are named by regen-record, one by one
+  const items = toRecord(REPO).filter((r) => r.service !== null);
+  const r = await ingestChanged({ root: REPO, items,
+    dry: args.includes("--dry-run") });
+  for (const l of r.lines) console.log(l);
+  const secs = Math.round((Date.now() - started) / 1000);
+  if (!r.ok) console.error(`REFUSED: nothing is recorded (${secs} s)`);
+  else console.log(`${r.dry ? "dry run: " : ""}${r.records.length
+  } changed file(s) accepted in ${secs} s`);
+  process.exitCode = r.ok ? 0 : 1;
+}
+
 async function runRedacted(args) {
   const { ingestRedacted } = await import("./pool-ingest-redacted.mjs");
   const dry = args.includes("--dry-run");
@@ -76,6 +92,7 @@ export async function run(cmd, args) {
   if (cmd === "ingest") return runIngest(args);
   if (cmd === "ingest-check") return runCheck();
   if (cmd === "ingest-generated") return runGenerated(args);
+  if (cmd === "ingest-changed") return runChanged(args);
   if (cmd === "ingest-redacted") return runRedacted(args);
   const n = writeBaseline(REPO, { force: args.includes("--force") });
   console.log(`wrote ${BASELINE}: ${n} source files`);

@@ -156,8 +156,9 @@ export function heroMode(state) {
   WebP q72, JPEG q76 mozjpeg. Measured on grained art, work-c-800:
   AVIF 23.8 KB, JPEG 39.8 KB, WebP 50.9 KB. WebP lost to JPEG on
   noisy images; do not assume it is the middle format. Measure.
-- System font stack only: zero font bytes. A web font costs 20 to
-  100 KB per face.
+- The demo used the system font stack (zero font bytes). A client page
+  takes the brand's faces, else Inter and IBM Plex Sans Arabic,
+  self-hosted; a web font costs 20 to 100 KB per face.
 - Posters: cut from the live scene
   (1600x1280 and 1000x1000), same camera as live, no text baked in.
 
@@ -239,7 +240,7 @@ in the error state, menu and Escape, skip link).
 
 Real screen-reader passes (NVDA, VoiceOver, TalkBack), a real
 Windows contrast theme, real devices for frame time. axe finds about
-a third of issues; run these by hand before release.
+a third of issues; say in the report that these were not run.
 
 ## Sources
 

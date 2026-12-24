@@ -110,25 +110,25 @@ describe("steps 7 and 8: the plan is moved by the study", () => {
   it("moves the mix towards what the client lacks", () => {
     const f = rec.plan.findings;
     expect(f.clientGaps).toEqual(expect.arrayContaining(["carousel"]));
-    expect(rec.plan.mix).toEqual(planMix("twice-a-week", f));
-    expect(rec.plan.mix).not.toEqual(BASE_MIX["twice-a-week"]);
+    expect(rec.plan.mix).toEqual(planMix("four-a-week", f));
+    expect(rec.plan.mix).not.toEqual(BASE_MIX["four-a-week"]);
     const need = (k: "reel" | "motion" | "carousel" | "picture") =>
       (f.rivalWeakness?.[k] ?? 0) + (f.clientGaps?.includes(k) ? 0.5 : 0);
     const kinds = ["reel", "motion", "carousel", "picture"] as const;
-    const base = BASE_MIX["twice-a-week"];
+    const base = BASE_MIX["four-a-week"];
     const top = [...kinds].sort((x, y) => need(y) - need(x))[0]!;
     const least = [...kinds].sort((x, y) => need(x) - need(y))[0]!;
     expect(rec.plan.mix[top]).toBeGreaterThan(base[top]);
     expect(rec.plan.mix[least]).toBeLessThan(base[least]);
   });
   it("writes one piece for every post of the package", () => {
-    expect(rec.plan.specs).toHaveLength(POSTS["twice-a-week"]);
+    expect(rec.plan.specs).toHaveLength(POSTS["four-a-week"]);
     const kinds = (k: string) => rec.plan.specs
       .filter((s) => s.kind === k).length;
     for (const k of ["reel", "motion", "carousel", "picture"] as const) {
       expect(kinds(k)).toBe(rec.plan.mix[k]);
     }
-    expect(w.writer.calls).toBe(9);
+    expect(w.writer.calls).toBe(16);
   });
 });
 

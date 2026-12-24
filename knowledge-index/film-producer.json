@@ -120,7 +120,7 @@
  {"dir":"checklists","files":[
   {"file":
    "plan-check.md",
-   "hash":"90de8255a9",
+   "hash":"ecf348dbae",
    "tags":[
    "evidence","every","rows","names","plan","rights","item","line"
   ],"sections":[
@@ -136,10 +136,10 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-production-plan.md",
-   "hash":"68c0133001",
+   "hash":"989867382e",
    "tags":[
-   "filmed","vertical","evidence","hook","raise","generate","master",
-   "owner"
+   "filmed","vertical","evidence","hook","line","owner","technician",
+   "titles"
   ],"sections":[
    [1,1,"Production plan (production-plan)"],
    [11,2,"Piece"],
@@ -154,14 +154,14 @@
    [97,2,"Who does what"],
    [106,2,"Shoots"],
    [110,2,"Plan score"],
-   [136,2,"Open items"],
-   [143,2,"Hand-off"]
+   [143,2,"Open items"],
+   [149,2,"Hand-off"]
   ]},
   {"file":
    "rimal-production-plan.md",
-   "hash":"a55f936366",
+   "hash":"134649373a",
    "tags":[
-   "evidence","filmed","layla","line","raise","signed","estimate","plan"
+   "layla","filmed","evidence","line","roaster","signed","pour","titles"
   ],"sections":[
    [1,1,"Production plan (production-plan)"],
    [11,2,"Piece"],
@@ -176,14 +176,14 @@
    [81,2,"Who does what"],
    [90,2,"Shoots"],
    [94,2,"Plan score"],
-   [121,2,"Open items"],
-   [128,2,"Hand-off"]
+   [126,2,"Open items"],
+   [132,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-production-plan.md",
-   "hash":"03c33b319d",
+   "hash":"2b53da57ef",
    "tags":[
-   "date","call","evidence","motion","raise","sheet","linkedin","none"
+   "date","call","books","evidence","filing","square","hessa","layout"
   ],"sections":[
    [1,1,"Production plan (production-plan)"],
    [11,2,"Piece"],
@@ -198,8 +198,8 @@
    [77,2,"Who does what"],
    [86,2,"Shoots"],
    [90,2,"Plan score"],
-   [114,2,"Open items"],
-   [120,2,"Hand-off"]
+   [122,2,"Open items"],
+   [128,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1051,7 +1051,7 @@
   ]},
   {"file":
    "review-gates.md",
-   "hash":"a9fcf8478d",
+   "hash":"52da89cb92",
    "tags":[
    "gates","rounds","attempt","date","shot","client","days","seconds"
   ],"sections":[
@@ -1100,9 +1100,9 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"f917ec500d",
+   "hash":"b0193b3e0c",
    "tags":[
-   "plan","line","steps","every","shot","estimate","attempt","piece"
+   "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[
    [1,1,"Playbook: write the production plan"],
    [5,2,"Trigger"],
@@ -1110,23 +1110,23 @@
    [19,2,"Where each craft decision lands"],
    [36,2,"Steps"],
    [103,2,"Decision points"],
-   [122,2,"Quality gate"],
-   [128,2,"Output"],
-   [133,2,"Failure modes"],
-   [142,2,"Effort"],
-   [147,2,"Traps"],
-   [157,2,"Choosing"]
+   [121,2,"Quality gate"],
+   [127,2,"Output"],
+   [132,2,"Failure modes"],
+   [141,2,"Effort"],
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"f94f06bea3",
+   "hash":"40530359bd",
    "tags":[
-   "piece","items","line","plan","sheet","applicable","steps","call"
+   "piece","line","items","plan","sheet","applicable","call","kind"
   ],"sections":[
    [1,1,"Template: production-plan"],
-   [132,2,"Choosing the depth of a plan"]
+   [133,2,"Choosing the depth of a plan"]
   ]}
  ]}
 ]}

@@ -26,10 +26,10 @@ pressed a button in a tool you do not drive.
   Right for a quick editor-side fix and for loading your `.cube`.
   Premiere is not used by this agency (LEDGER 4bv); the controls are
   mapped in video-editing/tool-map.md [unverified].
-- CapCut: quick looks for creator-made clips, with thin scopes or
-  none. Right for a creator who must match your look by sight. It is
-  not a finishing tool: ask the creator for the source clip, not
-  the exported one, and grade that.
+- CapCut: quick looks for a client's own clips, with thin scopes or
+  none. Right for client staff who must match your look by sight. It
+  is not a finishing tool: ask for the source clip, not the exported
+  one, and grade that.
 - Resolve: the grade of record where a host passes it
   (resolve-node-finishing).
 - Blender: second engine, colour checks and graded passes (two-

@@ -65,8 +65,9 @@ are forecasts until announced. What changes for operations:
   [S62]. Freelancer and vendor invoices are
   not salaries; keep them out of payroll.
 - Cheque and bank transfer remain common; require an IBAN in the
-  vendor's legal name and a call-back verification of any change of
-  bank details (a standard fraud route) [judgment].
+  vendor's legal name, and verify any change of bank details on a
+  channel already on file, never the one that asked (a standard fraud
+  route) [judgment].
 - Tax invoices: a VAT-registered supplier must issue a tax invoice
   within 14 days of the supply [S34] with the words "tax invoice", a
   sequential number, supplier name, address and tax registration

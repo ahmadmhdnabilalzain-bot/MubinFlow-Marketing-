@@ -119,8 +119,6 @@ function promptFaults(plan, cfg) {
     .test(shown)) add("stock", "a stock picture is not a source (4sd)");
   if (/\p{Extended_Pictographic}/u.test(p)) add("emoji", "an emoji "
     + "icon is banned (4sd)");
-  if (/#0{3}\b|#0{6}\b|pure black/i.test(shown)) add("void-colour", "a "
-    + "pure black void is banned (4sd)");
   return out;
 }
 

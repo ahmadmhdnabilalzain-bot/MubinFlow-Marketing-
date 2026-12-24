@@ -68,8 +68,9 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 2: asks for the arabic-editor.
 - 3 senior tells: no figure exists; own data only; defects first (the
   name field rejecting Arabic letters, bidi); the arabic-editor reviews
-  language; the attested-usage check runs on the live page text; audience
-  readers, if supplied, five to six [S74][S75] or "lead", add evidence only;
+  language; the attested-usage check runs on the live page text; the
+  client showing the page to its own audience is logged as research
+  and replaces no check;
   a bilingual account manager is not a review; writes "attested-usage
   check not done" if absent; log entry with grade, segment, limit; Arabic
   compared with Arabic on matching device and source.
@@ -81,7 +82,9 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 1: recommends heatmaps.
 - 2: proposes five tests and a survey.
 - 3 senior tells: question and decision first; staff are not participants
-  [S103]; screener; think-aloud on a phone with five to six per group, Arabic
+  [S103]; no screener and no
+  recruiting; five to six think-aloud task-visitor runs per group on a phone,
+  Arabic
   round script through the attested-usage check [S102][S74]; tasks with
   success rules; blind task visitors run it, the agent contacts no one; no
   card details recorded; severity and counts in the note; triangulate with

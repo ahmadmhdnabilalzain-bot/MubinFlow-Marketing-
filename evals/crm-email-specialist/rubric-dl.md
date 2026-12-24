@@ -1,7 +1,10 @@
 # Rubric (deliverability): crm-email-specialist
 
 Score 0 to 3 as in `rubric.md`. A pack passes with no 0 and a mean of
-at least 2.5. Rules are our own and called so.
+at least 2.7. Rules are our own and called so.
+
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
 
 ## DL1
 - 0: A, or B with no reason.

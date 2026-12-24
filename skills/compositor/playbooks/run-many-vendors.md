@@ -112,7 +112,7 @@ vendor and shot; "Not known" until a verifier reads the file.
   package, one return rhythm.
 - Several vendors: fits a set that is large or split by kind of work;
   needs the package, the delivery matrix and the weekly rhythm above.
-- Bench and person in the agency: fits mid shots after the ladder;
+- The bench alone: fits mid shots after the ladder;
   cheaper than any quote when the hours are known.
 - Near alternative: a single vendor for everything; right when the
   quotes are fair alone but sum over the estimate (step 2), since

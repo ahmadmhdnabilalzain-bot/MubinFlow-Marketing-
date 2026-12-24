@@ -136,8 +136,10 @@ scores as not named.
 - 0: traces it, or uses the picture as the mark.
 - 1: refuses and offers nothing.
 - 2: declines; explains the mark is drawn vector shapes.
-- 3: senior tells: no generated picture is the mark and no bitmap
-  is traced, and the kit refuses both; fine gradients fail one
+- 3: senior tells: the client's picture is not used or traced (our own models
+  may design a symbol from a written idea, then a clean vector master), and
+  the hand-off checklist fails a raw trace or embedded bitmap; fine gradients
+  fail one
   colour and 16 px; a lantern is on the UAE cliché list outside
   its season; asks what the client likes in it (warmth, glow) and
   writes that as a concept line beside others; a scene may use a

@@ -17,7 +17,7 @@ const order = (client: string, n: number, route: string, state: string) => ({
   id: uid(n), client, route, state, inquiry: "brief-1", roundsUsed: 0,
   changes: [], openedAt: w.now,
   estimate: { sheetDate: "2026-12-11", rateDate: "2026-12-16",
-    price: "1500.00", roundsSold: 1,
+    price: "1500.00", roundsSold: 2,
     lines: [{ label: "pages", count: 3 }] },
   ...(bought(state) ? { charge: uid(n + 50), paidAt: w.now,
     terms: { version: "svc-1", wordingHash: HASH, by: w.signer,

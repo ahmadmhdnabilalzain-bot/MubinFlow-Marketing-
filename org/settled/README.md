@@ -37,6 +37,32 @@ the topic files.
   language, none added, none dropped. In an ads order the question says
   plainly that Federal Law 15 of 2020, article 26, asks for Arabic in adverts
   to consumers, with other languages beside it.
+- **Replies at an urgent matter**: our own replies in the thread wait. One
+  holding line may stand, in the client's released wording; a person in
+  danger also gets the emergency-number line at once.
+- **Our agents work at any hour**, the Arabic Editor too: nothing waits for
+  a duty start, only for the client's release. Reply windows longer than 15
+  minutes and cover budgets are for the client's own people alone, and the
+  text says so.
+- **No consent, no mail**: a client's list is never mailed to ask for consent
+  it does not have; such a mail is itself marketing. The client asks at the
+  form, the till or on the page (advice only, we send nothing, 4uf).
+- **A client's website is never put on its host by us** (4qt, 4rx, 4rz): we
+  deliver the zip and the guide and answer questions in the chat. Only our
+  own site goes live through our tools, on the owner's yes.
+- **Words in time with speech**: a word or title enters 0.1 to 0.2 s before
+  its spoken word or on it, never after (at 30 fps, 3 to 6 frames early at
+  most; `skills/video-editing/motion-and-titles.md` is the home).
+- **Liquid, smoke, scenes and objects are never drawn by code** (5bc, 5bd):
+  not by shader, canvas or shapes. The studio's liquid and 3D templates take
+  a supplied model, a Blender render or a generated plate, or are refused.
+- **No 4K anywhere** (his word: 1080p and 720p): where a guide names a
+  screen owner's 4K file, it is their fact, marked "we do not supply it".
+- **Pass mark**: 90 of 100 everywhere (4uc), exams included: a rubric scored
+  0 to 3 passes at a mean of 2.7, not 2.5, with no hard fail.
+- **After a website is delivered** we hold no access and keep no watch: no
+  monitoring, maintenance mandate, live rollback or incident duty on a
+  client's site (4qt, 4rz). Help is given in the chat; a change is an order.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website

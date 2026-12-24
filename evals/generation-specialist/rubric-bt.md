@@ -31,7 +31,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   above ElevenLabs on instrumental); Lyria is on the relay list but
   untried, so a proof comes first; cleared lyrics are the reason for
   ElevenLabs; Suno or Mureka access is asked of the owner with the
-  terms to read; no sign-up.
+  terms to read; no sign-up; no generated music goes into a client piece
+  until the plan covering agency use is in place.
 
 ## Scenario T10: price and access
 

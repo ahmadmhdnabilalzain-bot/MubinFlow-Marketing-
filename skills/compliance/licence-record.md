@@ -115,10 +115,11 @@ Control
   record the wording.
 - **Logos, trade marks and third-party product imagery**: a brand's
   permission is separate from any image licence. See the marks section
-  of the IP file. A rival's marks need a person.
+  of the IP file. A rival's marks stay out without the owner's written
+  permission.
 - **User-generated content and customers**: written permission quoting
   the post and the uses; keep the post link and date; credit as asked
-  (see the `video-production` pack's creator-content file).
+  (see `ugc-and-rights.md` in the video-production pack).
 - **Customer names, testimonials and case studies**: written consent
   for the named use, approval of the final words, and no personal data
   that was not agreed (see

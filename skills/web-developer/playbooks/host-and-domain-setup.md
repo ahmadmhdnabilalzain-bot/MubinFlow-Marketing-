@@ -51,7 +51,8 @@ registrars act on it. [S222][S223]
    www, old URLs to new). Do not move name servers and the web host on
    the same day.
 7. **Keep email alive**: leave MX, SPF, DKIM and DMARC as they are; after
-   the change send a message to a Gmail inbox and read the headers.
+   the change the client sends a message to a Gmail inbox and shares
+   the headers.
 8. **Test with the client**: the site from two networks, the
    certificate chain, redirects, forms and mail, Arabic and
    right-to-left, a phone. [pre-launch QA](pre-launch-qa.md) must all

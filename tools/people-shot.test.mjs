@@ -118,11 +118,11 @@ test('no boxes: asked again, then read in tiles', async () => {
 
 test('the faceless picture is written and judged as faceless', async () => {
   const words = facelessTask('The main person is one adult man aged 40, '
-    + 'slim, wearing a soft long-sleeved shirt. He weighs dates.',
-  { bible: { dress: 'casual-modest' } });
+    + 'slim, wearing a soft shirt. He weighs dates.',
+  { bible: { dress: 'smart-modest' } });
   assert.doesNotMatch(words, /main person|aged 40/i);
   assert.match(words, /He weighs dates/);
-  assert.match(words, /adult's, dressed in a soft long-sleeved shirt/);
+  assert.match(words, /adult's, dressed in their own long-sleeved shirt/);
   const dir = tmp();
   const seen = [];
   const d = door(dir, [], { judge: async (_b, more) => {

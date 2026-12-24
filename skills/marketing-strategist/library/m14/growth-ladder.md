@@ -10,8 +10,8 @@ the top, so the agent picks the rung, not the whole ladder.
 ## The rungs (rule)
 
 A client sits on the rung where its constraint sits, not where its
-ambition sits. Move up a rung only when the one above the line below
-is true [judgment].
+ambition sits. Move up a rung only when that rung's "Move up when"
+line is true [judgment].
 
 1. **Capacity-bound (micro)**: spare capacity limits sales. Plan:
    fill spare capacity, ask for reviews and referrals, one channel

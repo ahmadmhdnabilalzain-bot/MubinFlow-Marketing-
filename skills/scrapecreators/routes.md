@@ -43,8 +43,8 @@ the product.
 ## Choosing
 
 1. Find the need above and the endpoint's price (credits-and-costs.md).
-2. Price the job before asking; a vendor key and a payment need a
-   person's release (SKILL.md, Acting alone).
+2. Price the job before asking; a vendor key and a payment need the
+   owner's release (SKILL.md, Acting alone).
 3. A need no endpoint serves, or a follower figure not read, is named
    in `notRead` (adapter.md), never guessed from a feed.
 

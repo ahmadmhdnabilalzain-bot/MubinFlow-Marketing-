@@ -46,8 +46,8 @@ valuation".
 
 Compare the price buyers pay for the brand with an unnamed equivalent
 in a choice test; the gap is the premium. Needs 200 or more
-respondents; paid panels go to the
-managing-director agent.
+respondents; a paid panel needs
+the owner.
 
 ## Trap
 

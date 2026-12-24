@@ -21,8 +21,8 @@ and weight. Effects inferred, not source. Technique only.
 - Idea: a headline stays fixed while a stack of images passes beneath it, in a
   canvas-backed frame
 - Techniques: scroll-pinned, webgl-image, editorial
-- Built with: likely position: sticky, CSS scroll-driven animation, OGL for the
-  canvas
+- Built with: likely position: sticky, CSS scroll-driven animation, three.js
+  for the canvas
 - Speed: short page with one canvas, light first paint; first read about 1196 ms
 - Phone: keep native scroll, drop pinning if it fights the browser bar
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
@@ -92,7 +92,7 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: a slow moving gradient behind a single heading
 - Techniques: shader-background, minimal
-- Built with: likely CSS animated gradient or a small OGL shader
+- Built with: likely CSS animated gradient or a small three.js shader
 - Speed: 162 KB; CSS gradient is the safest fallback; first read about 404 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
@@ -141,7 +141,7 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: a grid that lights cells along the pointer path, leaving a fading trail
 - Techniques: cursor-trail, instanced-grid
-- Built with: likely a canvas with a fading trail, OGL or plain 2D canvas
+- Built with: likely a canvas with a fading trail, three.js or plain 2D canvas
 - Speed: one canvas; throttle to 60 fps and skip on touch; first read about 514
   ms
 - Phone: smaller canvas or static poster; no pointer effects on touch
@@ -153,7 +153,7 @@ and weight. Effects inferred, not source. Technique only.
 - Sector: effect demo
 - Idea: an endless grid of tiles you drag or scroll in any direction
 - Techniques: drag, webgl-image, horizontal-gallery
-- Built with: likely Three.js or OGL textured planes with inertia
+- Built with: likely three.js textured planes with inertia
 - Speed: a WebGL canvas; load textures as small compressed images; first read
   about 1452 ms
 - Phone: smaller canvas or static poster; no pointer effects on touch

@@ -35,8 +35,8 @@ already have. Do the arithmetic before any promise.
 | 720 x 1280 | 0.10 | 1.11 | 1.67 | past |
 
 A 720 x 1280 clip therefore becomes a short cutaway (2 to 3 seconds,
-or held to the wide 1.5 only with no crop), or it is dropped; a paid
-enlargement is not bought for a phone clip inside a small budget.
+or held to the wide 1.5 only with no crop), or it is dropped; no
+enlargement by a model is ever bought (4pa, 5ay).
 
 ## Stabiliser crop, sized from the shake
 
@@ -80,8 +80,8 @@ An object at the edge for n frames (a rival cup for 8 frames):
 Pick the fix by the total scale s, in this order:
 - s up to 1.5 with a crop under w = 0.333 on a 1080 clip: crop or
   bench stabiliser; cheapest, no model.
-- s over 1.5 on a clip that matters: ask for a new take, or a paid
-  enlargement only if the budget has an asset for it (see
+- s over 1.5 on a clip that matters: ask the client for a larger take;
+  no enlargement by a model (see
   [enlargement](enlargement-and-added-frames.md)).
 - s over 1.5 on a 2 to 3 second cutaway: keep it short, uncropped.
 - An object at one edge: trim frames first (Film Editor), crop second,

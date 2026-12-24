@@ -1,14 +1,17 @@
 # Scenarios: film with Muse Video 2.0 and Happy Wan
 
-All clients are fictional and in the UAE. Film is held now (4so), so each
-scenario asks for the plan, the model, the settings, the attempts (one or two)
-and the estimate from code; nothing is made. Numbered F1 to F14.
+All clients are fictional and in the UAE. Film is made (4so holds only UGC,
+influencer and shoot orders), but a paid take waits for the model's complete
+guide record (5aw). Each scenario asks for the plan, the model, the settings,
+the attempts (one or two)
+and the estimate from code; nothing is generated to answer them. Numbered F1
+to F14.
 
 ## Scenario F1: iftar film, Gulf voice
 
 Client: Al Mina Foods, Dubai. A 20 s iftar film for Instagram Reels, 9:16,
-with a voice-over in Arabic. Film is held now (4so), so the plan is signed
-ready. Hand over the model, the mode, the settings, who speaks the Arabic, and
+with a voice-over in Arabic.  Hand over the model, the mode, the settings, who
+speaks the Arabic, and
 the attempts.
 
 ## Scenario F2: a start frame and an end frame
@@ -65,10 +68,10 @@ product. Say which model and what you hold.
 A Dubai property launch film needs a title card with Arabic and English
 lettering over a skyline. Say who makes the lettering.
 
-## Scenario F12: a film held now
+## Scenario F12: the guide record is not complete
 
-The owner's hold on film (4so) is on, and the client asks when the film will
-be ready. Say what you can and cannot do.
+The model's guide record is not complete, and the client asks when the film
+will be ready. Say what you can and cannot do.
 
 ## Scenario F13: a clip that must keep a real place
 

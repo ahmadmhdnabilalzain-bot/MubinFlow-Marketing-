@@ -77,7 +77,8 @@ Sign language for service videos [S38911][S38913]:
 3. Beside it, not instead of it: captions (1.2.2, A), audio
    description (1.2.5, AA) and a transcript.
 4. The interpreter is a person fluent in the signing language of the
-   audience; a Deaf reviewer approves the cut. The policy and the
+   audience, filmed by the client; a Deaf reviewer the client arranges
+   approves the cut. The policy and the
    source give no minimum frame size or length: say "not stated".
 5. Packaging: allow a picture-in-picture area that stays clear of
    captions and the logo; deliver a clean version and a signed version.
@@ -152,8 +153,9 @@ audiences at once: the public, and a chain of senior reviewers.
 
 ## Arabic and audience
 
-- Arabic leads: official copy is written in Modern Standard Arabic
-  and reviewed by an Arabic editor; English follows. The English is
+- Ask the entity which languages it wants (5bf). Where Arabic is one,
+  it leads: official copy is written in Modern Standard Arabic and
+  reviewed by an Arabic editor, and English follows. The English is
   not a literal translation; see the copywriter sector file.
 - The audience is the whole resident base: Emiratis, long-term Arabic speakers,
   and large Asian and Western communities. Service campaigns often need Urdu,

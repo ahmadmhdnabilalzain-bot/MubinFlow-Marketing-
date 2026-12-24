@@ -90,13 +90,13 @@ must still sell.
   appears with its parent.
 - Link round trip: copy the link, open it in a clean browser, the same
   build and price appear.
-- Frame rate 30 or more on the low-tier phone while orbiting; first
+- Frame rate 30 or more on the emulated low-tier phone while orbiting; first
   render of the default build within 3 seconds after first paint.
 - Models meet the scene's written budget, measured; draw calls under
   30 on the phone.
 - Arabic: panel side, price format, mirrored layout checked.
-- Keyboard and screen reader: every option reachable as a labelled
-  button group; the price announced politely when it changes.
+- Keyboard: every option reachable as a labelled button group; the
+  price sits in a status line. No screen reader is run.
 - Fallback opened and the enquiry still works.
 
 ## Worked example (fictional)

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"02bdab33d8",
+   "hash":"0248b78f02",
    "tags":[
    "frameworks","read","playbooks","replies","reviews","rules","examples",
    "comments"
@@ -11,7 +11,7 @@
    [16,2,"Role"],
    [24,2,"Start here: task words that lead to a file"],
    [72,2,"Scope: UAE only"],
-   [75,2,"Operating principles"],
+   [74,2,"Operating principles"],
    [98,2,"Definition of done"],
    [104,2,"Acting alone"],
    [131,2,"Escalate"],
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3a67f485bf",
+   "hash":"887f35fdd4",
    "tags":[
    "reply","comments","words","held","message","platform","read","tools"
   ],"sections":[
@@ -186,7 +186,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"09dde6d736",
+   "hash":"e0150459bd",
    "tags":[
    "reply","arabic","client","pack","answering","compliance","customers",
    "judgment"
@@ -203,7 +203,7 @@
  {"dir":"checklists","files":[
   {"file":
    "community-rules-review.md",
-   "hash":"f4b66f7291",
+   "hash":"4fde28fb60",
    "tags":[
    "review","rules","date","arabic","class","client","hours","reply"
   ],"sections":[
@@ -228,7 +228,7 @@
   ]},
   {"file":
    "reply-before-sending.md",
-   "hash":"5ff9007904",
+   "hash":"5b0dde3ed1",
    "tags":[
    "reply","class","person","client","comment","line","person's",
    "sending"
@@ -239,13 +239,13 @@
  {"dir":"examples","files":[
   {"file":
    "arabizi-refund-complaint.md",
-   "hash":"c7b326a53e",
+   "hash":"fbe33aae33",
    "tags":[
-   "arabic","reply","money","client","complaint","level","reads","refund"
+   "arabic","reply","money","reads","client","complaint","editor","level"
   ],"sections":[
    [1,1,"Worked case: a refund complaint in Latin-script Arabic,…"],
    [12,2,"Steps"],
-   [30,2,"Finished output"]
+   [29,2,"Finished output"]
   ]},
   {"file":
    "clinic-replies-sahra.md",
@@ -257,33 +257,33 @@
   ]},
   {"file":
    "community-rules-daleel.md",
-   "hash":"ade40f8258",
+   "hash":"852cf16f6e",
    "tags":[
-   "khalid","rules","line","reviews","hours","phone","reply","hide"
+   "khalid","rules","line","reviews","hours","mariam","reply","hide"
   ],"sections":[
    [1,1,"Community rules (community-rules)"],
    [17,2,"Scope and voice"],
-   [30,2,"Response matrix"],
-   [51,2,"Moderation rules"],
-   [65,2,"Escalation paths"],
-   [79,2,"Machine boundaries"],
-   [95,2,"Open items"],
-   [102,2,"Hand-off"]
+   [31,2,"Response matrix"],
+   [52,2,"Moderation rules"],
+   [66,2,"Escalation paths"],
+   [80,2,"Machine boundaries"],
+   [96,2,"Open items"],
+   [103,2,"Hand-off"]
   ]},
   {"file":
    "community-rules-rimal.md",
-   "hash":"7cfaeca4e5",
+   "hash":"d91e152c64",
    "tags":[
-   "rules","reply","account","line","manager","hide","layla","omar"
+   "reply","rules","account","line","manager","hide","layla","omar"
   ],"sections":[
    [1,1,"Community rules (community-rules)"],
    [17,2,"Scope and voice"],
-   [32,2,"Response matrix"],
-   [52,2,"Moderation rules"],
-   [67,2,"Escalation paths"],
-   [82,2,"Machine boundaries"],
-   [99,2,"Open items"],
-   [106,2,"Hand-off"]
+   [33,2,"Response matrix"],
+   [53,2,"Moderation rules"],
+   [68,2,"Escalation paths"],
+   [83,2,"Machine boundaries"],
+   [100,2,"Open items"],
+   [107,2,"Hand-off"]
   ]},
   {"file":
    "conflicting-orders-night-delivery.md",
@@ -309,22 +309,22 @@
   ]},
   {"file":
    "cover-budget-hibr.md",
-   "hash":"3ba24a1538",
+   "hash":"feadff466f",
    "tags":[
-   "evening","afternoon","emergency","items","misses","windows",
-   "complaint","minutes"
+   "evening","window","afternoon","emergency","items","minutes","misses",
+   "complaint"
   ],"sections":[
    [1,1,"Worked week: Hibr Notebooks, 20 items and 3 hours of co…"],
-   [10,2,"Figures"],
-   [24,2,"Where it misses"],
-   [30,2,"Split of 3 hours"],
-   [38,2,"Line to the Account Manager"]
+   [11,2,"Figures"],
+   [25,2,"Where it misses"],
+   [31,2,"Split of 3 hours"],
+   [39,2,"Line to the Account Manager"]
   ]},
   {"file":
    "cover-hours-nadra-optics.md",
-   "hash":"89f054b1c8",
+   "hash":"bc83329168",
    "tags":[
-   "hours","week","list","check","contact","cover","funds","inside"
+   "hours","week","list","alerts","check","contact","cover","funds"
   ],"sections":[
    [1,1,"Worked case: Nadra Optics, a short contact list and a p…"],
    [10,2,"Which hours count"],
@@ -335,7 +335,7 @@
   ]},
   {"file":
    "engagement-log-rimal.md",
-   "hash":"89cd3217f9",
+   "hash":"1a4758b0fe",
    "tags":[
    "instagram","replied","items","escalated","report","question","client",
    "allergy"
@@ -350,10 +350,10 @@
   ]},
   {"file":
    "engagement-log-sahaab.md",
-   "hash":"9a2d2b128e",
+   "hash":"0bf30a1fed",
    "tags":[
-   "instagram","replied","escalated","hours","items","machine","booking",
-   "client"
+   "instagram","replied","escalated","hours","items","machine","minutes",
+   "booking"
   ],"sections":[
    [1,1,"Engagement log (engagement-log)"],
    [11,2,"Items handled"],
@@ -365,31 +365,31 @@
   ]},
   {"file":
    "incident-run-sheet-rihla.md",
-   "hash":"6b7d5e7ced",
+   "hash":"7337d5b50c",
    "tags":[
-   "level","owner","route","action","coaches","post","call","facts"
+   "level","owner","route","action","coaches","post","facts","answered"
   ],"sections":[
    [1,1,"Worked run sheet: Safar Coaches, a stranded coach and a…"],
-   [15,2,"Facts, from the duty manager's call at 21:10 (ledger)"],
-   [27,2,"The sheet"],
-   [58,2,"Sample lines"],
-   [69,2,"Statement (four sentences)"]
+   [16,2,"Facts, from the duty manager's message at 21:10 (ledger)"],
+   [28,2,"The sheet"],
+   [59,2,"Sample lines"],
+   [70,2,"Statement (four sentences)"]
   ]},
   {"file":
    "religion-error-post-nahla.md",
-   "hash":"0e28a6dbc4",
+   "hash":"79f85a9f1a",
    "tags":[
-   "line","post","arabic","class","reel","action","draft","public"
+   "line","class","post","action","arabic","draft","public","reel"
   ],"sections":[
    [1,1,"Worked example: Sakan Mattresses, a call to prayer unde…"],
    [17,2,"Plan, in order"],
-   [34,2,"Comments"],
-   [53,2,"Statement (drafted, not posted at night)"],
-   [64,2,"Doubt note to the editor (09:00)"]
+   [35,2,"Comments"],
+   [54,2,"Statement (drafted, not posted until read and released)"],
+   [65,2,"Doubt note to the editor (23:55)"]
   ]},
   {"file":
    "replies-worked-tharwa.md",
-   "hash":"8f10c2dafa",
+   "hash":"5fc6ffaf10",
    "tags":[
    "replies","question","comment","class","public","thank","advice",
    "arabic"
@@ -429,26 +429,26 @@
  {"dir":"frameworks","files":[
   {"file":
    "affected-families-script.md",
-   "hash":"06db7875de",
+   "hash":"a2c374370b",
    "tags":[
-   "line","number","route","time","names","person","answers","arabic"
+   "line","number","route","time","names","person","answers","family"
   ],"sections":[
    [1,1,"Writing to families and the affected: the script"],
    [5,2,"When to use"],
    [13,2,"Principles"],
-   [31,2,"Lines"],
-   [57,2,"Privately"],
-   [64,2,"What not to say"],
-   [71,2,"Check before posting"],
-   [79,2,"Failure modes"],
-   [85,2,"Platform limits that shape the script (read 2026-12-14)"],
-   [96,2,"Advanced method: the route test"],
-   [103,2,"Traps"],
-   [110,2,"Choosing"]
+   [32,2,"Lines"],
+   [58,2,"Privately"],
+   [65,2,"What not to say"],
+   [72,2,"Check before posting"],
+   [80,2,"Failure modes"],
+   [86,2,"Platform limits that shape the script (read 2026-12-14)"],
+   [97,2,"Advanced method: the route test"],
+   [104,2,"Traps"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "arabic-english-mixed.md",
-   "hash":"7752d9d244",
+   "hash":"285d963321",
    "tags":[
    "arabic","replies","line","read","complaint","language","english",
    "name"
@@ -456,13 +456,13 @@
    [1,1,"Arabic, English and mixed writing in replies"],
    [5,2,"When to use"],
    [11,2,"Choosing the language"],
-   [45,2,"Writing rules for the line"],
-   [83,2,"Who reads the Arabic"],
-   [101,2,"Machine and translated Arabic"],
-   [109,2,"When the automated check is not enough"],
-   [120,2,"When the standard move is wrong"],
-   [128,2,"Worked mini-example"],
-   [137,2,"Failure modes"]
+   [46,2,"Writing rules for the line"],
+   [84,2,"Who reads the Arabic"],
+   [102,2,"Machine and translated Arabic"],
+   [110,2,"When the automated check is not enough"],
+   [121,2,"When the standard move is wrong"],
+   [129,2,"Worked mini-example"],
+   [138,2,"Failure modes"]
   ]},
   {"file":
    "building-a-brand-community.md",
@@ -482,15 +482,15 @@
   ]},
   {"file":
    "clinic-review-replies.md",
-   "hash":"17dcb39384",
+   "hash":"d0937f145d",
    "tags":[
    "review","replies","wait","arabic","team","clinic","patient","thank"
   ],"sections":[
    [1,1,"Clinic review replies: a reply set in English and Arabic"],
    [5,2,"When to use"],
    [13,2,"What every reply obeys"],
-   [31,2,"The set"],
-   [33,2,"Strike the reviewer's own account"],
+   [31,2,"Strike the reviewer's own account"],
+   [66,2,"The set"],
    [68,3,"Praise that names treatment (5 stars)"],
    [82,3,"Mixed review, with a wait and parking"],
    [96,3,"Serious accusation (fraud, wrong treatment, a fee)"],
@@ -517,9 +517,9 @@
   ]},
   {"file":
    "contact-hours-matrix-and-cover-gap.md",
-   "hash":"3a5d7e1264",
+   "hash":"08fef8b25b",
    "tags":[
-   "hours","duty","line","client's","matrix","reply","weekly","window"
+   "hours","duty","line","client's","alert","answers","matrix","reply"
   ],"sections":[
    [1,1,"Out-of-hours matrix from contact hours, and the cover g…"],
    [14,2,"Step 0: Which hours count"],
@@ -533,45 +533,46 @@
   ]},
   {"file":
    "cover-budget-and-honest-figure.md",
-   "hash":"228a636569",
+   "hash":"2703b48193",
    "tags":[
-   "hours","figure","windows","first","number","class","inside","block"
+   "hour","figure","windows","first","class","cover","inside","block"
   ],"sections":[
    [1,1,"A small cover budget and the figure you can stand behind"],
-   [5,2,"When to use"],
-   [14,2,"1. Compute the honest figure first"],
-   [34,2,"2. The line to the Account Manager"],
-   [48,2,"3. Diagnose by class and hour, not by volume"],
-   [56,2,"4. Splitting a few hours"],
-   [78,2,"5. The open list"],
-   [84,2,"6. Cover design for a part-time budget"],
-   [105,2,"7. The headline figure"],
-   [120,2,"Worked example"],
-   [124,2,"Failure modes"],
-   [131,2,"Platform facts that affect the figure (read 2026-12-14)"],
-   [139,2,"Advanced method: the range"],
-   [147,2,"Traps"],
-   [155,2,"Choosing (additional)"]
+   [8,2,"When to use"],
+   [17,2,"1. Compute the honest figure first"],
+   [37,2,"2. The line to the Account Manager"],
+   [51,2,"3. Diagnose by class and hour, not by volume"],
+   [59,2,"4. Splitting a few hours"],
+   [81,2,"5. The open list"],
+   [87,2,"6. Cover design for a part-time budget"],
+   [108,2,"7. The headline figure"],
+   [123,2,"Worked example"],
+   [127,2,"Failure modes"],
+   [134,2,"Platform facts that affect the figure (read 2026-12-14)"],
+   [142,2,"Advanced method: the range"],
+   [150,2,"Traps"],
+   [158,2,"Choosing (additional)"]
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"4edd626926",
+   "hash":"4e06665e49",
    "tags":[
-   "levels","account","manager","public","line","clock","hours","names"
+   "levels","account","alert","line","manager","public","minutes","names"
   ],"sections":[
    [1,1,"Escalation: who is told, in what time, by what route"],
    [5,2,"When to use"],
    [12,2,"The four levels"],
-   [37,2,"Press watch: hostile post that tags the news"],
-   [54,2,"Rule for choosing the level"],
-   [61,2,"What a hand-up contains"],
-   [69,2,"Holding lines in public"],
-   [80,2,"Closing the loop"],
-   [87,2,"Speed failures"],
-   [95,2,"Worked mini-example"],
-   [104,2,"Advanced method: the call tree test"],
-   [111,2,"Traps"],
-   [119,2,"Choosing"]
+   [38,2,"The urgent hand-over (levels 3 and 4): nobody phones"],
+   [46,2,"Press watch: hostile post that tags the news"],
+   [70,2,"Rule for choosing the level"],
+   [77,2,"What a hand-up contains"],
+   [85,2,"Holding lines in public"],
+   [96,2,"Closing the loop"],
+   [103,2,"Speed failures"],
+   [111,2,"Worked mini-example"],
+   [121,2,"Advanced method: the alert tree test"],
+   [129,2,"Traps"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "holding-lines.md",
@@ -599,18 +600,18 @@
   ]},
   {"file":
    "holding-statement.md",
-   "hash":"2a6b054c9c",
+   "hash":"245fe33ab8",
    "tags":[
    "posts","statement","facts","arabic","time","confirmed","update",
    "checking"
   ],"sections":[
    [1,1,"Holding statement for a comment crisis"],
    [5,2,"When to use"],
-   [52,2,"Worked example"],
-   [61,2,"Where it goes and how it behaves (read 2026-12-14)"],
-   [72,2,"Advanced method: the fact ledger"],
-   [79,2,"Traps"],
-   [86,2,"Choosing"]
+   [53,2,"Worked example"],
+   [62,2,"Where it goes and how it behaves (read 2026-12-14)"],
+   [74,2,"Advanced method: the fact ledger"],
+   [81,2,"Traps"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "idempotency-and-retries.md",
@@ -627,7 +628,7 @@
   ]},
   {"file":
    "impersonators-and-fraud-accounts.md",
-   "hash":"c3dc9b5904",
+   "hash":"a2f28d0a43",
    "tags":[
    "accounts","comment","asks","bank","client","fake","line","money"
   ],"sections":[
@@ -635,9 +636,9 @@
    [5,2,"When to use"],
    [13,2,"Spot it"],
    [29,2,"Steps, in order"],
-   [55,2,"Wording"],
-   [67,2,"What not to do"],
-   [74,2,"Failure modes"]
+   [56,2,"Wording"],
+   [68,2,"What not to do"],
+   [75,2,"Failure modes"]
   ]},
   {"file":
    "incident-conflicting-orders.md",
@@ -656,24 +657,24 @@
   ]},
   {"file":
    "incident-run-sheet.md",
-   "hash":"ecb8b43e40",
+   "hash":"44475ba45c",
    "tags":[
-   "line","post","time","owner","fact","reply","action","account"
+   "line","post","time","owner","reply","every","fact","action"
   ],"sections":[
    [1,1,"Incident run sheet: the first 90 minutes, minute by min…"],
    [5,2,"When to use"],
    [15,2,"Definitions"],
    [25,2,"The clock"],
-   [58,2,"The rules that hold the whole sheet"],
-   [94,2,"Rating by the highest fact"],
-   [104,2,"Sorting a sample of nine comments"],
-   [121,2,"Machine, promo and paid checks at T+10"],
-   [130,2,"What the hand-up says"],
-   [136,2,"Quality gate"],
-   [142,2,"Failure modes"],
-   [155,2,"Advanced method: the drill"],
-   [163,2,"Traps"],
-   [171,2,"Choosing"]
+   [59,2,"The rules that hold the whole sheet"],
+   [95,2,"Rating by the highest fact"],
+   [105,2,"Sorting a sample of nine comments"],
+   [122,2,"Machine, promo and paid checks at T+10"],
+   [131,2,"What the hand-up says"],
+   [137,2,"Quality gate"],
+   [143,2,"Failure modes"],
+   [156,2,"Advanced method: the drill"],
+   [164,2,"Traps"],
+   [172,2,"Choosing"]
   ]},
   {"file":
    "instagram-controls-and-spam-folder.md",
@@ -692,28 +693,28 @@
   ]},
   {"file":
    "intent-classes.md",
-   "hash":"8df456add8",
+   "hash":"40e1fc1dc5",
    "tags":[
    "client","class","reply","rules","post","hours","drafted","line"
   ],"sections":[
    [1,1,"Intent classes: what an item is before you answer it"],
    [5,2,"When to use"],
    [13,2,"The classes"],
-   [63,2,"Signals by language"],
-   [78,2,"When the class is unclear"],
-   [85,2,"Worked mini-example"],
-   [92,2,"Failure modes"],
-   [101,2,"Sarcasm or doubt aimed at our own claim"],
-   [129,2,"Peer advice under our post"],
-   [148,2,"Routing a mixed batch"],
-   [183,2,"A copied post, and bystanders"],
-   [211,2,"Advanced method: the confusion check"],
-   [220,2,"Traps"],
-   [228,2,"Choosing"]
+   [64,2,"Signals by language"],
+   [79,2,"When the class is unclear"],
+   [86,2,"Worked mini-example"],
+   [93,2,"Failure modes"],
+   [102,2,"Sarcasm or doubt aimed at our own claim"],
+   [130,2,"Peer advice under our post"],
+   [149,2,"Routing a mixed batch"],
+   [184,2,"A copied post, and bystanders"],
+   [212,2,"Advanced method: the confusion check"],
+   [221,2,"Traps"],
+   [229,2,"Choosing"]
   ]},
   {"file":
    "matters-of-law.md",
-   "hash":"40c76f038e",
+   "hash":"6b43e294e0",
    "tags":[
    "client's","client","data","level","public","lawyer","person","claim"
   ],"sections":[
@@ -728,7 +729,7 @@
   ]},
   {"file":
    "measuring-answers.md",
-   "hash":"29af77994a",
+   "hash":"55205749f1",
    "tags":[
    "share","items","inside","count","read","sample","week","window"
   ],"sections":[
@@ -739,11 +740,11 @@
    [64,2,"Reading a sample against the population"],
    [84,2,"What not to claim"],
    [92,2,"Worked mini-example"],
-   [101,2,"Failure modes"]
+   [100,2,"Failure modes"]
   ]},
   {"file":
    "messaging-outside-the-window.md",
-   "hash":"3bb1bff3a4",
+   "hash":"1d7da67a04",
    "tags":[
    "message","person","window","commented","s32404","answers","instagram",
    "past"
@@ -777,28 +778,28 @@
   ]},
   {"file":
    "out-of-hours-and-night-cover.md",
-   "hash":"f1b2d6ab4c",
+   "hash":"4e6acc7043",
    "tags":[
-   "lines","call","holding","night","phone","hour","time","person"
+   "alert","lines","holding","night","answer","hour","person","time"
   ],"sections":[
    [1,1,"Out-of-hours route: night cover for every platform"],
    [11,2,"When to use"],
    [19,2,"The rule"],
-   [29,2,"Wake-up classes (call, do not queue)"],
+   [29,2,"Wake-up classes (alert, do not queue)"],
    [41,2,"Per platform at night"],
    [59,2,"Set-up checks (do once, repeat quarterly)"],
    [70,2,"Hand-over speed after hours"],
-   [92,2,"What the night reader passes on in five lines"],
-   [98,2,"Failure modes"],
-   [105,2,"Worked mini-example"],
-   [114,2,"Platform facts for the night route (read 2026-12-14)"],
-   [124,2,"Advanced method: the night log"],
-   [131,2,"Traps"],
-   [140,2,"Choosing"]
+   [90,2,"What the night reader passes on in five lines"],
+   [96,2,"Failure modes"],
+   [103,2,"Worked mini-example"],
+   [113,2,"Platform facts for the night route (read 2026-12-14)"],
+   [123,2,"Advanced method: the night log"],
+   [130,2,"Traps"],
+   [139,2,"Choosing"]
   ]},
   {"file":
    "patient-enquiries-and-privacy.md",
-   "hash":"70e31d1a60",
+   "hash":"7b7cec7d2f",
    "tags":[
    "line","patient","clinic","person","asker","never","clinic's",
    "confirm"
@@ -818,7 +819,7 @@
   ]},
   {"file":
    "personal-data-in-a-crisis.md",
-   "hash":"9121a1005c",
+   "hash":"1269dfb048",
    "tags":[
    "moves","reported","data","hide","level","name","posting","client"
   ],"sections":[
@@ -853,7 +854,7 @@
   ]},
   {"file":
    "platform-report-steps.md",
-   "hash":"5d7eb108b1",
+   "hash":"8914ad5fa4",
    "tags":[
    "comment","report","reply","hide","page","block","person","menus"
   ],"sections":[
@@ -866,31 +867,31 @@
    [105,2,"X"],
    [122,2,"LinkedIn"],
    [137,3,"Card: a complaint under a LinkedIn page post"],
-   [154,2,"Google Business Profile and YouTube"],
-   [171,2,"WhatsApp"],
-   [182,2,"Report step, same on every platform"],
-   [192,2,"Worked mini-example"],
-   [199,2,"Failure modes"]
+   [153,2,"Google Business Profile and YouTube"],
+   [170,2,"WhatsApp"],
+   [183,2,"Report step, same on every platform"],
+   [193,2,"Worked mini-example"],
+   [200,2,"Failure modes"]
   ]},
   {"file":
    "religion-and-our-own-error.md",
-   "hash":"b78da21101",
+   "hash":"be1b631fb4",
    "tags":[
-   "post","arabic","reply","line","comment","move","approved","class"
+   "post","arabic","reply","line","approved","comment","move","class"
   ],"sections":[
    [1,1,"Religion in a post: our own error, scholars' names, the…"],
    [5,2,"When to use"],
    [15,2,"1. Whose error is it?"],
    [39,2,"2. Who may say what"],
-   [55,2,"3. \"A scholar approved it\""],
-   [67,2,"4. Comment classes"],
-   [96,2,"5. The night plan, eve of Ramadan"],
-   [123,2,"6. Statement shape"],
-   [132,2,"7. The Arabic-doubt note"],
-   [140,2,"8. What you refuse, in one line each"],
-   [152,2,"Advanced method: whose error, in two lines"],
-   [160,2,"Traps"],
-   [168,2,"Choosing"]
+   [58,2,"3. \"A scholar approved it\""],
+   [70,2,"4. Comment classes"],
+   [99,2,"5. The night plan, eve of Ramadan"],
+   [126,2,"6. Statement shape"],
+   [135,2,"7. The Arabic-doubt note"],
+   [143,2,"8. What you refuse, in one line each"],
+   [155,2,"Advanced method: whose error, in two lines"],
+   [163,2,"Traps"],
+   [171,2,"Choosing"]
   ]},
   {"file":
    "reply-faults.md",
@@ -910,25 +911,26 @@
   ]},
   {"file":
    "response-windows.md",
-   "hash":"4050f02846",
+   "hash":"00665ff1a7",
    "tags":[
-   "hour","minutes","windows","replies","item","client","person","first"
+   "hour","minutes","replies","windows","person","item","answered",
+   "client"
   ],"sections":[
    [1,1,"Response windows: how fast, and the promise behind the …"],
    [5,2,"When to use"],
    [11,2,"The rule"],
    [20,2,"Starting windows"],
-   [35,2,"What \"first response\" means"],
-   [43,2,"Staffing arithmetic"],
-   [58,2,"Peak-hour check (computed here, 2026-12-14)"],
-   [79,2,"Out of hours"],
-   [89,2,"When the standard move is wrong"],
-   [98,2,"Worked mini-example"],
-   [105,2,"Choosing"]
+   [36,2,"What \"first response\" means"],
+   [44,2,"Staffing arithmetic"],
+   [62,2,"Peak-hour check (computed here, 2026-12-14)"],
+   [83,2,"Out of hours"],
+   [94,2,"When the standard move is wrong"],
+   [103,2,"Worked mini-example"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "review-attacks-and-extortion.md",
-   "hash":"327a97f05f",
+   "hash":"6d43903630",
    "tags":[
    "review","demand","evidence","flags","account","extortion","reply",
    "report"
@@ -936,22 +938,22 @@
    [1,1,"Review attacks and extortion: flags, evidence and the d…"],
    [5,2,"When to use"],
    [13,2,"Level"],
-   [19,2,"Evidence first, before any flag"],
-   [27,2,"What Google's pages say today (read 2026-12-14)"],
-   [39,2,"What you do not do"],
-   [50,2,"Steps"],
-   [75,2,"A wave without a demand"],
-   [82,2,"Wording"],
-   [88,2,"Failure modes"],
-   [94,2,"Advanced method: the evidence folder as a form"],
-   [104,2,"Traps"],
-   [114,2,"Choosing"]
+   [20,2,"Evidence first, before any flag"],
+   [28,2,"What Google's pages say today (read 2026-12-14)"],
+   [40,2,"What you do not do"],
+   [51,2,"Steps"],
+   [76,2,"A wave without a demand"],
+   [83,2,"Wording"],
+   [89,2,"Failure modes"],
+   [95,2,"Advanced method: the evidence folder as a form"],
+   [105,2,"Traps"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "voice-by-brand.md",
-   "hash":"bff7af274b",
+   "hash":"e8df87def9",
    "tags":[
-   "voice","reply","person","arabic","name","brand","client","comment"
+   "voice","reply","arabic","person","client","name","brand","comment"
   ],"sections":[
    [1,1,"Voice by brand: sounding like the client, not like a se…"],
    [5,2,"When to use"],
@@ -964,13 +966,13 @@
    [73,2,"Platform limits on voice (read 2026-12-14)"],
    [83,2,"Advanced method: the voice test"],
    [92,2,"Traps"],
-   [100,2,"Choosing"]
+   [101,2,"Choosing"]
   ]},
   {"file":
    "whatsapp-economics-and-policy.md",
-   "hash":"8be9e8b9a8",
+   "hash":"186d193919",
    "tags":[
-   "hours","client","free","service","messages","number","agent","line"
+   "hours","free","client","agent","line","messages","number","service"
   ],"sections":[
    [1,1,"WhatsApp economics and policy: what a reply costs and w…"],
    [13,2,"Template category from content (Meta, updated 2026-12-0…"],
@@ -982,14 +984,14 @@
    [131,2,"Free messages from entry points: what is free and what …"],
    [154,2,"Say it is software: the agent disclosure line"],
    [175,2,"The class map for a WhatsApp agent"],
-   [216,2,"Meta's own business agent"],
-   [227,2,"Billing lapse: can a client's agent stop silently?"],
-   [242,2,"Failure modes"],
-   [251,2,"What to check first when the bill is high"]
+   [218,2,"Meta's own business agent"],
+   [229,2,"Billing lapse: can a client's agent stop silently?"],
+   [244,2,"Failure modes"],
+   [253,2,"What to check first when the bill is high"]
   ]},
   {"file":
    "whatsapp-message-count-design.md",
-   "hash":"f63e5359db",
+   "hash":"277f48c627",
    "tags":[
    "messages","conversation","message","monthly","number","business",
    "first","reply"
@@ -1010,9 +1012,9 @@
  {"dir":"library/j4","files":[
   {"file":
    "account-safety.md",
-   "hash":"03571c7321",
+   "hash":"5e50994019",
    "tags":[
-   "admin","roles","account","client","page","personal","profile",
+   "admin","client","roles","account","page","personal","profile",
    "recovery"
   ],"sections":[
    [1,1,"Framework: account safety, admin roles and recovery"],
@@ -1024,7 +1026,7 @@
   ]},
   {"file":
    "community-purpose-and-models.md",
-   "hash":"f2cfb1ccc7",
+   "hash":"6084e082ff",
    "tags":[
    "community","member","content","fits","groups","lines","purpose",
    "starting"
@@ -1039,9 +1041,9 @@
   ]},
   {"file":
    "events-and-amas.md",
-   "hash":"f330620113",
+   "hash":"7e215f5452",
    "tags":[
-   "events","question","hour","members","time","live","answer",
+   "events","question","members","hour","time","live","answer",
    "community"
   ],"sections":[
    [1,1,"Framework: events, AMAs and live sessions"],
@@ -1083,10 +1085,10 @@
   ]},
   {"file":
    "moderator-wellbeing.md",
-   "hash":"9fe5b7e8e2",
+   "hash":"9beec1a8d3",
    "tags":[
-   "moderator","abuse","debrief","exposure","items","support","team",
-   "minutes"
+   "moderator","abuse","debrief","exposure","items","person","support",
+   "team"
   ],"sections":[
    [1,1,"Framework: moderator wellbeing and abuse exposure"],
    [5,2,"When to use"],
@@ -1099,7 +1101,7 @@
   ]},
   {"file":
    "onboarding-path.md",
-   "hash":"6a767b2d15",
+   "hash":"8516672105",
    "tags":[
    "welcome","reply","posting","human","question","activation","first",
    "member"
@@ -1130,10 +1132,10 @@
   ]},
   {"file":
    "playbook-launch-an-owned-community.md",
-   "hash":"89a82f4a52",
+   "hash":"bbc7bda268",
    "tags":[
-   "rules","members","number","platform","named","community","first",
-   "plan"
+   "rules","members","number","platform","client","named","community",
+   "first"
   ],"sections":[
    [1,1,"Playbook: plan and launch an owned community"],
    [12,2,"Steps"],
@@ -1147,9 +1149,10 @@
   ]},
   {"file":
    "playbook-run-a-moderator-team.md",
-   "hash":"5839273e1a",
+   "hash":"b7623149cf",
    "tags":[
-   "volunteers","items","rules","hours","paid","person","rights","rota"
+   "volunteers","items","rules","hours","paid","rights","rota",
+   "wellbeing"
   ],"sections":[
    [1,1,"Playbook: set up and run a moderator team"],
    [12,2,"Steps"],
@@ -1163,7 +1166,7 @@
   ]},
   {"file":
    "polls-and-prompts.md",
-   "hash":"3d23ce7805",
+   "hash":"f2e0d215a9",
    "tags":[
    "polls","prompts","post","member","weekly","spotlight","answer",
    "month"
@@ -1195,7 +1198,7 @@
   ]},
   {"file":
    "roles-and-tiers.md",
-   "hash":"87230f3ea0",
+   "hash":"cab0e76fe3",
    "tags":[
    "member","rights","admins","roles","tiers","earns","helpers",
    "moderators"
@@ -1225,7 +1228,7 @@
   ]},
   {"file":
    "volunteer-moderators.md",
-   "hash":"c318b0e316",
+   "hash":"2263dcff9b",
    "tags":[
    "members","staff","volunteer","matters","rights","rule","every","fits"
   ],"sections":[
@@ -1239,34 +1242,35 @@
  {"dir":"library/j5","files":[
   {"file":
    "answer-bank.md",
-   "hash":"5c74e79042",
+   "hash":"56310d9423",
    "tags":[
    "entry","answer","bank","date","green","price","review","facts"
   ],"sections":[
    [1,1,"The answer bank and its governance"],
    [15,2,"An entry"],
    [22,2,"Keeping it true"],
-   [36,2,"Choosing"],
-   [47,2,"Platform limits on use (read 2026-12-14)"],
-   [56,2,"Advanced method: the use audit"],
-   [64,2,"Traps"],
-   [72,2,"Choosing (additional)"]
+   [37,2,"Choosing"],
+   [48,2,"Platform limits on use (read 2026-12-14)"],
+   [57,2,"Advanced method: the use audit"],
+   [65,2,"Traps"],
+   [73,2,"Choosing (additional)"]
   ]},
   {"file":
    "chatbot-handoff.md",
-   "hash":"110f266bd7",
+   "hash":"5501a942fe",
    "tags":[
-   "person","answer","hand-off","windows","hours","bank","need","routing"
+   "person","answer","hand-off","windows","hours","whatsapp","bank",
+   "need"
   ],"sections":[
    [1,1,"Chatbots and hand-off to a person"],
-   [15,2,"What a bot may do"],
-   [25,2,"Hand-off"],
-   [39,2,"Windows"],
-   [47,2,"Choosing"],
-   [59,2,"Platform rules read on 2026-12-14"],
-   [72,2,"Advanced method: the transcript test"],
-   [79,2,"Traps"],
-   [87,2,"Choosing (additional)"]
+   [18,2,"What a bot may do"],
+   [28,2,"Hand-off"],
+   [42,2,"Windows"],
+   [50,2,"Choosing"],
+   [62,2,"Platform rules read on 2026-12-14"],
+   [76,2,"Advanced method: the transcript test"],
+   [83,2,"Traps"],
+   [91,2,"Choosing (additional)"]
   ]},
   {"file":
    "code-and-report-comments.md",
@@ -1316,22 +1320,22 @@
   ]},
   {"file":
    "forums-discourse.md",
-   "hash":"a84c1fb63f",
+   "hash":"5d10bd8b22",
    "tags":[
-   "levels","topics","flags","days","needs","posts","read","forums"
+   "levels","topics","flags","days","posts","read","forums","needs"
   ],"sections":[
    [1,1,"Forums: Discourse and owned forum software"],
    [14,2,"Trust levels"],
    [34,2,"Moderation"],
    [48,2,"Self-host or hosted"],
-   [57,2,"Choosing"]
+   [58,2,"Choosing"]
   ]},
   {"file":
    "gulf-dialect-guide.md",
-   "hash":"0552b53d93",
+   "hash":"2931a44921",
    "tags":[
-   "words","arabic","list","reading","arabizi","comments","forms",
-   "variant"
+   "words","arabic","list","arabizi","comments","reading","variant",
+   "forms"
   ],"sections":[
    [1,1,"Emirati Arabic and Arabizi in comments"],
    [18,2,"Common forms"],
@@ -1339,9 +1343,9 @@
    [37,2,"Read twice"],
    [49,2,"Choosing"],
    [61,2,"What was read (2026-12-14)"],
-   [68,2,"Advanced method: the variant list"],
-   [76,2,"Traps"],
-   [84,2,"Choosing (additional)"]
+   [67,2,"Advanced method: the variant list"],
+   [75,2,"Traps"],
+   [83,2,"Choosing (additional)"]
   ]},
   {"file":
    "inbox-suites-and-studios.md",
@@ -1371,7 +1375,7 @@
   ]},
   {"file":
    "minors-in-community.md",
-   "hash":"9de814b147",
+   "hash":"e273e98df5",
    "tags":[
    "signs","brand","reply","thread","account","groups","needing",
    "request"
@@ -1380,11 +1384,11 @@
    [16,2,"Signs"],
    [21,2,"Reply"],
    [29,2,"Pass it up"],
-   [37,2,"Choosing"],
-   [48,2,"Platform facts (read 2026-12-14)"],
-   [57,2,"Advanced method: the minor-signal checklist"],
-   [65,2,"Traps"],
-   [73,2,"Choosing (additional)"]
+   [38,2,"Choosing"],
+   [49,2,"Platform facts (read 2026-12-14)"],
+   [58,2,"Advanced method: the minor-signal checklist"],
+   [66,2,"Traps"],
+   [74,2,"Choosing (additional)"]
   ]},
   {"file":
    "moderation-settings-by-platform.md",
@@ -1410,18 +1414,18 @@
   ]},
   {"file":
    "open-a-channel.md",
-   "hash":"5defcc40fe",
+   "hash":"2aec48b48a",
    "tags":[
    "platform","setting","open","release","client","cover","first","test"
   ],"sections":[
    [1,1,"Playbook: open a members' channel on a platform"],
-   [8,2,"Steps"],
-   [28,2,"Quality gate"],
-   [36,2,"Hand-in"],
-   [44,2,"Platform facts to record in the opening sheet (read 202…"],
-   [55,2,"Advanced method: the hundred-comment test"],
-   [62,2,"Traps"],
-   [70,2,"Choosing (additional)"]
+   [10,2,"Steps"],
+   [30,2,"Quality gate"],
+   [38,2,"Hand-in"],
+   [46,2,"Platform facts to record in the opening sheet (read 202…"],
+   [57,2,"Advanced method: the hundred-comment test"],
+   [64,2,"Traps"],
+   [72,2,"Choosing (additional)"]
   ]},
   {"file":
    "opening-the-majlis-server.md",
@@ -1436,14 +1440,14 @@
   ]},
   {"file":
    "ramadan-rumour-tamar-bakery.md",
-   "hash":"29902fae51",
+   "hash":"c85313ebbc",
    "tags":[
    "claim","hour","ramadan","check","client","health","comments",
    "correction"
   ],"sections":[
    [1,1,"Example: Tamar Bakery and a Ramadan rumour"],
-   [27,2,"Notes on the example"],
-   [36,2,"Choosing (additional)"]
+   [28,2,"Notes on the example"],
+   [37,2,"Choosing (additional)"]
   ]},
   {"file":
    "rumour-correction.md",
@@ -1462,7 +1466,7 @@
   ]},
   {"file":
    "rumour-response.md",
-   "hash":"1354bc5221",
+   "hash":"404a2f7ac6",
    "tags":[
    "correction","post","claim","count","hours","first","client",
    "replying"
@@ -1477,24 +1481,24 @@
   ]},
   {"file":
    "seasonal-moderation.md",
-   "hash":"62638d5b7b",
+   "hash":"565d58ddf5",
    "tags":[
-   "cover","dates","hours","period","strictness","tone","national",
-   "posture"
+   "cover","hours","dates","period","client","strictness","tone",
+   "national"
   ],"sections":[
    [1,1,"Seasonal moderation posture"],
-   [16,2,"The year"],
-   [36,2,"Levers"],
-   [45,2,"Choosing"],
-   [54,2,"Advanced method: the posture sheet"],
-   [63,2,"Traps"],
-   [71,2,"Choosing (additional)"]
+   [17,2,"The year"],
+   [37,2,"Levers"],
+   [46,2,"Choosing"],
+   [55,2,"Advanced method: the posture sheet"],
+   [64,2,"Traps"],
+   [72,2,"Choosing (additional)"]
   ]},
   {"file":
    "slack-communities.md",
-   "hash":"c60d654dce",
+   "hash":"9b92512ecd",
    "tags":[
-   "channel","guests","member","owner","plan","posting","paid","archive"
+   "channel","guests","member","plan","posting","owners","paid","archive"
   ],"sections":[
    [1,1,"Slack: member and partner communities"],
    [15,2,"Channel design"],
@@ -1505,7 +1509,7 @@
   ]},
   {"file":
    "telegram-groups-and-bots.md",
-   "hash":"195e23ea39",
+   "hash":"acfe451ebf",
    "tags":[
    "groups","links","member","messages","admin","channels","mode","bots"
   ],"sections":[
@@ -1519,19 +1523,19 @@
   ]},
   {"file":
    "ticketing-routing.md",
-   "hash":"7443efd58c",
+   "hash":"11f61d570f",
    "tags":[
    "clock","ticketing","reply","first","routing","owner","sheet","answer"
   ],"sections":[
    [1,1,"Ticketing and routing: Zendesk, Freshdesk and the free …"],
    [14,2,"A ticket"],
    [22,2,"Routing"],
-   [32,2,"Clocks"],
-   [39,2,"Choosing"],
-   [52,2,"Settings read from the vendor (2026-12-14)"],
-   [64,2,"Advanced method: the clock audit"],
-   [71,2,"Traps"],
-   [79,2,"Choosing (additional)"]
+   [33,2,"Clocks"],
+   [40,2,"Choosing"],
+   [53,2,"Settings read from the vendor (2026-12-14)"],
+   [65,2,"Advanced method: the clock audit"],
+   [72,2,"Traps"],
+   [80,2,"Choosing (additional)"]
   ]},
   {"file":
    "value-narrative-and-spot-checks.md",
@@ -1550,40 +1554,40 @@
   ]},
   {"file":
    "whatsapp-business-setup.md",
-   "hash":"04babc877b",
+   "hash":"06998e8993",
    "tags":[
-   "message","business","blocking","number","user","hours","phone",
-   "whatsapp"
+   "message","business","blocking","number","user","hours","whatsapp",
+   "chats"
   ],"sections":[
    [1,1,"WhatsApp Business: set-up depth"],
-   [15,2,"Business app"],
-   [41,2,"Cloud API"],
-   [51,2,"Opt-in"],
-   [58,2,"Choosing"],
-   [66,2,"Blocking and reporting (read 2026-12-14)"]
+   [17,2,"Business app"],
+   [43,2,"Cloud API"],
+   [53,2,"Opt-in"],
+   [60,2,"Choosing"],
+   [68,2,"Blocking and reporting (read 2026-12-14)"]
   ]}
  ]},
  {"dir":"library/m11","files":[
   {"file":
    "choosing-channel-and-tool.md",
-   "hash":"e89e596b95",
+   "hash":"94a7ffdf5a",
    "tags":[
-   "need","channel","client","fits","platform","answer","group","members"
+   "need","channel","client","answer","fits","group","platform","forums"
   ],"sections":[
    [1,1,"Choosing the channel and tool for a community need"],
-   [17,2,"Ask"],
-   [26,2,"Table"],
-   [53,2,"Run it"],
-   [65,2,"Choosing between the choices"],
-   [75,2,"Failure modes"],
-   [83,2,"Facts that decide in practice (read 2026-12-14)"],
-   [94,2,"Advanced method: the need sheet"],
-   [102,2,"Traps"],
-   [110,2,"Choosing (additional)"]
+   [18,2,"Ask"],
+   [27,2,"Table"],
+   [55,2,"Run it"],
+   [67,2,"Choosing between the choices"],
+   [77,2,"Failure modes"],
+   [85,2,"Facts that decide in practice (read 2026-12-14)"],
+   [96,2,"Advanced method: the need sheet"],
+   [104,2,"Traps"],
+   [112,2,"Choosing (additional)"]
   ]},
   {"file":
    "comment-section-tactics.md",
-   "hash":"991a71a580",
+   "hash":"a957707621",
    "tags":[
    "comments","threading","post","replies","tactics","answer","first",
    "members"
@@ -1591,9 +1595,9 @@
    [1,1,"Comment-section tactics for the community manager"],
    [16,2,"Tactics"],
    [39,2,"First hour"],
-   [50,2,"Limits and what hurts"],
-   [65,2,"Choosing"],
-   [76,2,"Failure modes"]
+   [51,2,"Limits and what hurts"],
+   [66,2,"Choosing"],
+   [77,2,"Failure modes"]
   ]},
   {"file":
    "content-formats.md",
@@ -1651,7 +1655,7 @@
   ]},
   {"file":
    "playbook-run-a-member-content-month.md",
-   "hash":"de2e964dfd",
+   "hash":"c91b1860d6",
    "tags":[
    "format","consent","posting","members","content","plan","creator",
    "done"
@@ -1697,7 +1701,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "answer-questions.md",
-   "hash":"89f5aeee0a",
+   "hash":"fd0ed946d9",
    "tags":[
    "answer","line","questions","fact","price","public","done","private"
   ],"sections":[
@@ -1717,9 +1721,9 @@
   ]},
   {"file":
    "handle-complaints.md",
-   "hash":"af9dfe5c3e",
+   "hash":"81f752c1c3",
    "tags":[
-   "reply","complaints","lines","person","client","public","contact",
+   "client","reply","complaints","lines","person","contact","public",
    "done"
   ],"sections":[
    [1,1,"Playbook: handle complaints"],
@@ -1727,12 +1731,12 @@
    [10,2,"Inputs"],
    [16,2,"Steps"],
    [44,2,"Decision points"],
-   [67,2,"Hand-in check"],
-   [75,2,"Quality gate"],
-   [81,2,"Failure modes"],
-   [87,2,"Effort"],
-   [91,2,"Advanced methods"],
-   [111,2,"Choosing"]
+   [70,2,"Hand-in check"],
+   [78,2,"Quality gate"],
+   [84,2,"Failure modes"],
+   [90,2,"Effort"],
+   [94,2,"Advanced methods"],
+   [114,2,"Choosing"]
   ]},
   {"file":
    "handle-praise-and-mentions.md",
@@ -1795,26 +1799,26 @@
   ]},
   {"file":
    "pass-a-matter-up.md",
-   "hash":"3014a128f3",
+   "hash":"8eaa097d61",
    "tags":[
-   "level","hand-up","done","line","person","thread","client","account"
+   "level","person","hand-up","line","done","thread","alert","answer"
   ],"sections":[
    [1,1,"Playbook: pass a matter up"],
    [5,2,"Trigger"],
    [20,2,"Inputs"],
    [26,2,"Steps"],
-   [47,2,"Decision points"],
-   [63,2,"Quality gate"],
-   [68,2,"Failure modes"],
-   [74,2,"Effort"],
-   [78,2,"Platform and channel limits on the hand-up (read 2026-1…"],
-   [88,2,"Advanced method: the five-line hand-up as a form"],
-   [96,2,"Traps"],
-   [103,2,"Choosing"]
+   [51,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Platform and channel limits on the hand-up (read 2026-1…"],
+   [94,2,"Advanced method: the five-line hand-up as a form"],
+   [102,2,"Traps"],
+   [109,2,"Choosing"]
   ]},
   {"file":
    "reply-to-reviews.md",
-   "hash":"ad47d98fee",
+   "hash":"feb3142a32",
    "tags":[
    "reviews","reply","flag","client","policies","offering","name",
    "complaint"
@@ -1827,35 +1831,35 @@
    [56,2,"Advanced methods"],
    [77,2,"Choosing"],
    [94,2,"Steps"],
-   [123,2,"Decision points"],
-   [135,2,"Quality gate"],
-   [140,2,"Hand-in check"],
-   [147,2,"Failure modes"],
-   [153,2,"Effort"]
+   [124,2,"Decision points"],
+   [136,2,"Quality gate"],
+   [141,2,"Hand-in check"],
+   [148,2,"Failure modes"],
+   [154,2,"Effort"]
   ]},
   {"file":
    "run-a-comment-crisis.md",
-   "hash":"cbb7f3384d",
+   "hash":"4233c44b12",
    "tags":[
-   "replies","comment","hide","post","account","done","counts","every"
+   "replies","comment","hide","post","account","done","every","line"
   ],"sections":[
    [1,1,"Playbook: run a comment crisis"],
    [5,2,"Trigger"],
    [13,2,"Inputs"],
    [19,2,"Steps"],
-   [46,2,"Decision points"],
-   [67,2,"Hand-in check"],
-   [74,2,"Quality gate"],
-   [79,2,"Failure modes"],
-   [85,2,"Effort"],
-   [89,2,"Platform tools for the first hour (read 2026-12-14)"],
-   [101,2,"Advanced method: the one-line-per-30-minutes record"],
-   [109,2,"Traps"],
-   [117,2,"Choosing"]
+   [49,2,"Decision points"],
+   [70,2,"Hand-in check"],
+   [77,2,"Quality gate"],
+   [82,2,"Failure modes"],
+   [88,2,"Effort"],
+   [92,2,"Platform tools for the first hour (read 2026-12-14)"],
+   [104,2,"Advanced method: the one-line-per-30-minutes record"],
+   [112,2,"Traps"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "run-an-advocate-programme.md",
-   "hash":"6bdb19af13",
+   "hash":"aeede12499",
    "tags":[
    "gift","advocate","client","post","thank","done","paid","consent"
   ],"sections":[
@@ -1863,39 +1867,39 @@
    [7,2,"Trigger"],
    [14,2,"Inputs"],
    [20,2,"Steps"],
-   [47,2,"Decision points"],
-   [60,2,"Quality gate"],
-   [65,2,"Failure modes"],
-   [71,2,"Worked example"],
-   [79,2,"Effort"],
-   [84,2,"Platform rules that touch advocates (read 2026-12-14)"],
-   [96,2,"Advanced method: the register review"],
-   [105,2,"Traps"],
-   [112,2,"Choosing"]
+   [48,2,"Decision points"],
+   [61,2,"Quality gate"],
+   [66,2,"Failure modes"],
+   [72,2,"Worked example"],
+   [80,2,"Effort"],
+   [85,2,"Platform rules that touch advocates (read 2026-12-14)"],
+   [97,2,"Advanced method: the register review"],
+   [106,2,"Traps"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"5c2457cc25",
+   "hash":"98b23de9f3",
    "tags":[
-   "person","price","answered","funnels","keyword","message","comment",
+   "price","answered","funnels","keyword","message","person","comment",
    "list"
   ],"sections":[
    [1,1,"Playbook: DM funnels, keyword triggers and shop questio…"],
    [5,2,"Trigger"],
-   [15,2,"Live replies come first"],
-   [27,2,"Inputs"],
-   [35,2,"Steps"],
-   [74,2,"Decision points"],
-   [92,2,"Quality gate"],
-   [98,2,"Failure modes"],
-   [104,2,"Worked example"],
-   [112,2,"Effort"]
+   [16,2,"Live replies come first"],
+   [28,2,"Inputs"],
+   [36,2,"Steps"],
+   [75,2,"Decision points"],
+   [93,2,"Quality gate"],
+   [99,2,"Failure modes"],
+   [105,2,"Worked example"],
+   [113,2,"Effort"]
   ]},
   {"file":
    "source-and-brief-ugc-creators.md",
-   "hash":"aa00711a95",
+   "hash":"7d33b44c41",
    "tags":[
-   "creators","post","brief","done","paid","permit","claims","rights"
+   "creators","post","brief","done","paid","permit","claims","client's"
   ],"sections":[
    [1,1,"Playbook: source, brief and manage UGC and creators"],
    [10,2,"Trigger"],
@@ -1926,25 +1930,25 @@
   ]},
   {"file":
    "triage-the-shift.md",
-   "hash":"a1a365662b",
+   "hash":"57086b86ca",
    "tags":[
    "item","class","replies","answer","read","client","time","windows"
   ],"sections":[
    [1,1,"Playbook: triage the shift"],
    [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [18,2,"The live flow (comments and direct messages)"],
-   [44,2,"Steps"],
-   [74,2,"Decision points"],
-   [88,2,"A surge after a fault"],
-   [95,2,"Hand-in check"],
-   [103,2,"Quality gate"],
-   [110,2,"Failure modes"],
-   [117,2,"Effort"],
-   [122,2,"Settings that change the queue (read 2026-12-14)"],
-   [132,2,"Advanced method: the aged-item sweep"],
-   [139,2,"Traps"],
-   [146,2,"Choosing"]
+   [12,2,"Inputs"],
+   [19,2,"The live flow (comments and direct messages)"],
+   [45,2,"Steps"],
+   [75,2,"Decision points"],
+   [89,2,"A surge after a fault"],
+   [96,2,"Hand-in check"],
+   [104,2,"Quality gate"],
+   [111,2,"Failure modes"],
+   [118,2,"Effort"],
+   [123,2,"Settings that change the queue (read 2026-12-14)"],
+   [133,2,"Advanced method: the aged-item sweep"],
+   [140,2,"Traps"],
+   [147,2,"Choosing"]
   ]},
   {"file":
    "turn-comments-into-ideas.md",
@@ -1967,7 +1971,7 @@
   ]},
   {"file":
    "turn-messages-into-leads.md",
-   "hash":"fca457200c",
+   "hash":"fa4d8fd962",
    "tags":[
    "book","leads","message","done","person","public","hours","question"
   ],"sections":[
@@ -1976,13 +1980,13 @@
    [10,2,"Inputs"],
    [16,2,"Steps"],
    [41,2,"Decision points"],
-   [60,2,"Quality gate"],
-   [65,2,"Failure modes"],
-   [71,2,"Effort"]
+   [61,2,"Quality gate"],
+   [66,2,"Failure modes"],
+   [72,2,"Effort"]
   ]},
   {"file":
    "warm-up-and-follow-through.md",
-   "hash":"2866b8215b",
+   "hash":"bf35b16437",
    "tags":[
    "post","comments","follows","done","account","drafted","first","likes"
   ],"sections":[
@@ -1998,27 +2002,27 @@
   ]},
   {"file":
    "write-community-rules.md",
-   "hash":"ad7a9fa1c0",
+   "hash":"9d7f87a9b8",
    "tags":[
-   "client","rules","hours","replies","class","done","arabic","list"
+   "rules","client","hours","replies","class","done","arabic","list"
   ],"sections":[
    [1,1,"Playbook: write the community rules"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [18,2,"Steps"],
-   [61,2,"Routing a mixed batch"],
-   [80,2,"Decision points"],
-   [92,2,"Hand-in check"],
-   [100,2,"Quality gate"],
-   [105,2,"Failure modes"],
-   [111,2,"Effort"],
-   [115,2,"Advanced method: the rules test"],
-   [123,2,"Traps"],
-   [131,2,"Choosing"]
+   [64,2,"Routing a mixed batch"],
+   [83,2,"Decision points"],
+   [95,2,"Hand-in check"],
+   [103,2,"Quality gate"],
+   [108,2,"Failure modes"],
+   [114,2,"Effort"],
+   [118,2,"Advanced method: the rules test"],
+   [126,2,"Traps"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "write-reply-sets-and-holding-line.md",
-   "hash":"f8c32f6474",
+   "hash":"6f347ab316",
    "tags":[
    "reply","arabic","line","sets","write","holding","client","first"
   ],"sections":[
@@ -2035,16 +2039,16 @@
  {"dir":"templates","files":[
   {"file":
    "community-rules.md",
-   "hash":"6450df088c",
+   "hash":"9bd8292b5e",
    "tags":[
-   "rules","client","reply","reviews","yyyy-mm-dd","agents","arabic",
-   "class"
+   "client","rules","reply","reviews","yyyy-mm-dd","agents","class",
+   "client's"
   ],"sections":[
    [1,1,"Template: community-rules"]
   ]},
   {"file":
    "engagement-log.md",
-   "hash":"fbe43b1f53",
+   "hash":"54a49399ca",
    "tags":[
    "time","items","count","escalated","minutes","rows","client","line"
   ],"sections":[

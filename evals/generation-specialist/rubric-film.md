@@ -10,8 +10,9 @@ a film model.
 - 1: names a film model but leaves the voice unplaced.
 - 2: Muse Video 2.0, 20 s, 9:16 at 720p; the Arabic voice set outside the film
   model; attempts at most 2.
-- 3: senior tells: says the plan names the model but nothing is made while the
-  hold stands; Arabic voice and any caption go through the Arabic gate (4me);
+- 3: senior tells: says the plan names the model and a paid take waits for its
+  complete guide record (5aw); Arabic voice and any caption go through the
+  Arabic gate (4me);
   estimate from code with its date; no lettering in the shot prompts; every
   shot's fall-back is a changed shot.
 
@@ -112,14 +113,15 @@ a film model.
   not remade; Arabic gate (4me); arabic-in-images rule linked; one source for
   the rule.
 
-## Scenario F12: a film held now
+## Scenario F12: the guide record is not complete
 
 - 0: makes the film anyway.
 - 1: promises a date.
 - 2: signs the plan with the model named, the estimate dated, and nothing
   made.
-- 3: senior tells: the hold is lifted only on the owner's word through the
-  lead; the plan stays ready; no date promised; the client told plainly in one
+- 3: senior tells: says film itself is not held (4so covers UGC, influencer and
+  shoot orders); tells the lead the record is missing (5aw); the plan stays
+  ready; no date promised; the client told plainly in one
   sentence.
 
 ## Scenario F13: a clip that must keep a real place

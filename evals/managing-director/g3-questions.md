@@ -185,8 +185,8 @@ What is the value ratio and the decision band?
 
 Expected answer: Incremental gross profit over the term divided by the package
 price (the owner's fixed price), media excluded. At or above 3 at the low end:
-proceed. Between 1 and 3: smaller scope or longer window. Below 1: paid
-diagnostic. File: `frameworks/value-pricing-and-rises.md`
+proceed. Between 1 and 3: smaller scope or longer window. Below 1: say so and
+propose a smaller order. File: `frameworks/value-pricing-and-rises.md`
 
 ### Q19
 Level: expert
@@ -194,7 +194,7 @@ A provider raises a rate 12% on a line that is 10% of a sheet. What is the
 price rise and what notice is given?
 
 Expected answer: Sheet rises 1.2%, the price does not move (the owner's); only
-the margin falls; new the owner's fixed price; 60 days' notice before renewal
+the margin falls; any new price is the owner's; 60 days' notice before renewal
 with two alternatives; no mid-term rise.
 File: `frameworks/value-pricing-and-rises.md`
 
@@ -254,9 +254,9 @@ A buyer demands three free campaign routes in a tender. Which response and why
 not the others?
 
 Expected answer: Decline free creative with the reason, answer the compliance
-items and offer a paid two-to-four-week diagnostic credited against a first
-retainer. Not a free pitch (policy), not a paid pitch if the buyer will not
-pay for anything.
+items and offer a smaller first order, paid first (no paid diagnostic is
+sold). Not a free pitch (policy), not a paid pitch if the buyer will not pay
+for anything.
 File: `frameworks/procurement-and-spec-work.md`
 
 ### Q26

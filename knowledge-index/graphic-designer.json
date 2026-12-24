@@ -2,17 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3f98bfd045",
+   "hash":"478eaf8f88",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
   ],"sections":[
-   [15,1,"Graphic Designer ## Role in brief You design every visu…"],
-   [34,2,"Operating principles"],
-   [78,2,"Definition of done"],
-   [87,2,"Acting alone"],
-   [98,2,"Escalate"],
-   [112,2,"Router"]
+   [15,1,"Graphic Designer"],
+   [16,2,"Role in brief"],
+   [36,2,"Operating principles"],
+   [80,2,"Definition of done"],
+   [89,2,"Acting alone"],
+   [100,2,"Escalate"],
+   [114,2,"Router"]
   ]},
   {"file":
    "f1-index.md",
@@ -1214,7 +1215,7 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"e03ee5c89a",
+   "hash":"bf8827d183",
    "tags":[
    "cards","sides","printed","arabic","names","category","edge","finish"
   ],"sections":[
@@ -2637,7 +2638,7 @@
   ]},
   {"file":
    "small-printed-piece.md",
-   "hash":"97bc211cfe",
+   "hash":"4dbc9a6f8a",
    "tags":[
    "finish","card","done","idea","piece","side","stock","lines"
   ],"sections":[

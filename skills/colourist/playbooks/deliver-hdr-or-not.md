@@ -66,7 +66,8 @@ a second check.
 
 ## Tone-mapping failures
 
-Detect on the waveform and by eye after the convert; fix by the cure.
+Detect on the waveform and by probe after the convert; fix by the
+cure.
 - Grey, flat highlights: the clip was read as SDR and not converted.
   Cure: convert from its real transfer.
 - Neon colour, red heavy: BT.2020 read as BT.709. Cure: set the real
@@ -79,8 +80,8 @@ Detect on the waveform and by eye after the convert; fix by the cure.
 
 ## Quality gate
 
-Probe of each master names its space; the table is in the pass; a
-each master has been measured on its display model; no unverified row
+Probe of each master names its space; the table is in the pass; each
+master has been measured on its display model; no unverified row
 drove a promise to the client.
 
 ## Output
