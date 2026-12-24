@@ -273,3 +273,14 @@ not edited. Faults to mend at source:
   word that no campaign is sold. Added a head note. Why: 4wz, 4uf.
 - Same file M13: "shows the client every day". Now the live ads dashboard.
 - Same file M16: "the country's own" weekend. Now the UAE's. Why: 4fq.
+- docs/standards/skill-matrix-marketing-strategist.md: linked
+  `docs/assessment/audit-49/growth.md`, not there. Removed.
+- Same file: no word on what is not sold. Added a head note. Why: settled
+  exceptions (strategy, naming), 4vi, 4so.
+- Same file MS11: "Gulf audiences". Now UAE. Why: 4fq.
+- Same file MS20: "meeting craft", "hard rooms". Now written objections. Why:
+  no meeting or call. Packs: `frameworks/meeting-craft.md`,
+  `playbooks/naming.md`, `frameworks/creator-programme.md`,
+  `offline-and-earned-media.md` in `skills/marketing-strategist/` to check.
+- Same file MS02: names "engine market-sizing figures tests" though its own
+  Gap says they do not exist. Code or the line to be settled by the lead.
