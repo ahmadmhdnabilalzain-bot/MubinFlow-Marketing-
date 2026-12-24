@@ -32,9 +32,11 @@ export async function writePage(ctx, f, name, englishOnlyNow = false) {
   // answers kept before pages had their own facts are still found (`was`)
   const { productFacts: _own, ...was } = f;
   const spec = { role: ROLE, system: RULES, facts: pageFacts(f, name), was };
+  // the run's pages, when there are several: see `sharedStable`
+  const shared = ctx.run && { shared: ctx.run.map((p) => englishTask(p, f)) };
   if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
-  const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
-    task: englishTask(name, f) }, englishFaults(name, f));
+  const en = await seatRepaired(ctx, { ...spec, ...shared,
+    step: `${step}-en`, task: englishTask(name, f) }, englishFaults(name, f));
   // pages written in turn are English; Arabic waits its own gate
   if (englishOnlyNow || !wants(f, 'ar')) return { name, en };
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
@@ -167,6 +169,7 @@ export async function websiteCopy(order, given, seats) {
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
   const wanted = f.pages.filter((p) => !missingLegal(f, p));
+  ctx.run = wanted.filter((p) => !LEGAL.test(p));
   const done = await Promise.allSettled(wanted.map((p) =>
     (LEGAL.test(p) ? legalGroup : writePage)(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');

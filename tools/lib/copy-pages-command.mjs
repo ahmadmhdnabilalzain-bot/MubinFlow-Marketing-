@@ -65,6 +65,7 @@ export async function copyPagesCommand(orderFile, opts, io) {
   gateRecords: new Set() };
   const { f } = await copyFacts(ctx, order, facts);
   const out = path.join(dirOf(orderFile), 'docs', 'website-copy-pages.json');
+  ctx.run = names;
   await writeInTurn(names, (n) => writePage(ctx, f, n, true), out);
   console.log(`WRITTEN ${names.length} pages: ${out}`);
 }
