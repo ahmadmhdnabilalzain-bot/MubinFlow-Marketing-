@@ -105,8 +105,11 @@ export function colourFaults(r) {
   const hexes = new Set([r.ground, ...r.lines.map((l) => l.hex),
     ...r.boxes.flatMap((b) => (b.hex ? [b.hex] : []))]
     .map((h) => h.toLowerCase()));
-  if (hexes.size > 2) out.push(fault(76, 'colours', `${hexes.size} colours `
-    + `on one face (${[...hexes].join(' ')})`));
+  const logo = new Set(r.boxes.filter((b) => b.role === 'logo' && b.hex)
+    .map((b) => b.hex.toLowerCase()));
+  const own = [...hexes].filter((h) => !logo.has(h));
+  if (own.length > 2) out.push(fault(76, 'colours', `${own.length} colours `
+    + `on one face (${own.join(' ')})`));
   for (const h of hexes) {
     if (['#ff0000', '#0000ff', '#00ff00'].includes(h)) {
       out.push(fault(80, 'default-colour', `${h} off `

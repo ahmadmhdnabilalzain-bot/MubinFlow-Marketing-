@@ -36,12 +36,11 @@ test('the tree as it stands is current', { timeout: 120_000 }, () => {
   assert.equal(line(stale()), 'generated text is current');
 });
 
-test('a refused wording is never ingested for real', () => {
+test('the changed files are recorded by one batch; a refusal fails', () => {
   const calls = [];
-  const run = (...a) => { calls.push(a); return a.includes('--dry-run') ? 1
-    : 0; };
-  assert.equal(record('.', run, [{ file: 'a.md', service: 'website',
-    segment: 'craft' }]), 1);
-  assert.deepEqual(calls.filter((c) => c[0] === 'ingest').map((c) =>
-    c.at(-1)), ['--dry-run']);
+  const run = (...a) => { calls.push(a[0]); return a[0] === 'ingest-changed'
+    ? 1 : 0; };
+  const file = { file: 'a.md', service: 'website', segment: 'craft' };
+  assert.equal(record('.', run, [file, { ...file, file: 'b.md' }]), 1);
+  assert.deepEqual(calls, ['ingest-generated', 'ingest-changed']);
 });

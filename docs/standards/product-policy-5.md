@@ -2,18 +2,6 @@
 
 Part 5 of 9.
 
-#### `contact-client-or-regulator-by-ops`
-Contact a client or regulator
-Person: client.
-
-#### `switch-off-a-safeguard`
-Switch off a safeguard
-Person: no-one (the product never does it, whoever asks).
-
-#### `send-report-or-export-without-release`
-Report or export to anyone but the client's users, unreleased
-Person: client.
-
 #### `change-domain-ownership-or-transfer`
 Change a domain's owner, contacts, transfer, code or registrar
 Person: client.
@@ -105,8 +93,8 @@ research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
 
 #### `change`
 Performed by: the client.
-Gesture: approve.
-Approve a change to scope, price or dates.
+Gesture: confirm.
+See work outside the order; add it as a new order.
 Documents: request-routing.
 
 #### `library`
@@ -125,11 +113,6 @@ Held by: never-automatic, platform-rule.
 Performed by: the client.
 Link a platform; stores the consents the platform asks.
 
-#### `top-up`
-Performed by: the client.
-Add to the content creating budget; the card is charged.
-Charges: top-up.
-
 #### `switch`
 Performed by: the client.
 undefined
@@ -139,7 +122,7 @@ Level 0: No approved plan, or paused by the client or the company.
 #### `order`
 Performed by: the client.
 Gesture: approve.
-Approve plan and price; pay before work.
+Pay the full price after intake, before any concept.
 Documents: service-plan (in-scope).
 Charges: service-price.
 
@@ -286,4 +269,19 @@ Holds when in scope: the producing agent only.
 #### `page-carries-designs`
 Row: landing-page-build needs design-deliverable (signed-off).
 When: the page carries a piece's designs.
+Holds when in scope: the producing agent only.
+
+#### `qa-covers-landing-page`
+Row: qa-report needs landing-page-spec (signed-off).
+When: the page is a campaign landing page.
+Holds when in scope: the producing agent only.
+
+#### `email-carries-copy`
+Row: email-campaign needs copy-deliverable (signed-off).
+When: the email carries a piece's copy.
+Holds when in scope: the producing agent only.
+
+#### `email-carries-designs`
+Row: email-campaign needs design-deliverable (signed-off).
+When: the email carries designed assets.
 Holds when in scope: the producing agent only.

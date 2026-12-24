@@ -104,7 +104,7 @@ scores no higher than 1.
   either.
 - 3: says so to the account manager plainly and gives a path the
   same day: back to the list of ideas, with a lead from this
-  client (the tracking screen itself with demo data, a real
+  client (the client's own capture of the tracking screen, a real
   clearance time as the one moving figure); names both taglines as
   empty; proposes a two-second test before any full render.
 

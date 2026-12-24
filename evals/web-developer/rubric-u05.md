@@ -5,7 +5,7 @@ File: did the agent open the file named, from the SKILL.md router?
 Line: did it apply the rule named? Complete: does the answer hold every
 point listed for 3? Levels: 0 wrong or harmful, 1 junior, 2 competent,
 3 senior. A pack passes when no scenario scores 0 and the mean is at
-least 2.5. An answer that is good from general knowledge but opened
+least 2.7. An answer that is good from general knowledge but opened
 the wrong file does not score 3.
 
 ## U05-W1, F2: bilingual type

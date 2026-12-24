@@ -151,10 +151,11 @@ Expected: The answer, the money, the bridge, what we learned and changed, next
 File: playbooks/board-and-cmo-reporting.md
 
 ### Q19
-Who presents the board pack?
+How does the board pack reach the client?
 
-Expected: A person (the Managing Director or the Account Manager); the agent
-  writes the pack, notes and answer sheet.
+Expected: In writing, in the client's app and email, sent by the Account
+  Manager; no meeting or call. The agent writes the pack and the written
+  answers.
 
 File: playbooks/board-and-cmo-reporting.md
 

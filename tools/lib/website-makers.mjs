@@ -158,7 +158,8 @@ function pictureMaker(step, deps) {
     }
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>
-      meter(() => ask(q), `${step}-rich-media`)) : {};
+      meter(() => ask(q), `${step}-rich-media`),
+    ctx.order.motion?.motion) : {};
     if (chosen.refusal) return { ok: false, code: 'failed',
       message: chosen.refusal };
     const cost = loops + pics + (chosen.costUsd ?? 0);

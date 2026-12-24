@@ -129,11 +129,10 @@ What are the truth rules for screens in an animation, and how is a secret
 removed?
 
 Expected answer: Labels and figures exact; demo data only; nothing secret or
-personal in any frame; the rebuilt screen true to the product (unreleased
-features marked illustrative); do not cut out waiting when the piece claims
-speed. Remove a secret at the source (rebuild or recapture), not with a blur
-over live pixels.
-File: `interface-animation.md`
+personal in any frame; the client's own screen capture, true to the product
+(unreleased features marked illustrative); do not cut out waiting when the piece
+claims speed. Remove a secret at the source (recapture), not with a blur over
+live pixels. File: `interface-animation.md`
 
 ### Q16
 List the steps of a screen replacement and the luminance check.

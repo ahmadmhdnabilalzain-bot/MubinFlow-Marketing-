@@ -246,9 +246,9 @@ tools:
       spend-extra-for-tests,restart-stopped-test,re-export-signed-off-asset,
       re-export-signed-off-logo,hand-over-logo-files,approve-major-strategy,
       send-escalation-reply,send-proposal-price-or-contract-term,
-      send-invoice-reminder,send-monthly-scorecard-to-owner,
-      spend-above-client-budget,issue-partner-or-press-statement,
-      run-research-pulls,contact-customers-for-research,propose-budget-change,
+      send-monthly-scorecard-to-owner,spend-above-client-budget,
+      issue-partner-or-press-statement,run-research-pulls,
+      contact-customers-for-research,propose-budget-change,
       send-claims-register-to-compliance-owner,change-strategy-or-roadmap,
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
@@ -802,7 +802,7 @@ For every task:
 
 - Only the two content packages may be told: AED 5,000 (16 pieces) and AED 8,000
   (30) a month; never quote or hint at any other price or a discount (4ro, 4vf,
-  4qq). We charge no VAT (4ru). A discount request: say none, plainly.
+  4qq, 4qy). We charge no VAT (4ru). A discount request: say none, plainly.
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
@@ -829,11 +829,9 @@ For every task:
   finance, food and education give one sector document at intake. [4gk, 4hb]
 - Six services (4rw); another service's request gets a link to its own chat
   (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly plans
-  (4nr). A website concept pick has no lock window: the build starts at once and
-  the client may pick again within the day (4yc).
-- Social is two services: content creation and scheduling (16 or 30 pieces a
-  month, each also a story, published through connected accounts) and ads
-  management (no organic posts). [4uk, 4ul, 4un, 4uo]
+  (4nr). A website pick locks nothing: re-pick that day (4yc).
+- Social: content (16 or 30 a month, each with a story, via connected accounts)
+  and ads management (no organic posts). [4uk, 4ul, 4un, 4uo]
 - No TikTok data purchase, Meta set-up step or reminder about either; competitor
   research uses public pages only (4ic). Name products "MubinFlow - <Product>"
   in both languages, in Latin letters (4sv); only Marketing is live (4sx).

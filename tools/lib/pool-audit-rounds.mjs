@@ -8,6 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { stripScoped } from "./pool-map.mjs";
+import { socialOneRound } from "./social-round.mjs";
 
 const N = "one|two|three|four|five|single|1|2|3|4|5";
 const WORD = { one: 1, single: 1, two: 2, three: 3, four: 4, five: 5 };
@@ -22,11 +23,17 @@ const TEXT = /\.(md|txt)$/;
 /** The round counts a text gives: [{ n, line, text }] (line from 1). */
 export function roundCounts(text) {
   const out = [];
-  text.split("\n").forEach((l, i) => {
+  const lines = text.split("\n");
+  lines.forEach((l, i) => {
+    const near = lines.slice(Math.max(0, i - 1), i + 4).join(" ");
     for (const p of PATTERNS) {
       for (const m of l.matchAll(new RegExp(p, "gi"))) {
         const k = m[1].toLowerCase();
-        out.push({ n: WORD[k] ?? Number(k), line: i + 1, text: l.trim() });
+        const n = WORD[k] ?? Number(k);
+        if (n === 1 && socialOneRound(near, near.indexOf(m[0]), m[0])) {
+          continue;
+        }
+        out.push({ n, line: i + 1, text: l.trim() });
       }
     }
   });

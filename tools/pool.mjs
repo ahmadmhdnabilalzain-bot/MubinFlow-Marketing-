@@ -10,6 +10,7 @@
 //     real tokens, 11 card fidelity, 12 superseded rules)
 //   node tools/pool.mjs ingest <file> --service <id|common> --segment <s>
 //     [--dry-run]                           new knowledge, cleanly (4uv)
+//   node tools/pool.mjs ingest-changed [--dry-run]  all changed files
 //   node tools/pool.mjs ingest-generated    record what the generators
 //     [--dry-run]                           wrote (npm run gen calls it)
 //   node tools/pool.mjs ingest-redacted <commit> [--dry-run]
@@ -57,7 +58,7 @@ async function run() {
       console.log(`  ${h.title} - ${h.summary}`);
     }
   } else if (["ingest", "baseline", "ingest-check",
-    "ingest-generated", "ingest-redacted"].includes(cmd)) {
+    "ingest-generated", "ingest-changed", "ingest-redacted"].includes(cmd)) {
     await (await import("./lib/pool-ingest-cli.mjs")).run(cmd, rest);
   } else if (cmd === "fidelity") {
     (await import("./lib/card-fidelity-cli.mjs")).run(rest);

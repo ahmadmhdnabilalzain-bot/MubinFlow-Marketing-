@@ -98,7 +98,7 @@ export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
   "test reserve", "step size", "envelope", "documents", "recipients",
   "frequency", "named freelancers", "rate", "monthly hour limit",
   "traffic share", "guardrails", "named pulls", "sources", "WIP caps",
-  "queue rules", "extra checks", "signed wording", "ladder to day 15",
+  "queue rules", "extra checks", "signed wording",
   "recipient", "schedule", "templates", "sizes", "languages"];
 const PLATFORM_WORDS = [...MARKETING_PLATFORM_WORDS];
 const MODERATION = "moderation classes";

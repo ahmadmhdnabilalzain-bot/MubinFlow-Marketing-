@@ -284,9 +284,9 @@
   ]},
   {"file":
    "signoff-website-launch.md",
-   "hash":"f4abfbcc52",
+   "hash":"c0dfe0fa27",
    "tags":[
-   "every","arabic","both","date","steps","fail","launch","link"
+   "every","arabic","both","date","steps","client's","fail","launch"
   ],"sections":[
    [1,1,"Checklist: sign off a website-launch"]
   ]}
@@ -626,7 +626,7 @@
   ]},
   {"file":
    "business-continuity.md",
-   "hash":"c53ff7df51",
+   "hash":"ea81b3f155",
    "tags":[
    "admins","client","recovery","owner","asset","account","backup",
    "manager"
