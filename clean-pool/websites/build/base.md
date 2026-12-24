@@ -25,5 +25,5 @@ p{max-width:66ch}a{color:var(--accent)}
 
 Self-host the brand's fonts (else Inter and IBM Plex Sans Arabic,
 `font-display:swap`); add the `width=device-width` viewport tag.
-Headline face: the brand's own; else one of the pairs in
-`kit/materials/type.md`. Never leave a headline to the system.
+Headline face: the brand's own; else one of the pairs on the typefaces
+page of the kit. Never leave a headline to the system.

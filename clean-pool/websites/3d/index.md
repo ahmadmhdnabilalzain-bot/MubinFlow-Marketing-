@@ -3,10 +3,10 @@
 For a builder who has never used three.js and must reach the level of the
 cases. Every recipe ran at 1440 x 900 and 390 x 844 with real models and
 was looked at, unless its page says "not run". Full working pages:
-`docs/verification/clean-pool/make-3d-live/`. H numbers are the build
-pages (first `how-to-build.md`), M numbers the movement pages (first
-`how-to-move.md`); H5 is the short live 3D recipe, and nothing here
-changes it.
+`docs/verification/clean-pool/make-3d-live/`. H numbers are in
+[`../build/`](../build/index.md), M numbers in
+[`../motion/`](../motion/index.md). H5, the short live 3D recipe, is
+[model.md](model.md), and nothing here changes it.
 
 A new scene: read when, place, setup, camera, light, materials, models, loading,
 phones, then only what the idea needs, then done.
@@ -16,6 +16,7 @@ phones, then only what the idea needs, then done.
 - [camera.md](camera.md): Scene, camera, lens, framing and redraw (D3)
 - [light.md](light.md): Light: environment, key and contact shadow (D4, D5)
 - [evening.md](evening.md): A lit lamp, dusk to night by scroll (D24-D26)
+- [model.md](model.md): The short recipe to start from (H5)
 - [place.md](place.md): A real place round the object (D27-D31)
 - [materials.md](materials.md): Real materials: metal, glass, liquid, cloth, lamps (D6)
 - [models.md](models.md): GLB models: loading and compression (D7)

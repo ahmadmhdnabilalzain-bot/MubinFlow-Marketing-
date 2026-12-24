@@ -1,7 +1,7 @@
 # 3D: Turning by hand and picking a part
 
 ## D11. Picking and turning by hand
-The turn with weight is M6; use it. In 3D it is
+The turn with weight is M6 (`../motion/by-hand.md`); use it. In 3D it is
 `holder.rotation.y += dx * .008`, with `touch-action:pan-y`, the same cap
 and decay, and arrow keys on the focused canvas. Picking adds:
 ```js

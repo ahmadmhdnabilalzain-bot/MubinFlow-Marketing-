@@ -42,7 +42,7 @@ scaled by distance, held inside the screen.
 Draping or soft cloth, poured or moving liquid, smoke, skin, food, hair.
 Our linen shade read as plastic and our bottled water as tinted glass,
 with more settings tried than a page is worth. Make them as film or
-stills (`how-to-build.md` H6 and the Blender and picture pages).
+stills (`../build/film.md`, `../blender/`, `../pictures/`).
 
 ## D31. Where this scene still loses to a case
 Judged against the oryzo and dior-dioriviera sheets:

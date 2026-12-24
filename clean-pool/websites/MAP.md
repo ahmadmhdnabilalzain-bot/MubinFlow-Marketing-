@@ -21,6 +21,9 @@ A row names a folder and its pages: `blacklist/` colour is
 | what a movement feels like | `motion/` arrival by-hand camera index pointer |
 | (more) | `motion/` words |
 | live 3D: light, materials, models, shaders | `3d/` index model |
+| (more) | `3d/` setup camera light materials models textures loading |
+| (more) | `3d/` animation turning labels shaders webgpu instancing effects |
+| (more) | `3d/` phones arabic clean-up faults cases done when place evening |
 | films, stills, models made in advance | `blender/` |
 | Nano Banana 3: prompts, edits, people | `pictures/` |
 | copywriting, English and Arabic | `words/` |
