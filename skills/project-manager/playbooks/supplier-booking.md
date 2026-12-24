@@ -63,7 +63,7 @@ provider [S24].
    granted; or not applicable). Permits are recorded there only.
 6. **Recommend, do not order.** One note: recommended supplier, why,
    price, date, risk, alternative. The Operations Manager approves inside
-   the limit and the owner above it; the purchase order and the
+   the limit and the managing director above it; the order and the
    contract are signed by their signatory. Done when
    an order number exists and the supplier has repeated back scope,
    price and date in writing.

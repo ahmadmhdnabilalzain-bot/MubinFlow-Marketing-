@@ -269,3 +269,6 @@ One line a fault: file, line after mending, said, now, why.
 
 - skills/project-manager/playbooks/supplier-booking.md line 7. Said: books a
   voice artist. Now: removed. Why: no voice actor is hired.
+- `skills/project-manager/playbooks/supplier-booking.md`:
+  Step 6 sent spend above the limit to the owner. Now the managing director
+  (4gi).
