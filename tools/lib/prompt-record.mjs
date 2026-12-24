@@ -126,7 +126,13 @@ function callFaults(r, lines) {
 
 // ---- which calls are a maker's ----
 
-const VIDEO = /video|muse-video|happy-wan|veo|kling/i;
+// the video makers are org/gen-models.json's (an id, or the folder its
+// endpoints sit in); an endpoint may also say "video"
+const videoRoots = () => JSON.parse(read('org/gen-models.json')).video
+  .flatMap((m) => m.names).map((n) => (n.includes('/')
+    ? n.slice(0, n.lastIndexOf('/') + 1) : n));
+const isVideo = (model) => /video/i.test(model)
+  || videoRoots().some((root) => model.startsWith(root));
 const LISTEN = /speech-to-text|scribe|audio-isolation|forced-alignment/;
 const GOOGLE_MAKER = /image|banana|veo|imagen|lyria/i;
 
@@ -142,7 +148,7 @@ function falKind(model, j) {
     return ['speech', speechText(j)];
   }
   const text = j.prompt ?? j.text;
-  if (VIDEO.test(model)) return ['film', text];
+  if (isVideo(model)) return ['film', text];
   if (/music|sound/.test(model)) return ['sound', text];
   if (/to-3d|hunyuan-3d/.test(model)) return ['3d', text];
   return [/edit/.test(model) ? 'picture-edit' : 'picture', text];
@@ -178,7 +184,7 @@ function kindAndText(r, model) {
   if (r.provider === 'elevenlabs') return elevenKind(r.path, j);
   if (r.provider === 'google') return googleKind(model, j);
   if (r.provider === 'higgsfield') {
-    return [VIDEO.test(model) ? 'film' : 'picture', j.prompt];
+    return [isVideo(model) ? 'film' : 'picture', j.prompt];
   }
   if (r.provider === 'runpod') return ['film', j.input?.prompt];
   return null;

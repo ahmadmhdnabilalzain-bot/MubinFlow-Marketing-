@@ -13,8 +13,10 @@ import { onRecord, standInReading, writeForMaker }
   from './lib/prompt-write.mjs';
 import { approvedScript, standInCalls }
   from './lib/prompt-record-testkit.mjs';
+// the gateway, written as usage-conflicts.test.mjs reads it: every call
+// below to a paid host goes through it, to a stand-in vendor
 import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
-  from './lib/usage.mjs';
+  from "./lib/usage.mjs";
 
 const NANO = 'google/nano-banana-3';
 const JOB = 'INT-prompt-door';
