@@ -57,9 +57,9 @@ generated item is Close at best until the lead tests it.
 
 What the app can already do for this sector: captions in the client's
 languages (formal MSA unless a dialect is asked), Arabic headline
-carousels, poster and promo stills, credited end cards, cuts and resizes of supplied footage, date
-and price lines. Claims on prices, dates and giveaways need the
-compliance check.
+carousels, poster and promo stills, credited end cards, cuts and resizes
+of supplied footage, date and price lines. Claims on prices, dates and
+giveaways need the compliance check.
 
 ## Limits of this study
 

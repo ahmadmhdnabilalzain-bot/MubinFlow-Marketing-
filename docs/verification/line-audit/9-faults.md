@@ -79,3 +79,18 @@ says the new words.
 
 - pieces-2.md 217, pieces-4.md 167, pieces-3.md 87: viewer's reads do not
   match their captions; evidence left as recorded, flagged in ufcmena.md.
+
+## web-creative
+
+- 00-coverage 38: Lenis and ScrollTrigger pinning listed as to build. Now
+  no GSAP, no smooth-scroll library.
+- 00-coverage 47-53: GSAP "owner decision". Settled: not used on any site.
+- 01-stack 15, 43, 49: Lenis as allowed dependency, GSAP awaiting decision.
+  Both now "not used".
+- 01-stack 63-72: GSAP "OWNER DECISION", alternative included Lenis. Settled.
+- 01-stack 114-116: Lenis to pair with ScrollTrigger. Now not used.
+- 02-engineering 82-84, 105-106: relies on Lenis. Now no smooth scroll.
+- 02-engineering 143-145: scene Arabic "read by a person". Now Arabic gate
+  and editor, no person.
+- 03-awards 126-143: default stack with Lenis, GSAP open, "person review".
+  Now as settled.

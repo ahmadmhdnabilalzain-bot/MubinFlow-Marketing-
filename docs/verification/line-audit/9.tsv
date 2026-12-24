@@ -36,3 +36,7 @@ docs/benchmarks/web-award-sites/libraries-seen.md	52	b69821704f2e	77a2e1ff0737	1
 docs/benchmarks/web-award-sites/showcase-3d.md	124	12dc21199b9e	-	0	Six 3D showcases' stack, weight and traps
 docs/benchmarks/web-award-sites/studios.md	197	226cb73d42ef	-	0	Eleven studio sites' stack, weight, ideas
 docs/benchmarks/web-award-sites/tech.md	163	cda2e4d4d72c	b91e2bf2cd53	1	Nine tech product sites' stack and speed
+docs/benchmarks/web-creative/00-coverage.md	61	d492009dae06	c6647dfeba41	2	Gaps in creative web knowledge the build adds
+docs/benchmarks/web-creative/01-stack-and-licences.md	129	52c3c61263b2	1d2779e0c37a	4	Which web libraries may be used and why
+docs/benchmarks/web-creative/02-engineering.md	147	38bdee106cf7	2b977cb3b57e	2	3D budgets, fallbacks, access, SEO, Arabic rules
+docs/benchmarks/web-creative/03-awards-and-handoffs.md	143	080dfbf521b4	b6e3127d9996	1	Award criteria, media request specs, build list
