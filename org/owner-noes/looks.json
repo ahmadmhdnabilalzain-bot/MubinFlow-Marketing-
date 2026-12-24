@@ -161,10 +161,14 @@
    "instead": [
     "cast first"
    ],
-   "gap": [
-    "people tests check order; attempt not wired here"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/social-people.mjs",
+    "fn": "makePeopleSet"
+   },
+   "attempt": {
+    "file": "tools/people-picture.test.mjs",
+    "test": "every frame follows an accepted person"
+   }
   },
   {
    "id": "5ad",

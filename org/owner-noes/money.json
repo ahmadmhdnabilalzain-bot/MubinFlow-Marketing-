@@ -137,10 +137,14 @@
    "instead": [
     "full payment"
    ],
-   "gap": [
-    "nothing refuses a part payment amount"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/engine/src/marketing/billing-rules.ts",
+    "fn": "marketingEventEffect"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4qs:"
+   }
   },
   {
    "id": "4nr",

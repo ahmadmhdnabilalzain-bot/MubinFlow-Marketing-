@@ -10,6 +10,9 @@ import { payHolds, CONCEPT_STEPS } from './lib/pay-first.mjs';
 import { assertJudgingOpen } from './lib/judging-hold.mjs';
 import { droppedServiceUses, productFiles }
   from './lib/owner-noes-services.mjs';
+import { whatsappProblems } from './lib/no-whatsapp-marketing.mjs';
+import { runtimeProblems } from './lib/claude-only.mjs';
+import { loadFiles } from './lib/no-email-marketing.mjs';
 
 test('no 4pa: a video model off the list', async () => {
   const g = await ts('packages/media-gen/src/gen-models.ts');
@@ -93,4 +96,32 @@ test('no dropped-clean: the product uses no dropped service', () => {
 test('no 4eh: a paid template shop is shut to the web reader', async () => {
   const d = await ts('packages/web-read/src/deny.ts');
   assert.ok(d.shutOut('https://elements.envato.com/graphic-templates'));
+});
+
+test('no 4ho: a step that sends WhatsApp marketing', () => {
+  assert.equal(whatsappProblems({ 'apps/web/src/blast.ts':
+    'await whatsapp.sendTemplate(cap, client, account, input);' }).length, 1);
+  assert.deepEqual(whatsappProblems(loadFiles()), []);
+});
+
+test('no 4yr: a seat on a 5.5 model', () => {
+  for (const m of ['claude-sonnet-5-5', 'claude-opus-5-5']) {
+    assert.match(runtimeProblems({ models: { copywriter: m } }).join(),
+      /5\.5 takes no new run/);
+  }
+});
+
+test('no 4ti: a connection to Figma or ChatGPT', () => {
+  assert.equal(droppedServiceUses({
+    'packages/a/src/x.ts': "fetch('https://api.figma.com/v1/files')",
+    'packages/b/src/y.ts': "import OpenAI from 'openai';",
+  }).length, 2);
+});
+
+test('no 4qs: a part payment marks the order paid', async () => {
+  const { marketingEventEffect } = await ts(
+    'packages/engine/src/marketing/billing-rules.ts');
+  assert.equal(marketingEventEffect({ kind: 'charge.succeeded',
+    stored: 'pending', provider: 'succeeded', sameAmount: false }).effect,
+  'mismatch');
 });

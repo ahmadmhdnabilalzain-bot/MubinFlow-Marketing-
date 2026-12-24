@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 
 export const DROPPED = { apify: '4bu', topaz: '4do', postiz: '4ws',
-  telr: '4rj' };
+  telr: '4rj',
+  figma: '4ti', openai: '4ti' };
 
 const USES = (name) => new RegExp(
   `(from|import\\(|require\\()\\s*["'][^"']*${name}`
