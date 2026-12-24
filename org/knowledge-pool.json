@@ -657,27 +657,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 426094
+   "bytes": 425872
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 230859
+   "bytes": 230637
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 374496
+   "bytes": 374274
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 145751
+   "bytes": 145529
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 306808
+   "bytes": 306586
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 257644
+   "bytes": 257422
   },
   "website/rules": {
    "files": 32,
@@ -11941,9 +11941,9 @@
    "service-scope.json": [
     "service-scope.json",
     "\"note\": \"Every priced service is costed at f...",
-    "1fb8def2afee478b",
+    "7c55847f3d98dcba",
     "order-steps",
-    2596
+    2374
    ]
   },
   "skills": {
