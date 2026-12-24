@@ -179,3 +179,9 @@
 
 - skills/marketing-strategist/library/m14/ai-use-in-strategy-outputs.md the
   client was told how work was made. work by hand was promised with no people.
+
+## Page reading, part 1 sweep
+
+- skills/measurement/gtm-consent-mode.md Google tags could ping before a yes.
+- skills/measurement/replay-and-heatmap-consent.md a recording tag passed while
+  still sending.

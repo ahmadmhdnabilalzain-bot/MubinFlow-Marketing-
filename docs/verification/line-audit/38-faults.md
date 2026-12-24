@@ -564,3 +564,8 @@ Line numbers are those of the text as read.
   approved spending money.
 - skills/quality-reviewer/library/measured-qc/web-qa.md a pass waited on the
   owner.
+
+## Page reading, part 1 sweep
+
+- skills/quality-reviewer/playbooks/accept-voice-effects-music.md a generated
+  music bed was still open. generated music was still open.

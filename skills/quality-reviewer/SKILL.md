@@ -110,11 +110,10 @@ Playbooks, one per job:
   money; every plan gets a nine-in-ten budget and at most five ranked
   questions; hand-in list at the end of [expected
   spend](frameworks/expected-spend.md) ("is the budget right").
-- [Accept a picture](playbooks/accept-a-picture.md): a still.
-  [Accept a shot](playbooks/accept-a-shot.md): film.
-  [Voice, effects, music](playbooks/accept-voice-effects-music.md): sound
-  and the match test of a generated music bed before spend; a
-  "call to prayer" or "recitation" (sacred audio route).
+- [Accept a picture](playbooks/accept-a-picture.md): a still. [Accept a
+  shot](playbooks/accept-a-shot.md): film. [Voice, effects,
+  music](playbooks/accept-voice-effects-music.md): sound and the refusal of a
+  generated music bed; a "call to prayer" or "recitation" (sacred audio route).
 - [Design deliverable](playbooks/review-design-deliverable.md): print ppi;
   "two instruments", "colour reading" (measurement conditions first).
 - [Audit a film](playbooks/audit-finished-film.md): read for a cut;
@@ -218,12 +217,11 @@ Checklists:
   permit numbers.
 - [Read-back](checklists/final-listen.md): route a paid or broadcast
   spot to the automated read-back.
-- [Website sheet](checklists/website-sheet.md): score a site; below the
-  pass line is returned, never cleared.
-  [Logo sheet](checklists/logo-sheet.md): 20 points, pass 16, floors.
-  [Social post sheet](checklists/social-post-sheet.md): one post on a
-  phone, floors and stops.
-  [Blind score sheet](checklists/blind-score-sheet.md): one judge's
+- [Website sheet](checklists/website-sheet.md): score a site; below the pass
+  line is returned, never cleared. [Logo sheet](checklists/logo-sheet.md): 20
+  points, pass 18 (90 of 100), floors. [Social post
+  sheet](checklists/social-post-sheet.md): one post on a phone, floors and
+  stops. [Blind score sheet](checklists/blind-score-sheet.md): one judge's
   scores and ranks in a blind lineup.
 
 Pack files:

@@ -58,7 +58,7 @@ skills/web-developer/library/j10/web-quality-to-handoff.md	57	eb13307e7415	287af
 skills/web-developer/library/j10/souq-launch-hardening.md	51	e3a4cf2c9656	4d9bfd0ab4b7	1	Shows a fictional shop hardening with fixes listed
 skills/web-developer/library/j10/nakheel-gallery-entry.md	46	f9e025dfc593	ee77f1832809	0	Shows a fictional gallery entry fixed after scoring
 skills/web-developer/library/legal/index.md	17	97b7c25abbf4	-	0	Points at the three starting legal pages for sites
-skills/web-developer/library/legal/cookies.md	32	6dc56cd60e45	-	0	Lists only the cookies a site really sets
+skills/web-developer/library/legal/cookies.md	32	6dc56cd60e45	79cbd2ddf296	1	Lists only the cookies a site really sets
 skills/web-developer/library/legal/privacy.md	52	c5b5e6e9aa8e	-	0	Gives a plain starting privacy notice to fill
 skills/web-developer/library/legal/terms.md	47	9876eb261f01	-	0	Gives plain starting terms of use to fill
 skills/web-developer/library/m13/index.md	27	24f5e04593e1	-	0	Sends AR, sound, type and data work to files
@@ -74,7 +74,7 @@ skills/web-developer/library/m13/web-audio.md	99	c37924655a17	-	0	Plays cues onl
 skills/web-developer/library/rich/index.md	16	5922f460bc75	-	0	Sends rich-site loading, font and playbook questions to files
 skills/web-developer/library/rich/accessibility-3d-motion.md	194	51f1c9c871ea	4492bb6e6751	1	Keeps canvas actions in HTML, keyboard and reduced motion
 skills/web-developer/library/rich/field-measurement.md	204	44220dc7002c	cc239d149aa5	1	Beacons vitals, frame rate and rung from real visits
-skills/web-developer/library/rich/fonts-arabic-english.md	249	04adf84bb483	-	0	Subsets Arabic and Latin faces and tunes fallbacks
+skills/web-developer/library/rich/fonts-arabic-english.md	249	04adf84bb483	278cf0b6a17d	1	Subsets Arabic and Latin faces and tunes fallbacks
 skills/web-developer/library/rich/loading-order.md	269	ee4fe12bf125	-	0	Paints poster and text before any scene byte loads
 skills/web-developer/library/rich/playbook-3d-configurator.md	152	46bae449258f	0ca2692da777	3	Builds a priced configurator that sells without its scene
 skills/web-developer/library/rich/playbook-3d-menu.md	137	28314b593e2b	-	0	Gives each dish a real page beneath the 3D view

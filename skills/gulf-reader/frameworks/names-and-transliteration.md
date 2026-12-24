@@ -115,8 +115,8 @@ and the sheet records the other; say which in the finding.
 - A person's name in a caption or credit: the owner's form only, no
   scheme. Near alternative, a standard scheme: right for a catalogue,
   wrong for a living person.
-- A new brand name in two scripts: pick the Arabic form first, test
-  the reading with the panel, then set the Latin form to match.
+- A new brand name the client brings (we name nothing): settle its Arabic form
+  first, test the reading with the panel, then set the Latin form to match.
   Choosing the Latin first yields an Arabic that reads awkwardly.
 - A place name: the client's signage, then the authority's map form;
   never a scheme.

@@ -186,3 +186,10 @@ Line numbers are those of the text as read.
   when the browser shapes it, then offered an MSDF atlas and
   troika-three-text for it. Now neither is used for Arabic. Why:
   scene-craft-techniques.md holds troika for Latin only.
+
+## Page reading, part 1 sweep
+
+- skills/web-developer/library/legal/cookies.md visit counting did not wait for
+  a yes.
+- skills/web-developer/library/rich/fonts-arabic-english.md a system face was
+  the default design face.

@@ -114,16 +114,16 @@ picture seat, and has a record of its source and licence.
 
 ## Sound
 
-- Default: synthesis in the browser. Clicks, whooshes and a soft bed
-  come from Web Audio; the recipes are in
-  [web audio](../m13/web-audio.md) and the
-  [gallery sound example](../m13/example-gallery-sound.md). No file,
-  no licence, no weight. The first screen stays silent; sound starts
-  on a click and has a visible off switch.
-- When the idea needs recorded or composed sound (a field recording,
-  a music bed), ask for it through the generation plan: the sound
-  designer makes it and the quality reviewer accepts it. Order it by
-  the same steps as a picture. No outside sound library is added.
+- Default: synthesis in the browser. Clicks and whooshes come from Web Audio (a
+  music bed is a licensed track); the recipes are in [web
+  audio](../m13/web-audio.md) and the [gallery sound
+  example](../m13/example-gallery-sound.md). No file, no licence, no weight.
+  The first screen stays silent; sound starts on a click and has a visible off
+  switch.
+- When the idea needs recorded or composed sound (a field recording, a music
+  bed), a music bed is a licensed track and other sound is ordered through the
+  generation plan; the quality reviewer accepts it. Order it by the same steps
+  as a picture. No outside sound library is added.
 - A sound that cannot be switched off, or plays on load, fails the
   never list (M5).
 

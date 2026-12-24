@@ -1,5 +1,9 @@
 # Workload and capacity planning
 
+> Study only: the agency has no staff (4qp). Read the people and hours below
+> as a human team's example, never as ours: our capacity is agent runs, model
+> limits and spend.
+
 **Trigger:** a client is proposed or expands; someone is out; a
 campaign peak (Ramadan, Eid, December gifting, summer peak); the
 load report shows a person above 80 per cent.

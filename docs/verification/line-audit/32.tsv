@@ -115,7 +115,7 @@ skills/measurement/ga4-recommended-events.md	110	89165316ceb9	-	0	Pick recommend
 skills/measurement/google-ads-adjustments.md	139	ef34f0afc1e5	-	0	Retract or restate a recorded conversion in order.
 skills/measurement/google-ads-conversion-upload.md	195	01ab9d79bd12	-	0	Choose the upload route and prepare identifiers.
 skills/measurement/google-ads-upload-errors.md	178	f141511d4f90	fc2045cd5b22	2	Read upload errors and check job status.
-skills/measurement/gtm-consent-mode.md	197	83b97f0c7d2e	-	0	Set consent defaults and updates for tags in GTM.
+skills/measurement/gtm-consent-mode.md	197	83b97f0c7d2e	05d4d75d1fc6	1	Set consent defaults and updates for tags in GTM.
 skills/measurement/gtm-debugging.md	139	6285be5ded0e	-	0	Trace a tracking fault layer by layer.
 skills/measurement/gtm-server-side.md	188	854dd5567377	24f0cea92196	4	Decide on, cost and release a server container.
 skills/measurement/gtm-web-container.md	170	b4a8f8f62eaf	-	0	Build, name, trigger and release a web container.
@@ -140,6 +140,6 @@ skills/measurement/playbooks/gtm-ga4-build.md	155	fe9bcd9803fa	-	0	Build or audi
 skills/measurement/reading-method-results.md	177	0db992ec8342	-	0	Read each tool's output and word the claim.
 skills/measurement/reading-test-data.md	196	62d025ff7732	-	0	Read tests in flight, uneven, repeated or split.
 skills/measurement/reconciling-reports.md	148	0842f3a7586e	-	0	Explain why two reports differ; total correctly.
-skills/measurement/replay-and-heatmap-consent.md	122	46692d00ac37	5d537db122cd	2	Gate, mask and limit session recording tools.
+skills/measurement/replay-and-heatmap-consent.md	122	5d537db122cd	faf36a48bd51	1	Gate, mask and limit session recording tools.
 skills/measurement/reporting-cadence.md	159	9929d7c79371	8be8975a2eda	2	Set what is reviewed daily, weekly, monthly, quarterly.
 skills/measurement/server-side-and-dedup.md	212	f22d37477e44	-	0	Send browser and server events once, matched by id.

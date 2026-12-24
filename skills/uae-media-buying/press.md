@@ -52,8 +52,8 @@ licensing and press law are in [compliance](../compliance/SKILL.md).
 3. Ask for a tear sheet (a copy of the page as printed) after
    publication for proof.
 4. For digital, ask for the ad-server log and viewability reporting.
-5. Negotiate: package print with digital; accept discount only with
-   volume commitments in writing [judgment].
+5. Advise the client on the deal: package print with digital; a discount only
+   with volume commitments in writing [judgment].
 6. Done when the order lists dates, positions, sizes, tear sheets
    and digital reports.
 
@@ -80,7 +80,7 @@ licensing and press law are in [compliance](../compliance/SKILL.md).
   See [languages](../uae-market/SKILL.md).
 - Sponsored content (advertorial) must be labelled: see
   [compliance](../compliance/SKILL.md).
-- Print lead times are days; ask the publisher for copy deadlines
+- Print lead times are days; the client asks the publisher for copy deadlines
   and extend them for Ramadan and Eid issues.
 
 ## Failure modes

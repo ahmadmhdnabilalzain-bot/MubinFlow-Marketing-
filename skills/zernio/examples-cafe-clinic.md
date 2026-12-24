@@ -118,10 +118,10 @@ hours 7 am to 11 pm daily, and the address.
 - Event: `comment.received` on the existing webhook; Instagram is real
   time. The product skips events where `author.isOwnAccount` is true
   and dedupes on the event `id` ([comments](comments-api.md)).
-- Rule: a comment that asks hours or location gets a one-line reply
-  from the confirmed text, with an `Idempotency-Key` built from the
-  comment id. "Great video" gets nothing. A price question gets
-  the client's WhatsApp link, once, and no more.
+- Rule: a comment that asks hours or location gets a one-line reply from the
+  confirmed text, with an `Idempotency-Key` built from the comment id. "Great
+  video" gets nothing. A price question gets no reply from us; it goes to the
+  client.
 - Not done: no private reply unless the client named it; no hide or
   delete without the owner's say; no reply to a complaint, which goes
   to the client and the account manager the same day.

@@ -217,3 +217,14 @@ One entry a fault. Line numbers are those before the mend.
 
 - skills/trend-analyst/frameworks/ramadan-time.md our hours and a team of ours
   set a deadline.
+
+## Page reading, part 1 sweep
+
+- skills/uae-media-buying/ooh-dubai.md our side was told to contact real
+  people.
+- skills/uae-media-buying/press.md our side was told to contact real people.
+  our side was to write to the station.
+- skills/uae-media-buying/public-space-rules.md our side was told to contact
+  real people.
+- skills/uae-media-buying/rates-and-budgets.md our side was told to contact
+  real people.

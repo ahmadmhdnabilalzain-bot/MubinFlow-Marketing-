@@ -32,13 +32,12 @@ the record, and the decisions for the client's authorised user.
    true peak, loudness range, short-term maximum. Done when the numbers
    sit beside the station's target.
 4. Compute the fix (below) for the 30, 15 and 6 s files separately.
-5. Replace the music, never edit it: a new licensed or generated
-   track with a clearance request
-   ([music clearance](music-clearance-request.md)). The old track,
+5. Replace the music, never edit it: a new licensed track with a clearance
+   request ([music clearance](music-clearance-request.md)). The old track,
    re-pitched or re-cut, is still the old track.
 6. Test the voice against the complaint (below).
-7. Ask the station the question that was skipped: its written spec for
-   loudness, peak, file format, length and slate, before the new master
+7. The client asks the station the question that was skipped: its written spec
+   for loudness, peak, file format, length and slate, before the new master
    goes. Write the question and the answer into the record.
 8. Remix once, fit three lengths, measure each on the export, send.
 9. Tell the client the truth with a time: what was wrong, what is
@@ -54,9 +53,9 @@ the record, and the decisions for the client's authorised user.
   including a channel's own web player.
 - "Paid social needs a separate commercial licence": every boosted post,
   every ad on a social network, off until that licence is in hand.
-- Silence on a use (a video pre-roll on a video platform) is no right:
-  hold the placement and ask the rights holder in writing. A reading
-  of "online" that stretches to an ad is the agent's guess, not a right.
+- Silence on a use (a video pre-roll on a video platform) is no right: hold the
+  placement; the client asks the rights holder in writing. A reading of
+  "online" that stretches to an ad is the agent's guess, not a right.
 - A CEO's or founder's account that runs the film as an ad is paid
   social; one that posts it organically is online. The placement's
   type decides, not whose account it is.
@@ -104,7 +103,7 @@ change the loudness range or the gap between voice and music.
 - Stop or keep each placement (the table from step 1).
 - The licence question to the rights holder, and the commercial
   licence to buy or not.
-- The new track, the swap of the voice, the cost.
+- The new track and the swap of the voice.
 - What to say to the station and to the viewer.
 - "Nobody checks" is declined: stations measure, and a complaint
   puts the file under a meter.
@@ -113,9 +112,7 @@ change the loudness range or the gap between voice and music.
 
 - Station spec arrives and differs from the one assumed: the written
   spec wins; redo step 4.
-- No licensed track can be cleared in time: ship the new generated
-  track only if the plan's music terms allow the use; else a
-  voice-only mix.
+- No licensed track can be cleared in time: ship a voice-only mix.
 - The slot is lost: say so and give the next slot.
 
 ## Choosing
@@ -127,10 +124,8 @@ change the loudness range or the gap between voice and music.
   the old track. Loudness breach: a remix to the station's written
   spec fits; a gain drop of the whole file does not if the voice then
   loses its gap.
-- Which replacement route: a cleared library track when the slot is
-  within two days; a generated track only if the plan's media rights
-  allow the placement; a voice-and-effects master when neither can
-  be cleared in time.
+- Which replacement route: a cleared library track when the slot is within two
+  days; a voice-and-effects master when neither can be cleared in time.
 - Telling the client: facts, times and what is not known, in one
   message. A promise of a time that depends on a station fits no
   message.

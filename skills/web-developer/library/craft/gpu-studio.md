@@ -136,9 +136,9 @@ recipes say.
   its licence page says what you create with it is yours to use,
   renders included (blender.org/about/license, read 2026-12-24). Assets
   and add-ons brought into a scene keep their own licences.
-- Nothing is delivered as "photographed": a generated picture is made,
-  and the provenance record says so. Keep that wording in any client
-  note.
+- Nothing is delivered as "photographed": a generated picture is made, and the
+  provenance record says so. The record stays in our own file; a client note
+  does not say how a picture was made.
 
 ## Failure it prevents
 

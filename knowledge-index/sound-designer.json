@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4c1ed0a9a2",
+   "hash":"804e73b73b",
    "tags":[
    "reads","sound","music","playbook","voice","frameworks","film",
    "arabic"
@@ -184,16 +184,16 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"bb0e483fea",
+   "hash":"3a32c762f5",
    "tags":[
-   "every","line","voice","check","music","name","stems","effect"
+   "every","voice","check","item","line","music","name","stems"
   ],"sections":[
    [1,1,"Pre-hand-off check"],
    [7,2,"Rights and sources"],
-   [18,2,"Voice"],
-   [28,2,"Effects and music"],
-   [37,2,"Mix"],
-   [48,2,"Stems and honesty"]
+   [17,2,"Voice"],
+   [27,2,"Effects and music"],
+   [36,2,"Mix"],
+   [47,2,"Stems and honesty"]
   ]},
   {"file":
    "review-check.md",
@@ -305,7 +305,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"c7508a29f7",
+   "hash":"199550deeb",
    "tags":[
    "voice","decisions","asked","beats","file","measured","music","social"
   ],"sections":[
@@ -313,9 +313,9 @@
    [6,2,"1. The voice sits 9 dB over the music (Rimal Roastery)"],
    [14,2,"2. A trending sound on a clinic's post (Sahaab Skin Cli…"],
    [26,2,"3. One mix for broadcast and social (Tharwa Advisory)"],
-   [36,2,"4. The line is 6 per cent too long (Rimal Roastery)"],
-   [43,2,"5. The tempo is half (Daleel Home Care)"],
-   [51,2,"6. The voice is a default voice (Rimal Roastery)"]
+   [37,2,"4. The line is 6 per cent too long (Rimal Roastery)"],
+   [44,2,"5. The tempo is half (Daleel Home Care)"],
+   [52,2,"6. The voice is a default voice (Rimal Roastery)"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -413,7 +413,7 @@
   ]},
   {"file":
    "generated-audio-faults.md",
-   "hash":"f9101c6c76",
+   "hash":"8944b34a50",
    "tags":[
    "cure","voice","line","take","first","music","check","remake"
   ],"sections":[
@@ -421,9 +421,9 @@
    [11,2,"Speech"],
    [45,2,"Effects"],
    [58,2,"Music"],
-   [71,2,"The take check"],
-   [100,2,"Choosing"],
-   [113,2,"What to check first when a result is bad"]
+   [73,2,"The take check"],
+   [102,2,"Choosing"],
+   [115,2,"What to check first when a result is bad"]
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
@@ -489,7 +489,7 @@
   ]},
   {"file":
    "music-and-licensing.md",
-   "hash":"af23a9e3bd",
+   "hash":"29fe8e8a43",
    "tags":[
    "music","plan","track","generated","licence","library","terms",
    "client"
@@ -577,9 +577,9 @@
   ]},
   {"file":
    "sound-prompt-patterns-by-model.md",
-   "hash":"f7b7a28d94",
+   "hash":"86d78bacf0",
    "tags":[
-   "sound","prompt","door","instrumental","music","shot","event","file"
+   "sound","prompt","instrumental","shot","door","event","music","file"
   ],"sections":[
    [1,1,"Sound prompt patterns by model"],
    [11,2,"The effect door (text to sound effect)"],
@@ -950,7 +950,7 @@
   ]},
   {"file":
    "music-sources.md",
-   "hash":"cfc8d349f3",
+   "hash":"2dfbadad76",
    "tags":[
    "licence","credits","free","track","author","client","library","page"
   ],"sections":[
@@ -1058,35 +1058,35 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-sound-system.md",
-   "hash":"cbff2fb3af",
+   "hash":"11e48167c9",
    "tags":[
-   "sound","logo","never","brand","film","voice","record","sheet"
+   "sound","never","brand","logo","film","voice","record","sheet"
   ],"sections":[
    [1,1,"Brand sound system"],
    [17,2,"Steps"],
-   [67,2,"The mnemonic in numbers"],
-   [86,2,"Touchpoint table (length, level, the one thing not to d…"],
-   [109,2,"Choosing"],
-   [126,2,"Decision points"],
-   [139,2,"Quality gate"],
-   [147,2,"Failure modes"]
+   [66,2,"The mnemonic in numbers"],
+   [85,2,"Touchpoint table (length, level, the one thing not to d…"],
+   [108,2,"Choosing"],
+   [124,2,"Decision points"],
+   [137,2,"Quality gate"],
+   [145,2,"Failure modes"]
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"69119f5210",
+   "hash":"df8aae8a90",
    "tags":[
    "master","venue","rate","station","refresh","sheet","spec","written"
   ],"sections":[
    [1,1,"Broadcaster and radio spec intake"],
    [20,2,"Who asks whom"],
-   [27,2,"The sheet: what the written spec must cover"],
-   [55,2,"What is known (sources read 2026-12-10)"],
-   [76,2,"Masters"],
-   [85,2,"Worked example"],
-   [95,2,"Choosing"],
-   [112,2,"Refresh cadence on a venue screen"],
-   [151,2,"Failure modes"],
-   [162,2,"Hand-in check"]
+   [26,2,"The sheet: what the written spec must cover"],
+   [54,2,"What is known (sources read 2026-12-10)"],
+   [75,2,"Masters"],
+   [84,2,"Worked example"],
+   [94,2,"Choosing"],
+   [111,2,"Refresh cadence on a venue screen"],
+   [150,2,"Failure modes"],
+   [161,2,"Hand-in check"]
   ]},
   {"file":
    "cast-a-brand-voice.md",
@@ -1103,7 +1103,7 @@
   ]},
   {"file":
    "cinema-trailer-sound.md",
-   "hash":"df0d35a64d",
+   "hash":"7f8e8dd015",
    "tags":[
    "frame","master","sheet","stage","cinema","rooms","booking","online"
   ],"sections":[
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"13c165db60",
+   "hash":"d1d96c8252",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -1218,19 +1218,19 @@
   ]},
   {"file":
    "live-failure-incident.md",
-   "hash":"d26079b6b4",
+   "hash":"28722256cc",
    "tags":[
-   "licence","loudness","master","read","track","file","music","voice"
+   "licence","loudness","master","read","file","voice","gain","music"
   ],"sections":[
    [1,1,"Live failure incident"],
    [20,2,"Steps"],
-   [49,2,"Reading the music licence"],
-   [67,2,"Gain-fix arithmetic"],
-   [90,2,"The voice against the complaint"],
-   [102,2,"Decisions for the client's authorised user"],
-   [112,2,"Decision points"],
-   [121,2,"Choosing"],
-   [138,2,"Failure modes"]
+   [48,2,"Reading the music licence"],
+   [66,2,"Gain-fix arithmetic"],
+   [89,2,"The voice against the complaint"],
+   [101,2,"Decisions for the client's authorised user"],
+   [111,2,"Decision points"],
+   [118,2,"Choosing"],
+   [133,2,"Failure modes"]
   ]},
   {"file":
    "make-the-sound-pass.md",
@@ -1266,23 +1266,23 @@
   ]},
   {"file":
    "music-clearance-request.md",
-   "hash":"e412e24fb2",
+   "hash":"906696a615",
    "tags":[
-   "licence","music","track","library","online","master","reply","tier"
+   "licence","music","track","client","library","online","master","reply"
   ],"sections":[
    [1,1,"Music clearance request"],
-   [16,2,"Steps"],
-   [40,2,"Cue sheet and licence tier for a spot that airs"],
-   [77,2,"The written question (to the collecting body or rights …"],
-   [91,2,"Commercial library lists per platform"],
-   [99,2,"Choosing"],
-   [117,2,"Decision points"],
-   [126,2,"Failure modes"],
-   [135,2,"Hand-in check"]
+   [19,2,"Steps"],
+   [43,2,"Cue sheet and licence tier for a spot that airs"],
+   [79,2,"The written question (to the collecting body or rights …"],
+   [92,2,"Commercial library lists per platform"],
+   [100,2,"Choosing"],
+   [118,2,"Decision points"],
+   [127,2,"Failure modes"],
+   [136,2,"Hand-in check"]
   ]},
   {"file":
    "music-for-the-piece.md",
-   "hash":"33e5c0d031",
+   "hash":"d20b300d19",
    "tags":[
    "track","music","voice","client","done","film","length","right"
   ],"sections":[
@@ -1323,16 +1323,16 @@
   ]},
   {"file":
    "radio-and-audio-spot.md",
-   "hash":"11aeb2821d",
+   "hash":"fde309ee4d",
    "tags":[
-   "voice","spot","read","station","master","loud","radio","words"
+   "spot","voice","station","read","master","radio","loud","words"
   ],"sections":[
    [1,1,"Radio and audio spot"],
-   [14,2,"Steps"],
-   [69,2,"Decision points"],
-   [86,2,"Choosing"],
-   [105,2,"Quality gate"],
-   [114,2,"Failure modes"]
+   [16,2,"Steps"],
+   [70,2,"Decision points"],
+   [87,2,"Choosing"],
+   [106,2,"Quality gate"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "repair-dialogue.md",

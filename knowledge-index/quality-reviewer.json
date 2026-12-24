@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9d2c4d23b5",
+   "hash":"a80263c647",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -324,11 +324,11 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"02fe56ea7f",
+   "hash":"c9f03fd989",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
-   [1,1,"Logo sheet: 20 points, pass 16, with floors"],
+   [1,1,"Logo sheet: 20 points, pass 18, with floors"],
    [20,2,"Header"],
    [28,2,"The sheet"],
    [65,2,"Totals"],
@@ -1588,7 +1588,7 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"d3ebf9824a",
+   "hash":"e8e0a63575",
    "tags":[
    "voice","audio","test","read","sound","track","blocked","match"
   ],"sections":[
@@ -1596,16 +1596,16 @@
    [3,2,"Trigger"],
    [6,2,"Inputs"],
    [13,2,"Steps"],
-   [44,2,"Pre-spend test of a generated music bed"],
-   [83,2,"Sacred audio"],
-   [121,2,"Choosing"],
-   [132,2,"Traps"],
-   [140,2,"Decision points"],
-   [150,2,"Quality gate"],
-   [153,2,"Output"],
-   [156,2,"Failure modes"],
-   [161,2,"Hand-in check"],
-   [168,2,"Effort"]
+   [44,2,"Pre-spend test of a generated music bed (study only)  A…"],
+   [82,2,"Sacred audio"],
+   [120,2,"Choosing"],
+   [131,2,"Traps"],
+   [139,2,"Decision points"],
+   [149,2,"Quality gate"],
+   [152,2,"Output"],
+   [155,2,"Failure modes"],
+   [160,2,"Hand-in check"],
+   [167,2,"Effort"]
   ]},
   {"file":
    "audit-finished-film.md",

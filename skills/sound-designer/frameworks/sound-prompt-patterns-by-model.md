@@ -93,11 +93,11 @@ No generated music goes into a client piece (closed for clients).
 
 ## The sound steps of the product
 
-- PRM24. The score step takes `film.score.prompt`: the mood of an
-  instrumental bed in English words, under 200 characters. Fit PRM9
-  into that: mood, instruments, bpm, "instrumental only". Example:
-  "Warm modern pop, soft plucks, 100 BPM, instrumental only, builds
-  to a clean stop".
+- PRM24. Not run for a client piece (lay a licensed track). Study: the score
+  step takes `film.score.prompt`: the mood of an instrumental bed in English
+  words, under 200 characters. Fit PRM9 into that: mood, instruments, bpm,
+  "instrumental only". Example: "Warm modern pop, soft plucks, 100 BPM,
+  instrumental only, builds to a clean stop".
 - PRM25. The joined film is loudness-measured and set to -14 LUFS
   within 2 LU, true peak -1 dBTP. Do not compensate in the prompt.
 - PRM26. A plan that asks for more than the engine's cues and a
@@ -106,9 +106,9 @@ No generated music goes into a client piece (closed for clients).
 
 ## Choosing
 
-- An interface or motion cue: the engine's seven cues (free). A
-  physical event: the effect door. A bed: the music door. A voice:
-  the voice door, never the picture model.
+- An interface or motion cue: the engine's seven cues (free). A physical event:
+  the effect door. A bed: a licensed track. A voice: the voice door, never the
+  picture model.
 - One request per sound, one prompt per intent, one measured result
   per file.
 

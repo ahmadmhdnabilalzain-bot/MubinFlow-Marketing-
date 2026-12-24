@@ -44,7 +44,7 @@ skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link 
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
 skills/zernio/errors-and-retries.md	124	78b472395e4a	-	0	Retry failed posts safely with idempotency keys
 skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	a052f1fcdcd8	2	copies worked scheduling months for a B2B firm and gym
-skills/zernio/examples-cafe-clinic.md	147	3da41f638b47	-	1	Follow worked scheduling examples for a cafe and clinic
+skills/zernio/examples-cafe-clinic.md	147	92443c94cb50	bf1c58da7ddf	1	Follow worked scheduling examples for a cafe and clinic
 skills/zernio/facebook-posting.md	77	606b3df31318	-	0	Post to Facebook Pages within format and cap rules
 skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, reel and story to Instagram
 skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format

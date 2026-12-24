@@ -66,10 +66,10 @@ carries generated music. [unverified]
   on the free plan, then 30, 250, 500, 1,500 and 4,000 minutes.
   Model resale is prohibited on every self-serve plan. [S12804]
 
-- Rights answer for generated music: it is a licence under the plan's
-  terms, not ownership, and no clearance of any claim. On any plan
-  below the top row the terms allow online and in-store use (ours waits
-  for Scale), not a film for cinema, TV or radio. Say that, and offer a licensed
+- Rights answer for generated music: it is a licence under the plan's terms,
+  not ownership, and no clearance of any claim. On any plan below the top row
+  the terms allow online and in-store use (we use none for clients, on any
+  plan), not a film for cinema, TV or radio. Say that, and offer a licensed
   library track or a commission for the film. [S10][judgment]
 - Free plan: attribution required, no downloads. Starter: no
   streaming distribution. [S10]
@@ -117,10 +117,8 @@ By brief:
 - A client with a signature song or a known artist in mind: licence
   it through the collecting bodies; do not imitate it. Imitation by
   prompt does not fit: it invites a claim and is not clearance.
-- A long film that must hit a fixed duration with edits at beats:
-  generated (once the plan covers client work), with a composition
-  plan so section lengths hold.
-  Library music fits only if stems or cut-downs come with it.
+- A long film that must hit a fixed duration with edits at beats: a licensed
+  library track with stems or cut-downs; never a generated one.
 - A track the client already holds: use it, after reading its
   licence for channel, territory and term. Fastest and safest;
   fits any brief it covers.

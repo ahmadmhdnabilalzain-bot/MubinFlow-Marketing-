@@ -544,3 +544,45 @@ Line numbers are those of the text as read.
   of ours contacts media owners.
 - skills/out-of-home/worked-examples.md outdoor work read as ours; nobody of
   ours contacts media owners.
+
+## Page reading, part 1 sweep
+
+- skills/operations-manager/SKILL.md an agent decided spending. extra hours
+  were priced for a client.
+- skills/operations-manager/checklists/client-assurance-review.md a person of
+  ours was to approve or do work. our own answers were handed to the client to
+  sign.
+- skills/operations-manager/examples/bottleneck-tharwa.md a person of ours was
+  to approve or do work.
+- skills/operations-manager/examples/ops-review-rimal.md hours and people of
+  ours were planned.
+- skills/operations-manager/examples/resource-confirmation-sahaab.md hours and
+  people of ours were planned.
+- skills/operations-manager/examples/signoff-draw-video.md hours and people of
+  ours were planned.
+- skills/operations-manager/examples/sop-daleel.md an agent decided spending.
+  our own side or a person released a client's spend.
+- skills/operations-manager/frameworks/api-limits-and-errors.md an agent
+  decided spending. our spend cap was raised unasked.
+- skills/operations-manager/frameworks/client-assurance.md a person of ours was
+  to approve or do work.
+- skills/operations-manager/frameworks/questionnaire-answers-structure.md a
+  person of ours was to approve or do work. answers waited for a human
+  signature.
+- skills/operations-manager/frameworks/tool-selection.md an agent decided
+  spending. a person was waited for.
+- skills/operations-manager/library/m4/m4-example-backup-status.md a client's
+  site was to be watched after delivery.
+- skills/operations-manager/library/m4/status-uptime.md a client's site was to
+  be watched after delivery. client sites were to be watched.
+- skills/operations-manager/playbooks/capacity-planning.md hours and people of
+  ours were planned.
+- skills/operations-manager/playbooks/cost-per-piece-and-messages.md a person
+  of ours was to approve or do work. our cost was answered to a client. human
+  review time was costed.
+- skills/operations-manager/playbooks/quality-system.md a person of ours was to
+  approve or do work. two people were waited for.
+- skills/operations-manager/playbooks/reviews-in-the-room.md hours and people
+  of ours were planned.
+- skills/operations-manager/playbooks/tool-governance.md an agent decided
+  spending. two access review cadences clashed.

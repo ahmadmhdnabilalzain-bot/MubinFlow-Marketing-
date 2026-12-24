@@ -1,5 +1,9 @@
 # Resources confirmed for a client (`resource-confirmation`)
 
+> Study only: the agency has no staff (4qp). Read the people and hours below
+> as a human team's example, never as ours: our capacity is agent runs, model
+> limits and spend.
+
 - Client: Sahaab Skin Clinic (fixture client 1, fictional)
 - Version: v1, 2026-12-06
 - Author: `operations-manager`

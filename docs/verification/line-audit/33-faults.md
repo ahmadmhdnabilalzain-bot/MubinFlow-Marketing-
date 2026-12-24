@@ -532,3 +532,7 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+## Page reading, part 1 sweep
+
+- skills/measurement/test-statistics.md a one-week verdict was allowed.

@@ -97,8 +97,7 @@ sub-parts by share and act on the largest:
 3. The page-level data request is the second step, not the only one:
    it tells you which pages carry the part, and the fix does not wait
    for it.
-4. Give the client something to approve: the first fix, its cost line
-   and the re-test date.
+4. Give the client something to approve: the first fix and the re-test date.
 
 Invented case: origin LCP 3.0 s = first byte 1.2, load delay 0.2, load
 time 1.0, render delay 0.6. First byte is 40%: first fix is edge caching

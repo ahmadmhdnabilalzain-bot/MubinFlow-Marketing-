@@ -12,4 +12,5 @@
 - [ ] Liability, audit and penalty clauses are listed under
   "Questions passed on", not answered.
 - [ ] Client name and data classes belong to this client.
-- [ ] A named person signed before sending.
+- [ ] The review agent passed it; the Managing Director agent signs and the
+  account manager sends.

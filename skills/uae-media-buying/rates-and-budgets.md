@@ -40,9 +40,9 @@ Ask for a written quote valid for 30 days with the season stated.
 
 ## Build your own dated price book
 
-1. For each route ask two sellers for a rate card and a written
-   quote for the same dates; record seller, date, validity and what
-   is included.
+1. For each route the client asks two sellers for a rate card and a written
+   quote for the same dates; record seller, date, validity and what is
+   included.
 2. Convert every quote to a common unit: cost per thousand
    impressions, cost per verified play, or cost per spot.
 3. Keep the book as a table in the account file; stamp each row with
@@ -95,8 +95,8 @@ If the log shows 29,000 plays, cost per verified play is AED 1.38
 - Published range exists (FM radio spot): use it only as a sanity check
   on a quote; the platform guide is a reseller (tier X) and discounts
   of 15 to 30 percent were reported, not promised.
-- No published rate (roadside, Metro, airport, press, Shahid): do not
-  invent one; ask two sellers for written quotes valid 30 days with the
+- No published rate (roadside, Metro, airport, press, Shahid): do not invent
+  one; the client asks two sellers for written quotes valid 30 days with the
   season stated, and convert to cost per play or per thousand.
 - Short flight inside Ramadan, Eid or National Day: add the season
   column and hold a rate in writing; fits a client who can book four to

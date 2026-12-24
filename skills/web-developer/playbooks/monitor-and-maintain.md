@@ -95,13 +95,12 @@ when it will be. [judgment]
 
 ## The first 90 minutes: an incident clock
 
-A client's own people run this on their site; we hold no access there
-and watch nothing (4qt, 4rz). Use when a revenue path breaks on a
-peak day. Mitigate first, find
-the cause second: roll back or switch off the last change, then
-investigate. [S240] Keep a working record from the first minute; it
-becomes the written follow-up. [S240] Roles: the operations-manager
-leads and decides; you are the operator who tests and acts; the
+A client's own people run this on their site; we hold no access there and watch
+nothing (4qt, 4rz). Use when a revenue path breaks on a peak day. Mitigate
+first, find the cause second: roll back or switch off the last change, then
+investigate. [S240] Keep a working record from the first minute; it becomes the
+written follow-up. [S240] Roles: the operations-manager leads and decides; the
+client's operator tests and acts; you advise in the chat; the
 account-manager speaks to the client. [judgment]
 
 Clock from T0, when you are told (example T0 = 12:30):

@@ -111,8 +111,8 @@ any rule beyond the list above.
    brand's address: Sheikh Zayed Road for central business, Sheikh
    Mohammed bin Zayed Road and Al Khail for cross-city [S6]
    [judgment].
-2. Ask each operator for the list of faces on the corridor with type,
-   size, loop length, share of voice and permit expiry.
+2. The client asks each operator for the list of faces on the corridor with
+   type, size, loop length, share of voice and permit expiry.
 3. Choose digital for sequential messages and for day-part control;
    choose static for a single big message held for four or more
    weeks [judgment].

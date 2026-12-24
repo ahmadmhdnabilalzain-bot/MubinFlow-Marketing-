@@ -70,14 +70,14 @@ release levels and words are in the hand-offs standard; the
   client work, release level, LEDGER 4a; limits, owner and end date
   named): `ops-queue-rules` (WIP caps and queue rules); temporary extra checks
   after an error.
-- **Prepared for the Managing Director or the client's release:** setting
-  WIP caps and queue rules at levels 0 and 1; tool purchases, upgrades,
-  cancellations (a new paid one needs the owner); access changes; automations
-  that write, post, email or spend,
-  and re-running one; starting a stopped automation again; any client-facing
-  date; the release of a page to the public; a project plan sent to the
-  client (class `send-project-plan-to-client`, owner the account manager, not
-  in the product: its `task_update` note says so).
+- **Prepared for the Managing Director or the client's release:** setting WIP
+  caps and queue rules at levels 0 and 1; tool purchases, upgrades,
+  cancellations (new or higher spend needs the owner's yes); access changes;
+  automations that write, post, email or spend, and re-running one; starting a
+  stopped automation again; any client-facing date; the release of a page to
+  the public; a project plan sent to the client (class
+  `send-project-plan-to-client`, owner the account manager, not in the product:
+  its `task_update` note says so).
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
   channel (one urgent `stop-rule` escalation to its owner); spend or
@@ -213,8 +213,8 @@ read client assurance.
   estimating-bias check.
 - [Burj Lane kappa](examples/kappa-dubai-agency.md): read for
   chance-corrected agreement.
-- [Sharjah change price](examples/change-price-sharjah.md): read to price
-  out-of-scope hours.
+- [Sharjah change price](examples/change-price-sharjah.md): read for a cost
+  method, never shown.
 - [Ajman margin memo](examples/margin-memo-ajman.md): read for a memo
   with a check row.
 - [Clinic replay](examples/replay-dubai-clinic.md): read to classify a

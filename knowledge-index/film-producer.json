@@ -505,16 +505,16 @@
   ]},
   {"file":
    "playbook-event-and-animation-brief.md",
-   "hash":"3a62c50196",
+   "hash":"d99788be75",
    "tags":[
    "plan","animated","event","film","sectors","animatic","camera","lock"
   ],"sections":[
    [1,1,"Playbook: plan an event film or an animated film"],
-   [9,2,"Brief to hand-in"],
-   [15,2,"Steps"],
-   [28,2,"Quality gate"],
-   [35,2,"Worked example (invented firm: Marsa Dental, Dubai)"],
-   [47,2,"Choosing"]
+   [12,2,"Brief to hand-in"],
+   [18,2,"Steps"],
+   [31,2,"Quality gate"],
+   [38,2,"Worked example (invented firm: Marsa Dental, Dubai)"],
+   [50,2,"Choosing"]
   ]},
   {"file":
    "playbook-plan-a-hybrid-film.md",
@@ -547,17 +547,17 @@
   ]},
   {"file":
    "uae-rates-and-drones-today.md",
-   "hash":"771f4465c0",
+   "hash":"a063574395",
    "tags":[
-   "times","page","drone","rates","permit","dubai","opened","home"
+   "times","page","rates","drone","permit","dubai","opened","home"
   ],"sections":[
    [1,1,"UAE rates and drone lead times: what was tried on 14 De…"],
-   [10,2,"What was tried, and the result"],
-   [23,2,"Second attempt, same day (unit D8)"],
-   [42,2,"Third attempt, unit D30 (14 Dec 2026)"],
-   [59,2,"What to do on a live job"],
-   [69,2,"Questions to put to a permit authority"],
-   [76,2,"Choosing"]
+   [12,2,"What was tried, and the result"],
+   [25,2,"Second attempt, same day (unit D8)"],
+   [44,2,"Third attempt, unit D30 (14 Dec 2026)"],
+   [61,2,"What to do on a live job"],
+   [71,2,"Questions to put to a permit authority"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "voice-casting.md",
@@ -872,22 +872,22 @@
   ]},
   {"file":
    "compress-the-chain.md",
-   "hash":"a17c9d5b50",
+   "hash":"073ca41033",
    "tags":[
-   "work","permits","date","days","wait","steps","client","shot"
+   "work","permits","date","days","wait","step","client","shot"
   ],"sections":[
    [1,1,"Playbook: compress a chain, with permits on a short dea…"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [97,2,"Decision points"],
-   [114,2,"Worked case: a rooftop shot (fictional)"],
-   [124,2,"Output"],
-   [129,2,"Quality gate"],
-   [134,2,"Failure modes"],
-   [140,2,"Effort"],
-   [144,2,"Traps"],
-   [153,2,"Choosing"]
+   [10,2,"Trigger"],
+   [16,2,"Inputs"],
+   [23,2,"Steps"],
+   [102,2,"Decision points"],
+   [119,2,"Worked case: a rooftop shot (fictional)"],
+   [129,2,"Output"],
+   [134,2,"Quality gate"],
+   [139,2,"Failure modes"],
+   [145,2,"Effort"],
+   [149,2,"Traps"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "design-coverage.md",
@@ -931,23 +931,23 @@
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
-   "hash":"163246e179",
+   "hash":"1950734ff5",
    "tags":[
    "shots","plan","done","versions","film","footage","trailer","card"
   ],"sections":[
    [1,1,"Playbook: plan a cinema trailer"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [19,2,"Steps"],
-   [91,2,"Versions from one master (2 min 08 s example)"],
-   [102,2,"Decision points"],
-   [113,2,"Quality gate"],
-   [119,2,"Output"],
-   [125,2,"Failure modes"],
-   [133,2,"Worked mini-example"],
-   [142,2,"Effort"],
-   [146,2,"Traps"],
-   [154,2,"Choosing"]
+   [7,2,"Trigger"],
+   [14,2,"Inputs"],
+   [21,2,"Steps"],
+   [93,2,"Versions from one master (2 min 08 s example)"],
+   [104,2,"Decision points"],
+   [115,2,"Quality gate"],
+   [121,2,"Output"],
+   [127,2,"Failure modes"],
+   [135,2,"Worked mini-example"],
+   [144,2,"Effort"],
+   [148,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "plan-a-hero-film.md",
@@ -1030,23 +1030,22 @@
   ]},
   {"file":
    "qc-time-and-technical-rejection.md",
-   "hash":"3d86ec3a54",
+   "hash":"32b014237f",
    "tags":[
-   "files","check","hours","approvals","fixed","loudness","time",
-   "version"
+   "files","check","hours","approvals","client","fixed","loudness","time"
   ],"sections":[
    [1,1,"Playbook: QC time for mixed files, and a technical-chec…"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [20,2,"Short-form loudness numbers (EBU R 128 s1)"],
-   [48,2,"Part A: is the window enough?"],
-   [100,2,"Part B: after a technical rejection"],
-   [148,2,"Decision points"],
-   [164,2,"Quality gate"],
-   [170,2,"Failure modes"],
-   [178,2,"Effort"],
-   [182,2,"Traps"],
-   [190,2,"Choosing"]
+   [10,2,"Trigger"],
+   [17,2,"Inputs"],
+   [25,2,"Short-form loudness numbers (EBU R 128 s1)"],
+   [53,2,"Part A: is the window enough?"],
+   [104,2,"Part B: after a technical rejection"],
+   [152,2,"Decision points"],
+   [168,2,"Quality gate"],
+   [174,2,"Failure modes"],
+   [182,2,"Effort"],
+   [186,2,"Traps"],
+   [194,2,"Choosing"]
   ]},
   {"file":
    "review-gates.md",
@@ -1068,21 +1067,21 @@
   ]},
   {"file":
    "scope-a-brief-to-the-estimate.md",
-   "hash":"089b82065b",
+   "hash":"bbcbc47932",
    "tags":[
-   "line","step","estimate","shot","editing","voice","rates","units"
+   "line","step","shot","editing","estimate","voice","rates","units"
   ],"sections":[
    [1,1,"Playbook: scope a many-piece brief against the estimate"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [74,2,"Decision points"],
-   [87,2,"Output"],
-   [95,2,"Quality gate"],
-   [100,2,"Failure modes"],
-   [107,2,"Effort"],
-   [111,2,"Traps"],
-   [119,2,"Choosing"]
+   [73,2,"Decision points"],
+   [86,2,"Output"],
+   [94,2,"Quality gate"],
+   [99,2,"Failure modes"],
+   [106,2,"Effort"],
+   [110,2,"Traps"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "storage-and-disclosure.md",

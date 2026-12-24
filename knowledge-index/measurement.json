@@ -368,7 +368,7 @@
   ]},
   {"file":
    "gtm-consent-mode.md",
-   "hash":"76ad813e21",
+   "hash":"d8438d85f9",
    "tags":[
    "consent","default","pages","tags","google","denied","storage",
    "update"
@@ -380,14 +380,14 @@
    [48,2,"Basic and advanced"],
    [65,2,"Default and update in GTM"],
    [84,2,"Per-tag checks"],
-   [96,2,"Regions"],
-   [104,2,"urlpassthrough and adsdataredaction"],
-   [128,2,"Behavioural modelling"],
-   [135,2,"Testing"],
-   [149,2,"Failure modes"],
-   [158,2,"Read again on 2026-12-14"],
-   [182,2,"Choosing"],
-   [191,2,"Traps"]
+   [97,2,"Regions"],
+   [105,2,"urlpassthrough and adsdataredaction"],
+   [129,2,"Behavioural modelling"],
+   [136,2,"Testing"],
+   [150,2,"Failure modes"],
+   [159,2,"Read again on 2026-12-14"],
+   [183,2,"Choosing"],
+   [192,2,"Traps"]
   ]},
   {"file":
    "gtm-debugging.md",
@@ -693,7 +693,7 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"1e18345ac2",
+   "hash":"6ab2e58c68",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
    "client"
@@ -704,8 +704,8 @@
    [38,2,"Before install, ask"],
    [48,2,"When it is wrong to use"],
    [56,2,"Clarity settings, read 2026-12-14"],
-   [89,2,"Choosing"],
-   [108,2,"Traps"]
+   [88,2,"Choosing"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "reporting-cadence.md",
@@ -1181,7 +1181,7 @@
   ]},
   {"file":
    "test-statistics.md",
-   "hash":"049e4e9d97",
+   "hash":"7ebf94ae77",
    "tags":[
    "percent","test","results","groups","stopping","metrics","rate",
    "reading"

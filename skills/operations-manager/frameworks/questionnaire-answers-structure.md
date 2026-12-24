@@ -1,7 +1,7 @@
 # Structure: security questionnaire answers
 
-Producer: `operations-manager`. Sign-off: a person at the agency (the
-Managing Director signs; the account manager prepares the reply).
+Producer: `operations-manager`. Sign-off: the review agent (the Managing
+Director agent signs off; the account manager prepares the reply).
 Nothing is sent until signed. The artifact is
 `security-questionnaire-answers`; its
 [template](../templates/security-questionnaire-answers.md) is the
@@ -51,7 +51,7 @@ Clauses for counsel or the Managing Director: liability, audit,
 penalty, indemnity.
 
 ## Sign-off
-Signer and role; date; signature line left for the person.
+Signer and role; date; sign-off by the Managing Director agent.
 ```
 
 Fill each field from the register, never from a previous client.

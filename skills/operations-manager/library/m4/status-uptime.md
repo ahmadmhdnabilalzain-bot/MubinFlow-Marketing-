@@ -2,9 +2,9 @@
 
 Verified: 2026-12-14
 
-Read when the agency must know that a client's site, a webhook or its
-own tool is up before the client does, and when a client asks for a
-status page. Nothing is adopted; a server and any paid alert channel
+Read when the agency must know that our own site, a webhook or our own tool is
+up. We watch no client's site after delivery (4qt). Nothing is adopted; a
+server and any paid alert channel
 (SMS, voice) need the owner. The signals and alert rules are in
 [ai run observability](../g12/ai-run-observability.md); this file holds
 the two tools' own settings.
@@ -35,17 +35,17 @@ the two tools' own settings.
 
 Settings that matter (names from the product; check the version):
 
-- Interval 60 seconds for client sites, 20 for the platform's own
-  health endpoint [judgment]; retries 2 before an alert, so one lost
-  packet does not page.
+- Interval 60 seconds for our own site, 20 for the platform's own health
+  endpoint [judgment]; retries 2 before an alert, so one lost packet does not
+  page.
 - Keyword or JSON-query monitors for pages that return 200 with an
   error body.
 - Certificate expiry notification on every HTTPS monitor, at 21 days and
   at 7 days [judgment].
 - Push monitors for scheduled jobs: the job calls a URL on success; no
   call within the period is the alarm. Use for backups.
-- Maintenance windows for planned work; one notification group per
-  client; a status page per client with its own domain.
+- Maintenance windows for planned work; one notification group for our own
+  services; no status page for a client.
 - Two-factor on; one admin; settings backed up with the data folder.
 
 ## Gatus
@@ -70,7 +70,7 @@ Settings that matter (names from the product; check the version):
 
 ## Which signals to watch for an AI agency
 
-- Each client's public site and its form endpoint.
+- Our own public site and form endpoint.
 - The platform's health endpoint and its queue length.
 - Webhook receivers: one request a minute with a known signature.
 - Scheduled jobs (backup, restore drill) through push monitors.
@@ -86,10 +86,10 @@ a push check from outside.
 
 ## Choosing
 
-- Uptime Kuma fits an agency that wants a screen to click through,
-  per-client status pages and many alert channels in minutes. It does
-  not fit configuration kept in git or review, or an agency that wants
-  no admin account to protect.
+- Uptime Kuma fits an agency that wants a screen to click through, a status
+  page for our own services and many alert channels in minutes. It does not fit
+  configuration kept in git or review, or an agency that wants no admin account
+  to protect.
 - Gatus fits monitoring defined as code with explicit conditions
   (status, response time, certificate life) and review in a pull
   request. It does not fit a team that wants a graphical set-up or

@@ -20,9 +20,9 @@ decline, cancel), and findings in the `ops-review`.
    [tool selection](../frameworks/tool-selection.md)). Done when every
    charge on the card statement matches an inventory row, and every row
    has an owner and backup.
-2. New request: run the selection criteria. Done when a decision note
-   exists and the Managing Director settled the spend (buying, upgrading or
-   cancelling a tool is a release).
+2. New request: run the selection criteria. Done when a decision note exists
+   and the owner settled the spend (buying, upgrading or cancelling a tool is a
+   release).
 3. Access: monthly, use the [access review](../checklists/access-review.md).
    Done when every account maps to a current person or agent.
 4. Renewal: 60 days before, pull usage and cost per active user.
@@ -71,7 +71,7 @@ Pick the control by the tool's data [judgment].
 - A tool holding client records or credentials gets role access, a
   named owner and an export test. A tool holding only public drafts
   gets a lighter review.
-- Review access quarterly where data is client-held, yearly otherwise.
+- Review access monthly (step 3).
 - Near alternative: block new tools. Why not: staff then hide them;
   offer a one-page request instead (see tool selection).
 - Trap: a shared login. Give each person their own.

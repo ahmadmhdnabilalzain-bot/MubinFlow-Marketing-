@@ -21,19 +21,18 @@ advertiser licence and content law sit in
 - Banned locations include historic buildings, places of worship,
   graveyards, traffic lights and signs, government buildings, trees,
   restricted and military areas and residential buildings [S3].
-- Specifications follow a manual the RTA issued with Dubai
-  Municipality in August 2024: 112 pages on image types, sizes,
-  lighting, dimensions and locations. Exceptions go to a technical
-  committee, and either body may remove a non-compliant asset [S4].
-  The PDF could not be read in full; use the secondary summary and
-  ask the media owner for the current manual.
+- Specifications follow a manual the RTA issued with Dubai Municipality in
+  August 2024: 112 pages on image types, sizes, lighting, dimensions and
+  locations. Exceptions go to a technical committee, and either body may remove
+  a non-compliant asset [S4]. The PDF could not be read in full; use the
+  secondary summary and the client asks the media owner for the current manual.
 - Road rules in that manual, as reported: video or animated signs
   visible to drivers on road reserves are not approved; avoid large
   red areas on lit signs; no reflectors; angle a sign five degrees
   off the driver's line of sight; legible type, 150 mm high or more
   advised [S4].
-- Mada Media organises and manages the outdoor sector and awards
-  assets by tender [S5]. For a site, ask the operator who holds the
+- Mada Media organises and manages the outdoor sector and awards assets by
+  tender [S5]. For a site, the client asks the operator who holds the
   concession and who issues the permit.
 - Content: Dubai Municipality launched Advertising Content
   Regulation Guidelines on 17 October 2026 covering text, images,
@@ -57,10 +56,10 @@ advertiser licence and content law sit in
 - Penalty for a sign with no permit or an expired one: AED 2,000
   first, AED 4,000 second, AED 8,000 third and later, as DMT stated
   [S8].
-- Trade sources disagree on whether the Department of Transport or
-  another unit permits road-network sites [unverified]. Before a
-  road-network buy, ask the DMT in writing which unit issues the
-  permit. Check https://www.dmt.gov.ae and the DMT service page.
+- Trade sources disagree on whether the Department of Transport or another unit
+  permits road-network sites [unverified]. Before a road-network buy, the
+  client asks the DMT in writing which unit issues the permit. Check
+  https://www.dmt.gov.ae and the DMT service page.
 - Airport media is a concession at the airport operator, with its
   own approvals [unverified].
 
@@ -81,11 +80,11 @@ advertiser licence and content law sit in
   servicecatalog/services/3352).
 - Umm Al Quwain: a billboard permit page exists [unverified]
   (https://www.uaq.ae/en/business/permits/billboard-permit.html).
-- Fujairah: no billboard rule page found. A law-firm digest of an
-  Al Bayan report (October 2026) says the municipality's Rukhsati
-  portal, reached through UAE PASS, handles advertising approvals
-  [S19940]; it gives no size, fee or site rule. Ask the municipality
-  for the written rule before a site is booked [unverified].
+- Fujairah: no billboard rule page found. A law-firm digest of an Al Bayan
+  report (October 2026) says the municipality's Rukhsati portal, reached
+  through UAE PASS, handles advertising approvals [S19940]; it gives no size,
+  fee or site rule. The client asks the municipality for the written rule
+  before a site is booked [unverified].
 - Ajman and Umm Al Quwain pages above refused a re-read on
   2026-12-14 (upstream failure), so their lines keep the earlier
   reading [unverified].
@@ -94,7 +93,7 @@ advertiser licence and content law sit in
 
 1. Name the emirate and the exact location; in Dubai also the road
    or zone (road, mall, free zone, airport).
-2. Ask the media owner for the permit holder, permit number and
+2. The client asks the media owner for the permit holder, permit number and
    expiry; record them in the buy sheet.
 3. Ask for the content-approval route and its lead time in working
    days; add a buffer of five working days [judgment].

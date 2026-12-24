@@ -312,3 +312,10 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   plate over the picture (4ai).
 - skills/project-manager/library/g10/event-delivery.md event steps read as ours
   to run.
+
+## Page reading, part 1 sweep
+
+- skills/quality-reviewer/SKILL.md a generated music bed was still open. a
+  lower pass mark was given (4uc).
+- skills/quality-reviewer/checklists/logo-sheet.md a lower pass mark was given
+  (4uc).

@@ -1,5 +1,9 @@
 # Operations review (`ops-review`)
 
+> Study only: the agency has no staff (4qp). Read the people and hours below
+> as a human team's example, never as ours: our capacity is agent runs, model
+> limits and spend.
+
 - Client: Rimal Roastery (fixture client 3, fictional), content line
 - Version: v1, 2026-11-30
 - Author: `operations-manager`

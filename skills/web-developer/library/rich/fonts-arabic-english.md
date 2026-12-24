@@ -132,10 +132,11 @@ real sentence in the real language at the real size. Tools that do the
 sum from metrics (`@capsizecss/core`, `fontaine`, MIT) are fine for a
 first value; confirm with the measurement. [S846]
 
-Not measured here: Arabic fallbacks. Each system draws Arabic in a
-different face (Apple, Windows and Android differ), so one tuned rule
-cannot fit all. Default for Arabic body text: a system stack with no
-download. Default for Arabic display text: the subset face with
+Not measured here: Arabic fallbacks. Each system draws Arabic in a different
+face (Apple, Windows and Android differ), so one tuned rule cannot fit all.
+Default for Arabic body text: the client's brand face, else IBM Plex Sans
+Arabic, subset; the system stack is only the fallback. Default for Arabic
+display text: the subset face with
 `swap`, a two-percent tolerance on line length in the layout (leave
 room, do not fit to the pixel), and the headline set to a fixed number
 of lines. Check the Arabic page on the three common systems before
@@ -178,9 +179,9 @@ HTML: it must still exist as HTML for readers and search.
 
 ## Fits and does not fit
 
-- **System stack for Arabic body, subset face for display**: fits a
-  brand that accepts a system face for reading; does not fit a brand
-  whose Arabic type is part of the identity (use the subset for all).
+- **System stack for Arabic body, subset face for display**: fits only the
+  fallback while the face loads; does not fit a brand whose Arabic type is part
+  of the identity (use the subset for all).
 - **`optional`** against **tuned `swap`**: optional fits body text on a
   site with many return visits; tuned swap fits a display headline that
   must show the brand face on the first visit. Plain swap fits neither.

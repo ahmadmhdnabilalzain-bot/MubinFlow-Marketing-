@@ -17,10 +17,10 @@ Verified: 2026-12-14
 
 ## Images
 
-0. **Ask first whether an image is needed.** A CSS gradient or shadow
-   stays sharp at every zoom for a fraction of the bytes, and text
-   never goes into an image: it cannot be selected, searched,
-   zoomed or read by a screen reader. Use a web font. [S12320]
+0. **Ask first whether an image is needed.** A small CSS shadow or a shade over
+   a real picture stays sharp at every zoom for a fraction of the bytes, and
+   text never goes into an image: it cannot be selected, searched, zoomed or
+   read by a screen reader. Use a web font. [S12320]
 
 1. Give every `img` `width` and `height` attributes. Done when the
    browser reserves the space before load (no layout shift). [S6]
@@ -174,8 +174,8 @@ zoomed.
 
 ## Choosing
 
-- **SVG**: logos, icons, simple shapes. Does not fit photographs;
-  a traced photo is larger than the JPEG.
+- **SVG**: the client's supplied logo, lettering, small menu icons. Does not
+  fit photographs; a traced photo is larger than the JPEG.
 - **AVIF with JPEG fallback**: photographs and hero images where
   bytes matter, which is every paid page. Does not fit a page built
   for an old in-app browser list; check the client's analytics.
@@ -184,10 +184,10 @@ zoomed.
 - **Video loop**: motion that is real footage. Does not fit a diagram
   or logo animation; use SVG, CSS or Lottie.
 - **Facade for embeds**: a single video on a page below the fold.
-- **Static fonts at two weights**: most client sites. **Variable
-  font**: four or more weights or a width axis, measured against the
-  font budget. **System font stack**: a dashboard or tool page with
-  no brand type in Arabic or Latin.
+- **Static fonts at two weights**: most client sites. **Variable font**: four
+  or more weights or a width axis, measured against the font budget. **System
+  font stack**: the fallback only; with no brand type use Inter and IBM Plex
+  Sans Arabic.
 - Decide by the brief's job and the byte line in the budget, not by the
   newest format. [judgment]
 

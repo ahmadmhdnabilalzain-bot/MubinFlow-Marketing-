@@ -42,12 +42,11 @@ palette, tempo and key, loudness profile, what is never done.
    it stays understood. Done when a record sheet is filled.
    Results are `to measure in the first real job`; no listener
    panel is run by the pack.
-6. Choose and record the rights: music for a sonic logo should be
-   made for the brand, with a written assignment from the maker,
-   because a logo is used for years and a licence ends. A
-   generated logo may not be protectable as one's own; confirm the
-   plan's terms ([music and licensing](../frameworks/music-and-licensing.md))
-   and take counsel on registration as a sound mark. [unverified]
+6. Choose and record the rights: music for a sonic logo should be made for the
+   brand, with a written assignment from the maker, because a logo is used for
+   years and a licence ends. No generated logo goes to a client ([music and
+   licensing](../frameworks/music-and-licensing.md)); the client takes counsel
+   on registration as a sound mark. [unverified]
 7. Write the palette: 5 to 8 sounds (the logo, a rising sting, a
    close sting, a UI tick, a bed theme in two lengths, a room
    tone) with a name, a file, a length and a use. Done when a new
@@ -117,10 +116,9 @@ palette, tempo and key, loudness profile, what is never done.
 - A brand that already has a jingle: audit and codify it; do not
   redesign. Does not fit when the jingle fails the mono and phone
   tests: then propose a short logo beside it, not a replacement.
-- Logo from a generated route versus a composer's assignment: use a
-  composer with a written assignment when the logo will live for
-  years; use a generated one for a campaign tag. A generated logo's
-  ownership depends on the plan (see music and licensing).
+- Logo from a generated route versus a composer's assignment: advise a composer
+  with a written assignment (a paid commission is the owner's or the client's
+  decision); no generated one for a client.
 - Ramadan: a slower, sparser variant of the same bed, not a new bed.
 
 ## Decision points

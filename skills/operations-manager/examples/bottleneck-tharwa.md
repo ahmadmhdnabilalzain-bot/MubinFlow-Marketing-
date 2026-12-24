@@ -90,6 +90,6 @@ under 5, published at least 4.5 a week, with no rise in the error
 rate. If the facts box lengthens drafting time by more than a day,
 adapt it.
 
-The change is logged as: 27 Nov | facts box and pre-check, release
-cap 5 | review output | Operations Manager | person at the agency |
+The change is logged as: 27 Nov | facts box and pre-check, release cap 5 |
+review output | Operations Manager | review agent |
 11 Dec | pending | revert to full read.

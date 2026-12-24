@@ -258,3 +258,13 @@ Line numbers are those of the text as read.
 - skills/web-developer/frameworks/scene-craft-techniques.md line 92: said: "or
   howler (MIT) for cues"; now: "the Web Audio API (not howler)"; why: The
   owner's guide rules howler out (4jg, G35, G41).
+
+## Page reading, part 1 sweep
+
+- skills/web-developer/frameworks/media-and-fonts.md a system face was the
+  default design face. code-drawn backgrounds were offered. code-drawn shapes
+  and emblems were offered.
+- skills/web-developer/library/craft/art-ordering.md a generated music bed was
+  still open. a code-built music bed was to ship.
+- skills/web-developer/library/craft/gpu-studio.md the client was told how work
+  was made.

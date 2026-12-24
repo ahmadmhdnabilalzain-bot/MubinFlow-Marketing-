@@ -23,9 +23,9 @@ which and why.
 If the site sets no cookie of the second kind, delete that row.
 
 ## Your choice
-Your browser lets you block or delete cookies. If you block the ones
-the site needs, parts of it may not work. Where the site asks for
-your choice, it asks before it sets a cookie it does not need.
+Cookies that count visits or serve adverts are set only after you say yes. Your
+browser also lets you block or delete cookies; if you block the ones the site
+needs, parts of it may not work.
 
 ## Contact
 <Business legal name>, <contact e-mail>.

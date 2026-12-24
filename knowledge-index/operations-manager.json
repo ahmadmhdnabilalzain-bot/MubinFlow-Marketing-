@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"baa211f254",
+   "hash":"3eee819379",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -219,9 +219,10 @@
   ]},
   {"file":
    "client-assurance-review.md",
-   "hash":"02fe8ac25b",
+   "hash":"cc7f4e8a9f",
    "tags":[
-   "answers","client","date","audited","every","named","names","read"
+   "answers","client","date","account","agent","audited","every",
+   "manager"
   ],"sections":[
    [1,1,"Checklist: client assurance answers before signature"]
   ]},
@@ -306,9 +307,9 @@
   ]},
   {"file":
    "bottleneck-tharwa.md",
-   "hash":"56ad9f2787",
+   "hash":"68c06404d5",
    "tags":[
-   "weekly","review","drafts","output","queue","stage","agent","dates"
+   "weekly","review","drafts","output","queue","agent","stage","dates"
   ],"sections":[
    [1,1,"Example: bottleneck finding for Tharwa Advisory (fictio…"],
    [7,2,"1. Symptom"],
@@ -381,22 +382,22 @@
   ]},
   {"file":
    "ops-review-rimal.md",
-   "hash":"0263996b78",
+   "hash":"75bcf4f47a",
    "tags":[
    "items","days","review","cent","rework","time","agent","brand"
   ],"sections":[
    [1,1,"Operations review (ops-review)"],
-   [10,2,"Summary"],
-   [23,2,"Log and method"],
-   [70,2,"Metrics"],
-   [87,2,"Where work waits"],
-   [101,2,"Workload and capacity"],
-   [112,2,"Quality and cost"],
-   [133,2,"Promise review"],
-   [144,2,"Changes reviewed"],
-   [149,2,"Actions"],
-   [157,2,"Open items"],
-   [165,2,"Hand-off"]
+   [14,2,"Summary"],
+   [27,2,"Log and method"],
+   [74,2,"Metrics"],
+   [91,2,"Where work waits"],
+   [105,2,"Workload and capacity"],
+   [116,2,"Quality and cost"],
+   [137,2,"Promise review"],
+   [148,2,"Changes reviewed"],
+   [153,2,"Actions"],
+   [161,2,"Open items"],
+   [169,2,"Hand-off"]
   ]},
   {"file":
    "questionnaire-tharwa.md",
@@ -430,18 +431,18 @@
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"9f0f04d084",
+   "hash":"fa250a63b4",
    "tags":[
-   "month","client","account-manager","director","project-manager",
-   "tools","agent","hours"
+   "month","client","account-manager","director","agent","hours",
+   "project-manager","tools"
   ],"sections":[
    [1,1,"Resources confirmed for a client (resource-confirmation)"],
-   [10,2,"People"],
-   [29,2,"Hours"],
-   [49,2,"Tools"],
-   [84,2,"Start date"],
-   [93,2,"Open items"],
-   [100,2,"Hand-off"]
+   [14,2,"People"],
+   [33,2,"Hours"],
+   [53,2,"Tools"],
+   [88,2,"Start date"],
+   [97,2,"Open items"],
+   [104,2,"Hand-off"]
   ]},
   {"file":
    "service-levels-manar.md",
@@ -456,40 +457,40 @@
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"86ff1702e0",
+   "hash":"2a2bd5b378",
    "tags":[
    "hours","sign-off","draw","mixes","sound","step","agent-drafted",
    "cent"
   ],"sections":[
    [1,1,"Worked example: the sign-off draw (a video line in Duba…"],
-   [12,2,"Step 1. Count each approval step a week"],
-   [33,2,"Step 2. State the real load"],
-   [40,2,"Dashboard hand-in for this line"]
+   [16,2,"Step 1. Count each approval step a week"],
+   [37,2,"Step 2. State the real load"],
+   [44,2,"Dashboard hand-in for this line"]
   ]},
   {"file":
    "sop-daleel.md",
-   "hash":"606dbc554a",
+   "hash":"a13a354a5c",
    "tags":[
-   "budgets","capacity","campaigns","stop","change","done","hours",
-   "steps"
+   "budgets","capacity","campaigns","stop","change","client","done",
+   "hours"
   ],"sections":[
    [1,1,"Standard operating procedure (sop)"],
    [10,2,"Identity"],
    [22,2,"Purpose"],
    [29,2,"Trigger and inputs"],
    [36,2,"Roles"],
-   [47,2,"Tools and access"],
-   [53,2,"Steps"],
-   [82,2,"Decision points"],
-   [96,2,"Quality gate"],
-   [105,2,"Guardrails"],
-   [112,2,"Failure modes"],
-   [121,2,"Outputs and records"],
-   [127,2,"Time and service level"],
-   [133,2,"Change log"],
-   [139,2,"Test record"],
-   [148,2,"Open items"],
-   [154,2,"Hand-off"]
+   [46,2,"Tools and access"],
+   [52,2,"Steps"],
+   [81,2,"Decision points"],
+   [95,2,"Quality gate"],
+   [104,2,"Guardrails"],
+   [111,2,"Failure modes"],
+   [120,2,"Outputs and records"],
+   [126,2,"Time and service level"],
+   [132,2,"Change log"],
+   [138,2,"Test record"],
+   [147,2,"Open items"],
+   [153,2,"Hand-off"]
   ]},
   {"file":
    "usage-report-nakhla.md",
@@ -586,7 +587,7 @@
   ]},
   {"file":
    "api-limits-and-errors.md",
-   "hash":"f809955e58",
+   "hash":"92468c2eb5",
    "tags":[
    "limits","codes","errors","spend","request","tier","rate","retries"
   ],"sections":[
@@ -632,7 +633,7 @@
   ]},
   {"file":
    "client-assurance.md",
-   "hash":"62ce29b667",
+   "hash":"c983111543",
    "tags":[
    "data","answering","client","compliance","read","judgment","providers",
    "access"
@@ -697,10 +698,10 @@
   ]},
   {"file":
    "questionnaire-answers-structure.md",
-   "hash":"efa7ba3c70",
+   "hash":"690ec432cf",
    "tags":[
-   "answers","date","register","question","data","client","evidence",
-   "owner"
+   "answers","date","register","question","data","agent","client",
+   "evidence"
   ],"sections":[
    [1,1,"Structure: security questionnaire answers"],
    [59,2,"Verified and sources"],
@@ -738,7 +739,7 @@
   ]},
   {"file":
    "tool-selection.md",
-   "hash":"e62c8b0059",
+   "hash":"74a3c07ac7",
    "tags":[
    "tool","data","terms","owner","cost","notice","export","judgment"
   ],"sections":[
@@ -1041,21 +1042,21 @@
   ]},
   {"file":
    "m4-example-backup-status.md",
-   "hash":"845d9a1052",
+   "hash":"ac253890e7",
    "tags":[
-   "backup","drill","status","client","inside","minutes","restore",
-   "server"
+   "backup","drill","status","inside","minutes","restore","server",
+   "storage"
   ],"sections":[
    [1,1,"Example: Sahar Studio chooses backup and status tools"],
-   [11,2,"Choice"],
-   [24,2,"The log check"]
+   [10,2,"Choice"],
+   [23,2,"The log check"]
   ]},
   {"file":
    "status-uptime.md",
-   "hash":"61b5754924",
+   "hash":"7fb9b5be76",
    "tags":[
-   "monitoring","page","status","alert","s10365","server","arabic",
-   "client"
+   "monitoring","pages","status","alert","s10365","server","site",
+   "arabic"
   ],"sections":[
    [1,1,"Status and uptime: Uptime Kuma and Gatus"],
    [12,2,"Uptime Kuma"],
@@ -1109,20 +1110,20 @@
   ]},
   {"file":
    "capacity-planning.md",
-   "hash":"046a0bdeed",
+   "hash":"98e994487c",
    "tags":[
    "hours","weeks","cent","work","dates","planning","capacity","demand"
   ],"sections":[
    [1,1,"Workload and capacity planning"],
-   [17,2,"Steps"],
-   [78,2,"New client test (before the proposal is signed)"],
-   [85,2,"Decision points"],
-   [96,2,"Demand above capacity"],
-   [144,2,"Smoothing, worked weekly (never a period average)"],
-   [182,2,"When the client's releaser or approver is away"],
-   [200,2,"Quality gate"],
-   [205,2,"Failure modes"],
-   [215,2,"Choosing"]
+   [21,2,"Steps"],
+   [82,2,"New client test (before the proposal is signed)"],
+   [89,2,"Decision points"],
+   [100,2,"Demand above capacity"],
+   [148,2,"Smoothing, worked weekly (never a period average)"],
+   [186,2,"When the client's releaser or approver is away"],
+   [204,2,"Quality gate"],
+   [209,2,"Failure modes"],
+   [219,2,"Choosing"]
   ]},
   {"file":
    "client-offboarding.md",
@@ -1182,14 +1183,14 @@
   ]},
   {"file":
    "cost-per-piece-and-messages.md",
-   "hash":"b1a7403455",
+   "hash":"d1c26a9c09",
    "tags":[
-   "cost","message","service","marketing","monthly","rate","free",
+   "cost","message","service","marketing","monthly","free","rate",
    "approved"
   ],"sections":[
    [1,1,"Cost per approved piece, and WhatsApp message cost"],
    [10,2,"Cost per approved piece"],
-   [32,2,"WhatsApp message cost"]
+   [31,2,"WhatsApp message cost"]
   ]},
   {"file":
    "incident-response.md",
@@ -1252,7 +1253,7 @@
   ]},
   {"file":
    "quality-system.md",
-   "hash":"4f97928588",
+   "hash":"85c9de4834",
    "tags":[
    "error","cause","client","gates","review","items","check","code"
   ],"sections":[
@@ -1282,20 +1283,20 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"c2374f1537",
+   "hash":"115e984957",
    "tags":[
-   "decision","numbers","client","meeting","owner","reviews","cost",
-   "first"
+   "decision","numbers","client","hours","meeting","owner","reviews",
+   "cost"
   ],"sections":[
    [1,1,"Leadership and client reviews in the room"],
-   [29,2,"What a senior does, in order"],
-   [41,2,"Build the pack, step by step"],
-   [66,2,"Defend a call with data"],
-   [93,2,"Hard-questions sheet"],
-   [102,2,"Lead standards by influence"],
-   [123,2,"After the meeting"],
-   [130,2,"Worked example (the new-client capacity call)"],
-   [151,2,"Failure modes"]
+   [33,2,"What a senior does, in order"],
+   [45,2,"Build the pack, step by step"],
+   [70,2,"Defend a call with data"],
+   [97,2,"Hard-questions sheet"],
+   [106,2,"Lead standards by influence"],
+   [127,2,"After the meeting"],
+   [134,2,"Worked example (the new-client capacity call)"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "scope-and-new-orders.md",
@@ -1382,9 +1383,9 @@
   ]},
   {"file":
    "tool-governance.md",
-   "hash":"ca5d73b3df",
+   "hash":"a981a2aafd",
    "tags":[
-   "tool","data","access","done","inventory","every","terms","days"
+   "tool","data","access","done","inventory","every","monthly","terms"
   ],"sections":[
    [1,1,"Tool stack governance"],
    [17,2,"Steps"],

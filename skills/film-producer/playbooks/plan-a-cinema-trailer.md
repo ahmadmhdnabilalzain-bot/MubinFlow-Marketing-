@@ -1,5 +1,7 @@
 # Playbook: plan a cinema trailer
 
+> Advice only: not a service we sell (cinema and TV; no broadcast master).
+
 Verified: 2026-12-14
 
 ## Trigger
@@ -18,11 +20,11 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
 
 ## Steps
 
-1. Name the case. A: the film exists and the client supplies footage;
-   you plan the edit, titles, sound and versions. B: no footage; the
-   trailer is a concept piece made from generated shots; every shot
-   is a generated or composite row. Done when the plan says A or B.
-   Case B is labelled to the client as made with generation
+1. Name the case. A: the film exists and the client supplies footage; you plan
+   the edit, titles, sound and versions. B: no footage; the trailer is a
+   concept piece made from generated shots; every shot is a generated or
+   composite row. Done when the plan says A or B. Case B is recorded as
+   generated; the piece carries any label the law or platform requires
    (`compliance` pack, `ai-generated-content.md`).
 2. Write the log line and the promise: one sentence, one emotion.
    Done when a stranger could repeat it after one viewing.

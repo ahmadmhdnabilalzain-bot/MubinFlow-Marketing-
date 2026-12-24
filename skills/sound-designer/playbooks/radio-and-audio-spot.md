@@ -1,5 +1,7 @@
 # Radio and audio spot
 
+> Advice only: not a service we sell (radio and in-store spots).
+
 Read when the film's job is a sound-only spot: UAE radio, Spotify,
 Anghami, podcast ad or an in-store loop.
 
@@ -57,14 +59,13 @@ voice, bed, mix, one master per destination, spec line, rights line.
      WAV at 48 kHz or 44.1 kHz) and the loudness; take it in
      writing, never assume. [unverified]
    Done when each master carries its spec line and a measured value.
-9. Send for approval in the right order: the client's sign-off on
-   the script and the sound, then the `arabic-editor`, then the
-   station or platform. Clearance by a station is its own
-   process; ask the media buyer for the station's script lead
-   time and its rules on claims, comparisons, health, finance and
-   religious words, and see [compliance](../../compliance/SKILL.md).
-   Do not assume that a station accepts what the law allows or the
-   other way round. [judgment]
+9. Send for approval in the right order: the `arabic-editor`, then the client's
+   sign-off on the script and the sound, then the station or platform.
+   Clearance by a station is its own process; the client asks the station for
+   its script lead time and its rules on claims, comparisons, health, finance
+   and religious words, and see [compliance](../../compliance/SKILL.md). Do not
+   assume that a station accepts what the law allows or the other way round.
+   [judgment]
 
 ## Decision points
 

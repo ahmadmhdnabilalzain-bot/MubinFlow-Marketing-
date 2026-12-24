@@ -301,3 +301,8 @@ Line numbers are those of the text as read.
   client chose them (5bf).
 - skills/graphic-designer/tools.md the page gave GIF steps while saying we
   export none. code draws no symbol; it comes from a picture model (5be).
+
+## Page reading, part 1 sweep
+
+- skills/gulf-reader/frameworks/names-and-transliteration.md naming was taken
+  on.

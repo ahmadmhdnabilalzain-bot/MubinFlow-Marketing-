@@ -372,3 +372,12 @@ Line numbers are those of the text as read.
   was reported as a passing run. ordinary open items do not go to the owner.
 - skills/graphic-designer/library/f1/layout-craft.md languages only as the
   client chose them (5bf).
+
+## Page reading, part 1 sweep
+
+- skills/film-producer/playbooks/qc-time-and-technical-rejection.md work we do
+  not sell read as ours. our side was told to contact real people. hours and
+  people of ours were planned. a broadcast master was planned as ours.
+- skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md a generated
+  music bed was still open. the sum no longer matched the counts. a priced
+  add-on to the order was offered.

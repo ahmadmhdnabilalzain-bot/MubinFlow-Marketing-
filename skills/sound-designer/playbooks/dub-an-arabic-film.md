@@ -124,9 +124,9 @@ maker, not on.
 8. Client: releases it (`LEDGER.md` 4a). For cinema, the distributor's
    written delivery sheet is asked for before step 3.
 
-How a cinema distributor or the UAE's film classification clears a
-dubbed feature is not in this pack [unverified]: the account manager
-asks the distributor and writes the answer in the `sound-pass`.
+How a cinema distributor or the UAE's film classification clears a dubbed
+feature is not in this pack [unverified]: the client asks the distributor; the
+answer is written in the `sound-pass`.
 Nothing here says the dub is cleared or approved.
 
 ## Decision points

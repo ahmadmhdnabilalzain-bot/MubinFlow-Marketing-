@@ -1,5 +1,8 @@
 # Playbook: plan an event film or an animated film
 
+> Advice only for events and live coverage: not a service we sell. We make
+> animated films.
+
 Verified: 2026-12-14. Topics T72, T73, T74. Methods are ideas, not
 standards (4gx).
 

@@ -36,11 +36,11 @@ public or financial harm), cost in hours, root cause, action, owner,
 status. Log near misses too. Done when each error found by a client
 has a cause and an action within two working days.
 
-When two people code the same errors by cause, check
+When two agent runs code the same errors by cause, check
 chance-corrected agreement before trusting the count:
 
-1. Two people code the same sample of errors by cause, blind to each
-   other. Done when both lists cover the same items.
+1. Two agent runs code the same sample of errors by cause, blind to each other.
+   Done when both lists cover the same items.
 2. Raw agreement = matches over items. Expected by chance = sum, over
    causes, of the two coders' shares of that cause multiplied.
    Kappa = (raw - chance) / (1 - chance). Apply by reading

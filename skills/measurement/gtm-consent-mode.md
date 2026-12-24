@@ -84,7 +84,8 @@ visitor chose.
 ## Per-tag checks
 
 Tag, Advanced Settings, Consent Settings [S4121]:
-- Built-in checks: leave as designed.
+- Built-in checks: leave as designed; in basic mode, the default here, also
+  require consent on Google tags so none loads before a yes.
 - Additional Consent Checks: **Not set** (default), **No additional
   consent required**, or **Require additional consent for tag to
   fire**; the tag fires only if every listed type is granted [S4121].

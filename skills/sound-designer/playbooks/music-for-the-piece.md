@@ -21,10 +21,10 @@ length, right and the fit decisions.
 1. State the music's job in one line: lift the hook, carry mood under a
    voice, drive a montage, or none. Done when the line is written. If
    the job is none, say so and design a bed instead.
-2. Set the brief: mood words, instruments, tempo, energy shape (a
-   short build, a drop, an end), length plus a 1 to 1.5 s tail,
-   instrumental. Done when it fits in a prompt of under 4,100 characters
-   or a composition plan. ([music](../frameworks/music-and-licensing.md))
+2. Set the brief: mood words, instruments, tempo, energy shape (a short build,
+   a drop, an end), length plus a 1 to 1.5 s tail, instrumental. Done when the
+   brief is ready for the library search.
+   ([music](../frameworks/music-and-licensing.md))
 3. Choose the route: client track or library (never generated). Done when the
    route's right is recorded (plan row and use: online, broadcast).
 4. Audition three: place each under the voice on the hardest 6 seconds

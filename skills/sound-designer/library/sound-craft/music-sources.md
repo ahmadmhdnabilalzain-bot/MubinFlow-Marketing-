@@ -82,9 +82,9 @@ BY-NC.
   fits a
   hero film with a budget and time
   ([music clearance request](../../playbooks/music-clearance-request.md)).
-- None of these fits a client who must not credit anyone (a short
-  social ad with no description field): commission it, or take a licensed
-  library track that needs no credit.
+- None of these fits a client who must not credit anyone (a short social ad
+  with no description field): take a licensed library track that needs no
+  credit; a commission is paid only on the owner's or the client's yes.
 - A paid library fits a client with many films a year; it is the owner's
   decision.
 

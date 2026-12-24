@@ -120,8 +120,8 @@ Playbooks (one per job):
   [beat grid and sync](frameworks/beat-grid-and-sync.md)).
 - [Music](playbooks/music-for-the-piece.md);
   [late cut](playbooks/tie-sound-to-picture.md) keeps approved music.
-- [Prompts after payment](playbooks/prompts-before-quote.md):
-  a social client's voice and music prompts, after payment and intake.
+- [Prompts after payment](playbooks/prompts-before-quote.md): a social client's
+  voice prompts and music brief, after payment and intake.
 - [Beat grid](playbooks/work-to-the-beat-grid.md): read when cut to music.
 - [Mix the piece](playbooks/mix-the-piece.md): read to balance, set loudness.
   For "level plan", "voice over music", "how loud is the mix" or "duck

@@ -170,9 +170,9 @@ Rules:
 3. If you must decide early (a variant is hurting revenue), use a method
    built for it: sequential tests with always-valid p-values [S103], or
    predefine a stricter stop boundary. Record that you did.
-4. Run in whole weeks and for at least one to two weeks; behaviour
-   differs by day of week, and novelty and primacy effects can need
-   several weeks [S98][S108].
+4. Run in whole weeks and for at least 14 days (longer if the conversion cycle
+   is); behaviour differs by day of week, and novelty and primacy effects can
+   need several weeks [S98][S108].
 
 ## Multiple comparisons
 

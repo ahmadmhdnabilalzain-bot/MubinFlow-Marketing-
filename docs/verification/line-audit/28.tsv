@@ -70,7 +70,7 @@ skills/gulf-reader/frameworks/dialect-markers-by-country.md	15	e5a389962fcd	-	0	
 skills/gulf-reader/frameworks/emirati-markers.md	190	d443f27491bb	1ca174890300	1	read Emirati markers and return unsure for untabled words
 skills/gulf-reader/frameworks/humour-and-wordplay.md	184	e3fba953dd48	-	0	test jokes, proverbs and verse provenance
 skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md	95	3de75b690de6	de4ce31c73ea	0	cite week start, Hijri codes and tool releases
-skills/gulf-reader/frameworks/names-and-transliteration.md	124	096ee15a5685	-	0	match names to the owner's own forms
+skills/gulf-reader/frameworks/names-and-transliteration.md	124	096ee15a5685	6a1be9ac4410	1	match names to the owner's own forms
 skills/gulf-reader/frameworks/numerals-and-dates.md	159	57e4f92e7ed4	1ba10bae06ec	1	check figures, dates and unannounced holidays
 skills/gulf-reader/frameworks/ramadan-and-eid-tone.md	180	764cf9bbca17	-	0	judge seasonal tone across the month's beats
 skills/gulf-reader/frameworks/register-by-audience-and-channel.md	165	990700dd044e	-	0	fix the reader and expected register before reading a line

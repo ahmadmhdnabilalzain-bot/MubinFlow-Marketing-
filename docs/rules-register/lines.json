@@ -40057,6 +40057,20 @@
    ]
   },
   {
+   "id": "org/knowledge-pool.json:34244",
+   "file": "org/knowledge-pool.json",
+   "line": 34244,
+   "words": [
+    "\"only: never shown to a client.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:34773",
    "file": "org/knowledge-pool.json",
    "line": 34773,
@@ -52732,9 +52746,9 @@
    ]
   },
   {
-   "id": "skills/sound-designer/checklists/pre-handoff.md:30",
+   "id": "skills/sound-designer/checklists/pre-handoff.md:29",
    "file": "skills/sound-designer/checklists/pre-handoff.md",
-   "line": 30,
+   "line": 29,
    "words": [
     "- [ ] No more than one accent in 3 seconds; the smallest ",
     "gap is written."

@@ -24,28 +24,27 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
    shapes is 9 x 2 x 3 = 54 files. Files cost editor time. They do
    not, by themselves, cost generation units. Done when the number is
    written and labelled "files, not units".
-2. Count steps, which is what the estimate pays for: every shot, plate,
-   voice track, music bed or repair that makes new media. Ask
-   of each piece, in this order: does it need a picture that no master
-   shot gives? does it need a line nobody has voiced? does it need a
-   shape the master crop cannot give? Done when each piece has three
-   yes or no answers.
+2. Count steps, which is what the estimate pays for: every shot, plate, voice
+   track or repair that makes new media. Ask of each piece, in this order: does
+   it need a picture that no master shot gives? does it need a line nobody has
+   voiced? does it need a shape the master crop cannot give? Done when each
+   piece has three yes or no answers.
 3. Price the yeses. A cut-down built from master shots and master
    lines is an edit: 0 steps. A line nobody has voiced is a voice step,
    but all new lines of one language read in one script are one step
    (`voice.md`), so six bumper lines are 2 steps (one a language), not
    12. A shape whose action falls outside the crop is a second
    composition: each new shot is a declared step.
-4. Sum: shots + voice + music + second compositions. Compare with the
-   estimate. Worked case, Mirsaal Dates (fictional), estimate 24 units
-   at one unit a step: 14 hero shots + 2 voice reads (hero, ar and en)
-   + 1 music bed = 17. Six bumper lines, two languages: +2 = 19. Left:
-   5 units. Done when the sum and the remainder are written.
-5. Test the shapes before promising them: lay the 9:16 and 4:5 crops
-   over every storyboard frame. A frame where the product or the face
-   leaves the crop is a second composition. If 3 of 14 fail, that is
-   3 units: 19 + 3 = 22, still inside 24, with 2 left. If 6 fail, 25:
-   over. Done when each frame is marked "crop holds" or "recompose".
+4. Sum: shots + voice + music + second compositions. Compare with the estimate.
+   Worked case, Mirsaal Dates (fictional), estimate 24 units at one unit a
+   step: 14 hero shots + 2 voice reads (hero, ar and en) = 16 (the bed is a
+   licensed track, no step). Six bumper lines, two languages: +2 = 18. Left: 6
+   units. Done when the sum and the remainder are written.
+5. Test the shapes before promising them: lay the 9:16 and 4:5 crops over every
+   storyboard frame. A frame where the product or the face leaves the crop is a
+   second composition. If 3 of 14 fail, that is 3 units: 18 + 3 = 21, still
+   inside 24, with 3 left. If 7 fail, 25: over. Done when each frame is marked
+   "crop holds" or "recompose".
 6. Set the figures of the plan beside the sum: plan figure = sum x 1.1;
    ceiling = estimate x 2 (the product's rule). Never "use the
    ceiling to fit". Done when both are written.
@@ -77,10 +76,10 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
   accept; reply with the table below; lock the list.
 - Sum inside but spare under 10 per cent: accept only if the three
   riskiest steps already have a fallback that costs no paid call.
-- Sum over: do not trim attempts. Offer in this order: (1) fewer
-  bumpers reading existing hero lines; (2) one shape recomposed in
-  the edit with a tighter crop of the same shot; (3) a priced extra
-  estimate from the host. Say which the client chooses and by when.
+- Sum over: do not trim attempts. Offer in this order: (1) fewer bumpers
+  reading existing hero lines; (2) one shape recomposed in the edit with a
+  tighter crop of the same shot; (3) a new order for the extra pieces, paid
+  first. Say which the client chooses and by when.
 - The client's "just editing" is right for cut-downs and wrong for
   new lines and new compositions. Say so with the counts.
 
@@ -121,9 +120,9 @@ Thirty minutes with the storyboard open.
 - **Accept and lock** fits a sum inside the estimate with 10 per cent
   spare [judgment]; **accept with fallbacks** fits a thinner spare only
   when the three riskiest steps have a free fallback.
-- **Fewer bumpers on existing hero lines** is the first offer when the
-  sum is over; **one shape recomposed with a tighter crop** is second; **a
-  priced extra estimate** is third. Trimming attempts is never offered.
+- **Fewer bumpers on existing hero lines** is the first offer when the sum is
+  over; **one shape recomposed with a tighter crop** is second; **a new paid
+  order** is third. Trimming attempts is never offered.
 - **"Just editing"** is right for cut-downs and wrong for new lines and
   new compositions; say so with the counts.
 - **A change after lock** is a new order, paid before any work.

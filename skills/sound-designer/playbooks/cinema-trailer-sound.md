@@ -36,10 +36,10 @@ declined, held or handed to a person, and the `not checked` list.
    1 to 2 frames early, risers end on the cut, whooshes peak mid-join.
 5. Write the dropout in frames (12 to 24) and the silences used
    (at most two). Done when no riser crosses a dropout.
-6. Budget the requests: effects at most as many as the plan holds, each
-   30 s or less; music requests within the plan; voice requests
-   none unless a plan line is added by the generation specialist.
-   Record model, settings and seed for each.
+6. Budget the requests: effects at most as many as the plan holds, each 30 s or
+   less; music from a licensed track only; voice requests none unless a plan
+   line is added by the generation specialist. Record model, settings and seed
+   for each.
 7. Send the day: write the stage request and the run sheet (below);
    the mix is made at the stage by the stage's engineer, a supplier's job;
    nothing waits for a person's judgment. The room is calibrated.

@@ -19,9 +19,8 @@ per row, each with its measured values.
 
 ## Who asks whom
 
-The agency's media buyer (see `uae-media-buying`) or the account
-manager asks the station's traffic desk or the platform for the
-file spec. The sound designer reads the spec against the lines below. The agent
+The client asks the station's traffic desk or the platform for the file spec.
+The sound designer reads the spec against the lines below. The agent
 sends nothing to a station itself.
 
 ## The sheet: what the written spec must cover
@@ -47,9 +46,9 @@ sends nothing to a station itself.
 14. Whether the venue will set the controller to a multiple of our
     delivery rate, and who confirms that in writing.
 
-Done when every line has an answer in writing, or `not given`; a
-`not given` row is held, not guessed. Lines 13 and 14 go through
-the account manager to the venue; the method for the answers is
+Done when every line has an answer in writing, or `not given`; a `not given`
+row is held, not guessed. The client puts lines 13 and 14 to the venue; the
+method for the answers is
 "Refresh cadence on a venue screen" below.
 
 ## What is known (sources read 2026-12-10)
@@ -115,9 +114,9 @@ Read when a film plays on an LED wall or venue screen as well as
 online. Refreshes per frame = refresh rate / frame rate; the pattern
 of repeats is the refresh cadence.
 
-1. Ask the venue (through the account manager) the wall's refresh
-   rate, the frame rates its controller accepts and whether it
-   resamples (questions 13 and 14). Done when all three are written.
+1. The client asks the venue the wall's refresh rate, the frame rates its
+   controller accepts and whether it resamples (questions 13 and 14). Done when
+   all three are written.
 2. Apply by reading `scripts/refresh-cadence.mjs <refresh> <fps>`. When the
    ratio is not whole, the repeat pattern is uneven (for example 2, 2,
    3, 2, 3) and pans and tracking shots judder. Done when each shot
@@ -167,7 +166,7 @@ Ask before sending:
 - Is each master made from the stems for its own destination, with its
   measured values and the date?
 - For a venue: is the refresh cadence written, with the shots at risk?
-- Did the sheet go to the station or venue through the account manager,
-  with nothing sent by me, and nothing sent to the owner?
+- Did the client send the sheet to the station or venue, with nothing sent by
+  me, and nothing sent to the owner?
 - If a delivery was refused, is the reason one sentence with the
   nearest workable alternative in the same reply (ledger 4gi)?

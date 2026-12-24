@@ -15,7 +15,7 @@ skills/web-developer/playbooks/assess-client-site.md	181	646b5a526021	-	0	Judges
 skills/web-developer/playbooks/automated-ux-checks.md	128	418ca1b566c4	0b4df237efb3	2	Runs five read-only checks and reports regressions
 skills/web-developer/playbooks/bilingual-rtl-pages.md	201	a4346fb5b04e	-	0	build bilingual right-to-left pages with correct Arabic type
 skills/web-developer/playbooks/brief-to-build.md	271	b37af09a32a3	449673388296	1	turn a short brief into a finished, reviewed site
-skills/web-developer/playbooks/core-web-vitals.md	254	0dbad5c02ada	91bab4205b3d	1	Fixes the weakest vital by its largest share
+skills/web-developer/playbooks/core-web-vitals.md	256	8b238a84d71e	c8a6a244e4f9	1	Fixes the weakest vital by its largest share
 skills/web-developer/playbooks/design-to-dev-handoff.md	105	bb1ddb621e32	-	0	Writes a testable handoff pack and reviews the build
 skills/web-developer/playbooks/domains-dns-hosting.md	129	83b183266515	cef6be14d4e7	1	Guides DNS, mail records, certificates and hosting changes
 skills/web-developer/playbooks/eight-widths.md	153	89356c45e74c	-	0	render and look at every listed width before hand-on
@@ -29,7 +29,7 @@ skills/web-developer/playbooks/integrations.md	132	7af9634b9ba5	-	0	Sets up Shop
 skills/web-developer/playbooks/iterate-from-data.md	116	0b285d811df3	-	0	Finds the located drop and fixes or tests it
 skills/web-developer/playbooks/landing-page-build.md	124	ef9e866fa901	-	0	Builds a signed landing spec through staging to QA
 skills/web-developer/playbooks/measure-in-sandbox.md	49	4589fdb29820	-	0	Takes lab speed figures and computes contrast ratios
-skills/web-developer/playbooks/monitor-and-maintain.md	193	6d3374e429a7	83eacdb5271c	2	Watches live sites and runs the incident clock
+skills/web-developer/playbooks/monitor-and-maintain.md	198	4f686cb07884	6849a10bee5d	1	Watches live sites and runs the incident clock
 skills/web-developer/playbooks/no-code-and-cms-builds.md	126	49c8a9376b53	-	0	Maps design tokens into client CMS platforms
 skills/web-developer/playbooks/no-dead-ends.md	95	09fb4996b06c	ee91356d5b38	3	Keeps a paid job moving with a second route
 skills/web-developer/playbooks/pre-launch-qa.md	152	7aba120172b5	2feefc73d223	2	Runs the release checks with evidence before sign-off

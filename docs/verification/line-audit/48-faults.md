@@ -141,3 +141,7 @@ Line numbers are those of the text as read.
 ## Page reading, part E and proof sample
 
 - skills/zernio/pricing-and-cost.md costing stopped to ask the owner.
+
+## Page reading, part 1 sweep
+
+- skills/zernio/examples-cafe-clinic.md a reply outside the client's sheet.

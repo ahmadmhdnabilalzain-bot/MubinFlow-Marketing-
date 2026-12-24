@@ -72614,12 +72614,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/compress-the-chain.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "and never its wait. Each person added costs a handover day ",
-    "⏎ first thing to drop (the drop order). Waits never ",
-    "shrink. Worked"
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model ⏎ and never its wait. Each person ",
+    "added costs a handover day"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72747,12 +72747,12 @@
     "skills/film-producer/playbooks/qc-time-and-technical-rej",
     "ection.md"
    ],
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "lower than -23.0 is allowed on purpose and must be ",
-    "indicated, so no ⏎ package rate, never both on the same ",
-    "file. (c) Fix one reading, say"
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model ⏎ lower than -23.0 is allowed on ",
+    "purpose and must be indicated, so no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87771,7 +87771,7 @@
   },
   {
    "id": "skills/operations-manager/SKILL.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "`cost-model` (the Managing Director signs); you do not ",
@@ -87863,11 +87863,12 @@
   },
   {
    "id": "skills/operations-manager/examples/ops-review-rimal.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "items are pulled only when the producer finishes the ",
-    "previous one, and"
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model ⏎ items are pulled only when the ",
+    "producer finishes the previous one, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87892,6 +87893,24 @@
    ]
   },
   {
+   "id": [
+    "skills/operations-manager/examples/resource-confirmation",
+    "-sahaab.md"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/operations-manager/examples/service-levels-manar.md",
    "rules": 2,
    "kinds": "all",
@@ -87899,6 +87918,21 @@
     "days for their own yes, never by silence; the clock pauses ",
     "on a recorded ⏎ ## What we refuse to offer, priced from ",
     "the log"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/operations-manager/examples/signoff-draw-video.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88405,9 +88439,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "Read when the agency must know that a client's site, a ",
-    "webhook or its ⏎ HTTPS and sign-in; do not leave port 3001 ",
-    "open to the internet."
+    "Read when the agency must know that our own site, a ",
+    "webhook or our own tool is ⏎ HTTPS and sign-in; do not ",
+    "leave port 3001 open to the internet."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88465,11 +88499,12 @@
   },
   {
    "id": "skills/operations-manager/playbooks/capacity-planning.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "measure only; they never set or discount a price. ⏎ ",
-    "effort, and never type a row yourself."
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model ⏎ measure only; they never set or ",
+    "discount a price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88547,11 +88582,11 @@
     "skills/operations-manager/playbooks/cost-per-piece-and-m",
     "essages.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "when the owner sets prices (4qq); hand it over, do not ",
-    "price."
+    "only: never shown to a client. ⏎ when the owner sets ",
+    "prices (4qq); hand it over, do not price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88640,12 +88675,12 @@
   },
   {
    "id": "skills/operations-manager/playbooks/reviews-in-the-room.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "Evidence is a table or a log extract, never an adjective. ",
-    "Done when a ⏎ 4. **Options** with a recommendation: do, do ",
-    "not, or do later, each with"
+    "> as a human team's example, never as ours: our capacity ",
+    "is agent runs, model ⏎ Evidence is a table or a log ",
+    "extract, never an adjective. Done when a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101901,12 +101936,12 @@
   },
   {
    "id": "skills/sound-designer/playbooks/live-failure-incident.md",
-   "rules": 7,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "5. Replace the music, never edit it: a new licensed or ",
-    "generated ⏎ - Quote the words, never paraphrase them to ",
-    "the client; a lawyer on"
+    "5. Replace the music, never edit it: a new licensed track ",
+    "with a clearance ⏎ - Quote the words, never paraphrase ",
+    "them to the client; a lawyer on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106857,8 +106892,8 @@
    "kinds": "website",
    "words": [
     "a real mixed line, never on one `font-size`. Equal sizes ",
-    "look unequal ⏎ never goes into an image: it cannot be ",
-    "selected, searched,"
+    "look unequal ⏎ text never goes into an image: it cannot be ",
+    "selected, searched, zoomed or"
    ],
    "check": "review",
    "reasonKey": "guidance",

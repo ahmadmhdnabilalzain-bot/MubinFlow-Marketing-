@@ -124,7 +124,7 @@
   ]},
   {"file":
    "ooh-dubai.md",
-   "hash":"f8cc0d3967",
+   "hash":"d6e51ba6d1",
    "tags":[
    "digital","rules","dubai","content","static","face","assets",
    "guidelines"
@@ -142,7 +142,7 @@
   ]},
   {"file":
    "press.md",
-   "hash":"9ee47437db",
+   "hash":"3bddeb6050",
    "tags":[
    "print","copies","digital","judgment","date","publisher","reach",
    "claims"
@@ -158,24 +158,24 @@
   ]},
   {"file":
    "public-space-rules.md",
-   "hash":"e5658aa49a",
+   "hash":"3cae0062f7",
    "tags":[
    "permitting","site","dubai","unverified","content","media","roads",
    "rules"
   ],"sections":[
    [1,1,"Rules for advertising in public space"],
    [11,2,"Dubai"],
-   [51,2,"Abu Dhabi"],
-   [67,2,"Northern emirates"],
-   [93,2,"Procedure for a site"],
-   [106,2,"Failure modes"],
-   [119,2,"Choosing"]
+   [50,2,"Abu Dhabi"],
+   [66,2,"Northern emirates"],
+   [92,2,"Procedure for a site"],
+   [105,2,"Failure modes"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "rates-and-budgets.md",
-   "hash":"fe38147839",
+   "hash":"6c455082a1",
    "tags":[
-   "play","quote","rates","cost","judgment","plan","booking","date"
+   "play","quote","rates","cost","judgment","plan","booking","client"
   ],"sections":[
    [1,1,"Rates and budgets"],
    [11,2,"Ranges that could be read"],

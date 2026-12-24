@@ -1986,9 +1986,9 @@
   ]},
   {"file":
    "media-and-fonts.md",
-   "hash":"1ad69391a7",
+   "hash":"d2a8e95f5f",
    "tags":[
-   "fonts","arabic","files","text","video","size","weight","latin"
+   "fonts","arabic","files","text","video","size","weight","loading"
   ],"sections":[
    [1,1,"Images, video and fonts"],
    [18,2,"Images"],
@@ -2708,9 +2708,9 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"17adf47063",
+   "hash":"555486c8d3",
    "tags":[
-   "picture","plan","file","model","layers","page","sound","generated"
+   "picture","plan","file","model","layers","ordering","page","sound"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [15,2,"The rule"],
@@ -3146,7 +3146,7 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"f5d02736a3",
+   "hash":"0e6d6a1a61",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
@@ -4501,9 +4501,9 @@
  {"dir":"library/legal","files":[
   {"file":
    "cookies.md",
-   "hash":"6dc1566a67",
+   "hash":"c4e59adf50",
    "tags":[
-   "site","cookies","cookie","legal","name","page","sets","asks"
+   "cookies","site","legal","name","page","block","browser","business"
   ],"sections":[
    [1,1,"Legal page: standard cookies page"]
   ]},
@@ -4694,7 +4694,7 @@
   ]},
   {"file":
    "fonts-arabic-english.md",
-   "hash":"4ada7af1bf",
+   "hash":"8e770f5867",
    "tags":[
    "face","arabic","font","subset","fallbacks","page","swap","loading"
   ],"sections":[
@@ -4703,13 +4703,13 @@
    [57,2,"2. unicode-range and what a page fetches"],
    [79,2,"3. font-display: swap, optional, and the shift"],
    [105,2,"4. Tune the fallback from a measurement"],
-   [144,2,"5. Text inside a 3D scene"],
-   [166,2,"6. Load order for the headline"],
-   [179,2,"Fits and does not fit"],
-   [196,2,"7. Right to left on the Arabic page"],
-   [206,2,"8. Three more Arabic faces, licences read"],
-   [234,2,"Failure modes"],
-   [243,2,"Related"]
+   [145,2,"5. Text inside a 3D scene"],
+   [167,2,"6. Load order for the headline"],
+   [180,2,"Fits and does not fit"],
+   [197,2,"7. Right to left on the Arabic page"],
+   [207,2,"8. Three more Arabic faces, licences read"],
+   [235,2,"Failure modes"],
+   [244,2,"Related"]
   ]},
   {"file":
    "index.md",
@@ -5775,7 +5775,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"931e1361d2",
+   "hash":"bf88ea5864",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
@@ -5785,15 +5785,15 @@
    [44,2,"Steps"],
    [60,2,"Field gaps"],
    [87,2,"Plan the largest share"],
-   [109,2,"LCP"],
-   [125,3,"A target of about 1.2 s, worked"],
-   [150,2,"INP"],
-   [183,2,"CLS"],
-   [201,2,"Choosing"],
-   [219,2,"Typical gains per step"],
-   [233,2,"Decision rules"],
-   [244,2,"Failure modes"],
-   [253,2,"Effort"]
+   [108,2,"LCP"],
+   [124,3,"A target of about 1.2 s, worked"],
+   [149,2,"INP"],
+   [182,2,"CLS"],
+   [200,2,"Choosing"],
+   [218,2,"Typical gains per step"],
+   [232,2,"Decision rules"],
+   [243,2,"Failure modes"],
+   [252,2,"Effort"]
   ]},
   {"file":
    "design-to-dev-handoff.md",
@@ -5988,7 +5988,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"f50ccd4578",
+   "hash":"37dbae3910",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -5999,11 +5999,11 @@
    [70,2,"Choosing"],
    [82,2,"Incident procedure"],
    [96,2,"The first 90 minutes: an incident clock"],
-   [142,2,"Sale-day comms plan"],
-   [158,2,"Isolate a duplicate Purchase event"],
-   [179,2,"Decision points"],
-   [190,2,"Failure modes"],
-   [196,2,"Effort"]
+   [141,2,"Sale-day comms plan"],
+   [157,2,"Isolate a duplicate Purchase event"],
+   [178,2,"Decision points"],
+   [189,2,"Failure modes"],
+   [195,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",

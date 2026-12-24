@@ -387,3 +387,14 @@
 
 - `skills/film-editor/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part 1 sweep
+
+- skills/film-producer/library/m10/playbook-event-and-animation-brief.md work
+  we do not sell read as ours.
+- skills/film-producer/library/m10/uae-rates-and-drones-today.md a shoot was
+  priced and permitted as our job.
+- skills/film-producer/playbooks/compress-the-chain.md hours and people of ours
+  were planned. a shoot was scheduled as our job.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md work we do not sell
+  read as ours. the client was told how work was made.

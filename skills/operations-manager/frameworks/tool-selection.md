@@ -35,8 +35,8 @@ Score 0 to 3 on each; any 0 on the first three stops the purchase
    considered. Done when it names an existing tool compared.
 2. Trial with one client or team for two weeks, one metric
    [judgment]. Done when the metric moved or the trial is closed.
-3. Decision: buy, extend an existing tool, or decline. Above the
-   agency's spend limit, a person decides.
+3. Decision: buy, extend an existing tool, or decline. Any new paid tool, plan
+   or upgrade needs the owner's yes.
 4. Onboard: access by role, inventory entry, renewal date, SOP.
 
 ## Inventory fields
@@ -77,8 +77,8 @@ renewal. Then:
    is set against the cost of migration hours, a period of paying for
    two tools, and any records lost in the move [judgment].
 
-The decision to cancel or buy is a person's (see "Acting alone").
-Operations never cancels, pays or deletes.
+Buying needs the owner's yes; the Managing Director decides a cancellation (see
+"Acting alone"). Operations never cancels, pays or deletes.
 
 ## A tool that holds records
 

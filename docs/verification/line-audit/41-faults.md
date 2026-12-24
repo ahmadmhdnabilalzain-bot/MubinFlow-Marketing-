@@ -439,3 +439,38 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 
 - skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md a generated
   music bed was still offered.
+
+## Page reading, part 1 sweep
+
+- skills/sound-designer/SKILL.md a generated music bed was still open.
+- skills/sound-designer/checklists/pre-handoff.md a generated music bed was
+  still open.
+- skills/sound-designer/examples/worked-decisions.md a broadcast job read as
+  ours. generated music was still open.
+- skills/sound-designer/frameworks/generated-audio-faults.md a generated music
+  bed was still open. generated music was still open.
+- skills/sound-designer/frameworks/music-and-licensing.md a generated music bed
+  was still open. generated music was still open.
+- skills/sound-designer/frameworks/sound-prompt-patterns-by-model.md a
+  generated music bed was still open.
+- skills/sound-designer/library/sound-craft/music-sources.md an agent decided
+  spending.
+- skills/sound-designer/playbooks/brand-sound-system.md an agent decided
+  spending. a generated sonic logo was still offered.
+- skills/sound-designer/playbooks/broadcaster-spec-intake.md our side was told
+  to contact real people. our side was to write to the station.
+- skills/sound-designer/playbooks/cinema-trailer-sound.md a generated music bed
+  was still open.
+- skills/sound-designer/playbooks/dub-an-arabic-film.md our side was told to
+  contact real people.
+- skills/sound-designer/playbooks/live-failure-incident.md our side was told to
+  contact real people. the client was told how work was made. a generated music
+  bed was still open.
+- skills/sound-designer/playbooks/music-clearance-request.md work we do not
+  sell read as ours. our side was told to contact real people. a generated
+  music bed was still open. a broadcast master was planned as ours.
+- skills/sound-designer/playbooks/music-for-the-piece.md a generated music bed
+  was still open.
+- skills/sound-designer/playbooks/radio-and-audio-spot.md work we do not sell
+  read as ours. unchecked Arabic was shown to the client. our side was to write
+  to the station.

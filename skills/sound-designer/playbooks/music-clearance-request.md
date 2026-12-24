@@ -1,5 +1,8 @@
 # Music clearance request
 
+> Advice only for broadcast use: we make no broadcast master; the client
+> deals with the station.
+
 Verified: 2026-12-10
 
 Read before music is used in paid work, a broadcast spot, a venue
@@ -45,17 +48,16 @@ Read for any spot that airs (a TV spot, radio, a station placement).
    publisher, performer, library or label, use (background or
    featured), in and out time and duration. Done when every cue of the
    spot has a row and the durations add to the music's length.
-2. Ask the rights holder which licence tier it is: online only,
-   broadcast, or all media; the territory (the UAE); the term; and
-   whether sync and master are both covered. "All media includes TV"
-   is a claim to get in writing, not to assume. Done when the reply
-   names the tier in words. [framework](../frameworks/music-and-licensing.md)
-3. Ask the station, through the account manager, whether it wants the
-   cue sheet and in what form. Done when the answer is written.
-4. Hold the TV master until the tier is written. The fallback is a
-   voice-and-effects master that needs no music right, made at the
-   same time. Done when both masters exist, or the TV master is
-   marked held.
+2. The client asks the rights holder which licence tier it is: online only,
+   broadcast, or all media; the territory (the UAE); the term; and whether sync
+   and master are both covered. "All media includes TV" is a claim to get in
+   writing, not to assume. Done when the reply names the tier in words.
+   [framework](../frameworks/music-and-licensing.md)
+3. The client asks the station whether it wants the cue sheet and in what form.
+   Done when the answer is written.
+4. Tell the client to hold any TV use until the tier is written. The fallback
+   is a voice-and-effects master that needs no music right, made at the same
+   time. Done when both masters exist, or the TV master is marked held.
 5. Log the date of each reply next to the file. Done when every
    request and reply carries a date.
 
@@ -78,10 +80,9 @@ station asks (2026-12-16, written) for the sheet as a PDF.
 
 > We are a marketing agency preparing a [length] brand video for
 > [client category] to run on [channels] in [territories] from [date]
-> for [term]. It uses [track, composer, publisher, label] / [a track
-> generated under plan X]. Does your licence, or which licence,
-> cover this online use by the brand? What is the fee and the term?
-> Please reply in writing.
+> for [term]. It uses [track, composer, publisher, label]. Does your
+> licence, or which licence, cover this online use by the brand? What is
+> the fee and the term? Please reply in writing.
 
 Contacts for EMRA and Music Nation were not readable from the
 agency's sources on 2026-12-10 (the public site found under the name

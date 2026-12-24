@@ -25,7 +25,8 @@ three lines herself on a phone, and her own file is used.
 
 ## 3. One mix for broadcast and social (Tharwa Advisory)
 
-The advisory's 30-second film goes to a business channel and to social. The
+The advisory's 30-second film (the channel is the client's booking) goes to a
+business channel and to social. The
 channel's written delivery spec asks for a stated programme loudness and a true
 peak; the social file is about -14 LUFS. The gap is far over a few LU, so a
 limiter pass would squash the voice. Decision: one mix, fitted twice from the
@@ -42,7 +43,7 @@ seed measured 12.35 s. Cost: one more attempt within the plan's two.
 
 ## 5. The tempo is half (Daleel Home Care)
 
-A generated track asked at 100 bpm measured 50 bpm with confidence 6;
+A library track listed at 100 bpm measured 50 bpm with confidence 6;
 beats looked half as often as the hits. Check: clear hi-hat hits at
 every other measured beat. Decision: use 100; write both numbers; 30
 fps gives a beat every 18 frames; three cuts were within 2 frames of a

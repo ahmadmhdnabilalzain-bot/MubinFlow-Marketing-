@@ -9,7 +9,7 @@ skills/web-developer/frameworks/gulf-commerce.md	131	94aaaeaa1821	-	0	Configures
 skills/web-developer/frameworks/headless-and-spa.md	194	44469909fff9	-	0	Checks framework apps for crawlable HTML, INP and lost tags
 skills/web-developer/frameworks/html-css-foundations.md	191	85668fcef920	-	0	Writes semantic markup and logical responsive CSS that survives Arabic
 skills/web-developer/frameworks/locale-routing-and-i18n.md	119	6bc4b0400339	-	0	Routes languages by URL and handles Arabic plurals and switching
-skills/web-developer/frameworks/media-and-fonts.md	202	cbdafcd047ca	5386973e19ea	1	Places images, video and subset fonts within the loading budget
+skills/web-developer/frameworks/media-and-fonts.md	203	1d991fbca6cb	19efaf61bd60	1	Places images, video and subset fonts within the loading budget
 skills/web-developer/frameworks/motion-design.md	250	f1c2f9f0d6d1	20278aedc776	2	Gives every animation a job, a cheap property and reduced-motion state
 skills/web-developer/frameworks/navigation-speed-and-field-data.md	115	cfe1e2d3ec3c	-	0	Keeps back-forward cache and prerender honest and reads field vitals
 skills/web-developer/frameworks/never-ship-may-bend.md	230	dd6b266e48c9	-	0	split never-ship faults from reasoned bends and record risks
@@ -54,13 +54,13 @@ skills/web-developer/library/craft/3d-product-screens.md	71	fd9151fd183b	-	0	Kee
 skills/web-developer/library/craft/3d-scroll-scene.md	81	d05a2aee4810	-	0	drive a sticky 3D scene from native scroll position
 skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	a93a792ef880	2	Recreates fanned cards, spring books, wire sphere and clay grids
 skills/web-developer/library/craft/3d-studio-look.md	87	5e7835ef543b	-	0	Lights scenes with one HDRI, key, rim and soft floor
-skills/web-developer/library/craft/art-ordering.md	203	3f2b6b9e9c63	0efa5a8beccc	3	Orders every picture, loop, model and sound before building
+skills/web-developer/library/craft/art-ordering.md	204	15def7b4fa08	98cf969e557b	1	Orders every picture, loop, model and sound before building
 skills/web-developer/library/craft/review-loop.md	146	e15932cbdc34	-	0	run filmed review rounds by the quality reviewer
 skills/web-developer/library/craft/study-set.md	87	df571523368b	f956cdabe270	1	Sets weekend or agency-scale grade from studied award sites
 skills/web-developer/library/craft/study-set-art.md	184	34af159c5e49	9a60d6a73c5a	2	Studies seven art-led sites and what matching them needs
 skills/web-developer/library/craft/study-set-type.md	134	a489cd2cec7d	9fd99e52cc25	1	Studies five type and idea sites with nearest recipes
 skills/web-developer/library/craft/study-set-3d.md	207	bbcc6c5b088d	-	0	Studies eight shader, authored 3D and custom engine sites
-skills/web-developer/library/craft/gpu-studio.md	161	32ba062165c4	11660b58ee66	1	Orders generated photography and Blender shots through host tools
+skills/web-developer/library/craft/gpu-studio.md	162	cfede2c1b4ad	a6e65c7e4f7f	1	Orders generated photography and Blender shots through host tools
 skills/web-developer/library/craft/licence-traps.md	52	2b7437001776	-	0	Checks tool and code licences before paid client work
 skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	7cec0358e6b8	1	Positions menus and tooltips with CSS anchors, sheet fallback
 skills/web-developer/library/craft/css-sizing-text.md	97	7dcaa9e11b71	-	0	Animates auto height, grows textareas and balances headline wrapping

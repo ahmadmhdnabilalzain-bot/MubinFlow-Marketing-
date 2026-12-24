@@ -40,8 +40,7 @@ dispatch spreadsheet, the campaign list with daily budgets.
   safe-stops its own campaigns under this SOP; Mariam, dispatcher
   (`client`), reports capacity and confirms Green.
 - Signs off: `operations-manager` signs off the capacity log.
-- Releases: the managing director settles any budget change outside the
-  standing release; Samira Haddad, agency director.
+- Releases: the client approves any budget change outside the standing release.
 - Told: `account-manager` tells Khalid, owner (`client`), of any stop.
 
 ## Tools and access
@@ -90,8 +89,8 @@ dispatch spreadsheet (read-only), the capacity log.
 - A stop longer than 3 days on emergency campaigns: the account
   manager tells Khalid and the agency checks that the client's
   Google Business Profile hours match.
-- Budget changes above 50 per cent in one day are outside the standing
-  release: the managing director settles them.
+- Budget changes above 50 per cent in one day are outside the standing release:
+  the client approves them.
 
 ## Quality gate
 

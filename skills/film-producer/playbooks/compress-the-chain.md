@@ -1,5 +1,10 @@
 # Playbook: compress a chain, with permits on a short deadline
 
+> Study only: the agency has no staff (4qp). Read the people and hours below
+> as a human team's example, never as ours: our capacity is agent runs, model
+> limits and spend.
+
+We sell no shoot: every shoot or permit step below is advice for the client.
 Verified: 2026-12-14
 
 ## Trigger

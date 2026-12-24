@@ -1,5 +1,10 @@
 # Playbook: QC time for mixed files, and a technical-check rejection
 
+> Study only: the agency has no staff (4qp). Read the people and hours below
+> as a human team's example, never as ours: our capacity is agent runs, model
+> limits and spend.
+
+We make no broadcast master; the broadcast steps are advice for the client.
 Verified: 2026-12-14
 
 ## Trigger
@@ -81,10 +86,9 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    morning: about 2 evening hours + 8 + 3 = 13 hours of staff time.
    10 needed of 13 leaves 3 hours, about 23 per cent. Done when
    needed hours, available hours and the margin are written.
-5. Decide. Margin under 25 per cent [judgment] with a hard external
-   check after delivery: add a second QC person for the broadcast
-   files, or move the lock earlier, or deliver the broadcast files
-   first and QC social last. Say which, in hours saved.
+5. Decide. Margin under 25 per cent [judgment] with a hard external check after
+   delivery: add a second QC agent run, or move the lock earlier. Say which, in
+   hours saved.
 
 6. Send a draft package before the final is approved, when the calendar
    allows: a draft package check at the automated technical check, or
@@ -148,9 +152,9 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
 ## Decision points
 
 - Slack after the fix = air date - (delivery + the broadcaster's check
-  turnaround). If slack is less than one more turnaround, a second
-  bounce loses the slot: ask the traffic desk for the turnaround in
-  writing today, and ask for a pre-check of the fixed file if offered.
+  turnaround). If slack is less than one more turnaround, a second bounce loses
+  the slot: have the client ask the traffic desk for the turnaround in writing
+  today, and ask for a pre-check of the fixed file if offered.
 - Other files from the same mix chain: check them before the same
   reject comes back.
 - A re-approval inside the slack: the client has 48 hours and silence
@@ -182,7 +186,7 @@ Part A twenty minutes; Part B ten minutes plus the fix.
 ## Traps
 
 - Fixing one file and letting the same reject return on its siblings.
-- Assuming the broadcaster's turnaround: ask the traffic desk in
+- Assuming the broadcaster's turnaround: the client asks the traffic desk in
   writing.
 - Counting the 48-hour approval window with a weekend inside it
   without saying so.

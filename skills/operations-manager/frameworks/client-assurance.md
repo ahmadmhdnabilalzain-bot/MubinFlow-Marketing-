@@ -58,9 +58,9 @@ other numbers [judgment]:
    ../../compliance/central-bank-outsourcing-and-op-risk.md); the board
    review interval is in [exact clauses](
    ../../compliance/central-bank-exact-clauses.md), section 1.
-10. **AI use:** which agents see client data, whether providers train
-    on it, human release of anything public. Source:
-    [AI agent operations](ai-agent-operations.md).
+10. **AI use:** which agents see client data, whether providers train on it,
+    who releases anything public (the client, where they approve). Source: [AI
+    agent operations](ai-agent-operations.md).
 
 Government-linked buyers add: local contact in the UAE, no
 subcontracting without consent, audit right, return of data on

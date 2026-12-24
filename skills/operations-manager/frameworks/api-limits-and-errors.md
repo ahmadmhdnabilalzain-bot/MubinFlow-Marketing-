@@ -54,14 +54,14 @@ stream error event arrives as `APIStatusError` (Python) or `APIError`
 Ruby and the PHP parts marked "not read" were not opened.
 
 Recovery path (the tier cap and our own limit differ):
-1. Tier cap, 429 code `enforced_spend_limit_reached`: all requests of
-   the organisation stop until 00:00 UTC on the 1st, or at once on a
-   higher tier. Stop the loop (the SDK retries 429 twice, and a cap
-   never clears), pause every queue, tell the Managing Director.
-   A tier rise is requested on the Console Rate limits page, "Request
-   tier increase" [S38600]. The Managing Director decides any extra spend.
-2. Our own limit, 400: no retry. Raise or remove the limit under
-   Spend limits in the Console (never above the tier cap) [S38600].
+1. Tier cap, 429 code `enforced_spend_limit_reached`: all requests of the
+   organisation stop until 00:00 UTC on the 1st, or at once on a higher tier.
+   Stop the loop (the SDK retries 429 twice, and a cap never clears), pause
+   every queue, tell the Managing Director. A tier rise is requested on the
+   Console Rate limits page, "Request tier increase" [S38600]. Any extra spend
+   needs the owner's yes.
+2. Our own limit, 400: no retry. With the owner's yes, raise or remove the
+   limit under Spend limits in the Console (never above the tier cap) [S38600].
 3. After access returns, replay the queue as in the
    [replay check](../playbooks/incident-response.md).
 
@@ -73,8 +73,8 @@ Recovery path (the tier cap and our own limit differ):
   usage grew too fast. Retry after the wait.
 - 429 `rate_limit_error`, retry-after, no code: RPM, ITPM or OTPM
   limit. Retry after the wait.
-- 400 `invalid_request_error`, "reached your specified API usage
-  limits": the limit we set ourselves. No retry: raise it.
+- 400 `invalid_request_error`, "reached your specified API usage limits": the
+  limit we set ourselves. No retry: raised only with the owner's yes.
 - 413 `request_too_large`: body over the size cap. No retry: split
   (SDK class `ContentTooLargeError` in Python and TypeScript).
 

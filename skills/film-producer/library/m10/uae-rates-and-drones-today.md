@@ -1,5 +1,7 @@
 # UAE rates and drone lead times: what was tried on 14 Dec 2026
 
+> Advice only: we sell no shoot; any rate or permit is the client's to get.
+
 Verified: 2026-12-14. Topics T21 and T39 stay thin. The method for
 both is in [UAE rate table](../money-development/uae-rate-table.md) and
 [drone and permit lead

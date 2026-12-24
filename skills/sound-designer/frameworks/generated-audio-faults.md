@@ -57,6 +57,8 @@ is the generation specialist's to estimate, inside the signed plan.
 
 ## Music
 
+Study only: no generated bed goes into a client piece.
+
 - **Vocals when none wanted.** Cure: `force_instrumental`. [S9]
 - **Tempo not the one asked.** Cure: measure and record; conform the
   cut to the measured grid (see [beat grid](beat-grid-and-sync.md)).
@@ -103,8 +105,8 @@ marked `failed check`.
   name alias), then the setting, then the model. A model swap is a
   new voice, so prefer a new voice or a rewrite; the adapter offers
   `eleven_v4` only.
-- A music fault (vocals in a spoken spot, dense mids): re-prompt
-  sparser and set instrumental; EQ cannot fix a dense bed.
+- A music fault (vocals in a spoken spot, dense mids): take another licensed
+  track; EQ cannot fix a dense bed.
 - An effect with a hidden voice or music: remake with a shorter,
   plainer prompt; do not mask it in the mix.
 - A seed repeat to fix a fault: fits only when the same input is

@@ -68,11 +68,10 @@ Microsoft's own pages, read today [S14300][S14301]:
   time of reading) or Clarity's Consent API from your own banner.
   The site owner must tell Clarity when a visitor withdraws, so
   that cookies set earlier are removed [S14300].
-- **Check it**: run `clarity('metadata', ...)` in the console; before
-  a choice the status shows analytics and ad storage as DENIED, after
-  acceptance GRANTED. Then clear cookies, decline, confirm `/collect`
-  calls still fire and that no `_clck` or `_clsk` cookie appears
-  [S14300].
+- **Check it**: run `clarity('metadata', ...)` in the console; before a choice
+  the status shows analytics and ad storage as DENIED, after acceptance
+  GRANTED. Then clear cookies, decline, confirm the tag does not load: no
+  `/collect` call and no `_clck` or `_clsk` cookie [S14300].
 - **Masking modes**: Strict masks all content; Balanced (the
   default) masks numbers and email addresses; Relaxed masks no page
   text. Input boxes and drop-downs are masked in every mode and
