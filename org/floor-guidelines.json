@@ -1323,7 +1323,7 @@
      "id": "cons-speed-phone",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop and on the phone",
+      "Largest paint is 2.5 s or less on desktop and on the phone",
       "size, with layout shift at 0.1 or less."
      ],
      "sites": [
@@ -3320,7 +3320,7 @@
      "id": "software-first-screen-no-wait",
      "point": "speed",
      "sentence": [
-      "Largest paint is 1 s or less on desktop, with layout shift",
+      "Largest paint is 2.5 s or less on desktop, with layout shift",
       "at 0.1 or less."
      ],
      "sites": [

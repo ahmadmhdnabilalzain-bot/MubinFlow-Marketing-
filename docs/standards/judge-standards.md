@@ -178,7 +178,7 @@ sector.
   top item or a sub-entry, and not only the firm's own structure.
 - cons-phone-menu-list: The phone menu opens as a clean list with sub-lists,
   and its search and Contact entry are reachable without scrolling.
-- cons-speed-phone: Largest paint is 1 s or less on desktop and on the phone
+- cons-speed-phone: Largest paint is 2.5 s or less on desktop and on the phone
   size, with layout shift at 0.1 or less.
 
 ## consumer
@@ -579,8 +579,8 @@ sector.
 - software-menu-panel-columns: A product menu opens a panel in columns, each
   entry a name and one line, with a picture tile or promo card only where it
   earns its place.
-- software-first-screen-no-wait: Largest paint is 1 s or less on desktop, with
-  layout shift at 0.1 or less.
+- software-first-screen-no-wait: Largest paint is 2.5 s or less on desktop,
+  with layout shift at 0.1 or less.
 - software-phone-action-thumb: On the phone the main action is a button at
   least 44 px tall, full width or kept in the bar, and labelled for the
   visitor's device where it is a download.
@@ -1509,9 +1509,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 
@@ -2357,9 +2357,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 

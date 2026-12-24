@@ -305,15 +305,15 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"6b23c3e118",
+   "hash":"83581b658d",
    "tags":[
    "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
    [1,1,"The creative director's review bar"],
    [8,2,"How the director scores a piece"],
-   [51,2,"Sign-off: must pass (a single failure is a decline)"],
-   [105,2,"Sign-off: should pass"],
-   [117,2,"Before hand-off: all artifacts"]
+   [52,2,"Sign-off: must pass (a single failure is a decline)"],
+   [106,2,"Sign-off: should pass"],
+   [118,2,"Before hand-off: all artifacts"]
   ]},
   {"file":
    "script-review.md",

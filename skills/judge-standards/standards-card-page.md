@@ -133,9 +133,9 @@ goes to the others, never zero.
 
 Deductions, in points off the total: template 15, buzzword 10, focal 10,
 passive 5. Buzzwords, passive calls to action and focal points are counted by
-code and cannot be disputed. A headline of more than 8 words fails. Every
-verdict gives a critique per aspect, the score math and three notes (concept,
-copy, art direction).
+code and cannot be disputed. A website headline aims at 2 to 4 words; no word
+count alone refuses it. Every verdict gives a critique per aspect, the score
+math and three notes (concept, copy, art direction).
 
 ## Reference sites
 

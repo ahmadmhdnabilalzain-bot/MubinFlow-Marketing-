@@ -173,7 +173,7 @@ sector.
   top item or a sub-entry, and not only the firm's own structure.
 - cons-phone-menu-list: The phone menu opens as a clean list with sub-lists,
   and its search and Contact entry are reachable without scrolling.
-- cons-speed-phone: Largest paint is 1 s or less on desktop and on the phone
+- cons-speed-phone: Largest paint is 2.5 s or less on desktop and on the phone
   size, with layout shift at 0.1 or less.
 
 ## consumer
@@ -574,8 +574,8 @@ sector.
 - software-menu-panel-columns: A product menu opens a panel in columns, each
   entry a name and one line, with a picture tile or promo card only where it
   earns its place.
-- software-first-screen-no-wait: Largest paint is 1 s or less on desktop, with
-  layout shift at 0.1 or less.
+- software-first-screen-no-wait: Largest paint is 2.5 s or less on desktop,
+  with layout shift at 0.1 or less.
 - software-phone-action-thumb: On the phone the main action is a button at
   least 44 px tall, full width or kept in the bar, and labelled for the
   visitor's device where it is a download.

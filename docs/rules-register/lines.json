@@ -29648,6 +29648,21 @@
    ]
   },
   {
+   "id": "docs/standards/judge-standards.md:1513",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1513,
+   "words": [
+    "count alone refuses it. Every verdict gives a critique per ",
+    "aspect, the score"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards.test.mjs",
+    "tools/knowledge-pool.test.mjs"
+   ]
+  },
+  {
    "id": "docs/standards/judge-standards.md:1521",
    "file": "docs/standards/judge-standards.md",
    "line": 1521,
@@ -31192,6 +31207,21 @@
    "line": 2356,
    "words": [
     "goes to the others, never zero."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards.test.mjs",
+    "tools/knowledge-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:2361",
+   "file": "docs/standards/judge-standards.md",
+   "line": 2361,
+   "words": [
+    "count alone refuses it. Every verdict gives a critique per ",
+    "aspect, the score"
    ],
    "kinds": "all",
    "check": "code",
@@ -45348,11 +45378,12 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:12",
+   "id": "skills/creative-director/checklists/review-bar.md:13",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 12,
+   "line": 13,
    "words": [
-    "gate passed). At most 3 focal points above the fold."
+    "word count alone refuses it. At most 3 focal points above ",
+    "the fold."
    ],
    "kinds": "all",
    "check": "review",
@@ -45363,9 +45394,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:51",
+   "id": "skills/creative-director/checklists/review-bar.md:52",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 51,
+   "line": 52,
    "words": [
     "## Sign-off: must pass (a single failure is a decline)"
    ],
@@ -45378,9 +45409,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:100",
+   "id": "skills/creative-director/checklists/review-bar.md:101",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 100,
+   "line": 101,
    "words": [
     "- [ ] Where maker and signer must differ and no second ",
     "person exists,"
@@ -45394,9 +45425,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/review-bar.md:143",
+   "id": "skills/creative-director/checklists/review-bar.md:144",
    "file": "skills/creative-director/checklists/review-bar.md",
-   "line": 143,
+   "line": 144,
    "words": [
     "([WCAG-EM](../frameworks/accessibility-evaluation.md)), ",
     "never a"
@@ -47774,6 +47805,22 @@
    ]
   },
   {
+   "id": "skills/judge-standards/standards-card-page.md:137",
+   "file": "skills/judge-standards/standards-card-page.md",
+   "line": 137,
+   "words": [
+    "count alone refuses it. Every verdict gives a critique per ",
+    "aspect, the score"
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/judge-standards/standards-card-page.md:145",
    "file": "skills/judge-standards/standards-card-page.md",
    "line": 145,
@@ -49422,6 +49469,22 @@
    "line": 147,
    "words": [
     "goes to the others, never zero."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/judge-standards/standards-page.md:152",
+   "file": "skills/judge-standards/standards-page.md",
+   "line": 152,
+   "words": [
+    "count alone refuses it. Every verdict gives a critique per ",
+    "aspect, the score"
    ],
    "kinds": "all",
    "check": "review",
