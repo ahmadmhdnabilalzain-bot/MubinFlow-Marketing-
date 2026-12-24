@@ -406,7 +406,7 @@
   ]},
   {"file":
    "test-readout-review.md",
-   "hash":"879c51de9a",
+   "hash":"dd863900c2",
    "tags":[
    "decision","result","plan","rerun","void","below","never","read-out"
   ],"sections":[
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "landing-page-spec-rawda-open-day.md",
-   "hash":"4fa87bff85",
+   "hash":"baa21683b6",
    "tags":[
    "arabic","forms","open","signer","section","week","years","event"
   ],"sections":[
@@ -473,12 +473,12 @@
    [140,2,"Technical requirements"],
    [155,2,"Compliance and client approval"],
    [184,2,"Launch and test plan"],
-   [199,2,"Open items"],
-   [207,2,"Hand-off"]
+   [200,2,"Open items"],
+   [208,2,"Hand-off"]
   ]},
   {"file":
    "landing-page-spec-sahaab-skin-clinic.md",
-   "hash":"4446243ac7",
+   "hash":"8855494836",
    "tags":[
    "page","arabic","book","consultation","whatsapp","first","section",
    "english"
@@ -487,31 +487,31 @@
    [14,2,"Purpose"],
    [34,2,"Message match"],
    [50,2,"Page structure"],
-   [102,2,"First screen"],
-   [114,2,"Proof and trust"],
-   [127,2,"Form and contact route"],
-   [159,2,"Bilingual and RTL"],
-   [173,2,"Technical requirements"],
-   [189,2,"Compliance and client approval"],
-   [202,2,"Launch and test plan"],
-   [213,2,"Open items"],
-   [222,2,"Hand-off"]
+   [103,2,"First screen"],
+   [115,2,"Proof and trust"],
+   [128,2,"Form and contact route"],
+   [160,2,"Bilingual and RTL"],
+   [174,2,"Technical requirements"],
+   [190,2,"Compliance and client approval"],
+   [203,2,"Launch and test plan"],
+   [214,2,"Open items"],
+   [223,2,"Hand-off"]
   ]},
   {"file":
    "low-traffic-plan-falak-pottery.md",
-   "hash":"b4c67b1779",
+   "hash":"ec29b24cb4",
    "tags":[
-   "page","month","chats","counted","test","first","method","cent"
+   "page","month","chats","counted","test","first","method","date"
   ],"sections":[
    [1,1,"Example: a one-person site, 520 visits a month (Falak P…"],
-   [19,2,"1. What is counted, and how"],
-   [41,2,"2. The sample arithmetic, and why there is no test"],
-   [53,2,"3. What is fixed now, and what is not tested"],
-   [70,2,"4. Evidence by hand"],
-   [83,2,"5. Recording, on two pages for two weeks"],
-   [97,2,"6. The chatbot, and the competitor layout"],
-   [113,2,"7. The 90-day budget line (AED 3,600)"],
-   [125,2,"8. The guarantee clause, and the reply"]
+   [18,2,"1. What is counted, and how"],
+   [40,2,"2. The sample arithmetic, and why there is no test"],
+   [52,2,"3. What is fixed now, and what is not tested"],
+   [69,2,"4. Evidence by hand"],
+   [82,2,"5. Recording, on two pages for two weeks"],
+   [96,2,"6. The chatbot, and the competitor layout"],
+   [112,2,"7. The 90-day work list"],
+   [122,2,"8. The guarantee clause, and the reply"]
   ]},
   {"file":
    "low-traffic-plan-tharwa-advisory.md",
@@ -564,7 +564,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"c626ce098b",
+   "hash":"770720a9f4",
    "tags":[
    "page","checked","accessibility","error","read","text","arabic",
    "auditing"
@@ -578,10 +578,10 @@
    [116,2,"Arabic and right-to-left"],
    [127,2,"UAE note"],
    [135,2,"Two criteria that hit the money path, re-read 2026-12-14"],
-   [149,2,"Choosing"],
-   [160,2,"More traps"],
-   [168,2,"Common failures and how to catch them"],
-   [180,2,"Worked example (fictional)"]
+   [148,2,"Choosing"],
+   [159,2,"More traps"],
+   [167,2,"Common failures and how to catch them"],
+   [179,2,"Worked example (fictional)"]
   ]},
   {"file":
    "analytics-for-cro.md",
@@ -603,9 +603,10 @@
   ]},
   {"file":
    "arabic-rtl-evidence.md",
-   "hash":"30462238e2",
+   "hash":"13c129207a",
    "tags":[
-   "arabic","page","tested","grade","english","sites","converts","phone"
+   "arabic","page","tested","grade","sites","english","converts",
+   "language"
   ],"sections":[
    [1,1,"Arabic and RTL: what is sourced and what is practice"],
    [10,2,"Honest position"],
@@ -666,7 +667,7 @@
   ]},
   {"file":
    "business-models-compared.md",
-   "hash":"3f95bd1f6d",
+   "hash":"854cc4cb03",
    "tags":[
    "lead","booking","playbooks","test","rates","visitor","conversion",
    "e-commerce"
@@ -1544,7 +1545,7 @@
   ]},
   {"file":
    "programme-management.md",
-   "hash":"46153cf158",
+   "hash":"d27159af52",
    "tags":[
    "tests","decision","next","plans","reported","idea","monthly","scale"
   ],"sections":[
@@ -1558,7 +1559,7 @@
   ]},
   {"file":
    "programme-review-sidra-logistics.md",
-   "hash":"6dd0b665ac",
+   "hash":"661a38c70b",
    "tags":[
    "enquiries","days","decision","four","tests","value","accepted",
    "backlog"
@@ -1568,7 +1569,7 @@
    [15,2,"Constraint"],
    [23,2,"Backlog and value"],
    [33,2,"Plan"],
-   [39,2,"Check"]
+   [40,2,"Check"]
   ]},
   {"file":
    "programme-review.md",
@@ -1687,7 +1688,7 @@
   ]},
   {"file":
    "example-hadaf-training-prototype.md",
-   "hash":"e341cc80e0",
+   "hash":"81e32eda14",
    "tags":[
    "layouts","filter","round","build","four","report","runs","training"
   ],"sections":[
@@ -1710,23 +1711,23 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5208587e3c",
+   "hash":"12b8a85c47",
    "tags":[
-   "test","read","consent","method","benchmarks","research","tools",
-   "build"
+   "test","read","consent","method","benchmarks","research","build",
+   "prototype"
   ],"sections":[
    [1,1,"M14 index: research choice, test tools, consent and ben…"],
    [13,2,"Methods"],
-   [26,2,"Playbook"],
-   [31,2,"Script"],
-   [36,2,"Worked examples (fictional clients)"],
-   [43,2,"Evals"]
+   [25,2,"Playbook"],
+   [30,2,"Script"],
+   [35,2,"Worked examples (fictional clients)"],
+   [42,2,"Evals"]
   ]},
   {"file":
    "playbook-prototype-round.md",
-   "hash":"6b722161f1",
+   "hash":"22dfbf4b80",
    "tags":[
-   "task","test","prototype","round","runs","client","method","page"
+   "task","test","runs","prototype","round","client","method","page"
   ],"sections":[
    [1,1,"Playbook: a prototype test round, brief to hand-in"],
    [9,2,"Brief (from the client, written)"],
@@ -1737,20 +1738,19 @@
   ]},
   {"file":
    "prototype-tests.md",
-   "hash":"fe0126353b",
+   "hash":"711e469806",
    "tags":[
-   "testing","prototype","tasks","live","build","plans","pages",
-   "alternative"
+   "testing","prototype","tasks","build","live","plans","link","pages"
   ],"sections":[
    [1,1,"Testing in Figma and with unmoderated tools before you …"],
    [13,2,"What the tools are"],
-   [25,2,"Method (rule)"],
-   [46,2,"Traps and when to depart"],
-   [54,2,"Choosing"]
+   [27,2,"Method (rule)"],
+   [48,2,"Traps and when to depart"],
+   [56,2,"Choosing"]
   ]},
   {"file":
    "test-platform-reference.md",
-   "hash":"a148d83f49",
+   "hash":"20888f1487",
    "tags":[
    "read","test","tool","pages","setting","variation","visitors",
    "wingify"
@@ -1813,9 +1813,9 @@
   ]},
   {"file":
    "assess-from-outside.md",
-   "hash":"588e375361",
+   "hash":"632efd5f50",
    "tags":[
-   "page","read","site","look","client's","conversion","counts","done"
+   "page","read","site","look","client's","conversion","done","form"
   ],"sections":[
    [1,1,"Playbook: assess a new client from outside"],
    [16,2,"Steps"],
@@ -1825,8 +1825,8 @@
    [81,2,"Fixed notAssessed lines"],
    [90,2,"Coverage: the whole site"],
    [107,2,"Outcome-guarantee clauses"],
-   [125,2,"Quality gate"],
-   [132,2,"Failure modes"]
+   [123,2,"Quality gate"],
+   [130,2,"Failure modes"]
   ]},
   {"file":
    "b2b-software-demo-funnel.md",
@@ -1847,7 +1847,7 @@
   ]},
   {"file":
    "clarity-settings.md",
-   "hash":"febcc7b036",
+   "hash":"eb60e82e6a",
    "tags":[
    "page","mask","recordings","clarity","consent","maps","default","read"
   ],"sections":[
@@ -1902,7 +1902,7 @@
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"474d369996",
+   "hash":"f2e008459f",
    "tags":[
    "weeks","test","cent","start","change","check","guardrails","first"
   ],"sections":[
@@ -2026,17 +2026,17 @@
   ]},
   {"file":
    "rollout-and-learning.md",
-   "hash":"005c35efdb",
+   "hash":"b364ace673",
    "tags":[
    "test","page","ship","change","learning","check","checklist","client"
   ],"sections":[
    [1,1,"Playbook: roll out a winner and record the learning"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [45,2,"Learning log entry format"],
-   [54,2,"Decision points"],
-   [63,2,"Failure modes"],
-   [70,2,"What to check first when a shipped winner underperforms"]
+   [46,2,"Learning log entry format"],
+   [55,2,"Decision points"],
+   [64,2,"Failure modes"],
+   [71,2,"What to check first when a shipped winner underperforms"]
   ]},
   {"file":
    "site-audit-fix-list.md",
