@@ -38,7 +38,9 @@ export async function takeOf(o, { task, uploads, people = true,
   };
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
-    people, model, edit: uploads.length > 0, planCheck: d.planCheck },
+    people, model, edit: uploads.length > 0, planCheck: d.planCheck,
+    // candidates share their words, so only a refused one is filed
+    shelf: { dir } },
   seatOf(job, d), { config: d.config, render })
     .catch((e) => { throw refused ?? e; });
   if (refused) throw refused;

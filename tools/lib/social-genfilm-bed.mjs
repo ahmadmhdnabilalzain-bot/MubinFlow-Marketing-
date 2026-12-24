@@ -5,20 +5,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { spokenAt } from './social-genfilm-assemble.mjs';
 
 const DIR = new URL('../assets/beds/library/', import.meta.url).pathname;
 
 /** How far under the speech the bed sits (12 to 18 dB asked). */
 export const UNDER_DB = 15;
+/** And between the spoken parts (ducking). */
+const BETWEEN_DB = 6;
 /** The bed's loudness when nothing is spoken: the film's own target. */
 const ALONE_LUFS = -14;
 
-/** The tracks filed: id, title, author, licence, url, path, bpm, about. */
+/** No music bed in a Ramadan film (ruled 24 December). */
+const RAMADAN = /ramadan|iftar|suhoor|رمضان|إفطار|سحور/i;
+
+/** The tracks filed, each with its licence, checksum and measures. */
 export function library(dir = DIR) {
   const x = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'),
     'utf8'));
-  return x.tracks.map((t) => ({ ...t, url: `${x.site}${t.page}`,
-    path: path.join(dir, t.file) }));
+  return x.tracks.map((t) => {
+    // the site's robots file and terms are read and quoted before the
+    // first fetch: a track without them does not exist for a film
+    for (const k of ['robots', 'terms']) {
+      if (!t[k]) throw new Error(`${t.id}: no ${k} quoted in its record`);
+    }
+    return { ...t, url: `${x.sites[t.site]}${t.page}`,
+      path: path.join(dir, t.file) };
+  });
 }
 
 /** The seat's pick, held for the film so it is asked once. */
@@ -43,6 +56,9 @@ function fitted(from, to, seconds) {
 export async function libraryBed({ film, seconds, id, dir, d }) {
   if (!d.castBed) return undefined;
   const none = (reason) => ({ verdict: 'none', reason });
+  if (RAMADAN.test(JSON.stringify(film))) {
+    return none('a Ramadan film carries no music bed');
+  }
   try {
     const rows = library();
     const pick = await cast({ film, id, dir, d, rows });
@@ -60,23 +76,35 @@ export async function libraryBed({ film, seconds, id, dir, d }) {
   }
 }
 
+/** Where the speech is in the film, and the bed's level under it. */
+async function levels({ film, made, cut, out, d }) {
+  const shot = made.find((m) => m.spoken);
+  if (!shot) return { want: ALONE_LUFS, duck: {} };
+  const { start } = spokenAt({ film, made, cut });
+  const found = d.speechSpans ? await d.speechSpans(shot.file)
+    : [[0, shot.seconds]];
+  const at = (t) => Math.round((start + t) * 100) / 100;
+  return { want: (await d.loudness(out)).integratedLufs - UNDER_DB,
+    duck: { riseDb: UNDER_DB - BETWEEN_DB,
+      spans: found.map(([a, b]) => [at(a), at(b)]) } };
+}
+
 /** The library bed laid under the film `out` once its loudness is set
- * (laid before, the limiter would lift the bed toward the speech),
- * UNDER_DB under it; the record, or a `not run` verdict. */
-export async function laidBed({ bed, made, out, seconds, d }) {
+ * (laid before, the limiter would lift the bed toward the speech):
+ * ducked under the speech, raised between. The record, or `not run`. */
+export async function laidBed({ bed, film, made, cut, out, seconds, d }) {
   if (!bed?.track) return bed?.verdict ? bed : undefined;
   try {
     if (!d.mix || !d.loudness) throw new Error('no mix door on this host');
-    const spoken = made.some((m) => m.spoken);
-    const want = spoken ? (await d.loudness(out)).integratedLufs
-      - UNDER_DB : ALONE_LUFS;
+    const { want, duck } = await levels({ film, made, cut, out, d });
     const gain = Math.round((want
       - (await d.loudness(bed.file)).integratedLufs) * 10) / 10;
-    await d.mix(out, bed.file, seconds, gain);
+    await d.mix(out, bed.file, seconds, gain, duck);
     const { id, title, author, licence, url } = bed.track;
     return { verdict: 'laid', track: { id, title, author, licence, url },
-      reason: bed.reason, gainDb: gain, film: await d.loudness(out),
-      ...(spoken ? { underSpeechDb: UNDER_DB } : {}) };
+      reason: bed.reason, gainDb: gain, ...duck, aimLufs: ALONE_LUFS,
+      film: await d.loudness(out), ...(duck.spans
+        ? { underSpeechDb: UNDER_DB, betweenDb: BETWEEN_DB } : {}) };
   } catch (e) {
     return { verdict: 'not run', reason: String(e?.message ?? e) };
   } finally { fs.rmSync(bed.file, { force: true }); }

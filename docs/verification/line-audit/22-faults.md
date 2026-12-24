@@ -380,3 +380,9 @@ Line numbers are those of the text as read.
 - skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md
 - skills/creative-director/library/m15/playbook-line-review.md
 - skills/creative-director/library/m15/playbook-route-for-brief.md
+
+## Sweep 8
+
+- skills/crm-email-specialist/SKILL.md line 27:
+  said: the lead signs off `email-campaign`; now: not listed; why: that
+  artefact was deleted.

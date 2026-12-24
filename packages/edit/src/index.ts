@@ -32,6 +32,7 @@ export {
 export { resolveEngine as marketingEditResolveEngine } from "./resolve";
 export { deliver as marketingEditDeliver, exportFromProfile
   as marketingEditExportFromProfile } from "./deliver";
+export { timelineHolds as marketingEditHolds } from "./layout";
 export { captionClips as marketingEditCaptionClips, checkCaptions
   as marketingEditCheckCaptions } from "./captions";
 export type { TimedWord as MarketingEditTimedWord } from "./captions";

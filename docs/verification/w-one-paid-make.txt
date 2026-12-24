@@ -1,17 +1,18 @@
 W-ONE-PAID-MAKE: live free proof, 24 December (no vendor was paid).
 
-1. The model road end to end: the real maker, loop, usage gate and Blender
-clean-up; a stand-in vendor, seat and render.
+1. The model road end to end: the real maker, loop, usage gate, Blender
+clean-up and frame-set check; a stand-in vendor, seat and render.
 
 == judge passes | maker: ok
 paid picture calls 1 | paid mesh calls 1
-count written: {"job":"INT-made3d:model","n":1,"of":2,"at":"2026-12-24T07:34:08.
+count written: {"job":"INT-made3d:model","n":1,"of":2,"at":"2026-12-24T09:04:25.
+judged from 24 renders of the cleaned mesh
 filed record: []
 typed by hand, same checksum: [
   "model.glb: its record names no mesh call on the job's usage record: hand-writ
 ]
 
-2. Vendor calls per kind (node --test tools/gen-loop-once.test.mjs).
+2. Vendor calls, re-runs and filing (gen-loop-once, gen-loop-shelf).
 
 ✔ picture: one vendor call when it passes, two when it fails once
 ✔ 3d: one vendor call when it passes, two when it fails once
@@ -22,10 +23,35 @@ typed by hand, same checksum: [
 ✔ the sheet is reviewed before any vendor call
 ✔ the count is written before the call, so a failed call counts
 ✔ held (4ts): no vendor call at all
-ℹ pass 9
+✔ a re-run takes the filed thing and buys nothing
+✔ a judge call that failed judges the same file again
+✔ two at most over the order; refused is filed with its findings
+✔ a second make cut off is made alone, never the first
+✔ two failed calls are two: no third is bought
+✔ other references are another thing
+✔ without `take` the same words buy again; a refused one is filed
+✔ a film with nothing to see says who judges it
+ℹ pass 17
 ℹ fail 0
 
-Related suites (204 files) after joining the lead branch: 1,761 pass,
-3 fail, 1 skipped. One failure was the dry run above, mended since (9 of 9);
-the other two also fail without this work: the Arabic gate records and the
-strategy statements script.
+3. Tries and the lock (gen-loop-tries): the real usage gate with a vendor
+that answers 422, and two real processes making one thing.
+
+✔ three tries the vendor never accepted stop with its message; the next run may try again
+✔ a try is not a make: the second go is make 1
+✔ accepted or unknown is a make; only a turning away is a try
+✔ through the real gate: a vendor's 422 is not counted
+✔ two processes at once buy the thing once
+✔ a lock left by a dead run is stale
+ℹ pass 6
+ℹ fail 0
+
+The film road's loop renders need no shelf of their own: its record
+(social-genfilm-paid.mjs) already files every shot, speech, music and
+restyle answer under the exact words and pictures, and takes it again up
+to four times.
+
+Related suites (314 files) on the joined lead head: 2,689 pass, 4 fail,
+1 skipped. One was the dry run's stand-in frames (now moving; 4 of 4). The
+other three fail on the lead head without this work: knowledge-pool,
+logo-bans-order, logo-live-run.

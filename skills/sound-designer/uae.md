@@ -76,6 +76,8 @@ source and note the date read before acting.
   generosity and calm. Prefer softer music, slower pace and fewer
   hard accents; a party sound is wrong; keep the first two seconds
   clear. [judgment] The calendar and etiquette are in uae-market.
+- Ramadan films we make take no music bed at all (ruled 24 December
+  2026).
 - Eid and national days: bright, warm, celebratory sound is right; keep
   anthems and national music out unless the client holds the right and
   the use is appropriate. [judgment]

@@ -87,7 +87,8 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
 
 async function pacingWatch(e: JobEnv, client: string, at: string,
   zone: string): Promise<JobResult> {
-  if (!e.ports.pacing) return { ok: true, note: "no pacing watch wired" };
+  if (!e.ports.pacing) return { ok: false, code: "not-connected",
+    message: "no pacing watch is joined on this host" };
   const today = localOf(at, zone).date;
   const read = await e.ports.pacing(client, today);
   // one source: the record's figures are the dashboard's own days

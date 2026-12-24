@@ -11,6 +11,7 @@
 // check on Gulf speech is a cross-check, not proof. Whether the
 // transcribe model gives exact word times on this path is not
 // stated; each time is checked on reading and a bad one is refused.
+import { limited } from "./ask-limit";
 import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
@@ -94,20 +95,25 @@ export async function geminiTranscribe(c: SttContext, audio: SttAudio,
     generationConfig: { responseMimeType: "application/json",
       responseSchema: SCHEMA, temperature: 0 } }) };
   assertDoor(req);
-  let res;
-  try {
-    res = await geminiHttp(c, req);
-  } catch {
-    return unknownCharge("google: the call went out and no answer came; "
-      + "whether money was taken is not known");
-  }
-  if (res.status === 401 || res.status === 403) {
-    return keyRefused("google", "the google key");
-  }
-  if (res.status < 200 || res.status > 299) {
-    return providerWords(`google ${errorWords(res, c.key)}`);
-  }
-  return read(res.body, model);
+  const send = async (): Promise<SttResult> => {
+    let res;
+    try {
+      res = await geminiHttp(c, req);
+    } catch {
+      return unknownCharge("google: the call went out and no answer came; "
+        + "whether money was taken is not known");
+    }
+    if (res.status === 401 || res.status === 403) {
+      return keyRefused("google", "the google key");
+    }
+    if (res.status < 200 || res.status > 299) {
+      return providerWords(`google ${errorWords(res, c.key)}`);
+    }
+    return read(res.body, model);
+  };
+  return limited({ jobs: c.jobs, client: c.client,
+    url: "generateContent", body: req.body }, send, (why): SttResult => ({
+    ok: false, code: "render-refused", message: `google: ${why}` }));
 }
 
 function read(body: Uint8Array, model: string): SttResult {

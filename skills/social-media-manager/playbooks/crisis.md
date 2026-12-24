@@ -90,7 +90,7 @@ time, an action, an owner, a gate and what is logged.
 |---|---|---|---|---|
 | T0 | Rate the incident, note the time | you | none | rating |
 | T0+5 | Safe-stop queue, paid, scheduled posts | you | none | stop |
-| T0+10 | Alert the Account Manager | you | none | call |
+| T0+10 | Alert the Account Manager | you | none | alert |
 | T0+15 | Bots stopped or neutral | client | owner | bots |
 | T0+20 | Screenshots with times saved | you | none | files |
 | T0+30 | Client contact told; level 4 triggers told | AM | none | who |

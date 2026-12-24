@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after the merge
 - Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 4114 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4118 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 477 KB | 122095 |
-| review | 296 KB | 75823 |
-| plan | 261 KB | 66816 |
-| study | 624 KB | 159749 |
-| all | 254 KB | 64900 |
+| make | 477 KB | 122114 |
+| review | 296 KB | 75843 |
+| plan | 261 KB | 66836 |
+| study | 624 KB | 159769 |
+| all | 254 KB | 64919 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 413950 | 103488 |
+| stable door prefix (cached) | 414028 | 103507 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
