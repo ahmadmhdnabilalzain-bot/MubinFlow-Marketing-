@@ -91,9 +91,7 @@ back-translation and pretest files [judgment].
 
 Google Forms: free, simple, limited logic. LimeSurvey (open source,
 GPL): rotation, quotas, branching, right-to-left languages; self-hosted
-and the managing-director agent settles hosting. Paid platforms and panels
-go to the managing-director agent, who settles under the standing
-rules.
+and paid hosting needs the owner. So do paid platforms and panels.
 Not run here: no survey was fielded in building this file.
 Trap: a question the respondent cannot answer in the order given.
 

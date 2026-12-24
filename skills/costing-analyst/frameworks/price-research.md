@@ -1,5 +1,8 @@
 # Price research: Van Westendorp, Gabor-Granger, conjoint
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Read when a package is to be sold to many buyers
 and someone asks "what will the market pay", when tiers or variants are
 being built, or when a client's own survey or a rival's price page has to
@@ -91,7 +94,7 @@ tells acceptability, not demand: it does not say how many would buy
 [S5828].
 
 **Trap.** Respondents read "too cheap" as "cheapest" and answer low;
-test the wording on five people first. A second trap: treating the
+have a fresh reader agent read the wording first. A second trap: treating the
 optimal point as the price to charge. Here it is a check on the rule
 price, nothing more.
 

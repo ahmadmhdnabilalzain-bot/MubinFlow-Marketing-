@@ -63,7 +63,8 @@ hold very large lists; infinite scroll risks fatigue and the same limit.
 
 ## Check
 
-Run the script on a crawl export of URLs:
+Ask the web-developer to run the script on a crawl export of URLs (you
+have no shell):
 
 ```
 skills/seo-specialist/scripts/check-url-design.mjs urls.json

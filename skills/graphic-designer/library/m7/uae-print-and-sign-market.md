@@ -68,7 +68,7 @@ permit wants"; lead times from "Time"; the method from "Method".
 
 1. Write one spec sheet (size, material, quantity, finish, delivery
    place, date).
-2. Ask three vendors the same questions: process, stock, proof,
+2. Have the client ask three vendors the same questions: process, stock, proof,
    in house or outsourced, lead time from signed proof, permit help.
 3. Compare on one sheet; the cheapest quote with no proof is not the
    cheapest.
@@ -88,6 +88,6 @@ permit wants"; lead times from "Time"; the method from "Method".
 
 ## Quality gate
 
-Spec sheet issued; three comparable quotes; lead times stated from
-signed proof; permit path named; scaled drawing and mock-up built;
+Spec sheet issued; three comparable quotes the client collected; lead times
+stated from signed proof; permit path named; scaled drawing and mock-up built;
 wording confirmed by the client.

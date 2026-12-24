@@ -27,8 +27,9 @@ Verified: 2026-12-13
 
 ## Why each setting
 
-- 2,400 area-and-service pages: a licensed crawl, limit 10,000, with
-  query strings capped [S4214].
+- 2,400 area-and-service pages: a licensed crawl (the client's licence;
+  a new paid one needs the owner), limit 10,000, with query strings
+  capped [S4214].
 - PSI on 40 sample URLs, not 2,400: the API allows about 36 URLs a
   minute at best [S4214].
 - URL Inspection on 600 a day stays under 2,000 a day [S4208].
@@ -38,7 +39,7 @@ Verified: 2026-12-13
 ## Non-expert version
 
 We list every area page, see which ones people find, and keep the
-useful ones. Nothing is deleted until the managing director agrees.
+useful ones. Nothing is deleted until the client agrees.
 
 ## Settings read again, 2026-12-14
 
@@ -56,7 +57,7 @@ useful ones. Nothing is deleted until the managing director agrees.
 ## What would change the plan
 
 - Area pages that differ only by the area name: merge or noindex,
-  after the managing director agrees
+  after the client agrees
   ([programmatic](../../frameworks/programmatic-seo-guardrails.md)).
 - A lead form that blocks crawlers: test with URL Inspection live.
 

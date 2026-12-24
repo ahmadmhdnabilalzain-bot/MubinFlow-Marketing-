@@ -1,7 +1,7 @@
 # Producer money, shoot craft and development: index
 
 Verified: 2026-12-14
-to S7303 are in [sources](../../sources.md). Costing of shoots and
+Sources S7300 to S7303 are in [sources](../../sources.md). Costing of shoots and
 licences is in the `costing-analyst` pack, library/g5: named, not
 repeated. UAE only; no foreign figure is used.
 

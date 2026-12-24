@@ -39,9 +39,10 @@ shape only [S33]; the judgements and the Arabic are ours.
    kept for a stated reason.
 3. Build the five ([build the five routes](build-the-routes.md)).
    Each becomes a vector: construction on a module, optical
-   correction, and Arabic and Latin drawn in one pass in the manner
-   of the studied UAE marks. Done when each of the five is an SVG
-   of filled paths with both scripts.
+   correction, a symbol designed first by a picture model (5be), and
+   where the brand has both names (4pu) Arabic and Latin drawn in one
+   pass in the manner of the studied UAE marks. Done when each of the
+   five is an SVG of filled paths with each script the brand has.
 4. Test each ([the test sheet](size-test-sheet.md)). One sheet a
    mark from `testSheet` in `packages/vector-kit`: 16, 24, 32 and
    80 px; one colour; reversed; blurred; on a shelf beside the

@@ -1,0 +1,151 @@
+skills/marketing-analyst/frameworks/llm-assisted-analysis.md	119	272d019d8dc7	aada5844b96e	1	Numbers come from code; model text is checked first.
+skills/marketing-analyst/frameworks/media-mix-incrementality.md	140	7e9c3c80a4fe	-	0	Judge incremental effect by lift, geo test or mix model.
+skills/marketing-analyst/frameworks/mix-model-spec.md	143	cf20eaf111d7	7c018aa09acb	1	Specify a mix model and check it before showing results.
+skills/marketing-analyst/frameworks/opportunity-sizing.md	158	e329e632d6b5	e05eec4e8923	1	Size a prize in AED with range, confidence and score.
+skills/marketing-analyst/frameworks/personal-data-reports.md	125	73c41c4f5316	-	0	Keep personal data out of every report and export.
+skills/marketing-analyst/frameworks/platform-vs-analytics.md	102	76b1d0d0fe37	3f54a4a6904e	1	Reconcile platform, analytics and order counts in order.
+skills/marketing-analyst/frameworks/report-completeness.md	112	c53ce2d4972a	aee0452dd9a7	2	Answer every brief KPI, pacing and test in the report.
+skills/marketing-analyst/frameworks/reporting-apis.md	195	a6d98d56445c	-	0	Plan API pulls within limits, delays and quotas.
+skills/marketing-analyst/frameworks/reporting-tool-limits.md	192	276e0bfb8a44	-	0	Build reports within tool limits; run case check.
+skills/marketing-analyst/frameworks/retired-metrics.md	96	a3da9e731b37	-	0	Replace retired metrics with current measures.
+skills/marketing-analyst/frameworks/signal-vs-noise.md	102	e0b43446e085	-	0	Test whether a change is real before saying so.
+skills/marketing-analyst/frameworks/spreadsheet-methods.md	115	14dba9b0e7e9	-	0	Build tidy, checked sheets within Sheets limits.
+skills/marketing-analyst/frameworks/sql-and-bigquery.md	212	bd0faf13971e	-	0	Write BigQuery SQL the client runs, then check results.
+skills/marketing-analyst/frameworks/staged-budget-format.md	85	2f88ca5e73c3	23ee7157225f	1	Set break-even, stages and stop-loss for a test budget.
+skills/marketing-analyst/frameworks/stakeholder-challenge.md	134	023a0e90b821	cc47d897e060	1	Decline unproven claims; offer what the data bears.
+skills/marketing-analyst/library/g7/anomaly-detection.md	54	a9a9926e93f6	-	0	Alert only on robust z and a business floor.
+skills/marketing-analyst/library/g7/app-cohorts.md	46	af24acc4b245	-	0	Judge app acquisition by cohort retention and revenue.
+skills/marketing-analyst/library/g7/arabic-name-matching.md	68	e74585e3a59c	-	0	Match customer lists across Arabic and Latin spellings.
+skills/marketing-analyst/library/g7/arabic-reporting.md	62	a2e5a775a09c	-	0	Lay out Arabic reports: numerals, RTL, charts.
+skills/marketing-analyst/library/g7/basket-analysis.md	49	86cafb08b9b4	-	0	Read order value and product association by lift.
+skills/marketing-analyst/library/g7/bayesian-reading.md	53	6b6ae07779e6	d83e34a950b7	1	Report probability, expected loss and lift interval.
+skills/marketing-analyst/library/g7/causal-methods.md	56	e27a44affcc6	-	0	Choose DiD, synthetic control or before-and-after.
+skills/marketing-analyst/library/g7/descriptive-statistics.md	63	db065da152b5	-	0	Report median with spread; flag outliers, keep record.
+skills/marketing-analyst/library/g7/example-causal-readout-sharjah-cafes.md	28	20d26c5c1444	-	0	Model a causal readout with controls and placebo.
+skills/marketing-analyst/library/g7/example-rfm-najm-pharmacy.md	32	ca1460ddaeb9	bd87b35121bf	1	Model customer groups, holdout and hand-over list.
+skills/marketing-analyst/library/g7/example-stats-readout-zahra-home.md	29	e631d0385a08	-	0	Model a skewed-revenue test readout.
+skills/marketing-analyst/library/g7/index.md	65	2b49335ede8b	062db3c8c88e	1	Route statistics and customer-analytics questions.
+skills/marketing-analyst/library/g7/multiple-comparisons.md	57	a44ccdea3f1a	-	0	Correct many cuts with Holm or BH.
+skills/marketing-analyst/library/g7/organic-analytics.md	50	308a6eb94978	-	0	Read organic search with Search Console and GA4.
+skills/marketing-analyst/library/g7/playbook-causal-readout.md	92	14804f0a4840	-	0	Run a causal readout through a quality gate.
+skills/marketing-analyst/library/g7/playbook-customer-analytics.md	94	397471c9aba0	-	0	Deliver segments and lists with holdout and consent.
+skills/marketing-analyst/library/g7/playbook-statistics-readout.md	87	d3831fcdd211	-	0	Check a finding before it reaches a client.
+skills/marketing-analyst/library/g7/power-by-metric.md	54	7e728536e2b8	-	0	Size a test and say how long it must run.
+skills/marketing-analyst/library/g7/promotion-lift.md	52	8299f2ecc257	2fc388d60cdc	1	Report profit lift from a promotion, not units.
+skills/marketing-analyst/library/g7/propensity-churn.md	58	c827c1456157	-	0	Rank churn or purchase lists and judge them honestly.
+skills/marketing-analyst/library/g7/regression.md	60	89252d9f5c02	9a5005789488	1	Fit simple regressions and report intervals.
+skills/marketing-analyst/library/g7/response-curves.md	49	9a29b80b43cd	-	0	Move budget by marginal return in small steps.
+skills/marketing-analyst/library/g7/segmentation-rfm.md	59	bc37fdcd39cb	-	0	Segment customers by RFM, then clusters if needed.
+skills/marketing-analyst/library/g7/share-of-search.md	46	594edd830b43	-	0	Track share of brand search as lead indicator.
+skills/marketing-analyst/library/g7/social-influencer-lift.md	60	561f4c5d1e16	2b9381c88b3d	1	Read a creator push the client ran; advice only.
+skills/marketing-analyst/library/l7/bigquery-cost-and-schema.md	60	bac21623df7f	-	0	Cap and dry-run queries on the GA4 export.
+skills/marketing-analyst/library/l7/clarity-setup.md	42	012c4e397741	-	0	Install Clarity after consent; read many recordings.
+skills/marketing-analyst/library/l7/duckdb-local-analysis.md	43	58a8a2502a2e	-	0	Query large client files locally with DuckDB.
+skills/marketing-analyst/library/l7/ecommerce-reporting-pack.md	54	2a3d1f70a523	-	0	Lead a shop report with contribution after ads.
+skills/marketing-analyst/library/l7/example-ecommerce-mirsal-fresh.md	22	2e996e440acd	-	0	Model a monthly shop report.
+skills/marketing-analyst/library/l7/example-warehouse-sidra-books.md	25	192ff2c8b32f	-	0	Model a GA4 export to reporting table.
+skills/marketing-analyst/library/l7/gtm-reference.md	54	f4a3d8bf53b5	-	0	Build tags through workspace, preview and version.
+skills/marketing-analyst/library/l7/index.md	46	00114bf6819b	b802285d7725	1	Route tooling and UAE reporting questions.
+skills/marketing-analyst/library/l7/looker-blends.md	44	c4aa18105119	-	0	Blend two sources on a unique key and check totals.
+skills/marketing-analyst/library/l7/mmm-run-guide.md	63	775dc34ef433	-	0	Run Robyn or Meridian with data floors and checks.
+skills/marketing-analyst/library/l7/pipelines-and-scheduling.md	50	4a584200a16a	-	0	Make table loads safe to run twice.
+skills/marketing-analyst/library/l7/playbook-ecommerce-report.md	85	7447b6d82d5b	-	0	Build the monthly shop report through a gate.
+skills/marketing-analyst/library/l7/playbook-warehouse-build.md	88	d9059bd0e923	-	0	Build reporting tables from the GA4 export.
+skills/marketing-analyst/library/l7/python-recipes.md	64	a5111540b188	08d2fadb4b2e	2	Script cleaning and modelling in Python or R.
+skills/marketing-analyst/library/l7/report-data-protection.md	55	e8b0afc2d779	-	0	Keep person-level data out of reports.
+skills/marketing-analyst/playbooks/anomaly-alerts.md	206	1fb625b45546	553d906a3ac1	1	Set alert rules, triage and raise verified anomalies.
+skills/marketing-analyst/playbooks/attribution-incrementality.md	140	8f8cdfb09135	-	0	Compare attributed and incremental views before moving budget.
+skills/marketing-analyst/playbooks/dashboard-build.md	148	63283165a6d8	662b95853a15	1	Design, test and hand over a dashboard.
+skills/marketing-analyst/playbooks/data-collection.md	129	0e3e26c22432	-	0	Join sources at one grain, currency and time zone.
+skills/marketing-analyst/playbooks/deep-dive.md	131	e1d2e7070411	-	0	Answer one decision with hypotheses, counts and intervals.
+skills/marketing-analyst/playbooks/effectiveness-case.md	142	773729f00771	-	0	Write an effectiveness case from baseline and evidence.
+skills/marketing-analyst/playbooks/experiment-analysis.md	183	193e34d50467	39c806a9a23c	1	Check design, read effect, decide by the preset rule.
+skills/marketing-analyst/playbooks/forecast-and-pacing.md	192	ba627819ccec	-	0	Forecast with a range and judge pacing to date.
+skills/marketing-analyst/playbooks/measurement-method.md	144	a23bf99c857b	889bbbf50407	0	Pick the method, check limits, claim no more.
+skills/marketing-analyst/playbooks/measurement-plan.md	212	4353e708b427	-	0	Write the measurement plan with scripted checks.
+skills/marketing-analyst/playbooks/monthly-client-report.md	172	625c3ebf1871	524b16584445	1	Build the monthly report for Account Manager sign-off.
+skills/marketing-analyst/playbooks/monthly-learning-log.md	114	5b4fb9e20252	bde60789bfe5	1	Log tests, findings and recurring corrections monthly.
+skills/marketing-analyst/playbooks/report-automation.md	115	c182f590186d	-	0	Automate a stable report behind gates, internal delivery.
+skills/marketing-analyst/playbooks/tracking-audit.md	199	421954ba8553	-	0	Audit events, consent and settings by script.
+skills/marketing-analyst/playbooks/weekly-analysis.md	137	aacdd67e9b72	-	0	Write the weekly read with bridge and verdicts.
+skills/marketing-analyst/templates/client-report.md	95	b110c522d0fc	9628736dd06e	2	Shape the client report and Arabic summary.
+skills/marketing-analyst/templates/effectiveness-case.md	90	62ba78cd368c	-	0	Shape an effectiveness case in four parts.
+skills/marketing-analyst/templates/learning-log.md	68	e2292cee746a	-	0	Shape the monthly learning log.
+skills/marketing-analyst/templates/measurement-plan.md	108	a9e79e2294d5	-	0	Shape the measurement plan.
+skills/marketing-analyst/templates/performance-dashboard.md	73	651b408bba9b	-	0	Shape a dashboard specification.
+skills/marketing-analyst/templates/performance-report.md	55	6eb524e89a02	-	0	Shape the internal weekly report.
+skills/marketing-analyst/tools.md	142	c1f502074b91	-	0	Use GA4, dashboards, sheets and ad reports within limits.
+skills/marketing-analyst/uae.md	146	11c2aacdf559	c133c5fd97b9	2	Apply AED, Gulf time, UAE calendar and data law.
+skills/marketing-analyst/sources.md	2149	64861a7008c6	9588a27515c4	4	Cite the pages behind each tagged fact.
+skills/marketing-strategist/SKILL.md	250	6963b9d9ec3e	81c04597e25d	1	Sets the strategist role, limits, router and definition of done.
+skills/marketing-strategist/ambition-index.md	22	33373160ef7d	-	0	Routes to the big-picture method before any positioning or roadmap.
+skills/marketing-strategist/checklists/arabic-automated-checks.md	40	60afa348c93b	-	0	Name the Arabic checks run and write one residual risk line.
+skills/marketing-strategist/checklists/figures-not-given.md	44	be5bb6724333	-	0	Ask or label an assumption for any figure not given.
+skills/marketing-strategist/checklists/pre-handoff.md	69	f8ae70ef6180	-	0	Pass/fail items each artifact meets before the Account Manager.
+skills/marketing-strategist/checklists/review-checks.md	53	266a57f0e890	-	0	Blocking and note lines for reviews of strategy and dossier.
+skills/marketing-strategist/checklists/review-recommendation.md	42	abe0c5e331c1	-	0	Strategist reviews the recommendation against the dossier and strategy.
+skills/marketing-strategist/examples/audience-survey-daleel-home-care.md	52	be5882e4bd55	9261249d43ff	1	Plan research: interviews and poll the client runs, read cautiously.
+skills/marketing-strategist/examples/borrowed-ratio-khayal-furniture.md	48	f6c86bc5d3a4	-	0	Treat a borrowed 60:40 split as a benchmark tested in stages.
+skills/marketing-strategist/examples/calendar-shift-nujum-tutoring.md	56	6de59416c3de	cc967220d583	0	Re-weight monthly budget when Ramadan moves between years.
+skills/marketing-strategist/examples/competitor-watch-daleel.md	188	3a8da3cb43a6	-	0	Read rivals' public ads, prices and reviews into dated implications.
+skills/marketing-strategist/examples/creator-programme-rimal-roastery.md	61	a356b13e0726	9f36d27ffd57	2	Advise a creator budget, contract list and pass lines.
+skills/marketing-strategist/examples/dossier-daleel-home-care.md	208	75d27d78e1a4	9f06ea5058dc	2	Show a full dossier for a capacity-bound local service.
+skills/marketing-strategist/examples/dossier-website-only-wadi-dental.md	169	6b6e91eac8c3	76b71d654875	1	Fill public research and mark client facts Not known, with askee.
+skills/marketing-strategist/examples/effectiveness-case-rimal-roastery.md	64	b469a32cbfea	-	0	Write an effectiveness case with holdout, causes and limits.
+skills/marketing-strategist/examples/forecast-gates-tamr-meal-box.md	71	31440b33c674	2f8d7774c07d	0	Set cost ceiling, three cases, release gates and effect dates.
+skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md	112	c61615b384c8	21415cc8480e	1	Gate a launch whose date the client does not control.
+skills/marketing-strategist/examples/odds-and-reach-badiya-tours.md	51	45fe481dd88b	a294c039a119	0	Turn booking mix into odds and cost a niche reach test.
+skills/marketing-strategist/examples/offline-plan-daleel-home-care.md	35	99088c661869	d7cb535c5779	1	Advise a boards test with a control city and pause clause.
+skills/marketing-strategist/examples/pillars-tharwa-advisory.md	159	b17d3023e70f	08d2121b5f3f	4	Turn B2B segments into dated pillars, ideas and tests.
+skills/marketing-strategist/examples/plan-for-a-non-marketer-noor-bakery.md	28	9f82b2acd514	9bab6e497efa	1	Choose platforms and mix for a vague client, one line why.
+skills/marketing-strategist/examples/replan-lamsa-pilates.md	71	eff8b6474e50	7cf2ef873cbe	0	Re-rank a slipping plan by value per remaining day.
+skills/marketing-strategist/examples/roadmap-daleel-home-care.md	121	1cf32976f356	88bf6cc10181	1	Sequence a 90-day roadmap with gates, dependencies and reviews.
+skills/marketing-strategist/examples/strategy-rimal-roastery.md	281	e3ce45150eff	-	0	Show a signed e-commerce strategy with KPI tree and scenarios.
+skills/marketing-strategist/examples/strategy-sahaab-clinic.md	272	0636d839c368	c95e46053979	1	Show a regulated appointment strategy with claims register and funnel.
+skills/marketing-strategist/examples/test-sums-safar-luggage.md	54	b2c644e2572f	895b993f768c	0	Run power and margin sums before a geo test or survey.
+skills/marketing-strategist/examples/win-plan-rimal-roastery.md	77	ecdce61cd70d	5d644d9b3491	2	Write the internal how-we-win plan from the assessments.
+skills/marketing-strategist/frameworks/ai-in-strategy-work.md	81	f4c2f8ef3ec8	-	0	Says what AI drafts, what is checked and what stays judged.
+skills/marketing-strategist/frameworks/angle-log.md	99	42884dda4b5f	-	0	Keep one row per message angle with its result.
+skills/marketing-strategist/frameworks/audience-knowledge.md	86	edae4a6d0aea	-	0	Grade each audience claim by its source before use.
+skills/marketing-strategist/frameworks/b2b-differences.md	71	a6d229997ff7	-	0	Plan B2B for a buying group, long cycle and lead quality.
+skills/marketing-strategist/frameworks/behavioural-science.md	123	5e480527316f	-	0	Use behaviour effects honestly, each tested before belief.
+skills/marketing-strategist/frameworks/brand-and-activation.md	127	9c1813c70cdf	2e61a7f1fe30	1	Split budget between reach and capture against stated checks.
+skills/marketing-strategist/frameworks/concept-generation-and-validation.md	95	0728e9405d2c	-	0	Generate concepts, prune, and test demand before building.
+skills/marketing-strategist/frameworks/content-inventory-and-authorship.md	83	5b65fc941f1a	-	0	List existing content and set who writes and approves it.
+skills/marketing-strategist/frameworks/content-planning.md	165	f26ff9956d18	36675a160aa9	3	Plan formats, pillars and volume, cut by reading language.
+skills/marketing-strategist/frameworks/creative-testing.md	119	eb8b82173dd2	-	0	Set a test matrix, sample floor and verdict before launch.
+skills/marketing-strategist/frameworks/creator-programme.md	206	1e5e5fe55b2f	332378113fa6	1	Advise creator choice, fees, contract terms and measures.
+skills/marketing-strategist/frameworks/crisis-and-complaint-response.md	198	59926e97cb6a	-	0	Grade a complaint, draft replies, set who acts by when.
+skills/marketing-strategist/frameworks/decide-under-uncertainty.md	196	2459ed4ba931	1f11b8966120	0	Weigh a decision with ranges, base rates and cost of delay.
+skills/marketing-strategist/frameworks/derive-the-plan.md	107	32b3ab5aeb32	b06fb23e8bf8	1	Derive platforms, formats and mix from a plain intake.
+skills/marketing-strategist/frameworks/emerging-channels.md	104	5d09d0c7b11f	4e216997ee2d	1	Test a new channel for buyer, measure, cost and pass line.
+skills/marketing-strategist/frameworks/events-and-sponsorship.md	109	26388079d0b4	-	0	Advise whether to sponsor, with break-even and follow-up.
+skills/marketing-strategist/frameworks/forecast-peak-budget.md	174	7c01065b0795	-	0	Forecast peaks with cost rise, click loss and set cut rules.
+skills/marketing-strategist/frameworks/funnel-conversion-diagnosis.md	127	0bee9530c7ac	-	0	Find the largest funnel leak and set the fix order.
+skills/marketing-strategist/frameworks/geo-test-power.md	111	c517452ba19f	-	0	Size and read an area test before cutting a line.
+skills/marketing-strategist/frameworks/growth-models.md	79	c33dfe8e7328	dabe6b861022	1	Pick funnel, flywheel, loop or cohort to fit the business.
+skills/marketing-strategist/frameworks/gulf-audience-research.md	154	f7a21673dcfb	760b8314dfc7	1	Pick research sources, survey size, weights and consent.
+skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md	265	9e90abdfa6aa	afcd9fe8052f	2	Order budget cuts by incremental return and test first.
+skills/marketing-strategist/frameworks/jobs-to-be-done.md	154	0288d412ff07	-	0	Read why customers buy from client-run switch interviews.
+skills/marketing-strategist/frameworks/kpi-targets.md	84	02a82bea05a7	-	0	Choose paired KPIs and set floor, target and stretch.
+skills/marketing-strategist/frameworks/lifecycle-strategy.md	114	70b230e11459	-	0	Advise the client's own retention plan, consent and holdout.
+skills/marketing-strategist/frameworks/market-sizing.md	151	4550ea5d3a0c	-	0	Size the served market two ways and give a range.
+skills/marketing-strategist/frameworks/media-buying-brief.md	86	b5e112db71aa	-	0	Write the brief the client's own buyer negotiates from.
+skills/marketing-strategist/frameworks/media-planning.md	104	807a2b3befde	-	0	Set reach, frequency and read rival spend against share.
+skills/marketing-strategist/frameworks/meeting-craft.md	88	0be04fb5232b	-	0	Prepare the client's own lead for a founder or board.
+skills/marketing-strategist/frameworks/micro-business-plan.md	111	57c9fd02b58d	-	0	One page for a capacity-bound micro business, owner-run.
+skills/marketing-strategist/frameworks/motivation-and-message.md	97	ecb21dd25997	-	0	Find the deciding motive and lead the message with it.
+skills/marketing-strategist/frameworks/named-rejections.md	58	00bfa379ac8d	-	0	Refuse listed shortcuts and offer the lawful route.
+skills/marketing-strategist/frameworks/offer-pricing.md	95	3e02d57f2c93	-	0	Test the offer and cost any discount on contribution.
+skills/marketing-strategist/frameworks/offer-timing-and-live-pricing.md	91	f8666438b368	-	0	Match offers to stage and guard any moving price.
+skills/marketing-strategist/frameworks/offline-and-earned-media.md	129	bf0920e9c54a	-	0	Advise outdoor, radio and press the client buys and sends.
+skills/marketing-strategist/frameworks/one-forecast-and-reserve.md	94	b092b1f6a6d4	-	0	Quote one forecast, hold one dated reserve, name the test.
+skills/marketing-strategist/frameworks/organic-and-paid.md	126	b6641eebea09	-	0	Label each piece organic, paid or organic-only.
+skills/marketing-strategist/frameworks/placements-beyond-feeds.md	108	9f6b96e9d387	-	0	Change the brief to suit the place a piece is seen.
+skills/marketing-strategist/frameworks/playbook-shapes.md	81	d008dd1c4d31	52b86c5fd655	2	Pick a business shape with default mix, KPIs and traps.
+skills/marketing-strategist/frameworks/read-the-evidence-and-keep-promises.md	78	aa4bcc8d566e	-	0	Grade thin evidence and test a draft against its own rules.
+skills/marketing-strategist/frameworks/recruitment-and-employer.md	118	988dfec1806e	a9ad99fc8d2b	2	Plan hiring as its own goal with candidate proof and KPIs.
+skills/marketing-strategist/frameworks/redesign-or-not.md	66	f352d02431a4	-	0	Decide fix, refresh or rebuild by five performance tests.
+skills/marketing-strategist/frameworks/research-methods.md	87	15a5dbd3c4fb	b00f4ae98802	2	Choose the cheapest research method that could change a choice.
+skills/marketing-strategist/frameworks/seasonality-planning.md	153	1efa143b1c44	-	0	Index demand and capacity, date the peaks, set weekly bands.
+skills/marketing-strategist/frameworks/sequencing-and-refresh.md	110	52310946e90d	7226bd549a77	2	Order a campaign's pieces and set refresh by exposure.

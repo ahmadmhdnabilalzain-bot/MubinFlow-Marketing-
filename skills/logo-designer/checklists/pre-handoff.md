@@ -48,7 +48,9 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] What could not be seen or heard (a print proof, a spoken
       name) is written "not checked", not passed.
 - [ ] Every face has a licence line that allows logo use.
-- [ ] No generated picture or traced bitmap is in the mark.
+- [ ] Letters are drawn by code; a symbol came from a picture model
+      and its clean vector master was checked against the picture; no
+      raw trace or embedded bitmap is in the mark (5bd, 5be).
 - [ ] No sheet claims the mark is registrable, available or unique.
 
 ## After signing

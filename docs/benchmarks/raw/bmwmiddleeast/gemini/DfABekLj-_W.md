@@ -10,36 +10,36 @@ Vertical 9:16 video, 53 seconds.
 ## hook_first_2s
 
 Low-angle wide shot of a parked black BMW X7 M60i with bold red and white
-'NADER'S X7 M60i' title.
+'[DRIVER]'S X7 M60i' title.
 
 ## shots
 
 - 00:00-00:02: Low-angle wide, static, parked black BMW X7 M60i.
 - 00:02-00:03: Close-up, fast push-in on rear 'M60i' badge.
 - 00:03-00:04: Close-up, spinning wheel with BMW center cap.
-- 00:04-00:07: Medium close-up, interior, Nader enters and buckles seatbelt.
+- 00:04-00:07: Medium close-up, interior, [driver] enters and buckles seatbelt.
 - 00:07-00:09: Low-angle wide, static, parked BMW X7 M60i.
 - 00:09-00:10: Medium shot, interior steering wheel and dashboard.
 - 00:10-00:12: Close-up, center console dial and carbon fiber trim.
 - 00:12-00:14: Close-up, rear 'M60i' badge.
 - 00:14-00:16: Tracking side shot, car driving past palm trees.
 - 00:16-00:18: Close-up, front grille and side mirror.
-- 00:18-00:21: Medium close-up, interior, Nader driving and speaking.
+- 00:18-00:21: Medium close-up, interior, [driver] driving and speaking.
 - 00:21-00:23: Close-up, rear 'X7' badge while driving.
-- 00:23-00:25: Close-up, interior, Nader speaking.
+- 00:23-00:25: Close-up, interior, [driver] speaking.
 - 00:25-00:26: Close-up, spinning front wheel.
 - 00:26-00:29: Tracking front three-quarter shot, car on palm-lined road.
-- 00:29-00:30: Profile medium shot, Nader seen through side window.
-- 00:30-00:33: Medium close-up, interior, Nader speaking.
+- 00:29-00:30: Profile medium shot, [driver] seen through side window.
+- 00:30-00:33: Medium close-up, interior, [driver] speaking.
 - 00:33-00:35: Tracking front three-quarter shot, car driving.
 - 00:35-00:36: Close-up, rear 'M60i' badge, then low-angle wheel.
-- 00:36-00:38: Profile close-up, Nader driving.
+- 00:36-00:38: Profile close-up, [driver] driving.
 - 00:38-00:39: Close-up, rear quad exhausts.
-- 00:39-00:41: Profile close-up, Nader speaking.
+- 00:39-00:41: Profile close-up, [driver] speaking.
 - 00:41-00:42: Close-up, digital display showing 'M SPORT' mode.
-- 00:42-00:43: Over-the-shoulder shot, Nader gripping steering wheel.
+- 00:42-00:43: Over-the-shoulder shot, [driver] gripping steering wheel.
 - 00:43-00:44: Tracking front three-quarter shot, car accelerating.
-- 00:44-00:49: Close-up, interior, Nader laughing and waving goodbye.
+- 00:44-00:49: Close-up, interior, [driver] laughing and waving goodbye.
 - 00:49-00:50: Macro close-up, BMW hood emblem.
 - 00:50-00:53: Black screen with animated end-card graphics.
 
@@ -58,7 +58,7 @@ Clean digital video with sharp focus and smooth motion blur on wheels.
 
 ## people
 
-One man (Nader) in a maroon shirt, black cap, and dark watch. Clear lip-sync
+One man ([driver]) in a maroon shirt, black cap, and dark watch. Clear lip-sync
 and natural hand gestures.
 
 ## product
@@ -85,7 +85,7 @@ features; animated end-card with 'EVERYDAY AMPLIFIED' and BMW M logo.
 
 ## on_screen_captions
 
-White Arabic subtitles centered in the lower third, timed to Nader's English
+White Arabic subtitles centered in the lower third, timed to [driver]'s English
 speech.
 
 ## music
@@ -115,4 +115,4 @@ and Arabic tagline 'ارتقِ بتجربتك في القيادة'.
 ## ai_generation_notes
 
 Exact BMW X7 M60i badging, interior trim, iDrive interface, and consistent
-Nader likeness/lip-sync require the real product and talent.
+[driver] likeness/lip-sync require the real product and talent.

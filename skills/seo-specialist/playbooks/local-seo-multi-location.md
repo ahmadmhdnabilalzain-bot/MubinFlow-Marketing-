@@ -123,12 +123,12 @@ sector are in [UAE](../uae.md).
 
 ## Tools and how this agent gets the result
 
-- Business Profile Manager and API: the person who holds access edits
-  or releases; the agent prepares the sheet and the change list and
-  checks results; edits to live profiles are prepared for a person.
+- Business Profile Manager and API: the client's team, which holds
+  access, edits or releases; you prepare the sheet and the change list
+  and check results.
   [tools](../tools.md)
 - Geo-grid rank trackers (for example Local Falcon, BrightLocal): the
-  client's licence; a person exports; not available to the agent.
+  client's licence; the client's team exports; not available to you.
 - Location-page template and markup: a `seo-change-set` for the
   web-developer.
 

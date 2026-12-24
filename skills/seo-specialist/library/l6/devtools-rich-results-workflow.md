@@ -16,7 +16,10 @@ from "Run"; choice from "Choosing".
 
 ## Workflow
 
-1. Raw HTML: view source (or `curl`) for title, canonical, robots meta,
+You have `web_fetch` and `site_look`; DevTools, `curl` and the testers are
+the web-developer's to run for you.
+
+1. Raw HTML: `web_fetch` (or their `curl`) for title, canonical, robots meta,
    headings, main text, links, `og:image`. If the text is missing here,
    it needs script to appear; see
    [JavaScript

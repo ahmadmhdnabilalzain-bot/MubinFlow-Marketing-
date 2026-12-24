@@ -49,8 +49,8 @@ speakers in different rooms; the result looks locked and drifts.
   "Detect clips from same camera" puts several files of one camera on
   one angle, by Camera, Angle, Reel or Roll/Card number [S7100].
 - "Use source audio channels" keeps each recorded channel reachable.
-  Open in Timeline shows a stack of angles to nudge sync with , and .
-  and to grade each angle separately [S7100].
+  Open in Timeline shows a stack of angles to nudge sync (comma and
+  full-stop keys) and to grade each angle separately [S7100].
 - Edit page: choose Multicam in the Source Viewer; click an angle to
   cut and switch, Option-click to switch without a cut; keys 1 to 9
   cut. Choose audio, video or both for each switch [S7100].

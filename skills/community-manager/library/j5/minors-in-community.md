@@ -3,8 +3,8 @@
 Use when a client's audience includes children or teenagers (a school
 supplier, a game, a toy, a tutoring brand) or when a young person
 appears in a thread. Not a legal opinion: the law is the
-[compliance pack](../../../compliance/SKILL.md)'s and the owner's
-counsel's. Get the UAE fact on the day.
+[compliance pack](../../../compliance/SKILL.md)'s and the client's
+lawyer's. Get the UAE fact on the day.
 
 Decision rule: assume any account on a youth brand may belong to a
 child; collect nothing, ask for nothing, move anything personal out
@@ -31,7 +31,8 @@ the platform's allowed window.
 Level 3 at once: grooming signs, self-harm talk, a request for money
 or photos, bullying in a group. Hide nothing to hide it from the
 client; log, report through the platform's steps, and hand the
-matter up the same hour.
+matter up at once, marked urgent. A person in danger is asked to call the
+emergency number.
 See [platform steps](../../frameworks/platform-report-steps.md).
 
 ## Choosing

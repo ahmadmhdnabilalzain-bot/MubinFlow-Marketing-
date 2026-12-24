@@ -32,7 +32,7 @@ and one question.
 - Two blocks of 60 minutes at 21:00 on the two heaviest evenings.
 - One block of 60 minutes at 15:00 on the day of the afternoon gap.
 - Other nights: the approved holding line, naming 09:00.
-- The emergency class: a phone to the owner, tested, or no emergency
+- The emergency class: an app alert to the owner, tested, or no emergency
   window is offered.
 
 ## Line to the Account Manager

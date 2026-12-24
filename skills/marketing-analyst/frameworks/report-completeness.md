@@ -46,10 +46,10 @@ Compare like with like: five against five, not five against one.
 
 ## Currency, tax and clock basis
 
-A report covering two markets states, once, near the top: the
-reporting currency and the peg used, ex or inc VAT, the time zone of
-each market, and the weekend of each. Revenue per AED of spend is
-worked on ex-VAT revenue; the table shows both markets and the blend.
+A report states, once, near the top: the reporting currency (AED), ex
+or inc VAT, the time zone (Gulf Standard Time) and the weekend. Revenue
+per AED of spend is worked on ex-VAT revenue; where the brief names
+two emirates or lines the table shows each and the blend.
 Details and arithmetic: [UAE specifics](../uae.md).
 
 ## Numbers that must derive
@@ -97,7 +97,7 @@ answered in the report, or marked "Not known" with an owner.
 - A report that answers the questions the analyst liked.
 - Blended return shown without each platform's own figure beside it.
 - "On track" for a spend gap beyond the tolerance.
-- Two markets or emirates blended with no split.
+- Two emirates or lines blended with no split.
 - A footnote that cannot be rebuilt.
 
 ## Choosing

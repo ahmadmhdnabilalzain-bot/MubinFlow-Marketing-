@@ -8,9 +8,10 @@ subject" is the edit; "Performance budget" is the gate before review.
 
 ## When to use
 
-Use it for any page whose first screen is a hero, a launch, a
-portfolio or a campaign: the 3D scene is the page (LEDGER 4jb), not a
-decoration on a template. Do not start from a blank HTML page, and do
+Use it for a hero, launch, portfolio or campaign page whose depth is a
+live 3D scene: the scene is the page (LEDGER 4jb), not a decoration on a
+template. A brand page may instead take film or 3D made in advance
+(5bb). Do not start from a blank HTML page, and do
 not build cards, pills, dashboards or browser mock-ups as the subject
 (LEDGER 4iy, 4jb). Skip it only for a form-first or text-only page
 (a legal notice, a checkout), and say why in the build notes.
@@ -19,7 +20,9 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 
 1. Seed the project with `site_workspace` (act `seed`, template
    `spatial-starter`), then act `install`, then act `preview`. Check
-   the seeded scene renders before touching anything.
+   the seeded scene renders before touching anything. The build refuses
+   it as it stands, because it extrudes a glyph from a font file: swap
+   that subject for a supplied or generated model first (below).
 2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
    (stops, palette), `src/copy.ts` (every string, both locales) and
    `src/styles.css` (tokens). The nine modules stay as they are.
@@ -40,17 +43,14 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Swap the subject
 
-- Another glyph: change `char` in `GlyphSubject` (`Scene.tsx`). The
-  starter ships one OFL display face as a three.js typeface file
-  (`public/fonts/glyph-display.typeface.json`). Another OFL face
-  arrives as a typeface file the agent makes with its own tools, kept
-  in `public/fonts` with its licence file and set in `GLYPH_FONT`; if
-  it cannot make one, keep the shipped face [S39606][S39607].
+- The shipped subject is `GlyphSubject` (`Scene.tsx`), a glyph extruded
+  in code from an OFL typeface file [S39606][S39607]; the build refuses
+  it, so it never ships.
 - A product or a thing: replace `GlyphSubject` with a supplied, scanned
   or generated glTF model (see [glTF assets](3d-gltf-assets.md)); keep
   the material (`GlassMaterial` or `BrushedMetal`) and the `useTilt`
-  ref. The subject is type from a font file or a model with a record,
-  never a shape built in code (LEDGER 4ix).
+  ref. The subject is a model with a record, never a shape built in
+  code (LEDGER 4ix, 5ad).
 - Another material: `preset="crystal" | "frosted" | "tinted"`; for
   anything else, tune `glassPresets` in `materials/glass.tsx`.
   `applyDisplacement` adds simplex-noise vertex motion to a

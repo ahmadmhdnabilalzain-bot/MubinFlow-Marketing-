@@ -107,10 +107,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"5df32f1b08",
+   "hash":"3eae2fd639",
    "tags":[
-   "read","trend","lists","searches","scrapecreators","counted","data",
-   "library"
+   "read","trend","lists","pages","searches","public","counted","data"
   ],"sections":[
    [1,1,"Tools of the trend analyst"],
    [9,2,"publicread (the product's tool)"],
@@ -118,13 +117,13 @@
    [38,2,"YouTube Data API"],
    [45,2,"X trends by place"],
    [75,2,"TikTok Creative Center and platform lists"],
-   [88,2,"Ad libraries"],
-   [101,2,"Social search bars and platform analytics"],
-   [112,2,"Internal documents"],
-   [118,2,"Pitfalls across tools"],
-   [126,2,"Shared packs"],
-   [135,2,"Not read, 2026-12-10"],
-   [145,2,"Choosing"]
+   [89,2,"Ad libraries"],
+   [103,2,"Social search bars and platform analytics"],
+   [115,2,"Internal documents"],
+   [121,2,"Pitfalls across tools"],
+   [129,2,"Shared packs"],
+   [138,2,"Not read, 2026-12-10"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "uae.md",

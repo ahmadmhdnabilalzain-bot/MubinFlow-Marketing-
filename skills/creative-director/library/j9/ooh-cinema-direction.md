@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14
 
+**Outdoor adverts: advice only, not a service we sell (4vi).**
+
 Read first: [out-of-home](../../../out-of-home/SKILL.md) for formats,
 specs, permits and loops. This file is what the creative director adds:
 the idea for a glance and for a dark room.
@@ -15,8 +17,8 @@ same idea fails if copied across.
 
 - Rule: if it does not read in about three seconds from the distance of
   the board, cut it. Common practice is a short line of about 7 words
-  or fewer [judgment]; read [glance-reading]
-  (../../../out-of-home/glance-reading.md) for the working rules.
+  or fewer [judgment]; read
+  [glance-reading](../../../out-of-home/glance-reading.md) for the rules.
 - Starting point: one image, one line, one logo; Arabic and English
   lines each at full size, not one small.
 - Trap: a mobile-sized web layout on a roadside unit.
@@ -48,8 +50,8 @@ same idea fails if copied across.
 ## Method 5: mapping to the neighbourhood
 
 - Match the line to the place: the board by a mosque at prayer time,
-  by a school at pick-up, near a mall at weekend. Walk or look at the
-  site photo before approving.
+  by a school at pick-up, near a mall at weekend. Look at the
+  client's site photo before approving.
 
 ## Choosing
 

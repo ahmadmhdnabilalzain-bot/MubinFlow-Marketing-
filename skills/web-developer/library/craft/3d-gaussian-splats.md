@@ -22,6 +22,9 @@ Read the weight budget and the fallback before you promise it.
 
 ## Two renderers, one choice
 
+Our builder lists neither Spark nor three's splat addons today (5ad):
+report that to the operations-manager before promising a splat page.
+
 1. Spark (`@sparkjsdev/spark`): a splat renderer built for three.js
    on WebGL2. Licence MIT [S41129]. It needs `three` 0.180 or later
    [S41130]. It reads `.ply`, `.spz`, `.splat`, `.ksplat` and `.sog`
@@ -83,17 +86,17 @@ the room.
 
 ## How the file reaches the site
 
-A splat file is bytes the client or a capture partner supplies; we
-do not generate one here. It reaches the site only in one of two
-ways: a starter that ships it in `public/`, or a `site_workspace`
-`import` ([art ordering](art-ordering.md)). Never hotlink it from a
-capture service. The import act lists allowed extensions; `.spz`,
-`.ply`, `.splat` and `.ksplat` are not on that list when read, so
-the import refuses them. Report it to the lead as a plan fault
+A splat file is bytes the client or a capture partner supplies; we do
+not generate one here. It reaches the site only in one of two ways: a
+starter that ships it in `public/`, or a `site_workspace` `import`
+([art ordering](art-ordering.md)). Never hotlink it from a capture
+service. The import act lists allowed extensions; `.spz`, `.ply`,
+`.splat` and `.ksplat` are not on that list when read, so the import
+refuses them. Report it to the operations-manager as a plan fault
 before building; a `.glb` carrying `KHR_gaussian_splatting` is on the
-list, but check that the file loads before you rely on it
-[unverified]. Record the owner and licence of the capture, and the
-consent of any person or number plate in frame.
+list, but check that the file loads before you rely on it [unverified].
+Record the owner and licence of the capture, and the consent of any
+person or number plate in frame.
 
 ## Failure modes
 

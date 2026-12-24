@@ -26,9 +26,9 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
   FFmpeg the marks were gone; copied with `-c copy` they stayed [run
   here]. `ffprobe` on the plain JPEG showed no tags.
 - Not run: signature and trust validation. That needs a validator such as
-  the open-source c2patool or an online verifier; the brief forbids
-  downloading other binaries, so none was run. The managing-director agent
-  settles (or a tool the lead approves). No SynthID detector was run.
+  the open-source c2patool or an online verifier; none is installed, so
+  none was run and the row is held (a paid one needs the owner). No
+  SynthID detector was run.
   Google's page says the SynthID Detector portal is now open to everyone,
   and that Gemini, Search and Chrome check an uploaded file; it reads marks
   from Google and partners it names (OpenAI, NVIDIA, Kakao; Apple "soon")
@@ -73,9 +73,10 @@ Rule: find, validate, record, and never over-read.
 2. **Read plain metadata.** `ffprobe -show_format -show_streams` for a
    film, an image viewer's data panel for a still. Done when the tags
    found are written, including "none".
-3. **Look for a manifest.** Apply by reading `scripts/c2pa-sniff.mjs file`.
-   Exit 0 means marks found, 1 means none. Done when the result is
-   written as "marks found" or "none found". It never says valid.
+3. **Look for a manifest.** Use the supplied output of
+   `scripts/c2pa-sniff.mjs` (exit 0: marks found, 1: none); you have no
+   command line, so with none write `held for machine check`. Done when the
+   result is written as "marks found" or "none found". It never says valid.
 4. **Validate** a found manifest with an approved validator or an online
    verifier; write the validator, its version, the date and its state
    (well-formed, valid, trusted, or failed with the reason). Without a

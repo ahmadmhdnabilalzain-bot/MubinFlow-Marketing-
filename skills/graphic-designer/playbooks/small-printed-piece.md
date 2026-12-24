@@ -47,15 +47,15 @@ specification where one is chosen.
    one job; which spends on one place; which holds up with the
    Arabic; which is furthest from the weak version. Done when a
    pick and a runner-up are named with the reason.
-8. Set the two scripts: two faces by default, English on one and
-   Arabic on the other (4tb); one face only when the client asks,
+8. Set the scripts: two faces by default (4tb), English on one and Arabic
+   on the other where the client chose both (5bf); one face if asked,
    with an equal-weight lock-up. Arabic is never stretched or
    letter-spaced to fit. Done when both scripts were looked at on
    the 1:1 render.
 9. Cost the finish before showing it: stock, one special process,
    quantity. Done when the note says what the pick costs to print
-   against a plain version, from the printer's quote or "not
-   checked".
+   against a plain version, from the printer's quote the client
+   gets, or "not checked".
 10. Hand the pick to print preparation (print-files playbook) and
     run the pre-handoff checklist once. Done when the file and the
     note are attached.
@@ -101,12 +101,12 @@ the print-files playbook.
 
 ## Effort
 
-Routes and three dummies: 2 to 3 hours. Final artwork in two
+Routes and three renders: 2 to 3 hours. Final artwork in two
 scripts: a further 1 to 2 hours, plus the printer's proof.
 
 ## Choosing
 
-- Eight to twelve routes then three paper dummies: a card, voucher or
+- Eight to twelve routes then three 1:1 renders: a card, voucher or
   tag where the idea carries the piece. Misfit: a form-led item such
   as a menu card of fixed content, which is a layout job.
 - One finish on one place: a tight budget. Misfit: a piece whose idea

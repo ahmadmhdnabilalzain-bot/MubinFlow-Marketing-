@@ -7,7 +7,7 @@ Verified: 2026-12-14
 Brief to hand-in. The input is a community above what one person can
 watch. The hand-in is a team sheet: roster, rights, rota, ladder,
 handover note, wellbeing rules, safety checks. The Account Manager
-signs it; a person releases any public recruiting.
+signs it; the client releases any public recruiting.
 
 ## Steps
 

@@ -19,10 +19,10 @@ ability to influence the project [S24]. Map people, not titles.
 One row per person, with these fields: person; role in delivery;
 decides; reply time; stand-in; language; channel. Example rows:
 
-- Hessa: signer, public voice; decides every post and email; one
-  working day; stand-in Arjun (copy only); English; WhatsApp.
+- Hessa: signer, public voice; decides every post; one working day;
+  stand-in Arjun (copy only); English; the app.
 - Arjun: daily contact; decides access and assets; same day;
-  stand-in Hessa; English; WhatsApp.
+  stand-in Hessa; English; the app.
 
 Columns, with how to fill each:
 
@@ -76,10 +76,9 @@ Next meeting / next status date
 
 Only decisions and actions are binding. Number them so later documents
 can cite "D14". Copy each decision to the decision log the same day.
-Say "per our call" only in internal notes; the client minutes say what
-was agreed. Send the minutes through the Account Manager; if no reply
-in 24 hours, they stand as the record [judgment: wording agreed at
-kick-off; a preview follows the 48-hour rule, not this one].
+Client minutes say what was agreed. Send them through the Account
+Manager; they stand as the written record [judgment], and a change of
+scope, date or money still needs the client's written yes.
 
 ## 5. Bilingual minutes
 
@@ -87,10 +86,10 @@ If any attendee reads Arabic only, the Account Manager provides an
 Arabic summary of decisions and actions; the Arabic review time is in
 the plan. Names and numbers stay identical in both.
 
-## 6. Internal contact note (after a client call the Account Manager held)
+## 6. Internal contact note (after a client message)
 
 ```
-Source: <Account Manager's note, date>
+Source: <the client's message, date>
 Heard: <the facts as given>   Asked: <requests>   Promised: <what we said>
 Mood / risk to the relationship: <one line, factual>
 Plan impact: <tasks, dates, cost, scope> -> change request / risk entry

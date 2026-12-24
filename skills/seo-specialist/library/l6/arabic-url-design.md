@@ -58,6 +58,8 @@ the same page then appears under two strings. Check with the script.
 
 ## Check
 
+The web-developer runs it on the URL list (you have no shell):
+
 ```
 skills/seo-specialist/scripts/check-url-design.mjs urls.json
 ```

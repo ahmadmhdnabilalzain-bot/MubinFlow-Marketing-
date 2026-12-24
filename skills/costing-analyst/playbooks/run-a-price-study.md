@@ -1,5 +1,8 @@
 # Playbook: run a price study and hand it in
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Trigger: the managing director asks "what will the
 market pay for this package", a standard package or tier set is being
 designed, or a rival's price is brought as proof that ours is high. Not

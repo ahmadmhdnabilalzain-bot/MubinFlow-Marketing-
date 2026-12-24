@@ -21,7 +21,8 @@ printer's spec sheet.
 
 ## Steps
 
-1. Get the printer's own spec sheet before you build the file. Done
+1. Get the printer's own spec sheet, through the client, before you
+   build the file. Done
    when you hold answers to the ten questions below, in writing.
    A UAE flyer printer published 3 mm bleed and
    a 5 mm safe margin [S17][S18] (6 mm on a business card);
@@ -72,8 +73,9 @@ printer's spec sheet.
     every Arabic line: words, order, numerals, dots. Done when each transcript
     matches the approved text and the words have passed the attested-usage
     check.
-12. Send with a cover note: files, size, quantity, finish list,
-    profile used and anything unusual. Ask for a proof before the run.
+12. Hand to the client for the printer with a cover note: files, size,
+    quantity, finish list, profile used and anything unusual. Ask for a proof
+    before the run.
 13. Work the dates back from delivery in working days, with the
     printer's days from approved proof: files, proof, approval, run.
     A table of day, step and owner goes in the cover note. Cut scope

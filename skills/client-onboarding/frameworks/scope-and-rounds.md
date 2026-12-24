@@ -92,8 +92,8 @@ additions to it [judgment].
 - Rounds: 1 at no charge on each social piece, two on a website or a logo
   (4qr, 5ba), with clear, workable feedback inside the signed brief. After
   them no round is taken; a new direction after the pick is refused: the pick
-  is locked (4rk). Website orders: no change window; the client may pick
-  again within the day.
+  is locked (4rk). Website orders: no change window; the build starts when
+  the client picks (4yc).
 - A fact correction is free, not a round (4rl).
 - No cancellations and no refund of work in progress. Where a law gives
   the client a right, the law prevails [judgment].

@@ -91,8 +91,8 @@ shots ordered by the day's real work, so nothing is staged.
 Method: production at most a fifth, a 10 per cent reserve, the rest
 where buyers are; add the shares and say the sum.
 
-- Production, one half-day, one camera operator, editing: 30 per cent.
-- Paid media, Instagram and WhatsApp click-to-chat: 40 per cent.
+- Production, one half-day, one camera operator, editing: 20 per cent.
+- Paid media, Instagram and WhatsApp click-to-chat: 50 per cent.
 - One micro creator (advice only: the client's own arrangement) with
   the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
@@ -129,7 +129,7 @@ after Eid week. Keep the price the same in both windows: no discount
 in either, so the effect is the idea's. Write the result as "from 640
 to N trays over four weeks against the same four weeks last year",
 and report whether N reached 790 (the capacity-capped target) or
-only the break-even of 112 extra. Claim no more than the codes show.
+only break-even (the spend / m extra trays). Claim no more than the codes show.
 
 ## Failure modes
 

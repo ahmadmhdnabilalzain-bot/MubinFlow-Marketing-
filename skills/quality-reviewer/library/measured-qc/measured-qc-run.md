@@ -13,6 +13,10 @@ Rules and numbers: [measured QC](measured-qc.md),
 
 ## Steps
 
+You have no command line: these commands are run by the
+host or by someone with the tools. Ask for their output; with none,
+the row is `held for machine check`, never a pass.
+
 1. **Take the inputs.** The file as delivered, the brief, the platform
    list, the client's contract lines on loudness and captions, the cut
    sheet, the master (for a re-encode), the subtitle files. Done when each

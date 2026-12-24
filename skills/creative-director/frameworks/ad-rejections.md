@@ -21,7 +21,7 @@ offer the replacement. Never reply "we cannot" without a way forward.
 **Engagement pods and groups.** Likes and comments traded in groups to
 lift reach. They fake the audience signal and breach platform terms
 [judgment]. Replace with a reason to comment (a question, a prompt,
-a creator collaboration) and read replies for the real signal.
+a creator collaboration, advice only) and read replies for the signal.
 
 **Follow and unfollow.** Mass-following to farm follow-backs. It builds
 an audience that does not want the brand and risks the account.

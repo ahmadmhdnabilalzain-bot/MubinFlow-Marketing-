@@ -59,7 +59,7 @@ what condition.
 
 ## Failure modes
 
-- A date promised in a hallway before the plan. Detect: the Project
+- A date promised in a thread before the plan. Detect: the Project
   Manager learns it from the client.
 - The same person booked on three promises. Detect: the script shows
   over 100 per cent.

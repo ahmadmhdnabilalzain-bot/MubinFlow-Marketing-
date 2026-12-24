@@ -52,8 +52,8 @@ a software-GL machine locked at 2 fps.
 
 ## Phone version
 
-The low tier above. Verify on a real mid-range phone before release;
-lab frame times are not available (software GL).
+The low tier above. Verify on a mid-range phone if one is held, else a
+throttled profile labelled as such; lab frame times are not available.
 
 ## Sources
 

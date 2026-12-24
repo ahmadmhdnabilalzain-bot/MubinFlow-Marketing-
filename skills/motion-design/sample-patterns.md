@@ -7,8 +7,8 @@ Use when a piece is animated (a cartoon, an illustration, paper or ink,
 logo build), whether it is made in code or asked of a film model, and you
 want the bar the owner set. Evidence and rows: the
 animation and motion-graphics sample benchmarks in `docs/benchmarks/`. For
-real-camera film patterns see
-`skills/generation-specialist/frameworks/sample-patterns.md`.
+cuts in real-camera film see
+`skills/generation-specialist/frameworks/cut-cues-and-carry-over.md`.
 
 Fits: an animated piece (cartoon, illustration, paper or ink, 2D, 3D) or
 motion graphics, made in code or asked of a film model, held to the bar the

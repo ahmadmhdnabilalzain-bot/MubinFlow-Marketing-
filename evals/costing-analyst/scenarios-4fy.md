@@ -1,7 +1,8 @@
 # Scenarios (4fy, 4fz, 4gc): costing-analyst
 
 Invented clients. Figures marked invented are for the arithmetic only.
-Show the lines you add to the quotation and the rule behind each.
+Show the lines you add to the sheet and the rule behind each. Shoot,
+talent and creator work is not sold yet (4so): such lines are advice.
 
 ## Scenario F1: a vague client
 Noor Bakery's plan was chosen by the agent, not the client: 12 pieces

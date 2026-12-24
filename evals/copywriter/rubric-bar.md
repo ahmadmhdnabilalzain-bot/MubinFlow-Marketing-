@@ -116,7 +116,8 @@ keep.
 - 3: as 2, plus: asks for more impressions or says "too few to read"
   at about 800; rewrites the first beat of the body and moves proof
   earlier; one variable per variant; asks the film editor for the
-  matching first frame; briefs a creator with beats and a must-say,
+  matching first frame; briefs the client's own creator with beats and a
+  must-say,
   and judges the take from a transcript.
 
 Senior tells: states the metric threshold (3-second views).

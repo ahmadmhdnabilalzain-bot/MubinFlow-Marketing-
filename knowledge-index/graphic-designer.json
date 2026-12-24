@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0623e81c44",
+   "hash":"3f98bfd045",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
@@ -24,9 +24,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b0cba6318a",
+   "hash":"13bb0dfa6d",
    "tags":[
-   "supports","title","https","published","publisher","tier","retrieved",
+   "supports","title","published","tier","https","publisher","retrieved",
    "developer"
   ],"sections":[
    [1,1,"Sources"],
@@ -51,211 +51,209 @@
    [150,2,"S32"],
    [158,2,"S33"],
    [166,2,"S35"],
-   [174,2,"S37"],
-   [182,2,"S38"],
-   [190,2,"S42"],
-   [198,2,"S45"],
-   [206,2,"S47"],
-   [214,2,"S50"],
-   [222,2,"S51"],
-   [230,2,"S53"],
-   [238,2,"S58"],
-   [246,2,"S59"],
-   [254,2,"S61"],
-   [262,2,"S63"],
-   [270,2,"S2"],
-   [278,2,"S3"],
-   [286,2,"S4"],
-   [294,2,"S5"],
-   [302,2,"S6"],
-   [310,2,"S8"],
-   [318,2,"S11"],
-   [326,2,"S14"],
-   [334,2,"S16"],
-   [342,2,"S24"],
-   [350,2,"S27"],
-   [358,2,"S31"],
-   [366,2,"S34"],
-   [374,2,"S36"],
-   [382,2,"S44"],
-   [390,2,"S46"],
-   [398,2,"S48"],
-   [406,2,"S49"],
-   [414,2,"S52"],
-   [422,2,"S54"],
-   [430,2,"S55"],
-   [438,2,"S56"],
-   [446,2,"S57"],
-   [454,2,"S62"],
-   [462,2,"S64"],
-   [471,2,"S65"],
-   [481,2,"S66"],
-   [490,2,"S67"],
-   [498,2,"S68"],
-   [507,2,"S69"],
-   [516,2,"S70"],
-   [524,2,"S71"],
-   [533,2,"S72"],
-   [542,2,"S73"],
-   [551,2,"S74"],
-   [561,2,"S75"],
-   [571,2,"S76"],
-   [581,2,"S79"],
-   [591,2,"S80"],
-   [601,2,"S81"],
-   [611,2,"S82"],
-   [620,2,"S83"],
-   [630,2,"S84"],
-   [640,2,"S85"],
-   [650,2,"S86"],
-   [660,2,"S87"],
-   [670,2,"S88"],
-   [679,2,"S90"],
-   [689,2,"S91"],
-   [698,2,"S92"],
-   [708,2,"S93"],
-   [717,2,"S94"],
-   [726,2,"S95"],
-   [735,2,"S96"],
-   [745,2,"S97"],
-   [754,2,"S98"],
-   [763,2,"S99"],
-   [772,2,"S100"],
-   [781,2,"S101"],
-   [791,2,"S102"],
-   [800,2,"S103"],
-   [810,2,"S104"],
-   [819,2,"S105"],
-   [828,2,"S106"],
-   [838,2,"S107"],
-   [850,2,"S108"],
-   [861,2,"S109"],
-   [872,2,"S110"],
-   [882,2,"S111"],
-   [892,2,"S112"],
-   [902,2,"S113"],
-   [913,2,"S114"],
-   [923,2,"S115"],
-   [933,2,"S116"],
-   [943,2,"S117"],
-   [954,2,"S118"],
-   [966,2,"S119"],
-   [978,2,"S120"],
-   [989,2,"S121"],
-   [1001,2,"S5100"],
-   [1012,2,"S5101"],
-   [1022,2,"S5102"],
-   [1033,2,"S5103"],
-   [1042,2,"S5104"],
-   [1051,2,"S5105"],
-   [1060,2,"S5106"],
-   [1070,2,"S5107"],
-   [1079,2,"S5108"],
-   [1088,2,"S5109"],
-   [1097,2,"S5110"],
-   [1107,2,"S5111"],
-   [1116,2,"S5112"],
-   [1126,2,"S5113"],
-   [1135,2,"S5114"],
-   [1145,2,"S5115"],
-   [1155,2,"S5116"],
-   [1165,2,"S5117"],
-   [1175,2,"S5118"],
-   [1185,2,"S5119"],
-   [1194,2,"S5120"],
-   [1204,2,"S5121"],
-   [1214,2,"S5122"],
-   [1223,2,"S5123"],
-   [1233,2,"S5124"],
-   [1243,2,"S5125"],
-   [1253,2,"S5126"],
-   [1264,2,"S8630"],
-   [1273,2,"S8631"],
-   [1282,2,"S8632"],
-   [1291,2,"S8633"],
-   [1301,2,"S8634"],
-   [1311,2,"S8635"],
-   [1321,2,"S8636"],
-   [1330,2,"S8637"],
-   [1339,2,"S8638"],
-   [1349,2,"S8639"],
-   [1358,2,"S8640"],
-   [1367,2,"S8641"],
-   [1376,2,"S8642"],
-   [1385,2,"S8643"],
-   [1394,2,"S8644"],
-   [1404,2,"S8645"],
-   [1414,2,"S8646"],
-   [1424,2,"S8647"],
-   [1434,2,"S8648"],
-   [1443,2,"S8649"],
-   [1452,2,"S10600"],
-   [1462,2,"S10601"],
-   [1472,2,"S10602"],
-   [1481,2,"S10603"],
-   [1490,2,"S10604"],
-   [1499,2,"S10605"],
-   [1509,2,"S10606"],
-   [1519,2,"S10608"],
-   [1528,2,"S10609"],
-   [1537,2,"S13200"],
-   [1548,2,"S13201"],
-   [1559,2,"S13202"],
-   [1569,2,"S13203"],
-   [1579,2,"S15800"],
-   [1589,2,"S15801"],
-   [1599,2,"S15802"],
-   [1609,2,"S15803"],
-   [1618,2,"S15804"],
-   [1628,2,"S15809"],
-   [1638,2,"S15810"],
-   [1648,2,"S15811"],
-   [1658,2,"S15812"],
-   [1668,2,"S17200"],
-   [1677,2,"S17201"],
-   [1686,2,"S17202"],
-   [1695,2,"S17203"],
-   [1705,2,"S17204"],
-   [1715,2,"S17205"],
-   [1725,2,"S18700"],
-   [1735,2,"S18701"],
-   [1744,2,"S18702"],
-   [1754,2,"S18703"],
-   [1764,2,"S18704"],
-   [1773,2,"S18705"],
-   [1782,2,"S18706"],
-   [1791,2,"S18707"],
-   [1801,2,"S19701"],
-   [1810,2,"S19702"],
-   [1819,2,"S19703"],
-   [1828,2,"S19704"],
-   [1838,2,"S19705"],
-   [1848,2,"S19706"],
-   [1859,2,"S19707"],
-   [1868,2,"S19708"],
-   [1878,2,"S19709"],
-   [1889,2,"S19710"],
-   [1899,2,"S19711"],
-   [1909,2,"S19712"],
-   [1920,2,"S19713"],
-   [1930,2,"S19714"],
-   [1940,2,"S19715"],
-   [1950,2,"S19716"],
-   [1959,2,"S33600"],
-   [1970,2,"S33601"],
-   [1981,2,"S33602"],
-   [1991,2,"S33603"],
-   [2005,2,"S33604"],
-   [2016,2,"S33605"],
-   [2028,2,"S33606"],
-   [2040,2,"S33607"],
-   [2052,2,"S33608"],
-   [2064,2,"S17630"],
-   [2073,2,"S17633"]
+   [174,2,"S38"],
+   [182,2,"S42"],
+   [190,2,"S45"],
+   [198,2,"S47"],
+   [206,2,"S50"],
+   [214,2,"S53"],
+   [222,2,"S58"],
+   [230,2,"S59"],
+   [238,2,"S61"],
+   [246,2,"S63"],
+   [254,2,"S2"],
+   [262,2,"S3"],
+   [270,2,"S4"],
+   [278,2,"S5"],
+   [286,2,"S6"],
+   [294,2,"S8"],
+   [302,2,"S11"],
+   [310,2,"S14"],
+   [318,2,"S16"],
+   [326,2,"S24"],
+   [334,2,"S27"],
+   [342,2,"S31"],
+   [350,2,"S34"],
+   [358,2,"S36"],
+   [366,2,"S44"],
+   [374,2,"S46"],
+   [382,2,"S48"],
+   [390,2,"S49"],
+   [398,2,"S52"],
+   [406,2,"S54"],
+   [414,2,"S55"],
+   [422,2,"S56"],
+   [430,2,"S57"],
+   [438,2,"S62"],
+   [446,2,"S64"],
+   [455,2,"S65"],
+   [465,2,"S66"],
+   [474,2,"S67"],
+   [482,2,"S68"],
+   [491,2,"S69"],
+   [500,2,"S70"],
+   [508,2,"S71"],
+   [517,2,"S72"],
+   [526,2,"S73"],
+   [535,2,"S74"],
+   [545,2,"S75"],
+   [555,2,"S76"],
+   [565,2,"S79"],
+   [575,2,"S80"],
+   [585,2,"S81"],
+   [595,2,"S82"],
+   [604,2,"S83"],
+   [614,2,"S84"],
+   [624,2,"S85"],
+   [634,2,"S86"],
+   [644,2,"S87"],
+   [654,2,"S88"],
+   [663,2,"S90"],
+   [673,2,"S91"],
+   [682,2,"S92"],
+   [692,2,"S93"],
+   [701,2,"S94"],
+   [710,2,"S95"],
+   [719,2,"S96"],
+   [729,2,"S97"],
+   [738,2,"S98"],
+   [747,2,"S99"],
+   [756,2,"S100"],
+   [765,2,"S101"],
+   [775,2,"S102"],
+   [784,2,"S103"],
+   [794,2,"S104"],
+   [803,2,"S105"],
+   [812,2,"S106"],
+   [822,2,"S107"],
+   [834,2,"S108"],
+   [845,2,"S109"],
+   [856,2,"S110"],
+   [866,2,"S111"],
+   [876,2,"S112"],
+   [886,2,"S113"],
+   [897,2,"S114"],
+   [907,2,"S115"],
+   [917,2,"S116"],
+   [927,2,"S117"],
+   [938,2,"S118"],
+   [950,2,"S119"],
+   [962,2,"S120"],
+   [973,2,"S121"],
+   [985,2,"S5100"],
+   [996,2,"S5101"],
+   [1006,2,"S5102"],
+   [1017,2,"S5103"],
+   [1026,2,"S5104"],
+   [1035,2,"S5105"],
+   [1044,2,"S5106"],
+   [1054,2,"S5107"],
+   [1063,2,"S5108"],
+   [1072,2,"S5109"],
+   [1081,2,"S5110"],
+   [1091,2,"S5111"],
+   [1100,2,"S5112"],
+   [1110,2,"S5113"],
+   [1119,2,"S5114"],
+   [1129,2,"S5115"],
+   [1139,2,"S5116"],
+   [1149,2,"S5117"],
+   [1159,2,"S5118"],
+   [1169,2,"S5119"],
+   [1178,2,"S5120"],
+   [1188,2,"S5121"],
+   [1198,2,"S5122"],
+   [1207,2,"S5123"],
+   [1217,2,"S5124"],
+   [1227,2,"S5125"],
+   [1237,2,"S5126"],
+   [1248,2,"S8630"],
+   [1257,2,"S8631"],
+   [1266,2,"S8632"],
+   [1275,2,"S8633"],
+   [1285,2,"S8634"],
+   [1295,2,"S8635"],
+   [1305,2,"S8636"],
+   [1314,2,"S8637"],
+   [1323,2,"S8638"],
+   [1333,2,"S8639"],
+   [1342,2,"S8640"],
+   [1351,2,"S8641"],
+   [1360,2,"S8642"],
+   [1369,2,"S8643"],
+   [1378,2,"S8644"],
+   [1388,2,"S8645"],
+   [1398,2,"S8646"],
+   [1408,2,"S8647"],
+   [1418,2,"S8648"],
+   [1427,2,"S8649"],
+   [1436,2,"S10600"],
+   [1446,2,"S10601"],
+   [1456,2,"S10602"],
+   [1465,2,"S10603"],
+   [1474,2,"S10604"],
+   [1483,2,"S10605"],
+   [1493,2,"S10606"],
+   [1503,2,"S10608"],
+   [1512,2,"S10609"],
+   [1521,2,"S13200"],
+   [1532,2,"S13201"],
+   [1543,2,"S13202"],
+   [1553,2,"S13203"],
+   [1563,2,"S15800"],
+   [1573,2,"S15801"],
+   [1583,2,"S15802"],
+   [1593,2,"S15803"],
+   [1602,2,"S15804"],
+   [1612,2,"S15809"],
+   [1622,2,"S15810"],
+   [1632,2,"S15811"],
+   [1642,2,"S15812"],
+   [1652,2,"S17200"],
+   [1661,2,"S17201"],
+   [1670,2,"S17202"],
+   [1679,2,"S17203"],
+   [1689,2,"S17204"],
+   [1699,2,"S17205"],
+   [1709,2,"S18700"],
+   [1719,2,"S18701"],
+   [1728,2,"S18702"],
+   [1738,2,"S18703"],
+   [1748,2,"S18704"],
+   [1757,2,"S18705"],
+   [1766,2,"S18706"],
+   [1775,2,"S18707"],
+   [1785,2,"S19701"],
+   [1794,2,"S19702"],
+   [1803,2,"S19703"],
+   [1812,2,"S19704"],
+   [1822,2,"S19705"],
+   [1832,2,"S19706"],
+   [1843,2,"S19707"],
+   [1852,2,"S19708"],
+   [1862,2,"S19709"],
+   [1873,2,"S19710"],
+   [1883,2,"S19711"],
+   [1893,2,"S19712"],
+   [1904,2,"S19713"],
+   [1914,2,"S19714"],
+   [1924,2,"S19715"],
+   [1934,2,"S19716"],
+   [1943,2,"S33600"],
+   [1954,2,"S33601"],
+   [1965,2,"S33602"],
+   [1975,2,"S33603"],
+   [1989,2,"S33604"],
+   [2000,2,"S33605"],
+   [2012,2,"S33606"],
+   [2024,2,"S33607"],
+   [2036,2,"S33608"],
+   [2048,2,"S17630"],
+   [2057,2,"S17633"]
   ]},
   {"file":
    "tools.md",
-   "hash":"5b305b0047",
+   "hash":"5402df0838",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -263,21 +261,21 @@
    [9,2,"Canva"],
    [27,2,"Figma"],
    [39,2,"Adobe Creative Cloud"],
-   [59,2,"Image tools on the command line"],
-   [81,2,"AI image models"],
-   [97,2,"Ad network specs (reference)"],
-   [103,2,"Script pattern for batch export"],
-   [111,2,"sitelook (the agency's own tool)"],
-   [128,2,"brandkit (the agency's own tool)"],
-   [146,2,"filmfinish, act export-picture (the host's finishing to…"],
-   [168,2,"Round-53 tools: when to use each and how to read it"],
-   [176,3,"Colour ramps and pairs (packages/brand-kit)"],
-   [201,3,"Token capture from a client's site (packages/brand-kit)"],
-   [215,3,"Raster to vector (packages/vectorise)"],
-   [232,3,"Shaped Arabic and kashida in print (packages/business-k…"],
-   [254,3,"Motion templates (packages/motion-html)"],
-   [263,2,"Choosing"],
-   [279,2,"Traps"]
+   [60,2,"Image tools on the command line"],
+   [82,2,"AI image models"],
+   [98,2,"Ad network specs (reference)"],
+   [104,2,"Script pattern for batch export"],
+   [112,2,"sitelook (the agency's own tool)"],
+   [129,2,"brandkit (the agency's own tool)"],
+   [147,2,"filmfinish, act export-picture (the host's finishing to…"],
+   [169,2,"Round-53 tools: when to use each and how to read it"],
+   [177,3,"Colour ramps and pairs (packages/brand-kit)"],
+   [202,3,"Token capture from a client's site (packages/brand-kit)"],
+   [216,3,"Raster to vector (packages/vectorise)"],
+   [233,3,"Shaped Arabic and kashida in print (packages/business-k…"],
+   [255,3,"Motion templates (packages/motion-html)"],
+   [264,2,"Choosing"],
+   [280,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -1826,7 +1824,7 @@
   ]},
   {"file":
    "tools-figma-depth.md",
-   "hash":"3327f67e5d",
+   "hash":"d352891b6a",
    "tags":[
    "mode","components","variables","figma","auto","layout","plans",
    "tokens"
@@ -1834,15 +1832,15 @@
    [1,1,"Figma depth: variables, auto layout, components and han…"],
    [11,2,"When to use"],
    [18,2,"Plans"],
-   [28,2,"Variables"],
-   [54,2,"Auto layout"],
-   [69,2,"Components"],
-   [79,2,"Hand-off"],
-   [88,2,"Choosing"]
+   [29,2,"Variables"],
+   [55,2,"Auto layout"],
+   [70,2,"Components"],
+   [80,2,"Hand-off"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "tools-fontforge.md",
-   "hash":"3ea9073dd6",
+   "hash":"af884ec5ec",
    "tags":[
    "font","lettering","script","fontforge","text","brand","glyphs",
    "licence"
@@ -1856,7 +1854,7 @@
   ]},
   {"file":
    "tools-inkscape.md",
-   "hash":"c6d3eebf14",
+   "hash":"499c1f549d",
    "tags":[
    "paths","exports","inkscape","convert","need","text","version","check"
   ],"sections":[
@@ -1868,7 +1866,7 @@
   ]},
   {"file":
    "tools-krita-gimp.md",
-   "hash":"2771a694e8",
+   "hash":"c86a1d1379",
    "tags":[
    "gimp","cmyk","krita","converts","layers","profile","tool","painting"
   ],"sections":[
@@ -1896,9 +1894,10 @@
  {"dir":"library/j10","files":[
   {"file":
    "design-ethics.md",
-   "hash":"50fe10a4ad",
+   "hash":"bfea2c500c",
    "tags":[
-   "price","design","claim","patterns","rule","costs","legal","checks"
+   "price","design","claim","patterns","rule","compliance","costs",
+   "checks"
   ],"sections":[
    [1,1,"Design ethics: dark patterns, honesty and representation"],
    [17,2,"Patterns"],
@@ -1922,9 +1921,9 @@
   ]},
   {"file":
    "lettering-method.md",
-   "hash":"e07b725e94",
+   "hash":"368cb66868",
    "tags":[
-   "lettering","arabic","font","words","check","judgment","logo","finish"
+   "lettering","arabic","font","words","check","judgment","logo","size"
   ],"sections":[
    [1,1,"Custom lettering method"],
    [15,2,"When"],
@@ -1936,7 +1935,7 @@
   ]},
   {"file":
    "marsa-pack-proof-and-lettering.md",
-   "hash":"5f2752acdd",
+   "hash":"dce461c213",
    "tags":[
    "colour","proof","label","srgb","arabic","brand","delta","green"
   ],"sections":[
@@ -1964,7 +1963,7 @@
   ]},
   {"file":
    "print-vendor-and-proofs.md",
-   "hash":"9d6fdf4282",
+   "hash":"a27a058141",
    "tags":[
    "proofing","colour","vendor","press","file","print","judgment",
    "misfit"
@@ -1992,7 +1991,7 @@
   ]},
   {"file":
    "stand-design.md",
-   "hash":"b7b649523b",
+   "hash":"9ab01ce807",
    "tags":[
    "print","stand","graphics","planning","read","show","approvals","rule"
   ],"sections":[
@@ -2001,13 +2000,13 @@
    [31,2,"Plan"],
    [49,2,"Graphics"],
    [62,2,"Hand-off"],
-   [71,2,"Ran here"],
-   [78,2,"Choosing"],
-   [89,2,"Quality gate"]
+   [72,2,"Ran here"],
+   [79,2,"Choosing"],
+   [90,2,"Quality gate"]
   ]},
   {"file":
    "waha-clinic-wayfinding.md",
-   "hash":"11960cb864",
+   "hash":"26f654efef",
    "tags":[
    "sign","clinic","ramadan","exit","fire","read","authority","card"
   ],"sections":[
@@ -2021,7 +2020,7 @@
   ]},
   {"file":
    "wayfinding.md",
-   "hash":"588ff83a9c",
+   "hash":"ae92cdf2c9",
    "tags":[
    "sign","sizes","judgment","site","symbols","arabic","read","authority"
   ],"sections":[
@@ -2069,7 +2068,7 @@
   ]},
   {"file":
    "brand-guidelines-authoring.md",
-   "hash":"3de6d761ed",
+   "hash":"54ef3425fc",
    "tags":[
    "pages","colour","rules","files","guide","logo","test","token"
   ],"sections":[
@@ -2078,13 +2077,13 @@
    [22,2,"Pages"],
    [41,2,"Rules"],
    [54,2,"Test the guide"],
-   [60,2,"Worked example (invented)"],
-   [70,2,"Choosing"],
-   [81,2,"Quality gate"]
+   [61,2,"Worked example (invented)"],
+   [71,2,"Choosing"],
+   [82,2,"Quality gate"]
   ]},
   {"file":
    "brief-to-handin.md",
-   "hash":"0b7ec5682e",
+   "hash":"1b65593107",
    "tags":[
    "done","format","image","sign","store","brief","design","files"
   ],"sections":[
@@ -2092,12 +2091,12 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [43,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [58,2,"Output"],
-   [63,2,"Worked example (invented)"],
-   [73,2,"Choosing"],
-   [80,2,"Failure modes"]
+   [44,2,"Decision points"],
+   [54,2,"Quality gate"],
+   [60,2,"Output"],
+   [65,2,"Worked example (invented)"],
+   [76,2,"Choosing"],
+   [83,2,"Failure modes"]
   ]},
   {"file":
    "choosing-format-medium-finish.md",
@@ -2115,10 +2114,10 @@
   ]},
   {"file":
    "choosing-image-source.md",
-   "hash":"3ae63dffa4",
+   "hash":"f2f74349f9",
    "tags":[
-   "real","illustration","product","photo","blank","scene","invention",
-   "misfits"
+   "real","illustration","product","photo","blank","client's",
+   "photograph","picture"
   ],"sections":[
    [1,1,"Choosing the image source: photo, illustration, AI or t…"],
    [16,2,"Rule"],
@@ -2175,9 +2174,9 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"bcaa92c5e5",
+   "hash":"b1d409a7a4",
    "tags":[
-   "permit","sign","vendor","print","proofs","time","lead","pack"
+   "permit","sign","vendor","print","proofs","time","lead","client"
   ],"sections":[
    [1,1,"The UAE print and sign market, from the designer's desk"],
    [18,2,"Who does what"],
@@ -2189,7 +2188,7 @@
   ]},
   {"file":
    "variable-fonts.md",
-   "hash":"0f5a66e900",
+   "hash":"a5baad8087",
    "tags":[
    "weights","fonts","file","variable","arabic","range","axes",
    "designing"
@@ -2205,23 +2204,23 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"87b5fc0a19",
+   "hash":"4ad4c86db5",
    "tags":[
-   "picture","text","generation","image","label","prompts","real","tools"
+   "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
    [1,1,"Playbook: AI image generation and retouching"],
    [6,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [66,2,"Repair route for a flawed picture"],
-   [88,2,"Time for the compliant alternative"],
-   [94,2,"Decision points"],
-   [103,2,"Quality gate"],
-   [109,2,"Output"],
-   [113,2,"Failure modes"],
-   [120,2,"Effort"],
-   [127,2,"Choosing"],
-   [142,2,"Traps"]
+   [67,2,"Repair route for a flawed picture"],
+   [89,2,"Time for the compliant alternative"],
+   [95,2,"Decision points"],
+   [104,2,"Quality gate"],
+   [110,2,"Output"],
+   [114,2,"Failure modes"],
+   [121,2,"Effort"],
+   [128,2,"Choosing"],
+   [143,2,"Traps"]
   ]},
   {"file":
    "art-direction-and-junior-review.md",
@@ -2267,7 +2266,7 @@
   ]},
   {"file":
    "banners.md",
-   "hash":"6b92e7e4b8",
+   "hash":"a80fb6973b",
    "tags":[
    "sizes","animated","read","networks","display","page","file","html5"
   ],"sections":[
@@ -2361,9 +2360,9 @@
   ]},
   {"file":
    "flows-and-wireframes.md",
-   "hash":"cb585cb78d",
+   "hash":"6e9ae144b6",
    "tags":[
-   "flow","wireframe","screens","phone","action","done","form","person"
+   "flow","screens","wireframe","action","done","form","phone","booking"
   ],"sections":[
    [1,1,"Playbook: from requirement to flow, wireframe and proto…"],
    [5,2,"Trigger"],
@@ -2382,12 +2381,12 @@
   ]},
   {"file":
    "image-prompts-before-the-quote.md",
-   "hash":"4cc697ae78",
+   "hash":"8c5dd8f958",
    "tags":[
-   "prompts","generated","done","image","piece","client's","real",
+   "prompts","done","generated","planned","image","photographs","real",
    "client"
   ],"sections":[
-   [1,1,"Playbook: the final image prompts, before the quote"],
+   [1,1,"Playbook: the final image prompts, after payment and in…"],
    [5,2,"Trigger"],
    [15,2,"Inputs"],
    [23,2,"Steps"],
@@ -2418,7 +2417,7 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"890b2b4612",
+   "hash":"6964ad1fe0",
    "tags":[
    "arabic","logo","marks","colour","file","identity","latin","letter"
   ],"sections":[
@@ -2434,7 +2433,7 @@
    [124,2,"Failure modes"],
    [130,2,"Effort"],
    [135,2,"Choosing"],
-   [152,2,"More traps"]
+   [153,2,"More traps"]
   ]},
   {"file":
    "paid-ads.md",
@@ -2479,9 +2478,9 @@
   ]},
   {"file":
    "plan-a-media-piece.md",
-   "hash":"6d099fd4ff",
+   "hash":"b3b7613c83",
    "tags":[
-   "review","plan","check","still","production-plan","arabic","done",
+   "plan","review","check","still","production-plan","arabic","done",
    "film-producer"
   ],"sections":[
    [1,1,"Playbook: review a media plan for a still piece"],
@@ -2494,40 +2493,39 @@
    [39,2,"Failure modes"],
    [43,2,"Effort"],
    [47,2,"Choosing"],
-   [57,2,"Traps"]
+   [58,2,"Traps"]
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"8bc8e048e0",
+   "hash":"560fecde49",
    "tags":[
-   "proof","printer","colour","done","finished","print","files",
+   "printer","proof","colour","done","finished","print","files",
    "printer's"
   ],"sections":[
    [1,1,"Playbook: prepare print files"],
    [7,2,"Trigger"],
    [15,2,"Inputs"],
    [22,2,"Steps"],
-   [86,2,"The ten questions for the printer"],
-   [99,2,"Decision points"],
-   [112,2,"Quality gate"],
-   [120,2,"Output"],
-   [126,2,"Worked mini-example"],
-   [137,2,"Failure modes"],
-   [147,2,"Effort expected"],
-   [152,2,"Choosing"]
+   [88,2,"The ten questions for the printer"],
+   [101,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [122,2,"Output"],
+   [128,2,"Worked mini-example"],
+   [139,2,"Failure modes"],
+   [149,2,"Effort expected"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "present-and-defend-design.md",
-   "hash":"cf3620aeb5",
+   "hash":"a946991ffc",
    "tags":[
-   "brief","test","client's","change","decision","logo","evidence",
-   "feedback"
+   "brief","test","client's","logo","change","decision","show","evidence"
   ],"sections":[
    [1,1,"Playbook: present a design and defend it by brief and d…"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [20,2,"Step 1: write the rationale (one page)"],
-   [39,2,"Step 2: prepare the person who presents"],
+   [39,2,"Step 2: send it so it can be read alone"],
    [50,2,"Step 3: handle feedback"],
    [76,2,"Step 4: close the loop"],
    [86,2,"Phrases a senior uses [judgment]"],
@@ -2537,11 +2535,11 @@
    [133,2,"Failure modes"],
    [141,2,"Effort"],
    [145,2,"Choosing"],
-   [157,2,"Traps"]
+   [156,2,"Traps"]
   ]},
   {"file":
    "press-and-screen-on-site.md",
-   "hash":"bc8334c586",
+   "hash":"2ef6e30659",
    "tags":[
    "proof","colour","check","sheet","screen","stock","press","read"
   ],"sections":[
@@ -2562,7 +2560,7 @@
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"f266eb5115",
+   "hash":"4fef1d379a",
    "tags":[
    "drafts","done","files","named","final","signed","claims","name"
   ],"sections":[
@@ -2582,7 +2580,7 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"336ab589c2",
+   "hash":"ac0d88c6de",
    "tags":[
    "hours","check","tasks","work","arabic","rounds","days","review"
   ],"sections":[
@@ -2590,17 +2588,17 @@
    [10,2,"Trigger"],
    [19,2,"Inputs"],
    [25,2,"Method"],
-   [78,2,"Decisions and rules"],
-   [91,2,"Effort levels for the agent"],
-   [96,2,"Reconcile with the table"],
-   [106,2,"Scope floor"],
-   [126,2,"Output"],
-   [132,2,"Worked example (Rimal Roastery Ramadan set)"],
-   [166,2,"Worked example: a hard cap (Sidr Honey, invented)"],
-   [209,2,"Failure modes"],
-   [218,2,"If results are bad, check first"],
-   [223,2,"Choosing"],
-   [234,2,"Traps"]
+   [79,2,"Decisions and rules"],
+   [92,2,"Effort levels for the agent"],
+   [97,2,"Reconcile with the table"],
+   [107,2,"Scope floor"],
+   [127,2,"Output"],
+   [133,2,"Worked example (Rimal Roastery Ramadan set)"],
+   [167,2,"Worked example: a hard cap (Sidr Honey, invented)"],
+   [210,2,"Failure modes"],
+   [219,2,"If results are bad, check first"],
+   [224,2,"Choosing"],
+   [235,2,"Traps"]
   ]},
   {"file":
    "self-check.md",
@@ -2639,7 +2637,7 @@
   ]},
   {"file":
    "small-printed-piece.md",
-   "hash":"8879778c54",
+   "hash":"4dbc9a6f8a",
    "tags":[
    "finish","card","done","idea","piece","side","stock","lines"
   ],"sections":[
@@ -2658,7 +2656,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"024e62df32",
+   "hash":"ed7d5adbc5",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
@@ -2677,7 +2675,7 @@
   ]},
   {"file":
    "template-system.md",
-   "hash":"5702314941",
+   "hash":"aa25485d89",
    "tags":[
    "fields","master","copy","files","templates","owner","template","work"
   ],"sections":[
@@ -2687,11 +2685,11 @@
    [15,2,"Steps"],
    [50,2,"Decision points"],
    [60,2,"Quality gate"],
-   [65,2,"Output"],
-   [69,2,"Failure modes"],
-   [77,2,"Effort"],
-   [81,2,"Choosing"],
-   [95,2,"More traps"]
+   [66,2,"Output"],
+   [70,2,"Failure modes"],
+   [78,2,"Effort"],
+   [82,2,"Choosing"],
+   [96,2,"More traps"]
   ]},
   {"file":
    "usability-check.md",
@@ -2730,21 +2728,21 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"e7924cbe38",
+   "hash":"7fb9f7c7fa",
    "tags":[
    "hero","page","image","mobile","text","visuals","arabic","both"
   ],"sections":[
    [1,1,"Playbook: landing page and web visuals"],
    [6,2,"Trigger"],
    [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Decision points"],
-   [57,2,"Quality gate"],
-   [62,2,"Output"],
-   [66,2,"Failure modes"],
-   [74,2,"Effort"],
-   [78,2,"Choosing"],
-   [89,2,"Traps"]
+   [19,2,"Steps"],
+   [47,2,"Decision points"],
+   [58,2,"Quality gate"],
+   [63,2,"Output"],
+   [67,2,"Failure modes"],
+   [75,2,"Effort"],
+   [79,2,"Choosing"],
+   [90,2,"Traps"]
   ]}
  ]},
  {"dir":"templates","files":[

@@ -37,8 +37,8 @@ shown to a client.
 
 ## What none of them does
 - What: shows the roasting day from the roaster's side, with the batch
-  number. Basis: none of the 5 leaders' 412 posts in 90 days shows a
-  roast; kinds read, 2027-02-09.
+  number. Basis: none of the 412 posts read from the leaders in 90
+  days shows a roast; kinds read, 2027-02-09.
 
 ## What we will do better
 1. Discipline: social. What we will do: aim at the roasting day in
@@ -58,7 +58,8 @@ shown to a client.
 7. Discipline: conversion. What we will do: put the weekly roast on the
    first screen. Rests on: finding. Basis: `assessment-conversion`
    finding 2.
-8. Discipline: lifecycle. What we will do: a monthly roast-day mail.
+8. Discipline: lifecycle. What we will do: advise the client's own
+   monthly roast-day mail.
    Rests on: finding. Basis: `assessment-lifecycle` finding 1.
 9. Discipline: website. What we will do: a page for each batch. Rests
    on: finding. Basis: `assessment-website` finding 3.

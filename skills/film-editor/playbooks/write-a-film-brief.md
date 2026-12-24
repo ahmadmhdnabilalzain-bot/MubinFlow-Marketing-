@@ -50,7 +50,8 @@ character sheets from the `generation-specialist`. The shared
    (the drum, the pour, the water's actual light at the named hour).
    Done when a stranger could not shoot it elsewhere.
 8. People are AI characters, each with a sheet id, held across shots
-   (the `generation-specialist`'s AI-characters playbook).
+   (the `generation-specialist`'s AI-characters playbook), or a real person
+   shown only by the client's own photo or footage with consent.
    Never write "real talent" or "a generated fallback if the shoot fails"
    in one line: one route per shot.
 9. Run the five tests on the template. Fix a failing test; do not note it.

@@ -108,7 +108,7 @@ seconds; subtitles on every video in the order's languages.
 - Illustration: fits abstract services, finance and health, where a
   photo risks a stock look or a misread.
 - 3D or CGI: fits product launches and impossible views; budget and a
-  real-product check apply (see CGI direction).
+  real-product check apply (see [CG critique](cg-render-critique.md)).
 - Motion: fits a platform idea or a hero; a still with a strong crop
   fits a small budget.
 - Generated imagery: fits ideas and moodboards; as final art only with

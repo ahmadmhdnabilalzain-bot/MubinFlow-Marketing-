@@ -44,8 +44,8 @@ Read when writing or reviewing copy, visuals or video. The reasons are in
   and never in Ramadan daytime imagery.
 - Dialect line: written copy is formal Arabic unless the client asks
   for a dialect; never a generated Emirati voice in an ad.
-- Arabic on a social piece: only when the brief asks (websites are
-  always English and Arabic).
+- Arabic: when the client chose it for the order (5bf), on every
+  service; the order's languages are never assumed.
 - Flag, portrait or skyline: skyline for place, brand colours for
   National Day; the flag guide (read 2026-12-14, see the national
   symbols file in compliance) bars use on disposables and edibles.

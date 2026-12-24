@@ -125,6 +125,7 @@ carries "July, to date, restated on 30 August" for every window above
 a few days. A 7-day window ends 6 August: final from 7 August.
 February 2026, 30-day window: 28 February + 30 = 30 March.
 
-Invoices that carry platform spend: VAT treatment is in the
-compliance pack (`../compliance/SKILL.md`, F4, UAE tax and invoices).
+Ad spend is never on our invoice. For the client's own platform invoices
+see the VAT notes in the compliance pack (`../compliance/SKILL.md`, F4, UAE tax
+and invoices).
 Sources: [sources.md](../sources.md), S36400 to S36409, S40306.

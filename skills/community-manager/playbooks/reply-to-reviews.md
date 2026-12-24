@@ -99,7 +99,8 @@ facts, the voice lines, a log of replied reviews.
    private detail. Done when logged.
 3. Praise: a specific line, a first name sign-off if the voice allows,
    no offer. Done in minutes; queue weekly.
-3a. A clinic or health review: Strike the reviewer's own account
+3a. A clinic or health review: Strike the reviewer's own account (cross
+   their story out of your reply)
    ([clinic review replies](../frameworks/clinic-review-replies.md)).
    No "your visit", "your experience", "the wait you had"; speak of the
    topic, name a role and a route; a hygiene or safety sentence goes up

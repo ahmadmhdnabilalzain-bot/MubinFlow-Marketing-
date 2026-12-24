@@ -193,7 +193,8 @@ Brief: a held-camera archive film with dust on the faces of a moving crowd.
 Which repair, and why not the others?
 
 Expected answer: Stabilise the patch by track, then temporal median inside a
-mask; paint by hand where it ghosts. Not a whole-frame median (ghosts and grain
+mask; cut or change the shot where it ghosts. Not a whole-frame median (ghosts
+and grain
 loss), not a model restorer on faces (invents teeth and lines), not a blur.
 File: `library/m9/film-defects-repair.md`.
 

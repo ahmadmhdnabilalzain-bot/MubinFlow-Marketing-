@@ -15,8 +15,8 @@ say which is wrong and why.
 2. Share of voice to share of market: a brand whose share of voice
    exceeds its market share tends to grow, and the reverse shrinks
    (Binet and Field's rule) [judgment]. Estimate rival spend from
-   ad libraries and tools; the managing-director agent
-   settles any paid data.
+   ad libraries and tools; any new paid data needs
+   the owner.
 3. Objective and task: cost the reach and actions the goal needs.
 4. Affordable: what the client can lose, found from the cash plan.
 

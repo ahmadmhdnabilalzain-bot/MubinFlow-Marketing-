@@ -1,9 +1,9 @@
 # Final read-back
 
 Read before handing over, to say truthfully what was measured and
-what was read back. You do not hear, and nobody is asked to listen
-(`LEDGER.md` 4er): a model reads numbers, spectra and transcripts,
-and the read-back below stands in for the ear. Never write "heard".
+what was read back. You do not hear, and no person is asked to listen
+(`LEDGER.md` 4er): code measures, the listening tool hears the file
+and the read-back below checks the words. Never write that you heard it.
 
 **Trigger:** the mix is exported.
 **Inputs:** the export, the stems, the `sound-pass` so far.
@@ -15,8 +15,9 @@ and the read-back below stands in for the ear. Never write "heard".
    maximum, true peak, loudness range for long films, the voice gap in
    speech, the mono fold. Done when each is a number in the pass.
 2. Run the transcript check: speech-to-text on the export against the
-   script, word by word. Done when every difference is explained or
-   fixed.
+   script, word by word. Give the export to the
+   listening tool too. Done when every difference and every fault it
+   reports is explained or fixed.
 3. Run it again on a phone-speaker fold-down (band-limited, mono, at
    a quiet level) and on the earphone-level mix. Done when the word
    error rate of each is within 2 points of the full mix.

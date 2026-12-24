@@ -128,7 +128,8 @@ One day of prep per shoot day; the same again for post.
   -23.0 [S7700]; a spot adds the short-term limit
   ([short-form loudness](../frameworks/short-form-loudness.md));
   captions on synchronised media [S7707].
-- Directing talent: fits a shoot with cast; see freelancers.
+- Directing talent: fits a shoot with cast; see
+  [freelancers and talent](../frameworks/freelancers-studios-talent.md).
 
 - Code-built motion: review the render command before it runs
   ([render plan](../frameworks/render-plan-review.md)).

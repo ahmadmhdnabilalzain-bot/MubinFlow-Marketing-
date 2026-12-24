@@ -54,7 +54,7 @@ coefficient is an association until design or a test says cause.
 ## Own run on 2026-12-13
 statsmodels 0.15: 200 invented weekly price points AED 40 to 80, true
 elasticity -1.8; log-log OLS returned -1.73 with interval -1.85 to
--1.61, so the interval held the truth. Method as in `stat-checks`
-notes; not wired to client data.
+-1.61, so the interval held the truth. Run on invented data;
+not wired to client data.
 
 Sources: [S6207], [S6211], [S6219].

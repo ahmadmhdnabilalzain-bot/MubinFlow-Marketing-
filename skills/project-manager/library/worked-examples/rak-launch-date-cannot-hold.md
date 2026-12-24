@@ -3,7 +3,7 @@
 Client: Qasr Al Bahr Seafood, a new restaurant in Ras Al Khaimah. The
 brief: kick-off Monday 26 April 2027, campaign window opens Thursday
 13 May 2027. The hero film needs 12 working days before its first
-preview. The creative lead is on leave Monday 3 and Tuesday 4 May.
+preview. The client's approver is away Monday 3 and Tuesday 4 May.
 
 ## Step 1: back-plan and compare
 

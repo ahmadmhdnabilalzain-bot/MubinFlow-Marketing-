@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ff6e729a57",
+   "hash":"97e2878f3b",
    "tags":[
    "read","arabic","frameworks","playbooks","sheet","lines","name",
    "checklist"
@@ -1099,9 +1099,9 @@
   ]},
   {"file":
    "sentence-order-and-readability.md",
-   "hash":"1fe8e15a11",
+   "hash":"f0cacb5b7a",
    "tags":[
-   "word","sentence","verb","arabic","read","split","line","noun"
+   "word","sentence","verb","arabic","split","line","noun","order"
   ],"sections":[
    [1,1,"Sentence length, word order and readability"],
    [13,2,"Map"],
@@ -1580,7 +1580,7 @@
  {"dir":"templates","files":[
   {"file":
    "arabic-brand-sheet.md",
-   "hash":"923b693fc2",
+   "hash":"5181d7a575",
    "tags":[
    "arabic","yyyy-mm-dd","client","name","lines","written","wording",
    "brand"

@@ -338,9 +338,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"499d24aa1b",
+   "hash":"d053ef7c84",
    "tags":[
-   "posts","read","tools","page","reports","limits","account","instagram"
+   "posts","read","tools","reports","page","limits","account","instagram"
   ],"sections":[
    [1,1,"Tools the role operates"],
    [10,2,"Intake sizing"],
@@ -350,15 +350,15 @@
    [111,2,"Inbox and moderation"],
    [122,2,"Reporting and design"],
    [133,2,"Production, design and automation tools: how the agent …"],
-   [160,2,"Pitfalls across tools"],
-   [168,2,"sitelook (the agency's own tool)"],
-   [185,2,"hourtopost (the agency's own tool)"],
-   [198,2,"socialreport (the agency's own tool)"],
-   [222,2,"Rivals' public figures: official routes before any scra…"]
+   [161,2,"Pitfalls across tools"],
+   [169,2,"sitelook (the agency's own tool)"],
+   [186,2,"hourtopost (the agency's own tool)"],
+   [199,2,"socialreport (the agency's own tool)"],
+   [223,2,"Rivals' public figures: official routes before any scra…"]
   ]},
   {"file":
    "uae.md",
-   "hash":"857930a127",
+   "hash":"56d0f2d42b",
    "tags":[
    "compliance","pack","read","check","content","dates","posting",
    "working"
@@ -1074,7 +1074,7 @@
   ]},
   {"file":
    "response-matrix.md",
-   "hash":"484d0face0",
+   "hash":"76aecf6aaf",
    "tags":[
    "replies","answers","hour","levels","publicly","comment","hide",
    "matrix"
@@ -1219,7 +1219,7 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"acf613b2d4",
+   "hash":"67c65fc2a2",
    "tags":[
    "drafts","editor","expert","posts","client","staff","accounts","label"
   ],"sections":[
@@ -2118,7 +2118,7 @@
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"e3e49afc25",
+   "hash":"eff93dd6ed",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
@@ -2154,9 +2154,9 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"c6a5eb8f18",
+   "hash":"0061e24b18",
    "tags":[
-   "offer","voice","never","price","asks","client","first","generated"
+   "offer","voice","never","price","asks","client","generated","claim"
   ],"sections":[
    [1,1,"Briefing: the odd asks, and how to be ready for any"],
    [11,2,"The method for an ask nobody listed"],
@@ -2842,9 +2842,9 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"ef3f0d9f36",
+   "hash":"f05a72aa98",
    "tags":[
-   "posts","times","client","month","service","accounts","check","hours"
+   "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[
    [1,1,"Playbook: scheduling and publishing (part of the conten…"],
    [12,2,"Trigger"],
@@ -2965,7 +2965,7 @@
   ]},
   {"file":
    "ugc-and-advocacy.md",
-   "hash":"0d46b09322",
+   "hash":"2bf2d4b410",
    "tags":[
    "staff","posts","consent","content","client","credit","repost",
    "complaints"
@@ -2983,7 +2983,7 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"cd8eb1f289",
+   "hash":"b880e0adfa",
    "tags":[
    "brief","platform","reel","sound","claims","craft","done","length"
   ],"sections":[
@@ -2991,14 +2991,14 @@
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [81,2,"Decision points"],
-   [90,2,"Quality gate"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [106,2,"Platform facts to put in the spec (read 2026-12-14)"],
-   [115,2,"Advanced method: the brief test"],
-   [123,2,"Traps"],
-   [131,2,"Choosing (additional)"]
+   [82,2,"Decision points"],
+   [91,2,"Quality gate"],
+   [96,2,"Failure modes"],
+   [103,2,"Effort"],
+   [107,2,"Platform facts to put in the spec (read 2026-12-14)"],
+   [116,2,"Advanced method: the brief test"],
+   [124,2,"Traps"],
+   [132,2,"Choosing (additional)"]
   ]},
   {"file":
    "weekly-report.md",

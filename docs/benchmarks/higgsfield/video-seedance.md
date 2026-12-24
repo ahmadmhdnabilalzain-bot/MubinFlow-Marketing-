@@ -38,9 +38,8 @@ for; Samples (n viewed, mean viewer mark, faults a clip).
 
 - Is for: fast drafts and edits. 480p or 720p only, same four modes,
   4 to 30 s, up to 10 image, 5 video and 5 audio references.
-- Price: not published per second. Pick when: a look test or a cheap
-  edit. Never for: a delivered client shot (house rule: no Flash,
-  Lite, Mini or Draft on a client shot; `best-tools.md`).
+- Price: not published per second. Not used for client work: video is
+  Muse Video 2 or Happy Wan only (`best-tools.md`).
 
 ## Seedance 2.5 Draft (page list) and Edit
 

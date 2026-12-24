@@ -24,7 +24,8 @@ sheet, `compliance` (`outdoor-and-site-permits.md`).
 2. Find the critical path: the longest chain where each step needs the
    one before. Worked case, Burj Sands Hotel (fictional): script,
    storyboard, client approval, permits, shoot, edit, client review,
-   legal, delivery, 2 days each, 18 days serial. Waits: client approval
+   legal, delivery, 2 working days each except the permit (10 or more): 26
+   working days serial. Waits: client approval
    2, permits 10 working days or more (14 calendar), client review 2,
    legal 2. Done when the path and its length are written.
 3. Apply staff only where work can be shared. Added people shorten a

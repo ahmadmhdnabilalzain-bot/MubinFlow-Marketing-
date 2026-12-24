@@ -9,8 +9,8 @@ the pitch check and the rights. Maqam as a tuning is in
 [UAE angle](../../uae.md); recitation of scripture is never a bed or a
 mnemonic (same file, and
 the creative director's Ramadan sound framework).
-The agent specifies, checks and edits; a singer and a producer are
-people, and nothing is bought here.
+The agent specifies, checks and edits; a singer and a producer are the
+client's to engage, and we sell no recording session.
 
 **Trigger:** a brief says sing, hum, chant, vocal hook or nasheed.
 **Inputs:** the brief, the signed Arabic or English text, the music key

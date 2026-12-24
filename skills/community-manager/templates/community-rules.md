@@ -23,7 +23,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Reviews: `arabic-editor`, <YYYY-MM-DD>, <agree | change | object>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
+- Release: <client approver's name and role>, <YYYY-MM-DD>, level <0|1|2>,
   standing release `reply-rules` when one covers it
 
 ## Scope and voice
@@ -34,10 +34,10 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Duty hours in Gulf Standard Time, cover, public holidays, Ramadan hours.
 - Brand voice: tone pair, three words to use, three to avoid, Arabic
   register from the brand sheet.
-- Approved holding lines in Arabic and English for every platform in
+- Approved holding lines in the client's languages for every platform in
   scope, built from [holding lines](../frameworks/holding-lines.md),
   reviewed by the Arabic Editor, with a "by" hour in Gulf time.
-- Out-of-hours route per platform and the night phone cover, from
+- Out-of-hours route per platform and the night alert cover, from
   [out-of-hours cover](../frameworks/out-of-hours-and-night-cover.md).
 - Holding statement owner for a level 3 or 4 incident.
 
@@ -46,7 +46,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 | type | handler | window | reply pattern |
 |---|---|---|---|
 
-One row per intent class. Handler: machine, machine drafts and a person
+One row per intent class. Handler: machine, machine drafts and the client
 sends, me, client contact, account manager. Window: a number with its
 unit and "duty hours" or "any hour". Pattern: the shape of the reply,
 never a fixed text for a complaint. Medical, legal, tax and financial
@@ -67,7 +67,8 @@ questions are never a machine row.
 |---|---|---|---|
 
 Levels 1 to 4 as in the escalation speed framework: a named person's
-role, a phone route and a deadline each, and the out-of-hours rule.
+role, an alert route (app and e-mail) and a deadline each, and the out-of-hours
+rule.
 
 - Early review trigger: the incident level that reopens these rules.
 

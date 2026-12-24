@@ -24,7 +24,8 @@ not be done.
 
 ## Steps
 
-Fill the page with the site manager, check the numbers with finance,
+Fill the page from the site manager's written answers, check the
+numbers with the client's finance,
 sum the budgets in the roll-up and compare with the plan
 ([multi-location](multi-location.md)).
 

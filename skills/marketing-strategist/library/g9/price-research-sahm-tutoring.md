@@ -8,8 +8,9 @@ families are on its list; it has no money for a panel.
 
 - Price meter needs about 100; the list is 60, so the result is a
   direction. Conjoint is out (too few, paid software).
-- Chosen: 12 interviews on value, a 40-reply price meter sent to the
-  list, and a four-week pilot at two prices.
+- Chosen: 12 interviews on value, a 40-reply price meter and a
+  four-week pilot at two prices; the centre runs all three and sends
+  the meter to its own list.
 Why not conjoint: five attributes and 60 families cannot give stable
 values.
 

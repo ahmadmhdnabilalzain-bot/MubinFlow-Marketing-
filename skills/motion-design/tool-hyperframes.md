@@ -118,7 +118,7 @@ examples for the timing and write the movement with anime.js.
 Read it as the rules it carries:
 
 - The root has `data-composition-id`, `data-duration` and the size; the
-  timeline is registered under the same id as `window.__timelines`.
+  anime.js timeline is pushed on `window.__hfAnime`, as in the skeleton.
 - Every timed element has `class="clip"` plus `data-start` and
   `data-duration`; a clip shows over `[start, start + duration)`, so an
   end state that lands exactly on the end is never drawn [S52].
@@ -288,7 +288,8 @@ delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
   sequence when a compositor needs every frame; GIF only for a
   platform that refuses video.
 - In the page: anime.js for tweens (MIT); a hand-written `renderAt(t)`
-  for particles and paths; no library that reads the real clock.
+  for paths and for particles over a real picture; no library that reads
+  the real clock.
 
 Traps: `Math.random`, `Date.now` or `requestAnimationFrame` in the
 page (lint refuses it); fonts not loaded before frame 0; `share` or

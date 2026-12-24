@@ -69,7 +69,8 @@ does. Starting point, in this order:
    proposal-and-sow-anatomy.md)). Uncounted work is unlimited.
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
-   approver, a single feedback round that is clear and workable (4qr).
+   approver, feedback that is clear and workable, in the included rounds
+   (4qr, 5ba).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).

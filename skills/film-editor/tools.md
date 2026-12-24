@@ -91,7 +91,9 @@ professional software, check it against the lock list.
 
 Speech as timed words (a Whisper-class model), relighting, cutting a
 subject out, removing an object, enlargement to cinema size and added
-frames [S19]. Each needs a model or service; none is faked. Write the
+frames [S19]. That is the suite only: timed words come from
+`packages/captions` or the voice service ([auto
+captions](playbooks/auto-captions.md)). None is faked. Write the
 need and the frames in Open items and name who it goes to (the
 `compositor` for the cut-outs and clean-up).
 

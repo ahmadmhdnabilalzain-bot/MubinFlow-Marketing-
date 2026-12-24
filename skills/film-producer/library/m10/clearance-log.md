@@ -16,7 +16,7 @@ Anything a viewer can see or hear that someone else made or owns:
 - a **trademark or logo** on a product, a sign, a screen or clothing;
 - **artwork** on a wall, a poster, a book cover, a tattoo, a mural;
 - a **person** and their release; a **voice** and its terms;
-- **music**, a **sound effect**, **stock footage**, a **font**;
+- **music**, a **sound effect**, **supplied footage**, a **font**;
 - a **generated asset** with the tool, the date and the terms in force
   on that date (see [chain of title](chain-of-title.md)).
 

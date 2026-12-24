@@ -39,9 +39,10 @@ Each item: how it looks, when it shows, the edit's answer.
   Shows in close-ups. Edit: cut before the first blink; avoid a hold on
   an eye; a glance away reads as natural.
 - **Lip movement.** The mouth does not match the voice. Shows when the
-  person speaks to the camera. Edit: do not use speech to camera from a
-  film-from-words model unless it is a speech-to-camera model; cut
-  to a cutaway while the voice runs.
+  person speaks to the camera. Edit: cut to a cutaway while the voice
+  runs, or ask for the shot again with the speech made in it by Muse Video
+  2 or Happy Wan with the recorded voice; else the voice is off screen. No
+  lip-sync tool moves a mouth on a finished clip.
 - **Crowds and background faces.** Faces melt behind the subject.
   Shows in a wide. Edit: reframe tighter (a crop of up to 125 per cent
   within the pixels), or cut to a close.

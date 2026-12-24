@@ -18,8 +18,8 @@ overrides every level here.
    information, energetic for retail. Say age band, accent band (formal Arabic
    by default, a dialect only if the client asks, 4rh; no generated
    Emirati voice in an ad; English with a UAE
-   listener in mind), pace in words per minute, and what to avoid. Test the
-   read on a phone speaker
+   listener in mind), pace in words per minute, and what to avoid. Hear the
+   read with the listening tool
    ([Arabic](../../frameworks/typography-arabic-latin.md) is a separate craft;
    the Arabic editor checks the script).
 3. **Music.** Brief by feeling, tempo (beats per minute), instrument
@@ -58,9 +58,9 @@ overrides every level here.
   a phone speaker; test with sound off too (a visual cue).
 - Voice-over: 2.5 words per second in English, a little less in
   Arabic for long vowels; a generated shot never above 2.5 [judgment];
-  time a script by reading it aloud.
-- Music sits 12 to 18 dB under speech, never less than 12; judge on a
-  phone [judgment].
+  time a script by measuring the generated read.
+- Music sits 12 to 18 dB under speech, never less than 12; measure it
+  and hear it with the listening tool [judgment].
 - Library music for a social cut: licences are per use, per territory
   and per term; read all three before use.
 
@@ -69,13 +69,14 @@ overrides every level here.
 `ffmpeg` with the `ebur128` filter measured a 10-second 440 Hz test
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
 -12` then gave the gain to −23 (−1.2 dB). See the
-[ffmpeg](../../../ffmpeg/SKILL.md) pack. Listening judgments need the
-managing-director agent's decision or the sound designer's studio.
+[ffmpeg](../../../ffmpeg/SKILL.md) pack. A real mix is measured by code
+and heard by the listening tool.
 
 ## Trap
 
-Approving a mix on studio monitors only. Most of the audience hears it
-through a phone or a mall TV in noise; check there.
+Approving a mix for one kind of speaker only. Most of the audience hears
+it through a phone or a mall TV in noise; hear a phone-like, noisy copy
+with the listening tool.
 
 ## When to depart
 

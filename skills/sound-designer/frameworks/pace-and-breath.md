@@ -8,7 +8,7 @@ it sits on, never a word count.
 ## What sets the pace
 
 - The film's length and the number of beats: a 15 s film carries about
-  30 to 38 English words; a 30 s film 65 to 80. [judgment] Arabic
+  30 to 38 English words; a 30 s film 60 to 75. [judgment] Arabic
   may use fewer words for the same meaning, but each takes longer to
   say, so no fixed ratio holds: measure the Arabic take against its
   own slot and never reuse the English timing. [judgment]
@@ -65,7 +65,8 @@ it sits on, never a word count.
   cutaway, then a faster read of at most 8 per cent. Never a larger
   speed change; the voice rushes.
 - A slow brand (heritage, medical): pace 2.2 to 2.5 words a second
-  and longer pauses; a young brand can sit near 3. Match the brand,
+  and longer pauses; a young brand stays at 2.5 (3 to
+  3.5 only when editing a real person's own footage). Match the brand,
   not the clock.
 - A breath: keep it at a line start when it is natural, trim it when
   it falls on a number or a name; never remove every breath.

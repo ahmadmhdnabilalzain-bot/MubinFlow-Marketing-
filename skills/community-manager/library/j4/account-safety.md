@@ -22,9 +22,9 @@ Rule: no single person, device or number is the only way in.
 
 Starting point (all [judgment]):
 
-1. **Two people with full control** on every asset: the agency lead
-   and a named client contact. Never a freelancer or a personal
-   profile of a student as the only admin.
+1. **Two people with full control** on every asset, both named on the
+   client's side; we work only through the access the client grants. Never
+   a freelancer or a personal profile of a student as the only admin.
 2. **Two-factor sign-in** on every admin's own account, by an
    authenticator app or a key, not only by SMS; a note of the recovery
    codes in the client's password vault, not in chat.
@@ -60,7 +60,7 @@ Starting point (all [judgment]):
    [breach communications](../../../compliance/data-breach-communications.md).
 
 When to depart: a client with one person and one phone still gets two
-admins; the second may be the agency lead with the client's written ok.
+admins; the client names the second person in writing.
 Trap: the founder's personal profile as the only admin. When the
 profile is hacked the page is lost with it.
 

@@ -14,7 +14,8 @@ const TELLS = [
     + SC),
 ];
 const PREV = /\b[Rr]un( it| the script| the check)?:?\s*$/;
-const PAST = new RegExp(String.raw`\b(was run|were run|[Rr]un here|[Oo]wn run`
+const PAST = new RegExp(String.raw`\b(host to run|was run|were run|[Rr]un here`
+  + String.raw`|[Oo]wn run`
   + String.raw`|run 20\d\d|run on 20\d\d|run through|was checked|ran)\b`
   + String.raw`|\b(gave|printed|returned|gives|prints):?\s*$`);
 

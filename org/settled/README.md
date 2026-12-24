@@ -37,11 +37,27 @@ the topic files.
   language, none added, none dropped. In an ads order the question says
   plainly that Federal Law 15 of 2020, article 26, asks for Arabic in adverts
   to consumers, with other languages beside it.
+- **Replies at an urgent matter**: our own replies in the thread wait. One
+  holding line may stand, in the client's released wording; a person in
+  danger also gets the emergency-number line at once.
+- **Our agents work at any hour**, the Arabic Editor too: nothing waits for
+  a duty start, only for the client's release. Reply windows longer than 15
+  minutes and cover budgets are for the client's own people alone, and the
+  text says so.
+- **No consent, no mail**: a client's list is never mailed to ask for consent
+  it does not have; such a mail is itself marketing. The client asks at the
+  form, the till or on the page (advice only, we send nothing, 4uf).
+- **A client's website is never put on its host by us** (4qt, 4rx, 4rz): we
+  deliver the zip and the guide and answer questions in the chat. Only our
+  own site goes live through our tools, on the owner's yes.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
 - **Prices**: only the two content packages are told (4ro, 4vf).
+  Every other service's price is held until its real cost is measured and
+  the owner sets it: the figure may sit in the table marked held, a dry run
+  may use it, and no live order can be shown it or pay it.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
@@ -136,6 +152,9 @@ the topic files.
   15 minutes until answered; our replies in that thread and the next planned
   posts wait. A person in danger is asked, in the public reply, to call the
   emergency number. The times of each level stay as they are.
+- **A production plan is a judged piece** (4uc): it is signed off at an
+  average of 9 of 10 with no line under 8; below that it is mended and
+  scored again. The old 7.5 with no line under 6 is ended.
 - **Lip movement**: no lip-sync tool moves a mouth on a finished clip.
   Speech is made in the shot by Muse Video 2 or Happy Wan with the recorded
   voice, or the voice is off screen.

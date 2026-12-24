@@ -145,12 +145,13 @@ is a good answer.
 ## Worked example (Daleel Home Care)
 
 Daleel invites agencies to quote for a summer campaign in Abu Dhabi and Al Ain:
-Arabic and English search, Meta, a landing page, weekly report, "unlimited
+Arabic and English search, Meta, a landing page, a weekly report, "unlimited
 creative changes". Traps: unlimited changes (two rounds, more is a new order;
-ask in clarifications), "weekly report" (state format and day), media AED
+ask in clarifications), "weekly report" (we offer a monthly written report
+and a live dashboard, 4wz: say so), media AED
 18,000 a month assumed excluded (ask). Costing: landing page and tracking 12
 days (reference class, 85th percentile 15), creative 14 days, paid build 6,
-weekly reports 12 weeks at 0.5, PM 12 per cent, contingency 15 per cent as the
+monthly reports 3 at 1, PM 12 per cent, contingency 15 per cent as the
 dispatcher may be slow with price lists. Result: a costing note in days with the
 line items and a "go with changes" view; the Managing Director prices it.
 Illustrative only; the agency rate card governs.

@@ -1,8 +1,8 @@
 # Worked example: 30-60-90 plan, Sama Travel (invented)
 
 Sama Travel is an invented tour operator in Abu Dhabi with desert and
-city packages. No real client. Package: single-channel growth (paid
-search) plus listings, chosen under
+city packages. No real client. Services: paid ads with replies, and
+search and AI search, chosen under
 [package choice](package-and-kickoff-choice.md).
 
 ## Goal and ceiling

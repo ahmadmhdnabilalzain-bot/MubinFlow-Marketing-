@@ -64,9 +64,11 @@ it in the rendered HTML.
 
 ## Checks you run yourself
 
-Browser inspector (elements, network, performance), view-source, a
-crawler's raw and rendered modes, the URL inspection tool for the
-rendered page. Never paste untested code into a live theme.
+`web_fetch` for the raw response, `site_look` for the rendered page and
+`site_speed` for load and layout figures
+([tools](../tools.md)). A browser inspector, a crawler and the URL
+Inspection tool are not yours: ask the web-developer for that output.
+Never paste untested code into a live theme.
 
 
 ## Settings read from Google, 2026-12-14
@@ -91,9 +93,9 @@ rendered page. Never paste untested code into a live theme.
 1. Head diff. Save the raw and rendered `<head>` for each template and
    diff them; any change to title, canonical, robots or hreflang
    after rendering is a defect.
-2. Header audit. Fetch five URLs per template with `curl -I` and read
-   `X-Robots-Tag`, `Link`, cache and content type; PDFs and images are
-   controlled only by headers.
+2. Header audit. Ask the web-developer for `curl -I` output on five URLs
+   per template and read `X-Robots-Tag`, `Link`, cache and content type;
+   PDFs and images are controlled only by headers.
 3. Rule stack check. List every robots rule on a URL (robots.txt, meta,
    header); the most restrictive path wins, so a stray header can undo
    a clean page.
