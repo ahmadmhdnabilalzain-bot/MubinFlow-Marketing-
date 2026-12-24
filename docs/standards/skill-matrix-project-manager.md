@@ -251,14 +251,15 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 - Mastery: plans many clients' work at once so no provider limit or
   review seat is passed, and a held unit says why. No money limit stops
-  a client's paid order (4ys); our own test runs have hard limits.
+  any work before launch (4ui, 4ys): spend is estimated truly before,
+  counted and flagged after.
 - Proof task: queue units for two clients over a provider limit and
-  one test run's hard limit; read what runs, waits and is held.
+  one estimate that the spend passes; read what runs, waits and is held.
 - Measured by: queue and runner tests.
-- Pass line: every client's paid order runs and is never held for money, and
-  spend over plan is flagged; a test unit over its hard limit is held with the
-  reason; a full limit puts a unit back with its time; a thrown run
-  fails with its cause; a client sees only its own rows, never another's.
+- Pass line: every unit runs whatever its cost, never held for money, and
+  spend over its estimate is flagged; a full limit puts a unit back with its
+  time; a thrown run fails with its cause; a client sees only its own rows,
+  never another's.
 - Taught in: frameworks/capacity-and-flow.md, frameworks/critical-path-and-
   buffers.md, playbooks/supplier-booking.md
   (under `skills/project-manager/`, evals under `evals/project-manager/`)
