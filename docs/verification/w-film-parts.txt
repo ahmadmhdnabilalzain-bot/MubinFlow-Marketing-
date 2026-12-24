@@ -15,10 +15,40 @@ The list marks the loaves as the client's own product, so a real order
 would next ask the client for a photograph. Shots s2 to s5 ask for Blender;
 this machine has none, so they would be held.
 
-Cost of one 30 s film's parts at the price table in code: USD 1.64
-(12 pictures at 0.077: a lead's three sheets, one more sheet, two places,
-two props at three angles; plus one paired 4 s test take, 0.72). Not in
-it: pictures made again after a refusal, and the model calls.
+COST (corrected: the first figure, USD 1.64, left out the loop's draft
+render). Through the loop a picture is a 1K draft and a 2K final, 0.057 +
+0.077 = 0.134; a test take of both models is 0.72, draft and final 1.44.
+One 30 s film (2 cast, 2 places, 2 props, 12 pictures), no model calls:
+  clean pass   USD 3.05  (12 x 0.134 + 1.44)
+  likely       USD 3.58  (16 pictures: ASSUMED one in three made again;
+                          no refusal rate has been measured)
+  worst, caps  USD 7.70  (36 x 0.134 + two paired takes)
+Caps: a picture is tried 3 times (AGAIN 2), a lead has 3 candidates, the
+list is asked 3 times, a second test take and no third. A held film is not
+re-run by itself; a run started again tries an unfinished picture anew. The
+order's cap in the usage gate stops any of it.
+
+BLENDER, real, CPU, this container (4 cores, no GPU), 24 December 2026
+bpy 5.3.0 from packages/studio/three-d/scripts/install-blender.sh, outside
+the repository. tools/lib/social-genfilm-block.mjs -> scene-kit
+renderScene -> ffmpeg. A figure of boxes behind a table, camera push-in.
+  360 x 640, 8 samples, 84 frames, 3.50 s at 24 fps, 58 KB
+  render and join: 168 s (an earlier like scene: 232 s), 2.0 to 2.8 s a
+  frame
+Still: w-film-parts-blocking.png.
+NOT DONE: no shot request reads the clip; the gate only checks that it is
+on file.
+
+THE REVIEW HOLD (4ts/4ua)
+org/gen-loop.json:16-18 reviewHold.held is true. tools/lib/gen-loop.mjs
+draftStep (line 92) renders a draft for media, then line 176 returns no
+content; tools/lib/people-take.mjs:45 throws "review held (4ts)".
+Run with a counting fake render: picture and film each made one render,
+the draft, then held. So a film order today buys ONE 1K draft of the first
+cast sheet (USD 0.057), is held "the film is not prepared: review held
+(4ts)", and is not retried. A film shot would do the same
+(tools/lib/social-genfilm-ports.mjs, "review held (4ts): the film is not
+made"). Not gone round.
 
 CAST (quoted)
   Baker, lead=True: An invented man in his forties, solid build, medium
