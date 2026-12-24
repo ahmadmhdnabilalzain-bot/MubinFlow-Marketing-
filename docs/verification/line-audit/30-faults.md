@@ -618,3 +618,12 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/managing-director/examples/scorecard-example.md line 3: said: "11
   staff, freelancers AED 14,000, a person"; now: "agents only, no freelancers";
   why: we hire nobody.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/logo-designer/uae.md L67: was "ask the client's landlord or the
+  emirate's authority for the page of the day;"; now "have the client ask their
+  landlord or the emirate's authority for the page of the day;". Why: nobody of
+  ours contacts real people.

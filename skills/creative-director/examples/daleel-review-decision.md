@@ -46,8 +46,8 @@ his name on screen in the first second. It carries the idea; keep it.
      guideline ratio.
    - Evidence: measured contrast against the wall behind the words is
      2.1:1; the guidelines require 4.5:1 [S1].
-   - Change wanted: add a 60 per cent dark scrim behind subtitles or
-     move them to the dark lower band.
+   - Change wanted: move the subtitles to the dark lower band, or
+     darken the shot itself there; no plate behind the words.
    - Check: re-measure the ratio on three frames.
 4. Item 4
    - Criterion: craft.

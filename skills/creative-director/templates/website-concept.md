@@ -3,8 +3,9 @@
 The concept of a whole website: five landing-page designs, then, from the
 chosen one, the page map, the look, the tone and the 3D direction. Each
 landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it is written
-from the signed strategy and brand, before any route is fixed. The marketing
-strategist reads it for the fit to the client's business; the creative
+from the client brief and the current-site study, before any route. The
+marketing strategist reads it for the fit to the client's business; the
+creative
 director signs it off; the client never sees or approves it, and picks among
 the pictures made from it (4ld). The picture look is the creative director's
 choice in `website-concept-pictures`, not the client's. Length: three to five
@@ -57,8 +58,7 @@ approve it, and the rejected concept stays in the record.
 ## Landing concepts
 At least eight written once the set is whole, reviewed one by one, until
 five are approved (`LEDGER.md` 4kz). A stored round may hold fewer than
-five approved; five are needed before the set is shown to the client. Each
-concept
+five approved; five are needed before pictures are made. Each concept
 is a whole page design: id; status (approved | rejected | dropped); the
 central idea; the message (what it says about the business); the
 headline; the lead belief; the strategy statement it carries (S1 ...);

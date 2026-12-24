@@ -130,7 +130,7 @@ The time comes back when thirty pages follow one sheet.
 
 ## Choosing
 
-- Three written directions then two built faces: a profile or a full
+- Six to ten written directions then two built faces: a profile or a full
   kit. Misfit: a card alone, which builds two faces per direction and
   skips the spread.
 - Idea from the trade or the reader: a thin identity (wordmark and one

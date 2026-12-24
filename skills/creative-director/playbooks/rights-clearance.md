@@ -19,13 +19,9 @@ asset's source log; client contracts.
 1. **List every element.** Image, type, music, voice, icon, template,
    footage, smart generation. Done when each has a source and a licence
    line in the asset's source log.
-2. **Stock.** We add no stock or free-library picture to our work.
-   For a client-supplied stock file, check the licence tier against
-   the use. One major licence caps reproduction at 500,000 copies on the
-   standard tier, bars resale products where the asset is the main value, and
-   limits
-   editorial-only files to editorial uses [S17]. Done when tier and
-   use match, or the extended licence is bought.
+2. **Stock.** We add no stock or free-library picture to our work
+   (4sg). A client who offers a stock file is told we make the picture
+   instead. Done when the log shows no stock file.
 3. **Fonts.** Open licences (SIL OFL) allow use, embedding and bundling
    with software but not selling the font alone [S18]. Commercial
    fonts split licences by desktop, web, app, embedded and digital ad

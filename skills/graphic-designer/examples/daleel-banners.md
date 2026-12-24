@@ -45,7 +45,7 @@ The case is in the `creative-brief`; this document adds its own part.
 - Case of: `creative-brief` v1.
 - Copy asset whose hook is shown: `dal_c0420_ban_en_v1`.
 - First frame (first two seconds): the figure 45 C fills the banner; the price
-  follows at one second.
+  follows at 2.5 seconds.
 
 
 ## Assets
