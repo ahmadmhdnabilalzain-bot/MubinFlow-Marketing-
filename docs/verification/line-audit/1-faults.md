@@ -299,3 +299,8 @@ Old entry, then the later entry, then what was replaced.
 
 - LEDGER.md line 3302: said: 4sx: Marketing shows as Live; now: not mended (the
   lead's file); why: 5bk: no product carries a readiness mark.
+
+## Sweep 10
+
+- LEDGER.md line 3306: Sweep 9 clash (4sx "Live" mark) now mended by
+  the lead: 4sx and 5bk each say the mark is replaced.
