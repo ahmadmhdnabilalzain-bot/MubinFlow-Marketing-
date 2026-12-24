@@ -54,7 +54,8 @@ doc; ratio: 1x1, 4x5, 9x16 or 16x9; hook: the line or image in the
 first 3 seconds or the first frame. Anything else goes in a row.
 
 ## Arabic and English
-How each language is written, where Arabic leads, the lockups used.
+How each language the client chose (5bf) is written, where Arabic leads,
+the lockups used.
 
 ## Look and sound
 Imagery: the photographic direction.
@@ -75,7 +76,8 @@ Cultural checks: one bullet per check, with the reviewer, YYYY-MM-DD
 and the outcome.
 
 ## Production and budget
-Plan, outputs, estimate in AED, options at two scopes.
+Plan, outputs, the client's own media figure in AED, options at two
+scopes. No price of ours (4qq, 4qy).
 
 ## Testing plan
 Hypothesis: one sentence.
