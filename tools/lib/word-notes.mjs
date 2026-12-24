@@ -10,7 +10,6 @@ import { standInHits } from "./social-piece-faults.mjs";
 import { rankHits } from "./social-claims.mjs";
 import { clicheHits } from "./logo-symbol.mjs";
 import { guardrailHits, sizeHits } from "./ambition-gate.mjs";
-import { shotNotes } from "./shot-notes.mjs";
 
 const LIVE = /(?<![\p{L}-])live(?![\p{L}-])/iu;
 const SOCIAL = /social|ugc|photo|video/;
@@ -51,12 +50,6 @@ export function wordNotes(draft, services = []) {
       + "in a scene: does it stand in for a real field?")));
     out.push(...standInHits(text).map((w) => note(w, "a stand-in object "
       + "(4zd): does the picture show it only to mean something else?")));
-  }
-  if (SOCIAL.test(all)) out.push(...shotNotes(text));
-  if (/website|seo/.test(all)) {
-    const every = first(/\beverything\b/i, text);
-    if (every) out.push(note(every, "does the page name what the product "
-      + "covers, or claim all?"));
   }
   if (LOGO.test(all)) out.push(...clicheHits(text).map((c) => note(c.tag,
     `logo ban ${c.ban}: is the symbol's subject this cliche?`)));

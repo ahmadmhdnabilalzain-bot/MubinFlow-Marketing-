@@ -22,11 +22,10 @@ const FAST = new RegExp('\\b(fight(s|ing)?|danc(e|es|ing)|run(s|ning)?|'
 const TRAVELS = new RegExp('\\b(track(s|ing)?|travel\\w*|orbit\\w*|'
   + 'fly(ing)?|flies|follow\\w*|crane|drone|dolly)\\b', 'i');
 // words the film lint does not catch: a sign or label asked to read
-export const SIGNS = new RegExp(
-  '\\b(sign|label|poster|board|banner)\\b[^.]{0,30}'
+const SIGNS = new RegExp('\\b(sign|label|poster|board|banner)\\b[^.]{0,30}'
   + '\\b(says?|saying|reads?|reading|with (the )?(text|words?))\\b|'
   + '\\btext\\b.{0,20}on screen', 'i');
-export const CUTS = /\b(cuts? to|hard cut|jump cut|smash cut)\b/i;
+const CUTS = /\b(cuts? to|hard cut|jump cut|smash cut)\b/i;
 
 /** Width and height from a PNG or JPEG header, else null. */
 export function sizeOf(bytes) {
@@ -122,6 +121,11 @@ function shotRules({ e, p, film, dir }) {
     if (rate > WORDS_A_SECOND) out.push(`${at}: the line runs at `
       + `${rate.toFixed(1)} words a second; ${WORDS_A_SECOND} is the most`);
   }
+  if (CUTS.test(`${p.scene} ${e.action}`) && !/\bshot \d/i.test(
+    `${p.scene} ${e.action}`)) out.push(`${at}: a cut is written with shot `
+    + 'numbers');
+  if (SIGNS.test(`${p.scene} ${e.action}`)) out.push(`${at}: asks the model `
+    + 'for words on screen; words are laid on by code');
   return [...out, ...blenderFaults(e, at, dir)];
 }
 

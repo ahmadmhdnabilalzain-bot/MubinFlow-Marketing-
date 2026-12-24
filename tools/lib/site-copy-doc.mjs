@@ -1,7 +1,7 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
-import { pageFacts, productNotes } from './site-product-page.mjs';
+import { pageFacts } from './site-product-page.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
@@ -40,8 +40,7 @@ export async function writePage(ctx, f, name, englishOnlyNow, asks) {
   const shared = ctx.run && { shared: ctx.run.map((p) => englishTask(p, f)) };
   if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
   const en = await seatRepaired(ctx, { ...spec, ...shared,
-    step: `${step}-en`, task: englishTask(name, f) + why,
-    notesOf: (draft) => productNotes(f, name, draft) },
+    step: `${step}-en`, task: englishTask(name, f) + why },
   englishFaults(name, f));
   // pages written in turn are English; Arabic waits its own gate
   if (englishOnlyNow || !wants(f, 'ar')) {

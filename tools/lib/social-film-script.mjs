@@ -5,6 +5,7 @@
 // approves the script before the film is made.
 import { adultsOnly, MIN_AGE } from './people-age.mjs';
 import { buyerFaults, buyerReader } from './social-buyer.mjs';
+import { drinkFault } from './scene-drink.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 
 const says = (brief) => Object.values(brief.facts ?? {}).flat()
@@ -83,6 +84,9 @@ export function scriptChecks(s, f) {
   const total = shots.reduce((n, x) => n + Number(x.seconds || 0), 0);
   const all = shots.flatMap((x) => [x.words, x.text, x.phone]).concat(
     s.caption).filter(Boolean).join(' ');
+  const drink = !f.drink && drinkFault(shots.map((x) => `${x.still}`)
+    .join('. '));
+  const seen = shots.map((x) => `${x.action} ${x.still}`).join(' ');
   const screens = shots.filter((x) => x.screen);
   const untimed = all.replace(/\b\d{1,2}(:\d\d)? ?[ap]\.?m\.?|\b\d\d:\d\d\b/gi,
     '');
@@ -97,6 +101,8 @@ export function scriptChecks(s, f) {
       || !f.screens.some((x) => x.source === screens[0].screen))
       && 'the product shows once, up to 4 s, on a filed screen',
     !f.screens.length && screens.length && 'there is no filed screen',
+    /app ?store|\bAED\b|\bdirhams?\b|%|compliant|certified/i.test(all)
+      && 'a store, a price or a claim we may not say',
     digits(untimed).some((n) => !f.figures.has(n))
       && 'a figure that is not filed',
     f.cta && !end.toLowerCase().includes(f.cta.toLowerCase())
@@ -104,6 +110,7 @@ export function scriptChecks(s, f) {
     f.name && !end.includes(f.name) && `the last shot does not name ${f.name}`,
     shots.some((x, i) => count(x.text) > (i === shots.length - 1 ? 10 : 8))
       && 'a shot prints more than eight words',
+    drink && `a drink that reads as alcohol: ${drink}`,
     (!s.motif || shots.filter((x) => x.motif).length < 3)
       && 'there is no motif in three shots',
     shots.at(-1).motif && 'the motif is still there at the end',
@@ -113,6 +120,7 @@ export function scriptChecks(s, f) {
     shots.some((x) => !x.still) && 'a shot has no first frame',
     shots.some((x) => !x.happens || !x.heard)
       && 'a shot lacks a short line of what happens and what is heard',
+    /\b(bunch of|car|vehicle) keys\b/i.test(seen) && 'keys, a cliche',
   ].filter(Boolean);
 }
 

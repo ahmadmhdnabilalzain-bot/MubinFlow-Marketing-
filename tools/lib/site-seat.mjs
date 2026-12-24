@@ -45,8 +45,7 @@ async function live(ctx, spec, held) {
   };
   const r = await generateWith({ actions: ACTIONS,
     id: `${ctx.jobNumber}:${step}`,
-    kind: 'text', service: 'website', madeBy: 'gateway', task,
-    notesOf: spec.notesOf },
+    kind: 'text', service: 'website', madeBy: 'gateway', task },
   (q) => meter(() => ask({ ...q, queries,
     system: withStable(`${system}\n\n${q.system}`, same) }),
   `${step}-${q.step}`), { config: ctx.loop });

@@ -49,31 +49,25 @@ function approvalRepeats(f, product, english) {
     : said.length - 1;
 }
 
-/** Machine facts only: a part that is missing or does not build. */
 export function productFaults(f, name, english) {
   const product = productOf(f, name);
   if (!product) return [];
   const filed = lineOf(f, product.name)?.en;
-  return [...(filed && !english.includes(filed)
-    ? [`leaves out the filed line, word for word: "${filed}"`] : []),
-  ...tableFaults(english),
-  ].map((fault) => ({ field: 'english', fault }));
-}
-
-/** Word hits of a product page, for the agent that reads it (5br). */
-export function productNotes(f, name, english) {
-  const product = productOf(f, name);
-  if (!product) return [];
-  const note = (word, why) => ({ word, why });
+  // the line says who approves; approvals as a part of the product's
+  // own work (drawings, authorities, posts) are not that line
   return [
+    ...(/\beverything\b/i.test(english)
+      ? ['says "everything": name what the product covers'] : []),
     ...written(unbuiltOf(f, product), english)
-      .map((w) => note(w, "not built yet: does the page offer it?")),
+      .map((w) => `names "${w}", which is not built yet: leave it out`),
     ...written(list(ownOf(f, product)?.never), english)
-      .map((w) => note(w, "filed as never written of this product: does "
-        + "the page say it in that sense?")),
-    ...(approvalRepeats(f, product, english) > 0 ? [note("approve",
-      "is the approval line said more than once?")] : []),
-  ];
+      .map((w) => `writes "${w}", which this page must not`),
+    ...(filed && !english.includes(filed)
+      ? [`leaves out the filed line, word for word: "${filed}"`] : []),
+    ...(approvalRepeats(f, product, english) > 0
+      ? ['says the approval line more than once'] : []),
+    ...tableFaults(english),
+  ].map((fault) => ({ field: 'english', fault }));
 }
 
 /** What the writer of a product page is told beside the page rules. */
