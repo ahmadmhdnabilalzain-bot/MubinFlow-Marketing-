@@ -42,7 +42,7 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
-  { file: 'tools/lib/website-motion-maker.mjs', call: '3D scene writer',
+  { file: 'tools/lib/motion-write.mjs', call: 'motion scene and film writers',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-seat.mjs', call: 'website document writers',
     needle: 'sharedTask(ctx, spec)' },
@@ -56,6 +56,9 @@ const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
+  { file: 'tools/lib/voice-cast-seat.mjs',
+    why: 'it casts a listed voice for the character the order\'s script '
+      + 'already describes; it reads no order text itself' },
   { file: 'tools/lib/document-read.mjs',
     why: 'it reads a client\'s document into their profile, which the '
       + 'order context then carries; it makes nothing for an order' },

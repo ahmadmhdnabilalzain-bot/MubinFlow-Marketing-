@@ -6,19 +6,19 @@ measured.
 
 ## What was upgraded (from git)
 
-86 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the merge
+102 commits touched the pool's map, scope, cards or door in the last day:
+- Wrap the ingest records to the line length
+- Re-ingest the edited site studies
+- Regenerate after removing the password run
+- Refreshed files after eight joins; handover
+- A type, and refreshed files after seven joins
 - Refresh generated files
-- Join the Muse Video 2 guide and the title kit
-- Refresh generated files; one card per rule
-- Refresh generated files; handover
-- Two rule cards keep every clause in short lines
-- Mend two links of the packs; a worker refreshes the row of what it edits
-- Record the edited files as ingested; refresh generated files
-- Handover rewritten whole; join the night's reviews
-- Mend the red list: cards, product screens, limits, types, stand-ins
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
+- Handover, chat record, two types and refreshed files
+- Join languages, dates and the film's own approval; refresh
+- Pool proof: claims are listed only; unreachable files given a road
+- Mend ten found faults, each with a test that fails if it returns
+- Keep the tested social rule; refresh generated files
+- Regenerate after the merge
 
 Ingest journal: 799 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
