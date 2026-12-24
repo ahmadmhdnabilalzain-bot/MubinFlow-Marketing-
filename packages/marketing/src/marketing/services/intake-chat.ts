@@ -34,6 +34,7 @@ import {
 } from "./intake-chat-sets";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { MARKETING_NOT_RELEASED } from "./intake-release";
 import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
@@ -52,6 +53,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
       service: MarketingIntakeService; product?: string | undefined }) {
+      if ((await d.release?.({ client: i.client }))?.length) {
+        return marketingRefuse("not-released", MARKETING_NOT_RELEASED);
+      }
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       if ((await load(marketingChatRef(i.client, i.service))).ok) {

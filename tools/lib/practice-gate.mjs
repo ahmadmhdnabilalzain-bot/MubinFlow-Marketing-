@@ -139,3 +139,10 @@ export function readFiled(root, folder = ROUND_DIR) {
   const last = path.join(dir, 'last-round.json');
   return { clients, round: existsSync(last) ? json(last) : undefined };
 }
+
+/** What keeps the module from real clients, as the tree stands. */
+export function releaseProblems(root, model = INTERVIEW_MODEL) {
+  const { clients, round } = readFiled(root);
+  return roundProblems(round, interviewFingerprint(root, model),
+    clients.filter((c) => c.kept).map((c) => c.client.id));
+}

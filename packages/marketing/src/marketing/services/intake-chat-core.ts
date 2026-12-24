@@ -41,6 +41,7 @@ import type {
 import { marketingKeepRecord } from "./survey-keep";
 import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
+  type MarketingWatchVerdict,
 } from "./intake-chat-watch";
 
 type State = MarketingIntakeChatState;
@@ -50,7 +51,9 @@ type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 type Run = { was: State; cur: State; notice: string | undefined;
   sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[];
   /** Replies the watch has refused in this turn of the client. */
-  refused: number };
+  refused: number;
+  /** The watch, already reading beside the final review. */
+  reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 type Go = "again" | "stop" | "refuse" | "on";
 
 /** What the agent last said: every part of a long reply. */
@@ -211,12 +214,15 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return keep(product ? { ...next, product } : next, base);
   }
 
+  const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
+    marketingWatchInput(st, t.say, r.refused > 0)).catch(asError);
+
   /** The watch's reading of a reply that passed every other gate. */
   async function watched(r: Run, t: Turn): Promise<Go | "safe"> {
     if (!d.watch) return "on";
-    const v = await d.watch.read(marketingWatchInput(r.cur, t.say,
-      r.refused > 0))
-      .catch(asError);
+    // read beside the review, on the guess that it says yes
+    const v = await (r.reading && r.cur.ready ? r.reading
+      : ask(r, t, r.cur));
     if (v instanceof Error) {
       r.notice = `the watcher failed: ${v.message}`; return "stop";
     }
@@ -281,6 +287,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const f = faults(r, t, files);
     if (f !== "on") return f;
     const k = await taken(r, t, at);
+    r.reading = k === "review" && d.watch
+      ? ask(r, t, { ...r.cur, ready: true }) : undefined;
     return k === "review" ? checked(r, at) : k;
   }
 

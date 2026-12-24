@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  conversationPass, filedText, interviewFingerprint, roundProblems,
-  SERVICES, unfiled,
+  conversationPass, filedText, interviewFingerprint, releaseProblems,
+  roundProblems, SERVICES, unfiled,
 } from './lib/practice-gate.mjs';
 
 const good = { ending: 'approved', score: 93, guesses: [] };
@@ -84,4 +84,9 @@ test('filed JSON keeps the line limit and reads back whole', () => {
   const text = filedText(value);
   for (const line of text.split('\n')) assert.ok(line.length <= 80, line);
   assert.deepEqual(unfiled(JSON.parse(text)), value);
+});
+
+test('the standing round is read from the tree and judged', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'release-'));
+  assert.deepEqual(releaseProblems(root, 'm'), ['no round has been run']);
 });

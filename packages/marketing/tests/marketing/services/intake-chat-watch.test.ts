@@ -7,7 +7,10 @@ import {
   type MarketingWatchVerdict,
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
-import { CLIENT, scriptedWith, verdicts, YES } from "./intake-chat-kit";
+import {
+  BRAND_NONE, BRIEF, CLIENT, GUARD, LIKES, NEW_FLOOR, READBACK, scripted,
+  scriptedWith, verdicts, YES,
+} from "./intake-chat-kit";
 
 const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "" };
 const BAD: MarketingWatchVerdict = { ok: false, lost: false,
@@ -102,5 +105,27 @@ describe("the watch on a live conversation", () => {
     const out = await g.chat.reply(CLIENT, "We fit kitchens.");
     expect(out).toMatchObject({ ok: false, code: "agent-refused" });
     expect((await state(g.chat)).notice).toContain("model down");
+  });
+
+  it("reads beside the final review, adding no wait there", async () => {
+    const r = await t9Rig({});
+    const s = scripted(() => ({ say: "Hello." }),
+      () => ({ say: `Done? ${READBACK}`, ready: true, floor: NEW_FLOOR,
+        brief: BRIEF, brandSource: BRAND_NONE, ...GUARD }));
+    const order: string[] = [];
+    const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+      reviewer: async () => {
+        await new Promise((done) => setTimeout(done, 20));
+        order.push("review done");
+        return YES;
+      },
+      watch: { read: async (i) => {
+        if (i.ready) order.push("watch asked");
+        return OK;
+      }, notify: async () => {} } });
+    await chat.start({ client: CLIENT, order: "o1", service: "website" });
+    await chat.reply(CLIENT, `Here is everything. ${LIKES}`);
+    expect((await state(chat)).ready).toBe(true);
+    expect(order).toEqual(["watch asked", "review done"]);
   });
 });
