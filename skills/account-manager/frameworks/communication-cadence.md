@@ -52,6 +52,13 @@ No credible benchmark exists for how fast B2B clients expect replies
   the app within 30 minutes, within service hours [judgment].
 - Never commit to 24/7.
 
+## Written notes
+
+Put the answer first on one page. One vendor experiment found page-led
+meetings reached their goals more often (85 per cent against 69 per cent)
+[S23]; it was an internal study and about meetings, so it only supports a
+written page.
+
 ## Detecting channel failure
 
 - A decision exists only in chat. Fix: write it up within a day.

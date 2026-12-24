@@ -29,7 +29,7 @@ skills/account-manager/frameworks/bad-news-recovery.md	139	a6430cfba56b	255ab4d2
 skills/account-manager/frameworks/bilingual-memo.md	270	ee56766f98e4	cbd68213b34e	12	Shapes a one-decision memo in English and Arabic with matching figures.
 skills/account-manager/frameworks/client-context.md	138	3ba5d8efa900	5eefb16131e4	3	Keeps one dated, sourced fact file per client for every agent.
 skills/account-manager/frameworks/commercial-basics.md	136	b38e85993eb2	2720677135b9	7	Explains fixed pay-first pricing, invoices, IP and an unpaid order.
-skills/account-manager/frameworks/communication-cadence.md	90	fd3ea5f11c59	ff7540c6c438	6	Fixes written channels, reply windows and how voice notes are recorded.
+skills/account-manager/frameworks/communication-cadence.md	90	fd3ea5f11c59	4c44c174fcb5	6	Fixes written channels, reply windows and how voice notes are recorded.
 skills/account-manager/frameworks/estimate-and-phase.md	103	668d09412726	602799ad65a5	6	Sizes work in hours and phases without ever making a price from them.
 skills/account-manager/frameworks/expectation-management.md	79	f079939d4460	-	0	Makes the agent promise activity dates and result ranges, never certainties.
 skills/account-manager/frameworks/feedback-translation.md	102	410647dba12d	076b64ed3b71	1	Turns vague client comments into need and direction for specialists.
@@ -40,3 +40,36 @@ skills/account-manager/frameworks/senior-method.md	107	a14120fef5db	9a78e4da456a
 skills/account-manager/frameworks/shown-document.md	38	af4172bcd6bc	-	0	Shows documents alone, sending any extra word as a separate message.
 skills/account-manager/frameworks/stakeholder-mapping.md	131	b29d77256271	31b2b76950ad	7	Maps who decides at the client and what each person needs written.
 skills/account-manager/frameworks/working-with-pm.md	160	e83f8165505b	3750169ec8a2	8	Splits client words from timeline ownership and buffers every promised date.
+skills/account-manager/g8-index.md	83	d305dc5f314d	c185d57c51ef	4	Indexes the Gulf craft, growth and money files by brief.
+skills/account-manager/library/g8/ai-talk-tracks.md	56	7abb9305e0f6	143661fa2182	2	Answers client questions on AI use without human-only offers or tool names.
+skills/account-manager/library/g8/chase-payment.md	69	b9371bcf3f1d	12f4189abe65	5	Background on debt chasing, which the agency never needs to run.
+skills/account-manager/library/g8/clause-reading.md	60	1955607e002b	2b50891bb3f3	3	Explains contract clauses clients mark up and the first answer.
+skills/account-manager/library/g8/client-satisfaction.md	106	e9757bb71378	04f93d5a248d	3	Measures client satisfaction with margins of error and written follow-up.
+skills/account-manager/library/g8/creative-brief-craft.md	58	818ee8ee8d59	-	0	Tests an insight and one proposition before a creative brief goes out.
+skills/account-manager/library/g8/crm-log.md	56	626f506f8464	5198c7d765c5	3	Keeps contact, decision and commitment logs for each client.
+skills/account-manager/library/g8/cross-cultural-teams.md	63	9241fa20d915	1b00e7f30721	3	Reads a mixed client team by how each person writes and decides.
+skills/account-manager/library/g8/difficult-client.md	67	3c5f2ffcc53d	10e792b63351	4	Sorts difficult behaviour and answers each in writing with a record.
+skills/account-manager/library/g8/executive-notes.md	55	4e97c0cc1ebe	4f1602fd3cad	1	Puts the recommendation and the decision date first in one page.
+skills/account-manager/library/g8/g8-meeting-basma-family-group.md	68	8f2a76c5aad8	100049a15174	1	Illustrates family group decision roles; the meeting itself is advice.
+skills/account-manager/library/g8/g8-overdue-chase-rimal.md	64	471674d0fb38	df5bc8090c5a	3	Shows invoice ageing and cause checks, as background only.
+skills/account-manager/library/g8/g8-qbr-daleel.md	68	226882ed2fc1	ea1d3bdfa147	2	Shows a results review with a decision list and a read-with-comments score.
+skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md	45	fc5e3dfed2b3	aa3460cf0a30	2	Shows scope and timing trades at renewal; never run by an agent.
+skills/account-manager/library/g8/gifts-and-hospitality.md	62	5dca93b773c0	-	0	Sets a gift register and ceiling and refuses gifts to public servants.
+skills/account-manager/library/g8/group-clients.md	59	ade7cd01bd14	-	0	Finds who pays, owns the brand and signs in a group.
+skills/account-manager/library/g8/gulf-meeting-protocol.md	78	4e52a561ba55	70188bf318c7	2	Explains Gulf meeting culture as background only.
+skills/account-manager/library/g8/index.md	57	1b4959d0895e	925eb40d5fc7	3	Lists the G8 files with one line each.
+skills/account-manager/library/g8/industry-fluency.md	58	e80d463f28a2	53b7ebaddb0c	1	Finds the sector lever the client earns or loses on.
+skills/account-manager/library/g8/invoicing-queries.md	53	4555b070656c	4d9ee0975659	4	Classifies and answers invoice queries with evidence.
+skills/account-manager/library/g8/large-buyer-procurement.md	58	5ba5adb87756	ba658b6b65b2	2	Prepares large-buyer registration and contract reading without hand prices.
+skills/account-manager/library/g8/learning-loop.md	53	e25fa512fa7d	7d88016e8ad0	4	Turns a closed project into actions with owners and a case.
+skills/account-manager/library/g8/names-and-titles.md	62	111a0d777f46	9a0e841ebda5	1	Records how each contact is named and addressed in both languages.
+skills/account-manager/library/g8/negotiation-moves.md	61	f2aaf003735a	f02f540c3544	4	Prepares a negotiation that trades scope and timing, never price.
+skills/account-manager/library/g8/numbers-storytelling.md	53	94e209995386	-	0	Turns results into one headline, three numbers and a decision.
+skills/account-manager/library/g8/present-creative.md	67	c85f29718c85	4e3385815afe	4	Sends creative work with criteria and one route for a written decision.
+skills/account-manager/library/g8/price-rise-talk.md	56	41eeb7c3e0e4	a6360435181b	2	Explains how a price change is put, owner decided, never agent sent.
+skills/account-manager/library/g8/qbr-template.md	67	862c0d736421	-	0	Lays out a quarterly review document with decisions first.
+skills/account-manager/library/g8/qbr.md	66	9a02383d9805	e8cefd761301	6	Builds a written quarterly review with decisions first.
+skills/account-manager/library/g8/remote-meetings.md	53	2fb842d26ce0	47ea988a5ca3	2	Background on call etiquette and recording consent; never run.
+skills/account-manager/library/g8/renewal.md	110	7fdb3fc27fc2	8001b32a2906	7	Runs a dated renewal calendar from the notice date, price held.
+skills/account-manager/library/g8/upsell-method.md	60	a7cf6c7e3254	18feb35d3a5d	3	Raises growth only on proven results, at fixed prices.
+skills/account-manager/library/g8/vague-ask-hypothesis.md	53	ad9f5c91092d	9a365bc7fde2	1	Turns a vague ask into a testable statement the client agrees.

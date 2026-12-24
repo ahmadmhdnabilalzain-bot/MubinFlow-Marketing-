@@ -605,3 +605,393 @@ joined across line breaks and cut short where long.
   ..." Now: "- Who writes to the client: the Account Manager, always, when the
   topic is scope, money, expectation or a slip; the Project Manager supplies
   the pl..."
+
+## skills/account-manager/g8-index.md
+
+- skills/account-manager/g8-index.md line 5: we hold no meetings. Said: "work
+  is meeting a Gulf client," Now: "work is writing to a Gulf client,"
+- skills/account-manager/g8-index.md line 14: run sheet offered as usable.
+  Said: "run sheet from first greeting to recap." Now: "advice only, we hold no
+  meetings: greeting to recap."
+- skills/account-manager/g8-index.md line 40: offered client calls. Said:
+  "roles, recording consent, follow-up." Now: "advice only, we hold no calls."
+- skills/account-manager/g8-index.md line 82: no invoice runs late: payment is
+  before work. Said: "- An invoice is late: chase-payment, then
+  invoicing-queries." Now: "- An order is unpaid: commercial-basics, "An order
+  not yet paid"."
+
+## skills/account-manager/library/g8/ai-talk-tracks.md
+
+- skills/account-manager/library/g8/ai-talk-tracks.md line 39: promised
+  hours-based scope. Said: "You pay for strategy, taste, checking and
+  accountability; show hours saved passed on as scope." Now: "You pay for
+  strategy, taste, checking and accountability; the price is fixed whatever the
+  tools."
+- skills/account-manager/library/g8/ai-talk-tracks.md line 49: offered
+  human-final and spot-checked work. Said: "| Regulated | Human-final, AI
+  drafts | Unchecked output risks claims | | Volume e-commerce | AI-assisted,
+  spot-checked | Hand work is slow | | Luxu..." Now: "| Regulated | Extra claim
+  check, client signs | Claims carry risk | | Volume e-commerce | Every item
+  checked | A spot check misses errors | | Luxur..."
+
+## skills/account-manager/library/g8/chase-payment.md
+
+- skills/account-manager/library/g8/chase-payment.md line 4: banner left the
+  chase steps reading as ours. Said: "a price." Now: "a price. Nothing below is
+  our practice: an unpaid order does not start ([commercial
+  basics](../../frameworks/commercial-basics.md), "An order not y..."
+- skills/account-manager/library/g8/chase-payment.md line 24: no calls. Said:
+  "2. Day 7: a call from the account manager." Now: "2. Day 7: a written
+  message from the account manager."
+- skills/account-manager/library/g8/chase-payment.md line 29: calls and part
+  payment. Said: "4. Day 21: the sponsor, by call: link payment to work in
+  progress. Offer a payment plan for part-payment now; do not stop work yet."
+  Now: "4. Day 21: write to the sponsor: link payment to work in progress. No
+  payment plan is offered."
+- skills/account-manager/library/g8/chase-payment.md line 60: calls and
+  part-payment plan. Said: "| Process delay | Call, fix the blocker | A letter
+  hardens | | Cash pressure at client | Part-payment plan | Court costs more |"
+  Now: "| Process delay | Write, fix the blocker | A letter hardens | | Cash
+  pressure at client | Hold until paid | No part payment |"
+- skills/account-manager/library/g8/chase-payment.md line 65: told to bill by
+  milestone. Said: "The trap: finishing the work while unpaid. Leverage drops
+  after delivery; bill by milestone ([estimate and
+  phase](../../frameworks/estimate-and-pha..." Now: "The trap: starting work
+  unpaid. We do not: full payment comes first, and there are no milestones."
+
+## skills/account-manager/library/g8/clause-reading.md
+
+- skills/account-manager/library/g8/clause-reading.md line 32: conflicted with
+  no client cancellation right. Said: "7. Termination: for convenience on
+  notice; for cause with a cure period; fees up to the date and for
+  non-cancellable costs." Now: "7. Termination: the client may ask for
+  convenience on notice; we offer no notice period or cancellation right
+  (payment in advance is final); where ..."
+- skills/account-manager/library/g8/clause-reading.md line 39: no service
+  credit is given. Said: "12. SLAs and credits: realistic response times; no
+  uncapped credits." Now: "12. SLAs and credits: realistic response times; no
+  service credits."
+- skills/account-manager/library/g8/clause-reading.md line 55: conflicted with
+  no cancellation right. Said: "| One-sided termination | Mutual | Lock-in
+  without cover |" Now: "| Termination for convenience | Decline | Payment is
+  in advance |"
+
+## skills/account-manager/library/g8/client-satisfaction.md
+
+- skills/account-manager/library/g8/client-satisfaction.md line 62: no person
+  is used as a reader. Said: "Arabic wording is written by an Arabic editor and
+  tested on one reader before it goes out;" Now: "Arabic wording is written by
+  an Arabic editor and passes the automated Arabic checks before it goes out;"
+- skills/account-manager/library/g8/client-satisfaction.md line 70: no calls.
+  Said: "- Rate below 7: a call within two working days by the account
+  manager;" Now: "- Rate below 7: a written message within two working days;"
+- skills/account-manager/library/g8/client-satisfaction.md line 90: interviews
+  and calls. Said: "| Large account | Interview | A form shields the truth | |
+  Below 5 clients | Calls, no score | One answer swings it |" Now: "| Large
+  account | Written questions | A score alone hides cause | | Below 5 clients |
+  Comments, no score | One answer swings it |"
+
+## skills/account-manager/library/g8/crm-log.md
+
+- skills/account-manager/library/g8/crm-log.md line 7: a new paid tool needs
+  the owner, not an agent. Said: "paid plans need the managing-director agent."
+  Now: "a paid plan needs the owner."
+- skills/account-manager/library/g8/crm-log.md line 18: there are no meeting
+  minutes. Said: "the evidence (email or minute link)" Now: "the evidence (app
+  message or email link)"
+- skills/account-manager/library/g8/crm-log.md line 24: no calls. Said: "a call
+  note in five lines" Now: "a note in five lines"
+
+## skills/account-manager/library/g8/cross-cultural-teams.md
+
+- skills/account-manager/library/g8/cross-cultural-teams.md line 29: told to
+  use WhatsApp and calls against its own banner. Said: "3. Choose one channel
+  per person: email for the formal record, WhatsApp for quick nudges, a call
+  for anything with feelings." Now: "3. Keep one record: the app for decisions,
+  email for reminders; no WhatsApp or calls."
+- skills/account-manager/library/g8/cross-cultural-teams.md line 34: no
+  meetings. Said: "after the first two meetings;" Now: "after the first two
+  exchanges;"
+- skills/account-manager/library/g8/cross-cultural-teams.md line 44: no
+  meetings. Said: "in the room; put your sharp question" Now: "in a group
+  thread; put your sharp question"
+
+## skills/account-manager/library/g8/difficult-client.md
+
+- skills/account-manager/library/g8/difficult-client.md line 24: priced options
+  by hand. Said: "offer a new order with two priced options." Now: "offer a new
+  order, placed and paid first."
+- skills/account-manager/library/g8/difficult-client.md line 26: broken line
+  and part payment. Said: "- Payment pressure: Method: separate the dispute
+  from the invoice; pay what is undisputed; see [chase
+  payment](chase-payment.md)." Now: "- Payment pressure: keep the dispute apart
+  from payment; no part payment, and nothing starts unpaid ([commercial
+  basics]( ../../frameworks/commerci..."
+- skills/account-manager/library/g8/difficult-client.md line 50: prices changes
+  by hand. Said: "every change with a price, every payment promise" Now: "every
+  change asked, every payment promise"
+- skills/account-manager/library/g8/difficult-client.md line 57: priced
+  options. Said: "| Scope bullying | Priced options | Refusal alone escalates
+  |" Now: "| Scope bullying | A new order | Refusal alone escalates |"
+
+## skills/account-manager/library/g8/executive-notes.md
+
+- skills/account-manager/library/g8/executive-notes.md line 36: example sold a
+  shoot and priced films by hand. Said: "Subject: Approve AED 38,000 extra for
+  Eid film by 8 Dec. We recommend adding one 20-second film (option B). Without
+  it the Eid offer has only stati..." Now: "Subject: Choose the Eid pieces by 8
+  Dec. We recommend one short film (option B). Options: A static only; B swap
+  two static pieces for the film, no ..."
+
+## skills/account-manager/library/g8/g8-meeting-basma-family-group.md
+
+- skills/account-manager/library/g8/g8-meeting-basma-family-group.md line 40:
+  WhatsApp and a person as checker. Said: "and a short Arabic version checked
+  by a reviewer. A WhatsApp thank-you to the host." Now: "and a short Arabic
+  version passed by the Arabic checks. A short thank-you to the host by email."
+
+## skills/account-manager/library/g8/g8-overdue-chase-rimal.md
+
+- skills/account-manager/library/g8/g8-overdue-chase-rimal.md line 4: banner
+  left the chase reading as ours. Said: "a price." Now: "a price. Nothing below
+  is our practice: an unpaid order does not start."
+- skills/account-manager/library/g8/g8-overdue-chase-rimal.md line 50: no
+  calls. Said: "the call first, then the formal letter. Not a third email."
+  Now: "a written message first, then the formal letter."
+- skills/account-manager/library/g8/g8-overdue-chase-rimal.md line 55: part
+  payment. Said: "- Client in cash trouble but engaged: a part-payment plan in
+  writing." Now: "- Client in cash trouble but engaged: hold until paid; no
+  part payment."
+
+## skills/account-manager/library/g8/g8-qbr-daleel.md
+
+- skills/account-manager/library/g8/g8-qbr-daleel.md line 13: ambiguous between
+  a fee and ad spend. Said: "1. Approve AED 12,000 a month more on search to
+  cover Arabic queries." Now: "1. Approve AED 12,000 a month more ad spend on
+  search for Arabic queries."
+- skills/account-manager/library/g8/g8-qbr-daleel.md line 30: billing in
+  arrears contradicts payment first. Said: "came from the finance lead:
+  invoices arrive late. Action: invoice on the last working day; report at the
+  next QBR." Now: "came from the finance lead: the invoice reaches them late.
+  Action: send it with the order confirmation; check at the next review."
+
+## skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md
+
+- skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md line 13:
+  calls and agent drafting a price. Said: "(31 December): owner call and draft
+  price." Now: "(31 December): written note; price stays the owner's."
+- skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md line 37: an
+  agent settling a price exception. Said: "managing-director agent settles any
+  exception; none is offered first." Now: "There is no exception, and no agent
+  sends this example to a client."
+
+## skills/account-manager/library/g8/gulf-meeting-protocol.md
+
+- skills/account-manager/library/g8/gulf-meeting-protocol.md line 4: body tells
+  the agent how to run meetings and calls. Said: "the client's app and email."
+  Now: "the client's app and email. Read this only to understand the client's
+  culture; never arrange or run a meeting, call or WhatsApp."
+- skills/account-manager/library/g8/gulf-meeting-protocol.md line 43: no
+  WhatsApp. Said: "within hours, not days. Thank the host on WhatsApp." Now:
+  "within hours, not days. Thank the host by email."
+
+## skills/account-manager/library/g8/index.md
+
+- skills/account-manager/library/g8/index.md line 9: run sheet offered as
+  usable. Said: "run sheet from first greeting to recap." Now: "advice only, we
+  hold no meetings: greeting to recap."
+- skills/account-manager/library/g8/index.md line 34: offered client calls.
+  Said: "roles, recording consent, follow-up." Now: "advice only, we hold no
+  calls."
+- skills/account-manager/library/g8/index.md line 46: offered a chase clock.
+  Said: "day-by-day clock, legal routes." Now: "advice only, we are paid
+  first."
+
+## skills/account-manager/library/g8/industry-fluency.md
+
+- skills/account-manager/library/g8/industry-fluency.md line 5: no meetings.
+  Said: "Read before a first strategy meeting with a client" Now: "Read before
+  the first strategy note for a client"
+
+## skills/account-manager/library/g8/invoicing-queries.md
+
+- skills/account-manager/library/g8/invoicing-queries.md line 17: no estimate
+  or rate card exists. Said: "the signed estimate or order, new orders,
+  approvals trail ([approvals](../../frameworks/approvals-trail.md)), the
+  delivery proof, the rate card." Now: "the order, any new orders, the
+  approvals trail ([approvals](../../frameworks/approvals-trail.md)) and the
+  delivery proof."
+- skills/account-manager/library/g8/invoicing-queries.md line 26: payment dates
+  imply credit. Said: "7. Agree a payment date in the reply and diarise it."
+  Now: "7. Say in the reply that the order starts once paid."
+- skills/account-manager/library/g8/invoicing-queries.md line 35: we send no
+  quote. Said: "date in the quote;" Now: "date on the invoice;"
+- skills/account-manager/library/g8/invoicing-queries.md line 48: payment dates
+  imply credit. Said: "| Delay tactic | Firm date, polite | Debate feeds it |"
+  Now: "| Delay tactic | No work until paid | Debate feeds it |"
+
+## skills/account-manager/library/g8/large-buyer-procurement.md
+
+- skills/account-manager/library/g8/large-buyer-procurement.md line 8: told the
+  agent to fill a tender price. Said: "agencies often meet this late, when a
+  purchase order is already due." Now: "agencies often meet this late, when a
+  purchase order is already due. No price is made by hand for a tender: only
+  the fixed prices exist, and any ot..."
+- skills/account-manager/library/g8/large-buyer-procurement.md line 40: chasing
+  clock under payment first. Said: "order or approved invoice before payment;
+  we ask full payment before work; if refused, escalate to the Managing
+  Director ([chase payment](chase-pay..." Now: "order or approved invoice
+  before payment; we ask full payment before work, and if that is refused the
+  order does not start."
+
+## skills/account-manager/library/g8/learning-loop.md
+
+- skills/account-manager/library/g8/learning-loop.md line 19: agents book no
+  meeting and the client is not invited. Said: "1. Within 14 days of close,
+  book 60 minutes: account manager, project manager, two specialists; the
+  client is invited only if the agency's contract..." Now: "1. Within 14 days
+  of close, the account manager asks the project manager and two specialists
+  for written notes. 2. Gather:"
+- skills/account-manager/library/g8/learning-loop.md line 35: no meetings.
+  Said: "at the next quarterly meeting." Now: "at the next quarterly review."
+- skills/account-manager/library/g8/learning-loop.md line 48: no meetings.
+  Said: "| Routine year | One-page summary | A full meeting is waste |" Now: "|
+  Routine year | One-page summary | A long review is waste |"
+- skills/account-manager/library/g8/learning-loop.md line 51: no meetings.
+  Said: "The trap: a meeting with no actions." Now: "The trap: a review with no
+  actions."
+
+## skills/account-manager/library/g8/names-and-titles.md
+
+- skills/account-manager/library/g8/names-and-titles.md line 39: no meetings.
+  Said: "per contact on first meeting:" Now: "per contact on the first
+  message:"
+
+## skills/account-manager/library/g8/negotiation-moves.md
+
+- skills/account-manager/library/g8/negotiation-moves.md line 27: told the
+  agent to open with a price range. Said: "State it with a reason and a range
+  around it, never a bare figure." Now: "Never for our price, which is fixed;
+  use it on dates and scope."
+- skills/account-manager/library/g8/negotiation-moves.md line 30: offered part
+  payment and extra rounds. Said: ""if payment is 50% on signing, we can
+  include two rounds"." Now: ""if the launch moves a week, we keep the full
+  scope"."
+- skills/account-manager/library/g8/negotiation-moves.md line 44: said a first
+  price should leave room. Said: "Bargaining is expected on price in many
+  settings; a first price that leaves room is normal and honest if the reason
+  is visible." Now: "Bargaining is expected on price in many settings; our
+  price is fixed, so say so once and trade scope or timing."
+- skills/account-manager/library/g8/negotiation-moves.md line 54: payment terms
+  are not traded. Said: "| Weak BATNA, key client | Trade terms, not price |
+  Price cuts stay forever |" Now: "| Weak BATNA, key client | Trade timing, not
+  price | Cuts stay forever |"
+
+## skills/account-manager/library/g8/present-creative.md
+
+- skills/account-manager/library/g8/present-creative.md line 22: no meetings.
+  Said: "before the meeting [S6312]." Now: "before they decide [S6312]."
+- skills/account-manager/library/g8/present-creative.md line 38: missed the
+  two-set limit. Said: "does not. If it is a new brief, it is a new order,
+  placed first." Now: "does not. An order gives two sets of concepts and no
+  third ([inside an order](../../frameworks/inside-an-order.md))."
+- skills/account-manager/library/g8/present-creative.md line 52: no meetings.
+  Said: "Criteria agreed before the meeting;" Now: "Criteria agreed before the
+  work is sent;"
+- skills/account-manager/library/g8/present-creative.md line 64: a logo order
+  shows five. Said: "presenting five routes to avoid a decision." Now: "showing
+  more routes than the order gives."
+
+## skills/account-manager/library/g8/price-rise-talk.md
+
+- skills/account-manager/library/g8/price-rise-talk.md line 4: read as a script
+  for agents to send. Said: "a price." Now: "a price. Never sent by an agent:
+  the owner sets and announces any price change."
+- skills/account-manager/library/g8/price-rise-talk.md line 15: an agent
+  deciding a price. Said: "1. Decide the number with the managing director
+  agent before any client talk: the new rate, the floor, and what you trade."
+  Now: "1. The owner decides the number before any client is told: the new rate
+  and what may be traded."
+
+## skills/account-manager/library/g8/qbr.md
+
+- skills/account-manager/library/g8/qbr.md line 19: arranging a meeting. Said:
+  "1. Two weeks before: agree attendees (sponsor, marketing lead, finance if
+  budget changes) and the date. Ask what they most want to learn." Now: "1. Two
+  weeks before: name the readers (sponsor, marketing lead, finance if budget
+  changes) and ask in writing what they most want to learn."
+- skills/account-manager/library/g8/qbr.md line 27: running a meeting. Said:
+  "4. Rehearse with the specialists; agree who speaks to which slide; an hour
+  is the limit. 5. Run the meeting: agenda below; leave 20 minutes for talk."
+  Now: "4. Have the specialists check their slides. 5. Send it in the app, in
+  the order below, with a date for replies."
+- skills/account-manager/library/g8/qbr.md line 33: a meeting agenda. Said: "##
+  Agenda (60 minutes)" Now: "## Order of the review"
+- skills/account-manager/library/g8/qbr.md line 35: meeting timings. Said: "1.
+  Last quarter's goals and results (10). 2. What worked, what did not and why
+  (10). 3. Their world: changes in their business, rivals, the market ..." Now:
+  "1. Last quarter's goals and results. 2. What worked, what did not and why.
+  3. Their world: changes in their business, rivals, the market. 4. Next q..."
+- skills/account-manager/library/g8/qbr.md line 58: calls and visits. Said: "|
+  Large package | Full QBR, deck | A call alone lacks record | | Small package
+  | One-page, 20-min call | A deck is overkill | | At-risk account | I..." Now:
+  "| Large package | Full deck in the app | A note alone lacks record | | Small
+  package | One page | A deck is overkill | | At-risk account | Written ..."
+- skills/account-manager/library/g8/qbr.md line 66: no room. Said: "Not legal
+  advice; do not share client data beyond the room." Now: "Not legal advice; do
+  not share client data beyond the named readers."
+
+## skills/account-manager/library/g8/remote-meetings.md
+
+- skills/account-manager/library/g8/remote-meetings.md line 8: told agents to
+  prepare calls. Said: "Read before a video or WhatsApp call with a client."
+  Now: "Background only; no agent holds or arranges a call."
+- skills/account-manager/library/g8/remote-meetings.md line 37: told agents
+  when to use WhatsApp calls. Said: "Use for quick matters only. Anything with
+  money, scope or approval moves to email in the same hour. Do not record a
+  WhatsApp call without saying so." Now: "Never used with clients. A client who
+  wants one is sent to the app."
+
+## skills/account-manager/library/g8/renewal.md
+
+- skills/account-manager/library/g8/renewal.md line 58: no meetings. Said:
+  "read it as a direction, and get the sponsor in the room." Now: "read it as a
+  direction, and keep the sponsor on the thread."
+- skills/account-manager/library/g8/renewal.md line 75: no visits. Said: "1.
+  Meet the sponsor in person within a week." Now: "1. Write to the sponsor
+  within a week."
+- skills/account-manager/library/g8/renewal.md line 78: price traded against
+  term. Said: "4. If price is the issue, trade scope or term for price; see"
+  Now: "4. If price is the issue, offer the smaller package; price stays; see"
+- skills/account-manager/library/g8/renewal.md line 80: no meetings. Said:
+  "exit meeting" Now: "written exit note"
+- skills/account-manager/library/g8/renewal.md line 87: no meetings. Said: "-
+  Executive reset: meet the new sponsor with a one-page plan." Now: "-
+  Executive reset: write to the new sponsor with a one-page plan."
+- skills/account-manager/library/g8/renewal.md line 89: payment schedule
+  offered. Said: "- Timing or format trade: a later start, a different payment
+  schedule or a different report format; never a lower rate." Now: "- Timing or
+  format trade: a later start or a different report format; never payment terms
+  or a lower rate."
+- skills/account-manager/library/g8/renewal.md line 103: no meetings. Said: "|
+  New sponsor | Reset meeting | A renewal letter is cold |" Now: "| New sponsor
+  | Reset note | A renewal letter is cold |"
+
+## skills/account-manager/library/g8/upsell-method.md
+
+- skills/account-manager/library/g8/upsell-method.md line 23: told the agent to
+  price an upsell. Said: "5. Price from the account's economics ([account
+  financials](../../frameworks/account-financials.md)); present options with a
+  recommendation." Now: "5. Name the fixed-price package or a new order; no
+  price is made by hand. Present options with a recommendation."
+- skills/account-manager/library/g8/upsell-method.md line 28: no terms are
+  negotiated. Said: "finance for terms." Now: "finance for payment."
+- skills/account-manager/library/g8/upsell-method.md line 35: no tiers. Said:
+  "higher tier or volume." Now: "the larger package."
+
+## skills/account-manager/library/g8/vague-ask-hypothesis.md
+
+- skills/account-manager/library/g8/vague-ask-hypothesis.md line 19: told the
+  agent to interview people. Said: "first diverge to understand the problem by
+  speaking to people affected," Now: "first diverge to understand the problem
+  by reading reviews and comments,"
