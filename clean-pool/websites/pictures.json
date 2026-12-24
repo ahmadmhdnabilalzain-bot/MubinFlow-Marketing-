@@ -236,5 +236,39 @@
     "stored": "20261224-204406-e-kriss-ai-3-phone.webp"
    }
   ]
+ },
+ "montfort": {
+  "sheets": [
+   {
+    "file": "montfort-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "821a4b6f7e40dda9009adc4a31a088c30fb9fbb1e02d055713a6f9e02cc899e6",
+    "bytes": 347846,
+    "stored": "20261224-204731-e-montfort-1-visit.webp"
+   },
+   {
+    "file": "montfort-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "005e39d6cf6c20a61428f044d55c84d60675ea64d6800659a3edde9e8de36dd2",
+    "bytes": 347428,
+    "stored": "20261224-204738-e-montfort-2-motion.webp"
+   },
+   {
+    "file": "montfort-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "b7bcf39332ff20caab8d40a7edb10be04cfa03438a4b5a87eb198f89e2b93d60",
+    "bytes": 441836,
+    "stored": "20261224-204740-e-montfort-3-phone.webp"
+   }
+  ]
  }
 }
