@@ -102,8 +102,9 @@ function cdSection(kind) {
   if (aspects.length === 0) return [];
   const w = c.marketingCdWeights(kind, true);
   return ['## The creative director\'s rubric', '',
-    `A${aKind(kind).slice(1)} passes only at ${c.MARKETING_CD_PASS} or more out of 100 `
-    + 'after deductions, on top of beating the references. Weights, with '
+    `A${aKind(kind).slice(1)} passes only at ${c.MARKETING_CD_PASS} or `
+    + 'more out of 100 after deductions, on top of beating the references. '
+    + 'Weights, with '
     + 'proof counted:', '',
     ...aspects.map((a) => `- ${a} (${w[a]}): ${c.MARKETING_CD_DEFINITIONS[a]}`),
     '', 'Without a real result in the brief, proof is not applicable and '
