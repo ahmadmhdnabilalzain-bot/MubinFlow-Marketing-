@@ -617,23 +617,23 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14731523
+   "bytes": 14722102
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11307561
+   "bytes": 11298140
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12968539
+   "bytes": 12959072
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13908237
+   "bytes": 13898816
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11362753
+   "bytes": 11362777
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,15 +641,15 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10605993
+   "bytes": 10605995
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6690948
+   "bytes": 6690972
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11203120
+   "bytes": 11203122
   },
   "ugc-photo-video/craft": {
    "files": 1512,
@@ -681,11 +681,11 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289782
+   "bytes": 289744
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5550887
+   "bytes": 5550841
   },
   "seo-geo/studies": {
    "files": 836,
@@ -693,15 +693,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263775
+   "bytes": 263737
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205819
+   "bytes": 205781
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 228702
+   "bytes": 228664
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241586
+   "bytes": 241548
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 205571
+   "bytes": 205533
   },
   "website/taste": {
    "files": 95,
@@ -1125,9 +1125,9 @@
     "bm1-summary.md": [
      "BM1 summary: sport and fitness",
      "Accounts: nike, adidasuae, pumame, ufcmena, fit...",
-     "976f86699c5c9b71",
+     "8eb7cca03e0a1703",
      "studies",
-     2729
+     2755
     ],
     "bm3-summary.md": [
      "BM3 summary: food, coffee and an agency",
@@ -1266,17 +1266,17 @@
     },
     "capability-gaps-2.md": [
      "Capability gaps (2 of 2): gaps 11 to 20, and wh...",
-     "Part 1 is `capability-gaps.md`. How to read an...",
-     "ff974d47a15429f4",
+     "Note: five of the 827 records were invented (th...",
+     "66c7fc3fe8ecdf8b",
      "studies",
-     11823
+     11966
     ],
     "capability-gaps.md": [
      "Capability gaps (1 of 2): what the 25 accounts...",
-     "One deduplicated list of every capability the 2...",
-     "25a4efeebd114d48",
+     "Note: five of the 827 records were invented (th...",
+     "431aafdad05b9e09",
      "studies",
-     11069
+     11212
     ],
     "costacoffeeuae-pieces-2.md": [
      "Pieces: costacoffeeuae (part 2 of 8)",
@@ -1589,9 +1589,9 @@
     "drivenproperties-pieces-2.md": [
      "drivenproperties: piece records, part 2 of 7",
      "Each record is one pulled piece, watched or loo...",
-     "584e8e107daf7d36",
+     "97d388ded6b67c7f",
      "studies",
-     16322
+     16354
     ],
     "drivenproperties-pieces-3.md": [
      "drivenproperties: piece records, part 3 of 7",
@@ -1729,9 +1729,9 @@
     "etihadarena.ae-pieces-6.md": [
      "etihadarena.ae: piece records, part 6 of 8",
      "Each piece was watched or looked at one by one...",
-     "6b156b92c186b62a",
+     "5d2b7f21bb114b68",
      "studies",
-     16245
+     16247
     ],
     "etihadarena.ae-pieces-7.md": [
      "etihadarena.ae: piece records, part 7 of 8",
@@ -1757,9 +1757,9 @@
     "fitnglamgym-pieces-1.md": [
      "@fitnglamgym: piece records (1 of 7)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "7c4c4641f2546975",
+     "9bf61159e1eee8d6",
      "studies",
-     15017
+     15011
     ],
     "fitnglamgym-pieces-2.md": [
      "@fitnglamgym: piece records (2 of 7)",
@@ -1785,9 +1785,9 @@
     "fitnglamgym-pieces-5.md": [
      "@fitnglamgym: piece records (5 of 7)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "7e29b711bbbccdc3",
+     "897ccf7929e83a60",
      "studies",
-     12018
+     9448
     ],
     "fitnglamgym-pieces-6.md": [
      "@fitnglamgym: piece records (6 of 7)",
@@ -1806,9 +1806,9 @@
     "fitnglamgym.md": [
      "FitnGlam (@fitnglamgym)",
      "Unit BM1. Public reference account, not a clien...",
-     "fee67a2f257ccf42",
+     "912fba757f4e1f00",
      "studies",
-     4163
+     4193
     ],
     "higgsfield-samples-animation.md": [
      "Higgsfield samples: animation (HS1)",
@@ -2514,9 +2514,9 @@
     "nike-pieces-1.md": [
      "@nike: piece records (1 of 8)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "947d124e760bce19",
+     "1bffd97090fa4506",
      "studies",
-     13383
+     11127
     ],
     "nike-pieces-2.md": [
      "@nike: piece records (2 of 8)",
@@ -2570,9 +2570,9 @@
     "nike.md": [
      "Nike (@nike)",
      "Unit BM1. Public reference account, not a clien...",
-     "cfd6623e39727dc9",
+     "1a712ff93b492ea2",
      "studies",
-     4702
+     4843
     ],
     "papajohnsuae-pieces-2.md": [
      "Pieces: papajohnsuae (part 2 of 8)",
@@ -2633,9 +2633,9 @@
     "papajohnsuae.md": [
      "Benchmark: papajohnsuae",
      "Public reference account (LEDGER 4cp), not a cl...",
-     "70708fed7a000816",
+     "d8c5848e652874b8",
      "studies",
-     6702
+     6864
     ],
     "pizzahutuae-pieces-2.md": [
      "Pieces: pizzahutuae (part 2 of 8)",
@@ -2696,9 +2696,9 @@
     "pizzahutuae.md": [
      "Benchmark: pizzahutuae",
      "Public reference account (LEDGER 4cp), not a cl...",
-     "99126196c79a854a",
+     "9473e144b07640ce",
      "studies",
-     7185
+     7290
     ],
     "pumame-pieces-1.md": [
      "@pumame: piece records (1 of 8)",
@@ -2759,9 +2759,9 @@
     "pumame.md": [
      "PUMA Middle East (@pumame)",
      "Unit BM1. Public reference account, not a clien...",
-     "ea444b278e1e3f13",
+     "6f33c21d5ba384ec",
      "studies",
-     4137
+     4233
     ],
     "raw": {
      "2pdesigners": {
@@ -4227,10 +4227,10 @@
       },
       "pending.md": [
        "apple: pieces not yet viewed",
-       "Retry when Gemini calls succeed again; large fi...",
-       "756575d65f45b357",
+       "None: all 30 pieces were viewed (cost.md lists...",
+       "2d19bb617eddad9b",
        "studies",
-       99
+       91
       ]
      },
      "binghatti": {
@@ -6758,9 +6758,9 @@
        "DghuGgCAGQl.md": [
         "Gemini answer: DghuGgCAGQl",
         "Piece: https://www.instagram.com/reel/DghuGgCAGQl/",
-        "e696147db1137a31",
+        "b85faf0123f2f52f",
         "studies",
-        3917
+        3949
        ],
        "DgpH8HSMKwW.md": [
         "Gemini answer: DgpH8HSMKwW",
@@ -7116,9 +7116,9 @@
        "DgS4qD0x1gr.md": [
         "etihadarena.ae DgS4qD0x1gr: Gemini answer, uned...",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "255e373ce80a24d8",
+        "c01438f486de3987",
         "studies",
-        2636
+        2638
        ],
        "DgU3uyeIlWv.md": [
         "etihadarena.ae DgU3uyeIlWv: Gemini answer, uned...",
@@ -7323,16 +7323,16 @@
        "De631l5FMQy.md": [
         "fitnglamgym De631l5FMQy: Gemini answer (full)",
         "https://www.instagram.com/p/De631l5FMQy/",
-        "d99211ecbd01ea6b",
+        "0466f01fb82be62d",
         "studies",
-        2550
+        2549
        ],
        "De9X1CASS54.md": [
         "fitnglamgym De9X1CASS54: Gemini answer (full)",
         "https://www.instagram.com/reel/De9X1CASS54/",
-        "25f8331911b0cdb9",
+        "bb4282635dd05d1b",
         "studies",
-        2880
+        3045
        ],
        "DePGWwkT8F-.md": [
         "fitnglamgym DePGWwkT8F-: Gemini answer (full)",
@@ -7533,9 +7533,9 @@
        "DgsQouyTZY4.md": [
         "fitnglamgym DgsQouyTZY4: Gemini answer (full)",
         "https://www.instagram.com/reel/DgsQouyTZY4/",
-        "baf5bf89a773941f",
+        "397f50fd50fda3e1",
         "studies",
-        3449
+        3443
        ]
       }
      },
@@ -7905,9 +7905,9 @@
        "Df0U_JQP8Y3.md": [
         "nike Df0U_JQP8Y3: Gemini answer (full)",
         "https://www.instagram.com/reel/Df0U_JQP8Y3/",
-        "21abbe1f227cfab9",
+        "ffdca2051f098638",
         "studies",
-        2561
+        2727
        ],
        "Df4ywsum3SV.md": [
         "nike Df4ywsum3SV: Gemini answer (full)",
@@ -9616,9 +9616,9 @@
        "DgmUI1WuiJb.md": [
         "ufcmena DgmUI1WuiJb: Gemini answer (full)",
         "https://www.instagram.com/reel/DgmUI1WuiJb/",
-        "ad05d5d27d1e990f",
+        "b35524782ac8083c",
         "studies",
-        2841
+        3006
        ],
        "Dgn6S-boqzJ.md": [
         "ufcmena Dgn6S-boqzJ: Gemini answer (full)",
@@ -9658,9 +9658,9 @@
        "Dgp72aOIfj6.md": [
         "ufcmena Dgp72aOIfj6: Gemini answer (full)",
         "https://www.instagram.com/reel/Dgp72aOIfj6/",
-        "a25d6868350fa5dc",
+        "0188df14eae7e39e",
         "studies",
-        2528
+        2693
        ],
        "DgpF4wQqYR6.md": [
         "ufcmena DgpF4wQqYR6: Gemini answer (full)",
@@ -9735,9 +9735,9 @@
        "DgvR-9PtB-6.md": [
         "ufcmena DgvR-9PtB-6: Gemini answer (full)",
         "https://www.instagram.com/reel/DgvR-9PtB-6/",
-        "e96e8299c9dbeb45",
+        "87cb55d119380869",
         "studies",
-        2604
+        2769
        ],
        "Dgw3LuNIOuU.md": [
         "ufcmena Dgw3LuNIOuU: Gemini answer (full)",
@@ -9981,9 +9981,9 @@
      "blendi-remade-dioramas.md": [
       "blendi-remade/dioramas",
       "Read 2026-12-11 from the repository on GitHub (...",
-      "78953efa5fa69ef2",
+      "16036d820c7d0674",
       "studies",
-      4739
+      4949
      ],
      "blendi-remade-sprite-sheet-creator.md": [
       "blendi-remade/sprite-sheet-creator",
@@ -10330,9 +10330,9 @@
      "inventory.md": [
       "Inventory: what we already have for creative web",
       "Unit IN1, round 30. Read on 2026-12-11 from the...",
-      "2c14bd4bd0835a0c",
+      "e2dbf35fef298232",
       "studies",
-      12062
+      12433
      ],
      "ts1-b.md": [
       "Teardown TS1, part 2: lusion, activetheory, zentry",
@@ -10450,9 +10450,9 @@
     "standard.md": [
      "The minimum standard from the 25 reference acco...",
      "The owner set 25 Instagram accounts as the mini...",
-     "47430304b78e4d33",
+     "33ea8c96efdf4a1c",
      "studies",
-     11992
+     12287
     ],
     "starbucksuae-pieces-2.md": [
      "Pieces: starbucksuae (part 2 of 8)",
@@ -10527,9 +10527,9 @@
     "ufcmena-pieces-1.md": [
      "@ufcmena: piece records (1 of 6)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "f48e8e68a13250ef",
+     "bc7c706f6e4118d1",
      "studies",
-     14063
+     11771
     ],
     "ufcmena-pieces-2.md": [
      "@ufcmena: piece records (2 of 6)",
@@ -10541,16 +10541,16 @@
     "ufcmena-pieces-3.md": [
      "@ufcmena: piece records (3 of 6)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "5fa19bcd70fb805f",
+     "4e67013a665d1420",
      "studies",
-     14569
+     12275
     ],
     "ufcmena-pieces-4.md": [
      "@ufcmena: piece records (4 of 6)",
      "Every piece pulled, viewed by Gemini (gemini-3....",
-     "e1433dbf94512068",
+     "5b49f6665275475c",
      "studies",
-     13173
+     10635
     ],
     "ufcmena-pieces-5.md": [
      "@ufcmena: piece records (5 of 6)",
@@ -10569,9 +10569,9 @@
     "ufcmena.md": [
      "UFC MENA (@ufcmena)",
      "Unit BM1. Public reference account, not a clien...",
-     "1a0cf5ac9aad700a",
+     "73a3ff147bff3131",
      "studies",
-     4341
+     4275
     ],
     "web-award-sites": {
      "automotive.md": [
@@ -11700,9 +11700,9 @@
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "905acde2806e86d3",
+     "a6a6822dd5e36ed6",
      "craft",
-     21707
+     21731
     ],
     "skill-matrix-costing-analyst.md": [
      "Skill matrix: the costing analyst",
@@ -11847,9 +11847,9 @@
     "skill-matrix-trend-analyst.md": [
      "Skill matrix: the trend analyst",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "78ec2006a48fed26",
+     "ad21193a91f0cf4d",
      "craft",
-     14873
+     14851
     ],
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
@@ -11889,9 +11889,9 @@
     "video-sheets.md": [
      "Source material: the owner's two video sheets (...",
      "Material for w-motion-notes and the later w-vid...",
-     "c194b9b287603a86",
+     "c033eb004dc7c885",
      "studies",
-     3617
+     3571
     ]
    }
   },
@@ -11920,9 +11920,9 @@
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
     "\"Every mistake an agent makes is fixed in code...",
-    "ab588cdea907f67c",
+    "bfbbee8c8345e9fa",
     "rules",
-    24317
+    24279
    ],
    "pre-make.json": [
     "pre-make.json",
