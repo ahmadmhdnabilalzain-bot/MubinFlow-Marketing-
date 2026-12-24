@@ -128,3 +128,20 @@ not edited. Faults to mend at source:
 - Same file A13: "Gulf business Arabic" -> formal Arabic (MSA). Why: 4rh.
 - Same file line 3: linked `docs/assessment/audit-49/web.md`, which does
   not exist. Link removed, "audit 49" kept.
+- docs/standards/skill-matrix-arabic-editor.md AE05: "Gulf for chat and
+  spoken" by placement. Now: MSA by default, dialect only when asked. Why:
+  4rh, 4um, settled "Arabic". Packs:
+  `skills/arabic-editor/frameworks/gulf-dialect-by-placement.md` and
+  `registers.md` to check.
+- Same file AE08: "MQM (ISO 5060)" joined two different things; the pack's
+  MQM page cites no ISO 5060. Now "the MQM translation-quality framework".
+- docs/standards/skill-matrix-business-kit-designer.md: "(46 cards)" is out
+  of date (57 card files now). Count removed.
+- Same file: linked `docs/assessment/audit-49/brand.md`, not there.
+  Removed.
+- Same file K14: agent "gives a quote" and costs print runs, with no rate
+  source. Now: writes a price request for the client to send. Why: settled
+  "we send no quote"; no unsourced figure. Packs:
+  `playbooks/hand-off-to-print.md`, `frameworks/card-library.md` to check.
+- Same file K03 (code): business-kit builds the card at 85 x 55 mm; the
+  standard is 90 x 50 mm. Already stated in the row; code to change.
