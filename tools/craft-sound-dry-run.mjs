@@ -31,7 +31,7 @@ export const BRIEFS = [
       + 'instrumental only' } } },
   { name: 'Apartment tour in Dubai Marina: one Arabic line, voice-led',
     film: { sector: 'property', speaker: { look: 'A man in his forties in '
-      + 'a plain white shirt at a marina window', voice: { id: 'v-ar-1',
+      + 'a plain white shirt at a marina window', voice: {
       language: 'ar' } }, shots: [
       { scene: 'The agent stands at the window of a marina apartment',
         seconds: 4, line: 'مرحبا بكم في شقتكم الجديدة في مارينا' },

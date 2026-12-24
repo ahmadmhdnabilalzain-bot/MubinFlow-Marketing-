@@ -34,6 +34,8 @@ export function standIns(ports, { work, asked, reached }) {
   return { ...ports, modelRecord: record, faces: async () => 1,
     speech: async () => free(made(work, 'quiet.mp3', ['-f', 'lavfi', '-i',
       'anullsrc', '-t', '3'])),
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Stand-in',
+      reason: 'a stand-in run casts no real voice' }),
     voiceCheck: async () => ({ verdict: 'not run', reason: 'stand-in' }),
     async shot(a) {
       asked.push(shown(a));
