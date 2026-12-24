@@ -142,7 +142,8 @@ Emirati: list its markers as table, sheet or untabled, and give the
 verdict and checks above. Never describe the other variety, never
 list its words, never guess where a word is from. Work aimed at
 another country is not read; say so and pass it to the account
-manager.
+manager. This limits the read, not what we make: a voice-over may be
+made in any dialect the client asks for.
 
 Worked case: "Does `سرفيه` sound Levantine?" Answer: the decline
 line; then "Read as Emirati, `سرفيه` is on no table: `unsure`, check
