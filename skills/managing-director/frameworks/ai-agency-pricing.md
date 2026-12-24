@@ -111,8 +111,8 @@ little under". The agency sells this category as packages. The sheet for
 the 17-piece package totals AED 1,760 of cost; it is not a table
 package, so it has no price: the owner sets it (4ml).
 Reply: quote the owner's price for the package; state that the human-cost view
-is AED 32,000, a gap the owner weighs, and that the agency prices from the
-sheet; record the gap as evidence; offer a smaller
+is AED 32,000, a gap the owner weighs, and that the price is the owner's,
+not the sheet's; record the gap as evidence; offer a smaller
 package by a new sheet if the buyer wants a lower figure. No tier, no
 premium for the buyer's brand, no figure from the table appears in the
 quote. [judgment]
@@ -158,13 +158,13 @@ serve (review-heavy packages, many rounds, Arabic checks).
    propose only a change of scope or count (a new sheet).
 
 Worked case (fictional): a bakery chain's package of 30 pieces in three
-languages. Sheet API cost AED 2,100, price AED 10,500. The automated
+languages. Sheet API cost AED 2,100, price AED 8,000 (the 30-piece
+package). The automated
 reader panels and OCR round trips on the Arabic pieces are not on the
 sheet: about AED 8,300 for the period at the volume the package triggers, plus
 re-runs of AED 1,900. Cost to serve AED 12,300 against a price of
-AED 10,500: a gap of AED 1,800 for the period. Flag it, record it, propose 24
-  pieces
-in three languages on a new sheet. No fee for
+AED 8,000: a gap of AED 4,300 for the period. Flag it, record it, propose
+the 16-piece package in three languages on a new sheet. No fee for
 checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"

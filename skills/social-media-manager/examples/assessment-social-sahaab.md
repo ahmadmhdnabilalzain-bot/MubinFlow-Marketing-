@@ -121,7 +121,7 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - needs: access to the profile; the booking page's own speed is for
     the website assessment
   - can start: after-connection
-- O3: If the brief asks for Arabic, write each post's caption in
+- O3: If the client chooses Arabic, write each post's caption in
   Arabic and English from the next calendar, for Dr Reem's review before
   release.
   - because: F2

@@ -26,7 +26,7 @@ record.
    under 5 MB.
 5. Hero films have a pause control and are paused under reduced motion.
 6. Phone menu full screen with sub-items open in place; a club finder with a map
-   and an area search.
+   and a postcode field.
 
 Points covered by the list: 1 type, 2 colour, 3 layout, 4 navigation, 5 imagery,
 6 motion, 7 interaction, 8 clarity, 9 speed, 10 phone. Where a point is missing,
@@ -173,7 +173,7 @@ no kept site gave a reason to set a limit.
   1. Enquiry form as a dialog: few fields, club chosen, consent clear, a direct
      alternative (book a tour) in the same dialog.
   2. Serif display with a sans body; one italic word.
-  3. Club finder with a map and an area search.
+  3. Club finder with a map and a postcode field.
   4. A pill call to action in the header.
 - Never take: The name, the film, the pictures, the copy.
 - Honest grade: At the median on type and imagery; slower than its peers

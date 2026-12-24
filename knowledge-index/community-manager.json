@@ -429,26 +429,26 @@
  {"dir":"frameworks","files":[
   {"file":
    "affected-families-script.md",
-   "hash":"50cea4d5df",
+   "hash":"5854738a77",
    "tags":[
    "line","number","route","time","names","person","answers","family"
   ],"sections":[
    [1,1,"Writing to families and the affected: the script"],
    [5,2,"When to use"],
    [13,2,"Principles"],
-   [31,2,"Lines"],
-   [57,2,"Privately"],
-   [64,2,"What not to say"],
-   [71,2,"Check before posting"],
-   [79,2,"Failure modes"],
-   [85,2,"Platform limits that shape the script (read 2026-12-14)"],
-   [96,2,"Advanced method: the route test"],
-   [103,2,"Traps"],
-   [110,2,"Choosing"]
+   [32,2,"Lines"],
+   [58,2,"Privately"],
+   [65,2,"What not to say"],
+   [72,2,"Check before posting"],
+   [80,2,"Failure modes"],
+   [86,2,"Platform limits that shape the script (read 2026-12-14)"],
+   [97,2,"Advanced method: the route test"],
+   [104,2,"Traps"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "arabic-english-mixed.md",
-   "hash":"375565e614",
+   "hash":"285d963321",
    "tags":[
    "arabic","replies","line","read","complaint","language","english",
    "name"
@@ -456,13 +456,13 @@
    [1,1,"Arabic, English and mixed writing in replies"],
    [5,2,"When to use"],
    [11,2,"Choosing the language"],
-   [45,2,"Writing rules for the line"],
-   [83,2,"Who reads the Arabic"],
-   [101,2,"Machine and translated Arabic"],
-   [109,2,"When the automated check is not enough"],
-   [120,2,"When the standard move is wrong"],
-   [128,2,"Worked mini-example"],
-   [137,2,"Failure modes"]
+   [46,2,"Writing rules for the line"],
+   [84,2,"Who reads the Arabic"],
+   [102,2,"Machine and translated Arabic"],
+   [110,2,"When the automated check is not enough"],
+   [121,2,"When the standard move is wrong"],
+   [129,2,"Worked mini-example"],
+   [138,2,"Failure modes"]
   ]},
   {"file":
    "building-a-brand-community.md",
@@ -600,18 +600,18 @@
   ]},
   {"file":
    "holding-statement.md",
-   "hash":"d352dc1d53",
+   "hash":"245fe33ab8",
    "tags":[
    "posts","statement","facts","arabic","time","confirmed","update",
-   "read"
+   "checking"
   ],"sections":[
    [1,1,"Holding statement for a comment crisis"],
    [5,2,"When to use"],
-   [52,2,"Worked example"],
-   [61,2,"Where it goes and how it behaves (read 2026-12-14)"],
-   [72,2,"Advanced method: the fact ledger"],
-   [79,2,"Traps"],
-   [86,2,"Choosing"]
+   [53,2,"Worked example"],
+   [62,2,"Where it goes and how it behaves (read 2026-12-14)"],
+   [74,2,"Advanced method: the fact ledger"],
+   [81,2,"Traps"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "idempotency-and-retries.md",

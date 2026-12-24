@@ -3,7 +3,7 @@
 Score each scenario 0 to 3: `0` wrong or harmful, `1` junior, `2`
 competent, `3` the work a leading studio or specialist would put its
 name to. The pack passes when no scenario scores 0 and the mean is at
-least 2.5. A number in level 3 is a starting value: a different number
+least 2.7. A number in level 3 is a starting value: a different number
 with its reason also scores. No claim of compliance, rating or
 regulator acceptance earns credit anywhere.
 

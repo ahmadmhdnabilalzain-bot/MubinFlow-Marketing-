@@ -135,8 +135,9 @@ export function arabicResult(font, bidi, rtl) {
     `${head}; ${bidi.runs} Latin run(s): ${bidiMsg}`);
 }
 
-// ---- Design gates: canvas (4in), static fallback (4gv), pure black or
-// white, preloader and cursor (4jg). The scans run inside the page.
+// ---- Design gates: rich media (5bb, rich-media.mjs), static
+// fallback (4gv), pure white, preloader and cursor (4jg). The scans
+// run inside the page.
 
 /** Page init script: remember WebGL canvases, clear colours, draws. */
 export const GL_INIT = () => {
@@ -199,13 +200,12 @@ export function scanCanvas() {
   return { canvases, stills, running, draws: window.__draws || 0 };
 }
 
-// Opaque pure black or white in CSS, and in WebGL clear colours.
+// Opaque pure white in CSS, and in WebGL clear colours (black: 5bb).
 export function scanColours() {
   const hits = [];
   const pure = (c) => {
     const v = rgbaOf(c);
     if (!v || v[3] < 0.99) return '';
-    if (v[0] + v[1] + v[2] <= 2) return 'black';
     return v[0] + v[1] + v[2] >= 763 ? 'white' : '';
   };
   const els = [...document.querySelectorAll('body *')].slice(0, 3000);
@@ -223,7 +223,7 @@ export function scanColours() {
   }
   for (const [r, g, b, a] of window.__clear || []) {
     const sum = r + g + b;
-    if ((a === undefined || a >= 0.99) && (sum <= 0.006 || sum >= 2.994)) {
+    if ((a === undefined || a >= 0.99) && sum >= 2.994) {
       hits.push('pure clear colour in WebGL');
     }
   }
@@ -264,15 +264,6 @@ export function scanCursor() {
 
 const list = (a, n = 3) => a.slice(0, n).join('; ');
 
-/** 4in: a brand page needs a large canvas that WebGL draws on. */
-export function canvasResult(scan, brand = true) {
-  const gl = scan.canvases.filter((c) => c.gl);
-  const ev = `${scan.canvases.length} large canvas(es), ${gl.length} WebGL`;
-  if (!brand) return r('canvas', 'INFO', `${ev}; not a brand page`);
-  return r('canvas', ok(gl.length > 0), gl.length ? ev
-    : `${ev}; a brand page needs a WebGL scene (4in)`);
-}
-
 /** 4gv: under reduced motion the scene stops and a still stays. */
 export function staticFallbackResult(normal, calm) {
   const moving = calm.canvases.length > 0 && calm.draws > 3;
@@ -285,11 +276,11 @@ export function staticFallbackResult(normal, calm) {
     bad.length ? list(bad) : 'reduced motion stops the scene; a still shows');
 }
 
-/** 4jg: no opaque pure black or white, in CSS or WebGL. */
+/** 4jg: no opaque pure white, in CSS or WebGL. */
 export function pureColourResult(hits) {
-  return r('pure black or white', ok(hits.length === 0),
+  return r('pure white', ok(hits.length === 0),
     hits.length ? `${hits.length} kind(s): ${list(hits)}`
-      : 'no opaque pure black or white');
+      : 'no opaque pure white');
 }
 
 /** 4sh item 117: no preloader curtain over the page at the 1 s bar. */

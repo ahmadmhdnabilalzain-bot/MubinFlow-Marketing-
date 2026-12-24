@@ -7,7 +7,7 @@
 // after, except the rows an override lifted.
 import { OVERRIDE } from './rules-map-override.mjs';
 
-const OLD_UI = new Set(['svg-art', 'pure-black', 'off-band-void',
+const OLD_UI = new Set(['svg-art',
   'neon-gradient', 'neon-glow', 'arabic-tracking', 'arabic-body',
   'banned-fonts', 'stock-photos', 'emoji-icons', 'decorative-3d',
   'webgl-budget', 'image-gateway']);

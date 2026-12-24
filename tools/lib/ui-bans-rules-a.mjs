@@ -94,11 +94,6 @@ function fontFamilies({ text }) {
     why: `${names.size} font families: ${[...names].join(', ')}` }] : [];
 }
 
-const whiteOnBlack = ({ text }) => blocksWhere(text, (b) =>
-  /^(#fff(fff)?|white)$/i.test(prop(b.body, 'color') ?? '')
-  && /^(#000(000)?|black)$/i.test(prop(b.body, 'background-color')
-    ?? prop(b.body, 'background') ?? ''), 'pure white text on pure black');
-
 const bodyLeading = ({ text }) => blocksWhere(text, (b) => {
   const lh = parseFloat(prop(b.body, 'line-height') ?? '9');
   return /^(body|p|article|main|\.prose|\.body|\.lead|\.copy)(\s|,|$)/i
@@ -219,10 +214,6 @@ export const RULES_A = [
     'At most two font families.', fontFamilies,
     css('a{font-family:Inter}b{font-family:Lora}i{font-family:Poppins}'),
     css('a{font-family:Inter}b{font-family:"IBM Plex Sans Arabic"}')),
-  gate('white-on-black', '4sh-23', STYLE,
-    'No pure white text on pure black.', whiteOnBlack,
-    css('.a{color:#fff;background:#000}'),
-    css('.a{color:#f4f6f8;background:#08080a}')),
   gate('body-leading', '4sh-25', STYLE,
     'Body line-height is at least 1.3.', bodyLeading,
     css('p{line-height:1.1}'), css('p{line-height:1.6}')),

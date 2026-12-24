@@ -61,8 +61,8 @@ release (DNS and go-live are release items).
 ## Decision points
 
 - Authentication or suppressions not ready: do not send; slip the date.
-- Consent proof missing for a segment: hold it out and plan a
-  re-permission series.
+- Consent proof missing for a segment: hold it out and mail none
+  of it; the client asks for consent at the form, till or page.
 - The new tool cannot import a suppression type: keep it in a CRM
   field and exclude it in every audience.
 - The old and new tool both use the same sending domain: a

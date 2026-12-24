@@ -142,8 +142,8 @@ generation](code-or-generation.md).
   pixels, view in a real browser); a quick local server dies when idle;
   a false moderation flag on abstract subjects (reword to product context,
   or move that clip to a more lenient model) [S73].
-- Variants without new generation: a hue shift of the still or frames for
-  colourways [S73][judgment].
+- Variants without new generation: a hue shift of the still or frames, only
+  for colourways the client really sells [S73][judgment].
 
 ## 6. One technique per page
 

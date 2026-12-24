@@ -153,41 +153,41 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"b3af6cdd1f",
+   "hash":"e5c0cfcc82",
    "tags":[
-   "check","text","token","colour","every","read","fail","accent"
+   "check","text","token","colour","every","fail","read","accent"
   ],"sections":[
    [1,1,"The master guide (part 1: colour, spacing, type)"],
    [25,2,"Colour"],
    [27,3,"G1. 60-30-10 balance"],
    [35,3,"G2. No pure white"],
-   [48,3,"G3. Tinted neutrals"],
-   [54,3,"G4. Contrast ratio"],
-   [63,3,"G5. Three text tones"],
-   [72,3,"G6. Semantic colours only for feedback"],
-   [84,3,"G7. Saturation and harmony"],
-   [90,3,"G8. Palette size"],
-   [96,3,"G9. OKLCH in the CSS"],
-   [104,3,"G10. 3D light over flat fills"],
-   [113,2,"Spacing"],
-   [115,3,"G11. The spacing scale, in rem"],
-   [123,3,"G12. Proximity"],
-   [130,3,"G13. Fluid spacing and gutters"],
-   [137,3,"G14. Buttons"],
-   [143,3,"G15. Paragraph measure"],
-   [149,3,"G16. Negative space"],
-   [155,3,"G17. Gap over margins; optical alignment"],
-   [162,2,"Typography"],
-   [164,3,"G18. Extreme scale contrast"],
-   [181,3,"G19. Tight display tracking"],
-   [187,3,"G20. Kinetic split-text reveals"],
-   [200,3,"G21. At most two typefaces"]
+   [47,3,"G3. Tinted neutrals"],
+   [53,3,"G4. Contrast ratio"],
+   [62,3,"G5. Three text tones"],
+   [71,3,"G6. Semantic colours only for feedback"],
+   [83,3,"G7. Saturation and harmony"],
+   [89,3,"G8. Palette size"],
+   [95,3,"G9. OKLCH in the CSS"],
+   [103,3,"G10. 3D light over flat fills"],
+   [112,2,"Spacing"],
+   [114,3,"G11. The spacing scale, in rem"],
+   [122,3,"G12. Proximity"],
+   [129,3,"G13. Fluid spacing and gutters"],
+   [136,3,"G14. Buttons"],
+   [142,3,"G15. Paragraph measure"],
+   [148,3,"G16. Negative space"],
+   [154,3,"G17. Gap over margins; optical alignment"],
+   [161,2,"Typography"],
+   [163,3,"G18. Extreme scale contrast"],
+   [180,3,"G19. Tight display tracking"],
+   [186,3,"G20. Kinetic split-text reveals"],
+   [199,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"f993a27b25",
+   "hash":"313bb0034f",
    "tags":[
-   "sets","item","site","apple","screen","siri","fail","first"
+   "sets","site","first","item","screen","apple","fail","real"
   ],"sections":[
    [1,1,"Minimum bar: beat the showcases"],
    [14,2,"First screen"],
@@ -198,8 +198,9 @@
    [67,2,"Micro-interactions"],
    [75,2,"Phone and Arabic parity"],
    [84,2,"Speed"],
-   [93,2,"Scoring rule"],
-   [104,2,"Gates in code"]
+   [93,2,"Rich media (5bb): one of three, and fast"],
+   [113,2,"Scoring rule"],
+   [124,2,"Gates in code"]
   ]},
   {"file":
    "owner-guide-2.md",
@@ -218,7 +219,7 @@
   ]},
   {"file":
    "owner-guide.md",
-   "hash":"3e14cde903",
+   "hash":"40beff67d1",
    "tags":[
    "site","concept","every","agent","client","design","look","shows"
   ],"sections":[
@@ -226,8 +227,8 @@
    [9,2,"1. The standard"],
    [46,2,"2. Rules the agents follow"],
    [67,2,"3. Intake, money and the order"],
-   [100,2,"4. Concepts and pictures"],
-   [126,2,"Sources"]
+   [99,2,"4. Concepts and pictures"],
+   [125,2,"Sources"]
   ]},
   {"file":
    "premium-brand-site.md",

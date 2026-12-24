@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
 import type { JobEnv } from "./jobs";
@@ -46,6 +47,9 @@ export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
   linked: AdsLinked[]; asked: AdsPlatform[];
+  /** Claims proven for this order; "best" or "first" passes only with
+   * one. TODO: no screen records them yet, so they stay refused. */
+  claims?: ClaimProof[];
   baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
   /** The days the baseline was read over (inclusive). */
   baselineRange?: { from: string; to: string };

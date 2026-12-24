@@ -19,8 +19,8 @@ const CAROUSEL = { copy: COVER, slides: [
 const MOTION = { family: 'type-in-motion', component: 'headline', props: {
   text: { text: 'One team.', lang: 'en' }, size: 150, build: 'word',
   y: 0.4 } };
-const FILM = { speaker: { look: 'A woman in her thirties in a plain abaya '
-  + 'at an office desk', voice: { id: 'EXAVITQu4vr4xnSDxMaL',
+const FILM = { speaker: { look: 'A woman in her thirties in a plain long '
+  + 'blouse at an office desk', voice: { id: 'EXAVITQu4vr4xnSDxMaL',
   language: 'en' } }, shots: [
   { scene: 'She looks up from her desk in morning light', seconds: 4,
     line: 'One team for all of it.' },

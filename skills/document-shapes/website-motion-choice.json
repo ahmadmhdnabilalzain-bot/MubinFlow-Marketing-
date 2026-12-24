@@ -8,7 +8,7 @@
       "choice": {
         "type": "object",
         "properties": {
-          "motion": {"type": "string", "enum": ["static", "3d", "animated"]},
+          "motion": {"type": "string", "enum": ["live-3d", "film", "made-3d"]},
           "job": {"type": "string", "enum": ["client", "agency-only"]},
           "decidedBy": {
             "type": "object",

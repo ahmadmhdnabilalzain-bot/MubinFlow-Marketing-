@@ -43,7 +43,8 @@ Premium in the app is under 4 hours and 16 GB, 1080p up to 2 hours
 - Recommended: H.264 High, 30 or 60 FPS, 1280 x 720 (or 720 x 1280,
   720 x 720), at least 5,000 kbps video and 128 kbps AAC LC audio.
   1080p plays at 1080p only for subscribed users.
-- Hard rules: our ceiling is 1920 x 1200, 40 fps and 25 Mbps [S29];
+- Hard rules: X's ceiling is 1920 x 1200, 40 fps and 25 Mbps [S29]
+  (our own films stay 1080p at most);
   aspect ratio 1:3 to 3:1; square pixels; YUV 4:2:0; AAC LC mono or
   stereo; no open GOP; progressive scan.
 - Over-length posts fail at create with 403 "not allowed to post a
@@ -173,6 +174,6 @@ against the page text by script, with every mismatch read by hand: [S14405]
 [S14406].
 Not readable today (bot check, script-only page or empty): [S32] [S28] [S29]
 [S30] [S31]. Lines resting only on them keep the earlier dated reading and are
-[unverified] until a person opens the page.
+[unverified] until the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

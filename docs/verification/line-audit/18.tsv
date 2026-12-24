@@ -1,7 +1,7 @@
 skills/community-manager/frameworks/personal-data-in-a-crisis.md	75	b19cf307deb5	fbc567a8f5e2	1	Hides and hands up posts that expose another person's data.
 skills/community-manager/frameworks/platform-reply-rules.md	115	099a534ac139	-	0	States what a program may reply to, hide or message, per platform.
 skills/community-manager/frameworks/platform-report-steps.md	203	4e8212bd74af	739cf89c0d9d	2	Gives reply, hide, delete and report steps on each platform.
-skills/community-manager/frameworks/religion-and-our-own-error.md	176	996db93c586b	75c3ed830000	13	Rates a religious error, tells whose it is and alerts urgently.
+skills/community-manager/frameworks/religion-and-our-own-error.md	179	041eb9541de7	-	13	Rates a religious error, tells whose it is and alerts urgently.
 skills/community-manager/frameworks/reply-faults.md	99	c816e87819d2	-	0	Names common reply faults, their signs, causes and fixes.
 skills/community-manager/frameworks/response-windows.md	116	c0ad069390c6	26b33c69bd42	8	Sets first-reply windows and sizes the client's cover.
 skills/community-manager/frameworks/review-attacks-and-extortion.md	122	99460309583e	e91d2404d1ab	3	Keeps evidence, never pays, reports review extortion and fake waves.
@@ -40,7 +40,7 @@ skills/community-manager/library/j5/opening-the-majlis-server.md	44	a5c4686b9e13
 skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md	40	65468e2cd4e3	7f71747cfa50	3	Shows an invented health rumour corrected once with proof.
 skills/community-manager/library/j5/rumour-correction.md	77	01a02605a7f8	-	0	Corrects a false claim once, with one checkable fact.
 skills/community-manager/library/j5/rumour-response.md	58	6203c12ac4df	10884f18a387	1	Checks, drafts and posts one correction for the client's release.
-skills/community-manager/library/j5/seasonal-moderation.md	77	2ea39056adc2	457ede74dd05	3	Sets hours, tone and strictness a week before each season.
+skills/community-manager/library/j5/seasonal-moderation.md	78	32e871b1cc5d	-	3	Sets hours, tone and strictness a week before each season.
 skills/community-manager/library/j5/slack-communities.md	73	a8ead06ab05a	e5dcf1a08a65	2	Fits Slack to professional communities with guest and archive limits.
 skills/community-manager/library/j5/telegram-groups-and-bots.md	82	65832de3aa33	75f9f031c099	1	Sets Telegram channels, groups, invite links and bot limits.
 skills/community-manager/library/j5/ticketing-routing.md	85	f0196f886df7	0950a7434bf1	1	Routes matters with owners and clocks across several channels.
@@ -61,10 +61,10 @@ skills/community-manager/playbooks/handle-complaints.md	127	9824a688d756	0c14c8e
 skills/community-manager/playbooks/handle-praise-and-mentions.md	98	b825c36cac7c	-	0	Thanks specifically and reposts only with recorded permission.
 skills/community-manager/playbooks/log-and-measure.md	118	1b3da66aa21f	-	0	Logs every item and computes the weekly response figures.
 skills/community-manager/playbooks/moderate-spam-and-abuse.md	145	b6c8c597ae88	-	0	Hides by numbered rules, keeps evidence, reports impersonators.
-skills/community-manager/playbooks/pass-a-matter-up.md	111	eea9e4e2c0c4	6c24f31dc604	10	Rates a matter, sends five lines and alerts until answered.
+skills/community-manager/playbooks/pass-a-matter-up.md	118	ede0604fbc24	-	10	Rates a matter, sends five lines and alerts until answered.
 skills/community-manager/playbooks/reply-to-reviews.md	155	d03514d5bc4d	8af4599a453b	1	Replies to reviews briefly, releases by client, flags policy breaks.
 skills/community-manager/playbooks/run-a-comment-crisis.md	126	7e3b0704cf56	1ba2fffa23c9	2	Safe-stops replies, holds one line and logs every half hour.
-skills/community-manager/playbooks/run-an-advocate-programme.md	121	aa24b395c16b	-	0	Advises on repeat fans with consent and no reward for praise.
+skills/community-manager/playbooks/run-an-advocate-programme.md	122	06f1388209a1	-	0	Advises on repeat fans with consent and no reward for praise.
 skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md	114	0edbf281cdef	ca2e51fdf465	2	Specs a keyword comment-to-DM flow with one private reply.
 skills/community-manager/playbooks/source-and-brief-ugc-creators.md	106	40e8b88e9c40	f532ad3e0446	2	Reference only: sources, briefs and permits for creators.
 skills/community-manager/playbooks/test-a-keyword-filter.md	97	0f1bd2c18443	-	0	Tests a word filter for misses and wrong hits before use.
@@ -75,7 +75,7 @@ skills/community-manager/playbooks/warm-up-and-follow-through.md	77	f5420eed0949
 skills/community-manager/playbooks/write-community-rules.md	140	9095b5174432	d9d13c9cc97d	6	Writes classes, windows, moderation and alert routes for release.
 skills/community-manager/playbooks/write-reply-sets-and-holding-line.md	79	e379929ff955	bdf17b7c04b3	1	Writes every reply set and Arabic holding line before launch.
 skills/community-manager/sources.md	1364	792ea5b8b31b	-	0	Records every source, tier and what each one supports.
-skills/community-manager/templates/community-rules.md	103	c4fc889ea80d	880cd6c88761	6	Gives the fill-in shape of a client's community rules.
+skills/community-manager/templates/community-rules.md	106	b98fd97d6dda	-	6	Gives the fill-in shape of a client's community rules.
 skills/community-manager/templates/engagement-log.md	87	c3166f4790eb	aaf6f8beb68a	1	Gives the fill-in shape of the weekly engagement log.
 skills/community-manager/tools.md	117	86d043d97d7a	74108c378e60	1	Lists the connector, platform tools and their limits.
 skills/community-manager/uae.md	108	51e5e634a796	137a7568d587	1	Holds UAE language, manners, calendar and legal referral notes.

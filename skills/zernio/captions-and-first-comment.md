@@ -38,8 +38,8 @@ of 10 per cent [judgment].
   that the client uses, then a short `customContent` for each lower
   platform. A platform with no `customContent` receives the shared
   `content` and fails if it is over its limit [S29][S33].
-- Social captions are English unless the client's brief asks for
-  Arabic (4yz); then each language the client signs off has its own
+- Social captions use the languages the client chose for the order
+  (5bf); each language the client signs off has its own
   caption. Send each to its own entry, not both stacked, when the
   platform's limit is short [judgment].
 - Hashtags: three to five on Instagram (its app help page allows 5 at

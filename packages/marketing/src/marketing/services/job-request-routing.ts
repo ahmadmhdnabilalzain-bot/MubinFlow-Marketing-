@@ -29,7 +29,7 @@ export function marketingRequestRoutingOpen(env: MarketingJobEnv,
     const n = all.records.length + 1;
     const rec: MarketingJobRequestRouting = { client: o.client,
       jobNumber: o.job, n, request: o.request, reason: o.reason,
-      state: "awaiting-quote", askedAt: env.now() };
+      state: "recorded", askedAt: env.now() };
     const put = await tx.create(o.client, "job-request-routing", rec);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: o.client,
