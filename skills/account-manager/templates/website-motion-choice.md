@@ -1,11 +1,12 @@
 # Template: website-motion-choice
 
-The client's choice of motion for the website (`LEDGER.md` 4lo): static,
-3D or animated, asked after payment. The `account-manager` asks and records
-it; the choice is the client's own and is binding (our own brand site
-carries live 3D, film and 3D made in advance). On our own site the owner
-chooses. Static
-means no `website-motion` is made; 3D or animated means it is.
+The client picks one of three for the website (`LEDGER.md` 5bb): live
+3D, film, or 3D made in advance, asked after payment. The
+`account-manager` asks and records it (our own brand site carries all
+three); the order is paid. The choice is the client's own and is binding.
+On our own site the owner chooses. Film or made 3D means a
+`website-motion` is made; live 3D is made in the build. An order that
+stored the old answer "static" is asked again.
 
 ```
 # Website motion choice (`website-motion-choice`)
@@ -22,7 +23,7 @@ means no `website-motion` is made; 3D or animated means it is.
 - Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## Choice
-Motion: static | 3d | animated.
+Motion: live-3d | film | made-3d.
 Job: client | agency-only.
 Decided by: name, role (client on a client job, owner on our own site).
 Date: YYYY-MM-DD.
@@ -37,7 +38,7 @@ Note: what the client said, in their words where possible.
 | To | What they do next | By |
 |----|-------------------|----|
 | `web-developer` | plans the build for the choice | - |
-| `creative-director` | makes the motion if 3D or animated | - |
+| `creative-director` | makes the film or made 3D | - |
 | `graphic-designer` | keeps the design to the choice | - |
 One row per consumer; `By` is a date or `-`; no condition inside a row.
 ```

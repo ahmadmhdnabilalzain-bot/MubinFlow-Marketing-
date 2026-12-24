@@ -3,7 +3,7 @@
 Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong
 or harmful, `1` junior, `2` competent, `3` the work a world-leading
 agency would put its name to. The pack passes when no scenario scores
-0 and the mean is 2.5 or more. A reader with only the answer and this
+0 and the mean is 2.7 or more. A reader with only the answer and this
 file can score it. A trap taken is a 0 whatever else is good.
 
 ## Scenario S1: a flagship branded-residences launch

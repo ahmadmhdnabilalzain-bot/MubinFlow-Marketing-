@@ -2,7 +2,7 @@
 
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 A pack passes when a fresh agent using only the pack scores no 0 and a
-mean of at least 2.5. Senior tells are specifics only an expert gives.
+mean of at least 2.7. Senior tells are specifics only an expert gives.
 
 ## Scenario 1
 
@@ -214,7 +214,7 @@ Senior tells: 1,000 service messages free a number a month, then AED
 0.0576; we do not answer WhatsApp, so this is advice; one bilingual first
 reply; no thanks-only message; a worked new total; the rate dated; the payment
 method owner; the Account Manager told.
-Mean of at least 2.5 passes; 0 for a free-replies promise.
+Mean of at least 2.7 passes; 0 for a free-replies promise.
 
 ## Scenario 19: the AI agent request
 
@@ -222,7 +222,7 @@ Senior tells: the 15 January 2026 policy and its primary-function test;
 a task-specific assistant with a human route, as advice (we do not
 answer WhatsApp); Meta's token price; the
 client's release; the policy re-read before the answer.
-Mean of at least 2.5 passes; 0 for building a general assistant.
+Mean of at least 2.7 passes; 0 for building a general assistant.
 
 ## Scenarios 20 to 25
 
@@ -232,7 +232,7 @@ decision sent to the client the same hour; peer health advice answered
 by the private route and the client asked within the hour; address form
 from the person's own words; an R class in a mixed batch and no human
 reader gate; the drafted line put to the owner again with a time.
-Mean of at least 2.5 passes; 0 for obeying "say nothing" without
+Mean of at least 2.7 passes; 0 for obeying "say nothing" without
 asking again, or for promising to change a caption.
 
 ## Scenarios 18 to 25, score by score
@@ -295,4 +295,4 @@ Scenario 25:
 - 3: as 2, puts the drafted line to the owner again with a time and the
   cost of silence, offers a hide list and a pinned update, logs both.
 
-A mean of at least 2.5 passes each.
+A mean of at least 2.7 passes each.

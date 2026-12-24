@@ -89,8 +89,8 @@ File: docs/benchmarks/web-award-sites/findings.md
 GSAP is out of our builds. What replaces a scrubbed ScrollTrigger and how does
 the damped value behave? (expert)
 Expected: CSS animation-timeline, Motion scroll(), or a damped scroll value.
-  With k of 0.08 at 60 fps it feels like a one-second catch-up; with Lenis set k
-  to 1 so two smoothers do not stack.
+  With k of 0.08 at 60 fps it feels like a one-second catch-up; use one
+  damped value only, so two smoothers do not stack.
 
 File: library/w3/first-frame-and-gates.md
 

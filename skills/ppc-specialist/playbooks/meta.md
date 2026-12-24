@@ -54,8 +54,8 @@ engagement before the first campaign and after.
    the choice and the reason in the build.
 6. Creative: plan concepts as in
    [Meta Andromeda](meta-andromeda.md): genuinely different concepts, not
-   near-copies; where the client chose two languages, separate ads, not
-   translated overlays. The old "3 to 6 concepts" rule is retired. Give each
+   near-copies; where the client chose both languages, separate ads,
+   not translated overlays. The old "3 to 6 concepts" rule is retired. Give each
    concept
    a funnel stage, a format and an angle from
    [formats and test order](meta-creative-formats.md). Done when the plan

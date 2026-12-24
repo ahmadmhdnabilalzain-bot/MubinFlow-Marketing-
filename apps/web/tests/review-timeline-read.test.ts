@@ -199,7 +199,7 @@ describe("the motion choice", () => {
     const dir = mkdtempSync(path.join(tmpdir(), "timeline-order-"));
     mkdirSync(path.join(dir, C));
     writeFileSync(path.join(dir, C, "order.json"), JSON.stringify(
-      { jobNumber: "J1", motion: { motion: "animated" } }));
+      { jobNumber: "J1", motion: { motion: "film" } }));
     vi.stubEnv("MARKETING_ORDERS_DIR", dir);
     hoisted.data = { job: [job(1, "website")] };
     const v = await read();

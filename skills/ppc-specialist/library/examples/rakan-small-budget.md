@@ -5,7 +5,7 @@ Method: [small budget](../../playbooks/small-budget.md).
 Invented figures: AED 2,500 a month, one van, job AED 220, contribution
 AED 90, 30% rebook, 36 jobs a month already come without ads.
 
-The client chose Arabic and English for this case (5bf).
+The client chose Arabic and English for this order (5bf).
 
 ## The plan
 

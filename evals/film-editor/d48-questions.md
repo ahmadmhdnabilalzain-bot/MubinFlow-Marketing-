@@ -100,3 +100,7 @@ A missing reel or tape ID breaks relink and conform downstream.
 
 ### D24 (selection) Client has no Frame.io account. Review route?
 A watermarked file and a comment sheet. [S16714] [judgment].
+
+### D25 May a job use Remotion for code-rendered video?
+No. Remotion is not used; code-rendered video is HyperFrames
+[S14906]. `frameworks/code-rendered-video.md`

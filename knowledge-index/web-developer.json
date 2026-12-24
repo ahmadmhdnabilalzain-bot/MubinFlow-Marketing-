@@ -4435,7 +4435,7 @@
   ]},
   {"file":
    "nakheel-gallery-entry.md",
-   "hash":"0b47361eb6",
+   "hash":"d76ca286cf",
    "tags":[
    "entered","skip","idea","client","gallery","intro","site","brief"
   ],"sections":[
@@ -4448,18 +4448,18 @@
   ]},
   {"file":
    "screen-reader-tests.md",
-   "hash":"3a5a371a33",
+   "hash":"84c289e584",
    "tags":[
-   "nvda","jaws","readers","survey","page","read","order","button"
+   "nvda","reader","jaws","survey","page","pass","read","order"
   ],"sections":[
    [1,1,"Screen-reader test scripts"],
-   [18,2,"Which readers"],
-   [44,2,"The script"],
-   [77,2,"Arabic pages"],
-   [88,2,"Before a device"],
-   [93,2,"Ran here"],
-   [104,2,"Choosing"],
-   [117,2,"Quality gate"]
+   [22,2,"Which readers"],
+   [48,2,"The script"],
+   [81,2,"Arabic pages"],
+   [92,2,"Before a device"],
+   [97,2,"Ran here"],
+   [108,2,"Choosing"],
+   [121,2,"Quality gate"]
   ]},
   {"file":
    "secrets-and-config.md",
@@ -4479,7 +4479,7 @@
   ]},
   {"file":
    "souq-launch-hardening.md",
-   "hash":"b6258ae275",
+   "hash":"056c5f5042",
    "tags":[
    "page","hosts","account","public","shop","allowlist","cache","caching"
   ],"sections":[
@@ -4492,16 +4492,16 @@
   ]},
   {"file":
    "web-quality-to-handoff.md",
-   "hash":"35452cea00",
+   "hash":"e2a019320b",
    "tags":[
-   "headers","secrets","table","award","caching","host","jury","list"
+   "headers","site","secrets","table","award","caching","host","jury"
   ],"sections":[
    [1,1,"Web quality depth, brief to hand-in"],
    [9,2,"Steps"],
-   [27,2,"Quality gate"],
-   [35,2,"Engineering note"],
-   [41,2,"Misfit"],
-   [46,2,"Choosing"]
+   [29,2,"Quality gate"],
+   [37,2,"Engineering note"],
+   [43,2,"Misfit"],
+   [48,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/legal","files":[
@@ -4565,7 +4565,7 @@
   ]},
   {"file":
    "example-showroom-ar.md",
-   "hash":"75c922b117",
+   "hash":"d047d21f7f",
    "tags":[
    "model-viewer","page","room","majlis","photo","product","sofas",
    "arabic"
@@ -4625,7 +4625,7 @@
   ]},
   {"file":
    "playbook-interactive-feature-to-handoff.md",
-   "hash":"eed63798cf",
+   "hash":"1765092dc8",
    "tags":[
    "feature","weights","engineering","fallback","android","build","files",
    "playbook"
@@ -4633,19 +4633,19 @@
    [1,1,"Playbook: an interactive feature, brief to hand-in"],
    [12,2,"Steps"],
    [37,2,"Quality gate"],
-   [52,2,"Choosing"]
+   [51,2,"Choosing"]
   ]},
   {"file":
    "technique-choice.md",
-   "hash":"d3f371c879",
+   "hash":"3ab00fb1fc",
    "tags":[
-   "rung","fallback","frameworks","motion","traps","first","scene","site"
+   "rungs","fallback","frameworks","motion","traps","first","live","pick"
   ],"sections":[
    [1,1,"Choosing the 3D or motion technique for a brief"],
    [17,2,"The ladder"],
-   [43,2,"Choosing"],
-   [71,2,"Misfits and traps"],
-   [84,2,"Quality gate"]
+   [44,2,"Choosing"],
+   [72,2,"Misfits and traps"],
+   [85,2,"Quality gate"]
   ]},
   {"file":
    "web-audio.md",
@@ -4664,7 +4664,7 @@
  {"dir":"library/rich","files":[
   {"file":
    "accessibility-3d-motion.md",
-   "hash":"2da90adc75",
+   "hash":"8d80b27332",
    "tags":[
    "canvas","button","label","motion","control","scene","colour","status"
   ],"sections":[
@@ -4676,13 +4676,13 @@
    [127,2,"5. Screen readers and live updates"],
    [144,2,"6. Contrast over a scene"],
    [153,2,"7. How to check (and what to write)"],
-   [168,2,"Fits and does not fit"],
-   [179,2,"Failure modes"],
-   [188,2,"Related"]
+   [167,2,"Fits and does not fit"],
+   [178,2,"Failure modes"],
+   [187,2,"Related"]
   ]},
   {"file":
    "field-measurement.md",
-   "hash":"775d378ba5",
+   "hash":"4d5167ac04",
    "tags":[
    "rung","frame","page","scene","beacon","first","send","visit"
   ],"sections":[
@@ -4747,17 +4747,17 @@
   ]},
   {"file":
    "playbook-3d-configurator.md",
-   "hash":"852fb94d24",
+   "hash":"838230a058",
    "tags":[
-   "scene","model","rung","done","poster","price","configurator","page"
+   "scene","model","rung","poster","price","configurator","done","page"
   ],"sections":[
    [1,1,"Playbook: a 3D configurator site, brief to launch"],
    [29,2,"Steps"],
-   [76,2,"Quality gate"],
-   [98,2,"Worked example (invented business)"],
-   [123,2,"Choosing"],
-   [139,2,"Fits and does not fit"],
-   [147,2,"Failure modes"]
+   [77,2,"Quality gate"],
+   [99,2,"Worked example (invented business)"],
+   [124,2,"Choosing"],
+   [140,2,"Fits and does not fit"],
+   [148,2,"Failure modes"]
   ]},
   {"file":
    "playbook-3d-menu.md",
@@ -4775,18 +4775,18 @@
   ]},
   {"file":
    "playbook-scroll-story.md",
-   "hash":"81c27c094a",
+   "hash":"f0361c297c",
    "tags":[
    "chapters","story","page","scrolling","motion","scene","reveal",
    "action"
   ],"sections":[
    [1,1,"Playbook: a scroll-driven story site that stays fast an…"],
    [33,2,"Steps"],
-   [88,2,"Quality gate"],
-   [103,2,"Worked example (invented business)"],
-   [123,2,"Choosing"],
-   [137,2,"Fits and does not fit"],
-   [145,2,"Failure modes"]
+   [89,2,"Quality gate"],
+   [105,2,"Worked example (invented business)"],
+   [125,2,"Choosing"],
+   [139,2,"Fits and does not fit"],
+   [147,2,"Failure modes"]
   ]},
   {"file":
    "search-visibility.md",
@@ -4852,7 +4852,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"c16ac74146",
+   "hash":"1950c800b7",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[
@@ -4979,19 +4979,19 @@
  {"dir":"library/w1","files":[
   {"file":
    "3d-camera-and-picking.md",
-   "hash":"7ff03ce247",
+   "hash":"6259d898e7",
    "tags":[
    "three","const","camera","scroll","scene","rail","judgment","mesh"
   ],"sections":[
    [1,1,"Camera, scroll and picking"],
    [12,2,"Who owns the camera"],
    [27,2,"Scroll to camera rail (ran)"],
-   [105,2,"Selective rendering, from a studio write-up"],
-   [119,2,"Picking"],
-   [142,2,"Framing a screen or card exactly"],
-   [150,2,"Quality gate"],
-   [157,2,"Choosing"],
-   [167,2,"Fits and does not fit"]
+   [106,2,"Selective rendering, from a studio write-up"],
+   [120,2,"Picking"],
+   [143,2,"Framing a screen or card exactly"],
+   [151,2,"Quality gate"],
+   [158,2,"Choosing"],
+   [168,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-compression-2026.md",
@@ -5012,7 +5012,7 @@
   ]},
   {"file":
    "3d-configurator-site.md",
-   "hash":"203fc3cf17",
+   "hash":"3c93342d7e",
    "tags":[
    "price","enquiry","model","option","wheels","options","parts","build"
   ],"sections":[
@@ -5062,7 +5062,7 @@
   ]},
   {"file":
    "3d-menu-site.md",
-   "hash":"5577bf0a2b",
+   "hash":"8aeb602004",
    "tags":[
    "dish","model","menu","ordering","first","page","budget","list"
   ],"sections":[
@@ -5073,28 +5073,28 @@
    [63,2,"4. Loading order"],
    [73,2,"5. Fallbacks"],
    [79,2,"Quality gate (all must pass)"],
-   [96,2,"Worked example (fictional)"],
-   [126,2,"Choosing"],
-   [139,2,"Fits and does not fit"]
+   [97,2,"Worked example (fictional)"],
+   [127,2,"Choosing"],
+   [140,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-post-and-budgets.md",
-   "hash":"22e6615803",
+   "hash":"b1f2cd3493",
    "tags":[
-   "const","scene","three","renderer","composer","scale","calls","frame"
+   "const","three","scene","renderer","composer","scale","calls","frame"
   ],"sections":[
    [1,1,"Post-processing, instancing, level of detail and frame …"],
    [15,2,"Post-processing: what to buy"],
    [32,2,"Adaptive resolution (ran)"],
    [104,2,"Many things: instancing and level of detail (ran)"],
-   [176,2,"Budgets in the build"],
-   [184,2,"Quality gate"],
-   [191,2,"Choosing"],
-   [206,2,"Fits and does not fit"]
+   [177,2,"Budgets in the build"],
+   [185,2,"Quality gate"],
+   [192,2,"Choosing"],
+   [207,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-r3f-patterns.md",
-   "hash":"3668254483",
+   "hash":"061a97b89b",
    "tags":[
    "const","dishes","paint","config","scene","active","wheel","page"
   ],"sections":[
@@ -5102,14 +5102,14 @@
    [17,2,"Decision rule, default, departure"],
    [26,2,"Rules that decide the structure"],
    [43,2,"Menu that follows scroll (ran)"],
-   [160,2,"Configurator with the state in the URL (ran)"],
-   [254,2,"Traps found while building"],
-   [279,2,"Quality gate"],
-   [288,2,"Fits and does not fit"]
+   [161,2,"Configurator with the state in the URL (ran)"],
+   [255,2,"Traps found while building"],
+   [280,2,"Quality gate"],
+   [289,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-shaders-glsl-tsl.md",
-   "hash":"549fb56bcb",
+   "hash":"8180517e4c",
    "tags":[
    "three","const","renderer","scene","reveal","effects","material",
    "patch"
@@ -5118,14 +5118,14 @@
    [13,2,"The choice, lightest first"],
    [34,2,"Patch a standard material, and one halo (ran)"],
    [132,2,"TSL with a WebGPU or WebGL backend (ran)"],
-   [204,2,"Arabic and right-to-left"],
-   [214,2,"Quality gate"],
-   [223,2,"Choosing"],
-   [238,2,"Fits and does not fit"]
+   [205,2,"Arabic and right-to-left"],
+   [215,2,"Quality gate"],
+   [224,2,"Choosing"],
+   [239,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-three-core.md",
-   "hash":"9ec118fffc",
+   "hash":"bb573d531b",
    "tags":[
    "three","scene","renderer","const","tiers","shadows","judgment",
    "rendered"
@@ -5144,9 +5144,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6f253da8a8",
+   "hash":"4f4a7f3fb7",
    "tags":[
-   "page","await","const","files","path","window","browser","console"
+   "page","await","const","files","path","checked","window","console"
   ],"sections":[
    [1,1,"W1: real-time 3D on the web (index)"],
    [24,2,"Methods (each: decision rule, default, when to depart, …"],
@@ -5157,7 +5157,7 @@
   ]},
   {"file":
    "our-effects-library.md",
-   "hash":"6bb690495a",
+   "hash":"a50902644b",
    "tags":[
    "card","effects","still","client's","gallery","beams","show","tunnel"
   ],"sections":[
@@ -5168,35 +5168,35 @@
   ]},
   {"file":
    "repos-w1.md",
-   "hash":"c3819a2faf",
+   "hash":"37c669febe",
    "tags":[
    "verdict","last","publish","licence","file","package","apache-2",
    "read"
   ],"sections":[
    [1,1,"Open-source libraries for real-time 3D (unit W1)"],
-   [21,2,"Engines and the React layer"],
-   [50,2,"Effects, shaders and interaction"],
-   [99,2,"The asset pipeline"],
-   [125,2,"What the verdicts add up to"],
-   [133,2,"Choosing"]
+   [22,2,"Engines and the React layer"],
+   [51,2,"Effects, shaders and interaction"],
+   [100,2,"The asset pipeline"],
+   [126,2,"What the verdicts add up to"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "shadcn-base-layer.md",
-   "hash":"6ac3f753c1",
+   "hash":"68c80056f4",
    "tags":[
-   "notice","shadcn","library","component","site","allowed","build",
-   "carry"
+   "notice","shadcn","component","library","site","allowed","build",
+   "built"
   ],"sections":[
    [1,1,"shadcn/ui as our base component layer"],
    [7,2,"Why it is allowed"],
    [14,2,"How a site uses it"],
-   [26,2,"What it is not"]
+   [28,2,"What it is not"]
   ]}
  ]},
  {"dir":"library/w2","files":[
   {"file":
    "css-scroll-vt.md",
-   "hash":"a664c14211",
+   "hash":"7e47abf4f8",
    "tags":[
    "page","animations","transitions","root","scroll","opacity","both",
    "element"
@@ -5224,7 +5224,7 @@
   ]},
   {"file":
    "gsap-core.md",
-   "hash":"020324fc09",
+   "hash":"6e06284e5c",
    "tags":[
    "gsap","page","reading","scroll","flip","scrolltrigger","scrub",
    "motion"
@@ -5264,7 +5264,7 @@
   ]},
   {"file":
    "open-twins.md",
-   "hash":"b70d4262a8",
+   "hash":"58a612222c",
    "tags":[
    "scroll","motion","gsap","animate","beats","stagger","starting",
    "story"
@@ -5280,22 +5280,22 @@
   ]},
   {"file":
    "page-transitions.md",
-   "hash":"123b74146a",
+   "hash":"5f36e24691",
    "tags":[
-   "page","transitions","astro","router","navigations","next","site",
+   "page","transitions","astro","router","next","navigations","site",
    "sveltekit"
   ],"sections":[
    [1,1,"Page transitions in the frameworks the pack uses"],
-   [29,2,"Astro, built and run"],
-   [106,2,"Next.js and SvelteKit, from the docs"],
-   [131,2,"Keeping a scene alive"],
-   [151,2,"Every route change needs"],
-   [167,2,"Fits and does not fit"],
-   [179,2,"Failure modes"]
+   [33,2,"Astro, built and run"],
+   [110,2,"Next.js and SvelteKit, from the docs"],
+   [135,2,"Keeping a scene alive"],
+   [155,2,"Every route change needs"],
+   [171,2,"Fits and does not fit"],
+   [183,2,"Failure modes"]
   ]},
   {"file":
    "playbook-case-study.md",
-   "hash":"8200b9cbd6",
+   "hash":"d8559cca71",
    "tags":[
    "page","transitions","link","element","next","case","done","shared"
   ],"sections":[
@@ -5315,7 +5315,7 @@
   ]},
   {"file":
    "playbook-story-scroll.md",
-   "hash":"c82f03ab73",
+   "hash":"4c49eddc4b",
    "tags":[
    "page","beats","motion","scrolls","arabic","story","done","action"
   ],"sections":[
@@ -5328,45 +5328,45 @@
    [65,2,"6. Add motion in layers"],
    [78,2,"7. Fallbacks, built with it"],
    [86,2,"8. Run the audit and the traces"],
-   [94,2,"9. Arabic and keyboard pass"],
-   [102,2,"Choosing"],
-   [114,2,"Fits and does not fit"],
-   [120,2,"Quality gate"],
-   [134,2,"Worked example: Ghaf and Co. Honey, Al Ain (fictional)"]
+   [95,2,"9. Arabic and keyboard pass"],
+   [103,2,"Choosing"],
+   [115,2,"Fits and does not fit"],
+   [121,2,"Quality gate"],
+   [135,2,"Worked example: Ghaf and Co. Honey, Al Ain (fictional)"]
   ]},
   {"file":
    "repos-w2.md",
-   "hash":"90dd4e398d",
+   "hash":"5b45b76d79",
    "tags":[
    "verdict","last","activity","gives","read","license","licence",
    "motion"
   ],"sections":[
    [1,1,"Open-source libraries for motion, scroll and transitions"],
-   [19,2,"Scroll, motion and timelines"],
-   [61,2,"Text splitting"],
-   [75,2,"Page transitions and view transitions"],
-   [97,2,"Rive and Lottie"],
-   [112,2,"Fonts used in the tests"],
-   [117,2,"What to do before adding any package"],
-   [125,2,"Choosing"]
+   [21,2,"Scroll, motion and timelines"],
+   [63,2,"Text splitting"],
+   [77,2,"Page transitions and view transitions"],
+   [99,2,"Rive and Lottie"],
+   [114,2,"Fonts used in the tests"],
+   [119,2,"What to do before adding any package"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "rive-lottie.md",
-   "hash":"bd8ba2c4a8",
+   "hash":"0677fabe5e",
    "tags":[
-   "rive","lottie","file","wasm","build","loop","motion","plays"
+   "rive","lottie","file","wasm","build","animated","loop","motion"
   ],"sections":[
    [1,1,"Rive and Lottie: which, how heavy, and how to mount them"],
-   [22,2,"Weight, measured"],
-   [47,2,"Lottie, mounted and run"],
-   [99,2,"Rive, mounted and run"],
-   [157,2,"Who makes the file"],
-   [172,2,"Fits and does not fit"],
-   [183,2,"Failure modes"]
+   [26,2,"Weight, measured"],
+   [51,2,"Lottie, mounted and run"],
+   [104,2,"Rive, mounted and run"],
+   [162,2,"Who makes the file"],
+   [177,2,"Fits and does not fit"],
+   [188,2,"Failure modes"]
   ]},
   {"file":
    "scroll-recipes.md",
-   "hash":"feee8426e9",
+   "hash":"b30d415b44",
    "tags":[
    "gsap","scroll","panels","page","snap","track","stacked",
    "scrolltrigger"
@@ -5379,7 +5379,7 @@
   ]},
   {"file":
    "scroll-sequence.md",
-   "hash":"18dbecea4b",
+   "hash":"394067ab4a",
    "tags":[
    "frames","frame","canvas","load","scrolls","draw","const","sequence"
   ],"sections":[
@@ -5423,7 +5423,7 @@
   ]},
   {"file":
    "type-and-arabic.md",
-   "hash":"f24306c900",
+   "hash":"a8112be99c",
    "tags":[
    "word","arabic","splitting","line","heading","text","letters","span"
   ],"sections":[
@@ -5439,20 +5439,20 @@
  {"dir":"library/w3","files":[
   {"file":
    "bilingual-and-crawlable-rich-sites.md",
-   "hash":"97b4999725",
+   "hash":"a54a4cf66c",
    "tags":[
-   "page","canvas","text","arabic","html","scene","language","sites"
+   "page","canvas","html","scene","text","arabic","language","sites"
   ],"sections":[
    [1,1,"Bilingual and crawlable rich sites: the page is HTML, t…"],
    [12,2,"1. What the best sites left out"],
    [21,2,"2. The page is HTML first"],
    [68,2,"3. Mirror the composition, not the model"],
-   [93,2,"4. Language switch without a reload of the scene"],
-   [102,2,"5. Accessibility of a scene"],
-   [116,2,"6. Fonts for both scripts"],
-   [124,2,"7. Checks before launch"],
-   [136,2,"Fits and does not fit"],
-   [142,2,"Choosing"]
+   [94,2,"4. Language switch without a reload of the scene"],
+   [103,2,"5. Accessibility of a scene"],
+   [118,2,"6. Fonts for both scripts"],
+   [126,2,"7. Checks before launch"],
+   [138,2,"Fits and does not fit"],
+   [144,2,"Choosing"]
   ]},
   {"file":
    "first-frame-and-gates.md",

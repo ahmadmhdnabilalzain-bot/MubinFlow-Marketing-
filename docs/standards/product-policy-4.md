@@ -2,13 +2,6 @@
 
 Part 4 of 9.
 
-#### `send-reply-in-listed-classes`
-Send a reply of a listed class
-Agent: community-manager. Kind: public. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: reply-rules.
-Person: client.
-
 #### `send-reply-outside-listed-classes`
 Send a reply outside the classes
 Agent: community-manager. Kind: public. In product: yes.
@@ -115,12 +108,6 @@ Reminder and invitation templates.
 Agent: account-manager. In product: no.
 Based on: none. From level 2.
 Must state: signed wording, recipients, limits, owner, end date.
-
-#### `invoice-chase-release`
-Invoice chase ladder.
-Agent: managing-director. In product: no.
-Based on: none. From level 2.
-Must state: ladder to day 15, wording, recipients, owner, limits, end date.
 
 #### `owner-scorecard-release`
 Monthly scorecard to the owner.
@@ -287,3 +274,15 @@ Person: client.
 #### `bypass-consent`
 Bypass consent
 Person: no-one (the product never does it, whoever asks).
+
+#### `contact-client-or-regulator-by-ops`
+Contact a client or regulator
+Person: client.
+
+#### `switch-off-a-safeguard`
+Switch off a safeguard
+Person: no-one (the product never does it, whoever asks).
+
+#### `send-report-or-export-without-release`
+Report or export to anyone but the client's users, unreleased
+Person: client.

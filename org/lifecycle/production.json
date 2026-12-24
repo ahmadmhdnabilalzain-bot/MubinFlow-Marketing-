@@ -193,7 +193,7 @@
           "clientApproved": true }
       ],
       "onlyWhen": {
-        "when": "the client chose 3D or animated",
+        "when": "the client chose a film or made 3D",
         "whenId": "motion-is-moving", "holdsWhen": "client"
       },
       "cadence": "once",

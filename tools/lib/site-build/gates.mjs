@@ -1,5 +1,5 @@
 // The browser reads the site QA gate does not do, on every page: no
-// sideways scroll from 320 to 1440 px, and the paint and layout-shift
+// sideways scroll from 320 to 1920 px, and the paint and layout-shift
 // budget (LEDGER 4tc) on a phone width. Free: no model.
 import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
@@ -8,7 +8,7 @@ import { smallType, TYPE_FLOOR } from './pages/type-size.mjs';
 import { readText, textFaults } from './pages/unseen.mjs';
 import { pageScreens, repeatFaults } from './screen-gates.mjs';
 
-export const WIDTHS = [320, 390, 768, 1024, 1440];
+export const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 export const BUDGET = { lcp: 2500, cls: 0.1 };
 // where product text in a picture is measured
 export const TYPE_WIDTHS = [768, 1440];

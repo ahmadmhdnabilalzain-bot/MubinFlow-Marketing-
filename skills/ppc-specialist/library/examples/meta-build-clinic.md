@@ -11,7 +11,7 @@ Destination: WhatsApp chat (reception answers 08:00 to 20:00; form after hours)
 Figures are invented for teaching (a fictional client), not
 benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
-The client chose Arabic and English for this case (5bf).
+The client chose Arabic and English for this order (5bf).
 
 ## Every setting chosen
 
@@ -56,7 +56,7 @@ follows the account. The expert build is approved once and runs.
 - **Approval assumed.** The clinic's advertising approval is asked for
   at intake and its number recorded; no approval, no build.
 - **The agency answering chats.** Clinical questions belong to the
-  clinic's team and the account manager; the agency does not answer them.
+  clinic's team; the agency does not answer them.
 - **After-hours chats.** Reception covers 08:00 to 20:00; a form takes
   the rest, or the chat is closed.
 

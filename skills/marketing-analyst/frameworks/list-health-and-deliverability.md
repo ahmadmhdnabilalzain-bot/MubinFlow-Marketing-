@@ -47,8 +47,7 @@ privacy protection).
   sends in a row `[judgment]`; a cluster at one domain is a block.
 - **Engagement:** the share of the list with no click in 180 days is
   the sunset pool; keep it under about 30 per cent of active sends
-  `[judgment]`; send those with consent one "still want this?"
-  mail, or drop them. No consent on file: no mail.
+  `[judgment]` and re-permission or drop it.
 - **Click-to-lead:** unique clicks that become CRM leads inside the
   lag of the sales cycle; a falling ratio with flat clicks is a page or
   form fault, not an email fault.

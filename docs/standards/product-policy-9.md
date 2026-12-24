@@ -2,25 +2,6 @@
 
 Part 9 of 9.
 
-#### `website-motion-choice`
-Service: website. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
-Needs: website-concept-pictures.
-
-#### `website-copy`
-Service: website. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: queue, with the action it feeds.
-Needs: website-concept, arabic-brand-sheet.
-
-#### `website-visuals`
-Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: website-concept-pictures, logo-routes (brand-is-none), brand-guidelines
-(brand-guidelines-ordered).
-
 #### `website-design`
 Service: website. Cadence: once.
 Client approval: none. Release: no.

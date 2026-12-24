@@ -8,9 +8,10 @@ writes the Arabic; the arabic-editor reviews it; this agent decides
 where it runs, fits it to the platform, and refuses what breaks
 policy or the sheet. Registers, gender and numerals in depth are in
 the arabic-editor pack; this file is the paid-media layer on top.
-Ads use the languages the client chose for the order (5bf). Arabic is
-formal Modern Standard; a dialect only when the client asks, then any
-dialect asked (4rh, 4um). Every live Arabic line passes the Arabic gate.
+Run ads in the language or languages the client chose for the order
+(5bf); there is no default. Arabic is formal Modern Standard; a
+dialect only when the client asks, then any dialect asked (4rh, 4um).
+Every live Arabic line passes the Arabic gate.
 Arabic examples below are illustrations; a dialect line also passes the
 gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
@@ -41,7 +42,7 @@ No generated voice or person speaks Emirati dialect in an ad.
   one action, no digits for a phone [S141].
 - **Button or call to action**: for a mixed audience use a noun or the
   brand's 'we', or the plural where a verb is needed: "احجزوا موعدكم على
-  واتساب" (26). Masculine singular only when the client chooses it, and
+  واتساب" (24). Masculine singular only when the client chooses it, and
   that choice is recorded in the sheet (arabic-editor, gender and address).
 - **Social caption and Demand Gen**: "المكيف لا يبرد؟ نصلكم اليوم" (27);
   the promise only if the client can keep it.
@@ -255,7 +256,7 @@ count, read every pair, then cut the repeated phrase, not the verb.
   AR (31): تنظيف المنزل والسعر أمامك أولاً
 - WhatsApp start message
   EN (34): Hello! Which home are we cleaning?
-  AR (25): أهلاً! أي منزل ننظف لكم؟
+  AR (24): أهلاً! أي منزل ننظف لكم؟
 - Prompt 1
   EN (5): Villa
   AR (4): فيلا
