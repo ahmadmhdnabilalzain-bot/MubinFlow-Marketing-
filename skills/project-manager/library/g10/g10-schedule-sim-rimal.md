@@ -19,7 +19,7 @@ Saved as JSON (`{"tasks":[{"id":"brief","o":1,"m":2,"p":4}, ...]}`).
 
 ## What was run
 
-`node scripts/schedule-sim.mjs rimal.json --seed 1 --runs 10000
+`scripts/schedule-sim.mjs rimal.json --seed 1 --runs 10000
 --due 20`, output unedited:
 
 ```

@@ -36,7 +36,7 @@ specification's own example does [S10904].
 
 ## What was run here (14 Dec 2026)
 
-`node skills/quality-reviewer/scripts/c2pa-sniff.mjs` on an FFmpeg-made
+`skills/quality-reviewer/scripts/c2pa-sniff.mjs` on an FFmpeg-made
 MP4 gave `no-marks` and the line "not validated: signature, hashes and
 trust list unread". The script finds container marks only; it does not
 validate. A manifest-bearing file and a validating reader were not at

@@ -20,7 +20,7 @@ with z 1.96 at 95 percent and p 0.5 when nothing is known [S6400].
 4. A census beats a sample when the group is under about 100.
 Own run on 2026-12-13: `node scripts/sample-size.mjs 0.05` printed 385;
 `node scripts/sample-size.mjs 0.05 0.95 500` printed 218;
-`node scripts/sample-size.mjs --moe 120` printed 8.9 points.
+`scripts/sample-size.mjs --moe 120` printed 8.9 points.
 
 ## Reading a small sample
 

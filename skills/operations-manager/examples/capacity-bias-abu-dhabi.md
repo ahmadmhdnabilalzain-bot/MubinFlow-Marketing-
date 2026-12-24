@@ -21,7 +21,7 @@ Mean ratio 1.21, 85th percentile 1.40, n = 10. Both are written down.
 ## Step 2. Three loads (the script's output)
 
 ```
-node scripts/capacity-check.mjs --available 320 --planned 236 \
+scripts/capacity-check.mjs --available 320 --planned 236 \
   --pairs 6:8,4:5.5,8:9,5:7,3:3,10:11,4:5,6:8.5,5:5,7:7.5
 n 10  mean ratio 1.21  85th percentile 1.4
 estimate: 236 h, load 73.75%, gap to 80%: -20 h, wait factor 2.81

@@ -73,7 +73,7 @@ Rule: find, validate, record, and never over-read.
 2. **Read plain metadata.** `ffprobe -show_format -show_streams` for a
    film, an image viewer's data panel for a still. Done when the tags
    found are written, including "none".
-3. **Look for a manifest.** Run `node scripts/c2pa-sniff.mjs file`.
+3. **Look for a manifest.** Apply by reading `scripts/c2pa-sniff.mjs file`.
    Exit 0 means marks found, 1 means none. Done when the result is
    written as "marks found" or "none found". It never says valid.
 4. **Validate** a found manifest with an approved validator or an online

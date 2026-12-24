@@ -202,7 +202,7 @@ issued, are on file; whether TikTok has a housing category is
 - Naming: [naming conventions](../../measurement/naming-conventions.md);
   campaign name equals `utm_campaign`.
 - Write the build as JSON ([template](../templates/campaign-build.md))
-  and run `node skills/ppc-specialist/scripts/check-platform-build.mjs
+  and the gate runs `skills/ppc-specialist/scripts/check-platform-build.mjs
   build.json`. Fix every ERROR; justify each WARN. The performance lead
   reviews, then [pre-launch](../checklists/pre-launch.md).
 - Upload paused a working day early; review can take longer.

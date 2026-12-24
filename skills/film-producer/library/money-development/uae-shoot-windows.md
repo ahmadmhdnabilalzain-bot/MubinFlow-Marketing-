@@ -45,7 +45,7 @@ morning can be above it [judgment].
 | Dec | 06:57 | 07:31 | 16:58 | 17:32 |
 
 Golden hour here means the sun between 6 degrees and the horizon.
-Run `scripts/sun-times.mjs` for the exact date and place.
+Apply by reading `scripts/sun-times.mjs` for the exact date and place.
 
 ## Rules: rule, start, depart, trap
 

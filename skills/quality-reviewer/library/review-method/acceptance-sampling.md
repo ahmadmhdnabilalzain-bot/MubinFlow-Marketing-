@@ -60,7 +60,7 @@ Rule: choose the two points, then solve for the plan, then read the curve.
    for a marketing batch [judgment]: critical class, AQL 0 allowed
    (c = 0) and LQ 5 per cent; major, AQL 1 and LQ 8 per cent; minor, AQL 4
    and LQ 15 per cent.
-3. Run `node scripts/oc-plan.mjs --lot N --find --aql p --lq q`. Done
+3. Apply by reading `scripts/oc-plan.mjs --lot N --find --aql p --lq q`. Done
    when it prints n and c and the curve.
 4. Draw the sample at random across the lot's causes, never the easy ones
    ([sample in bulk](../../playbooks/sample-in-bulk.md)).

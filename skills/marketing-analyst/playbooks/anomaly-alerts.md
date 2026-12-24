@@ -28,8 +28,8 @@ Daily clean table, `measurement-plan` KPI map, spend caps from
    When the series stepped after a setting change (attribution
    window, conversion definition, consent mode), do not infer the
    cause from the shape: pull the same dates twice, from the source,
-   on two days, and run `compare`
-   (`node skills/marketing-analyst/scripts/pull-checks.mjs compare
+   on two days, and apply by reading `compare`
+   (`skills/marketing-analyst/scripts/pull-checks.mjs compare
    --before a.csv --after b.csv --tolerance <from the shared table>`).
    Older dates moved: the history restates, and the step is partly
    the setting. Older dates unchanged and only recent dates rising as
@@ -111,7 +111,7 @@ purchases by an inflation factor) is not a fix; write its limits, in
 [platform vs analytics](../frameworks/platform-vs-analytics.md), step
 5 of the duplicate-event test, then set the daily ratio check.
 1. **Run `dup-ratio` each day** on that day's platform purchases and
-   backend orders: `node skills/marketing-analyst/scripts/pull-checks.mjs
+   backend orders: `skills/marketing-analyst/scripts/pull-checks.mjs
    dup-ratio --platform <n> --orders <n> --amber <x> --red <y>`. Quote
    the two levels from the claim-ratio row of "Tolerances" in the
    shared data-quality checklist; never retype them. Done when the

@@ -184,7 +184,7 @@ permit number, and the QR code where issued, are on file
 
 - Name = `utm_campaign` ([naming](../../measurement/naming-conventions.md)).
 - Write the build as JSON ([template](../templates/campaign-build.md))
-  and run `node skills/ppc-specialist/scripts/check-platform-build.mjs
+  and the gate runs `skills/ppc-specialist/scripts/check-platform-build.mjs
   build.json`. Fix every ERROR; justify each WARN. The performance lead
   reviews, then [pre-launch](../checklists/pre-launch.md).
 - First 72 hours ([launch](launch-72h.md)): hours 4, 24 and 72; approval,

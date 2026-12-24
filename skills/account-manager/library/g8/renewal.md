@@ -31,7 +31,7 @@ Most renewal slips are a missed notice window, not a lost client. Read
 the term, the auto-renewal clause and the notice period in the signed
 contract ([clause reading](clause-reading.md)); then count back from
 the end date. The script `scripts/renewal-calendar.mjs` does it:
-`node skills/account-manager/scripts/renewal-calendar.mjs 2027-06-30
+`skills/account-manager/scripts/renewal-calendar.mjs 2027-06-30
 --notice 60` (run 2026-12-14) prints a notice deadline of 2027-05-01 and
 moves a step that lands on a Saturday or Sunday back to Friday
 2027-04-30; `--blackout from:to` keeps steps out of a holiday window

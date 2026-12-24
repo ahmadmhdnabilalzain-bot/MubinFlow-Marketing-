@@ -12,7 +12,7 @@ new weeks follow. Data file (`data.json`):
 "values":[30,31,29,33,41,30,31],"specUpper":48}
 ```
 
-Run with `node scripts/spc-chart.mjs data.json` on 14 December 2026:
+Apply by reading `scripts/spc-chart.mjs data.json` on 14 December 2026:
 
 ```
 centre 30.67 UCL 37.68 LCL 23.65

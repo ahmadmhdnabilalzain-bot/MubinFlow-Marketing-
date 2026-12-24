@@ -50,7 +50,7 @@ the final check, [video-editing](../../video-editing/SKILL.md).
 10. **Direct smart assets** by [smart
     assets](../frameworks/ai-asset-direction.md): prompt as brief, human
     finishing, log.
-11. **Check the crops.** For each cut-down from a wider master, run
+11. **Check the crops.** For each cut-down from a wider master, apply by reading
     `scripts/crop-check.mjs`; soft cut-downs are named and fixed
     ([production quotes](../frameworks/production-quotes.md)). Place
     each step inside the stated hours with `scripts/hours-fit.mjs`

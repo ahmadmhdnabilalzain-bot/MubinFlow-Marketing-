@@ -28,7 +28,7 @@ open assumptions, validity.
    store figure against it; a gap above 15% is queried.
 4. Give each uncertain line low, likely, high
    ([simulation](cost-simulation.md)); group linked lines.
-5. Run `node scripts/cost-simulate.mjs sheet.json`; keep the P50 and
+5. Apply by reading `scripts/cost-simulate.mjs sheet.json`; keep the P50 and
    P80.
 6. Rebuild the cost with `rebuildSheet` and compare it with the
    spreadsheet ([model craft](model-craft-and-documents.md)).

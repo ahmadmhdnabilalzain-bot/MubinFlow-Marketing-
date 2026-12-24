@@ -27,7 +27,7 @@ far below 100: exploratory.
 
 ## Step 5: the script
 
-`node scripts/price-research.mjs vw clinic.csv` returned: marginal
+`scripts/price-research.mjs vw clinic.csv` returned: marginal
 cheapness 50, optimal point 50, indifference 68, marginal
 expensiveness 71 (index). The range ran 50 to 71.
 

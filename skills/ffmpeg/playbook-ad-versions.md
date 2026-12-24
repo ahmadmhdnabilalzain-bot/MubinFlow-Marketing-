@@ -60,7 +60,7 @@ test -s ad5s.json && echo probe saved
 ```
 
 ```text
-node scripts/check-probe-spec.mjs ad5s.json scripts/spec-social-9x16.mjs
+scripts/check-probe-spec.mjs ad5s.json scripts/spec-social-9x16.mjs
 ```
 
 (Run the checker from `skills/ffmpeg` in the repository; its own tests

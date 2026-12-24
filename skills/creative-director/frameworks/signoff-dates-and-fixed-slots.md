@@ -99,7 +99,7 @@ stay with the client's release
 
 When a client or vendor states the hours it works ("Sunday to Thursday,
 10 to 14"), the schedule is built from those windows, not from days.
-Run `node skills/creative-director/scripts/hours-fit.mjs <plan.json>`
+Apply by reading `skills/creative-director/scripts/hours-fit.mjs <plan.json>`
 for the earliest finish or the fail.
 
 1. **List each party's windows:** day, open, close.

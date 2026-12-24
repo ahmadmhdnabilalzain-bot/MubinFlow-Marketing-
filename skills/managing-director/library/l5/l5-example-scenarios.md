@@ -17,7 +17,7 @@ months of fixed cost plus model cost (AED 201,000). Plan file:
 "atMonth":3}]}
 ```
 
-Run with `node scripts/scenario-stress.mjs plan.json` on 14 December
+Apply by reading `scripts/scenario-stress.mjs plan.json` on 14 December
 2026:
 
 ```

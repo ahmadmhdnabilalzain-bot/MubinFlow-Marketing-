@@ -37,7 +37,7 @@ surcharge. The owner's total for the order is AED 19,000.
 ## The script's output
 
 ```
-node scripts/change-price.mjs --rate 140 --in 50 --over 16 --out 30 \
+scripts/change-price.mjs --rate 140 --in 50 --over 16 --out 30 \
   --extras 450 --price 19000
 in scope: 50 h, not priced
 out of scope: cost AED 4650

@@ -99,7 +99,7 @@ The trap: asking for a score and then not acting. Silence after a
 survey lowers trust.
 
 The score script: `scripts/nps-score.mjs` computes the figure and its
-margin; run `node skills/account-manager/scripts/nps-score.mjs 10 9 8 6 3`: 2
+margin; read `skills/account-manager/scripts/nps-score.mjs 10 9 8 6 3`: 2
 promoters, 1 passive, 2 detractors from five answers gives a score of 0
 and a margin of plus or minus 78.
 

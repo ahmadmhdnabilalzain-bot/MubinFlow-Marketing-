@@ -5,7 +5,7 @@ pages, when "load more" or infinite scroll is proposed, or when URL
 parameters multiply. Arabic slugs are in
 [Arabic URL design](arabic-url-design.md).
 
-Verified: 2026-12-14. Run: `scripts/check-url-design.mjs` (see the end).
+Verified: 2026-12-14. Gate: `scripts/check-url-design.mjs` (see end).
 
 Decision rule: every item must be reachable by a crawlable link
 (`<a href>`) on a page with its own URL; pick the pattern by list size,
@@ -66,7 +66,7 @@ hold very large lists; infinite scroll risks fatigue and the same limit.
 Run the script on a crawl export of URLs:
 
 ```
-node skills/seo-specialist/scripts/check-url-design.mjs urls.json
+skills/seo-specialist/scripts/check-url-design.mjs urls.json
 ```
 
 It flags fragment page numbers, underscore words, upper case, raw

@@ -132,8 +132,8 @@ queue"). Do not press "replay all" first.
    still valid. Done when every item has one label.
 3. Wrong if replayed = duplicates + expired. Give the exact count and
    its share of the queue, never a range. Replay only the still-valid
-   items, once, with an idempotency token. Run
-   `node skills/operations-manager/scripts/replay-count.mjs <file>
+   items, once, with an idempotency token. Apply by reading
+   `skills/operations-manager/scripts/replay-count.mjs <file>
    --now <ISO time>` (lines: id, sent yes or no, expiry).
 4. Compare with the manual route: minutes by hand for the valid items
    against waiting for the fix. State both times.

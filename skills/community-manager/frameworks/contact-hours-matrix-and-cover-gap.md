@@ -24,7 +24,7 @@ the hours they will pick up; write the union as one weekly figure.
    "nobody".
 2. Count the hours with a name against 168. Done when the figure is
    written, with the list it came from.
-3. Run it: `node scripts/rates.mjs cover --hours 4,4,4,4,4,4,0 --events
+3. Apply by reading: `scripts/rates.mjs cover --hours 4,4,4,4,4,4,0 --events
    7-9` (hours per day on the list, events a week of the class). Done
    when the off-hours share and the whole events are in the note.
 4. Write the figure as whole events: "6 to 8 a week arrive with nobody
@@ -61,7 +61,7 @@ the fall-through.
    at night".
 4. Only then build the matrix below.
 
-Run `node scripts/rates.mjs cover` to check the arithmetic below.
+Apply by reading `scripts/rates.mjs cover` to check the arithmetic below.
 Worked case, a dental practice open six half-days: Sat to Thu, 09:00
 to 13:00, 4 hours x 6 = 24 hours on duty. Off duty: 168 - 24 = 144
 hours, 86 per cent of the week. The practice logs 7 to 9 regulated

@@ -13,8 +13,8 @@ rude and the chair did not look clean. Never again."
 
 Step 1, strike. First draft: "We are sorry for the wait you had and
 that your visit with our receptionist was unpleasant." It adopts the
-account ("the wait you had", "your visit"). Run
-`node scripts/reply-lint.mjs` on it: it flags both phrases. Struck.
+account ("the wait you had", "your visit"). Apply by reading
+`scripts/reply-lint.mjs` on it: it flags both phrases. Struck.
 
 Step 2, the topic and a role. "Waiting times and courtesy at reception
 both matter to us. Our patient experience team is looking at both;

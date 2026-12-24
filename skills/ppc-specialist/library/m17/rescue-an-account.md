@@ -22,7 +22,7 @@ needed: the client's break-even cost per result (from the
 [plan template](../../templates/paid-media-plan.md)), 90 days of
 campaign exports, the change history, billing summary, CRM lead
 counts for the same weeks. Run the check script on the money map:
-`node scripts/triage-account.mjs account.json`.
+`scripts/triage-account.mjs account.json`.
 
 ## Steps
 

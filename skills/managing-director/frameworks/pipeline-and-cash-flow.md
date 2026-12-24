@@ -94,7 +94,7 @@ not due.
 
 1. List every invoice for the client: number, date, terms in days,
    amount. Done when each row has a due date (date + terms).
-2. Run `node scripts/agency-sums.mjs ageing --today YYYY-MM-DD
+2. Apply by reading `scripts/agency-sums.mjs ageing --today YYYY-MM-DD
    id:date:days:aed ...`. An invoice due today is not overdue. Done
    when each row says overdue (with days) or not yet due.
 3. Split overdue before not yet due. Overdue is collected now, by the

@@ -123,7 +123,7 @@ are shown only as context.
    schedule and cost variance, both indices, forecast at completion,
    estimate to complete and variance at completion. Colours follow
    the forecast.
-4. Run `node scripts/earned-value.mjs items.json`: items with weight,
+4. Apply by reading `scripts/earned-value.mjs items.json`: items with weight,
    acceptance state and hours since the preview; it prints the full
    set.
 

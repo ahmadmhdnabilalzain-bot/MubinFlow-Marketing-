@@ -18,7 +18,7 @@ freelance mix, every grade and every cut the agent drafts.
 | Colourist | 5 | 12 | 1 |
 
 ```
-node scripts/signoff-draw.mjs --stage-hours 13 --available 18 \
+scripts/signoff-draw.mjs --stage-hours 13 --available 18 \
   --signoff "freelance sound mixer:8:15" \
   --signoff "agent-drafted cuts:12:10" --signoff "colourist:5:12"
 sign-off draw per week:

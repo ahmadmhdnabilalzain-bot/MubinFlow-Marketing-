@@ -81,7 +81,7 @@ where the fewest people reject the price from either side [S5828].
    are noise.
 3. Drop illogical rows (too cheap above cheap, or expensive below cheap):
    the script does it and reports how many.
-4. Run: `node scripts/price-research.mjs vw survey.csv`; read the range
+4. Apply by reading: `scripts/price-research.mjs vw survey.csv`; read the range
    and note any inversion (marginal cheapness above marginal
    expensiveness means the questions were misread; rerun the wording).
 
@@ -117,7 +117,7 @@ to be confident in [S5826].
    plus 30%, at even steps `[judgment]`.
 2. Ask the follow-on question (higher after yes, lower after no) so each
    respondent's ceiling is found; file `max_price` per respondent.
-3. Run `node scripts/price-research.mjs gg survey.csv --cost N`, with N
+3. Apply by reading `scripts/price-research.mjs gg survey.csv --cost N`, with N
    the sheet cost in the same unit. The script gives demand, revenue and
    profit at each price, and flags a peak at the edge of the tested range
    (extend the range and run again).

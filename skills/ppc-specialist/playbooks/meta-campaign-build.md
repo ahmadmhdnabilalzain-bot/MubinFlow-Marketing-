@@ -216,8 +216,8 @@ permit number, and the QR code where issued, are on file;
 - Naming: [naming conventions](../../measurement/naming-conventions.md);
   campaign name = `utm_campaign`.
 - Before the performance lead's review, write the build as JSON
-  ([template](../templates/campaign-build.md)) and run
-  `node skills/ppc-specialist/scripts/check-meta-build.mjs build.json`.
+  ([template](../templates/campaign-build.md)) and the gate runs
+  `skills/ppc-specialist/scripts/check-meta-build.mjs build.json`.
   Fix every ERROR; justify each WARN in the build. Then the
   performance lead reviews, then [pre-launch](../checklists/pre-launch.md).
 - Upload paused a working day early; review can take longer [S158].

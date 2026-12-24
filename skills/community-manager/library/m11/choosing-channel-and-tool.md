@@ -52,13 +52,13 @@ script from "Run it".
 
 ## Run it
 
-`node skills/community-manager/scripts/channel-chooser.mjs` takes the
+`skills/community-manager/scripts/channel-chooser.mjs` takes the
 five answers as flags and prints a ranked list with the reason for each
 rejected channel. It is a start for the conversation, not a verdict
 [judgment].
 
 ```
-node scripts/channel-chooser.mjs --who many --search yes \
+scripts/channel-chooser.mjs --who many --search yes \
   --private no --fast hours --own yes
 ```
 

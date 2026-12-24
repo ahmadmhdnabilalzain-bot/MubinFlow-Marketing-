@@ -20,7 +20,7 @@ maker's note. Command [S6801] [run here]:
 
     ffprobe -v error -print_format json -show_format -show_streams f.mp4
 
-Pipe it to `node scripts/probe-report.mjs [spec.json]`. The script checks
+No gate runs it. `scripts/probe-report.mjs [spec.json]` checks
 frame rate (constant, and equal to the spec), field order, the four colour
 tags, size, audio rate and the gap between stream durations.
 

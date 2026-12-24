@@ -56,7 +56,7 @@ data, platform audience reports, sales or front-desk conversations.
       likelihood, with a floor so each cell reaches its minimum
       conversions. Write cell size and AED. A cause that cannot
       reach the floor is dropped, not starved.
-   Run it: `node scripts/test-math.mjs odds` and `... cells` (see the
+   Apply by reading: `scripts/test-math.mjs odds` and `... cells` (see the
    top of the script). Done when the ratio, the n check and the cell
    table with AED exist. Worked case:
    [Badiya Tours](../examples/odds-and-reach-badiya-tours.md).
