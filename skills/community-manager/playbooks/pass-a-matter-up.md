@@ -39,7 +39,8 @@ public line is the one the level allows.
    30 minutes at level 3, 15 at level 4. At levels 3 and 4 the client's
    named person gets an app alert and an e-mail at once, again every 15
    minutes until answered; our replies in the thread and the next planned
-   posts wait. If none, go to the next named person and tell the Account
+   posts wait; one holding line may stand, in the client's released
+   wording. If none, go to the next named person and tell the Account
    Manager. Done when a person has
    said "mine".
 7. Do what they ask and nothing else; do not answer for them. Done
@@ -49,8 +50,9 @@ public line is the one the level allows.
 
 ## Decision points
 
-- Out of hours at level 2: wait for the next duty period unless the
-  rules say otherwise; at level 3 and 4, the app alert
+- Level 2 at any hour: hand up at once; the client's own person takes it
+  at their duty start unless the rules say otherwise; at level 3 and 4, the app
+  alert
   and e-mail, never a phone call.
 - Self-harm or a threat to life: level 4 at once. Do not discuss it in
   the thread beyond one line. Where the person may be in danger now, the
@@ -112,5 +114,5 @@ hand-up at random and says whether they could act from it alone.
   the urgent alert. Not the client contact first.
 - Press: nobody outside the chain, Account Manager decides. Not a
   public "no comment".
-- A level 2 at night: next duty period. Not an urgent
-  alert.
+- A level 2 at night: hand up now; the client's person answers at their
+  duty start. Not an urgent alert.

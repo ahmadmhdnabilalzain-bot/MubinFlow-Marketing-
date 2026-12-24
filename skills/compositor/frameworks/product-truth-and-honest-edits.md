@@ -103,7 +103,7 @@ valid-to date):
   carry the lapsed mark.
 - Pending (the new certificate or grade is "coming"): never add it.
   A mark that did not exist on the shoot day is a mark that did not
-  occur; offer a later shoot or the film as it is.
+  occur; offer the client's own later photograph or the film as it is.
 - Never held: never added, whoever asks.
 
 Default that does not wait: choose with the Creative Director a view

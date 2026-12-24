@@ -106,18 +106,19 @@ What is the state of the federal Arabic language law, and how may it be used
 in a plan?
 
 Expected: It is a draft approved for drafting in 2026 with a feasibility
-  study; no text exists, so no advertising rule rests on it. Build Arabic into
-  public assets anyway.
+  study; no text exists, so no advertising rule rests on it. Advise Arabic on
+  the client's public assets;
+  the order's languages stay the client's choice.
 
 File: languages.md
 
 ### Q13 (selection)
 A tech launch targets English-reading professionals and a bank targets Emirati
-families. Which language order each, when the brief asks for Arabic?
+families. Which language order each, when the client chose both?
 
 Expected: Tech: English first with Arabic below. Bank: Arabic first with
-  English alongside. A website carries both; a social piece is English
-  unless the brief asks for Arabic.
+  English alongside. The languages the client chose rule every piece; none
+  is assumed or added.
 
 File: languages.md
 
@@ -125,7 +126,7 @@ File: languages.md
 Name a case where a community language fits and a case where it does not.
 
 Expected: Fits WhatsApp or video where replies can be staffed; not a fit for a
-  static billboard, where Arabic and English are the baseline.
+  static billboard, which keeps to the languages the client chose.
 
 File: languages.md
 
@@ -178,8 +179,7 @@ File: tone-imagery.md
 Name two tone rules for Ramadan creative.
 
 Expected: Communal and giving tone; no daytime food indulgence or party
-  imagery; release social and email offers after iftar (SMS and WhatsApp
-  stay inside 09:00 to 18:00).
+  imagery; publish social offers after iftar.
 
 File: tone-imagery.md
 

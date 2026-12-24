@@ -80,8 +80,8 @@ File: library/w3/playbook-3d-launch-or-story-site.md
 ### Q40 [Expert]
 When is a smooth-scroll library right on a launch site, and when off?
 
-Expected: On when the camera is scroll-driven; off when it is not: it adds
-  weight and can disturb anchor links and keyboard scrolling.
+Expected: Never on: no smooth-scroll library. Native scroll is read,
+  never taken over, and a scroll-driven camera damps its own number.
 File: library/w3/playbook-3d-launch-or-story-site.md
 
 ### Q41 [Selection]

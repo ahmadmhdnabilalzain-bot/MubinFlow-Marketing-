@@ -455,7 +455,7 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-social-sahaab.md",
-   "hash":"06f1c0fb90",
+   "hash":"9b5ac35ee7",
    "tags":[
    "posts","read","bookings","arabic","profile","counts","evidence",
    "grade"
@@ -1187,7 +1187,7 @@
   ]},
   {"file":
    "social-seo.md",
-   "hash":"774e8922e7",
+   "hash":"2e61216510",
    "tags":[
    "terms","post","search","arabic","keyword","caption","ranking",
    "accounts"
@@ -2154,7 +2154,7 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"0061e24b18",
+   "hash":"338a7dead0",
    "tags":[
    "offer","voice","never","price","asks","client","generated","claim"
   ],"sections":[
@@ -2339,9 +2339,9 @@
   ]},
   {"file":
    "inbox-and-dms.md",
-   "hash":"a5d1d05f9e",
+   "hash":"3f85570aab",
    "tags":[
-   "reply","client's","booking","hours","message","person","price",
+   "reply","client's","person","booking","hours","message","price",
    "service"
   ],"sections":[
    [1,1,"Playbook: direct messages: care and selling in the inbox"],
@@ -2433,9 +2433,9 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"a91d3512e3",
+   "hash":"6667963469",
    "tags":[
-   "calendar","slot","post","frameworks","weeks","client","done","first"
+   "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
    [1,1,"Playbook: build the content calendar for an order"],
    [3,2,"Trigger"],

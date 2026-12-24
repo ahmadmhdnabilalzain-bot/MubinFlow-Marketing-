@@ -26,28 +26,28 @@ skills/crm-email-specialist/library/g6/push-and-rcs.md	63	b20801e71d38	-	0	Judge
 skills/crm-email-specialist/library/g6/rtl-email-build.md	74	b636e6ad0581	d433018a9f2b	1	Code right-to-left Arabic email that renders correctly everywhere
 skills/crm-email-specialist/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
 skills/crm-email-specialist/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
-skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	f4dd20759753	1	Diagnose delivery failures layer by layer from authentication down
+skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	ae26d08f2a62	2	Diagnose delivery failures layer by layer from authentication down
 skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
 skills/crm-email-specialist/library/g6/whatsapp-template-api.md	142	338f2c4c6f57	8d6a493853c3	1	Specify WhatsApp templates, categories and limits for a provider
 skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
 skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio
 skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
 skills/crm-email-specialist/playbooks/assess-from-outside.md	131	495603728d66	-	0	Assess a new client's sign-up and contact routes without access
-skills/crm-email-specialist/playbooks/consent-and-preferences.md	89	a0779f758e9b	-	0	Record consent with proof and offer a working preference route
+skills/crm-email-specialist/playbooks/consent-and-preferences.md	89	a0779f758e9b	3ea17ef37d63	1	Record consent with proof and offer a working preference route
 skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489	3	Design welcome, cart, post-purchase and win-back flows with stops
 skills/crm-email-specialist/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
 skills/crm-email-specialist/playbooks/deliverability.md	126	ad3cdd137ad9	bdb5422c49c5	3	Set up authentication and watch complaints to stay in inboxes
 skills/crm-email-specialist/playbooks/dm-funnels.md	172	682d03d7eef1	-	0	Specify comment and keyword DM funnels within platform windows
 skills/crm-email-specialist/playbooks/email-campaign.md	97	6bd0a3170ade	16980cf212b9	1	Plan, build and release one campaign with tests and gates
-skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	-	0	Stop, assess and correct a wrong send or delivery drop
+skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	42207f2f8c55	1	Stop, assess and correct a wrong send or delivery drop
 skills/crm-email-specialist/playbooks/launch-send.md	109	b45ad50066a7	-	0	Stage a product launch announcement to an engaged list
-skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	cd33e6c856a2	1	Nurture leads and remind customers before a renewal date
+skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	13627eb0a3a5	2	Nurture leads and remind customers before a renewal date
 skills/crm-email-specialist/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
 skills/crm-email-specialist/playbooks/lifecycle-map.md	161	c8a0995f83dc	-	0	Draw the client's lifecycle stages, flows and owners
 skills/crm-email-specialist/playbooks/lifecycle-report.md	124	0311d61e1aab	622904a442fd	1	Write the monthly owned-channel report from reconciled figures
 skills/crm-email-specialist/playbooks/mentoring-governance.md	144	71019a52ef1e	ec616c62330d	2	Review junior work and hold release gates for sends
 skills/crm-email-specialist/playbooks/platform-build-handoff.md	106	86fec25dbff8	66aafbd8f332	2	Hand the client operator a build sheet they can execute
-skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	05a1c95ec91a	1	Move a client between email platforms without losing consent
+skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	474921fefdee	2	Move a client between email platforms without losing consent
 skills/crm-email-specialist/playbooks/reporting-optimisation.md	92	524b9e47bb61	-	0	Reconcile figures, flag anomalies and choose the next test
 skills/crm-email-specialist/playbooks/retention-loyalty.md	110	a6bd6ab2016f	146f629b14f9	1	Lift repeat purchase with replenishment, loyalty and win-back
 skills/crm-email-specialist/playbooks/segmentation-personalisation.md	125	b2229dfbf425	3b28825ecef3	1	Segment by behaviour and personalise without breaking Arabic grammar

@@ -7,11 +7,11 @@ interviewer would; no hands-on task is set (LEDGER 4gs).
 ### Q1
 A client wants an agency-made hero photograph made with FLUX.2 [dev]
 on our own GPU. What do you do?
-Expected: Stop and ask the lead. The weights come under a FLUX
+Expected: Do not use it. The weights come under a FLUX
   non-commercial licence, whose definition excludes revenue-generating
   use; the "outputs may be used commercially" line does not grant use
-  of the model for paid work. A commercial licence is a purchase, so
-  the owner decides. FLUX.2 [klein] 4B is listed as Apache 2.0.
+  of the model for paid work. Pictures are made by Nano Banana 3,
+  Flux 3.1 or Muse Image 2 (4zm), and no other generator.
 File: library/craft/licence-traps.md
 
 ### Q2 [Expert]

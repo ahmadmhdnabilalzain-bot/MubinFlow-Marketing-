@@ -22,7 +22,7 @@ proposal, Scope of work.
 
 - Five videos: outside the order; a new order Hessa places and pays first.
   The agent quotes no price (4qq).
-- Arabic subtitles on the posts already in scope: inside this order (4rs).
+- Arabic subtitles on the posts already in scope: inside this order (4rk).
 - Moving the November article by one week to make room: inside this order;
   no new order and no round used.
 

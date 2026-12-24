@@ -44,8 +44,8 @@ right. Delivery: 9:16 and 16:9, social.
   tell the viewer the shot is false.
 - Not a generated background: a warped boat name or flag could pass
   unseen, and it needs a label.
-- Not a reshoot: the light of that hour is the brief; the owner may
-  ask for a second shoot (a decision of the owner).
+- Not new footage: the light of that hour is the brief, and we book
+  no shoot (4so).
 
 ## Gate and hand-in
 

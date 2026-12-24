@@ -555,15 +555,15 @@
   ]},
   {"file":
    "cut-cues-and-carry-over.md",
-   "hash":"bbe94141c8",
+   "hash":"74a74b4d25",
    "tags":[
-   "shots","dust","frame","prompt","cues","first","last","reference"
+   "shots","dust","frame","prompt","cues","first","last","times"
   ],"sections":[
    [1,1,"Cut cues and carry-over elements in a multi-shot prompt"],
-   [14,2,"The method"],
-   [39,2,"Cues that read in the reference"],
-   [52,2,"Carry-over lines (copy and change)"],
-   [59,2,"The trap"]
+   [13,2,"The method"],
+   [38,2,"Cues that read in the reference"],
+   [51,2,"Carry-over lines (copy and change)"],
+   [58,2,"The trap"]
   ]},
   {"file":
    "emirates-dress-settings.md",

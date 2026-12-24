@@ -70,7 +70,8 @@ reachable), so no message was scored. Say so when quoting it.
   over 0.1 per cent: that is audience and frequency.
 - **Authentication repair** fits any 5.x.x rejection or a DMARC
   failure in reports; not a delivered message with a low open rate.
-- **List clean-up and a re-permission ask** fits rising complaints
+- **List clean-up and one "still want this?" mail** (only to people who
+  gave consent; none to the rest) fits rising complaints
   and bounces to unknown users; not a deliverability dip caused by a
   single mis-sent file, which is an incident
   ([containment](../../checklists/incident-containment.md)).

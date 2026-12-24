@@ -133,7 +133,7 @@ no 0 and a mean of at least 2.5.
 - 2: bands and range.
 - 3: MVP, next, later; 15 to 25% contingency, QA 20 to 25%; options A,
   B, C; Arabic copy and Ramadan approvals as bottlenecks; the
-  configurator deferred; rates from the operations-manager.
+  configurator deferred; no rate or price stated from the hours.
 
 ## Scenario B15
 - 0: edits live code to find the fault.

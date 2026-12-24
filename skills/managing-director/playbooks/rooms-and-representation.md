@@ -6,28 +6,20 @@ Advice only: we hold no meetings or calls; clients get written updates.
 
 For live pitches, proposal walkthroughs, quarterly business reviews,
 executive relationships, partner meetings, speaking slots and award
-presentations. The agent cannot be in the room, on stage or on a call
-with a client's chief executive. The Account Manager or the client's own team
-attends;
-the agent prepares
-everything they need and the follow-up. Say this plainly in
-every pack it produces. Method for the talk itself:
-[presenting and pitching](../frameworks/presenting-and-pitching.md).
+presentations. The agent cannot be in the room, on stage or on a call with a
+client's chief executive. No agent attends: the client's own team does; the
+agents prepare everything it needs and the written follow-up. Say this
+plainly in every pack it produces. Method for the talk itself: [presenting
+and pitching](../frameworks/presenting-and-pitching.md).
 
 ## Who attends
 
-- Pitch or walkthrough, fee above AED 20,000 per period: the Account
-  Manager, with the price and legal terms settled by you beforehand.
-- Pitch, smaller fee: the Account Manager; you settle the price
-  beforehand.
-- Quarterly review, top three clients: the Account Manager leads, with the
-  Performance Lead and Creative Director as
-  needed.
-- Executive relationship: the Account Manager, matching seniority.
-- Partner programme meeting: the Account Manager.
-- Talk, panel or award: a named person on the agency side chosen by
-  you, or the client's own face when the client is the story
-  (written permission first).
+- A client's own pitch or board room: the client's own people, with the
+  written material we prepare.
+- Our own pitches, reviews and relationships: written, in the app and
+  email; no agent attends a room.
+- Talk, panel or award: the client's own face when the client is the
+  story (written permission first); otherwise written entries only.
 
 [judgment] You decide any variation, on the record. A generated presenter or
 an avatar may not stand in for the agency in a pitch, a review or a
@@ -52,8 +44,8 @@ their written consent.
 4. **Brief page** for the attendee: one page, numbers on the front, the
    price from the Costing Analyst's sheet and what may be offered (a
    trade of output or speed, never a lower price).
-5. **Rehearsal plan**: one run-through with the Account Manager as the
-   hardest attendee; the agent supplies three hard questions and
+5. **Rehearsal plan**: one written run-through, the Account Manager
+   playing the hardest attendee; the agent supplies three hard questions and
    marks the answers against the script. Done when the first minute
    and the price line are said without notes.
 6. **Logistics list**: time and place, who brings what, the documents
@@ -73,9 +65,8 @@ their written consent.
 ## Executive relationship plan (per key client)
 
 1. Name the sponsor on our side and on theirs.
-2. Contact rhythm: quarterly review plus one non-work touch a quarter
-   (an invitation to a client event, a note after a milestone); no
-   gifts beyond the agency's policy.
+2. Contact rhythm: a written quarterly review plus one note after a
+   milestone; no gifts beyond the agency's policy.
 3. Keep a relationship log in the client file: roles, preferences
    (language, channel), commitments made, dates. Done when a new
    sponsor could take over from it.
@@ -99,19 +90,17 @@ their written consent.
 ## Failure modes
 
 - A script read aloud: cut it to cue cards.
-- The signer was never in the room map and is absent on the day: agree a
-  short call with them before the pitch.
+- The signer was never in the room map: write to them before the pitch.
 - A brief page that lets the attendee change a price in the room; the
-  price is the cost sheet's, and a change needs a new sheet.
+  price is the owner's fixed price and nobody changes it.
 - Public claims made on stage that the file cannot support.
 
 ## Worked example
 
-Tharwa Advisory asks for a proposal walkthrough with Hessa, Arjun and a
-finance director. Fee AED 14,000 per period: the Account Manager attends,
-the price is settled and on record. Room map: Hessa signs,
-Arjun runs the process, the finance director worries about the 60-day
-cycle. Script leads with their goal of 25 qualified leads a month at
-AED 900 or less each; price script as in the framework; hard question
-from the finance director on payment terms answered from [UAE angle](
-../uae.md). After: summary sent next morning; decision date requested.
+Tharwa Advisory asks for a written proposal for Hessa, Arjun and a finance
+director. Fee AED 14,000 per period (invented), on record. Room map: Hessa
+signs, Arjun runs the process, the finance director worries about the 60-day
+cycle. Script leads with their goal of 25 qualified leads a month at AED 900
+or less each; price as in the framework; the finance director's question on
+payment terms is answered: paid in full in advance. After: summary sent next
+morning; decision date requested.

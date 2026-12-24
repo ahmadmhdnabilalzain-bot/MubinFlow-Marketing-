@@ -39760,6 +39760,20 @@
    ]
   },
   {
+   "id": "org/knowledge-pool.json:30039",
+   "file": "org/knowledge-pool.json",
+   "line": 30039,
+   "words": [
+    "\"other price is held data, never quoted to a cli...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:30194",
    "file": "org/knowledge-pool.json",
    "line": 30194,
@@ -50712,8 +50726,8 @@
    "file": "skills/managing-director/checklists/proposal-checks.md",
    "line": 28,
    "words": [
-    "(4qr), never a third; a new direction after the pick is ",
-    "refused:"
+    "(4qr), never a third; after the pick a logo locks at 5 ",
+    "minutes"
    ],
    "kinds": "all",
    "check": "review",
@@ -50804,9 +50818,9 @@
    ]
   },
   {
-   "id": "skills/managing-director/checklists/proposal-pre-release.md:90",
+   "id": "skills/managing-director/checklists/proposal-pre-release.md:91",
    "file": "skills/managing-director/checklists/proposal-pre-release.md",
-   "line": 90,
+   "line": 91,
    "words": [
     "the date it will be ready; do not release a part."
    ],
@@ -51119,9 +51133,9 @@
    ]
   },
   {
-   "id": "skills/marketing-analyst/checklists/review-and-coaching.md:59",
+   "id": "skills/marketing-analyst/checklists/review-and-coaching.md:57",
    "file": "skills/marketing-analyst/checklists/review-and-coaching.md",
-   "line": 59,
+   "line": 57,
    "words": [
     "when an error escapes, never remove one."
    ],
@@ -52241,9 +52255,9 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:17",
+   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:16",
    "file": "skills/ppc-specialist/checklists/rep-meeting-brief.md",
-   "line": 17,
+   "line": 16,
    "words": [
     "step on it only if it passes our test."
    ],
@@ -52256,9 +52270,9 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:22",
+   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:21",
    "file": "skills/ppc-specialist/checklists/rep-meeting-brief.md",
-   "line": 22,
+   "line": 21,
    "words": [
     "never an estimate."
    ],
@@ -52271,9 +52285,9 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:26",
+   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:25",
    "file": "skills/ppc-specialist/checklists/rep-meeting-brief.md",
-   "line": 26,
+   "line": 25,
    "words": [
     "- The rep never briefs the client alone; the account ",
     "manager owns that."
@@ -52287,9 +52301,9 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:69",
+   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:68",
    "file": "skills/ppc-specialist/checklists/rep-meeting-brief.md",
-   "line": 69,
+   "line": 68,
    "words": [
     "([testing](../playbooks/testing.md)); never this month ",
     "against last."
@@ -52303,9 +52317,9 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:70",
+   "id": "skills/ppc-specialist/checklists/rep-meeting-brief.md:69",
    "file": "skills/ppc-specialist/checklists/rep-meeting-brief.md",
-   "line": 70,
+   "line": 69,
    "words": [
     "- Exposure: at most 10 to 15% of the channel budget with a ",
     "stop-loss"

@@ -48,7 +48,8 @@ the voice lines, the reply history of this person.
   approved holding line from
   [holding lines](../frameworks/holding-lines.md) and the client's phone
   number;
-  the full reply waits for the Arabic Editor
+  the full reply goes once the Arabic Editor has passed it and the client
+  has released it, at any hour
   ([Arabic, English, mixed](../frameworks/arabic-english-mixed.md)).
   Asked who reads the Arabic: "Who reads the Arabic" in the same file.
 

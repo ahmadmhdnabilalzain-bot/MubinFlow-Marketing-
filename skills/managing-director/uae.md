@@ -65,8 +65,8 @@ are in [compliance](../compliance/SKILL.md).
   periods ending on or before 31 December 2029 [S34]. A qualifying free
   zone person gets 0% only on qualifying income [S32].
 - Return and payment: nine months after the end of the period [S59].
-- Pricing consequence: price on a pre-tax margin; do not assume a free
-  zone licence means 0% tax on mainland-client revenue.
+- Margin reading: it is pre-tax; do not assume a free zone licence means
+  0% tax on mainland-client revenue. The price itself is the owner's.
 
 ## Payment and contracting
 

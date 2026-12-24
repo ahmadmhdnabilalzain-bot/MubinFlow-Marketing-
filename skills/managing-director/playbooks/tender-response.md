@@ -19,8 +19,8 @@ the scope as written, [pitch qualification](
    weights and every term that moves money or liability. Done when one
    page holds them.
 2. **Obey the contact rule.** Where procurement is the only permitted
-   contact, every question, courtesy call and introduction goes
-   through it. Contact with anyone else, even a friendly one, can
+   contact, every question and introduction goes through it, in
+   writing. Contact with anyone else, even a friendly one, can
    disqualify the bid. Do not ask anyone's network to "put a word
    in". Done when the log shows procurement as the only recipient.
 3. **Qualify on the invitation as written.** Run the eight gates. A
@@ -30,13 +30,13 @@ the scope as written, [pitch qualification](
 4. **Read the scoring as a price list.** A weight is what the buyer
    will pay for. Work out what each point costs you:
    - Fee 40%: usually scored against the lowest bid or the incumbent.
-     Take your fee from the owner (no price: the owner sets it) and
-     the fee a rival could charge. If the gap is the price, accept the lost
-     points; never cut it.
+     Your fee is the owner's fixed price (none held: the owner sets
+     it); note what a rival could charge. If the gap is the price,
+     accept the lost points; never cut it.
    - Creative spec 30%: unpaid spec is refused (step 6).
    - Team and references 30%: win these; they cost no margin.
    Done when each weighted line shows the points you expect and why.
-5. **Price from the sheet, then test the invitation's own fee form.**
+5. **Take the price, then test the invitation's own fee form.**
    The owner's fixed price, per period and per
    year. If the buyer asks for a percentage of media, show your fee as
    a percentage of media beside theirs: fee over media. Then show the
@@ -44,7 +44,7 @@ the scope as written, [pitch qualification](
    fee. You never match it; the price stays the owner's fixed price. Done when
    the four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
-   (a) a method and credentials session, free, with no ideas shown;
+   (a) a written method and credentials note, free, with no ideas shown;
    (b) a paid pitch, priced at the owner's fixed price and paid in advance.
    No paid diagnostic is sold. Ideas stay the agency's until paid. Done
    when the reply says so in one sentence (see Paid-pitch terms below).
@@ -60,10 +60,9 @@ the scope as written, [pitch qualification](
    four-line decision record. You do not submit; the client's own
    portal or signer does. Done when the record has the decision and the
    deadline.
-10. **Prepare the oral round.** The Account Manager attends; the agent briefs
-    them and cannot be in the room ([rooms](
-    rooms-and-representation.md)). Done when the brief is filed a day
-    ahead.
+10. **Answer an oral round in writing.** No agent attends a room or call
+    ([rooms](rooms-and-representation.md)); where an oral round is
+    mandatory, say so and offer written answers, or decline with a reason.
 
 ## Clarification letter, in six lines
 
@@ -84,7 +83,7 @@ the scope as written, [pitch qualification](
 - The work stays the agency's property until paid; on payment the
   buyer receives a licence for the work as shown, not the thinking.
 - No more than three routes, no scripts or storyboards beyond the
-  fee's hours, one presentation, no hand-over of files.
+  fee's hours, one written presentation, no hand-over of files.
 - The ANA and 4As pitching principles say spec work should be paid
   or limited [S1]; cite them once, politely.
 
@@ -140,4 +139,4 @@ Decide the response before writing it [judgment].
   decide.
 - The decline carries an alternative: a smaller lot, a later start,
   or a named partner. Never a bare no (4gi).
-- Trap: pricing from the tender's budget line. Price from the sheet.
+- Trap: pricing from the tender's budget line; the price is the owner's.

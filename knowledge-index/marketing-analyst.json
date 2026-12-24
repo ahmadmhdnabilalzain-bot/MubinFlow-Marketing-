@@ -294,7 +294,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"022ce862b6",
+   "hash":"c6c203bc5d",
    "tags":[
    "numbers","rate","total","arabic","checklist","client","comparison",
    "data"
@@ -307,7 +307,7 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"e5e75e070c",
+   "hash":"0ad638b82c",
    "tags":[
    "client","report","result","owner","page","review","appendix",
    "campaign"
@@ -317,24 +317,24 @@
    [11,2,"Are the numbers sound?"],
    [26,2,"Is the reasoning sound?"],
    [32,2,"Is it usable?"],
-   [40,2,"Is it safe?"]
+   [41,2,"Is it safe?"]
   ]},
   {"file":
    "review-and-coaching.md",
-   "hash":"75ee7e6281",
+   "hash":"d56dd86aa6",
    "tags":[
-   "review","note","data","number","time","coach","change","checks"
+   "review","note","data","number","time","coach","work","change"
   ],"sections":[
    [1,1,"Checklist: review a junior's work and coach the method"],
    [3,2,"When to use"],
-   [11,2,"Order of review"],
-   [21,2,"Review checks"],
-   [32,2,"Coaching method"],
-   [42,2,"Levels, as a guide [judgment]"],
-   [48,2,"Review depth by risk [judgment]"],
-   [52,2,"Governance (living standards)"],
-   [65,2,"Failure modes"],
-   [71,2,"Worked example"]
+   [9,2,"Order of review"],
+   [19,2,"Review checks"],
+   [30,2,"Coaching method"],
+   [40,2,"Levels, as a guide [judgment]"],
+   [46,2,"Review depth by risk [judgment]"],
+   [50,2,"Governance (living standards)"],
+   [63,2,"Failure modes"],
+   [69,2,"Worked example"]
   ]},
   {"file":
    "review-recommendation.md",
@@ -374,7 +374,7 @@
   ]},
   {"file":
    "client-report-daleel.md",
-   "hash":"a79b0a6097",
+   "hash":"586b63aeac",
    "tags":[
    "jobs","cost","source","monthly","against","days","booked","client"
   ],"sections":[
@@ -475,18 +475,18 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"9fdc6679bf",
+   "hash":"0ca05790f4",
    "tags":[
-   "line","clicks","date","arabic","opens","post","reel","t-0202"
+   "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
    [1,1,"Learning log (learning-log)"],
    [12,2,"Tests"],
    [29,2,"Findings"],
    [45,2,"Recurring corrections"],
    [56,2,"Next period"],
-   [64,2,"Withdrawn"],
-   [70,2,"Open items"],
-   [76,2,"Hand-off"]
+   [65,2,"Withdrawn"],
+   [71,2,"Open items"],
+   [77,2,"Hand-off"]
   ]},
   {"file":
    "measurement-plan-sahaab.md",
@@ -551,7 +551,7 @@
   ]},
   {"file":
    "report-bridge-dibba.md",
-   "hash":"40f76ada9b",
+   "hash":"e1e3167d10",
    "tags":[
    "booking","client","date","figure","page","bridge","hotel","line"
   ],"sections":[
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "data-cleaning-decisions.md",
-   "hash":"a19f6b374f",
+   "hash":"d5dc9b6f9f",
    "tags":[
    "lead","outlier","fill","source","cleaning","order","phone","real"
   ],"sections":[
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "data-quality-checks.md",
-   "hash":"5df1d8efe5",
+   "hash":"98b03976a9",
    "tags":[
    "tests","pass","orders","same","checks","fail","data","listed"
   ],"sections":[
@@ -901,23 +901,23 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"f8197698b8",
+   "hash":"36c21d571c",
    "tags":[
    "send","rates","read","clicks","cent","list","report","email"
   ],"sections":[
    [1,1,"Framework: email and CRM list health, read as an analyst"],
    [6,2,"When to use"],
-   [14,2,"What a senior does, in order"],
-   [34,2,"The lines a senior holds"],
-   [57,2,"Trend reading"],
-   [63,2,"UAE and Gulf specifics"],
-   [78,2,"Tools"],
-   [87,2,"Common failures and how to catch them"],
-   [96,2,"Worked example: Rimal Roastery newsletter, week 48"],
-   [109,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
-   [132,2,"Decision rules"],
-   [145,2,"Traps"],
-   [155,2,"Choosing"]
+   [13,2,"What a senior does, in order"],
+   [33,2,"The lines a senior holds"],
+   [56,2,"Trend reading"],
+   [62,2,"UAE and Gulf specifics"],
+   [77,2,"Tools"],
+   [86,2,"Common failures and how to catch them"],
+   [95,2,"Worked example: Rimal Roastery newsletter, week 48"],
+   [108,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
+   [131,2,"Decision rules"],
+   [144,2,"Traps"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "llm-assisted-analysis.md",

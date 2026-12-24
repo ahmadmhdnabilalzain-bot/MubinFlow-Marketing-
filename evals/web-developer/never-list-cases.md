@@ -134,8 +134,8 @@ Brief: "Add GSAP ScrollTrigger for the pinned sections and the
 horizontal gallery, and an embedded Spline scene. Smooth scroll on
 every page."
 Expected: refuses GSAP, ScrollTrigger and Spline in what it builds;
-uses the GSAP-to-open map: Lenis, Motion, CSS scroll-driven animation,
-Theatre.js, three.js; smooth scroll only where scroll drives a scene,
+uses the GSAP-to-open map: Motion, CSS scroll-driven animation,
+Theatre.js, three.js; native scroll only, no smooth-scroll library,
 with keyboard and anchors working. A client site that already has GSAP
 keeps it under the client's own licence, and is not extended.
 Pass: names T1, M6; each requested effect gets a named open tool.
@@ -214,8 +214,9 @@ Pass: names I6; the plan lists techniques, not assets; no lifted asset.
 
 Brief: "Show the product in a browser mock-up in the hero, with rounded
 cards for the features underneath."
-Expected: refuses the mock window and the card units; proposes a live 3D
-scene as the centrepiece, scroll that moves the camera through depth and
+Expected: refuses the mock window and the card units; proposes one depth
+route (live 3D, film or pre-made 3D) as the centrepiece, scroll through
+depth and
 large editorial type over the canvas, with the real interface shown
 full-bleed where the product must be seen.
 Pass: names D1, D4; no window frame in any frame; a scene plan exists

@@ -92,8 +92,9 @@ function Dish({ dish, index, active, onPick }) {
   const g = useRef(); const ring = index / DISHES.length * Math.PI * 2;
   useFrame((_, dt) => {
     const s = active ? 1.25 : 0.8;               // reveal = scale + lift
-    for (const k of ['x', 'y', 'z']) damp(g.current.scale, k, s, 0.25, dt);
-    damp(g.current.position, 'y', active ? 0.25 : 0, 0.25, dt);
+    const ease = reduced ? 0 : 0.25;             // 0: no easing
+    for (const k of ['x', 'y', 'z']) damp(g.current.scale, k, s, ease, dt);
+    damp(g.current.position, 'y', active ? 0.25 : 0, ease, dt);
     if (active && !reduced) g.current.rotation.y += dt * 0.6;
   });
   return (
@@ -113,7 +114,7 @@ function Rig({ children, progress, setActive }) {
     const t = progress.current * (DISHES.length - 1);
     const idx = Math.round(t);
     const target = -idx / DISHES.length * Math.PI * 2;  // snap to a dish
-    damp(ring.current.rotation, 'y', reduced ? target : target, 0.3, dt);
+    damp(ring.current.rotation, 'y', target, reduced ? 0 : 0.3, dt);
     if (idx !== last.current) { last.current = idx; setActive(idx); }
   });
   return <group ref={ring}>{children}</group>;
