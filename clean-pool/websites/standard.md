@@ -8,18 +8,18 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 <!-- computed: node tools/clean-pool-finder.mjs write -->
 | What, figure | Cases | Low | Middle | High |
 |---|---|---|---|---|
-| Loader, timed* | 13 | 1.8 igloo-inc | 5 | 31 kpr |
-| Loader, study* | 5 | 2 cartier-watches-and-wonders | 3.7 | 14 artis-milky-way |
-| Page change, timed* | 12 | 0.45 on-energy | 1.4 | 4.5 zentry |
-| Page change, study* | 3 | 0.6 floema | 2.6 | 4.5 autopilot |
-| Scene change, timed | 37 | 0.2 lightship | 1.9 | 5.5 igloo-inc |
-| Scene change, study* | 3 | 0.5 vibrant-wellness | 1.3 | 1.9 monet-100 |
-| Hover, timed* | 7 | 0.07 lightship | 0.3 | 0.75 pebble |
-| Hover, study* | 12 | 0.1 floema | 0.35 | 1.5 landonorris |
-| Text in, timed | 30 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
-| Text in, study* | 7 | 0.1 zentry | 0.4 | 1.4 star-atlas |
-| Menu, timed* | 14 | 0.2 rivian | 0.45 | 1.8 pendereckis-garden |
-| Menu, study* | 9 | 0.25 seed | 0.5 | 1.1 montfort |
+| Loader, timed* | 12 | 1.8 igloo-inc | 3.8 | 31 kpr |
+| Loader, study* | 6 | 2 cartier-watches-and-wonders | 6.1 | 15 hanwha-ocean |
+| Page change, timed* | 11 | 0.75 kombu | 1.6 | 4.5 zentry |
+| Page change, study* | 4 | 0.45 on-energy | 1.85 | 4.5 autopilot |
+| Scene change, timed | 40 | 0.5 google-cloud-healthcare | 1.9 | 5.5 igloo-inc |
+| Scene change, study* | 4 | 0.2 lightship | 0.6 | 2 terminal-industries |
+| Hover, timed* | 4 | 0.1 bennos-light | 0.28 | 0.75 pebble |
+| Hover, study* | 13 | 0.07 lightship | 0.35 | 1.5 landonorris |
+| Text in, timed | 31 | 0.3 google-cloud-healthcare | 0.85 | 5 igloo-inc |
+| Text in, study* | 8 | 0.15 zettajoule | 0.65 | 2.8 forge-automotive |
+| Menu, timed* | 11 | 0.3 hubtown | 0.7 | 1.8 pendereckis-garden |
+| Menu, study* | 12 | 0.2 rivian | 0.4 | 1.1 montfort |
 
 - 54 cases. Product or subject on the first screen: 33.
 - Ground: dark 15, light 18, both 21.
@@ -28,8 +28,13 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 - One idea to a screen, said outright: 12 (the rest do not say).
 - Desktop load, MB, 45 cases: 0.7 (forge-automotive), 8, 59
   (cartier-watches-and-wonders).
-- First picture, seconds, 25 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
-- Type sizes: held back while the cases are measured again.
+- First picture, seconds, 23 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- Largest capitals named, height at 1920 wide, px, 25 cases: 45
+  (cartier-watches-and-wonders), 100, 210 (bennos-light).
+- Largest type size named, at 1920 wide, px, 14 cases: 35
+  (sea-shepherd-no-fishing-net), 60.5, 260 (casa-momo).
+- Body or small text named, at 1920 wide, px, 28 cases: 12 (general-fusion), 18,
+  36 (casa-momo).
 - In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
   purple gradient, stock photo, pop-up, drop shadow.
 <!-- end computed -->

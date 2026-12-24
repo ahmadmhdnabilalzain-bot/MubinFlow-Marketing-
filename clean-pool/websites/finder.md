@@ -117,7 +117,7 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Camera dives between rooms | kriss-ai | about 2.3 s | 19-24 |
 | Scroll pulls up through cloud | montfort | about 3 s | 13-18 |
 | Cloud hides the change | igloo-inc | 4.8 s | 11-16 |
-| Window grows to full | rivian | about 7 s | 17-22 |
+| Window grows to full | rivian | about 2.5 s of hand | 17-22 |
 | Object turned by hand | dior-dioriviera | half turn 1.2 s | 6, 10 |
 | One mark travels | bbf | about 2.5 s | 25-28 |
 | Cut by light | m2-clinic | about 0.9 s | 11-16 |
@@ -130,10 +130,10 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Name draws itself | everswap | 2.1 s | 12-17 |
 | Mark breaks to shards | kpr | 0.75 s | 13-18 |
 | Pointer paints a print | dior-dioriviera | about 1.5 s | 23-28 |
-| Card grows to full screen | oryzo | about 1.5 s | 25-30 |
-| Sheet rises, words darken | on-energy | about 2.4 s | 13-18 |
+| Card grows to full screen | oryzo | about 1 s of walk | 25-30 |
+| Sheet rises, words darken | on-energy | about 2.2 s | 13-18 |
 | One push, next room | cartier-watches-and-wonders | 1.4 to 2 s | 19-24 |
-| Real second state on a tap | lightship | 1 s move | 17-22 |
+| Real second state on a tap | lightship | 0.8 s move | 17-22 |
 | Depth from a flat photograph | autopilot | 2.8 s | 19-24 |
 | Archive beside a speaker | bennos-light | 1.2 s | 25-30 |
 | Swap the object in the scene | gucci-dive | about 0.4 s | 13-18 |

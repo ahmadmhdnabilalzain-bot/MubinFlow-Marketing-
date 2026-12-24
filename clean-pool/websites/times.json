@@ -63,8 +63,8 @@
                       "text": ["Headline letters"]
                      },
  "floema": {
-            "page": ["Home to products", "Product page"], "hover": ["Nav pill"],
-            "menu": ["Phone menu"]
+            "page": ["Home to products", "Product page"],
+            "scene": ["Material change"]
            },
  "forge-automotive": {
                       "page": ["Page from menu"],
@@ -72,7 +72,10 @@
                       "hover": ["Menu word rolls"],
                       "text": ["Home words arrive"], "menu": ["Menu opens"]
                      },
- "general-fusion": {"scene": ["Plant to city"], "text": ["Headline words"]},
+ "general-fusion": {
+                    "scene": ["Plant to city", "Blueprint flip"],
+                    "text": ["Headline words"]
+                   },
  "good-meat": {
                "page": ["Page change"], "hover": ["Menu word turns"],
                "menu": ["Menu open"]
@@ -126,9 +129,8 @@
  "messenger-abeto": {"scene": ["Slanted sheet"], "text": ["Letters tumble"]},
  "moncler-mondogenius": {"scene": ["Slanted wipe"]},
  "monet-100": {
-               "scene": ["Film to gallery", "Walk to painting"],
-               "hover": ["ENTER hover"],
-               "text": ["Narration words", "Texts sharpen"]
+               "scene": ["Push to film", "Walk to painting"],
+               "text": ["Texts sharpen", "Statement builds"]
               },
  "montfort": {
               "loader": ["Blank to picture"],
@@ -138,8 +140,9 @@
              },
  "navigate": {"scene": ["Leap to landing"], "text": ["Claim fade"]},
  "on-energy": {
-               "page": ["Page to black"], "text": ["Headline wipe"],
-               "menu": ["Menu items"]
+               "page": ["Page to black"],
+               "text": ["Headline wipe", "Statement darkens"],
+               "menu": ["Menu items"], "scene": ["Yellow sheet rises"]
               },
  "oryzo": {"scene": ["Film card wipe"], "hover": ["Link hover"]},
  "pebble": {"hover": ["Header pill", "Card widens"], "text": ["Words fade"]},
@@ -152,8 +155,8 @@
               "menu": ["Menu panel", "Phone menu"]
              },
  "rivian": {
-            "scene": ["Slide wipe", "Car turns"], "text": ["Name fades"],
-            "menu": ["Menu panel", "Phone menu"]
+            "scene": ["Slide wipe", "Car turns", "R2 windows"],
+            "text": ["Name fades"], "menu": ["Menu panel", "Phone menu"]
            },
  "rspca-animal-futures": {
                           "scene": ["Island flip", "Into world view"],
@@ -180,7 +183,7 @@
                },
  "terminal-industries": {
                          "page": ["Page change"], "scene": ["Fast rewind"],
-                         "menu": ["Menu panel"]
+                         "menu": ["Menu panel"], "text": ["Name grows"]
                         },
  "tracing-art": {
                  "loader": ["Wordmark"], "scene": ["Rings regroup"],
@@ -198,6 +201,6 @@
            },
  "zettajoule": {
                 "loader": ["Arrival sheet"], "page": ["Page wipe"],
-                "text": ["Link letters"]
+                "text": ["Link letters", "Headline fade"]
                }
 }
