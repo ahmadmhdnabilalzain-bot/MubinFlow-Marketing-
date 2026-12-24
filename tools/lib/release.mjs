@@ -9,6 +9,9 @@ import path from 'node:path';
 import { makePreview, readMark, visibleLayer, ID_LENGTH }
   from './watermark.mjs';
 
+// The checks of org/release-policy.json and the words they share.
+export * from './release-policy.mjs';
+
 /** Whether the clean original may leave. Our own site needs no mark. Any
  * fact that is not exactly true counts as not so. */
 export const mayGoClean = ({ approved, paid, own } = {}) =>
