@@ -34,8 +34,8 @@ requirements.
    data [S13]. Rule: supply the flavour the printer names [judgment].
    Decision rule: ask the printer first; when the printer is silent
    by the deadline, send CMYK PDF/X-3 from our kit, fonts embedded,
-   with the printer's profile and the values on this page, and say
-   so in the cover note. Send X-4 or X-1a only when the printer asks.
+   printer's profile, and say so in the cover note. X-4 or X-1a only
+   when the printer asks.
    Failure sign: muddy or fuzzy small text, which points to
    RGB-to-CMYK conversion or transparency flattening done by the RIP.
 8. Proof: ask for a digital proof for any colour-critical brand job.
@@ -66,11 +66,8 @@ uae-media-buying `public-space-rules.md`.
 - Total ink limit: keep below the profile's total area coverage (300%
   is a common ceiling for coated stock [S8]); rich black as
   60/40/40/100 is a common working value [judgment].
-Ask the printer which profile before converting. If no answer comes,
-use PSO Coated v3 (FOGRA51) for coated stock and PSO Uncoated v3
-(FOGRA52) for uncoated, a laminated job takes the matching set, and
-an unknown stock gets no conversion; total ink on unknown paper is
-240 per cent. Note it.
+Ask which profile. No answer: PSO Coated v3 (FOGRA51) coated, PSO
+Uncoated v3 (FOGRA52); laminated: matching set; unknown: unconverted, 240%.
 
 ## Worked mini-example
 

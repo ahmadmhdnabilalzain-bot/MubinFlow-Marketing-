@@ -21,7 +21,8 @@ When you need X, read from the line of Y:
   batch conversion.
 - Neither is a layout tool; type is for captions and effects, not
   paragraphs (`long-documents.md`).
-- Paid replacement: Adobe Photoshop, Affinity Photo: needs the owner.
+- Paid replacement: Adobe Photoshop: needs the owner. Affinity is free
+  (needs a free Canva account).
 
 ## Colour
 
