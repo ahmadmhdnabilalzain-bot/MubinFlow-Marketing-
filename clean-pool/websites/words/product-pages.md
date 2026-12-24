@@ -2,6 +2,33 @@
 
 Every press into a product lands on its own page (R18).
 
+## The order of the page (the owner's rule, not yet tried)
+
+Answer the buyer's unspoken questions in this order, pictures and words
+together. The order is the rule; give each stage the form its own idea
+calls for, so that two pages never match with the words swapped.
+
+1. Orientation: "What is this, and who is it for?" One system, understood
+   in under three seconds.
+2. Core value: "How does this help me reach my main goal or make money?"
+   What goes in, what is done, what comes out.
+3. Friction removed: "How does this end my most tiresome daily task?"
+4. Control: "Will I see and control everything as we grow?" Status, dates,
+   who is on it.
+5. Trust: "Can I trust it with my money, data or name?" Checks, matching,
+   permissions, the record of who did what.
+
+- One job a picture or screen; crop close; two callouts at most.
+- Follow one person or deal across the stages. If the real material
+  cannot, say so; invent none.
+- Outcomes before administration.
+- A stage with no real feature behind it says so to the writer's lead and
+  is left out. A simulated feature promises no working result.
+- Trust shows what the product does: no claim of compliance, certification
+  or a regulator.
+
+## The blocks
+
 | Block | Says | Weak | Mended |
 |---|---|---|---|
 | name | buyer's word | "Premium Solution" | "Split AC deep clean" |

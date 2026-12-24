@@ -3014,20 +3014,18 @@
   },
   {
    "path": "clean-pool/websites/words/product-pages.md",
-   "sha256": "049171549aebca87667af53a61c42b206879817672ae02455ea88a437bd09ed5",
+   "sha256": "6975671f4537012f1f5c69adb3f0ed24f948ac5fe0f6dfc7e0c5c825b4cacccc",
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": {
-    "out": "docs/verification/clean-pool/make-words-sources.md",
-    "commit": "9487e970594a296981b690f86848afe1031bcd8b",
-    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
-   },
+   "tried": null,
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "16ffefb3c7d0d9a5e2ede5a9a91d1fe7736f1017f7693254ca740ed90ebac9b7"
+   ],
    "date": "2026-12-24",
-   "runSha": "16ffefb3c7d0d9a5e2ede5a9a91d1fe7736f1017f7693254ca740ed90ebac9b7",
+   "runSha": "",
    "outSha": ""
   },
   {
