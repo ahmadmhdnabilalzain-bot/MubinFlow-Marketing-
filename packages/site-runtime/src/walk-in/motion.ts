@@ -46,7 +46,9 @@ function pose(l: Leaf, up: number, fold: number): void {
   const hinge = new Vector3(...l.surface.right)
     .multiplyScalar(-side * l.surface.width / 2);
   const swung = hinge.clone().applyAxisAngle(UP, -turn);
+  // and steps outward, so its inner edge never slides behind the middle
   l.group.position.copy(l.home).add(hinge).sub(swung)
+    .add(new Vector3(side * Math.max(0, up) * l.surface.width * 0.09, 0, 0))
     .addScaledVector(new Vector3(...l.surface.normal),
       up * l.surface.width * 0.08);
   l.group.quaternion.setFromAxisAngle(UP, spin).multiply(l.turned);
