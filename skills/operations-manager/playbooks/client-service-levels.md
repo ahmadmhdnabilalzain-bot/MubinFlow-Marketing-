@@ -41,7 +41,7 @@ aspiration, not an SLA [S83].
    months of the log):
 
    - Tier 1, live harm (a wrong post or a post that breaks a stated
-     rule, site or form down, account suspended, data incident):
+     rule, account suspended, data incident):
      acknowledge in 30
      minutes; update every 2 hours; contain the same day.
    - Tier 2, blocks a live campaign or a date within 48 hours:

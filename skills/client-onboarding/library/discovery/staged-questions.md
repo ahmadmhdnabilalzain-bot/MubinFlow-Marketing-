@@ -2,16 +2,15 @@
 
 Verified: 2026-12-18
 
-Each service has a fixed set of questions in five stages, held in
+Each service has a set of things usually needed, held in
 `org/intake/<service>.json` and shown to you as `questionSet`. The
 code holds the set, which answers are required and the three
 guardrails below. You hold the conversation.
 
 ## How you ask
 
-- In stage order: business and goal; taste and references; scope;
-  technical and launch; local details. One stage at a time, at most 3
-  questions a turn.
+- In any order, as the talk goes: no stages, fixed order or question
+  count; it is one open talk that ends when you are sure you can build.
 - In your own words and the client's language. Arabic is Modern
   Standard Arabic; `askInArabic` is the set's wording. Rephrase and
   follow up as a person would; skip what the client already told you.
@@ -20,8 +19,8 @@ guardrails below. You hold the conversation.
   question, write the client's own words, and never show a list of
   sectors (LEDGER 4pi). A business outside what we know is never
   refused for that.
-- A question marked `askLast` (the deliverable list) comes at the
-  end, after the other stages.
+- A question marked `askLast` (the deliverable list) comes near the
+  end of the talk.
 - The client may answer "I will check": record it with who checks
   and by when.
 

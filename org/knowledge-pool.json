@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15668857
+   "bytes": 15668812
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198296
+   "bytes": 11198251
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12878585
+   "bytes": 12878540
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13840862
+   "bytes": 13840816
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11234319
+   "bytes": 11232249
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129393
+   "bytes": 6127001
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10511213
+   "bytes": 10508755
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6569922
+   "bytes": 6567530
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154581
+   "bytes": 11152155
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10151630
+   "bytes": 10149238
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430542
+   "bytes": 430419
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233632
+   "bytes": 233603
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378649
+   "bytes": 378547
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148283
+   "bytes": 148254
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308290
+   "bytes": 308265
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259722
+   "bytes": 259693
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5427919
+   "bytes": 5427874
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490460
+   "bytes": 4490415
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1526434
+   "bytes": 1526451
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410179
+   "bytes": 1410196
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1513718
+   "bytes": 1513735
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456877
+   "bytes": 1456894
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1560654
+   "bytes": 1560671
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1486519
+   "bytes": 1486536
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -12871,23 +12871,23 @@
      "escalation-talks.md": [
       "Playbook: escalate and hold difficult conversat...",
       "We hold no meetings, calls or visits with clien...",
-      "3f9508c106b4f87b",
+      "a3c4d6a011a3ed1c",
       "craft",
-      11414
+      11403
      ],
      "feedback-rounds.md": [
       "Playbook: handle feedback and revision rounds",
       "A client reacts to a deliverable in any form: c...",
-      "ebfea1b4a59b0adb",
+      "9ace65035d9c1bee",
       "craft",
-      7712
+      7723
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
       "Verified: 2026-12-13. Trigger: a client comes f...",
-      "1d690f581b64ce6e",
+      "61bfce87084d3b29",
       "craft",
-      4421
+      4436
      ],
      "integrated-campaign.md": [
       "Playbook: oversee an integrated campaign",
@@ -12906,9 +12906,9 @@
      "offboarding.md": [
       "Playbook: pause, cancel and offboard a client",
       "We hold no meetings, calls or visits with clien...",
-      "86086e1c167abef6",
+      "c2d9203273539a93",
       "craft",
-      6557
+      6539
      ],
      "partnerships-and-sponsorship.md": [
       "Playbook: sponsorship and government programmes",
@@ -12927,23 +12927,23 @@
      "present-strategy.md": [
       "Playbook: present a strategy or body of work an...",
       "We present nothing live: the plan goes to the c...",
-      "3efb69e2005e142c",
+      "bd7ea45f7c2b4b3f",
       "craft",
-      5580
+      5531
      ],
      "present-the-plan-and-field-work.md": [
       "Playbook: present the plan and the field work t...",
       "Advice only: not a service we sell (we sell no...",
-      "11495f1070382819",
+      "89c70a32f1650656",
       "craft",
-      3146
+      2928
      ],
      "preview-clock.md": [
       "Playbook: the preview clock",
       "A piece is due; a preview is out, a client has...",
-      "bc76f8a7fc2132c9",
+      "9fcf10c7bb784c95",
       "craft",
-      6119
+      6018
      ],
      "production-handover.md": [
       "Playbook: production hand-over and asset delivery",
@@ -12955,9 +12955,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "c1d24d0a94a7a624",
+      "5c83009e827ff1cd",
       "craft",
-      14974
+      15051
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -12969,16 +12969,16 @@
      "request-to-brief.md": [
       "Playbook: turn a client request into an interna...",
       "We hold no meetings, calls or visits with clien...",
-      "8deb6e7f66d511b5",
+      "90e1900e644a5d92",
       "craft",
-      5522
+      5491
      ],
      "roster-review.md": [
       "Playbook: roster review and a new sponsor's fir...",
       "Advice only: we hold no meetings or calls with...",
-      "efb0ff834e74c699",
+      "650991939aa8d661",
       "craft",
-      3810
+      3787
      ],
      "scope-change.md": [
       "Playbook: control scope and change",
@@ -12990,9 +12990,9 @@
      "standalone-service-orders.md": [
       "Playbook: standalone service orders",
       "A client asks for a website, a logo or a compan...",
-      "c5b27c9f40a1fecb",
+      "74ab1f5339698ff4",
       "order-steps",
-      3193
+      3220
      ],
      "team-leadership.md": [
       "Playbook: lead and mentor the account team",
@@ -13004,9 +13004,9 @@
      "weekly-meeting.md": [
       "Playbook: write the weekly update",
       "The standing weekly slot (same day and time) or...",
-      "c52b9a640292dc08",
+      "f43cc280502f9f3c",
       "craft",
-      3770
+      3757
      ]
     },
     "sources.md": [
@@ -13027,9 +13027,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "cd445bb54efc4a2a",
+      "ee2643459945c0db",
       "craft",
-      6255
+      6337
      ],
      "client-update.md": [
       "Template: client-update",
@@ -13069,9 +13069,9 @@
      "work-request.md": [
       "Template: work-request",
       "A client request turned into an internal brief,...",
-      "f59c2f3abfcf9af5",
+      "e9681a68a1a22cc4",
       "order-steps",
-      2327
+      2324
      ]
     },
     "tools.md": [
@@ -15588,17 +15588,17 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "daedaaa1acc2c207",
+     "ee46a16c1a96dc15",
      "craft",
-     13590
+     13599
     ],
     "checklists": {
      "onboarding-metrics.md": [
       "Checklist: onboarding metrics, service levels a...",
       "Verified: 2026-12-10. Use to run onboarding as...",
-      "1973bb9bb1c36260",
+      "6b315fc47ebdc7c0",
       "review-bar",
-      4619
+      4616
      ],
      "pre-handoff.md": [
       "Checklist: pre-handoff",
@@ -15610,9 +15610,9 @@
      "signoff-review.md": [
       "Checklist: sign-off review for the account manager",
       "For the account manager reviewing `client-brief...",
-      "7815e1e9b9ac26d5",
+      "84b6f80ef730cba2",
       "review-bar",
-      2354
+      2366
      ],
      "tracking-audit.md": [
       "Checklist: tracking audit before spend",
@@ -15719,9 +15719,9 @@
      "assumed-path.md": [
       "The assumed path: a truthful brief that does no...",
       "Verified: 2026-12-11.",
-      "1b277697ae1e3718",
+      "067a6d3983503369",
       "craft",
-      4104
+      4121
      ],
      "brand-asset-inventory.md": [
       "Brand asset inventory",
@@ -15754,16 +15754,16 @@
      "enterprise-onboarding.md": [
       "Framework: enterprise and multi-brand onboarding",
       "Verified: 2026-12-11. Use when one client holds...",
-      "0b2414abf520e9aa",
+      "f00342c8cd72eaf4",
       "craft",
-      7931
+      7997
      ],
      "expectations-14-days.md": [
       "Expectations and the first 14 days",
       "Verified: 2026-12-06. Use when you set channel...",
-      "06c5001e68e61296",
+      "fa68260d4784114a",
       "craft",
-      3761
+      3799
      ],
      "goal-and-ceiling.md": [
       "Restating a goal: number, ceiling and lead defi...",
@@ -15782,9 +15782,9 @@
      "media-source-per-piece.md": [
       "Media source for each piece, and the field-work...",
       "Use for every piece the plan holds, before the...",
-      "26753c18a157f1bd",
+      "c75e23e06b8ca74a",
       "craft",
-      2125
+      2091
      ],
      "needs-method.md": [
       "What this order needs: the method",
@@ -15796,16 +15796,16 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "2a68610d64ca59d4",
+      "f3149a25acf89843",
       "craft",
-      5239
+      5250
      ],
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "d1ef90d14032029b",
+      "44e432b5036fa691",
       "craft",
-      9226
+      9145
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15817,14 +15817,14 @@
      "qualification-and-budget-ratios.md": [
       "Budget ratios and fit",
       "Use when an enquiry arrives, when a goal and a...",
-      "046c3f1a4fa3ad96",
+      "8b05b12ac825caf5",
       "craft",
-      6837
+      6833
      ],
      "question-banks.md": [
       "Question banks",
       "Use to pick questions by service line and secto...",
-      "055d18d4e5b558ea",
+      "18160b7db38eb866",
       "craft",
       5357
      ],
@@ -15845,9 +15845,9 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "22fb1f9d6d63c974",
+      "7f4bf6a48323ec40",
       "order-steps",
-      9268
+      9225
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
@@ -15880,9 +15880,9 @@
      "setup-other-platforms.md": [
       "Set-up: TikTok, Snapchat, LinkedIn, app stores",
       "Verified: 2026-12-13. Read when a client buys p...",
-      "72469bb403e635c8",
+      "8ccda96f6ce0cacf",
       "craft",
-      8355
+      8448
      ],
      "setup-search-console.md": [
       "Set-up: Search Console properties, verification...",
@@ -15894,9 +15894,9 @@
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
       "Verified: 2026-12-10. Use at intake, before the...",
-      "6ee3cc9a80e5f5b3",
+      "2e185cb189e9b555",
       "craft",
-      7755
+      7705
      ]
     },
     "g1-index.md": [
@@ -15911,9 +15911,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "45db2b36e3fc7348",
        "studies",
-       5444
+       5433
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15932,9 +15932,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "94665f9fa1a11c4d",
+       "c671ffd87f54fa5f",
        "studies",
-       2701
+       2667
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -16105,9 +16105,9 @@
      "baseline-snapshot.md": [
       "Playbook: take the baseline snapshot",
       "Verified: 2026-12-06. Trigger: any read access...",
-      "f49188ebb92704a3",
+      "e75e8d3a776e77bd",
       "craft",
-      7533
+      7433
      ],
      "blocked-account-recovery.md": [
       "Playbook: a blocked ad account and assets the c...",
@@ -16119,9 +16119,9 @@
      "collect-access-assets.md": [
       "Playbook: collect access and assets",
       "Trigger: the intake is read and the terms are a...",
-      "caa692152763166d",
+      "f5327665a258ad65",
       "craft",
-      7449
+      7509
      ],
      "contract-scope-handoff.md": [
       "Playbook: check the terms and scope before work...",
@@ -16133,9 +16133,9 @@
      "discovery-interview.md": [
       "Playbook: read the intake and list what it must...",
       "Trigger: the client has submitted the intake sc...",
-      "50cf00e69728f083",
+      "fb6b8e5917c7a5e5",
       "craft",
-      5883
+      5802
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -16147,30 +16147,30 @@
      "kickoff-meeting.md": [
       "Playbook: the kick-off note",
       "Verified: 2026-12-24. Trigger: paid, terms acce...",
-      "974bf36e778d8b9c",
+      "aebf85a515dd8396",
       "craft",
-      6613
+      6450
      ],
      "lead-a-non-marketer.md": [
       "Playbook: lead a client who is not a marketer",
       "The intake is thin, vague or full of wrong or b...",
-      "e81cffe425f50e9a",
+      "340437476ae0209c",
       "craft",
-      2236
+      2260
      ],
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
       "Verified: 2026-12-13. Trigger: the client brief...",
-      "c258c2a14dc3a96b",
+      "dc9d34b4b364a152",
       "craft",
-      6849
+      6813
      ],
      "project-setup.md": [
       "Playbook: set up the project",
       "Trigger: the client has accepted the terms and...",
-      "b77a6e824cface2a",
+      "ca7a48a0fa4d3ff8",
       "craft",
-      5520
+      5547
      ],
      "regulated-launch-path.md": [
       "Playbook: a permit-gated launch, worked backward",
@@ -16189,9 +16189,9 @@
      "takeover-baseline.md": [
       "Playbook: the takeover baseline and the return...",
       "Verified: 2026-12-11. Trigger: a client moves f...",
-      "5658b6b631e3f2f7",
+      "1198e9bc2596bc9c",
       "craft",
-      6101
+      6055
      ],
      "triage-qualify-enquiry.md": [
       "Playbook: triage and qualify an enquiry",
@@ -16203,16 +16203,16 @@
      "welcome-and-setup.md": [
       "Playbook: welcome sequence and set-up walk-through",
       "Trigger: the terms are accepted and the scope a...",
-      "7262e03c9b969b6a",
+      "b838184d368924e6",
       "craft",
-      6616
+      6562
      ],
      "write-client-brief.md": [
       "Playbook: write the client brief",
       "Trigger: the intake is read and its questions l...",
-      "cc839eabd00c8ddf",
+      "d8e6608ce108b6bc",
       "order-steps",
-      8072
+      7934
      ]
     },
     "sources.md": [
@@ -16233,9 +16233,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "aca08af6f99be958",
+      "3662f55b06f1856d",
       "order-steps",
-      9304
+      9386
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -17564,9 +17564,9 @@
      "answer-questions.md": [
       "Playbook: answer questions",
       "A comment or message that asks for a fact: hour...",
-      "85632850db986852",
+      "33c532f02d27d509",
       "studies",
-      4055
+      4117
      ],
      "handle-complaints.md": [
       "Playbook: handle complaints",
@@ -17578,9 +17578,9 @@
      "handle-praise-and-mentions.md": [
       "Playbook: praise, tags and shared content",
       "Thanks, stars, an emoji, a story that tags the...",
-      "b825c36cac7c76c3",
+      "446e6c7dff29cd0f",
       "studies",
-      3865
+      3838
      ],
      "log-and-measure.md": [
       "Playbook: log and measure",
@@ -17606,9 +17606,9 @@
      "reply-to-reviews.md": [
       "Playbook: reply to Google reviews",
       "A new review on a Google Business Profile or an...",
-      "0d17af23caefdc52",
+      "9155be7532b8f601",
       "studies",
-      7354
+      7327
      ],
      "run-a-comment-crisis.md": [
       "Playbook: run a comment crisis",
@@ -17627,7 +17627,7 @@
      "run-dm-funnels-and-shop-questions.md": [
       "Playbook: DM funnels, keyword triggers and shop...",
       "A post or ad says \"comment WORD and we send th...",
-      "ca2e51fdf4652f99",
+      "aac232121d0001ee",
       "studies",
       5561
      ],
@@ -17648,9 +17648,9 @@
      "triage-the-shift.md": [
       "Playbook: triage the shift",
       "Any hour; at the least at the start of each of...",
-      "a6dcf6e4426e6045",
+      "a3b66321fb900423",
       "studies",
-      6814
+      6815
      ],
      "turn-comments-into-ideas.md": [
       "Playbook: turn comments into content ideas",
@@ -17662,7 +17662,7 @@
      "turn-messages-into-leads.md": [
       "Playbook: messages that become leads",
       "A comment or message shows intent to buy, book,...",
-      "adb0e423c6ac4c5f",
+      "a62d5e89f3dab13a",
       "studies",
       3090
      ],
@@ -17676,9 +17676,9 @@
      "write-community-rules.md": [
       "Playbook: write the community rules",
       "A new client, a quarterly review, a level 3 or...",
-      "44a3bdab709e442d",
+      "18de840deaad1a4a",
       "studies",
-      6259
+      6249
      ],
      "write-reply-sets-and-holding-line.md": [
       "Write every reply set, greeting and holding line",
@@ -20508,9 +20508,9 @@
      "cost-a-multi-month-package.md": [
       "Playbook: cost a multi-period package",
       "A client asks for a package over two or more pe...",
-      "bc00028a30089bd9",
+      "37b58eb0735c4ba1",
       "craft",
-      3394
+      3412
      ],
      "cost-field-work.md": [
       "Playbook: cost the field work of a package",
@@ -20543,9 +20543,9 @@
      "fit-a-package-to-a-budget.md": [
       "Playbook: fit a package to a budget",
       "A client states a ceiling (a figure with \"VAT...",
-      "094a90d60a2cad2e",
+      "dda9d13cceaf9ab1",
       "craft",
-      2818
+      2791
      ],
      "monthly-variance-check.md": [
       "Playbook: monthly variance check",
@@ -20564,9 +20564,9 @@
      "run-a-price-study.md": [
       "Playbook: run a price study and hand it in",
       "Verified: 2026-12-13. Trigger: the managing dir...",
-      "c0eb5f4f4540f6d8",
+      "f95928ef86bcb49b",
       "craft",
-      4349
+      4328
      ]
     },
     "sources.md": [
@@ -30379,9 +30379,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "2eb128d97c41cd9a",
+      "229c618b4aad4002",
       "order-steps",
-      5143
+      5108
      ]
     },
     "tools.md": [
@@ -33752,9 +33752,9 @@
      "review-recommendation.md": [
       "Checklist: the operations-manager's consult on...",
       "Marks: `[!]` is a line whose failure may block...",
-      "498e4c089fa8fa7a",
+      "e45bedd1c17859cf",
       "review-bar",
-      3081
+      3089
      ],
      "signoff-assessment-website.md": [
       "Checklist: sign off an assessment-website",
@@ -34214,16 +34214,16 @@
      "client-offboarding.md": [
       "Client offboarding and handback",
       "Verified: 2026-12-10",
-      "e785559a41738340",
+      "7d6948c8dda3363b",
       "craft",
-      8586
+      8468
      ],
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
       "Verified: 2026-12-10",
-      "98b38e515ebbd78c",
+      "7277e3be8265585c",
       "craft",
-      10206
+      10187
      ],
      "confirm-resources.md": [
       "Confirm resources for a new client",
@@ -34291,9 +34291,9 @@
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "ddb87c7c4061b7f3",
+      "9554deaf377174eb",
       "order-steps",
-      11220
+      11207
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",
@@ -37182,16 +37182,16 @@
      "assign-and-brief.md": [
       "Assign and brief",
       "A task reaches the point where its predecessors...",
-      "4ef733eff06352bb",
+      "6f9a1dc927cd995f",
       "craft",
-      6295
+      6309
      ],
      "change-control.md": [
       "Control change",
       "Read this first when a client says \"can we go...",
-      "0305770e0c1881c4",
+      "0988c316ae396b87",
       "craft",
-      8353
+      8481
      ],
      "client-input-chasing.md": [
       "Chase blocked client inputs",
@@ -37203,9 +37203,9 @@
      "consolidate-feedback.md": [
       "Consolidating feedback, rounds and versions",
       "by email or WhatsApp to be copied in, maybe fro...",
-      "5d3ae8ebe7fb9975",
+      "0272a7b156a0036f",
       "craft",
-      6198
+      6285
      ],
      "creator-waves.md": [
       "Launch with creator waves",
@@ -37217,9 +37217,9 @@
      "estimate-and-schedule.md": [
       "Estimate and schedule",
       "A task list exists without durations, or a chan...",
-      "fb12926bb30e6acd",
+      "1cbd1972e888b6f0",
       "craft",
-      7621
+      7587
      ],
      "incident-response.md": [
       "Incident response: a wrong item is live",
@@ -37238,9 +37238,9 @@
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
       "Verified: 2026-12-11",
-      "09638217d223ae05",
+      "42f8278c5af59319",
       "craft",
-      6326
+      6333
      ],
      "meeting-wip.md": [
       "Playbook: chair the weekly work-in-progress mee...",
@@ -37259,9 +37259,9 @@
      "multi-market-adaptation.md": [
       "Bilingual plans: Arabic and English for the UAE",
       "asks for a campaign outside the UAE. **Output:*...",
-      "d37692f9614ebd1e",
+      "847432d7353c5116",
       "craft",
-      7641
+      6060
      ],
      "pre-delivery-gate.md": [
       "Pre-delivery quality gate",
@@ -37280,16 +37280,16 @@
      "project-plan.md": [
       "Build the project plan",
       "Verified: 2026-12-14. Updates are prepared and...",
-      "3375fad2bdf0e266",
+      "39c67bc3d53e1025",
       "craft",
-      8563
+      8593
      ],
      "recovery-plan.md": [
       "Recovery plan: a project in red",
       "Verified: 2026-12-14. Updates are prepared and...",
-      "8e9e5146cd929796",
+      "c6dff3f283a68a28",
       "craft",
-      4023
+      4028
      ],
      "retrospective.md": [
       "Hold the retrospective",
@@ -37308,16 +37308,16 @@
      "scope-and-acceptance.md": [
       "Scope, requirements and acceptance",
       "is added; a client says \"that was always inclu...",
-      "420e1eb291d59dd9",
+      "f9a6497ffc8ec871",
       "craft",
-      7022
+      6944
      ],
      "stakeholder-map-and-contact-report.md": [
       "Template: stakeholder map, agenda, minutes and...",
       "The Account Manager owns the client relationshi...",
-      "0c22ba35f4a9e649",
+      "a0d889bbb83ffba0",
       "craft",
-      5322
+      5317
      ],
      "supplier-booking.md": [
       "Supplier and vendor booking",
@@ -37329,9 +37329,9 @@
      "tender-costing.md": [
       "Tender, RFP and bid costing",
       "tender, request for quotation or a new-business...",
-      "5e8445cd6f08d112",
+      "915b8693e6078ec4",
       "craft",
-      7871
+      7842
      ]
     },
     "sources.md": [
@@ -37359,16 +37359,16 @@
      "service-plan.md": [
       "Template: service-plan",
       "Artifact id `service-plan`. Producer: Project M...",
-      "cf0d15cf7be89617",
+      "28c29ac55f634da2",
       "craft",
-      2055
+      2076
      ],
      "service-update.md": [
       "Template: service-update",
       "Artifact id `service-update`. Producer: Project...",
-      "9531ac0d7ed3aae4",
+      "4bde4b087b5e8c8c",
       "craft",
-      1346
+      1427
      ],
      "status-report.md": [
       "Template: status-report",
@@ -40197,16 +40197,16 @@
      "assess-new-client.md": [
       "Playbook: assess a new client's social presence...",
       "The `client-brief` is signed off and the host s...",
-      "e78118c2969351af",
+      "585db387f98cd05b",
       "craft",
-      12752
+      12762
      ],
      "boost-handoff.md": [
       "Playbook: choose what to boost and hand it to t...",
       "Weekly report review, or a campaign that needs...",
-      "639bdd68b1d0ba38",
+      "3cc9ab2abbe8654c",
       "order-steps",
-      4917
+      4921
      ],
      "brand-collaborations.md": [
       "Playbook: brand-to-brand collaborations",
@@ -40218,16 +40218,16 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "d2b428753e05c1bd",
+      "5d988b692f4c95ed",
       "order-steps",
-      14916
+      14906
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
       "Verified: 2026-12-20",
-      "e59e954427bd40e1",
+      "a2d7039e2f324bb5",
       "order-steps",
-      14088
+      14041
      ],
      "briefing-hard-cases.md": [
       "Briefing: the odd asks, and how to be ready for...",
@@ -40246,9 +40246,9 @@
      "community-management.md": [
       "Playbook: manage the community by rule",
       "Onboarding a channel, a quarterly review, or a...",
-      "e0c3281b8d18b33b",
+      "8febd8eaad78eca4",
       "craft",
-      4222
+      4185
      ],
      "competitor-and-benchmark-watch.md": [
       "Playbook: a standing competitor and benchmark w...",
@@ -40330,9 +40330,9 @@
      "live-and-event-coverage.md": [
       "Playbook: live streams and same-day event coverage",
       "Advice only: not a service we sell. We host no...",
-      "85cb51bdc8b6b009",
+      "83b0d04b549fcf78",
       "craft",
-      10973
+      10925
      ],
      "live-selling-show.md": [
       "Playbook: a live selling show, sold on the clie...",
@@ -40344,9 +40344,9 @@
      "monthly-calendar.md": [
       "Playbook: build the content calendar for an order",
       "Once per order for a social-media client: the c...",
-      "046197a60d6b056d",
+      "595dfa4c9f15ea5e",
       "order-steps",
-      9920
+      9900
      ],
      "on-camera-direction.md": [
       "Playbook: directing people on camera (founders,...",
@@ -40358,9 +40358,9 @@
      "paid-social-creative.md": [
       "Playbook: organic-style creative built for paid...",
       "Organic posts, creator videos or UGC are to be...",
-      "2629f9543c5709e0",
+      "afe3bc8be63c37c9",
       "craft",
-      4711
+      4702
      ],
      "platform-facebook.md": [
       "Playbook: Facebook Pages",
@@ -40563,9 +40563,9 @@
      "content-calendar.md": [
       "Template: content-calendar",
       "Produced monthly by you; the Account Manager si...",
-      "6ec7a042b4d0aade",
+      "aa2f7fabfa8374d2",
       "craft",
-      5996
+      6003
      ],
      "publishing-log.md": [
       "Template: publishing-log",
@@ -40577,9 +40577,9 @@
      "social-report.md": [
       "Template: social-report",
       "Produced by you weekly as the internal read; no...",
-      "9b9abb82ccc9ed3a",
+      "3700f2f67cf207a2",
       "craft",
-      2492
+      2503
      ],
      "video-brief.md": [
       "Template: video-brief",

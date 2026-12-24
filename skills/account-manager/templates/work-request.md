@@ -45,7 +45,7 @@ confirmed.
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-One row per question sent to the client, risk, dependency on client assets and
+One row per fact asked of the client, risk, dependency on client assets and
 feasibility confirmation still owed by a specialist. Owner is an agent id,
 `client` or a named person with role. Due is a date (YYYY-MM-DD) or a dash.
 

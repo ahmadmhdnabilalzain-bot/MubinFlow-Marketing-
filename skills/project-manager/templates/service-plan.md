@@ -2,8 +2,8 @@
 
 Artifact id `service-plan`. Producer: Project Manager. Sign-off: `account-
 manager`. One plan for one service sold alone; the client approves it and the
-terms before any paid work. Never a cost or model: the price is
-one figure and counts of pieces.
+terms before any paid work. It states no figure and never a cost or model:
+it names the package and counts of pieces.
 
 ```
 # Service plan (`service-plan`)

@@ -99,7 +99,7 @@ pack's reader rather than by the agent alone.
   2026, [S8807]), or at iftar in Ramadan
   [judgment].
 - Do not push for a decision on something the family or board must
-  discuss; ask for the date they expect to discuss it, and record it.
+  discuss; record it and wait for their yes.
 - Decisions live in the product's record; confirm anything said by
   voice note or message in writing [judgment].
 - Keep a gift or hospitality offer modest and note it for the account
@@ -107,8 +107,8 @@ pack's reader rather than by the agent alone.
 
 ## Decision points
 
-- Approver absent when the plan is due: ask once, through the account
-  manager, for the date; do not proceed on the contact's say-so.
+- Approver absent when the plan is due: it waits for their yes; do not
+  proceed on the contact's say-so.
 - Client asks to add scope in a reply: note it, route to the account
   manager; do not agree.
 - Client shows disappointment at the timeline: restate the platform

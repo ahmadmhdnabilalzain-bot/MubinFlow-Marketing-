@@ -35,7 +35,7 @@ was told.
    "To add the Urdu ad set, either move the 18 March launch to 25 March,
    or drop the Al Ain review campaign, or add 12 hours for the
    Copywriter." For a request to launch earlier, cost these:
-   - *Hold the date.* Cost nil; the client's reason is unmet.
+   - *Hold the date.* No change; the client's reason is unmet.
    - *Compress the chain*
      ([critical path and buffers](../frameworks/critical-path-and-buffers.md)):
      list the days to remove, the float available, and the buffer left
@@ -51,9 +51,10 @@ was told.
    the team's. Done when the client's own reason for the date (a rival,
    an event) is stated and the options are measured against it.
 5. **Get the decision.** Small: Project Manager. Normal: Operations
-   Manager. Major: the Account Manager takes it to the client, and the
-   Operations Manager (with the Managing Director for commercial
-   change). Done when the decider and time are recorded.
+   Manager. Major: the Operations Manager (with the Managing Director for a
+   commercial change) takes the safe road inside the signed terms, and the
+   Account Manager says so in the next message; nothing is asked of the
+   client. Done when the decider and time are recorded.
 6. **Re-plan**: update tasks, dependencies, schedule, buffers and
    risks; issue a new major version of the plan. Done when the tracker
    and the document agree
@@ -159,8 +160,9 @@ Pick the response to a change by what the client's reason needs
   others: A new order costs more than the change.
 - **Moves a date inside the buffer**: Normal change, Operations decides. Why
   not the others: Telling the client early alarms them for nothing.
-- **Moves a committed date or spend**: Major: costed options to the client.
-  Why not the others: Absorbing it silently spends the buffer.
+- **Moves a committed date or spend**: Major: the safe road that keeps the
+  signed terms, said in the next message. Why not the others: Absorbing it
+  silently spends the buffer.
 - **New direction on an approved asset**: Refused, the pick is locked. Why not
   the others: Free rework teaches the client the price is
   soft.

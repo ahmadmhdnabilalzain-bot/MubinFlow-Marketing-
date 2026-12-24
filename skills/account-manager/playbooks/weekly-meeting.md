@@ -46,8 +46,8 @@ invoice status; the `account-plan`.
 ## Decision points
 
 - Nothing to report: send a two-line update.
-- The client brings new people: ask for names and roles before starting; update
-  the stakeholder map after.
+- The client brings new people: update the stakeholder map from what they
+  wrote; ask nothing.
 - The client goes silent: note silence on two updates as a churn signal.
 - Disagreement on results: do not argue numbers live; take the issue away, send
   a written reconciliation within two working days.

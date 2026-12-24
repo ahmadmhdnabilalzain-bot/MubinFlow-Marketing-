@@ -58,9 +58,10 @@ could act on it:
 When one message gives two figures for the same thing (a budget of
 AED 1,200,000 in Arabic and AED 1.0m in English, "as per our email"
 with no email attached; a fee "told verbally"), assume neither. List
-each figure with where it appears, ask in both languages through the
-Account Manager which holds and for the document, and mark every task
-and cost that depends on it "waiting on the figure". A verbal fee is
+each figure with where it appears, settle it from the signed brief, the
+study and the talk, and where they still differ take the lower, safer
+figure and say so in the next message; mark what depends on it. A verbal
+fee is
 no booking. Nothing is briefed on a guessed number.
 
 ## Which source wins

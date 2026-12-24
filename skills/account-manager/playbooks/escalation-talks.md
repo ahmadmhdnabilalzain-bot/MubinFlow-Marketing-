@@ -30,8 +30,8 @@ client has already been told.
 3. **Apply the escalation rule.** Escalate to the Managing Director the same
    working day when: a client mentions leaving, cancelling or a lawyer; money
    is involved (a charge, payment or claim for money, whatever its size); a
-   legal, medical or regulatory claim is involved; a mistake reached the public; or two roles
-   disagree after one exchange. Done
+   legal, medical or regulatory claim is involved; a mistake reached the
+   public; or two roles disagree after one exchange. Done
    when the note is sent and acknowledged.
 4. **Write the `escalation` note** on one page: issue, impact, what is known and
    unknown, options with trade-offs, your recommendation, the decision needed
@@ -45,7 +45,7 @@ client has already been told.
    an owner and a start date. Done when the owner of the fix has agreed to the
    promises you will make.
 6. **Write within 24 hours of knowing.** Read their words first, state
-   facts, own what is ours, give the fix with dates, ask what else they need.
+   facts, own what is ours, give the fix with dates; ask them nothing.
    Done when the client has the plan in writing.
 7. **Confirm in writing the same day**: the facts, the fix, dates, the named
    owner. Done when the client replies.
@@ -63,7 +63,7 @@ client has already been told.
   owner's fixed price, 4ml). Work spoiled by our fault is done again free,
   said in writing; the remedy is that and a prevention step.
 - Client demands someone's removal: listen, do not promise; the Managing
-  Director decides. Offer extra senior attention.
+  Director decides. Promise no extra service.
 - Client is angry in a thread: do not argue; post a short holding line
   within the hour ("We are on it and will write to you by 3 pm").
 - Result miss caused by the client (late assets, slow approvals): show the trail

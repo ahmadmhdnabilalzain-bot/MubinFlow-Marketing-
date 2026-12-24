@@ -28,8 +28,9 @@ The plan names the platform and the reason; set-up follows the plan.
 
 - Business Center: the client's owner creates it (business-
   center.tiktok.com) in the licence name; ad accounts, pixels and
-  Pages sit inside it [unverified]. The agency is added as a member
-  of the Center with advertiser-level rights to named assets.
+  Pages sit inside it [unverified]. The client presses Connect; only where no
+  button exists do they add us with the smallest role to named assets,
+  removed when the order ends.
 - Ad account: set currency and time zone at creation; both fixed.
 - Pixel and Events API: Pixel or Events API set-up is a prerequisite
   for the Web Conversions objective; TikTok recommends the Pixel and
@@ -50,8 +51,9 @@ Center; assets then cannot be moved.
 ## 3. Snapchat
 
 - Business Manager (business.snapchat.com): the client owner creates
-  the organisation, ad account and a Public Profile; the agency is
-  added as a member with Campaign Manager or similar rights [unverified].
+  the organisation, ad account and a Public Profile; the client presses
+  Connect, else adds us with the smallest role, removed at the end
+  [unverified].
 - Public Profile: required for most ad formats; verify the brand name
   before the first creative.
 - Pixel and Conversions API: the same unique identifier must travel on
@@ -80,8 +82,8 @@ check the minimum before promising a lookalike [unverified].
   including manage admins and edit Page; stays with the client);
   content admin (post, boost, post jobs, events, messages, analytics;
   no admin management or Page edit); analyst (view and export
-  analytics only). Ask for content admin for the agency's posting
-  user and analyst for a reporting-only user.
+  analytics only). The client presses Connect; only where it cannot do the
+  task, the smallest of these roles, removed when the order ends.
 - Paid media roles, added on the Manage admins screen, Paid media
   admins tab [S37810][S37811]: Sponsored Content poster admin (create
   and edit Sponsored Content, sponsor Page posts in Campaign Manager,

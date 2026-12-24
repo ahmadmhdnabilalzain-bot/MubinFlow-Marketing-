@@ -103,9 +103,9 @@ to arithmetic and sets the exports for the week.
   lists are matched, the floor is the larger single source after its
   own duplicate clean (never "Not known", never the sum): with sources
   of 120 and 80 the floor is 120, the ceiling 200. The baseline row
-  carries the floor; the ceiling is labelled beside it. Ask who
-  can say how many people appear twice, and by when. Reason: a target
-  set on the ceiling flatters the start, and the later gain is smaller
+   carries the floor; the ceiling is labelled beside it, the overlap marked
+   not known. Reason: a target
+   set on the ceiling flatters the start, and the later gain is smaller
   than it looks. Dedupe method: [data quality checklist](
   ../../measurement/data-quality-checklist.md) [judgment].
 - Share tools differ in scale: never compare one tool's index with
@@ -122,8 +122,8 @@ meanwhile.
   runs the prompt set; 2026-12-14; 2026-12-18; logged "stated",
   untested.
 
-Every Not known: row names who is asked (the client's contact or a
-named tool) and two dates. A row with no date
+Every Not known: row names the named tool or record that will fill it and
+two dates. A row with no date
 is not finished.
 
 ## Quality gate
@@ -142,9 +142,8 @@ people in both. The floor is 140 + 85 - 12 = 213 verified distinct
 leads. The ceiling is 225, "ceiling, overlap unknown", because the
 call log has 30 callers with no number and some may be on the form.
 Ad spend AED 9,000: cost per lead AED 42 on the floor (AED 40 on the
-ceiling, in brackets). The baseline row says 213. Ask the shop
-manager, by 2026-12-20, who can say how many callers also filled the
-form. Later targets are set on 213, never on 225.
+ceiling, in brackets). The baseline row says 213, the overlap not known.
+Later targets are set on 213, never on 225.
 
 ## Failure modes
 

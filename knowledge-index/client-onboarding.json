@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"feb8884b37",
+   "hash":"ef4437658d",
    "tags":[
-   "frameworks","read","playbooks","client","access","brief","client's",
+   "frameworks","read","playbooks","access","client","brief","client's",
    "examples"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
@@ -183,9 +183,9 @@
  {"dir":"checklists","files":[
   {"file":
    "onboarding-metrics.md",
-   "hash":"ea36266cda",
+   "hash":"8fd2b5c669",
    "tags":[
-   "client","days","times","first","manager","working","account","items"
+   "client","days","times","first","working","items","manager","access"
   ],"sections":[
    [1,1,"Checklist: onboarding metrics, service levels and review"],
    [10,2,"1. Service levels to state to the client"],
@@ -213,7 +213,7 @@
   ]},
   {"file":
    "signoff-review.md",
-   "hash":"c6f2447157",
+   "hash":"fd25530941",
    "tags":[
    "brief","client","known","manager","words","account","answers","asks"
   ],"sections":[
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "assumed-path.md",
-   "hash":"95b031c899",
+   "hash":"434f12e394",
    "tags":[
    "client","assumed","fields","target","baseline","budget","date",
    "value"
@@ -526,30 +526,30 @@
   ]},
   {"file":
    "enterprise-onboarding.md",
-   "hash":"255529c3ad",
+   "hash":"b06f509058",
    "tags":[
    "brands","group","access","date","waves","emirate","accounts",
-   "agencies"
+   "distributor"
   ],"sections":[
    [1,1,"Framework: enterprise and multi-brand onboarding"],
    [8,2,"What a senior promises a board, and what not"],
    [16,2,"Waves with gates"],
    [36,2,"One access architecture"],
-   [50,2,"One brief per brand, one group section"],
-   [56,2,"Baseline rule when tracking differs"],
-   [62,2,"VAT and currency record, per brand"],
-   [70,2,"The loyalty database"],
-   [78,2,"Security questionnaire"],
-   [85,2,"Roster interface with the other agencies"],
-   [92,2,"The message to the group head (about 150 words)"],
-   [98,2,"Worked example: Rawa Foods Holding (invented)"],
-   [156,2,"Failure modes"],
-   [163,2,"Choosing"],
-   [172,2,"Traps"]
+   [51,2,"One brief per brand, one group section"],
+   [57,2,"Baseline rule when tracking differs"],
+   [63,2,"VAT and currency record, per brand"],
+   [71,2,"The loyalty database"],
+   [79,2,"Security questionnaire"],
+   [86,2,"Roster interface with the other agencies"],
+   [93,2,"The message to the group head (about 150 words)"],
+   [99,2,"Worked example: Rawa Foods Holding (invented)"],
+   [157,2,"Failure modes"],
+   [164,2,"Choosing"],
+   [173,2,"Traps"]
   ]},
   {"file":
    "expectations-14-days.md",
-   "hash":"8b37c26492",
+   "hash":"27cc532571",
    "tags":[
    "weeks","first","decision","judgment","budget","client","dates","read"
   ],"sections":[
@@ -594,7 +594,7 @@
   ]},
   {"file":
    "media-source-per-piece.md",
-   "hash":"af37a6b649",
+   "hash":"e22e708e78",
    "tags":[
    "piece","client's","client","photos","real","check","rights","fail"
   ],"sections":[
@@ -622,35 +622,35 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"901937b616",
+   "hash":"cb31363370",
    "tags":[
-   "clients","know","never","price","line","questions","don't","answer"
+   "clients","know","never","price","line","don't","answer","asked"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
    [16,2,"The rule"],
    [24,2,"The questions (plain words)"],
-   [42,2,"\"I don't know\" and wrong answers"],
-   [53,2,"A clear request wins"],
-   [60,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [81,2,"The plan is what is costed"],
-   [86,2,"Worked"],
-   [93,2,"Failure modes"],
-   [99,2,"Choosing"],
-   [108,2,"Traps"]
+   [43,2,"\"I don't know\" and wrong answers"],
+   [54,2,"A clear request wins"],
+   [61,2,"The package offer (LEDGER 4hi, 4hj)"],
+   [82,2,"The plan is what is costed"],
+   [87,2,"Worked"],
+   [94,2,"Failure modes"],
+   [100,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"6ed4e2bbe7",
+   "hash":"f3f36737cd",
    "tags":[
-   "client","account","admin","manager","page","agency","connect","owner"
+   "client","account","admin","connect","manager","page","owner","role"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [150,2,"When the portfolio belongs to someone else"],
-   [158,2,"When a client offers a password"],
-   [176,2,"Failure modes"]
+   [149,2,"When the portfolio belongs to someone else"],
+   [157,2,"When a client offers a password"],
+   [175,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "qualification-and-budget-ratios.md",
-   "hash":"56d0387eac",
+   "hash":"c15037e761",
    "tags":[
    "client","revenue","budget","goal","spend","return","lead","media"
   ],"sections":[
@@ -683,9 +683,9 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"853b73902c",
+   "hash":"8ee7307513",
    "tags":[
-   "question","clients","first","content","margin","sector","banks",
+   "clients","question","content","first","margin","sector","banks",
    "permit"
   ],"sections":[
    [1,1,"Question banks"],
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"df64770263",
+   "hash":"97f5e33fdd",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","proposal",
    "order"
@@ -819,19 +819,18 @@
   ]},
   {"file":
    "setup-other-platforms.md",
-   "hash":"2214d1f32e",
+   "hash":"cbef458626",
    "tags":[
-   "account","manager","pages","admin","events","pixels","campaign",
-   "client"
+   "account","manager","pages","admin","events","client","pixels","fits"
   ],"sections":[
    [1,1,"Set-up: TikTok, Snapchat, LinkedIn, app stores"],
    [13,2,"1. Choose before you set up"],
    [27,2,"2. TikTok"],
-   [50,2,"3. Snapchat"],
-   [73,2,"4. LinkedIn"],
-   [118,2,"5. Apple: Developer account and App Store Connect"],
-   [133,2,"6. Google Play Console"],
-   [147,2,"7. What fails in practice"]
+   [51,2,"3. Snapchat"],
+   [75,2,"4. LinkedIn"],
+   [120,2,"5. Apple: Developer account and App Store Connect"],
+   [135,2,"6. Google Play Console"],
+   [149,2,"7. What fails in practice"]
   ]},
   {"file":
    "setup-search-console.md",
@@ -848,41 +847,41 @@
   ]},
   {"file":
    "stakeholder-map.md",
-   "hash":"b177a1b228",
+   "hash":"7c4100cba6",
    "tags":[
-   "approver","contact","claims","copy","day-to-day","licence","manager",
-   "name"
+   "approver","contact","claims","day-to-day","licence","name","owner",
+   "role"
   ],"sections":[
    [1,1,"Framework: stakeholder and approver map"],
    [13,2,"What a senior does, and refuses"],
    [23,2,"The nine roles to look for"],
    [48,2,"Method"],
-   [70,2,"The map table (write this into the brief's stakeholder …"],
-   [80,2,"Risks the map exposes"],
-   [104,2,"UAE specifics"],
-   [120,2,"Tools"],
-   [129,2,"Worked example: Sahaab Skin Clinic"],
-   [142,2,"Common failures and how to catch them"],
-   [151,2,"Choosing"],
-   [159,2,"Traps"]
+   [69,2,"The map table (write this into the brief's stakeholder …"],
+   [79,2,"Risks the map exposes"],
+   [103,2,"UAE specifics"],
+   [119,2,"Tools"],
+   [128,2,"Worked example: Sahaab Skin Clinic"],
+   [141,2,"Common failures and how to catch them"],
+   [150,2,"Choosing"],
+   [158,2,"Traps"]
   ]}
  ]},
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"f1627af7c2",
+   "hash":"a96e05f164",
    "tags":[
-   "client","site","never","brief","questions","logo","list","read"
+   "client","site","never","brief","need","logo","business","listed"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [14,2,"First question: what the business does"],
-   [25,2,"What the code holds, and nothing else"],
+   [15,2,"First question: what the business does"],
+   [26,2,"What the code holds, and nothing else"],
    [43,2,"How long a turn is"],
-   [50,2,"Open items"],
-   [58,2,"First, the site"],
-   [65,2,"Coverage you must reach"],
-   [102,2,"Uploads"],
-   [110,2,"Site types"]
+   [49,2,"Open items"],
+   [57,2,"First, the site"],
+   [64,2,"What the work usually has to know"],
+   [100,2,"Uploads"],
+   [108,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -912,14 +911,14 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"41c78ec793",
+   "hash":"9fbedd12d2",
    "tags":[
-   "client","questions","never","record","words","line","list","service"
+   "client","never","questions","record","words","line","list","service"
   ],"sections":[
    [1,1,"Staged questions: the owner's set for each service"],
    [10,2,"How you ask"],
-   [28,2,"Guardrails"],
-   [51,2,"Local details"]
+   [27,2,"Guardrails"],
+   [50,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",
@@ -1231,10 +1230,10 @@
  {"dir":"playbooks","files":[
   {"file":
    "baseline-snapshot.md",
-   "hash":"844f0f53cb",
+   "hash":"562aa98a9b",
    "tags":[
-   "ceiling","baseline","done","months","number","search","recorded",
-   "first"
+   "ceiling","baseline","done","known","months","number","recorded",
+   "search"
   ],"sections":[
    [1,1,"Playbook: take the baseline snapshot"],
    [13,2,"Data windows to know"],
@@ -1244,7 +1243,7 @@
    [114,2,"The Not known: register (one row per item)"],
    [129,2,"Quality gate"],
    [137,2,"Worked case: two lead lists that overlap"],
-   [149,2,"Failure modes"]
+   [148,2,"Failure modes"]
   ]},
   {"file":
    "blocked-account-recovery.md",
@@ -1266,10 +1265,10 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"8723278a60",
+   "hash":"0d9052bac1",
    "tags":[
    "client","accounts","access","connect","done","manager","platform",
-   "assets"
+   "never"
   ],"sections":[
    [1,1,"Playbook: collect access and assets"],
    [25,2,"Steps"],
@@ -1299,18 +1298,18 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"a30b274ed5",
+   "hash":"cfadb35296",
    "tags":[
-   "client","questions","intake","done","answer","brief","client's",
-   "accounts"
+   "client","intake","done","answer","brief","client's","questions",
+   "notes"
   ],"sections":[
    [1,1,"Playbook: read the intake and list what it must answer"],
    [14,2,"Steps"],
    [58,2,"When an answer is missing"],
-   [83,2,"Decision points"],
-   [98,2,"Quality gate"],
-   [107,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [82,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [106,2,"Failure modes"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1328,9 +1327,9 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"5b4d02744f",
+   "hash":"75fd20ef78",
    "tags":[
-   "dates","note","client","first","pack","confirm","answers","approver"
+   "note","dates","client","first","pack","approver","order","owners"
   ],"sections":[
    [1,1,"Playbook: the kick-off note"],
    [8,2,"Who does what"],
@@ -1338,17 +1337,17 @@
    [33,2,"The preparation pack (one page)"],
    [56,2,"The note, in order"],
    [67,2,"The note's words (tune to the reader)"],
-   [90,2,"The nervous client"],
-   [112,2,"Quality gate"],
-   [118,2,"Failure modes"],
-   [126,2,"Worked example: Sahaab Skin Clinic"],
-   [137,2,"Choosing"]
+   [89,2,"The nervous client"],
+   [110,2,"Quality gate"],
+   [116,2,"Failure modes"],
+   [124,2,"Worked example: Sahaab Skin Clinic"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "lead-a-non-marketer.md",
-   "hash":"8edd3edbb3",
+   "hash":"cd1eecd7a1",
    "tags":[
-   "client","done","intake","plan","words","answer","piece","source"
+   "client","done","words","intake","plan","answer","piece","source"
   ],"sections":[
    [1,1,"Playbook: lead a client who is not a marketer"],
    [3,2,"Trigger"],
@@ -1363,22 +1362,22 @@
   ]},
   {"file":
    "platform-setup-and-audit.md",
-   "hash":"6ad0da6a8b",
+   "hash":"61e6436c22",
    "tags":[
-   "platform","done","client","frameworks","asset","audit","plan","read"
+   "client","done","platform","asset","audit","frameworks","plan","read"
   ],"sections":[
    [1,1,"Playbook: platform set-up and tracking audit, brief to …"],
    [17,2,"Steps"],
    [65,2,"Onboarding checks for Search Console, BigQuery and Link…"],
-   [86,2,"Decision points"],
-   [100,2,"Choosing the route (brief to route)"],
-   [115,2,"Quality gate"],
-   [121,2,"Failure modes"],
-   [130,2,"Effort"]
+   [85,2,"Decision points"],
+   [99,2,"Choosing the route (brief to route)"],
+   [114,2,"Quality gate"],
+   [120,2,"Failure modes"],
+   [129,2,"Effort"]
   ]},
   {"file":
    "project-setup.md",
-   "hash":"293ad6cdc6",
+   "hash":"f7a3ba2296",
    "tags":[
    "client","days","manager","date","done","hours","account","folders"
   ],"sections":[
@@ -1425,7 +1424,7 @@
   ]},
   {"file":
    "takeover-baseline.md",
-   "hash":"0546bcfdd4",
+   "hash":"2375afdca1",
    "tags":[
    "order","revenue","claim","baseline","ceiling","number","return",
    "step"
@@ -1433,14 +1432,14 @@
    [1,1,"Playbook: the takeover baseline and the return claim"],
    [12,2,"Step 1: define each number before pulling it"],
    [21,2,"Step 2: reconcile the claim, one ceiling at a time"],
-   [49,2,"Step 3: trace the double count, then test it"],
-   [65,2,"Step 4: export this week, change nothing"],
-   [76,2,"Step 5: judge the target against what the data can bear"],
-   [88,2,"Keep unmatched sources beside the baseline"],
-   [101,2,"Step 6: seasonal and windows"],
-   [107,2,"Step 7: the hand-off to the analyst"],
-   [114,2,"The reply to the client (about 100 words)"],
-   [119,2,"Failure modes"]
+   [48,2,"Step 3: trace the double count, then test it"],
+   [64,2,"Step 4: export this week, change nothing"],
+   [75,2,"Step 5: judge the target against what the data can bear"],
+   [87,2,"Keep unmatched sources beside the baseline"],
+   [100,2,"Step 6: seasonal and windows"],
+   [106,2,"Step 7: the hand-off to the analyst"],
+   [113,2,"The reply to the client (about 100 words)"],
+   [118,2,"Failure modes"]
   ]},
   {"file":
    "triage-qualify-enquiry.md",
@@ -1458,9 +1457,9 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"6f47e7f8fc",
+   "hash":"c972636aa6",
    "tags":[
-   "client","welcome","account","set-up","connect","done","ends",
+   "client","welcome","set-up","account","connect","done","ends",
    "client's"
   ],"sections":[
    [1,1,"Playbook: welcome sequence and set-up walk-through"],
@@ -1475,16 +1474,16 @@
   ]},
   {"file":
    "write-client-brief.md",
-   "hash":"031f41c5bf",
+   "hash":"cceb73b5b7",
    "tags":[
    "client","intake","write","brief","done","every","read","date"
   ],"sections":[
    [1,1,"Playbook: write the client brief"],
    [20,2,"Steps"],
-   [115,2,"Decision points"],
-   [126,2,"Quality gate"],
-   [132,2,"Failure modes"],
-   [141,2,"Choosing"]
+   [113,2,"Decision points"],
+   [124,2,"Quality gate"],
+   [130,2,"Failure modes"],
+   [139,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1498,7 +1497,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"7114d90664",
+   "hash":"5f974d247e",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

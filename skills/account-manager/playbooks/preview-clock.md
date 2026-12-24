@@ -29,14 +29,15 @@ rules, not examples.
    window's end. Done when both times are in the log.
 3. **Class of the answer.** Approve; clear workable change (a counted round);
    new direction after the pick (refused, locked); reshoot (refused); fact
-   correction (done, no round); unclear (questions
-   back). One class per point.
+   correction (done, no round); unclear (read it the safe way and
+   say how). One class per point.
 4. **Same class given earlier?** Look in the log. A point already
    used as a free round is not free again; a point that undoes an
    earlier written approval is a change request: show the approval,
    ask what changed ([feedback rounds](feedback-rounds.md)).
-5. **A "no" on the first preview** is feedback: ask what to change,
-   in one message; the 48 hours keep running. A "no" with no workable
+5. **A "no" on the first preview** is feedback: read it against the brief
+   and the pick, make the safe change and say what was read; the 48 hours
+   keep running. A "no" with no workable
    point by the end of the window is silence: approval (not for a
    regulated client).
 6. **A final "no" inside the final window** takes the piece off the
@@ -53,21 +54,18 @@ rules, not examples.
    c) If the piece has not gone out, say so in writing and offer a
    new order for a new piece (priced and paid first, 4qr). The
    piece goes out as it stands [judgment].
-   d) A "no", a rework or a reshoot is treated the same way: a new order, never
-   a new clock.
+   d) A "no", a rework or a reshoot is treated the same way: no new clock;
+   a reshoot is not sold and a new piece is a new order.
    e) Footage from a photographer or videographer (4gc) runs on the
-   same clock: footage the client approved by silence is not re-shot
-   free; a reshoot is a new order (check 9).
+   same clock: footage the client approved by silence stands (a regulated
+   client gives its own yes).
    Done when the log holds the window end, the point's time and the
    written answer.
 8. **Feedback on the final preview** is not a further round.
    Offer a new order (paid first) or the piece as it stands; the
    48 hours keep running while the client chooses.
-9. **A reshoot is asked.** Write the new order
-   ([present the plan](present-the-plan-and-field-work.md)). Unpaid:
-   nothing is booked and no work starts; the clock is not paused. If
-   the window closes unpaid, the piece goes as it stands. Send one
-   reminder, from the template, before the window ends.
+9. **A reshoot is asked.** We sell none: say so plainly. The piece goes as
+   it stands when the window closes.
 10. **Record and confirm** every step in writing the same day.
 
 ## Worked case

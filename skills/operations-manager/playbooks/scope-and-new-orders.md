@@ -8,8 +8,8 @@ earlier
 than planned; margin on a client falls under the test line (a measure,
 not a price).
 
-**The rules.** You never quote or set a price (4qq); only the two content
-packages are told. No change order and no price set by hand (4qy): new
+**The rules.** You never quote or set a price (4qq), and none is set yet
+(5ca). No change order and no price set by hand (4qy): new
 pages and languages are accepted within the order; any other work outside
 it is a new order the client places and pays first, in full, with no
 deposit (4qs), confirmed by the provider and never marked paid by anyone

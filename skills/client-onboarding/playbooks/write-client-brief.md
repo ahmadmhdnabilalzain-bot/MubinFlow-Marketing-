@@ -100,13 +100,11 @@ Output: `client-brief` using
 11. Run the [hand-off test](../frameworks/handoff-quality.md) and the
    [pre-handoff checklist](../checklists/pre-handoff.md). Done when
    every item passes or is escalated with a reason.
-12. Write section 13, the questions for the client: every "Not
-    known:" once, grouped and worded for a client, each with why it is
-    asked. Ask nothing the intake answers. The engine names what waits
-    for each answer. The client receives the questions once: on the
-    client's screen and inbox in the product, in the pilot as a file
-    and a line on the page. The answers come back as intake; write the
-    next version of the brief from them.
+12. Write section 13: only a fact only the client can know that the law or
+    the work cannot go without, worded for a client, with why. All else is
+    settled from the record or labelled assumed. Ask nothing the intake
+    answers. An answer comes back as intake; write the next version of the
+    brief from it.
 13. Give the account manager the brief for sign-off, then show it to
     the client on the intake screen for factual confirmation (not
     strategy). Done when the client confirms or edits there, and each

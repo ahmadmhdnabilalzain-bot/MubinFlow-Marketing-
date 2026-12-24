@@ -32,7 +32,8 @@ release, and an exit review.
    touching anything. Client-owned assets go back whole.
 3. Moves ownership first, removes agency access after the client confirms
    it works. Never the other way, or the client is locked out.
-4. Rotates every credential the agency knew, the same day access ends.
+4. Ends every connection the agency holds, the same day access ends; we hold
+   no client password.
 5. Keeps the evidence: who held what, when it moved, who accepted.
 6. Refuses to hold a client-owned asset to settle a payment dispute. The
    dispute goes to the account manager, the Managing Director and
@@ -74,9 +75,8 @@ release, and an exit review.
       other asset. Done when the log shows each removal and a check
       from the client side.
    5. A client who cannot or will not take ownership: do not leave an
-      asset only the agency can reach. Record it, tell the account
-      manager, and keep the agency as a named, documented admin until
-      the client acts.
+      asset only the agency can reach. Record it and tell the account
+      manager; our connection still ends.
 4. **Data export** as the contract allows: reports and dashboards (PDF
    and raw CSV), content calendar and published log, creative source
    files and fonts for client-owned work, audience and keyword lists,
@@ -89,17 +89,16 @@ release, and an exit review.
    automation is switched off, its credentials revoked and its run log
    kept. Agents stop receiving the client's work; the client's context
    is archived or removed under the data clause.
-6. **Rotate secrets.** Every password, API key and token the agency
-   held for the client, including service accounts, the same day access
-   ends (see [access management](../frameworks/access-management.md)).
-   Vault items are archived, not deleted, until release.
+6. **End the connections.** Revoke every Connect consent and token the same
+   day access ends (see [access management](
+   ../frameworks/access-management.md)); we hold no client password.
 7. **Vendors.** Remove any vendor's access to the client's assets and
    the shared drive; settle payments through the usual route (see
    [vendors](vendors.md)).
 8. **Tools and money.** Cancel seats and subscriptions bought for this
    client at the right notice date (see
-   [tool governance](tool-governance.md)); final invoice and unpaid
-   amounts are the account manager's and Managing Director's.
+   [tool governance](tool-governance.md)); payment was in advance, and any
+   amount comes from the order's invoice.
 9. **Retention and deletion list.** For each class of the client's data the
    agency holds: what, where, why kept, until when. Personal data follows the
    retention and deletion terms in the contract and the data law (see the
@@ -135,7 +134,7 @@ The account manager records on 1 December that the term will not renew.
 - Day 3 to 10: admins added; each login confirmed by Omar by message,
   saved to the record.
 - Day 20: agency removed from the Meta portfolio and Shopify; TikTok
-  next; every shared password rotated on its removal.
+  next; each connection ended on its removal.
 - Day 26: data pack delivered (reports, creative source files, content
   calendar). The customer list is the client's own and is not exported
   by the agency.

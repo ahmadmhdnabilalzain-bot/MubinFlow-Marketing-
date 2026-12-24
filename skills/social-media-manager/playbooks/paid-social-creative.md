@@ -49,7 +49,7 @@ single boost are in [boost hand-off](boost-handoff.md).
 6. Hand over with a creative brief: the hook of each version, what is
    tested (hook, length, language), the call to action, the tracking
    link, the approval record. The client releases the spend.
-7. Read results together weekly: hook rate and cost per result by
+7. Read results weekly: hook rate and cost per result by
    version; retire creative that is fatigued (cost per result worse and
    frequency rising over 7 days) and brief the next batch from the
    winning hook.

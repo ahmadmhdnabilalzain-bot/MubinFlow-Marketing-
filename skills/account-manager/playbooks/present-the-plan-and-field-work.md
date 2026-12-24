@@ -24,9 +24,8 @@ one-line choice; the media source per piece; the costing desk's lines
    each piece has one.
 5. Show each real-world service as one line with its total. Done when
    no shooter price, 20%, source or cost is on the page.
-6. Say when the shoot is booked: before the first piece that needs it,
-   and the date the client confirms. Done when the date is in the
-   message.
+6. No shoot is booked: we arrange none. Say the pieces use the client's own
+   files or what we make.
 7. Explain a counted round in plain words: one round of changes on a social
    piece, two on a website or logo (4qr); a reshoot is never in it. Done when
    the example is given.
@@ -40,10 +39,7 @@ one-line choice; the media source per piece; the costing desk's lines
 ## Decision points
 - Client wants a redo of shot work: separate an edit or retouch (inside
   a counted round) from a reshoot (a new order).
-- Reshoot: write the [new order](../templates/request-routing.md):
-  the request, the change (new day, new look, new items), the price
-  from the costing desk's field-work line, options, and the date.
-  Work starts after payment.
+- Reshoot: we sell none. Say so plainly; the piece stands.
 - Client asks "why not cheaper": a smaller plan, never a discount.
 - A line waits for a price: never a rounded or guessed total; send
   the ready lines and the expected date.

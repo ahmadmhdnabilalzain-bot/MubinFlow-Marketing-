@@ -55,10 +55,9 @@ onboarding, and the licence record for assets
    stopped piece say what is owed and what the client keeps. Done when
    no item is "in progress" without a decision.
 4. **Settle the month.** Take the month position: fees invoiced and paid,
-   media spend, hours used against the pool. State the
-   amount due or owed in AED (no VAT is charged), and
-   the due date. Done when the figures match the ledger and the
-   owner has the proposal for any write-off.
+   media spend, hours used against the pool. Payment was in advance and is
+   final: any amount due comes from the order's invoice, never typed from a
+   page. Done when the figures match the ledger.
 5. **Hand back access, in this order.** List every platform from the
    onboarding access list: ad accounts, analytics, tag manager, pages
    and profiles, search console, domain and hosting, email and CRM,

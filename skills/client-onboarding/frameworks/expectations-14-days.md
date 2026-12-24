@@ -47,12 +47,12 @@ report. The win must come from the baseline, not from guessing.
 Day 0 to 2: terms accepted; welcome sent; access items on the set-up
 screen with dated reminders.
 Day 3 to 5: set-up screen done; goals, baseline method, approver and
-approval route agreed. Baseline snapshot taken (see playbook).
+approval route recorded from the interview. Baseline snapshot taken.
 Day 5 to 7: access verified; tracking fixed or a repair plan dated;
 retention set to 14 months where analytics exists [S6].
-Day 7 to 10: quick wins shipped that need no strategy: profile
-corrections, a missing conversion event, negative keywords on an
-inherited account, response-time fix for leads.
+Day 7 to 10: quick wins that need no strategy, anything live only on the
+client's yes: profile corrections, a missing conversion event, negative
+keywords on an inherited account, response-time fix for leads.
 Day 10 to 14: the strategist receives the brief; first report shape
 agreed; first visible value presented (a corrected profile, a live
 call-tracking number, a clean dashboard with the baseline).

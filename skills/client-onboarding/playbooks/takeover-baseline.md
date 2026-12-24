@@ -40,8 +40,7 @@ The numbers in the worked example are in the
 4. Revenue no ad could touch: where the client states a share k
    (label it stated, or assumed if it is a count of orders and not
    revenue), take it out: (R / 1.05) x (1 - r) x (1 - k), then
-   divide by S. If k is not given, ask once; meanwhile skip this move
-   and say so.
+   divide by S. If k is not given, skip this move and say so.
 5. Ceiling: the last figure assumes every remaining sale came from
    ads. Organic, email and direct sales sit inside it, so the real ad
    figure is lower. Record it as a ceiling, never as the baseline.
@@ -93,7 +92,7 @@ hear" column are not added to it and not discarded. Park each one in a
 row beside the baseline with its definition, window and the ratio to
 the record (platform claims over record; over 1.3 needs two checks
 first [judgment]). A row that cannot be matched is labelled "unmatched",
-with the question that would match it and who is asked. Next step: the
+with what record would match it. Next step: the
 analyst re-pulls the record on the dated window and tests the
 platform windows; the client sees one baseline number and the rows
 beside it.

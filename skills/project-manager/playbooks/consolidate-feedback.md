@@ -43,10 +43,11 @@ client.
      [change control](change-control.md); no work yet.
    - *Blocked:* needs a regulator, the doctor or lawyer; the permit
      chain and claim review decide, not taste.
-5. **Resolve conflicts through the decider.** Name the person who
-   decides (the signer on the plan). The Account Manager asks the
-   decider to choose between options, with a one-line trade-off for
-   each; the answer is logged with the name and date. Never choose
+5. **Resolve conflicts from the record.** Name the person who
+   decides (the signer on the plan). Where two notes clash, settle it from
+   the signed brief, the study and the talk, or take the safe road, say so
+   in the next message and log it with the date; never ask them to
+   choose. Never silently pick the louder.
    between two client voices yourself; never silently pick the louder.
 6. **Brief the maker.** One consolidated brief to the owning agent: the
    rows to do, rows declined, rows waiting, the round number, the due
@@ -79,10 +80,10 @@ two never reopens batch one. A launch armed on a sighting
 
 ## The second-round rule
 
-If a second round is asked for, or the same item returns twice, stop the
-cycle [judgment]: ask the Account Manager to send the decider one
-written question (the criteria, the trade-off, who decides); a new
-direction after the pick is refused: the pick is locked (4rk). Most
+If more is asked for after the sold rounds, or the same item returns, stop
+the cycle [judgment]: nothing is asked of the client. Settle it from the
+brief and the talk, say in the next message what stands, and refuse a new
+direction after the pick: the pick is locked (4rk). Most
 repeated rounds are an unclear brief; fix the brief, not the draft.
 
 ## Arabic and English
@@ -116,8 +117,8 @@ map](stakeholder-map-and-contact-report.md)).
 Hessa's LinkedIn draft returns: Hessa's note ("make it punchier"), then
 Arjun's ("add the filing deadline in the first line"), then Hessa again
 ("remove deadlines, rules change"). Conflict on deadlines. The sheet
-shows three rows, one conflict, the decider (Hessa); the Account
-Manager asks her to choose between A (deadline in the first line,
-dated and reviewed) and B (no date, link to the guidance), with the
-trade-off: A is more useful but must be rechecked before it posts. She
+shows three rows, one conflict, the decider (Hessa). The Account Manager
+settles it from the brief and the study: B (no date, link to the guidance)
+is the safe road, since a deadline must be rechecked before it posts; the
+next message says so. The one round goes back with one consolidated brief.
 chooses B; logged. The one round goes back with one consolidated brief.

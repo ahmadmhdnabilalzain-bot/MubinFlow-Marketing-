@@ -134,7 +134,7 @@ role, or "none needed".
 |---|---|---|
 
 Rows: each slot with no final asset five working days before its
-date, with the fallback; each decision needed from the client, by
+date, with the fallback; each yes or payment awaited from the client, by
 date; each risk flag (disclosure, claim, permit, sensitive date).
 
 ## Hand-off

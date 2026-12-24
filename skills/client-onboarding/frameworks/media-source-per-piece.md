@@ -15,7 +15,7 @@ Each piece takes exactly one; settle it before the brief is signed.
    the client's own is thin. A real product is held from the client's photo
    and only the scene is generated; a named or real person is shown only by
    their own photograph (4cq, 4zb, 5ad).
-No shoot is sold (4so) until enough talent is registered. No stock or
+No shoot is sold (4so). No stock or
 free-library photograph is used. Where a piece needs the real venue or
 person and the client has nothing that passes, ask for their own photos or
 change the piece.

@@ -25,8 +25,8 @@ the [Arabic line](../frameworks/arabic-client-line.md).
 5. Name any apart line (a licence, a permit, ad spend), whether it is
    inside the budget, and the Account Manager's ask for its quote.
 6. Recommend one option, with its reason in a sentence.
-7. Write the client line in the client's language: counts, and a
-   price only for one of the two social packages; no VAT.
+7. Write the client line in the client's language: counts and no price
+   figure (5ca); no VAT.
 8. Hand the sheet to the Managing Director and the line to the
    Account Manager.
 

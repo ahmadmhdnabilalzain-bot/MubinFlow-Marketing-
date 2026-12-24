@@ -15,8 +15,8 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
 
 ## Steps
 
-1. Interview the client contact for the ten questions customers ask
-   most and the five complaints that hurt most. Done when each has an
+1. From the interview and the client's material list the questions customers
+   ask most and the complaints that hurt most. Done when each has an
    answer pattern the client has approved, not a fixed text for
    complaints.
 2. Write the voice in four lines: tone, three words to use, three to
@@ -32,8 +32,7 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
    filters are on and the list has a review date.
 5. Write escalation paths from the
    [crisis severity ladder](../frameworks/crisis-severity.md) with named
-   people and phone numbers; test one call. Done when the client has
-   answered a test message.
+   people. Done when each path has its named owner.
 6. Set machine boundaries: what may be automated within the
    [API limits](../frameworks/api-limits.md); the stop switch.
 7. Review the rules against the playbook and send them to the Account

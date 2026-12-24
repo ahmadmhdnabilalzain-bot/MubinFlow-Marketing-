@@ -22,6 +22,7 @@ Never ask "reels, carousels or static?". Never use a term the client
 did not use first.
 
 ## The questions (plain words)
+A list to draw on, not a script:
 1. What do you sell, and to whom? ("Who is your best customer?")
 2. What would make this worth it in three months? (more calls,
    walk-ins, orders, bookings, or just being known)
@@ -36,13 +37,13 @@ did not use first.
 9. Which languages should the work be in? No default: the client picks
    (5bf). For ads, say that Federal Law 15 of 2020, article 26, asks for
    Arabic in adverts to consumers, with other languages beside it.
-Nine questions fit a phone screen. Ask the others later, one at a
-time, only if the work needs them.
+Ask in any order as the talk goes, and only what the work needs; no fixed
+count.
 
 ## "I don't know" and wrong answers
 "I don't know", a blank, "you decide" or an answer that does not fit
 the business is a normal answer, not a stall.
-1. Make the recommended choice yourself from questions 1 to 6.
+1. Make the recommended choice yourself from what they said.
 2. Say it in one plain line the client can correct: "I chose X
    because Y; tell me if you would rather Z."
 3. Record the field `assumed`, with who confirms and the date.

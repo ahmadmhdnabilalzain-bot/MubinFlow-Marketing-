@@ -26,9 +26,9 @@ day 10 Mon 2027-03-15.
 2. **Day 1 to 2: internal brief.** Managing Director, finance lead and
    the account lead agree the evidence pack and the options (see
    [account financials](../frameworks/account-financials.md)).
-3. **Day 2 to 5: ask in writing**, no later than day 10 and before the
-   client's own deadline: their goals, how they judge an agency and
-   what they inherited.
+3. **Day 2 to 5: read what is on record**: their goals, how they judge an
+   agency and what they inherited, from the brief, the talk and the
+   reports. Ask them nothing.
 4. **Day 3 to 7: build the response pack**, ready two working days
    before the client's date (a Friday date means the pack is ready by
    Wednesday).
@@ -58,8 +58,8 @@ the sales operations lead.
 
 - Cost to serve today and under each ask, in AED and per cent, for the
   owner only; it never reaches the client.
-- Options, each a trade, never a discount or a fee review: fewer pieces with
-  a changed reporting rhythm, each package at its own fixed price.
+- Options, each a trade, never a discount or a fee review: fewer pieces,
+  each package at its own fixed price.
 - Positions on notice, intellectual property and reporting: see
   [commercial basics](../frameworks/commercial-basics.md).
 - A recommendation and the walk-away: the price rule, the owner's fixed price.

@@ -20,15 +20,14 @@ not a bad client.
 1. Read the signed scope word by word. Underline every verb ("manage",
    "support", "optimise"): each hides a quantity. Done when each verb
    has a number, a format or a cut-off date, or is on the question list.
-2. Ask who else will use the output, not only the signer. Brief the
-   Account Manager to ask the client's end users and the person who
-   pays; senior-only answers miss needs [S29].
-3. Ask four questions of every deliverable: what is it for (the
+2. Ask who else will use the output, not only the signer, and answer it from
+   the brief, the study and the talk [S29].
+3. Answer four questions of every deliverable: what is it for (the
    outcome), who accepts it, what would make them refuse it, what
    is explicitly not included. Done when all four are written.
-4. Put the questions in writing, in the app, in one batch: we hold no
-   meetings or calls with a client. You prepare the list and never
-   contact the client.
+4. A gap is settled inside the interview while it is open; after it closes
+   take the safe road and say so in the next message. You never contact the
+   client.
 
 Do not start production on an unclear scope even under deadline
 pressure; starting early without preparation is the commonest cause
@@ -87,8 +86,8 @@ accepted [S24]. Write criteria so two people reach the same verdict.
 4. Grey area (a verb with no number): the Account Manager decides with
    the client, using the scope line as written; a "concession" (accepting
    something outside the specified requirement) is recorded as one [S24].
-5. Small free favours are creep too: log them in the decision log
-   with the Account Manager's name, so goodwill is visible and finite.
+5. No free favours: anything outside the signed scope is a new order,
+   logged in the decision log with the Account Manager's name.
 
 ## Common failures and how to catch them
 
@@ -113,8 +112,8 @@ and tell Hessa); Hessa accepts within one working day. Acceptance:
 tax statements dated and reviewed (accuracy review task), no client
 name or identifying figure (checked against Arjun's consent note),
 Hessa's recorded approval. Hessa then asks for an Arabic version: not in
-the baseline, so a change request with days and AED goes to the Account
-Manager; the plan does not move until it is signed.
+the baseline, so it is a new order, paid in full before any work; the plan
+does not move until it is paid.
 
 ## Choosing
 

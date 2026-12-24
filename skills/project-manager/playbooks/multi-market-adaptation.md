@@ -70,33 +70,11 @@ decider: (a) a delegate approver in writing for the owner's travel;
 later launch date, the client's call. Do not drop a review or an
 approval.
 
-### Questions for the client, in both languages
+### Gaps after the interview
 
-When the brief leaves out a budget, a creator fee (advice only: we sell
-no creator work) or an approver, ask one question each, in each language
-the client reads, for the Account Manager to
-send. The Arabic is marked for the Arabic editor to review first and
-is never sent as it stands. Brackets are filled from the brief.
-
-Budget. English: "Please confirm the media budget in dirhams, excluding
-VAT, and the email or document it comes from. Two figures have reached
-us and we will not plan on either until you confirm."
-Arabic (for the Arabic editor): "نرجو تأكيد ميزانية الإعلانات بالدرهم
-قبل ضريبة القيمة المضافة، مع ذكر الرسالة أو المستند الذي تعتمدون عليه.
-وصلتنا قيمتان مختلفتان ولن نبني الخطة على أي منهما قبل تأكيدكم."
-
-Creator fee. English: "Please send each creator's fee in writing, with
-what it covers (posts, usage rights, period). A fee agreed by phone is
-not a booking until we have it on paper."
-Arabic (for the Arabic editor): "نرجو إرسال أجر كل مؤثر كتابةً، مع بيان
-ما يشمله (عدد المنشورات وحقوق الاستخدام والمدة). الاتفاق الهاتفي على
-الأجر لا يُعد حجزاً قبل وصوله مكتوباً."
-
-Approver. English: "Who can approve while [name] is away from [date] to
-[date]? Please name one person in writing, with their email, by [date]."
-Arabic (for the Arabic editor): "من يملك صلاحية الاعتماد أثناء غياب
-[الاسم] من [التاريخ] إلى [التاريخ]؟ نرجو تحديد شخص واحد بالاسم كتابةً،
-مع بريده الإلكتروني، قبل [التاريخ]."
+When the brief leaves out a budget or an approver, ask nothing: take the
+safe road (the lower figure, the named approver on the signed plan) and have
+the Account Manager say so in the next message, in the client's language.
 
 ## 4. Language reads and review time
 

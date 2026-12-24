@@ -90,8 +90,8 @@ answer there. A general "great video" needs no reply.
 
 When mentions jump after a fault, read "A copied post, and bystanders"
 in [intent classes](../frameworks/intent-classes.md): run the flags,
-class each item customer, coordinated or other, ask the client which
-emirate for a shared place name, and report the counts by class.
+class each item customer, coordinated or other, take the emirate
+from the record, else count it apart, and report the counts by class.
 
 ## Hand-in check
 

@@ -1011,9 +1011,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "assign-and-brief.md",
-   "hash":"481efd9571",
+   "hash":"db601cbf4c",
    "tags":[
-   "brief","task","owner","signed","agent","email","change","signer"
+   "brief","task","signed","owner","agent","email","change","signer"
   ],"sections":[
    [1,1,"Assign and brief"],
    [3,2,"Trigger"],
@@ -1021,33 +1021,33 @@
    [15,2,"Steps"],
    [38,2,"The task brief standard"],
    [56,2,"Conflicting figures in one client message"],
-   [66,2,"Which source wins"],
-   [88,2,"Decision points"],
-   [100,2,"Quality gate"],
-   [105,2,"Output"],
-   [111,2,"Failure modes"],
-   [119,2,"Effort"],
-   [123,2,"Choosing"],
-   [140,2,"Traps"]
+   [67,2,"Which source wins"],
+   [89,2,"Decision points"],
+   [101,2,"Quality gate"],
+   [106,2,"Output"],
+   [112,2,"Failure modes"],
+   [120,2,"Effort"],
+   [124,2,"Choosing"],
+   [141,2,"Traps"]
   ]},
   {"file":
    "change-control.md",
-   "hash":"10e79943d5",
+   "hash":"a920e5b816",
    "tags":[
-   "change","date","costed","client","request","work","buffer","signed"
+   "change","date","costed","client","signed","request","work","buffer"
   ],"sections":[
    [1,1,"Control change"],
    [7,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [64,2,"Decision points"],
-   [81,2,"Who may instruct, which document wins, ambiguous reques…"],
-   [112,2,"Approval matrix"],
-   [129,2,"Quality gate"],
-   [134,2,"Output"],
-   [140,2,"Failure modes"],
-   [148,2,"Effort"],
-   [153,2,"Choosing"]
+   [65,2,"Decision points"],
+   [82,2,"Who may instruct, which document wins, ambiguous reques…"],
+   [113,2,"Approval matrix"],
+   [130,2,"Quality gate"],
+   [135,2,"Output"],
+   [141,2,"Failure modes"],
+   [149,2,"Effort"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "client-input-chasing.md",
@@ -1070,21 +1070,21 @@
   ]},
   {"file":
    "consolidate-feedback.md",
-   "hash":"b9d6e63b57",
+   "hash":"b61c85676f",
    "tags":[
-   "rounds","versions","brief","client","comments","account","batch",
+   "rounds","brief","versions","client","comments","never","batch",
    "client's"
   ],"sections":[
    [1,1,"Consolidating feedback, rounds and versions"],
    [11,2,"Principles"],
    [24,2,"Steps"],
-   [62,2,"Revisions in the package"],
-   [72,2,"Approver away, or two batches"],
-   [80,2,"The second-round rule"],
-   [88,2,"Arabic and English"],
-   [95,2,"Silence and approvals"],
-   [106,2,"Failures"],
-   [114,2,"Worked example (Tharwa Advisory)"]
+   [63,2,"Revisions in the package"],
+   [73,2,"Approver away, or two batches"],
+   [81,2,"The second-round rule"],
+   [89,2,"Arabic and English"],
+   [96,2,"Silence and approvals"],
+   [107,2,"Failures"],
+   [115,2,"Worked example (Tharwa Advisory)"]
   ]},
   {"file":
    "creator-waves.md",
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"808f7b6a14",
+   "hash":"dc5ba21b6d",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1114,13 +1114,13 @@
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [14,2,"Steps"],
-   [85,2,"Decision points"],
-   [99,2,"Quality gate"],
-   [105,2,"Hand-in check"],
-   [115,2,"Output"],
-   [120,2,"Failure modes"],
-   [131,2,"Effort"],
-   [135,2,"Choosing"]
+   [84,2,"Decision points"],
+   [98,2,"Quality gate"],
+   [104,2,"Hand-in check"],
+   [114,2,"Output"],
+   [119,2,"Failure modes"],
+   [130,2,"Effort"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "incident-response.md",
@@ -1159,7 +1159,7 @@
   ]},
   {"file":
    "meeting-kickoff.md",
-   "hash":"c18f74335b",
+   "hash":"f9c0117186",
    "tags":[
    "round","date","meeting","client","first","needs","work","dissent"
   ],"sections":[
@@ -1223,23 +1223,23 @@
   ]},
   {"file":
    "multi-market-adaptation.md",
-   "hash":"79b7ba47be",
+   "hash":"bba149456d",
    "tags":[
-   "arabic","review","master","versions","dates","language","plans",
-   "working"
+   "arabic","review","master","versions","language","plans","working",
+   "dates"
   ],"sections":[
    [1,1,"Bilingual plans: Arabic and English for the UAE"],
    [18,2,"1. Master and language versions"],
    [35,2,"2. Sequencing"],
    [46,2,"3. Calendar"],
    [52,3,"An approval window that is shorter than the chain"],
-   [73,3,"Questions for the client, in both languages"],
-   [101,2,"4. Language reads and review time"],
-   [111,2,"5. Cost and effort"],
-   [117,2,"Failures"],
-   [124,2,"Worked example (Rimal Roastery)"],
-   [132,2,"Choosing"],
-   [151,2,"Traps"]
+   [73,3,"Gaps after the interview"],
+   [79,2,"4. Language reads and review time"],
+   [89,2,"5. Cost and effort"],
+   [95,2,"Failures"],
+   [102,2,"Worked example (Rimal Roastery)"],
+   [110,2,"Choosing"],
+   [129,2,"Traps"]
   ]},
   {"file":
    "pre-delivery-gate.md",
@@ -1281,7 +1281,7 @@
   ]},
   {"file":
    "project-plan.md",
-   "hash":"7f5dec9bee",
+   "hash":"398aa070d5",
    "tags":[
    "plan","dates","start","tasks","work","client","days","rows"
   ],"sections":[
@@ -1299,9 +1299,9 @@
   ]},
   {"file":
    "recovery-plan.md",
-   "hash":"7b1c2a7824",
+   "hash":"100562e243",
    "tags":[
-   "days","dates","manager","change","forecast","work","account","april"
+   "dates","days","manager","forecast","work","account","april","change"
   ],"sections":[
    [1,1,"Recovery plan: a project in red"],
    [7,2,"Trigger"],
@@ -1351,23 +1351,23 @@
   ]},
   {"file":
    "scope-and-acceptance.md",
-   "hash":"a501e83604",
+   "hash":"fd29083b90",
    "tags":[
    "acceptance","client","baseline","scope","accepts","reviewed",
    "against","assumptions"
   ],"sections":[
    [1,1,"Scope, requirements and acceptance"],
    [18,2,"1. Elicit before you plan"],
-   [37,2,"2. The baseline"],
-   [55,2,"3. Acceptance criteria that can be tested"],
-   [78,2,"4. Holding the line"],
-   [93,2,"Common failures and how to catch them"],
-   [104,2,"Worked example (Tharwa Advisory)"],
-   [119,2,"Choosing"]
+   [36,2,"2. The baseline"],
+   [54,2,"3. Acceptance criteria that can be tested"],
+   [77,2,"4. Holding the line"],
+   [92,2,"Common failures and how to catch them"],
+   [103,2,"Worked example (Tharwa Advisory)"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "stakeholder-map-and-contact-report.md",
-   "hash":"9b0a9387f5",
+   "hash":"e2f56faba1",
    "tags":[
    "client","contact","date","minutes","decision","time","meeting",
    "stand-in"
@@ -1398,7 +1398,7 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"2c941e8d02",
+   "hash":"eb63b58986",
    "tags":[
    "costing","days","work","managing","director","client","contingency",
    "quote"
@@ -1411,8 +1411,8 @@
    [109,2,"4. Exclusions and assumptions (the section that saves t…"],
    [119,2,"5. Go or no-go view"],
    [129,2,"Hand-in check"],
-   [137,2,"Common failures"],
-   [145,2,"Worked example (Daleel Home Care)"]
+   [136,2,"Common failures"],
+   [144,2,"Worked example (Daleel Home Care)"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1435,17 +1435,17 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"b04f685203",
+   "hash":"905884d815",
    "tags":[
-   "yyyy-mm-dd","client","next","date","items","paid","counts","name"
+   "yyyy-mm-dd","client","next","date","items","names","paid","counts"
   ],"sections":[
    [1,1,"Template: service-plan"]
   ]},
   {"file":
    "service-update.md",
-   "hash":"044ab5dc79",
+   "hash":"23535a9795",
    "tags":[
-   "yyyy-mm-dd","client","item","date","next","open","service-update",
+   "yyyy-mm-dd","client","date","items","next","open","service-update",
    "least"
   ],"sections":[
    [1,1,"Template: service-update"]

@@ -237,7 +237,7 @@
   ]},
   {"file":
    "review-recommendation.md",
-   "hash":"75d6e72d50",
+   "hash":"6cee2ab348",
    "tags":[
    "client","package","plan","change","document","holds","names","signs"
   ],"sections":[
@@ -1126,19 +1126,19 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"56efe1fd0a",
+   "hash":"20f0f03e20",
    "tags":[
    "client","agency","account","data","assets","client's","list","record"
   ],"sections":[
    [1,1,"Client offboarding and handback"],
    [27,2,"What a senior does, in order"],
-   [41,2,"Method, step by step"],
-   [124,2,"Worked example (Rimal Roastery, fixed term ends 31 Dece…"],
-   [146,2,"Failure modes"]
+   [42,2,"Method, step by step"],
+   [123,2,"Worked example (Rimal Roastery, fixed term ends 31 Dece…"],
+   [145,2,"Failure modes"]
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"1fbde8eb68",
+   "hash":"34f6a56828",
    "tags":[
    "tiers","cent","hours","monthly","client","days","service","targets"
   ],"sections":[
@@ -1299,7 +1299,7 @@
   ]},
   {"file":
    "scope-and-new-orders.md",
-   "hash":"b484dc6103",
+   "hash":"5ffea24cc3",
    "tags":[
    "hours","client","order","rounds","work","scope","change","free"
   ],"sections":[

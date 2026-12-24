@@ -59,9 +59,9 @@ The ads management service includes replies, within 15 minutes at any
 hour, to comments and direct messages on the client's own social accounts
 (WhatsApp stays
 out); the content creation and scheduling service has none.
-Ask these before the first reply; the answers are the reply sheet the
-community manager works inside. One question at a time, in the
-client's language.
+Settle these in the interview while it is open; they are the reply sheet the
+community manager works inside, in the client's language. After it closes,
+what is missing is never asked: the reply holds back on it.
 1. Their yes: "May we reply to comments and direct messages on your
    accounts, within what you tell us here?" Record who said it, the
    date and where. No yes, no replies, and Connect does not ask for

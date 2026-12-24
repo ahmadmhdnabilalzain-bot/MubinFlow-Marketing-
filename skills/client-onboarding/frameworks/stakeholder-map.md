@@ -58,9 +58,8 @@ role" [judgment].
    restaurant group they may be one. Done when each has a turnaround
    in working hours and what silence means: a social piece is approved
    after 48 hours, never for a regulated client; nothing else is ever.
-4. Ask the single question, once, through the account manager: "Who
-   else will want to see this before we start, and who do we copy on
-   the budget?" Record the answer as the approver chain.
+4. In the interview talk find out who else will want to see this before we
+   start and who is copied on the budget. Record the approver chain.
 5. Record for each person: language (Arabic, English, both), who passes
    our inbox and email notes on, best hours in UAE time, Friday pattern.
 6. Mark each decision to its owner: scope, budget, brand, claims,

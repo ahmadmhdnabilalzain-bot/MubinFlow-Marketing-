@@ -46145,7 +46145,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/offboarding.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "delete themselves [S40]. The lesson for a close: the ",
@@ -46230,7 +46230,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/preview-clock.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "| First preview out | agency | at least 5 days before due ",
@@ -52137,7 +52137,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "> Prices (5ca): no price is set yet. State no figure, no 0 ",
@@ -52187,12 +52187,12 @@
     "skills/client-onboarding/frameworks/qualification-and-bu",
     "dget-ratios.md"
    ],
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "stated, and before any package is accepted. Do not use it ",
-    "to price ⏎ more than a third of it for a lead-to-customer ",
-    "path of weeks, no more than a"
+    "to price ⏎ Settle these in the interview talk, never as a ",
+    "fixed block:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52359,7 +52359,7 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/index.md",
-   "rules": 15,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "do, and which industry is it in. Never show the client a ",
@@ -52405,12 +52405,12 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/staged-questions.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "technical and launch; local details. One stage at a time, ",
-    "at most 3 ⏎ question, write the client's own words, and ",
-    "never show a list of"
+    "question, write the client's own words, and never show a ",
+    "list of ⏎ sectors (LEDGER 4pi). A business outside what we ",
+    "know is never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52728,7 +52728,7 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/collect-access-assets.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "access checklist. The client is never asked to add a ",
@@ -52797,9 +52797,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "- Approver: \"Who says yes to a post? A social post you do ",
-    "not answer is ⏎ you can remove, and we never ask for a ",
-    "password. We cannot guarantee a"
+    "- Approver: \"You say yes to a post. A social post you do ",
+    "not answer is ⏎ yours to switch off, and we never ask for ",
+    "a password. We cannot guarantee"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52826,12 +52826,12 @@
   },
   {
    "id": "skills/client-onboarding/playbooks/platform-setup-and-audit.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "their administrator adds them, we never edit DNS. Check ",
-    "with the DNS ⏎ - Client will not give access: do not set ",
-    "up; send the click path and"
+    "with the DNS ⏎ route covers a paid media role, use ",
+    "LinkedIn's own partner road, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55520,9 +55520,9 @@
    "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "90 days [judgment], ask the client contact; do not answer ",
-    "from ⏎ - Price on a service that is quoted: \"from AED\" ",
-    "only if the public"
+    "90 days [judgment], hold with a line and pass it up; do ",
+    "not answer from ⏎ - Price on a service that is quoted: ",
+    "\"from AED\" only if the public"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55552,7 +55552,7 @@
     "skills/community-manager/playbooks/handle-praise-and-men",
     "tions.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
     "5. For a creator or staff post, do not reply as the brand; ",
@@ -61403,7 +61403,8 @@
    "kinds": "all",
    "words": [
     "4. Never round a line, never round the three periods ",
-    "again. ⏎ told package price, never a cost or a sheet."
+    "again. ⏎ package names, never a cost or a sheet; no price ",
+    "is set (5ca)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88448,8 +88449,8 @@
    "rules": 12,
    "kinds": "all",
    "words": [
-    "**The rules.** You never quote or set a price (4qq); only ",
-    "the two content ⏎ deposit (4qs), confirmed by the provider ",
+    "**The rules.** You never quote or set a price (4qq), and ",
+    "none is set yet ⏎ deposit (4qs), confirmed by the provider ",
     "and never marked paid by anyone"
    ],
    "check": "review",
@@ -93931,12 +93932,12 @@
   },
   {
    "id": "skills/project-manager/playbooks/consolidate-feedback.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "voice and takes the sheet back to the client; you never ",
-    "contact the ⏎ each; the answer is logged with the name and ",
-    "date. Never choose"
+    "contact the ⏎ in the next message and log it with the ",
+    "date; never ask them to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93963,7 +93964,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/estimate-and-schedule.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "per cent; never delay critical tasks without telling the ⏎ ",
@@ -94011,12 +94012,12 @@
   },
   {
    "id": "skills/project-manager/playbooks/meeting-kickoff.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "questions go in writing through the Account Manager. You ",
-    "never contact ⏎ Do not call it for one-discipline work: ",
-    "use `assign-and-brief`."
+    "Do not call it for one-discipline work: use ",
+    "`assign-and-brief`. ⏎ Two to six agents; you are the chair ",
+    "and never on the list. Default"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94059,7 +94060,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/multi-market-adaptation.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Account Manager; do not plan it, cost it or adapt a UAE ",
@@ -94172,8 +94173,8 @@
    "kinds": "all",
    "words": [
     "outcome), who accepts it, what would make them refuse it, ",
-    "what ⏎ meetings or calls with a client. You prepare the ",
-    "list and never"
+    "what ⏎ take the safe road and say so in the next message. ",
+    "You never contact the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94187,7 +94188,7 @@
     "skills/project-manager/playbooks/stakeholder-map-and-con",
     "tact-report.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "contact. You never contact the client. ⏎ opinion. This ",
@@ -94315,9 +94316,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "terms before any paid work. Never a cost or model: the ",
-    "price is ⏎ - Milestone and date (YYYY-MM-DD), in date ",
-    "order; at least two"
+    "terms before any paid work. It states no figure and never ",
+    "a cost or model: ⏎ - Milestone and date (YYYY-MM-DD), in ",
+    "date order; at least two"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94328,7 +94329,7 @@
   },
   {
    "id": "skills/project-manager/templates/service-update.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "never a cost, model or price. ⏎ - Step and date ",
@@ -100149,12 +100150,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/monthly-calendar.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
-    "the calendar and ask through the Account Manager, never ",
-    "guess a count. Set ⏎ publication [judgment]. The first ",
-    "publishing day is at least 5 UAE"
+    "publication [judgment]. The first publishing day is at ",
+    "least 5 UAE ⏎ fills it exactly. Never plan more than the ",
+    "account's sizing gives. Plan"
    ],
    "check": "review",
    "reasonKey": "guidance",

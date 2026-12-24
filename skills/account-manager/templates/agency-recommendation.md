@@ -125,7 +125,9 @@ by the client: plain words. No result is guaranteed.
   says "Not applicable:" and why.
 
 ## Questions for you
-- <Question>. Why it matters: <one line>.
+- <A fact only the client can know that the law or the work cannot go
+  without>. Why it matters: <one line>. Else "None."
+
 
 ## The choice
 - <One sentence: which tier, by when>. Nothing starts until you choose.

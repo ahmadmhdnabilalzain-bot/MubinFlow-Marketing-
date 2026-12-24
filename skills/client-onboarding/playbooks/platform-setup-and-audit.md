@@ -73,12 +73,11 @@ Run with step 2 and step 5 above; each has its own file with values.
    [GA4 to BigQuery](../frameworks/setup-ga4-bigquery.md). Done when
    the choice (daily or streaming), the region and the billing owner
    are written and the client has said yes to any spend.
-3. LinkedIn: request roles as listed in
-   [other platforms](../frameworks/setup-other-platforms.md) section
-   4 (role names: [LinkedIn](../../platform-specs/organic/linkedin.md);
-   content admin and the paid media roles the plan needs; the
-   client keeps super admin). Done when the Manage admins screen shows
-   each agency user once with one Page role.
+3. LinkedIn: the client presses Connect and picks the Page; where no Connect
+   route covers a paid media role, use LinkedIn's own partner road, never a
+   role added by hand (role names:
+   [LinkedIn](../../platform-specs/organic/linkedin.md)). Done when the
+   connection shows the Page and the client keeps super admin.
 Worked case: the clinic in the Search Console file has a Page whose
 super admin is the practice manager. She presses Connect for LinkedIn,
 says yes and picks the Page; nobody is added as a Page admin (4gm).

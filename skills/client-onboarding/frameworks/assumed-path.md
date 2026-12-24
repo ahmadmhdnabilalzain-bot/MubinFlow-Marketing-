@@ -48,8 +48,8 @@ for it waits. Say so; do not reach for a number.
    It is never approved or released as final.
 3. Nothing built on it is published and no money is spent: a paid plan
    or build, a calendar, a piece. They wait for the client.
-4. The client confirms or replaces each assumed field on the set-up
-   screen. An answer makes again every document that rests on it, as
+4. Each assumed field is shown on the set-up screen. The client may replace
+   it on their own; an answer makes again every document that rests on it, as
    its next version, and it is no longer provisional if all it rests
    on is the client's word.
 

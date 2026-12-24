@@ -28,7 +28,8 @@ never a cost, model or price.
 - Step and date (YYYY-MM-DD); at least one
 
 ## Needed from you
-- Item and due date; empty only when nothing is needed
+- Only a yes, a payment, or a fact only the client can know that the law or
+  the work cannot go without, with its date; otherwise none
 
 ## Approvals waiting
 - Document and who approves

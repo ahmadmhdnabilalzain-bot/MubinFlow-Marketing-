@@ -1364,7 +1364,7 @@
   ]},
   {"file":
    "cost-a-multi-month-package.md",
-   "hash":"3762c4f756",
+   "hash":"af86d5735f",
    "tags":[
    "periods","cost","sheet","package","lines","frameworks","every",
    "price"
@@ -1454,7 +1454,7 @@
   ]},
   {"file":
    "fit-a-package-to-a-budget.md",
-   "hash":"2ffc453d16",
+   "hash":"dd88f02606",
    "tags":[
    "costing","client","line","package","brief","budget","ceiling",
    "counts"
@@ -1506,7 +1506,7 @@
   ]},
   {"file":
    "run-a-price-study.md",
-   "hash":"5c60b39a4f",
+   "hash":"5c88d3780a",
    "tags":[
    "price","package","study","done","read","data","discount","rule"
   ],"sections":[

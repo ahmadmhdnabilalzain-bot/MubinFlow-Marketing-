@@ -173,7 +173,8 @@ and how it will be found.
 
 ## 13. Questions for the client
 - `<field path>` (<group>): <Ask> Why: <what the answer is for>.
-One line for every "Not known:" above, once. The field path is the
+Only a fact only the client can know that the law or the work cannot go
+without; every other "Not known:" is labelled assumed. The field path is the
 line's (for example `budget.platformPayer`). The group is one of:
 business | people | money | customers | access. The ask is one plain
 sentence a client can answer, in the client's own words, with no

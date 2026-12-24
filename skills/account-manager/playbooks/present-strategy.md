@@ -31,9 +31,9 @@ objections from the client.
    `roadmap-90d`, `content-pillars` and the `project-plan`. Done when both
    reviews are on the artifact, your Sign-off line is filled, and the Managing
    Director's approval is there if the strategy is major.
-2. **Ask the approver and the blocker 2 to 5 days ahead**, each in writing,
-   for their top worry. Done when you know each person's
-   likely objection and their one non-negotiable.
+2. **Read the approver and the blocker** from the brief and the talk, 2 to 5
+   days ahead. Done when you know each person's likely objection and their
+   one non-negotiable.
 3. **Build a one-page decision memo.** Goal, recommendation, three reasons in
    the client's terms (money, time, risk), the cost, the expected result with
    its range, the decision wanted. Done when the memo stands alone and the
@@ -49,8 +49,8 @@ objections from the client.
    numbers.
 6. **Write answers to the three hardest questions** (cost, risk, "why not the
    cheaper option"). Done when each has a short answer with a number in it.
-7. **Send it** to the client's app, goal first, and ask for confirmation of
-   the goal. Done when the approver has it.
+7. **Send it** to the client's app, goal first. Done when the approver has
+   it.
 8. **Ask for the decision explicitly**: "Do we have your approval to proceed
    with plan B and the budget of AED X from [date]?" Done when the answer is
    yes, no, or a dated condition.
@@ -63,8 +63,8 @@ objections from the client.
 
 ## Decision points
 
-- Client wants to "think about it": ask what information would make it a yes,
-  and ask for a decision date.
+- Client wants to "think about it": say the plan waits for their yes and
+  give a date; ask nothing more.
 - Client asks for a lower price at this point: do not discount; offer a smaller
   scope with the trade stated (see
   [Negotiation and scope economics](../frameworks/negotiation-scope.md)).

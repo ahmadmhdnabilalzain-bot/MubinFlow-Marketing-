@@ -1,7 +1,7 @@
 # Playbook: run a price study and hand it in
 
 > Parked (4qq): no price study is run until the owner reopens pricing;
-> only the two social packages have told prices (4ro).
+> no price is set yet for any service (5ca).
 
 Verified: 2026-12-13. Trigger: the managing director asks "what will the
 market pay for this package", a standard package or tier set is being
@@ -60,7 +60,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 
 Before hand-in: the question names a package, a unit, VAT treatment and
 a decision; the sample size and dates are stated; the script output is
-attached; every price named is a told package price;
+attached; no price figure is named (5ca);
 no sentence proposes a discount or a lower price; what the study
 cannot show is written in a line; sources are tagged.
 

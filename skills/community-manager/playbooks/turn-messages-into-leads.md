@@ -30,7 +30,7 @@ customer is), the platform's window rules.
    form or the client contact's WhatsApp. Done when a named person has
    the lead with the details the person gave.
 6. Close the loop: tell the person who will contact them and when;
-   check with the client contact within 24 hours. Done when the log
+   log what the client reports; ask them nothing. Done when the log
    shows booked, quoted, lost or no reply.
 7. A follow-up after a quote: one reminder at 24 hours, none more that
    week; never message a person who has opted out or not replied to a

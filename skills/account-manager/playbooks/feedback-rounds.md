@@ -32,8 +32,8 @@ contact, the stakeholder map.
    preference within the brief), contradiction (against the brief or strategy),
    out of scope (new work). Done when every item has exactly one label.
 5. **Decide the response per class.** Fixes: do, no round counted. Changes: do
-   and count a counted round. Contradictions: push back with the brief and the
-   evidence, offer a test. Out of scope: go to
+   and count a counted round. Contradictions: keep to the brief and say why
+   with the evidence. Out of scope: go to
    [Scope and change control](scope-change.md).
 6. **Brief the specialist** with the interpreted list, not the client's words,
    plus the reasons for any push-back. Done when the specialist confirms
@@ -53,12 +53,12 @@ contact, the stakeholder map.
   State
   it once, kindly, before starting. No price is quoted.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
-  the brief, ask whether the brief changed. Offer a one-variant test where data
-  can settle it.
+  the brief, keep to the brief and say why, or do the safe reading inside
+  the counted round.
 - Feedback arrives from a person who is not the approver: take it as input,
   never as an instruction.
-- Feedback contradicts earlier written approval: show the approval, ask what
-  changed; treat the answer as a change request.
+- Feedback contradicts earlier written approval: show the approval and say
+  in the next message that it stands.
 - Client is silent: one reminder every 24 hours to the sign-up email, no
   calls. Never publish or proceed on silence, except a social piece after 48
   hours (4ry), and never for a regulated client, a brief, a website, a logo
@@ -78,8 +78,9 @@ Say this at kick-off and again in the first brief, in writing (4qr):
    concept is picked, with no change window (4yc). We sell no reshoot. A
    round past the included ones is refused plainly. Fact corrections
    (phone, staff, hours) never use a round (4rl).
-3. Feedback that is not clear or workable is sent back with the questions
-   that would make it so; it does not use a counted round.
+3. Feedback that is not clear is settled from the brief, the pick and the
+   talk, or read the safe way, and the reply says how it was read; no
+   question goes back.
 4. Keep a table of piece and revision used, and show it with every round.
 5. Say it kindly: "Your order includes one round of changes on this post (two
    on a

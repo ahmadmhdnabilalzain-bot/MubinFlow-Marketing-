@@ -39,7 +39,7 @@ the list of past thank-you lines, permissions on record for reposting.
 - A famous or political account tags the brand: do not reply; tell the
   Account Manager.
 - A customer's photo shows a child's face or a visible plate or ID:
-  ask the client contact before any reply or repost; see the
+  do not reply or repost; see the
   [compliance pack](../../compliance/SKILL.md) on consent in media.
 - A review-site praise: reply per
   [reviews](reply-to-reviews.md).

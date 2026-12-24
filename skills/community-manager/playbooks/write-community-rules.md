@@ -17,8 +17,8 @@ contacts and phone numbers, last quarter's `engagement-log`.
 
 ## Steps
 
-1. Ask the client contact, in writing in the app, for the ten top questions
-   and the five complaints that hurt most. Done when each has an
+1. Take from the interview and the client's material the top questions and
+   the complaints that hurt most. Done when each has an
    approved answer pattern, not a fixed text for complaints.
 2. Choose the setting with the client: they handle replies, or the
    agents reply inside the rules. No default; until chosen, no reply is

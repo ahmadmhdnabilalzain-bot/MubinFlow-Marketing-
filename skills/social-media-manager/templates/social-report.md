@@ -70,8 +70,8 @@ brief's date.
 | Item | Owner | Due |
 |---|---|---|
 
-Rows: risks to cadence, assets or approvals; decisions needed from the
-client, with dates.
+Rows: risks to cadence, assets or approvals; each yes or payment awaited
+from the client, with dates.
 
 ## Hand-off
 

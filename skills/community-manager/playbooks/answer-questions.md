@@ -17,8 +17,8 @@ list, `brand-guidelines` and `arabic-brand-sheet`, `community-rules`.
 1. Classify: fact question, price question, or something harder in
    disguise (health, law, a quote). Done when the class is logged.
 2. Find the answer in the FAQ. If the line is missing or older than
-   90 days [judgment], ask the client contact; do not answer from
-   memory. Done when you hold a dated line.
+   90 days [judgment], hold with a line and pass it up; do not answer from
+   memory. Done when you hold a dated line or the item is logged.
 3. Check the person's real need: "do you deliver to Al Ain?" may mean
    "by Friday". Answer both parts. Done when the reply covers the
    follow-up they are likely to ask.
@@ -95,7 +95,7 @@ social manager.
 - A fact the FAQ holds: answer in public, one next step. Not a DM.
 - A price not in the public list: move to private, with a named person.
   Not "from AED" from memory.
-- A fact the FAQ lacks: ask the client contact and hold with a line.
-  Not guess.
+- A fact the FAQ lacks: hold with a line that the business will confirm, and
+  pass it up as an item. Not guess.
 - A question that hides a health or legal matter: the matters-of-law
   route. Not a fact reply.

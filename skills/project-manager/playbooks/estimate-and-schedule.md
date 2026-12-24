@@ -41,8 +41,8 @@ cycle-time log, agent availability, the calendar facts in
    forecast date, the committed date and the gap in days.
 9. **Give the verdict first.** When the wish date is fixed by the client
    (press, launch, venue), write "holds", "holds only if" or "does not
-   hold" and the gap in days above the schedule, with options costed in
-   days and AED (see the "fixed date" section of [critical path](
+   hold" and the gap in days above the schedule, with options sized in
+   days (see the "fixed date" section of [critical path](
 ../frameworks/critical-path-and-buffers.md)). Done when no plan
    leaves without the verdict line.
 9a. **A date that cannot hold.** Work the back-plan before the verdict
@@ -58,11 +58,10 @@ cycle-time log, agent availability, the calendar facts in
       back in 24. Splitting a hero piece to run in parallel is allowed;
       the finished piece still gets its five-day preview. Never
       shorten the preview.
-   3. Options, each with days, the decider and the answer date, priced
-      as a line from the owner's fixed price, never your
-      own rate: a second resource, a corrected render by the
-      generation agents, a staged opening. With no cost sheet, write
-      "not priced: cost sheet from the costing analyst".
+3. Options, each with days and the decider, never priced: a second
+      resource, a corrected render by the generation agents, a staged
+      opening. Never your own rate and never a figure for the client; with no
+      cost sheet, write "not priced: cost sheet from the costing analyst".
    4. Verdict first: "holds", "holds only if" or "does not hold".
       Done when the first line is the verdict and the gap in days.
 10. **Publish dates as ranges outwards**: tell the client the date at

@@ -1,7 +1,8 @@
 # Playbook: the agency recommends, after assessing a client
 
-> Only the two content packages' prices below are told; every other price
-> is held (LEDGER 4qq, 4wn). Paid in full in advance, no deposit; nobody
+> No price is set yet (LEDGER 5ca): take each from the price tool, and while
+> it says not set write `price not set yet`. Paid in full in advance, no
+> deposit; nobody
 > sets or adjusts a price by hand.
 
 Verified: 2026-12-14
@@ -173,8 +174,9 @@ receives.
 13. **Write `notDoing`.** What the agency advises against (from the
     assessments' `doNot`) and the claims it will not make. At least
     one is a thing the client may have asked for.
-14. **Write `openQuestions` and `ask`.** Questions only the client
-    can answer, each with why it matters. The ask is one choice: which
+14. **Write `openQuestions` and `ask`.** Only a fact only the client can
+   know that the law or the work cannot go without; all else is settled
+   from the record. The ask is one choice: which
     tier, or which tier with which change, and by when. Done when the
     ask fits in two lines.
 15. **Self-check** against the

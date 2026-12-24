@@ -69,7 +69,7 @@ the compliance pack on electronic marketing and data protection.
 9. Message cap: two business messages for a first answer is the
    target. Done when the count per chat is logged. [judgment]
 10. Test before live: an automated run tests every keyword, spelling and the
-    opt-out, in both languages, on a test account, and signs the
+    opt-out, in both languages, in our own system, and signs the
     spec. Safe stop is written in the spec.
 
 ## Decision points

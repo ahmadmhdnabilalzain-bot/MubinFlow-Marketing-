@@ -13,9 +13,9 @@ Inputs: the intake files, links and notes; the triage note; the
 
 ## Steps
 
-1. List the ten questions that matter for this client: three you
-   cannot find by looking, the rest to confirm what you observed.
-   Done when each question maps to a field in the `client-brief`.
+1. Note what matters most for this client: what you cannot find by looking,
+   and what you observed and should confirm. No fixed count or order.
+   Done when each maps to a field in the `client-brief`.
 2. Business and goal. Find the client's own words on what they want.
    Pull the goal to metric, baseline, target, date. Done when each
    goal reads as one sentence with all four, or is marked open.
@@ -69,9 +69,8 @@ ends; choose by whether work depends on it.
 - Assume and continue where a wrong guess is cheap and reversible:
   margin, close rate, capacity, a second segment, a competitor, tone.
 
-- How to ask once: one question to the client through the account manager's
-  inbox item, with the reason and the date it is needed. Never ask
-  the same thing twice; a second silence goes to the account manager.
+- How to ask: in the open talk, with the reason. Never ask the same thing
+  twice, and nothing after the interview closes: assume it.
 - How to assume: write the assumption in the field, label it
   `assumed` with how to confirm, and put it in Open items with a
   replace-by date. Continue only where a wrong assumption costs no
@@ -116,6 +115,6 @@ Effort: 60 minutes reading, 30 minutes writing the inbox item.
 ## Choosing
 
 - Intake complete: list the unanswered questions and proceed.
-- Intake thin: the plain-word route; ask five questions, not twenty.
+- Intake thin: the plain-word route; ask only what the work needs.
 - Regulated sector: add the permit and claims questions.
-- No call exists: every question goes by the inbox, one at a time.
+- No call exists: the talk is in writing, one matter a turn.

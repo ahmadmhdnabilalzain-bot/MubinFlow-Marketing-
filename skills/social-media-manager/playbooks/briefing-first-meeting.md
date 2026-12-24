@@ -49,7 +49,7 @@ subtitles, sensitive moments) go into one defaults sentence that names
 each: posting times and days in Gulf time, evenings unless his
 audience says otherwise; subtitles in the caption language; logo in a
 corner and on the end frame; if something sad or serious happens in
-the country we pause and ask him first. A client who is rushed, rude or
+the country we pause posts and tell him. A client who is rushed, rude or
 silent still gets the must-haves, in fewer and shorter messages.
 
 ## The areas
@@ -251,9 +251,8 @@ regional events, a crisis at the client, anything that should pause
 posting.
 Why: a scheduled cheerful post in a week of national mourning damages
 a brand; scheduling makes this more likely.
-Ask: "If something sad or serious happens in the country, do you want
-us to pause posts and ask you first?" The answer is nearly always yes:
-record it as a standing rule.
+Say: "If something sad or serious happens in the country, we pause your
+posts and tell you." Record it as a standing rule.
 
 ### 21. Music
 

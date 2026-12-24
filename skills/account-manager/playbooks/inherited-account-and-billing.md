@@ -18,8 +18,8 @@ by you), the contract, the old agency's hand-over note. Output: a signed
 2. **Ask the old agency, in writing, through the client**, for a list of
    every platform, who owns it and who holds access. Do not ask for a
    password or a code. Done when the list is received or chased on day 3.
-3. **Verify, then ask for removals.** Log in as our named user and confirm
-   what we see. Ask the client to review each user list and remove people
+3. **Verify, then ask for removals.** Check through the connection what we
+   can see. Ask the client to review each user list and remove people
    they do not know, the old agency last, after ours works. Done when the
    user list matches the `access-checklist`.
 4. **Move the billing in this order.**
@@ -66,7 +66,8 @@ want to keep? We will confirm by email today."
 
 ## Quality gate
 
-A named user per platform; the client's card primary before the old card
+Access as the client's Connect press gave it; the client's card primary
+before the old card
 goes; cut-off date written; month-end choice written; no credential in any
 file.
 

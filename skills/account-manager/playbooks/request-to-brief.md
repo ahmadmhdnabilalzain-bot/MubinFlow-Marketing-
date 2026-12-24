@@ -30,10 +30,10 @@ before you brief: it holds voice, proof and off-limits for every agent.
 1. **Capture the request verbatim.** Copy the client's words, with date, channel
    and sender, into the project tool before you interpret anything. Done when
    the original wording sits unedited in a ticket.
-2. **Ask for the purpose, not the product.** One question: "What should this
-   change for your business once it is live?" Done when you can write the
-   sentence "The client wants X so that Y" with Y a business outcome (leads,
-   bookings, orders, reputation, a deadline event).
+2. **Read the purpose, not the product,** from their words, the brief and the
+   study. Done when you can write the sentence "The client wants X so that
+   Y" with Y a business outcome (leads, bookings, orders, reputation, a
+   deadline event).
 3. **Run the scope check** against the signed scope. Classify as in scope, in
    scope but needs reprioritising, or out of scope. Done when the classification
    cites the scope line it rests on. If out of scope, stop here and open
@@ -44,10 +44,10 @@ before you brief: it holds voice, proof and off-limits for every agent.
    internal roles touch the work. Done when each has a name or a role id from
    `org/org.json`.
 5. **Fill the gaps once.** List every missing fact a specialist would ask
-   (audience, mandatories, dates, assets, legal or medical review, budget). Send
-   ONE consolidated question list to the client, with a reply date. Done when
-   each question is answered or marked as an assumption you will state in the
-   brief.
+   (audience, mandatories, dates, assets, legal or medical review, budget).
+   Settle each from the brief, the study and the talk, or mark it as an
+   assumption; ask only a fact only the client can know that the law or the
+   work cannot go without.
 6. **Check feasibility with the owner of the work** before you promise anything:
    the lead specialist confirms effort and earliest date in writing. Done when a
    date you can quote exists with their name on it.

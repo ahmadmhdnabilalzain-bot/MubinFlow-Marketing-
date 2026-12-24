@@ -124,19 +124,18 @@ LinkedIn
   [S37812].
 
 Shopify
-- Collaborator access: the agency submits a request using the store's
-  collaborator request code; the owner or an administrator approves
-  and assigns permissions [S14]. Collaborators cannot hold the
-  Administrator role [S14]. Ask for permissions per task (products,
-  analytics, marketing apps), not a blanket grant [judgment].
+- The client presses Connect. Only for a task Connect does not cover does the
+  owner approve a collaborator request with the smallest permissions [S14],
+  removed when the order ends. Collaborators cannot hold the Administrator
+  role [S14].
 - The menu path to the code differs between sources; tell the owner to
   look under Users settings [S14].
 
 WordPress
 - Roles: Administrator, Editor, Author, Contributor, Subscriber [S15].
-  Only Administrator can install plugins and themes [S15]. Request
-  Editor for content work. Request Administrator only for a dated
-  technical task, then demote [judgment]. Use a named account per
+  Only Administrator can install plugins and themes [S15]. The client
+  presses Connect; only where it cannot do the task, ask for the smallest
+  role, removed when the order ends, with a named account per
   person, never a shared one.
 
 Domain and DNS

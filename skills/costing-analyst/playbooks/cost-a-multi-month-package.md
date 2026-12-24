@@ -26,7 +26,7 @@ The brief period by period; the written spec lines (sizes, 4K); the
 6. Show for each period the cost if all posts are pictures and if all
    are films.
 7. Phasing is the three period costs. The client sees counts and the
-   told package price, never a cost or a sheet.
+   package names, never a cost or a sheet; no price is set (5ca).
 8. Date the card on every sheet. A period that falls 30 days after
    the card is re-read before it is issued
    ([refresh](refresh-rate-card.md)); say which periods.

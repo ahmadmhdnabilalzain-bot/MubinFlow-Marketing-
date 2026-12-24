@@ -5,8 +5,8 @@
 Weekly report review, or a campaign that needs paid reach. You choose
 candidates; the PPC Specialist owns the paid campaign.
 
-Ads management service (it makes no organic posts, 4un): ask the
-client first whether it has something in mind to promote. If not,
+Ads management service (it makes no organic posts, 4un): take the
+client's own wish from the interview first, if it named one. If not,
 choose the offer, the aim and the destination (the booking link or
 WhatsApp chosen at intake); a post or reel the content service already
 published may be boosted. Ad spend stays on the client's own ad account.

@@ -34,8 +34,8 @@ approved offers and events, `copy-deliverable` and
    the angles won, lost and rested. Done when keep, change and drop
    lists exist and the log version is noted.
 3. Read the intake sizing (`intake_read`, part `sizing`) first: plan no more
-   pieces and no more days than it gives; when it is not available, say so in
-   the calendar and ask through the Account Manager, never guess a count. Set
+   pieces and no more days than it gives; when it is not available, plan the
+   package's own count and say so in the next message. Set
    slot count per platform from the platform strategy, then subtract: holidays,
    the client's own filming days and designer capacity. Done when the slot
    count equals what the team can deliver.

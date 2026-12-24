@@ -131,8 +131,7 @@ is a good answer.
 - Is any turnaround term committed at the 85th percentile with the
   clock stopped for the client's holding time?
 - Is the load checked, and a service remedy offered, no money credit?
-- Are the rounds capped as above, and is no price quoted other than the
-  two packages?
+- Are the rounds capped as above, and is no price figure quoted?
 
 ## Common failures
 
@@ -146,8 +145,8 @@ is a good answer.
 
 Daleel invites agencies to quote for a summer campaign in Abu Dhabi and Al Ain:
 Arabic and English search, Meta, a landing page, a weekly report, "unlimited
-creative changes". Traps: unlimited changes (two rounds, more is a new order;
-ask in clarifications), "weekly report" (we offer a monthly written report
+creative changes". Traps: unlimited changes (one round on a social piece,
+more is a new order), "weekly report" (we offer a monthly written report
 and a live dashboard, 4wz: say so), media AED
 18,000 a month assumed excluded (ask). Costing: landing page and tracking 12
 days (reference class, 85th percentile 15), creative 14 days, paid build 6,

@@ -234,8 +234,8 @@ and the latest reviews read; an assessment of two to four pages.
   Instagram [S157]. The assessment says "not seen" for reach, saves and
   audience figures and asks for the screenshots, dated.
 - Instagram's Account Status shows reach limits from originality and
-  other rules [S15003]; ask the client's admin for it in the first
-  call. A flat account may be a limited one.
+  other rules [S15003]; read it only where the client's connection
+  shows it, else say not seen. A flat account may be a limited one.
 - A creator or partner label on the client's posts is visible
   [S15005]; count unlabelled paid-looking posts as a risk.
 
@@ -243,7 +243,7 @@ and the latest reviews read; an assessment of two to four pages.
 
 For every finding write what was seen and what is not known. A finding
 with an empty second column is checked again; a long second column
-becomes the data request to the client. The sheet is the honest
+stays marked not known. The sheet is the honest
 boundary of a public read.
 
 ## Traps
@@ -256,7 +256,7 @@ boundary of a public read.
 
 ## Choosing (additional)
 
-- No access yet: a public read with a data request. Not a plan.
+- No access yet: a public read, gaps marked not known. Not a plan.
 - Access given: the full social study. Not the assessment again.
 - A client with a rival list: the stored five of its category. Not
   the client's favourites.

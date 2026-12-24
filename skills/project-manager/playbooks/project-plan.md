@@ -134,9 +134,9 @@ two actions). Recompute result: no mismatch.
 
 ## Decision points
 
-- Deadline does not fit: do not squeeze durations. Present three
-  options (move the date, cut scope, add capacity) with the cost of
-  each; send via the Account Manager.
+- Deadline does not fit: do not squeeze durations. Take the safe road
+  inside the signed terms (the later date or the smaller first release) and
+  have the Account Manager say so in the next message.
 - Fixed date before the 85th percentile estimate: plan to the date,
   mark the project amber from day one and say why.
 - A roadmap action with no measurable output: return it to the

@@ -1701,7 +1701,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "answer-questions.md",
-   "hash":"fd0ed946d9",
+   "hash":"109da4f435",
    "tags":[
    "answer","line","questions","fact","price","public","done","private"
   ],"sections":[
@@ -1740,7 +1740,7 @@
   ]},
   {"file":
    "handle-praise-and-mentions.md",
-   "hash":"a09800f0f6",
+   "hash":"ded9b76d62",
    "tags":[
    "praise","reply","reposting","manager","permissions","post",
    "thank-you","lines"
@@ -1818,7 +1818,7 @@
   ]},
   {"file":
    "reply-to-reviews.md",
-   "hash":"d33ad68a58",
+   "hash":"a33c135b57",
    "tags":[
    "reviews","reply","flag","client","policies","offering","name",
    "complaint"
@@ -1879,7 +1879,7 @@
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",
-   "hash":"98b23de9f3",
+   "hash":"0fdd8a17ed",
    "tags":[
    "price","answered","funnels","keyword","message","person","comment",
    "list"
@@ -1930,9 +1930,9 @@
   ]},
   {"file":
    "triage-the-shift.md",
-   "hash":"57086b86ca",
+   "hash":"0db3b1d985",
    "tags":[
-   "item","class","replies","answer","read","client","time","windows"
+   "item","class","replies","answer","read","time","client","windows"
   ],"sections":[
    [1,1,"Playbook: triage the shift"],
    [5,2,"Trigger"],
@@ -1971,7 +1971,7 @@
   ]},
   {"file":
    "turn-messages-into-leads.md",
-   "hash":"fa4d8fd962",
+   "hash":"62ce89baad",
    "tags":[
    "book","leads","message","done","person","public","hours","question"
   ],"sections":[
@@ -2002,9 +2002,9 @@
   ]},
   {"file":
    "write-community-rules.md",
-   "hash":"bea0f0c9fd",
+   "hash":"05c3462757",
    "tags":[
-   "rules","client","hours","replies","class","done","arabic","list"
+   "rules","client","hours","replies","class","done","arabic","client's"
   ],"sections":[
    [1,1,"Playbook: write the community rules"],
    [5,2,"Trigger"],

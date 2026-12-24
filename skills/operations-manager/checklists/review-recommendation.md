@@ -27,7 +27,7 @@ package and pays. You do not rewrite another discipline's content.
        plan is returned.
 4. [!] Everything that needs the client's access (site, tags, ad
        accounts, social logins) is listed once, with
-       who asks and by when; nothing is scheduled before its access.
+       the Connect press each needs; nothing is scheduled before its access.
 5. [!] Every action that makes something public, spends money or reaches
    real people says it waits for the client's release or the Managing
    Director's decision.

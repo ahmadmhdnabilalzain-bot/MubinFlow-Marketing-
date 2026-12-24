@@ -103,7 +103,7 @@ and margin; location pages; reviews policy.
 ## Choosing
 
 - Pick the bank by service line first, sector second.
-- Ask five to ten questions at first, the rest one at a time.
+- No fixed count: ask what the work needs, one matter a turn.
 - Regulated sector: add the permit and claims questions up front.
 
 ## Traps

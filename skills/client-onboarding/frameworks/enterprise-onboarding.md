@@ -36,8 +36,9 @@ client's own people) and the date it can be met.
 ## One access architecture
 
 - Procurement's rule governs: where no agency staff may hold admin on
-  production ad accounts, the agency takes partner or standard
-  access, named users, with client-held admins and two owners per
+  production ad accounts, use the Connect button; where none exists the
+  client invites us by hand with the smallest role and removes it at the end,
+  with client-held admins and two owners per
   asset. A shared admin login is declined whoever offers it.
 - Distributor-owned assets: where a local distributor owns an ad
   account or portfolio, the owner of record is not the group.

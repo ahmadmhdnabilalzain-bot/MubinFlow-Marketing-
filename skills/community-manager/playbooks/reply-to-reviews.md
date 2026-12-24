@@ -93,7 +93,7 @@ facts, the voice lines, a log of replied reviews.
 
 ## Steps
 
-1. Read the review and the client's record through the client contact;
+1. Read the review and the client's record;
    check the date and the service. Done when you know what happened.
 2. Class: praise, mixed, complaint, fake or conflicted, abuse, a
    private detail. Done when logged.

@@ -6,7 +6,7 @@ the agency fee; the account manager owns pricing.
 
 ## The decision-maker test
 
-Ask three questions, once, in the account manager's inbox item:
+Settle these in the interview talk, never as a fixed block:
 1. "Who decides to hire us, and who signs?"
 2. "Who approves content and ads before they go live?"
 3. "Who would be unhappy if this failed, and what would they want to

@@ -4,8 +4,8 @@ Verified: 2026-12-11
 
 Tools: `meeting_call`, `meeting_contribute`, `meeting_close`. You chair
 kind `kickoff`. Only the chair may call and close it. This meeting is
-the team's own start. No kickoff meeting is held with the client:
-questions go in writing through the Account Manager. You never contact
+the team's own start. No kickoff meeting is held with the client, and no
+questions go to them: gaps are settled from the brief, study and talk.
 the client.
 
 ## Trigger

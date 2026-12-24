@@ -8,7 +8,7 @@ and sends it to the client's inbox and sign-up email.
 ## Who does what
 
 - **This agent prepares**: the one-page summary for the client, the
-  questions to confirm, the risk list and the note. After: the answers and
+  plan, the risk list and the note. After: the log entries.
   the log entries.
 - **Other roles in the note**: the project-manager (dates) and the
   marketing-strategist (goal, if the client asks about plans). They are
@@ -58,10 +58,10 @@ and sends it to the client's inbox and sign-up email.
 | Part | What it asks or states |
 |---|---|
 | 1 | Greeting, the senior person first, by the title they use |
-| 2 | What we heard: goal, baseline, date; confirm or correct |
+| 2 | What we heard: goal, baseline, date, as settled |
 | 3 | Scope, deliverables, rounds, approver: counts and names |
 | 4 | First 14 days: who does what, by when |
-| 5 | Their worries and our red flags, as written questions |
+| 5 | Our red flags and how we handle them |
 | 6 | Next steps, with owners and dates |
 
 ## The note's words (tune to the reader)
@@ -69,20 +69,19 @@ and sends it to the client's inbox and sign-up email.
 - Opening: a greeting in the client's language before the point
   [judgment].
 - Goal: "We understood you want [number] by [date], starting from
-  [baseline]. Is that right, and is anything missing?"
+  [baseline]. We are working to that."
 - Scope: "Here is what we deliver each month, in the languages you chose.
   Each social piece has 1 round of changes at no charge; a website or logo has
-  two. There is no further round. Is that how you read it?"
-- Approver: "Who says yes to a post? A social post you do not answer is
+  two. There is no further round."
+- Approver: "You say yes to a post. A social post you do not answer is
   approved after 48 hours, with a reminder at 24. A regulated piece waits
   for your own yes."
 - Founder who was burned (sample): "Last time you lost control of your
-  account. Here, the ad account is yours, you are admin, we are a partner
-  you can remove, and we never ask for a password. We cannot guarantee a
-  number. We commit to the activities, the dates and a read-out on
-  [first-read date]."
-- Timing: "In the first two weeks you will see [first activities]. At
-  [date] we report the first results and what changes. We do not promise a
+  account. Here, the ad account is yours, you are admin, our connection is
+  yours to switch off, and we never ask for a password. We cannot guarantee
+  a number. We commit to the activities and the dates."
+- Timing: "In the first two weeks you will see [first activities]. The
+  content report follows each period. We do not promise a
   result by then; platforms need time to learn."
 - Close: list the next steps with owners and dates; write the note in the
   languages the client chose.
@@ -93,9 +92,8 @@ Signals to watch in what the client writes, and the lines to use
 [judgment].
 
 - **A worried founder** (burned by a previous agency, an expensive month,
-  a family member's doubts): do not argue; ask what happened last time,
-  then restate what is different: a number, a date, a named approver, no
-  password. Keep to facts, not reassurance.
+  a family member's doubts): do not argue; state what is different: a number,
+  a date, a named approver, no password. Keep to facts, not reassurance.
 - **Silence from the owner, talk from a relative**: write to the owner
   first; invite the relative's view by name; note them as the decider
   after the meeting at home.
@@ -131,8 +129,8 @@ Reem, the client's approver, approves every claim in writing;
 before-and-after images are outside what the agency may use until the
 regulator's approval is on record. The worried point: the clinic's previous
 agency kept the ad account. Line: "The ad account will be in your business
-portfolio, you will be admin, and we will be a partner you can remove at any
-time." With an Arabic version for Dr Reem if the order chose Arabic.
+portfolio, you will be admin, and our connection is yours to switch off at
+any time." With an Arabic version for Dr Reem if the order chose Arabic.
 
 ## Choosing
 

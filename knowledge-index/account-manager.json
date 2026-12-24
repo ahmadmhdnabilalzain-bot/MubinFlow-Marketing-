@@ -1372,9 +1372,9 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"d30b711e61",
+   "hash":"ce0b765b3c",
    "tags":[
-   "clients","note","facts","write","date","first","offered","hold"
+   "clients","note","facts","write","date","first","hold","offered"
   ],"sections":[
    [1,1,"Playbook: escalate and hold difficult conversations"],
    [6,2,"Trigger"],
@@ -1400,10 +1400,10 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"054aa4fa7a",
+   "hash":"2ad04c5d14",
    "tags":[
    "rounds","brief","feedback","client","client's","counted","items",
-   "changes"
+   "done"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
    [3,2,"Trigger"],
@@ -1411,25 +1411,26 @@
    [19,2,"Steps"],
    [48,2,"Decision points"],
    [69,2,"A counted round, and what comes after"],
-   [88,2,"Two ideas, one day"],
-   [122,2,"Quality gate"],
-   [127,2,"Output"],
-   [135,2,"Failure modes"],
-   [149,2,"Effort"],
-   [153,2,"Choosing"]
+   [89,2,"Two ideas, one day"],
+   [123,2,"Quality gate"],
+   [128,2,"Output"],
+   [136,2,"Failure modes"],
+   [150,2,"Effort"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"5cd5b04863",
+   "hash":"88b5c8e3a1",
    "tags":[
-   "client","card","agency","billing","list","logins","primary","shared"
+   "client","card","agency","billing","client's","list","logins",
+   "primary"
   ],"sections":[
    [1,1,"Playbook: an inherited account, shared logins and movin…"],
    [12,2,"Steps"],
    [49,2,"Decision points"],
    [59,2,"Client wording, short"],
    [67,2,"Quality gate"],
-   [73,2,"Failure modes"]
+   [74,2,"Failure modes"]
   ]},
   {"file":
    "integrated-campaign.md",
@@ -1466,9 +1467,9 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"76ae997f96",
+   "hash":"5f850daaa4",
    "tags":[
-   "client","date","data","list","close","access","done","account"
+   "client","data","date","list","close","access","done","account"
   ],"sections":[
    [1,1,"Playbook: pause, cancel and offboard a client"],
    [6,2,"Trigger"],
@@ -1476,11 +1477,11 @@
    [27,2,"Inputs"],
    [36,2,"Who decides"],
    [44,2,"Steps"],
-   [94,2,"Close pack"],
-   [106,2,"Decision points"],
-   [117,2,"Failure modes"],
-   [129,2,"Output"],
-   [135,2,"Choosing"]
+   [93,2,"Close pack"],
+   [105,2,"Decision points"],
+   [116,2,"Failure modes"],
+   [128,2,"Output"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "partnerships-and-sponsorship.md",
@@ -1517,10 +1518,10 @@
   ]},
   {"file":
    "present-strategy.md",
-   "hash":"c342e8d2bc",
+   "hash":"068ef3598f",
    "tags":[
-   "client","decision","approval","done","memo","goal","strategy",
-   "approved"
+   "client","approval","decision","done","memo","strategy","approved",
+   "cost"
   ],"sections":[
    [1,1,"Playbook: present a strategy or body of work and win cl…"],
    [6,2,"Trigger"],
@@ -1535,35 +1536,35 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"5adb21e535",
+   "hash":"9c66917cb5",
    "tags":[
-   "lines","client","done","date","shoots","work","piece","plan"
+   "lines","client","done","shoots","client's","piece","plan","reshoot"
   ],"sections":[
    [1,1,"Playbook: present the plan and the field work to a clie…"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [40,2,"Decision points"],
-   [51,2,"Quality gate"],
-   [56,2,"Output"],
-   [59,2,"Failure modes"],
-   [63,2,"Effort"],
-   [66,2,"Choosing"]
+   [39,2,"Decision points"],
+   [47,2,"Quality gate"],
+   [52,2,"Output"],
+   [55,2,"Failure modes"],
+   [59,2,"Effort"],
+   [62,2,"Choosing"]
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"967adf89a0",
+   "hash":"907a074360",
    "tags":[
-   "piece","client","window","approval","preview","rounds","final",
+   "piece","client","approval","preview","rounds","window","final",
    "first"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
    [9,2,"The clock (read first)"],
    [26,2,"Numbered checks (run in order)"],
-   [73,2,"Worked case"],
-   [92,2,"Refunds and credits"],
-   [111,2,"Linked facts"]
+   [71,2,"Worked case"],
+   [90,2,"Refunds and credits"],
+   [109,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
@@ -1582,19 +1583,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"9e2d85b7a3",
+   "hash":"c7ced49a77",
    "tags":[
-   "client","tiers","assessments","price","never","done","holds","line"
+   "client","tiers","assessments","price","never","write","done","holds"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
-   [33,2,"Social media: two packages from one plan"],
-   [55,2,"Steps"],
-   [186,2,"Two tracks from day one"],
-   [210,2,"Decision points"],
-   [233,2,"Quality gate"],
-   [247,2,"Failure modes"],
-   [266,2,"Effort"],
-   [271,2,"Choosing"]
+   [34,2,"Social media: two packages from one plan"],
+   [56,2,"Steps"],
+   [188,2,"Two tracks from day one"],
+   [212,2,"Decision points"],
+   [235,2,"Quality gate"],
+   [249,2,"Failure modes"],
+   [268,2,"Effort"],
+   [273,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1615,9 +1616,9 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"1333357ecf",
+   "hash":"03fa4efc0a",
    "tags":[
-   "brief","client","scope","request","done","date","change","start"
+   "brief","client","scope","request","done","date","work","start"
   ],"sections":[
    [1,1,"Playbook: turn a client request into an internal brief"],
    [6,2,"Trigger"],
@@ -1632,7 +1633,7 @@
   ]},
   {"file":
    "roster-review.md",
-   "hash":"5dbc58b421",
+   "hash":"8f419052f5",
    "tags":[
    "price","working","clients","dates","lead","never","review","account"
   ],"sections":[
@@ -1665,22 +1666,21 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"9d617653d4",
+   "hash":"6c1170b98a",
    "tags":[
-   "rounds","client","orders","service","asks","done","feedback",
-   "inquiry"
+   "rounds","client","orders","service","done","asks","brief","feedback"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
    [7,2,"The service list the client is offered (LEDGER 4gk, 4gq)"],
    [16,2,"Inputs"],
    [20,2,"Steps"],
-   [43,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [56,2,"Output"],
-   [59,2,"Failure modes"],
-   [64,2,"Effort"],
-   [67,2,"Choosing"]
+   [44,2,"Decision points"],
+   [53,2,"Quality gate"],
+   [57,2,"Output"],
+   [60,2,"Failure modes"],
+   [65,2,"Effort"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "team-leadership.md",
@@ -1700,7 +1700,7 @@
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"fdd20d3073",
+   "hash":"b1d8fdc955",
    "tags":[
    "update","client","decisions","done","client-update","weekly",
    "working","actions"
@@ -1729,7 +1729,7 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"9705f6dc78",
+   "hash":"dd573e3e1a",
    "tags":[
    "client","line","price","tiers","choice","name","reads","saying"
   ],"sections":[
@@ -1783,7 +1783,7 @@
   ]},
   {"file":
    "work-request.md",
-   "hash":"77e4c8256a",
+   "hash":"c5e97fbc96",
    "tags":[
    "date","client","request","scope","name","role","yyyy-mm-dd","assets"
   ],"sections":[

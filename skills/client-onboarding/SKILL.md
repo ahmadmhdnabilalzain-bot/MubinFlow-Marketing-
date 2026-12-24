@@ -28,9 +28,9 @@ access, so it enters the brief as its next version. No step asks for a later
 document. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a proposal may name one only
 as an upsell, marked as such, from the services we sell (website, logo and brand
-kit, social content, SEO and GEO, paid ads with replies). Ask the
-client once for what blocks work, through the account manager's inbox item;
-assume the rest, label it.
+kit, social content, SEO and GEO, paid ads with replies). What blocks work
+is settled in the interview while it is open; after it closes, assume it
+from the record and label it.
 
 ## Two checks before you write
 
@@ -176,7 +176,7 @@ Frameworks:
 - [Question design](frameworks/question-design.md): writing questions.
 - [Needs method](frameworks/needs-method.md): every intake chat.
 - [Question banks](frameworks/question-banks.md): by service, sector.
-- [Plain-word intake](frameworks/plain-word-intake.md): nine questions.
+- [Plain-word intake](frameworks/plain-word-intake.md): everyday words.
 - [Media source](frameworks/media-source-per-piece.md): photo/video source.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): restating a goal.
 - [The assumed path](frameworks/assumed-path.md): read when the client

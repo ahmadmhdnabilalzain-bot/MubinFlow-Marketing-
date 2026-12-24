@@ -18,9 +18,9 @@ Manager decides; the Account Manager carries anything the client holds.
    sections 8 and 9). Example: baseline 50 days; PV 38, EV 33, AC 41,
    ETC 22. Forecast = AC + ETC = 63, 13 over, 26 per cent; CPI =
    EV / AC = 0.80; SPI = EV / PV = 0.87.
-2. **Split the overrun by cause.** 5 late client approvals plus 3 for
-   a further round is 8, client-caused: a change request through the
-   Account Manager, sized in days. 3 rework (7 of 20 generated videos
+2. **Split the overrun by cause.** 5 late client approvals plus 3 from
+   feedback outside the sold rounds is 8, client-caused: the date moves and
+   the Account Manager says so. 3 rework (7 of 20 generated videos
    failed the gate) plus 2 for an under-estimated page is 5,
    agency-caused: inside the 7.5-day contingency, used and logged, said
    plainly, 2.5 left. Never relabel agency days as client days. Method:

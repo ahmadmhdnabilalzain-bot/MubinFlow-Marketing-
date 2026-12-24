@@ -32,8 +32,9 @@ price; the terms of the order; the delivered items.
    point names a delivered item and says what to change in words
    that can be done, inside the signed brief. Done when every point
    passes.
-5. A vague point goes back to the client with a plain question and a
-   date. A new direction after the pick is refused: a logo pick locks (4rn), a
+5. A vague point is read against the brief and the pick, done the safe way
+   and the reply says how. A new direction after the pick is refused: a logo
+   pick locks (4rn), a
    website pick follows 4yc. A new page or an extra language is inside the
    order. Another service gets the
    link to its own chat.

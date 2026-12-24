@@ -40,8 +40,8 @@ known":
 - [!] No observation is written as the client's word (`stated` only
       for what the client wrote).
 - [!] Nobody is asked what the intake already answers.
-- [!] Every "Not known:" has a question in section 13, once, worded for
-      the client; no question is there for what the brief holds.
+- [!] Every "Not known:" is settled or labelled assumed; section 13 holds
+      only a fact only the client can know that the law or the work needs.
 - [!] A client who came by a proposal has its goal, targets and budget
       known: "Not known:" there returns the brief.
 

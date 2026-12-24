@@ -70,8 +70,8 @@ additions to it [judgment].
    that client's own yes is needed. A video script: 2 UAE working days.
    These are never given by silence: the brief sign-off, a website (4rm), a
    logo, payment, and anything that publishes for a regulated client. Those
-   get one email reminder every 24 hours, no call; after 7 days the client
-   is asked what is wrong.
+   get one email reminder every 24 hours, no call; after 7 days the work
+   still waits.
 4. **Round limit reached**: 1 round at no charge on each social piece, two on a
    website or a logo (4qr, 5ba). No further round, not even as a favour. Say
    so in the kick-off note, before the first deliverable (see the
@@ -94,8 +94,8 @@ additions to it [judgment].
   is locked (4rk). Website orders: no change window; the build starts when
   the client picks (4yc).
 - A fact correction is free, not a round (4rl).
-- No cancellations and no refund of work in progress. Where a law gives
-  the client a right, the law prevails [judgment].
+- No cancellations and no refund: payment is final. Where a law gives the
+  client a right, the law prevails [judgment].
 - For any price or revision question: state the rule, then pass to the
   account manager.
 
@@ -110,7 +110,7 @@ additions to it [judgment].
 4. New pages and languages are taken in the order. Other extra work is a new
    order the client places and pays first (4qy). No change order, no price
    set by hand.
-5. No refund of work done or in progress.
+5. No refund.
 6. Tell the account manager of the risk of losing the client, with
    the quoted lines, so the account manager decides how to hold them.
 
