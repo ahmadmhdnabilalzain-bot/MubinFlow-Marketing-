@@ -74,10 +74,9 @@ account set [judgment]. Check the Assets report by level.
    calendar event (Ramadan, White Friday, National Day) with start
    and end dates set, and remove after. Trap: an expired promotion
    left live.
-7. Message assets let people chat from the ad [S9107]; in the UAE
-   the usual chat is WhatsApp, which Google does not offer as the
-   same asset, so route chat through the site or a call asset
-   [unverified]. See
+7. Message assets (beta) let people start a chat from a Search or
+   PMax ad, on WhatsApp among others; sensitive verticals are not
+   eligible [S39311]. Check the account offers it. See
    [WhatsApp lead forms](../../playbooks/whatsapp-lead-forms.md).
 
 ## Disapprovals and reading

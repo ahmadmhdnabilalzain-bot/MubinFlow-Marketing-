@@ -5,6 +5,8 @@
 // instructions and the one tool each hands its answer back through.
 // The picture of a post is only described here; the picture itself is
 // made elsewhere (Nano Banana 3), so the description is English.
+import { nationalDressFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { CAMPAIGN, Campaign } from "./social-campaign";
 import { basename } from "node:path";
 import { z } from "zod";
@@ -221,9 +223,9 @@ const DCopy = z.object({ headline: z.string().min(1),
 // keys of a language not asked for are dropped by the object itself
 const inEach = <T extends z.ZodType>(langs: Lang[], t: T) => z.object(
   Object.fromEntries(langs.map((l) => [l, t])) as Record<Lang, T>);
-// the platforms' own maxima when published: 10 pictures, 30 hashtags
+// house cap of 10 pictures; five hashtags, as Instagram's help page
 const MOST_SLIDES = 10;
-const MOST_HASHTAGS = 30;
+const MOST_HASHTAGS = 5;
 // what each monitor facing the camera shows, left to right (4zd)
 const Monitors = z.array(z.object({ screen: z.string().optional(),
   form: z.object({ style: z.string(), title: z.string(),
@@ -260,6 +262,18 @@ const designOf = (langs: Lang[]) => z.object({ family: z.string().optional(),
   people: Person.optional(),
   monitors: Monitors.optional(), thread: z.enum(["walk"]).optional(),
   seed: z.number().optional() });
+type Who = { who?: string | undefined; dress?: string | undefined };
+type Look = { look: string } | undefined;
+type Scene = { design?: { people?: Who | undefined } | undefined;
+  people?: Who | undefined; film?: { place?: string | undefined;
+    speaker?: Look; guest?: Look; shots?: { subject?: string | undefined;
+      action?: string | undefined }[] | undefined } | undefined };
+/** The words that put a generated person in a picture or a film. */
+const peopleWords = (p: Scene): string[] => [
+  p.design?.people?.who, p.design?.people?.dress,
+  p.film?.place, p.film?.speaker?.look, p.film?.guest?.look,
+  ...(p.film?.shots ?? []).flatMap((t) => [t.subject, t.action]),
+].flatMap((w) => w === undefined ? [] : [w]);
 const pieceOf = (langs: Lang[]) => z.object({
   kind: z.enum(["post", "carousel", "story", "reel"]),
   platform: z.string().min(1), day: z.string().regex(
@@ -272,6 +286,10 @@ adScript: z.record(z.string(), z.unknown()).optional(),
 campaign: Campaign,
 applied: Applied.optional(), design: designOf(langs).optional() })
   .superRefine((p, ctx) => {
+    const worn = [p.picture, ...peopleWords(p)].map(nationalDressFault)
+      .find(Boolean);
+    if (worn) ctx.addIssue({ code: "custom", path: ["picture"],
+      message: worn });
     if (p.design && p.kind !== "post" && p.kind !== "carousel") {
       ctx.addIssue({ code: "custom", path: ["design"],
         message: "only a post or a carousel carries `design`" });

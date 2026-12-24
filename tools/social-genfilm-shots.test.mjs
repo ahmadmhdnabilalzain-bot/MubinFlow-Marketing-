@@ -131,7 +131,7 @@ test('no cap refusal; every paid call is counted first', async () => {
   assert.ok(calls.some((c) => c.what === 'shot s2'));
   assert.ok(calls.filter((c) => !c.what.startsWith('voice'))
     .every((c) => c.usd > 0));
-  assert.ok(calls.some((c) => c.what === 'speech'));
+  assert.ok(calls.some((c) => c.what === 'voice'));
   assert.equal(r.paidCalls.length, calls.length);
 });
 

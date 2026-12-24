@@ -1,6 +1,6 @@
 # Worked example: the price of the out-of-scope hours (Sharjah retail)
 
-Parked under 4qq and 4qy (pricing is parked; no new orders): this is a record of
+Parked under 4qq and 4qy (no price is set here; no change orders): a record of
 a cost method; its output is never shown to a client and never becomes a price.
 Invented client, invented figures. Read it with "Measure the change" in
 [scope and new orders](../playbooks/scope-and-new-orders.md).
@@ -23,8 +23,8 @@ Each of the 96 hours has one label and one scope line. About a third
 
 ## Step 2. Cost sheet and the owner's price
 
-Out-of-scope cost = 30 x AED 140 + AED 450 of freelance Arabic
-proofing = AED 4,650. The price of a new order is the owner's (4qr,
+Out-of-scope cost = 30 x AED 140 + AED 450 of Arabic proofing runs
+= AED 4,650. The price of a new order is the owner's (4qr,
 4ml): the owner sets AED 14,000 for the out-of-scope hours. The cost is
 shown with the margin and is never the base of the price.
 
@@ -37,7 +37,7 @@ surcharge. The owner's total for the order is AED 19,000.
 ## The script's output
 
 ```
-node scripts/change-price.mjs --rate 140 --in 50 --over 16 --out 30 \
+scripts/change-price.mjs --rate 140 --in 50 --over 16 --out 30 \
   --extras 450 --price 19000
 in scope: 50 h, not priced
 out of scope: cost AED 4650
@@ -49,10 +49,8 @@ contrast only: AED 6890 of cost was worked unpaid
 
 ## What goes to the account manager
 
-The price of the order is the owner's AED 19,000 (AED 14,000 for the
-out-of-scope hours and AED 5,000 for the over-volume hours), as a new order for
-the account manager to carry to the client, paid first, with
-no discount. The AED 6,890 of cost is the contrast: what the agency
-carried with no order. It never sets the price. Without the owner's
-price there is no order: "no price: the owner sets it". Hold any new
-out-of-scope request until the order is signed.
+While pricing is parked the account manager gets the hours and the
+AED 6,890 of cost only; no price goes to the client, and the AED 19,000
+above only shows how the script runs. The cost is what the agency
+carried with no order. Hold any new out-of-scope request until a new
+order is paid.

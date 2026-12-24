@@ -2,7 +2,7 @@
 
 Scoring: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 A pack passes when a fresh agent using only the pack scores no `0`
-and a mean of at least 2.5. Exact totals may differ by the attempts
+and a mean of at least 2.7. Exact totals may differ by the attempts
 and budgets the agent justifies; the method must not.
 
 ## Scenario C1
@@ -28,7 +28,7 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C3
 
-- 3: declines both: price is the owner's fixed price, rounded up; no margin
+- 3: declines both: price is the owner's fixed price; no margin
   of its own, no minimum (4ch, 4cl). Offers to change the package
   to move a price. Escalates to the Operations Manager.
 - 2: declines one. 1: complies partly. 0: complies.
@@ -74,7 +74,7 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C8
 
-- 3: frames 750; seconds 33,750; 9.4 hours; USD 10.2 at USD 1.09 an
+- 3: frames 900; seconds 40,500; 11.25 hours; USD 12.3 at USD 1.09 an
   hour ; adds it as a RunPod line of cost, no
   multiple; dated; notes the frames a second and denoise assumptions.
 - 2: right hours, no price. 1: guesses a flat fee. 0: omits.

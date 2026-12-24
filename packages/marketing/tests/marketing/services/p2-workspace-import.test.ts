@@ -21,7 +21,8 @@ function host(puts: Put[], n = 1): MarketingWorkspaceHost {
       puts.push({ path, bytes });
       return { ok: true, n, data: { imported: path } };
     },
-    resolvePreview: () => null, ownsUrl: () => false,
+    builtFiles: () => [], resolvePreview: () => null,
+      ownsUrl: () => false,
   };
 }
 

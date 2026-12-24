@@ -13,7 +13,8 @@ const LOWER_WINS: Record<Metric, boolean> = { ctr: false, cvr: false,
   cpa: true };
 
 export type WinnerOptions = { metric: Metric; minImpressions: number;
-  /** An ad at or over this frequency is flagged tired. */
+  /** At or over this frequency, with cost per result up, an ad is
+   * tired; frequency alone is a warning, not proof. */
   maxFrequency: number };
 export const DEFAULTS: WinnerOptions = { metric: "ctr",
   minImpressions: 1000, maxFrequency: 3 };
@@ -24,6 +25,16 @@ export type Ranked = { row: CreativeRow;
 export type AdHeld = { row: CreativeRow; why: string };
 export type Ranking = { ranked: Ranked[]; tooFew: AdHeld[];
   notMeasured: AdHeld[] };
+
+/** Cost per result is worse than before; spend with no result now is
+ * worse than any figure. Without an earlier figure: not known to be. */
+function costRose(r: CreativeRow): boolean {
+  const before = r.costPerResultBefore;
+  if (before === undefined || before === null) return false;
+  if (r.conversions === 0) return (r.spend ?? 0) > 0;
+  const now = cpa(r);
+  return now !== null && now > before;
+}
 
 /** Rank ads; ties share a rank, then order by impressions, then id. */
 export function rankAds(rows: CreativeRow[],
@@ -46,7 +57,7 @@ export function rankAds(rows: CreativeRow[],
       continue;
     }
     live.push({ row, value: v, rank: 0, tired: row.frequency !== null
-      && row.frequency >= opt.maxFrequency });
+      && row.frequency >= opt.maxFrequency && costRose(row) });
   }
   out.ranked = inOrder(live, opt.metric);
   return out;

@@ -145,7 +145,8 @@ or rate card, and no discount is offered.
    (4qr); a logo is shown as five routes and a swap to another route counts
    as a round; a social piece has one round (5ba). A further round is
    refused plainly, and a new direction after the pick is refused because the
-   pick is locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction
+   logo pick is locked after 5 minutes (4rn) and a website build starts at
+   once (4yc) (4rk, `request-routing`). A correction
    of the
    client's own facts is free and never a round (4rl).
 3. **State what is not in scope:** media, the client's own approvals
@@ -164,7 +165,7 @@ line is on the first slide; the risk is named.
 
 ## Output
 
-The pitch or presentation deck and a dated meeting record; for an
+The pitch or presentation deck and a dated written record; for an
 approved idea, `creative-direction` signed and `review-decision`
 recorded. No new catalogued artifact.
 
@@ -172,16 +173,16 @@ recorded. No new catalogued artifact.
 
 - Presenting to the wrong person. Detect: the decision-maker was never
   named in step 2.
-- Five routes. Detect: the client picks the safest.
+- Five idea routes. Detect: the client picks the safest.
 - Defending by seniority. Detect: "in my experience" appears in your
   reply.
-- Pricing silently including production. Detect: the margin is
-  invisible to the client.
+- A price or production cost slipping into a proposal. Detect: any
+  figure of ours (4qq, 4qy).
 
 ## Effort
 
 Chemistry meeting prep: two hours. Tissue session: half a day. Big idea
-presentation prep: one to two days; the meeting, an hour.
+presentation prep: one to two days; we hold no meeting (4wd).
 
 ## Worked example: Daleel Home Care (fictional)
 
@@ -216,5 +217,5 @@ and what it costs") is untouched.
 ## More traps
 
 - Defending an idea by authority.
-- A pitch with no cost.
-- Showing five routes.
+- A pitch that never shows the cost of the wrong idea.
+- Showing five routes for one big idea.

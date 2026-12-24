@@ -31,7 +31,13 @@ const { fileRecords } = await import(
 const root = path.resolve(import.meta.dirname, '..');
 const home = process.env.MARKETING_SOCIAL_DIR
   ?? path.join(root, 'jobs', OWN.order);
-const [verb = 'status', piece, extra] = process.argv.slice(2);
+// the owner's language answer is given on the command line (5bf); it
+// is taken out before the words of the command are read
+const args = process.argv.slice(2);
+const at = args.indexOf('--languages');
+const languages = at < 0 ? undefined
+  : args.splice(at, 2)[1]?.split(',');
+const [verb = 'status', piece, extra] = args;
 const ACTS = ['approve', 'comment', 'script-approve', 'script-edit'];
 // no money limit before launch, in the owner's words (LEDGER 4ys)
 const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
@@ -72,7 +78,7 @@ if (verb === 'next') {
 const kept = await orderPictures(home);
 await restoreAccepted(kept);
 const records = fileRecords(path.join(home, 'records'));
-await openOwnOrder(records);
+await openOwnOrder(records, languages);
 const run = await openRun({ records, folder: path.join(home, 'work'),
   say: console.log, wiring: { model: model ?? 'not-set',
     capUsd: null, spend: NO_CAP,

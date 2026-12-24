@@ -5,8 +5,8 @@ Verified: 2026-12-14
 Read when a shot has a virtual camera, light or an object in depth:
 a product turn, a floating device, a 2.5D parallax of a still. It is
 the minimum a motion designer needs to specify a 3D shot and check
-it; building a full 3D scene is a specialist's, and an artist's tool
-project is handed over for that. The product's truth is the first
+it; a full 3D scene goes to the
+Blender pass (the blender pack). The product's truth is the first
 rule: the 3D object matches the real product.
 
 **Code draws lettering only**: build 3D lettering in code, never a

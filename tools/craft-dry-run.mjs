@@ -4,8 +4,9 @@
 // plan names: the shots, and the craft lines (CAM ids) it used with
 // each line's rule. Usage: node tools/craft-dry-run.mjs [--out file]
 import fs from 'node:fs';
-import { filmRefusal, planShots, priceOf, shotPrompt }
+import { filmRefusal, planShots, shotPrompt }
   from './lib/social-genfilm-plan.mjs';
+import { estimate } from './lib/social-genfilm-long.mjs';
 import { knownLines } from './lib/craft-lines.mjs';
 import { pathToFileURL } from 'node:url';
 
@@ -48,7 +49,8 @@ export function report() {
       : 'no'}`);
     const plan = planShots(b.film);
     out.push(`shots: ${plan.shots.length}, ${plan.total} s, price check `
-      + `${priceOf(plan)} USD millionths (never charged by a dry run)`);
+      + `${estimate(b.film).micros} USD millionths, the whole film `
+      + '(never charged by a dry run)');
     for (const s of plan.shots) {
       out.push(`  ${s.id} [${s.seconds} s, ${s.start}] `
         + shotPrompt(s, '').slice(0, 76));

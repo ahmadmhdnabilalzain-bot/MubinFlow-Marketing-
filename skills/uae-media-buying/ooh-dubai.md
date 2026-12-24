@@ -101,9 +101,9 @@ offensive sign even after consent [S18408]:
 The 2026 content guidelines add to this table; the table does not
 replace them. The guideline text is still not public: two outlets
 repeat that it is given on request through the Municipality call
-centre, 800900 [S18409]. Ask for it in writing before a Dubai
-creative is locked; the file stays [unverified] on any rule beyond
-the list above.
+centre, 800900 [S18409]. The client asks for it before a Dubai
+creative is locked (we phone nobody); the file stays [unverified] on
+any rule beyond the list above.
 
 ## How a senior plans a Dubai roadside buy
 

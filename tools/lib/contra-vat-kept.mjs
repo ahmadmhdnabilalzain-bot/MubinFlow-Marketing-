@@ -29,7 +29,6 @@ export const VAT_KEPT = {
   'skills/client-onboarding/uae.md',
   'skills/community-manager/examples/replies-worked-tharwa.md',
   'skills/compliance/consumer-protection.md',
-  'skills/copywriter/checklists/claims-and-policy.md',
   'skills/copywriter/examples/furniture-offer-vat.md',
   'skills/copywriter/examples/tharwa-article.md',
   'skills/copywriter/frameworks/british-house-style.md',
@@ -92,7 +91,6 @@ export const VAT_KEPT = {
   'skills/ppc-specialist/frameworks/billing.md',
   'skills/ppc-specialist/frameworks/media-maths.md',
   'skills/project-manager/frameworks/budget-and-commercials.md',
-  'skills/project-manager/frameworks/estimate-at-completion.md',
   'skills/project-manager/playbooks/supplier-booking.md',
   'skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md',
   ]),
@@ -109,7 +107,6 @@ export const VAT_KEPT = {
   'skills/managing-director/library/m4/accounting-erp.md',
   'skills/operations-manager/frameworks/corporate-admin-calendar.md',
   'skills/operations-manager/library/g12/procure-to-pay.md',
-  'skills/operations-manager/playbooks/hiring-onboarding.md',
   'skills/operations-manager/uae.md',
   ]),
 };

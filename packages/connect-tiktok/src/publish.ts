@@ -3,6 +3,7 @@
 // as a draft in the creator's inbox. The pages (read 2026-12-07)
 // are in `pages.ts`. Each step is noted in the ledger, so a call that
 // stopped part-way resumes and a repeat never starts a second post.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isPublishId, type Ans, type Json } from "./api";
@@ -210,6 +211,7 @@ export function aiLabelOf(p: Plan): "sent" | "holder-must-label"
 export async function tiktokPublish(ctx: TtCtx, client: string,
   s: Session, _post: MarketingPost, p: Plan, steps: Steps):
   Ans<Record<string, unknown>> {
+  ctx = classed(ctx, _post.rateClass);
   let creatorNote: Record<string, unknown> = {};
   if (p.mode === "direct" && !steps.get("publishId")) {
     const c = await creator(ctx, client, s, p);

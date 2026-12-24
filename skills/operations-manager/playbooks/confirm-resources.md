@@ -24,8 +24,8 @@ Operations Manager confirms; the project manager schedules from it.
    [capacity planning](capacity-planning.md)). Done when each role has
    hours per week.
 2. Load against availability. Done when no person, agent or releaser
-   passes 80 per cent, or each exception names a fix (freelancer,
-   agent, later start) and an approver.
+   passes 80 per cent, or each exception names a fix (more agent
+   runs, later start) and an approver.
    One carve-out, stated here only: a residual red over 80 per cent
    that no fix removes may stand only if the Managing Director
    accepts it in writing, with the person, the weeks and the load
@@ -103,8 +103,7 @@ client.
 
 | Condition | Owner | By |
 |---|---|---|
-| Freelancer (about 15 h), contract signed | Managing Director | before work |
-| Freelancer access with an expiry date | project manager | day 1 |
+| More agent runs (about 15 h of drafts) | operations-manager | before work |
 | Deputy approver for the leave week | account manager | before signing |
 | Review windows held in the client's own hours | account manager | day 1 |
 | Eid go-live one working day earlier | account manager | at presenting |
@@ -121,8 +120,8 @@ by the Managing Director in writing.
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start. The price is the formula and is not renegotiated
-  (4ch); the Managing Director settles whether to take the client.
+  before the start. The price is the set price (4qy) and is not
+  renegotiated; the Managing Director settles whether to take the client.
 
 ## Failure modes
 
@@ -141,7 +140,7 @@ Verified: 2026-12-14. Load is capped to keep flow predictable
 
 - Load fits under 80%: confirm; the start date is the earliest date
   when steps 1 to 5 are true plus the client's approval time.
-- One role over 80% for under three weeks: a freelancer or a later
+- One role over 80% for under three weeks: more agent runs or a later
   start; name the fix and the approver.
 - A residual red nothing removes: the Managing Director accepts it in
   writing with the person, weeks and load; otherwise do not confirm.

@@ -22,6 +22,7 @@ import { lookBeforeBuild, record, shaOf } from "./look";
 import { missingFor } from "./needs";
 import { packSite, type PackReply } from "./pack-preview";
 import type { PreviewStore } from "./previews";
+import { readBuilt, type BuiltFile } from "./built-files";
 import { tail, type BuildRunner } from "./runner";
 import { seed, type PackSource } from "./seed";
 import { WorkspaceTree } from "./tree";
@@ -87,6 +88,11 @@ export class SiteWorkspace {
       record(path.dirname(tree.root), [shaOf(bytes)]);
       return { imported: rel, bytes: bytes.length, held: tree.usage() };
     });
+  }
+
+  /** The text files of the last build, for the host's page checks. */
+  builtFiles(c: Ctx): BuiltFile[] {
+    return readBuilt(path.join(this.home(c), "files", "dist"));
   }
 
   /** The built folder of a preview of this task as a gzip tar. */

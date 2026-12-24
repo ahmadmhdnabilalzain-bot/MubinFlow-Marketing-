@@ -7,18 +7,16 @@ report in the app and by email. The in-room parts below serve only
 meetings the owner holds.
 
 **Route, stated plainly.** The Operations Agent cannot attend a meeting,
-speak, read a room or answer a question live. A person presents: the
-Managing Director for the agency's own or board review; a client gets the
-written report (operations supplies the delivery and service-level
-section); an agency director for a staff or supplier
-meeting. What the agent can do, and does to a senior standard, is
-everything either side of the room: the pack, the numbers, the
-decision asked for, the hard questions with answers, the follow-up
+speak, read a room or answer a question live. Only the owner presents, at
+meetings the owner holds; a client gets the written report (operations
+supplies the delivery and service-level section). What the agent can do, and
+does to a senior standard, is everything either side of the room: the pack, the
+numbers, the decision asked for, the hard questions with answers, the follow-up
 record and the standards that outlive the meeting.
 
-**Trigger:** the quarterly review is due; the Managing Director or a
-client asks for a meeting; a capacity, quality or cost call will be
-challenged; a standard needs adopting across teams.
+**Trigger:** the quarterly review is due; the owner asks for a meeting,
+or a client asks for a review (answered in writing); a capacity, quality or
+cost call will be challenged; a standard needs adopting across teams.
 
 **Inputs:** `ops-review` history, `agency-scorecard`, financial page
 (see [agency financials](../frameworks/agency-financials.md)), service
@@ -60,9 +58,9 @@ decision list, and after the meeting the record and actions.
    For a written client report, the account manager's wording rules apply
    (see the account-manager pack): plain words, causes without blame, one
    ask.
-7. **Hand the pack** to the presenter 48 hours before, with a call to walk
-   through it. The presenter reads the pack; the agent does not present it.
-   Numbers in it are checked by automated readers first. Done when the
+7. **Hand the pack** to the presenter 48 hours before, with a short note
+   on how to read it. The presenter reads the pack; the agent does not present
+   it. Numbers in it are checked by automated readers first. Done when the
    presenter has said they can defend each number.
 
 ## Defend a call with data
@@ -74,7 +72,7 @@ Typical calls and the evidence that carries them:
   planned, new work times the overrun ratio, load as a share of
   availability, against 80 per cent (see
   [capacity planning](capacity-planning.md)). Options: later start,
-  freelancer, agent, smaller first phase. Cost of each.
+  more agent runs, smaller first phase. Cost of each.
 - **"Keep the medical review."** Error log: items caught at the gate,
   their severity, and the cost of one escape (a regulator's notice, a
   take-down). A gate removed for speed is refused; the way to go
@@ -132,18 +130,17 @@ open with what happened to the last decisions.
 ## Worked example (the new-client capacity call)
 
 The Managing Director wants to sign a package starting in 10 days. The
-agency director will present at Thursday's meeting. The agent's pack:
+owner will take it at Thursday's review. The agent's pack:
 
-- Decision: sign now, sign with a 4-week later start, or sign now with a
-  freelancer. Recommendation: later start with the onboarding peak
+- Decision: sign now, sign with a 4-week later start, or sign now with
+  more agent runs. Recommendation: later start with the onboarding peak
   planned.
 - Evidence: designer 60 hours available, 51 planned; new work 14 hours a
   month (assumed for the example) times a measured overrun ratio of 1.25
   = 17.5; load = (51 + 17.5) / 60 = 114 per cent against 80; reviewer
   has 10 spare hours against 12 needed.
-- Options: a freelancer for 18 hours a month (rate and cost from the
-  `freelancer-roster`); agent drafts with review; a later start by four
-  weeks.
+- Options: agent drafts with review for 18 hours a month; a later
+  start by four weeks.
 - Hard questions: "can we ask the designer to work late?" (overtime is a
   cost and quality falls; see [uae](../uae.md)); "will the client wait?"
   (the account manager asks, not operations).

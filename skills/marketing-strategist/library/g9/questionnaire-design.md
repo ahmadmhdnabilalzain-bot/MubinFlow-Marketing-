@@ -64,8 +64,8 @@ releases (see the pack's Acting alone).
 2. **Independent back-translation.** A second agent that has not seen
    the English translates the Arabic back; differences are listed by
    meaning unit: number, negation, scale words, time frame, quantifier
-   ([back-translation](
-   ../../../arabic-editor/library/m1/back-translation.md)). Done when
+   (back-translation (
+   `../../../arabic-editor/library/m1/back-translation.md`)). Done when
    every difference is settled and re-run if meaning moved.
 3. **Scale words checked by Arabic editor.** The ends and middle of each
    scale read as balanced in Arabic; "somewhat" and "quite" are not
@@ -91,9 +91,7 @@ back-translation and pretest files [judgment].
 
 Google Forms: free, simple, limited logic. LimeSurvey (open source,
 GPL): rotation, quotas, branching, right-to-left languages; self-hosted
-and the managing-director agent settles hosting. Paid platforms and panels
-go to the managing-director agent, who settles under the standing
-rules.
+and paid hosting needs the owner. So do paid platforms and panels.
 Not run here: no survey was fielded in building this file.
 Trap: a question the respondent cannot answer in the order given.
 

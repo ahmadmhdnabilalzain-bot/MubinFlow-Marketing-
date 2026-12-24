@@ -5,6 +5,8 @@ export type Plan = { kind: string; madeBy?: string;
   order?: string };
 export type Refusal = { rule: string; why: string };
 export type GateConfig = Record<string, unknown>;
+export function promptFaults(plan: Plan,
+  cfg?: GateConfig): Refusal[];
 export class PremakeRefusal extends Error { refusals: Refusal[]; }
 export function config(root?: string): GateConfig;
 export function injectGate(cfg: unknown): void;

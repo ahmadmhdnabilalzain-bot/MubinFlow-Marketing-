@@ -8,9 +8,10 @@ subject" is the edit; "Performance budget" is the gate before review.
 
 ## When to use
 
-Use it for any page whose first screen is a hero, a launch, a
-portfolio or a campaign: the 3D scene is the page (LEDGER 4jb), not a
-decoration on a template. Do not start from a blank HTML page, and do
+Use it for a hero, launch, portfolio or campaign page whose depth is a
+live 3D scene: the scene is the page (LEDGER 4jb), not a decoration on a
+template. A brand page may instead take film or 3D made in advance
+(5bb). Do not start from a blank HTML page, and do
 not build cards, pills, dashboards or browser mock-ups as the subject
 (LEDGER 4iy, 4jb). Skip it only for a form-first or text-only page
 (a legal notice, a checkout), and say why in the build notes.
@@ -20,6 +21,8 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 1. Seed the project with `site_workspace` (act `seed`, template
    `spatial-starter`), then act `install`, then act `preview`. Check
    the seeded scene renders before touching anything.
+   It shows our stand-in model, which the build refuses: put a supplied
+   or generated model in its place (below).
 2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
    (stops, palette), `src/copy.ts` (every string, both locales) and
    `src/styles.css` (tokens). The nine modules stay as they are.
@@ -29,9 +32,10 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    client. The starter needs `public/stills/hero-phone.jpg` and
    `hero-desktop.jpg`, shots of your own scene, so the no-WebGL page
    matches it; the build stops until both are there.
-5. Act `build`, then `site_check` at eight widths, and fix what it
-   reports. Also open the page with `?webgl=off`, `?motion=reduce`
-   and `?lang=ar`: each must show a composed page.
+5. Act `build`, then `site_check` at every width of the list (320, 390, 768,
+   1024, 1440, 1920 px and a phone held sideways), and fix what it reports. Also
+   open the page with `?webgl=off`, `?motion=reduce` and `?lang=ar`: each must
+   show a composed page.
 
 The project builds with Vite base `./`, so it runs from any folder.
 Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is native
@@ -40,17 +44,13 @@ CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Swap the subject
 
-- Another glyph: change `char` in `GlyphSubject` (`Scene.tsx`). The
-  starter ships one OFL display face as a three.js typeface file
-  (`public/fonts/glyph-display.typeface.json`). Another OFL face
-  arrives as a typeface file the agent makes with its own tools, kept
-  in `public/fonts` with its licence file and set in `GLYPH_FONT`; if
-  it cannot make one, keep the shipped face [S39606][S39607].
-- A product or a thing: replace `GlyphSubject` with a supplied, scanned
-  or generated glTF model (see [glTF assets](3d-gltf-assets.md)); keep
-  the material (`GlassMaterial` or `BrushedMetal`) and the `useTilt`
-  ref. The subject is type from a font file or a model with a record,
-  never a shape built in code (LEDGER 4ix).
+- The shipped subject is `ModelSubject` (`Scene.tsx`), which loads
+  `public/models/stand-in.glb`. Put a supplied, scanned or generated
+  glTF model with its record beside it (see
+  [glTF assets](3d-gltf-assets.md)), point `MODEL` at it and delete the
+  stand-in. The subject is a model with a record, never a shape built
+  in code (LEDGER 4ix, 5ad), and lettering is real type, never an
+  extruded glyph.
 - Another material: `preset="crystal" | "frosted" | "tinted"`; for
   anything else, tune `glassPresets` in `materials/glass.tsx`.
   `applyDisplacement` adds simplex-noise vertex motion to a

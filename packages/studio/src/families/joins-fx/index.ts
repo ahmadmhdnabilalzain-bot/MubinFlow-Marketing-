@@ -1,6 +1,5 @@
 import type { Family } from '../../family';
 import { ripple } from './ripple';
-import { liquid } from './liquid';
 import { slices } from './slices';
 import { iris } from './iris';
 import { checker } from './checker';
@@ -12,7 +11,7 @@ export const family: Family = {
   title: 'Filter-built transitions',
   components: [],
   cases: [],
-  joins: [ripple, liquid, slices, iris, checker],
+  joins: [ripple, slices, iris, checker],
   moves: [],
   finishes: [],
 };

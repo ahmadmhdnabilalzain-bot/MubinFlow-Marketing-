@@ -25,7 +25,11 @@ the details the client confirmed (location,
 hours, the reply sheet they approved). A general comment ("great
 video") needs no reply. Complaints, refunds, health, legal, prices or
 offers the client did not confirm, anger and abuse are not answered:
-they go to the client and the account manager. WhatsApp stays out.
+they go to the client and the account manager. An urgent matter (levels
+3 and 4) goes to the client's named person at once, by app alert and
+email, repeated every 15 minutes until answered; a person in danger is
+asked, in the public reply, to call the emergency number
+(`org/settled/README.md`). WhatsApp stays out.
 Scopes `comments` and `messaging` must have been granted at connect;
 a posting-only account cannot call these routes (see
 [scopes and access](scopes-and-access.md)).
@@ -77,7 +81,7 @@ a posting-only account cannot call these routes (see
 |-|-|-|-|
 | Instagram | yes | any on own posts | private reply |
 | Facebook | yes | any on own posts | private reply |
-| X | replies in own threads | own | event needs inbox on |
+| X | replies in own threads | own | event: see below |
 | Threads | top-level replies | own | no like |
 | TikTok | yes | own | Business app only |
 | YouTube | no | yes | approve, reject, hold |
@@ -93,10 +97,13 @@ a posting-only account cannot call these routes (see
 `comment.received` arrives on the account's webhook [S14602].
 
 - Delivered for Instagram, Facebook, Threads, YouTube, LinkedIn,
-  Bluesky, Reddit and TikTok. X does not fire it. TikTok needs the
-  Business app connection [S14602].
+  Bluesky, Reddit and TikTok. For X the pages differ (the webhook
+  page says no event, the Comments page says only with the X inbox
+  on): poll X [S14600][S14602]. TikTok needs the Business app
+  connection [S14602].
 - Instagram, Facebook, Threads and TikTok are real time; the rest
-  are polled, so minutes late [S14600][S14602].
+  are polled: minutes late, hours on a quiet YouTube or LinkedIn
+  account [S14600][S14602].
 - `id` is the dedupe key (also `X-Zernio-Event-Id`), identical on
   every retry: store it and drop repeats [S14602].
 - Fields: `comment.id`, `postId` (null for posts made outside
@@ -159,9 +166,11 @@ Facebook DM event; `message.received` carries `message.platform`.
 
 ## Rate limits
 
-No comment-only limit is published; calls draw on the workspace
-request budget in [rate limits and caps](rate-limits-and-caps.md)
-(60 a minute to 2 accounts, 600 above) [S14603].
+Calls draw on the workspace request budget in
+[rate limits and caps](rate-limits-and-caps.md) (60 a minute to 2
+accounts, 600 above), and reads of comments, ad comments and reviews
+by key are also capped at 1,800 an hour for the workspace, each group
+counted apart (read 2026-12-24) [S14603]. Use webhooks, not polling.
 
 - Comment replies are free; private replies are DMs and count as
   outbound messages [S14600][S14624].

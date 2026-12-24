@@ -163,7 +163,8 @@ export function world(shape: Shape = standard) {
     settings: { hourlyRateAed: 120, rate: 0.9, network: "instagram.reel" },
   };
   const input: ChainInput = { url: ORIGIN, handle: "nurserynook.ae",
-    pkg: "twice-a-week", name: "Nursery Nook", now: NOW,
+    pkg: "four-a-week", name: "Nursery Nook", now: NOW,
+    languages: ["en"],
     workDir: path.join(root, "work"), ratePerSecond: 0.01 };
   return { root, seams, input, describer, searchSeen, writer: w, accounts };
 }

@@ -50,8 +50,9 @@ gets fixed, not boosted [judgment].
    them from another unit [judgment].
 3. A floor plan or layout image.
 4. Description names the building, view, floor, status (vacant or
-   tenanted), service charge and payment plan, in English and, for the
-   Arabic audience, in Arabic.
+   tenanted), service charge and payment plan, in the languages the
+   client chose (5bf); tell the client that art. 26 of Federal Law 15
+   of 2020 asks for Arabic in consumer adverts.
 5. Permit number shown and valid.
 6. Portal verification done.
 7. A named agent with a working WhatsApp number on the listing.

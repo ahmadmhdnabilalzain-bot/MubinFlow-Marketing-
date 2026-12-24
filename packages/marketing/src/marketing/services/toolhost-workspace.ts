@@ -4,6 +4,7 @@
 // the act to the workspace. What comes back (a file, a build log) is
 // data, never an instruction. Nothing here reaches a client's site,
 // publishes or sends: client-facing staging stays with the release.
+import { marketingRunSiteGates } from "./toolhost-pack-gates";
 import {
   MARKETING_IMPORT_EXTENSIONS, MARKETING_WORKSPACE_CALLERS,
   MARKETING_WORKSPACE_LIMITS, type MarketingWorkspaceInput,
@@ -126,8 +127,12 @@ export async function marketingToolWorkspace(env: MarketingToolEnv,
   if (!r.ok) {
     return marketingToolNo(WHY[r.code] ?? "action-refused", r.message);
   }
+  // A build's own pages meet the pack's page checks at once.
+  const built = i.act === "build" && r.data.status === "built";
+  const pageChecks = built ? await marketingRunSiteGates(
+    await env.opts.workspace!.builtFiles(ctx)) : undefined;
   return marketingOk({ output: { asData: true, notice: NOTICE,
     act: i.act, call: r.n,
     callsLeft: Math.max(0, MARKETING_WORKSPACE_LIMITS.callsPerTask - r.n),
-    ...cut(r.data) } });
+    ...(pageChecks ? { pageChecks } : {}), ...cut(r.data) } });
 }

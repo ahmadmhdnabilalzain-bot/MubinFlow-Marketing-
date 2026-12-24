@@ -4,15 +4,15 @@ Verified: 2026-12-14
 
 ## Technique
 
-One fullscreen triangle, one `ShaderMaterial`, no textures unless the
+One fullscreen quad, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and native scroll, nothing else. Four patterns below: hero backdrop, hover
-reveal and transition, cursor fluid, glass over a real screen. Each has
-a phone tier and a poster for reduced motion.
-Finish every shader with the same two lines: film grain, then
-triangular dither (`src/glsl/finish.glsl`).
+and native scroll, nothing else.
+Four patterns below: hero backdrop, hover reveal and transition, cursor
+fluid, glass over a real screen. Each has a phone tier and a poster for
+reduced motion. Finish every shader with the same two lines: film grain,
+then triangular dither (`src/glsl/finish.glsl`).
 
 ## Who uses it
 
@@ -34,8 +34,8 @@ loop(stage, (t, dt) => { u.uTime.value = t; renderer.render(...); });
   Palette tokens are display-space hex, mixed and dithered in the
   shader. Otherwise the tokens drift and dither lands on the wrong
   curve.
-- Triangle, not quad: `position (-1,-1) (3,-1) (-1,3)`, uv `(0,0) (2,0)
-  (0,2)`. No diagonal seam, one less vertex.
+- A `PlaneGeometry(2, 2)` quad carries the shader. A triangle built
+  from its own points list is refused at the build (5ad).
 - `detectTier()` has no three import: `poster` (reduced motion,
   software GL, no WebGL2), `low` (coarse pointer, <=4 cores or <700
   px), `high`. `renderSize()` caps DPR and a 2560x1440 pixel budget,
@@ -122,6 +122,9 @@ input, so a phone with no hover still moves. Pointer events only; keep
 
 ## Glass over a real screen
 
+Not buildable today: the build refuses a shader that ray-marches a solid
+(`sd...` functions, 5ad). The notes below are the record of the lab.
+
 A bevelled slab (rounded-box SDF, radius 0.15, half size 0.95 x 0.55 x
 0.16) is sphere-traced in front of a real interface screenshot. The
 screen is the subject; the glass only bends it.
@@ -158,7 +161,8 @@ owner's rule bans blob and primitive-sphere subjects.
 - Beats: two statements per page, revealed by IntersectionObserver.
 - Magnetic CTA: translate toward the pointer, clip-path circle fill in
   coral opens from the pointer position. No colour-only hover.
-- Ground: fixed SVG turbulence grain at 7 percent over the canvas.
+- Ground: a grain picture from the picture seat at 7 percent over the
+  canvas (the build refuses SVG grain).
 - Only transform, opacity and clip-path animate. Reduced motion shows
   all text at once and the poster in place of the canvas.
 - `?s=0.6` pins scroll progress so captures show the scrolled state.
@@ -186,8 +190,9 @@ only for captures.
 - A wrong script path in the page hid the canvas and the wait ran 6
   minutes. Wait for `__ready` with a short timeout while iterating.
 - Lines over 80 characters crept into long uniform lists; split them.
-- Check the page at eight widths with `site_check`; the canvas must
-  fill the viewport with no horizontal scroll at 375.
+- Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways) with `site_check`; the canvas must fill the
+  viewport with no horizontal scroll at 390.
 
 ## Honest side by side
 
@@ -206,8 +211,8 @@ Compared with the Lusion and Unicorn captures [S39300][S39301]:
 
 Never list (LEDGER 4ix): no three-column grid, no centred hero, no
 alternating rows, no default shadows, no neon blue-purple (after the
-palette change), no stock or blob visuals, grain ground, scroll-linked
-uniforms, staged entrances, magnetic hover, transform-only motion.
+palette change), no stock or blob visuals. Done instead: grain ground,
+scroll-linked uniforms, entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
 are technique labs, not finished landing pages; the fluid is only partly
 teal. No placeholder art: the transition and the glass show real interface

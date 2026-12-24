@@ -26,19 +26,17 @@ Both, or neither, is refused.
 - `lang`: `en` (default) or `ar`. The `arabic` check runs only with
   `ar`, and fails if the page is not right to left: pass the Arabic
   page's path.
-- `widths`: any of 320, 375, 414, 768, 1024, 1280, 1440, 1920; all
-  eight by default. Never-list item L8 names all eight, so check all
-  eight before you call a page done.
-- The standard widths are 320, 390, 768, 1024, 1440, 1920 and a phone
-  held sideways. These `widths` lack 390 and sideways: take 390 with
-  `web_capture` `phoneOnly`, and report sideways as not checked.
+- `widths`: any width of the list: 320, 390, 768, 844 (a phone held
+  sideways, 390 high), 1024, 1440, 1920; all of them by default.
+  Never-list item L8 names every one, so check every width of the list
+  before you call a page done.
 - `film`: `{ references? }`. Also films the page, and up to three
   public `https` reference pages, see below.
 
 ## Counts and time
 
 12 checks a task, failed ones counted; one check takes at most 240
-seconds. Check the widths you need, then once at all eight.
+seconds. Check the widths you need, then once at every one.
 
 ## What the answer holds
 

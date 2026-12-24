@@ -44,7 +44,7 @@ else exists past them.
   message, more only after the person answers [S32403][S32406]: follow
   the stricter. Ask the client for a paid route.
 - A refund or delivery update: the tags that carried it are gone;
-  send inside the window or call.
+  send inside the window, or the client's own team follows up.
 
 ## Steps
 
@@ -62,7 +62,7 @@ A clinic comment on Monday asks for a price; the private reply went
 out Tuesday; the person answered Wednesday 09:00. Window ends Thursday
 09:00. Friday the clinic has the price list: window closed. Human Agent
 needs a person to write it and fits support; this is a sale, so the
-Account Manager is asked to call, and the list is not tagged in.
+Account Manager hands it to the client, and the list is not tagged in.
 
 ## Failure modes
 

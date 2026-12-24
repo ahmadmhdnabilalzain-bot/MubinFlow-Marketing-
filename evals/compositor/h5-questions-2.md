@@ -160,8 +160,9 @@ open-code.md`
 A hero 4K matte job with long hair and a deep-render passes pack, and a 10 s
 social clip with a screen. Which tool route?
 
-Expected answer: Hero: hand over to a Nuke artist (paid, needs the owner). The
-social clip: Fusion free or Natron. File: `library/h5/tools-nuke.md`
+Expected answer: Hero: no Nuke artist or seat is ours; say so (a paid tool
+needs the owner). The social clip: Fusion free or Natron. File:
+`library/h5/tools-nuke.md`
 
 ### Q47 (basic)
 Why is Cryptomatte asked of a 3D artist on a product render?

@@ -225,6 +225,6 @@ reviewer agent who did not make it, with the reference comparison.
 - Score feel separately: it is not scored here; write it as a note so
   a high total cannot hide a flat piece.
 
-Traps: scoring your own piece alone (use two readers, or the
-two-candidate method); rounding half points up; reading the total
+Traps: scoring your own piece alone (use two blind model viewers,
+  or the two-candidate method); rounding half points up; reading the total
 before the gates.

@@ -54,7 +54,7 @@ d("slop checks in a browser", () => {
     });
 });
 
-d("eight widths", () => {
+d("settled widths", () => {
   it("renders every width and shoots each", async () => {
     const dir = await mkdtemp(join(tmpdir(), "w-"));
     await writeFile(join(dir, "index.html"), FITS);
@@ -63,7 +63,7 @@ d("eight widths", () => {
     const rs = await widthSweep(b, srv.url, "/", "en",
       { out: dir, param: "lang" });
     expect(rs.map((r) => r.width)).toEqual(WIDTHS);
-    expect(WIDTHS).toEqual([320, 375, 414, 768, 1024, 1280, 1440, 1920]);
+    expect(WIDTHS).toEqual([320, 390, 768, 844, 1024, 1440, 1920]);
     for (const r of rs) {
       expect(r.overflowX).toBe(false);
       expect(r.clipped).toEqual([]);
@@ -78,7 +78,7 @@ d("eight widths", () => {
     const rs = await widthSweep(b, srv.url, "/", "en",
       { out: dir, param: "lang" });
     const over = rs.filter((r) => r.overflowX).map((r) => r.width);
-    expect(over).toEqual([320, 375, 414]);
+    expect(over).toEqual([320, 390]);
     expect(rs[0]?.wide.join()).toContain("div");
     await b.close(); await srv.close();
   });

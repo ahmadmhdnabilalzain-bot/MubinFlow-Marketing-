@@ -33,8 +33,8 @@ the data sheet holds (licence, certificate, company number).
 6. Free digital kit that carries the idea: messaging-app profile picture
    and catalogue cover, a receipt and price-list template, an email
    signature if she has an address, a vCard and a QR.
-7. Stamp: artwork only, with the trade name only when confirmed and no
-   company number. Never invent a number.
+7. Stamp: artwork only, from the trade licence copy (4hw): no licence,
+   no stamp. Never invent a number.
 8. Back-time from the event. Turnaround days plus proof day plus the
    client's own approval day; the order is placed by the client, who
    pays the printer. Ask the printer's date in writing. Done when the
@@ -54,7 +54,7 @@ the data sheet holds (licence, certificate, company number).
 
 - The budget moves the number of items and the finish. It never moves
   the two rounds, the quality gate, the claim rules or the
-  payment in advance (4qr).
+  payment in advance (4qs).
 - Pricing is parked (4qq). A smaller budget never lowers the price of
   a kept item. Hours are a delivery plan only, never a price.
 

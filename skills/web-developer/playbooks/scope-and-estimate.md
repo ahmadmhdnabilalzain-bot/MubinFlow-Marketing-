@@ -48,10 +48,10 @@ Contracts and deadlines are the operations-manager's and the owner's.
 2. **List deliverables, not wishes.** Pages and templates, components,
    languages, integrations, content, tracking, QA. Done when each
    item has an owner and a done-when.
-3. **Split by priority.** MVP: needed to meet the goal and the law
-   (consent, accessible, bilingual, tracked). Next: improves
-   conversion. Later: nice to have. Use must-have, should-have,
-   could-have and a "not now" list. [judgment]
+3. **Split by priority.** MVP: needed to meet the goal, the law
+   (consent) and our bar (accessible, tracked, every order
+   language). Next: improves conversion. Later: nice to have. Use
+   must-have, should-have, could-have and a "not now" list. [judgment]
 4. **Size each item** by the scale below, in hours, as a range.
 5. **Add the overheads:** reviews 15 to 20%, QA and
    fixes 20 to 25%, project management 10 to 15%, contingency 15 to
@@ -112,7 +112,7 @@ Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
 | 6 to 10 | page without the scene; Arabic RTL |
 | 11 to 12 | the island, lazy, with its fallbacks |
 | 13 (day 17) | gate: pass, or ship poster and loop |
-| 14 to 16 | QA at eight widths, accessibility, tracking, consent |
+| 14 to 16 | QA at [every width](eight-widths.md), access, tracking, consent |
 | 17 | content freeze; rollback owner named |
 | 18 (day 24) | release |
 

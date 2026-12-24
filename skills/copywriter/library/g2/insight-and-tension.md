@@ -43,7 +43,7 @@ way out of it.
 6. Hand the insight and its evidence lines to the idea stage
    ([idea methods](idea-methods.md)).
 
-Run [`scripts/tension-markers.mjs`](../../scripts/tension-markers.mjs) on
+Read [`scripts/tension-markers.mjs`](../../scripts/tension-markers.mjs) on
 the statements (one a line): it counts the want-and-fear markers, so the
 clusters rest on counts. Under 30 statements the result is provisional.
 

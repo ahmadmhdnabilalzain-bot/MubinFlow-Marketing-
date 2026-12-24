@@ -58,7 +58,7 @@ An inverse exists (Equation 4b) for edge cases only [S35605].
 Write in the pass, per shot: pull colour space; RGC applied by us at
 node name, yes or no; despill before or after; working space; file
 colour tag (see [OpenEXR](openexr-compression-and-metadata.md)).
-Worked case: a ramadan shoot has a neon sign (blue LED) in the plate.
+Worked case: a Ramadan plate has a neon sign (blue LED) in it.
 A key fringes blue-magenta. The compositor pulls in AP0, applies the
 RGC at the top of the graph, despills the green screen from the
 untouched copy, then merges. The return note says "RGC applied, not

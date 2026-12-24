@@ -13,7 +13,7 @@ without VAT. The brief says "30 per cent off". All invented.
 3. The shelf price the customer would have paid is what the shop
    charged until the offer: AED 3,990 with VAT, on file from 1 to 30
    November. The RRP is not a price anyone paid.
-4. Run `node scripts/price-base.mjs '{"list":5000,"percentOff":30,
+4. Apply by reading `scripts/price-base.mjs '{"list":5000,"percentOff":30,
    "shelf":3990}'`: sale 3675, shelf 3990, saving 315 (7.89%), restate
    or drop.
 

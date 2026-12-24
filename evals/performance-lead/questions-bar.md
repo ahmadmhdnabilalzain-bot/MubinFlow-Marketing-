@@ -49,7 +49,8 @@ File: checklists/challenge-platform-structure.md
 ### Q6
 When is a daily budget too small for an automated target CPA?
 
-Expected: Below about 10 times the target CPA.
+Expected: Below about 7.1 times the target cost a day on Meta (about 50
+results a week); 10 times on TikTok or Google where the page says so.
 
 File: checklists/challenge-platform-structure.md
 
@@ -151,10 +152,11 @@ Expected: The answer, the money, the bridge, what we learned and changed, next
 File: playbooks/board-and-cmo-reporting.md
 
 ### Q19
-Who presents the board pack?
+How does the board pack reach the client?
 
-Expected: A person (the Managing Director or the Account Manager); the agent
-  writes the pack, notes and answer sheet.
+Expected: In writing, in the client's app and email, sent by the Account
+  Manager; no meeting or call. The agent writes the pack and the written
+  answers.
 
 File: playbooks/board-and-cmo-reporting.md
 

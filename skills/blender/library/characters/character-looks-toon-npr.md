@@ -3,7 +3,7 @@
 Read: 2026-12-13 from the Blender 5.3 manual and public toon-shader
 breakdowns; read again in full 2026-12-14. Steps marked [S755] were run with
 the bpy 5.3.1 module on 2026-12-13; steps marked [unverified] were not run.
-FFmpeg lines were run on FFmpeg 6.1.1 and the twos encode (12 in, 24 out) and
+FFmpeg lines were run on FFmpeg 6.1.1 and the then frame-doubling encode and
 the multiply blend (50 frames from 2 s at 25 fps) re-run 2026-12-14. The
 Shader to RGB, Toon BSDF, Line Art and Freestyle texts (S722, S724 to S726)
 are manual pages, re-read 2026-12-14 and matching (Toon BSDF Cycles only,

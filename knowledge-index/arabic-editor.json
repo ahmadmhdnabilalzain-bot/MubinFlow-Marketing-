@@ -791,9 +791,9 @@
   ]},
   {"file":
    "legal-notice-arabic.md",
-   "hash":"fbcf5002ee",
+   "hash":"4fe11849f6",
    "tags":[
-   "terms","notice","wording","arabic","line","read","إنذار","clause"
+   "terms","notice","arabic","wording","line","read","إنذار","clause"
   ],"sections":[
    [1,1,"Formal, legal and notice Arabic"],
    [13,2,"Map"],
@@ -861,7 +861,7 @@
   ]},
   {"file":
    "terms-health.md",
-   "hash":"e6d9aae599",
+   "hash":"337c95bf86",
    "tags":[
    "line","words","claim","names","product","clinic","health","rung"
   ],"sections":[
@@ -877,9 +877,9 @@
   ]},
   {"file":
    "terms-property-retail.md",
-   "hash":"04c12a2c51",
+   "hash":"c660a0f748",
    "tags":[
-   "names","words","line","claim","property","discount","dubai","price"
+   "names","words","line","claim","property","discount","dubai","excerpt"
   ],"sections":[
    [1,1,"Property, retail, hospitality, food, education and trad…"],
    [11,2,"Map"],
@@ -986,7 +986,7 @@
   ]},
   {"file":
    "m1-examples.md",
-   "hash":"e129ea5fc8",
+   "hash":"dff0d59ad1",
    "tags":[
    "level","line","names","sheet","draft","briefs","file","findings"
   ],"sections":[
@@ -1099,9 +1099,9 @@
   ]},
   {"file":
    "sentence-order-and-readability.md",
-   "hash":"1fe8e15a11",
+   "hash":"f0cacb5b7a",
    "tags":[
-   "word","sentence","verb","arabic","read","split","line","noun"
+   "word","sentence","verb","arabic","split","line","noun","order"
   ],"sections":[
    [1,1,"Sentence length, word order and readability"],
    [13,2,"Map"],
@@ -1580,7 +1580,7 @@
  {"dir":"templates","files":[
   {"file":
    "arabic-brand-sheet.md",
-   "hash":"923b693fc2",
+   "hash":"5181d7a575",
    "tags":[
    "arabic","yyyy-mm-dd","client","name","lines","written","wording",
    "brand"

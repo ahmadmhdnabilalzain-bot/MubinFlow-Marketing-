@@ -12,8 +12,7 @@ const planOf = (job, prompt, checklist) => ({
 
 /** The rules a writer can put right in the words of the prompt. The
  * others (the pause, the path, the inputs) are no fault of its words. */
-const WORDS = new Set(["arabic-in-picture", "neon", "stock", "emoji",
-  "void-colour"]);
+const WORDS = new Set(["arabic-in-picture", "neon", "stock", "emoji"]);
 
 function faultsOf(job, prompt, checklist) {
   const all = premake(planOf(job, prompt, checklist),

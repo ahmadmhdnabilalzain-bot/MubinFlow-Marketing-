@@ -53,7 +53,8 @@ space, the strongest and weakest frames, and fixes.
 
 All of these hold:
 
-1. the median premium score of the three reviewers is at least 8.5;
+1. the median premium score of the three reviewers is at least 9 (90 of
+   100, the one pass mark, LEDGER 4uc);
 2. no reviewer scores below 8;
 3. all 21 items pass in all three reports (a "partly" is a fail, as
    the bar says);

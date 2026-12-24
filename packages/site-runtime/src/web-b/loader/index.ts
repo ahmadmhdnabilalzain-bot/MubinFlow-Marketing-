@@ -3,6 +3,9 @@
 // whatever has arrived, a skip button ends it at once, and a visit
 // already seen in this session shows nothing. The page is in the HTML
 // from the first byte; this strip never hides it.
+import {
+  nextFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
 import {
@@ -51,7 +54,7 @@ const safe = <T>(f: () => T): T | null => { try { return f(); } catch {
 // The fetch waits for the first paint, so the page's own first
 // picture is never made to share the line with the manifest.
 const afterPaint = (): Promise<void> => new Promise((r) =>
-  requestAnimationFrame(() => requestAnimationFrame(() => r())));
+  nextFrame(() => nextFrame(() => r())));
 
 export function mountLoader(o: LoaderOptions): LoaderHandle {
   const store = o.storage === undefined ?

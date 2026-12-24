@@ -344,3 +344,43 @@
   still open.
 - skills/film-producer/sources.md line 38: a source on the US film rating
   system (UAE only); nothing cites it now.
+- skills/film-producer/examples/daleel-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/examples/rimal-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/examples/tharwa-production-plan.md line all: followed the
+  old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/playbooks/write-the-production-plan.md line all: followed
+  the old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/templates/production-plan.md line all: followed the old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+- skills/film-producer/checklists/plan-check.md line all: followed the old 7
+  7.5 gate; now 9 of 10 with no line under 8.
+
+## Final sweep, part two
+
+- skills/film-editor/playbooks/same-day-event-edit.md line 54. Said: a call to
+  a named person. Now: app message, no calls. Why: nobody phones.
+- skills/film-producer/library/m10/voice-casting.md line 39. Said: a human
+  voice is paid talent. Now: generated or the client's file. Why: no voice
+  actor is hired.
+- skills/film-producer/library/m10/voice-casting.md line 51. Said: studio actor
+  audition offered. Now: client's own recording. Why: no voice actor is hired.
+- skills/film-producer/library/m10/voice-casting.md line 31. Said: record takes
+  and book a pick-up. Now: generate takes, keep settings. Why: no voice actor
+  is hired.
+- skills/film-producer/library/m10/voice-casting.md line 60. Said: missing
+  buy-out. Now: missing consent. Why: no voice actor is hired.
+## gates-reach single-line mends
+
+- skills/film-editor/library/m10/content-credentials-handoff.md
+- skills/film-editor/library/m10/photosensitivity-check.md
+- skills/film-editor/playbooks/keep-generated-sources.md
+- skills/film-editor/playbooks/words-and-captions.md
+- skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md
+- skills/film-producer/library/money-development/playbook-develop-a-concept.md
+- skills/film-producer/library/money-development/talent-and-buyout-terms.md

@@ -11,15 +11,15 @@ colour fields, gradients, wipes and bars of real figures may be code.
 
 - Fits: craft, coffee, children's education, a maker's story.
   Not for: medical precision, finance or legal. [judgment]
-- Recognised by: outlines that shimmer every two or three frames,
-  drawn smoke, sparks and speed lines, paper grain, slight
-  off-register fills. [S50001]
-- Build: in code, draw the same outline three or four times with small
-  seeded jitter and cycle them every two frames; multiply a grain at
+- Recognised by: outlines that shimmer,
+  smoke, sparks and speed lines drawn in the supplied or generated
+  art (never by code), paper grain, slight off-register fills. [S50001]
+- Build: in code, jitter the supplied outline three or four ways with
+  small seeded offsets and cycle them, a new one each frame; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
 - Timing: a new drawing every frame at 30 or more a second, never on
-  twos or threes (5ai; this replaces the "every two frames" above); a
-  smear is one frame stretched 150 to 300 per cent. [S50001]
+  twos or threes (5ai); a smear is one frame stretched 150 to 300 per cent.
+  [S50001]
 - Faults: jitter from unseeded randomness, so the render differs each
   time; boil on small text until unreadable. [judgment]
 - Arabic: boil the outline of the whole word as one shape; dots must
@@ -36,7 +36,7 @@ colour fields, gradients, wipes and bars of real figures may be code.
 - Build: cutout layers (`cutout-in-scene`) with a white stroke of 2 to
   4 px, `halftone` over photographs only; use only pictures the client
   owns or a licence in the library covers. [S50001][judgment]
-- Timing: step the motion 12 times a second, jitter
+- Timing: a new frame every time at 30 to 60 a second (5ai), jitter
   plus or minus 2 px, a paper flip or a hand laying the next piece as
   the join. [S50001]
 - Faults: smooth motion (reads as a slide deck); a cutout with a

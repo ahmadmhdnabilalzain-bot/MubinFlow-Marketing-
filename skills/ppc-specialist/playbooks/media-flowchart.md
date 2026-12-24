@@ -6,8 +6,8 @@ plan: a buyer cannot read it against the calendar.
 
 ## Inputs
 
-Signed strategy and budget (one forecast: [strategist](
-../../marketing-strategist/SKILL.md): one forecast),
+Signed strategy and budget (one forecast: strategist (
+`../../marketing-strategist/SKILL.md`): one forecast),
 launch dates, markets, creative-ready dates, the pause list.
 
 ## The one-page flowchart
@@ -31,8 +31,9 @@ Rows are weeks, grouped by market, then platform. Columns:
 - No source, no figure: write "Not known: asked" and say who is asked
   and by when. A planning range from the client's history is allowed;
   from memory is not.
-- Weekdays follow the market: Friday and Saturday weight for leisure
-  in the UAE ([uae](../uae.md)).
+- Weekdays follow the market: the UAE weekend is Saturday and Sunday,
+  and leisure also lifts on Friday evening ([uae](../uae.md))
+  [judgment].
 - Totals tie: the weeks sum to the phases, the phases to the budget,
   the reserve once ([pause and start](../frameworks/pause-and-start.md)).
 - Spend by day is shaped to the demand days, not flat and not peaking

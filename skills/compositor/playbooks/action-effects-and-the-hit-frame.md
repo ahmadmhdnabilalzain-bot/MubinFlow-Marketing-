@@ -22,13 +22,14 @@ shape overlay. Say so in the pass.
 ## Step 1: judge the plate before any effect
 
 1. Size: effects are built at the delivery size of the job and never
-   below it ([cinema delivery](../frameworks/cinema-delivery-exr-acescg
-   .md) for a cinema job; the network's size for a social one). Work
+   below it ([cinema delivery](
+   ../frameworks/cinema-delivery-exr-acescg.md) for a
+   cinema job; the network's size for a social one). Work
    out the factor: delivery width over plate width. 1.5 or less
    survives; 2.0 invents detail ([enlargement](
    ../frameworks/enlargement-and-added-frames.md)). A plate that needs
-   more is regenerated at size by the Generation Specialist first. An
-   enlargement asset is tested on 2 seconds first, inside its estimate.
+   more is regenerated at size by the Generation Specialist first. No
+   upscaler is used; a small plate gets a plain resize only (5ay).
 2. Faults: count the frames a fault spans (pulses, warps, boils).
    Count both ends: frames 20 to 31 are 12 frames, not 11. A fault
    over a quarter of the shot is not repaired by an effect: ask for a

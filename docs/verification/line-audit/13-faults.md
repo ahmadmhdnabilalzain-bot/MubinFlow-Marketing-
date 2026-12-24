@@ -1737,3 +1737,17 @@ joined across line breaks and cut short where long.
   panel; the file says elsewhere the Arabic gate passes it. Said: "passed by
   the reader panel and client-approved," Now: "passed by the Arabic gate (4me)
   and client-approved,"
+- skills/ai-search/SKILL.md
+  line 51. Said: a maintenance mandate can cover site fixes.
+  Now: client release only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/ai-search/playbooks/wrong-facts.md
+  line 9. Said: run them inside a maintenance mandate.
+  Now: client release only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+
+## gates-reach single-line mends
+
+- skills/account-manager/templates/client-update.md

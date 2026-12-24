@@ -45,6 +45,7 @@ read at set-up. All figures are invented. Follows the
      same accounts' other reels (12 and 61 posts); likes not read on 2
      accounts, so views are used; "v60" search ratio 2.4 (7-day mean
      26 against 11 over 28 days; five days above 11).
+   - Rules met: search, posts.
    - First seen: 2026-12-01.
    - Stage: rise. Seen in no unrelated field yet.
    - Fit: yes. Audience pass, pillar (brew education) pass, voice pass,
@@ -60,7 +61,7 @@ read at set-up. All figures are invented. Follows the
    - Where seen: Instagram, retail and food accounts, English.
    - Figures it rests on: share of the 7 accounts' posts using it, 6
      per cent in the 28 days before and 17 per cent in the last 14
-     (31 of 182 posts, 3 accounts); strength not computed, only 4
+     (14 of 82 posts, 3 accounts); strength not computed, only 4
      posts per account.
      The TikTok food and drink feed on 2026-12-12: the
      gifting hashtag is up 12 places. The same weeks of 2025 rose

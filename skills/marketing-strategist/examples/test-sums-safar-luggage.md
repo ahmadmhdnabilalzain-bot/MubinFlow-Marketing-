@@ -12,7 +12,7 @@ Proposal: pause paid social in Sharjah and Ajman (treated), keep
 Dubai and Abu Dhabi (control), 6 weeks. Weekly noise in the client's
 own area sales: 4 points. The effect hoped for: 3 points.
 
-Run `node scripts/test-math.mjs geo 4 2 6 3`:
+Apply by reading `scripts/test-math.mjs geo 4 2 6 3`:
 
 - Standard error = 4 x 1.41 / square root of (2 x 6) = 1.63 points.
 - Smallest effect seen at 80 per cent power = 2.8 x 1.63 = 4.6

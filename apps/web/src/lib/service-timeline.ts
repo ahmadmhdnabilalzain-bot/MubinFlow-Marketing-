@@ -192,8 +192,9 @@ export function siteView(r: TimelineRecords): Omit<ServiceView, "facts"> {
   const approved = latest((r.approvals ?? []).map((a) => a.at));
   return {
     passed: [...when(filed("website-design"), "design-filed"),
-      ...when(motion, "motion-chosen"),
-      ...when(motion && motion !== "static", "motion-applies"),
+      ...when(["live-3d", "film", "made-3d"].includes(motion ?? ""),
+        "motion-chosen"),
+      ...when(motion === "film" || motion === "made-3d", "motion-applies"),
       ...when(filed("website-motion"), "motion-filed"),
       ...when(asked && approved < asked, "approval-stale")],
     withUs: asked > "" && rebuilt <= asked && approved < asked,

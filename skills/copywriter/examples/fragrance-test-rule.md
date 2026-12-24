@@ -31,7 +31,7 @@ The control already orders at 2.0 per cent, so the variant must add
 | Control | 1,400 | 28 | 2.00% |
 | Variant | 1,400 | 37 | 2.64% |
 
-`node scripts/test-decision.mjs '{"control":[28,1400],
+`scripts/test-decision.mjs '{"control":[28,1400],
 "variant":[37,1400],"minLift":0.61}'` prints: lift 0.64 points, 95%
 interval -0.47 to 1.76, break-even 0.61: inside-noise.
 
@@ -52,5 +52,5 @@ orders and sits inside the same noise.
 ## Verdict
 
 Inside the noise, keep control. Running longer: another 1,400 clicks an
-arm costs 2 x 1,400 x 1.80 = AED 5,040, more than the budget, so it is
-not taken. Recorded as direction: speed may help; not shown.
+arm costs 2 x 1,400 x 1.80 = AED 5,040, more than the AED 1,200 saved,
+so it is not taken. Recorded as direction: speed may help; not shown.

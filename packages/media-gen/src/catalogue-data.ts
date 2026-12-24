@@ -1,8 +1,9 @@
 // What each film model can do, as data. Only the two models of
 // org/gen-models.json (LEDGER 4pa): Muse Video 2.0 and Happy Wan. Facts
-// from the Higgsfield connector's models_get, read 2026-12-18. Rank is
-// the cheaper per second first, so a shot that needs a start or end
-// frame, 1080p or more than 30 s falls to Happy Wan by capability.
+// from the Higgsfield connector's models_get, read 2026-12-18. Rank 1 is
+// the default, never chosen by price (5at), so a shot that needs a
+// start or end frame, 1080p or more than 30 s falls to Happy Wan by
+// capability.
 
 export type Capability =
   | "text-to-video" | "image-to-video" | "first-last-frame"
@@ -60,8 +61,7 @@ export const CATALOGUE: readonly CatalogueRow[] = [
     can: ["text-to-video", "references", "native-audio", "video-edit",
       "extend"],
     secs: { min: 4, max: 30 }, ratios: R6,
-    bestFor: "live action, UGC and cinematic work at 720p; the cheaper "
-      + "per second",
+    bestFor: "live action, UGC and cinematic work at 720p",
     refs: { pics: 20, videos: 5, audios: 5 },
     note: "720p only; no start or end frame; served by the connector, "
       + "not by the REST catalogue (read 2026-12-18)",

@@ -55,12 +55,13 @@ Blender pack). These are the reduced-motion page, the no-script page
 and the poster. Done when six stills or fewer exist, each under
 150 KB as AVIF or WebP.
 
-## 5. Build the static layout at eight widths
+## 5. Build the static layout at every width
 
-Build every beat as stacked sections that look right with no motion,
-at the eight widths in [eight widths](../../playbooks/eight-widths.md), Arabic
-mirrored. Done when the stacked page passes the design review before
-a line of motion is written. The CSS default is the end state.
+Build every beat as stacked sections that look right with no motion, at [every
+width of the list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440,
+1920 px and a phone held sideways), Arabic mirrored. Done when the stacked page
+passes the design review before a line of motion is written. The CSS default is
+the end state.
 
 ## 6. Add motion in layers
 
@@ -87,9 +88,10 @@ into the `qa-report`.
 
 Read [the motion audit](../../scripts/motion-audit.mjs) for what it
 flags, and check the page's CSS and JS against those rules. Fix
-every finding or write why it stays. Then record a trace on a mid
-phone, or a 4x CPU slowdown labelled as such, while scrolling the
-whole story. Done when no scroll frame has a task over 50 ms. [S1][S2]
+every finding or write why it stays. Then record a trace on an
+emulated mid phone with a 4x CPU slowdown, labelled as such, while
+scrolling the whole story. Done when no scroll frame has a task over
+50 ms. [S1][S2]
 
 ## 9. Arabic and keyboard pass
 

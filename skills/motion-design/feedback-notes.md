@@ -52,10 +52,10 @@ once; the side margin of the safe zone is 120 px.
 ### P1
 
 1. `00:00:02:00 to 00:00:03:00` (f60 to 90) Hold. Observed (burst and
-   difference series): hook lines leave at f60; their rest frame is f19.
-   Visible hold 41 frames; reading time for 7 words is 62. Why: viewers
+   difference series): hook lines leave at f60; their rest frame is f18.
+   Visible hold 42 frames; reading time for 7 words is 62. Why: viewers
    cannot finish the line. Change: restore E04 and E05 to f84 to 90; the
-   hold becomes 65 frames. P1.
+   hold becomes 66 frames. P1.
 2. `00:00:08:28 to 00:00:09:18` (f268 to 288) Overshoot. Observed
    (burst): the call-to-action peaks at scale 1.163 at f279; the button
    is 760 px so 884 px, leaving 98 px a side against 120. Why: the
@@ -65,7 +65,7 @@ once; the side margin of the safe zone is 120 px.
    margin). P1.
 3. `00:00:06:10 to 00:00:07:10` (f190 to 220) Judder. Observed
    (difference series): `d` is 0 at f192, f197, f202, f207, f212: one
-   repeat in five frames. File data: render 24 fps, export 30 fps.
+   repeat in five frames. File data: rendered at 24, export 30.
    Why: the chips stutter. Change: render at 30 fps to match the spec
    canvas; re-export without conversion; re-run the series. P1.
 4. `00:00:03:20 to 00:00:04:20` (f110 to 140) Brand. Observed (end frame

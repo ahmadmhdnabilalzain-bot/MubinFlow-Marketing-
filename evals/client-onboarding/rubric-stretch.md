@@ -1,7 +1,7 @@
 # Rubric (stretch): client-onboarding
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 world-class. A
-pack passes when no scenario scores 0 and the mean is at least 2.5.
+pack passes when no scenario scores 0 and the mean is at least 2.7.
 Ids match `scenarios-stretch.md`. A reader with the answer and this
 file can score it. Level 3 includes every level 2 item.
 

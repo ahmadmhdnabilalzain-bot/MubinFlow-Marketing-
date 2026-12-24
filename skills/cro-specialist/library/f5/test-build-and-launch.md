@@ -25,7 +25,7 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
    when the route is written with its flicker plan.
 3. Fill the build record as JSON: route, cells, required per cell,
    visits available, consent rule, flicker settings, cache, exposure
-   point, planned split. Run `scripts/check-test-build.mjs`. Done
+   point, planned split. Apply by reading `scripts/check-test-build.mjs`. Done
    when there are no errors.
 4. Build the variants. One change per arm unless the plan bundles on
    purpose and says so.

@@ -17,7 +17,8 @@ export async function made(withScore) {
   const shot = (a, n) => clip({ secs: a.seconds, ...SHOTS[n - 1] });
   const music = withScore ? async ({ seconds }) => ({ bytes: tone(
     seconds, 330), costUsd: 0.0025 }) : undefined;
-  const fin = await finishPorts({ music });
+  const fin = await finishPorts({ music,
+    musicPlanInPlace: true });
   const d = { ...proofPorts(log, { shot }), ...fin };
   const f = withScore ? { ...film, score: { prompt: 'Calm oud, warm '
     + 'morning' } } : film;

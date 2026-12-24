@@ -3,6 +3,7 @@
 // bytes for a film), waited for, then published. The steps are noted
 // as they are taken, so a call that stops between them is resumed
 // from the container and never begun again.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MarketingPost } from "@payroll/contract";
 import type { MetaCtx } from "./ctx";
@@ -149,7 +150,7 @@ async function build(c: Cx, p: MarketingPost): Ans<{ id: string }> {
       cover_url: cover?.url, collaborators: c.x.collaborators.join(",") }));
   }
   if (p.kind === "story") {
-    if (c.words) return bad("a story carries no caption on Instagram");
+    if (c.words) return bad("our connector sends no caption on a story");
     return container(c, "main", m[0] ?? "", { ...common,
       media_type: "STORIES" });
   }
@@ -188,6 +189,7 @@ const KINDS = ["image", "infographic", "testimonial", "carousel",
 /** Publishes one post; resumes from the steps already noted. */
 export async function igPublish(ctx: MetaCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, p.rateClass);
   if (!s.ig) return marketingRefuse("not-linked", "no Instagram account");
   if (!KINDS.includes(p.kind)) return no(`Instagram: no way to publish `
     + `"${p.kind}" was read on Meta's pages`);

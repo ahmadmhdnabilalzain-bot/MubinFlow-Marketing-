@@ -145,6 +145,6 @@ Effort: 2 hours spread over a week; chase time dominates.
   click per platform, posting and read-only numbers.
 - Ads management: Connect on the link screen with the client's own
   sign-in, for every ad platform ordered; roles by least privilege.
-- Platform with a waiting period for new users: invite in week one.
+- Platform with a waiting period for new users: Connect in week one.
 - Client unable to find the settings: give a screen-by-screen path and
   offer the account manager's help; do not take a password.

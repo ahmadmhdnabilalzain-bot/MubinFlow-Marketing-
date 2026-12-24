@@ -22,7 +22,7 @@ const PACKS = {
     topics: ['security-controls', 'secrets-and-devices',
       'restore-and-recovery-drill', 'vendor-risk-register',
       'prompt-and-eval-ops', 'ai-run-observability',
-      'workflow-n8n-settings', 'uae-hr-admin', 'month-end-close',
+      'workflow-n8n-settings', 'month-end-close',
       'procure-to-pay'],
     examples: ['g12-example-restore'],
     ids: [6702, 6703, 6704, 6705, 6706, 6707, 6708, 6709, 6710, 6711, 6714],

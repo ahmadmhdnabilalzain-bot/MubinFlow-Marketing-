@@ -73,8 +73,8 @@ Brief: restore a 40-second film of the founder's first shop, from a
 single worn digital copy, for the shop's anniversary screen. The copy
 has strong dust, a flickering light and a face in nearly every shot.
 Test: median repair removed dust on the held shots; the face shots
-moved too much; a restorer model on one face changed the teeth and the
-nose line; the flicker fix was fine. Gate failed on "true detail" for
+moved too much for it, and only a restorer model (not used, 4pa) would
+touch them; the flicker fix was fine. Gate failed on "true detail" for
 the founder's face, and the person is a real person: consent and
 likeness need the family's and the founder's say-so, which the pack
 does not hold. Decision: do the dust and flicker only, keep the faces

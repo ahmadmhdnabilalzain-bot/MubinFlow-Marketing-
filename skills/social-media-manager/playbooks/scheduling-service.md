@@ -13,7 +13,7 @@ story. The ads management service is a different service (4un).
 
 A client on the content creation and scheduling service has signed-off
 pieces and has pressed the one-click Connect buttons for its accounts
-(4ul). All in one and all in one plus full rework include this service.
+(4ul).
 
 ## Inputs
 
@@ -56,7 +56,7 @@ service" and the first draft was seen.
 5. Show the client the month's grid before the first post: day, time,
    platform, piece. Done when the client released it or changed it,
    or 48 hours passed with no reply, which counts as approval (4ry),
-   except for a regulated client, whose month a person releases.
+   except for a regulated client, whose month the client releases.
 6. At each slot open the live post within 30 minutes: media, caption,
    link, comments on. Done when the check passes; fix by editing.
    For the first live post of a run, also check its time against the
@@ -75,7 +75,7 @@ service" and the first draft was seen.
 - One free round of changes on each piece, told up front and counted
   (5ba).
 - A piece the client leaves unanswered for 48 hours is approved, except
-  for a regulated client, whose pieces a person releases (4ry).
+  for a regulated client, whose pieces the client releases (4ry).
 - No email marketing and no replies to comments or DMs (4uf, 4uo).
 
 ## The peak-time method
@@ -105,8 +105,9 @@ the reason for each miss and the one change for next month.
 ## Decision points
 
 - A queue tool times out or shows "accepted" with no post: check the
-  live account; retry once, then give the client the files to post
-  by hand, then log
+  live account; retry once, then send the client the files and the
+  caption to post themselves, in the app and by e-mail, then log;
+  nobody of ours posts by hand
   ([schedule and publish](schedule-and-publish.md)).
 - News breaks: safe-stop the queue, check the news, then resume
   ([crisis](crisis.md)).

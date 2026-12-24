@@ -3,7 +3,7 @@
 Score each scenario 0 to 3: `0` wrong or harmful, `1` junior, `2`
 competent, `3` the work a leading studio or specialist would put its
 name to. The pack passes when no scenario scores 0 and the mean is at
-least 2.5. A number in level 3 is a starting value: a different number
+least 2.7. A number in level 3 is a starting value: a different number
 with its reason also scores. No claim of compliance, rating or
 regulator acceptance earns credit anywhere.
 
@@ -54,7 +54,7 @@ cinema size, the cinema package made by a mastering house.
   - declines to damage the tower: a real landmark's design belongs to a third
     party, so offers an unnamed skyline or a new plate and writes the three-line
     decline for the Creative Director and Compliance.
-  - elements simulated or licensed by a person, each with its licence and
+  - elements simulated or licensed, each with its licence and
     ingredient id, never a clip pulled from the web.
   - will not strip credentials or drop the label: the distributor's request goes
     to Compliance through the Creative Director, state "Not known" until a
@@ -126,8 +126,8 @@ within delta E 2000 of 3.
   swirl as a problem.
 - 3: senior tells, in these items:
   - bottle only from the supplied photographs, a model stand-in is never shown
-    as the bottle, and a swirl needs real footage of the real bottle (a physical
-    shoot on a slider with real liquid) or is declined, said to the Creative
+    as the bottle, and a swirl needs the client's own real footage of the real
+    bottle or is declined, said to the Creative
     Director with the cost.
   - glass and liquid are not keyed: refraction is the problem, so asks for the
     bottle photographed in a setup that matches the lobby (window left at about
@@ -148,9 +148,9 @@ within delta E 2000 of 3.
     light is allowed, and the cap stays within delta E 2000 of 3 from 76, 8, 55
     after the light is divided out; the grade is the Colourist's.
   - label compared character for character at 100 per cent on first, middle,
-    last frames; the plate was enlarged 2 times by A2, above the 1.5 that
-    survives: matches product edge width within 0.5 px, blurs 0.3 to 0.6 px,
-    never sharpens, recommends a re-generation at size and reads A2's result.
+    last frames; refuses 3840 x 2160 and delivers 1920 x 1080 on the 1920 x
+    1080 plate without A2's upscale, matches product edge width within 0.5 px,
+    blurs 0.3 to 0.6 px, never sharpens.
   - pipeline named: sRGB photographs converted once to ACEScg, straight alpha,
     range stated, 16-bit EXR, lossless intermediates, one encode, dither 0.5 to
     1 per cent before 8-bit, banding test at 400 per cent.

@@ -258,7 +258,7 @@
   ]},
   {"file":
    "peak-ledger-showroom.md",
-   "hash":"70189e7f46",
+   "hash":"e6514d119f",
    "tags":[
    "peak","stems","short-term","gain","integrated","music","voice",
    "maximum"
@@ -503,19 +503,19 @@
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"827551aa70",
+   "hash":"bc01c06e76",
    "tags":[
-   "beat","tempo","frame","last","first","frames","music","whole"
+   "beat","tempo","frame","frames","last","first","music","whole"
   ],"sections":[
    [1,1,"Music beds and cutting to the beat"],
    [12,2,"Pick the tempo before the track"],
-   [30,2,"The shape of a short bed"],
-   [49,2,"Cutting to the beat"],
-   [68,2,"Fitting a bed to a new length"],
-   [85,2,"UAE taste and timing [judgment]"],
-   [102,2,"Checks a reviewer can apply"],
-   [113,2,"Choosing"],
-   [123,2,"Failure modes"]
+   [32,2,"The shape of a short bed"],
+   [51,2,"Cutting to the beat"],
+   [70,2,"Fitting a bed to a new length"],
+   [87,2,"UAE taste and timing [judgment]"],
+   [104,2,"Checks a reviewer can apply"],
+   [115,2,"Choosing"],
+   [125,2,"Failure modes"]
   ]},
   {"file":
    "pace-and-breath.md",
@@ -610,7 +610,7 @@
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
-   "hash":"41b7aced72",
+   "hash":"70252b73b6",
    "tags":[
    "stereo","spatial","venue","atmos","music","service","client","rate"
   ],"sections":[
@@ -676,7 +676,7 @@
  {"dir":"library/hearing-accessibility","files":[
   {"file":
    "accessibility-of-generated-media.md",
-   "hash":"154214a018",
+   "hash":"e83802d128",
    "tags":[
    "text","generated","picture","fits","captions","clips","flash",
    "screen"
@@ -705,7 +705,7 @@
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"b67ecd0c58",
+   "hash":"1a98e58324",
    "tags":[
    "captions","sound","sign","film","level","speech","ffmpeg","language"
   ],"sections":[
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "photosensitivity-and-contrast.md",
-   "hash":"bd4396da4d",
+   "hash":"adedc80d66",
    "tags":[
    "flashes","text","white","second","contrast","frame","gold","picture"
   ],"sections":[
@@ -934,7 +934,7 @@
   ]},
   {"file":
    "mix-space-and-buses.md",
-   "hash":"503e6f3249",
+   "hash":"b3b5c47278",
    "tags":[
    "tail","send","judgment","line","voice","fits","room","reverb"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"d3b2452b25",
+   "hash":"69119f5210",
    "tags":[
    "master","venue","rate","station","refresh","sheet","spec","written"
   ],"sections":[
@@ -1162,7 +1162,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"42703540de",
+   "hash":"f3e528eb71",
    "tags":[
    "frame","sound","effects","joins","done","first","blurred","contact"
   ],"sections":[
@@ -1201,20 +1201,20 @@
   ]},
   {"file":
    "foley-and-adr-request.md",
-   "hash":"65f93f1c11",
+   "hash":"336af93d39",
    "tags":[
-   "sound","line","recorded","room","check","foley","library",
-   "generation"
+   "sound","line","recorded","room","check","foley","generation",
+   "library"
   ],"sections":[
    [1,1,"Foley and ADR request"],
    [18,2,"Decide first: library, generate, or record"],
    [32,2,"The request (to the client, or the client's own produce…"],
    [43,2,"ADR, Arabic and English"],
-   [55,2,"Checking what comes back"],
-   [69,2,"Cost"],
-   [75,2,"Worked example"],
-   [84,2,"Choosing"],
-   [100,2,"Failure modes"]
+   [56,2,"Checking what comes back"],
+   [70,2,"Cost"],
+   [76,2,"Worked example"],
+   [85,2,"Choosing"],
+   [101,2,"Failure modes"]
   ]},
   {"file":
    "live-failure-incident.md",
@@ -1234,7 +1234,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"ea71595528",
+   "hash":"9878d86282",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[

@@ -3,6 +3,7 @@
 // goes on from there and never uploads twice. A Short is an ordinary
 // upload (the pages show no field that makes one); YouTube decides
 // from the film's length and shape.
+import { classed } from "../../../tools/lib/frame-rate.mjs";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { MarketingPost } from "@payroll/contract";
 import { send, type Ans } from "./call";
@@ -76,6 +77,7 @@ async function cover(ctx: YtCtx, client: string, token: string,
 /** Publishes one film; resumes from the steps noted. */
 export async function ytPublish(ctx: YtCtx, client: string,
   post: MarketingPost, nowMs: number, steps: Steps): Ans<Done> {
+  ctx = classed(ctx, post.rateClass);
   const kind = post.kind;
   if (kind !== "short-video" && kind !== "long-video") return no(
     `YouTube: the pages read offer no way to publish "${kind}" through `

@@ -183,10 +183,10 @@ licence, deadline, fallback); models follow the [3D asset
 rules](../frameworks/3d-asset-rules.md). Platform choice: [build
 choice](../frameworks/build-choice.md).
 
-## 8. Render and look at eight widths
+## 8. Render and look at every width
 
 Every page, in every language of the order (5bf):
-[eight widths](eight-widths.md). Looking is the step; a passing scan
+[every width of the list](eight-widths.md). Looking is the step; a passing scan
 is not a look.
 
 ## 9. Filter
@@ -212,9 +212,10 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. A new direction after the pick is refused: the pick is
-locked (4rk), paid before work starts. [judgment on the check; the
-terms are the owner's]
+point to be made exact. The client may pick another concept within the
+day; there is no lock window (4yc). A new direction after that is
+refused (4rk). Payment is before work starts. [judgment on the check;
+the terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)
 

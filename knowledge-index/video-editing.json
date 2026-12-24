@@ -32,15 +32,15 @@
   ]},
   {"file":
    "artifacts-look-and-titles.md",
-   "hash":"4a6bb1286b",
+   "hash":"f989aefa66",
    "tags":[
-   "line","colour","height","shot","arabic","saturation","luma","size"
+   "line","colour","height","shot","saturation","arabic","luma","size"
   ],"sections":[
    [1,1,"Look and title artifacts"],
-   [10,2,"Grade notes"],
-   [86,2,"Title sheet"],
-   [136,2,"Failure modes"],
-   [144,2,"Choosing"]
+   [11,2,"Grade notes"],
+   [87,2,"Title sheet"],
+   [137,2,"Failure modes"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "artifacts-picture.md",
@@ -100,7 +100,7 @@
   ]},
   {"file":
    "colour-correction.md",
-   "hash":"1f2576a419",
+   "hash":"fe5fcc4d60",
    "tags":[
    "skin","cent","colour","balance","white","judgment","range","exposure"
   ],"sections":[
@@ -149,7 +149,7 @@
   ]},
   {"file":
    "colour-theory.md",
-   "hash":"67f4bfe444",
+   "hash":"b67d349313",
    "tags":[
    "colour","saturation","judgment","skin","look","contrast","brand",
    "degrees"
@@ -183,9 +183,9 @@
   ]},
   {"file":
    "cut-stages.md",
-   "hash":"396de09361",
+   "hash":"949a05338f",
    "tags":[
-   "change","lock","shot","every","trim","length","edit","moves"
+   "change","shot","lock","every","trim","length","edit","moves"
   ],"sections":[
    [1,1,"Stages of a cut, trim operations, and structure devices"],
    [11,2,"The four stages"],
@@ -283,9 +283,9 @@
   ]},
   {"file":
    "edit-bench-steps.md",
-   "hash":"5c12a23018",
+   "hash":"9893b028b5",
    "tags":[
-   "clip","measured","seconds","colour","edit","freeze","join","kind"
+   "clip","measured","seconds","colour","screen","edit","freeze","join"
   ],"sections":[
    [1,1,"Edit bench steps"],
    [10,2,"freeze"],
@@ -295,7 +295,7 @@
   ]},
   {"file":
    "export-and-delivery.md",
-   "hash":"cd76a25a30",
+   "hash":"582dd11d6a",
    "tags":[
    "file","rates","frame","destinations","export","platform","never",
    "sizes"
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"a7b0b88375",
+   "hash":"cec3a097bd",
    "tags":[
    "frame","file","read","check","tool","done","colour","film"
   ],"sections":[
@@ -344,25 +344,25 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"c01c7bc895",
+   "hash":"a00428e66c",
    "tags":[
    "input","item","check","frames","frame","viewer-or-check","every",
    "evidence"
   ],"sections":[
    [1,1,"The final check"],
-   [17,2,"Order by cost"],
-   [36,2,"Review copy"],
-   [43,2,"Picture and cut"],
-   [70,2,"Sound"],
-   [96,2,"Colour"],
-   [110,2,"Text and legal"],
-   [138,2,"Delivery"],
-   [145,2,"Release safeguards"],
-   [172,2,"Which items apply to which kind of piece"],
-   [212,2,"The final review"],
-   [247,2,"Evidence rules"],
-   [265,2,"Failure modes"],
-   [272,2,"Choosing"]
+   [18,2,"Order by cost"],
+   [37,2,"Review copy"],
+   [44,2,"Picture and cut"],
+   [71,2,"Sound"],
+   [97,2,"Colour"],
+   [111,2,"Text and legal"],
+   [139,2,"Delivery"],
+   [146,2,"Release safeguards"],
+   [173,2,"Which items apply to which kind of piece"],
+   [213,2,"The final review"],
+   [248,2,"Evidence rules"],
+   [266,2,"Failure modes"],
+   [273,2,"Choosing"]
   ]},
   {"file":
    "inputs.md",
@@ -399,25 +399,25 @@
   ]},
   {"file":
    "loudness-standards.md",
-   "hash":"5bb5b5e7af",
+   "hash":"d9f6cb8e62",
    "tags":[
    "lufs","loudness","peak","target","dbtp","judgment","broadcast",
    "destinations"
   ],"sections":[
    [1,1,"Loudness standards"],
    [12,2,"The measures"],
-   [35,2,"Broadcast, Europe and EBU members"],
-   [54,2,"Broadcast in the UAE"],
-   [62,2,"Streaming and online"],
-   [79,2,"Social video"],
-   [93,2,"Choosing a target"],
-   [106,2,"One mix, several destinations"],
-   [131,2,"Measuring and correcting"],
-   [144,2,"Failure modes"]
+   [34,2,"Broadcast, Europe and EBU members"],
+   [53,2,"Broadcast in the UAE"],
+   [61,2,"Streaming and online"],
+   [78,2,"Social video"],
+   [92,2,"Choosing a target"],
+   [105,2,"One mix, several destinations"],
+   [130,2,"Measuring and correcting"],
+   [143,2,"Failure modes"]
   ]},
   {"file":
    "media-management.md",
-   "hash":"72dadcef30",
+   "hash":"b2bb0e64e4",
    "tags":[
    "file","project","proxying","client","version","originals","date",
    "copy"

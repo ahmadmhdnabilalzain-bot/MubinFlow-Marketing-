@@ -47,7 +47,7 @@ card, a sign photograph), the terms the client accepted.
 - The client has an old mark and asks to keep or refresh it: only
   then is this a redraw (4lu); otherwise the order makes a new mark;
   the old mark is the first look-alike to beat. A bitmap is redrawn
-  as shapes, never traced.
+  as shapes, traced only to look at (5be).
 - The brief asks for stationery beyond the cards, signatures and
   stamp in the package, or for a website: that is another service;
   give the client the link to that service's own chat (4rk) and pass
@@ -90,7 +90,7 @@ route and is never traced or refined. It is not a mood reference
 either: take the client's wishes in words.
 Say what the brief needs instead: the idea in a sentence, three marks
 the client likes and why, and what the picture says that they want
-kept. The mark is drawn as vector shapes from the idea.
+kept. The mark is made from the idea by our own route (5be).
 
 ## Quality gate
 

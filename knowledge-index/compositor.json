@@ -225,7 +225,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-composite-pass.md",
-   "hash":"a9d991b7d5",
+   "hash":"efe062da4b",
    "tags":[
    "frames","generated","panel","rejected","shots","tracked","patch",
    "tried"
@@ -261,9 +261,10 @@
   ]},
   {"file":
    "rimal-composite-pass.md",
-   "hash":"376e54719c",
+   "hash":"5daf46a99a",
    "tags":[
-   "frames","cent","patch","rejected","generated","label","limit","read"
+   "frames","cent","label","rejected","generated","limit","read",
+   "supplied"
   ],"sections":[
    [1,1,"Composite pass (composite-pass)"],
    [11,2,"Shots"],
@@ -310,7 +311,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "aces-gamut-compression-in-comp.md",
-   "hash":"2401c5d49d",
+   "hash":"a4cd7821f6",
    "tags":[
    "s35604","applied","pulls","s35605","aces","despill","inverted",
    "returned"
@@ -340,18 +341,18 @@
   ]},
   {"file":
    "cinema-delivery-exr-acescg.md",
-   "hash":"0972bff2d5",
+   "hash":"ba40667b62",
    "tags":[
-   "size","files","cinema","plate","colour","made","mastering","never"
+   "size","file","cinema","mastering","plate","colour","made","never"
   ],"sections":[
    [1,1,"Framework: cinema delivery, EXR and ACEScg"],
    [9,2,"When to use"],
-   [23,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
-   [41,2,"The working files"],
-   [66,2,"The chain"],
-   [80,2,"What to say honestly"],
-   [91,2,"Tests before hand-off"],
-   [99,2,"Failure modes"]
+   [24,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
+   [42,2,"The working files"],
+   [67,2,"The chain"],
+   [81,2,"What to say honestly"],
+   [92,2,"Tests before hand-off"],
+   [100,2,"Failure modes"]
   ]},
   {"file":
    "content-credentials-handback.md",
@@ -373,7 +374,7 @@
   ]},
   {"file":
    "crop-arithmetic-phone-footage.md",
-   "hash":"93ce87f6e1",
+   "hash":"16ac57ba0c",
    "tags":[
    "crop","clips","frames","width","edge","short","cent","enlargement"
   ],"sections":[
@@ -444,7 +445,7 @@
   ]},
   {"file":
    "licensed-element-log.md",
-   "hash":"65e03e41ad",
+   "hash":"48a20e971b",
    "tags":[
    "element","term","licence","generated","media","used","cinema",
    "record"
@@ -491,7 +492,7 @@
   ]},
   {"file":
    "merge-filters-and-app-limits.md",
-   "hash":"40f2d8c5a7",
+   "hash":"e5d03819f4",
    "tags":[
    "limits","merge","default","above","plus","smoothing","alpha","edges"
   ],"sections":[
@@ -548,9 +549,9 @@
   ]},
   {"file":
    "phone-and-encode-test.md",
-   "hash":"7a54c89031",
+   "hash":"fe6f5a8455",
    "tags":[
-   "encode","band","phone","test","master","blacks","cent","edge"
+   "band","encode","phone","test","master","blacks","cent","edge"
   ],"sections":[
    [1,1,"Framework: the encode and phone test"],
    [5,2,"When to use"],
@@ -563,9 +564,9 @@
   ]},
   {"file":
    "product-truth-and-honest-edits.md",
-   "hash":"98a6301672",
+   "hash":"28ff20ed54",
    "tags":[
-   "mark","product","never","photographs","supplied","date","colour",
+   "mark","product","photographs","never","supplied","date","colour",
    "compliance"
   ],"sections":[
    [1,1,"Product truth and honest edits"],
@@ -580,20 +581,20 @@
   ]},
   {"file":
    "safe-areas-and-bands.md",
-   "hash":"7ab5e2899e",
+   "hash":"247f55f690",
    "tags":[
-   "lines","areas","safe","cent","edge","graphic","broadcast","side"
+   "areas","cent","lines","edge","safe","broadcast","graphic","bands"
   ],"sections":[
    [1,1,"Framework: safe areas, broadcast and social"],
    [5,2,"When to use"],
    [12,2,"Broadcast: two areas (EBU R 95 [S48])"],
-   [46,2,"Social: the platform's own bands"],
-   [53,2,"One piece, two cuts"],
-   [63,2,"Failure modes"]
+   [42,2,"Social: the platform's own bands"],
+   [49,2,"One piece, two cuts"],
+   [59,2,"Failure modes"]
   ]},
   {"file":
    "vendor-package-form.md",
-   "hash":"8f7fcd71ca",
+   "hash":"ec34198d7e",
    "tags":[
    "vendor","return","master","shot","delivery","films","check",
    "composition"
@@ -604,12 +605,12 @@
    [42,2,"The return note (one per shot, per version)"],
    [54,2,"The integrity check (first on every return, before any …"],
    [69,2,"The delivery matrix (one row per delivery)"],
-   [95,2,"Choosing"],
-   [107,2,"Failure modes"]
+   [97,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "who-does-the-work.md",
-   "hash":"11c7793588",
+   "hash":"a4671a7aaa",
    "tags":[
    "bench","work","frames","result","service","shot","today","agent"
   ],"sections":[
@@ -671,9 +672,9 @@
   ]},
   {"file":
    "clean-and-screen-job.md",
-   "hash":"018044778e",
+   "hash":"e009fc8a83",
    "tags":[
-   "solve","screen","clean","fill","plate","track","ghost","inpaint"
+   "solve","fill","screen","clean","plate","track","ghost","inpaint"
   ],"sections":[
    [1,1,"Playbook: clean plate, screen and solve job"],
    [5,2,"Trigger"],
@@ -685,21 +686,21 @@
   ]},
   {"file":
    "clean-plates-and-beauty.md",
-   "hash":"e18d39b912",
+   "hash":"57980049e6",
    "tags":[
    "plate","fill","models","clean","inpainting","frames","median","hole"
   ],"sections":[
    [1,1,"Clean plates, temporal fill, inpainting, beauty work"],
    [11,2,"When to use"],
    [18,2,"Clean plate (a plate of the set with nothing in it)"],
-   [32,2,"Temporal fill"],
-   [52,2,"Inpainting (a patch, a still, one frame)"],
-   [80,2,"Beauty work on film"],
-   [97,2,"Choosing"]
+   [31,2,"Temporal fill"],
+   [51,2,"Inpainting (a patch, a still, one frame)"],
+   [79,2,"Beauty work on film"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "element-library.md",
-   "hash":"1c1f7a09a5",
+   "hash":"360f276216",
    "tags":[
    "elements","crowds","shafts","layer","shot","smoke","beam","filmed"
   ],"sections":[
@@ -742,7 +743,7 @@
   ]},
   {"file":
    "marsa-sky-and-extension.md",
-   "hash":"91caa2b215",
+   "hash":"7f3a92fb95",
    "tags":[
    "boats","cards","frame","hour","marina","blue","camera","extension"
   ],"sections":[
@@ -772,9 +773,9 @@
   ]},
   {"file":
    "matte-job.md",
-   "hash":"9cda2b58be",
+   "hash":"f1eadb1e26",
    "tags":[
-   "frame","matte","edge","model","screen","hair","licence","read"
+   "frame","matte","edge","model","screen","read","hair","licence"
   ],"sections":[
    [1,1,"Playbook: a matte job, brief to hand-in"],
    [5,2,"Trigger"],
@@ -802,9 +803,9 @@
   ]},
   {"file":
    "qamar-matte-and-clean.md",
-   "hash":"a6f5624632",
+   "hash":"7ffc14ecb2",
    "tags":[
-   "edge","model","hand","wall","camera","matte","patch","plate"
+   "edge","model","hand","wall","matte","patch","plate","reading"
   ],"sections":[
    [1,1,"Example: Qamar Cafe, model matte and a clean plate"],
    [8,2,"Brief"],
@@ -859,9 +860,9 @@
   ]},
   {"file":
    "tools-fusion.md",
-   "hash":"d3fcb06897",
+   "hash":"e2ee282971",
    "tags":[
-   "fusion","free","tools","resolve","need","comp","rendering","studio"
+   "fusion","free","resolve","tools","comp","need","rendering","studio"
   ],"sections":[
    [1,1,"Fusion in DaVinci Resolve (free), node reference"],
    [10,2,"When to use"],
@@ -886,9 +887,9 @@
   ]},
   {"file":
    "tools-nuke.md",
-   "hash":"d63c194b13",
+   "hash":"7072180480",
    "tags":[
-   "nuke","read","script","colour","graph","merge","artist","matte"
+   "nuke","read","script","colour","graph","merge","matte","artist"
   ],"sections":[
    [1,1,"Nuke: node graph, channels, Python, hand-off"],
    [15,2,"When to use"],
@@ -900,7 +901,7 @@
   ]},
   {"file":
    "tools-open-code.md",
-   "hash":"7f18173453",
+   "hash":"ef392295cc",
    "tags":[
    "model","opencv","alpha","ffmpeg","frames","here","python","comfyui"
   ],"sections":[
@@ -915,7 +916,7 @@
  {"dir":"library/m9","files":[
   {"file":
    "alternatives-rejected.md",
-   "hash":"b6a38e4f7c",
+   "hash":"896a2eabe9",
    "tags":[
    "rejected","pass","route","tried","fact","routes","rule","because"
   ],"sections":[
@@ -1022,9 +1023,9 @@
   ]},
   {"file":
    "playbook-finish-pass.md",
-   "hash":"d09223aedb",
+   "hash":"cdf21a2464",
    "tags":[
-   "repair","colour","glow","plate","face","matte","pass","renders"
+   "repair","colour","glow","plate","matte","pass","renders","banding"
   ],"sections":[
    [1,1,"Playbook: the finishing pass (ids, colour, repair, glow)"],
    [8,2,"Steps"],
@@ -1036,9 +1037,9 @@
   ]},
   {"file":
    "tools-fusion-and-natron-notes.md",
-   "hash":"d6588fbdb7",
+   "hash":"2ab511036e",
    "tags":[
-   "free","natron","read","fusion","library","limits","tool","version"
+   "free","natron","read","fusion","library","limits","resolve","tool"
   ],"sections":[
    [1,1,"Fusion free and Natron: what to check before relying on…"],
    [10,2,"What it is"],
@@ -1062,7 +1063,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-returned-work.md",
-   "hash":"07ac447969",
+   "hash":"87d8c0826c",
    "tags":[
    "returned","frame","frames","accept","numbers","check","briefed",
    "hours"
@@ -1073,26 +1074,26 @@
    [40,2,"Decision points"],
    [51,2,"Choosing"],
    [64,2,"Return note (template)"],
-   [75,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
-   [90,2,"Failure modes"]
+   [74,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
+   [89,2,"Failure modes"]
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
-   "hash":"21aaab53e2",
+   "hash":"c1400e3f64",
    "tags":[
-   "frames","frame","first","flash","light","plate","shot","effects"
+   "frames","frame","flash","plate","first","light","shot","effects"
   ],"sections":[
    [1,1,"Playbook: action effects and the hit frame"],
    [5,2,"When to use"],
    [13,2,"What the bench can and cannot do"],
    [22,2,"Step 1: judge the plate before any effect"],
-   [44,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
-   [71,2,"Step 3: the explosion, as numbers"],
-   [109,2,"Step 4: light on the world (not a glow layer)"],
-   [126,2,"Step 5: smaller effects"],
-   [141,2,"Step 6: routes, hours, order"],
-   [162,2,"Landmarks and credentials"],
-   [169,2,"Failure modes"]
+   [45,2,"Step 2: the hit frame (trailers and sound-led cuts)"],
+   [72,2,"Step 3: the explosion, as numbers"],
+   [110,2,"Step 4: light on the world (not a glow layer)"],
+   [127,2,"Step 5: smaller effects"],
+   [142,2,"Step 6: routes, hours, order"],
+   [163,2,"Landmarks and credentials"],
+   [170,2,"Failure modes"]
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
@@ -1111,7 +1112,7 @@
   ]},
   {"file":
    "brief-the-desk.md",
-   "hash":"7c9403f0ce",
+   "hash":"337f60d369",
    "tags":[
    "brief","shot","hand","hour","plate","works","frame","hair"
   ],"sections":[
@@ -1164,7 +1165,7 @@
   ]},
   {"file":
    "cut-out-a-subject.md",
-   "hash":"0f6c9686d7",
+   "hash":"401eab5b26",
    "tags":[
    "edge","matte","shot","frame","plate","hair","background","hand"
   ],"sections":[
@@ -1290,7 +1291,7 @@
   ]},
   {"file":
    "put-a-product-in-a-scene.md",
-   "hash":"1944161310",
+   "hash":"0c2faf8ee0",
    "tags":[
    "product","plate","shadow","light","shot","surface","generated",
    "label"
@@ -1308,7 +1309,7 @@
   ]},
   {"file":
    "relight-a-shot.md",
-   "hash":"66e77e6c02",
+   "hash":"19600c76d5",
    "tags":[
    "light","shot","face","grade","subject","relight","bench","direction"
   ],"sections":[
@@ -1343,7 +1344,7 @@
   ]},
   {"file":
    "run-many-vendors.md",
-   "hash":"77df3d2c3d",
+   "hash":"6e1d32f797",
    "tags":[
    "shots","vendors","package","step","week","return","work","delivery"
   ],"sections":[
@@ -1414,10 +1415,10 @@
   ]},
   {"file":
    "when-not-to-composite.md",
-   "hash":"3a4a0ce41f",
+   "hash":"4d08fcb1a0",
    "tags":[
-   "rules","shot","product","cheaper","consent","director","alternative",
-   "composite"
+   "rules","shot","product","cheaper","consent","director","work",
+   "alternative"
   ],"sections":[
    [1,1,"Playbook: when not to composite"],
    [5,2,"Trigger"],
@@ -1430,9 +1431,9 @@
   ]},
   {"file":
    "where-a-cut-out-runs.md",
-   "hash":"5cb171ee1f",
+   "hash":"31cf2393f3",
    "tags":[
-   "film","costs","estimate","starts","frames","place","seconds","budget"
+   "film","costs","estimate","starts","place","seconds","budget","frame"
   ],"sections":[
    [1,1,"Playbook: where a cut-out runs and what it costs"],
    [5,2,"Trigger"],
@@ -1468,7 +1469,7 @@
  {"dir":"templates","files":[
   {"file":
    "composite-pass.md",
-   "hash":"94ef94faae",
+   "hash":"9517afa6fe",
    "tags":[
    "shot","count","signed","file","work","block","client","frame"
   ],"sections":[

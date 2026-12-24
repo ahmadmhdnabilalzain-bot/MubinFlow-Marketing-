@@ -1,17 +1,20 @@
 // What a sequence may ask for. Every refusal says why, in words a
 // maker can act on.
+import { CLASSES } from '../../../tools/lib/frame-rate.mjs';
 import { EASES, TRANSITIONS } from "./types";
 import type { SequenceSpec, Shot } from "./types";
 
 export const LIMITS = {
   minWidth: 320, maxWidth: 3840,
-  fps: [12, 15, 24, 30, 60, 120],
+  // 24 is a cinematic film's; 30 to 60 is animation (rule 5ai)
+  fps: [CLASSES.cinematic.deliver, CLASSES.animation.deliver,
+    CLASSES.animation.max],
   maxShots: 12, minShotSeconds: 0.5, maxShotSeconds: 15,
   maxJoinSeconds: 3, minVisibleSeconds: 0.25,
   minCrf: 12, maxCrf: 40, maxTotalFrames: 3600,
   // Megapixels drawn a second (width x height x fps): 3840x2160 at
-  // 120 fps (995) is the most a sequence may ask for.
-  maxMegapixelsPerSecond: 1000,
+  // 60 fps (498) fits.
+  maxMegapixelsPerSecond: 500,
   // Longest side of one picture, still or frame.
   minSide: 2, maxSide: 8192,
 };

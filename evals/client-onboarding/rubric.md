@@ -1,7 +1,7 @@
 # Rubric: client-onboarding
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## Scenario 1
 - 0: accepts the goal and promises results in two weeks.

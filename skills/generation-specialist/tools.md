@@ -29,8 +29,8 @@ prices it and caps it; no key is ever in a plan or a note [S31].
 
 ## The film route
 
-Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa), held for now
-(4so). The same gateway, the same estimate rule, the same attempt cap
+Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa).
+The same gateway, the same estimate rule, the same attempt cap
 [S31]. Neither draws legible text or Arabic.
 
 ## The host's analysis
@@ -68,8 +68,9 @@ Pick the tool by the asset and the job:
 - A finish (cut-out, relight, colour): the named role's pack; not a
   generation.
 - Animated vector for a page: Lottie (`library/d35/vector-animation-
-  lottie.md`); exact text variants by code
-  (`library/d35/code-rendered-video-remotion.md`).
+  lottie.md`); exact text variants by code, in HyperFrames
+  (the film editor's `frameworks/code-rendered-video.md`); Remotion
+  is not used.
 
 ## Decision rule
 

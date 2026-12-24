@@ -155,8 +155,8 @@ test('what was made is not made again', async () => {
 
 test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
-  assert.deepEqual(c, { pictures: 20, partsUsd: 4.12, usd: 8.92,
-    likelyUsd: 9.86, worstUsd: 37.32 });
+  // was 4.12 and 10.92: wrong, the take's blocking clip is billed too
+  assert.deepEqual(c, { pictures: 20, usd: 5.56, worstUsd: 13.8 });
 });
 
 test('film-prepare opens the film method', () => {

@@ -53,6 +53,6 @@ UAE law. The 2019 IAB primer is older and generic [S11].
 
 Craft practice [judgment]; confirm with the media owner.
 
-- A figure older than a year: re-read the source before using it.
+- A figure older than 90 days: re-read the source before using it.
 - A source that cannot be opened: mark [unverified] and ask the owner;
   say what was not read (for example the manual's appendices).

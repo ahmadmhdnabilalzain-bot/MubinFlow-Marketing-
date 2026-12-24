@@ -10,7 +10,7 @@ import { marketingArtifact } from "./marketing-envelope";
 
 const Channel = z.strictObject({
   channel: text(1, 120),
-  register: z.enum(["msa", "white-dialect", "gulf", "emirati"]),
+  register: z.enum(["msa", "gulf", "emirati"]),
   whereAndWhy: marketingProse(500),
   sampleLine: text(1, 300),
 });

@@ -42,23 +42,30 @@ describe('the made family is in the catalogue', () => {
   });
 });
 
+// Liquid is never drawn by code (5bc, 5bd): the component plays a plate
+// the order holds, or it is refused. This turns the old `look` answer.
 describe('liquid-flow', () => {
-  it('takes a look of the list and refuses any other in words', () => {
+  const clip = [{ id: 'layer', kind: 'footage', path: 'l.mp4' }];
+  it('plays a plate of the order and refuses a shader look', () => {
+    expect(refusals('liquid-flow', { file: 'ink-plate', source: 'layer' },
+      clip)).toEqual([]);
+    expect(refusals('liquid-flow', { source: 'layer' }, clip).join(' '))
+      .toMatch(/file/);
     expect(refusals('liquid-flow', { look: 'ink-marble', source: 'layer' },
-      layer)).toEqual([]);
-    expect(refusals('liquid-flow', { look: 'sky', source: 'layer' },
-      layer).join(' ')).toMatch(/look must be one of: mercury-pool, oil-film/);
+      clip).join(' ')).toMatch(/unknown property look/);
+    expect(liquidFlow.meta.purpose).toMatch(
+      /Blender render or a generated plate/);
+    expect(liquidFlow.meta.purpose).not.toMatch(/shader/);
   });
   it('plays the frame it is given, the next frame another file', () => {
     const at = (f: number) => JSON.stringify(liquidFlow.render(
-      props(liquidFlow, { look: 'oil-film' }), ctxAt(f)));
+      props(liquidFlow, { file: 'ink-plate' }), ctxAt(f)));
     expect(at(0)).toContain('frames/layer/00001.jpg');
     expect(at(30)).toContain('frames/layer/00031.jpg');
-    expect(at(0)).not.toBe(at(30));
   });
   it('uses the blend it was asked for', () => {
     const n = JSON.stringify(liquidFlow.render(props(liquidFlow,
-      { look: 'oil-film', blend: 'multiply' }), ctxAt(0)));
+      { file: 'ink-plate', blend: 'multiply' }), ctxAt(0)));
     expect(n).toContain('"mixBlendMode":"multiply"');
   });
 });

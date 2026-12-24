@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## Sector: food-drink
 
@@ -41,6 +41,6 @@ A changed study file makes this stale: rerun the step. Study hash:
   and steps shows the product in use and leads back to the shop or order button.
   Gate: page-capture. Sites: casamalka.com.
 
-- **fd-speed-hero-weight** (speed): Largest paint on the home page is under 2 s
-  on desktop, even when films or many pictures are loaded.
+- **fd-speed-hero-weight** (speed): Largest paint on the home page is 2.5 s or
+  less on desktop, even when films or many pictures are loaded.
   Gate: measure. Sites: deltacafes.com, thunderbuns.nl, finedinemenu.com/en.

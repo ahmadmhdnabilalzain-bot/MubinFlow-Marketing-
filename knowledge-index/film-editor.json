@@ -134,7 +134,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"bed8f4bfd7",
+   "hash":"a5fdc99c63",
    "tags":[
    "file","edit","finished","grade","look","draft","loudness","tools"
   ],"sections":[
@@ -175,7 +175,7 @@
  {"dir":"checklists","files":[
   {"file":
    "caption-check.md",
-   "hash":"d5557468fc",
+   "hash":"9318c0af2f",
    "tags":[
    "caption","arabic","line","files","words","digit","every","item"
   ],"sections":[
@@ -211,12 +211,12 @@
   ]},
   {"file":
    "rights-scope-check.md",
-   "hash":"6286e70cb9",
+   "hash":"4b5c2279d5",
    "tags":[
    "cover","film","licence","every","mark","client's","dates","elements"
   ],"sections":[
    [1,1,"Checklist: rights scope"],
-   [52,2,"Choosing"]
+   [53,2,"Choosing"]
   ]},
   {"file":
    "rough-cut-check.md",
@@ -236,7 +236,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-rough-cut.md",
-   "hash":"ac5b9d900c",
+   "hash":"82b98d7e21",
    "tags":[
    "frame","c0233","frames","assets","seconds","technician","clip",
    "draft"
@@ -246,11 +246,11 @@
    [30,2,"Structure"],
    [44,2,"Length"],
    [48,2,"Rhythm"],
-   [60,2,"Timeline"],
-   [66,2,"Draft"],
-   [71,2,"Open issues"],
-   [74,2,"Open items"],
-   [81,2,"Hand-off"]
+   [61,2,"Timeline"],
+   [67,2,"Draft"],
+   [72,2,"Open issues"],
+   [75,2,"Open items"],
+   [82,2,"Hand-off"]
   ]},
   {"file":
    "najd-trailer-cut.md",
@@ -632,9 +632,9 @@
   ]},
   {"file":
    "picture-side-of-a-dub.md",
-   "hash":"1179951c95",
+   "hash":"128e96bc8b",
    "tags":[
-   "frames","voice","mouth","arabic","starts","phrase","picture","shot"
+   "frames","voice","mouth","arabic","starts","line","phrase","picture"
   ],"sections":[
    [1,1,"The picture side of a dub"],
    [16,2,"When to use it, and when not"],
@@ -650,7 +650,7 @@
   ]},
   {"file":
    "reading-time.md",
-   "hash":"c098891003",
+   "hash":"2d873b23e7",
    "tags":[
    "words","line","hold","characters","second","arabic","reading",
    "caption"
@@ -1064,9 +1064,9 @@
   ]},
   {"file":
    "playbook-conform-by-otio.md",
-   "hash":"ce79d5621e",
+   "hash":"aa1f61efed",
    "tags":[
-   "reference","clip","conform","export","file","first","last","locked"
+   "reference","clip","conform","reads","export","file","first","last"
   ],"sections":[
    [1,1,"Playbook: hand a locked cut to another seat as an OTIO-…"],
    [8,2,"Brief"],
@@ -1131,7 +1131,7 @@
   ]},
   {"file":
    "content-credentials-handoff.md",
-   "hash":"13e1e6a4a8",
+   "hash":"d8059f77e3",
    "tags":[
    "manifest","file","export","signed","source","c2pa","carry","check"
   ],"sections":[
@@ -1201,7 +1201,7 @@
   ]},
   {"file":
    "photosensitivity-check.md",
-   "hash":"560c36148a",
+   "hash":"02d7f1cf3f",
    "tags":[
    "flash","test","area","script","fits","flash-measure","frame","luma"
   ],"sections":[
@@ -1637,7 +1637,7 @@
   ]},
   {"file":
    "keep-generated-sources.md",
-   "hash":"89f9df1200",
+   "hash":"f6562c7120",
    "tags":[
    "clips","sources","record","used","deleted","done","keep","plans"
   ],"sections":[
@@ -1730,20 +1730,20 @@
   ]},
   {"file":
    "same-day-event-edit.md",
-   "hash":"5156a5670f",
+   "hash":"71b525ee3f",
    "tags":[
-   "film","person","arabic","file","event","music","release","captions"
+   "film","arabic","file","person","event","music","release","captions"
   ],"sections":[
    [1,1,"Playbook: same-day edit of an event, launch or activati…"],
    [5,2,"Trigger"],
    [17,2,"Decide first"],
    [34,2,"The brief to the person on site (send a day before)"],
-   [56,2,"The clock (a plan; set times with the person)"],
-   [87,2,"Same-day rules"],
-   [100,2,"Fixture example"],
-   [111,2,"Failure modes"],
-   [120,2,"Effort"],
-   [123,2,"Choosing"]
+   [57,2,"The clock (a plan; set times with the person)"],
+   [88,2,"Same-day rules"],
+   [101,2,"Fixture example"],
+   [112,2,"Failure modes"],
+   [121,2,"Effort"],
+   [124,2,"Choosing"]
   ]},
   {"file":
    "split-a-two-language-brief.md",
@@ -1809,7 +1809,7 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"975c470deb",
+   "hash":"e4f51d21e7",
    "tags":[
    "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[
@@ -1827,7 +1827,7 @@
   ]},
   {"file":
    "words-and-captions.md",
-   "hash":"5e5259b3b8",
+   "hash":"45494eabcb",
    "tags":[
    "line","arabic","file","captions","digit","latin","every","render"
   ],"sections":[
@@ -1846,7 +1846,7 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"a8240a0de4",
+   "hash":"8eca6dd859",
    "tags":[
    "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[

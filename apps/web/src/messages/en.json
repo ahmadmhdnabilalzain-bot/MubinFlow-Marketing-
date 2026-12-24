@@ -169,17 +169,6 @@
       "costs": "Costs",
       "firstShot": "First shot",
       "changes": "Changes"
-    },
-    "requestRoutings": {
-      "title": "New orders",
-      "lead": "Each waits for your price, then the client's payment.",
-      "none": "No new order is waiting.",
-      "state": {
-        "awaiting-quote": "Waiting for your price",
-        "quoted": "Quoted: waiting for the client's payment"
-      },
-      "price": "Price in AED",
-      "set": "Set the price"
     }
   },
   "docKeys": {
@@ -583,7 +572,14 @@
         "fell": "Down {change} ({pct}%)",
         "level": "About level",
         "not-compared": "Not compared",
-        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed.",
+        "season": {
+          "ramadan": "{days} of these days fall in Ramadan.",
+          "eid": "{days} of these days fall in the Eid holiday.",
+          "summer": "{days} of these days fall in the summer months.",
+          "national-day": "{days} of these days fall around National Day."
+        },
+        "estimate": "An estimate until the official UAE announcement."
       },
       "pacing": {
         "title": "Behind the previous period: what we added"
@@ -933,16 +929,6 @@
         "send": "Send",
         "you": "You",
         "agent": "Account manager"
-      },
-      "change": {
-        "title": "New order {n}",
-        "awaiting-quote": "Waiting for the price of this change.",
-        "quoted": "The price is AED {price}. Pay it and your change starts.",
-        "paid": "Paid. Start your change below.",
-        "used": "Your change is in progress.",
-        "askPrice": "Check the price",
-        "pay": "Pay for this change",
-        "start": "I have paid: start my change"
       }
     },
     "jobProgress": {
@@ -1356,7 +1342,6 @@
         "website": "I want a website: after the tier, we open a chat about it",
         "coming": {
           "search-optimisation": "Search visibility: coming soon",
-          "email-and-messaging": "Email and messaging: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
         },
@@ -1805,12 +1790,12 @@
       "round": "Round {n} of {total}",
       "roundsLeft": "Rounds left: {left} of {total}",
       "motionTitle": "Movement on your site",
-      "motionLead": "Choose how your site moves. Static is ready first.",
-      "motionStatic": "Static",
-      "motion3d": "3D",
-      "motionAnimated": "Animated",
+      "motionLead": "Choose what your site carries. Live 3D is ready first.",
+      "motionLive3d": "Live 3D",
+      "motionFilm": "Film",
+      "motionMade3d": "3D made in advance",
       "motionSave": "Save my choice",
-      "motionNotOffered": "Only static is offered for now.",
+      "motionNotOffered": "Only live 3D is offered for now.",
       "motionOwnerOnly": "Only the account owner chooses the motion. Ask them.",
       "motionChosen": "You chose: {motion}.",
       "roundsUsedUp": "Both rounds are used.",

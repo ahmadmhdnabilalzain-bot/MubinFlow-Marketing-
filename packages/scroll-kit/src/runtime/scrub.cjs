@@ -53,6 +53,7 @@
     var want = 0, shown = null, busy = false, gone = false;
     var viewW = 0, viewH = 0;
     var touch = win.matchMedia("(hover: none)").matches;
+    var drewAt = -Infinity;
     function size() {
       viewW = win.innerWidth; viewH = win.innerHeight;
       var r = Math.min(win.devicePixelRatio || 1, 2);
@@ -75,9 +76,12 @@
         else items[j].removeAttribute("data-active");
       }
     }
-    function tick() {
+    function tick(now) {
       busy = false;
       if (gone) return;
+      // at most 60 draws a second on a faster screen (rule 5ai)
+      if (now - drewAt < 14.7) { ask(); return; }
+      drewAt = now;
       var r = sec.getBoundingClientRect();
       var span = r.height - viewH;
       var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;

@@ -19,8 +19,8 @@ The working code is the starter at
 `skills/web-developer/templates/micro-starter/` (Vite, TypeScript,
 Motion; a real brand page, so the interactions sit in the content).
 Seed it with `site_workspace`, then install, build and preview through
-the same tool, and prove each width with `site_check` at the eight
-widths. Edit the copy and tokens; keep the mechanisms. Stills of the
+the same tool, and prove each width with `site_check` at every
+width of the list. Edit the copy and tokens; keep the mechanisms. Stills of the
 starter are in its `shots/` folder.
 
 ## Evidence from the references [S39540][S39541]
@@ -155,9 +155,11 @@ Fine pointers only; the native cursor stays; touch gets nothing.
 
 Use once, as the hero's object when no scene is available: a grid of
 30 px ticks that turn toward the pointer and lengthen and redden within
-220 px (`src/field.ts`). 2D canvas, DPR cap 2, drifts when idle (so
-phones, with no pointer, still move), paused off screen. Reduced motion
-draws one settled frame. Text and action never wait for it.
+220 px (`src/field.ts`). 2D canvas (agent code that draws on one is
+refused; only the unchanged starter file passes), DPR cap 2, drifts when
+idle (so phones, with no pointer, still move), paused off screen.
+Reduced motion draws one settled frame. Text and action never wait for
+it.
 
 ### View Transitions
 
@@ -247,5 +249,5 @@ exist in the pack, so the comparison here is by measured behaviour only.
 - Every duration reads a `--t-*` token; no literal times in components.
 - Tab through the page: every control shows `:focus-visible`.
 - Reduced motion on: nothing travels; every state change still shows.
-- Eight widths clean; INP at or under 200 ms with CPU throttled.
+- Every width of the list clean; INP at or under 200 ms with CPU throttled.
 - No width, height, margin or padding in any motion rule.

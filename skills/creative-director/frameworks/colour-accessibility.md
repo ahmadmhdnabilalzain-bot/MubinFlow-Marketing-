@@ -80,7 +80,7 @@ When the palette is fixed, a failing pair is solved with what the
 palette holds.
 
 1. **Compute every allowed pair** with
-   `node skills/creative-director/scripts/contrast.mjs <hex> <hex> ...`.
+   `skills/creative-director/scripts/contrast.mjs <hex> <hex> ...`.
    Done when the matrix shows each pair and its grade.
 2. **Prefer the one-ink reversal** (knock-out) from the existing
    palette. A second gold or a new green is not an option when the

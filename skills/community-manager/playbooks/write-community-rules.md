@@ -28,25 +28,28 @@ contacts and phone numbers, last quarter's `engagement-log`.
    Editor read the Arabic. Done when confirmed.
 4. Fill the response table from
    [intent classes](../frameworks/intent-classes.md): class, handler,
-   window, pattern. Windows from
-   [response windows](../frameworks/response-windows.md), within what the
-   client can staff. Done when each class has all four.
+   window, pattern. Our first reply is
+   15 minutes at any hour; longer windows, from
+   [response windows](../frameworks/response-windows.md), are for the
+   client's own people alone, within what they can staff. Done when each class
+   has all four.
 5. Write moderation rules and keyword lists in Arabic, English and
    transliterated forms; set the platform filters; give the review
    date. Done when filters are on and each rule has a number.
-6. Write escalation levels with a named person, a phone route and a
-   deadline each; call the number once. Done when a scripted test message
-   was answered.
+6. Write escalation levels with a named person, an alert route (app and
+   e-mail) and a deadline each; send one test alert. Done when it was
+   answered.
 7. Write the machine boundaries: each reply class it may send alone with
    limits, owner and end date; what it never does; how an automated
    reply says a person follows; who may stop it and how that is logged.
    Done when every class has an end date at the next review.
 7a. Cover. Which hours count: count the hours of the contact list (who
    can be reached to decide a case), not the reception's or another
-   team's, against 168 (`node scripts/rates.mjs cover`). A regulated
-   or fraud event never waits for a duty start: phone alert to the
-   named person inside 15 minutes, a holding line in the window, the
-   case to the next duty start. For a part-time budget design the
+   team's, against 168 (`scripts/rates.mjs cover`). A regulated
+   or fraud event never waits for a duty start: app alert and e-mail to the
+   named person inside 15 minutes, a holding line in the window; the
+   client's own person takes the case at their duty start. For a part-time
+   budget of the client's own people design the
    staffed band, an on-call route and a weekend check, and write one
    headline figure:
    [contact hours](../frameworks/contact-hours-matrix-and-cover-gap.md),
@@ -84,8 +87,8 @@ C (client decides); method and a ten-comment table in
   wider class list only as the evidence builds.
 - A regulated sector: the client releases every public reply; write
   the rules so replies are drafts.
-- A client with no duty cover at night: shorter hours stated; do not
-  promise 24 hours.
+- A client whose own people have no night cover: state their shorter
+  hours for fixes; our 15-minute replies run at any hour.
 - A class the client will not approve: leave it out and route it to the
   client, never guess.
 
@@ -93,7 +96,7 @@ C (client decides); method and a ten-comment table in
 
 Did the hour count use the contact list, not another team's hours? Is
 the off-hours figure a whole number of events? Does a regulated or fraud
-event have a phone route inside 15 minutes at any hour? Is the gap
+event have an alert route inside 15 minutes at any hour? Is the gap
 stated in hours, and the headline one figure? Is nothing in the rules
 promising cover that has not been priced?
 

@@ -8,7 +8,7 @@
 - Reviews: `marketing-strategist`: change, 2027-01-10
 - Sign-off: `account-manager`, 2027-01-11
 
-A week before Ramadan, for a regulated clinic: most of the work is
+Four weeks before Ramadan, for a regulated clinic: most of the work is
 saying no. All figures are invented. Follows the
 [template](../templates/trend-watch.md).
 
@@ -47,7 +47,7 @@ saying no. All figures are invented. Follows the
    - Risk: small. Claims: the doctor reviews every line.
    - Rights: cleared (no sound).
    - Call: calendar. Moves to the Ramadan plan: posts in weeks 2027-W03
-     to W05, ahead of the moon window. By Mon 2027-01-04 12:00 Gulf
+     to W05, ahead of the moon window. By Mon 2027-01-11 12:00 Gulf
      time for the slot idea to be approved.
 2. What: a "doctor explains" reel format with a sketch of the skin on
    a whiteboard and no result shown.
@@ -59,6 +59,7 @@ saying no. All figures are invented. Follows the
      other reels (7 and 48 posts); likes hidden on 1 account, views
      used. Second kind: the TikTok beauty hashtag
      search on 2027-01-09 shows its hashtag new.
+   - Rules met: posts, list.
    - First seen: 2026-12-30.
    - Stage: rise.
    - Fit: yes. Voice passes: the doctor speaks plainly.

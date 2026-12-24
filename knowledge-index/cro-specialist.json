@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce435d4514",
+   "hash":"925eb3d02c",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
@@ -10,8 +10,8 @@
    [14,1,"CRO Specialist"],
    [24,2,"Start here: a client's words, then the file"],
    [64,2,"Operating principles"],
-   [82,2,"Definition of done"],
-   [87,2,"Acting alone"],
+   [83,2,"Definition of done"],
+   [88,2,"Acting alone"],
    [111,2,"Escalate"],
    [128,2,"Router"]
   ]},
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "test-build-and-launch.md",
-   "hash":"81f1fe183e",
+   "hash":"0759bf568e",
    "tags":[
    "test","plan","stop","building","launching","flags","route","rule"
   ],"sections":[
@@ -1613,7 +1613,7 @@
   ]},
   {"file":
    "sequential-testing.md",
-   "hash":"3cbeb7ac8a",
+   "hash":"68a9a08a57",
    "tags":[
    "stopping","rules","sequential","testing","look","early","method",
    "read"
@@ -2083,7 +2083,7 @@
   ]},
   {"file":
    "test-platform-statistics.md",
-   "hash":"458dfb4e45",
+   "hash":"f9ddc452e9",
    "tags":[
    "test","metric","checking","decision","week","s4206","plan","reading"
   ],"sections":[
@@ -2099,10 +2099,10 @@
    [79,2,"7. Platform notes"],
    [88,2,"GrowthBook settings, re-read 2026-12-14 [S4206]"],
    [107,2,"8. Release, decision and holdout checks (GrowthBook)"],
-   [137,2,"Choosing"],
-   [151,2,"More traps"],
-   [158,2,"Quality gate"],
-   [163,2,"Hand-off"]
+   [138,2,"Choosing"],
+   [152,2,"More traps"],
+   [159,2,"Quality gate"],
+   [164,2,"Hand-off"]
   ]},
   {"file":
    "usability-tests-and-interviews.md",

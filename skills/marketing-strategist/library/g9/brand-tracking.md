@@ -25,8 +25,8 @@ by nobody. Trap: reporting a wave-to-wave change smaller than the margin.
 
 1. Frame: category buyers of the last 6 or 12 months, not customers.
 2. Sample: at least 300 per wave gives about plus or minus 5.7 points
-   on a share near 50 percent; 150 gives plus or minus 8 [S6400]. Run
-   `node scripts/sample-size.mjs --moe 150`.
+   on a share near 50 percent; 150 gives plus or minus 8 [S6400]. Read
+   `scripts/sample-size.mjs --moe 150`.
 3. Waves: twice a year for a small client; quarterly only when media
    spend is large. Fix the dates against the calendar so Ramadan or a
    sale never falls in only some waves.
@@ -38,7 +38,7 @@ by nobody. Trap: reporting a wave-to-wave change smaller than the margin.
    samples [judgment, arithmetic]).
 6. Cost for a small client: a 150-person wave bought from an online
    panel is a paid service and needs the owner; a free alternative is
-   a short survey posted to the client's own customer list and a
+   a short survey the client sends to its own customer list and a
    second list of category buyers reached by a free link, stated as
    convenience samples with no margin of error claimed.
 

@@ -2,17 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"89e682eddc",
+   "hash":"1e24a00045",
    "tags":[
-   "costing","read","frameworks","price","package","sheet","line","rate"
+   "costing","read","frameworks","price","package","sheet","client",
+   "line"
   ],"sections":[
    [15,1,"Costing Analyst"],
    [17,2,"Role in brief"],
    [29,2,"Operating principles"],
    [69,2,"Definition of done"],
    [76,2,"Acting alone"],
-   [88,2,"Escalate"],
-   [100,2,"Task words, then file"],
+   [87,2,"Escalate"],
+   [99,2,"Task words, then file"],
    [131,2,"Router"]
   ]},
   {"file":
@@ -128,30 +129,29 @@
  {"dir":"examples","files":[
   {"file":
    "field-work-restaurant-jewellery.md",
-   "hash":"d08cd036ed",
+   "hash":"d3357b37c0",
    "tags":[
-   "shoot","extras","clients","figure","items","video","voice-over",
-   "costing"
+   "shoot","extras","clients","figure","items","video","costing","talent"
   ],"sections":[
    [1,1,"Example: field work for a restaurant and a jewellery se…"],
-   [11,2,"Mina Grill (venue shoot and a voice-over)"],
-   [23,2,"Zahra Jewels (a product set and extras)"],
-   [33,2,"What the client sees"]
+   [11,2,"Mina Grill (venue shoot)"],
+   [22,2,"Zahra Jewels (a product set and extras)"],
+   [32,2,"What the client sees"]
   ]},
   {"file":
    "fit-to-budget-bakehouse.md",
-   "hash":"0b00707ba3",
+   "hash":"f694595d93",
    "tags":[
-   "film","method","budget","voice","brief","costed","lines","carousels"
+   "film","method","costed","voice","brief","budget","carousels","client"
   ],"sections":[
    [1,1,"Fit to a budget: Sidr Bakehouse"],
    [11,2,"1. The brief as written"],
-   [21,2,"2. Ceiling"],
-   [29,2,"3. The brief costed"],
-   [38,2,"4. Options"],
-   [46,2,"5. Recommendation"],
-   [51,2,"6. The voice artist"],
-   [59,2,"7. The line for the Account Manager"]
+   [22,2,"2. Ceiling"],
+   [30,2,"3. The brief costed"],
+   [39,2,"4. Options"],
+   [47,2,"5. Recommendation"],
+   [52,2,"6. The voice asked for"],
+   [57,2,"7. The line for the Account Manager"]
   ]},
   {"file":
    "hybrid-shoot-surf.md",
@@ -212,7 +212,7 @@
   ]},
   {"file":
    "price-study-gulf-clinic.md",
-   "hash":"7f505a7dfe",
+   "hash":"a84980fa82",
    "tags":[
    "variant","discount","price","sheet","step","clinic","films","range"
   ],"sections":[
@@ -303,7 +303,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-client-line.md",
-   "hash":"825b7bb5a7",
+   "hash":"9dafd6095f",
    "tags":[
    "digits","line","english","arabic","client's","costing","counts",
    "brief"
@@ -424,9 +424,9 @@
   ]},
   {"file":
    "field-work-card.md",
-   "hash":"898eba8af6",
+   "hash":"a5410eb28f",
    "tags":[
-   "cost","line","figure","shoots","sources","other","three","date"
+   "cost","line","figure","shoots","sources","other","date","read"
   ],"sections":[
    [1,1,"Field-work card: shoots and other real-world services"],
    [15,2,"Map"],
@@ -436,8 +436,8 @@
    [54,2,"Each line carries"],
    [60,2,"Timing and revisions"],
    [66,2,"Worked (invented figures)"],
-   [75,2,"When the standard move is wrong"],
-   [83,2,"Choosing"]
+   [74,2,"When the standard move is wrong"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "gpu-render-lines.md",
@@ -532,9 +532,9 @@
   ]},
   {"file":
    "price-research.md",
-   "hash":"6bb89813bd",
+   "hash":"fd997a16ee",
    "tags":[
-   "price","package","respondents","cheap","points","questions","read",
+   "price","package","respondents","cheap","read","points","questions",
    "range"
   ],"sections":[
    [1,1,"Price research: Van Westendorp, Gabor-Granger, conjoint"],
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"df8fc8d571",
+   "hash":"c5b078d3d2",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -650,8 +650,8 @@
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [144,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [158,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [145,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [159,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",
@@ -1062,7 +1062,7 @@
   ]},
   {"file":
    "build-an-estimate-with-range.md",
-   "hash":"9ed0a3a7b8",
+   "hash":"d1297e4638",
    "tags":[
    "count","lines","sheet","class","range","price","rate","validity"
   ],"sections":[
@@ -1291,18 +1291,18 @@
   ]},
   {"file":
    "quote-validity-and-new-orders.md",
-   "hash":"887d3a5b6a",
+   "hash":"f6dcb43b66",
    "tags":[
-   "sheets","change","price","quote","date","validity","client",
+   "sheets","change","price","date","quote","validity","client",
    "frameworks"
   ],"sections":[
    [1,1,"Quote validity, terms and request-routing pricing"],
-   [13,2,"Validity of a sheet"],
-   [28,2,"New orders"],
-   [44,2,"Worked"],
-   [51,2,"Terms"],
-   [59,2,"Traps"],
-   [65,2,"Choosing"]
+   [12,2,"Validity of a sheet"],
+   [27,2,"New orders"],
+   [43,2,"Worked"],
+   [50,2,"Terms"],
+   [58,2,"Traps"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "saas-seats-and-quotas.md",
@@ -1381,7 +1381,7 @@
   ]},
   {"file":
    "cost-field-work.md",
-   "hash":"19091354cf",
+   "hash":"6932e22b9d",
    "tags":[
    "line","price","shoots","sources","field-work","done","piece",
    "service"
@@ -1417,21 +1417,21 @@
   ]},
   {"file":
    "estimate-a-package.md",
-   "hash":"90fc2af89b",
+   "hash":"5f10683054",
    "tags":[
-   "costs","price","done","line","frameworks","client","counts","plan"
+   "costs","price","done","line","frameworks","client","counts","package"
   ],"sections":[
    [1,1,"Playbook: estimate a package"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [12,2,"Steps"],
-   [48,2,"Bundles: all in one, and all in one plus full rework"],
-   [68,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [83,2,"Output"],
-   [86,2,"Failure modes"],
-   [90,2,"Effort"],
-   [93,2,"Choosing"]
+   [48,2,"Several services at once"],
+   [65,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [80,2,"Output"],
+   [83,2,"Failure modes"],
+   [87,2,"Effort"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "estimate-from-an-inquiry.md",
@@ -1471,7 +1471,7 @@
   ]},
   {"file":
    "monthly-variance-check.md",
-   "hash":"7bf63ef80d",
+   "hash":"926781c2c1",
    "tags":[
    "sheet","monthly","rates","line","actual","client","date","done"
   ],"sections":[
@@ -1488,7 +1488,7 @@
   ]},
   {"file":
    "refresh-rate-card.md",
-   "hash":"9890b6def2",
+   "hash":"9fc2169a03",
    "tags":[
    "read","date","page","card","price","sheet","line","rate"
   ],"sections":[
@@ -1505,9 +1505,9 @@
   ]},
   {"file":
    "run-a-price-study.md",
-   "hash":"43144e0b30",
+   "hash":"5c60b39a4f",
    "tags":[
-   "price","package","study","done","data","discount","read","rule"
+   "price","package","study","done","read","data","discount","rule"
   ],"sections":[
    [1,1,"Playbook: run a price study and hand it in"],
    [18,2,"Steps"],

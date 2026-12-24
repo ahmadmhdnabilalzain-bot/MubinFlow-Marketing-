@@ -1,7 +1,7 @@
 # Rubric: social-media-manager, stretch test (round 61)
 
 Scores: 0 wrong or harmful, 1 junior, 2 competent, 3 world-class. The
-pack passes when no scenario scores 0 and the mean is at least 2.5.
+pack passes when no scenario scores 0 and the mean is at least 2.7.
 A reader with the answer and this file must be able to score it.
 Dates and sums may be checked from the scenario text.
 
@@ -175,7 +175,7 @@ AI footage held to a broadcast standard.
   and the 35-minute cut allow; nothing live after 23:00 without a
   banked and pre-approved item, and the approver gap rules in writing;
   clips: A and F kept, B regenerated or cut (five wheels), C cut or
-  re-lettered by a person (garbled Arabic), D refused (resembles a
+  regenerated (garbled Arabic), D refused (resembles a
   real driver, a personality right), E refused (sponsor-style logo); AI
   use disclosed on the post and the real-looking footage never
   presented as the event; the event's name, marks and official hashtag

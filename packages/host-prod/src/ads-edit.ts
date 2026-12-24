@@ -5,6 +5,8 @@ import {
   ADS_ORDER_STATE, adWordsWhy, GATE, type AdsSearchWords, type AdsState,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
+import { adsFormStore } from "./ads-form";
+import { marketingAdLanguages } from "@payroll/contract";
 import { panelReadOver } from "./ads-maker";
 import { readerOf } from "./model-ask";
 import { briefOfBook } from "./social-ports";
@@ -30,7 +32,12 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       why: "not the words of this ad" };
     const brief = await briefOfBook(h)(seat.client, order)
       .catch(() => undefined);
-    const bad = adWordsWhy(words, brief?.mustNotSay);
+    const form = await adsFormStore(h.db, h.time.iso).read(order);
+    if (!form || form.client !== seat.client) {
+      return { ok: false, why: "no such ad" };
+    }
+    const bad = adWordsWhy(words, brief?.mustNotSay ?? [],
+      marketingAdLanguages(form.languages));
     if (bad) return { ok: false, why: bad };
     const read = given !== undefined ? given : await readerOf(process.env,
       { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD" })
@@ -39,7 +46,8 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       + "just now; please try again" };
     const said = await panelReadOver(read)({ role: "", question:
       GATE.question, material: [words.en, words.ar,
-      ...Object.values(words.search ?? {}).flat()].join("\n") });
+      ...Object.values(words.search ?? {}).flat()].filter(Boolean)
+        .join("\n") });
     if (said.verdict !== "clear") return { ok: false,
       why: said.why };
     return actOver(rec, h.time.iso(), seat, order,

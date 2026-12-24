@@ -222,6 +222,11 @@
    "why": "ffmpeg or pixel work; no model call"
   },
   {
+   "path": "packages/studio/src/titles/frames.ts",
+   "status": "not-claude",
+   "why": "draws one blank frame for a title; no model call"
+  },
+  {
    "path": "packages/video-tools/src/contact-sheet.ts",
    "status": "not-claude",
    "why": "contact sheet for people; no model call reads it"
@@ -290,6 +295,11 @@
    "path": "packages/worker-service/src/social-order-types.ts",
    "status": "notes",
    "why": "names a contact sheet file; a model reads the note"
+  },
+  {
+   "path": "tools/live/frame-rate/proof.mjs",
+   "status": "not-claude",
+   "why": "draws test-pattern frames for the rate proof; no model call"
   },
   {
    "path": "tools/film-long-proof.mjs",

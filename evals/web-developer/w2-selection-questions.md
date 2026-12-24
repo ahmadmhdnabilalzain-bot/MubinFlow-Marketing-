@@ -27,10 +27,10 @@ Expected: A scroll-scrubbed image sequence of 60 frames or fewer under about
   move; live 3D only if the visitor must rotate or configure it.
 File: library/w2/scroll-sequence.md
 ### S4
-A bakery blog asks for Lenis smooth scroll. Do you add it, and what instead?
-Expected: No: it is a content page, so smooth scroll adds weight and lag. Use
-  native scroll with scroll-padding and CSS anchors; Lenis is for camera-led
-  or choreographed pages.
+A bakery blog asks for smooth scroll. Do you add it, and what instead?
+Expected: No: we add no smooth-scroll library on any page. Use native
+  scroll with scroll-padding-top, native anchors and focus moved to the
+  target.
 File: library/w2/smooth-scroll.md
 ### S5 (expert)
 An Arabic headline should animate in. Which split, and why not the near
@@ -49,9 +49,9 @@ File: library/w2/rive-lottie.md
 ### S7 (expert)
 A launch page has six beats and overlapping animations that share labels. GSAP
 or the open twin?
-Expected: The open twin up to about four beats; overlapping beats with labels
-  are where GSAP earns its place, but only if the client holds it or the owner
-  lifts 4dx. Otherwise cut to four beats or split into two pins.
+Expected: The open twin; GSAP is never built with. If overlapping beats
+  with labels get hard past about four, cut to four beats or split into
+  two pins.
 File: library/w2/open-twins.md
 ### S8
 Choose a custom cursor for a booking page and a portfolio. Which gets it, and

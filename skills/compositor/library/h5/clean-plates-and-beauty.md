@@ -17,10 +17,9 @@ truthful mark, no defect of the product, no safety item.
 
 ## Clean plate (a plate of the set with nothing in it)
 
-- Rule: ask the shoot for one. A clean plate is 3 to 5 seconds of the
+- Rule: ask the client for one. A clean plate is 3 to 5 seconds of the
   same frame, same lens, same light, with the object or person out,
-  shot before the light moves. Brief it in the shoot notes
-  (`playbooks/open-the-job.md`).
+  filmed before the light moves. We book no shoot (4so).
 - Start: lock it to the shot with a plane or 2D track; match
   grain, exposure and colour; blend with a soft mask; check at the
   edges of the patch for a step in grain.

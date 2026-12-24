@@ -22,7 +22,7 @@ nothing in it was run through DCP-o-matic itself.
 - **Container.** DCI Flat is 1.85:1; for 2K that is 1998x1080. Content of
   another ratio is padded with black to the container [S10906]. Choose
   the container from the film's picture, then pillarbox, not stretch.
-- **Resolution.** 2K unless the picture is good enough to justify 4K.
+- **Resolution.** 2K; no 4K package is made (5ay).
 - **Frame rate.** Only 24 fps video and 48 kHz audio are guaranteed to
   play on every DCI projector; 25, 30, 48, 50 and 60 are often
   supported, but a projector may refuse them [S10902]. For an unknown

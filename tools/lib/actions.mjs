@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { craftFor, markOf, craftMap, sectionOf } from "./craft-handover.mjs";
+import { ASK_WORKED } from "./worked-from.mjs";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), "..", "..");
@@ -182,11 +183,11 @@ export function guidesOfSafe(ids, { model, text = "", root = ROOT } = {}) {
 
 const ASK = "After your answer, add one last line, taken off before the "
   + "answer is read: <guides>G1: what it decided for you; G3: ..."
-  + "</guides>.";
+  + "</guides>." + ASK_WORKED;
 const ASK_JUDGE = "Judge the work against these same guides. After your "
   + "answer, add one last line, taken off before it is read: <guides>"
   + "broke G2: what, where; ...</guides> or <guides>none broken</guides>."
-  + " Name the guide's number in each adjustment too.";
+  + " Name the guide's number in each adjustment too." + ASK_WORKED;
 
 /** The block the seat receives, or "" when no action applies. */
 export function guideBlock(ids, guides) {

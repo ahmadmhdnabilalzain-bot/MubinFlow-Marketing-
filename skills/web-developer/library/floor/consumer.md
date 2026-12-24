@@ -37,7 +37,7 @@ one of these does not stand next to these sites.
 6. **Proof sits beside the offer**: a number, press, member words or
    a made-in claim the brand can back, shown near the first button.
 7. **Fast and still**: first paint under 2 s and largest paint under
-   4 s on a plain connection; motion stops or goes static under
+   2.5 s on a plain connection; motion stops or goes static under
    reduced motion; the phone layout is its own design, not a shrink.
 
 On the other points of the ten (LEDGER 4mi):

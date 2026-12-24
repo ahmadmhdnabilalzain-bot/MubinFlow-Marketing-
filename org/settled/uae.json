@@ -79,8 +79,8 @@
   {
   "question": ["In Ramadan, when are offers released?"],
   "answer": [
-  "Social posts and email after iftar. SMS and WhatsApp promotion",
-  "stays inside 09:00 to 18:00."],
+  "Social posts after iftar. SMS and WhatsApp promotion stays",
+  "inside 09:00 to 18:00."],
   "condition": [
   "As for the send window: wider only with written client",
   "confirmation."],
@@ -560,7 +560,9 @@
   "answer": [
   "No official text found says so or says otherwise. Agency rule",
   "until it is confirmed: no generated person in Emirati national",
-  "dress and no generated Emirati-dialect voice in an advertisement."],
+  "dress or presented as Emirati, in any piece; no generated voice",
+  "speaks Emirati dialect in an ad. A client may supply their own",
+  "Emirati people."],
   "condition": [
   "The NMA guide asks that AI content show the Emirati persona and",
   "dress authentically and accurately, and that AI use on national",

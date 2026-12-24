@@ -2,13 +2,13 @@
 
 Verified: 2026-12-10
 
-Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck;
-a first senior hire; a resignation of a key person; the yearly plan.
-You decide every hire, band and exit on the record
-([decision rights](../frameworks/decision-rights.md)). Steps for the
+Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck; a
+first senior hire; a resignation of a key person; the yearly plan. You
+decide band and exit on the record; a hire or other new paid spend needs the
+owner ([decision rights](../frameworks/decision-rights.md)). Steps for the
 person who does the UAE paperwork are in [UAE hiring and exit steps](
-../checklists/uae-hiring-and-exit-steps.md). This is guidance for
-marketers, not legal advice; counsel confirms contracts.
+../checklists/uae-hiring-and-exit-steps.md). This is guidance for marketers,
+not legal advice; counsel confirms contracts.
 
 ## What a senior does and refuses
 

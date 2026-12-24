@@ -4,7 +4,8 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it to build a symbol or a letterform from a few simple shapes
+Use it to build a letterform from a few simple shapes, or to clean
+the vector master of a generated symbol (5be; code draws no symbol),
 before any optical correction. A mark drawn on a grid can be rebuilt,
 checked and explained; a mark drawn by eye cannot. Do not use a grid
 to justify a shape that looks wrong: the eye wins (see optical
@@ -44,7 +45,7 @@ the other guide shapes, to draw on.
    round or angled), one corner radius. Write the three values on the
    sheet.
 7. Freeze the geometry as outlined paths. The brand kit refuses live
-   text, an embedded image and a traced bitmap, so the final shape is
+   text and an embedded bitmap, so the final shape is
    always paths [judgment from the kit's own refusals].
 
 ## Sizes of the construction
@@ -60,7 +61,7 @@ the other guide shapes, to draw on.
 
 ## Worked mini-example
 
-Daleel Home Care (fictional): a roof and a wrench notch. Module 1 unit
+Daleel Home Care (fictional): the generated roof-and-notch symbol. Module 1 unit
 = the notch width. Frame 16 by 16 units. The roof is two strokes of 2
 units at 45 degrees from a 12 unit baseline; the notch is a 2 by 2
 square cut from the right stroke. Every node sits on a whole unit, so

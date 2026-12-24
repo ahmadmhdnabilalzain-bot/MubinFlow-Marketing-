@@ -8,8 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
-import { PRICE, PAIR_TAKE_USD, SECOND } from './social-genfilm-price.mjs';
-import { FRAMINGS } from './social-genfilm-models.mjs';
+import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
@@ -146,22 +145,17 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
   }
 }
 
-/** The price of one film of `seconds` at the table in code, a draft and
- * a final counted. `usd`: every picture passes first time, one paired
- * test take, shots on Muse. `likelyUsd`: one picture in three made again
- * (assumed, not measured). `worstUsd`: every picture needs all its tries,
- * two takes for each framing, and every take and shot sends a blocking
- * clip, shots on Happy Wan. `partsUsd` is the first time without shots. */
-export function partsCost({ cast = 2, sides = 2, props = 2, seconds = 30 }
-= {}) {
+/** The price of one film's parts at the table in code, a draft and a
+ * final counted, and no shot of the film itself (filmCost is the figure
+ * to show). `usd`: every picture passes first time and one paired test
+ * take with its blocking. `worstUsd`: every picture needs all its tries
+ * and the take is made twice. */
+export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
-  const pictures = LEAD_TAKES + (cast - 1) + cast * views + sides + 3 * props;
-  const usd = (n, takes, shot) => Math.round((n * PRICE.picture
-    + takes * PAIR_TAKE_USD + shot) * 100) / 100;
-  const muse = seconds * SECOND.muse_video_2_0;
-  return { pictures, partsUsd: usd(pictures, 1, 0),
-    usd: usd(pictures, 1, muse),
-    likelyUsd: usd(Math.ceil(pictures * 4 / 3), 1, muse),
-    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length * 2,
-      seconds * SECOND.happy_wan * 2) };
+  const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
+    + sides + 3 * props;
+  const usd = (n, takes) => Math.round((n * PRICE.picture
+    + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
+  return { pictures, usd: usd(pictures, 1),
+    worstUsd: usd(pictures * (AGAIN + 1), TAKES) };
 }

@@ -1,0 +1,263 @@
+{
+ "pages": [
+  {
+   "url": "meta:docs/muse-video.md",
+   "read": "2026-12-24",
+   "sha256": "45afa234f06d40034ba5a7bb4d2d64cf18a566900edfff8726b2513db4c5818c",
+   "advice": [
+    {
+     "say": "request parameters, counts and defaults",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "cost per second",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "input video rules and output sizes",
+     "in": "video-muse-road.md#Input clips and output"
+    },
+    {
+     "say": "safety checks and retention",
+     "in": "video-muse-road.md#Safety and keeping"
+    },
+    {
+     "say": "voice and soundtrack copy rules",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "edit keeps length from duration",
+     "in": "video-muse.md#Editing a clip"
+    },
+    {
+     "say": "continue returns only new footage",
+     "in": "video-muse.md#Extending a clip"
+    },
+    {
+     "say": "job create, poll, download and errors",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    },
+    {
+     "say": "safety identifier",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/media-generation.md",
+   "read": "2026-12-24",
+   "sha256": "84be5b8065f0aaf65aa4638ff6676d5db4bf084f8c366dd744a36204ee0e3c65",
+   "advice": [
+    {
+     "say": "mode overview",
+     "leftOut": "restates advice already taken from the video skill"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/muse-code/video-generation.md",
+   "read": "2026-12-24",
+   "sha256": "0e51f831307123c9428510309d92f8121b5e60d5c3b35e9bab83ee8e8d65044f",
+   "advice": [
+    {
+     "say": "say what each file is for",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "Muse Code tool use and billing",
+     "leftOut": "Muse Code product steps, not our road"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/api-reference/videos.md",
+   "read": "2026-12-24",
+   "sha256": "054fbf717847bbf0323fd0f2201682aaf657f9e3dadc8d7040b536ae5a1c63b1",
+   "advice": [
+    {
+     "say": "endpoint list",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/api-reference/videos/create-video.md",
+   "read": "2026-12-24",
+   "sha256": "7c0b8e0dcc3bc5f3d6e59376aa55f3ce4854b2cf9e9d1eaf823cb75b0f31a477",
+   "advice": [
+    {
+     "say": "create-job body",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/muse-image-video.md",
+   "read": "2026-12-24",
+   "sha256": "d4c5683abd4d2e361068cac612430136a942caa5918f1ee3dfddc4deaca85bc6",
+   "advice": [
+    {
+     "say": "recipe list",
+     "leftOut": "restates advice already taken from the video skill"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/keep-characters-on-model.md",
+   "read": "2026-12-24",
+   "sha256": "b560213c403b91e946a5c956dc393294de8284a11617aaac2ab431e3da655c80",
+   "advice": [
+    {
+     "say": "sheets first, named at first mention",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "say the sounds; quote sign words",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "review, then redo the ending",
+     "in": "video-muse.md#Takes and repair"
+    },
+    {
+     "say": "sample code and ffmpeg lines",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/animate-an-explainer.md",
+   "read": "2026-12-24",
+   "sha256": "f29241d28bb5d2bdb6787c02af054592c231d0868d21f74c3e0c33f2410ae336",
+   "advice": [
+    {
+     "say": "every stage picture agrees; timed states",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "quote every label",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "continue to redo the end",
+     "in": "video-muse.md#Takes and repair"
+    },
+    {
+     "say": "sample code",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/single-image-product-ad.md",
+   "read": "2026-12-24",
+   "sha256": "8d8d9eab87935ddd4a1b163b39fce03847a12f0f446da02a9e280df16dbf982b",
+   "advice": [
+    {
+     "say": "product sheet, keyframes from same sources",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "exact words and blank surfaces",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "one take for one action",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "sample code",
+     "leftOut": [
+      "API code, keys and polling are the adapter’s, not prompt",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/cookbook/muse-code-image-video-tools.md",
+   "read": "2026-12-24",
+   "sha256": "12596c5bd13a9493697131ff36a36d5879576a06a24ccb79fd9a9ce368d251e3",
+   "advice": [
+    {
+     "say": "keyframe beside the sheets",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "10 s single shot; loop",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "site build steps",
+     "leftOut": "Muse Code product steps, not our road"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/models.md",
+   "read": "2026-12-24",
+   "sha256": "7f51b4d08eb775e5e257001483213285a49ac48340dbbeb7b770aafaf4ee1365",
+   "advice": [
+    {
+     "say": "inputs and outputs listed",
+     "in": "video-muse-road.md#Fields on fal"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/overview.md",
+   "read": "2026-12-24",
+   "sha256": "2a3241d72a412fa1e233a2a827ee2974b9dc8b822267a8255205b78f4ba9f1ab",
+   "advice": [
+    {
+     "say": "product overview",
+     "leftOut": "restates advice already taken from the video skill"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/pricing-rate-limits.md",
+   "read": "2026-12-24",
+   "sha256": "11f642daf9ef04309653421f6521a568bebbb8c94c8417196520e02f84cd5867",
+   "advice": [
+    {
+     "say": "per-second price",
+     "in": "video-muse-road.md#Fields on fal"
+    }
+   ]
+  },
+  {
+   "url": "meta:docs/muse-image.md",
+   "read": "2026-12-24",
+   "sha256": "af2bb81de98bd64c3e847b7adbd2d620b0ec18c2f2d41deb48ef529d500ce408",
+   "advice": [
+    {
+     "say": "make sheets and first frames first",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "Muse Image 2 request fields",
+     "leftOut": "another model or another job, not Muse Video 2 prompting"
+    }
+   ]
+  }
+ ]
+}

@@ -30,14 +30,16 @@ cannot quote its timings; ours are our own.
 ## The design that passes the owner's rules
 
 - Real material, not drawn shapes: three CC0 Poly Haven models (a
-  camera, a brass lantern, a field radio) lit by a CC0 HDRI, on a sand
-  floor that takes real shadows. Licences: `public/models/LICENCE.txt`.
+  camera, a brass lantern, a field radio) lit by a CC0 HDRI, in
+  sand-coloured fog with no floor plane (5ad). Licences:
+  `public/models/LICENCE.txt`.
 - Typography is the page: a 17vw italic serif headline over the
   canvas, mono captions, an index of projects set as ruled lines.
 - No cards, pills, thumbnails or boxed panels. The nav is a hairline
   rule with text links that lean toward the pointer. The sound control
   is a text link too.
-- Grain over everything (an SVG noise tile whose transform steps),
+- Grain over everything (a grain picture whose transform steps; SVG
+  grain is refused at the build),
   fog that dissolves distant stations, a ground colour per page.
 - Entrance choreography: words rise out of a clip, one by one; rules
   draw in; small print follows. The exit reverses it, faster.
@@ -72,7 +74,7 @@ Rules of thumb:
 `shared/scene.js` and `shared/world.js` serve all four variants:
 
 - `createScene(canvas, { route, resumeAt })` builds the renderer, the
-  HDRI, the floor, the sun and the three stations once.
+  HDRI, the fog, the sun and the three stations once.
 - `setRoute(route)` only sets targets. A damped value `u` runs along
   two Catmull-Rom paths (eye and aim) through the stations, so the
   camera flies a curve, never cuts. Page colour and fog follow.
@@ -94,8 +96,9 @@ Rules of thumb:
 
 ## Checks every variant must pass
 
-Build and preview with `site_workspace`, then use `site_check` (eight
-widths) and `site_look` before and after each navigation:
+Build and preview with `site_workspace`, then use `site_check` (every width of
+the list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
+`site_look` before and after each navigation:
 
 - Canvas mark survives the navigation (not in cross-document).
 - Focus lands on `main` or its heading after a router navigation.

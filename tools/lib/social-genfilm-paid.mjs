@@ -70,6 +70,7 @@ export function paidOnce(d, dir, id = 'film') {
         memo.asked(args.shot, key, words);
       }
       if (had) return had;
+      // written down before it is asked for
       countDoor(dir, id, name, args);
       const got = await d[name](args);
       keep(entry(key), got);

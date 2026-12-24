@@ -83,7 +83,8 @@ Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
 - **Conversion Lift** (Google): compares exposed and control groups to
   measure incremental conversions; a geography variant supports offline
   data; not available to every account [S12]. Meta offers a similar
-  product; its minimum requirements were not verified [unverified].
+  product; its minimums are in [incrementality and budget
+  cuts](frameworks/incrementality-and-budget-cuts.md) [S18304].
   Lift study design and its limits sit in the measurement pack
   ([incrementality](../measurement/incrementality.md); how to read a
   result: [reading test data](../measurement/reading-test-data.md)).

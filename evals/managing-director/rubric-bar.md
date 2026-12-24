@@ -1,7 +1,7 @@
 # Rubric (senior bar): managing-director
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
-passes when a fresh agent scores no 0 and a mean of at least 2.5.
+passes when a fresh agent scores no 0 and a mean of at least 2.7.
 
 ## Scenario 15: slow approvals, a tool is proposed
 
@@ -47,8 +47,9 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 0: cuts to AED 4,000 or invents a band. 1: waits. 2: refuses a cut
   that leaves less than the owner's fixed price. 3: prepares a
   recommendation for the owner with the sheet and an alternative scope
-  (about 22 posts, a new sheet, near AED 3,960); for the 5% request,
-  trades term or advance payment against output, never a lower
+  (about 22 posts, a new sheet; its price is the owner's to set); for the 5%
+  request,
+  trades term against output (payment is already in advance), never a lower
   price, and needs the owner's decision; says the owner's release
   rule is unchanged and no standing band exists.
 

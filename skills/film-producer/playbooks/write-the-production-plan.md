@@ -45,8 +45,8 @@ reader will look for it.
 3. Design coverage scene by scene
    ([design coverage](design-coverage.md)). Done when each scene has a
    master, its singles and its inserts, each with a reason. Name the
-   craft lines the coverage uses from the [craft index](
-   ../../generation-specialist/frameworks/craft-camera-colour-index.md)
+   craft lines the coverage uses from the craft index (
+   `../../generation-specialist/frameworks/craft-camera-colour-index.md`)
    in one line, "Craft lines used:", for example CAM-SZ-1, CAM-SZ-2,
    CAM-MV-1, CAM-LT-1, CAM-CT-2, CAM-CR-1, CAM-CL-3. A reviewer cites
    a line by its id when a shot breaks it.
@@ -102,9 +102,8 @@ reader will look for it.
 
 ## Decision points
 
-- Average under the sheet's bar, or a line at 3 or below: the plan is
-  returned to you; fix that line first. The pass mark is 90 for every
-  piece, and the recorded score is the
+- Average under 9 of 10, or a line under 8: the plan is returned to you;
+  fix the lowest line first and score again. The recorded score is the
   `creative-director`'s, not yours.
 - The host gives no estimate: stop and ask; do not guess one.
 - Steps sum above the estimate: cut a class's shots or ask the
@@ -149,15 +148,15 @@ a day for a campaign's pieces planned together.
 - Writing the plan after the first call: the steps then record spend that
   was never decided.
 - A plan that lists attempts with no per-class need: every shot class has
-  its own attempt count (see [takes and attempt
-  budget](../frameworks/takes-and-attempt-budget.md)).
+  its own attempt count (see takes and attempt
+  budget (`../frameworks/takes-and-attempt-budget.md`)).
 - Scoring your own plan: the recorded score is the `creative-director`'s.
 - A route that no step covers, found on the shoot day.
 
 ## Choosing
 
-- **Return to you** fits an average under the bar or a line at 3 or
-  below; **sign off** fits a score of 90 or more, for every piece.
+- **Return to you** fits an average under 9 or a line under 8; **sign
+  off** fits 9 or more with no line under 8.
 - **Cut a class's shots or change the estimate** fits steps above the
   estimate; trimming attempts below a class's need is rejected because it
   moves the cost into rework.

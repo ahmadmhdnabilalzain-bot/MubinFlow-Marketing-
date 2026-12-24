@@ -1,11 +1,15 @@
 // A call of several pictures stores each, in order, and answers one
 // ref per picture; a call of one is as before. Scripted fal answers;
 // no call is made to fal.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { createGeneratingMedia } from "../src";
 import {
   CLIENT, falQueue, PNG, request, rig, sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 async function four(http: any, wrap?: (put: any) => any) {
   const r = await rig({ http, mayLeave: async () => true });

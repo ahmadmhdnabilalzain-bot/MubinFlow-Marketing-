@@ -129,3 +129,82 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   automated run does.
 - `evals/client-onboarding/scenarios.md` lines 131, 142, 150: Scenarios 11,
   12 and 13 were numbers already used above; renumbered 15, 16 and 17.
+- `evals/community-manager/d31-questions-2.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/d31b-questions.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/d31c-questions-2.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/j5-questions.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- `evals/community-manager/rubric-bar.md`:
+  keyed an agent phoning in an urgent matter; now
+  an urgent hand-over, app alert and email (settled).
+- evals/account-manager/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/account-manager/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/arabic-editor/rubric-assessment.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/arabic-editor/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/arabic-editor/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/business-kit-designer/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/business-kit-designer/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/client-onboarding/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/client-onboarding/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/client-onboarding/rubric.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/colourist/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/colourist/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/colourist/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/community-manager/rubric-bar.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/community-manager/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/community-manager/rubric-mks.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).

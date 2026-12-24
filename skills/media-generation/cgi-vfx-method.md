@@ -36,8 +36,9 @@ cannot.
    grain (cgi-compositing-and-plates.md).
 4. **M4.** Built: a made scene (3D or code) renders the product or
    place. Use only where routes 1 to 3 cannot show what the brief
-   needs, and say why in the plan. The 3D route is a gap (see the
-   gaps in cgi-vfx-review-bar.md).
+   needs, and say why in the plan. The model is supplied, scanned or
+   generated, never shapes drawn in code. How: `generation-specialist`,
+   `playbooks/blender-scene-then-render.md`.
 5. **M5.** Fully generated from text: mood plates and atmosphere with
    no product in them. Never for the thing sold.
 
@@ -82,10 +83,11 @@ for the hero, M3 for one flourish, and M5 for the opening mood.
     the added element moves with the same small shake; if the plate is
     locked off, nothing added shakes. Mixed languages read as fake at
     once [S18102].
-16. **M16.** Motion blur follows the frame rate. For a film at 25 or 30
-    frames a second the usual shutter is about half the frame time (a
-    180 degree shutter); a fast added element with no blur looks
-    pasted on, one with too much looks smeared [S18103].
+16. **M16.** Motion blur follows the frame rate. At 24 frames a second
+    (cinematic) or 30 to 60 (all other movement) the usual shutter is
+    about half the frame time (a 180 degree shutter); a fast added
+    element with no blur looks pasted on, one with too much looks
+    smeared [S18103].
 17. **M17.** Match the grain and softness of the plate. A clean,
     sharp CG element on a softer, noisier plate shows its edge.
     Soften and add the plate's noise to the element, not the reverse.
@@ -130,7 +132,7 @@ for the hero, M3 for one flourish, and M5 for the opening mood.
 | Empty plot to skyline | Still extended, then M1 | M2 slow push-in |
 | Room made larger | Still extended (Nano Banana 3) | none: show real room |
 | Object removed | Clean plate, then M1 | regenerate the still |
-| Interface on a phone | Code screen | none: never generated |
+| Interface on a phone | Client's screen capture | none: never rebuilt |
 
 ## Evidence the agent cites
 

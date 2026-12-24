@@ -670,3 +670,14 @@ outfits; then film. Modest dress stays.
   tests with `gh api repos/<repo>/actions/jobs/<id>/logs`, and wait for all
   eight shards before giving a number.
 - Two lanes may merge the same studies: name one branch to join, once.
+- `tools/lead/regen.sh` must be read, never sent to /dev/null: a stale line
+  in org/knowledge-map.json stopped the pool build unseen for some joins and
+  turned five more of the pull request's checks red.
+
+## 24 December, 03:30Z
+
+- Never name one unit to two sessions: messages cross. Ask the first for
+  one line before the second starts. (Unit 48 was read twice by mistake;
+  the second reading still found faults the first had missed.)
+- A clash in the audit's own rows: keep both fault lists; for a row take
+  the one whose hash fits the file on disk.

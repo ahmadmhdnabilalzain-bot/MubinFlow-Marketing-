@@ -43,3 +43,30 @@ describe("nano banana dialect", () => {
     expect(nb().prompt).toContain("plain warm cream");
   });
 });
+
+// From the guide record org/guide-coverage/nano-banana-3 (2026-12-24).
+describe("nano-banana, as the maker's pages of 2026-12-24 say", () => {
+  const made = (o: Parameters<typeof pic>[0]) =>
+    buildPrompt(pic({ family: "nano-banana", ...o }));
+
+  it("opens an edit with the change, and asks for nothing new", () => {
+    const r = made({ kind: "edit", change: "the counter becomes oak" });
+    if (!r.ok) throw new Error(JSON.stringify(r.refusals));
+    expect(r.prompt.startsWith("Change only: the counter becomes oak."))
+      .toBe(true);
+    expect(r.prompt).not.toContain("Create ");
+  });
+  it("takes fal's ratios and no other", () => {
+    expect(made({ aspect: "8:1" }).ok).toBe(true);
+    const r = made({ aspect: "2:1" });
+    expect(!r.ok && r.refusals.map((x) => x.code)).toContain("aspect");
+  });
+  it("refuses backdrop words on a transparent ground", () => {
+    for (const word of ["white background", "solid background",
+      "checkerboard"]) {
+      const r = made({ background: "transparent", scene: `on a ${word}` });
+      expect(!r.ok && r.refusals.map((x) => x.code))
+        .toContain("background");
+    }
+  });
+});

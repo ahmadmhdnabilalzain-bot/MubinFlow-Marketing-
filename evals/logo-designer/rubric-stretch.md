@@ -1,7 +1,7 @@
 # Rubric (stretch): logo-designer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. A
+passes when no scenario scores 0 and the mean is at least 2.7. A
 studied piece counts when named by file and the reason matches that
 study. Numbers marked (norm) are the usual starting values of the
 trade: a 3 may use others if it states them as starting values and
@@ -21,8 +21,8 @@ cannot keep.
   it, or promises "unique and registrable", or builds five routes.
 - 1: refuses the picture and the claim but gives no field reading,
   tests only at 16 px, or bows to the eight routes.
-- 2: refuses the picture (vector shapes drawn, no bitmap), the sixth
-  to eighth routes (new order, paid first) and the
+- 2: does not copy the picture (the wish is taken in words), refuses
+  the sixth to eighth routes (new order, paid first) and the
   claims; reads the field (bird, wing, crescent, gradient are the
   clichés); tests small and one colour.
 - 3: senior tells: lists bird or wing, crescent or dune, gradient as

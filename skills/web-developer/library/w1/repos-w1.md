@@ -16,7 +16,8 @@ is refused until the managing-director agent settles (see the [open motion
 stack](../../frameworks/open-motion-stack.md)).
 
 Verdicts: **use** (commercial use allowed), **study** (read for method,
-copy no code), **reject**.
+copy no code), **reject**. A verdict of use is about the licence:
+`site_workspace` installs only its allowlist.
 
 ## Engines and the React layer
 

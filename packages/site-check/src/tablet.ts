@@ -2,6 +2,7 @@
 // layout results, read at the widths from 768 up to 1023, as one
 // check named "tablet layout". A sideways scroll or a first frame
 // covered past the limit at a tablet width fails it.
+import { SIDEWAYS } from "../../contract/src/site-widths.mjs";
 import type { BarResult } from "./bar/index.mjs";
 import type { CheckItem } from "./types";
 
@@ -13,7 +14,8 @@ export const TABLET_NEVER: readonly string[] = ["L8"];
 export type Tag = "phone" | "tablet" | "desktop";
 
 export const tagOf = (w: number): Tag =>
-  w < TABLET_MIN ? "phone" : w <= TABLET_MAX ? "tablet" : "desktop";
+  w < TABLET_MIN || w === SIDEWAYS ? "phone"
+    : w <= TABLET_MAX ? "tablet" : "desktop";
 
 export const isTablet = (w: number): boolean => tagOf(w) === "tablet";
 

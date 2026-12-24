@@ -46,7 +46,7 @@ events to the analyst. `measurement-plan` follows plan approval.
    **Calendar shift check.** The fasting month starts about eleven days
    earlier each year, so its days fall in different months. Compare
    days per month inside the window this year and last
-   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   (`scripts/window-overlap.mjs`, four dates), then re-weight each
    month's phasing by the change instead of copying last year's
    shape; scale the other months so the year still sums to the
    budget. Done when a changed month shows before and after. Worked
@@ -63,8 +63,9 @@ events to the analyst. `measurement-plan` follows plan approval.
 7. **Edit for the reader.** Short sentences; define every term on
    first use; AED amounts; dates in full; tables only for numbers.
    Done when the owner could read it on a phone.
-8. **Route reviews.** Brand direction to the Creative Director; the
-   channel plan to the Performance Lead ([team briefing](team-briefing.md));
+8. **Route reviews.** The review goes to the Creative Director; the
+   channel plan goes to the Performance Lead in the hand-off
+   ([team briefing](team-briefing.md));
    then the checklist ([pre-handoff](../checklists/pre-handoff.md)) and
    the Account Manager. Done when comments are answered in the file.
 

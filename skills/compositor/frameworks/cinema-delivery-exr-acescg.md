@@ -18,19 +18,20 @@ network's size for the online cut, each made from its own composition.
 
 **Advice only: not a service we sell.** Our films are 1920 wide at most
 (5ay), so we make no 2K (1998 or 2048 wide) or 4K container. The sizes
-below are what a mastering house works to.
+below are what a mastering house works to. A screen owner's 4K file is
+their fact: we do not supply it.
 
 ## Sizes (read 2026-12-11, DCI containers [S49])
 
-| Format | 2K | 4K |
+| Format | 2K | 4K (we do not supply it) |
 |--------|----|----|
 | Scope, 2.39:1 | 2048 x 858 | 4096 x 1716 |
 | Flat, 1.85:1 | 1998 x 1080 | 3996 x 2160 |
 | Full container | 2048 x 1080 | 4096 x 2160 |
 
 Check the arithmetic: 2048 / 858 = 2.387; 4096 / 1716 = 2.387.
-A plate of 1920 x 804 needs 2048 / 1920 = 1.067 for 2K scope and
-4096 / 1920 = 2.133 for 4K scope. A plate that needs over 1.5 is
+A plate of 1920 x 804 needs 2048 / 1920 = 1.067 for a mastering house's
+2K scope. A plate that needs over 1.5 is
 regenerated at size; enlargement past 1.5 invents detail
 ([enlargement](enlargement-and-added-frames.md)).
 
@@ -58,7 +59,7 @@ soft in colour; say so.
   alpha-colour-and-bit-depth.md)); emissive elements (fire, glow,
   sparks) travel premultiplied with alpha at or near zero, which adds
   light correctly. A package that does not state it is rejected.
-- Size and rate: 2048 x 858 (or the 4K size), 24 fps, no scaling in
+- Size and rate: 2048 x 858, 24 fps, no scaling in
   the package; the data window equals the display window.
 - Name: `<film>_<shot>_<task>_v<nnn>.<frame, 4 digits>.exr`, frames
   numbered as the cut numbers them.

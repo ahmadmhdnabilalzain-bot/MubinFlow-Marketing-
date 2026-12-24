@@ -3,7 +3,8 @@
 Verified: 2026-12-13
 
 Fictional dental clinic in Dubai. Goal: booked consultations. Budget
-AED 4,500 a month. Break-even cost per booked consultation AED 150;
+AED 9,200 a month, two language campaigns.
+Break-even cost per booked consultation AED 150;
 target cost per lead AED 15 at the enquiry, AED 150 at the booking.
 
 Destination: booking page (calls count only past 60 seconds)
@@ -17,7 +18,7 @@ follows [regulated ads](../../frameworks/regulated-ads-routing.md).
 - Campaign: Search, Search network only, Display expansion off, search
   partners off under AED 3,000 [S809].
 - Structure: one campaign per language (Arabic, English); AED 150 a day
-  each is above 10 x 15 [judgment].
+  each is above 10 x 15 [judgment]; AED 150 x 30.4 = 4,560 a campaign.
 - Conversions: primary = booked consultation (imported); enquiry form
   secondary [S4273]. Enhanced conversions on; GCLID in every upload;
   uploads through Data Manager [S4261].
@@ -30,9 +31,11 @@ follows [regulated ads](../../frameworks/regulated-ads-routing.md).
 
 ## The build as JSON (the checker passes it)
 
+The JSON is one of the two language campaigns.
+
 ```json
 { "platform": "google", "client": { "sector": "clinic" },
-  "budget": { "daily": 150, "targetCpa": 15, "monthly": 4500 },
+  "budget": { "daily": 150, "targetCpa": 15, "monthly": 4600 },
   "google": { "bid": "max_conversions",
     "matchTypes": ["phrase", "exact"] },
   "conversions": { "primaryCount": 1, "enhanced": true,
@@ -58,7 +61,7 @@ conversion, "Best dentist in Dubai" as a headline, Display on.
 - Form fills tell Google nothing about who booked.
 - "Best" is a claim the clinic cannot show.
 
-Cost to the client: AED 4,500 buys clicks, not consultations.
+Cost to the client: AED 9,200 buys clicks, not consultations.
 
 ## Traps in this case
 

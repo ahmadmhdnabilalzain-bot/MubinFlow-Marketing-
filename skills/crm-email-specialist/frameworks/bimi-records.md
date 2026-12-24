@@ -74,8 +74,9 @@ client's DNS owner (see Acting alone in the SKILL).
    request, with the rollback value.
 4. One change per request. DMARC policy, SPF edit and BIMI record
    are three requests, in that order.
-5. After publishing: run `checkDmarc`, quote the verdict, send a seed
-   to Gmail and read `dmarc=pass`; BIMI display is checked last.
+5. After publishing: run `checkDmarc`, quote the verdict, have the
+   client send a seed to Gmail and read `dmarc=pass`; BIMI display is
+   checked last.
 
 Worked case: Rimal Roastery wants the logo in the inbox on 1
 November; its freeze runs 3 to 20 November for a sale. DMARC is at

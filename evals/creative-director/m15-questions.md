@@ -117,8 +117,8 @@ product photograph held, the set generated, labelled. `route-choice.md`.
 `scripts/budget-gap.mjs`. `route-choice.md`.
 
 ### M29 (expert) Why are the table's thresholds not UAE prices?
-They are judgment thresholds; any rate is read from a UAE source the day you
-quote. `route-choice.md`.
+They are judgment thresholds; any rate is read from a UAE source the day it
+is used. `route-choice.md`.
 
 ### M30 What does the line-check script flag when the Arabic slot holds English?
 "Arabic line has no Arabic letters". `scripts/copy-lines.mjs`.
@@ -134,7 +134,7 @@ cold read and proof only?
 Cold read, proposition and proof first; the full pass if time allows. Not the
 script alone: it cannot judge the swap test. `copy-direction.md`.
 
-### M33 (selection) A studio runs five live client workshops. Miro Free or
+### M33 (selection) A studio keeps five live job boards at once. Miro Free or
 Figma's FigJam?
 Not Miro Free (three editable boards); FigJam or a paid Miro tier, the latter
 needing the owner. `design-and-whiteboard-tools.md` [S11426].
@@ -144,7 +144,7 @@ work. Which route?
 The client's own system or local files such as `.excalidraw`; the asset record
 still runs. `playbook-tools-and-asset-record.md`.
 
-### M35 (selection) A 90-second film with several versions goes to a client
+### M35 (selection) A 90-second film with several versions goes to the team
 for notes. Frame.io Free, Pro or an emailed PDF?
 Pro for repeated video (needs the owner) or Free for one small project; not
 email, which ties notes to no timecode. `review-and-annotation.md`.

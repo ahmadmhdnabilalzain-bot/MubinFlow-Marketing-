@@ -91,7 +91,8 @@ pass five comments is not a voice, it is a tone word.
 
 ## Traps
 
-- A Khaleeji line not checked by attested-usage review.
+- A dialect line the client did not ask for, or one not passed by the
+  Arabic gate (4me).
 - An emoji copied from the post caption onto a complaint.
 - One cheerful template rotated across three variants: still one
   template.

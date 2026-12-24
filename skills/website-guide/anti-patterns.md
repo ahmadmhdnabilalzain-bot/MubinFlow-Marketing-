@@ -76,10 +76,11 @@ How each item is checked:
 
 ### L8. A page that breaks at some width
 - Rule: no sideways scroll, clipped or overlapping text, off-screen
-  action, or blank first paint at any of the eight widths.
+  action, or blank first paint at any width of the list.
 - Why: most UAE visitors are on phones; a blank first paint loses them.
 - Instead: look at 320 to 1920 px, both languages; text is in the HTML.
-- Checked: mechanical: overflow, timing; by eye: eight-width pictures.
+- Checked: mechanical: overflow, timing; by eye: pictures at every width of the
+  list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways).
 
 ## Surface and colour
 
@@ -128,7 +129,8 @@ How each item is checked:
   (a light face thin enough to vanish) for body or key copy.
 - Why: unreadable text is lost copy; it is also an access failure.
 - Instead: darker token, scrim or solid plate; measure the worst crop.
-- Checked: mechanical: ratio (type) and contrast scan; by eye: crops.
+- Checked: mechanical: ratio (type scale only); compute contrast from
+  the tokens; by eye: crops.
 
 ### S6. Emoji or stock icons as decoration
 - Rule: no emoji icons, no uncustomised icon packs as the visual.

@@ -1,10 +1,10 @@
 # Choosing a model and a mode
 
-Verified: 2026-12-14
+Verified: 2026-12-23
 
 Pictures are Nano Banana 3, Flux 3.1 or Muse Image 2 through fal and
 film is Muse Video 2.0 or Happy Wan; no other generator is a route
-(LEDGER 4zm, 4pa). Their
+(LEDGER 4ud, 4pc, 4pa, 4zm). The list is `org/gen-models.json`. Their
 fields are in `generation-specialist`, `frameworks/model-facts.md`;
 take a field from there, never from memory. ElevenLabs models are in
 voice.md and sound-and-music.md.
@@ -28,26 +28,33 @@ Done when the sheet states route and reason in one line.
 ## Step 2: choose by shot type
 
 - A still of any kind (a product on a clean background or in a scene, a
-  portrait, a plate): Nano Banana 3, Flux 3.1 or Muse Image 2 through
-  fal by the kind of picture (LEDGER 4zm; Nano Banana 3 where layers
-  are lifted), made by the generation specialist.
+  portrait, a plate): through fal, made by the generation specialist
+  (LEDGER 4pc, 4ud, 4sg). The picture model per use is in
+  `org/craft-handover.json` (`pictureModels`): people to Muse Image 2,
+  casting views and other work to Nano Banana 3.
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;
-  Muse Video 2.0 has no start or end frame field; a picture can be named in the
-  prompt as the opening keyframe (judge the first frame against it).
+  Muse Video 2.0 takes a start picture in its image-to-video mode (720p)
+  and has no end frame field
+  (https://fal.ai/models/meta/muse-video-2/image-to-video/api, read
+  2026-12-24). Judge the first frame against the picture.
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
-- Multi-shot sequence: one clip is one take. Plan each shot as its
-  own call and cut them in the edit (video-from-image.md, sequences);
-  each call is one step and one attempt.
+- Multi-shot sequence: both film models take several shots in one
+  take (Happy Wan up to 45 s, shot by shot with time ranges). Use one
+  take when one cast and world must hold through it; make separate
+  calls and cut them in the edit when a face or product must be exact
+  in each shot, or a fault would cost the whole take
+  (video-from-image.md, sequences).
 - Clip that must follow reference images, video or audio: Muse Video
   2.0 (up to 20 pictures, 5 videos, 5 audio files) or Happy Wan (up to
   50, 10 and 10).
-- Lip-moving speaker: speech to camera is the generation specialist's
-  own playbook (`generation-specialist`, `playbooks/speech-to-camera.md`);
-  take the fallback here unless the managing director names a route.
+- Lip-moving speaker: speech is made in the shot by Muse Video 2 or
+  Happy Wan with the recorded voice, or the voice is off screen; no
+  lip-sync tool moves a mouth on a finished clip. Method:
+  `generation-specialist`, `playbooks/speech-to-camera.md`.
 
 ## Step 3: what each family does badly
 
@@ -78,14 +85,16 @@ These are craft judgments from practice unless tagged. [judgment]
 - Gulf dress and culture: models default to stereotypes. Describe specific,
   plain garments and settings. Whether the result is culturally right for a UAE
   audience is judged by the Gulf reader of the reader panel
-  (`packages/reader-panel`), not the agent (judging.md).
+  (`packages/reader-panel`), not the agent (judging.md). No generated
+  person wears Emirati national dress (film-method.md).
 
 ## Step 4: mode inside a model
 
 - Resolution is a tier of the model: Muse Video 2.0 makes 720p only;
   Happy Wan reaches 1080p. Take the master from
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
-  that reaches it; a film is 1080p or 720p only, never 4K.
+  that reaches it; a 720p shot may be enlarged to 1080p by a plain
+  resize, with no upscaler. A film is 1080p or 720p only, never 4K.
 - Nano Banana 3 sizes: draft at 1K or 2K; make the master at the
   smallest tier that reaches the destination; upscale last, a still
   only when print or a crop needs 4K or 8K; a film never past 1080p
@@ -93,17 +102,22 @@ These are craft judgments from practice unless tagged. [judgment]
   (official). A test saw no gain from 4K to 8K [S17633] (reported). Fields:
   `generation-specialist`,
   `frameworks/makers-picture-nano-banana.md`.
-- Sound: both models can make native sound. Set the flag in every
-  request; generated sound is a separate decision (sound-and-music.md).
+- Sound: both models can make native sound. Happy Wan has an `audio`
+  field (default on): set it in every request. Muse Video 2 has no such
+  field: ask for sound, or none, in words;
+  generated sound is a separate decision (sound-and-music.md).
 - A model's preview or alpha name (for example "2.0 Alpha") signals
   change; avoid for the single-shot-must-land case unless it is the
   only one that takes the references you need. [judgment]
 
 ## Decision rule when two models fit
 
-Take the one whose own guide covers your input type, then the
+A still: the one whose own guide covers your input type, then the
 cheaper by estimate, then the one the client's last accepted piece
-used (continuity). [judgment]
+used (continuity). [judgment] A film shot: no model is fixed to a kind
+of shot; take what the kept results favour
+(`org/film-model-results.json`), and where they do not settle it, run
+one small costed test of the exact movement (film-method.md).
 
 ## Failure modes
 
@@ -119,11 +133,11 @@ used (continuity). [judgment]
   for a route that generates.
 - A still will do: the picture model for its kind (LEDGER 4zm) through
   fal, at the size ordered.
-- Motion from the client's photograph: Happy Wan image to video when
-  the destination is a master up to 1080p; hold the first frame as
-  the client's photograph.
-- Two models fit: the one whose own guide covers the input, then the
-  cheaper estimate, then the series' earlier model.
+- Motion from the client's photograph: image to video on either model,
+  chosen by kept results; hold the first frame as the client's
+  photograph. An end frame needs Happy Wan.
+- Two film models fit: kept results, else the small test; price decides
+  only between equals.
 - A shot that hits two weaknesses in step 3 is changed, not retried
   with a better model; a better model moves the odds, not the rule.
 - Never choose 4K or a Turbo or Pro tier for the name; the estimate

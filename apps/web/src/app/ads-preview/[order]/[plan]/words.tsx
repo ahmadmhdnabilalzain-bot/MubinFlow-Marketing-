@@ -37,12 +37,12 @@ export async function AdWords({ client, order, plan, ad, open }: {
         <input type="hidden" name="order" value={order} />
         <input type="hidden" name="plan" value={plan} />
         <input type="hidden" name="creative" value={ad.id} />
-        <label className={SM}>{t("english")}<textarea name="en" required
-          dir="ltr" maxLength={200} defaultValue={ad.text.en}
-          className={BOX} /></label>
-        <label className={SM}>{t("arabic")}<textarea name="ar" required
-          dir="rtl" maxLength={200} defaultValue={ad.text.ar}
-          className={BOX} /></label>
+        {ad.text.en ? <label className={SM}>{t("english")}<textarea
+          name="en" required dir="ltr" maxLength={200}
+          defaultValue={ad.text.en} className={BOX} /></label> : null}
+        {ad.text.ar ? <label className={SM}>{t("arabic")}<textarea
+          name="ar" required dir="rtl" maxLength={200}
+          defaultValue={ad.text.ar} className={BOX} /></label> : null}
         {ad.search ? LISTS.map(([k, label]) => <label key={k}
           className={SM}>{t(label)} <span className="text-ink-2">
             {t("oneEach")}</span><textarea name={k} required dir="auto"

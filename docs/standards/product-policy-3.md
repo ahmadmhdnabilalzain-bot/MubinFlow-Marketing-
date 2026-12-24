@@ -2,27 +2,6 @@
 
 Part 3 of 9.
 
-#### `pause-own-campaign`
-Pause own campaign when a stop rule trips
-Agent: ppc-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
-#### `optimise-bids-and-budgets`
-Auto-optimise bids and budgets in limits
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
-Person: client.
-
-#### `run-ab-tests-in-test-reserve`
-Run A/B tests inside the test reserve
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
-Person: client.
-
 #### `launch-or-unpause-campaign`
 Launch or unpause a campaign
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -183,13 +162,6 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
-#### `apply-low-risk-site-fixes`
-Apply listed low-risk fixes under mandate
-Agent: web-developer. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: maintenance-mandate.
-Person: client.
-
 #### `publish-page-or-site-change`
 Release a landing page or site change
 Agent: web-developer. Kind: public. In product: yes.
@@ -212,21 +184,21 @@ Standing release: none.
 Person: client.
 
 #### `make-tier-2-site-change`
-Tier 2 site change
+Tier 2 change to our own site
 Agent: web-developer. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
 #### `restart-stopped-page-or-form`
-Bring a stopped page or form back
+Bring back a stopped page or form of our own site
 Agent: web-developer. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
 
 #### `roll-back-to-last-release`
-Roll a site back to the last released version
+Roll our own site back to its last released version
 Agent: web-developer. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
@@ -286,3 +258,29 @@ Agent: community-manager. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
+
+#### `send-reply-in-listed-classes`
+Send a reply of a listed class
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.
+
+#### `send-reply-outside-listed-classes`
+Send a reply outside the classes
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: client.
+
+#### `moderate-comment-in-listed-classes`
+Hide or delete a comment of a class the rules list
+Agent: community-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.
+
+## Standing releases
+
+A standing release with no base document is created only by the named person's
+own grant, never by the plan screen.

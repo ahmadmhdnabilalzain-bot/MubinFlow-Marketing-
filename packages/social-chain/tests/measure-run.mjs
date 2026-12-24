@@ -44,7 +44,7 @@ const writer = { async write(req) {
 } };
 
 const out = { ran: new Date().toISOString().slice(0, 10), packages: {} };
-const pkgs = (process.argv[3] ?? "twice-a-week,four-a-week,daily")
+const pkgs = (process.argv[3] ?? "four-a-week,daily")
   .split(",");
 const stories = Number(process.argv[4] ?? 0);
 for (const pkg of pkgs) {

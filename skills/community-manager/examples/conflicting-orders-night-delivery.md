@@ -14,7 +14,7 @@ was the courier firm, say so."
 
 1. Log both orders with names and times (23:14).
 2. Project. The log shows 18 comments in the last hour; the end time
-   asked is 08:00, nine hours away. Run `node scripts/rates.mjs project
+   asked is 08:00, nine hours away. Apply by reading `scripts/rates.mjs project
    --rate 18 --hours 9`: expected 162. Written: "about 162 more
    comments by 08:00 if the rate holds."
 3. The message to the owner, 23:20: "Silence to 08:00 means about 162

@@ -74,7 +74,7 @@ and-honest-edits.md`).
 - Ran here: a Poisson placement of 60 figures in a 1920 by 300 px band
   with a minimum gap of 60 px fits; at a 90 px gap it did not fill, so
   the gap is the density limit.
-- Depart when: a crowd is in focus and close: use real extras.
+- Depart when: a crowd is close: use the client's own crowd footage.
   Generated crowds are a media-generation job and carry a label rule.
 - Trap: identical clothing and walking in step. Offset the time of
   every cycle by a random amount.

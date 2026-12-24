@@ -31,10 +31,12 @@ export const PREPARED = ['beatSheet', 'story', 'look', 'storyboard',
 function onFile(dir, name) {
   if (!str(name) || path.basename(name) !== name) return false;
   const p = path.join(dir, name);
-  return fs.existsSync(p) && fs.statSync(p).size > 0;
+  if (!fs.existsSync(p)) return false;
+  const s = fs.statSync(p);
+  return s.isFile() && s.size > 0;
 }
 
-function entryFaults(rule, e, at, dir) {
+function entryFaults(rule, e, at, { dir, own }) {
   if (!obj(e)) return [`${at} is not an entry`];
   const out = rule.words.filter((w) => !str(e[w]))
     .map((w) => `${at} has no ${w}`);
@@ -45,7 +47,10 @@ function entryFaults(rule, e, at, dir) {
   if (!Array.isArray(files) || !files.length) return [...out,
     `${at} has no ${key}`];
   return [...out, ...files.filter((f) => !onFile(dir, f))
-    .map((f) => `${at}: ${key} file ${f ?? '(none)'} is not on file`)];
+    .map((f) => `${at}: ${key} file ${f ?? '(none)'} is not on file`),
+  ...files.filter((f) => own.includes(f))
+    .map((f) => `${at}: ${key} file ${f} is the piece's own picture, not `
+      + 'a made reference')];
 }
 
 /** The last take must be on file and judged to pass. */
@@ -63,7 +68,11 @@ function takeFaults(takes, dir) {
   return out;
 }
 
-function partFaults(name, value, { film, dir }) {
+/** A person in the film: a speaker, a guest or any shot that says so. */
+const hasPeople = (film, shots) => Boolean(film.speaker || film.guest
+  || (Array.isArray(shots) && shots.some((e) => e?.person === true)));
+
+function partFaults(name, value, { film, dir, own, shots }) {
   if (value === undefined) return [`the list has no ${name}`];
   if (name === 'look') return LOOK.filter((k) => !str(value?.[k]))
     .map((k) => `look has no ${k}`);
@@ -71,25 +80,26 @@ function partFaults(name, value, { film, dir }) {
   if (name === 'beatSheet') return [];
   const rule = PARTS[name];
   if (rule.none && str(value?.none)) {
-    return rule.none === 'people' && (film.speaker || film.guest)
-      ? [`${name} says no people but the film has a speaker or guest`]
+    return rule.none === 'people' && hasPeople(film, shots)
+      ? [`${name} says no people but the film has a speaker, a guest or a `
+        + 'shot with a person']
       : [];
   }
   if (!Array.isArray(value) || !value.length) return [`${name} is empty`
     + (rule.none ? `, or says {"none": why} when there is no ${rule.none}`
       : '')];
   return value.flatMap((e, i) => entryFaults(rule, e,
-    `${name} ${i + 1}`, dir));
+    `${name} ${i + 1}`, { dir, own }));
 }
 
 /** The reasons, each naming its part, that paid calls must not be made;
  * [] when the list is whole. `plan`: the planned shots. */
 export function preparedRefusal(film, { dir, plan = [], list
-  = film.prepared }) {
+  = film.prepared, own = [] }) {
   if (!obj(list)) return [`the film has no prepared list (${PREPARED
     .join(', ')})`];
   const out = PREPARED.flatMap((n) => partFaults(n, list[n], { film,
-    dir }));
+    dir, own, shots: list.shotList }));
   if (Array.isArray(list.shotList)) out.push(...plan.filter((p) =>
     !list.shotList.some((e) => e?.shot === p.id))
     .map((p) => `shotList has no line for shot ${p.id}`),
@@ -146,11 +156,12 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   const made = readMade(madeFile(dir, id));
   const takes = Array.isArray(made.testTake) ? made.testTake : [];
   takes.forEach((take, index) => keepResult({ id, take, index,
-    file: record }));
+    file: record, dir }));
   const list = obj(film.prepared) || Object.keys(made).length
     ? { ...film.prepared, ...made, testTake: takes } : undefined;
   if (list && !takes.length) delete list.testTake;
-  const all = preparedRefusal(film, { dir, plan, list });
+  const all = preparedRefusal(film, { dir, plan, list,
+    own: [`${id}.png`] });
   const shotList = Array.isArray(list?.shotList) ? list.shotList : [];
   const open = unbacked(shotList, plan, readRecord(record), takes);
   const why = [...all, ...open.map((s) => `shot ${s}: nothing backs its `

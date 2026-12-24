@@ -169,3 +169,77 @@ wrong in each goes to the lead in the report.
   map was one line out from "to behaviour" on. Corrected.
 - skills/web-developer/frameworks/brand-design-references.md: 130 told "the
   lead", no client-work role; now the account-manager.
+- skills/web-developer/SKILL.md
+  line 103. Said: roll back and fix client sites under a mandate.
+  Now: own site only; the mandate is not offered.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/SKILL.md
+  line 158. Said: read for routine care, alerts.
+  Now: own site only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 3. Said: change a client live site under a standing release.
+  Now: our own site and staging only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/examples/site-migration-cutover-marsa.md
+  line 34. Said: a plan our roles run and watch.
+  Now: the client's team runs it.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/examples/site-migration-cutover-marsa.md
+  line 40. Said: rollback owner is our operations-manager.
+  Now: client's developer.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/examples/site-migration-cutover-marsa.md
+  line 53. Said: our roles monitor and decide.
+  Now: the client's team.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 11. Said: the client signs a mandate to let us fix its live site.
+  Now: Tier 1 is for our own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 28. Said: tier 1 inside a signed mandate.
+  Now: own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 34. Said: inside a mandate.
+  Now: own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 68. Said: inside a mandate.
+  Now: own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 78. Said: act until the client mandate ends.
+  Now: client sites: written steps.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 102. Said: mandate decides.
+  Now: own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/auto-fix-limits.md
+  line 105. Said: offer a mandate with a maintenance package.
+  Now: no maintenance package.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/SKILL.md
+  line 15. Said: we maintain client websites.
+  Now: design and build.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+
+## gates-reach single-line mends
+
+- skills/web-developer/SKILL.md

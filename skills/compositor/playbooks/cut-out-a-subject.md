@@ -42,8 +42,8 @@ destination plate, the framework
 ## Decision points
 
 - Hair, fur, motion blur, glass or smoke on a busy plate: a model's
-  matte is a draft. Mark `held for machine check`. If no person can do it,
-  change the plate or the shot.
+  matte is a draft. Mark `held for machine check`. No person fixes it:
+  if the blind viewers reject it, change the plate or the shot.
 - A shiny or transparent product (a kettle, a glass bottle): the
   matte cannot hold the reflection of the old room; shoot or generate
   it on the final background, or on black for a screen blend.

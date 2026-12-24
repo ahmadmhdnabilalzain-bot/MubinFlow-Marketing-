@@ -2,52 +2,6 @@
 
 Part 6 of 9.
 
-#### `qa-covers-landing-page`
-Row: qa-report needs landing-page-spec (signed-off).
-When: the page is a campaign landing page.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-copy`
-Row: email-campaign needs copy-deliverable (signed-off).
-When: the email carries a piece's copy.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-designs`
-Row: email-campaign needs design-deliverable (signed-off).
-When: the email carries designed assets.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: email-campaign needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `came-by-proposal`
-Row: client-brief needs proposal-draft (draft).
-When: the client came by a proposal.
-Holds when in scope: the client's profile says so.
-
-#### `win-plan-needed`
-Row: agency-recommendation needs win-plan (signed-off).
-When: the client bought more than social media.
-Holds when in scope: paid, paid-social, paid-search, search-optimisation,
-search-keywords, email-and-messaging, conversion, website.
-
-#### `assessment-search-sold`
-Row: agency-recommendation needs assessment-search (signed-off).
-When: the client bought search-optimisation.
-Holds when in scope: search-optimisation.
-
-#### `assessment-paid-sold`
-Row: agency-recommendation needs assessment-paid (signed-off).
-When: the client bought paid.
-Holds when in scope: paid, paid-social, paid-search.
-
-#### `assessment-conversion-sold`
-Row: agency-recommendation needs assessment-conversion (signed-off).
-When: the client bought conversion.
-Holds when in scope: conversion.
-
 #### `assessment-lifecycle-sold`
 Row: agency-recommendation needs assessment-lifecycle (signed-off).
 When: the client bought email-and-messaging.
@@ -284,3 +238,47 @@ Holds when in scope: the released plan says so.
 Row: content-calendar needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
+
+#### `piece-carries-arabic`
+Row: video-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `agency-handles-replies`
+Row: social-report needs engagement-log (draft).
+When: the agency handles the replies.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: client-report needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `channel-runs-paid`
+Row: client-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: client-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `agency-handles-replies`
+Row: account-plan needs engagement-log (draft).
+When: the agency handles the replies.
+Holds when in scope: the released plan says so.
+
+#### `logo-not-sold-alone`
+Row: arabic-brand-sheet needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
+## Lifecycle
+
+#### `client-brief`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: intake.
+Needs: proposal-draft (came-by-proposal).

@@ -55,7 +55,7 @@ export const MarketingWebCaptureInput = z.strictObject({
   address: z.string().min(8).max(MARKETING_WEB_LIMITS.maxAddressChars),
   /** Only the phone size. */
   phoneOnly: z.boolean().optional(),
-  /** Pictures at these widths (of the eight of never-list item L8)
+  /** Pictures at these widths (of the settled widths)
    * in place of the two sizes; with no `phoneOnly`. */
   widths: z.array(MarketingSiteWidthSchema).min(1)
     // bound: id: one entry for each width there is

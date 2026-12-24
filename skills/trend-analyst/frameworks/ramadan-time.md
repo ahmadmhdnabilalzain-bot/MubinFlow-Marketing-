@@ -127,9 +127,9 @@ the announcement.
   and confirm the date to the guest on the announcement.
 - **Eid greetings and Eid offers**: wait for the announcement; write
   the text now, with "Eid mubarak" and no date.
-- **Shoots**: shoot before the window opens, with the whole month
-  made; nothing on screen may show a date, a time of the fast or a
-  sunset.
+- **Client footage** (we run no shoots): the client films before the
+  window opens, with the whole month made; nothing on screen may show
+  a date, a time of the fast or a sunset.
 
 ## Failure modes
 

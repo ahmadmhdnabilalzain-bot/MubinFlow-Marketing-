@@ -107,19 +107,20 @@ Starting matrix for a UAE client site [judgment]:
 Method: Playwright's `chromium`, `firefox` and `webkit` projects run one
 script on three engines. On this host only Chromium is installed
 [run here], so the other two are `held for machine check`. WebKit in
-Playwright is the engine, not the iPhone Safari app; a real-device pass
-(a device farm or a physical phone) is `needs the owner` for any iOS-only
-fault, and a WebKit pass is stated as an engine pass.
+Playwright is the engine, not the iPhone Safari app; a real-device pass is
+made only on the owner's own site; for a client, emulate and state a
+WebKit pass as an engine pass.
 
 Choosing: a brochure site: Chromium and WebKit, phone and laptop. A shop
-or booking flow: add Firefox and a payment-flow run on the real iPhone
-route. A web app with heavy canvas or WebGPU: add the feature's own
+or booking flow: add Firefox and a payment-flow run on the emulated
+iPhone route (a real iPhone only for the owner's own site). A web
+app with heavy canvas or WebGPU: add the feature's own
 fallback test; Baseline says whether the feature is widely available.
 Do not test old browsers the analytics show nobody uses.
 
 Trap: a screenshot that looks right at 1440 px and breaks at 390 px with
-Arabic. The Arabic string is usually 15 to 25 per cent longer in a button
-and flips icon order [judgment]; test the longest string.
+Arabic. An Arabic string is often longer in a button, short labels most of
+all, and icon order flips [judgment]; test the longest set string.
 
 ## 4. Visual regression and screenshot diff
 

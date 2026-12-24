@@ -498,3 +498,67 @@ One line a fault: file, line after mending, said, now, why.
   social packages the client approves each script before the video is made,
   within 2 UAE working days; no answer by then ..."; why: 4xa: the script
   approval step was missing from the chain.
+- skills/social-listening/privacy-and-terms.md line 15: said: "ask counsel";
+  now: "the client asks its own counsel"; why: the agency has no counsel.
+- skills/social-listening/privacy-and-terms.md line 65: said: "ask counsel";
+  now: "the client asks its own counsel"; why: the agency has no counsel.
+- skills/social-listening/platform-access.md line 91: said: "a paid tool earns
+  its cost after tests"; now: "it also needs owner approval"; why: a new paid
+  tool needs the owner.
+- skills/social-listening/query-testing.md line 14: said: "replay the draft on X
+  recent search"; now: "only where a connected, owner-approved X API exists";
+  why: the X API is paid and no agent has it by default.
+- skills/social-listening/sentiment-pass-line.md line 68: said: "hand-read 20
+  posts"; now: "the reader agents read 20"; why: no person of ours reads.
+- skills/social-listening/sentiment-pass-line.md line 58: said: "read them by
+  hand"; now: "read with the reader agents"; why: no person reads.
+- skills/social-listening/tool-limits.md line 28: said: "5. Hand sample for a
+  share"; now: "5. Agent-read sample for a share"; why: no person of ours reads
+  or runs it.
+- skills/social-listening/tool-limits.md line 40: said: "add a manual route";
+  now: "add a `web_search` route"; why: no person of ours reads or runs it.
+- skills/social-listening/tool-limits.md line 71: said: "what is hand-read";
+  now: "what is agent-read"; why: no person of ours reads or runs it.
+- skills/social-listening/tool-limits.md line 81: said: "Hand-reading 20 posts";
+  now: "Reading 20 posts"; why: no person of ours reads or runs it.
+- skills/social-listening/tool-limits.md line 88: said: "negative finding;
+  hand-read Arabic"; now: "negative finding; the reader agents read Arabic";
+  why: no person of ours reads or runs it.
+- skills/social-listening/tool-limits.md line 91: said: "the manual weekly
+  route"; now: "the weekly search route"; why: no person of ours reads or runs
+  it.
+- skills/social-listening/tool-limits.md line 92: said: "A margin for a
+  hand-read share"; now: "A margin for an agent-read share"; why: no person of
+  ours reads or runs it.
+- skills/social-listening/voice-of-customer-synthesis.md line 17: said: "hand
+  reading"; now: "close reading"; why: no person of ours reads.
+
+## Final sweep
+
+- skills/social-media-manager/frameworks/staff-authored-content.md line 43.
+  Said: sentence lacked its noun. Now: "realistic generated media". Why:
+  unreadable.
+- skills/social-media-manager/playbooks/briefing-first-meeting.md line 13.
+  Said: the client is talking to a person. Now: talking to someone. Why: an
+  agent must not claim to be a person.
+- skills/social-media-manager/playbooks/live-and-event-coverage.md: offered a
+  freelance crew as ours; now a crew the client hires.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 63: asked for a dub that re-times the mouth; no lip-sync on a
+  finished clip. Now says not to ask.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 14: the film ask still listed a dub field the page itself forbids;
+  removed from the line
+## gates-reach single-line mends
+
+- skills/social-media-manager/frameworks/response-matrix.md
+- skills/social-media-manager/frameworks/staff-authored-content.md
+- skills/social-media-manager/library/f3/craft-a-short-post.md
+- skills/social-media-manager/library/f3/index.md
+- skills/social-media-manager/library/j2/creator-roi.md
+- skills/social-media-manager/library/j2/index.md
+- skills/social-media-manager/library/j2/plan-the-strategy-layer.md
+- skills/social-media-manager/library/j2/run-a-creator-deal.md
+- skills/social-media-manager/library/m6/capacity-model.md
+- skills/social-media-manager/library/m6/index.md
+- skills/social-media-manager/playbooks/briefing-first-meeting.md

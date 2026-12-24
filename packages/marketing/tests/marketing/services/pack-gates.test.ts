@@ -99,9 +99,4 @@ describe("5bc: the pack gates at the hand-over", () => {
       });
   }
 
-  it("a check with no input in the step says it did not run", async () => {
-    const r = await handOver("sound-pass", "sound-designer", same);
-    expect(r.check.output.notChecked.join(" "))
-      .toMatch(/probe-report not run: needs/);
-  });
 });

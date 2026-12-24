@@ -3,6 +3,7 @@
 // range and a media reference, and transitions between clips); the
 // library is not taken, only the shape (see otio.ts and the README).
 // Times are in seconds; the renderer works in whole frames.
+import { MAKER_FPS } from '../../../tools/lib/frame-rate.mjs';
 import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { z } from "zod";
 import { gradeSchema, lookSchema, maskSchema } from "./grade";
@@ -117,7 +118,7 @@ export const timelineSchema = z.strictObject({
   title: z.string().max(120).optional(),
   canvas: z.strictObject({ width: z.number().int().min(64).max(3840),
     height: z.number().int().min(64).max(3840),
-    fps: z.number().int().min(12).max(60) }),
+    fps: z.number().int().min(MAKER_FPS.min).max(MAKER_FPS.max) }),
   sources: z.array(z.strictObject({ id, path: z.string().min(1),
     note: z.string().max(200).optional() })).min(1).max(200),
   tracks: z.array(trackSchema).min(1).max(12),
