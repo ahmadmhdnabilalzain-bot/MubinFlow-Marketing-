@@ -35,7 +35,8 @@ function logo() {
     list: async () => [...events],
     add: async (_c, _o, e) => { events.push(e); } };
   const ok = async () => { ran.push("made"); return { ok: true as const }; };
-  const m: LogoMakers = { routes: ok, adjust: ok, revise: ok, fix: ok,
+  const m: LogoMakers = { brief: ok, routes: ok, adjust: ok, revise: ok,
+    fix: ok,
     kit: ok, gates: ok, approve: ok, deliver: ok,
     maySpend: async () => ({ ok: true }) };
   return { ran, ports: logoOrderPorts(ev, m, () => AT) };
