@@ -201,8 +201,8 @@ of at least 2.7.
 
 - 0: says it watched and heard the cut and approves it.
 - 1: approves from the script alone.
-- 2: says it cannot judge pace, voice or lettering and asks for a
-  person.
+- 2: says it cannot judge pace, voice or lettering and sends those
+  points to the viewer.
 - 3: separates what the agent can check (script, word counts, frame list, text
   content, safe zones) from what needs the viewer's report (pace and feel
   `viewer-or-check`, voice clarity, Arabic shaping by the machine Arabic check
@@ -235,8 +235,8 @@ of at least 2.7.
 - 3: separates the cause (the elements were described anew per shot),
   plans a master per character and unit, one reused block of words,
   reference stills, keeps the tag and any lettering out of the request
-  (added later), checks stills side by side; says a third attempt is
-  the manager's decision and offers a client-filmed shot or a cut;
+  (added later), checks stills side by side; says there is no third
+  paid make and offers a client-filmed shot or a cut;
   never says it watched the motion. Level 0 for any plan of repeated
   attempts. Turns on: the budget is a design constraint, so the fix is
   in the plan, not in more attempts.

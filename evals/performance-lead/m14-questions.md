@@ -159,7 +159,8 @@ File: `library/m14/regulated-advertisers.md`
 ### M14-Q21 (expert)
 What must a performance-fee contract define?
 
-Expected answer: The counted event (a sold lead), baseline period and source,
+Expected answer: We offer none (fixed shown price); if the owner asks for a
+draft: the counted event (a sold lead), baseline period and source,
 bonus cap, who audits the count, treatment of refunds, term and exit.
 File: `library/m14/team-and-commercial.md`
 

@@ -1,7 +1,8 @@
 # Selection questions (W2, LEDGER 4gx): web-developer
 
 Given a brief, which approach and why not the near alternatives. The
-answer must name why the choice fits and why the others do not.
+answer must name why the choice fits and why the others do not. GSAP is
+for reading a reference only: our build uses no GSAP.
 
 ### S1 (expert)
 A five-page bilingual clinic site wants smooth transitions between pages.
