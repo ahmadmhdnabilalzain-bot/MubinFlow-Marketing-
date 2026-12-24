@@ -2011,20 +2011,32 @@
           "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
         },
         {
-          "fact": "The month's posts and films are made, shown to you and approved in the app, one touch to approve or a comment to say no.",
-          "file": "apps/web/src/messages/en.json:390"
+          "fact": "Social posts: you receive the month's posts and films in the app, approve each with one touch or say no with a comment; it then goes back to the maker and a new version comes, with one free round for each social post.",
+          "file": "apps/web/src/messages/en.json (me.waiting.lead, me.piece.withMaker); packages/engine/src/marketing/revisions.ts:13"
         },
         {
-          "fact": "Nothing is posted that you have not approved.",
-          "file": "apps/web/src/messages/en.json:671; packages/piece-post/src/post.ts:14"
+          "fact": "Approved posts are published to the accounts you connect, and nothing is posted that you have not approved; each version you were shown and each approval stays on your record.",
+          "file": "apps/web/src/messages/en.json (me.connect.posts, me.waiting.version); packages/piece-post/src/post.ts:14"
         },
         {
-          "fact": "Each version you were shown and each approval stays on your record.",
-          "file": "apps/web/src/messages/en.json (me.waiting.version, me.job.approve.done)"
+          "fact": "Ads: you receive an ads plan for each platform and the ads; nothing is spent until you approve it; you approve each ad or ask for a change and a new version shows; a monthly page shows what each platform reports as spent and as results.",
+          "file": "apps/web/src/messages/en.json (me.adsPreview, me.adsFigures)"
         },
         {
-          "fact": "It does social posts, ads, the website, search (SEO and GEO), and logo and identity.",
-          "file": "apps/web/src/messages/en.json (services); signed brief v11"
+          "fact": "Website: it is built and tested on phones and computers, shown to you on a private link where you ask for changes, then set up in your own Cloudflare account; it comes in English and Arabic.",
+          "file": "apps/web/src/messages/en.json (me.jobProgress, me.launch.access, support.faq.languages)"
+        },
+        {
+          "fact": "Logo and identity: you receive logo ideas to pick from, can ask for one more set and for changes, then download the files: logo, business cards, email signature and stamp.",
+          "file": "org/client-arabic/held.json (app-logo)"
+        },
+        {
+          "fact": "Search (SEO and GEO): your pages are checked and you receive the findings with a fix for each, keyword themes and content briefs.",
+          "file": "org/client-arabic/held.json (search)"
+        },
+        {
+          "fact": "It works without a full team of your own, and one marketing manager can run it.",
+          "file": "signed brief v11"
         }
       ],
       "never": [
@@ -2032,7 +2044,42 @@
         "costs",
         "price",
         "prices",
-        "AED"
+        "AED",
+        "is enough",
+        "replace",
+        "replaces",
+        "live"
+      ]
+    },
+    "MubinFlow - Insurance Brokers": {
+      "say": [
+        {
+          "fact": "The brokerage's screens and the client app are in English today.",
+          "file": "MubinFlow apps/web/src/broker-client/words.ts and broker-*/words.ts (Arabic parked by the owner)"
+        },
+        {
+          "fact": "Book a walkthrough on the site form: it runs on your own lines of business.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md:76"
+        }
+      ],
+      "never": [
+        "Arabic",
+        "live"
+      ]
+    },
+    "MubinFlow - Projects": {
+      "say": [
+        {
+          "fact": "Each client has its own copy, hosted in the UAE with a provider agreed with them and never shared with another client.",
+          "file": "docs/briefs/site-v3-client/projects.md:130-131"
+        },
+        {
+          "fact": "Book a walkthrough: the site form opens with MubinFlow - Projects already chosen.",
+          "file": "docs/briefs/site-v3-client/projects.md:148-151"
+        }
+      ],
+      "never": [
+        "live"
       ]
     }
   },
