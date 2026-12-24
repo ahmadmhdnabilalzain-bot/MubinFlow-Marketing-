@@ -160,7 +160,10 @@ Pick<JobPorts, "clientAnswered"> => ({
       (e) => e.by.kind === "client");
     const acts = await socialActRecords(h).list("social-acts",
       `${client}/`);
-    return `${r.ok ? r.records.length : ""}+${acts.length}`;
+    const wrote = await h.ports.store.list(client, "support-entry",
+      (e) => e.signedIn);
+    return `${r.ok ? r.records.length : ""}+${acts.length}+${
+      wrote.ok ? wrote.records.length : ""}`;
   } });
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
