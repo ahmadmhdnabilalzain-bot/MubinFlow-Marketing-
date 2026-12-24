@@ -107,4 +107,5 @@ reader panel on the transcript) names its result beside it.
   states no Arabic accuracy figure [S17404].
 - A line failing twice for the same cause: change the script or the
   voice, not the settings; see [voice settings](voice-settings.md).
-- Not suited: judging by one take; compare at least two.
+- Not suited: making takes to choose between; make one, and a second
+  only for a named cause ([voice settings](voice-settings.md)).
