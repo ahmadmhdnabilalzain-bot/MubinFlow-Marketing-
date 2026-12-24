@@ -32,7 +32,7 @@ export async function ruleStep(ctx, draft, apply) {
   const { job, ports, models, record } = ctx;
   const ask = async (r) => {
     const a = await ports.model({ step: "review", model: models.review,
-      system: r.system, carried: r.carried, task: r.task, files: r.files,
+      system: r.system, task: r.task, files: r.files,
       segments: ctx.pool.segments, job });
     record.calls.push({ step: "rules", model: a.model ?? models.review,
       segments: ctx.pool.segments.map((s) => s.sha) });

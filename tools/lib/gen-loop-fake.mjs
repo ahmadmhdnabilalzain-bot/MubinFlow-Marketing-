@@ -13,6 +13,7 @@ const FULL = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
 
 export function stepOf(system) {
   if (String(system).includes("Rule read. You did not write")) return "rules";
+  // (the sections follow it in the system text, after the stable mark)
   if (/Review (against the same segments|this reply)/.test(system)) {
     return "review";
   }
@@ -61,7 +62,7 @@ export function fakeClaude(log) {
       const step = stepOf(sys);
       log.push({ model, step });
       const result = ANSWER[step](task)
-        + standInBar(task);
+        + standInBar(`${sys}\n${task}`);
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

@@ -26,7 +26,7 @@ const answer = (mends) => async (c) => {
   if (isRuleRead(c)) {
     const draft = c.task.split("--- the draft ---\n")[1].split("\n")[0];
     const j = JSON.parse(ruleAnswer(c.task));
-    const at = draft.includes("marked live") && ruleLine(c.carried);
+    const at = draft.includes("marked live") && ruleLine(c.system);
     if (at) j.findings = [{ ...at, words: "marked live",
       why: "a readiness mark on a product (5bk)", fix: "take it out" }];
     return say(JSON.stringify(j));

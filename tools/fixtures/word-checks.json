@@ -18,6 +18,7 @@
     "tools/lib/arabic-scope.mjs",
     "tools/lib/asset-3d/props/classify.mjs",
     "tools/lib/bar-judge.mjs",
+    "tools/lib/cache-check-static.mjs",
     "tools/lib/brand-rules.mjs",
     "tools/lib/business-read.mjs",
     "tools/lib/captions-spec.mjs",
