@@ -1404,6 +1404,12 @@
       "demo": true
     },
     {
+      "id": "view-claim-broker-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker-phone.webp",
+      "demo": true
+    },
+    {
       "id": "marketing-month",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
