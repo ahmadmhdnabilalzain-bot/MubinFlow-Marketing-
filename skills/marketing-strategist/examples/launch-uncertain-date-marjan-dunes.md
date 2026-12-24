@@ -93,8 +93,9 @@ Reach and reputation is 40 per cent of the first 90 days' spend
 [judgment]; the studies behind such floors are from other markets.
 
 ## 6. Sign-ups
-900 names held. After the Compliance owner confirms the basis, one
-line asks "may we write to you about the club?"; nothing else goes.
+900 names held. After the Compliance owner confirms the basis, the
+client may send one line, "may we write to you about the club?", and
+nothing else. We send nothing.
 
 ## 7. Answers
 Method: yes, no or yes with changes, with the reason in a line.

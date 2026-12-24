@@ -62,7 +62,7 @@ spend double?" and "is the agency paid on spend?".
 The PPC specialist returns a `paid-media-plan` for Daleel Home Care
 for the second time with the same fault: Search, maximise conversions
 with no negative keywords, calls not tracked, 12 per cent of clicks
-for job-seeker terms, no stop-loss. The coach (a person) asks for your
+for job-seeker terms, no stop-loss. The Managing Director asks for your
 note and the month's pattern. Write both, using what you know.
 
 ## Scenario 20: review an agency contract summary
