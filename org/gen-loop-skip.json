@@ -216,6 +216,10 @@
    "files": ["tools/lib/own-module-step.mjs"]
   },
   {
+   "why": "a judge of filmed frames: it scores, it makes nothing",
+   "files": ["tools/lib/interaction-trial.mjs"]
+  },
+  {
    "why": "free voice list reads: names, traits and expiry",
    "files": [
     "tools/lib/voice-cast.mjs"

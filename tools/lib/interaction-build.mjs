@@ -5,6 +5,7 @@
 import { interactionFaults } from './interaction-check.mjs';
 import { checkWithModules } from './own-module-step.mjs';
 import { planNote } from './interaction-plan.mjs';
+import { trialOf } from './interaction-trial.mjs';
 import { interactionStep, needsInteraction }
   from './website-interaction.mjs';
 
@@ -25,9 +26,16 @@ export async function openingFor(ctx, deps, actions) {
     ? (file, root) => checkWithModules(ctx, { ...deps, interact: check },
       plan, file, root)
     : (file, root) => check(file, plan, { root });
+  // then the first movement is filmed and looked at (only a page that
+  // passed the check is worth a look)
+  const trial = deps.trial ?? trialOf(ctx, deps, plan);
+  const judged = async (file, root) => {
+    const faults = await tryPage(file, root);
+    return faults.length ? faults : trial(file);
+  };
   return { actions: [...actions, ...LIVE], note: planNote(plan),
     costUsd: (record?.calls ?? []).reduce((n, c) => n + (c.costUsd ?? 0), 0),
-    check: tryPage };
+    check: judged };
 }
 
 /** The plan's calls are part of what the build cost. */
