@@ -5,7 +5,6 @@ import { MarketingIcon, MARKETING_STYLE_CATALOGUE, MARKETING_STYLE_SYSTEMS,
   MARKETING_WEB_BLOCKS, marketingPickStyles, marketingStyleFamilies,
   marketingContrast, marketingStyleById, marketingStyleFor,
   marketingStyleVars } from "../src";
-// @ts-expect-error a plain module of the repository tools
 
 const S = MARKETING_STYLE_SYSTEMS;
 const lum = (h: string) => marketingContrast(h, "#000001");
