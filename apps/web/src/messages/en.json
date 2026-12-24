@@ -169,17 +169,6 @@
       "costs": "Costs",
       "firstShot": "First shot",
       "changes": "Changes"
-    },
-    "requestRoutings": {
-      "title": "New orders",
-      "lead": "Each waits for your price, then the client's payment.",
-      "none": "No new order is waiting.",
-      "state": {
-        "awaiting-quote": "Waiting for your price",
-        "quoted": "Quoted: waiting for the client's payment"
-      },
-      "price": "Price in AED",
-      "set": "Set the price"
     }
   },
   "docKeys": {
@@ -933,16 +922,6 @@
         "send": "Send",
         "you": "You",
         "agent": "Account manager"
-      },
-      "change": {
-        "title": "New order {n}",
-        "awaiting-quote": "Waiting for the price of this change.",
-        "quoted": "The price is AED {price}. Pay it and your change starts.",
-        "paid": "Paid. Start your change below.",
-        "used": "Your change is in progress.",
-        "askPrice": "Check the price",
-        "pay": "Pay for this change",
-        "start": "I have paid: start my change"
       }
     },
     "jobProgress": {

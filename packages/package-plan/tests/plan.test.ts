@@ -24,7 +24,7 @@ const count = (s: { kind: string }[], k: string) =>
   s.filter((x) => x.kind === k).length;
 
 describe("package sizes", () => {
-  it.each([["twice-a-week", 9], ["four-a-week", 17], ["daily", 30]] as const)
+  it.each([["four-a-week", 16], ["daily", 30]] as const)
   ("%s gives %i specs", async (pkg, n) => {
     const specs = await planPackage(pkg, recorded);
     expect(specs).toHaveLength(n);
@@ -33,7 +33,7 @@ describe("package sizes", () => {
   });
 
   it("films carry voice and music, stills do not", async () => {
-    const specs = await planPackage("twice-a-week", recorded);
+    const specs = await planPackage("four-a-week", recorded);
     for (const s of specs) {
       const film = s.kind === "reel" || s.kind === "motion";
       expect(s.music).toBe(film);
@@ -46,25 +46,25 @@ describe("package sizes", () => {
 describe("the study moves the mix", () => {
   it("no findings keeps the base mix", () => {
     expect(planMix("four-a-week")).toEqual(
-      { reel: 6, motion: 2, carousel: 4, picture: 5 });
+      { reel: 4, motion: 4, carousel: 4, picture: 4 });
   });
   it("weak rivals and client gaps add pieces", () => {
     const m = planMix("daily", { rivalWeakness: { motion: 0.9 },
       clientGaps: ["carousel"] });
-    expect(m.motion).toBeGreaterThan(4);
+    expect(m.motion).toBeGreaterThan(8);
     expect(total(m)).toBe(30);
   });
   it("never removes the last motion piece", () => {
-    const m = planMix("twice-a-week", { rivalWeakness: { picture: 1 } });
+    const m = planMix("four-a-week", { rivalWeakness: { picture: 1 } });
     expect(m.motion).toBeGreaterThanOrEqual(1);
-    expect(total(m)).toBe(9);
+    expect(total(m)).toBe(16);
   });
   it("changes the specs a package gives", async () => {
     const a = await planPackage("four-a-week", recorded);
     const b = await planPackage("four-a-week", recorded,
       { rivalWeakness: { carousel: 1 } });
     expect(count(b, "carousel")).toBeGreaterThan(count(a, "carousel"));
-    expect(b).toHaveLength(17);
+    expect(b).toHaveLength(16);
   });
 });
 
@@ -107,7 +107,7 @@ describe("beat checks", () => {
       const w = await recorded.write(r);
       return r.kind === "reel" ? { ...w, beats: [beat(0), beat(30)] } : w;
     } };
-    await expect(planPackage("twice-a-week", bad))
+    await expect(planPackage("four-a-week", bad))
       .rejects.toBeInstanceOf(BeatsRefused);
   });
 });
@@ -117,30 +117,30 @@ describe("Arabic only on a recorded ground (4bm)", () => {
   const langs = (s: Spec[]) => new Set(s.flatMap((x) =>
     [...x.languages, ...(x.voice ? [x.voice.lang] : [])]));
   it("is English only with no ground", async () => {
-    const specs = await planPackage("twice-a-week", recorded);
+    const specs = await planPackage("four-a-week", recorded);
     expect([...langs(specs)]).toEqual(["en"]);
   });
   it("holds both languages once a ground is recorded", async () => {
-    const specs = await planPackage("twice-a-week", recorded, {},
+    const specs = await planPackage("four-a-week", recorded, {},
       ["the range"], ["en", "ar"]);
     expect([...langs(specs)].sort()).toEqual(["ar", "en"]);
   });
   it("refuses a plan that drops English", async () => {
-    await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["ar"]))
+    await expect(planPackage("four-a-week", recorded, {}, ["x"], ["ar"]))
       .rejects.toThrow(/English/);
   });
 });
 
 describe("stories sold beside the package (4nm)", () => {
   it("adds them after the count, three frames each", async () => {
-    const out = await planPackage("twice-a-week", recorded, {}, ["x"],
+    const out = await planPackage("four-a-week", recorded, {}, ["x"],
       ["en"], 4);
-    expect(out).toHaveLength(9 + 4);
+    expect(out).toHaveLength(16 + 4);
     const st = out.filter((p) => p.kind === "story");
     expect(st).toHaveLength(4);
     expect(st.every((p) => p.slides === 3 && p.beats.length === 3
       && p.voice === null && !p.music && p.durationS === null)).toBe(true);
-    expect(out.filter((p) => p.kind !== "story")).toHaveLength(9);
+    expect(out.filter((p) => p.kind !== "story")).toHaveLength(16);
   });
 
   it("refuses a story with the wrong number of frames", async () => {
@@ -148,12 +148,12 @@ describe("stories sold beside the package (4nm)", () => {
       const w = await recorded.write(r);
       return r.kind === "story" ? { ...w, beats: w.beats.slice(0, 1) } : w;
     } };
-    await expect(planPackage("twice-a-week", bad, {}, ["x"], ["en"], 1))
+    await expect(planPackage("four-a-week", bad, {}, ["x"], ["en"], 1))
       .rejects.toThrow(/story has 1 beats for 3 slides/);
   });
 
   it("refuses a count that is not a whole number", async () => {
-    await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["en"],
+    await expect(planPackage("four-a-week", recorded, {}, ["x"], ["en"],
       -1)).rejects.toThrow(/whole number/);
   });
 });

@@ -2,21 +2,6 @@
 
 Part 6 of 9.
 
-#### `qa-covers-landing-page`
-Row: qa-report needs landing-page-spec (signed-off).
-When: the page is a campaign landing page.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-copy`
-Row: email-campaign needs copy-deliverable (signed-off).
-When: the email carries a piece's copy.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-designs`
-Row: email-campaign needs design-deliverable (signed-off).
-When: the email carries designed assets.
-Holds when in scope: the producing agent only.
-
 #### `piece-carries-arabic`
 Row: email-campaign needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -284,3 +269,18 @@ Holds when in scope: the released plan says so.
 Row: content-calendar needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
+
+#### `piece-carries-arabic`
+Row: video-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `agency-handles-replies`
+Row: social-report needs engagement-log (draft).
+When: the agency handles the replies.
+Holds when in scope: the released plan says so.
+
+#### `piece-carries-arabic`
+Row: client-report needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.

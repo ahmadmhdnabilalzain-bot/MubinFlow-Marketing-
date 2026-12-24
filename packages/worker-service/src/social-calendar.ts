@@ -95,8 +95,8 @@ export function firstDayFault(day: string, floor: string,
 export const BEFORE_PAYMENT = "5 working days after you pay";
 
 /** The clock time for a piece on a platform and day: the two main
- * windows alternate, the third is rotated every fifth piece; a Friday
- * late morning is quiet, so it moves to the evening window. */
+ * windows alternate, the third is rotated every fifth piece; around
+ * Friday prayer (12:30 to 14:00) nothing is posted, so it moves. */
 export function timeFor(platform: string, day: string, i: number,
   best?: Best): string {
   const w = best?.[platform] && best[platform]!.length >= 2
@@ -105,7 +105,7 @@ export function timeFor(platform: string, day: string, i: number,
     : WINDOWS[platform] ?? WINDOWS["instagram"]!;
   let t = i % 5 === 4 ? w[2]! : w[i % 2]!;
   const friday = new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
-  const quiet = (x: string) => minutes(x) >= 600 && minutes(x) < 780;
+  const quiet = (x: string) => minutes(x) >= 750 && minutes(x) < 840;
   if (friday && quiet(t)) t = [w[1]!, w[2]!, w[0]!, LAST_WINDOW]
     .find((x) => !quiet(x))!;
   return t;

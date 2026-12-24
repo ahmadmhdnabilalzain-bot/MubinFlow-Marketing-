@@ -604,7 +604,7 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema21"}
           },
-          "roundsSold": {"type": "number", "const": 1},
+          "roundsSold": {"type": "number", "const": 2},
           "exclusions": {
             "type": "string",
             "minLength": 1,

@@ -97,8 +97,13 @@ test('with its Arabic mark the sheet comes before the routes', () => {
   assert.ok(!done.includes('marketing-strategy'));
 });
 
-test('the sold logo route has one revision round', () => {
-  assert.equal(route('logo').rounds, 1);
+test('two rounds on a website or a logo, one on a social piece', () => {
+  for (const id of ['logo', 'website', 'profile']) {
+    assert.equal(route(id).rounds, 2, id);
+  }
+  for (const id of ['content', 'ugc', 'scheduling']) {
+    assert.equal(route(id).rounds, 1, id);
+  }
 });
 
 test('a route that is not yet built is not available', () => {
