@@ -284,3 +284,6 @@ not edited. Faults to mend at source:
   `offline-and-earned-media.md` in `skills/marketing-strategist/` to check.
 - Same file MS02: names "engine market-sizing figures tests" though its own
   Gap says they do not exist. Code or the line to be settled by the lead.
+- docs/standards/skill-matrix-operations-manager.md OM06: "a new person or
+  agent". Now a fresh agent. Why: 4er. Packs: `vendors-freelancers.md` and
+  the freelancer lines in `skills/operations-manager/uae.md` to check.
