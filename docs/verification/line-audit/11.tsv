@@ -3,3 +3,14 @@ docs/standards/external-skills.md	49	1a85af7e8e22	-	0	Governs importing public s
 docs/standards/fixture-clients.md	130	b36216945ecb	-	0	Gives the four invented clients' figures for examples and sums
 docs/standards/hand-offs.md	388	be5fd2304160	601d0aff27c0	4	Decides who signs off, releases, and what never happens automatically
 docs/standards/judge-standards.md	2872	d696adc2f9d9	-	10, report only (generated)	Scores every piece: floor guidelines, rubric weights and references per kind
+docs/standards/knowledge-pack.md	301	419c90f1b36b	d42e98a9f90b	2	Sets how every pack is built, sourced, evaluated and accepted
+docs/standards/logo-bans.md	377	54d96d54cb87	937fabce90bd	3 (1 reported)	Blacklists 150 logo faults that designers and judges must refuse
+docs/standards/product-policy.md	296	9fd2f012b39f	-	3, report only (generated)	Says which agents act alone, standing, or need a person
+docs/standards/product-policy-2.md	287	3d97e92308c4	-	2, report only (generated)	Gives release classes for strategy, ops, social, performance, SEO
+docs/standards/product-policy-3.md	288	f7de44994260	-	1, report only (generated)	Gives release classes for PPC, tests, CRM, web, logo
+docs/standards/product-policy-4.md	289	fc85ddcd23a2	-	2, report only (generated)	Lists standing releases and actions never done automatically
+docs/standards/product-policy-5.md	289	3afb5cd20b24	-	4, report only (generated)	Defines client settings, screens, services and conditional needs
+docs/standards/product-policy-6.md	286	771fdcc0eaf8	-	1, report only (generated)	Lists which documents each document needs, by condition
+docs/standards/product-policy-7.md	283	4a211cc63f2c	-	0 (generated)	Lists conditions and lifecycle of client documents and releases
+docs/standards/product-policy-8.md	288	c625f8329739	-	2, report only (generated)	Lists lifecycle rows: cadence, approval, screen, needs
+docs/standards/product-policy-9.md	132	d349cbdced25	-	1, report only (generated)	Lists lifecycle rows for website, agency and logo documents

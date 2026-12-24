@@ -231,6 +231,7 @@ never links into another role pack: name the artifact id instead.
 - `video-production`: short-form video and photography production.
 - `industry-playbooks`: what works by UAE business sector.
 - `ai-search`: how AI assistants find, read and cite a company.
+- Any other pack marked `shared` in `org/packs.json`.
 
 ## 9. How to work
 
@@ -272,8 +273,8 @@ Rules of the road:
 - If a constraint here or in your brief is impossible, or two of them
   conflict, stop and report it instead of working around it.
 - At 90 minutes push and send the lead one progress line. If the pack
-  is incomplete, keep going until it is complete, up to 150 minutes in
-  total; then push what you have and report.
+  is incomplete, keep going until it is complete: no clock closes a
+  unit (`LEDGER.md` 5ae). Push as you go and report where you are.
 
 ## 10. Your report
 
