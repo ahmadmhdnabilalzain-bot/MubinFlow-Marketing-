@@ -1001,6 +1001,15 @@
           "line": 84,
           "says": "film voice in Gulf",
           "becomes": "state client asked, or MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/",
+            "arabic-keywords-hashtags-handles.md"
+          ],
+          "line": 51,
+          "says": "Gulf speech is the social keyword register",
+          "becomes": "MSA unless client asks"
         }
       ]
     },
@@ -1219,6 +1228,26 @@
           "line": 45,
           "says": "masculine singular as mixed-audience default",
           "becomes": "point to the correction"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/gender-and-address.md"
+          ],
+          "line": 22,
+          "says": [
+            "masculine singular third choice for mixed audience"
+          ],
+          "becomes": "one order"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/gender-and-address.md"
+          ],
+          "line": 17,
+          "says": [
+            "noun forms are first choice for mixed audience"
+          ],
+          "becomes": "stands"
         }
       ]
     },
@@ -1379,6 +1408,108 @@
         }
       ],
       "recommendation": "Apply 2-4 words to every printed ad headline."
+    },
+    {
+      "id": "arabic-needs-a-person",
+      "question": [
+        "May a pack ask for a person to write or confirm",
+        "Arabic?"
+      ],
+      "answer": [
+        "No agency step waits for a person: Arabic goes",
+        "through the gate."
+      ],
+      "condition": [
+        "A client may still confirm its own names and approve",
+        "its copy."
+      ],
+      "authority": "LEDGER.md 4me (owner: no human Arabic reviewer)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/SKILL.md",
+          "line": 90,
+          "says": "risk is never handed to a person",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/machine-and-translated-arabic.md"
+          ],
+          "line": 264,
+          "says": "a headline is transcreated by a person",
+          "becomes": "fresh-write plus the gate"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/transliteration-of-names.md"
+          ],
+          "line": 124,
+          "says": "voice reading confirmed by a person",
+          "becomes": "client or gate confirms"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/diacritics.md"
+          ],
+          "line": 73,
+          "says": [
+            "a mark is settled by read-back and a listener"
+          ],
+          "becomes": "gate read-back"
+        }
+      ]
+    },
+    {
+      "id": "arabic-width-growth",
+      "question": "How much longer does Arabic run than English?",
+      "answer": [
+        "No fixed figure: set the real string and check it on",
+        "a phone."
+      ],
+      "condition": [
+        "Short interface strings can grow far more than long",
+        "ones."
+      ],
+      "authority": [
+        "skills/arabic-editor/frameworks/arabic-web-typography.md",
+        "(judgment)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/arabic-web-typography.md"
+          ],
+          "line": 88,
+          "says": "no formula gives the margin",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/copywriter/library/l8/brochure-deck-packaging.md"
+          ],
+          "line": 29,
+          "says": "about 20 to 30 per cent wider",
+          "becomes": "say: set real text and measure"
+        },
+        {
+          "file": [
+            "skills/copywriter/playbooks/arabic-copy-and-transcreation.md"
+          ],
+          "line": 39,
+          "says": [
+            "short strings 200-300 per cent, long about 130"
+          ],
+          "becomes": [
+            "keep, as a source figure for interface strings"
+          ]
+        }
+      ]
     }
   ]
 }
