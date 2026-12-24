@@ -404,3 +404,6 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   another article 26.
 - skills/social-media-manager/uae.md: 303 lines failed the pack length
   check; paragraphs rewrapped to 300, no words changed.
+
+- `skills/sound-designer/owner-terms.md` line 18: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

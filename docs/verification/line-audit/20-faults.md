@@ -383,3 +383,6 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/copywriter/playbooks/video-and-reel-scripts.md` line 48. Said:
   "never above 3 in a line". Now: "never above it in a line".
   Why: the script check holds one line to 2.5 words a second.
+
+- `skills/copywriter/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

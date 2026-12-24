@@ -339,3 +339,6 @@ Line numbers are those of the text as read.
   date; now 11.5 million, October 2026 [S42].
 - skills/seo-specialist/uae.md: re-read list said 23.0 million connections for
   end 2025; now 24.9 million, October 2026 [S42].
+
+- `skills/seo-specialist/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

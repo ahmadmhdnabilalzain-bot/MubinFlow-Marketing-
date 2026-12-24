@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-128 commits touched the pool's map, scope, cards or door in the last day:
+129 commits touched the pool's map, scope, cards or door in the last day:
+- Rule hunt, websites: mend header, card, depth and drop wording
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 - LEDGER 5cb: an entered opening ends on the product's own full page
@@ -18,14 +19,13 @@ token is counted as four characters unless a line says it was measured.
 - Joins: checks settled, whole cards for 5br to 5bw
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
-- Regenerate after the merge
 
-Ingest journal: 4399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4403 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5011 sources, 28713 KB.
+5011 sources, 28712 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -33,8 +33,8 @@ Ingest journal: 4399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | craft | 1723 | 10980 KB |
 | taste | 91 | 276 KB |
 | studies | 2822 | 15272 KB |
-| review-bar | 283 | 1484 KB |
-| order-steps | 61 | 422 KB |
+| review-bar | 283 | 1485 KB |
+| order-steps | 61 | 420 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,7 +45,7 @@ Ingest journal: 4399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
+1792 sources (10639 KB) are common to every service and copied into this one;
 2412 (12639 KB) are shared with some services; 807 (5434 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -59,18 +59,18 @@ service's own.
 The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 309 cards of 214 owner rules (30781 characters) bind this service;
+Rule cards: 305 cards of 214 owner rules (29271 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121201 |
-| review | 300 KB | 76684 |
-| plan | 260 KB | 66465 |
-| study | 619 KB | 158564 |
-| all | 252 KB | 64549 |
+| make | 473 KB | 121203 |
+| review | 300 KB | 76686 |
+| plan | 260 KB | 66467 |
+| study | 619 KB | 158566 |
+| all | 252 KB | 64550 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415493 | 103873 |
+| stable door prefix (cached) | 413958 | 103490 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
