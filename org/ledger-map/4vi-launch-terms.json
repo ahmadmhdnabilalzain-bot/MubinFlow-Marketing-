@@ -1629,6 +1629,6 @@
   "evidence": [
    "packages/runner/src/tool-rules.ts"
   ],
-  "why": "the interview holds tools to look; the method and the missing tools are being built"
+  "why": "interview holds look-up tools; method, missing tools being built"
  }
 ]
