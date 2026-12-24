@@ -340,6 +340,12 @@
 "line": 19,
 "says": "five",
 "becomes": "holds"
+},
+{
+"file": "skills/logo-designer/checklists/pre-handoff.md",
+"line": 17,
+"says": "The concept list holds 8 to 12 lines; three were built.",
+"becomes": "Five were built (4hm)."
 }
 ]
 },
@@ -659,6 +665,24 @@
 "line": 108,
 "says": "gate refuses a third colour",
 "becomes": "allow an existing brand logo colours"
+},
+{
+"file": "skills/logo-designer/frameworks/marks-that-scale.md",
+"line": 59,
+"says": "A livery takes two or three flat colours.",
+"becomes": [
+"Two at most (logo bans 58), unless the client brand already",
+"owns a third."
+]
+},
+{
+"file": "skills/logo-designer/frameworks/logo-system.md",
+"line": 55,
+"says": [
+"Four colour roles: primary, dark, light and at most one",
+"accent."
+],
+"becomes": "Say that roles are not marks: a mark uses two at most."
 }
 ],
 "ownerDecides": [
@@ -743,6 +767,15 @@
 "line": 31,
 "says": "vendor tables",
 "becomes": "holds"
+},
+{
+"file": "skills/logo-designer/scripts/mark-checks.mjs",
+"line": 35,
+"says": "The letter-height check defaults to 4 mm per metre.",
+"becomes": [
+"The default follows the answer for each surface, or the",
+"surface is named."
+]
 }
 ]
 },
@@ -884,14 +917,15 @@
 {
 "question": "How long are the logo guidelines in the logo package?",
 "answer": [
-"A short guide from guide.html: four pages (mark, clear space,",
-"colour, do and do not), including colour codes and fonts."
+"Four to eight pages, set by the client uses: four for one",
+"designer or printer, eight where there is an app, a sign and",
+"print."
 ],
-"condition": [
-"Longer sets are a new order or for clients with apps and",
-"signs."
+"condition": "A longer brand guidelines document is a new order.",
+"authority": [
+"Logo pack short-guidelines and its pre-hand-off check; logo",
+"bans 119 asks do and do-not rules"
 ],
-"authority": "short-guidelines; logo bans 119 asks do and do-not rules",
 "date": "2026-12-20",
 "places": [
 {
@@ -904,7 +938,13 @@
 "file": "skills/logo-designer/playbooks/short-guidelines.md",
 "line": 73,
 "says": "four pages",
-"becomes": "holds"
+"becomes": "No change."
+},
+{
+"file": "skills/logo-designer/checklists/pre-handoff.md",
+"line": 60,
+"says": "The short guidelines run four to eight pages.",
+"becomes": "No change."
 }
 ]
 },
@@ -1096,6 +1136,15 @@
 "line": 29,
 "says": "SVG, EPS, PDF",
 "becomes": "holds"
+},
+{
+"file": "skills/logo-designer/frameworks/file-matrix.md",
+"line": 107,
+"says": "Worked case: EPS not included, use the PDF master.",
+"becomes": [
+"The kit writes EPS; the case names a format that is in fact",
+"absent."
+]
 }
 ]
 },
@@ -1132,6 +1181,15 @@
 "line": 26,
 "says": "1 to 1.25 px",
 "becomes": "holds"
+},
+{
+"file": "skills/logo-designer/library/j6/brand-elements.md",
+"line": 95,
+"says": "Brand menu icon set: 2 px stroke on a 24 px keyline.",
+"becomes": [
+"Say this is a printed or brand icon set; screen UI icons are 1",
+"to 1.25 px."
+]
 }
 ]
 },
@@ -1156,6 +1214,155 @@
 "line": 25,
 "says": "0.3 mm floor",
 "becomes": "holds"
+},
+{
+"file": "skills/logo-designer/frameworks/marks-for-making.md",
+"line": 100,
+"says": "Foil line at least 0.34 mm, against a maker floor of 0.3 mm.",
+"becomes": "Same floor, and the maker figure governs."
+}
+]
+},
+{
+"question": "What is the smallest width of a full lockup on screen?",
+"answer": [
+"The minimum the identity decision declares, never under 80 px;",
+"the brand kit default is 96 px."
+],
+"condition": "A compact or small form is used below it.",
+"authority": [
+"LEDGER 4ta item 106 (marks tested at 16 and 32 px); the brand",
+"kit default in code"
+],
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/logo-designer/frameworks/marks-that-scale.md",
+"line": 39,
+"says": "Screen 80 px wide for the full lockup.",
+"becomes": "State the kit default of 96 px and 80 px as the floor."
+},
+{
+"file": "skills/logo-designer/frameworks/bilingual-lockup-small.md",
+"line": 9,
+"says": "80 px wide is the test width.",
+"becomes": "Keep 80 px as the hardest test, below the declared minimum."
+},
+{
+"file": "tools/lib/logo-kit.mjs",
+"line": 71,
+"says": "The default minimum size on screen is 96 px.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": [
+"May a picture from an image generator be used as a reference",
+"for a logo?"
+],
+"answer": [
+"No. It is not traced, refined, fed to a model or kept as a",
+"mood picture. Ask the client in words what they like in it and",
+"draw from the idea."
+],
+"condition": "A mock-up scene may hold the finished drawn vector.",
+"authority": [
+"Owner ruling that no image model touches a logo (4r, 4k, 4mn);",
+"logo rights-and-fonts"
+],
+"date": "2026-12-19",
+"places": [
+{
+"file": "skills/logo-designer/playbooks/open-the-job.md",
+"line": 89,
+"says": [
+"A generated picture may be a mood reference once rights are",
+"confirmed."
+],
+"becomes": "Not a reference; take the client wishes in words."
+},
+{
+"file": "skills/logo-designer/frameworks/rights-and-fonts.md",
+"line": 20,
+"says": "Declined, with no offer to take the picture back as reference.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "Does a design test recruit real people?",
+"answer": [
+"No. Tests are automated render-and-read runs. A survey or",
+"customer sample is a client step or an owner decision, never",
+"run by the agent."
+],
+"condition": "The client may run its own customer test and send the result.",
+"authority": [
+"Logo test-sheet playbook; the owner rule that contacting real",
+"people is an owner decision"
+],
+"date": "2026-12-24",
+"places": [
+{
+"file": "skills/logo-designer/playbooks/size-test-sheet.md",
+"line": 89,
+"says": "No person is recruited: no sample, readers or survey.",
+"becomes": "No change."
+},
+{
+"file": "skills/logo-designer/library/j6/refresh-or-replace.md",
+"line": 32,
+"says": "Test recognition with 5 to 10 real customers.",
+"becomes": "Say the client runs it, or write not tested."
+},
+{
+"file": "skills/logo-designer/library/j6/run-a-refresh-audit.md",
+"line": 18,
+"says": "Test with 5 to 10 real customers, a client step.",
+"becomes": "No change."
+},
+{
+"file": "skills/logo-designer/library/j6/semiotics.md",
+"line": 79,
+"says": "Ask three people outside the team what it means.",
+"becomes": "Use automated cold readers."
+},
+{
+"file": "skills/logo-designer/library/j6/mascots.md",
+"line": 84,
+"says": "Silhouette named by 5 of 5 test readers.",
+"becomes": "Say 5 of 5 automated reads."
+}
+]
+},
+{
+"question": "Does a design scope or audit name a price or a fee?",
+"answer": [
+"No. Pricing is parked: no figure, fee model or quote is",
+"written by anyone in a design job."
+],
+"condition": "The scope line still lists routes, rounds, files and rights.",
+"authority": "Owner, LEDGER 4qq, 4qy",
+"date": "2026-12-19",
+"places": [
+{
+"file": "skills/logo-designer/library/j6/refresh-or-replace.md",
+"line": 68,
+"says": "List every place before the quote, and price the swap.",
+"becomes": "List the places; name no price."
+},
+{
+"file": "skills/logo-designer/library/j6/run-a-refresh-audit.md",
+"line": 7,
+"says": "Hand in a scope line for the fee.",
+"becomes": "A scope line, no fee."
+},
+{
+"file": "skills/logo-designer/library/j6/fees.md",
+"line": 3,
+"says": "Names no price; pricing is parked.",
+"becomes": "No change."
 }
 ]
 }
