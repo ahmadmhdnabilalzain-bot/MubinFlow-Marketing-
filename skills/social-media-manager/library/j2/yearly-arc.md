@@ -14,7 +14,8 @@ from the pack's UAE calendar files on the day; they move each year.
 ## Always-on and burst [judgment]
 
 - **Always-on**: a steady base (the content package, 16 or 30 pieces a
-  month; with ads management, replies and a retargeting floor). It keeps memory and search alive.
+  month; with ads management, replies and a retargeting floor). It keeps
+  memory and search alive.
 - **Burst**: a dated push (launch, Ramadan, Eid, National Day, an event) with
   extra paid reach for 2 to 6 weeks; the package count stays.
 

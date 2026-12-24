@@ -80,8 +80,7 @@ approved offers and events, `copy-deliverable` and
 
 A package client buys a monthly count (LEDGER 4uk), and the calendar
 fills it exactly. Never plan more than the account's sizing gives. Plan
-the 30-piece month once; package 1 is a subset of its rows, never
-planned again.
+the package ordered, once (16 or 30 pieces).
 
 | Package | Static | Carousels | Motion | Cinematic | A month |
 |---|---|---|---|---|---|
