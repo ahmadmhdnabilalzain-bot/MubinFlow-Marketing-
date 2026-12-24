@@ -16905,6 +16905,22 @@
    ]
   },
   {
+   "id": "org/settled/ANSWERS.md",
+   "rules": 106,
+   "kinds": "all",
+   "words": [
+    "- **How fast may a TikTok budget rise?** At most 20 per ",
+    "cent, not more often ⏎ place named, as a sanity or ",
+    "planning check; never a target or quote. Client"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/README.md",
    "rules": 7,
    "kinds": "all",
@@ -16937,7 +16953,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 47,
+   "rules": 56,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17090,7 +17106,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 35,
+   "rules": 40,
    "kinds": "all",
    "words": [
     "\"At most 7 words. A platform's own character field\", ⏎ ",
@@ -60810,6 +60826,21 @@
    ]
   },
   {
+   "id": "skills/creative-director/library/ambition/three-lenses.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Do not name the lenses in client work; it is the work ",
+    "that shows them."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/creative-director/library/j1/brief-a-craft-direction.md",
    "rules": 10,
    "kinds": "all",
@@ -71744,7 +71775,7 @@
     "skills/generation-specialist/frameworks/makers-picture-n",
     "ano-banana.md"
    ],
-   "rules": 6,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "advice is Google's guide [S3]. A fact the pages do not ",
@@ -100917,6 +100948,22 @@
     "5. **Second source**: a thin series is never one of the ",
     "two kinds of ⏎ source. It may be a sign; the second kind ",
     "must be posts or a list"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/trend-analyst/frameworks/outlier-study.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "2. Keep a post only if it clears both bars: well above its ",
+    "own median, ⏎ product, words and footage. Never reuse ",
+    "another account's footage,"
    ],
    "check": "review",
    "reasonKey": "guidance",
