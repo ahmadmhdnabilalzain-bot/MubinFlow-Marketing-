@@ -880,8 +880,8 @@ For every task:
   - released: no, this kind of document is never released
 - `performance-report`: Weekly internal performance analysis
   - stage optimisation; cadence weekly
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `quality-reviewer`, `arabic-editor`
+  - signed off by: `account-manager`
   - client approval: none
   - needs first when the client runs that channel: `paid-report` (signed-off)
   - needs first when the client runs that channel: `social-report` (draft)
@@ -928,7 +928,7 @@ For every task:
   `experiment-plan`, `landing-page-build`, `qa-report`, `website-build`,
   `website-launch`, `lifecycle-map`, `social-report`, `ranking-report`,
   `paid-report`, `lifecycle-report`, `sop`, `meeting-notes`.
-- You review: `campaign-build`, `paid-report`.
+- You review: `campaign-build`, `social-report`, `paid-report`.
 - You sign off: none.
 - You approve: none.
 
@@ -963,6 +963,8 @@ None.
 
 - `campaign-build` (you review): maker `ppc-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
+- `social-report` (you review): maker `social-media-manager`; signer
+  `account-manager`; signer's manager `managing-director`
 - `paid-report` (you review): maker `ppc-specialist`; signer `performance-lead`;
   signer's manager `managing-director`
 

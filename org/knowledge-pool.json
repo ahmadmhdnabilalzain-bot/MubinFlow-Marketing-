@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15667899
+   "bytes": 15667939
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11196371
+   "bytes": 11196384
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12875011
+   "bytes": 12874973
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13838760
+   "bytes": 13838766
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11250904
+   "bytes": 11251265
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,11 +848,11 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512225
+   "bytes": 10512269
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568702
+   "bytes": 6568970
   },
   "social-campaigns/craft": {
    "files": 1693,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430478
+   "bytes": 430579
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5426154
+   "bytes": 5426116
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4489086
+   "bytes": 4489177
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1525487
+   "bytes": 1525777
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1409467
+   "bytes": 1409757
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1512894
+   "bytes": 1513184
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1456059
+   "bytes": 1456349
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1559809
+   "bytes": 1560099
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1485701
+   "bytes": 1485991
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -17699,9 +17699,9 @@
      "engagement-log.md": [
       "Template: engagement-log",
       "Produced by you on every shift and closed each...",
-      "aaf6f8beb68a425e",
+      "339dcb488ce19bab",
       "studies",
-      3018
+      3062
      ]
     },
     "tools.md": [
@@ -19889,37 +19889,37 @@
      "fit-to-budget-bakehouse.md": [
       "Fit to a budget: Sidr Bakehouse",
       "Client: Sidr Bakehouse (fictional). Card read 2...",
-      "da304cc2b19b2ef9",
+      "0e12dfd73598b349",
       "studies",
-      3373
+      3325
      ],
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
       "Client: Sahil Surf School (fictional). Card rea...",
-      "4d24efa1ba4abae2",
+      "4a448a3121802f2a",
       "studies",
-      3227
+      3231
      ],
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "6900dc63e84a984c",
+      "a2059a741e8c8d6e",
       "studies",
-      2449
+      2450
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "b6aaf27e1dcf99f4",
+      "61128c42b42df7b2",
       "studies",
-      2449
+      2450
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "bd89389d57ee4b0b",
+      "0ed1974a1eb9bd88",
       "studies",
-      2433
+      2436
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
@@ -19945,9 +19945,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "d8990328f8dd69f4",
+      "334b2efac81a78a0",
       "studies",
-      3049
+      3054
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -24922,9 +24922,9 @@
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "4443fda4e0438e7c",
+      "6a495503de3a329f",
       "studies",
-      5602
+      5566
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -26313,9 +26313,9 @@
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
       "The five approved concepts of `website-concept`...",
-      "fba9339c0c94d85e",
+      "a7be04af8f41fcec",
       "studies",
-      5672
+      5682
      ],
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
@@ -29770,9 +29770,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "187ea687637846c1",
+      "a443e2fdc8614aba",
       "studies",
-      5991
+      6033
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -30365,16 +30365,16 @@
      "proposal-draft.md": [
       "Template: proposal draft",
       "Artifact `proposal-draft`. Producer: Managing D...",
-      "07714607d17cd663",
+      "e4dc6e2f28c954d7",
       "order-steps",
-      1905
+      1949
      ],
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "2eb128d97c41cd9a",
+      "98716fc04c45cf55",
       "order-steps",
-      5143
+      5200
      ]
     },
     "tools.md": [
@@ -31216,9 +31216,9 @@
      "performance-report.md": [
       "Template: performance-report",
       "Produced by the Marketing Analyst, every week,...",
-      "6eb524e89a02eb49",
+      "9f8b9d0ba304db66",
       "craft",
-      2120
+      2164
      ]
     },
     "tools.md": [
@@ -36790,11 +36790,11 @@
       2301
      ],
      "maktab-website-launch.md": [
-      "Website launch: go-live sign-off and client app...",
+      "Website hand-over: release zip, guide and clien...",
       "and English pages.",
-      "c31e8456b3ac0dff",
+      "217806f78ecf1dfb",
       "studies",
-      1764
+      1769
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -37359,9 +37359,9 @@
      "service-update.md": [
       "Template: service-update",
       "Artifact id `service-update`. Producer: Project...",
-      "9531ac0d7ed3aae4",
+      "ee4baf998dfb4624",
       "craft",
-      1346
+      1390
      ],
      "status-report.md": [
       "Template: status-report",
@@ -37380,9 +37380,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "970424631fd28a17",
+      "082abadc47b51b1c",
       "craft",
-      2462
+      2467
      ]
     },
     "tools.md": [
@@ -37505,9 +37505,9 @@
      "daleel-film-audit.md": [
       "Film review",
       "checksum recorded; signed `rough-cut` v1 and th...",
-      "7c1f08e863219483",
+      "1a90655a1b5398d8",
       "review-bar",
-      4031
+      3993
      ],
      "daleel-picture-attempt.md": [
       "Attempt review",
@@ -37518,8 +37518,8 @@
      ],
      "disclosure-record-film.md": [
       "Disclosure record: Daleel Home Care, the first...",
-      "Daleel Home Care (fictional), a 24-second bilin...",
-      "2f8050bd88ca20d6",
+      "Daleel Home Care (fictional), a 36-second bilin...",
+      "0c78f08a50c7e70b",
       "review-bar",
       4280
      ],
@@ -37532,10 +37532,10 @@
      ],
      "disclosure-record-voice.md": [
       "Disclosure record: Sahaab, your first visit (`d...",
-      "Sahaab Skin Clinic (fictional), a 20-second Ree...",
-      "01038a060eb0539e",
+      "Sahaab Skin Clinic (fictional), a 30-second ree...",
+      "6a52aa045b24dacc",
       "review-bar",
-      3586
+      3582
      ],
      "hayat-routes-review.md": [
       "Example: Hayat Bakeries, three logo routes",
@@ -37752,9 +37752,9 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "2d0086b2218adb29",
+      "1d56933276645dc2",
       "review-bar",
-      5083
+      5415
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -38422,10 +38422,10 @@
      ],
      "rimal-change-set.md": [
       "On-page and technical changes to implement (`se...",
-      "Whole Bean Coffee UAE | Rimal Roastery\"; clust...",
-      "5353760c744d9e88",
+      "themselves; we never hold a password.",
+      "a4d26115bbaaa7f6",
       "studies",
-      4720
+      4798
      ],
      "sahaab-keyword-map.md": [
       "Keyword clusters mapped to pages (`keyword-map`)",
@@ -39279,9 +39279,9 @@
      "seo-change-set.md": [
       "Template: seo-change-set",
       "Artifact `seo-change-set`: on-page and technica...",
-      "6119d184313f3bf5",
+      "3bfe129321e370de",
       "craft",
-      3933
+      4201
      ]
     },
     "tools.md": [
@@ -40570,9 +40570,9 @@
      "social-report.md": [
       "Template: social-report",
       "Produced by you weekly as the internal read; no...",
-      "9b9abb82ccc9ed3a",
+      "96dabaa15c127992",
       "craft",
-      2492
+      2536
      ],
      "video-brief.md": [
       "Template: video-brief",
@@ -40667,9 +40667,9 @@
      "sound-pass-rimal-film.md": [
       "Sound pass (`sound-pass`)",
       "off, voice, effects and music assets accepted);...",
-      "8d86736279f1ce21",
+      "42c4cb88d21e1c99",
       "studies",
-      6083
+      6058
      ],
      "worked-decisions.md": [
       "Worked decisions",

@@ -18,8 +18,7 @@
 
 ## Summary
 - Piece id: c0310
-- Job: a 22-second teaser (a teaser keeps its own length) on the first
-  consultation, for Instagram Reels
+- Job: a 33-second reel on the first consultation, for Instagram Reels
   in Arabic and English; no treatment is shown and no result is claimed.
 - Leading piece: no
 
@@ -37,23 +36,23 @@ The case is in the `creative-brief`; this document adds its own part.
 
 - D1: sah_c0310_vid_9x16_ar_v2.mp4; Instagram Reels, vertical short;
   right size per platform-specs, delivery-ceilings (row: vertical
-  short); 1080 x 1920; 22.0 s; 24 fps; -14.2 LUFS, -1.6 dBTP; 20800 KB.
+  short); 1080 x 1920; 33.0 s; 24 fps; -14.2 LUFS, -1.6 dBTP; 31200 KB.
 - D2: sah_c0310_vid_9x16_en_v2.mp4; Instagram Reels, vertical short;
   right size per platform-specs, delivery-ceilings (row: vertical
-  short); 1080 x 1920; 22.0 s; 24 fps; -14.1 LUFS, -1.5 dBTP; 20900 KB.
+  short); 1080 x 1920; 33.0 s; 24 fps; -14.1 LUFS, -1.5 dBTP; 31350 KB.
 
 Versions and covers:
 | Destination id | Cut from | Length | Cover |
 |---|---|---|---|
-| D1 | master, lock list v1 | 22.0 s | s01 frame 30 |
-| D2 | master, English titles | 22.0 s | s01 frame 30 |
+| D1 | master, lock list v1 | 33.0 s | s01 frame 30 |
+| D2 | master, English titles | 33.0 s | s01 frame 30 |
 
 The covers carry no outcome claim and no face.
 
 ## Check report
 
 - Item 22: input 2; automated check. Evidence: the line "consultation
-  with a licensed doctor" at frames 480 to 528; the regulator's wording
+  with a licensed doctor" at frames 720 to 768; the regulator's wording
   is checked by `compliance` and the medical director.
 - Item 33: input 2; pass. Evidence: claims on screen equal the claims log
   of the `copy-deliverable` v2 as strings.
@@ -74,7 +73,7 @@ The covers carry no outcome claim and no face.
 - Lines:
   - hook, 7. A question on screen at frame 10 and a door opening.
   - story, 7. First visit, in order, nothing claimed.
-  - pacing, 7. Steady, shots of 72 to 108 frames, no ramps.
+  - pacing, 7. Steady, shots of 72 to 120 frames, no ramps.
   - clarity, 8. One message, one call to action.
   - picture, 7. Two faults cut out; none shown.
   - colour, 7. Warm, skin tones inside the line.
@@ -101,7 +100,7 @@ The covers carry no outcome claim and no face.
 
 | Part | Provider | Model | Step |
 |---|---|---|---|
-| Shots s01 to s05 | video-provider-a | video-model-1 | shots |
+| Shots s01 to s07 | video-provider-a | video-model-1 | shots |
 | Voice | voice-provider-a | voice-model-1 | voice-ar |
 | Music bed | music-provider-a | music-model-1 | music-bed |
 

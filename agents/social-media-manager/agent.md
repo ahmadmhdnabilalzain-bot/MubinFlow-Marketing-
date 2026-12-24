@@ -902,8 +902,8 @@ For every task:
   - released: no, this kind of document is never released
 - `social-report`: Weekly social performance report
   - stage reporting; cadence weekly
-  - reviewed by: none
-  - signed off by: none
+  - reviewed by: `marketing-analyst`, `arabic-editor`
+  - signed off by: `account-manager`
   - client approval: none
   - needs first: `publishing-log` (draft); `measurement-plan` (signed-off)
   - needs first when the order has the ads service, which replies:

@@ -24,7 +24,7 @@ Ingest journal: 314 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2105 sources, 12702 KB.
+2105 sources, 12703 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 303 KB | 77508 |
 | review | 218 KB | 55865 |
 | plan | 182 KB | 46482 |
-| study | 287 KB | 73436 |
+| study | 287 KB | 73433 |
 | all | 179 KB | 45796 |
 
 - make opens: rules, craft, taste

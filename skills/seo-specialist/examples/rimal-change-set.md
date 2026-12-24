@@ -14,7 +14,8 @@
 - Classes: content, template, robots, indexing
 - Answers: F-03, F-05, K-02, K-05
 - Planned launch: 2026-12-14
-- Applied by: `web-developer`
+- Applied by: `web-developer`, through a connection the client made
+  themselves; we never hold a password.
 - Test or rollout: test
 
 ## Changes

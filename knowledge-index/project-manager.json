@@ -256,11 +256,11 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"8b1705cb64",
+   "hash":"e4c2a6f70c",
    "tags":[
-   "client","maktab","guide","live","pages","approval","events","owner"
+   "client","guide","maktab","live","pages","approval","events","owner"
   ],"sections":[
-   [1,1,"Website launch: go-live sign-off and client approval (w…"],
+   [1,1,"Website hand-over: release zip, guide and client approv…"],
    [10,2,"Go-live"],
    [18,2,"Signed versions"],
    [23,2,"Checklist"],
@@ -1443,10 +1443,10 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"044ab5dc79",
+   "hash":"92f4213b25",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
-   "least"
+   "account-manager"
   ],"sections":[
    [1,1,"Template: service-update"]
   ]},
@@ -1469,7 +1469,7 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"e5005e0467",
+   "hash":"dc02d7d701",
    "tags":[
    "yyyy-mm-dd","client","check","approval","guide","live","releases",
    "times"

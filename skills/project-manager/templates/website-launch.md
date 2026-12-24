@@ -7,7 +7,7 @@ their own host, and we answer questions in the chat. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
 ```
-# Website launch: go-live sign-off and client approval (`website-launch`)
+# Website hand-over: release zip, guide and client approval (`website-launch`)
 
 - Client: client name
 - Version: v<n> (a whole number), YYYY-MM-DD

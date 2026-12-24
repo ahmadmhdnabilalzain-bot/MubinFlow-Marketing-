@@ -849,7 +849,7 @@ For every task:
 
 - You consume: `client-brief`, `project-plan`, `usage-report`, `sop`,
   `service-plan`, `meeting-notes`.
-- You review: none.
+- You review: `proposal`.
 - You sign off: none.
 - You approve: none.
 
@@ -875,7 +875,8 @@ None.
 
 ### Artifacts you review or sign
 
-You review or sign none.
+- `proposal` (you review): maker `managing-director`; signer `account-manager`;
+  signer's manager `managing-director`
 
 ### Classes of other roles
 

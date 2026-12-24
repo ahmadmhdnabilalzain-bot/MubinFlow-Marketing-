@@ -140,7 +140,7 @@
   ]},
   {"file":
    "fit-to-budget-bakehouse.md",
-   "hash":"f694595d93",
+   "hash":"11c9338a5b",
    "tags":[
    "film","method","costed","voice","brief","budget","carousels","client"
   ],"sections":[
@@ -155,7 +155,7 @@
   ]},
   {"file":
    "hybrid-shoot-surf.md",
-   "hash":"5854550761",
+   "hash":"ee07c33d86",
    "tags":[
    "films","months","hero","line","shoot","client","costed","talent"
   ],"sections":[
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"0e9365fc73",
+   "hash":"8b861491d9",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -184,7 +184,7 @@
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"5dc18de7e8",
+   "hash":"dc94faf1ff",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -198,7 +198,7 @@
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"2fbca3bb13",
+   "hash":"5644ae5d7a",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -255,9 +255,9 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"84c4dd4817",
+   "hash":"cd4f03aba6",
    "tags":[
-   "periods","films","costed","client","method","lines","three",
+   "periods","films","costed","client","method","three","lines",
    "carousels"
   ],"sections":[
    [1,1,"Three periods: Sadaf Fitness, a new branch"],

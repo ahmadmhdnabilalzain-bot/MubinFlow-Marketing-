@@ -480,22 +480,22 @@
   ]},
   {"file":
    "rimal-change-set.md",
-   "hash":"4874c77c04",
+   "hash":"c2bb0c40d0",
    "tags":[
    "coffee","rimal","roasted","product","title","cr-01","page","answers"
   ],"sections":[
    [1,1,"On-page and technical changes to implement (seo-change-…"],
    [11,2,"Scope and purpose"],
-   [20,2,"Changes"],
-   [30,2,"Strands"],
-   [37,2,"Field changes"],
-   [60,2,"Template rules"],
-   [72,2,"Redirects"],
-   [77,2,"Do not touch"],
-   [80,2,"Checks and rollback"],
-   [87,2,"Measurement"],
-   [98,2,"Open items"],
-   [105,2,"Hand-off"]
+   [21,2,"Changes"],
+   [31,2,"Strands"],
+   [38,2,"Field changes"],
+   [61,2,"Template rules"],
+   [73,2,"Redirects"],
+   [78,2,"Do not touch"],
+   [81,2,"Checks and rollback"],
+   [88,2,"Measurement"],
+   [99,2,"Open items"],
+   [106,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-keyword-map.md",
@@ -2486,9 +2486,9 @@
   ]},
   {"file":
    "seo-change-set.md",
-   "hash":"4593710c5c",
+   "hash":"007a9e4c43",
    "tags":[
-   "change","changes","check","field","line","page","reads","strand"
+   "change","changes","check","client","field","line","page","reads"
   ],"sections":[
    [1,1,"Template: seo-change-set"]
   ]}
