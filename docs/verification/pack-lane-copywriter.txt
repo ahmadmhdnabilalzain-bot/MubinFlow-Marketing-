@@ -193,3 +193,11 @@ templates/website-copy.md | +7 -5 |
   Arabic when asked/register; lengths and timings
 tools.md | +12 -7 | not orderable/not sold; rivals, claims, proof
 uae.md | +21 -14 | meetings, calls, interviews; Arabic when asked/register
+
+Second pass, after ANSWERS.md and the README rulings (merged base):
+claims-and-policy, paid-ad-copy: best/first may stand with logged proof
+seasonal-copy, arabic-craft: no Emirati dialect or generated national dress
+ad-script-shapes: generated music waits for an organisation plan
+copy-deliverable template: no playbook count
+"Advice only" line: email-and-whatsapp, press, crisis, radio, creator,
+  long-form, names, app-store, billboard, email-craft, push, marketplace
