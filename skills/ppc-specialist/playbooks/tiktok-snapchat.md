@@ -25,20 +25,18 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
    allows no manual placements, and cannot mix Spark and non-Spark ads
    [S78]. Use it for stores with a clean pixel; use manual set-up
    when you need placement control.
-4. Spark Ads: use creator or brand posts via authorisation code;
-   default authorisation 365 days [S79]. Agree usage and fee with
-   the creator in writing; a UAE creator who promotes a product needs
-   the National Media Authority advertiser permit, whether the post is
-   paid or not [S819][S820]. Detail in
-   [creator ads](creator-spark-partnership-ads.md) and the permits file
-   of the [compliance pack](../../compliance/SKILL.md).
+4. Spark Ads: use the client's own brand posts via authorisation code;
+   default authorisation 365 days [S79]. Creator posts are advice only,
+   not a service we sell until talent signs up; a UAE creator promoting a
+   product needs the media permit [S819][S820]
+   ([creator ads](creator-spark-partnership-ads.md)).
 5. Events: pixel plus Events API with the same event ID so duplicates
    merge [S80].
 6. Learning: see [bidding](../frameworks/bidding.md) for TikTok's
    volumes. Do not edit in the meantime.
 7. Creative: new hook every 5 to 7 days for small audiences
-   [judgment]; native vertical, sound-on, subtitles in Arabic and
-   English.
+   [judgment]; native vertical, sound-on, subtitles in the language
+   of the ad (English unless the brief asks for Arabic).
 8. Custom audiences need 1,000 matched users [S81].
 
 ## TikTok lead generation
@@ -67,7 +65,7 @@ Setting by setting: [TikTok build](tiktok-campaign-build.md) and
 1. Objectives: awareness and engagement, traffic, leads, app
    promotion, sales [S82].
 2. Budget minimums via the API: an ad squad's daily budget minimum is
-   5 US dollars or the local equivalent (5,000,000 micro units), and a
+   5 units of the account's currency, so AED 5 (5,000,000 micro), and a
    campaign daily budget must be at least a quarter of the sum of its ad
    squads' budgets [S817][S83]. Verify in Ads Manager before quoting.
 3. Pixel plus Conversions API with matching IDs inside 48 hours

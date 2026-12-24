@@ -28,7 +28,7 @@ them in the account before relying on a rule type, since limits change
    that campaign ([guardrails](guardrails.md) rules 2 and 3).
 4. A rule may pause and notify at any level; one that raises spend or
    restarts anything needs the client's standing release "budget and bid
-   limits"; above it a person releases [judgment].
+   limits"; above it the client releases [judgment].
 5. Name each rule with the date, owner and reason; log changes made by
    it in the change log the next morning.
 6. One rule per job; two rules on the same object can fight (one pauses,
@@ -87,7 +87,7 @@ Amounts in AED; replace with the plan's target and cap.
 
 - Condition: cost per qualified lead from the client's sheet, not the
   platform, above 1.3 times the target for 5 days.
-- Action: this needs data outside Meta, so use a report and a person's
+- Action: this needs data outside Meta, so use a report and an agent's
   read, not a rule.
 
 ## Failure modes

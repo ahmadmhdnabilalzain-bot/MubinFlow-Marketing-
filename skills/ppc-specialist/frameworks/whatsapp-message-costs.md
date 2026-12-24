@@ -87,8 +87,9 @@ and the break-even sheet ([break-even](break-even.md)) uses that figure.
 
 ## Rules for the agent
 
-- Reply to every ad click inside the free window by hand or by flow; a
-  slow first reply loses the free window and the lead together
+- The client's team replies to every ad click inside the free window;
+  a slow first reply loses the free window and the lead together. We
+  do not answer the client's chats or send messages for them
   [judgment].
 - Re-engagement after the window closes needs a template and a user who
   opted in; messaging a user who never agreed breaks WhatsApp's rules
@@ -124,7 +125,7 @@ from desktop or web. Each chat gets one reply, one booking template
 reminder all free inside the window, so AED 0. The 20: the reply is a
 service message (free while the number is under 1,000 a month), booking
 and reminder are 2 utility messages each, 20 x 2 x 0.0576 = AED 2.30.
-Add a marketing follow-up to all 100 after the window: 100 x 0.2115 =
-AED 21.15, nine times the whole utility cost, which is why the funnel
-stops at utility unless the client opted the person in for offers
-[S16901][judgment]. A third-party bot would add its own fee.
+A marketing follow-up to all 100 after the window would cost 100 x
+0.2115 = AED 21.15, nine times the whole utility cost; the funnel
+stops at utility, and we send no campaign message [S16901][judgment].
+A third-party bot would add its own fee.
