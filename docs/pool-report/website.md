@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 3700 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3783 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4944 sources, 27767 KB.
+4946 sources, 27777 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1743 | 11114 KB |
+| craft | 1743 | 11120 KB |
 | taste | 95 | 309 KB |
-| studies | 2771 | 14430 KB |
+| studies | 2773 | 14433 KB |
 | review-bar | 242 | 1215 KB |
 | order-steps | 61 | 419 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 3700 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10650 KB) are common to every service and copied into this one;
-2388 (12502 KB) are shared with some services; 760 (4615 KB) are this
+1796 sources (10655 KB) are common to every service and copied into this one;
+2390 (12504 KB) are shared with some services; 760 (4618 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -58,17 +58,17 @@ service's own.
 The door: every call of the service carries 41 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 284 cards of 203 owner rules (28013 characters) bind this service;
+Rule cards: 284 cards of 203 owner rules (27973 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 478 KB | 122458 |
+| make | 478 KB | 122457 |
 | review | 297 KB | 76150 |
 | plan | 262 KB | 67040 |
-| study | 617 KB | 157851 |
+| study | 617 KB | 157919 |
 | all | 254 KB | 65123 |
 
 - make opens: rules, craft, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 414919 | 103730 |
+| stable door prefix (cached) | 414927 | 103732 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

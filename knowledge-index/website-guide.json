@@ -203,7 +203,7 @@
   ]},
   {"file":
    "owner-guide-2.md",
-   "hash":"1f43323e50",
+   "hash":"e9bd9d9ea4",
    "tags":[
    "page","first","never","site","every","words","fine","headline"
   ],"sections":[
@@ -214,20 +214,20 @@
    [66,2,"8. Delivery and hosting"],
    [76,2,"9. Studies and checklists"],
    [88,2,"10. Our own website (mubinflow.ae)"],
-   [104,2,"Sources"]
+   [107,2,"Sources"]
   ]},
   {"file":
    "owner-guide.md",
-   "hash":"40beff67d1",
+   "hash":"0c27604a59",
    "tags":[
-   "site","concept","every","agent","client","design","look","shows"
+   "site","concept","every","agent","client","design","look","website"
   ],"sections":[
    [1,1,"The owner's website guide: all that is in force, part 1"],
    [9,2,"1. The standard"],
    [46,2,"2. Rules the agents follow"],
    [67,2,"3. Intake, money and the order"],
    [99,2,"4. Concepts and pictures"],
-   [125,2,"Sources"]
+   [128,2,"Sources"]
   ]},
   {"file":
    "premium-brand-site.md",

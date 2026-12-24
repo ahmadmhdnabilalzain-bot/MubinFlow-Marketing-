@@ -19,17 +19,17 @@ token is counted as four characters unless a line says it was measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 169 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 170 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2104 sources, 12687 KB.
+2104 sources, 12692 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 207 KB |
-| craft | 964 | 6543 KB |
+| craft | 964 | 6548 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4516 KB |
 | review-bar | 215 | 1147 KB |
@@ -44,7 +44,7 @@ Ingest journal: 169 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10650 KB) are common to every service and copied into this one;
+1796 sources (10655 KB) are common to every service and copied into this one;
 213 (1344 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -58,14 +58,14 @@ own.
 The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 172 cards of 112 owner rules (16580 characters) bind this service;
+Rule cards: 172 cards of 112 owner rules (16540 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78178 |
+| make | 305 KB | 78174 |
 | review | 214 KB | 54743 |
 | plan | 182 KB | 46605 |
 | study | 290 KB | 74220 |
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279678 | 69920 |
+| stable door prefix (cached) | 279638 | 69910 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
