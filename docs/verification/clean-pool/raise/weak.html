@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weak: the snapshot as it came, the usual layout</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:400 16px/1.5 Inter,sans-serif;color:#fff;background:#fff}
+.hero{min-height:78svh;display:grid;place-items:center;text-align:center;
+  padding:24px;background:linear-gradient(rgb(0 0 0/.55),rgb(0 0 0/.55)),
+  url(raw.jpg) center/cover}
+h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin-bottom:12px}
+p{max-width:44ch;margin:0 auto 24px}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;
+  background:#1f7a4d;color:#fff;text-decoration:none;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  padding:32px 48px;color:#222}
+.card{border:1px solid #ddd;border-radius:12px;padding:24px;
+  box-shadow:0 4px 12px rgb(0 0 0/.08)}
+.card h2{font-size:1.125rem;margin-bottom:8px}
+@media (max-width:700px){.cards{grid-template-columns:1fr;padding:24px}}
+</style>
+<section class="hero"><div>
+  <h1>Tank full? Call.</h1>
+  <p>Septic tanks and grease traps emptied in Ras Al Khaimah, day or
+    night.</p>
+  <a class="btn" href="tel:+97100000000">Call now</a>
+</div></section>
+<section class="cards">
+  <div class="card"><h2>Septic tanks</h2><p>Villas and camps.</p></div>
+  <div class="card"><h2>Grease traps</h2><p>Restaurants.</p></div>
+  <div class="card"><h2>Building sites</h2><p>Day and night.</p></div>
+</section></html>

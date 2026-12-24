@@ -9,12 +9,12 @@ A row names a folder and its pages: `blacklist/` colour is
 | what a great site does; the top rules (R) | `standard/` cases-share rules |
 | what is banned (B, C), by subject | `blacklist/` 3d arabic broken colour components drawn first-screen index layout money movement phone pictures process speed surface tools type whole-page words |
 | one site studied; which to open | `cases/` finder and `cases/*.md`, one a site |
-| idea, story, first screen, pages | `concept/` brief concepts grid-and-tools idea index live-or-prepared missing no-case pictures story |
-| layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask enquire film index phone reduced-motion scroll-scene states type walk-in |
-| what a movement feels like | `motion/` arrival by-hand camera index pointer words |
+| idea, story, first screen, pages | `concept/` brief concepts frame grid-and-tools hurry idea index live-or-prepared missing no-case pictures proof story type |
+| layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask enquire film frame index phone reduced-motion review scroll-scene states type walk-in |
+| what a movement feels like | `motion/` arrival at-rest by-hand camera index pointer words |
 | live 3D: light, materials, models, shaders | `3d/` model |
 | films, stills, models made in advance | `blender/` |
-| Nano Banana 3: prompts, edits, people | `pictures/` |
+| Nano Banana 3: prompts, edits, people | `pictures/` client-photos |
 | copywriting, English and Arabic | `words/` |
 | tools, libraries, ready materials | `kit/` |
 | loading, caching, streaming | `speed/` first-content |
@@ -30,5 +30,5 @@ Before it starts, a seat is given every `.md` file of its folders, whole, and
 |---|---|
 | concept | standard, blacklist, concept, motion |
 | design | standard, blacklist, concept, motion, pictures, words |
-| motion | standard, blacklist, motion |
-| build | standard, blacklist, build, motion, 3d, speed |
+| motion | standard, blacklist, concept, motion |
+| build | standard, blacklist, concept, build, motion, 3d, speed |
