@@ -1,12 +1,15 @@
 // The dry run of a website order that chose "3D made in advance": the
 // paid services are stood in at the network (queue.fal.run), everything
-// else is the real road. For the test and the recorded proof.
+// else is the real road. For the test and the recorded proof. The sector
+// guides are the testkit's stand-ins.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { gatedCommand, jobDir, writeCap } from './usage.mjs';
+import { withOrderFile } from './sector-bar-door.mjs';
+import { barAnswer, withSector } from './sector-bar-testkit.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 register();
@@ -18,10 +21,11 @@ export const findBpy = () => [process.env.MUBINFLOW_BPY_PYTHON,
 
 export function orderCtx() {
   const file = path.join(temp(), 'order.json');
-  const order = { job: 'INT-made3d', motion: { motion: 'made-3d' },
+  const order = withSector({ job: 'INT-made3d',
+    motion: { motion: 'made-3d' }, signed: ['website-concept'],
     records: [{ artifact: 'website-design', kind: 'make', design: 'c1',
       richMedia: { routes: [{ kind: 'made-3d', why: 'it shows the work' }],
-        references: ['https://example.com/'] } }] };
+        references: ['https://example.com/'] } }] });
   fs.writeFileSync(file, JSON.stringify(order));
   return { order, file, jobNumber: 'INT-made3d', step: 'website-motion' };
 }
@@ -82,9 +86,12 @@ export async function dryRun(deps) {
   const ask = async (c) => (/Write one scene spec/.test(c.task)
     ? { text: JSON.stringify(scene), costUsd: 0.02 }
     : gatedCommand({ provider: 'anthropic', model: c.model, query: c.task,
-      askStep: c.step, estimateUsd: 0.01 }, async () => ({ ...await loop({
-      ...c, segments: [...String(c.carried).matchAll(/## segment (\S+)/g)]
-        .map((m) => ({ id: m[1] })) }), costUsd: 0.01, units: {} })));
+      askStep: c.step, estimateUsd: 0.01 }, async (k) => {
+      const said = await loop({ ...c, segments: [...String(c.carried)
+        .matchAll(/## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
+      return { ...said, text: said.text + barAnswer(k), costUsd: 0.01,
+        units: {} };
+    }));
   const real = globalThis.fetch;
   const held = process.env.MF_SPEND_ROOT;
   // stand-in charges never go into the repository's spend ledger
@@ -92,8 +99,9 @@ export async function dryRun(deps) {
   globalThis.fetch = falStandIn(python ? meshGlb(python) : Buffer.from('x'),
     calls);
   try {
-    const r = await motionMaker({ ...deps, ask, jobsRoot: root,
-      loopConfig: deps.config })(ctx);
+    // the flow runs every step inside its order file; so does this
+    const r = await withOrderFile(ctx.file, () => motionMaker({ ...deps,
+      ask, jobsRoot: root, loopConfig: deps.config })(ctx));
     // the built folder holds the step's three files
     const build = (made) => {
       const dir = temp();
