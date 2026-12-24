@@ -4,10 +4,11 @@
 // one small costed test take. Capability decides only what a model
 // cannot do (fal's schemas, read 2026-12-18): Muse Video 2.0 is 4 to
 // 30 s, 720p, one first picture and no end frame; Happy Wan goes up to
-// 45 s and 1080p. A 1080p ask never picks a model: the export resizes. Where nothing forces one, Muse is the default, and
-// the film maker refuses a person shot, or a switch off the default,
-// that no result backs (social-genfilm-models.mjs). Pictures are chosen
-// by kind in gen-models.ts, not here.
+// 45 s and 1080p. A 1080p ask never picks a model: the export resizes.
+// Where nothing forces one, Muse is the default, and the film maker
+// refuses a person shot, or a switch off the default, that no result
+// backs (social-genfilm-models.mjs). Pictures are chosen by kind in
+// gen-models.ts, not here.
 import { chooseForShot, type ShotNeedIn, type SwapRecord }
   from "./catalogue-switch";
 

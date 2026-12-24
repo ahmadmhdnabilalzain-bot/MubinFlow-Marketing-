@@ -65,6 +65,10 @@ const rateOf = (file) => {
   return Math.round((num / den) * 1000) / 1000;
 };
 
+/** The last frame shown before `at` seconds, as a picture. */
+const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
+  '-i', file, '-frames:v', '1', out]);
+
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
  * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
  * shot under 24 is refused: no frame is repeated to reach the rate. */
@@ -188,6 +192,7 @@ export async function genFilmPorts(o) {
       { width: 540, height: 960 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
+    frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
     looksReal: looksRealDoor(filmJudges(o)),

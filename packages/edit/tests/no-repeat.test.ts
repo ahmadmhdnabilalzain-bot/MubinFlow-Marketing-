@@ -6,13 +6,13 @@ import { checkRanges } from "../src/render";
 import { rungArgs } from "../src/hls-pack";
 import { timelineSchema } from "../src/timeline";
 
-const info = (fps: number) => new Map([["a", { seconds: 10, video: {
-  width: 640, height: 360, fps, frames: fps * 10 } }]]) as never;
+const info = (fps: number) => new Map([["a", { seconds: 10,
+  video: { width: 640, height: 360, fps, frames: fps * 10 } }]]) as never;
 const tl = (fps: number, clip: object = {}) => timelineSchema.parse({
   canvas: { width: 640, height: 360, fps },
   sources: [{ id: "a", path: "a.mp4" }],
-  tracks: [{ id: "v", kind: "video", items: [{ id: "c", source: "a", in: 0, out: 4,
-    ...clip }] }] });
+  tracks: [{ id: "v", kind: "video",
+    items: [{ id: "c", source: "a", in: 0, out: 4, ...clip }] }] });
 const why = (fps: number, src: number, clip: object = {}) =>
   checkRanges(tl(fps, clip), info(src)).map((r) => r.message).join(" ");
 
