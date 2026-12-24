@@ -11,10 +11,10 @@
    "question": [
     "May a service plan for a logo, website or profile show a price?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "Proposed: no figure is written until the service's cost is",
-    "measured; the plan is not shown to a client before then."
+    "No figure while the price is held: \"price not set yet\", and",
+    "no payment (org/settled/README.md, Prices)."
    ],
    "condition": [
     "The template and the Tamar example require one price figure.",

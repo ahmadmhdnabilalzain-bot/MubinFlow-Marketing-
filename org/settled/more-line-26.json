@@ -11,10 +11,10 @@
    "question": [
     "Is a production plan held to 90 of 100 or to the plan sheet's gates?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "4uc says every judged piece; the plan sheet signs off at an",
-    "average of 7.5 of 10. Say whether a plan is a judged piece."
+    "Judged: average 9 of 10, no line under 8",
+    "(org/settled/README.md)."
    ],
    "sides": [
     {
