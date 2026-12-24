@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 4840 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4917 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5017 sources, 28742 KB.
+5017 sources, 28744 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 279 KB |
-| craft | 1722 | 10972 KB |
+| craft | 1722 | 10973 KB |
 | taste | 91 | 276 KB |
-| studies | 2826 | 15303 KB |
+| studies | 2826 | 15304 KB |
 | review-bar | 284 | 1491 KB |
 | order-steps | 61 | 420 KB |
 
@@ -44,7 +44,7 @@ Ingest journal: 4840 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
+1796 sources (10659 KB) are common to every service and copied into this one;
 2412 (12639 KB) are shared with some services; 809 (5447 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
