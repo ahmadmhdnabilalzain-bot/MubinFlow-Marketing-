@@ -40,11 +40,11 @@ screen, steam, particle or other picture is drawn by code.
 
 Cost and risk order the routes; it never says one is lesser work.
 
-1. **Code sets it.** Type, charts, interface screens, the logo,
-   licensed icons, gradients, patterns, particles with a seed, colour,
-   light, sky and ground, a camera move over a supplied still. A thing
-   a viewer would name (a product, a device, a room, a person) is never
-   made here: it comes from a file.
+1. **Code sets it.** Lettering, the charts of real figures, plain colour
+   fields and gradients, over supplied or generated pictures, and a
+   camera move over a still. A thing a viewer would name (a product, a
+   device, a room, a person, a sky) is never made here: it comes from a
+   file.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).

@@ -272,7 +272,7 @@
    "city-render-cost.md",
    "hash":"475677404d",
    "tags":[
-   "frame","judgment","city","memory","rendering","samples","fits","time"
+   "frame","judgment","city","rendering","memory","samples","fits","time"
   ],"sections":[
    [1,1,"Rendering a city: settings, memory and the price of a f…"],
    [14,2,"1. Start from these settings"],
@@ -705,7 +705,7 @@
    "playbook-3d-routes.md",
    "hash":"53b3b447ad",
    "tags":[
-   "models","count","product","stone","picture","frame","size","brief"
+   "models","count","product","stone","picture","client","frame","size"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
    [17,2,"Trigger"],

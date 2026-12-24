@@ -25,8 +25,7 @@ export const refuse = (where: string, message: string): Refused =>
 export const DRAWN = "refused: objects are never drawn in code; ask the "
   + "picture seat for a generated film, or give a supplied 3D model";
 
-/** Delivery size: even sides, whole fps, long edge at most 1920
- * unless 4K was asked for. */
+/** Delivery size: even sides, whole fps, 1080p or 720p only (5ay). */
 export function checkSize(s: Size): Refusal[] {
   const r: Refusal[] = [];
   if (!Number.isInteger(s.width) || !Number.isInteger(s.height)
