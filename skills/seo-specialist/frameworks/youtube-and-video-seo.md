@@ -5,7 +5,8 @@ Verified: 2026-12-14.
 Use when: a client has or wants videos that should be found through
 Google results, YouTube search, or both. Not for ad creative, and not for
 production: the social team and the film editor make the video; this role
-makes it findable. Short-form discovery on other apps is a community job.
+makes it findable. Short-form discovery on other apps belongs to the
+social-media-manager.
 
 ## Two surfaces, two jobs
 

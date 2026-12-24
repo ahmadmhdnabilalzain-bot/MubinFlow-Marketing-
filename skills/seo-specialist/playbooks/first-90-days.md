@@ -20,7 +20,7 @@ work on a site that cannot be indexed is wasted money.
    Tharwa: a company with at least AED 3 million turnover that booked a
    discovery call) and which analytics event records it; no reporting
    starts before this is signed off by the client. For regulated
-   content (medical, tax), name the reviewer and the date by which each
+   content (medical, tax), name the client's expert and the date by which each
    piece is checked before it is published. Done when both are in the
    change log. Then record the baseline in the scorecard before touching
    anything. Done
@@ -55,16 +55,16 @@ work on a site that cannot be indexed is wasted money.
 11. Start one link or digital PR initiative that the brand can defend in
     public ([links](link-building.md)).
 12. Send the first full `ranking-report` at day 30 and the second at day
-    60; at day 90 present results, what was learned, and the next 90
-    days. Done when the client has seen the plan and given client
+    60; at day 90 send in writing the results, what was learned, and the
+    next 90 days. Done when the client has seen the plan and given client
     approval of the effort.
 
 ## What to tell the client about timing
 
 Technical fixes can show in crawling within days and in rankings within
 weeks; new content and links usually take months to show a stable
-effect, and there is no guaranteed date [judgment]. Say this at kickoff
-and show a leading-indicator list: indexed pages, impressions on target
+effect, and there is no guaranteed date [judgment]. Say this in writing at
+the start and show a leading-indicator list: indexed pages, impressions on target
 clusters, crawl errors, review velocity. Do not promise a ranking.
 
 
