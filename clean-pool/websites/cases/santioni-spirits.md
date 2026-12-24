@@ -80,7 +80,8 @@ times are those of our walk, not the site's own.
   wide: gate word capitals 143 px (13% of the height), captions 12 px
   (1.1%).
 - Layout: one ruled panel with wide margins, insets over its edges; brand top
-  left, two-word menu top right, sound bars bottom right.
+  left, two-word menu top right, sound bars bottom right (seen in the
+  phone stills only).
 
 ## 8. Pointer, sound, phone, load
 - Pointer: a hold disc that follows; arrows and discs on the bottle screen.
