@@ -57,6 +57,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/prompt-write.mjs',
+    why: 'the prompt writer\'s one call: its brief is the sheet the order\'s '
+      + 'signed plan wrote, with the maker\'s guide pages, nothing else' },
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
   { file: 'tools/lib/bed-cast-seat.mjs',
