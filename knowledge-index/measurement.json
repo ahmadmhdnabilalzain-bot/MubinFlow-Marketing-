@@ -747,7 +747,7 @@
   ]},
   {"file":
    "small-sample-decisions.md",
-   "hash":"6876b79f9d",
+   "hash":"729dae3de4",
    "tags":[
    "test","rule","stopping","percent","counts","interval","leads",
    "change"
@@ -1164,24 +1164,24 @@
   ]},
   {"file":
    "spend-for-target.md",
-   "hash":"2ae36a5408",
+   "hash":"ffdf56c0c6",
    "tags":[
-   "cost","result","spend","marginal","curve","average","ceiling",
+   "cost","result","spend","curve","marginal","average","ceiling",
    "planning"
   ],"sections":[
    [1,1,"From a target to the spend it needs"],
    [13,2,"Map"],
-   [20,2,"Why the old average does not carry over"],
-   [34,2,"The procedure"],
-   [80,2,"Attributed against incremental return"],
-   [108,2,"What to hand the client"],
-   [114,2,"When the power curve is not enough: the methods mix mod…"],
-   [138,2,"Choosing the curve"],
-   [152,2,"Traps"]
+   [22,2,"Why the old average does not carry over"],
+   [36,2,"The procedure"],
+   [82,2,"Attributed against incremental return"],
+   [110,2,"What to hand the client"],
+   [116,2,"When the power curve is not enough: the methods mix mod…"],
+   [140,2,"Choosing the curve"],
+   [154,2,"Traps"]
   ]},
   {"file":
    "test-statistics.md",
-   "hash":"058a068587",
+   "hash":"049e4e9d97",
    "tags":[
    "percent","test","results","groups","stopping","metrics","rate",
    "reading"
@@ -1207,7 +1207,7 @@
   ]},
   {"file":
    "tracking-stack.md",
-   "hash":"d9fda983b2",
+   "hash":"19749bf2c6",
    "tags":[
    "event","conversions","data","google","consent","pixels","tagging",
    "days"
@@ -1261,7 +1261,7 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"aa0f3f6b27",
+   "hash":"d5806733e3",
    "tags":[
    "campaign","source","medium","link","name","lists","paid","parameters"
   ],"sections":[

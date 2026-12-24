@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - native scroll read, scroll-linked counter: line 15
-- sticky card stack, section colour shift: line 78
-- path draw on scroll, split panels open: line 137
-- scroll velocity skew, snap sections with dot index: line 199
+- sticky card stack, section colour shift: line 81
+- path draw on scroll, split panels open: line 145
+- scroll velocity skew, snap sections with dot index: line 212
 
 ## 43. Native scroll, read
 

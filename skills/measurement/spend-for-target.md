@@ -12,10 +12,12 @@ how to read a lift result is in [intervals](intervals.md).
 
 ## Map
 
-- Lines 19-32: why the old average fails.
-- Lines 33-78: the procedure and a worked case.
-- Lines 79-106: attributed against incremental.
-- Lines 107-111: what to hand the client.
+- Lines 22-35: why the old average fails.
+- Lines 36-81: the procedure and a worked case.
+- Lines 82-109: attributed against incremental.
+- Lines 110-115: what to hand the client.
+- Lines 116-139: richer curves (adstock, saturation).
+- Lines 140-161: choosing the curve, and traps.
 
 ## Why the old average does not carry over
 

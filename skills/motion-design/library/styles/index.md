@@ -35,9 +35,9 @@ the idea still comes from the client
 
 ## Frame rate
 
-A film runs at 24 frames a second in every stage (the owner's film
-guide). Frame counts in the entries are written for 30 a second: keep
-the time in seconds and convert (12 frames is 0.4 s, 10 at 24).
+A cinematic film runs at 24 frames a second in every stage, other
+motion at 30 to 60 (5ai). Frame counts in the entries are written for 30 a
+second: keep the time in seconds and convert (12 frames is 0.4 s, 10 at 24).
 [judgment]
 
 ## Judging a styled piece
