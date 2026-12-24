@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2801,
-   "bytes": 15243059
+   "files": 2820,
+   "bytes": 15561341
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 110,
-   "bytes": 586782
+   "files": 93,
+   "bytes": 300824
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42755,6 +42755,13 @@
        "taste",
        3151
       ],
+      "landonorris.md": [
+       "Lando Norris",
+       "3D helmet, three inner pages and a store elsewhere",
+       "cc7ebbe75b5199f0",
+       "studies",
+       21247
+      ],
       "lexis-world.md": [
        "Lexi's World",
        "the game itself sits behind \"start trial\", wh...",
@@ -42871,28 +42878,28 @@
        "Oryzo AI",
        "brands its craft through a product that does no...",
        "909ced18ebb5f1a3",
-       "taste",
+       "studies",
        18476
       ],
       "pebble.md": [
        "Pebble",
        "phone (520 x 1126 recorded), tablet (1024 x 136...",
        "8920748cb9e7ec96",
-       "taste",
+       "studies",
        17562
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",
        "Times are seconds in the desktop recording (172...",
        "4ae102fafd714024",
-       "taste",
+       "studies",
        15706
       ],
       "polestar.md": [
        "Polestar",
        "https://www.polestar.com/global/concept-cars/ a...",
        "aa43c7754a777922",
-       "taste",
+       "studies",
        24506
       ],
       "rasa-mantle.md": [
@@ -42906,14 +42913,14 @@
        "Rivian",
        "says (the maker's name is the list's)",
        "ba180772389c4e2e",
-       "taste",
+       "studies",
        18165
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
        "390, tablet 768 and 1024 (to the world view)",
        "a41d13311ec3d436",
-       "taste",
+       "studies",
        18824
       ],
       "sail-racing.md": [
@@ -42927,21 +42934,21 @@
        "Santioni Spirits, the Notturno experience",
        "Times are seconds on the desktop main walk (371...",
        "dc4c024a87df5735",
-       "taste",
+       "studies",
        16824
       ],
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
        "case page (makemepulse.com/case-study/no-fishin...",
        "ba071a7162b4cc30",
-       "taste",
+       "studies",
        16235
       ],
       "seed.md": [
        "Seed",
        "who read the science before they buy",
        "3bd1c9665864e597",
-       "taste",
+       "studies",
        17188
       ],
       "shaky.md": [
@@ -42955,7 +42962,7 @@
        "Siena Film Foundation",
        "partners, viewers",
        "e5d72aee041d4c63",
-       "taste",
+       "studies",
        14019
       ],
       "simetra-bio.md": [
@@ -42976,7 +42983,7 @@
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
        "339a81e157eb9923",
-       "taste",
+       "studies",
        12561
       ],
       "stanza27.md": [
@@ -42990,14 +42997,14 @@
        "Star Atlas",
        "a separate scroll flight in 3D (the \"Experien...",
        "ed6674ce29dec8ef",
-       "taste",
+       "studies",
        18853
       ],
       "terminal-industries.md": [
        "Terminal Industries",
        "plain sales page",
        "8fc31c098d10eea1",
-       "taste",
+       "studies",
        12625
       ],
       "the-great-harvest.md": [
@@ -43011,8 +43018,15 @@
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
        "e9f76d8060573f22",
-       "taste",
+       "studies",
        12359
+      ],
+      "umami-land.md": [
+       "Umami Land (studied from films, not visited)",
+       "home cooks in Asia Pacific and elsewhere",
+       "0bc69b6d4ccd1cf4",
+       "studies",
+       11077
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
@@ -43032,7 +43046,7 @@
        "Vibrant Wellness (interactive body)",
        "installation; not the company's own website)",
        "b1eff630321c0471",
-       "taste",
+       "studies",
        16620
       ],
       "weflash-studio.md": [
@@ -43095,14 +43109,14 @@
        "Zentry",
        "token holders, investors and partners",
        "683a6a4c1c0e828b",
-       "taste",
+       "studies",
        17999
       ],
       "zettajoule.md": [
        "ZettaJoule",
        "hydrogen; industrial buyers, investors, recruits",
        "58699e84c2c8fe4d",
-       "taste",
+       "studies",
        17436
       ]
      }
