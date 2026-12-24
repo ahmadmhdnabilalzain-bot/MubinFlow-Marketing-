@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-53 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 - Settle three community answers; mend a stale line of the pool's map
 - Refresh generated files [skip ci]
@@ -18,7 +19,6 @@ measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 - Map the pack gate registry; refresh the rule lines sweep
-- Cards: said once
 
 Ingest journal: 628 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
