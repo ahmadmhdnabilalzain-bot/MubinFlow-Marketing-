@@ -122,8 +122,9 @@ risk written in the `qa-report`. Never name a person as an owner.
       a local still checked against the client's reference.
 - [ ] The best route was chosen and written, with a second route for
       failure ([no dead ends](../playbooks/no-dead-ends.md)).
-- [ ] No paid call is a cheap draft; a second paid attempt names its
-      cause and fix, and the cause is logged as a lesson.
+- [ ] No paid call is a cheap draft (the one costed movement test of
+      5at, never delivered, is the exception); a second paid attempt
+      names its cause and fix, and the cause is logged as a lesson.
 - [ ] Any paid output not used is recorded as waste with its cause.
 - [ ] The quality reviewer scored the work against the brief; weak
       work was fixed before it reached the client.

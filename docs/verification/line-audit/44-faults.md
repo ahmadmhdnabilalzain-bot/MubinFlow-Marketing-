@@ -130,3 +130,24 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/ui.md: generated; left as read.
 - skills/web-blocks/enums.md: generated; left as read.
 - skills/web-blocks/placeable.md: generated; left as read.
+
+## Web developer
+
+- skills/web-developer/checklists/design-review.md: 3-4 and 115 named "a
+  junior" among authors; the agency has no junior. Cut.
+- skills/web-developer/checklists/design-review.md: 108 capped review at two
+  rounds beside SKILL.md's three premium rounds. Now says which is which.
+- skills/web-developer/checklists/design-review.md: 118 had "the lead or
+  orchestrator" start the cold reviewer; the flow assigns the seat (4qp).
+- skills/web-developer/checklists/pre-handoff.md: 125 barred every cheap
+  paid draft; the settled costed movement test (5at) is now named.
+- skills/web-developer/examples/coffee-store-qa-report.md: 75-147 passed a
+  page with LCP 2900 ms "accepted"; no page is slow (5bb). The example now
+  fixes the hero and retests.
+- skills/web-developer/examples/coffee-store-qa-report.md: 20 and 147 gave a
+  real card order to the agent, which holds no card; the client places it.
+- skills/web-developer/examples/home-care-tracking-repair.md: 43-44 left
+  languages to the copywriter; the client's order answer decides (5bf).
+- skills/web-developer/examples/site-migration-cutover-marsa.md: 24-25 said
+  the visits at risk were "a third of a month's orders"; a third of orders
+  come from search, which is not the same figure.
