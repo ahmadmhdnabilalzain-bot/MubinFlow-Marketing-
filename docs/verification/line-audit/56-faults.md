@@ -17,3 +17,5 @@
 - `evals/social-media-manager/rubric-bar.md` line 174: had the Account Manager approve spend; the playbook says the client
 - `evals/social-media-manager/rubric-cu.md` line 36: had the content service answer DMs, which 4uo gives to ads management
 - `evals/social-media-manager/rubric-cu.md` line 21: offered real replies without saying who sends them (4uo)
+- `evals/social-media-manager/rubric-stretch.md` line 177: had a person re-letter a clip; no step waits for a person
+- `evals/social-media-manager/rubric.md` line 145: had the agent phone the client; nobody of ours calls people
