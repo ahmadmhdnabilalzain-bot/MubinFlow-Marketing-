@@ -1,0 +1,166 @@
+{
+ "site": "sea-shepherd-no-fishing-net",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 8
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 70.5
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 80
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 140
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 152
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 200
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 234
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 300
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 332
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 400
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 433
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 85.5
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 86.7
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 87.4
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 88.1
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 88.9
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-desktop.mp4",
+     "t": 89.8
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 145.6
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 146.6
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 147.2
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 148
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 150
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 151.5
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 304
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 314
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 319
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 321
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 324
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-desktop.mp4",
+     "t": 330
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 520,
+   "stills": [
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 10
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 25
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 40
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 65
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 90
+    },
+    {
+     "video": "sea-shepherd-no-fishing-net-return-phone.mp4",
+     "t": 160
+    }
+   ]
+  }
+ ]
+}

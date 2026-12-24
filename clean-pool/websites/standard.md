@@ -1,0 +1,69 @@
+# Websites: what the cases share
+
+Numbers from the 54 cases in `cases/`, by `tools/clean-pool-finder.mjs`.
+"timed" was measured on our recordings; "study" was timed earlier and not
+again: the two are never mixed. A * is under a third of the cases: a
+range to know, not a standard. Seconds, lowest, middle, highest.
+
+<!-- computed: node tools/clean-pool-finder.mjs write -->
+| What, figure | Cases | Low | Middle | High |
+|---|---|---|---|---|
+| Loader, timed* | 13 | 1.8 igloo-inc | 5 | 31 kpr |
+| Loader, study* | 5 | 2 cartier-watches-and-wonders | 3.7 | 14 artis-milky-way |
+| Page change, timed* | 12 | 0.45 on-energy | 1.4 | 4.5 zentry |
+| Page change, study* | 3 | 0.6 floema | 2.6 | 4.5 autopilot |
+| Scene change, timed | 37 | 0.2 lightship | 1.9 | 5.5 igloo-inc |
+| Scene change, study* | 3 | 0.5 vibrant-wellness | 1.3 | 1.9 monet-100 |
+| Hover, timed* | 7 | 0.07 lightship | 0.3 | 0.75 pebble |
+| Hover, study* | 12 | 0.1 floema | 0.35 | 1.5 landonorris |
+| Text in, timed | 30 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
+| Text in, study* | 7 | 0.1 zentry | 0.4 | 1.4 star-atlas |
+| Menu, timed* | 14 | 0.2 rivian | 0.45 | 1.8 pendereckis-garden |
+| Menu, study* | 9 | 0.25 seed | 0.5 | 1.1 montfort |
+
+- 54 cases. Product or subject on the first screen: 33.
+- Ground: dark 15, light 18, both 21.
+- Live 3D 29, prepared film 29, photographs 24 (a case may hold several).
+- Phone: one column 26, scene recomposed 23, not seen 5.
+- One idea to a screen, said outright: 12 (the rest do not say).
+- Desktop load, MB, 45 cases: 0.7 (forge-automotive), 8, 59
+  (cartier-watches-and-wonders).
+- First picture, seconds, 25 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- Type sizes: held back while the cases are measured again.
+- In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
+  purple gradient, stock photo, pop-up, drop shadow.
+<!-- end computed -->
+
+## What this means
+- A scene change takes about 2 s and text comes in under 1 s. Those two,
+  with the product early (33 of 54), are what the cases truly share.
+- Loaders, page changes, hover and menus are timed in too few cases to set
+  a number: take the case nearest your job.
+- One idea to a screen is said outright by under a third: a good habit,
+  not a standard.
+- On the phone, columns stack, or the scene is recomposed upright with the
+  same story; the menu and the order or enquiry button stay.
+- Weights run from under 1 MB to over 50 MB: a case's weight is no licence.
+  Speed is what the visitor feels.
+
+## What makes these look made by a master
+1. One idea runs from first screen to last: igloo-inc (1-4), kombu (1-4),
+   springs (1-2).
+2. Changes hide inside the world, not a fade: igloo-inc (11-16), montfort
+   (13-18), everswap (24-29).
+3. One object carries the page: oryzo (19-24), m2-clinic (11-16),
+   lightship (17-22).
+4. The pointer or finger gets an answer: dior-dioriviera (23-28), pebble
+   (19-24), sea-shepherd-no-fishing-net (18-23).
+5. Colour is rationed, then released: chartogne-taillet (19-24),
+   santioni-spirits (19-24), cartier-le-choeur-des-pierres (25-30).
+6. Very large type, very little of it: bennos-light (13-18), good-meat (1),
+   zentry (1).
+7. The proof is the real thing, filmed or modelled: on-energy (19-24),
+   general-fusion (19-24), forge-automotive (2-3).
+8. One mark is loader, page change and hover: bbf (13-20), hubtown (13-18),
+   everswap (12-17).
+9. A control shows its result at once: rivian (11-16), polestar (17-22),
+   kpr (25-30).
+10. The end asks for one thing, in plain words: casa-momo (9-12),
+    forge-automotive (12), lightship (9-10).

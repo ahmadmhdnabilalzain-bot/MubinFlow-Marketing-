@@ -1,0 +1,193 @@
+{
+ "site": "dior-dioriviera",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "hero.mp4",
+     "t": 1.2
+    },
+    {
+     "video": "hero.mp4",
+     "t": 3.3
+    },
+    {
+     "video": "clip_1.mp4",
+     "t": 3.0
+    },
+    {
+     "video": "hero.mp4",
+     "t": 4.5
+    },
+    {
+     "video": "hero.mp4",
+     "t": 6.6
+    },
+    {
+     "video": "hero.mp4",
+     "t": 8.3
+    },
+    {
+     "video": "clip_1.mp4",
+     "t": 7.6
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 2.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 8.0
+    },
+    {
+     "video": "hero.mp4",
+     "t": 9.5
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "hero.mp4",
+     "t": 0.0
+    },
+    {
+     "video": "hero.mp4",
+     "t": 0.2
+    },
+    {
+     "video": "hero.mp4",
+     "t": 0.4
+    },
+    {
+     "video": "hero.mp4",
+     "t": 1.2
+    },
+    {
+     "video": "hero.mp4",
+     "t": 1.6
+    },
+    {
+     "video": "hero.mp4",
+     "t": 2.0
+    },
+    {
+     "video": "hero.mp4",
+     "t": 3.5
+    },
+    {
+     "video": "hero.mp4",
+     "t": 3.8
+    },
+    {
+     "video": "hero.mp4",
+     "t": 4.0
+    },
+    {
+     "video": "hero.mp4",
+     "t": 4.2
+    },
+    {
+     "video": "hero.mp4",
+     "t": 4.5
+    },
+    {
+     "video": "hero.mp4",
+     "t": 5.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 5.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 6.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 7.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 8.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 9.0
+    },
+    {
+     "video": "clip_2.mp4",
+     "t": 9.9
+    }
+   ]
+  },
+  {
+   "name": "print",
+   "cols": 6,
+   "width": 328,
+   "stills": [
+    {
+     "video": "focus_2.mp4",
+     "t": 0.3
+    },
+    {
+     "video": "focus_2.mp4",
+     "t": 1.0
+    },
+    {
+     "video": "focus_2.mp4",
+     "t": 1.8
+    },
+    {
+     "video": "focus_2.mp4",
+     "t": 2.6
+    },
+    {
+     "video": "focus_2.mp4",
+     "t": 3.4
+    },
+    {
+     "video": "focus_2.mp4",
+     "t": 4.4
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 3,
+   "width": 500,
+   "stills": [
+    {
+     "video": "mobile_1.mp4",
+     "t": 0.5
+    },
+    {
+     "video": "mobile_1.mp4",
+     "t": 3.0
+    },
+    {
+     "video": "mobile_2.mp4",
+     "t": 0.5
+    },
+    {
+     "video": "mobile_2.mp4",
+     "t": 3.5
+    },
+    {
+     "video": "8.mp4",
+     "t": 1.0
+    },
+    {
+     "video": "8.mp4",
+     "t": 4.0
+    }
+   ]
+  }
+ ]
+}
