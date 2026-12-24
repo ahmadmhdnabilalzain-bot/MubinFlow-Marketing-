@@ -781,3 +781,17 @@ He asked. The causes, so the next lead does not repeat them:
   small batches and let each run end. Until green, only its mends go in.
 - A join that adds a field to a shared input breaks the other package's
   tests in types only: push.sh finds it, vitest does not.
+
+- Never `git fetch --depth=N` into the lead checkout: it cuts the shared
+  history and the audit count jumps. Mend: `git fetch --deepen=4000`.
+
+## 24 December, 17:14Z
+
+- "Final" from a worker: ask for the exact number done of the number asked
+  before accepting. Two finals today had whole lists untouched.
+
+## 24 December, 17:22Z
+
+- The rejected example pictures were made on a road the lead allowed by
+  brief: briefs by hand, no director, no study, one take, no judge. That
+  broke 4lc and 4nt. An example picture is an order like any other.

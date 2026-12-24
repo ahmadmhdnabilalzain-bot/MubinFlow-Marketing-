@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676174
+   "bytes": 15676135
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,11 +832,11 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885602
+   "bytes": 12885563
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847902
+   "bytes": 13847863
   },
   "website/craft": {
    "files": 1722,
@@ -860,11 +860,11 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173947
+   "bytes": 10173844
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430895
+   "bytes": 431038
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379080
+   "bytes": 379223
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308786
+   "bytes": 308929
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260218
+   "bytes": 260361
   },
   "website/rules": {
    "files": 33,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433600
+   "bytes": 5433561
   },
   "seo-geo/studies": {
    "files": 814,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e7daa6c0e98368ca",
+   "b11510e7a6bdd760",
    "rules",
-   302725
+   303707
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "a83173aa68e7cb4b",
+     "2c270b6118754aba",
      "order-steps",
-     31957
+     32100
     ]
    },
    "references": {
@@ -14400,9 +14400,9 @@
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "7ef65c07f32953ca",
+       "f9b76b2c94614e97",
        "studies",
-       11508
+       11469
       ]
      },
      "vehicles-action": {
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "47e50173856379cf",
+      "9cbb375d26bf5020",
       "craft",
-      15243
+      15178
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -44949,9 +44949,9 @@
     "framing-composition.md": [
      "Cinematography: framing and composition",
      "We never shoot or reshoot: where this page says...",
-     "bcf7b563e821d7ef",
+     "a106cf3eea51c991",
      "craft",
-     14196
+     14158
     ],
     "light-numbers.md": [
      "Light: numbers for planning",

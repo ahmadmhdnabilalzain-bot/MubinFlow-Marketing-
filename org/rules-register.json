@@ -30639,6 +30639,56 @@
    "kinds": "all"
   },
   {
+   "id": "L-5cj",
+   "source": {
+    "ledger": "5cj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all apps have arabic and english but most people in UAE ",
+    "use english for business\""
+   ],
+   "applies": [
+    "arabic",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order holds his words as an amendment; the Insurance ",
+    "Brokers page states both languages; the page review reads ",
+    "it against them."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ck",
+   "source": {
+    "ledger": "5ck",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"all the pictures you generated for the furniture and ",
+    "whatever are rejected. This is definitely not how I'm ",
+    "expecting our visuals. And clearly the agents or whatever ",
+    "are not actually using the standards.\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A picture call without a filed direction and its studies ",
+    "is refused; the takes are judged beside the studies; ",
+    "planted cases for both."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

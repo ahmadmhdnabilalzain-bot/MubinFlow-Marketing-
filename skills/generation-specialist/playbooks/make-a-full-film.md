@@ -2,9 +2,8 @@
 
 Verified: 2026-12-10
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+No Claude agent reads a film's frames (4ox): use the Gemini watching note and
+the code figures; only a cropped on-screen Arabic caption is an exception.
 
 ## Trigger
 

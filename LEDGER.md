@@ -5349,3 +5349,17 @@ The owner's words are in
   mubinflow.ae and in its Arabic pages too, is the English screen. It says
   nothing on the languages of the app itself, so no page claims one that
   the app does not have.
+- **5cj** (2026-12-24) Owner, asked whether the Insurance Brokers app
+  itself works in Arabic: "all apps have arabic and english but most people
+  in UAE use english for business". Rule: mubinflow.ae says of every one of
+  the three products that it works in English and Arabic; English leads, in
+  the words and in every screen shown (5ci).
+- **5ck** (2026-12-24) Owner, of the example pictures made for the new home
+  of the app: "all the pictures you generated for the furniture and whatever
+  are rejected. This is definitely not how I'm expecting our visuals. And
+  clearly the agents or whatever are not actually using the standards."
+  Rule: those pictures are used nowhere. No picture is asked for on a plain
+  brief: the creative director first names its idea, the studied work it is
+  measured by and what would make it ordinary, the prompt's writer is handed
+  that and those studies, and the takes are judged beside them. Technically
+  clean but ordinary is a refusal.

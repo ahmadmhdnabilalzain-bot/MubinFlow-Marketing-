@@ -1722,6 +1722,24 @@
   "why": "told to the makers of the screens; the check is being built"
  },
  {
+  "id": "5ck",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "why": "the picture's writer still gets no idea, study or example"
+ },
+ {
+  "id": "5cj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "why": "told to the page's writer; its page still names no language"
+ },
+ {
   "id": "5cf",
   "class": "rule",
   "grade": "partial",
