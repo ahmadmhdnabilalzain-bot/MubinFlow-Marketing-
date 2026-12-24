@@ -437,7 +437,7 @@
   ]},
   {"file":
    "rimal-brand-guidelines.md",
-   "hash":"d187a0fd6d",
+   "hash":"6e3675e9e7",
    "tags":[
    "arabic","rule","roasted","assets","colour","every","shows","client"
   ],"sections":[
@@ -873,9 +873,9 @@
   ]},
   {"file":
    "freelancers-studios-talent.md",
-   "hash":"a95e9b2fdf",
+   "hash":"349e438213",
    "tags":[
-   "vendor","usage","talent","work","brief","client","craft","gate"
+   "vendor","usage","talent","work","brief","client","gate","craft"
   ],"sections":[
    [1,1,"Freelancers, studios, directors and talent"],
    [3,2,"When to use it"],
@@ -892,7 +892,7 @@
    [171,2,"Failure modes and how to catch them"],
    [181,2,"Worked example: Sahaab Skin Clinic, a patient-story film"],
    [194,2,"Choosing"],
-   [208,2,"More traps"]
+   [206,2,"More traps"]
   ]},
   {"file":
    "handling-client-notes.md",
@@ -1272,21 +1272,21 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"6856a8eed3",
+   "hash":"60d1910c8b",
    "tags":[
-   "pack","brands","assets","shelf","buys","sampling","arabic","read"
+   "pack","brands","assets","buys","sampling","shelf","read","arabic"
   ],"sections":[
    [1,1,"FMCG: sector creative judgement"],
    [12,2,"What the client buys"],
    [21,2,"What great work looks like"],
    [36,2,"The craft rules"],
-   [76,2,"Arabic and audience"],
-   [89,2,"What goes wrong"],
-   [100,2,"Rules to check"],
-   [112,2,"Hand-offs"],
-   [122,2,"What the sources add, read 14 Dec 2026"],
-   [137,2,"Choosing"],
-   [151,2,"More traps"]
+   [75,2,"Arabic and audience"],
+   [88,2,"What goes wrong"],
+   [99,2,"Rules to check"],
+   [111,2,"Hand-offs"],
+   [121,2,"What the sources add, read 14 Dec 2026"],
+   [136,2,"Choosing"],
+   [150,2,"More traps"]
   ]},
   {"file":
    "sector-government.md",
@@ -1940,7 +1940,7 @@
   ]},
   {"file":
    "partnership-ideas.md",
-   "hash":"8738b45e5f",
+   "hash":"bd26f6e147",
    "tags":[
    "rights","ideas","method","activation","brand","brief","content",
    "rule"
@@ -2107,19 +2107,19 @@
   ]},
   {"file":
    "design-and-whiteboard-tools.md",
-   "hash":"89b513c1b4",
+   "hash":"bf0d9d6a76",
    "tags":[
-   "boards","tools","file","free","layouts","client","export","fits"
+   "tools","boards","file","free","layouts","client","export","fits"
   ],"sections":[
    [1,1,"Framework: design and whiteboard tools, chosen by who m…"],
    [5,2,"When to use"],
    [14,2,"What the pages say"],
    [35,2,"The method"],
-   [52,2,"Starting points"],
-   [59,2,"Depart"],
-   [66,2,"Run here"],
-   [71,2,"Traps"],
-   [78,2,"Choosing"]
+   [53,2,"Starting points"],
+   [60,2,"Depart"],
+   [67,2,"Run here"],
+   [72,2,"Traps"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -2453,9 +2453,9 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"be86d04e4a",
+   "hash":"63dd19bdfb",
    "tags":[
-   "idea","client","note","work","show","done","pitch","problem"
+   "idea","client","note","work","done","show","pitch","problem"
   ],"sections":[
    [1,1,"Playbook: pitch and defend an idea"],
    [5,2,"Trigger"],

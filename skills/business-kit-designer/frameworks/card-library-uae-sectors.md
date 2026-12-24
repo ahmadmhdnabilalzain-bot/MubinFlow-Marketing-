@@ -58,7 +58,7 @@ the sector fit is our judgment.
 - Type and colour: clean sans, soft green or blue tint, charcoal text.
 - Stock and finish: 350 gsm matt or lightly textured uncoated.
 - Says: calm, clean, careful. Not for: a clinic selling a fast result.
-- Arabic: the same face mirrored in the Arabic edition, band at the foot.
+- Arabic: its own designed face, not a mirror of the English, band at the foot.
 - Print: tint under 20 per cent prints blotchy; proof it.
 - Seen: V1 beauty and wellness, expressive finishes.
 

@@ -101,5 +101,5 @@ focal point.
   text, because it cannot be read aloud or translated.
 - Social post where the platform strips text: burned-in text plus the
   same words in the caption; the caption is the twin.
-- Near alternative to a scrim: a blurred panel; it costs file size and
-  can look heavy in a minimal brand.
+- Near alternative to a scrim: move the text to a quiet zone of the picture; no
+  floating panel (4ai).

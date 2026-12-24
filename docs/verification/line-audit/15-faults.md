@@ -554,3 +554,10 @@ Line numbers are those of the text as read.
 
 - skills/business-kit-designer/SKILL.md another country was declined; now one
   kind line and the UAE part goes on.
+
+## Fresh read of the mended pages
+
+- skills/business-kit-designer/frameworks/card-library-uae-sectors.md Arabic is
+  designed, not mirrored.
+- skills/business-kit-designer/library/f2/colour-and-proofs.md no person of
+  ours approves a physical sample.

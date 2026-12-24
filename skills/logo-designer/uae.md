@@ -10,8 +10,8 @@ changes in a logo job.
 
 ## Scripts and names
 
-- Most UAE businesses need both scripts. Draw them together; the
-  Arabic comes second only in time, never in care.
+- Ask the languages first (5bf). Where two scripts are chosen, draw them
+  together; neither comes second in care.
 - Many names are a transliteration. Spellings differ in real use (the
   vowels, the "q" and "k", "ee" and "i"). Record the variants, show
   them, and let the client choose one [judgment].

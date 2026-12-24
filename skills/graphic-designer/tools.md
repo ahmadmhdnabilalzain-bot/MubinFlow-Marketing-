@@ -73,11 +73,11 @@ limits change; read the live page before relying on a limit.
 - oxipng and SVGO: lossless PNG optimisation and SVG clean-up;
   SVGO strips editor metadata and redundant values [S75]; run `--help`
   for the flags before scripting.
-- ffmpeg and gifski: gifski has `--quality`, `--lossy-quality`,
-  `--motion-quality` (lower is smaller but noisier) and downsizes
-  large input unless width is set [S57]. ffmpeg `palettegen` and
-  `paletteuse` make a palette for the whole clip and apply it when
-  encoding a GIF [S76].
+- ffmpeg and gifski, reference only as we export no GIF: gifski has
+  `--quality`, `--lossy-quality`, `--motion-quality` (lower is smaller but
+  noisier) and downsizes large input unless width is set [S57]. ffmpeg
+  `palettegen` and `paletteuse` make a palette for the whole clip and apply it
+  when encoding a GIF [S76].
 
 ## AI image models
 
@@ -132,10 +132,10 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
 - Use: have the brand kit built from your identity decision, under the
   signed brand guidelines: logo files as true vectors, colours, type,
   tokens, a guide and a manifest of every file with its hash.
-- Settings: `decision` (the signed brand guidelines), `key` (a new
-  one for each build) and `identity` (the decision as data: palette,
-  mark shapes on a grid, wordmark text and font, clear space, smallest
-  sizes, contrast pairs, type).
+- Settings: `decision` (the signed brand guidelines), `key` (a new one for each
+  build) and `identity` (the decision as data: palette, mark shapes on a grid
+  taken from the clean vector master of the picture-model symbol, wordmark text
+  and font, clear space, smallest sizes, contrast pairs, type).
 - Limits: the package's own checks (contrast against WCAG AA, the mark
   legible at its smallest size, clear space, no colour outside the
   palette, Arabic joined and right to left). A refusal lists every

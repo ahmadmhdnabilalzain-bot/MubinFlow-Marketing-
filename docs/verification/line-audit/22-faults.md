@@ -572,3 +572,14 @@ Line numbers are those of the text as read.
   line followed a known company line; now our own words.
 - skills/creative-director/library/ambition/direction-self-check.md floor of
   seven of ten; now nine of ten, 90 of 100 (4uc).
+
+## Fresh read of the mended pages
+
+- skills/creative-director/frameworks/sector-fmcg.md languages only as the
+  client chose them (5bf).
+- skills/creative-director/library/j9/partnership-ideas.md the example's scores
+  did not add to its total.
+- skills/creative-director/library/m15/design-and-whiteboard-tools.md the
+  agents hold no Figma connection.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md claimed a
+  human layer that is not there.

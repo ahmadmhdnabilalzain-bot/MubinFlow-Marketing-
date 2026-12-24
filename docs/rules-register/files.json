@@ -63399,7 +63399,7 @@
   },
   {
    "id": "skills/creative-director/playbooks/pitch-and-defend-an-idea.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "1. Set the question: \"Is this the right territory?\", never ",
@@ -76383,11 +76383,11 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/tools-figma-depth.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "- Rule: do not build the agency's only copy of a client ",
-    "kit in a ⏎ own project folder, never a public repository."
+    "(tokens as JSON, assets as SVG) in the client's own ",
+    "project folder, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78535,7 +78535,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/arabic-latin-matching.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "framework, when the two names must sit together and look ",
@@ -79193,7 +79193,7 @@
   },
   {
    "id": "skills/logo-designer/library/j7/mockups.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "2. One scene, every route. Never give the favourite the ",
@@ -79759,12 +79759,12 @@
   },
   {
    "id": "skills/logo-designer/uae.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
-    "Arabic comes second only in time, never in care. ⏎ - ",
-    "Signage is judged by distance: the mark must read in three ",
-    "seconds"
+    "- Signage is judged by distance: the mark must read in ",
+    "three seconds ⏎ - Avoid flags, state emblems, and ",
+    "religious text or imagery; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",

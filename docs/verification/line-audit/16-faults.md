@@ -197,3 +197,10 @@ Line numbers are those of the text as read.
 
 - skills/business-kit-designer/playbooks/open-the-kit-job.md a dropped item was
   swapped; now no swap, the listed plan or a lower one (4qy).
+
+## Fresh read of the mended pages
+
+- skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md
+  code draws lettering only, no patterns.
+- skills/business-kit-designer/library/f2/paper-stocks.md no person of ours
+  handles paper.

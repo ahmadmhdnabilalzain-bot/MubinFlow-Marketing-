@@ -34,13 +34,12 @@ by code.
   holds, the stroke looks thinner; blurred keeps a loaf silhouette;
   found in a second on the shelf. Mock-ups: shop sign, paper bag.
   Weakest point: the stone reads as an olive at 16 pixels.
-- Tamar stamp: a round stamp with the letter ta. Square grid, even
-  stroke. The Arabic letter leads, the Latin follows below. Colour
-  #5B3A1E, contrast 8.1 to 1. Reads at 16, 24, 32 and 80 pixels.
-  One colour holds; reversed holds; blurred does not hold, a ring
-  with a smudge where the letter was; found in a second on the
-  shelf. Mock-ups: bread stamp, app icon, shop sign. Weakest point:
-  the ring is busy at 32 pixels.
+- Tamar stamp: a round stamp ring with the letter ta set in it by code. Square
+  grid, even stroke. The Arabic letter leads, the Latin follows below. Colour
+  #5B3A1E, contrast 8.1 to 1. Reads at 16, 24, 32 and 80 pixels. One colour
+  holds; reversed holds; blurred does not hold, a ring with a smudge where the
+  letter was; found in a second on the shelf. Mock-ups: bread stamp, app icon,
+  shop sign. Weakest point: the ring is busy at 32 pixels.
 - Split date: a date cut in two halves with a gap that is also the
   loaf's score. Square grid, one gap of 2 units. The Latin and Arabic
   names sit side by side under it. Colour #5B3A1E. Reads at 16, 24,

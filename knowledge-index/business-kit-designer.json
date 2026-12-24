@@ -603,7 +603,7 @@
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"3ec0d93f52",
+   "hash":"0cbd26c5b1",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -915,7 +915,7 @@
  {"dir":"library/f2","files":[
   {"file":
    "colour-and-proofs.md",
-   "hash":"cee3389298",
+   "hash":"fb7db85686",
    "tags":[
    "colour","proofing","spot","coated","press","swatch","uncoated","cmyk"
   ],"sections":[
@@ -978,7 +978,7 @@
   ]},
   {"file":
    "make-certificates-and-vouchers.md",
-   "hash":"1a1dbfca02",
+   "hash":"ef17f1cafe",
    "tags":[
    "name","code","client","vouchers","done","list","terms","number"
   ],"sections":[
@@ -986,11 +986,11 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"Steps"],
-   [71,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [88,2,"Choosing"],
-   [102,2,"Worked example (invented): Barakah Dates, Abu Dhabi"],
-   [114,2,"Effort"]
+   [70,2,"Decision points"],
+   [80,2,"Quality gate"],
+   [87,2,"Choosing"],
+   [101,2,"Worked example (invented): Barakah Dates, Abu Dhabi"],
+   [113,2,"Effort"]
   ]},
   {"file":
    "make-diaries.md",
@@ -1109,7 +1109,7 @@
   ]},
   {"file":
    "paper-stocks.md",
-   "hash":"4afe91df4d",
+   "hash":"a2c87a0742",
    "tags":[
    "sheet","grain","fold","uncoated","card","stocks","fits","long"
   ],"sections":[
@@ -1118,12 +1118,12 @@
    [13,2,"The five numbers on a stock sheet"],
    [31,2,"Weight classes (starting points, then the printer's she…"],
    [45,2,"Grain: the rule, the test, the trap"],
-   [69,2,"Coated or uncoated"],
-   [83,2,"Opacity and show-through"],
-   [92,2,"Sizes"],
-   [103,2,"UAE heat and humidity"],
-   [112,2,"Choosing"],
-   [131,2,"Worked example (invented)"]
+   [70,2,"Coated or uncoated"],
+   [84,2,"Opacity and show-through"],
+   [93,2,"Sizes"],
+   [104,2,"UAE heat and humidity"],
+   [113,2,"Choosing"],
+   [132,2,"Worked example (invented)"]
   ]},
   {"file":
    "print-condition-data-sets.md",

@@ -657,3 +657,10 @@ Line numbers are those of the text as read.
 
 - skills/creative-director/examples/rimal-brand-guidelines.md burnt orange
   replaced the client's green as core; the green stays first (4lu).
+
+## Fresh read of the mended pages
+
+- skills/creative-director/examples/rimal-brand-guidelines.md no templates; we
+  ship files.
+- skills/creative-director/frameworks/freelancers-studios-talent.md the agency
+  hires no one.

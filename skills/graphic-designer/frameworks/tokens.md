@@ -86,8 +86,8 @@ values by hand, the library is missing a needed component or style.
 - Seasonal skin: change the semantic layer only. Not new primitives.
 - A client in Canva: brand colours and fonts in the tool's kit. Not a
   token file nobody opens.
-- Near alternative: a Figma variables set; check the export, since
-  tools implement the format differently [S19].
+- A client with their own Figma: a variables set they load; check the export,
+  since tools implement the format differently [S19].
 
 ## Traps
 

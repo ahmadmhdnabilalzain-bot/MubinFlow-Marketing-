@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"ca6ecb5414",
+   "hash":"cd036457e8",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "daleel-banners.md",
-   "hash":"f6dea8e52e",
+   "hash":"bf0fd59208",
    "tags":[
    "c0420","price","video","applicable","arabic","home","booked","button"
   ],"sections":[
@@ -375,13 +375,13 @@
    [28,3,"Choice note"],
    [41,2,"Attention case"],
    [51,2,"Assets"],
-   [74,2,"Variation matrix"],
-   [78,2,"Design specification"],
-   [102,2,"Rights"],
-   [118,2,"Checks"],
-   [128,2,"Changelog"],
-   [134,2,"Open items"],
-   [141,2,"Hand-off"]
+   [73,2,"Variation matrix"],
+   [77,2,"Design specification"],
+   [101,2,"Rights"],
+   [117,2,"Checks"],
+   [127,2,"Changelog"],
+   [133,2,"Open items"],
+   [140,2,"Hand-off"]
   ]},
   {"file":
    "fujairah-dive-leads.md",
@@ -1129,7 +1129,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"0a50207350",
+   "hash":"2282e9b729",
    "tags":[
    "arabic","identity","form","frameworks","entity's","file","flag",
    "follows"
@@ -1263,10 +1263,10 @@
   ]},
   {"file":
    "text-in-images.md",
-   "hash":"e546726a44",
+   "hash":"ca3a49f09c",
    "tags":[
-   "text","line","scrim","image","size","captions","gradient",
-   "photographs"
+   "text","line","scrim","image","captions","gradient","photographs",
+   "platforms"
   ],"sections":[
    [1,1,"Text in images"],
    [5,2,"When to use"],
@@ -1280,10 +1280,10 @@
   ]},
   {"file":
    "tokens.md",
-   "hash":"8c5a032d05",
+   "hash":"f9b61ae41c",
    "tags":[
    "colour","tokens","assets","component","libraries","brand","card",
-   "design"
+   "client"
   ],"sections":[
    [1,1,"Design tokens and component libraries"],
    [5,2,"When to use"],
@@ -1525,21 +1525,21 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"4ccd4339d0",
+   "hash":"9bb217f7b0",
    "tags":[
-   "tool","version","files","font","scribus","done","free","inkscape"
+   "tool","version","files","font","scribus","check","done","free"
   ],"sections":[
    [1,1,"Playbook: the free-tool route for a design deliverable"],
    [8,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [59,2,"Decision points"],
-   [68,2,"Quality gate"],
-   [76,2,"Output"],
-   [81,2,"Failure modes"],
-   [90,2,"Effort"],
-   [95,2,"Choosing"],
-   [109,2,"Traps"]
+   [60,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [77,2,"Output"],
+   [82,2,"Failure modes"],
+   [91,2,"Effort"],
+   [96,2,"Choosing"],
+   [110,2,"Traps"]
   ]},
   {"file":
    "geometric-pattern.md",
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "layout-craft.md",
-   "hash":"696addd732",
+   "hash":"56398cf9b3",
    "tags":[
    "grid","done","email","limits","format","read","share","document"
   ],"sections":[
@@ -1642,13 +1642,13 @@
    [7,2,"Trigger"],
    [13,2,"Inputs"],
    [19,2,"Steps"],
-   [51,2,"Decision points"],
-   [63,2,"Quality gate"],
-   [72,2,"Output"],
-   [78,2,"Failure modes"],
-   [87,2,"Effort"],
-   [93,2,"Choosing"],
-   [104,2,"Traps"]
+   [50,2,"Decision points"],
+   [62,2,"Quality gate"],
+   [71,2,"Output"],
+   [77,2,"Failure modes"],
+   [86,2,"Effort"],
+   [92,2,"Choosing"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "long-documents.md",
@@ -1824,7 +1824,7 @@
   ]},
   {"file":
    "tools-figma-depth.md",
-   "hash":"1fd2f26b8c",
+   "hash":"7a80693ff4",
    "tags":[
    "mode","components","figma","variables","auto","layout","plans",
    "tokens"
@@ -1991,7 +1991,7 @@
   ]},
   {"file":
    "stand-design.md",
-   "hash":"dc80fe5a2d",
+   "hash":"cebd5396e8",
    "tags":[
    "print","stand","graphics","planning","read","show","approvals",
    "brief"
@@ -2159,7 +2159,7 @@
   ]},
   {"file":
    "store-screenshots.md",
-   "hash":"a3e01aeb88",
+   "hash":"7d1c6b85db",
    "tags":[
    "sizes","screens","screenshots","text","arabic","listings","apple",
    "google"
@@ -2359,7 +2359,7 @@
   ]},
   {"file":
    "flows-and-wireframes.md",
-   "hash":"e38e122c8e",
+   "hash":"c3f27deb63",
    "tags":[
    "flow","screens","wireframe","action","done","form","phone","booking"
   ],"sections":[
@@ -2579,25 +2579,25 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"08f8981a5b",
+   "hash":"bbe340883a",
    "tags":[
    "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and phase design work"],
    [13,2,"Trigger"],
-   [22,2,"Inputs"],
-   [28,2,"Method"],
-   [83,2,"Decisions and rules"],
-   [96,2,"Effort levels for the agent"],
-   [101,2,"Reconcile with the table"],
-   [111,2,"Scope floor"],
-   [131,2,"Output"],
-   [137,2,"Worked example (Rimal Roastery Ramadan set)"],
-   [171,2,"Worked example: a hard cap (Sidr Honey, invented)"],
-   [213,2,"Failure modes"],
-   [222,2,"If results are bad, check first"],
-   [227,2,"Choosing"],
-   [238,2,"Traps"]
+   [21,2,"Inputs"],
+   [27,2,"Method"],
+   [82,2,"Decisions and rules"],
+   [95,2,"Effort levels for the agent"],
+   [100,2,"Reconcile with the table"],
+   [110,2,"Scope floor"],
+   [130,2,"Output"],
+   [136,2,"Worked example (Rimal Roastery Ramadan set)"],
+   [170,2,"Worked example: a hard cap (Sidr Honey, invented)"],
+   [212,2,"Failure modes"],
+   [221,2,"If results are bad, check first"],
+   [226,2,"Choosing"],
+   [237,2,"Traps"]
   ]},
   {"file":
    "self-check.md",
@@ -2674,7 +2674,7 @@
   ]},
   {"file":
    "template-system.md",
-   "hash":"42accdd9b1",
+   "hash":"c3161c23f3",
    "tags":[
    "fields","master","copy","template","files","owner","work","assets"
   ],"sections":[

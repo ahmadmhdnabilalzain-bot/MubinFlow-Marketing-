@@ -36,11 +36,11 @@ from. If the landing-page-spec is missing, ask the Creative Director.
    action; one field fewer is a conversion decision, not a style one
    (`cro-aware-layout.md`). Done when the end action is reachable in
    the fewest steps the client's process allows.
-5. Wireframe each screen at 360 px in grey, with real copy in both
-   languages, no brand colour and no photograph (a tone sketch only).
-   Boxes carry: content, priority (1, 2, 3), behaviour. Done when a
-   blind model reader can say the order of reading and the action without
-   seeing a word of design.
+5. Wireframe each screen at 360 px in grey, with real copy in each chosen
+   language, no brand colour and no photograph (a tone sketch only). Boxes
+   carry: content, priority (1, 2, 3), behaviour. Done when a blind model
+   reader can say the order of reading and the action without seeing a word of
+   design.
 6. Add states to each interactive part: default, focus, filled, error,
    loading, disabled, success (`dev-handoff.md`). Done when no state
    is left to the developer's guess.
@@ -71,9 +71,9 @@ from. If the landing-page-spec is missing, ask the Creative Director.
 - Start from WhatsApp and phone: many UAE customers expect a
   click-to-call or a WhatsApp button before a form; make it a main
   action beside, not under, the form (`uae.md`).
-- Two languages: language switch visible on every screen, in its
-  own language ("English" and "العربية"), and a switch keeps the
-  person on the same page.
+- Where two languages were chosen: a language switch visible on every screen,
+  in its own language ("English" and "العربية"), and a switch keeps the person
+  on the same page.
 - Phone numbers: allow +971 and local formats; do not reject spaces.
 - Consent and healthcare wording comes with the flow
   (`consent-and-disclosure-design.md`); a regulator's approval
@@ -93,7 +93,7 @@ from. If the landing-page-spec is missing, ask the Creative Director.
 
 ## Quality gate
 
-Flow drawn with errors; wireframes in both languages with real copy;
+Flow drawn with errors; wireframes in each chosen language with real copy;
 states listed; tested path; end action count; no step lacks a reason.
 
 ## Output

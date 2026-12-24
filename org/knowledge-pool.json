@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676296
+   "bytes": 15676448
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199445
+   "bytes": 11199773
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885724
+   "bytes": 12885876
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848024
+   "bytes": 13848176
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249012
+   "bytes": 11249055
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130196
+   "bytes": 6130259
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523682
+   "bytes": 10523703
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571235
+   "bytes": 6571256
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167490
+   "bytes": 11167511
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173947
+   "bytes": 10173968
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433722
+   "bytes": 5433874
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491604
+   "bytes": 4491756
   },
   "social-content/rules": {
    "files": 34,
@@ -14880,9 +14880,9 @@
      "card-library-uae-sectors.md": [
       "Framework: card library, UAE sectors",
       "Verified: 2026-12-11",
-      "d960f6916749a6d0",
+      "66d9b11efe89345a",
       "craft",
-      11255
+      11261
      ],
      "card-library.md": [
       "Framework: card production notes by category, i...",
@@ -15009,9 +15009,9 @@
       "colour-and-proofs.md": [
        "Framework: colour matching, spot inks and proofing",
        "Verified: 2026-12-13",
-       "5f0c9f070dbdf366",
+       "1c29ff23cd28d7e6",
        "studies",
-       7506
+       7522
       ],
       "finishes-reference.md": [
        "Framework: finishes (foil, emboss, spot UV, die...",
@@ -15037,9 +15037,9 @@
       "make-certificates-and-vouchers.md": [
        "Playbook: make certificates, vouchers, tickets...",
        "A client wants a certificate of attendance or a...",
-       "128281cfb0c159b3",
+       "3e4863354ca1b71e",
        "studies",
-       5881
+       5890
       ],
       "make-diaries.md": [
        "Playbook: make notebooks, diaries and calendars",
@@ -15093,9 +15093,9 @@
       "paper-stocks.md": [
        "Framework: paper stocks, weight, caliper and grain",
        "Verified: 2026-12-13",
-       "d2e23016f23bb5b5",
+       "093fe38ac67e6132",
        "studies",
-       7319
+       7333
       ],
       "print-condition-data-sets.md": [
        "Print condition data sets: coated, uncoated, la...",
@@ -20712,9 +20712,9 @@
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
       "will be her written reply, filed in the account...",
-      "c34e625ec57c86ff",
+      "9fa94f635dec7222",
       "studies",
-      8857
+      8849
      ],
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
@@ -20875,9 +20875,9 @@
      "freelancers-studios-talent.md": [
       "Freelancers, studios, directors and talent",
       "Use this to advise a client who books them.",
-      "65ebdae3b7656a3e",
+      "afba02e981157d5f",
       "craft",
-      10176
+      10066
      ],
      "handling-client-notes.md": [
       "Framework: handling client notes",
@@ -21022,9 +21022,9 @@
      "sector-fmcg.md": [
       "FMCG: sector creative judgement",
       "Verified: 2026-12-10",
-      "a2064fdac1438569",
+      "63fb8c57fcf89ae8",
       "craft",
-      7443
+      7449
      ],
      "sector-government.md": [
       "Government: sector creative judgement",
@@ -21309,7 +21309,7 @@
       "partnership-ideas.md": [
        "Brand partnerships and sponsorship ideas",
        "Verified: 2026-12-14",
-       "1da54db880478f0c",
+       "d54658a468031389",
        "studies",
        2594
       ],
@@ -21381,9 +21381,9 @@
       "design-and-whiteboard-tools.md": [
        "Framework: design and whiteboard tools, chosen...",
        "Verified: 2026-12-14",
-       "74b9a1a0c076afad",
+       "1169ddb3cfce149d",
        "studies",
-       3982
+       4038
       ],
       "index.md": [
        "Index: unit M15, lines, tools, assets and the r...",
@@ -21510,9 +21510,9 @@
      "pitch-and-defend-an-idea.md": [
       "Playbook: pitch and defend an idea",
       "Verified: 2026-12-10",
-      "29bac6fe9ad66f66",
+      "a78758d37a93559d",
       "craft",
-      9837
+      9848
      ],
      "production-direction.md": [
       "Playbook: direct production (art direction, sma...",
@@ -27264,9 +27264,9 @@
      "daleel-banners.md": [
       "Design deliverable (`design-deliverable`)",
       "level 1, expected 2026-12-11",
-      "be6e600ef12d8802",
+      "ee60e45da87d1dc6",
       "studies",
-      6055
+      6053
      ],
      "fujairah-dive-leads.md": [
       "Worked example: platform leads against the log...",
@@ -27567,7 +27567,7 @@
      "sector-government.md": [
       "Government: the designer's craft",
       "Verified: 2026-12-10",
-      "10f35a2284e1c0ed",
+      "e767f39f34a2bc35",
       "craft",
       6409
      ],
@@ -27623,16 +27623,16 @@
      "text-in-images.md": [
       "Text in images",
       "Verified: 2026-12-14 (W3C WCAG 2.2 Understandin...",
-      "ddc63718c5a090e7",
+      "fd25faa59995f82e",
       "craft",
-      4951
+      4947
      ],
      "tokens.md": [
       "Design tokens and component libraries",
       "Verified: 2026-12-06",
-      "3555955ebb7b059b",
+      "a285b00496d79b48",
       "craft",
-      3674
+      3691
      ],
      "type.md": [
       "Typography",
@@ -27751,9 +27751,9 @@
       "free-tool-route.md": [
        "Playbook: the free-tool route for a design deli...",
        "Verified: 2026-12-14 (Inkscape current stable 1...",
-       "2d2816a1baf52c89",
+       "6523c2e817ad3780",
        "studies",
-       4746
+       4801
       ],
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
@@ -27800,9 +27800,9 @@
       "layout-craft.md": [
        "Playbook: layout craft, from grid to hand-in",
        "Verified: 2026-12-14 (limits read in the format...",
-       "14d40ffd1f2eb2e3",
+       "6af95b16cd4e5ad0",
        "studies",
-       4122
+       4137
       ],
       "long-documents.md": [
        "Long documents: books, reports, brochures and i...",
@@ -27884,9 +27884,9 @@
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
        "Verified: 2026-12-13",
-       "900c98b4a2c2c739",
+       "96db5a02c59a55e9",
        "studies",
-       4419
+       4458
       ],
       "tools-fontforge.md": [
        "FontForge: custom lettering, font repair and br...",
@@ -27970,9 +27970,9 @@
       "stand-design.md": [
        "Exhibition stand design",
        "Verified: 2026-12-14 (visitor-flow and symbol p...",
-       "11c59146d0d1a40a",
+       "8e91e8f50c59dde9",
        "studies",
-       4303
+       4294
       ],
       "waha-clinic-wayfinding.md": [
        "Example: Al Waha Clinic, wayfinding and Ramadan...",
@@ -28049,9 +28049,9 @@
       "store-screenshots.md": [
        "App store screenshots: sizes, layouts and rules",
        "Verified: 2026-12-14 (Apple and Google Play hel...",
-       "22b22aad98f0e7ad",
+       "f6bceb606c5f623f",
        "studies",
-       4977
+       4983
       ],
       "uae-print-and-sign-market.md": [
        "The UAE print and sign market, from the designe...",
@@ -28129,9 +28129,9 @@
      "flows-and-wireframes.md": [
       "Playbook: from requirement to flow, wireframe a...",
       "Verified: 2026-12-10",
-      "0fdde19ddb441288",
+      "12363964620922e6",
       "craft",
-      6437
+      6469
      ],
      "image-prompts-after-intake.md": [
       "Playbook: the final image prompts, after paymen...",
@@ -28206,9 +28206,9 @@
      "scope-and-estimate-design.md": [
       "Playbook: scope, estimate and phase design work",
       "We never shoot or reshoot: where this page says...",
-      "5b175355f82440a5",
+      "19b9f2beafd6b6f7",
       "craft",
-      10853
+      10823
      ],
      "self-check.md": [
       "Playbook: self-check before submission",
@@ -28241,9 +28241,9 @@
      "template-system.md": [
       "Playbook: brand template system",
       "Verified: 2026-12-14",
-      "2d52ef4088733676",
+      "40d6e7c98783d44d",
       "craft",
-      4151
+      4173
      ],
      "usability-check.md": [
       "Playbook: usability check of your own design",
@@ -28300,9 +28300,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "86dc66964dff854e",
+     "7bb434bc47b5344a",
      "craft",
-     14542
+     14641
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -29015,9 +29015,9 @@
      "hasad-challenge.md": [
       "Worked example: a delivered mark is challenged",
       "Invented client: Hasad Dairy, Ras Al Khaimah; A...",
-      "bd4f0b014115cca1",
+      "d9ab713530d0e07a",
       "studies",
-      3609
+      3675
      ],
      "rimal-logo-routes.md": [
       "Logo routes (`logo-routes`)",
@@ -29036,9 +29036,9 @@
      "tamar-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "signs off after review",
-      "95e34dda9b03e609",
+      "f22637b03774faf7",
       "studies",
-      3428
+      3449
      ],
      "tharwa-logo-routes.md": [
       "Logo routes (`logo-routes`)",
@@ -29066,9 +29066,9 @@
      "arabic-latin-matching.md": [
       "Framework: matching Arabic and Latin in a mark",
       "Verified: 2026-12-11",
-      "93aafe9519e3afd7",
+      "298f3f40a49e7037",
       "craft",
-      4284
+      4315
      ],
      "arabic-latin-pairing.md": [
       "Framework: Arabic and Latin marks together",
@@ -29335,9 +29335,9 @@
       "semiotics.md": [
        "Framework: signs, symbols and metaphor in a mark",
        "Verified: 2026-12-14",
-       "489d33fcee4824ad",
+       "163b0cb5a0a8a621",
        "studies",
-       4870
+       4889
       ],
       "sketching-method.md": [
        "Framework: sketching, thumbnails and divergent...",
@@ -29349,9 +29349,9 @@
       "variants-by-background.md": [
        "Framework: variants by ground, dark mode and re...",
        "Verified: 2026-12-14",
-       "f093131c12a878d2",
+       "6d60a9bf95e2f036",
        "studies",
-       3597
+       3628
       ]
      },
      "j7": {
@@ -29393,9 +29393,9 @@
       "mockups.md": [
        "Framework: mock-ups, in the studio and in front...",
        "Verified: 2026-12-14",
-       "c153e401db4d1156",
+       "c10c83fb245fc619",
        "studies",
-       3020
+       2999
       ],
       "naming-and-tagline-lockups.md": [
        "Framework: names, taglines and their lockups",
@@ -29421,9 +29421,9 @@
       "playbook-set-type-and-colour.md": [
        "Playbook: set the brand's type and colour, with...",
        "Verified: 2026-12-14",
-       "ada2250f3e3cf061",
+       "2d5ec7aaba6c092c",
        "studies",
-       3963
+       3979
       ],
       "signage-and-livery.md": [
        "Framework: signage, vehicle livery and large-fo...",
@@ -29472,9 +29472,9 @@
       "identity-history.md": [
        "Framework: how identity design got here, and wh...",
        "Verified: 2026-12-14",
-       "3806fb6aa45338dd",
+       "fac14ed68b12d59d",
        "studies",
-       3729
+       3734
       ],
       "imagery-direction.md": [
        "Framework: imagery and photography direction fo...",
@@ -29573,9 +29573,9 @@
      "release-before-signature.md": [
       "Playbook: release before signature",
       "A route is \"approved\" in a way that is not a...",
-      "1977bf0f1e9c9397",
+      "9622277aaf3180af",
       "craft",
-      4841
+      4847
      ],
      "run-the-revision-rounds.md": [
       "Playbook: run the revision rounds",
@@ -29660,9 +29660,9 @@
     "uae.md": [
      "The UAE angle for the logo designer",
      "Verified: 2026-12-14",
-     "00dbeced0960db55",
+     "36bbd2a82adb5dc9",
      "craft",
-     4579
+     4578
     ]
    },
    "managing-director": {

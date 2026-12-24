@@ -200,8 +200,6 @@ fit 4.
 - Talent: judge a recent showreel and a read of your own script.
 - Creator: see the creator brief; the advertiser permit applies to paid
   social promotional content [S50][S56].
-- Hire or freelancer for the agency itself: your craft view, the
-  decision is the managing director agent's.
 - Terms a person signs: usage, buy-out, moral rights and transfers
   [S35]; ask counsel.
 
