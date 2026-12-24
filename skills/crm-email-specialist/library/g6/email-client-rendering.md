@@ -83,7 +83,8 @@ in Outlook macOS).
 - **Hybrid layout (tables plus fluid divs)** fits a consumer list read
   on phones; not a list of company staff on managed desktops.
 - **Flex or grid layout** fits only a send where the log shows no
-  Outlook for Windows and no Gmail app share above 20 per cent; not a
+  Outlook for Windows and no Gmail app share above 20 per cent [judgment];
+  not a
   newsletter to a mixed list, because Gmail's apps draw it partly.
 - **Plain text style** fits a founder note or a service message; not
   a catalogue.

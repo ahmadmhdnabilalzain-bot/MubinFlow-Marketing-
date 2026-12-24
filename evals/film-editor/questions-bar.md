@@ -95,7 +95,7 @@ Expected: words 0.3 + 3 x 0.25 = 1.05 s = 32 frames; characters 17 / 14 =
 What are the line lengths for captions on a short vertical film?
 
 Expected: Arabic 24 to 28 characters a line, English 28 to 32, two lines
-at most, reading speed at most 14 characters a second. File:
+at most, reading speed aim 14 and at most 17 a second on a phone. File:
 `frameworks/reading-time.md`; `checklists/caption-check.md`.
 
 ### Q14

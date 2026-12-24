@@ -84,8 +84,8 @@ does not show behaviour.
 - Behaviour on the page: needs a recording or heat tool installed.
 - Form results and field errors: needs the form tool's reports.
 - Real-user speed: needs the field report.
-- Why people choose or leave: needs five conversations or a short
-  survey; the client must agree who is asked.
+- Why people choose or leave: needs the client's own call notes and
+  chats, or a short survey the client runs; the agency asks no one.
 
 ## Coverage: the whole site
 

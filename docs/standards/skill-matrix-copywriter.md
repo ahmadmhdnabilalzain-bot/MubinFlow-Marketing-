@@ -297,7 +297,7 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 - Backed by: packages/engine/src/marketing/gulf-calendar-check.ts,
   packages/engine/tests/marketing/gulf-calendar-ramadan.test.ts,
   skills/copywriter/playbooks/seasonal-copy.md
-- Gap: Ramadan start is read from a Umm al-Qura table until the UAE
+- Gap: Ramadan start is an estimate from a table until the UAE
   announces it.
 
 ### C13. Brief to message sheet

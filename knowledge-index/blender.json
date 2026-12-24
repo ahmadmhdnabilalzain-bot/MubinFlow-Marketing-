@@ -16,9 +16,9 @@
   ]},
   {"file":
    "arabic-and-uae.md",
-   "hash":"fb1021470f",
+   "hash":"8f7c415399",
    "tags":[
-   "arabic","text","blender","film","layer","layout","checked","shaping"
+   "arabic","text","blender","film","layer","checked","layout","shaping"
   ],"sections":[
    [1,1,"Arabic and the UAE in Blender work"],
    [16,2,"Arabic lettering: do not set it in Blender"],
@@ -28,11 +28,11 @@
    [73,2,"UAE facts that change the finish"],
    [91,2,"Failure modes"],
    [99,2,"Quality gate"],
-   [107,2,"Choosing"]
+   [108,2,"Choosing"]
   ]},
   {"file":
    "b4-abstract-loops.md",
-   "hash":"bf00c48465",
+   "hash":"b807c6a2be",
    "tags":[
    "loops","frame","noise","fits","frames","grids","seam","point"
   ],"sections":[
@@ -52,7 +52,7 @@
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"3e319a503e",
+   "hash":"f4e00e1a29",
    "tags":[
    "fits","rendering","template","film","frame","cost","defaults",
    "formats"
@@ -64,28 +64,28 @@
    [64,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
    [86,2,"4. Settings that look expensive and cost little"],
    [121,2,"5. Variation without sameness"],
-   [134,2,"6. Batch rendering and recovery"],
-   [151,2,"7. Quality gate (every film, every day)"],
-   [164,2,"8. What to improve each week"],
-   [171,2,"9. Choosing: what fits, what does not (4gx)"]
+   [135,2,"6. Batch rendering and recovery"],
+   [152,2,"7. Quality gate (every film, every day)"],
+   [165,2,"8. What to improve each week"],
+   [172,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-generated-hybrid.md",
-   "hash":"32ac129d82",
+   "hash":"f4cb5de690",
    "tags":[
-   "generated","depth","fits","frame","move","blender","camera","model"
+   "generated","depth","fits","frame","move","camera","model","blender"
   ],"sections":[
    [1,1,"Combining Blender with generated footage, textures and …"],
    [14,2,"Choosing (brief to method)"],
-   [30,2,"1. Rule of the ladder: real first"],
-   [39,2,"2. Generated texture to material"],
-   [59,2,"3. Generated footage inside the scene"],
-   [86,2,"4. Depth from generated stills: 2.5D parallax"],
-   [109,2,"5. Blender as the director for generation"],
-   [128,2,"6. Temporal stability"],
-   [135,2,"7. Cost and record"],
-   [143,2,"8. Gate"],
-   [150,2,"9. Choosing: what fits, what does not (4gx)"]
+   [31,2,"1. Rule of the ladder: real first"],
+   [41,2,"2. Generated texture to material"],
+   [61,2,"3. Generated footage inside the scene"],
+   [88,2,"4. Depth from generated stills: 2.5D parallax"],
+   [112,2,"5. Blender as the director for generation"],
+   [131,2,"6. Temporal stability"],
+   [138,2,"7. Cost and record"],
+   [146,2,"8. Gate"],
+   [153,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-index.md",
@@ -102,7 +102,7 @@
   ]},
   {"file":
    "b4-liquids-and-sims.md",
-   "hash":"bfed0ae846",
+   "hash":"744c49ac8e",
    "tags":[
    "frame","bake","mesh","times","pour","domain","fits","starting"
   ],"sections":[
@@ -111,18 +111,18 @@
    [46,2,"1. Liquid: choose the solver"],
    [62,2,"2. Domain and resolution: what the voxel size means"],
    [88,2,"3. Time: slow motion without wrecking it"],
-   [104,2,"4. Flow objects: pour, tap, drop"],
-   [120,2,"5. Liquid look: mesh, spray, foam, bubbles"],
-   [146,2,"6. Smoke, steam and fire"],
-   [162,2,"7. Soft bodies"],
-   [186,2,"8. Particles and geometry-nodes simulation"],
-   [198,2,"9. Caches and cost"],
-   [221,2,"10. FFmpeg finish"],
-   [233,2,"11. Choosing: what fits, what does not (4gx)"]
+   [105,2,"4. Flow objects: pour, tap, drop"],
+   [121,2,"5. Liquid look: mesh, spray, foam, bubbles"],
+   [147,2,"6. Smoke, steam and fire"],
+   [163,2,"7. Soft bodies"],
+   [187,2,"8. Particles and geometry-nodes simulation"],
+   [199,2,"9. Caches and cost"],
+   [222,2,"10. FFmpeg finish"],
+   [236,2,"11. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-logo-and-type-3d.md",
-   "hash":"8237750983",
+   "hash":"b2058a8c42",
    "tags":[
    "fits","logo","alpha","sting","colour","flat","arabic","brand"
   ],"sections":[
@@ -140,22 +140,22 @@
   ]},
   {"file":
    "b4-playbook-liquid.md",
-   "hash":"b96ad2c74a",
+   "hash":"91fc92b6fc",
    "tags":[
    "liquid","bake","pour","domain","splash","steam","divisions","glass"
   ],"sections":[
    [1,1,"Playbook: liquid, steam and splash shot"],
    [14,2,"Trigger"],
    [19,2,"Steps"],
-   [37,2,"FFmpeg finish"],
-   [46,2,"Quality gate"],
-   [55,2,"Worked example (invented business)"],
-   [80,2,"Failure modes"],
-   [89,2,"Choosing"]
+   [38,2,"FFmpeg finish"],
+   [48,2,"Quality gate"],
+   [57,2,"Worked example (invented business)"],
+   [82,2,"Failure modes"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "b4-playbook-logo.md",
-   "hash":"2f69124e30",
+   "hash":"d9487c7252",
    "tags":[
    "alpha","arabic","check","master","read","sting","brand","colours"
   ],"sections":[
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "b4-playbook-loop.md",
-   "hash":"c6019e7202",
+   "hash":"e87efbf347",
    "tags":[
    "loop","frames","beat","frame","seam","grid","render","finish"
   ],"sections":[
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "b4-playbook-product.md",
-   "hash":"1b2a8e05cc",
+   "hash":"2cf5d84fb1",
    "tags":[
    "product","hero","label","macro","turn","ffmpeg","finish","frames"
   ],"sections":[
@@ -200,7 +200,7 @@
   ]},
   {"file":
    "b4-product-films.md",
-   "hash":"53056b4d45",
+   "hash":"49e2815a7a",
    "tags":[
    "light","product","frame","fits","turned","camera","judgment","macro"
   ],"sections":[
@@ -212,32 +212,32 @@
    [96,2,"4. Glass, liquid in a bottle, gloss, and the noise they…"],
    [129,2,"5. Exploded views"],
    [151,2,"6. Macro"],
-   [171,2,"7. Render cost and the FFmpeg finish"],
-   [189,2,"8. Choosing: what fits, what does not (4gx)"]
+   [172,2,"7. Render cost and the FFmpeg finish"],
+   [190,2,"8. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "city-buildings-procedural.md",
-   "hash":"8e0b7cc798",
+   "hash":"5a20bdb82c",
    "tags":[
    "floors","towers","nodes","seed","buildings","fits","instance",
    "judgment"
   ],"sections":[
    [1,1,"Procedural buildings and towers"],
    [19,2,"1. Build the tower from modules, not from a mesh"],
-   [49,2,"2. Floors and repeats"],
-   [68,2,"3. Facades and window grids"],
-   [89,2,"4. Roofs, crowns and setbacks"],
-   [102,2,"5. Variation from a seed"],
-   [122,2,"6. Level of detail"],
-   [146,2,"7. Memory"],
-   [164,2,"Which approach fits"],
-   [181,2,"Quality gate"]
+   [50,2,"2. Floors and repeats"],
+   [69,2,"3. Facades and window grids"],
+   [90,2,"4. Roofs, crowns and setbacks"],
+   [103,2,"5. Variation from a seed"],
+   [123,2,"6. Level of detail"],
+   [147,2,"7. Memory"],
+   [165,2,"Which approach fits"],
+   [182,2,"Quality gate"]
   ]},
   {"file":
    "city-flythrough-camera.md",
-   "hash":"bc82c648a4",
+   "hash":"c9704cd8b5",
    "tags":[
-   "blur","judgment","camera","frame","towers","fits","depth","focus"
+   "blur","judgment","camera","frame","fits","towers","depth","focus"
   ],"sections":[
    [1,1,"The flythrough and the hero shot"],
    [15,2,"1. Plan the shot in metres"],
@@ -270,9 +270,9 @@
   ]},
   {"file":
    "city-render-cost.md",
-   "hash":"475677404d",
+   "hash":"e8997867e7",
    "tags":[
-   "frame","judgment","city","rendering","memory","samples","fits","time"
+   "frame","judgment","city","rendering","memory","samples","fits","film"
   ],"sections":[
    [1,1,"Rendering a city: settings, memory and the price of a f…"],
    [14,2,"1. Start from these settings"],
@@ -280,9 +280,9 @@
    [78,2,"3. Denoising an animation"],
    [97,2,"4. Where EEVEE serves"],
    [112,2,"5. Costing a 15 s city flythrough"],
-   [153,2,"6. Failure modes"],
-   [164,2,"Which approach fits"],
-   [178,2,"Quality gate"]
+   [151,2,"6. Failure modes"],
+   [162,2,"Which approach fits"],
+   [176,2,"Quality gate"]
   ]},
   {"file":
    "city-scatter-and-instancing.md",
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "city-traffic-and-crowds.md",
-   "hash":"563667c5ac",
+   "hash":"646a0a63e8",
    "tags":[
    "judgment","frame","cars","instances","simulations","cost","curve",
    "baked"
@@ -348,10 +348,10 @@
    [23,2,"2. Traffic on curves with geometry nodes"],
    [63,2,"3. Cars: how many and how detailed"],
    [78,2,"4. Crowds"],
-   [100,2,"5. Boats, birds and air traffic"],
-   [109,2,"6. What is too costly to simulate"],
-   [130,2,"Which approach fits"],
-   [142,2,"Quality gate"]
+   [101,2,"5. Boats, birds and air traffic"],
+   [110,2,"6. What is too costly to simulate"],
+   [131,2,"Which approach fits"],
+   [143,2,"Quality gate"]
   ]},
   {"file":
    "colour-ocio-aces.md",
@@ -371,7 +371,7 @@
   ]},
   {"file":
    "compositor-keying-masks.md",
-   "hash":"441613c5d7",
+   "hash":"ac9643a6e7",
    "tags":[
    "edge","subject","screen","colour","hair","masks","blurred","matte"
   ],"sections":[
@@ -531,13 +531,13 @@
   ]},
   {"file":
    "cycles-settings-measured.md",
-   "hash":"c3ebaf50ef",
+   "hash":"4570d95363",
    "tags":[
    "samples","error","settings","costs","light","measured","time",
    "cycles"
   ],"sections":[
    [1,1,"Cycles settings: measured trade-offs and choosing"],
-   [16,2,"Re-read today and measured trade-offs"],
+   [16,2,"Re-read 2026-12-14 and measured trade-offs"],
    [71,2,"Choosing"]
   ]},
   {"file":
@@ -1544,22 +1544,22 @@
   ]},
   {"file":
    "character-looks-toon-npr.md",
-   "hash":"e8091fb19a",
+   "hash":"aee35c195c",
    "tags":[
    "lines","toon","eevee","shader","bsdf","cycles","ramp","render"
   ],"sections":[
    [1,1,"Characters: toon, anime and other non-photoreal looks"],
    [21,2,"Choosing"],
    [37,2,"Methods at a glance"],
-   [57,2,"Choose the technique"],
-   [77,2,"The pieces and their traps"],
-   [141,2,"What the studio does"],
-   [150,2,"Anime-style recipe"],
-   [168,2,"Every frame, at 30 to 60"],
-   [173,2,"Cost on the rented GPU"],
-   [183,2,"FFmpeg finish"],
-   [193,2,"Failure modes"],
-   [202,2,"Quality gate"]
+   [58,2,"Choose the technique"],
+   [78,2,"The pieces and their traps"],
+   [142,2,"What the studio does"],
+   [151,2,"Anime-style recipe"],
+   [169,2,"Every frame, at 30 to 60"],
+   [174,2,"Cost on the rented GPU"],
+   [184,2,"FFmpeg finish"],
+   [194,2,"Failure modes"],
+   [203,2,"Quality gate"]
   ]},
   {"file":
    "character-mocap-retarget.md",

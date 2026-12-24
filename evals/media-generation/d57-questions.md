@@ -86,9 +86,8 @@ Keys come from `generation-specialist`, `frameworks/model-facts.md`
 - file: skills/media-generation/product-fidelity.md
 - level: basic
 
-### Q14. Grok Image 2.0 reference limits?
-- answer: Up to 10 image references, one image returned, quality low or
-  medium, 1k or 2k.
+### Q14. Nano Banana 3 reference limits?
+- answer: Up to 14 references with an optional hard mask.
 - file: skills/media-generation/references-consistency.md
 - level: basic
 

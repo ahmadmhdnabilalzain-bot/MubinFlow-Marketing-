@@ -163,11 +163,13 @@ the source row, never a person's name.
 
 ## Worked example (fictional)
 
-Rimal Roastery's checkout: the button says "Continue", the phone error says
-"Invalid", no reason beside the phone field, the delivery cost appears on the
-payment step. Inventory rows give: "Continue" to "See delivery cost and pay";
-phone hint "For the courier only. e.g. 050 123 4567"; error "Add 9 digits after
-05, or start with +971"; delivery line "AED 18, free over AED 150" on the basket
-page. All four are defect fixes shipped without a test; the Arabic versions go
-to the arabic-editor and the attested-usage check before release. The wording of
-the button is logged as a hypothesis for a test only if traffic allows.
+Rimal Roastery's checkout: the button says "Continue", the phone error
+says "Invalid", no reason beside the phone field, the delivery cost
+appears on the payment step. Inventory rows give: "Continue" to "See
+delivery cost and pay"; phone hint "For the courier only. e.g. 050 123
+4567"; error "Enter 05 and 8 more digits, or start with +971"; delivery
+line "AED 18, free over AED 150" on the basket page. All four are defect
+fixes shipped without a test; the Arabic versions go to the
+arabic-editor and the attested-usage check before release. The wording
+of the button is logged as a hypothesis for a test only if traffic
+allows.

@@ -12,6 +12,10 @@ the topic files.
   loosened by it.
 - **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
   the order's own service mail. What the packs know of it is advice.
+- **Money moved by hand** (DIR01 to DIR03): never. No results bonus on top
+  of a price, no service credit, no concession of money by any agent: the
+  price is the catalogue's and paid in advance (4no, 4ro). When the fault is
+  ours we do the work again at no charge, and say so in writing.
 - **A mark library for logos**: study only; a symbol is generated for the
   brand (5be), never started from a library mark.
 
@@ -126,6 +130,8 @@ the topic files.
 - **Words in a generated film**: none, as in a picture; code lays them.
 - **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
   the code's own figure is an estimate and is marked so.
+- **A new paid tool, plan or service** needs the owner, whoever asks. The
+  managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

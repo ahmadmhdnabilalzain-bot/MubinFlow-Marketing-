@@ -52,7 +52,8 @@ governance is `playbooks/template-system.md`; brand rules are in
 The session lists a Canva connector with these abilities: create a
 design, edit a design, import from a URL, resize, export, list brand
 kits, search designs, remove a background, separate
-image layers, comment and create a brand template. Use it for
+image layers, comment and create a brand template. Pictures are
+not generated there. Use it for
 drafts and resizes; it acts in the owner's account, so create nothing
 live or public without a release (`../compliance/SKILL.md`). Not run
 for this file, to avoid creating items in a real account.

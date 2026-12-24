@@ -5,8 +5,8 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
 
-const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+// 4gi: nothing goes to the owner; the client's account holder exports
+const OWN = /client's account holder exports them/;
 
 const PACK = "skills/marketing-analyst";
 const LIB = join(PACK, "library", "g7");

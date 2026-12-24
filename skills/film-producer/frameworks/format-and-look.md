@@ -31,7 +31,8 @@ angle, resolution, colour space, grade, and the delivery crops.
 - 9:16 (0.5625:1): Reels, Stories, TikTok and Shorts; 1080 x 1920.
   [S-p1-17]
 - 16:9 (1.78:1): television, YouTube, web; 1920 x 1080 or 3840 x
-  2160. [S-p1-13]
+  2160. [S-p1-13] Our films are 1920 wide at most (5ay); the larger
+  sizes here and in the two containers below are reference only.
 - 1.85:1 (cinema "flat"): comedy, drama, most cinema features; 3996 x
   2160 in a DCI 4K container. [S-p1-14]
 - 2.39:1 (cinema "scope"): epic scale, landscape, a cinematic trailer;

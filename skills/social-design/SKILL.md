@@ -95,8 +95,10 @@ photograph with a caption.
   accentWords are the words of the line to set in the accent colour, as the
   words themselves or zero-based positions.
 - people: { who, sex, age, dress } of the main person: man or woman, 21
-  or more, in modest dress (smart-modest, casual-modest, abaya, kandura,
-  apron). The picture shows invented adults, never a real person. A slide
+  or more, in modest dress (smart-modest, casual-modest, apron; never
+  abaya or kandura, though the tool still takes them: no generated person
+  wears Emirati dress). The picture shows invented adults, never a real
+  person. A slide
   about another main person carries its own `people` with the same fields;
   others in the picture are described in the scene. The same person across
   the posts of one order shares one casting; write each picture as a scene

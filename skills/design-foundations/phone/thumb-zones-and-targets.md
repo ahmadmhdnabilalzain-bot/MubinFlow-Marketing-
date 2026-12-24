@@ -7,7 +7,7 @@ Map: how people hold phones from "Grip"; placement from "Zones"; sizes
 from "Targets"; spacing from "Spacing"; traps from "Traps".
 
 Verified: 2026-12-14 (every size on this page read from the issuing
-page today: W3C, Apple, Material, web.dev)
+page that day: W3C, Apple, Material, web.dev)
 
 ## Grip
 

@@ -1970,7 +1970,7 @@
   ]},
   {"file":
    "representation.md",
-   "hash":"f01f68ff0c",
+   "hash":"ad148db351",
    "tags":[
    "casting","roles","emiratis","method","people","speaks","audience",
    "brief"
@@ -1982,8 +1982,8 @@
    [32,2,"Method 3: Emirati and local portrayal"],
    [41,2,"Method 4: ability and age"],
    [48,2,"Method 5: process"],
-   [55,2,"Choosing"],
-   [64,2,"Worked example"]
+   [56,2,"Choosing"],
+   [65,2,"Worked example"]
   ]},
   {"file":
    "sector-codes-health-finance.md",
@@ -2516,9 +2516,9 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"748277e66b",
+   "hash":"1c71dd4004",
    "tags":[
-   "notes","sign","changes","fail","brief","checking","decline","files"
+   "notes","sign","changes","fail","brief","decline","files","order"
   ],"sections":[
    [1,1,"Playbook: review creative and sign off or decline"],
    [5,2,"Trigger"],
@@ -2529,9 +2529,9 @@
    [116,2,"Choosing"],
    [128,2,"Quality gate"],
    [134,2,"Pictures and films: the Opus seat judges"],
-   [156,2,"Output"],
-   [160,2,"Failure modes"],
-   [173,2,"Effort"]
+   [157,2,"Output"],
+   [161,2,"Failure modes"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "rights-clearance.md",

@@ -49,7 +49,9 @@ QA](experiment-qa.md), [multivariate and bandits](multivariate-and-bandits.md).
 - Consent excludes over 40 percent: continue only if the read-out says
   who the result speaks for.
 - Traffic short of the size: change to sequential reading or a bolder
-  change; do not run longer than 4 weeks [judgment]: seasonality grows.
+  change; run past 4 weeks only as [test
+  statistics](../../frameworks/test-statistics.md) step 2 allows:
+  seasonality grows.
 
 ## Quality gate
 

@@ -106,6 +106,6 @@ upload. Keep the recorded rate inside the range (see
    60 drops every second). Pick the nearest rate inside 23 to 60.
 5. Count frames after: 10 s at 30 fps is 300.
 
-Worked case: a 15 fps, 2 s clip. Step 4: `-vf fps=30`: bench read
-30 frames at 15 fps, 60 at 30 fps. A 120 fps clip of 2 s: 240 frames,
-`fps=60` gives 120.
+Worked case: a 15 fps, 2 s clip, draft preview only: `-vf fps=30`,
+bench read 30 frames at 15 fps, 60 at 30 fps; never delivered (5ai). A
+120 fps clip of 2 s: 240 frames, `fps=60` gives 120.

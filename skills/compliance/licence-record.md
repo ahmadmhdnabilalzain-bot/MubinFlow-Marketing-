@@ -99,7 +99,8 @@ Control
   is not cleared for a business account. The bodies and the rules are in
   [IP and likeness](ip-and-likeness.md) section 5. Record the master
   and the composition rights separately where the licensor splits them.
-- **Stock footage and photos**: the licence type, any editorial-only or
+- **Stock footage and photos** (only what a client supplies; we add none):
+  the licence type, any editorial-only or
   sensitive-use restriction, and the release status of people and
   property. A model release for stock may not cover claims about health
   or finance.
@@ -224,8 +225,8 @@ a font from a design tool.
 
 ## Choosing the record depth
 
-- One-off social post with a stock image: log the licence name, terms
-  version, date retrieved, order number and media allowed; one row.
+- One-off social post with a client-supplied stock image: log the licence
+  name, terms version, date retrieved, order number and media allowed; one row.
 - Paid media, outdoor or broadcast: log scope, territory, duration,
   paid use and editing rights in full; ask the licensor for a written
   confirmation when the licence text is silent on paid use.

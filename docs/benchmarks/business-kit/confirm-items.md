@@ -38,11 +38,10 @@ regulator.md`) and in `skills/managing-director/uae.md` (VAT).
   registered address; a branch or free-zone address may differ; who confirms:
   client.
 - TRN on invoices and quotations: why it needs confirming: Required
-  particulars on a tax invoice (Article 59, `managing-director/uae.md` line
-  39); client must be registered; who confirms: client's tax adviser or
-  accountant.
+  particulars on a tax invoice (Article 59, `managing-director/uae.md`); client
+  must be registered; who confirms: client's tax adviser or accountant.
 - E-invoicing fit: why it needs confirming: Dates and provider rules are in
-  `managing-director/uae.md` lines 51 to 58 `[re-read]`; a template is only a
+  `managing-director/uae.md` `[re-read]`; a template is only a
   human-readable view; who confirms: client's tax adviser.
 - Payment and bank details printed: why it needs confirming: Wrong details
   cause real loss; a printed IBAN is permanent `[judgment]`; who confirms:

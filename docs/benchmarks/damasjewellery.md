@@ -87,7 +87,8 @@ golden hour, or a model entering a boutique.
 ## What the app must make to match this account
 
 - Macro jewellery stills and clips in a campaign palette.
-  generation-specialist (Seedance 2.5 and image models),
+  generation-specialist (Muse Video 2 or Happy Wan; Nano Banana 3,
+  Flux 3.1 or Muse Image 2 for stills),
   colourist for the grade. Close: generation gives mood and
   background; the exact piece must come from the client's real
   photographs, because texture, stone count and proportion matter.
@@ -95,9 +96,9 @@ golden hour, or a model entering a boutique.
   generation-specialist with compositor. Close.
 - Moodboard flat-lays and carousel layouts. graphic-designer.
   Close.
-- Collection copy in Gulf Arabic and English, hook captions.
-  copywriter with arabic-editor. Can today; dialect needs the
-  arabic-editor's pass.
+- Collection copy in Arabic and English, hook captions; formal Arabic
+  unless the client asks Gulf. copywriter with arabic-editor. Can
+  today; the Arabic passes the gate.
 - Arabic kinetic type and subtitles on interview reels.
   film-editor, compositor, arabic-editor. Close: timing and
   right-to-left shaping need review on every film.
@@ -106,10 +107,11 @@ golden hour, or a model entering a boutique.
 - Voice-over in calm Arabic for boutique films. sound-designer on
   ElevenLabs. Close: a licensed voice and a pronunciation check.
 - Music bed and holiday jazz. sound-designer with the music
-  tools. Close: licensing and clearance must be stated.
+  tools. Close: none in a client piece before the ElevenLabs plan
+  covering agency use is in place.
 - Aerial factory opener and gimbal boutique walk. Gap for
   generation: a real factory or boutique cannot be invented;
-  film it or use licensed stock.
+  use the client's own footage.
 - Daily posting plus a reel-led mix. social-media-manager.
   Close.
 
@@ -124,7 +126,8 @@ older lines here that call for real people are superseded by it.
 - The presenter, the creator voice and the podcast guests.
 - The boutique, the factory, the artisans, the gold bars.
 - Generation can supply: desert and studio backdrops, mood
-  stills, transitions, titles, music beds, captions.
+  stills, transitions, titles, music beds (once the plan is in place);
+  code lays titles and captions.
 
 No compliance claim is made here.
 
@@ -134,7 +137,8 @@ Models wear the jewellery in the desert, the boutique and the dressing
 room; hosts talk in the podcast films. As AI characters they must
 hold: hands and wrists at macro range with rings and bracelets
 sitting correctly on the skin; face continuity across a four-collection
-boutique walk; a modest abaya and hijab drape in motion; Arabic
+boutique walk; a modest drape and
+hijab in motion, never Emirati dress; Arabic
 lip-sync for the host and guests; the same presenter across shots.
 Verdict: Close for stills; Gap for macro hands with real pieces and for
 a conversational podcast pair, no proof run. Still needing the

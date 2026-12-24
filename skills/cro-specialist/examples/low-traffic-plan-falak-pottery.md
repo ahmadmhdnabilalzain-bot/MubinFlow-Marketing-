@@ -88,8 +88,8 @@ retention.
 - Pages: the home page and the six-week course page only. Two weeks;
   then switch off. Not "every page".
 - Strict masking on the booking form page; inputs masked everywhere;
-  no payment page, no Arabic-only page without a reader; notice text
-  to the client's named signer; retention at the tool's shortest
+  no payment page; recording starts only after the visitor opts in;
+  notice text to the client's named signer; retention at the tool's shortest
   (up to 30 days for Clarity [S33]). No clips exported.
 - At 520 sessions, two weeks gives about 240 sessions: sample 20, in
   one segment (phone), record what was seen, stop.

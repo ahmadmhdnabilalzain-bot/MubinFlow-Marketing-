@@ -44,10 +44,10 @@ the fold or one scroll away: [judgment]
 
 ## UAE
 
-- Show Arabic and English with equal quality; a poor Arabic page signals
-  a weak business.
-- WhatsApp is the expected contact route for local services; a visible
-  button with the number.
+- Where the client chose Arabic and English, show them equally well; a poor
+  Arabic page signals a weak business.
+- WhatsApp is the expected contact route for local services
+  [judgment]; a visible button with the number.
 - Opening hours with Friday and Ramadan variants; public holiday notice.
 - Trade licence number in the footer where the business has one, and a
   tax registration number only if the client gave one. [judgment]

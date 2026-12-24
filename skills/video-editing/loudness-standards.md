@@ -45,7 +45,8 @@ acting.
   dB; distribution systems may need lower. [S1]
 - Short-form (adverts, promos): -23.0 LUFS, maximum short-term
   loudness -18.0 LUFS (+5 LU), -1 dBTP; loudness range not applicable.
-  [S2] Adverts are typically under 30 seconds. [judgment]
+  [S2] Adverts are typically under 30 seconds. [judgment] This is for
+  broadcast; a social film is -14 LUFS, -1 dBTP, within 2 LU.
 - The broadcaster's own specification wins over the recommendation:
   one published file spec makes programme loudness and maximum true
   peak mandatory and other values guidance. [S23]

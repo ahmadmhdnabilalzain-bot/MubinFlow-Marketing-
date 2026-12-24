@@ -48,7 +48,9 @@ the report limits; never say a voice "sounds right".
    for word; no line that adds a claim the voice did not make. Check
    the two numbers a platform sets: Netflix's Arabic guide gives 42
    characters a line and up to 20 characters a second for adult
-   programmes, 17 for children's [S9900]. Count spaces in as a safe
+   programmes, 17 for children's [S9900]; those are streaming figures,
+   and a phone-first social film is at most 17 a second, aim at 14. Count spaces
+   in as a safe
    start [judgment]. Done when each subtitle has a count or "no time
    codes: not checked".
 6. **Read hashtags and handles in the script** by
