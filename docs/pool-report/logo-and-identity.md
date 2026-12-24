@@ -25,7 +25,7 @@ Ingest journal: 412 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3600 sources, 19160 KB.
+3600 sources, 19161 KB.
 
 | segment | sources | size |
 | --- | --- | --- |

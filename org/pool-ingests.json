@@ -193829,6 +193829,44 @@
     "social-campaigns",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+   "sha": "354c2f70442d7e63",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
   }
  ]
 }

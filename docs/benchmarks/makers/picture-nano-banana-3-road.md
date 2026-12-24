@@ -37,6 +37,10 @@ image generation docs.
   max_output_tokens are not for image calls.
 - Official: upscaling inputs are 16 to 16,384 px a side, at most
   8192x8192, shape 1:8 to 8:1.
+- Official: for a perception map say what to predict and how to code it
+  in colour (flat solid colours, black rest), and ask for PNG.
+- Official: say how to treat mirrors, glass, pictures within the picture
+  and things in the way; name objects by box or point where words fail.
 
 ## Transparency, layers and cutouts
 
