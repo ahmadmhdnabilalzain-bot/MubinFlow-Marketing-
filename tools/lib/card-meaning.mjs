@@ -8,7 +8,7 @@ import { CARD_ART } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { shortOf, slotTable } from './concept-slots.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { mendRules, ROUNDS } from './rule-reader.mjs';
+import { mendRound, ROUNDS } from './rule-reader.mjs';
 import { withUsage } from './usage.mjs';
 
 export const STEP_RULES = 'concept-rules';
@@ -69,77 +69,103 @@ const paid = async (d, role, q, spend) => {
   return r;
 };
 
-/** One card through the loop: { card, record, faults }. `faults` is
- * empty only when the card may be ranked. */
-async function mendCard(order, card, d, seat, spend, first = []) {
+/** A card on its way: its writer's correction, and the exact facts. */
+async function opened(order, card, d, seat, spend, first) {
   const t = slotTable(order);
-  let now = fillTyped(card, t);
-  const write = async (faults) => {
+  const row = { id: card.id, card: fillTyped(card, t), faults: [],
+    rounds: 0 };
+  row.write = async (faults) => {
     const r = await paid(d, seat.role, { model: seat.model,
-      system: seat.system, task: mendTask(now, faults.map(told)) }, spend);
+      system: seat.system, task: mendTask(row.card, faults.map(told)) },
+    spend);
     const next = jsonOf(r.text, 'the card correction').card;
     if (!next) throw new Error('the writer gave no corrected card');
-    now = fillTyped({ ...now, ...next, id: card.id, lens: card.lens }, t);
+    row.card = fillTyped({ ...row.card, ...next, id: card.id,
+      lens: card.lens }, t);
   };
-  if (first.length) await write(first);
-  for (let n = 0; n < ROUNDS && cardFindings(order, now).exact.length;
-    n += 1) await write(cardFindings(order, now).exact);
-  if (cardFindings(order, now).exact.length) return { card: now,
-    faults: cardFindings(order, now).exact };
-  const out = await mendRules({ draft: cardText(now), services: 'website',
-    notes: cardFindings(order, now).notes, role: seat.role,
+  if (first.length) await row.write(first);
+  await exactly(order, row);
+  return row;
+}
+
+/** Code's exact facts: sent back to the writer, then held. */
+async function exactly(order, row) {
+  for (let n = 0; n < ROUNDS; n += 1) {
+    const { exact } = cardFindings(order, row.card);
+    if (!exact.length) return;
+    await row.write(exact);
+  }
+  row.faults = cardFindings(order, row.card).exact;
+}
+
+/** The reader's verdict on one card, as its faults. */
+function judged(row, record) {
+  row.record = record;
+  if (record.status === 'set-aside') row.faults = [`the rule reader set it `
+    + `aside: ${record.reason}`];
+  if (record.status === 'blocked') row.faults = [...record.findings,
+    ...record.answers.filter((a) => a.breaks)].map(told)
+    .concat('still open after the corrections: a matter for the team');
+}
+
+/** One read for all the cards of a round (the shared reader): only the
+ * changed ones are read again, against the batches that held a fault. */
+async function readLoop(order, rows, d, spend, rounds) {
+  const by = new Map(rows.filter((r) => !r.faults.length)
+    .map((r) => [r.id, r]));
+  if (!by.size) return;
+  const got = await mendRound({ services: 'website', rounds,
+    drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
+      notes: cardFindings(order, r.card).notes })),
     ask: (q) => paid(d, 'rule-reader', { ...q, model: d.models.cd }, spend),
-    write: async (_, findings) => { await write(findings);
-      return cardText(now); } });
-  const { record } = out;
-  const exact = cardFindings(order, now).exact;
-  const faults = record.status === 'set-aside'
-    ? [`the rule reader set it aside: ${record.reason}`]
-    : record.status === 'blocked' ? record.findings.map(told)
-      .concat('still open after the corrections: a matter for the team')
-      : exact;
-  return { card: now, record, faults };
+    write: async (_, found, id) => {
+      const row = by.get(id);
+      await row.write(found);
+      await exactly(order, row);
+      return cardText(row.card);
+    } });
+  for (const [id, { record }] of got) judged(by.get(id), record);
 }
 
 /** Every card read and mended: { kept, dropped: [{ id, faults }],
  * records: { id: record }, costUsd }. A card whose read fails is held
- * with the reason, never passed. */
-export async function meaningRead(order, cards, d, seatOf, firstOf) {
+ * with the reason, never passed. `o.first`: a card's faults to mend
+ * before the read; `o.rounds`: 0 reads once and mends nothing. */
+export async function meaningRead(order, cards, d, seatOf, o = {}) {
   const spend = { usd: 0 };
   const rows = [];
   for (const c of cards) {
     try {
-      rows.push(await mendCard(order, c, d, seatOf(c), spend,
-        firstOf?.(c)));
+      rows.push(await opened(order, c, d, seatOf(c), spend,
+        o.first?.(c) ?? []));
     } catch (e) {
-      rows.push({ card: c, faults: [`not read: ${e.message}`] });
+      rows.push({ id: c.id, card: c, faults: [`not read: ${e.message}`] });
     }
+  }
+  try {
+    await readLoop(order, rows, d, spend, o.rounds ?? ROUNDS);
+  } catch (e) {
+    for (const r of rows.filter((x) => !x.faults.length
+      && !x.record)) r.faults = [`not read: ${e.message}`];
   }
   return { kept: rows.filter((r) => !r.faults.length).map((r) => r.card),
     dropped: rows.filter((r) => r.faults.length).map((r) => ({
-      id: r.card.id, faults: r.faults })),
+      id: r.id, faults: r.faults })),
     records: Object.fromEntries(rows.filter((r) => r.record)
-      .map((r) => [r.card.id, r.record])),
+      .map((r) => [r.id, r.record])),
     costUsd: spend.usd };
 }
 
-/** The ranking's notes on each ranked card go back to its own writer,
- * who adjusts it once; the gates and the rule reader run again (4ty).
- * { ranked, dropped, records, adjusted: [{ id, notes, before, after }],
- * costUsd }. */
-export async function adjustRanked(order, ranked, d, seatOf) {
-  const notes = new Map(ranked.filter((x) => x.scores?.why)
-    .map((x) => [x.card.id, x.scores.why]));
-  const cards = ranked.filter((x) => notes.has(x.card.id))
-    .map((x) => x.card);
-  const got = await meaningRead(order, cards, d, seatOf, (c) => [
+/** Faults named for some cards go back to each card's own writer, who
+ * adjusts it once; the gates and the rule reader run again (4ty).
+ * `notes`: id to the faults. { kept, dropped, records, adjusted: [{ id,
+ * notes, before, after }], costUsd }. */
+export async function adjustCards(order, cards, notes, d, seatOf) {
+  const got = await meaningRead(order, cards, d, seatOf, { first: (c) => [
     `the reviewer's notes: ${notes.get(c.id)}. Fix each fault they name; `
-      + 'change nothing else']);
+      + 'change nothing else'] });
   const after = new Map(got.kept.map((c) => [c.id, c]));
-  const out = new Set(got.dropped.map((x) => x.id));
-  return { ...got, ranked: ranked.filter((x) => !out.has(x.card.id))
-    .map((x) => ({ ...x, card: after.get(x.card.id) ?? x.card })),
-  adjusted: cards.filter((c) => after.has(c.id)).map((c) => ({ id: c.id,
-    notes: notes.get(c.id), before: cardText(c),
-    after: cardText(after.get(c.id)) })) };
+  return { ...got, adjusted: cards.filter((c) => after.has(c.id))
+    .map((c) => ({ id: c.id, notes: notes.get(c.id), before: cardText(c),
+      after: cardText(after.get(c.id)) })) };
 }

@@ -40,11 +40,12 @@ function scripted(spoil) {
 
 test('refused writers are asked again, the standing one is not',
   async () => {
-    const t = scripted(async (q, text, real) => (partOf(q) === 'reader'
-      || partOf(q) === 'ranker' ? text : (await real({ ...q,
+    const t = scripted(async (q, text, real) => (['reader', 'ranker',
+      'product-led'].includes(partOf(q)) ? text : (await real({ ...q,
         system: q.system.replace(/lens: [\w-]+\./, 'lens: product-led.'),
         task: q.task.replace(/lens: [\w-]+\n/, 'lens: product-led\n') }))
-        .text));
+        // a typed year: an exact fact, which code still refuses (5br)
+        .text.replaceAll('"motion":"', '"motion":"Since 2019. ')));
     assert.equal((await step(t.file, t.deps)).ok, false);
     t.state.bad = false;
     t.asked.length = 0;
@@ -71,8 +72,8 @@ test('a ranking that scored too few is asked again, alone', async () => {
   t.asked.length = 0;
   const r = await step(t.file, t.deps);
   assert.equal(r.ok, true, r.message);
-  // one ranking for each writing, and no writer again
-  assert.deepEqual(t.asked, ['ranker', 'ranker']);
+  // one ranking for each writing, one after the review; no writer again
+  assert.deepEqual(t.asked, ['ranker', 'ranker', 'ranker']);
 });
 
 test('a reader that left cards out is asked again, not the writers',
