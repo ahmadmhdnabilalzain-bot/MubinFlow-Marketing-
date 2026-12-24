@@ -40,3 +40,12 @@ identically on the base commit eeefac0e4; not from this branch.
   register levantine: levantine
   register white dialect: refused
   shoot source: opening: no source
+
+3. Run again after the client-send path was deleted and the one
+Arabic list joined (head 0710c06eb).
+  road.test: 22 of 23 steps pass; step 12 fails as on the base.
+  Order whose chat recorded the variety "egyptian", on the
+  production host: payment refused, "egyptian dialect ... held".
+  Orders asking for Emirati or khaleeji wording are held the same
+  way; an order asking for formal Arabic is paid as usual.
+  (tests/social-dialect.test.ts, 4 of 4, real flow, stand-in payment)
