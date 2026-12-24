@@ -48856,12 +48856,12 @@
   },
   {
    "id": "skills/blender/compositor-keying-masks.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ colour, no hair against a similar colour, ",
-    "a subject at least one"
+    "colour, no hair against a similar colour, a subject at ",
+    "least one ⏎ - Spill on a white shirt: despill first, then ",
+    "colour correct; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48948,12 +48948,12 @@
   },
   {
    "id": "skills/blender/engine-support.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Rule: **never specify an effect from the ",
-    "refused list.** The engine"
+    "Rule: **never specify an effect from the refused list.** ",
+    "The engine ⏎ refuses it by name and the job fails after ",
+    "the machine is paid for."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49165,11 +49165,11 @@
   },
   {
    "id": "skills/blender/library/characters/playbook-char-crowd-mocap.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ do not (LEDGER 4gx)."
+    "do not (LEDGER 4gx). ⏎ client's video of a performer who ",
+    "consents in writing to this use. Refuse any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49473,12 +49473,12 @@
   },
   {
    "id": "skills/blender/playbook-creator.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ transcript). Do not ask for burned-in ",
-    "auto subtitles from the"
+    "transcript). Do not ask for burned-in auto subtitles from ",
+    "the ⏎ Blender; Arabic via arabic-and-uae.md. Two lines at ",
+    "most, 4 to 7"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49505,12 +49505,12 @@
   },
   {
    "id": "skills/blender/playbook-live-action.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ breaths and filler only when the pace ",
-    "needs it; keep 3 to 6"
+    "breaths and filler only when the pace needs it; keep 3 to ",
+    "6 ⏎ at least 15%, or a cutaway; a cut between two ",
+    "near-identical"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49867,12 +49867,12 @@
   },
   {
    "id": "skills/blender/tracking-and-stabilisation.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ footage. The engine refuses `fix` ",
-    "(stabilising); a stabilised clip is"
+    "footage. The engine refuses `fix` (stabilising); a ",
+    "stabilised clip is ⏎ | A 3D object in a moving shot | ",
+    "camera solve | medium; shot must suit |"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49883,12 +49883,12 @@
   },
   {
    "id": "skills/blender/vse-cutting.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ [S12]. A script never relies on clamping: ",
-    "it sets frames."
+    "[S12]. A script never relies on clamping: it sets frames. ",
+    "⏎ creator pace; `luma` and `wipe` only when a graphic idea ",
+    "justifies"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53466,12 +53466,12 @@
   },
   {
    "id": "skills/colourist/library/h3/day-for-night.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ 6. Check shadows: noise rises with the ",
-    "lift; do not lift the lowest"
+    "6. Check shadows: noise rises with the lift; do not lift ",
+    "the lowest ⏎ film, is gone. Never push both desaturation ",
+    "and blue gain that far."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57319,12 +57319,12 @@
   },
   {
    "id": "skills/compositor/library/h5/camera-match.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Use when an element is placed into a ",
-    "plate and it must share the"
+    "Use when an element is placed into a plate and it must ",
+    "share the ⏎ redistort the result with the same numbers. ",
+    "Never leave a comp"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57335,12 +57335,12 @@
   },
   {
    "id": "skills/compositor/library/h5/camera-solve-and-screens.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - An element that must sit in 3D space: ",
-    "\"Camera solve\"."
+    "- An element that must sit in 3D space: \"Camera solve\". ⏎ ",
+    "- A face or a limb that must carry something: \"Face and ",
+    "object"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57397,21 +57397,6 @@
    ]
   },
   {
-   "id": "skills/compositor/library/h5/integration-match-job.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/compositor/library/h5/marsa-sky-and-extension.md",
    "rules": 3,
    "kinds": "ugc-photo-video",
@@ -57429,12 +57414,11 @@
   },
   {
    "id": "skills/compositor/library/h5/matte-craft-2.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ screen channel; it must not change tones ",
-    "that were never spilled [S7213]"
+    "screen channel; it must not change tones that were never ",
+    "spilled [S7213] ⏎ the hair; never roto hair."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57445,12 +57429,11 @@
   },
   {
    "id": "skills/compositor/library/h5/matte-job.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ A subject must be cut out of a plate (a ",
-    "screen shot or not) and placed"
+    "A subject must be cut out of a plate (a screen shot or ",
+    "not) and placed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57492,12 +57475,11 @@
   },
   {
    "id": "skills/compositor/library/h5/relight-with-depth.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ solve or a measured set for anything that ",
-    "must be a size."
+    "solve or a measured set for anything that must be a size. ",
+    "⏎ Never light from raw depth normals."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57524,12 +57506,12 @@
   },
   {
    "id": "skills/compositor/library/h5/set-extension.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ The result must not mislead on what a ",
-    "buyer or visitor can see:"
+    "The result must not mislead on what a buyer or visitor can ",
+    "see: ⏎ - Rule: the new sky must have the same light as the ",
+    "plate: sun side,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57586,12 +57568,12 @@
   },
   {
    "id": "skills/compositor/library/m9/alternatives-rejected.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ rejected route that was never tried; say ",
-    "whether a test was run."
+    "rejected route that was never tried; say whether a test ",
+    "was run. ⏎ thread must be exact and the model changed ",
+    "both. Tried: yes (4 runs)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57602,12 +57584,11 @@
   },
   {
    "id": "skills/compositor/library/m9/capture-to-comp.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - How many photos, what they must show: ",
-    "\"Rule\"."
+    "- How many photos, what they must show: \"Rule\". ⏎ and ",
+    "floaters. Do not show an angle the capture did not see."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57680,12 +57661,12 @@
   },
   {
    "id": "skills/compositor/library/m9/glow-bloom-flare.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - A screen or neon sign that must look ",
-    "lit: \"Screens and signs\"."
+    "- A screen or neon sign that must look lit: \"Screens and ",
+    "signs\". ⏎ threshold, blurred wide, added back at a low ",
+    "gain. Never blur the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57746,8 +57727,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "luminance series) and the watching note, never frames of a ",
-    "video (4ox); you do ⏎ 5. Mark what the blind viewers ",
-    "(`viewer-frames`) must read: faces,"
+    "video (4ox); you do ⏎ 5. Mark what the watching note must ",
+    "answer (the blind viewers,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57839,12 +57820,12 @@
   },
   {
    "id": "skills/compositor/playbooks/cut-out-a-subject.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ A product, person or object must be ",
-    "lifted out of its plate to stand"
+    "A product, person or object must be lifted out of its ",
+    "plate to stand ⏎ what is not the subject [S3]). Core alpha ",
+    "at least 0.98 inside the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57954,12 +57935,12 @@
   },
   {
    "id": "skills/compositor/playbooks/put-a-product-in-a-scene.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ The product must be shown exactly as it ",
-    "is (pack, bottle, device,"
+    "The product must be shown exactly as it is (pack, bottle, ",
+    "device, ⏎ Product photographs: several angles, flat light, ",
+    "sharp, at least the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58145,8 +58126,8 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "(`viewer-frames`) must read, or \"None\". ⏎ Social Media ",
-    "Manager must check."
+    "blind viewers (still) must answer, or \"None\". ⏎ Social ",
+    "Media Manager must check."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62812,11 +62793,12 @@
   },
   {
    "id": "skills/creative-director/library/j1/set-and-suite-practice.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "(\"must-gets\"); the rest flex. ⏎ 2. **On set.** Speak to ",
-    "the director, never past them to the cast."
+    "1. **Lock the must-gets.** Walk the shot list and agree ",
+    "the three shots ⏎ each take: labels, wardrobe, props and ",
+    "the \"never\" list."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70081,11 +70063,12 @@
   },
   {
    "id": "skills/ffmpeg/stills-and-contact-sheets.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Rule: grab at the exact time of the beat, never at 0 ",
-    "(often black or a"
+    "(often black or a ⏎ step, never for a Claude seat; label ",
+    "it with times by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70413,7 +70396,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "the only thing: a grid shows covers by the dozen. It must ",
-    "say what the ⏎ Done when you hold at least six candidates."
+    "say what the ⏎ 1. Make at least six candidate stills for ",
+    "the purpose (step 4), for the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70506,8 +70490,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "the edit can hide it, must expose it as a choice, or must ",
-    "ask for the shot ⏎ shot at full size, frame by frame, at ",
-    "the joins, never from a thumbnail."
+    "ask for the shot ⏎ shot from the watching note, at the ",
+    "joins, never from a thumbnail."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71210,12 +71194,12 @@
   },
   {
    "id": "skills/film-editor/library/m10/upscale-and-interpolate.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ to refuse the shot. In a film the only ",
-    "enlargement is a plain resize of"
+    "to refuse the shot. In a film the only enlargement is a ",
+    "plain resize of ⏎ 3. Never interpolate frames on a shot ",
+    "with lettering, a logo or a fast"
    ],
    "check": "review",
    "reasonKey": "guidance",

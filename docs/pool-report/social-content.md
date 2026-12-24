@@ -22,20 +22,20 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 942 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 945 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4553 sources, 25198 KB.
+4553 sources, 25185 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 34 | 258 KB |
-| craft | 1597 | 10277 KB |
+| craft | 1597 | 10270 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12584 KB |
-| review-bar | 279 | 1479 KB |
+| studies | 2516 | 12578 KB |
+| review-bar | 279 | 1478 KB |
 | order-steps | 50 | 370 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,8 +47,8 @@ Ingest journal: 942 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10658 KB) are common to every service and copied into this one;
-2436 (12849 KB) are shared with some services; 321 (1704 KB) are this
+1796 sources (10655 KB) are common to every service and copied into this one;
+2436 (12838 KB) are shared with some services; 321 (1703 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -71,7 +71,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 434 KB | 111086 |
 | review | 277 KB | 70979 |
 | plan | 237 KB | 60693 |
-| study | 558 KB | 142889 |
+| study | 558 KB | 142879 |
 | all | 231 KB | 59079 |
 
 - make opens: rules, craft, taste
