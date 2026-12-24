@@ -588,7 +588,7 @@
         "action": "Book a demo: opens Contact with MubinFlow - Insurance Brokers preselected; Start MubinFlow - Marketing: opens the client app",
         "name": "Home",
         "priority": "must",
-        "purpose": "The company is an all-in-one business solution, built sector by sector. Shows both live products: MubinFlow - Insurance Brokers and MubinFlow - Marketing. Book a demo: opens Contact with MubinFlow - Insurance Brokers preselected. Start MubinFlow - Marketing: opens the client app.",
+        "purpose": "The company is an all-in-one business solution, built sector by sector. Shows both products: MubinFlow - Insurance Brokers and MubinFlow - Marketing. Book a demo: opens Contact with MubinFlow - Insurance Brokers preselected. Start MubinFlow - Marketing: opens the client app.",
         "screens": [
           "MubinFlow - Insurance Brokers (demo, fictional data), used by the concept: broker-home.webp, client-claims.webp, company-fleet.webp, company-medical.webp",
           "MubinFlow - Insurance Brokers (demo, fictional data), also available: broker-insurance.webp, client-cover.webp, client-home.webp, company-overview.webp",
@@ -601,11 +601,11 @@
           "First screen: three equal columns, headline in four lines between the groups",
           "Both products' screens carry Example: demo with fictional data beside them",
           "What the company is: each product a complete system for its sector",
-          "MubinFlow - Insurance Brokers tour: four listed screens, Live mark",
+          "MubinFlow - Insurance Brokers tour: four listed screens",
           "Book a MubinFlow - Insurance Brokers demo opens Contact with it chosen",
-          "MubinFlow - Marketing tour: two listed screens, Live mark",
+          "MubinFlow - Marketing tour: two listed screens",
           "Start MubinFlow - Marketing opens the client app",
-          "Products row: each product's name, Live mark and own action, card to its page",
+          "Products row: each product's name and own action, card to its page",
           "Closing: Book a MubinFlow - Insurance Brokers demo; Start MubinFlow - Marketing",
           "Footer: maker, licence, copyright, Privacy, Terms, language switch",
           "Arabic first screen: mirrored; Insurance Brokers right, Marketing left, MSA",
@@ -623,7 +623,7 @@
         ],
         "sections": [
           "What MubinFlow - Insurance Brokers covers",
-          "MubinFlow - Insurance Brokers tour: four listed screens, Live mark",
+          "MubinFlow - Insurance Brokers tour: four listed screens",
           "Book a demo: opens Contact with MubinFlow - Insurance Brokers preselected"
         ]
       },
@@ -638,7 +638,7 @@
         ],
         "sections": [
           "What MubinFlow - Marketing covers",
-          "MubinFlow - Marketing tour: two listed screens, Live mark",
+          "MubinFlow - Marketing tour: two listed screens",
           "Start MubinFlow - Marketing: opens the client app"
         ]
       },

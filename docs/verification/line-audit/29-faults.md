@@ -164,3 +164,6 @@ Each entry: file, line, what it said, what it says now, why.
 - skills/judge-standards/standards-story.md line 21: said: the arabic aspect
   with no condition; now: "scored only when the order holds Arabic"; why:
   Ruling 3; mended at source, code skips it too.
+
+- `skills/logo-designer/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

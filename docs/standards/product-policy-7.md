@@ -249,8 +249,7 @@ Needs: content-calendar, copy-deliverable, design-deliverable.
 Service: organic-social. Cadence: weekly.
 Client approval: none. Release: no.
 Screen: none.
-Needs: publishing-log, measurement-plan, engagement-log
-(agency-handles-replies).
+Needs: publishing-log, measurement-plan, engagement-log (ads-service-replies).
 
 #### `assessment-paid`
 Service: paid. Cadence: once.
