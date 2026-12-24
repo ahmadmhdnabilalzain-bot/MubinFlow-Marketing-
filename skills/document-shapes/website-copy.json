@@ -887,7 +887,14 @@
             "items": {"$ref": "#/$defs/__schema24"}
           }
         },
-        "required": ["headline", "lead", "actions", "products", "menu"],
+        "required": [
+          "headline",
+          "lead",
+          "actions",
+          "products",
+          "liveMark",
+          "menu"
+        ],
         "additionalProperties": false
       },
       "__schema33": {
