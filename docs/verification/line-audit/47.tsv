@@ -29,7 +29,7 @@ skills/web-developer/playbooks/integrations.md	132	7af9634b9ba5	-	0	Sets up Shop
 skills/web-developer/playbooks/iterate-from-data.md	116	0b285d811df3	-	0	Finds the located drop and fixes or tests it
 skills/web-developer/playbooks/landing-page-build.md	124	ef9e866fa901	-	0	Builds a signed landing spec through staging to QA
 skills/web-developer/playbooks/measure-in-sandbox.md	49	4589fdb29820	-	0	Takes lab speed figures and computes contrast ratios
-skills/web-developer/playbooks/monitor-and-maintain.md	193	6d3374e429a7	a7488f89ba12	2	Watches live sites and runs the incident clock
+skills/web-developer/playbooks/monitor-and-maintain.md	193	6d3374e429a7	83eacdb5271c	2	Watches live sites and runs the incident clock
 skills/web-developer/playbooks/no-code-and-cms-builds.md	126	49c8a9376b53	-	0	Maps design tokens into client CMS platforms
 skills/web-developer/playbooks/no-dead-ends.md	95	09fb4996b06c	ee91356d5b38	3	Keeps a paid job moving with a second route
 skills/web-developer/playbooks/pre-launch-qa.md	152	7aba120172b5	2feefc73d223	2	Runs the release checks with evidence before sign-off
