@@ -2,19 +2,6 @@
 
 Part 5 of 9.
 
-#### `arabicCheck`
-Options: on, off. Default: on.
-On: a piece with Arabic is shown to the client before it goes public, even at
-level 2. No human at the company reads it.
-
-## Screens
-
-#### `intake`
-Performed by: the client.
-Gesture: confirm.
-Confirm the brief the agents drafted.
-Documents: client-brief.
-
 #### `recommendation`
 Performed by: the client.
 Gesture: choose.
@@ -76,9 +63,8 @@ People: client, operator.
 #### `grant`
 Performed by: the person who makes the grant.
 Make a standing release no plan document creates.
-Grants: maintenance-mandate (client), test-programme (client),
-research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
-(operator).
+Grants: test-programme (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).
 
 #### `change`
 Performed by: the client.
@@ -284,3 +270,19 @@ Holds when in scope: the released plan says so.
 Row: client-brief needs proposal-draft (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
+
+#### `win-plan-needed`
+Row: agency-recommendation needs win-plan (signed-off).
+When: the client bought more than social media.
+Holds when in scope: paid, paid-social, paid-search, search-optimisation,
+search-keywords, email-and-messaging, conversion, website.
+
+#### `assessment-search-sold`
+Row: agency-recommendation needs assessment-search (signed-off).
+When: the client bought search-optimisation.
+Holds when in scope: search-optimisation.
+
+#### `assessment-paid-sold`
+Row: agency-recommendation needs assessment-paid (signed-off).
+When: the client bought paid.
+Holds when in scope: paid, paid-social, paid-search.

@@ -1,0 +1,154 @@
+{
+ "pages": [
+  {
+   "url": "meta:docs/skills/muse-video-2-guide.md",
+   "read": "2026-12-24",
+   "sha256": "3af8b85aa891c49ceb9df163c34f5cd81786e2acb92c048d368b1d34d34e1e44",
+   "advice": [
+    {
+     "say": "tags and naming each reference",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "character and product sheets",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "naming subjects, sizes and style",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "reference counts and large casts",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "keyframes opening, closing, intermediate",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "places and reference videos",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "layout and blocking pictures",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "images outweigh contradicting words",
+     "in": "video-muse.md#People, references and layouts"
+    },
+    {
+     "say": "describe only what is seen and heard",
+     "in": "video-muse.md#Order and wording"
+    },
+    {
+     "say": "positive phrasing",
+     "in": "video-muse.md#Order and wording"
+    },
+    {
+     "say": "keep the client’s wording",
+     "in": "video-muse.md#Order and wording"
+    },
+    {
+     "say": "one idea per clip",
+     "in": "video-muse.md#Order and wording"
+    },
+    {
+     "say": "about 10 s sweet spot; splitting",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "take plan by length and dialogue",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "jump cuts in long clips",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "quick-cut stories",
+     "in": "video-muse.md#Length, shots and clock"
+    },
+    {
+     "say": "camera fits action; props in fights",
+     "in": "video-muse.md#Camera and continuity"
+    },
+    {
+     "say": "darkness gets fill light",
+     "in": "video-muse.md#Camera and continuity"
+    },
+    {
+     "say": "no speech and no music",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "on-screen text",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "voice references and cloning",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "audio copy lines and lip sync",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "two speakers and off-screen speech",
+     "in": "video-muse.md#Sound, speech and on-screen words"
+    },
+    {
+     "say": "editing a source video",
+     "in": "video-muse.md#Editing a clip"
+    },
+    {
+     "say": "swaps and hard edits",
+     "in": "video-muse.md#Editing a clip"
+    },
+    {
+     "say": "subtitles and short shots",
+     "in": "video-muse.md#Editing a clip"
+    },
+    {
+     "say": "motion reference takes and framing",
+     "in": "video-muse.md#Editing a clip"
+    },
+    {
+     "say": "extending: previous video, references, joins",
+     "in": "video-muse.md#Extending a clip"
+    },
+    {
+     "say": "voices and music across a chain",
+     "in": "video-muse.md#Extending a clip"
+    },
+    {
+     "say": "takes differ and refusals vary",
+     "in": "video-muse.md#Takes and repair"
+    },
+    {
+     "say": "repair the end of a long take",
+     "in": "video-muse.md#Takes and repair"
+    },
+    {
+     "say": "troubleshooting table",
+     "in": "video-muse.md#Takes and repair"
+    },
+    {
+     "say": "preparing input videos",
+     "in": "video-muse-road.md#Input clips and output"
+    },
+    {
+     "say": "joining footage: size, colour, sound",
+     "in": "video-muse-road.md#Input clips and output"
+    },
+    {
+     "say": "previs styles and lengths",
+     "leftOut": [
+      "our film pipeline already sets blockout lengths (Blender",
+      "guide)"
+     ]
+    }
+   ]
+  }
+ ]
+}

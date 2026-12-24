@@ -3145,14 +3145,6 @@
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `apply-low-risk-site-fixes`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
    "item": "#### `publish-page-or-site-change`",
    "services": [
     "website"
@@ -3272,7 +3264,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `moderate-comment-in-listed-classes`",
    "services": [
     "social-campaigns"
@@ -3328,14 +3320,6 @@
     "social-campaigns"
    ],
    "why": "ppc-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `maintenance-mandate`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-4.md",
@@ -12054,18 +12038,6 @@
    }
   },
   {
-   "match": "org/gen-models.json",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "segment": "rules",
-   "inline": false
-  },
-  {
    "match": "skills/social-design/SKILL.md",
    "services": [
     "social-content"
@@ -13080,6 +13052,11 @@
    "match": "skills/sound-designer/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "org/gen-models.json",
+   "services": "all",
+   "segment": "rules"
   }
  ]
 }

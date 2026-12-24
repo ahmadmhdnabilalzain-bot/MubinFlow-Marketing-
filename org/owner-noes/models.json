@@ -195,10 +195,14 @@
    "instead": [
     "more sessions"
    ],
-   "gap": [
-    "a session rule; only brief text is scanned"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/claude-spawn.mjs",
+    "fn": "spawnClaude"
+   },
+   "attempt": {
+    "file": "tools/no-fast-mode.test.mjs",
+    "test": "no 4fn:"
+   }
   }
  ]
 }

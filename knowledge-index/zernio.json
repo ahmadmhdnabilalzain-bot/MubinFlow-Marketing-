@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6210bb4e70",
+   "hash":"cf6e044d07",
    "tags":[
    "read","post","client","accounts","platform","comments","connect",
    "media"
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"8828a55a58",
+   "hash":"d44168457a",
    "tags":[
    "posts","client","platforms","done","accounts","time","caption",
    "first"
@@ -291,7 +291,7 @@
   ]},
   {"file":
    "posting-request.md",
-   "hash":"a1c84b99dc",
+   "hash":"84a653b155",
    "tags":[
    "post","publish","failed","platform","field","read","scheduledfor",
    "scheduling"
@@ -301,10 +301,10 @@
    [10,2,"Map"],
    [15,2,"Anatomy"],
    [41,2,"The status you get"],
-   [58,2,"Settings that win"],
-   [66,2,"What you may do in each state"],
-   [85,2,"Bulk"],
-   [92,2,"Failure modes"]
+   [59,2,"Settings that win"],
+   [67,2,"What you may do in each state"],
+   [86,2,"Bulk"],
+   [93,2,"Failure modes"]
   ]},
   {"file":
    "pricing-and-cost.md",
@@ -450,9 +450,9 @@
   ]},
   {"file":
    "time-zones-gulf.md",
-   "hash":"bcab143464",
+   "hash":"6864205559",
    "tags":[
-   "time","read","timezone","grid","zones","queue","post","asia"
+   "time","timezone","read","post","zones","grid","queue","scheduledfor"
   ],"sections":[
    [1,1,"Time zones and the UAE week"],
    [5,2,"When to read"],
@@ -463,8 +463,8 @@
    [56,2,"Per-platform times for one piece"],
    [64,2,"Verify"],
    [74,2,"Behaviours that bite"],
-   [100,2,"Choosing"],
-   [114,2,"Failure modes"]
+   [101,2,"Choosing"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "webhooks.md",

@@ -11,7 +11,7 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, dub?, prepared }.
+`film` = { speaker?, shots, prepared }.
 
 `prepared` is the film's prepared list and every film carries it (the
 method is in `media-generation`, `film-method.md`). Settle the story

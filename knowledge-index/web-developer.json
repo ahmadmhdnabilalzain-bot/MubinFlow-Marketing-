@@ -2945,7 +2945,7 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"2d0ac8635e",
+   "hash":"afeef942c5",
    "tags":[
    "lines","letter","widths","glass","light","cursor","fonts","first"
   ],"sections":[
@@ -3070,7 +3070,7 @@
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"da56192df7",
+   "hash":"bbdb83c198",
    "tags":[
    "screen","fluid","phone","pointer","real","scroll","grain","pages"
   ],"sections":[
@@ -6614,23 +6614,23 @@
  {"dir":"templates/spatial-starter","files":[
   {"file":
    "README.md",
-   "hash":"77e4706aac",
+   "hash":"27ed089fa7",
    "tags":[
-   "model","motion","scroll","build","copy","public","scene","lighting"
+   "model","motion","scroll","copy","public","scene","build","lighting"
   ],"sections":[
    [1,1,"Spatial starter"],
-   [14,2,"Run"],
-   [28,2,"Map of the modules"],
-   [46,2,"1. Canvas shell"],
-   [59,2,"2. ScrollRig"],
-   [69,2,"3. Materials"],
-   [84,2,"4. Lighting"],
-   [90,2,"5. Interaction"],
-   [98,2,"6. Type overlay"],
-   [108,2,"7. Post"],
-   [114,2,"8. Subject model"],
-   [121,2,"9. Reduced motion"],
-   [128,2,"Debugging"]
+   [15,2,"Run"],
+   [29,2,"Map of the modules"],
+   [47,2,"1. Canvas shell"],
+   [60,2,"2. ScrollRig"],
+   [70,2,"3. Materials"],
+   [85,2,"4. Lighting"],
+   [91,2,"5. Interaction"],
+   [99,2,"6. Type overlay"],
+   [109,2,"7. Post"],
+   [115,2,"8. Subject model"],
+   [122,2,"9. Reduced motion"],
+   [129,2,"Debugging"]
   ]}
  ]}
 ]}

@@ -12,8 +12,9 @@ order.
 **Inputs:** the need, the brief, approved vendor list,
 rates card, contracts, [uae.md](../uae.md).
 
-**Output:** an approved-vendor entry, a signed brief and contract
-settled by the Managing Director (it is money), and a record in the inventory.
+**Output:** an approved-vendor entry, a signed brief and contract (a new
+paid service needs the owner; inside an order's own budget the Managing
+Director settles it), and a record in the inventory.
 
 ## Steps
 
@@ -30,7 +31,8 @@ settled by the Managing Director (it is money), and a record in the inventory.
    method in the
    vendor's own name; IP assignment on payment; confidentiality;
    data handling; termination; no subcontracting without consent. The Managing
-   Director signs the contract; the account manager confirms any client
+   Director signs the contract once the spend is approved (a new paid service:
+   by the owner); the account manager confirms any client
    restriction on outsourcing. A bank or insurer client: the Central
    Bank outsourcing duties and the no-objection request are in
    [bank and insurer clients](

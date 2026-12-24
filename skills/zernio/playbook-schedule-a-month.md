@@ -107,7 +107,7 @@ analytics; the workspace's account count (for cost).
 
 News breaks (see the crisis playbook): list scheduled posts for the
 client; move them to draft; confirm by listing; resume only after the
-managing director's go. Never delete a published post's record.
+client releases it. Never delete a published post's record.
 
 ## Quality gate
 

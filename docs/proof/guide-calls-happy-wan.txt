@@ -1,0 +1,60 @@
+== call: draft, 42393 characters
+craft pages: skills/generation-specialist/frameworks/prompt-method.md
+  skills/media-generation/video-from-image.md
+  skills/video-editing/performance-prompts.md
+  skills/generation-specialist/frameworks/camera-and-motion-words.md
+  docs/benchmarks/makers/video-happy-wan.md
+  docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
+  skills/media-generation/photographed-people.md
+  skills/media-generation/video-from-text.md
+  skills/media-generation/choosing-models.md
+whole docs/benchmarks/makers/video-happy-wan.md: yes
+whole docs/benchmarks/makers/video-happy-wan-road.md: yes
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
+== call: review, 39094 characters
+craft pages: docs/benchmarks/makers/video-happy-wan.md
+  docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
+  skills/media-generation/judging.md
+  skills/taste/slop-picture-film.md
+  skills/video-editing/performance-failures.md
+  skills/generation-specialist/frameworks/fault-causes-film.md
+whole docs/benchmarks/makers/video-happy-wan.md: yes
+whole docs/benchmarks/makers/video-happy-wan-road.md: yes
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
+== call: adjust, 42495 characters
+craft pages: skills/generation-specialist/frameworks/prompt-method.md
+  skills/media-generation/video-from-image.md
+  skills/video-editing/performance-prompts.md
+  skills/generation-specialist/frameworks/camera-and-motion-words.md
+  docs/benchmarks/makers/video-happy-wan.md
+  docs/benchmarks/makers/video-happy-wan-road.md
+  docs/benchmarks/makers/video-happy-wan-owner.md
+  skills/media-generation/photographed-people.md
+  skills/media-generation/video-from-text.md
+  skills/media-generation/choosing-models.md
+whole docs/benchmarks/makers/video-happy-wan.md: yes
+whole docs/benchmarks/makers/video-happy-wan-road.md: yes
+whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
+== start of the guide as the writer receives it
+# Happy Wan: how to write for it
+
+Read 2026-12-23 from the maker's own pages (Alibaba Cloud Model Studio,
+HappyWan prompt guide and HappyWan guide) and fal's five endpoint pages.
+Our words, not theirs. `official` = the maker's or fal's page says it;
+`reported` = our own tests or practice. Fields and limits:
+[video-happy-wan-road.md](video-happy-wan-road.md).
+
+## Order of a prompt
+
+- Official: simple clip: who or what, where, what happens, then any
+  reference, with what to keep and what to leave.
+- Official: many shots or assets: one-line overview (kind of film, main
+  event, tone), then the asset map, then the whole-film setup (place,
+  time, weather, layout; people's looks, wardrobe, props, voices; light,
+  colour, texture; music, sound, camera and exclusions), then the shots.
+- Official: each shot: who is there and where, facing and gaze, what
+  they hold; the action in cause order wi
+== builder fields {"aspect_ratio":"9:16","duration":8,"audio":true}
+== fal plan {"endpoint":"alibaba/happy-wan/text-to-video","model":"happy_wan","fn":"text-to-video","body":{"prompt":"Medium shot. Camera: slow push-in. A baker in a plain white ...","duration":8,"resolution":"720p","aspect_ratio":"9:16","audio":true},"cost":800000,"uploads":[]}

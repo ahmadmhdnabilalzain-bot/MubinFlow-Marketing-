@@ -9,7 +9,7 @@ skills/blender/library/characters/character-grease-pencil-2d.md	178	6bfb06a64f8b
 skills/blender/library/characters/character-hair-cloth-crowds.md	263	3cf9934db970	7b93d5a4fbab	1	Cost hair, cloth and crowd work before promising a character
 skills/blender/library/characters/character-lipsync.md	197	bf9215a1cb45	d92dcd31e612	5	Turn supplied speech into timed mouth shapes on a rig
 skills/blender/library/characters/character-looks-photoreal.md	170	676b298c35a9	6d34d5fe2d11	3	Know what a realistic human look needs and its limits
-skills/blender/library/characters/character-looks-toon-npr.md	207	ba47d4b0df66	-	0	Shade cartoon characters with outlines and flat colour bands
+skills/blender/library/characters/character-looks-toon-npr.md	207	f9a656b8e7e5	-	0	Shade cartoon characters with outlines and flat colour bands
 skills/blender/library/characters/character-mocap-retarget.md	216	603cefc4cdd2	8af7ed9ff9d2	1	Move licensed motion capture onto another character skeleton
 skills/blender/library/characters/character-modelling-retopo.md	221	d3d95c10c7a5	fd0aad31e6dd	1	Prepare a character mesh so that it bends cleanly
 skills/blender/library/characters/character-rigging-skinning.md	260	d353e2871ff3	-	0	Build a skeleton and weights and test the poses
@@ -49,7 +49,7 @@ skills/blender/repos-b4.md	146	ad1d550c2e37	0e2ee4edef47	1	Vet further tools for
 skills/blender/sound-in-blender.md	104	8b516a8d81ea	9f78ec0c83e5	2	Place and check a soundtrack inside the video sequence editor
 skills/blender/sources.md	2420	5b283acf70c0	-	0	Look up the source behind each numbered claim in Blender files
 skills/blender/strip-reference.md	292	ba3670477c87	-	0	Look up every sequencer strip property with its range
-skills/blender/three-d-animation-rigging.md	264	c6c94dea139e	4e52b1119333	2	Keyframe objects and simple rigs and read the curves
+skills/blender/three-d-animation-rigging.md	264	a6179542445c	-	2	Keyframe objects and simple rigs and read the curves
 skills/blender/three-d-arabic-text.md	256	f1c42e6fad77	-	0	Get shaped Arabic into a scene as picture or outline
 skills/blender/three-d-compositor-handoffs.md	267	802629693899	-	0	Hand render passes to the edit with alpha and colour right
 skills/blender/three-d-geometry-nodes.md	269	acd9cdce6f56	44d67df13849	1	Scatter and vary objects with geometry node scripts

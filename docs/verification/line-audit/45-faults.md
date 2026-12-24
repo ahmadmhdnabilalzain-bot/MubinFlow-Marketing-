@@ -236,3 +236,9 @@ Line numbers are those of the text as read.
   line 16. Said: line over 80 characters after the last mend.
   Now: rewrapped.
   Why: layout.
+- `skills/web-developer/library/craft/cap-layoutsys.md`:
+  Built 44 convex hulls of random points in code, which the same file and
+  the build refuse. Now the supplied pieces.
+- `skills/web-developer/library/craft/cap-shaders.md`:
+  The never list ran the things done into the things banned. Now the two are
+  apart.

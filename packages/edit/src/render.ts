@@ -17,7 +17,8 @@ import { gateRender } from "./render-gate";
 import type { NarrationJoin, NarrationTiming }
   from "./narration-join-check";
 import { loudnessOf, probeSource, type SourceInfo } from "./probe";
-import { videoTrack, type Refusal, type Timeline, type Clip } from "./timeline";
+import { videoTrack, type Clip, type Refusal, type Timeline }
+  from "./timeline";
 
 export type Mode = "stills" | "draft" | "final";
 export type EngineTag = { id: string; tier: "draft" | "professional";
@@ -57,16 +58,14 @@ Promise<Ctx | Refused> {
   return refusals.length ? { ok: false, refusals } : { files, infos };
 }
 
-/** Why a clip would need a frame twice: its source, at its slowest,
- * gives fewer frames a second than the canvas runs at. */
-function fewFrames(t: Timeline, c: Clip, fps: number): string | null {
-  if (c.hold !== undefined) return null;
-  const slowest = Math.min(c.speed, c.ramp?.to ?? c.speed);
-  const has = fps * slowest / 100;
-  if (has >= t.canvas.fps - 0.05) return null;
-  return `${fps} frames a second at ${slowest}% speed gives `
-    + `${Math.round(has * 100) / 100}, under the canvas's ${t.canvas.fps}: `
-    + "a frame is never repeated; use footage made at the higher rate";
+/** Whether a moving clip has too few frames of its own for the film's
+ * rate. Only the broadcast pairs pass (29.97 for 30, 23.976 for 24):
+ * anything wider repeats a frame often enough to be seen. A planned
+ * freeze or a still is no case. */
+function repeats(t: Timeline, c: Clip, v: { fps: number; frames: number }) {
+  const speed = Math.min(c.speed, c.ramp?.to ?? c.speed) / 100;
+  return c.hold === undefined && v.frames > 1
+    && v.fps * speed < t.canvas.fps * 0.995;
 }
 
 /** Ranges against what the files hold; the checks a schema cannot. */
@@ -77,12 +76,17 @@ Refusal[] {
     const i = infos.get(c.source);
     if (!i?.video) out.push({ where: c.id, message: "no picture in "
       + `source "${c.source}"` });
+    else if (repeats(t, c, i.video)) {
+      const slow = Math.min(c.speed, c.ramp?.to ?? c.speed);
+      out.push({ where: c.id, message: `"${c.source}" has ${
+        i.video.fps.toFixed(2)} frames a second at ${slow} % for a ${
+        t.canvas.fps} film: frames would repeat; keep the source's rate, `
+        + "slow less, or plan a freeze (hold)" });
+    }
     else if (c.hold === undefined && c.out > i.seconds + 0.05) {
       out.push({ where: c.id, message: `out ${c.out} s is after the end `
         + `of "${c.source}" (${i.seconds.toFixed(2)} s)` });
     }
-    const few = i?.video && fewFrames(t, c, i.video.fps);
-    if (few) out.push({ where: c.id, message: few });
   }
   return out;
 }

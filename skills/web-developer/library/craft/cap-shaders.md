@@ -210,8 +210,8 @@ Compared with the Lusion and Unicorn captures [S39300][S39301]:
 
 Never list (LEDGER 4ix): no three-column grid, no centred hero, no
 alternating rows, no default shadows, no neon blue-purple (after the
-palette change), no stock or blob visuals, grain ground, scroll-linked
-uniforms, staged entrances, magnetic hover, transform-only motion.
+palette change), no stock or blob visuals. Done instead: grain ground,
+scroll-linked uniforms, entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
 are technique labs, not finished landing pages; the fluid is only partly
 teal. No placeholder art: the transition and the glass show real interface

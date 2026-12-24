@@ -20,14 +20,19 @@ const why = (clip: object, source: number, canvas = 30) =>
 
 describe("a clip that would repeat frames", () => {
   it("is refused when its source is slower than the canvas", () => {
-    expect(why({}, 24)).toMatch(/never repeated/);
+    expect(why({}, 24)).toMatch(/would repeat/);
   });
   it("is refused when slow motion has too few frames", () => {
-    expect(why({ speed: 50 }, 30)).toMatch(/never repeated/);
+    expect(why({ speed: 50 }, 30)).toMatch(/would repeat/);
     expect(why({ ramp: { at: 0.5, to: 40, seconds: 0.5,
-      holdSeconds: 0.5 } }, 30)).toMatch(/never repeated/);
+      holdSeconds: 0.5 } }, 30)).toMatch(/would repeat/);
+  });
+  it("is refused where the repeat would show: once a second", () => {
+    expect(why({}, 24, 25)).toMatch(/would repeat/);
+    expect(why({}, 29, 30)).toMatch(/would repeat/);
   });
   it("runs when the frames are there", () => {
+    expect(why({}, 23.976, 24)).toBe("");
     expect(why({}, 24, 24)).toBe("");
     expect(why({}, 29.97)).toBe("");
     expect(why({ speed: 50 }, 60)).toBe("");

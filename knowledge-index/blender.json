@@ -703,20 +703,20 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"f756225564",
+   "hash":"2dc9151ca4",
    "tags":[
-   "models","count","size","frame","product","brief","client","film"
+   "models","count","size","frame","product","tower","turned","brief"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
-   [17,2,"Trigger"],
-   [25,2,"Engine today"],
-   [37,2,"Steps"],
-   [74,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [98,2,"Output"],
-   [104,2,"Failure modes"],
-   [116,2,"Effort"],
-   [123,2,"Choosing"]
+   [21,2,"Trigger"],
+   [29,2,"Engine today"],
+   [41,2,"Steps"],
+   [78,2,"Decision points"],
+   [91,2,"Quality gate"],
+   [102,2,"Output"],
+   [108,2,"Failure modes"],
+   [120,2,"Effort"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "playbook-city-and-environment.md",

@@ -91,3 +91,35 @@ type-in-motion 21 pass; tools/social-layers 11 pass (with a real render).
 branch fails the same four by name without these changes (no guide
 offers a drawn thing; 4gl content hand-off zip; two social-film cases).
 gen-studio --check up to date; check-lines ok.
+
+SECOND ROUND (handles, no repeated frames, 1080p keeps Muse)
+Free runs on real files; the router line calls the pure rule.
+
+24 fps clip into a 30 fps film: "a" has 24.00 frames a second at 100 % for a
+  30 film: frames would repeat; keep the source's rate, slow less, or plan a
+  freeze (hold)
+24 fps clip into a 24 fps film: accepted
+web rung of the 24 fps clip: 24/1,96
+
+24/1,96
+router, 1080x1920 ask: muse_video_2_0: the default, nothing here needs Happy
+  Wan; a kept result or test take may name the other; made at 720p and resized
+  to 1080p at the export
+
+Handles, real tools (social-genfilm-assemble-cases: ffmpeg, beat grid,
+cut finder; paid calls stood in): 3 cuts, moves +0.25, -0.25, -0.25 s,
+all within 40 ms of a beat as fitted (share 100 %, bar 90 %). The first
+cut follows the spoken shot and moves later into its handle. Read back
+from the joined film: 2 cuts found, 1 within 40 ms (the other 42 ms).
+
+Checks: tools/social-genfilm*.test.mjs 192 pass, 2 fail, 1 skipped; both
+failures also fail on the lead branch (an owner-refused picture blocks
+delivery in the order fixtures). media-gen tests naming these changes 227
+pass. edit: no-repeat, hls-pack, film, more, time-tools pass; tsc clean.
+
+Limits: extension shots carry no handle. The shot after a cut moved later
+starts from the frame at the planned cut, up to 1 s of motion earlier.
+29.97 on a 30 canvas passes (1 frame in 1000 is doubled). Media-gen jobs
+on Muse return 720p; only the film road's export resizes to 1080p.
+edit/src/ff.ts only samples frames for measures and writes no film.
+
