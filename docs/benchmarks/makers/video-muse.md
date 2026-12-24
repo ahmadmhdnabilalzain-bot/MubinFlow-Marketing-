@@ -121,6 +121,16 @@ Meta's guide and cookbook, read 2026-12-24, in our words. Fields:
   place as a poster (name it the setting), a wrong speaker (bind voice and
   line), invented lettering (write the exact words or lay words on after).
 
+## Realism habits
+
+- Reported: write how a real phone would film the moment; let the camera
+  arrive a beat late and a crowd react at slightly different moments.
+- Reported: keep the product in use, not held up to the lens; let room
+  noise sit over short spoken lines; leave nothing to read.
+- Reported: try references only before a made first frame; a weak first
+  frame spreads its faults. Look at two frames a second before keeping.
+- Reported: a sound cue may be placed by time; the moment can vary.
+
 ## Arabic
 
 - Reported: Meta's pages say nothing of Arabic speech or lettering: write

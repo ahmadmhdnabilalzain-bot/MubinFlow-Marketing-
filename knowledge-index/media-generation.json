@@ -223,18 +223,18 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"226a3efc82",
+   "hash":"ee113e5acb",
    "tags":[
-   "official","shots","take","clip","keep","first","prompting","words"
+   "official","shots","clip","keep","take","prompting","first","words"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
-   [12,2,"Writing the prompt"],
-   [34,2,"Length"],
-   [52,2,"Sound"],
-   [67,2,"People, props and continuity"],
-   [85,2,"Realism habits"],
-   [97,2,"Modes"],
-   [113,2,"Review"]
+   [16,2,"Writing the prompt"],
+   [38,2,"Length"],
+   [57,2,"Sound"],
+   [72,2,"People, props and continuity"],
+   [90,2,"Realism habits"],
+   [102,2,"Modes"],
+   [118,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
