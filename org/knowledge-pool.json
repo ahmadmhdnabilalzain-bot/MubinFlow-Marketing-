@@ -617,23 +617,23 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14724747
+   "bytes": 14724810
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11299183
+   "bytes": 11299222
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12960785
+   "bytes": 12960824
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900607
+   "bytes": 13900646
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11371090
+   "bytes": 11371231
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -657,7 +657,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427373
+   "bytes": 427438
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5553454
+   "bytes": 5553493
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4619291
+   "bytes": 4619330
   },
   "social-content/rules": {
    "files": 33,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1323949
+   "bytes": 1323960
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -19506,9 +19506,9 @@
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
       "Verified: 2026-12-16",
-      "c0d29c9eb25c4adb",
+      "7ebad29d2d0f0ac5",
       "order-steps",
-      5812
+      5851
      ]
     },
     "sources.md": [
@@ -44605,9 +44605,9 @@
      "pre-handoff.md": [
       "Pre-handoff checklist",
       "Run before sending a build to the operations-ma...",
-      "cc242554629a0eff",
+      "773cb7bcf97f1490",
       "review-bar",
-      8079
+      8090
      ],
      "premium-brand-site.md": [
       "Moved",
@@ -45258,9 +45258,9 @@
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
        "Verified: 2026-12-14. Starter: `templates/image...",
-       "01d9fce90f96ff19",
+       "e78b3bf282532546",
        "studies",
-       7859
+       7874
       ],
       "cap-kinetic.md": [
        "Kinetic type and page transitions",
@@ -45272,9 +45272,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "625b40658c8e6905",
+       "f6fe0c81465aa408",
        "studies",
-       7918
+       7933
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
@@ -45440,9 +45440,9 @@
       "spatial-starter.md": [
        "Spatial starter: where every visual web build b...",
        "Verified: 2026-12-14",
-       "b5222ce8ec175a14",
+       "250849f6b2c359c4",
        "studies",
-       4970
+       5003
       ],
       "study-set-3d.md": [
        "Study set: shader, 3D, sound and engine sites",
@@ -46653,9 +46653,9 @@
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
       "Map: read the brief and discovery sheet, 24; th...",
-      "1b8f5560d200fc7c",
+      "9742167e68a102a9",
       "order-steps",
-      13011
+      13037
      ],
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
@@ -46688,9 +46688,9 @@
      "first-screen-category-leader.md": [
       "Playbook: the first screen of a category leader",
       "When you need the parts in order, read from \"A...",
-      "393b146194a7965c",
+      "25afa6d8ee43d3b6",
       "craft",
-      5425
+      5551
      ],
      "forms-crm-whatsapp.md": [
       "Playbook: forms to CRM and WhatsApp",
@@ -46779,9 +46779,9 @@
      "pre-launch-qa.md": [
       "Playbook: pre-launch QA",
       "Verified: 2026-12-06. Vitals targets re-read 20...",
-      "2a1706261756739d",
+      "7aba120172b53b9f",
       "craft",
-      8038
+      8051
      ],
      "present-design-decisions.md": [
       "Playbook: present and defend design decisions",
@@ -47498,7 +47498,7 @@
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
      "Verified: 2026-12-14",
-     "c5a44b15e462bfa3",
+     "81fd700cc96c9f26",
      "craft",
      9080
     ],
@@ -47519,9 +47519,9 @@
     "master-guide-3.md": [
      "The master guide (part 3: copy, light, wayfindi...",
      "Verified: 2026-12-14",
-     "b7351887984c7457",
+     "aa76bd345c127b9d",
      "craft",
-     5186
+     5188
     ],
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",

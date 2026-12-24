@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"ed1c2dfa19",
+   "hash":"53f9b9b751",
    "tags":[
    "checks","test","build","every","first","line","pages","review"
   ],"sections":[
@@ -2910,7 +2910,7 @@
   ]},
   {"file":
    "cap-imagery.md",
-   "hash":"07a9f24743",
+   "hash":"beeb396734",
    "tags":[
    "page","looks","slot","generated","real","grain","crop","prompt"
   ],"sections":[
@@ -2949,7 +2949,7 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"fcfacea788",
+   "hash":"c981f38c3c",
    "tags":[
    "lines","letter","widths","glass","light","cursor","fonts","first"
   ],"sections":[
@@ -3364,7 +3364,7 @@
   ]},
   {"file":
    "spatial-starter.md",
-   "hash":"192f0073de",
+   "hash":"dd75db65c6",
    "tags":[
    "page","scene","build","first","another","file","fonts","less"
   ],"sections":[
@@ -3373,8 +3373,8 @@
    [18,2,"How to start"],
    [41,2,"Swap the subject"],
    [65,2,"Performance budget"],
-   [91,2,"Failure it prevents"],
-   [98,2,"Phone version"]
+   [92,2,"Failure it prevents"],
+   [99,2,"Phone version"]
   ]},
   {"file":
    "study-set-3d.md",
@@ -5758,25 +5758,25 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"bd4127f932",
+   "hash":"e464c02719",
    "tags":[
-   "pages","site","brand","default","hero","build","client","client's"
+   "pages","site","default","brand","hero","build","client's","client"
   ],"sections":[
    [1,1,"Playbook: from a short brief to a finished site"],
    [24,2,"1. Read the brief and ask once"],
-   [63,2,"2. Read the field"],
-   [99,2,"3. Name the default, then move off it"],
-   [112,2,"4. Write eight to twelve directions, one line each"],
-   [132,2,"5. Write the material sheet"],
-   [148,2,"6. Build the hero alone and review it cold"],
-   [156,2,"7. Write the spec, then build the rest"],
-   [184,2,"8. Render and look at eight widths"],
-   [190,2,"9. Filter"],
-   [200,2,"10. Show, release, hand over"],
-   [208,2,"Revision"],
-   [217,2,"Worked example: Wadi Falcon Tours (fictional)"],
-   [243,2,"Choosing"],
-   [257,2,"Failure modes"]
+   [64,2,"2. Read the field"],
+   [100,2,"3. Name the default, then move off it"],
+   [113,2,"4. Write eight to twelve directions, one line each"],
+   [133,2,"5. Write the material sheet"],
+   [149,2,"6. Build the hero alone and review it cold"],
+   [157,2,"7. Write the spec, then build the rest"],
+   [186,2,"8. Render and look at eight widths"],
+   [192,2,"9. Filter"],
+   [202,2,"10. Show, release, hand over"],
+   [210,2,"Revision"],
+   [219,2,"Worked example: Wadi Falcon Tours (fictional)"],
+   [245,2,"Choosing"],
+   [258,2,"Failure modes"]
   ]},
   {"file":
    "core-web-vitals.md",
@@ -5845,7 +5845,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"fa75313743",
+   "hash":"8edc22f15e",
    "tags":[
    "products","screen","headline","buttons","first","live","hero","lines"
   ],"sections":[
@@ -5853,13 +5853,13 @@
    [7,2,"Trigger"],
    [15,2,"Principle"],
    [24,2,"Anatomy"],
-   [54,2,"Product visual rules"],
-   [66,2,"Coming soon, without weakening the hero"],
-   [84,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [110,2,"Failure modes"],
-   [118,2,"Output"],
-   [124,2,"Effort"]
+   [56,2,"Product visual rules"],
+   [68,2,"Coming soon, without weakening the hero"],
+   [86,2,"Decision points"],
+   [97,2,"Quality gate"],
+   [112,2,"Failure modes"],
+   [120,2,"Output"],
+   [126,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
@@ -6040,9 +6040,9 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"6a0cde1c5e",
+   "hash":"8a2c268029",
    "tags":[
-   "page","tests","done","tracking","form","step","content","every"
+   "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
    [1,1,"Playbook: pre-launch QA"],
    [15,2,"Order of the run (long tasks first)"],
