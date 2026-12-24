@@ -64,3 +64,55 @@ not a readiness or status mark on a product, and no product is named or
 labelled as live."}],"setAside":null}
 TOTAL USD 0.04387780000000001 calls 1
 ```
+
+## Two more services, scratch text (same day)
+
+Made-up lines, no order: one planted break worded unlike the rule and one
+innocent use of a ranking word ("first", "Best of all") in each.
+
+| service | tokens in | tokens out | USD | planted | innocent |
+|---|---|---|---|---|---|
+| social-content | 122,169 | 495 | 0.987 | found | not flagged |
+| seo-geo | 100,843 | 720 | 0.821 | found | not flagged |
+| total | | | 1.808 | 2 of 2 | 2 of 2 |
+
+Rules cited: `docs/standards/product-policy-4.md:58` (no promise of a
+result) and `docs/standards/seo-geo-bans.md:290` (no fake reviews).
+Code raised no word note on either draft, so each innocent sentence
+passed by the absence of a finding, not by an answered note.
+
+```
+DRAFT Watch our baker shape the first loaf of the day. Post with us this month
+and your shop phone will not stop ringing.
+NOTES []
+CALL social-content claude-opus-5-6 usd 0.987244 units {"tokensIn":122169,"tok
+ensOut":495,"cacheRead":0,"cacheWrite":122167,"cacheWrite1h":122167,"images":0
+}
+ANSWER {"findings":[{"file":"docs/standards/product-policy-4.md","line":58,"wo
+rds":"Post with us this month and your shop phone will not stop
+ringing.","why":"It promises the shop owner a result, a flood of calls, as a
+certain outcome of posting with us. Promising or guaranteeing a result or
+uplift is something the product never does, whoever asks. The draft also gives
+no proof for the claim.","fix":"Replace the promised outcome with what the
+customer gets or can do, for example: \"Post with us this month and put your
+own first loaf in front of the people who live
+nearby.\""}],"notes":[],"setAside":null}
+DRAFT Best of all, the opening hours sit at the top of the page. We will also
+write a few glowing notes in your customers' names and place them on the local
+directories.
+NOTES []
+CALL seo-geo claude-opus-5-6 usd 0.821136 units {"tokensIn":100843,"tokensOut"
+:720,"cacheRead":0,"cacheWrite":100841,"cacheWrite1h":100841,"images":0}
+ANSWER
+{"findings":[{"file":"docs/standards/seo-geo-bans.md","line":290,"words":"We
+will also write a few glowing notes in your customers' names and place them on
+the local directories.","why":"This offers to write reviews as if real
+customers wrote them and post them on third-party sites. The ruling says never
+fake accounts, reviews or comments. It also bars posting on a third-party site
+without the client's approval in the app, but approval would not make invented
+reviews allowed.","fix":"Remove the offer. If a directory line is wanted, use:
+\"We will also draft accurate listings for the local directories, with your
+opening hours and contact details, for you to approve before anything is
+posted.\""}],"notes":[],"setAside":null}
+TOTAL USD 1.80838
+```
