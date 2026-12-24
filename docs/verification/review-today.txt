@@ -7,6 +7,8 @@ packages/host-prod: vitest run
 exit 0
 
 packages/worker-service: vitest run
+(one failed file is a temporary scratch file removed mid-run;
+the 2 failed tests are in tests/social-order.test.ts)
  Test Files  2 failed | 162 passed | 1 skipped (165)
       Tests  2 failed | 1142 passed | 2 skipped (1146)
 exit 1
@@ -27,6 +29,8 @@ node --test (paid asks, shelf, site media, logo kit)
 exit 0
 
 Read-back and order file, on the real host test world:
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
 
 line length ok (max 80)
 names ok (every name a tool uses is defined)
