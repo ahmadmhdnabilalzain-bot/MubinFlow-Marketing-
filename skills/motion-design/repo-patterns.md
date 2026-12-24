@@ -85,7 +85,7 @@ generation](code-or-generation.md).
   clips [S78].
 - The storyboard is one sheet: a grid of six, eight or nine labelled
   panels in one picture, approved before the film; not six pictures [S78].
-- Code motion (Remotion style) is the right tool when text must stay
+- Code motion (in HyperFrames) is the right tool when text must stay
   crisp and editable, colours exact, physics a slider; the file is the
   deliverable [S78]. An open-source studio does the same with HTML and CSS
   scenes whose words sit in named slots, so changing a line never rebuilds

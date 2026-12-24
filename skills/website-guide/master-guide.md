@@ -199,8 +199,9 @@ How you check, with your own tools only:
 
 ### G21. At most two typefaces
 - Do: a high-character display or variable grotesque, with a clean
-  neo-grotesque or a monospace for UI and data; no third family per
-  language (the Arabic pair is chosen once, fonts
+  neo-grotesque or a monospace for UI and data; two families in the whole
+  product, the Arabic family counted (the Arabic pair is chosen once,
+  fonts
   (`skills/web-developer/frameworks/media-and-fonts.md`)).
 - Check: count families in `font-family` and `@font-face`: at most two
-  per language.
+  in all, Arabic included.

@@ -62,8 +62,8 @@ bytes). Remotion is free only for an individual, a
 for-profit of up to 3 people or a non-profit; otherwise a company licence
 ($0.01 a render with a $100 monthly minimum for code that calls the render
 commands, as read 2026-12-06), also for `@remotion/transitions`,
-`@remotion/lottie` and `@remotion/media`: the owner's decision before use
-in the product. Not legal advice.
+`@remotion/lottie` and `@remotion/media`: decided not to use it in the
+product. Not legal advice.
 Files: `toolbox.md`, `tool-motion-libraries.md`, `tool-remotion.md`
 
 ### Q48

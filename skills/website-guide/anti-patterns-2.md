@@ -72,7 +72,8 @@ Item ids are quoted in reports.
 - Checked: by eye: every figure traced to a supplied source.
 
 ### C4. A claim of compliance or approval without evidence
-- Rule: no certification, licence, regulator or "approved" claim.
+- Rule: no certification, licence, regulator or "approved" claim. A
+  licence number stated as a plain fact is not a claim.
 - Why: a false claim is a legal risk the client carries.
 - Instead: the client's evidence on file, or no claim.
 - Checked: by eye: each badge and "approved by" line has its evidence.
@@ -89,7 +90,7 @@ Item ids are quoted in reports.
 - Rule: no letters split or spaced, mirrored logo or clock, left to
   right layout under Arabic, Latin fallback type, or unchecked Arabic.
 - Why: Arabic readers see the break at once ([Arabic slop](
-  ../../taste/slop-arabic.md)).
+  ../taste/slop-arabic.md)).
 - Instead: designed right to left first; the Arabic gate passed.
 - Checked: mechanical: arabic; the Arabic gate scripts (4me).
 
@@ -199,12 +200,13 @@ master-guide-2.md).
 
 ### C7. Generic fluff or labels
 - Rule: no "Revolutionize your workflow" style copy; no "Learn more",
-  "Click here", "Read more" or their Arabic forms; no headline of
-  more than 4 words.
+  "Click here", "Read more", "Submit" or their Arabic forms. A headline
+  aims at 2 to 4 words: past that ask for a shorter one; no word count
+  alone fails a line, and an approved line stands.
 - Why: generic copy fits any company and says nothing.
 - Instead: short, concrete headlines and bespoke labels ([G43-G45](
   master-guide-3.md)).
-- Checked: search the copy in both languages; count headline words.
+- Checked: search the copy in both languages; read each headline.
 
 ### I7. Media off the site's grade
 - Rule: no image, loop or model outside the one colour grade and
