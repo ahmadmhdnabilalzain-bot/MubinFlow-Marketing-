@@ -115,4 +115,25 @@ skills/account-manager/templates/website-motion-choice.md	43	a9b6898a558a	170039
 skills/account-manager/templates/work-request.md	58	f59c2f3abfcf	-	0	Shapes an internal brief from a client request with scope check.
 skills/account-manager/tools.md	91	ee0e9b76db86	-	0	Says which tools hold records and that messages go by app and email.
 skills/account-manager/uae.md	133	665b237c7e1b	c9d028b71940	2	Gives UAE calendar, hierarchy, language and data rules for accounts.
-skills/ai-search/sources.md	973	d8b956cc0ed4	5d6ee8dc4532	4	Records AI search sources with what each one supports.
+skills/ai-search/SKILL.md	101	3d7ce52a1b6f	-	0	Routes AI search work and sets no-promise, release and method rules.
+skills/ai-search/access-decision.md	152	904c94b32eaa	-	0	Helps the client decide which AI crawlers to allow or block.
+skills/ai-search/ai-agent-readiness.md	93	f2e3218d5fc1	-	0	Checks a site so AI agents can read, fill and buy safely.
+skills/ai-search/arabic-and-bilingual.md	124	0458140935d9	74d41425e5c4	1	Makes Arabic pages real, matched and measured apart from English.
+skills/ai-search/arabic-prompt-sets.md	138	acc2b5c169ee	71e3184a5a6f	1	Builds five-form Arabic and English prompt sets and scores each.
+skills/ai-search/content-that-gets-cited.md	124	e22892367610	d98d3ec81189	1	Writes answer-first, sourced, dated pages meant to be quoted.
+skills/ai-search/crawlers-and-access.md	171	01ddce562e2c	-	0	Lists AI bots, robots.txt patterns, firewall and preview controls.
+skills/ai-search/entity-and-brand-signals.md	102	748e8fc1f7b3	3ca5a6177822	1	Aligns brand facts, markup and profiles so machines tell it apart.
+skills/ai-search/evidence-table.md	103	b0d16089866e	7d308f7f4d6c	1	Grades each AI search claim by proof before it is used.
+skills/ai-search/geo-decision-test.md	91	f223f34486e0	-	0	Decides in five questions whether AI search work pays off.
+skills/ai-search/how-ai-search-works.md	112	f603559517e8	-	0	Explains retrieval, grounding and citation and where to diagnose.
+skills/ai-search/measurement.md	152	1d0bfc7eb0df	-	0	Measures AI visibility with platform data, referrals and prompt sets.
+skills/ai-search/paid-in-answers.md	230	234517c00df5	-	0	Says which AI ad products reach the UAE and how to test.
+skills/ai-search/playbooks/audit.md	141	fc55f21d99eb	-	0	Audits access, eligibility, facts, prompts and sources in eleven steps.
+skills/ai-search/playbooks/first-90-days.md	128	a48f014531be	-	0	Orders the 90 days: blockers, foundations, off-site, then measure.
+skills/ai-search/playbooks/snippet-format-test.md	68	481946ac4103	-	0	Tests snippet formats per language against an untouched control page.
+skills/ai-search/playbooks/wrong-facts.md	130	4cbfe0883ed2	17ea3eb6291d	2	Traces a false AI fact to its source and fixes it.
+skills/ai-search/products.md	74	0540366fe764	-	0	Says how each AI product picks sources and what owners control.
+skills/ai-search/shopping-and-local.md	112	b53383cabb23	-	0	Keeps feeds and business profiles matching the site for AI answers.
+skills/ai-search/signposts.md	117	3e3a4aadc860	-	0	Ranks sitemaps, markup, feeds and llms files by real effect.
+skills/ai-search/sources.md	973	d8b956cc0ed4	a275a80f4d01	4	Records AI search sources with what each one supports.
+skills/ai-search/third-party-citations.md	148	a1b36f2c0cbb	-	0	Plans honest, disclosed third-party mentions the client sends.

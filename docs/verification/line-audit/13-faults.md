@@ -1606,6 +1606,46 @@ joined across line breaks and cut short where long.
   any concept: no order runs on credit and there is nothing to chase. - A
   returned cheque is no longer a cri..."
 
+## skills/ai-search/arabic-and-bilingual.md
+
+- skills/ai-search/arabic-and-bilingual.md line 99: languages are only ever the
+  client's choice. Said: "Add languages the buyers use, one URL each;" Now:
+  "Add the languages the client chooses (5bf), one URL each;"
+
+## skills/ai-search/arabic-prompt-sets.md
+
+- skills/ai-search/arabic-prompt-sets.md line 128: we do not pitch. Said: "-
+  Brief: pilot or a pitch. 10 intents," Now: "- Brief: pilot. 10 intents,"
+
+## skills/ai-search/content-that-gets-cited.md
+
+- skills/ai-search/content-that-gets-cited.md line 82: repeated the llms rule
+  already given above in the same section. Said: "Other products are separate:
+  every site publishes `llms.txt` and `llms-full.txt`, curated and dated, for
+  the tools that read them (4tc); claim no g..." Now: removed.
+
+## skills/ai-search/entity-and-brand-signals.md
+
+- skills/ai-search/entity-and-brand-signals.md line 39: sentence had no
+  meaning. Said: "[S17048]; the equivalent Bing and Apple map profiles are
+  [judgment]." Now: "[S17048]; claiming the Bing and Apple map profiles too is
+  [judgment]."
+
+## skills/ai-search/evidence-table.md
+
+- skills/ai-search/evidence-table.md line 70: we write no proposals. Said: "no
+  claim enters a proposal without a row." Now: "no claim enters a
+  recommendation without a row."
+
+## skills/ai-search/playbooks/wrong-facts.md
+
+- skills/ai-search/playbooks/wrong-facts.md line 21: we contact no one. Said:
+  "press (ask the editor for a correction);" Now: "press (the client asks the
+  editor to correct);"
+- skills/ai-search/playbooks/wrong-facts.md line 110: we contact no one. Said:
+  "- Wrong in press: ask the editor; a dated, factual page" Now: "- Wrong in
+  press: the client asks the editor; a dated, factual page"
+
 ## skills/ai-search/sources.md
 
 - skills/ai-search/sources.md line 355: line broke off mid-list. Said: "CPC and
