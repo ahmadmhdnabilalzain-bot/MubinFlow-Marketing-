@@ -40,8 +40,8 @@ to a key fact. [judgment]
      licence in the build file [unverified]); two `<source>` lines
      in the order webm then mp4, a second set chosen by
      `media="(max-width: 700px)"` on each source.
-   - Weight lines: hero loop 1.5 MB or less on a phone, section loop
-     1 MB or less, eight seconds or shorter. [judgment]
+   - Weight aims: hero loop 1.5 MB on a phone, section loop 1 MB; eight
+     seconds or shorter. [judgment]
    - Done when: the phone downloads the small file only, checked in
      the network panel, and the loop shows no seam.
 3. **A pause control on every moving video.** Anything that moves
@@ -106,7 +106,7 @@ to a key fact. [judgment]
 ## Choosing
 
 - **Loop with poster**: a hero that needs motion but no control. The
-  default; 1.5 MB or less on a phone, eight seconds or shorter.
+  default; aim 1.5 MB on a phone, eight seconds or shorter.
 - **Scroll-scrubbed video**: a short paced move with a key frame every
   few frames. Does not fit a long clip or a weak-phone audience; use
   the image sequence or a loop.

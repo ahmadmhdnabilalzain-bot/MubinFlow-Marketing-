@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d389ff1889",
+   "hash":"cddee59f2c",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -264,19 +264,19 @@
    [39,2,"Adobe Creative Cloud"],
    [60,2,"Image tools on the command line"],
    [82,2,"AI image models"],
-   [98,2,"Ad network specs (reference)"],
-   [104,2,"Script pattern for batch export"],
-   [112,2,"sitelook (the agency's own tool)"],
-   [129,2,"brandkit (the agency's own tool)"],
-   [147,2,"filmfinish, act export-picture (the host's finishing to…"],
-   [169,2,"Round-53 tools: when to use each and how to read it"],
-   [177,3,"Colour ramps and pairs (packages/brand-kit)"],
-   [202,3,"Token capture from a client's site (packages/brand-kit)"],
-   [216,3,"Raster to vector (packages/vectorise)"],
-   [234,3,"Shaped Arabic and kashida in print (packages/business-k…"],
-   [256,3,"Motion templates (packages/motion-html)"],
-   [265,2,"Choosing"],
-   [281,2,"Traps"]
+   [99,2,"Ad network specs (reference)"],
+   [105,2,"Script pattern for batch export"],
+   [113,2,"sitelook (the agency's own tool)"],
+   [130,2,"brandkit (the agency's own tool)"],
+   [148,2,"filmfinish, act export-picture (the host's finishing to…"],
+   [170,2,"Round-53 tools: when to use each and how to read it"],
+   [178,3,"Colour ramps and pairs (packages/brand-kit)"],
+   [203,3,"Token capture from a client's site (packages/brand-kit)"],
+   [217,3,"Raster to vector (packages/vectorise)"],
+   [235,3,"Shaped Arabic and kashida in print (packages/business-k…"],
+   [257,3,"Motion templates (packages/motion-html)"],
+   [266,2,"Choosing"],
+   [282,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -506,7 +506,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility.md",
-   "hash":"67968200bb",
+   "hash":"fd3aee4de5",
    "tags":[
    "text","contrast","image","captions","seconds","asset","motion","read"
   ],"sections":[
@@ -752,7 +752,7 @@
   ]},
   {"file":
    "dev-handoff.md",
-   "hash":"df8fb54ad3",
+   "hash":"81e1b7ba20",
    "tags":[
    "design","tokens","text","colour","focus","sizes","spec","developer"
   ],"sections":[
@@ -1071,7 +1071,7 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"949f1305b7",
+   "hash":"f189103206",
    "tags":[
    "band","layout","page","arabic","width","design","fluid","judgment"
   ],"sections":[
@@ -1081,14 +1081,14 @@
    [24,2,"Breakpoints: set by content, then checked on devices"],
    [38,2,"Fluid grid and type"],
    [54,2,"Touch targets"],
-   [67,2,"Right-to-left layouts"],
-   [80,2,"Method for one component"],
-   [91,2,"Tools"],
-   [106,2,"Worked example (Sahaab Skin Clinic booking page)"],
-   [115,2,"Failure modes"],
-   [125,2,"If results are bad, check first"],
-   [131,2,"Choosing"],
-   [145,2,"Traps"]
+   [66,2,"Right-to-left layouts"],
+   [79,2,"Method for one component"],
+   [90,2,"Tools"],
+   [105,2,"Worked example (Sahaab Skin Clinic booking page)"],
+   [114,2,"Failure modes"],
+   [124,2,"If results are bad, check first"],
+   [130,2,"Choosing"],
+   [144,2,"Traps"]
   ]},
   {"file":
    "screens-at-distance.md",
@@ -1183,9 +1183,9 @@
   ]},
   {"file":
    "small-screen.md",
-   "hash":"ce5167b13e",
+   "hash":"54383b8a2f",
    "tags":[
-   "frame","first","number","text","feed","preview","products","targets"
+   "frame","first","line","number","text","feed","preview","products"
   ],"sections":[
    [1,1,"Small-screen composition"],
    [5,2,"When to use"],
@@ -1196,7 +1196,7 @@
    [60,2,"Failure modes"],
    [69,2,"If results are bad, check first"],
    [75,2,"Sourced floors and traps"],
-   [90,2,"Choosing"]
+   [91,2,"Choosing"]
   ]},
   {"file":
    "stock-look.md",
@@ -1372,7 +1372,7 @@
   ]},
   {"file":
    "wcag-22-design.md",
-   "hash":"1ac71dbd89",
+   "hash":"5aa2c0763f",
    "tags":[
    "text","order","contrast","focus","pages","part","state",
    "accessibility"
@@ -1380,14 +1380,14 @@
    [1,1,"WCAG 2.2 for the designer"],
    [6,2,"When to use"],
    [16,2,"What WCAG 2.2 added that a designer owns [S1]"],
-   [38,2,"The designer's tests, in order"],
-   [80,2,"What the designer cannot settle alone"],
-   [92,2,"Tools"],
-   [101,2,"Worked example (Tharwa Advisory enquiry form)"],
-   [111,2,"Failure modes"],
-   [119,2,"If results are bad, check first"],
-   [124,2,"Choosing"],
-   [138,2,"Traps"]
+   [39,2,"The designer's tests, in order"],
+   [81,2,"What the designer cannot settle alone"],
+   [93,2,"Tools"],
+   [102,2,"Worked example (Tharwa Advisory enquiry form)"],
+   [112,2,"Failure modes"],
+   [120,2,"If results are bad, check first"],
+   [125,2,"Choosing"],
+   [139,2,"Traps"]
   ]}
  ]},
  {"dir":"library/d13","files":[
@@ -2438,7 +2438,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"5380d65ae8",
+   "hash":"c8f32ea547",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"45166265b5",
+   "hash":"7328206bbb",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
@@ -2715,7 +2715,7 @@
   ]},
   {"file":
    "web-brand-assets-and-icons.md",
-   "hash":"a946697cce",
+   "hash":"1040bf9701",
    "tags":[
    "icons","marks","files","arabic","logo","maskable","image","list"
   ],"sections":[

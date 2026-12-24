@@ -1,7 +1,7 @@
 # Playbook: a technology product page
 
 Decision rule: the product's own interface is the hero; motion is a
-short loop that explains it; 3D is an accent of 0.5 MB or less, and
+short loop that explains it; 3D is a small accent (aim 0.5 MB), and
 only if the product is spatial.
 
 Map: steps 1 to 3 message and proof; 4 to 6 build; 7 and 8 software
@@ -29,7 +29,7 @@ tracking plan.
 3. **Gather proof**: three real facts or customer lines from the client;
    no invented logos or figures.
 4. **Build**: type-led layout, the interface image as a WebP at the shown
-   size, a short video loop under 1.5 MB only if it explains a flow
+   size, a short compressed video loop (aim 1.5 MB) only if it explains a flow
    (Rive is not on the `site_workspace` install allowlist).
    Scroll reveals by CSS timelines. [S713]
 5. **Arabic**: mirrored layout; the interface shown in both languages
@@ -60,8 +60,8 @@ tracking plan.
 ## Quality gate
 
 - Promise and action in the first HTML; no pop-up over them.
-- Total page 3 MB or less on desktop; script 500 KB or less; any 3D
-  accent 0.5 MB or less with a poster and no effect on the action.
+- Aims: total page 3 MB on desktop; script 500 KB; any 3D accent 0.5 MB, with
+  a poster and no effect on the action.
 - LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less on the
   phone profile [S1][S2]; banners reserve their space (six sites in
   the teardown shifted more than 0.1).
@@ -97,7 +97,7 @@ invoices in Arabic and English.
   not fit a hardware product; show the object.
 - **Short loop of the flow**: only when a flow explains the value. Does
   not fit when one screen already does; a loop adds weight for nothing.
-- **3D accent** (0.5 MB or less): the product is spatial (a device, a
+- **3D accent** (aim 0.5 MB): the product is spatial (a device, a
   sensor). Does not fit software; a decorative object that explains
   nothing is the failure mode in the teardown.
 - **Rive** for an interactive explainer; **video** for a recording of a

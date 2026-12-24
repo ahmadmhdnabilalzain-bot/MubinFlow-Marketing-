@@ -32,7 +32,7 @@
   ]},
   {"file":
    "callouts-and-highlights.md",
-   "hash":"5f96c58373",
+   "hash":"d3adc528fc",
    "tags":[
    "frames","callouts","label","ring","text","time","frame","arrow"
   ],"sections":[
@@ -48,22 +48,22 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"7673ad7927",
+   "hash":"5e6e2b441c",
    "tags":[
    "frames","character","poses","holds","frame","loops","lottie","parts"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
    [13,2,"Decide the scope first"],
    [24,2,"Limited animation: poses and holds"],
-   [36,2,"A rig"],
-   [59,2,"Object motion with numbers"],
-   [73,2,"Lip sync"],
-   [83,2,"Loops"],
-   [92,2,"Formats for delivery of the rig"],
-   [114,2,"Checks"],
-   [124,2,"Failure modes"],
-   [133,2,"Read today"],
-   [141,2,"Choosing"]
+   [39,2,"A rig"],
+   [62,2,"Object motion with numbers"],
+   [76,2,"Lip sync"],
+   [86,2,"Loops"],
+   [95,2,"Formats for delivery of the rig"],
+   [117,2,"Checks"],
+   [127,2,"Failure modes"],
+   [136,2,"Read today"],
+   [144,2,"Choosing"]
   ]},
   {"file":
    "choreography.md",
@@ -103,7 +103,7 @@
   ]},
   {"file":
    "compositing-basics.md",
-   "hash":"9f0c27aa3f",
+   "hash":"307dffcd91",
    "tags":[
    "masks","matte","alpha","edge","layers","light","blends","colour"
   ],"sections":[
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "device-frames.md",
-   "hash":"380f0a2a0a",
+   "hash":"d00e299763",
    "tags":[
-   "screen","device","frame","picture","corner","frames","text","filmed"
+   "screen","device","frame","picture","corner","text","filmed","frames"
   ],"sections":[
    [1,1,"Device frames, screen replacement and perspective"],
    [10,2,"Frames: a picture of a device, or none"],
@@ -362,7 +362,7 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"c4f519b493",
+   "hash":"7829f9b981",
    "tags":[
    "frames","screens","zooms","product","capture","cursor","real","time"
   ],"sections":[
@@ -375,13 +375,13 @@
    [105,2,"Moves between screens"],
    [116,2,"Notifications and toasts"],
    [121,2,"Checks"],
-   [134,2,"Worked mini-example"],
-   [142,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [135,2,"Worked mini-example"],
+   [143,2,"Failure modes"],
+   [152,2,"Choosing"]
   ]},
   {"file":
    "keying-and-roto.md",
-   "hash":"736373b445",
+   "hash":"2cb132af36",
    "tags":[
    "screen","subject","shot","edge","green","hair","matte","checks"
   ],"sections":[
@@ -394,9 +394,9 @@
    [98,2,"Rotoscoping"],
    [120,2,"When to push back"],
    [129,2,"Checks"],
-   [142,2,"Failure modes"],
-   [150,2,"Read today"],
-   [159,2,"Choosing"]
+   [143,2,"Failure modes"],
+   [151,2,"Read today"],
+   [160,2,"Choosing"]
   ]},
   {"file":
    "kinetic-type.md",
@@ -687,16 +687,16 @@
   ]},
   {"file":
    "reduced-motion-and-lottie-weight.md",
-   "hash":"300c5d536f",
+   "hash":"7d094a7c45",
    "tags":[
    "motion","lottie","reduce","rule","judgment","setting","keeps","page"
   ],"sections":[
    [1,1,"Reduced motion and Lottie weight: the rule to point to"],
    [9,2,"The reduced-motion rule"],
    [38,2,"Lottie and Rive weight budget"],
-   [64,2,"Failure modes"],
-   [79,2,"Read again today (2026-12-14)"],
-   [102,2,"Choosing"]
+   [63,2,"Failure modes"],
+   [78,2,"Read again today (2026-12-14)"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "repo-patterns.md",
@@ -983,7 +983,7 @@
   ]},
   {"file":
    "three-d-literacy.md",
-   "hash":"d912915174",
+   "hash":"7aa4dbf25c",
    "tags":[
    "product","light","camera","frame","fits","judgment","model","gives"
   ],"sections":[
@@ -1342,7 +1342,7 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"0294baed3a",
+   "hash":"c4c8b391a0",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[

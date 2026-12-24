@@ -1,5 +1,6 @@
 // What proves the site's claims: the client's uploaded screens, the
 // agency's own captures (only with their record on file) and the licence.
+import { usableUploads } from './client-pictures.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -40,7 +41,7 @@ export const captureFolders = (assets) => [...new Set(list(assets)
   .filter((a) => a.product).map((a) => path.dirname(a.file)))];
 
 export function proofOf(products, intake, assets) {
-  const uploads = list(intake?.uploads);
+  const uploads = usableUploads(intake?.uploads);
   const licence = intake?.floor?.licence?.value;
   return [...products.map((p) => uploadRow(p, uploads)
     ?? captureRow(p.name, assets)),

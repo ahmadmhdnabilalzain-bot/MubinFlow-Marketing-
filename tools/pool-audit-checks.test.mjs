@@ -21,9 +21,31 @@ const items = (text) => {
   return ownerItems({ root, entries: [{ source: FILE, segment: "craft" }] });
 };
 
-test("the two told package prices are no breach (4vf)", () => {
-  assert.deepEqual(items("AED 5,000 for 16 pieces\n"
-    + "and AED 8,000 for 30 (6\n"), []);
+const withPrices = (price, run) => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "prices-")),
+    "prices.json");
+  fs.writeFileSync(file, JSON.stringify({ items: [
+    { id: "social-package-1", price }] }));
+  const before = process.env.MARKETING_PRICES_FILE;
+  process.env.MARKETING_PRICES_FILE = file;
+  try {
+    return run();
+  } finally {
+    if (before === undefined) delete process.env.MARKETING_PRICES_FILE;
+    else process.env.MARKETING_PRICES_FILE = before;
+  }
+};
+
+test("while no price is set, any figure is a breach (5ca)", () => {
+  withPrices(0, () => assert.equal(items("AED 5,000 for 16 pieces\n"
+    + "and AED 8,000 for 30 (6\n").length, 2));
+});
+
+test("only the figure the price file holds may be told (4vf, 5ca)", () => {
+  withPrices(1234, () => {
+    assert.deepEqual(items("AED 1,234 for 16 pieces\n"), []);
+    assert.equal(items("AED 5,000 for 16 pieces\n").length, 1);
+  });
 });
 
 test("a figure the text holds back is no breach", () => {

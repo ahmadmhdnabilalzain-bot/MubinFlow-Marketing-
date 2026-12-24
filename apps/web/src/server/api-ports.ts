@@ -15,6 +15,7 @@ import { paymentsOn } from "./flags";
 import { questionsOf } from "./data/mine-questions";
 import { setupOf } from "./data/mine-setup";
 import { runChat, viewChat } from "./chat";
+import { sayNow } from "./chat-desk-post";
 import { fileSupport } from "./data/support";
 import { notifyApiPorts } from "./notify-api";
 import { markThreadRead, threadOf, threadSay }
@@ -51,8 +52,14 @@ export const apiPorts: ClientApiPorts = {
   figures: w(figuresOf), orders: w(orderRows),
   jobs: w(jobsOf), history: w(historyOf),
   chat: async (_s, c, service) => viewChat(c, service),
-  say: async (_s, c, kind, text, service) => {
+  say: async (s, c, kind, text, service) => {
     try {
+      // words for the agent go through the desk, kept before it runs
+      if (kind === "reply") {
+        // the same seat the other ports take, as `w` above passes it on
+        return await sayNow({ ...s as Seat, client: c },
+          service ?? "website", text);
+      }
       return await runChat(kind === "approve"
         ? { kind, client: c, ...(service ? { service } : {}) }
         : { kind, client: c, text, ...(service ? { service } : {}) });

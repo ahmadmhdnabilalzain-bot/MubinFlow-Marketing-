@@ -1,0 +1,59 @@
+# A tool that is down, 2026-12-24
+# S=<empty dir> node --import tsx lab/w-no-operator/live.mjs
+# The search and website orders run through. The picture order in this
+# older script no longer reaches its picture step, so it proves nothing.
+[12-07T04:18] website-build tried: host down
+[12-07T04:18] website-build tried: host down
+[12-07T04:18] CLIENT: We are now working on your website. We expect it in 
+about 15 minutes.
+[12-07T04:18] CLIENT: We are now working on your website concepts. We expect 
+it in about 53 minutes.
+[12-07T04:36] website-build tried: host down
+[12-07T04:36] website-build tried: host down
+gave up: demo-bakery S1 audit-technical: audit-technical: stand-in audit door 
+is down
+[12-07T04:54] ops mail: demo-bakery, order S1, step audit-technical: 
+audit-technical: stand-in audit door is down. For the record only: nothing 
+waits for an answer.
+[12-07T04:54] CLIENT: There is a short delay with your marketing work. We are 
+on it and expect to be back on track in about 1 hour.
+[12-07T05:12] --- one hour on
+[12-07T06:18] website-build tried: host down
+[12-07T06:18] website-build tried: host down
+gave up: demo-bakery o-build website-build: stand-in host is down
+[12-07T06:18] ops mail: demo-bakery, order o-build, step website-build: 
+stand-in host is down. For the record only: nothing waits for an answer.
+gave up: demo-bakery o-picture website-concept: stand-in host is down
+[12-07T06:18] ops mail: demo-bakery, order o-picture, step website-concept: 
+stand-in host is down. For the record only: nothing waits for an answer.
+[12-07T06:18] CLIENT: We have not been able to finish your marketing work 
+yet. We try again on our own, next in about 4 hours. You do not need to do 
+anything.
+[12-07T06:18] CLIENT: There is a short delay with your website. We are on it 
+and expect to be back on track in about 1 hour.
+[12-07T06:18] CLIENT: There is a short delay with your website. We are on it 
+and expect to be back on track in about 1 hour.
+[12-07T10:24] website-build tried: host down
+[12-07T10:24] website-build tried: host down
+[12-07T10:24] CLIENT: We have not been able to finish your website yet. We 
+try again on our own, next in about 4 hours. You do not need to do anything.
+[12-07T10:24] CLIENT: We have not been able to finish your website yet. We 
+try again on our own, next in about 4 hours. You do not need to do anything.
+[12-07T10:24] --- the doors come back
+[12-08T10:24] website-build tried: works
+gave up: demo-bakery o-picture website-concept: website-concept reported done 
+and the order did not move on
+[12-08T10:24] ops mail: demo-bakery, order o-picture, step website-concept: 
+website-concept reported done and the order did not move on. For the record 
+only: nothing waits for an answer.
+[12-08T10:24] CLIENT: Your turn: please check the site and give your final 
+approval. We carry on at once when you reply, and expect to finish in a few 
+minutes.
+[12-08T10:24] CLIENT: We are reading your site and writing your changes.
+
+website build order: step approve, waits for client
+picture order: round 1, pictures made 1, signed false, waits for undefined
+search order: done 
+brief,readback,payment,audit-technical,audit-onpage,audit-local,audit-geo,them
+es; stuck no
+operations mails 4; operator inbox 0

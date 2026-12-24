@@ -92,9 +92,10 @@ the ten lines.
    error states; microcopy; a 404; a visible sound switch where there
    is sound. 3: nothing left at a default.
 7. **Performance (measured).** On the throttled phone profile: LCP
-   2.5 s or less, INP 200 ms or less, CLS 0.1 or less; for the first
-   view, hero 1 MB or less and 3 MB or less in all; the lazy scene on
-   its own written budget. 4: all met with room. 2: one missed. 0: two or more.
+   2.5 s or less, INP 200 ms or less, CLS 0.1 or less; the poster and first
+   words come at once, scroll and 3D stay smooth, text reads while the rest
+   loads, every file is optimised (size alone never marks down). 4: all met
+   with room. 2: one missed. 0: two or more.
    [judgment]
 8. **Accessibility (measured).** WCAG 2.2 AA checked; keyboard path
    complete; reduced motion honoured; anything moving over five seconds

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d11dec20ac",
+   "hash":"9d2c4d23b5",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -16,7 +16,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"fb059efa7b",
+   "hash":"4ae065f51c",
    "tags":[
    "round","client","never","work","hours","terms","free","owner"
   ],"sections":[
@@ -409,21 +409,21 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"35794a169e",
+   "hash":"b5634f6dfa",
    "tags":[
    "caption","pass","arabic","clean","findings","holds","opening","dbtp"
   ],"sections":[
    [1,1,"Film review"],
    [10,2,"Summary"],
-   [18,2,"The file"],
-   [22,2,"Delivery by destination"],
-   [32,2,"Viewer"],
-   [42,2,"Opening, pace, sound, words, end"],
-   [58,2,"Shots"],
-   [65,2,"Against the references"],
-   [70,2,"Findings"],
-   [80,2,"Held items"],
-   [86,2,"Hand-off"]
+   [19,2,"The file"],
+   [23,2,"Delivery by destination"],
+   [33,2,"Viewer"],
+   [43,2,"Opening, pace, sound, words, end"],
+   [59,2,"Shots"],
+   [66,2,"Against the references"],
+   [71,2,"Findings"],
+   [81,2,"Held items"],
+   [87,2,"Hand-off"]
   ]},
   {"file":
    "daleel-picture-attempt.md",
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"65d96f9769",
+   "hash":"42665d10dc",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"cca9c01b28",
+   "hash":"960b1cd50f",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -672,7 +672,7 @@
   ]},
   {"file":
    "accessibility-rows.md",
-   "hash":"210d621436",
+   "hash":"27b02468c6",
    "tags":[
    "text","fail","order","read","export","contrast","words","test"
   ],"sections":[
@@ -687,8 +687,8 @@
    [104,2,"Common failures and how to catch them"],
    [112,2,"Worked example"],
    [123,2,"Numbers behind each row (WCAG 2.2 pages read 2026-12-14)"],
-   [158,2,"What a checklist misses"],
-   [171,2,"Choosing"]
+   [157,2,"What a checklist misses"],
+   [170,2,"Choosing"]
   ]},
   {"file":
    "arabic-edition-rows.md",
@@ -994,6 +994,29 @@
    [122,2,"Choosing"]
   ]},
   {"file":
+   "rubric-by-deliverable.md",
+   "hash":"69aff69109",
+   "tags":[
+   "client","colour","voice","answer","arabic","brand","brief","checked"
+  ],"sections":[
+   [1,1,"Rubric by deliverable"],
+   [7,2,"website"],
+   [15,2,"social-piece"],
+   [21,2,"film"],
+   [31,2,"logo"],
+   [40,2,"brand-deck"],
+   [49,2,"business-kit"],
+   [58,2,"pictures"],
+   [67,2,"copy"],
+   [76,2,"proposal"],
+   [86,2,"plan"],
+   [99,2,"audit"],
+   [111,2,"change-set"],
+   [119,2,"report"],
+   [131,2,"reply"],
+   [139,2,"brief"]
+  ]},
+  {"file":
    "sampling-power.md",
    "hash":"54b673ba04",
    "tags":[
@@ -1080,22 +1103,22 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"3798ef86de",
+   "hash":"daf65c08ac",
    "tags":[
-   "lines","page","score","fails","loaded","check","first","evidence"
+   "lines","page","score","fails","loaded","check","first","read"
   ],"sections":[
    [1,1,"The website standard: the minimum, and how to score it"],
    [15,2,"What the standard is built on"],
    [30,2,"The five gates, before any score"],
    [65,2,"The scale, 0 to 4, per line"],
    [73,2,"The ten lines"],
-   [113,2,"The pass line"],
-   [123,2,"Stops, whatever the score"],
-   [131,2,"Who scores"],
-   [138,2,"Measuring line 7 and 8 without fooling yourself"],
-   [159,2,"Scoring so two reviewers agree"],
-   [171,2,"Traps"],
-   [182,2,"Choosing"]
+   [114,2,"The pass line"],
+   [124,2,"Stops, whatever the score"],
+   [132,2,"Who scores"],
+   [139,2,"Measuring line 7 and 8 without fooling yourself"],
+   [160,2,"Scoring so two reviewers agree"],
+   [172,2,"Traps"],
+   [183,2,"Choosing"]
   ]},
   {"file":
    "words-on-screen-and-captions.md",
@@ -1161,9 +1184,9 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"ce6878ce54",
+   "hash":"34fa6b2f17",
    "tags":[
-   "judgment","size","text","print","read","test","arabic","card"
+   "judgment","size","text","print","line","read","test","arabic"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
@@ -1172,7 +1195,7 @@
    [99,2,"4. Print preflight, run from a PDF"],
    [161,2,"Choosing"],
    [172,2,"Traps"],
-   [179,2,"5. The glance test as a reviewer's row"]
+   [180,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",
@@ -1272,7 +1295,7 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"5b9be8ca76",
+   "hash":"8c23381b23",
    "tags":[
    "page","here","judgment","site","test","blocking","field","pass"
   ],"sections":[
@@ -1283,8 +1306,8 @@
    [89,2,"3. Cross-browser and device matrix"],
    [125,2,"4. Visual regression and screenshot diff"],
    [163,2,"5. Accessibility, automated part"],
-   [182,2,"6. Links, redirects and structured data"],
-   [202,2,"7. The web QA hand-in"]
+   [184,2,"6. Links, redirects and structured data"],
+   [204,2,"7. The web QA hand-in"]
   ]}
  ]},
  {"dir":"library/review-method","files":[

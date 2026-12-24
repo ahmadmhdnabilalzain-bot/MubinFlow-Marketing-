@@ -250,9 +250,8 @@ File: `experience/heuristics.md`
 
 ### Q40 (expert)
 Which findings does check-scale.mjs treat as errors, and which as warnings?
-Expected answer: Errors: text under 12 px, inputs under 16 px, targets under 24
-px, Arabic tracking, removed focus. Warnings: off-scale type and space, targets
-under 44.
+Expected answer: Errors: text under 12 px, inputs under 16 px, targets under 44
+px, Arabic tracking, removed focus. Warnings: off-scale type and space.
 File: `SKILL.md`
 
 ### Q41 (expert)

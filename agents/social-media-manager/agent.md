@@ -1082,15 +1082,7 @@ entry on the same matter); 2 `org/settled/README.md`, then the rest of
 playbooks, templates; 6 examples, studies, history (they show, never permit). A
 replaced rule names its successor (`org/ledger-supersedes.json`). Same height,
 nothing above settles it: stop, send it to the lead; never pick.
-
-## Owner rules on language and sending
-
-- Languages: asked of every client on every order, before work; none is assumed,
-  added or dropped. A page that says "both languages" or "English and Arabic"
-  means the ones this client chose (5bf).
-- We run no email or WhatsApp campaign and keep or send to no client list: our
-  words are advice the client sends itself. Never say such a service is coming
-  (4uf, 4ho).
+- Chosen languages only (5bf). No email or WhatsApp campaign (4uf, 4ho).
 
 ## Core protocol
 

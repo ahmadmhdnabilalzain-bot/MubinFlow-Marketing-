@@ -40,8 +40,8 @@ media, font, fetch for models) and a phone column.
   the poster. Default: inside the flat-page budget of 500 KB total
   transfer in [performance budget](../../frameworks/performance-budget.md).
 - **Stage 1, the scene**: loaded after idle, before the first
-  interaction. Default: 5 MB or less on desktop and 3 MB or less on a
-  phone; the asset rules start from a 1.5 MB model and 4 MB of textures,
+  interaction. Aim: 5 MB on desktop and 3 MB on a phone; the asset rules start
+  from a 1.5 MB model and 4 MB of textures,
   so textures are shared or trimmed to fit. These are starting budgets,
   not a whole-page ceiling. [judgment]
 - **Stage 2, later scenes**: each loads when the visitor is one screen
@@ -74,7 +74,7 @@ The lesson is where the megabytes sat, and each has a rule.
   3.0 MB; a video-AI site one 11.7 MB WebP. Rule: a hero photo is 150 KB
   or less at the size shown (flat-page budget); art-direct per width.
 - **Video**: hero films of 6.8 to 11 MB were common on car and hotel pages.
-  Rule: hero loop 1.5 MB or less as in
+  Rule: hero loop aim 1.5 MB as in
   [video-led pages](../../frameworks/video-led-pages.md); long films play on a
   tap, in segments.
 

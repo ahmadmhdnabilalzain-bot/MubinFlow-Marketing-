@@ -79,6 +79,19 @@ export const HELD = [
       + '\\b[^.;]{0,40}\\brows? of (equal|three) cards\\b', 'i') },
   { id: 'page-snap', says: 'no stepped page scroll (4sh item 103)',
     bad: /scroll-snap-type:\s*y\s+mandatory/i },
+  { id: 'size-ceiling', says: 'no MB or KB ceiling: an aim only (4za, 5bb)',
+    // a platform's own upload limit is its fact, not our ceiling
+    bad: new RegExp('^(?=.*\\b(hero|loop|first (view|load)|page weight|glb|'
+      + 'lazy scene|lottie)\\b).*\\b\\d[\\d.,]* ?(MB|KB)( gzip)? or less\\b',
+    'i'), forbids: true },
+  { id: 'target-floor', says: 'a phone target is 44 px or more, 48 for the '
+    + 'main action', bad: new RegExp('\\b(never under|at least) 24( ?(by|x) '
+    + '?24| CSS px)\\b', 'i'), forbids: true },
+  { id: 'pick-final', says: 'the pick is final the moment it is made (4yc)',
+    bad: /\bpick again\b/i },
+  { id: 'concept-mark', says: 'concept pictures shown to a client carry the '
+    + 'watermark until delivery (4kv)',
+    bad: /\bpicture is never watermarked\b/i, forbids: true },
   // the words family of the rule hunt (5bf, 4uf, 4ho, 4wn)
   { id: 'language-default', says: 'the client is asked every order; no '
     + 'language is assumed (5bf)', bad: new RegExp('\\b((in|keep|add|use) '

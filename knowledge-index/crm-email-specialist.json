@@ -1214,9 +1214,9 @@
  {"dir":"library/g6","files":[
   {"file":
    "accessible-email.md",
-   "hash":"9cdebe6c6b",
+   "hash":"656f30b36f",
    "tags":[
-   "text","image","order","read","start","trap","check","client"
+   "text","image","order","read","start","trap","check","link"
   ],"sections":[
    [1,1,"Accessible email: readable, operable, in any client"],
    [9,2,"When to use, and when not"],
