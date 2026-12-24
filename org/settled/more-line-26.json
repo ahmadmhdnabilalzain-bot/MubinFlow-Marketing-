@@ -7,47 +7,6 @@
  ],
  "entries": [
   {
-   "id": "takes-against-two-attempts",
-   "question": [
-    "May a plan price four takes of a clip when a step stops at two?"
-   ],
-   "status": "lead",
-   "answer": [
-    "The cost sheet's takes are a price buffer, not leave to call a",
-    "provider more than twice. Lead to confirm, or change spec-cost."
-   ],
-   "sides": [
-    {
-     "file": "packages/spec-cost/src/coverage.ts",
-     "says": [
-      "ratio 3 over 0.9 is 4 takes"
-     ]
-    },
-    {
-     "file": "skills/media-generation/attempt-budget.md",
-     "says": [
-      "Each step may be attempted twice at most"
-     ]
-    }
-   ],
-   "authority": [
-    "LEDGER 4de; the attempt cap of media-generation"
-   ],
-   "places": [
-    {
-     "dir": "skills/film-producer/frameworks",
-     "file": "studio-standards.md",
-     "line": 106,
-     "says": [
-      "3:1 at 0.9 is four takes"
-     ],
-     "becomes": [
-      "pricing arithmetic; paid calls still stop at two"
-     ]
-    }
-   ]
-  },
-  {
    "id": "plan-score-against-pass-mark",
    "question": [
     "Is a production plan held to 90 of 100 or to the plan sheet's gates?"

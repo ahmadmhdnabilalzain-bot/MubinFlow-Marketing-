@@ -307,3 +307,40 @@
   band card.
 - skills/film-producer/frameworks/studio-standards.md line 50: gave a foreign
   pre-show figure as ours.
+- docs/benchmarks/makers/routing-refresh.md line 9: gave routes later rulings
+  replaced, with no word of it.
+- docs/benchmarks/makers/routing-refresh.md line 28: summary named GPT Image,
+  Wan 3.0, Seedance, SeedVR2 and sync-3 as routes.
+- docs/benchmarks/makers/routing-refresh.md line 58: recommended GPT Image on
+  Higgsfield.
+- docs/benchmarks/makers/routing-refresh.md line 77: recommended GPT Image for
+  edits.
+- docs/benchmarks/makers/routing-refresh.md line 104: recommended Wan 3.0 with
+  a Seedance fall-back.
+- docs/benchmarks/makers/routing-refresh.md line 131: recommended Seedance 2.5.
+- docs/benchmarks/makers/routing-refresh.md line 178: recommended SeedVR2 and a
+  FLUX 3 upscale.
+- docs/benchmarks/makers/routing-refresh.md line 181: sent client photographs
+  to an image upscaler.
+- docs/benchmarks/makers/routing-refresh.md line 205: recommended a lip-sync
+  tool.
+- docs/benchmarks/makers/routing-refresh.md line 212: named a video translation
+  fall-back that moves mouths.
+- docs/benchmarks/makers/routing-refresh.md line 231: still asked for packs and
+  code to add replaced routes.
+- docs/benchmarks/higgsfield-samples.md line 143: gave Seedance, MAGI-2, Kling
+  and GPT Image as our current picks.
+- docs/benchmarks/higgsfield/arena.md line 37: kept GPT Image as the default
+  and Happy Wan as only a candidate.
+- docs/benchmarks/higgsfield/video-seedance.md line 42: offered a model we do
+  not allow for look tests and edits.
+- docs/benchmarks/higgsfield/video-wan-and-happy.md line 37: called Wan 3.0 our
+  route for text to video.
+- docs/benchmarks/best-tools.md line 151: left the lip-sync question open after
+  it was ruled.
+- docs/benchmarks/best-tools-2.md line 49: left the lip-sync question open
+  after it was ruled.
+- docs/benchmarks/best-tools-2.md line 253: said the lip-sync question was
+  still open.
+- skills/film-producer/sources.md line 38: a source on the US film rating
+  system (UAE only); nothing cites it now.
