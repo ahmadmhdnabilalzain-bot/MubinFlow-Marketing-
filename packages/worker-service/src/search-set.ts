@@ -140,11 +140,13 @@ export const unwritten = (findings: FindingIn[]): string[] =>
 
 const ARABIC = /[\u0600-\u06FF]/;
 
-/** Whether an order in Arabic only can be written whole today: the
- * group passed its gate and no finding's words are still held. */
+/** Whether an order in Arabic only can be written whole today: both
+ * groups passed the gate and none of the order's words is still held. */
+const HELD = /^(title|fix|themes|geo)\./;
 export const arabicAloneReady = (): boolean =>
   marketingClientArabicShown("search")
-  && !Object.keys(held.lines.search).some((k) => /^(title|fix)\./.test(k));
+  && marketingClientArabicShown("search-weekly")
+  && !Object.keys(held.lines.search).some((k) => HELD.test(k));
 
 /** Why a change set is not ready for the approving seat; [] when it is.
  * Every item has words in each chosen language, in a section, with
