@@ -13,12 +13,13 @@ write it from the snippets below with `site_workspace` write.
 One `InstancedMesh` of a supplied low-poly model in a grid (a glb with
 a record; a cone or other solid built in code is refused, 5ad; the
 demo's cones are the record of the lab, not a pattern). Each instance
-has a texel in a displacement texture and a velocity texture. A compute pass runs a
-damped spring per texel (`a = -k d - c v + push`), so return to rest
-and overshoot cost the CPU nothing. The stock `MeshStandardMaterial`
-is patched with `onBeforeCompile` so each instance reads its own
-displacement, tilts away from it and lifts. Lighting, environment and
-shadows stay three's own, so the objects are really lit.
+has a texel in a displacement texture and a velocity texture. A
+compute pass runs a damped spring per texel (`a = -k d - c v + push`),
+so return to rest and overshoot cost the CPU nothing. The stock
+`MeshStandardMaterial` is patched with `onBeforeCompile` so each
+instance reads its own displacement, tilts away from it and lifts.
+Lighting, environment and shadows stay three's own, so the objects are
+really lit.
 
 ## Who uses it
 
