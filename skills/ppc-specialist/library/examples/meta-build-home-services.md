@@ -26,8 +26,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 - Creative: 4: summer filter, van arrival, price card, checklist.
 - Special category: none (a service offer is not one [S177]).
 
-Checker: no flags. Watch the answer rate; below 90% in working hours
-pauses the campaign.
+Checker: no flags. Watch the answer rate; below 90% in working hours,
+ask the client to fix replies and prepare a pause for their release.
 
 ## The non-expert's version
 
@@ -49,8 +49,8 @@ the service area.
 - **The home page as destination.** It asks for a form; a chat link
   matches the buyer's habit.
 - **Feed only.** Manual feed placement misses Stories and Reels.
-- **Answer rate ignored.** Below 90% in working hours the campaign
-  pauses; paying for chats a dispatcher misses wastes the budget.
+- **Answer rate ignored.** Below 90% in working hours ask the
+  client to fix it and prepare a pause; missed chats waste the budget.
 - **Seasonal creative left on.** The summer filter ad is retired when
   the season ends.
 

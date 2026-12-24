@@ -95,6 +95,49 @@ Line numbers are those of the text as read.
   a two-cell test of AED 4,320 as fitting a reserve of at most 2,700; now
   says it needs two months' reserve.
 
+- skills/ppc-specialist/library/examples/google-build-home-services.md:14 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-cafe.md:15 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-clinic.md:14 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-gym.md:15 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/rakan-small-budget.md:8 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-cafe.md:14 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-salon.md:14 rested on the replaced rule
+  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/google-build-clinic.md:6-20 set
+  two AED 150-a-day campaigns on AED 4,500 a month; now 9,200.
+- skills/ppc-specialist/library/examples/google-build-clinic.md:35 matched
+  that: the JSON monthly is now one campaign's 4,600.
+- skills/ppc-specialist/library/examples/google-build-home-services.md:5-57
+  AED 200 a day over 30.4 days passed the 6,000 cap; cap now 6,100.
+- skills/ppc-specialist/library/examples/google-build-shop.md:22-33 claimed
+  300 >= 10 x 60 and that the checker passes it; it warned. No target at
+  launch now, and the JSON carries none.
+- skills/ppc-specialist/library/examples/google-build-shop.md:6 cap 9,000
+  was under 300 x 30.4; now 9,200.
+- skills/ppc-specialist/library/examples/meta-build-clinic.md:58-59 gave
+  clinical chats to the account manager while saying we do not answer;
+  they are the clinic's.
+- skills/ppc-specialist/library/examples/meta-build-home-services.md:29-30
+  and :52-53 paused on answer rate alone; now asks the client and prepares
+  a pause. Why: guardrails, only safe-stop causes pause at once.
+- skills/ppc-specialist/library/examples/meta-build-shop.md:16-52 sized
+  learning on AED 400 while prospecting had 300; figures now on 300.
+- skills/ppc-specialist/library/examples/tiktok-build-salon.md:28 and :61
+  allowed an hour to reach a 5-minute replier; now at once.
+- skills/ppc-specialist/library/examples/tamkeen-bilingual-institute.md:48
+  said cost per click; the figures are cost per lead.
+- skills/ppc-specialist/library/examples/mirsal-sidra-heights.md:27-29 did
+  not say what spend each enrolment cost counted; now says.
+- skills/ppc-specialist/playbooks/high-ticket-launch.md:58 said low and
+  high scale every cell, spend too, which leaves cost unchanged; now
+  counts at the same spend.
+
 ## Changed outside the unit
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
