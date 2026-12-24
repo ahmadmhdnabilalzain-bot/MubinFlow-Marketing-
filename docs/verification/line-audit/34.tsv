@@ -43,7 +43,7 @@ skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	pa
 skills/operations-manager/frameworks/access-management.md	160	fb80c3d1fa03	-	0	joiners, leavers, client roles and urgent recovery
 skills/operations-manager/frameworks/ad-account-risk.md	96	3f542cc96dfd	-	0	preventing and appealing ad account restrictions
 skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	57a54f1808ed	6	margin, realisation, forecast and board numbers
-skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	329157055866	1	run logs, caps, retries, release levels and audit
+skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	90a950d99191	2	run logs, caps, retries, release levels and audit
 skills/operations-manager/frameworks/api-limits-and-errors.md	129	a0eec837374b	-	0	Claude API spend, ramp and size errors
 skills/operations-manager/frameworks/auto-adjust-ladder.md	122	f63dcb606a4e	3cc4a89e1bfe	1	four rungs of what may change without release
 skills/operations-manager/frameworks/business-continuity.md	83	685e6743b0c7	-	0	backup targets and single points of failure
@@ -96,7 +96,7 @@ skills/operations-manager/playbooks/retention-schedule.md	118	c8c157a1382c	-	0	H
 skills/operations-manager/playbooks/reviews-in-the-room.md	160	f68fba2f76e7	-	4	Preparing review packs, hard questions and standards by influence
 skills/operations-manager/playbooks/scope-and-new-orders.md	223	c34049fab00c	-	2	Detecting creep from hours and approvals; new paid orders
 skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	-	0	Arabic service level lines and the editor hand-off note
-skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	-	0	What operations checks before accepting plans, builds and reports
+skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	058f5506b0db	1	What operations checks before accepting plans, builds and reports
 skills/operations-manager/playbooks/sop-writing.md	95	8ed9c86dcaa4	-	0	When an SOP is right and how to write and test it
 skills/operations-manager/playbooks/team-leadership.md	190	7d5f0381b91c	f042b55d8981	1	set objectives, coach reports and plan cover
 skills/operations-manager/playbooks/tool-governance.md	77	8c8d7be8bc09	-	0	Inventory, renewals, access reviews and retirement of tools

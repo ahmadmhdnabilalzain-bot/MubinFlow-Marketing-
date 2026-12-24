@@ -265,7 +265,7 @@ test('through the flow: ask holds a make, answer frees it, amend widens',
     const brief = path.join(dir, 'brief.md');
     fs.writeFileSync(brief, '# a written brief');
     const i = flow('init', file, '--job', 'agency-only', '--stand-in-brief',
-      brief, '--sector', 'consultancy');
+      brief, '--sector', 'consultancy', '--languages', 'en,ar');
     assert.equal(i.status, 0, i.stdout + i.stderr);
     const qf = path.join(dir, 'q.json');
     fs.writeFileSync(qf, JSON.stringify({ ...base, blocking: true,

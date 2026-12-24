@@ -176,9 +176,8 @@ proofs; and do not hide a consent banner or bypass it to look faster.
 
 ## Decision points
 
-- Expired certificate: renew at once (Tier 1, inside a mandate; else
-  prepare it and tell the operations-manager) and fix the
-  automation.
+- Expired certificate: on our own site renew at once (Tier 1) and fix
+  the automation.
 - Hacked site: take it offline (503), preserve logs, restore from a
   clean backup made before the intrusion, rotate every password and key,
   then patch the cause. Tell the operations-manager; the client

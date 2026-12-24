@@ -500,3 +500,13 @@ Line numbers are those of the text as read.
 - skills/operations-manager/playbooks/team-leadership.md line 10: said: "our
   reports may be people, HR acts"; now: "agents only; staff matters are advice
   for a client"; why: we hire nobody.
+- skills/operations-manager/frameworks/ai-agent-operations.md
+  line 195. Said: a maintenance mandate is a standing limit.
+  Now: the example is gone.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/operations-manager/playbooks/sign-off-gates.md
+  line 23. Said: a mandate covers our fixes on the client site.
+  Now: the client makes them.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

@@ -179,7 +179,7 @@ test('4rf: one more set of five, never two, not counted as a round',
     fs.mkdirSync(path.dirname(file));
     const r0 = flow('init', file, '--job', 'agency-only',
       '--stand-in-brief', put('# a written brief'), '--sector',
-      'consultancy');
+      'consultancy', '--languages', 'en,ar');
     assert.equal(r0.status, 0, r0.stdout + r0.stderr);
     const ask = (said) => flow('amend', file, '--said', said, '--by',
       'Client', '--changes', put(MORE));
