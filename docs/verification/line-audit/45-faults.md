@@ -84,3 +84,25 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/craft/svg-for-sites.md: taught drawing SVG in
   page code without saying the build refuses it (only files with a record,
   our icons and the logo pass).
+- skills/web-developer/library/craft/cap-a11y.md: gave the system font stack
+  as the rule (client pages take the brand faces, else Inter and IBM Plex
+  Sans Arabic); ordered screen-reader and device passes by hand, which the
+  agent cannot do.
+- skills/web-developer/library/craft/cap-aiux.md: told the agent to judge
+  Arabic type on a device with Noto faces; now load the delivery face first.
+- skills/web-developer/library/craft/cap-camera.md: did not say the build
+  refuses the starter (CircleGeometry floor); gave an entrance curtain,
+  which is barred.
+- skills/web-developer/library/craft/cap-depth.md: told the agent to build
+  terrain and normal plates by Blender script (5ad bars it, and the file
+  said plates are generated pictures).
+- skills/web-developer/library/craft/cap-domgl.md: ordered a real mid-range
+  phone measure before shipping.
+- skills/web-developer/library/craft/cap-gpgpu.md: ordered a real-phone
+  check; did not warn that changing targets.js gets the build refused (2D
+  canvas).
+- skills/web-developer/library/craft/cap-gpgpu-field.md: told the agent to
+  write a field of code-built cones, which the build refuses (5ad).
+- skills/web-developer/library/craft/cap-imagery.md: read as if the web
+  developer writes the generation plan (the generation specialist does, the
+  Creative Director signs).

@@ -10,7 +10,9 @@ write it from the snippets below with `site_workspace` write.
 
 ## Technique
 
-One `InstancedMesh` of cones in a grid. Each instance has a texel in a
+One `InstancedMesh` of a supplied low-poly model in a grid (a glb with
+a record; a cone or other solid built in code is refused, 5ad; the
+demo's cones are the record of the lab, not a pattern). Each instance has a texel in a
 displacement texture and a velocity texture. A compute pass runs a
 damped spring per texel (`a = -k d - c v + push`), so return to rest
 and overshoot cost the CPU nothing. The stock `MeshStandardMaterial`
@@ -89,9 +91,9 @@ Tuned on stills [judgment]:
 - Spring k 38, damping c 3.4: damping ratio 0.28, one clear overshoot.
   Push 0.6 x field width, lift 2.2 x width, swipe 0.2, radius 0.08 x
   width, tilt 3.5 rad per unit of displacement.
-- Cone: 6 sides, radius 0.42 cell, height 1.7 cell, tip toward the
-  camera, flat shading, metalness 0.45, roughness 0.32: 10 triangles per
-  instance, about 145k in total.
+- Object: radius 0.42 cell, height 1.7 cell, its long axis toward the
+  camera, flat shading, metalness 0.45, roughness 0.32; the lab's 10
+  triangles per instance made about 145k in total.
 - Light: `RoomEnvironment` through `PMREMGenerator` at intensity 0.25, key
   directional 1.0, ambient 0.12, pointer point light 90 cd, range 7,
   decay 2. More environment washed the facets flat.

@@ -6,7 +6,9 @@ When you need X, read from the line of Y: path and Theatre setup under
 "Minimal code"; the phone rule under "Portrait: the void rule"; the
 no-motion version under "Reduced motion". Starter code:
 `skills/web-developer/templates/cap-camera-starter/` (seed it with
-`site_workspace`; Vite, three r187, @theatre/core 0.7.2).
+`site_workspace`; Vite, three r187, @theatre/core 0.7.2). The build
+refuses it as it stands (`src/lib/floor.js` builds a solid with
+`CircleGeometry`, 5ad): replace that floor before building.
 
 ## Technique
 
@@ -189,8 +191,7 @@ The page around the canvas must pass the same list. Built in
 `src/rig/chrome.js` and `src/chrome.css`, transform and clip-path only:
 
 - Grain: a 128px noise tile, `soft-light`, jittered in steps.
-- Entrance: a curtain that scales away, mega letters that rise one by
-  one, nav links that unmask in order. HTML first: nothing waits for
+- Entrance: mega letters that rise one by one (no curtain), nav links that unmask in order. HTML first: nothing waits for
   WebGL (T5). Stills for review add `?still=N`, which switches transitions off.
 - Mega type: 21vw "OBJECTS" with `mix-blend-mode: difference` over the
   canvas, drifting with scroll progress through a CSS variable.
