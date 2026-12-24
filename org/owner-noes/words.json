@@ -213,11 +213,14 @@
    "instead": [
     "say it outright"
    ],
-   "gap": [
-    "our signed copy still holds the old headline; the change is read",
-    "over it (client-wording) and no gate refuses it in new copy"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/website-build-maker.mjs",
+    "fn": "removedWords"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4zc:"
+   }
   },
   {
    "id": "4rh",

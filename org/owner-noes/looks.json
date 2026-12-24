@@ -105,10 +105,14 @@
    "instead": [
     "the ui-bans rules"
    ],
-   "gap": [
-    "check-ui-bans scans files; no door attempt here"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/website-build-maker.mjs",
+    "fn": "banFaults"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4sf:"
+   }
   },
   {
    "id": "4nt",

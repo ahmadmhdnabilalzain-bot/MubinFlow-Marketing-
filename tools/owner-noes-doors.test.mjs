@@ -62,3 +62,18 @@ test('no 4zs: a refused social picture put in a download', async () => {
   assert.equal(r.ok, false);
   assert.match(r.reason, /refused/);
 });
+
+test('no 4sf: a built site page with drawn art', async () => {
+  const { banFaults } = await import('./lib/website-build-maker.mjs');
+  assert.match(banFaults('<div><svg width="300" height="300" '
+    + 'viewBox="0 0 300 300"><circle r="90"/></svg></div>').join(), /4sf/);
+});
+
+test('no 4zc: a built page with the headline as it was', async () => {
+  const { removedWords } = await import('./lib/website-build-maker.mjs');
+  for (const h of ['See complete business systems built for the work you do.',
+    'شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.']) {
+    assert.match(removedWords(`<h1>${h}</h1>`).join(), /4zc/);
+  }
+  assert.deepEqual(removedWords('<h1>Complete business systems</h1>'), []);
+});
