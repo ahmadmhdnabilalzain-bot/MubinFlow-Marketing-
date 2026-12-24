@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { standInAsk } from './lib/prompt-pair-standin.mjs';
+import { standInAsk } from './lib/prompt-pair-testkit.mjs';
 import { guideLines } from './lib/maker-write.mjs';
 import { rereadSet, writeSet } from './lib/prompt-set.mjs';
 import { planProblem } from './lib/render-plan.mjs';

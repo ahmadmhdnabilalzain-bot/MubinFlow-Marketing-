@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { guidelinesOf } from './lib/plan-guidelines.mjs';
-import { standInAsk } from './lib/prompt-pair-standin.mjs';
+import { standInAsk } from './lib/prompt-pair-testkit.mjs';
 import { fileSet, rereadSet } from './lib/prompt-set.mjs';
 // the gateway, written as usage-conflicts.test.mjs reads it: every call
 // below to a paid host goes through it, to a stand-in vendor
