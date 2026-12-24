@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 199 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 200 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12688 KB.
+2103 sources, 12687 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 206 KB |
 | craft | 963 | 6542 KB |
 | taste | 41 | 131 KB |
-| studies | 836 | 4518 KB |
+| studies | 836 | 4517 KB |
 | review-bar | 215 | 1147 KB |
 | order-steps | 21 | 144 KB |
 

@@ -823,32 +823,32 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2774,
-   "bytes": 14783805
+   "files": 2775,
+   "bytes": 14791251
   },
   "logo-and-identity/studies": {
    "files": 2269,
    "bytes": 11347192
   },
   "social-content/studies": {
-   "files": 2536,
-   "bytes": 13013261
+   "files": 2538,
+   "bytes": 13025010
   },
   "social-campaigns/studies": {
-   "files": 2705,
-   "bytes": 13958280
+   "files": 2706,
+   "bytes": 13965386
   },
   "website/craft": {
    "files": 1742,
    "bytes": 11380981
   },
   "logo-and-identity/craft": {
-   "files": 918,
-   "bytes": 6258897
+   "files": 919,
+   "bytes": 6266343
   },
   "social-content/craft": {
-   "files": 1613,
-   "bytes": 10625132
+   "files": 1614,
+   "bytes": 10636807
   },
   "seo-geo/craft": {
    "files": 963,
@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1699,
-   "bytes": 11220759
+   "bytes": 11220575
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -891,12 +891,12 @@
    "bytes": 288089
   },
   "ugc-photo-video/studies": {
-   "files": 987,
-   "bytes": 5554028
+   "files": 988,
+   "bytes": 5561474
   },
   "seo-geo/studies": {
-   "files": 835,
-   "bytes": 4618713
+   "files": 836,
+   "bytes": 4625819
   },
   "social-content/rules": {
    "files": 33,
@@ -23444,7 +23444,7 @@
       "Navigation, cards and tables",
       "Use when designing menus, headers, tabs, breadc...",
       "2440732074945036",
-      "craft",
+      "studies",
       7446
      ],
      "uae-design-system.md": [
@@ -36469,9 +36469,9 @@
      "google-policy-and-verification-uae.md": [
       "Playbook: Google Ads verification and restricte...",
       "Verified: 2026-12-10",
-      "dfaa21794c878a72",
+      "c268c7097ea3baaa",
       "craft",
-      4327
+      4143
      ],
      "google-search.md": [
       "Playbook: build Google Search",
@@ -36666,9 +36666,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "bb17f5f24082be1b",
+     "291e83dc0f2a369c",
      "studies",
-     120851
+     120511
     ],
     "templates": {
      "assessment-paid.md": [
@@ -47965,7 +47965,7 @@
      "Scheduling and queues",
      "Verified: 2026-12-13",
      "486f80d70034184a",
-     "craft",
+     "studies",
      4303
     ],
     "scopes-and-access.md": [

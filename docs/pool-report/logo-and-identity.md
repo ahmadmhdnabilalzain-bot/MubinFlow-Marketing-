@@ -25,12 +25,12 @@ Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3599 sources, 19150 KB.
+3600 sources, 19158 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 918 | 6112 KB |
+| craft | 919 | 6119 KB |
 | taste | 141 | 393 KB |
 | studies | 2269 | 11081 KB |
 | review-bar | 208 | 1102 KB |
@@ -46,7 +46,7 @@ Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1794 sources (10644 KB) are common to every service and copied into this one;
-1475 (6946 KB) are shared with some services; 330 (1585 KB) are this service's
+1475 (6946 KB) are shared with some services; 331 (1592 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86861 |
+| make | 339 KB | 86897 |
 | review | 253 KB | 64676 |
 | plan | 212 KB | 54270 |
 | study | 504 KB | 129073 |
