@@ -6,6 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { openGate } from "./lib/pre-make.mjs";
+import { UsageRefusal } from "./lib/usage.mjs";
 import { generate } from "./lib/gen-loop.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 
@@ -114,4 +115,20 @@ test("a film with nothing to see says who judges it", async () => {
     premakeConfig: openGate() }), { config: config(false),
     model: seat(passes), render: async () => ({ content: "f", files: [] }) });
   assert.deepEqual(r.record.judged, ["judged by the film checks"]);
+});
+
+// a refusal by the spend gate means nothing was sent and nothing charged
+test("a make the spend gate refused is not counted", async () => {
+  const shelf = taking(), calls = [];
+  let asked = 0;
+  const refused = () => generate(job({ kind: "picture", madeBy: "gateway",
+    premakeConfig: openGate(), shelf }), { config: config(false),
+    model: seat(passes), render: async () => {
+      asked += 1;
+      throw new UsageRefusal("the order's cap is reached"); } });
+  for (let i = 0; i < 2; i += 1) await assert.rejects(refused, UsageRefusal);
+  // no retry within a run: the gate would refuse again
+  assert.equal(asked, 2);
+  const r = await run(shelf, passes, calls);
+  assert.equal(String(r.content), "made 1");
 });

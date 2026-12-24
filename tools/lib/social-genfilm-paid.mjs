@@ -86,7 +86,7 @@ export function paidOnce(d, dir, id = 'film') {
         return got;
       } catch (e) {
         // a lost answer is looked up, not bought again
-        if (openCall(e)) ask.unsent(); else ask.failed(e?.message ?? e);
+        if (openCall(e)) ask.unsent(); else ask.failed(e);
         throw e;
       }
     }]);
