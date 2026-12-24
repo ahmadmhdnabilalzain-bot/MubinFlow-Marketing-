@@ -10,6 +10,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
 import { keepZip, readZip } from "../src/server/zip-store";
 import { deliverSiteZip } from "../src/server/zip-deliver";
+import { clearLook } from "../../../tools/lib/cheap-look/site.mjs";
 import type { HostKit } from "../src/server/kit";
 import {
   C, ready, readZip as readZipFiles, SITE, world,
@@ -18,7 +19,10 @@ import {
 // A page as the build makes it: a head, a title and a description. The
 // kit's own site has no head, so the layer cannot be written into it.
 const PAGE = Buffer.from("<!doctype html>\n<html lang=\"en\" dir=\"ltr\">"
-  + "<head><title>Rimal Cafe</title></head><body><h1>Rimal Cafe</h1>"
+  + "<head><title>Rimal Cafe</title><style>body{margin:24px;"
+  + "background:#f4f1ea;color:#14211c;font-family:Inter,sans-serif;"
+  + "line-height:1.5}h1{font-size:48px;line-height:1.1;text-wrap:balance}"
+  + "</style></head><body><h1>Rimal Cafe</h1>"
   + "<p>Rimal Cafe serves coffee and breakfast in Dubai, every day.</p>"
   + "</body></html>");
 const SITE_OK = [{ path: "index.html", bytes: PAGE }, ...SITE.slice(1),
@@ -72,7 +76,7 @@ describe("the host's delivery", () => {
         files: SITE, reports: { scan: "x".repeat(200),
           audit: "y".repeat(200) } };
       for (const n of [1, 2]) {
-        const d = await deliverSiteZip(k, i);
+        const d = await deliverSiteZip(k, { ...i, look: clearLook });
         expect(!d.ok && d.code, `try ${n}`).toBe("origin-unknown");
       }
       const sent = await w.store.list(C, "client-message");
@@ -89,7 +93,8 @@ describe("the host's delivery", () => {
         registrar: "not yet chosen", dnsHolder: "unknown", at: w.now(),
         by: { kind: "client", id: "u-1" } });
       const k = { ports: { store: w.store } } as unknown as HostKit;
-      const d = await deliverSiteZip(k, { client: C, job: w.job,
+      const d = await deliverSiteZip(k, { look: clearLook,
+      client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE,
         pageRate: async () => [],
         reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });
@@ -115,7 +120,8 @@ describe("the host's delivery", () => {
       expect(hero.ok).toBe(true);
       expect(none.ok).toBe(true);
       const k = { ports: { store: w.store } } as unknown as HostKit;
-      const d = await deliverSiteZip(k, { client: C, job: w.job,
+      const d = await deliverSiteZip(k, { look: clearLook,
+      client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE_OK,
         pageRate: async () => [],
         reports: { scan: "x".repeat(200), audit: "y".repeat(200) } });

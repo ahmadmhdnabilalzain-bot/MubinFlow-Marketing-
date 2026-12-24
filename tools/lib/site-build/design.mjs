@@ -1,6 +1,7 @@
 // What the web-developer seat is asked and what it may answer. It
 // returns a design (JSON), never HTML: the words of the site stay those
 // of website-copy. Every answer is checked before it is used.
+import { listText } from '../cheap-look/list.mjs';
 import { cssFaults } from './css-guard.mjs';
 import { NEEDS } from './layouts.mjs';
 import { slotFaults } from './slots.mjs';
@@ -35,7 +36,7 @@ const toMend = (c) => (c.differences ? [c.differences.trim()] : []);
 
 /** The once-per-site design task. */
 export function systemTask(c) {
-  return [`Design the site system of this concept.`,
+  return [`Design the site system of this concept.`, listText(),
     data('the concept', c.conceptText), ...toMend(c),
     data('the pages', c.pages.map((p) => `${p.key}: ${p.name}: `
       + p.purpose).join('\n')),
@@ -76,7 +77,7 @@ export const fits = (nodes, screens, filed) => (nodes[0]?.k !== 'h2'
 /** The task of one page's plan. */
 export function pageTask(c, page) {
   return [`Plan the page "${page.key}" so it differs in rhythm from the `
-    + 'other pages and follows the concept.',
+    + 'other pages and follows the concept.', listText(),
   data('the concept', c.conceptText), ...toMend(c),
   data('the site system', c.system),
   data('the page', outline(page, c.filed)),

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { buildSite } from '../lib/site-build/maker.mjs';
 import { workCache } from '../lib/site-build/work-cache.mjs';
+import { clearSite } from '../lib/site-build-standin.mjs';
 import { AR, EN, PRICES, PROOF, SECTIONS } from './site-blocks-copy.mjs';
 import { marketingCopyByLanguage }
   from '../../packages/contract/src/marketing-website-copy-languages.ts';
@@ -172,6 +173,7 @@ export async function buildBlocks(dir, p) {
   cache: workCache(path.join(dir, 'work')), board: [],
   harden: p.harden ? undefined : false,
   brand: look.brand, check: () => [], textCheck: () => [], qa: async () => [],
+    siteLook: clearSite,
   layout: async () => ({ faults: new Map(), lab: new Map() }) });
   return { ...result, out, asked };
 }

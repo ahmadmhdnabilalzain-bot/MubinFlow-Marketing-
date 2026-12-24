@@ -20,7 +20,8 @@ import { orderContext } from './order-context.mjs';
 import { BLOCK, TITLE_AIM } from './aims.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
-import { siteQaFaults } from './site-qa.mjs';
+import { pageLooker, qaGateOf } from './cheap-look/page-step.mjs';
+import { listText } from './cheap-look/list.mjs';
 import { QA_STANDINS } from './site-build/pages/needs.mjs';
 import { bindForms, FORM_HANDLER } from './site-form-bind.mjs';
 import { scanText } from '../check-ui-bans.mjs';
@@ -135,7 +136,8 @@ export const banFaults = (html) => scanText('index.html',
   .map((f) => `${f.rule}: ${f.why}`);
 
 /** The bans, as the seat is told them before it builds. */
-const BANS = GATES.map((g) => `- ${g.text}`).join('\n');
+// 5co: the maker reads the whole list of what looks cheap before it starts
+const BANS = `${GATES.map((g) => `- ${g.text}`).join('\n')}\n\n${listText()}`;
 
 const HANDLER = new RegExp('\\son(click|load|error|mouse\\w*|key\\w*|focus|'
   + 'blur|change|submit|input|touch\\w*|pointer\\w*|animation\\w*|toggle|'
@@ -306,7 +308,8 @@ export function buildMaker(deps = {}) {
       task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
-    const qa = (f) => (deps.qa ?? siteQaFaults)(f,
+    const qaGate = qaGateOf(deps);
+    const qa = (f) => qaGate(f,
       { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
     const gen = (t) => generateWith({ actions,
       id: `${ctx.jobNumber}:website-build:`
@@ -322,6 +325,7 @@ export function buildMaker(deps = {}) {
     let cost = said.costUsd;
     let bad = [];
     let built = null;
+    const look = pageLooker(deps, asked);
     // repair rounds: every fault is told, the whole page again
     for (let round = 0; round < ROUNDS; round += 1) {
       const html = promptOf(said.content);
@@ -352,6 +356,13 @@ export function buildMaker(deps = {}) {
             || !PICTURE_FAULT.test(f))];
         // every planned behaviour is tried as a visitor would
         if (!bad.length) bad = await tried(file, out);
+        // 5co: a reviewer that did not make it looks for every line
+        if (!bad.length) {
+          const seen = await look(file);
+          cost += seen.cost;
+          bad = seen.faults;
+          if (seen.stop) break;
+        }
       }
       if (bad.length === 0 || round === ROUNDS - 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad

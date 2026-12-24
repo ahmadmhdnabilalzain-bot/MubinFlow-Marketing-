@@ -13,6 +13,9 @@
 // cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import { listText } from './cheap-look/list.mjs';
+import { planFaults } from './cheap-look/plan.mjs';
+import { lookAt, tooMany } from './cheap-look/preview-step.mjs';
 import { recordMade } from './picture-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -72,8 +75,10 @@ export function scoreOf(v) {
 /** The prompt held to the order: a length fault is cut by code, so it
  * never costs a round; its other faults stand. */
 function held(prompt, c, i) {
-  const check = (p) => promptFaults({ prompt: p, concept: c,
-    order: i.order, suite: i.suite, m: i.m, limit: i.limit });
+  // 5co: a plan or prompt that asks for a cheap thing is never paid for
+  const check = (p) => [...promptFaults({ prompt: p, concept: c,
+    order: i.order, suite: i.suite, m: i.m, limit: i.limit }),
+  ...planFaults(`${p}\n${conceptText(c)}`)];
   const faults = check(prompt);
   if (!faults.some(isLength)) return { prompt, faults };
   const cut = trimPrompt(prompt, c, targetOf(i.limit));
@@ -105,7 +110,7 @@ async function writePrompt(c, i, d, k) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
     const r = await d.ask({ model: i.model, system: i.system,
-      task: `${guidesText(ENDPOINT)}\n\n${task}` });
+      task: `${guidesText(ENDPOINT)}\n\n${listText()}\n\n${task}` });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
     k.calls.writer += 1;
@@ -245,6 +250,9 @@ const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
 async function oneRound(c, i, d, k) {
   const m = await make(c, i, d, k);
   if (!m.png) return m;
+  const stop = await lookAt({ model: i.model, d, k, png: m.png,
+    spend: (cost) => spend(i, k, cost) });
+  if (stop) return stop;
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
@@ -275,6 +283,11 @@ async function rounds(c, i, d, k) {
     if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
     k.reasons = r.plain;
     if (r.kind !== 'floor') break;
+    const anew = tooMany(k, r.plain);
+    if (anew) {
+      k.reasons = anew;
+      break;
+    }
     k.fix = r.fix;
   }
   return rowOf(c, i, k, { reasons: k.reasons });

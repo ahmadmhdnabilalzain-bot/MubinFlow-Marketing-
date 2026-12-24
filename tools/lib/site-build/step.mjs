@@ -170,7 +170,7 @@ async function buildInto(out, ctx, concept, deps, gates, brand) {
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
     board: boardOf(ctx.order), brandDir: deps.brandDir, qa: deps.qa,
-    layout: deps.layout,
+    layout: deps.layout, siteLook: deps.siteLook, eyeAsk: deps.eyeAsk,
     harden: deps.harden, look: deps.look ?? shoot });
 }
 

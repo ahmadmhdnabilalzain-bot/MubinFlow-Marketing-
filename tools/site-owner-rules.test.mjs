@@ -90,6 +90,7 @@ async function built() {
     brand: 'MubinFlow', hero: null, board: [], harden: false,
     cache: workCache(path.join(dir, 'site-work')), check: () => [],
     textCheck: () => [], qa: async () => [],
+    siteLook: async () => ({ ok: true, faults: [], costUsd: 0 }),
     layout: async () => ({ faults: new Map(), lab: new Map() }) });
   assert.equal(r.ok, true, String(r.faults));
   return fs.readdirSync(out, { recursive: true }).map(String)
