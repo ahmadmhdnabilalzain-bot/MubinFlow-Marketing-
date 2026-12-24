@@ -48,23 +48,6 @@
         "skills/copywriter/SKILL.md",
         "skills/graphic-designer/SKILL.md"
       ]
-    },
-    {
-      "id": "send-creative-to-people",
-      "what": "Send copy or creative to real people",
-      "owner": "creative-director",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": [
-        "skills/creative-director/SKILL.md",
-        "skills/copywriter/SKILL.md",
-        "skills/graphic-designer/SKILL.md"
-      ]
     }
   ]
 }

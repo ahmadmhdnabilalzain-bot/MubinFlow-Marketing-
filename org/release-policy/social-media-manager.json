@@ -68,19 +68,6 @@
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
-      "id": "send-creator-brief",
-      "what": "Send a creator brief",
-      "owner": "social-media-manager",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
       "id": "restart-social-after-stop",
       "what": "Restart posts or replies after a stop",
       "owner": "social-media-manager",

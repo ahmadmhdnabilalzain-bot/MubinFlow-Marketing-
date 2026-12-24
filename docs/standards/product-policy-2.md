@@ -106,13 +106,6 @@ Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-paid-plan.
 Person: client.
 
-#### `send-creative-to-people`
-Send copy or creative to real people
-Agent: creative-director. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
 ### copywriter
 
 #### `write-copy-inside-released-calendar`
@@ -173,13 +166,6 @@ Hand off a boost for paid release
 Agent: social-media-manager. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-paid-plan.
-Person: client.
-
-#### `send-creator-brief`
-Send a creator brief
-Agent: social-media-manager. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
 Person: client.
 
 #### `restart-social-after-stop`
@@ -284,4 +270,18 @@ Launch or unpause a campaign
 Agent: ppc-specialist. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-paid-plan.
+Person: client.
+
+#### `auto-create-ads-or-targeting`
+Auto-created ads and auto-set targeting
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: client.
+
+#### `change-above-ppc-limits`
+Any change above the signed limits
+Agent: ppc-specialist. Kind: paid. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.

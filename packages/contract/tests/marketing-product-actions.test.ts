@@ -127,7 +127,7 @@ describe("action target (platform, item, Arabic, amount)", () => {
     expect(issuePath(MarketingAction, base())).toBe(null);
   });
   it.each(["publish-copy-or-creative", "run-creative-in-paid",
-    "send-creative-to-people", "edit-business-profile"])(
+    "edit-business-profile"])(
     "rejects a %s action with no platform", (c) => {
       const a = asClass(c, { carriesArabic: false, amount: "10.00" });
       expect(issuePath(MarketingAction, a)).toBe("platform");
@@ -153,11 +153,9 @@ describe("action target (platform, item, Arabic, amount)", () => {
       carriesArabic: false, item: { type: "calendar-slot", id: "d3-s1" } });
     expect(issuePath(MarketingAction, a)).toBe(null);
   });
-  it("accepts sent-to-people and live-change with a platform alone", () => {
-    for (const c of ["send-creative-to-people", "edit-business-profile"]) {
-      expect(issuePath(MarketingAction, asClass(c, { platform: "tiktok" })))
-        .toBe(null);
-    }
+  it("accepts a live change with a platform alone", () => {
+    expect(issuePath(MarketingAction,
+      asClass("edit-business-profile", { platform: "tiktok" }))).toBe(null);
   });
   it("accepts a platform on a class that does not need one", () => {
     expect(issuePath(MarketingAction, { ...base(), platform: "x" }))
@@ -250,4 +248,12 @@ describe("standing usage", () => {
     ["a day that is words", "actionsPerDay.0.day", "Monday"],
     ["a record id that is not a slug", "record", "Not A Slug"],
   ]);
+});
+
+describe("sends that are not ours", () => {
+  it.each(["send-creator-brief", "send-creative-to-people"])(
+    "refuses the class %s: we book and contact nobody", (c) => {
+      expect(issuePath(MarketingAction, asClass(c, { platform: "tiktok" })))
+        .toBe("classId");
+    });
 });

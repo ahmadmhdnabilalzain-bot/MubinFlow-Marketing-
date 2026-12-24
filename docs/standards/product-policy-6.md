@@ -2,16 +2,6 @@
 
 Part 6 of 8.
 
-#### `brand-guidelines-ordered`
-Row: website-concept-pictures needs brand-guidelines (signed-off).
-When: the order includes a brand-guidelines document.
-Holds when in scope: the client's profile says so.
-
-#### `piece-carries-arabic`
-Row: website-copy needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
 #### `brand-is-none`
 Row: website-visuals needs logo-routes (signed-off).
 When: the client has no brand, so the logo job comes first.
@@ -287,3 +277,9 @@ Service: always. Cadence: quarterly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: marketing-strategy, measurement-plan.
+
+#### `content-pillars`
+Service: always. Cadence: quarterly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, research-dossier.

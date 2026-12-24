@@ -2,20 +2,6 @@
 
 Part 3 of 8.
 
-#### `auto-create-ads-or-targeting`
-Auto-created ads and auto-set targeting
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `change-above-ppc-limits`
-Any change above the signed limits
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
 ### cro-specialist
 
 #### `stop-own-running-test`
@@ -284,3 +270,15 @@ Queue and WIP rules.
 Agent: operations-manager. In product: yes.
 Based on: none. From level 2.
 Must state: WIP caps, queue rules, extra checks, owner, end date.
+
+#### `client-reminder-templates`
+Reminder and invitation templates.
+Agent: account-manager. In product: no.
+Based on: none. From level 2.
+Must state: signed wording, recipients, limits, owner, end date.
+
+#### `owner-scorecard-release`
+Monthly scorecard to the owner.
+Agent: managing-director. In product: no.
+Based on: agency-scorecard. From level 2.
+Must state: recipient, schedule, owner, limits, end date.

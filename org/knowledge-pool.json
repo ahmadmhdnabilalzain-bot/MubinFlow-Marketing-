@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285855
+   "bytes": 285625
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264138
+   "bytes": 263698
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212832
+   "bytes": 212602
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227493
+   "bytes": 227263
   },
   "website/review-bar": {
    "files": 284,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241951
+   "bytes": 241721
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205840
+   "bytes": 205610
   },
   "website/taste": {
    "files": 91,
@@ -11858,51 +11858,51 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "26ed1282e904acb5",
+     "e7ffd5fa48c11f72",
      "rules",
-     5390
+     5162
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-created ads and auto-set targeting",
-     "6ba4b0be8ced9c7f",
+     "Stop own running test when a guardrail trips",
+     "5f513db9ef8fb11f",
      "rules",
-     4991
+     5399
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Reminder and invitation templates.",
-     "8eb203a75545095e",
+     "Template re-export rules.",
+     "ec6c79187efa3fb7",
      "rules",
-     8103
+     7945
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person the held item names.",
-     "1d4be137c313951b",
+     "Performed by: the client.",
+     "c2f8b14e39106a0a",
      "rules",
-     9498
+     9617
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept-pictures needs brand-guide...",
-     "3f0acaa5cf638cb8",
+     "Row: website-visuals needs logo-routes (signed-...",
+     "2d244d04dca87fcd",
      "rules",
-     9426
+     9205
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: quarterly.",
-     "3f97b54beca81411",
+     "Service: always. Cadence: once.",
+     "58306b1eea2e898d",
      "rules",
-     8534
+     8513
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: paid. Cadence: weekly.",
-     "671d38756b64479a",
+     "Service: search-optimisation. Cadence: once.",
+     "5bfe3f73b0161f8c",
      "rules",
-     8012
+     7883
     ],
     "product-policy.md": [
      "The product policy map",

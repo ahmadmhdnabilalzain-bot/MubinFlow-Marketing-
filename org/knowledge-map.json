@@ -2816,14 +2816,6 @@
   },
   {
    "file": "docs/standards/product-policy-2.md",
-   "item": "#### `send-creator-brief`",
-   "services": [
-    "social-content"
-   ],
-   "why": "social-media-manager's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-2.md",
    "item": "#### `restart-social-after-stop`",
    "services": [
     "social-content"
@@ -2943,7 +2935,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `auto-create-ads-or-targeting`",
    "services": [
     "seo-geo",
@@ -2952,7 +2944,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `change-above-ppc-limits`",
    "services": [
     "seo-geo",

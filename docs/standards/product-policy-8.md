@@ -2,12 +2,6 @@
 
 Part 8 of 8.
 
-#### `engagement-log`
-Service: paid. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.
-
 #### `assessment-search`
 Service: search-optimisation. Cadence: once.
 Client approval: none. Release: no.

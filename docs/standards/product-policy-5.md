@@ -2,15 +2,6 @@
 
 Part 5 of 8.
 
-#### `flagged`
-Performed by: the person the held item names.
-Release or refuse one held item, as the named person.
-Held by: never-automatic, platform-rule.
-
-#### `link`
-Performed by: the client.
-Link a platform; stores the consents the platform asks.
-
 #### `switch`
 Performed by: the client.
 On is level 1, off is level 2; default on.
@@ -283,3 +274,13 @@ Holds when in scope: the client's profile says so.
 Row: website-concept-pictures needs logo-routes (signed-off).
 When: the client has no brand, so the logo job comes first.
 Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `piece-carries-arabic`
+Row: website-copy needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.

@@ -2,12 +2,6 @@
 
 Part 7 of 8.
 
-#### `content-pillars`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, research-dossier.
-
 #### `measurement-plan`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
@@ -283,3 +277,9 @@ Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
 (piece-carries-arabic).
+
+#### `engagement-log`
+Service: paid. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
