@@ -3115,8 +3115,8 @@ The owner's words are in
   Rule: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment.
-  Rule: silence on social posts approves after 48 hours. Revision rounds are
-  two (4qr).
+  Rule: silence on social posts approves after 48 hours. One free round of
+  changes on each piece (5ba).
 - **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how to host".
   Rule: we never sell, register or resell domains, and never host (4qt); our
   help with going live is guidance only: the zip guides (4rx) and answers in the
@@ -4987,3 +4987,24 @@ The owner's words are in
   by topic across all packs; every question has one answer with its
   authority on file; everything he said or shared is traced to where it
   stands and he is given that list, never asked to recall it.
+- **5ba** (2026-12-24) Owner, asked how many free rounds of changes a
+  client gets on each social post, one or two: "1". Rule: each social
+  piece carries one free round of changes; a website or a logo keeps two
+  (4qr). Silence still approves a social piece after 48 hours (4ry).
+- **5bb** (2026-12-24) Owner, on three website rules his 53 sites would
+  fail: "black is not a rule. relax for 3d but eventually he need to pick
+  one of the 3 options. live 3d, film or 3d made in advance. doesnt have to
+  be exact but cant be slow so we optimize as much as possible". Rule: pure
+  black is free to use, in any piece, and no check fails for it (replaces
+  the black part of 4jg and 4sh-44); a brand website carries one of three:
+  live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is
+  slow: each is optimised as far as it goes and stays inside the loading
+  limits (changes 4nj).
+- **5bc** (2026-12-24) Owner: "when i say no to something then it should be
+  enforced so no agent can use it". Rule: every no of his is a block in
+  code, not only a line of text: the request, the tool or the piece is
+  refused before anything is made, sent or shown. All his noes stand in one
+  list, each with its block and a real attempt that was refused; a no
+  without both fails the checks. A no he takes back leaves the list and its
+  block together (5bb).

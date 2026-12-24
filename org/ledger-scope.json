@@ -1249,7 +1249,15 @@
    "social-campaigns",
    "ugc-photo-video"
   ],
-  "5az": "lead"
+  "5az": "lead",
+  "5ba": [
+   "social-content",
+   "social-campaigns"
+  ],
+  "5bb": [
+   "website"
+  ],
+  "5bc": "all"
  },
  "card": {
   "3g": [
@@ -1478,8 +1486,8 @@
    "pick taglines, wording or design."
   ],
   "4in": [
-   "Build premium sites: real 3D (Three.js), advanced animation, an",
-   "expensive look. Never claim a human review team."
+   "Build premium sites: 3D (live, filmed or made in advance), advanced",
+   "animation, an expensive look. Never claim a human review team."
   ],
   "4io": [
    "Charge no VAT."
@@ -1622,8 +1630,8 @@
    "Beat the filed social-media rivals in the work."
   ],
   "4no": [
-   "Give no credits or refunds on any service; revision rounds are",
-   "two."
+   "Give no credits or refunds on any service. Rounds of changes are as",
+   "4qr and 5ba set them."
   ],
   "4nq": [
    "Let a UGC client post one open request with criteria; release",
@@ -1689,8 +1697,8 @@
    "customer experience smoother."
   ],
   "4qr": [
-   "Include two revision rounds per order and no more; tell the client",
-   "up front and count them."
+   "A website or a logo carries two revision rounds and no more; a social",
+   "piece carries one (5ba). Tell the client up front and count them."
   ],
   "4qt": [
    "Never host client sites; deliver a zip and help with the link-up",
@@ -2103,8 +2111,8 @@
    "and the creative director's pass; no cheap drawn-in-code art."
   ],
   "5af": [
-   "Each site at least matches its sector's reference sites: real-time",
-   "3D, real product models, directed camera, shaders, sound."
+   "Each site at least matches its sector's reference sites: 3D (5bb),",
+   "real product models, directed camera, shaders, sound."
   ],
   "5ag": [
    "Every website call that plans, makes or judges opens the reference",
@@ -2372,6 +2380,18 @@
   "4bh": [
    "Show the client what they get as totals by type (say 3 UGC videos",
    "of 30 s), never model or tool names."
+  ],
+  "5ba": [
+   "Each social piece carries one free round of changes, told to the",
+   "client up front. After 48 hours of silence it is approved (4ry)."
+  ],
+  "5bb": [
+   "Pure black is allowed. A brand website carries live 3D, film or 3D",
+   "made in advance: pick one. Speed 90 is an aim; no page may be slow."
+  ],
+  "5bc": [
+   "What the owner has refused is blocked. Never use it and never look",
+   "for a way round the block: choose an allowed way or report it."
   ]
  },
  "more": {
@@ -2425,6 +2445,9 @@
     "Publish a piece only once approved: by the client, or by 48",
     "hours of silence after its preview email; plan slots to allow",
     "that."
+   ],
+   [
+    "One free round of changes on each social piece (5ba)."
    ]
   ],
   "4bq": [
@@ -3505,6 +3528,21 @@
    [
     "Every picture and page faces the question: would a viewer guess",
     "this was generated? A yes fails it."
+   ]
+  ],
+  "5bb": [
+   [
+    "Pure black is free to use in any piece; no check fails for it."
+   ],
+   [
+    "The speed score of 90 is an aim, not a pass mark; each page is",
+    "optimised as far as it goes and stays inside the loading limits."
+   ]
+  ],
+  "5bc": [
+   [
+    "A refused request, tool or piece is stopped before anything is",
+    "made, sent or shown."
    ]
   ]
  },

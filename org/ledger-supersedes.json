@@ -187,5 +187,32 @@
    ],
    "why": "five working days now; videos wait for approved scripts"
   }
+ },
+ "4no": {
+  "by": [
+   "5ba"
+  ],
+  "gone": [
+   "revision rounds are two"
+  ],
+  "why": "a social piece carries one round"
+ },
+ "4in": {
+  "by": [
+   "5bb"
+  ],
+  "gone": [
+   "real 3D \\(Three\\.js\\)"
+  ],
+  "why": "3D may be live, film or made in advance"
+ },
+ "5af": {
+  "by": [
+   "5bb"
+  ],
+  "gone": [
+   "real-time 3D"
+  ],
+  "why": "3D may be live, film or made in advance"
  }
 }

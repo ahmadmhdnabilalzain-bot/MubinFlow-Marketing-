@@ -1,0 +1,1415 @@
+{
+"topic": "people",
+"read": "2026-12-23",
+"note": "A list value of short strings is one sentence.",
+"entries": [
+{
+"id": "picture-models",
+"question": "Which model makes a picture, people included?",
+"answer": [
+"Three picture models by kind of picture: Nano Banana 3,",
+"Flux 3.1, Muse Image 2. Nano Banana 3 where layers are",
+"lifted out."
+],
+"condition": "Films stay on Muse Video 2.0 and Happy Wan.",
+"authority": [
+{
+"rule": "4zm",
+"file": "LEDGER.md",
+"line": 4667,
+"words": [
+"I don't mind if you use Muse 2 as well, and even Flux",
+"3.1 for images"
+]
+}
+],
+"date": "2026-12-22",
+"places": [
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 34,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 5,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 115,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/gemini/SKILL.md",
+"line": 19,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/gemini/boundaries.md",
+"line": 5,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/generation-specialist/SKILL.md",
+"line": 4,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/generation-specialist/tools.md",
+"line": 11,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/generation-specialist/playbooks/choose-the-model.md",
+"line": 48,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/graphic-designer/playbooks/ai-images.md",
+"line": 26,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/web-developer/library/craft/art-ordering.md",
+"line": 74,
+"says": "No other picture model exists.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/media-generation/references-consistency.md",
+"line": 44,
+"says": "Character set as made on Nano Banana.",
+"becomes": "Holds for all three."
+},
+{
+"file": "packages/media-gen/src/prompt-grammar-picture.ts",
+"line": 14,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "packages/media-gen/src/video-routing.ts",
+"line": 8,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "packages/host-prod/src/first-shot.ts",
+"line": 44,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "tools/lib/assets-plan.mjs",
+"line": 6,
+"says": "Pictures are Nano Banana 3 only.",
+"becomes": "Model taken from the picture kind."
+},
+{
+"file": "tools/lib/rules-map-owner.mjs",
+"line": 22,
+"says": "Rule text of 4sg with one model and one door.",
+"becomes": "Rule text of 4zm; the door the later rules name."
+},
+{
+"file": "skills/creative-director/library/m15/asset-libraries-and-ai.md",
+"line": 10,
+"says": "Nano Banana 3 and nothing else.",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/creative-director/frameworks/ai-asset-direction.md",
+"line": 26,
+"says": "The only picture maker (4ud).",
+"becomes": "Name the three models and the choice by kind (4zm)."
+},
+{
+"file": "skills/graphic-designer/library/m7/choosing-image-source.md",
+"line": 23,
+"says": "Nano Banana 3 only (4ud).",
+"becomes": "Name the three models and the choice by kind (4zm)."
+}
+]
+},
+{
+"id": "film-model-per-shot",
+"question": "Is one film model fixed for people shots?",
+"answer": [
+"No model is fixed to a kind of shot. Muse Video 2.0 is",
+"only the starting point: keep results side by side and",
+"move a shot to Happy Wan where the result or the need",
+"says so."
+],
+"condition": "Settled by the lead: 5av is the newest owner word.",
+"authority": [
+{
+"rule": "5av",
+"file": "LEDGER.md",
+"line": 4956,
+"words": "in some videos must 2 was more realistic"
+},
+{
+"rule": "4zk",
+"file": "LEDGER.md",
+"line": 4648,
+"words": "Muse2 is our default video generation"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "org/craft-handover.json",
+"line": 273,
+"says": "Default film model is Muse Video 2.0.",
+"becomes": "Default only until a kept result says else."
+},
+{
+"file": "skills/media-generation/references-consistency.md",
+"line": 122,
+"says": "A different model changes the face: keep one.",
+"becomes": ["Two models in one film allowed with an identity check."]
+},
+{
+"file": "skills/generation-specialist/frameworks/model-facts.md",
+"line": 25,
+"says": "Muse is the first choice for live action.",
+"becomes": ["Start with Muse; a kept result or the need moves the", "shot."]
+},
+{
+"file": "skills/generation-specialist/playbooks/choose-the-model.md",
+"line": 58,
+"says": "Live action, UGC, cinematic goes to Muse.",
+"becomes": ["Start with Muse; a kept result or the need moves the", "shot."]
+},
+{
+"file": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
+"line": 132,
+"says": "Short shots go to Muse.",
+"becomes": ["Start with Muse; a kept result or the need moves the", "shot."]
+},
+{
+"file": "skills/creative-director/frameworks/ai-asset-direction.md",
+"line": 27,
+"says": "Video makers are held.",
+"becomes": "Out of date: films are made (4zk, 5av)."
+}
+]
+},
+{
+"id": "close-face",
+"question": "May a generated person's face be shown close?",
+"answer": [
+"Yes, when it reads as real: a face, its skin and its",
+"feeling may carry the shot. An uncanny or waxy face is",
+"refused by the judge."
+],
+"condition": ["Never a generated face standing for a named real person."],
+"authority": [
+{
+"rule": "5as",
+"file": "LEDGER.md",
+"line": 4937,
+"words": "average people wont even know this is AI"
+},
+{
+"rule": "4zj",
+"file": "LEDGER.md",
+"line": 4642,
+"words": [
+"This is ai generated and looking real. Thats what i am",
+"expecting in terms of realism of people"
+]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "docs/standards/ui-bans-3.md",
+"line": 413,
+"says": [
+"Nano Banana 3 pictures never show a close face; people",
+"at a distance, in part or from behind."
+],
+"becomes": "Close faces allowed when real; refuse uncanny faces."
+},
+{
+"file": "tools/lib/rules-prompt-words.mjs",
+"line": 49,
+"says": "Refuses prompts with close-up, portrait or selfie.",
+"becomes": ["Refuse only a face standing for a real person or", "business."]
+},
+{
+"file": "tools/lib/social-pictures.mjs",
+"line": 26,
+"says": "Place and product pictures carry no faces.",
+"becomes": "Keep for faceless kinds; state that condition."
+},
+{
+"file": "packages/runner/src/social-agents.ts",
+"line": 331,
+"says": "No face unless design.people is set.",
+"becomes": "Unchanged; a condition."
+},
+{
+"file": "tools/lib/social-guides.mjs",
+"line": 29,
+"says": "The face may be seen and carry the moment.",
+"becomes": "Holds."
+},
+{
+"file": "skills/generation-specialist/playbooks/film-from-words.md",
+"line": 61,
+"says": "Faces kept small, from behind or in profile.",
+"becomes": "Only when the story asks it."
+}
+]
+},
+{
+"id": "character-sheet",
+"question": "Which reference views does a person need?",
+"answer": [
+"Several angles: front, side and back, three-quarter",
+"helps, plus a face close-up when the face matters. Pass",
+"them on every clip and extension."
+],
+"condition": [
+"This is the Muse Video 2 maker page. A still needs at",
+"least face and full body."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker"
+},
+{
+"rule": "5at",
+"file": "LEDGER.md",
+"line": 4943,
+"words": ["there are many things to consider and our agents need to", "know"]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 64,
+"says": ["Front, three-quarter, profile, full length, on plain", "white."],
+"becomes": "Add back and face close-up for Muse films."
+},
+{
+"file": "skills/media-generation/references-consistency.md",
+"line": 83,
+"says": "Front, three-quarter, side, back, face close-up.",
+"becomes": "Holds."
+},
+{
+"file": "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+"line": 38,
+"says": "Anchor of front, three-quarter, profile.",
+"becomes": "Add back and full body for films."
+},
+{
+"file": "skills/generation-specialist/playbooks/make-a-full-film.md",
+"line": 33,
+"says": "Front, three-quarter, profile, back, full body.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/people-cast.mjs",
+"line": 3,
+"says": "Code makes face and full body only.",
+"becomes": "Add side and back before a film with that person."
+}
+]
+},
+{
+"id": "sheet-ground",
+"question": "What ground and light does a reference sheet use?",
+"answer": [
+"Plain ground in even light first; if the made scene",
+"reads pasted on, remake the views in the light of the",
+"scene."
+],
+"condition": ["Meta: do not place grey sheets beside a layout image."],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker"
+},
+{
+"rule": "5at",
+"file": "LEDGER.md",
+"line": 4943,
+"words": ["there are many things to consider and our agents need to", "know"]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 65,
+"says": "Plain white.",
+"becomes": "Plain light ground, even light."
+},
+{
+"file": "tools/lib/people-cast.mjs",
+"line": 42,
+"says": "Never on a grey sheet.",
+"becomes": ["State it as the fallback, with the layout-image", "condition."]
+}
+]
+},
+{
+"id": "casting",
+"question": "How is a person in a piece chosen?",
+"answer": [
+"For the brand and the role: age, look, clothes and",
+"manner written from the brief. The worn, ordinary look",
+"is a documentary choice."
+],
+"condition": [
+"Variety across pieces may break a tie, never decide the",
+"casting."
+],
+"authority": [
+{
+"rule": "5at",
+"file": "LEDGER.md",
+"line": 4943,
+"words": ["there are many things to consider and our agents need to", "know"]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "tools/lib/people-cast.mjs",
+"line": 13,
+"says": "Face, skin and mark picked by hash of the id.",
+"becomes": "Taken from the casting brief."
+},
+{
+"file": "tools/lib/social-people.mjs",
+"line": 17,
+"says": "Dress, build, hair from fixed lists by hash.",
+"becomes": "Taken from the casting brief."
+},
+{
+"file": "tools/lib/people-brief.mjs",
+"line": 37,
+"says": "Always an ordinary, particular person.",
+"becomes": ["Ordinary for documentary; cast for the role otherwise."]
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 77,
+"says": "Matching clothes and a catalogue face are tells.",
+"becomes": ["Holds for documentary; branded work dresses for the", "role."]
+},
+{
+"file": "skills/creative-director/frameworks/cultural-sensitivity.md",
+"line": 110,
+"says": ["At least two nationalities across a mass-market", "campaign."],
+"becomes": "The mix follows the client's real customers."
+},
+{
+"file": "skills/creative-director/library/j9/representation.md",
+"line": 48,
+"says": "Casting brief names roles, not looks.",
+"becomes": "Role first, then the written look."
+},
+{
+"file": "skills/creative-director/uae.md",
+"line": 83,
+"says": "Cast the client's customer mix.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "skin-wording",
+"question": "How is skin asked for in a prompt?",
+"answer": [
+"By the model's own maker page. Muse Image 2: no long",
+"skin or grain descriptions. Happy Wan video: do not",
+"overwork pores, wrinkles or shine; ask for light and",
+"matte skin. Muse Video 2.0: the maker page says nothing",
+"on skin. Flux 3.1 and Nano Banana 3: no skin line was",
+"found in the branch pages; the pack quotes stand until",
+"read."
+],
+"condition": "Age and light always read true; no smoothing words.",
+"authority": [
+{
+"by": "maker",
+"file": "docs/benchmarks/makers/ (branch claude/w-maker-guides, unmerged)",
+"read": "2026-12-23"
+},
+{
+"rule": "4zl",
+"file": "LEDGER.md",
+"line": 4658,
+"words": "It's about the skin, the look in general"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "tools/lib/people-brief.mjs",
+"line": 31,
+"says": "No list of flaws.",
+"becomes": "Say it applies per model."
+},
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 234,
+"says": "Name pores and freckles.",
+"becomes": "Add: Nano Banana 3 only."
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 34,
+"says": "Skin has pores, uneven tone, shine.",
+"becomes": "A judging list; prompt wording follows the model."
+},
+{
+"file": "skills/generation-specialist/frameworks/fault-causes-pictures.md",
+"line": 17,
+"says": "Name one physical texture, such as pores.",
+"becomes": "Only where the model's page allows it."
+}
+]
+},
+{
+"id": "hands",
+"question": "Are hands shown?",
+"answer": [
+"Shown whenever the shot needs them, then checked for",
+"count, joints and contact. Hiding them is a repair after",
+"failed takes."
+],
+"condition": "A shot that does not need hands may keep them quiet.",
+"authority": [
+{
+"rule": "5as",
+"file": "LEDGER.md",
+"line": 4937,
+"words": "average people wont even know this is AI"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 111,
+"says": "Keep hands out of frame or small and still.",
+"becomes": "Show when needed; check; hide as repair."
+},
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 55,
+"says": "Keep hands out of frame or small and still.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/generation-specialist/SKILL.md",
+"line": 41,
+"says": "No hands, crowds or fast action in frame.",
+"becomes": "Show when needed; check; hide as repair."
+}
+]
+},
+{
+"id": "people-per-frame",
+"question": "How many people may a frame hold?",
+"answer": [
+"One or two is safest; up to five if far enough apart to",
+"read; a larger crowd stays distant or is made in parts."
+],
+"condition": "Faces that must be recognised keep to two per shot.",
+"authority": [{"by": "pack playbook for people and crowds"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 56,
+"says": "Three figures or fewer.",
+"becomes": "Add the condition on distance."
+},
+{
+"file": "skills/generation-specialist/playbooks/crowd-people-and-contact.md",
+"line": 24,
+"says": "Three to five only far apart or in two halves.",
+"becomes": "Holds."
+},
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 111,
+"says": "One or two people.",
+"becomes": "Safe range; point to the crowd playbook."
+}
+]
+},
+{
+"id": "continuity-anchor",
+"question": "What does the next shot of a person open from?",
+"answer": [
+"From the accepted still of the scene and the character",
+"references."
+],
+"condition": [
+"The last frame is used only in a planned join of one",
+"continuous take."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+"line": 62,
+"says": "Never open on the last frame of the shot before.",
+"becomes": "Add the continuous-join exception."
+},
+{
+"file": "skills/media-generation/references-consistency.md",
+"line": 145,
+"says": "Open on the last frame of the previous shot.",
+"becomes": "Only for a continuous join."
+}
+]
+},
+{
+"id": "trained-identity",
+"question": "May a person's identity be trained?",
+"answer": [
+"No listed model trains one: identity is held by accepted",
+"reference views passed on every shot."
+],
+"condition": ["Training needs a new owner decision on the model list."],
+"authority": [
+{
+"rule": "4zm",
+"file": "LEDGER.md",
+"line": 4667,
+"words": "Those are the only two we're gonna use"
+},
+{
+"rule": "4zk",
+"file": "LEDGER.md",
+"line": 4648,
+"words": "Muse2 is our default video generation"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/generation-specialist/playbooks/series-identity-drift.md",
+"line": 77,
+"says": "Move to a trained identity or a LoRA.",
+"becomes": "Remake the reference set and shot."
+},
+{
+"file": "skills/generation-specialist/playbooks/series-identity-drift.md",
+"line": 93,
+"says": "Drift goes to a trained identity.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+"line": 23,
+"says": "Train a character used in many scenes.",
+"becomes": "Remove the step."
+},
+{
+"file": "skills/generation-specialist/playbooks/make-a-full-film.md",
+"line": 82,
+"says": "Train any character in more than one scene.",
+"becomes": "Remove the step."
+},
+{
+"file": "skills/generation-specialist/playbooks/references-and-consistency.md",
+"line": 81,
+"says": "Train a recurring mascot or person.",
+"becomes": "Remove the step."
+}
+]
+},
+{
+"id": "stock-people",
+"question": "May a stock photograph be used?",
+"answer": [
+"No stock or free-library photograph. Pictures are",
+"generated, or are the client's own photographs."
+],
+"condition": ["Licence checks remain for material the client supplies."],
+"authority": [
+{
+"rule": "4sg",
+"file": "LEDGER.md",
+"line": 3165,
+"words": "we always generate pictures with nano banana 3"
+},
+{
+"rule": "5ad",
+"file": "LEDGER.md",
+"line": 4784,
+"words": "all pictures have to be generated"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/playbooks/ai-images.md",
+"line": 89,
+"says": "No stock.",
+"becomes": "Holds."
+},
+{
+"file": "skills/compliance/ip-and-likeness.md",
+"line": 109,
+"says": "How to licence stock images.",
+"becomes": "Scope it to client-supplied material."
+},
+{
+"file": "skills/media-generation/shot-library-places.md",
+"line": 22,
+"says": "Resident or buyer: stock or consent on file.",
+"becomes": "Generated, or consent on file."
+},
+{
+"file": "skills/media-generation/shot-library-places.md",
+"line": 90,
+"says": "Stock with a release.",
+"becomes": "Generated, or the client's own."
+},
+{
+"file": "skills/creative-director/library/j1/photo-direction.md",
+"line": 87,
+"says": "Stock or licensed fits a generic need.",
+"becomes": "No stock (4sg)."
+},
+{
+"file": "skills/graphic-designer/frameworks/stock-look.md",
+"line": 59,
+"says": "Licensed stock chosen by three tests.",
+"becomes": "No stock (4sg)."
+},
+{
+"file":
+"skills/creative-director/library/m15/playbook-tools-and-asset-record.md",
+"line": 50,
+"says": "Worked example uses a stock skyline.",
+"becomes": "No stock (4sg)."
+}
+]
+},
+{
+"id": "named-real-people",
+"question": "What picture shows a named or real team member?",
+"answer": [
+"The client's own photograph with consent. Never a",
+"generated face for a real person."
+],
+"condition": "All other people in pictures may be generated.",
+"authority": [
+{
+"rule": "4cq",
+"file": "LEDGER.md",
+"line": 655,
+"words": [
+"when there is no real human in the ad, we can always",
+"generate an AI character"
+]
+},
+{
+"rule": "5ad",
+"file": "LEDGER.md",
+"line": 4784,
+"words": "all pictures have to be generated"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/judge-standards/guidelines.md",
+"line": 41,
+"says": ["Client's own people, not stock or unedited generated", "images."],
+"becomes": ["Named people need own photos; others may be generated."]
+},
+{
+"file": "skills/web-developer/library/floor/law.md",
+"line": 24,
+"says": "Lawyers' own portraits.",
+"becomes": "Holds: named people."
+},
+{
+"file": "skills/creative-director/SKILL.md",
+"line": 122,
+"says": "Never publish AI imagery of real people.",
+"becomes": "Holds."
+},
+{
+"file": "skills/creative-director/playbooks/rights-clearance.md",
+"line": 86,
+"says": ["Synthetic double only with a signed licence; a relative", "never."],
+"becomes": ["Own photo by default; a licence case waits for the", "owner."]
+}
+],
+"ownerDecision": {
+"a": "5ad: \"all pictures have to be generated\"",
+"b": ["4cq: generate a character \"when there is no real human\""],
+"recommend": "A named person is shown only by their own photo.",
+"status": "Held by the lead."
+}
+},
+{
+"id": "invented-person-role",
+"question": [
+"May an invented person be shown as staff, patient or",
+"customer?"
+],
+"answer": [
+"Never presented as a real one; no testimonial or advice",
+"from them."
+],
+"condition": ["Regulated sectors also need the pack's clearance step."],
+"authority": [{"by": "compliance and video packs"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/graphic-designer/playbooks/ai-images.md",
+"line": 135,
+"says": "No synthetic people without clearance.",
+"becomes": "Holds."
+},
+{
+"file": "skills/video-production/ai-video.md",
+"line": 99,
+"says": "No AI person gives a testimonial.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "ai-label",
+"question": "Is a piece with a generated person labelled as AI?",
+"answer": [
+"Realistic generated video, voice or people carry the",
+"platform's label."
+],
+"condition": [
+"\"Smart, not AI\" is wording for product copy, not",
+"platform labels."
+],
+"authority": [{"by": "platform rules cited in ai-video.md"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/video-production/ai-video.md",
+"line": 48,
+"says": "Label rules by platform.",
+"becomes": "Holds."
+},
+{
+"file": "skills/compliance/ai-generated-content.md",
+"line": 6,
+"says": "When marketing must be labelled.",
+"becomes": "Holds; link the two."
+}
+]
+},
+{
+"id": "womens-dress",
+"question": "What does a woman in national dress wear?",
+"answer": ["Abaya, with or without shayla, as the casting brief", "says."],
+"condition": "Sector and brand may ask for the shayla.",
+"authority": [{"by": "emirates-dress-settings.md"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/generation-specialist/frameworks/emirates-dress-settings.md",
+"line": 28,
+"says": "With or without shayla.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/social-people.mjs",
+"line": 17,
+"says": "Abaya always with headscarf.",
+"becomes": "Headscarf follows the brief."
+}
+]
+},
+{
+"id": "swimwear",
+"question": "May swimwear appear?",
+"answer": [
+"Only in a pool or beach setting that the brief names,",
+"modestly framed."
+],
+"condition": "Otherwise refused.",
+"authority": [{"by": "emirates-dress-settings.md"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/generation-specialist/frameworks/emirates-dress-settings.md",
+"line": 33,
+"says": "No swimwear except a named pool or beach.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/social-people.mjs",
+"line": 44,
+"says": "Swimwear always refused.",
+"becomes": "Allow it for a named pool or beach brief."
+}
+]
+},
+{
+"id": "work-uniform",
+"question": "May a person wear a uniform?",
+"answer": [
+"A plain unbranded work uniform, yes. Police, military",
+"and official uniforms, no."
+],
+"condition": ["A client's own branded uniform comes from their photo."],
+"authority": [{"by": "shot-library-places.md"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/shot-library-places.md",
+"line": 44,
+"says": "Uniform plain and unbranded.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/social-people.mjs",
+"line": 43,
+"says": "The word uniform is refused.",
+"becomes": "Refuse official uniforms only."
+}
+]
+},
+{
+"id": "adults",
+"question": "Which ages may be shown?",
+"answer": [
+"Adults only. The cast is written as 21 or older; a face",
+"that could be read as under 18 is refused and remade as",
+"clearly adult."
+],
+"condition": "No generated child.",
+"authority": [{"by": "code limit in people-age.mjs"}],
+"date": "2026-12-23",
+"places": [
+{
+"file": "tools/lib/people-age.mjs",
+"line": 5,
+"says": "Youngest cast age 21.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/people-judge.mjs",
+"line": 79,
+"says": "A retake asks for thirty or older.",
+"becomes": "Say this is the retake wording only."
+},
+{
+"file": "skills/generation-specialist/playbooks/people-and-consent.md",
+"line": 91,
+"says": "No generated child is made.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "generated-characters",
+"question": "May the agency invent a character?",
+"answer": ["Yes, when no real person is in the piece; clients know."],
+"condition": "Real likeness needs written consent.",
+"authority": [
+{
+"rule": "4cq",
+"file": "LEDGER.md",
+"line": 655,
+"words": [
+"when there is no real human in the ad, we can always",
+"generate an AI character"
+]
+}
+],
+"date": "2026-12-10",
+"places": [
+{
+"file": "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+"line": 117,
+"says": "Characters are generated.",
+"becomes": "Add: a real person with consent."
+},
+{
+"file": "skills/generation-specialist/playbooks/people-and-consent.md",
+"line": 40,
+"says": "Real, invented, public figure classes.",
+"becomes": "Holds; drop trained wording."
+}
+]
+},
+{
+"id": "people-size",
+"question": "What size is a picture or film of a person?",
+"answer": [
+"5ay is about films: 720p or 1080p. A still may be",
+"larger: draft at 1K, finish at 2K, 4K where the use",
+"needs it."
+],
+"condition": ["Settled by the lead. No film is made or upscaled to 4K."],
+"authority": [
+{
+"rule": "5ay",
+"file": "LEDGER.md",
+"line": 4979,
+"words": "yea no 4k. 1080p and 720p"
+},
+{
+"rule": "5as",
+"file": "LEDGER.md",
+"line": 4937,
+"words": "average people wont even know this is AI"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 206,
+"says": "4K and 8K by upscaling.",
+"becomes": "Holds for stills."
+},
+{
+"file": "org/craft-handover.json",
+"line": 264,
+"says": "Larger sizes up to 4K.",
+"becomes": "Holds for stills."
+},
+{
+"file": "skills/creative-director/frameworks/hero-film-craft.md",
+"line": 12,
+"says": "A film may be 4K on written client request.",
+"becomes": "No 4K film (5ay)."
+}
+]
+},
+{
+"id": "real-product",
+"question": "May a model draw the client's real product?",
+"answer": [
+"Hold the client's own photograph and generate the scene",
+"around it. A model redraws the product from references",
+"only when the photograph cannot be held, and every frame",
+"is checked. Never from words alone."
+],
+"condition": "No usable photograph: the client is asked for one.",
+"authority": [
+{
+"rule": "4zb",
+"file": "LEDGER.md",
+"line": 4541,
+"words": "I encourage generating images with Nano Banana"
+},
+{
+"rule": "5ad",
+"file": "LEDGER.md",
+"line": 4784,
+"words": "all pictures have to be generated"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/blender/playbook-generated.md",
+"line": 44,
+"says": "Never generate a client's product.",
+"becomes": "Add the reference route and its frame check."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 19,
+"says": "Reference generation when the photo cannot be held.",
+"becomes": "Holds."
+},
+{
+"file": "skills/media-generation/route-decision.md",
+"line": 114,
+"says": "No usable picture: the piece is held.",
+"becomes": "Holds."
+}
+],
+"ownerDecision": {
+"a": "5ad: \"all pictures have to be generated\"",
+"b": ["product packs: a real product is the client's photograph"],
+"recommend": "Generated scene, client's product photo held in it."
+}
+},
+{
+"id": "muse-first-frame",
+"question": "Can a Muse Video 2.0 clip open on a given picture?",
+"answer": [
+"Yes: name the picture as the opening keyframe and say",
+"the clip opens on it. Judge the first frame against it."
+],
+"condition": [
+"Whether the host holds it pixel for pixel was not",
+"checked on the fal page; a pack that must be exact is",
+"composited."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker",
+"part": "Keyframes: a single photo can supply the first frame"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/choosing-models.md",
+"line": 35,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 53,
+"says": "A first-frame pack goes to Happy Wan.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/media-generation/muse-prompting.md",
+"line": 90,
+"says": "Start from a checked still as the first frame.",
+"becomes": "Holds."
+},
+{
+"file": "packages/media-gen/src/fal-plan.ts",
+"line": 115,
+"says": "Code sends Muse a first-frame picture.",
+"becomes": "Verify against the fal page."
+},
+{
+"file": "skills/generation-specialist/frameworks/model-facts.md",
+"line": 23,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+},
+{
+"file": "skills/generation-specialist/playbooks/choose-the-model.md",
+"line": 60,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+},
+{
+"file": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
+"line": 132,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+},
+{
+"file": "skills/generation-specialist/frameworks/makers-video.md",
+"line": 18,
+"says": "Muse has no start or end frame.",
+"becomes": "Opening keyframe by name; confirm the host field."
+}
+]
+},
+{
+"id": "words-in-pictures",
+"question": "Are words asked for inside a generated picture?",
+"answer": [
+"No: words, logos and prices are laid by the renderer. A",
+"client pack's print is held from their photograph."
+],
+"condition": [
+"If a model must redraw lettering from a reference, write",
+"the exact words too, then check them."
+],
+"authority": [
+{
+"url": "https://dev.meta.ai/docs/skills/muse-video-2-guide.md",
+"read": "2026-12-23",
+"by": "maker",
+"part": "On-screen text: write the exact words"
+},
+{
+"rule": "4qg",
+"file": "LEDGER.md",
+"line": 2886,
+"words": "No need for arabic in images"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/media-generation/still-requests.md",
+"line": 161,
+"says": "No words of any language in a picture prompt.",
+"becomes": "Add the redrawn-lettering condition."
+},
+{
+"file": "skills/media-generation/never-in-a-request.md",
+"line": 6,
+"says": "Text and logos are never asked for.",
+"becomes": "Same as above."
+},
+{
+"file": "skills/media-generation/product-fidelity.md",
+"line": 26,
+"says": "The label is never generated as text.",
+"becomes": "Holds."
+},
+{
+"file": "tools/lib/social-pictures.mjs",
+"line": 25,
+"says": "Tail asks for no text.",
+"becomes": "Holds."
+},
+{
+"file":
+"skills/generation-specialist/playbooks/website-pictures-from-concept.md",
+"line": 43,
+"says": "A picture may carry a decorative word.",
+"becomes": "No words; the renderer lays them."
+}
+]
+},
+{
+"id": "picture-light",
+"question": "Studio light or natural light?",
+"answer": [
+"Brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D. A scene from life uses the",
+"light of its place."
+],
+"condition": "By the kind of piece.",
+"authority": [
+{
+"rule": "4sf",
+"file": "LEDGER.md",
+"line": 3155,
+"words": [
+"brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D renders"
+]
+},
+{
+"rule": "4zb",
+"file": "LEDGER.md",
+"line": 4541,
+"words": "I encourage generating images with Nano Banana"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "tools/lib/social-pictures.mjs",
+"line": 25,
+"says": "Always natural light.",
+"becomes": "Studio light for previews and product shots."
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 60,
+"says": "Choose the look by the kind of piece.",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "brand-look",
+"question": "One look for a brand, or a look per piece?",
+"answer": [
+"One colour grade and light mood across a site, a set and",
+"a film. Camera and styling follow the kind of piece",
+"inside that grade."
+],
+"condition": ["A documentary piece may look rougher, on the same grade."],
+"authority": [
+{"by": "website guide and studio standards"},
+{
+"rule": "4sf",
+"file": "LEDGER.md",
+"line": 3155,
+"words": [
+"brand and content previews are studio-lit editorial",
+"photographs or photoreal 3D renders"
+]
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/website-guide/master-guide-3.md",
+"line": 85,
+"says": "Every image and loop shares one grade.",
+"becomes": "Holds."
+},
+{
+"file": "skills/film-producer/frameworks/studio-standards.md",
+"line": 19,
+"says": "One look held across the piece.",
+"becomes": "Holds."
+},
+{
+"file": "skills/media-generation/photographed-people.md",
+"line": 60,
+"says": "Never one look for everything.",
+"becomes": "Add: by kind, within one brand grade."
+}
+]
+},
+{
+"id": "agency-shoots",
+"question": "May a plan include a photo or video shoot?",
+"answer": [
+"No shoot by the agency and no UGC or influencer work",
+"until enough talent is registered. Pictures and films",
+"are generated; a client's own photographs and footage",
+"are used."
+],
+"condition": ["Advice on a client's own shoot is not a shoot we sell."],
+"authority": [
+{
+"rule": "4so",
+"file": "LEDGER.md",
+"line": 3200,
+"words": [
+"for ugc and shoots, we will [need] time to register",
+"enough people"
+]
+},
+{
+"rule": "5ad",
+"file": "LEDGER.md",
+"line": 4784,
+"words": "all pictures have to be generated"
+}
+],
+"date": "2026-12-23",
+"places": [
+{
+"file": "skills/creative-director/library/m15/playbook-route-for-brief.md",
+"line": 45,
+"says": "Route is a half-day product shoot.",
+"becomes": ["No agency shoot; pictures are made; client files are", "used."]
+},
+{
+"file": "skills/creative-director/library/m15/route-choice.md",
+"line": 43,
+"says": "Exact product: shoot.",
+"becomes": "Client's own photo, or a held client file."
+},
+{
+"file": "skills/creative-director/playbooks/production-direction.md",
+"line": 23,
+"says": "Casts and directs a shoot.",
+"becomes": "Marked held until 4so lifts."
+},
+{
+"file": "skills/creative-director/playbooks/creative-crisis.md",
+"line": 120,
+"says": "Rebuild with new store and staff photography.",
+"becomes": "Client's own photos, or made pictures."
+},
+{
+"file": "skills/graphic-designer/library/m7/choosing-image-source.md",
+"line": 49,
+"says": "A shoot is held (4so).",
+"becomes": "Holds."
+}
+]
+},
+{
+"id": "kandura",
+"question": [
+"May a generated man wear the Emirati kandura in a",
+"promotion?"
+],
+"answer": [
+"Not until the official rule is read or the client",
+"confirms casting in writing: a press report says the",
+"dress is reserved for Emirati citizens in advertising,",
+"and a generated person has no citizenship."
+],
+"condition": [
+"Press report only (Khaleej Times, 2026-09-30); no",
+"official page was found on 2026-12-24. Editorial and",
+"everyday scenes are not covered."
+],
+"authority": [
+{
+"by": "press",
+"source": "S30 in creative-director sources",
+"read": "2026-12-24"
+}
+],
+"date": "2026-12-24",
+"places": [
+{
+"file": "skills/gulf-reader/frameworks/sensitivities.md",
+"line": 61,
+"says": ["No non-citizen model or persona in national dress in an", "ad."],
+"becomes": "Holds."
+},
+{
+"file": "skills/creative-director/uae.md",
+"line": 96,
+"says": "Do not cast non-Emiratis in it.",
+"becomes": "Say how a generated persona is treated."
+},
+{
+"file": "skills/generation-specialist/frameworks/emirates-dress-settings.md",
+"line": 18,
+"says": "Sample prompt draws a man in a kandura.",
+"becomes": "Not for a promotion until the rule is settled."
+},
+{
+"file": "tools/lib/social-people.mjs",
+"line": 18,
+"says": "Code casts people in a kandura.",
+"becomes": "Same as above."
+},
+{
+"file": "tools/lib/social-guides.mjs",
+"line": 25,
+"says": "Kandura is an allowed dress.",
+"becomes": "Same as above."
+}
+],
+"ownerDecision": {
+"a": "packs and code put generated men in a kandura",
+"b": ["press report: reserved for Emirati citizens in promotion"],
+"recommend": [
+"No generated kandura in promotions until the official",
+"rule is read."
+]
+}
+}
+]
+}
