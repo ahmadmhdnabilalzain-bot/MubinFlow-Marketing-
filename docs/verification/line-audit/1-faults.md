@@ -2,7 +2,8 @@
 
 Line numbers are those of the text as read.
 
-## LEDGER.md: entries cut off mid-rule (not edited)
+## LEDGER.md: entries cut off mid-rule (restored by the lead on
+24 December from docs/ledger/readings/; 4te closed as it stood)
 
 - LEDGER.md line 2617 (4nt): ends at "Meaning: 1."; the rest of the entry is
   missing. Restore it from git history.

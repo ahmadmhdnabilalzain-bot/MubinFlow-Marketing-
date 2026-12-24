@@ -11,11 +11,10 @@
    "question": [
     "May a lip-sync tool move the mouth on a finished clip?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "Proposed: no. Video is made only by Muse Video 2 and Happy",
-    "Wan; Arabic lines are voiced in the edit with the mouth closed or",
-    "out of frame."
+    "No: speech is made in the shot, or the voice is off screen",
+    "(org/settled/README.md, Lip movement)."
    ],
    "condition": [
     "4pa names the models that make video; it does not name a",
