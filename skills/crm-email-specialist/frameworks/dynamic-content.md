@@ -41,8 +41,8 @@ whole section can be shown to recipients who meet a condition, or
 shown in variants [S12107]:
 - Variants are checked from top to bottom; each person sees the first
   one that matches. Add a fallback variant for everyone else.
-- Section rules and block rules stack: a block set to "Massachusetts"
-  inside a section set to "Canada" shows to no one. Write the rules of
+- Section rules and block rules stack: a block set to "Abu Dhabi"
+  inside a section set to "Dubai" shows to no one. Write the rules of
   a section and its blocks on one line before building.
 - "Content repeat" draws one block per item in a list, such as each
   line of an order confirmation [S12107].

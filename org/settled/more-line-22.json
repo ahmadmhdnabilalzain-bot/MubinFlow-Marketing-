@@ -39,6 +39,12 @@
      "line": 36,
      "says": "a send once to ask is a marketing message; ask at checkout",
      "becomes": "open"
+    },
+    {
+     "file": "skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md",
+     "line": 54,
+     "says": "hold marketplace contacts until the re-permission series",
+     "becomes": "open"
     }
    ]
   }
