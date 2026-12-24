@@ -54,7 +54,8 @@ export function scratch(t, extra = {}) {
   fs.writeFileSync(doc, JSON.stringify({ body: { landingConcepts: [{ id:
     'card-x', status: 'approved', headline: 'Frames made for your face.',
   motion: 'Scroll brings the frame together.' }] } }));
-  const order = { orderId: 'ix-scratch', brand: { name: 'Ghaf' },
+  const order = { orderId: 'ix-scratch', brand: { name: 'Ghaf',
+    typeface: { kind: 'picked', latin: 'inter', reason: 'one plain face' } },
     picks: [{ pick: 'card-x' }], motion: { motion: 'live-3d' },
     records: [{ artifact: 'website-concept', kind: 'make', files: [doc] }],
     ...extra };

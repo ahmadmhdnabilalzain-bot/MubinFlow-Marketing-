@@ -13,6 +13,9 @@ import { marketingCopyByLanguage }
 const sharp = createRequire(new URL('../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
 
+/** 5cu: the faces the creative director picked for the stand-in. */
+const TYPEFACE = { kind: 'picked', latin: 'inter',
+  arabic: 'ibm-plex-sans-arabic', reason: 'the stand-in keeps one pair' };
 /** Two invented businesses, so two clients can be seen not to look
  * alike. */
 export const LOOKS = {
@@ -145,6 +148,7 @@ export async function buildBlocks(dir, p) {
   const out = path.join(dir, 'site');
   fs.mkdirSync(dir, { recursive: true });
   const order = { legalName: look.brand, records: [],
+    brand: { kind: 'none', typeface: p.typeface ?? TYPEFACE },
     ...(p.unfiled ? {} : filedIn(dir)) };
   for (const [artifact, body] of Object.entries(docs(p.ids, look.brand,
     p.pages))) {

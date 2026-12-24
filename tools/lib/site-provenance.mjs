@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ICON_FILES, MANIFEST } from './site-icons.mjs';
+import { SHELF } from './site-typeface.mjs';
 
 export const PROVENANCE = 'build-provenance.json';
 
@@ -17,7 +18,10 @@ const FONTS = [[/^inter-latin-/, 'Inter'],
   // the heading faces of the design directions (site-fonts.mjs DISPLAY)
   [/^fraunces-latin-/, 'Fraunces'], [/^amiri-arabic-/, 'Amiri'],
   [/^bricolage-latin-/, 'Bricolage-Grotesque'],
-  [/^kufi-arabic-/, 'Noto-Kufi-Arabic']];
+  [/^kufi-arabic-/, 'Noto-Kufi-Arabic'],
+  // the shelf's faces (site-fonts/shelf.json)
+  ...SHELF.flatMap((f) => f.files.map((x) => [new RegExp(
+    `^${x.file.replace(/(-\d00)?\.woff2$/, '')}[.-]`), f.licenceFile]))];
 
 function fontNotes(out) {
   const dir = path.join(out, 'fonts');

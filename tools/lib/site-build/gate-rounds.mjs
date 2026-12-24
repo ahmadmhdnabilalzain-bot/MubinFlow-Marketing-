@@ -137,7 +137,7 @@ async function composed(state, plan, d) {
   if (count(faults) || (d.harden ?? hardenSite) !== hardenSite) {
     return { faults, lab };
   }
-  const files = siteFileFaults(d.out);
+  const files = siteFileFaults(d.out, state.ctx.typeface);
   if (files.length) faults = new Map([['index.html', files]]);
   for (const [f, l] of seoFaults(d.out, state.ctx)) {
     faults.set(f, [...(faults.get(f) ?? []), ...l]);

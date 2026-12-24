@@ -1,5 +1,8 @@
 {
   "brand": {
+    "typeface": {"kind": "picked", "latin": "inter",
+      "arabic": "ibm-plex-sans-arabic",
+      "reason": "our own site keeps its own faces (5cu)"},
     "kind": "existing",
     "logo": {
       "file": "mubinflow-wordmark-ink.svg, mubinflow-wordmark-paper.svg, favicon.svg, app-icon-180.png",

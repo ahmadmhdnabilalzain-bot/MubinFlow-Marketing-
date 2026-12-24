@@ -51,6 +51,12 @@ The owner's words, kept as given; only wrapped to 80 characters.
   Arabic` are reached only through the system stack (`-apple-system`,
   `system-ui`), never shipped as files. A client brand's own font is
   kept (4lu).
+  REPLACED IN PART by 5cu (24 December 2026): "Always enforce Inter ...
+  and IBM Plex Sans Arabic" no longer holds for a client's work. The
+  agent picks the faces that suit the client, English and Arabic, and
+  files the reason; a client's own font is kept; two families at most;
+  Inter and IBM Plex Sans Arabic are a choice, never the default. Arial,
+  Roboto and bare system type stay out.
 - NO Equal-Weight Text Walls: never render titles, labels, and values
   in the same font weight or opacity. Enforce strict contrast: `95%`
   white for primary display, `70%` for labels, and at least `55%` for

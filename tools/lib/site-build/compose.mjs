@@ -172,6 +172,6 @@ export async function composeSite(ctx, plan, { check, harden }) {
   const step = harden === false ? null : harden ?? hardenSite;
   // the icons are cut from the client's own mark, never a drawn letter
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin,
-    logo: ctx.icon, direction: ctx.direction });
+    logo: ctx.icon, direction: ctx.direction, typeface: ctx.typeface });
   return faults;
 }

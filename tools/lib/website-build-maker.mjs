@@ -5,6 +5,7 @@
 // seats later, once the hold is lifted. The page is checked in code
 // before it is kept: a document, a language and direction, a title,
 // no placeholder text, no claim of compliance.
+import { typefaceOf } from './site-typeface.mjs';
 import { removedWords } from './removed-words.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -312,6 +313,10 @@ export function buildMaker(deps = {}) {
       id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
+    // 5cu: nothing is bought for a client with no typeface chosen
+    const unset = typefaceOf(ctx.order.brand, { arabic: false }).faults;
+    if (unset.length) return { ok: false, code: 'refused', faults: unset,
+      message: `website-build: ${unset.join('; ')}` };
     const final = path.join(dirOf(ctx.file), 'build');
     return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');
@@ -383,13 +388,19 @@ export function buildMaker(deps = {}) {
     // (deps.harden: false or a stand-in, for a test that has no browser)
     const harden = deps.harden === false ? null : deps.harden
       ?? hardenSite;
+    const face = typefaceOf(ctx.order.brand, {
+      arabic: /[\u0600-\u06FF]/.test(fs.readFileSync(file, 'utf8')) });
+    if (face.faults.length) return { ok: false, code: 'refused',
+      faults: face.faults,
+      message: `website-build: ${face.faults.join('; ')}` };
     if (harden) {
       await harden(out, { name, origin: made.spec?.origin,
-        logo: iconSource(ctx.order, deps.brandDir, c) });
+        logo: iconSource(ctx.order, deps.brandDir, c),
+        typeface: face.faces });
     }
     // the QA gate reads the final site: after the technical layer
     const last = [...await qa(file), ...(harden === hardenSite
-      ? siteFileFaults(out) : [])];
+      ? siteFileFaults(out, face.faces) : [])];
     if (last.length > 0) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: 'failed', message: 'website-build: the '

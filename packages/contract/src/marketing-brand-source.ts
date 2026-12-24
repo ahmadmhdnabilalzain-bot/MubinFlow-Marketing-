@@ -40,6 +40,16 @@ export function marketingLogoSignProblems(source: unknown): string[] {
     : [];
 }
 
+/** The client's typeface (LEDGER 5cu): their own font, or the pair the
+ * creative director picked with the reason. The ids are the faces of
+ * tools/lib/site-fonts/shelf.json; the build checks them. */
+export const MarketingTypeface = z.strictObject({
+  kind: z.enum(["own", "picked"]),
+  latin: text(1, 80),
+  arabic: text(1, 80).optional(),
+  reason: text(1, 300).optional(),
+});
+
 /** The brand the client already has, as taken from them and from their
  * current site, and whether the client has confirmed it. */
 export const MarketingBrandExisting = z.strictObject({
@@ -51,12 +61,14 @@ export const MarketingBrandExisting = z.strictObject({
   tone: z.array(z.strictObject({ note: text(1, 300), from: From }))
     ,
   confirmedByClient: z.boolean(),
+  typeface: MarketingTypeface.optional(),
 });
 export type MarketingBrandExisting = z.infer<typeof MarketingBrandExisting>;
 
 /** The client has no brand: a logo job comes first. */
 export const MarketingBrandNone = z.strictObject({
   kind: z.literal("none"),
+  typeface: MarketingTypeface.optional(),
 });
 
 /** The brand source: an existing brand, or none. */

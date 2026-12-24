@@ -96,6 +96,9 @@ function filed(f: string, cmd: string, step?: string) {
     o.signed = [...new Set([...(o.signed ?? []), "council-record",
       "measurement-plan", "website-brief"])];
   } else if (step === "website-concept") {
+    // the creative director picks the client's faces first (5cu)
+    o.brand = { ...o.brand, typeface: { kind: "picked", latin: "manrope",
+      arabic: "cairo", reason: "clear shop faces for the walk" } };
     add(stamp({ artifact: step, files: [docIn(f, step, {
       landingConcepts: concepts() })] }));
     // the concept step's filing names the five the client may pick from

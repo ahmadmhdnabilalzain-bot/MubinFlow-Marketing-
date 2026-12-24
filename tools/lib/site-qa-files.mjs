@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DISPLAY_NAMES, displayFaults, SHORT } from './site-fonts.mjs';
+import { chosenFaults, familiesOf } from './site-typeface.mjs';
 
 export const FAMILIES = ['inter', 'ibm plex sans arabic'];
 const SYSTEM = ['-apple-system', 'system-ui', 'blinkmacsystemfont',
@@ -94,8 +95,9 @@ export function iconFaults(dir, pages) {
 }
 
 /** Font faults: WOFF2 self-hosted, two families, three weights. */
-export function fontFaults(dir, pages) {
-  const out = [];
+export function fontFaults(dir, pages, chosen = null) {
+  const out = chosen ? chosenFaults(dir, pages, chosen) : [];
+  const families = chosen ? familiesOf(chosen) : FAMILIES;
   const css = (html) => [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)]
     .map((m) => m[1]).join('\n');
   const fams = new Set(), weights = new Set();
@@ -132,7 +134,7 @@ export function fontFaults(dir, pages) {
           ' ').toLowerCase();
         if (SF.test(n)) out.push(`fonts: ${p} names "${n}"; SF fonts are `
           + 'reached only through -apple-system and system-ui');
-        else if (n && !FAMILIES.includes(n) && !SYSTEM.includes(n)
+        else if (n && !families.includes(n) && !SYSTEM.includes(n)
           && !(shown.length && DISPLAY_NAMES.includes(n))
           && !n.startsWith('var(')) out.push(`fonts: ${p} names "${n}", `
           + 'which the site does not ship');
@@ -141,8 +143,10 @@ export function fontFaults(dir, pages) {
     out.push(...displayFaults(shown, dir));
   }
   fams.delete(undefined);
-  for (const f of fams) if (!FAMILIES.includes(f)) out.push(`fonts: `
-    + `family "${f}" is not Inter or IBM Plex Sans Arabic`);
+  const named = chosen ? 'a face of the chosen typeface'
+    : 'Inter or IBM Plex Sans Arabic';
+  for (const f of fams) if (!families.includes(f)) out.push(`fonts: `
+    + `family "${f}" is not ${named}`);
   if (fams.size > 2) out.push(`fonts: ${fams.size} families (at most 2)`);
   if (weights.size > 3) out.push(`fonts: ${weights.size} weights (at most 3)`);
   const dirf = path.join(dir, 'fonts');
@@ -159,9 +163,9 @@ export function fontFaults(dir, pages) {
 }
 
 /** Every file-level fault of a built folder. */
-export function siteFileFaults(dir) {
+export function siteFileFaults(dir, chosen = null) {
   const pages = walk(dir).filter((f) => /\.html?$/.test(f)
     && !/^(fonts|img|assets)\//.test(f));
   return [...headerFaults(dir, pages), ...iconFaults(dir, pages),
-    ...fontFaults(dir, pages)];
+    ...fontFaults(dir, pages, chosen)];
 }

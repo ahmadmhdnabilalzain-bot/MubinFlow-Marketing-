@@ -26,6 +26,8 @@ const FACES = [
     + 'U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,'
     + 'U+FE70-FE74,U+FE76-FEFC' }];
 
+const RANGES = { latin: FACES[0].range, arabic: FACES[1].range };
+
 /** The display pair of each design direction (blocks/direction.mjs): the
  * Latin and the Arabic face its headings are set in. Precision sets them
  * in the text faces. Each file has its licence beside it. */
@@ -72,7 +74,9 @@ export function displayFaults(faces, dir) {
  * only, unless `arabic` (a page of the site is Arabic). Only the 400
  * weight of the face the first paint uses is preloaded; the others
  * load when the text needs them, with font-display swap. */
-export function installFonts(dir, arabic = false, direction = null) {
+export function installFonts(dir, arabic = false, direction = null,
+  chosen = null) {
+  if (chosen) return installChosen(dir, chosen);
   const to = path.join(dir, FONT_DIR);
   fs.mkdirSync(to, { recursive: true });
   const css = [];
@@ -113,17 +117,48 @@ export function installFonts(dir, arabic = false, direction = null) {
   return { css, preload };
 }
 
+/** The chosen faces of a client (site-typeface.mjs), and only those,
+ * each with its licence: one @font-face a file. */
+function installChosen(dir, chosen) {
+  const to = path.join(dir, FONT_DIR);
+  fs.mkdirSync(to, { recursive: true });
+  const css = [];
+  const preload = [];
+  for (const face of chosen) {
+    for (const { file, weight } of face.files) {
+      const name = filedName(file.replace(/\.woff2$/, ''));
+      fs.copyFileSync(path.join(SRC, file), path.join(to, name));
+      css.push(`@font-face{font-family:${face.family};font-style:normal;`
+        + `font-weight:${weight};font-display:swap;font-synthesis:none;`
+        + `src:url(/${FONT_DIR}/${name}) format("woff2");`
+        + `unicode-range:${RANGES[face.script]}}`);
+      if (parseInt(weight, 10) === 400) preload.push(`/${FONT_DIR}/${name}`);
+    }
+    fs.copyFileSync(path.join(SRC, `${face.licenceFile}-OFL.txt`),
+      path.join(to, `OFL-${face.licenceFile}.txt`));
+  }
+  return { css, preload };
+}
+
+/** The stack of a page set in chosen faces. */
+const stackOf = (chosen) => (chosen ? [...chosen.map((f) => f.family),
+  '-apple-system', 'system-ui', 'Segoe UI', 'sans-serif'].join(',') : STACK);
+
 const LIST = /serif|sans|system|-apple|["']/i;
 /** `font: <size>[/<line>] <families>`: the part after the size. */
 const UNIT = '[\\d.]+(?:px|rem|em|%|pt)';
-export const SHORT = new RegExp(`(\\bfont\\s*:\\s*(?:[a-z-]+\\s+)*${UNIT}`
+const WORD = '(?:(?:[a-z-]+|\\d00)\\s+)*';
+export const SHORT = new RegExp(`(\\bfont\\s*:\\s*${WORD}${UNIT}`
   + `(?:\\s*\\/\\s*${UNIT}?)?\\s+)([^;{}]+)`, 'gi');
 /** The page's font stacks, every one the site stack (a monospace stack
  * stays). Custom properties named for a font are read the same way. */
-export function rewriteFamilies(html) {
+export function rewriteFamilies(html, chosen = null) {
   const stack = (v) => (/mono/i.test(v) || !LIST.test(v) ? v
-    : ` ${STACK}`);
-  return html
+    : ` ${stackOf(chosen)}`);
+  // a chosen typeface sets the headings too: no other face is shipped
+  const page = chosen ? html.replace(/(--mf-display\s*:)[^;{}]+/g,
+    `$1${stackOf(chosen)}`) : html;
+  return page
     .replace(SHORT, (m, k, v) => k + stack(v).trim())
     .replace(/(font-family\s*:)([^;{}]+)/gi, (m, k, v) => k + stack(v))
     .replace(/(--[\w-]*font[\w-]*\s*:)([^;{}]+)/gi, (m, k, v) => k

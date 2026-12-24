@@ -38,7 +38,10 @@ const concept = { id: 'c1', centralIdea: 'one idea', palette: ['112233'],
 const docFile = path.join(dir, 'concept.json');
 fs.writeFileSync(docFile, JSON.stringify({ body: {
   landingConcepts: [concept] } }));
-const base = (extra = {}) => ({ client: 'c', brand: { kind: 'existing' },
+const typeface = { kind: 'picked', latin: 'inter',
+  arabic: 'ibm-plex-sans-arabic', reason: 'a plain pair for the test shop' };
+const base = (extra = {}) => ({ client: 'c',
+  brand: { kind: 'existing', typeface },
   orderVersion: 1, signed: ['website-concept'], picks: [],
   records: [{ artifact: 'council-record' }, { artifact: 'concept-preview' },
     { artifact: 'website-concept', files: [docFile] }], ...extra });
@@ -330,7 +333,7 @@ test('no domain yet: the page and its description, the hero beside it,'
   const hero = path.join(dir, 'hero-source.png');
   fs.writeFileSync(hero, png);
   const f = put(base({ spend: { cap: 3 }, ...PAID,
-    brand: { kind: 'existing', name: 'Demo Bakery' },
+    brand: { kind: 'existing', name: 'Demo Bakery', typeface },
     records: [...base().records, { artifact: 'website-concept-pictures',
       files: [hero] }] }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));

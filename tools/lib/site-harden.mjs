@@ -60,7 +60,7 @@ async function one(dir, f, fonts, state) {
   let html = fs.readFileSync(file, 'utf8').replace(BLOCK, '')
     .replace(/<link\b[^>]*\brel="(shortcut )?(icon|manifest)"[^>]*>\n?/gi,
       '');
-  html = touchRoot(withManifest(rewriteFamilies(html)));
+  html = touchRoot(withManifest(rewriteFamilies(html, state.typeface)));
   const put = (tags, rules) => fs.writeFileSync(file, wrapLines(html
     .replace('</head>', `${block(fonts, tags, rules)}</head>`)));
   // a page without the share tags (the 404 page) gets the touch icon
@@ -89,14 +89,16 @@ async function one(dir, f, fonts, state) {
 
 /** Hardens the folder; returns what was done, for the build record. */
 export async function hardenSite(dir, { name, origin, logo = null,
-  direction = null }) {
+  direction = null, typeface = null }) {
   const files = pagesOf(dir);
   // the Arabic face only where a page is Arabic
   const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
     .test(fs.readFileSync(path.join(dir, f), 'utf8')));
-  const fonts = installFonts(dir, arabic, direction);
+  const fonts = installFonts(dir, arabic, typeface ? null : direction,
+    typeface);
   const hero0 = fs.readdirSync(dir).find((x) => /-hero-picture\./.test(x));
-  const state = { hero: origin && hero0 ? `${origin}/${hero0}` : null };
+  const hero = origin && hero0 ? `${origin}/${hero0}` : null;
+  const state = { typeface, hero };
   const pages = [];
   // the page that paints is read first: it sets the site's colours
   files.sort((a, b) => (/(^|\/)404\.html$/.test(a) ? 1 : 0)

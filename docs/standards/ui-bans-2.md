@@ -21,7 +21,8 @@ made by a machine in two minutes; it reads as premium, crafted work.
 5. Fonts: Inter Display for English headings of 20 px and above; Inter
    (text cut, or the variable font's optical size) for body and
    labels, because Display is drawn for large sizes and reads worse
-   small. Arabic: IBM Plex Sans Arabic. A client brand's own font is
+   small. Arabic: IBM Plex Sans Arabic. (For a client's work, replaced
+   by 5cu: see ui-bans.md section 3.) A client brand's own font is
    kept (4lu). Roboto only when a government client must follow the UAE
    government design system.
 6. Icons: 4sd wins. 1 to 1.25 px strokes; 1.25 px at 16 px and below.

@@ -1,0 +1,76 @@
+[
+ {
+  "id": "inter",
+  "family": "Inter",
+  "script": "latin",
+  "licence": "OFL-1.1",
+  "licenceFile": "Inter",
+  "source": "https://github.com/rsms/inter",
+  "files": [
+   {"file": "inter-latin-400.woff2", "weight": "400"},
+   {"file": "inter-latin-500.woff2", "weight": "500"},
+   {"file": "inter-latin-600.woff2", "weight": "600"}],
+  "tried": ["website"]},
+ {
+  "id": "ibm-plex-sans-arabic",
+  "family": "IBM Plex Sans Arabic",
+  "script": "arabic",
+  "licence": "OFL-1.1",
+  "licenceFile": "IBM-Plex-Sans-Arabic",
+  "source": "https://github.com/IBM/plex",
+  "files": [
+   {"file": "ibm-plex-sans-arabic-arabic-400.woff2", "weight": "400"},
+   {"file": "ibm-plex-sans-arabic-arabic-500.woff2", "weight": "500"},
+   {"file": "ibm-plex-sans-arabic-arabic-600.woff2", "weight": "600"}],
+  "tried": ["website"]},
+ {
+  "id": "manrope",
+  "family": "Manrope",
+  "script": "latin",
+  "licence": "OFL-1.1",
+  "licenceFile": "Manrope",
+  "source": "https://github.com/google/fonts/tree/main/ofl/manrope",
+  "files": [
+   {"file": "manrope-latin.woff2", "weight": "400 700"}],
+  "tried": ["concept preview", "website"]},
+ {
+  "id": "cairo",
+  "family": "Cairo",
+  "script": "arabic",
+  "licence": "OFL-1.1",
+  "licenceFile": "Cairo",
+  "source": "https://github.com/google/fonts/tree/main/ofl/cairo",
+  "files": [
+   {"file": "cairo-arabic.woff2", "weight": "400 700"}],
+  "tried": ["concept preview", "website"]},
+ {
+  "id": "cairo-latin",
+  "family": "Cairo",
+  "script": "latin",
+  "licence": "OFL-1.1",
+  "licenceFile": "Cairo",
+  "source": "https://github.com/google/fonts/tree/main/ofl/cairo",
+  "files": [
+   {"file": "cairo-latin.woff2", "weight": "400 700"}],
+  "tried": ["concept preview"]},
+ {
+  "id": "cormorant-garamond",
+  "family": "Cormorant Garamond",
+  "script": "latin",
+  "licence": "OFL-1.1",
+  "licenceFile": "Cormorant-Garamond",
+  "source": "https://github.com/google/fonts/tree/main/ofl/cormorantgaramond",
+  "files": [
+   {"file": "cormorant-garamond-latin.woff2", "weight": "400 700"}],
+  "tried": ["concept preview", "website"]},
+ {
+  "id": "noto-naskh-arabic",
+  "family": "Noto Naskh Arabic",
+  "script": "arabic",
+  "licence": "OFL-1.1",
+  "licenceFile": "Noto-Naskh-Arabic",
+  "source": "https://github.com/google/fonts/tree/main/ofl/notonaskharabic",
+  "files": [
+   {"file": "noto-naskh-arabic.woff2", "weight": "400 700"}],
+  "tried": ["concept preview", "website"]}
+]
