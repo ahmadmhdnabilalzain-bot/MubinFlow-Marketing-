@@ -286,7 +286,7 @@ compared by checksum. The full hand-off check is in
 ## Choosing
 
 - FFmpeg filters or a code renderer: FFmpeg for cutting, joining,
-  grading, mixing and encoding; HyperFrames or Remotion for designed
+  grading, mixing and encoding; HyperFrames for designed
   type or layout. A filter-graph title card costs hours, and
   `drawtext` is unsafe for Arabic.
 - editly for a quick JSON assembly of clips, titles and transitions; a

@@ -14,8 +14,8 @@ Canvas 2D paths, SVG strokes and filters, a WebGL transition, for
 lettering and figures only: code draws no particles, backgrounds made as
 pictures or objects.
 
-Not for: a piece built in HyperFrames or Remotion, which have their own files
-(tool-hyperframes.md, tool-remotion.md).
+Not for: a piece built in HyperFrames, which has its own file
+(tool-hyperframes.md). Remotion is not used.
 
 **Code draws lettering only.** The particle and background snippets below
 show the method; never use them for a client's picture.
