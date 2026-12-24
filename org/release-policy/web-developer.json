@@ -29,22 +29,6 @@
       "from": ["skills/web-developer/SKILL.md"]
     },
     {
-      "id": "apply-low-risk-site-fixes",
-      "what": "Apply listed low-risk fixes under mandate",
-      "owner": "web-developer",
-      "kind": "live-change",
-      "level0": "person",
-      "level1": "person",
-      "level2": "standing",
-      "standing": "maintenance-mandate",
-      "person": "client",
-      "inProduct": true,
-      "from": [
-        "skills/web-developer/SKILL.md",
-        "skills/seo-specialist/SKILL.md"
-      ]
-    },
-    {
       "id": "publish-page-or-site-change",
       "what": "Release a landing page or site change",
       "owner": "web-developer",
@@ -91,7 +75,7 @@
     },
     {
       "id": "make-tier-2-site-change",
-      "what": "Tier 2 site change",
+      "what": "Tier 2 change to our own site",
       "owner": "web-developer",
       "kind": "live-change",
       "level0": "person",
@@ -104,7 +88,7 @@
     },
     {
       "id": "restart-stopped-page-or-form",
-      "what": "Bring a stopped page or form back",
+      "what": "Bring back a stopped page or form of our own site",
       "owner": "web-developer",
       "kind": "live-change",
       "level0": "person",
@@ -117,7 +101,7 @@
     },
     {
       "id": "roll-back-to-last-release",
-      "what": "Roll a site back to the last released version",
+      "what": "Roll our own site back to its last released version",
       "owner": "web-developer",
       "kind": "protective",
       "level0": "alone",

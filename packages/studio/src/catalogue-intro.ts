@@ -139,6 +139,9 @@ curves are those of easing-and-springs.md.
   or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
+- Liquid and smoke are never drawn by code, and no object or scene is:
+  a liquid or 3D component takes a supplied model, a Blender render or a
+  generated plate, or it is refused.
 - A component may return SVG nodes (\`svg\`, \`g\`, \`path\`, \`rect\`,
   \`circle\`, \`line\`, \`defs\`, gradients, \`mask\`, \`clipPath\`) with an
   \`attrs\` record; the page builds them in the SVG namespace.

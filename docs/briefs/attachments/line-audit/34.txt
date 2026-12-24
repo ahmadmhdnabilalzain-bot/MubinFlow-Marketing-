@@ -103,7 +103,6 @@ skills/operations-manager/playbooks/sop-writing.md
 skills/operations-manager/playbooks/team-leadership.md
 skills/operations-manager/playbooks/tool-governance.md
 skills/operations-manager/playbooks/usage-recording.md
-skills/operations-manager/playbooks/vendors-freelancers.md
 skills/operations-manager/playbooks/watch-rules.md
 skills/operations-manager/playbooks/website-launch-signoff.md
 skills/operations-manager/sources.md

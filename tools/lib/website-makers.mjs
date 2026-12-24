@@ -4,8 +4,9 @@
 // gateway under the order's spend rule: a writer seat (Claude) writes
 // the prompt from the filed concept, Nano Banana 3 on fal makes the
 // picture. A maker files the MAKE record only; the judging is held
-// (4sm), so the step then stands at "ready to judge". Motion (Gemini,
-// no key here), the build (the web-developer toolchain is not wired)
+// (4sm), so the step then stands at "ready to judge". Motion where it
+// is off (website-motion-maker.mjs), the build (the web-developer
+// toolchain is not wired)
 // and the floor guidelines (a run far above any test cap) are named
 // gaps: dry, never faked.
 import { MATCH } from './build-match-key.mjs';
@@ -32,6 +33,7 @@ import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
+import { motionMaker } from './website-motion-maker.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
@@ -63,7 +65,7 @@ const BRIEF = {
 };
 export const PICTURE_MAKERS = Object.keys(BRIEF);
 export const GAPS = {
-  'website-motion': 'motion needs Gemini, which has no key here',
+  'website-motion': 'motion is not switched on (MARKETING_MOTION_MAKER)',
 };
 
 const SYSTEM = 'You write one image prompt for a picture model. Answer '
@@ -181,6 +183,9 @@ export function makersFor(deps = {}) {
   const out = {};
   for (const s of PICTURE_MAKERS) out[s] = pictureMaker(s, deps);
   out['website-build'] = buildMaker(deps);
+  // 5bb: joined where motion is switched on, so only then is it offered
+  const motion = deps['website-motion']
+    ?? (deps.motionLive ? motionMaker(deps) : undefined);
   // 4qg, 4mn: the Arabic editor's gate, Claude only; a recorded
   // stand-in in a test, the real seats where the host asks (arabicLive)
   const gate = deps.arabicGate ?? (deps.arabicLive ? liveGate({ root: repo,
@@ -203,7 +208,8 @@ export function makersFor(deps = {}) {
       : {}) });
   for (const [s, why] of Object.entries(GAPS)) {
     // a joined maker for the step replaces its gap (WL-7)
-    out[s] = deps[s] ?? Object.assign(async () => ({ ok: false,
+    const joined = s === 'website-motion' ? motion : deps[s];
+    out[s] = joined ?? Object.assign(async () => ({ ok: false,
       code: 'not-connected', message: `${s}: dry, a named gap: ${why}` }),
     { gap: why });
   }

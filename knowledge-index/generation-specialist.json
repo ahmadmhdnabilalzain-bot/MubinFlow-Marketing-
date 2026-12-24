@@ -566,7 +566,7 @@
   ]},
   {"file":
    "emirates-dress-settings.md",
-   "hash":"a8e9ab5ef7",
+   "hash":"80757e7d22",
    "tags":[
    "judgment","hand","dress","person","brief","never","scene","settings"
   ],"sections":[
@@ -599,7 +599,7 @@
   ]},
   {"file":
    "fault-causes-film.md",
-   "hash":"bf6bf36277",
+   "hash":"eadd46c10f",
    "tags":[
    "wording","cause","layers","frame","repair","moves","shot","spec"
   ],"sections":[
@@ -687,18 +687,18 @@
   ]},
   {"file":
    "gulf-method-voice-calendar.md",
-   "hash":"a8bcec29a8",
+   "hash":"93ed19ff6b",
    "tags":[
    "arabic","voice","dates","words","piece","line","model","names"
   ],"sections":[
    [1,1,"Arabic voice, the calendar and the Gulf frame"],
    [14,2,"Arabic voice: the method"],
-   [58,2,"Ramadan, Eid and National Day: how the beats change"],
-   [97,2,"Settings, people and faces: what the method adds"],
-   [122,2,"What models get wrong here (and what to do)"],
-   [141,2,"Done when"],
-   [154,2,"Choosing"],
-   [170,2,"Decision rule"]
+   [59,2,"Ramadan, Eid and National Day: how the beats change"],
+   [98,2,"Settings, people and faces: what the method adds"],
+   [123,2,"What models get wrong here (and what to do)"],
+   [142,2,"Done when"],
+   [155,2,"Choosing"],
+   [171,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method.md",
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "prompt-method-2.md",
-   "hash":"4b88a367b0",
+   "hash":"0432a2cb6d",
    "tags":[
    "layer","words","rules","field","prompt","shot","model","part"
   ],"sections":[
@@ -839,8 +839,8 @@
    [114,2,"Layer 6: check"],
    [157,2,"Borrowing a look from a reference film"],
    [173,2,"Where the method and a short prompt disagree"],
-   [184,2,"Choosing"],
-   [199,2,"Decision rule"]
+   [185,2,"Choosing"],
+   [200,2,"Decision rule"]
   ]},
   {"file":
    "prompt-method.md",
@@ -886,20 +886,19 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"b0b01517ce",
+   "hash":"fe72b9a69f",
    "tags":[
-   "shots","clip","first","video","references","judgment","ratio",
-   "extend"
+   "shots","clip","first","reference","judgment","ratio","frame","last"
   ],"sections":[
    [1,1,"Recipe: Happy Wan"],
-   [11,2,"Settings"],
-   [27,2,"Prompt structure (the anchor's, and the 45 s mockumenta…"],
-   [50,2,"The method at work: a 30 s roastery film, six shots (fi…"],
-   [86,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
-   [96,2,"Faults seen and fixes"],
-   [110,2,"Joining clips: videoextend"],
-   [123,2,"Choosing"],
-   [137,2,"Decision rule"]
+   [14,2,"Settings"],
+   [31,2,"Prompt structure (the anchor's, and the 45 s mockumenta…"],
+   [54,2,"The method at work: a 30 s roastery film, six shots (fi…"],
+   [90,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
+   [100,2,"Faults seen and fixes"],
+   [114,2,"Joining clips: extend-video"],
+   [127,2,"Choosing"],
+   [141,2,"Decision rule"]
   ]},
   {"file":
    "recipes-cars-fashion.md",
@@ -1052,18 +1051,18 @@
  {"dir":"library/d35","files":[
   {"file":
    "code-rendered-video-remotion.md",
-   "hash":"5dcb9710d8",
+   "hash":"34711570ae",
    "tags":[
-   "render","code","remotion","licence","text","frame","exact","pricing"
+   "render","remotion","code","licence","text","frame","exact","pricing"
   ],"sections":[
    [1,1,"Code-rendered video: Remotion"],
-   [19,2,"What it is"],
-   [32,2,"Licence"],
-   [49,2,"Rules of the code"],
-   [66,2,"Rendering"],
-   [84,2,"Choosing"],
-   [104,2,"Traps"],
-   [111,2,"Decision rule"]
+   [18,2,"What it is"],
+   [31,2,"Licence"],
+   [46,2,"Rules of the code"],
+   [63,2,"Rendering"],
+   [81,2,"Choosing"],
+   [101,2,"Traps"],
+   [108,2,"Decision rule"]
   ]},
   {"file":
    "index.md",

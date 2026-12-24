@@ -10,19 +10,22 @@
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DUB_MIN, fitSeconds, LIMITS, planShots, shotPrompt }
+import { DUB_MIN, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
-import { bedOf, beatCut, beatRecord, captioned }
+import { bedOf, beatCut, beatRecord, captioned, trimmed }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
-import { preparedGate } from './social-genfilm-prepared.mjs';
-import { makeTestTake } from './social-genfilm-testtake.mjs';
+import { bindShots, castPicture, readied, speakerOf }
+  from './social-genfilm-ready.mjs';
+import { boundCall } from './social-genfilm-shotrefs.mjs';
+import { countCall } from './social-genfilm-calls.mjs';
+import { shotUsd } from './social-genfilm-price.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -45,13 +48,12 @@ export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
-    const gate = preparedGate({ film: ex.film, id, dir, check: d.prepared,
-      plan: planShots(ex.film).shots, approved, record: d.modelRecord });
+    const gate = await readied({ film: ex.film, id, dir, d, files,
+      approved });
     if (gate.refused) return gate.refused;
-    if (gate.test) return await makeTestTake({ film: ex.film, id, dir, d,
-      ...gate.test });
+    if (gate.test) return gate.taken;
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
-      models: gate.models });
+      models: gate.models, list: gate.list });
   } catch (e) {
     return { error: String(e?.message ?? e) };
   }
@@ -75,20 +77,6 @@ async function previs({ plan, plate, id, dir, d }) {
   return { file: path.basename(out), seconds: r.seconds };
 }
 
-async function speakerOf({ film, id, dir, d }) {
-  if (!film.speaker) return undefined;
-  const p = await d.portrait({ look: film.speaker.look });
-  const file = at(dir, `${id}-speaker.png`);
-  fs.writeFileSync(file, p.bytes);
-  // before the voice is made or bound: a picture that is not one face
-  // cannot hold a face from shot to shot (the face measure refuses it)
-  const faces = await d.faces(file);
-  if (faces !== 1) throw new Error(`the speaker picture shows ${faces} `
-    + `face${faces === 1 ? '' : 's'}; exactly one is needed, so no voice `
-    + 'was made and no shot was paid for');
-  return { bytes: p.bytes, costUsd: p.costUsd ?? 0 };
-}
-
 async function voiceOf({ film, id, dir, d }) {
   const lines = film.shots.filter((s) => s.line !== undefined);
   if (!lines.length) return undefined;
@@ -107,21 +95,27 @@ async function voiceOf({ film, id, dir, d }) {
  * silent one from its start frame. The prompt keeps the shot's id and is
  * checked against the writer's plan before the call is paid for. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
-  prev, d }) {
+  prev, d, count }) {
   const prompt = shotPrompt(s, personText(film.speaker));
-  const call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
+  let call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
     : callOf({ s, film, start, speaker, guest, plate, prompt });
+  // the plan is traced on its own words; the made parts are added after
   const t = promptTrace({ s, film, call, voiceText: voice?.text,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
-  const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
+  if (s.bound) call = boundCall({ s, call, plate, speaker });
+  const seconds = s.seconds + handleOf(s);
+  count?.(`shot ${s.id}`, shotUsd(s.model ?? 'happy_wan', seconds,
+    call.video, film.size));
+  const got = await d.shot({ fn: s.fn, seconds, shot: s.id,
     ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
-  return { ...got, trace: { shot: t.shot, prompt: t.prompt } };
+  return { ...got, trace: { shot: t.shot, prompt: call.prompt } };
 }
 
 async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   d }) {
+  const count = (what, usd) => countCall(dir, id, what, usd);
   const made = [];
   let start = plate;
   let prev;
@@ -132,20 +126,22 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     const one = { ...s, seconds: secs,
       scene: `${s.scene}${d.refusals.note(s.id, s.scene)}` };
     let got = await makeShot({ s: one, film, start, speaker, voice,
-      guest, plate, prev, d });
+      guest, plate, prev, d, count });
     const file = at(dir, `${id}-${s.id}.mp4`);
     fs.writeFileSync(file, got.bytes);
     const took = film.retry ? await retake({ s: one, got, file, id,
       speaker, d, make: (extra) => makeShot({ s: { ...one, scene:
         `${one.scene} ${extra}` }, film, start, speaker, voice, guest,
-      plate, prev, d }) }) : undefined;
+      plate, prev, d, count }) }) : undefined;
     if (took) got = took.got;
     const ext = s.extends ? await settle({ prev, file, seconds: secs, d })
       : undefined;
     if (ext?.holdsSource) made.at(-1).absorbed = true;
     prev = file;
     const last = at(dir, `${id}-${s.id}-last.png`);
-    await d.lastFrame(file, last);
+    // the next shot starts from the planned cut, not the handle's end
+    await (handleOf(s) && d.frameAt ? d.frameAt(file, secs, last)
+      : d.lastFrame(file, last));
     start = fs.readFileSync(last);
     made.push({ id: s.id, model: s.model, modelReason: s.modelReason,
       said: s.said,
@@ -153,6 +149,8 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
       scene: s.scene,
       ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
+      ...(handleOf(s) ? { handle: handleOf(s),
+        ordered: secs + handleOf(s) } : {}),
       file, costUsd: got.costUsd ?? 0, prompt: got.trace?.prompt,
       ...(took ? { takes: took.takes, takeFiles: took.files } : {}) });
   }
@@ -164,7 +162,7 @@ async function dubbed({ made, film, id, dir, d }) {
   if (!film.dub) return undefined;
   const s = made.find((m) => m.spoken);
   const r = await d.dubRelip({ film: fs.readFileSync(s.file),
-    seconds: s.seconds, language: film.dub,
+    seconds: s.ordered ?? s.seconds, language: film.dub,
     sourceLanguage: film.speaker.voice.language });
   const file = at(dir, `${id}-${s.id}-${film.dub}.mp4`);
   fs.writeFileSync(file, r.bytes);
@@ -213,7 +211,9 @@ async function assembled({ film, made, id, dir, d }) {
   const bed = await bedOf({ film, seconds: Math.ceil(secs) + 1, id, dir,
     d });
   const cut = await beatCut({ made, bed, id, dir, d });
-  return { bed, cut };
+  // with no beat to cut on, the handles still come off
+  const files = cut ? cut.files : await trimmed({ made, id, dir, d });
+  return { bed, cut, files };
 }
 
 /** The film record: what was made, its files, its records and spend. */
@@ -237,6 +237,7 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
         modelReason: m.modelReason } : {}), look: m.look, with: m.with,
       end: m.end,
       extends: m.extends, holdsSource: m.holdsSource, seconds: m.seconds,
+      ...(m.ordered ? { ordered: m.ordered } : {}),
       file: path.basename(m.file), costUsd: m.costUsd,
       ...(m.prompt ? { prompt: m.prompt } : {}),
       ...(m.takes ? { takes: m.takes } : {}) })),
@@ -253,20 +254,21 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
 
-async function run({ film, cut, plate, id, dir, d, models = {} }) {
+async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   // the film's length is checked before anything is made (4wi); its
   // price is recorded on the piece, never a stop (4ys)
   const budget = await d.budget?.();
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
   const looked = anchorsOf(await looksOf({ plan: planShots(film), d }));
-  const plan = { ...looked, shots: looked.shots.map((s) => ({ ...s,
-    ...models[s.id] })) };
+  const plan = bindShots({ list, dir, plan: { ...looked, shots: looked
+    .shots.map((s) => ({ ...s, ...models[s.id] })) } });
   const sound = soundPlan(film, planShots(film),
     { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
-  const speaker = await speakerOf({ film, id, dir, d });
-  const guest = await guestOf({ film, id, dir, d });
+  const speaker = await speakerOf({ film, id, dir, d, list });
+  const guest = (film.guest && castPicture(list, dir, 1))
+    ?? await guestOf({ film, id, dir, d });
   const voice = await voiceOf({ film, id, dir, d });
   // the voice as made may run longer than the words promised: check the
   // length again before any shot is paid for (4wi)
@@ -279,9 +281,9 @@ async function run({ film, cut, plate, id, dir, d, models = {} }) {
   if (unreal) throw new Error(unreal);
   const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
-  const { bed, cut: fit } = await assembled({ film, made, id, dir, d });
-  await d.join(fit?.files ?? made.filter((m) => !m.absorbed)
-    .map((m) => m.file), out);
+  const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
+    d });
+  await d.join(files, out);
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
     : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,

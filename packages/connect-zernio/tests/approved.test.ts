@@ -9,7 +9,8 @@ const post = { content: "Fresh bread", idempotencyKey: "k-approval-1",
   scheduledFor: "2026-12-24T15:30:00Z" };
 const door = () => {
   const f = fakeZernio([]);
-  return { f, z: createZernio({ apiKey: "k", http: f.http }) };
+  return { f, z: createZernio({ apiKey: "k", http: f.http,
+    now: () => "2026-12-23T00:00:00Z" }) };
 };
 
 describe("a post with no approval", () => {

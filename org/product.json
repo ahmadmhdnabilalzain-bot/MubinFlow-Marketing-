@@ -178,10 +178,6 @@
       "gesture": "Make a standing release no plan document creates.",
       "grants": [
         {
-          "standing": "maintenance-mandate",
-          "person": "client"
-        },
-        {
           "standing": "test-programme",
           "person": "client"
         },

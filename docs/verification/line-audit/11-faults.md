@@ -344,3 +344,16 @@ not edited. Faults to mend at source:
 - docs/standards/product-policy-9.md: 1, (generated file).
 - docs/standards/judge-standards.md: links reference-notes.md, which is not
   beside it in docs/standards (generated, not edited).
+- `docs/standards/judge-standards.md`:
+  generator grammar: "A ad" and "1 sectors". Left: generated file.
+- `docs/standards/skill-matrix-account-manager.md`:
+  AM06: undecidable matters went to the owner; now the Managing Director
+  (4gi).
+- `docs/standards/skill-matrix-account-manager.md`:
+  AM11: a tax invoice with net, tax and gross; no VAT line (4ru). Mended.
+- `docs/standards/skill-matrix-account-manager.md`:
+  AM13: "a part-paid month"; months are paid in full in advance. Now a paid
+  month still running.
+- `docs/standards/hand-offs.md`:
+  Said a one-off SMS to a list is released by a person. Now: no SMS goes to
+  a list; settled, no sends to a list on any channel.

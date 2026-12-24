@@ -59,18 +59,21 @@ and fall-off.
 - **Portrait.** 85 mm, one window as the source, the person still but
   not posed, texture kept; a room behind that is theirs.
 
-Choose by the kind of piece. Never one look for everything.
+Choose by the kind of piece. Never one look for everything, inside the
+brand's one grade.
 
 ## Character sheet first
 
-One invented person, on a plain light grey ground in even light, made
-once: a large close face at three-quarter, the full front, the full
-back, a profile, and the expressions the part needs. Every picture and
-shot of that person takes the sheet as its reference. A finished scene
-is never the reference: it carries its light, pose and stiffness into
-the next. State in the request that only the face, hair and build come
-from the sheet, and that light, clothes' creases and pose come from the
-scene. The whole preparation: [film-method.md](film-method.md).
+One invented person, made once in even light. For a set of stills: four
+plain views (front, three-quarter, profile, full length) on a plain
+light ground. For a film: on plain light grey, a large close face at
+three-quarter, the full front, the full back, a profile and the
+expressions the part needs. Every picture and shot of that person takes
+the sheet as its reference. A finished scene is never the reference: it
+carries its light, pose and stiffness into the next. State in the
+request that only the face, hair and build come from the sheet, and that
+light, clothes' creases and pose come from the scene. The whole
+preparation: [film-method.md](film-method.md).
 
 ## Tells that mark a picture as made
 

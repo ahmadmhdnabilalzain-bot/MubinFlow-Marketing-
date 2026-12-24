@@ -26,12 +26,12 @@ clinic's medical contact inside 4 hours, with the review copy saved;
 the public reply is the one above, released by the clinic.
 
 Step 4, the script. English: `clean`. Arabic: "شكراً لملاحظاتكم. أوقات
-الانتظار وحسن الاستقبال يهمان لنا، ويتابع فريق تجربة المرضى الأمرين؛
+الانتظار وحسن الاستقبال يهمّاننا، ويتابع فريق تجربة المرضى الأمرين؛
 نرجو الاتصال على <number>." Output `clean`, read by the Arabic Editor.
 
 ## Finished output
 
-- EN (34 words): "Thank you for your feedback. Waiting times and courtesy
+- EN (26 words): "Thank you for your feedback. Waiting times and courtesy
   at reception both matter to us. Our patient experience team is looking
   at both; please call <number>."
 - AR: as above.

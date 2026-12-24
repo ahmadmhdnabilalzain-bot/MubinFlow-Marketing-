@@ -95,6 +95,23 @@ describe("the people port and the senders", () => {
       expect((h.ports.people as any)).toBeDefined();
       await h.close();
     });
+  it("no 4uf: a connected sender is never handed a campaign", async () => {
+    const h = await host(await freshDb());
+    const sent: unknown[] = [];
+    const sender = { send: async (...x: unknown[]) => sent.push(x) };
+    const part = messagesPart({ ports: h.ports, config: h.config,
+      vendors: { ...h.vendors, email: sender, whatsapp: sender } as never,
+      worker: h.capabilities.worker });
+    for (const channel of ["email", "whatsapp"] as const) {
+      const r: any = await part.send(CLIENT, { key: "m-2", channel,
+        campaign: "c-1", audience: ["cust-1"], body: "hello",
+        template: "t" });
+      expect(r).toMatchObject({ ok: false, code: "send-refused" });
+      expect(r.message).toMatch(/4uf/);
+    }
+    expect(sent).toEqual([]);
+    await h.close();
+  });
 });
 
 describe("the jobs of finishing", () => {

@@ -1846,8 +1846,15 @@ replaced is left out. The full entry is in LEDGER.md
   4un.)
 - 4tx: no shared section.
 - 4ty: Every generation, of any kind: open the service's pool, make, have it
-  reviewed, apply the changes, then make the final version. (Replaced in part by
-  4va, 4vx, 4zm.)
+  reviewed, apply the changes, then make the final version. One loop in code:
+  (1) the seat opens its service's pool segments (4tt-4tx) and the call carries
+  them. (2) Sonnet writes the draft, or for media the full plan and prompt the
+  media model renders from, then the render. (3) Opus reviews the draft or
+  render against the same segments and returns a list of adjustments; (4) Sonnet
+  applies every one. (5) The final version is made from the adjusted draft or
+  plan. No step can be skipped. A generation that did not pass all five is
+  refused and not delivered; the pre-make gate (4tp) runs before any spend.
+  (Replaced in part by 4va, 4vx, 4zm.)
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.

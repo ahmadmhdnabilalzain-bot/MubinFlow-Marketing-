@@ -757,9 +757,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"b9667ca303",
+   "hash":"766e92a55c",
    "tags":[
-   "client","cash","months","date","days","forecasting","weight","agency"
+   "cash","client","months","days","date","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -768,10 +768,10 @@
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
    [86,2,"Read the invoice dates before the cash plan"],
-   [126,2,"Fee receivable at net 90"],
-   [137,2,"Pass-through and float"],
-   [143,2,"Worked mini-example"],
-   [151,2,"Failure modes"]
+   [130,2,"Fee receivable at net 90"],
+   [141,2,"Pass-through and float"],
+   [147,2,"Worked mini-example"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",

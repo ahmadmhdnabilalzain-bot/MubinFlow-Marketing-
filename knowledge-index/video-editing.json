@@ -283,9 +283,9 @@
   ]},
   {"file":
    "edit-bench-steps.md",
-   "hash":"b6a0d83f4c",
+   "hash":"9893b028b5",
    "tags":[
-   "clip","measured","seconds","colour","edit","freeze","join","kind"
+   "clip","measured","seconds","colour","screen","edit","freeze","join"
   ],"sections":[
    [1,1,"Edit bench steps"],
    [10,2,"freeze"],

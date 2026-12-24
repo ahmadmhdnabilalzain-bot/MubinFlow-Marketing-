@@ -1,0 +1,159 @@
+{
+ "about": "owner's film guide points (5ax) that reach Happy Wan",
+ "points": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 19, 20,
+  29, 30, 31, 32, 33, 34, 35, "stage3-test", "stage3-jobs",
+  "stage3-camera", "stage3-face", "stage3-clock"],
+ "owner": [
+  {
+   "point": 1, "say": "no strings of praise words", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Camera language; FAQ on AI look"
+  },
+  {
+   "point": 2, "say": "do not say what not to show", "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Negative prompts"
+  },
+  {
+   "point": 3, "say": "one big action or camera move a beat",
+   "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Camera movement control"
+  },
+  {
+   "point": 4, "say": "no single block of text over 8 s", "verdict": "agree",
+   "page": "ms:happywan-guide.md", "section": "Text-to-video"
+  },
+  {
+   "point": 5, "say": "no camera moves that fight", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "FAQ: animation or camera"
+  },
+  {
+   "point": 6, "say": "give each person a place in frame", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "FAQ: positions jump"
+  },
+  {
+   "point": 7, "say": "face actions, not feeling names", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Emotional expression"
+  },
+  {
+   "point": 8, "say": "an era needs light and colours", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Visual style"
+  },
+  {
+   "point": 9, "say": "no cuts without shot numbers", "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Storyboards and timestamps"
+  },
+  {
+   "point": 10, "say": "no small words from a video model",
+   "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Distinguish sounds; Style"
+  },
+  {
+   "point": 11, "say": "no frames with other references", "verdict": "agree",
+   "page": "ms:happywan-video-generation-api-reference.md",
+   "section": "Media combinations"
+  },
+  {
+   "point": 14, "say": "clean references", "verdict": "silent",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Negative prompts"
+  },
+  {
+   "point": 15, "say": "no single front portrait for a turn",
+   "verdict": "silent",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "General reference"
+  },
+  {
+   "point": 16, "say": "tie each reference to a name", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Referencing assets"
+  },
+  {
+   "point": 17, "say": "2 to 4 references", "verdict": "differs",
+   "page": "ms:happywan-guide.md", "section": "Multimodal reference-to-video"
+  },
+  {
+   "point": 18, "say": "references in the film shape", "verdict": "silent",
+   "page": "ms:happywan-video-generation-api-reference.md",
+   "section": "ratio"
+  },
+  {
+   "point": 19, "say": "give each video a stated job", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Referencing assets"
+  },
+  {
+   "point": 20, "say": "test movement cheaply first", "verdict": "silent",
+   "page": "ms:happywan-guide.md", "section": "Text-to-video"
+  },
+  {
+   "point": 29, "say": "about 2.5 words a second", "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Dialogue duration and density"
+  },
+  {
+   "point": 30, "say": "state language and accent", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Languages and dialects"
+  },
+  {
+   "point": 31, "say": "do not trust a fixed seed", "verdict": "silent",
+   "page": "ms:happywan-video-generation-api-reference.md",
+   "section": "parameters"
+  },
+  {
+   "point": 32, "say": "no gore words", "verdict": "silent",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "whole page"
+  },
+  {
+   "point": 33, "say": "edit mode is not an enlarger", "verdict": "silent",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Video editing examples"
+  },
+  {
+   "point": 34, "say": "write an ending for 30 to 45 s", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Multiple shots"
+  },
+  {
+   "point": 35, "say": "no own music under a score", "verdict": "agree",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Negative prompts"
+  },
+  {
+   "point": "stage3-test", "say": "small cheap movement test first",
+   "verdict": "silent", "page": "ms:happywan-guide.md",
+   "section": "Text-to-video"
+  },
+  {
+   "point": "stage3-jobs", "say": "name each reference and its job",
+   "verdict": "agree", "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Referencing assets"
+  },
+  {
+   "point": "stage3-camera", "say": "camera from the rough version",
+   "verdict": "agree", "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Clay render"
+  },
+  {
+   "point": "stage3-face", "say": "light and face from key picture and sheet",
+   "verdict": "agree", "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "General reference"
+  },
+  {
+   "point": "stage3-clock", "say": "by the clock, each element on its own",
+   "verdict": "differs",
+   "page": "ms:happywan-video-generation-prompt-guide.md",
+   "section": "Basic storyboarding"
+  }
+ ]
+}

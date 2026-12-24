@@ -27,6 +27,11 @@
    "count": 60
   },
   {
+   "why": "replaced by Happy Wan's whole guide (5aw)",
+   "match": "^docs/benchmarks/makers/video-alibaba\\.md$",
+   "count": 1
+  },
+  {
    "why": "maker indexes and study pages: no guide to one action",
    "match": "^docs/benchmarks/",
    "count": 16

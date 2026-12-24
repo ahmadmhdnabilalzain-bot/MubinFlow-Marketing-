@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3f2aedf1d4",
+   "hash":"ad1d3b48cc",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -10,9 +10,9 @@
    [16,1,"Operations Manager"],
    [28,2,"Operating principles"],
    [52,2,"Acting alone"],
-   [86,2,"Definition of done"],
-   [91,2,"Escalate to / hand to"],
-   [100,2,"Router"]
+   [87,2,"Definition of done"],
+   [92,2,"Escalate to / hand to"],
+   [101,2,"Router"]
   ]},
   {"file":
    "g12-index.md",
@@ -339,9 +339,9 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"37a9d86032",
+   "hash":"d39577812e",
    "tags":[
-   "cost","hours","scope","price","orders","client","out-of-scope",
+   "cost","hours","price","scope","orders","client","out-of-scope",
    "owner's"
   ],"sections":[
    [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
@@ -550,7 +550,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"f2af3f4612",
+   "hash":"f664616129",
    "tags":[
    "margin","hours","cost","client","fees","monthly","cent","delivery"
   ],"sections":[
@@ -608,9 +608,9 @@
   ]},
   {"file":
    "auto-adjust-ladder.md",
-   "hash":"338d891767",
+   "hash":"3908521e4f",
    "tags":[
-   "manager","release","rung","client","date","change","owner","work"
+   "manager","release","rung","client","date","owner","change","work"
   ],"sections":[
    [1,1,"Auto-adjust ladder"],
    [9,2,"Rung 1: alone, then log"],
@@ -761,7 +761,7 @@
   ]},
   {"file":
    "utilisation-queues.md",
-   "hash":"706653026d",
+   "hash":"c07db6e1b2",
    "tags":[
    "hours","cent","work","loaded","planned","queue","capacity","person"
   ],"sections":[
@@ -825,10 +825,10 @@
   ]},
   {"file":
    "procure-to-pay.md",
-   "hash":"f9477c0027",
+   "hash":"339d72a813",
    "tags":[
-   "payment","client","invoice","request","approved","match","order",
-   "owner"
+   "approved","client","invoice","payment","request","match","needs",
+   "order"
   ],"sections":[
    [1,1,"Procure to pay: purchase approval, payables and receiva…"],
    [9,2,"Rule"],
@@ -1214,9 +1214,9 @@
   ]},
   {"file":
    "hiring-onboarding.md",
-   "hash":"1a5b6ee61d",
+   "hash":"15174a6ce2",
    "tags":[
-   "access","contracts","days","months","hire","permit","role","work"
+   "access","contracts","work","days","hire","months","permit","role"
   ],"sections":[
    [1,1,"Hiring and onboarding support"],
    [12,2,"Decide whether to hire"],
@@ -1445,17 +1445,17 @@
   ]},
   {"file":
    "vendors.md",
-   "hash":"8ff6d47257",
+   "hash":"11f3a4536b",
    "tags":[
-   "vendors","payment","brief","tool","bank","contracts","files","list"
+   "vendors","payment","brief","needed","tool","bank","contracts","files"
   ],"sections":[
    [1,1,"Vendors"],
-   [18,2,"Steps"],
-   [56,2,"Rates"],
-   [62,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [19,2,"Steps"],
+   [58,2,"Rates"],
+   [64,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Failure modes"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "watch-rules.md",
@@ -1497,9 +1497,9 @@
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"6a9a54edd2",
+   "hash":"80cc137127",
    "tags":[
-   "date","client","agents","hours","month","person","role","tools"
+   "date","agents","client","hours","month","person","role","tools"
   ],"sections":[
    [1,1,"Template: resource-confirmation"]
   ]},

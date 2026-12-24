@@ -39,7 +39,7 @@ skills/zernio/account-model.md	89	7b7298a4a76e	-	0	Set up one Zernio profile per
 skills/zernio/advanced-methods.md	95	22a0630853d4	aea0b127b60a	1	builds the integration so nothing posts twice or fails unseen
 skills/zernio/analytics.md	131	5cbc24499a70	16bff04990b8	1	reads post metrics and best hours without tripping analytics caps
 skills/zernio/captions-and-first-comment.md	85	848a65f20f55	a92e7752dc14	1	Fit captions, links and first comments to each platform
-skills/zernio/comments-api.md	212	2beb31f55ca1	-	1	Read and reply to comments and messages for ads clients
+skills/zernio/comments-api.md	212	2beb31f55ca1	860214a86b9a	2	Read and reply to comments and messages for ads clients
 skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link and fix failed connections
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
 skills/zernio/errors-and-retries.md	124	78b472395e4a	-	0	Retry failed posts safely with idempotency keys
@@ -50,7 +50,7 @@ skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, ree
 skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format
 skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	-	0	Upload media once and attach it within size limits
 skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, YouTube, Threads, X and other platforms
-skills/zernio/playbook-schedule-a-month.md	139	be0a89782a67	-	3	runs a client's scheduling month from connect to monthly note
+skills/zernio/playbook-schedule-a-month.md	139	5366a0e12330	7a825f4be3e0	4	runs a client's scheduling month from connect to monthly note
 skills/zernio/posting-request.md	101	54036937f928	-	0	Build a post request and read its resulting status
 skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
 skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps

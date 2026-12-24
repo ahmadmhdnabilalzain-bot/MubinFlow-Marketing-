@@ -362,6 +362,8 @@ Each entry: file, line as read, what it said, what it says now, why.
 
 One entry a fault. Line numbers are those before the mend.
 
+## Second half
+
 - `skills/generation-specialist/library/d35/code-rendered-video-remotion.md`
   line 1-111.
   Offered Remotion as our tool and a licence spend. Now a study-only banner:
@@ -449,3 +451,20 @@ One entry a fault. Line numbers are those before the mend.
   Pointed exact text variants to the Remotion study. Now HyperFrames.
 - `skills/generation-specialist/uae.md` line 164.
   No Emirati dress and dialect rule. Added.
+- `skills/generation-specialist/frameworks/emirates-dress-settings.md`:
+  line 56: a skyline from "a licensed photograph"; we use no stock. Now the
+  client's own photograph.
+- `skills/generation-specialist/frameworks/gulf-method-voice-calendar.md`:
+  National Day imagery and the skyline fix: "a licensed photograph". Now the
+  client's own photograph (two places).
+- `skills/generation-specialist/frameworks/gulf-method-voice-calendar.md`:
+  the voice method named no limit on Emirati dialect in an ad. Added.
+- `skills/generation-specialist/frameworks/prompt-method-2.md`:
+  Disagreements: design so no hand is in frame. Now hands shown when the
+  shot needs them, checked, hidden only after failed takes.
+- `skills/generation-specialist/frameworks/fault-causes-film.md`:
+  line 193: said the film lint never refuses the rule words, but the social
+  film scene check refuses them; both are now said
+- `skills/generation-specialist/library/d35/code-rendered-video-remotion.md`:
+  line 43: the managing director settled a Remotion licence, though we do
+  not use Remotion and a new paid tool needs the owner; now says so

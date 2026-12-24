@@ -17,7 +17,7 @@ import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 import { inBuild } from './swap.mjs';
 import { leaveOut } from './prune.mjs';
-import { madeFilms } from '../rich-media-record.mjs';
+import { motionFiles } from '../rich-media-record.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -52,7 +52,7 @@ export function siteFiles(order, concept, deps) {
     === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
     ...filed.filter((f) => !same(f)),
-    ...pictures(order, 'website-visuals'), ...madeFilms(order),
+    ...pictures(order, 'website-visuals'), ...motionFiles(order),
     ...modelOf(order)];
 }
 
