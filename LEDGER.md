@@ -5032,3 +5032,12 @@ The owner's words are in
   answer rules every piece, page, ad and message of that order, and nothing
   of ours assumes, adds or drops a language. For ads the question also tells
   him what the law says. Replaces the defaults of 4rs and 4yz.
+- **5bg** (2026-12-24) Owner, told that the first reading of the pool was not
+  finished and had been sampled only: "so you didnt audit the pool basically"
+  and "i want a full audit line by line for the pool". Rule: every file of
+  the pool (its own list, `org/knowledge-pool.json`: guides, studies,
+  standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file. Until then he is told what
+  share is read, never that the pool is audited.

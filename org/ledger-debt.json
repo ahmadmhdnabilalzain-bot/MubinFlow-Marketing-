@@ -1168,5 +1168,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bg",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Every pool file and exam read whole by a second reader, a row each;",
+   "tools/line-audit.mjs fails while a file has no row."
+  ],
+  "files": [
+   "org/knowledge-pool.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

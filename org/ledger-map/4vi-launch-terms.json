@@ -1466,5 +1466,14 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to every agent; the gates are briefed"
+ },
+ {
+  "id": "5bg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-line-audit.md"
+  ],
+  "why": "the units are listed and briefed; the check is being built"
  }
 ]
