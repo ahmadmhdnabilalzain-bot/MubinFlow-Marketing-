@@ -3,6 +3,9 @@
 Read 2026-12-11. Brief: `docs/briefs/round-12.md`. Ideas only; no code or
 prompt copied; nothing run or installed from any repository.
 
+Note (2026-12-24): we make film only with Muse Video 2 or Happy Wan, and
+some pack files named below are gone. Check the pack before acting.
+
 ## Verdicts
 
 - fujc683/seedance-2-5-flash-reference-video: CC BY 4.0 (badge only;

@@ -51,11 +51,13 @@ are checked by `tools/case-study.mjs` before a page is published.
    engagement. Done when each candidate figure has a source line.
 2. Ask for consent in writing, naming the figures. Done when the
    consent file is dated and held with the engagement.
-3. Fill the template. Done when `node tools/case-study.mjs page.md`
-   passes: every figure sourced, consent recorded, dates present,
-   other causes stated.
-4. Have the performance-lead read it against the report. Done when
-   they sign.
+3. Fill the template. Done when `tools/case-study.mjs` passes the page
+   (an agent with no shell hands it to the performance-lead for that
+   run): every figure sourced, consent recorded, dates present, other
+   causes stated.
+4. Have the performance-lead read it against the report. A page under
+   our brand is public only when the owner approves it. Done when both
+   have.
 5. Publish with the structured data of the
    [reviews and proof spec](reviews-capture-display.md): the page is
    an `Article`, never a `Review`.

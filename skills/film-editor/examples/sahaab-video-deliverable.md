@@ -87,8 +87,9 @@ The covers carry no outcome claim and no face.
 ## Rights and assets
 
 - Manifest:
-  - LIC-music-c-2027: licence; generated music bed, plan covers client
-    use; holder music-provider-a; commercial use.
+  - LIC-music-c-2027: licence; library music track, not generated
+    (no generated music until our plan covers client work);
+    holder music-provider-a; commercial use.
   - LIC-voice-ar-2027: licence; generated Arabic voice; holder
     voice-provider-a; commercial use; no person cloned.
   - REL-room-sahaab: release; the consultation room as a location; holder

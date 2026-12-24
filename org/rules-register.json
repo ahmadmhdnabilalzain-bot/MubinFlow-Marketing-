@@ -17597,7 +17597,7 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Btw the app will be \""
+    "\"Btw the app will be \\\""
    ],
    "applies": [
     "copy"
@@ -22621,6 +22621,9 @@
     "also thinking like beginners\""
    ],
    "applies": [
+    "picture",
+    "logo",
+    "seo",
     "flow"
    ],
    "check": "code",
@@ -22634,7 +22637,7 @@
     "packages/piece-make/tests/social.test.ts",
     "tools/floor-social.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4nu",
@@ -23218,7 +23221,8 @@
     "literally everything\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23278,7 +23282,8 @@
     "or opus are not wasting tokens by splitting into frames\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23299,7 +23304,10 @@
     "\"actually this way better even\""
    ],
    "applies": [
-    "picture"
+    "arabic",
+    "picture",
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -25641,8 +25649,11 @@
     "services breakdown\""
    ],
    "applies": [
+    "picture",
     "logo",
-    "card"
+    "card",
+    "seo",
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -25651,7 +25662,7 @@
     "tools/knowledge-pool.test.mjs",
     "tools/knowledge-pool.test.mjs"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4tx",
@@ -25688,6 +25699,7 @@
     "whatever\""
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "code",
@@ -25696,7 +25708,7 @@
     "tools/gen-loop-scan.test.mjs",
     "tools/gen-loop-live.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4tz",
@@ -27538,7 +27550,7 @@
    },
    "words": [
     "\"once you finish the current running tasks. we should ",
-    "finish website upgrade first. \""
+    "finish website upgrade first. \\\""
    ],
    "applies": [
     "flow"
@@ -29992,7 +30004,7 @@
     "start injecting the study of websites we did, double check ",
     "conflicts again for websites after adding them. Confirm ",
     "agents are having full access and utilizing the pool ",
-    "perfectly, then start upgrading my website \""
+    "perfectly, then start upgrading my website \\\""
    ],
    "applies": [
     "flow",

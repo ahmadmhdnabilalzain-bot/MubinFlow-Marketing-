@@ -112,8 +112,9 @@ them.
 
 ## Method by purpose
 
-- Find problems on a page: five to six users per group, repeat after the
-  fix [S18130].
+- Find problems on a page: five to six task-visitor runs per audience
+  group (we recruit nobody), repeat after the fix; [S18130] counted
+  real users.
 - Understand needs and language: the client's records; NN/g's figures
   for
   interviews are six first, up to 12 while themes appear, 20 to 30 for a

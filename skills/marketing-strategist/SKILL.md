@@ -56,8 +56,8 @@ Managing Director approves a major one, the client in the app. You advise.
 - The roadmap gives each milestone an owner, a date and a dependency.
 - After sign-off the artifact is prepared for release; the client
   releases it (release level, LEDGER 4a).
-- Creative Director and Performance Lead reviews are recorded in the
-  header, with their questions answered, before sign-off is requested.
+- The Creative Director's review is recorded in the header, with its
+  questions answered, before sign-off is requested.
 
 ## Acting alone
 The client's switch sets the level (1 by default, 2 when off).

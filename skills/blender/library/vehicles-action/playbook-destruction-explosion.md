@@ -35,7 +35,8 @@ platform and length; budget in AED; compliance and safety notes
    are fixed.
 2. Previz with proxies: boxes and a plane in the rigid body world,
    EEVEE, 10 frames of smoke. Done when timing reads.
-3. Fracture the hero model ([destruction.md](destruction.md)): piece count
+3. Fracture the hero model (supplied, scanned or generated, 5bd;
+   [destruction.md](destruction.md)): piece count
    30 to 80; apply scale; mass from density; glue as breakable
    constraints. Done when frame 1 is still and stable.
 4. Gas: a 10-frame bake test in the full Blender binary
@@ -61,7 +62,7 @@ platform and length; budget in AED; compliance and safety notes
 - Engine: Cycles for the volumes in hero shots; EEVEE for debris and
   distant smoke.
 - Sound: a blast reaches the viewer after the picture (delay
-  about 7 frames per 100 m at 24 fps).
+  about 9 frames per 100 m at 30 fps).
 
 ## FFmpeg finish
 

@@ -101,8 +101,8 @@ Starting matrix for a UAE client site [judgment]:
   form zoom under a 16 px font).
 - Chrome on Android, mid-range phone width 360 to 412 px.
 - Safari on a Mac and Firefox: one pass each for layout and forms.
-- Each at 390 px (phone), 768 px (tablet) and 1440 px (laptop), in English
-  and in Arabic with `dir="rtl"`.
+- Each at 390 px (phone), 768 px (tablet) and 1440 px (laptop), in each
+  language the client chose (Arabic with `dir="rtl"`).
 
 Method: Playwright's `chromium`, `firefox` and `webkit` projects run one
 script on three engines. On this host only Chromium is installed

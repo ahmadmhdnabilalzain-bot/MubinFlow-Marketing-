@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+You call none of the APIs below yourself and hold no Ads or Search
+Console login: ask the marketing-analyst or the client's team for the
+export, and name the route and date on each figure.
+
 ## Trigger
 
 A keyword map, content gap, competitor read or share-of-search
@@ -127,8 +131,8 @@ settings.md)).
 
 Every number carries its source, date, location and language. A claim
 a route cannot support is marked [unverified]. `check-seo-tooling.mjs`
-flags a keyword plan with one language only, no location, or volumes
-without a source.
+(run by the web-developer) flags a keyword plan with one language only,
+no location, or volumes without a source.
 
 ## Hand-off
 

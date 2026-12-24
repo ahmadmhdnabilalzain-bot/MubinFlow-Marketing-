@@ -31,8 +31,8 @@ frameworks/pricing-models.md.
 
 ### QD17-ma5 [expert]
 Q: A client wants a pure commission on sales. Answer?
-Key: Decline the pure form; offer a base from the owner's fixed price plus a
-capped tiered bonus, with the definition, window and data source locked.
+Key: Decline; no commission or bonus on top. Offer the catalogue price and
+a report on the client's own sales data.
 File: frameworks/pricing-models.md.
 
 ### QD17-ma6 [expert]

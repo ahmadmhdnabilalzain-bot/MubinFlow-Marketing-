@@ -37,9 +37,8 @@ the animatic rule in [previs and storyboard](previs-and-storyboard.md).
      Every "surprise" a client fears is visible here.
    - Gate 2, the cut: all accepted shots in one rough cut with voice
      and titles in place. One consolidated list of notes.
-   - Gate 3 only if slack allows: the fine cut; otherwise Gate 2 notes
-     are the last client change and the final is checked, not
-     re-approved.
+   - No third client gate: a piece has one free round of changes
+     (5ba). The fine cut is checked by us, not re-approved.
 4. Give the client sight without a vote. A read-only folder updated as
    shots are accepted, comments collected for the next gate. A comment
    that departs from the approved storyboard is a new order, paid first,
@@ -108,4 +107,5 @@ frame; the price of a change after Gate 1 is stated in attempts.
 
 ## Effort
 
-Thirty minutes, then a call with the client's approver.
+Thirty minutes, then the gate dates sent to the client's approver in
+the app (no calls or meetings).

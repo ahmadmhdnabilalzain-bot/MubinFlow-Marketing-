@@ -106,7 +106,7 @@
 
 ## Tiers
 - Ad spend (LEDGER 4hn), a line apart from the fees and from every
-  tier's total: AED 3,000 for the period, paid by the client to the platform.
+  package's total: AED 3,000 for the period, paid by the client to the platform.
   Keep that amount available on your card; after you Connect, we
   spend up to it, never above.
 - Package 16: AED 5,000 for the period, 16 pieces (4 static, 4 carousels,
@@ -122,13 +122,11 @@
 - Targets are aimed at and not guaranteed: unpaid reach, paid reach and
   profile visits, each from the shop's own readings, with the working shown.
   A measure with no reading yet says so and is read first.
-  what is left unspent.
 
 ## What is measured
 - From the first day: orders and the share paid in advance, which you
   already see in the store; replies to posts; subscribers added.
-- Waits for access: orders from each email waits for the email
-  platform; orders from boosted posts waits for the ad account; the
+- Waits for access: orders from boosted posts waits for the ad account; the
   site's speed for real visitors waits for the search console.
 
 ## What we advise against
@@ -155,11 +153,11 @@
   starts until you do.
 
 ## Open items
-- Collect store, email and ad-account access once the client chooses.
+- Collect store and ad-account access once the client chooses.
   Owner: `account-manager`. Due: 2026-12-15.
 
 ## Hand-off
 - `client`: read and choose, by 2026-12-13.
-- `client-onboarding`: ask for access once the client accepts.
-- `marketing-strategist`: the strategy is signed; build the roadmap on
-  the client's choice.
+- `client-onboarding`: ask for access once the client pays.
+- `marketing-strategist`: write the strategy and roadmap on the
+  client's choice.

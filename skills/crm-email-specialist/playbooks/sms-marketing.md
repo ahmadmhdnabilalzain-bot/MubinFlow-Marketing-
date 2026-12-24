@@ -49,8 +49,8 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    the telemarketing rules as covering marketing texts and social-app
    messages as well as calls, and as barring contact with a registered
    number: see its electronic marketing file. Never text a registered
-   number. How a client obtains the register's list is not settled; ask a
-   person, and do not scrape or buy numbers.
+   number. How a client obtains the register's list is not settled; the client
+   confirms it in writing. Do not scrape or buy numbers.
 8. Keep copy short and clear: sender name, offer, end date, a link on
    the client's own domain (no public shorteners, which filters flag
    [judgment]), the opt-out. Arabic text uses Unicode, so a message

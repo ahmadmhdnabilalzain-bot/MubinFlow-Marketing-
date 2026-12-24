@@ -19,7 +19,7 @@ and is ready for a client decision.
 1. Send the brief and criteria first: restate the objective, the
    audience, the one thing the work must do, and the three criteria the
    work will be judged on. Ask the client to confirm or amend them
-   before the meeting [S6312].
+   before they decide [S6312].
 2. Set the reading: we hold no meetings; send the work in the client's
    app, one clear page per route, with the decision asked in writing
    ([remote meetings](remote-meetings.md) is advice only).
@@ -36,7 +36,8 @@ and is ready for a client decision.
    route B, with these two changes?" Not "what do you think?".
 7. Handle the replies:
    - "Can you show another?": ask what the others should do that this
-     does not. If it is a new brief, it is a new order, placed first.
+     does not. An order gives two sets of concepts and no third
+     ([inside an order](../../frameworks/inside-an-order.md)).
    - "I don't like blue": ask what blue says to them; return to the
      criteria ([feedback
      translation](../../frameworks/feedback-translation.md)).
@@ -49,7 +50,7 @@ and is ready for a client decision.
 
 ## Quality gate
 
-Criteria agreed before the meeting; one recommended route; a decision
+Criteria agreed before the work is sent; one recommended route; a decision
 asked for; recap sent the same day.
 
 ## Choosing
@@ -61,7 +62,7 @@ asked for; recap sent the same day.
 | Remote, busy owner | One page in the app | Long deck loses them |
 | Early, exploratory | Sketch routes, no polish | Polish pins feedback |
 
-The trap: apologising for the work or presenting five routes to avoid a
-decision. Both hand the choice to the loudest voice.
+The trap: apologising for the work or showing more routes than the order
+gives. Both hand the choice to the loudest voice.
 
 Not legal advice; rights in creative work follow the contract.

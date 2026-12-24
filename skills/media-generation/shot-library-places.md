@@ -18,8 +18,9 @@ around real pictures.
    of the entrance or view, a slow push-in, fixed light, nothing added.
    Goes wrong: walls bend, windows multiply. Judge: straight lines
    in samples; viewer for perspective.
-3. Hands and people. Avoid. A resident or buyer is a likeness: stock
-   or consent on file. Silhouettes at a distance.
+3. Hands and people. Avoid. A resident or buyer is a likeness: a
+   generated person, or a real one with consent on file. Silhouettes at a
+   distance.
 4. The place. Ask: wide, eye level, late-afternoon side light, a locked
    camera. Real photograph only; judge against the listing's photos.
    Goes wrong: invented rooms, impossible furniture.
@@ -87,6 +88,6 @@ fails the scoring sheet's lines 9 to 11.
   client's photograph with one slow push; a text-to-video "restaurant" is a
   stranger's restaurant.
 - A service (a clinic, a home visit): people are likenesses; use silhouettes,
-  hands-free detail shots or stock with a release, and keep the claim in the
+  detail shots or a generated person, and keep the claim in the
   renderer's words.
 - Several fit: pick the shot that adds no new object to the real place.

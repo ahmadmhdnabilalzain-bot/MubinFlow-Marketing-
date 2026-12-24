@@ -1,7 +1,7 @@
 # Playbook: design and analyse an A/B test
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: a Test-lane hypothesis. Output: `experiment-plan`
 ([template](../templates/experiment-plan.md)), later the read-out.
@@ -42,9 +42,9 @@ the page under test, `performance-report` for the baseline, and
 7. Write the stopping rule: fixed end date or sample, no early
    stopping except guardrail breach; or the tool's sequential method
    with its documented limits [S19].
-8. QA the variants on phone and desktop, English and Arabic, with the
-   events firing. If a variant changes a form, open the design-system
-   form rules in [form design evidence](
+8. QA the variants on phone and desktop, in every language of the
+   page, with the events firing. If a variant changes a form, open the
+   design-system form rules in [form design evidence](
    ../frameworks/form-design-evidence.md) (section "Design-system
    form rules") and the [forms playbook](forms-and-lead-flows.md)
    first. Done when a test conversion shows in each arm.
@@ -139,7 +139,7 @@ backwards from the date the change must serve everyone.
    two weeks is labelled directional only: peak demand moves the rate
    by itself.
 8. If the test is inconclusive or negative, the old version stays,
-   whatever the launch date; say that in the plan the CEO signs.
+   whatever the launch date; say that in the plan the client signs.
 9. No lift in the forecast comes from a vendor's claim or another
    shop's case study: plan on the low end of the interval from the
    client's own test, and show the forecast as a range.

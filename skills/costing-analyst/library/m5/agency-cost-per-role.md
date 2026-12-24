@@ -18,6 +18,9 @@ that drifts. The FinOps framework calls this unit economics [S10409].
 
 Verified again 2026-12-14: the Claude rate the token budgets use,
 Fable 5.2 USD 8 in and 40 out a million, is the page's rate [S10401].
+The run figures below are at that rate, a worst-case ceiling: the
+agents run the cheaper models of `org/runtime.json`
+([agent work](../../frameworks/average-agent-work.md)).
 
 ## The model
 

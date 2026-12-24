@@ -109,8 +109,8 @@ Climb as far as the risk requires.
    stock. Shows fit, panel order and fold safety.
 4. Printed sample with finishing: the only proof of foil, emboss and
    spot UV. For a first run of a new pack, ask for one.
-5. Press check: someone attends the first sheets. Needed when colour
-   or finish is the point of the pack.
+5. Press check: the client or the printer checks the first sheets. Needed when
+   colour or finish is the point of the pack.
 
 Gate: the white mock-up gets a Claude read-back before the printed sample is
 paid for [judgment].

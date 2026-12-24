@@ -11,8 +11,9 @@ cannot record. It specifies, requests, and judges what comes back.
 or a line is unusable.
 **Inputs:** locked `rough-cut`, the spotting list from
 [effects to picture](effects-to-picture.md), the dialogue log.
-**Output:** a request sheet for a person, then a check of the
-returned files.
+**Output:** a request sheet for the client, then a check of the
+returned files. We sell no recording session and book nobody: the
+client arranges it, or the piece uses a library or generated sound.
 
 ## Decide first: library, generate, or record
 
@@ -21,15 +22,14 @@ returned files.
    event, 0.5 to 30 s, checked for music or voice sneaking in. [S6]
 3. Recorded foley: when the sound is the story (a pour, a crunch, a
    fabric rub on a hero shot) or a face is on camera and the sound
-   must match the lips and hands exactly. Recorded by the performer
-   the plan names as a supplier; that is the supplier's job and
-   nothing waits for a person's judgment.
+   must match the lips and hands exactly. Recorded by a performer
+   the client engages; no agency step waits for a person's judgment.
 4. ADR: a spoken line on camera that is unusable (noise, clipping,
    wrong word, an on-set wind gust). Re-record only if the
    [dialogue repair](repair-dialogue.md) fails.
 Done when each missing sound has a source and a reason in the pass.
 
-## The request (to the film's producer or a freelance recordist)
+## The request (to the client, or the client's own producer)
 
 For every item: id, frame range, what the picture shows, the sound
 wanted in words, close or wide, dry or roomy, the length, the
@@ -68,8 +68,8 @@ and right.
 
 ## Cost
 
-Foley and ADR are a person's paid time. Ask the producer for a quote;
-the agent does not book. A short film's foley day and an ADR session
+Foley and ADR are a person's paid time. The client asks for the
+quote; the agent books nobody. A short film's foley day and an ADR session
 are separate lines in the estimate. [judgment]
 
 ## Worked example

@@ -18,8 +18,9 @@ Verified: 2026-12-14
   page. Breadth: the header shows 3 or 4 links and 1 main action.
 - One page, one job. A service page answers: what, for whom, how much,
   how to book, why trust you.
-- URLs and labels in both languages: `/ar/` and `/en/` mirrors with
-  hreflang links to each other; one concept, one label per language.
+- URLs and labels in every chosen language: for Arabic and English,
+  `/ar/` and `/en/` mirrors with hreflang links to each other; one concept, one
+  label per language.
 - Booking, buying and paid landing pages show a full bar from 1200 px
   [S17804]; brand and experience pages may use a menu button with a
   full-screen drawer at every width. The main action stays visible.
@@ -84,8 +85,8 @@ Remove it where it costs, keep it where it protects.
 - Single page flow against multi-step: one page up to 7 fields; steps
   from 8 fields or at a branch, with a
   progress cue that shows steps left and a way back that keeps entries.
-- Language switch: a link on every page to the same page in the other
-  language, never to the home page; both URLs in `hreflang`.
+- Language switch, on a site in two languages: a link on every page to the same
+  page in the other language, never to the home page; both URLs in `hreflang`.
 
 ## Traps
 

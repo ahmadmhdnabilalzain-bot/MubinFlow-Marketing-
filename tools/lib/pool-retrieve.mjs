@@ -5,7 +5,8 @@
 // has an id (path, lines, sha) that goes on the call's pool record.
 import fs from "node:fs";
 import path from "node:path";
-import { open, loadPool, REPO, sha16, PoolRefusal } from "./knowledge-pool.mjs";
+import { open, loadPool, noteFor, REPO, sha16, PoolRefusal }
+  from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 
 const STOP = new Set(("about above after again also been being could "
@@ -275,6 +276,7 @@ function pick(scored, limit, maxChars, lead = [], per = 2, spare = 3) {
 export function passageBlock(passages) {
   if (passages.length === 0) return "";
   return ["## Passages of your service's pool for this task", "",
-    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`, p.text, ""]),
+    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`,
+      noteFor(p.path) + p.text, ""]),
   ].join("\n");
 }

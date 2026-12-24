@@ -27,7 +27,7 @@ fixes where in the script the line falls.
 1. **Level by the signer.** Pick level A, B or C by who signs the
    wording, not by the creator's fame: any regulated claim is level C.
 2. **Must-say cap of three.** A fourth must-say turns the piece into an
-   ad read; relabel it and re-quote the fee with the strategist.
+   ad read; tell the client, who books the creator, to relabel it.
 3. **Two takes of the hook** in every shoot; test one change at a
    time.
 4. **Disclosure position.** Spoken early and tagged by the platform

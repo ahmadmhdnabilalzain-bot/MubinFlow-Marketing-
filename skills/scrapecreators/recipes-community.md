@@ -63,7 +63,7 @@ line of its own captions. The 148 is a sample, not the audience.
 ## Recipe 4: crisis watch
 
 1. A rise in negative comments on the client's posts: read newest
-   comments hourly only if the client sets the budget; use the
+   comments hourly only inside the order's budget; use the
    platform's own notifications first.
 2. Escalate to the account manager and the managing director from
    `org/org.json` on defined triggers: threats, regulated claims

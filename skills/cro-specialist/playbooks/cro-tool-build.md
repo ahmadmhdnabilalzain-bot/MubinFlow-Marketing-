@@ -13,8 +13,8 @@ output. Owner rule 4gt: each step names its setting.
 
 ## Inputs
 
-The brief, pages and goals, consent method, language set (Arabic and
-English), UAE audience, traffic per week, budget.
+The brief, pages and goals, consent method, the languages the client
+chose, UAE audience, traffic per week, budget.
 
 ## Steps
 
@@ -64,12 +64,12 @@ English), UAE audience, traffic per week, budget.
 
 - Checker clean; masking mode matches the page's data.
 - Sample size, horizon and engine set before launch.
-- Arabic and English versions read separately.
+- Each language version read separately.
 - Cases: [clinic](../library/examples/cro-tooling-clinic.md),
   [shop](../library/examples/cro-tooling-shop.md),
   [gym](../library/examples/cro-tooling-gym.md).
 
 ## Hand-off
 
-Plan, settings, readout, decision and next test, to the managing
-director.
+Plan, settings, readout, decision and next test, to the
+performance-lead.

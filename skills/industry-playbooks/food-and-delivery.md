@@ -182,7 +182,7 @@ One Dubai kitchen, no dine-in. All figures are assumptions [judgment].
 - Small, AED 4,000 to 8,000: Maps and Instagram, one aggregator promo.
   At the case's AED 30 a first order, AED 6,000 buys about 200.
 - Medium, AED 12,000 to 30,000: add click-to-WhatsApp, creator visits
-  with permits, a direct-order offer, retargeting; about 400 to 800
+  with permits, a direct-order offer, retargeting; about 340 to 860
   first orders at AED 35.
 - Larger, AED 40,000 and above: multi-branch geo plans, delivery-area
   targeting, CRM and loyalty app; about 1,000 at AED 40.

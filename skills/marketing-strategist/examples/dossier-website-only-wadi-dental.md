@@ -100,7 +100,8 @@ planning values to confirm once the client answers.
 - Search presence grid: Not known: made once access is given.
 - Leaders: field dental care, mid grade, Dubai; widened: no. The
   client gave a website only, so no source can read a public account
-  for it now. Found on the web and in the maps source, with what
+  for it now. Three of five shown; a real dossier names five, or a
+  trail of twelve considered. Found on the web and in the maps source, with what
   their own pages show: Nearby chain clinic (web): online booking and
   prices on its pages; Cosmetic dental studio (web): whitening
   packages and offers on its pages; a third clinic (maps): opening

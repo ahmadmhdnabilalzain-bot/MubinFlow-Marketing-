@@ -69,7 +69,8 @@ Voice [judgment]:
 
 - A number, date or price misread in the transcript. Cause: digits
   or the model's number reading. Change: write the figure as words;
-  if already words, change the model to Multilingual v2.
+  if already words, split it or add a pronunciation dictionary entry
+  and stay on v4 (the adapter offers no Multilingual v2).
 - A word wrong in the transcript, once the sound is confirmed (the
   transcriber may be the one in error). Cause: script or voice.
   Change: rewrite that sentence: attempt 2 of the same step, never a

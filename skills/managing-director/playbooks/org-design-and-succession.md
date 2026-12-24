@@ -106,19 +106,18 @@ final dues are calculated by the finance owner.
 ## Failure modes
 
 - Titles ahead of scope; bands that drift above the market.
-- A pod structure that leaves the Arabic editor alone as one person
-  for six clients: check load per scarce role monthly.
+- One Arabic checker with no second reader for six clients: check load
+  per scarce role monthly.
 - Succession plan that names a person who is also the other cover.
 
-## Worked example: Sahaab and the Arabic-editor risk
+## Worked example: Sahaab and the Arabic-check risk
 
-Eleven people; four clients; one Arabic editor checks every Sahaab
-and Rimal piece. She resigns with a 60-day notice. Steps: name the
-cover (a freelancer already used twice), run a one-week overlap,
-document the Rimal term base, move Sahaab's check to the `arabic-check` package
-and reader panel for two cycles, with 20% sampled by the panel, then hire to
-the lead band. Cost: freelancer AED 8,000 a month against the limit in
-[lead the senior team](lead-senior-team.md); your recorded decision.
+One agent, `arabic-editor`, checks every Sahaab and Rimal piece, and its
+pass rate falls. No person is hired: no person of ours does agent work.
+Steps: name the cover (the `arabic-check` package and a second model as
+reader), document the Rimal term base, run both on Sahaab for two
+cycles, sample 20% by the reader panel. Model runs go on the cost sheet;
+your recorded decision.
 
 ## Output
 

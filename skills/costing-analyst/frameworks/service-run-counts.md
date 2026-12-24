@@ -6,8 +6,9 @@ as they stand on 2026-12-11: steps are the playbook's numbered
 steps; each is one turn; input per turn is the agent's SKILL.md, the
 playbook, the 667-token brief, the frameworks and checklists it links
 (from turn two) and what the run has already written; 3 characters a
-token; output is the named template. Fable 5.2, USD 8 in and 40 out
-per million [S1]. No 1 / 0.9 on text. Re-count a run when its
+token; output is the named template. Priced at Fable 5.2, USD 8 in
+and 40 out per million [S1], as a worst case; the agents run the models
+of `org/runtime.json`. No 1 / 0.9 on text. Re-count a run when its
 playbook changes size.
 
 ## Logo and identity: runs, USD

@@ -139,7 +139,7 @@ The monthly routine, with a done-when each:
    and Arabic. Done when each term has a relative interest and a
    direction (rising, flat, falling).
 3. Check the Meta Ad Library for five competitors and three similar
-   brands outside the UAE. Done when the repeated formats and offers
+   brands in the UAE. Done when the repeated formats and offers
    are listed.
 4. Read the public posts and hashtags by `../scrapecreators/SKILL.md`
    for each platform and note dates. Done when five recurring

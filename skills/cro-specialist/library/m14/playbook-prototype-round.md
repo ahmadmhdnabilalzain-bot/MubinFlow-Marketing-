@@ -21,7 +21,8 @@ tests](prototype-tests.md); choice of method:
 ## Steps
 
 1. Write the question and the tasks (one task per scenario).
-2. Pilot with one colleague; fix unclear tasks and dead links.
+2. Pilot with one separate blind `task-visitor` run; fix unclear
+   tasks and dead links.
 3. Plan 5 blind `task-visitor` runs per round; two rounds are better
    than one large round [judgment].
 4. Run each blind and keep its record ([usability

@@ -18,7 +18,7 @@ Columns: word; meaning; who says it (age, group); register
 expiry date; verdict (safe, only to youth, avoid).
 
 Rules:
-1. **No row without two dated links** from Gulf public use (the
+1. **No row without two dated links** from UAE public use (the
    attested-usage check wants two). A word seen once is a "watch".
 2. **Expiry is set when the row is written:** a slang row expires 6
    months after its last attested date [judgment]; a marker already

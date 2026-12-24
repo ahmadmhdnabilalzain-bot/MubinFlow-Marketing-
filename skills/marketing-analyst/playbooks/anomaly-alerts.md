@@ -189,7 +189,8 @@ lowering the threshold.
 - Alerting on cost per outcome with a handful of outcomes.
 - A rule that ignores weekday and holiday shape.
 - Alert fatigue: a team that mutes the channel after ten false alarms.
-- Treating a restated history as a new fault ([Bayan example]).
+- Treating a restated history as a new fault ([Bayan
+  Clinic](../examples/setting-change-bayan.md)).
 - Raising an alert from a lagged day.
 
 ## Choosing

@@ -69,8 +69,8 @@ re-invents.
   a script can check a JSON or CSS export against the token file
   (`tools.md`, batch pattern).
 - Index: one page at the root: what is here, how to start, who to ask.
-- Training: a 30-minute walk for each new person or agent, with one
-  exercise; track the first asset's rework.
+- Training: a written walk-through for each new person or agent, with
+  one exercise; track the first asset's rework.
 - Quarterly review: unused components out, near-duplicates merged,
   contrast re-measured, Arabic re-checked by OCR read-back, the
   shaping check and the reader panel.
@@ -86,7 +86,7 @@ re-invents.
   and the `brand_kit` build read the same file.
 - The app gives the agent `brand_kit` (a built kit from signed
   guidelines) and not Figma or Canva; the agent writes the system
-  specification and the change log; a person builds in the client's
+  specification and the change log; the client builds in its own
   tool when needed.
 
 ## Worked example (Tharwa Advisory)

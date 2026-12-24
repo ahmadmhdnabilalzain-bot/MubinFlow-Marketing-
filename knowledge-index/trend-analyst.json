@@ -264,19 +264,19 @@
   ]},
   {"file":
    "dialect-checklist.md",
-   "hash":"083384d340",
+   "hash":"d375dab6e8",
    "tags":[
-   "gulf","form","arabic","read","term","editor","audience","emirati"
+   "gulf","form","arabic","read","term","editor","emirati","dialect"
   ],"sections":[
    [1,1,"Dialect checklist"],
    [8,2,"What the sources say"],
    [18,2,"Common markers [judgment]"],
    [41,2,"The checklist"],
-   [74,2,"The reader panel for a doubtful phrase"],
-   [83,2,"Worked example"],
-   [96,2,"A worked spelling list for one term"],
-   [120,2,"Failure modes"],
-   [127,2,"Choosing"]
+   [76,2,"The reader panel for a doubtful phrase"],
+   [85,2,"Worked example"],
+   [98,2,"A worked spelling list for one term"],
+   [122,2,"Failure modes"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "fit-and-risk.md",
@@ -404,7 +404,7 @@
   ]},
   {"file":
    "rights-in-trends.md",
-   "hash":"f3a2e62047",
+   "hash":"d434de51e1",
    "tags":[
    "sound","permit","read","library","person","post","business","cleared"
   ],"sections":[
@@ -591,7 +591,7 @@
   ]},
   {"file":
    "example-culture-map-nakhla-bakehouse.md",
-   "hash":"e7d7fa2813",
+   "hash":"8df34077c0",
    "tags":[
    "arabic","emirati","groups","test","instagram","invented","january",
    "neighbourhood"
@@ -599,11 +599,11 @@
    [1,1,"Example: culture map for Nakhla Bakehouse (invented)"],
    [9,2,"Question"],
    [14,2,"Groups"],
-   [24,2,"Language and life stage"],
-   [30,2,"Codes"],
-   [39,2,"Calendar strip"],
-   [47,2,"Trends"],
-   [56,2,"Gate result"]
+   [25,2,"Language and life stage"],
+   [31,2,"Codes"],
+   [40,2,"Calendar strip"],
+   [48,2,"Trends"],
+   [57,2,"Gate result"]
   ]},
   {"file":
    "generations.md",

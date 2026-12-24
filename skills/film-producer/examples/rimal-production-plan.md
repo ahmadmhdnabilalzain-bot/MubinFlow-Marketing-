@@ -30,8 +30,8 @@
   hands are the proof; a model must not invent them.
 - Titles, price line and end card: drawn in code. Arabic lettering and
   the price are set by the renderer, never asked of a model.
-- Music bed: generated. One licensed-for-commercial-use track at a
-  fraction of the cost of a library track.
+- Music bed: one licensed library track. No generated music until the
+  music plan covers client work.
 - Steam over the cup: generated. One plate laid over filmed footage; the
   cup itself stays real.
 
@@ -51,12 +51,11 @@ Mix sheet of c0142, rows M1 to M3.
 
 ## Steps
 
-- Piece estimate: 1200000
+- Piece estimate: 400000
 - Steps:
 
 | Step id | Kind | Provider | Estimate | Request sheet |
 |---|---|---|---|---|
-| music-bed | generate | music-provider-a | 800000 | RS-c0142-music |
 | steam-plate | generate | image-provider-a | 400000 | RS-c0142-steam |
 
 ## Right size
@@ -72,9 +71,9 @@ Mix sheet of c0142, rows M1 to M3.
 - Omar, head roaster, on camera: consent. Signed consent for paid use,
   kept in the account folder. Reference: CONSENT-omar-2027.
 - The Al Quoz roastery as location: release. Layla signs the location
-  release before the shoot. Reference: Not known: Layla signs on
+  release before filming. Reference: Not known: Layla signs on
   2027-02-06.
-- Generated music bed: licence. The provider's commercial licence covers
+- Library music bed: licence. The provider's commercial licence covers
   paid use; the plan holds its terms. Reference: LIC-music-a-2027.
 - Brand typeface in the titles: licence. Desktop and web licence held by
   the client. Reference: LIC-font-rimal.
@@ -112,7 +111,7 @@ Not applicable: the founder films the shots; no shoot is booked.
     ceilings; captions planned. Raise it: none.
   - cost, 7. Evidence: estimate by line; each AED 1,000 of production
     needs 19 extra orders to pay back, at AED 53.59 an order. Raise it:
-    get the quote for the shoot day.
+    confirm the host's estimate.
   - risk, 7. Evidence: consent, release and a second shoot date listed
     with fallbacks. Raise it: name the fallback for rain on the loading
     bay.
@@ -124,7 +123,7 @@ Not applicable: the founder films the shots; no shoot is booked.
 | Item | Owner | Due |
 |---|---|---|
 | Layla signs the location release | Layla, founder | 2027-02-06 |
-| Re-score the cost line on the quote | `creative-director` | 2027-02-05 |
+| Re-score the cost line on the estimate | `creative-director` | 2027-02-05 |
 
 ## Hand-off
 
@@ -132,4 +131,4 @@ Not applicable: the founder films the shots; no shoot is booked.
 |---|---|---|
 | `social-media-manager` | Hold the Reel slot for 02-14 | 2027-02-05 |
 | `creative-director` | Re-score the cost line | 2027-02-05 |
-| `account-manager` | Tell Layla the shoot day | 2027-02-05 |
+| `account-manager` | Tell Layla the filming day | 2027-02-05 |

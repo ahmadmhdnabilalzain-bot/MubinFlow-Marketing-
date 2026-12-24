@@ -142,7 +142,7 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
   where the studies of clinics and shops in
   [studied sites](studied-sites.md) fit better.
 - **Open build, or the studio's stack**: always the open build (Motion,
-  Lenis, Three.js, Blender); the stack read is what the studio used,
+  Three.js, Blender); the stack read is what the studio used,
   not what we may use (`LEDGER.md` 4dx).
 - **Take the judgement, not the picture**: the lesson line of each entry
   is the transferable part; the accolade count is the studio's own

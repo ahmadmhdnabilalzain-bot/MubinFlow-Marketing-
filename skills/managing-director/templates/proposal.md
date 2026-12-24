@@ -79,8 +79,7 @@ totals.
 Billing date (the full amount is paid in advance, no deposit, 4qs),
 method. No payment term: nothing starts unpaid.
 Media: budget in AED a month, paid by the client direct to the platform.
-Performance element: base, bonus, trigger, cap, data source, or Not
-applicable.
+Performance element: Not applicable (no results bonus is offered).
 Price changes: only by the owner, at the changed scope.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 

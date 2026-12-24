@@ -6,8 +6,8 @@ Verified: 2026-12-06
 
 ## Trigger
 
-A `lifecycle-map` or campaign brief calls for a sequence, a one-off
-send, subject lines or message templates.
+A question about a sequence, a one-off send, subject lines or message
+templates that a client would run itself.
 
 We send no campaign or bulk email and no WhatsApp marketing for anyone;
 only an order's own service mail. This is advice for a client's own
@@ -88,7 +88,7 @@ each list, send tool.
 8. **Mobile and plain-text check.** Preview at phone width and with
    images off. Done when the message works without the hero image.
 9. **Stop rules.** Define what ends the sequence: purchase, reply,
-   unsubscribe. Done when the PM or CRM role can configure them.
+   unsubscribe. Done when the client's own tool could be set from them.
 
 ## Decision points
 

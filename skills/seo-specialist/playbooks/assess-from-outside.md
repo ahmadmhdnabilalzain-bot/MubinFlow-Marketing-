@@ -71,17 +71,15 @@ Site speed: `site_look` gives the load facts measured in a page;
 `site_speed` runs the speed test (laboratory figures and, where the
 service has them, figures from real visitors) on the client's own
 pages. Quote them as given, with what was not given left as not read;
-if the tool says it is not connected, say so. A
-channel's films: `public_read` (platform `youtube`) for the client's
-own channel, for video search presence.
-Every figure you state is one of these, as the host computed it (the
-measures: posts a week, engagement, the median and the best, each with
-its count), written with its reading in a `looked` row whose `how` is
-`measured` (the call and the day). Never do the arithmetic yourself. A
-figure with no reading behind it is not written: say "not read" and
-put what would give it in `needs`. A median of fewer than five posts
-is read with care. The client's own reach and impressions come only
-from `platform_read` on a linked platform, never from `public_read`.
+if the tool says it is not connected, say so. You have no
+`public_read`: for video search presence ask the marketing-analyst for
+the client's own channel figures.
+Every figure you state is as a tool or the analyst computed it, written
+with its reading in a `looked` row whose `how` is `measured` (the call
+and the day). Never do the arithmetic yourself. A figure with no reading
+behind it is not written: say "not read" and put what would give it in
+`needs`. The client's own reach and impressions come only from
+`platform_read` on a linked platform.
 
 ## What you look at, in this order [judgment]
 
@@ -188,7 +186,7 @@ opportunities and the fixed lines are written.
 1. Money-page probe. Search the exact title of each money page in
    quotes; a page that does not return for its own title is a
    lead for an indexing check, not proof.
-2. Rendering probe. View source, then the rendered text, for one
+2. Rendering probe. `web_fetch`, then `web_read` with render, for one
    money page; a gap is a JavaScript lead.
 3. Competitor first page. For three head terms in each language,
    record who holds the page and what type; this sets what the

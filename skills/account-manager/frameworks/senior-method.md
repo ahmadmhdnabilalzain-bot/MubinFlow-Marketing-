@@ -57,13 +57,12 @@ order is paid.
 
 1. Name the conflict in one line: who said what, and when.
 2. Rank: a signed contract and an owner rule outrank a spoken
-   instruction. A spoken instruction cannot change a price; a waiver is
-   written and dated by the person who holds the right (price: the
-   Managing Director, with the owner for terms).
+   instruction. Nobody waives a price; a change to a term is the
+   owner's, written and dated.
 3. Do what both allow: prepare the invoice at the contract rate, held.
-4. Send the decider a one-page note with options (apply the term; waive
-   once, in writing, with a trade; phase in) and a date before the
-   invoice date. Never tell the client either answer first.
+4. Send the decider a one-page note with options (apply the term; ask the
+   owner to change it) and a date before the invoice date. Never tell the client
+   either answer first.
 5. Done when one written ruling exists and the invoice matches it.
 
 ## 5. Working back from a target

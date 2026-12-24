@@ -19,7 +19,8 @@ register, and when?
 - Working parents: school-run routine; trust reviews and group
   chats [judgment].
 - Heritage-bread curious: want Emirati and Levantine breads; need an
-  Emirati voice, not a borrowed one.
+  Emirati voice, not a borrowed one: the client's own people, never a
+  generated voice or person.
 
 ## Language and life stage
 

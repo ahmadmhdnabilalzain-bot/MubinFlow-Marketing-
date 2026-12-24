@@ -85,7 +85,6 @@ an "Ad" label.
   to 150 characters; headline 27 characters [S11].
 - Minimum width 600 px, minimum height 750 px at 4:5; tolerance 3%
   [S11].
-- Primary text 50 to 150 characters; headline 27 characters [S11].
 
 ## Facebook Feed video
 
@@ -161,7 +160,7 @@ date read before acting.
    placement group (Feed, Stories and Reels) and read cost per result
    by placement before dropping one.
 4. **Creative test grid.** Test one variable per cell: hook (first 3
-   seconds), format (static or video), language (Arabic or English);
+   seconds), format (static or video), language (where the order names two);
    judge after each cell has about 50 results, not on impressions
    [judgment].
 

@@ -77,7 +77,7 @@ the test).
 [lang="ar"] { letter-spacing: 0; line-height: 1.8; text-transform: none; }
 ```
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 - WCAG 2.2 criterion 1.4.12 (AA): content must survive line height 1.5
   times the font size, paragraph spacing 2 times, letter spacing 0.12

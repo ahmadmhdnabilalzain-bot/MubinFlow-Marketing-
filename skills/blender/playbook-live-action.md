@@ -20,7 +20,7 @@ licence record.
 ## Engine today
 
 - Supported: trimmed clips, reframes (one 4K source into wide, medium
-  and close crops), eight joins, a global grade per clip and film,
+  and close crops), nine joins, a global grade per clip and film,
   picture and film layers (titles, lower thirds, logo), sound strips
   with fades and ducking, export from a delivery profile.
 - Not yet: stabilising and denoising, a grade inside a mask, skin

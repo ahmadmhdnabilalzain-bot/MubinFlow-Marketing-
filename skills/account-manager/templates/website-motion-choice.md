@@ -2,9 +2,9 @@
 
 The client's choice of motion for the website (`LEDGER.md` 4lo): static,
 3D or animated, asked after payment. The `account-manager` asks and records
-it (our own brand site carries live 3D, film and 3D made in advance); the
-order is paid. The `account-manager` asks and records it; the choice is the
-client's own and is binding. On our own site the owner chooses. Static
+it; the choice is the client's own and is binding (our own brand site
+carries live 3D, film and 3D made in advance). On our own site the owner
+chooses. Static
 means no `website-motion` is made; 3D or animated means it is.
 
 ```

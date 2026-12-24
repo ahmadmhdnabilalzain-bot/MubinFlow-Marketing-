@@ -8,15 +8,17 @@ Before a business card, appointment card or stationery set is
 designed, at step 2 of
 [find the direction](../playbooks/find-the-direction.md), and when
 comparing two card candidates. The studies live in the taste pack at
-`skills/taste/library/cards/`; its `index.md` lists all 46 and the
-ten patterns. A name in code below is a study in that directory.
+`skills/taste/library/cards/`; its `index.md` lists all 57 (46 and 11
+Dubai-made) and the ten patterns. A name in code below is a study in
+that directory.
 
 Two limits to hold in mind. First, most studied cards were made with
 the identity; you work from an identity already signed, so your idea
 is in the object, the faces and the stock, never in a new mark.
-Second, the library holds no card by a UAE studio (its index says
-so), so the Arabic rules below come from three pieces and from the
-studied UAE profiles.
+Second, the UAE cards are the Dubai-made set, all by one studio, and
+only two set Arabic (`gulf-wasl.md`,
+`gulf-national-pavilion-uae.md`); read those, the three pieces below
+and the studied UAE profiles for the Arabic rules.
 
 ## The questions a card must answer, and who answers them best
 
@@ -154,7 +156,8 @@ minimum corner radius before the files were built.
 
 - Starting a card: open the client's category and one distant one.
   Not only the nearest.
-- No UAE card in the library: take the Arabic rules from the three
-  pieces and the UAE profiles, and mark them as read from there.
+- Arabic on a UAE card: start from `gulf-wasl.md` and
+  `gulf-national-pavilion-uae.md`, then the three pieces and the UAE
+  profiles; say which you read.
 - A card that must work for both scripts: one job per side.
 - Near alternative: the card library for production only.

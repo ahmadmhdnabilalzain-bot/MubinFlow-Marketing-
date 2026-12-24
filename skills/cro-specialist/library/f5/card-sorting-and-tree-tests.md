@@ -11,7 +11,7 @@ things that exist. Not for a one-page site or under about 15 pages; read
 
 Decision rule: card sort to learn how people group things, tree test to
 prove a structure works, and never redesign a menu on opinion when 15
-participants and a free afternoon can settle it.
+task-visitor runs and a free afternoon can settle it.
 
 Map: card sorts from "Card sort"; tree tests from "Tree test"; reading
 the numbers from "Reading a tree test"; method choice from "Choosing".
@@ -74,7 +74,7 @@ tests labels and grouping only.
 
 - Card sort (open): fits a new or rebuilt site, or a catalogue of 40 or
   more items; does not fit a menu you only want to check.
-- Closed sort: fits a quick label check with 10 people; says nothing
+- Closed sort: fits a quick label check with 10 runs; says nothing
   about structures you did not offer.
 - Tree test: fits proving a menu before build or after a card sort;
   does not fit a flow with filters or search.
@@ -90,7 +90,7 @@ tests labels and grouping only.
 Optimal Workshop (card sorting, tree testing) has a free tier with
 limits; paid plans need the owner. Maze and Lyssna offer tree tests
 on paid plans: needs the owner. Free route: paper cards and a shared
-sheet, or a spreadsheet of tree tasks answered by 15 people by form.
+sheet, or a spreadsheet of tree tasks answered by 15 task-visitor runs.
 Nothing was bought. The scoring script
 [score-tree-test.mjs](../../scripts/score-tree-test.mjs) was run on
 2026-12-13 on an invented 30-response sample; the output is in the

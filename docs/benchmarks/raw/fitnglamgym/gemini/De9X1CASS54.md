@@ -5,6 +5,10 @@ https://www.instagram.com/reel/De9X1CASS54/
 Model gemini-3.6-flash; tokens in 212, out 622.
 Response id CAsba_KeD96ez7IPsfKtyAw.
 
+**Do not use this answer.** 212 tokens went in, about the size of the
+prompt alone: the model did not receive the 71 s reel, so what follows
+is invented, not seen.
+
 {
   "format_length": "Vertical 9:16 Instagram Reel, 71 seconds long.",
   "hook_first_2s": "A man in a stylish casual outfit stands on a

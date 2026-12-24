@@ -1,7 +1,8 @@
 # Film editor, wave six: index (unit M10)
 
 Verified: 2026-12-14
-[sources](../../sources.md). Each method states a rule, a starting
+
+Sources: [sources](../../sources.md). Each method states a rule, a starting
 point, when to depart, the trap and a "Choosing" part (4gx). UAE only;
 no foreign figure is used.
 

@@ -36,7 +36,7 @@ export type MarketingConceptAgentInput = {
   concepts: readonly MarketingConceptShown[];
   /** Sets of five made so far; there is no third (LEDGER 4rq). */
   setsMade: number;
-  /** The concept the client picked and the five minutes have locked
+  /** The concept the client picked and it is picked
    * (LEDGER 4rn, 4rk): changes stay within it. */
   lockedTo?: string | undefined;
   notice?: string | undefined;

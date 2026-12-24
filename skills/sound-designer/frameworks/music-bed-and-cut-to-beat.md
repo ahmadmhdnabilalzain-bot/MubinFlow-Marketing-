@@ -5,9 +5,9 @@ Verified: 2026-12-21
 Read when a short ad needs a music bed made or chosen, when a cut
 must follow a beat, or when a bed must be fitted to a new length. It
 extends [beat grid and sync](beat-grid-and-sync.md) (frame arithmetic,
-finding a grid) and [music direction](../../video-editing/music-
-direction.md) (genre, motifs, rights). Lines carry ids (`MUS1`).
-Numbers assume 30 fps. [judgment]
+finding a grid) and [music direction](../../video-editing/music-direction.md)
+(genre, motifs, rights). Lines carry ids (`MUS1`). Numbers assume 30 fps.
+[judgment]
 
 ## Pick the tempo before the track
 
@@ -78,9 +78,9 @@ Numbers assume 30 fps. [judgment]
 - MUS19. Make a variant: a 15 s cut-down uses the same bed, the same
   tempo and the same last bar as the 30 s master. A cut-down on a new
   track is a different piece.
-- MUS20. Check the cut by listening to the join in isolation: solo
-  the bed 2 s either side. A click, a pitch jump or a rhythm stumble
-  is a fault.
+- MUS20. Check the join alone: cut the
+  bed 2 s either side and give it to the listening tool. A click, a pitch jump
+  or a rhythm stumble is a fault.
 
 ## UAE taste and timing [judgment]
 

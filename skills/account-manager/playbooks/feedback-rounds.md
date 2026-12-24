@@ -2,7 +2,7 @@
 
 ## Trigger
 
-A client reacts to a deliverable in any form: comments, a call, a voice note, an
+A client reacts to a deliverable in any form: comments, a voice note, an
 edited file, or silence past the approval service level.
 
 ## Inputs
@@ -10,8 +10,10 @@ edited file, or silence past the approval service level.
 Artifact ids consumed: the deliverable under review (its Open items),
 `client-brief` (Brand and assets), `creative-direction`, `brand-guidelines`.
 
-The deliverable version, the brief and the approved earlier decisions, the two
-rounds in the scope, all feedback received from every client
+The deliverable version, the brief and the approved earlier decisions, the
+rounds
+in scope (one social, two website or logo), all feedback received from every
+client
 contact, the stakeholder map.
 
 ## Steps
@@ -47,7 +49,8 @@ contact, the stakeholder map.
 
 - Round count: one round of changes on each social piece (5ba), two on a
   website or
-  logo (4qr), on clear, workable feedback; a third is refused plainly. State
+  logo (4qr), on clear, workable feedback; a further one is refused plainly.
+  State
   it once, kindly, before starting. No price is quoted.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
   the brief, ask whether the brief changed. Offer a one-variant test where data
@@ -133,7 +136,8 @@ approval or next-round note goes on the artifact's header.
 
 - Relaying feedback word for word. Detect: the specialist asks "what do they
   mean?". Fix: step 3.
-- Endless rounds. Detect: a second round with no new order. Fix: count aloud
+- Endless rounds. Detect: a round past the limit with no new order. Fix: count
+  aloud
   and in writing.
 - Death by committee. Detect: contradictory comments from several people. Fix:
   step 2.

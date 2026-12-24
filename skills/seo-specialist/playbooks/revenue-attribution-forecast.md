@@ -22,7 +22,7 @@ visibility; never revenue claimed from sessions alone.
 
 1. List the conversion events: form sent, call click, WhatsApp click,
    booking, checkout. Mark the ones that matter as key events in GA4.
-   [S135] Test each yourself. Done when a test lead appears in GA4 and
+   [S135] The client's team tests each. Done when a test lead appears in GA4 and
    in the CRM.
 2. A WhatsApp click is an intent signal, not a lead; count the lead when
    a conversation starts and a person logs it. Say so in the report.
@@ -66,7 +66,7 @@ Looker Studio (a free dashboard tool) connects to Search Console through
 two tables: Site Impression (by property) and URL Impression (by page);
 they aggregate differently, so keep them in separate data sources and do
 not add them. [S134] Anonymised queries do not appear in query rows. [S134]
-Spec (the agent writes it; a person builds or the app's dashboard
+Spec (you write it; the client's team builds it, or the app's dashboard
 holds it):
 - Row 1: leads, qualified leads, revenue by month, organic only.
 - Row 2: non-brand clicks and impressions (Search Console), by
@@ -116,11 +116,11 @@ and the leading indicators that would tell which one is happening.
 ## Tools and how this agent gets the result
 
 - Search Console and GA4: read through `platform_read` where the client
-  linked them; otherwise a person exports. [tools](../tools.md)
-- CRM and call logs: the client's export or a person's entry; the
-  agent does not log into the CRM.
-- Looker Studio: a person with a Google account builds or edits it from
-  the spec; the agent cannot open it. The agent can produce the same
+  linked them; otherwise the client's team exports. [tools](../tools.md)
+- CRM and call logs: the client's export or its team's entry; you do not
+  log into the CRM.
+- Looker Studio: the client's team builds or edits it from the spec; you
+  cannot open it. The agent can produce the same
   tables as a sheet or an artifact.
 - Imports into GA4 (Measurement Protocol, event import): prepared by the analyst
   or developer; sending is a change to the client's live analytics, so it is

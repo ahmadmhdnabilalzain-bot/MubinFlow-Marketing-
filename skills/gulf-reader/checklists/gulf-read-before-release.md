@@ -18,10 +18,11 @@ this on each launch set, then return the usual
       الله); any dialect line the client asked for fits an Emirati ear,
       and a
       word that is wrong for one reader group is flagged.
-- [ ] Every reply set, greeting and holding line is present in
-      Arabic. A missing surface is a finding, not a note.
-- [ ] The Arabic holding line has passed the automated reader panel
-      (4er) before release; if it has not, say "do not release".
+- [ ] Where the client chose Arabic, every reply set, greeting and
+      holding line is present in it. A missing surface is a finding.
+- [ ] The Arabic holding line has passed the Arabic gate with its
+      Opus second check (4me, 4mn) before release; the reader panel
+      alone passes nothing. If it has not, say "do not release".
 - [ ] You state what you could not confirm; the attested-usage sheet
       ([check](../frameworks/attested-usage.md)) is filed, and no one
       tells the client a native speaker or a person checked it; the

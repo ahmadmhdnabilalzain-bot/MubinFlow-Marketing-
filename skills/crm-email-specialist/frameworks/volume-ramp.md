@@ -56,7 +56,7 @@ One signal alone is noise; read at least two per provider. Gmail's
 Postmaster data covers the day before, so it cannot steer a batch
 inside the same day: it steers the next day's step [S113].
 
-- Gmail: Postmaster Tools spam rate, domain and IP reputation, read
+- Gmail: Postmaster Tools spam rate and compliance status, read
   each morning; inside the day use seed placement (inbox or tab) and
   the platform's deferral count for gmail.com [S1][S113]. Lines:
   under 0.10 per cent, never 0.30 per cent [S1][S2].

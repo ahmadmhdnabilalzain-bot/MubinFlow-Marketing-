@@ -108,7 +108,7 @@ describes Sequential (strokes one after another), Concurrent
 (together) and Additive (shared strokes assumed) [S54].
 
 - A drawn-on underline: FRAMES time mode with `length` set to the
-  frames you want (12 frames at 25 fps is under half a second).
+  frames you want (12 frames at 30 fps is under half a second).
   [judgment]
 - Reveal by percentage: PERCENTAGE mode and keyframe
   `percentage_factor` from 0 to 1 for an eased draw.

@@ -147,13 +147,13 @@ first-bad-day on a chart of clicks by segment.
    date; (d) links. Say the test for each. For an update the test is:
    did the drop start on its start date, and did the pages outside the
    segment move too? If not, it ranks below the release.
-3. Confirm with one test, not an opinion: live-fetch five affected URLs
-   and run URL Inspection. Compare the live robots meta and header, the
-   user-declared canonical with the Google-selected canonical, and the
-   hreflang set. A `noindex` that the page source should not carry, a
-   canonical pointing at another folder, or a set missing its return is
-   the cause. Method: the test must be able to fail; name what you
-   would see if the cause were wrong.
+3. Confirm with one test, not an opinion: `web_fetch` five affected URLs and
+   have the client's team run URL Inspection. Compare the live robots meta and
+   header, the user-declared canonical with the Google-selected canonical, and
+   the hreflang set. A `noindex` that the page source should not carry, a
+   canonical pointing at another folder, or a set missing its return is the
+   cause. Method: the test must be able to fail; name what you would see if the
+   cause were wrong.
 4. Fix one class of thing, log the date, change nothing else. Where a
    release is the cause and a freeze is coming, the fastest safe route
    is to roll the release back, then fix forward after the freeze.
