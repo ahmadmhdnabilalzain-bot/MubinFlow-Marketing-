@@ -19,3 +19,6 @@
 - `evals/social-media-manager/rubric-cu.md` line 21: offered real replies without saying who sends them (4uo)
 - `evals/social-media-manager/rubric-stretch.md` line 177: had a person re-letter a clip; no step waits for a person
 - `evals/social-media-manager/rubric.md` line 145: had the agent phone the client; nobody of ours calls people
+- `evals/sound-designer/questions-bar.md` line 103: gave the DAW work to "a person"; the pack says the client's engineer
+- `evals/sound-designer/rubric-bar.md` line 74: gave DAW work to "a person"; the pack says the client's engineer
+- `evals/sound-designer/rubric-bar.md` line 114: had the account manager direct a session; the pack says client

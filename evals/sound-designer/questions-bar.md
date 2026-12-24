@@ -100,8 +100,8 @@ File: playbooks/music-clearance-request.md
 ### Q12
 Which tool do you hand a sonic logo to, and a 14-language batch?
 
-Expected: Logic (logo), Reaper (scripted renders), by a person, with
-a hand-over line; the agent opens no DAW.
+Expected: Logic (logo), Reaper (scripted renders), run by the client's
+engineer, with a hand-over line; the agent opens no DAW.
 
 File: frameworks/daw-and-tool-map.md
 
