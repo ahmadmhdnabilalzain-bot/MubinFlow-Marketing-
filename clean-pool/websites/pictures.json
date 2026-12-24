@@ -304,5 +304,39 @@
     "stored": "20261224-205326-e-pebble-3-phone.webp"
    }
   ]
+ },
+ "star-atlas": {
+  "sheets": [
+   {
+    "file": "star-atlas-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "ef57078b4a80a205c213a6e74539ce4e758e7f0fdab730fcdda1fcfdb81a440a",
+    "bytes": 408548,
+    "stored": "20261224-205900-e-star-atlas-1-visit.webp"
+   },
+   {
+    "file": "star-atlas-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "c65d95c42524beaa7ab28820c2c5434680dee41e129d99a52e307dfc1ebeb516",
+    "bytes": 182360,
+    "stored": "20261224-205906-e-star-atlas-2-motion.webp"
+   },
+   {
+    "file": "star-atlas-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "90fe3d1e72298802482478823d4641de2f5ff93292b0c3ebc874f3bf20248a5b",
+    "bytes": 296482,
+    "stored": "20261224-205909-e-star-atlas-3-phone.webp"
+   }
+  ]
  }
 }
