@@ -72,16 +72,17 @@ Light field on the canvas, glass in CSS:
 .g2 { transform: translate3d(-34px,-30px,-60px) rotateY(-14deg); }
 ```
 
-Glows are additive planes with a radial-gradient texture at opacity
-0.55; flat emissive spheres looked like discs. Blur needs content
+Code draws no glow or light field (5bc): the light behind the glass is
+a generated or rendered picture. Blur needs content
 behind it: keep the canvas moving. Phone: one stack, blur 14 px.
 
 ## 5. Clay stills (Teenage Engineering), demo 15
 
 Render the stills offline (`media_render`): matte `MeshStandardMaterial`
 (`#efeee9`, roughness 0.88), environment 0.45, key 2.8, black ground,
-no floor mirror. Ship six 640 px jpg files in a strict CSS grid with
-lower-case mono labels. No WebGL on the page, so the page costs
+no floor mirror. Ship six 640 px jpg files in a CSS grid with one
+lead picture larger (no rows of equal cards) and lower-case mono labels. No
+WebGL on the page, so the page costs
 images only. Desktop: size each image to `(100svh - 168px) / 2` with
 `object-fit: contain`, so all six tiles fit one 1440x900 viewport.
 Phone: two columns.

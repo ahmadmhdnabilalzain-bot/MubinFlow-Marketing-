@@ -208,7 +208,7 @@
   ]},
   {"file":
    "ga4-bigquery-and-api.md",
-   "hash":"bd8adb9751",
+   "hash":"fe2242515d",
    "tags":[
    "events","export","daily","link","property","hourly","limits","users"
   ],"sections":[
@@ -216,17 +216,17 @@
    [11,2,"Map"],
    [17,2,"Export types at a glance, read 2026-12-14 [S37005][S370…"],
    [46,2,"Why link"],
-   [58,2,"The link"],
-   [75,2,"Export types and limits"],
-   [94,2,"What the export lacks"],
-   [106,2,"Schema habits"],
-   [123,2,"Query patterns"],
-   [137,2,"Measurement Protocol"],
-   [159,2,"Failure modes"],
-   [168,2,"Read again on 2026-12-14"],
-   [183,2,"Choosing"],
-   [197,2,"Traps"],
-   [205,2,"Data API quotas, read 2026-12-14"]
+   [59,2,"The link"],
+   [76,2,"Export types and limits"],
+   [95,2,"What the export lacks"],
+   [107,2,"Schema habits"],
+   [124,2,"Query patterns"],
+   [138,2,"Measurement Protocol"],
+   [160,2,"Failure modes"],
+   [169,2,"Read again on 2026-12-14"],
+   [184,2,"Choosing"],
+   [198,2,"Traps"],
+   [206,2,"Data API quotas, read 2026-12-14"]
   ]},
   {"file":
    "ga4-conversions-audiences.md",
@@ -296,19 +296,19 @@
   ]},
   {"file":
    "ga4-property-setup.md",
-   "hash":"0b47887053",
+   "hash":"8d905d2943",
    "tags":[
    "form","event","data","filters","property","pages","stream","s4103"
   ],"sections":[
    [1,1,"GA4 property and data stream set-up"],
    [11,2,"Map"],
    [17,2,"Account, property, roles"],
-   [40,2,"Web stream and enhanced measurement"],
-   [81,2,"Session timeout and engaged sessions"],
-   [95,2,"Internal, developer and hostname filters"],
-   [115,2,"Cross-domain and referral exclusion"],
-   [133,2,"Failure modes"],
-   [144,2,"Choosing"]
+   [41,2,"Web stream and enhanced measurement"],
+   [82,2,"Session timeout and engaged sessions"],
+   [96,2,"Internal, developer and hostname filters"],
+   [116,2,"Cross-domain and referral exclusion"],
+   [134,2,"Failure modes"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "ga4-recommended-events.md",
@@ -411,10 +411,10 @@
   ]},
   {"file":
    "gtm-server-side.md",
-   "hash":"1665f97f29",
+   "hash":"56724c33db",
    "tags":[
    "server","event","client","tagging","preview","container","google",
-   "bill"
+   "cloud"
   ],"sections":[
    [1,1,"GTM server container: when, how and what it costs"],
    [12,2,"Map"],
@@ -432,10 +432,10 @@
   ]},
   {"file":
    "gtm-web-container.md",
-   "hash":"16d02ffd8b",
+   "hash":"fbefb0d150",
    "tags":[
-   "event","page","triggers","google","container","judgment","tags",
-   "versions"
+   "event","page","triggers","google","judgment","tags","versions",
+   "workspace"
   ],"sections":[
    [1,1,"GTM web container: structure, triggers, variables, rele…"],
    [9,2,"Map"],
@@ -606,16 +606,16 @@
   ]},
   {"file":
    "offline-events-to-ga4.md",
-   "hash":"2eb654fbe4",
+   "hash":"969c4185ac",
    "tags":[
-   "events","upload","hours","session","time","conversion","data","days"
+   "events","upload","hours","session","send","time","conversion","data"
   ],"sections":[
    [1,1,"Offline events from a CRM into GA4"],
    [12,2,"Two routes"],
-   [61,2,"Method"],
-   [80,2,"What goes wrong"],
-   [117,2,"Choosing"],
-   [134,2,"Traps"]
+   [62,2,"Method"],
+   [81,2,"What goes wrong"],
+   [118,2,"Choosing"],
+   [135,2,"Traps"]
   ]},
   {"file":
    "panel-traffic-estimates.md",
@@ -662,7 +662,7 @@
   ]},
   {"file":
    "reading-test-data.md",
-   "hash":"945dc654ab",
+   "hash":"2bf1235078",
    "tags":[
    "first","percent","test","split","reading","result","arms","metrics"
   ],"sections":[
@@ -672,9 +672,9 @@
    [40,2,"Arms that reached unequal audiences"],
    [77,2,"Metrics that disagree"],
    [97,2,"Replications and the winner's curse"],
-   [146,2,"Split data"],
-   [176,2,"Choosing"],
-   [189,2,"Failure modes"]
+   [147,2,"Split data"],
+   [177,2,"Choosing"],
+   [190,2,"Failure modes"]
   ]},
   {"file":
    "reconciling-reports.md",
@@ -693,7 +693,7 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"1e18345ac2",
+   "hash":"6005229487",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
    "client"
@@ -704,8 +704,8 @@
    [38,2,"Before install, ask"],
    [48,2,"When it is wrong to use"],
    [56,2,"Clarity settings, read 2026-12-14"],
-   [89,2,"Choosing"],
-   [108,2,"Traps"]
+   [90,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "reporting-cadence.md",
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "small-sample-decisions.md",
-   "hash":"729dae3de4",
+   "hash":"cc01dd691a",
    "tags":[
    "test","rule","stopping","percent","counts","interval","leads",
    "change"
@@ -756,11 +756,11 @@
    [13,2,"Map"],
    [22,2,"Can we stop or call it"],
    [58,2,"Worded verdicts"],
-   [85,2,"Sizing and the test that cannot be sized"],
-   [108,2,"Noise in counts and ratios"],
-   [120,3,"Automatic rules fire on noise"],
-   [149,2,"Choosing"],
-   [162,2,"Failure modes"]
+   [86,2,"Sizing and the test that cannot be sized"],
+   [109,2,"Noise in counts and ratios"],
+   [121,3,"Automatic rules fire on noise"],
+   [150,2,"Choosing"],
+   [163,2,"Failure modes"]
   ]},
   {"file":
    "sources.md",
@@ -1306,7 +1306,7 @@
   ]},
   {"file":
    "tracking-build-cafe.md",
-   "hash":"76218ce9d6",
+   "hash":"72c367bba2",
    "tags":[
    "book","mode","order","true","click","consent","false","link"
   ],"sections":[
@@ -1372,21 +1372,20 @@
  {"dir":"playbooks","files":[
   {"file":
    "gtm-ga4-build.md",
-   "hash":"245dc0e3f7",
+   "hash":"4049a5ad41",
    "tags":[
-   "event","done","client","data","consent","booking","property",
-   "testing"
+   "event","done","client","data","consent","booking","property","steps"
   ],"sections":[
    [1,1,"Playbook: GA4 and GTM build, brief to hand-in"],
    [6,2,"Trigger"],
-   [14,2,"Inputs"],
-   [23,2,"Steps"],
-   [79,2,"Hand-in"],
-   [90,2,"Quality gate"],
-   [105,2,"Settings this playbook sets, read 2026-12-14"],
-   [125,2,"Choosing"],
-   [137,2,"Departure rules"],
-   [149,2,"Failure modes"]
+   [15,2,"Inputs"],
+   [24,2,"Steps"],
+   [81,2,"Hand-in"],
+   [92,2,"Quality gate"],
+   [107,2,"Settings this playbook sets, read 2026-12-14"],
+   [127,2,"Choosing"],
+   [139,2,"Departure rules"],
+   [151,2,"Failure modes"]
   ]}
  ]}
 ]}

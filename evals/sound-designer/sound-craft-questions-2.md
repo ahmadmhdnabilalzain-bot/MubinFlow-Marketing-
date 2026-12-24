@@ -154,7 +154,8 @@ File: library/sound-craft/music-sources.md
 ### Q43 (selection)
 A sonic logo: a free CC BY track, or a commissioned cue?
 
-Expected: commission (or generate, once the plan covering client work is
+Expected: a cue the client commissions (or generate, once the plan covering
+client work is
 in place): a free track is available to anyone and exclusivity matters;
 CC BY fits a bed with a credit line.
 

@@ -33,10 +33,9 @@ restyle or code. A wireframe here is a structure note, not a design.
 2. Sketch the section order as a one-line list: question each
    section answers, its single job, owner.
 3. Draw low-fidelity wireframes: boxes, labels, real copy where it
-   matters (the headline, button, price, error). Tools: the client's
-   Figma if the designer shares it; otherwise a table or a plain
-   markdown block; paper photo is acceptable. Done when a developer
-   could build without asking where the button goes.
+   matters (the headline, button, price, error). Tools: a table or a
+   plain markdown block. Done when a developer could build without
+   asking where the button goes.
 4. Draw three widths: 360 (phone), 768 (tablet), 1280 (desktop);
    phone first. State which blocks stack, hide or reorder; nothing
    essential hides on a phone.
@@ -128,8 +127,8 @@ Verified: 2026-12-14 (sizes and contrast; see below).
 
 - Primary button and form fields on phone: 48 px or more; they carry the
   conversion.
-- Footer links, inline links and dense toolbars: not below 24 px, with
-  spacing; say which standard level is met.
+- Footer links and dense toolbars on a phone: 44 px or more, with
+  spacing; only a link inside a running sentence may be smaller.
 - Client in a regulated sector or with a public-sector buyer: name the
   level in the spec; the compliance pack holds any legal position, and
   no claim of compliance is made here.

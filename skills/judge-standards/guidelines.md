@@ -185,8 +185,9 @@ sector.
 - nav-shop-tools-header: A search field, an account link and a cart control
   with an item count stay in the header on every screen, so buying is never
   more than two taps away.
-- nav-family-helper: The top menu lists no more than seven product families,
-  with search and a cart control always visible.
+- nav-family-helper: The top menu has three or four links, with any further
+  product families behind a menu button, with search and a cart control always
+  visible.
 - content-cost-shipping-faq: Price and delivery terms, or the order-by date,
   are stated in a visible strip, block or FAQ before the visitor reaches
   checkout.
@@ -284,8 +285,9 @@ sector.
 - nav-phone-pinned-action: The phone menu opens as a clear list with the
   sign-up or start action pinned at its foot, and the sign-in link is in the
   same list.
-- imagery-working-product: The product is shown on the page as a calculator,
-  card, form or interface drawing, real enough to understand without reading.
+- imagery-working-product: The product is shown on the page as a working
+  calculator or form, or a supplied card or screen capture, real enough to
+  understand without reading.
 - content-money-job-line: The first screen states the money job in one line
   (send, accept, save or insure) with one primary action beside a quieter
   second action.
@@ -467,8 +469,8 @@ sector.
   readable.
 - arch-one-family: Type comes from one calm family or superfamily, kept light
   and small, so the pictures carry the scale of the page.
-- arch-short-menu: The top menu is short, with no more than six entries
-  besides search.
+- arch-short-menu: The top menu is short, with three or four links besides
+  search.
 - arch-phone-panel: The phone menu opens from one icon or word and lists the
   main entries.
 - arch-lcp-two: Largest paint is 2.5 s or less on desktop and on the phone
@@ -560,7 +562,7 @@ sector.
 
 - software-product-in-first-screen: The first screen shows the real product
   with believable sample content, cropped so it still reads on a phone, or a
-  drawn mechanism with figures on it.
+  generated or supplied picture of the mechanism with real figures set on it.
 - software-working-action: The first action does some work: a labelled field,
   a prompt box with example chips, or the sign-in the buyer already uses, not
   only a bare button.

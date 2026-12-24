@@ -24,8 +24,8 @@ what you deliver before any visual design.
 Input: Sahaab's booking page design is a desktop-first picture: sticky
 header, sticky banner, cookie bar, a 1.9 MB hero, a carousel that
 auto-advances, text over the hero image, Arabic "to follow". Task:
-list what you fix in the design before development starts and how a
-person verifies it.
+list what you fix in the design before development starts and how it is
+verified.
 
 ## Scenario B4: brand colour fails; icons needed
 

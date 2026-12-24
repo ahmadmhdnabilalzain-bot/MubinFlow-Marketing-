@@ -17,7 +17,9 @@ program can do, pitfalls.
   workspaces, tags, triggers, variables, folders, clients, container
   versions, environments and permissions; it has quotas. [S62] An
   agent may create a workspace and a version; publishing is a Tier 2
-  action under [auto-fix limits](frameworks/auto-fix-limits.md).
+  action under [auto-fix limits](frameworks/auto-fix-limits.md), on our own
+  site; on
+  a client's, the client publishes (4rz).
 - API quota, read 2026-12-14: 10,000 requests per project per day and
   0.25 queries per second per project; an over-quota call returns 403.
   Batch a container change into one workspace, and back off on 403
@@ -89,6 +91,11 @@ program can do, pitfalls.
   production. [unverified]
 
 ## WordPress
+
+These commands run on our own site or a copy the client gives us, never
+on a client's live site (4rz); the same holds for Shopify below.
+
+
 
 - Admin plus WP-CLI: `wp core update`, `wp plugin update --all
   --dry-run`, `wp db export`, `wp search-replace --dry-run`. [S24][S25]
@@ -204,8 +211,9 @@ fetch, and artifacts.
 ### Lottie, dotLottie, Rive, CSS and View Transitions
 - Use: motion at small weight; Rive adds a runtime to weigh. [S204]
   [S205][S193]
-- Agent: writes the motion spec and weight cap; a motion designer
-  makes the file; the agent checks load effect with `site_speed`.
+- Agent: writes the motion spec and weight cap; the file is supplied
+  by the client or made as film by the film models; the agent checks load effect
+  with `site_speed`.
 
 ### Heatmaps and session recordings (Microsoft Clarity and similar)
 - Use: where clicks, scrolls and rage clicks fall; recordings of

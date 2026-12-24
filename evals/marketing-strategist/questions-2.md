@@ -152,8 +152,8 @@ File: frameworks/offline-and-earned-media.md
 
 ### Q31: How do you read radio and press plans?
 Expected: Choose stations by audience language; three hearings a week;
-  press needs a news angle; separate Arabic and English releases; the
-  client contacts journalists.
+  press needs a news angle; one release per chosen language; the client
+  contacts journalists.
 File: frameworks/offline-and-earned-media.md
 
 ### Q32: How many qualified leads must a AED 20,000 event deliver at an

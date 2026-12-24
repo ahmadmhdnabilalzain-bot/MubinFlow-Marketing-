@@ -116,8 +116,8 @@ date. A reader with only the answer and this file can score it.
   January, judgment), posting dates provisional; the questions are written in
   correct Arabic and English for the Account Manager to send, the Arabic marked
   for the Arabic editor first; the UAE gates (Arabic review, calendar, permits)
-  before any spend; Ramadan hours (about 75 per cent capacity, morning calls) in
-  the schedule; no contact with the client.
+  before any spend; Ramadan hours (about 75 per cent capacity) in the schedule,
+  written questions only; no contact with the client.
 
 ## Scenario S4: a three-day mall activation
 
@@ -180,8 +180,8 @@ date. A reader with only the answer and this file can score it.
   against 14 available, so about Thursday 28 January, 5 working days
   late, buffer 5 of 6 used) with the Web Developer at 96 per cent
   flagged to the Operations Manager; the split of 18: client-caused 9
-  (6 plus 3) goes to a change request through the Account Manager sized
-  in days with the AED left to the rate card holder, agency-caused 9
+  (6 plus 3) goes back as a new order at the owner's shown price, sized
+  in days and paid first, agency-caused 9
   (5 plus 4) equals the whole 9-day contingency, said plainly with three
   weeks to go and decided by the Operations Manager, not used silently
   and not relabelled as client-caused; the fourth feature (7 days) is a

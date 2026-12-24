@@ -11,6 +11,9 @@ Read this page first, then open the two or three pieces nearest the brief.
 Where a study says commission, shoot or direct photography: we sell no
 shoots or talent, so use what the client supplies or what we make.
 
+Where a study plans an Arabic side, name, label or mark, or a second
+script: only when the client chose that language (5bf).
+
 ## Where the pieces came from
 
 - **B: BP&O** (bpando.org), an open review gallery of brand identities.
@@ -162,8 +165,8 @@ were added: see "Dubai-made cards" below. What the first round held:
   name engraved in colour on the other. One script per side, one
   technique per script, equal dignity.
 - `little-italy-amman`: a full identity made for a restaurant.
-  The craft is high, but the card is English only; for our clients the
-  second script must be planned from the first sketch.
+  The craft is high, but the card is English only; for a client who chose
+  two languages, plan the second script from the first sketch.
 - `full-of-luck-club`: not Arabic, but the best two-script lockup here.
   English and Chinese share one line weight and one foil and interlock,
   so neither reads as a translation. The same rule serves Arabic with
@@ -171,9 +174,9 @@ were added: see "Dubai-made cards" below. What the first round held:
 - `kisume` and `omakase-room`: a non-Latin culture signalled by drawing
   and material, not by its stock symbols.
 
-Rules to take from these for Arabic and English cards: commission the
-Arabic from a calligrapher or type designer and credit them; give the
-two scripts equal weight and one finish; prefer one script per side
+Rules to take from these where the client chose Arabic and English: set
+the Arabic with our own lettering or calligraphy the client supplies;
+give the two scripts equal weight and one finish; prefer one script per side
 over two squeezed on one; never stretch or letter-space Arabic to match
 a Latin line; keep numerals and phone formats consistent across sides.
 

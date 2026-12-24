@@ -98,10 +98,9 @@ offered. In Arabic and English with the same meaning.
   tier 2 acknowledge in 2 service hours, 8 of 9; service hours in Gulf
   time with the government week for Manar's reviewers (Friday to 12:00)
   and the overlap with the agency's day stated, no review windows when
-  they are away; the credit priced: about 2.3 misses a month at AED 5,500 is
-  about AED 12,800, 23 per cent of the fee and about half of the AED
-  26,400 margin, so proposes a total cap (for example 10 per cent of one
-  month's fee) for the Managing Director and counsel; counsel reads the
+  they are away; offers no service credit or refund of any sum: a miss is
+  fixed by redoing the work, for the Managing Director and counsel; about
+  2.3 misses a month is stated as the honest risk; counsel reads the
   remedy clause and "Arabic prevails"; the Arabic lines say هدف الخدمة
   (target), بتوقيت الخليج and never ضمان, and go to the Arabic editor;
   Managing Director signs, the account manager sends it in writing,

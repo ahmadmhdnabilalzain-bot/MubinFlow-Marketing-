@@ -80,8 +80,8 @@ clutter and, if unverifiable, risk.
   cited above: the Norton SSL seal led, followed by three trust seals;
   several SSL seals scored low; a homemade seal with no issuer beat all
   SSL seals except Norton [S15708]. Reading: recognisable brand first;
-  after that any visual seal beats none. It measures perceived trust
-  in a survey, not conversion [S15708][judgment].
+  we never draw a seal with no issuer. It measures perceived trust in a
+  survey, not conversion [S15708][judgment].
 - Users judge security by how the page looks. The card fields feel safer
   when visually set apart (border, background, a seal or padlock inside
   the box); the style must be unique to the card section, or it reads as

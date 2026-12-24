@@ -16,8 +16,9 @@ Verified: 2026-12-13. Method files:
 interactive menu, or a competitor's site is the bar.
 **Inputs**: dish list with prices in AED, allergen and dietary text
 signed by the venue, the venue's own photographs, opening hours,
-booking or order channel, Arabic and English copy, brand files.
-**Output**: a bilingual site in the `landing-page-build`, the staged
+booking or order channel, copy in the chosen languages, brand files.
+**Output**: a site in the chosen languages in the `landing-page-build`, the
+staged
 ledger, the QA report with the gate below.
 
 ## Steps

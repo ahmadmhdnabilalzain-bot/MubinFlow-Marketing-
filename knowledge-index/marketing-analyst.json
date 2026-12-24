@@ -273,9 +273,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"5e8c6e41b7",
+   "hash":"10de563d1b",
    "tags":[
-   "dates","days","report","forecasts","year","data","client","ramadan"
+   "dates","days","report","forecasts","year","data","ramadan","time"
   ],"sections":[
    [1,1,"UAE specifics for the Marketing Analyst"],
    [7,2,"Currency and time"],
@@ -1597,7 +1597,7 @@
   ]},
   {"file":
    "gtm-reference.md",
-   "hash":"0069c172d1",
+   "hash":"c36cbddad6",
    "tags":[
    "event","data","container","trigger","layer","names","tags","variable"
   ],"sections":[
@@ -1661,38 +1661,38 @@
   ]},
   {"file":
    "playbook-ecommerce-report.md",
-   "hash":"aab9818bac",
+   "hash":"fc7f1c3e26",
    "tags":[
-   "orders","contribution","monthly","cost","gross","refunds","report",
-   "roas"
+   "orders","contribution","monthly","cost","gross","refunds","client",
+   "report"
   ],"sections":[
    [1,1,"Playbook: monthly ecommerce report"],
    [8,2,"Steps"],
-   [21,2,"Quality gate"],
-   [27,2,"Failure modes"],
-   [31,2,"Choosing"],
-   [38,2,"Contribution arithmetic, run 2026-12-14"],
-   [50,2,"Methods"],
-   [61,2,"Decision rules"],
-   [68,2,"Traps"],
-   [76,2,"Choosing"]
+   [22,2,"Quality gate"],
+   [28,2,"Failure modes"],
+   [32,2,"Choosing"],
+   [39,2,"Contribution arithmetic, run 2026-12-14"],
+   [51,2,"Methods"],
+   [62,2,"Decision rules"],
+   [69,2,"Traps"],
+   [77,2,"Choosing"]
   ]},
   {"file":
    "playbook-warehouse-build.md",
-   "hash":"90bb83336d",
+   "hash":"88ca6310db",
    "tags":[
    "events","export","date","daily","reporting","data","need","table"
   ],"sections":[
    [1,1,"Playbook: GA4 export to a reporting table"],
-   [9,2,"Steps"],
-   [25,2,"Quality gate"],
-   [32,2,"Failure modes"],
-   [36,2,"Choosing"],
-   [42,2,"Export settings, read 2026-12-14 [S14139]"],
-   [51,2,"Methods"],
-   [65,2,"Decision rules"],
-   [74,2,"Traps"],
-   [81,2,"Choosing"]
+   [10,2,"Steps"],
+   [26,2,"Quality gate"],
+   [33,2,"Failure modes"],
+   [37,2,"Choosing"],
+   [43,2,"Export settings, read 2026-12-14 [S14139]"],
+   [52,2,"Methods"],
+   [66,2,"Decision rules"],
+   [75,2,"Traps"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "python-recipes.md",
@@ -1723,9 +1723,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "anomaly-alerts.md",
-   "hash":"83a0f7e321",
+   "hash":"1bbab0cf32",
    "tags":[
-   "alerts","rule","fault","false","platform","hours","daily","limits"
+   "alerts","rule","fault","false","platform","hours","daily","order"
   ],"sections":[
    [1,1,"Playbook: detect anomalies and raise alerts"],
    [3,2,"Trigger"],
@@ -1769,7 +1769,7 @@
   ]},
   {"file":
    "dashboard-build.md",
-   "hash":"0c24dc5127",
+   "hash":"0a2222f0cc",
    "tags":[
    "tiles","page","done","join","dashboard","blends","data","frameworks"
   ],"sections":[
@@ -1831,9 +1831,10 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"ddceba281b",
+   "hash":"a7fafdef41",
    "tags":[
-   "results","case","done","objective","test","baseline","client","award"
+   "results","case","done","test","objective","baseline","client",
+   "figures"
   ],"sections":[
    [1,1,"Playbook: the effectiveness case"],
    [8,2,"Trigger"],
@@ -1945,9 +1946,9 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"964abe3720",
+   "hash":"a1e807889a",
    "tags":[
-   "monthly","client","report","decision","figure","summary","date",
+   "client","monthly","report","decision","figure","summary","date",
    "done"
   ],"sections":[
    [1,1,"Playbook: write the monthly client report"],
@@ -2054,7 +2055,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"db23c27299",
+   "hash":"a9ece80cb7",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"

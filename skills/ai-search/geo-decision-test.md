@@ -66,7 +66,7 @@ number of citations as a forecast.
    show the raw counts beside them so the client can see how close
    the call is.
 3. Cost frame. Compare the 90-day plan cost with one month of lead
-   value; show the sum on the page.
+   value; the page gives the result, never a price figure.
 4. Counterfactual. Ask what the same hours would earn in classic SEO
    or local work; invest in GEO only if the answer is not better.
 5. Re-run date. Every verdict carries a re-run date 90 days on.

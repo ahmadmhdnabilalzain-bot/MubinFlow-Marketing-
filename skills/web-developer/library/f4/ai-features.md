@@ -47,7 +47,8 @@ injection and data"; cost from "Cost and limits"; the choice from
   chunks per question, and put them in the prompt with their URLs so
   the answer can cite. If nothing relevant is found, say so and offer a
   person; do not let the model guess. [judgment]
-- Arabic and English: answer in the language of the question; give
+- Where Arabic and English are both chosen: answer in the language of the
+  question; give
   the retrieval index both languages; test Gulf-dialect questions and
   mixed Arabic-English messages; render replies with `dir="auto"`.
 - Trap: the whole conversation sent every turn grows cost and

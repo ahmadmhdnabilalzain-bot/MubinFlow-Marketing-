@@ -125,7 +125,8 @@ median Eleken site.
    and on a phone size it to fit 320 px with no sideways scroll
    [judgement].
 3. Hold one accent colour for the whole page and let it carry every
-   action and highlight; neutral everything else.
+   action and highlight; neutral everything else; a client's own brand keeps its
+   colours (4lu).
 4. Pick one repeated furniture device (mono coordinates, bracket
    labels, live clocks) and use it on every section.
 5. Replace claims with one hard, named figure per proof item, and put

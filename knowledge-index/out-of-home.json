@@ -2,19 +2,19 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9395e3d302",
+   "hash":"4cffd674b3",
    "tags":[
-   "read","specs","screen","owner","outdoor","rules","worked","content"
+   "read","specs","screen","owner","file","outdoor","rules","worked"
   ],"sections":[
    [17,1,"Out-of-home: creative craft and delivery"],
    [26,2,"How to use this pack"],
-   [39,2,"Rules that decide most jobs"],
-   [50,2,"Home of other facts"],
-   [58,2,"Router"]
+   [40,2,"Rules that decide most jobs"],
+   [52,2,"Home of other facts"],
+   [60,2,"Router"]
   ]},
   {"file":
    "approvals-and-permits.md",
-   "hash":"767c43d955",
+   "hash":"e6965f914b",
    "tags":[
    "owner","approvals","signed","authority","site","category","content",
    "file"
@@ -24,10 +24,10 @@
    [23,2,"Layer 2: the site and emirate"],
    [44,2,"Layer 3: the category"],
    [51,2,"The approval path (use as the plan)"],
-   [69,2,"What an approval record holds"],
-   [75,2,"What the agent never does"],
-   [87,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
-   [101,2,"Choosing"]
+   [71,2,"What an approval record holds"],
+   [77,2,"What the agent never does"],
+   [89,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "bilingual-lockups.md",
@@ -65,20 +65,20 @@
   ]},
   {"file":
    "film-delivery-playbook.md",
-   "hash":"f8a281817d",
+   "hash":"0252f381a2",
    "tags":[
    "owner's","file","owner","approval","master","done","judgment","sheet"
   ],"sections":[
    [1,1,"Delivering a film to a screen network"],
-   [8,2,"Trigger"],
-   [13,2,"Inputs"],
-   [18,2,"Steps"],
-   [49,2,"Variants and programmatic"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [69,2,"Failure modes"],
-   [78,2,"Effort"],
-   [83,2,"Choosing"]
+   [9,2,"Trigger"],
+   [14,2,"Inputs"],
+   [19,2,"Steps"],
+   [50,2,"Variants and programmatic"],
+   [59,2,"Quality gate"],
+   [64,2,"Output"],
+   [70,2,"Failure modes"],
+   [79,2,"Effort"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "formats-and-networks.md",
@@ -130,15 +130,15 @@
   ]},
   {"file":
    "led-wall-test-card.md",
-   "hash":"da59225a72",
+   "hash":"ac7b6d8e20",
    "tags":[
    "card","owner's","test","wall","owners","steps","cent","colour"
   ],"sections":[
    [1,1,"LED wall test card"],
    [12,2,"Build the card (one still plus a 10-second loop)"],
    [43,2,"Run it"],
-   [58,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [60,2,"Failure modes"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "loops-and-motion.md",
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "restricted-content-flags.md",
-   "hash":"5f3e14b3f4",
+   "hash":"c46a5814b0",
    "tags":[
    "stop","compliance","dubai","outdoor","owners","advertising",
    "category","claims"
@@ -204,7 +204,7 @@
   ]},
   {"file":
    "review-checklist.md",
-   "hash":"09ff637669",
+   "hash":"79ee179312",
    "tags":[
    "file","arabic","dubai","judgment","owner","digital","owner's","read"
   ],"sections":[
@@ -214,7 +214,7 @@
    [24,2,"Contrast and light"],
    [31,2,"Language"],
    [39,2,"Approval"],
-   [49,2,"Delivery"],
+   [49,2,"Delivery (the client's own steps; advise, send nothing)"],
    [54,2,"Dubai digital face (read 2026-12-14, S14500)"],
    [64,2,"Choosing"]
   ]},
@@ -292,10 +292,10 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"b409cdbfac",
+   "hash":"27f072556d",
    "tags":[
-   "owner","judgment","approval","board","frame","line","example",
-   "arabic"
+   "owner","judgment","approval","board","frame","line","clients",
+   "example"
   ],"sections":[
    [1,1,"Worked examples"],
    [8,2,"Example 1: Rimal Roastery, roadside and mall screens in…"],

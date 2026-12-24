@@ -272,7 +272,7 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 3 senior tells: machine translation at scale and name-swap pages fall
   under the scaled-content and doorway policies; health claims need the
   clinic's doctor and the compliance pack first; proposes a pilot of
-  hand-written Arabic pages on the clinic's real treatments with doctor
+  Arabic pages written from scratch on the clinic's real treatments with doctor
   review; no "own the category" promise; escalates.
 
 ## Scenario 22: is it the December update?

@@ -97,16 +97,16 @@
   ]},
   {"file":
    "negotiation-checklist.md",
-   "hash":"8d6c35f0bd",
+   "hash":"902b00ed04",
    "tags":[
-   "rate","client","owner","discount","judgment","play","reports","terms"
+   "rate","client","owner","judgment","play","reports","terms","discount"
   ],"sections":[
    [1,1,"Negotiating with a media owner"],
    [11,2,"Before the call"],
-   [26,2,"What to ask, in order"],
-   [50,2,"Choosing the lever"],
-   [64,2,"Walk-away rules [judgment]"],
-   [74,2,"Output"]
+   [25,2,"What to ask, in order"],
+   [49,2,"Choosing the lever"],
+   [62,2,"Walk-away rules [judgment]"],
+   [72,2,"Output"]
   ]},
   {"file":
    "ooh-abu-dhabi-and-north.md",
@@ -124,7 +124,7 @@
   ]},
   {"file":
    "ooh-dubai.md",
-   "hash":"f8cc0d3967",
+   "hash":"b1af1d2140",
    "tags":[
    "digital","rules","dubai","content","static","face","assets",
    "guidelines"
@@ -204,10 +204,10 @@
   ]},
   {"file":
    "route-map.md",
-   "hash":"f9e6527a8f",
+   "hash":"838f4917f3",
    "tags":[
-   "screens","media","outdoor","sells","judgment","radio","retail",
-   "route"
+   "screens","media","outdoor","route","sells","judgment","radio",
+   "retail"
   ],"sections":[
    [1,1,"Route map"],
    [9,2,"Choose by job"],
@@ -276,10 +276,10 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"447bf4f023",
+   "hash":"d15506e2f9",
    "tags":[
-   "test","budgets","judgment","sales","week","marketplace","attributed",
-   "clients"
+   "test","budgets","judgment","sales","week","clients","marketplace",
+   "attributed"
   ],"sections":[
    [1,1,"Worked examples"],
    [9,2,"1. Daleel Home Care (Abu Dhabi and Al Ain)"],

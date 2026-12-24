@@ -1918,7 +1918,7 @@
   ]},
   {"file":
    "tiktok-ads-reference.md",
-   "hash":"9f9480389d",
+   "hash":"75852eb5ec",
    "tags":[
    "smart","leads","tiktok","budget","campaign","learning","result",
    "days"
@@ -1929,13 +1929,13 @@
    [52,2,"Learning"],
    [59,2,"Lead generation"],
    [70,2,"UAE points"],
-   [79,2,"Choosing"]
+   [80,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m17","files":[
   {"file":
    "agency-scorecard.md",
-   "hash":"40905b8b82",
+   "hash":"3620470f44",
    "tags":[
    "frameworks","result","client's","score","test","tracking","against",
    "cost"
@@ -1960,10 +1960,10 @@
   ]},
   {"file":
    "example-sama-rescue.md",
-   "hash":"2a1fc18e7c",
+   "hash":"caf732976c",
    "tags":[
-   "booked","tracking","visit","campaigns","search","spends","added",
-   "ceiling"
+   "booked","tracking","visit","campaigns","search","spends","ceiling",
+   "clinic"
   ],"sections":[
    [1,1,"Worked example: Sama Dental, Dubai (invented)"],
    [10,2,"Hour 0 to 4"],
@@ -2011,18 +2011,17 @@
   ]},
   {"file":
    "rescue-an-account.md",
-   "hash":"99d9950bff",
+   "hash":"316f6359ff",
    "tags":[
-   "account","tracking","result","campaign","cost","first","rules",
-   "spend"
+   "account","spend","tracking","result","campaign","cost","rules","stop"
   ],"sections":[
    [1,1,"Playbook: rescue an inherited failing account"],
    [13,2,"Inputs"],
-   [27,2,"Steps"],
-   [55,2,"Decision rules"],
-   [71,2,"Quality gate"],
-   [79,2,"Hand-in"],
-   [85,2,"Choosing"]
+   [25,2,"Steps"],
+   [53,2,"Decision rules"],
+   [69,2,"Quality gate"],
+   [77,2,"Hand-in"],
+   [83,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -2067,7 +2066,7 @@
   ]},
   {"file":
    "audit.md",
-   "hash":"a1e6374cad",
+   "hash":"52d8fdaff9",
    "tags":[
    "fits","campaign","account","audit","search","spend","tracking",
    "history"
@@ -2120,23 +2119,23 @@
   ]},
   {"file":
    "creator-spark-partnership-ads.md",
-   "hash":"80a52f0884",
+   "hash":"93bddf8c82",
    "tags":[
-   "creator","post","permit","paid","brief","account","spark","test"
+   "creator","post","permit","paid","brief","account","client","spark"
   ],"sections":[
    [1,1,"Playbook: creator video as paid ads (Spark, partnership…"],
-   [9,2,"Trigger"],
-   [16,2,"Who does what"],
-   [27,2,"Inputs"],
-   [35,2,"Steps"],
-   [105,2,"Limits to know"],
-   [117,2,"Decision points"],
-   [131,2,"Quality gate"],
-   [136,2,"Output"],
-   [141,2,"Failure modes"],
-   [157,2,"Worked example: Rimal Roastery"],
-   [168,2,"Spend guardrail"],
-   [172,2,"Effort"]
+   [11,2,"Trigger"],
+   [18,2,"Who does what"],
+   [29,2,"Inputs"],
+   [37,2,"Steps"],
+   [107,2,"Limits to know"],
+   [119,2,"Decision points"],
+   [133,2,"Quality gate"],
+   [138,2,"Output"],
+   [143,2,"Failure modes"],
+   [159,2,"Worked example: Rimal Roastery"],
+   [170,2,"Spend guardrail"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "demand-gen-youtube.md",
@@ -2158,21 +2157,21 @@
   ]},
   {"file":
    "direct-publisher-buys.md",
-   "hash":"7d199e347c",
+   "hash":"5c19342c84",
    "tags":[
    "reporting","creative","date","publisher","audience","frameworks",
    "note","unit"
   ],"sections":[
    [1,1,"Playbook: direct publisher buys"],
    [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [17,2,"Steps"],
-   [58,2,"Kick-off note"],
-   [72,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [92,2,"Output"],
-   [97,2,"Failure modes"],
-   [104,2,"Effort"]
+   [15,2,"Inputs"],
+   [20,2,"Steps"],
+   [62,2,"Kick-off note"],
+   [76,2,"Decision points"],
+   [91,2,"Quality gate"],
+   [96,2,"Output"],
+   [101,2,"Failure modes"],
+   [108,2,"Effort"]
   ]},
   {"file":
    "disapproval.md",
@@ -2221,9 +2220,9 @@
   ]},
   {"file":
    "google-ads-pmax-demand-gen-build.md",
-   "hash":"bc88fb051a",
+   "hash":"fd8e962853",
    "tags":[
-   "search","demand","conversion","video","brand","youtube","assets",
+   "search","demand","video","conversion","youtube","assets","brand",
    "default"
   ],"sections":[
    [1,1,"Playbook: Performance Max, Demand Gen and YouTube build"],
@@ -2232,16 +2231,16 @@
    [24,2,"1. Which campaign type"],
    [38,2,"2. Performance Max: goal, budget and learning"],
    [50,2,"3. Asset groups and creative"],
-   [72,2,"4. Audience signals, search themes and brand control"],
-   [87,2,"5. Demand Gen"],
-   [105,2,"6. YouTube video"],
-   [115,2,"7. Conversion set-up that all three share"],
-   [125,2,"8. Google Ads Editor"],
-   [132,2,"9. Naming, launch checks and the first 72 hours"],
-   [143,2,"Advanced methods"],
-   [157,2,"Which approach fits (none is a default)"],
-   [169,2,"Quality gate"],
-   [174,2,"Output"]
+   [73,2,"4. Audience signals, search themes and brand control"],
+   [88,2,"5. Demand Gen"],
+   [106,2,"6. YouTube video"],
+   [116,2,"7. Conversion set-up that all three share"],
+   [126,2,"8. Google Ads Editor"],
+   [133,2,"9. Naming, launch checks and the first 72 hours"],
+   [144,2,"Advanced methods"],
+   [158,2,"Which approach fits (none is a default)"],
+   [170,2,"Quality gate"],
+   [175,2,"Output"]
   ]},
   {"file":
    "google-policy-and-verification-uae.md",
@@ -2319,7 +2318,7 @@
   ]},
   {"file":
    "linkedin.md",
-   "hash":"3785455051",
+   "hash":"abe1d8f927",
    "tags":[
    "lead","company","costs","budget","forms","judgment","list",
    "qualified"
@@ -2353,36 +2352,36 @@
   ]},
   {"file":
    "media-flowchart.md",
-   "hash":"cdc7a9f803",
+   "hash":"e2124f77a8",
    "tags":[
    "plan","weeks","dates","media","quote","assumptions","export","fits"
   ],"sections":[
    [1,1,"Media flowchart with stated assumptions"],
    [7,2,"Inputs"],
    [13,2,"The one-page flowchart"],
-   [27,2,"Rules"],
-   [46,2,"Run today"],
-   [55,2,"Done when"],
-   [60,2,"Traps"],
-   [67,2,"Choosing"]
+   [28,2,"Rules"],
+   [47,2,"Run today"],
+   [56,2,"Done when"],
+   [61,2,"Traps"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "meta-account-setup.md",
-   "hash":"1cca702134",
+   "hash":"1574cda1f6",
    "tags":[
-   "account","events","page","portfolio","client","domain","access",
-   "client's"
+   "account","events","client","page","portfolio","client's","meta",
+   "access"
   ],"sections":[
    [1,1,"Playbook: Meta account, access and tracking foundations"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [16,2,"Steps"],
-   [73,2,"Decision points"],
-   [82,2,"Quality gate"],
-   [86,2,"Output"],
-   [90,2,"Failure modes"],
-   [101,2,"Spend guardrail"],
-   [107,2,"Effort"]
+   [77,2,"Decision points"],
+   [86,2,"Quality gate"],
+   [90,2,"Output"],
+   [94,2,"Failure modes"],
+   [105,2,"Spend guardrail"],
+   [111,2,"Effort"]
   ]},
   {"file":
    "meta-andromeda.md",
@@ -2407,7 +2406,7 @@
   ]},
   {"file":
    "meta-campaign-build.md",
-   "hash":"59fede8211",
+   "hash":"1767a5ff1b",
    "tags":[
    "cost","budget","default","goal","leads","rule","campaign","events"
   ],"sections":[
@@ -2429,7 +2428,7 @@
   ]},
   {"file":
    "meta-creative-formats.md",
-   "hash":"5dd9cdc1fa",
+   "hash":"6f1a1acff2",
    "tags":[
    "formats","test","concepts","product","offer","real","compliance",
    "judgment"
@@ -2519,21 +2518,21 @@
   ]},
   {"file":
    "pmax-shopping.md",
-   "hash":"305471be2c",
+   "hash":"7390ec9d68",
    "tags":[
-   "campaign","asset","google","list","pmax","brand","conversion",
-   "search"
+   "campaign","asset","list","pmax","shopping","brand","conversion",
+   "google"
   ],"sections":[
    [1,1,"Playbook: build Performance Max and Shopping"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [59,2,"Decision points"],
-   [107,2,"Quality gate"],
-   [112,2,"Output"],
-   [116,2,"Failure modes"],
-   [123,2,"Spend guardrail"],
-   [129,2,"Effort"]
+   [60,2,"Decision points"],
+   [108,2,"Quality gate"],
+   [113,2,"Output"],
+   [117,2,"Failure modes"],
+   [124,2,"Spend guardrail"],
+   [130,2,"Effort"]
   ]},
   {"file":
    "post-campaign-review.md",
@@ -2612,7 +2611,7 @@
   ]},
   {"file":
    "snapchat-campaign-build.md",
-   "hash":"b8f7f42c1a",
+   "hash":"d0bda8f03f",
    "tags":[
    "leads","pixel","goal","s4230","campaign","cost","default","events"
   ],"sections":[
@@ -2636,9 +2635,9 @@
   ]},
   {"file":
    "spam-leads-fake-forms.md",
-   "hash":"e5ece55979",
+   "hash":"d13cd656e9",
    "tags":[
-   "leads","junk","forms","numbers","books","platform","segment","fake"
+   "leads","junk","forms","numbers","books","platform","segment","change"
   ],"sections":[
    [1,1,"Playbook: spam leads and fake forms"],
    [5,2,"Trigger"],
@@ -2676,7 +2675,7 @@
   ]},
   {"file":
    "tiktok-campaign-build.md",
-   "hash":"1929bb7fb8",
+   "hash":"12a25d240c",
    "tags":[
    "smart","budget","leads","result","cost","targeting","tiktok",
    "default"
@@ -2720,24 +2719,24 @@
   ]},
   {"file":
    "tracking-check.md",
-   "hash":"75373783e9",
+   "hash":"d91d677012",
    "tags":[
-   "event","check","form","page","test","confirm","launch","tracking"
+   "event","check","form","page","launch","tracking","call","confirm"
   ],"sections":[
    [1,1,"Playbook: check conversion tracking before launch"],
    [3,2,"Trigger"],
    [7,2,"Inputs"],
    [14,2,"Steps"],
-   [57,2,"Decision points"],
-   [65,2,"Quality gate"],
-   [70,2,"Output"],
-   [74,2,"Failure modes"],
-   [80,2,"Spend guardrail"],
-   [85,2,"Effort"]
+   [58,2,"Decision points"],
+   [66,2,"Quality gate"],
+   [71,2,"Output"],
+   [75,2,"Failure modes"],
+   [81,2,"Spend guardrail"],
+   [86,2,"Effort"]
   ]},
   {"file":
    "tracking-incident-and-overspend.md",
-   "hash":"40bfb32bb3",
+   "hash":"909908eecc",
    "tags":[
    "orders","budget","plan","campaign","rule","spend","platform","read"
   ],"sections":[
@@ -2745,21 +2744,21 @@
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [19,2,"The first hour"],
-   [48,2,"Which numbers to trust"],
-   [89,2,"Repair, in order"],
-   [114,2,"What is left alone, and why"],
-   [121,2,"The new daily budget"],
-   [130,2,"What you say about a refund"],
-   [137,2,"Message in three lines (CFO and founder)"],
-   [145,2,"Change log entry"],
-   [150,2,"Failure modes"]
+   [46,2,"Which numbers to trust"],
+   [87,2,"Repair, in order"],
+   [112,2,"What is left alone, and why"],
+   [119,2,"The new daily budget"],
+   [128,2,"What you say about a refund"],
+   [135,2,"Message in three lines (CFO and founder)"],
+   [143,2,"Change log entry"],
+   [148,2,"Failure modes"]
   ]},
   {"file":
    "trafficking-and-tag-qa.md",
-   "hash":"a78ae6fe05",
+   "hash":"f28240c501",
    "tags":[
-   "creative","check","page","click","confirm","live","publisher",
-   "screenshot"
+   "creative","check","page","screenshot","click","confirm","live",
+   "publisher"
   ],"sections":[
    [1,1,"Playbook: trafficking and tag QA"],
    [5,2,"Trigger"],
@@ -2773,10 +2772,10 @@
   ]},
   {"file":
    "whatsapp-lead-forms.md",
-   "hash":"d354ad71fa",
+   "hash":"e8e175acf5",
    "tags":[
-   "form","leads","reply","answers","whatsapp","window","chats",
-   "client's"
+   "form","leads","reply","answers","chats","client's","whatsapp",
+   "window"
   ],"sections":[
    [1,1,"Playbook: click-to-WhatsApp and lead-form campaigns"],
    [5,2,"Trigger"],

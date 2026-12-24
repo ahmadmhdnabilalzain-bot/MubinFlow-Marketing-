@@ -79,8 +79,8 @@ content, the agreed crawl window, Search Console and PageSpeed keys.
   100 seconds per user; about 36 URLs a minute at best [S4214].
   Test a sample, not 10,000 URLs [S4212].
 - Link data (Majestic, Ahrefs, Moz) only with the client's own key.
-- AI keys (OpenAI, Gemini, Ollama, Anthropic) classify pages in the
-  tool; never send client personal data to them.
+- Page classing by a model is done by our Claude seats; add no other
+  maker's key to the tool, and never send client personal data.
 
 ## 7. Free alternative
 

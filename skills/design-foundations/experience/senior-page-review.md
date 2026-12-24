@@ -69,7 +69,9 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 ## Sign-off
 
-A page passes when every check above passes or has a written reason.
+A page passes when every check above passes. A [judgment] line may be
+kept with a written reason; speed, accessibility, font and owner rules
+take none.
 Report in this shape: page, widths tested, fails with evidence, fixes
 made, open items. The checker `scripts/check-scale.mjs` covers the type
 sizes, spacing values and target sizes in CSS; the rest is judged by

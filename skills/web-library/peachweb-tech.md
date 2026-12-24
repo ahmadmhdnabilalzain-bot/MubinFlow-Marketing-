@@ -24,7 +24,7 @@ uses Lenis it is studied only: our builds keep native scroll.
 - Techniques: 3d-hero, particles, dark-ui, smooth-scroll,
   scroll-scrub
 - Built with: Three.js, Lenis (likely)
-- Speed: stage models are large; load the neon stage last
-- Phone: particles cut, stage becomes a gradient
+- Speed: stage models are large; load the stage last
+- Phone: particles cut; the stage is a still render or a plain ground
 - Arabic: mirror pricing cards; keep a contrast ratio of 4.5 to 1
 - Use for: AI agencies and B2B software

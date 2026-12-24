@@ -88,7 +88,9 @@ the capture tool, the note says "first screen only".
 - The first screen shows the real thing: product, 3D object or
   work, never a stock photo and a slogan.
 - One type family does the heavy lifting, at large scale, with one
-  contrasting accent (serif italic, mono dates, hand-drawn stroke).
+  contrasting accent (serif italic, mono dates, hand-drawn stroke). We draw no
+  stroke by hand or code
+  (4sf); our accent is type.
 - Motion is tied to scroll or pointer and shows something: a
   device turning, a mesh breathing, cards fanning.
 - Materials are lit: soft shadow, backdrop blur, matt emboss.
