@@ -282,7 +282,9 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
       mark: 'symbol' })), earlier, sector, { unmade: true });
     if (notes.length) continue;
     // and the routes are judged against it before a picture is paid for
-    notes = chain ? await chain.faults(set, drafts) : [];
+    notes = chain ? await chain.faults(`set${set}`, drafts.map((r) => ({
+      name: r.name, idea: r.idea })), drafts.map((r) => r.symbol ?? r.mark))
+      : [];
     if (notes.length) continue;
     const made = await symbolsFor(drafts, { symbols, sector,
       names: { en: name, ar: nameAr } });

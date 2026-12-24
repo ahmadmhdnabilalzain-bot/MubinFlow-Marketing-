@@ -168,7 +168,13 @@ async function bar(deps, ctx, dirs) {
 /** The whole of the wire: `{ ok, directions, narrow, rounds, costUsd }`
  * or `{ ok: false, faults }`. Round 1 is the first five; a lost bar
  * test sends the five back to the create pass once more (barRetries). */
-export async function runWire(deps, ctx, cfg = wireConfig()) {
+export async function runWire(deps, ctx0, cfg = wireConfig()) {
+  // the strategy is filed before a concept is written (5cm)
+  const ctx = ctx0.chain ? { ...ctx0, brief: `${await ctx0.chain.above(
+    ctx0.brief)}\n\n${ctx0.brief}` } : ctx0;
+  // the five are judged against it before any preview picture is paid for
+  const judged = async (n, five) => (ctx.chain ? ctx.chain.faults(
+    `concepts-${n}`, five.map((d) => d.headline), five) : []);
   const rounds = [];
   let cost = 0; let reasons = null; let dirs = [];
   for (let n = 0; n <= cfg.barRetries; n++) {
@@ -179,16 +185,16 @@ export async function runWire(deps, ctx, cfg = wireConfig()) {
       const e = await edit(deps, ctx, dirs);
       cost += e.costUsd;
       dirs = e.dirs;
-      let faults = directionFaults(dirs);
+      let faults = [...directionFaults(dirs), ...await judged(n, dirs)];
       if (faults.length) {
         const again = await edit(deps, ctx, dirs, faults);
         cost += again.costUsd;
         dirs = again.dirs;
-        faults = directionFaults(dirs);
+        faults = [...directionFaults(dirs), ...await judged(n, dirs)];
       }
       if (faults.length) return { ok: false, faults };
     } else {
-      const faults = directionFaults(dirs);
+      const faults = [...directionFaults(dirs), ...await judged(n, dirs)];
       if (faults.length) return { ok: false, faults };
     }
     // judgeBy owner (4xe, 4xl): no blind judge ranks the five
