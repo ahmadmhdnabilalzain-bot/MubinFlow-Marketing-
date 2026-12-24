@@ -21,12 +21,6 @@ const workspace = (file) => import(new URL(
   `../../packages/site-workspace/src/${file}.ts`, import.meta.url).href);
 
 const GROUND = '#101010';
-/** The sharpest change between neighbours that a soft shadow makes,
- * in levels of 255. */
-const STEP = 12;
-/** Read this far inside: the denoiser leaves odd pixels on the border. */
-const IN = 2;
-
 /** The writer's scene seen by one camera: an orbit of `count` views.
  * The floor only catches the shadow, so no floor or light edge can be
  * in a frame; the flat ground is laid under it after the render. */
@@ -57,30 +51,9 @@ export async function framesOf(render, spec, out) {
   return frames;
 }
 
-/** Throws where something hard crosses the top or a side of a frame: a
- * floor edge, or a subject cut by the frame. A soft shadow may. */
-export async function checkEdges(frames) {
-  for (const f of frames) {
-    const { data, info: { width, height, channels } } = await sharp(f)
-      .raw().toBuffer({ resolveWithObject: true });
-    const step = (x, y, x2, y2) => ([0, 1, 2].some((c) => Math.abs(
-      data[(y * width + x) * channels + c]
-      - data[(y2 * width + x2) * channels + c]) > STEP)
-      ? ` at ${x},${y}` : '');
-    let found = '';
-    const last = width - 1 - IN;
-    for (let x = IN + 1; x <= last && !found; x++) {
-      found = step(x, IN, x - 1, IN);
-    }
-    for (let y = IN + 1; y < height - IN && !found; y++) {
-      found = step(IN, y, IN, y - 1) || step(last, y, last, y - 1);
-    }
-    if (found) {
-      throw new Error(`${path.basename(f)}: an edge reaches the side of `
-        + `the frame${found}`);
-    }
-  }
-}
+/** Throws where something hard crosses the top or a side of a frame. */
+export const checkEdges = async (frames) =>
+  (await workspace('frame-pack')).checkEdges(frames);
 
 /** True when some frame holds a picture, not one flat colour. */
 export async function showsSomething(frames) {

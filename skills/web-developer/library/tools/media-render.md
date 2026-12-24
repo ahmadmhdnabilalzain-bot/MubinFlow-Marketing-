@@ -26,7 +26,9 @@ published or sent. The shot text is on the
     `times`. The shot runs at least 120 frames (5 s at 24 or more). It
     is rendered at the desk size and the phone's; `file` is one tar.
     Put it in the site with `workspace_import`, into `public/seq`, on
-    the `cap-scrollseq-starter`. `frames` shows three to judge.
+    the `cap-scrollseq-starter`. `frames` shows three to judge. A set
+    where a floor edge or the subject reaches the top or a side is
+    refused: frame it loosely on one plain ground.
 - `times` with any mode but `stills` is refused.
 
 A shot may run 60 seconds at most; the service also caps frames. A

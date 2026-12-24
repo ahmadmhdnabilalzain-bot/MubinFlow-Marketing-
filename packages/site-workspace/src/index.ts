@@ -14,7 +14,7 @@ export {
 } from "./limits";
 export { packSite, type PackReply } from "./pack-preview";
 export { tarOf, type TarFile } from "./tar";
-export { frameTar } from "./frame-pack";
+export { checkEdges, frameTar } from "./frame-pack";
 export { FRAME_SHAPE, frameFiles, type FrameShape } from "./frame-set";
 export { previewServer, type PreviewServer } from "./preview-server";
 export { PreviewStore, type PreviewStoreConfig } from "./previews";

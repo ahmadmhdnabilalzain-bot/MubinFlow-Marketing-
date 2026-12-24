@@ -15,7 +15,7 @@ phone: { min: 2, max: 2, width: 18, height: 36, maxBytes: 100_000 } };
 
 type Shot = { canvas: { width: number; height: number; fps: number;
   seconds: number } };
-const fake = (sizes: string[]) => ({
+const fake = (sizes: string[], bar = false) => ({
   name: "blender" as const, available: async () => ({ ok: true }),
   render: async (s: Shot, o: { outDir: string }) => {
     const { width, height, fps, seconds } = s.canvas;
@@ -25,7 +25,10 @@ const fake = (sizes: string[]) => ({
       const f = path.join(o.outDir, `frame_${i}.png`);
       writeFileSync(f, await sharp({ create: { width, height,
         channels: 3, background: { r: 10 * i, g: 20, b: 20 } } })
-        .png().toBuffer());
+        // a floor or a cut subject: something hard across the frame
+        .composite(bar ? [{ input: { create: { width, height: height / 2,
+          channels: 3, background: "#fff" } }, left: 0,
+        top: height / 4 }] : []).png().toBuffer());
       files.push(f);
     }
     return { files };
@@ -57,6 +60,14 @@ describe("a shot as a frame set", () => {
     const scene = await files.read(CLIENT, set.source);
     expect(scene.ok).toBe(true);
   });
+  it("refuses a set where a floor or the subject reaches the side",
+    async () => {
+      const { media, files } = rig(engine(fake([], true)));
+      const source = await store(files, "shot", shot(24, 0.25));
+      const r = await media.renderPiece(CLIENT, { piece: "f1",
+        route: "shot", source, mode: "frames" });
+      expect(!r.ok && r.message).toContain("an edge reaches the side");
+    });
   it("refuses a shot with fewer frames than the set", async () => {
     const { media, files } = rig(engine(fake([])));
     const source = await store(files, "shot", shot(24, 0.1));

@@ -4,7 +4,8 @@
 // client's media, so the set names what it was rendered from.
 import fs from "node:fs";
 import path from "node:path";
-import { FRAME_SHAPE, frameTar } from "@payroll/marketing-site-workspace";
+import { checkEdges, FRAME_SHAPE, frameTar }
+  from "@payroll/marketing-site-workspace";
 import type { ShotInput, ShotRenderer }
   from "@payroll/marketing-studio-three-d";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
@@ -34,6 +35,12 @@ export async function routeFrames(i: RouteInput, r: ShotRenderer,
   };
   const desk = await rendered("desk");
   const phone = await rendered("phone");
+  try {
+    await checkEdges([...desk, ...phone]);
+  } catch (e) {
+    return { ok: false, message: `${(e as Error).message}: pull the camera `
+      + "back, and let no floor or backdrop edge show" };
+  }
   const source = await i.opts.files.putFile(i.client, { purpose: "media",
     extension: "json", path: written(i.work, "scene.json", i.source) });
   if (!source.ok) return { ok: false, message: source.message };
