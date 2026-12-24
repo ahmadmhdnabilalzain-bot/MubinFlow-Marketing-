@@ -836,31 +836,31 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836788
+   "bytes": 13836790
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248267
+   "bytes": 11248275
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122087
+   "bytes": 6122093
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502484
+   "bytes": 10502492
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562351
+   "bytes": 6562355
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148224
+   "bytes": 11148234
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145981
+   "bytes": 10145989
   },
   "website/order-steps": {
    "files": 61,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520021
+   "bytes": 1520023
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404033
+   "bytes": 1404035
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507428
+   "bytes": 1507430
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450593
+   "bytes": 1450595
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554343
+   "bytes": 1554345
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480235
+   "bytes": 1480237
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -15323,9 +15323,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17507,9 +17507,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "studies",
-     1973
+     1975
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19593,9 +19593,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -25332,9 +25332,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26672,9 +26672,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -29467,9 +29467,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -35026,9 +35026,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36335,9 +36335,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37957,9 +37957,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "c9004dbf2f6a6f06",
+     "3a24d4c24ab681bb",
      "review-bar",
-     2872
+     2874
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38947,9 +38947,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -40133,9 +40133,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "fb84256ee047e49a",
+     "407dac62c8545c2a",
      "craft",
-     4694
+     4696
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40984,9 +40984,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "3163022472dddb7d",
+     "dfcb919c0c856a09",
      "craft",
-     3411
+     3413
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -47302,9 +47302,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "5ec184e914bca222",
      "craft",
-     1973
+     1975
     ],
     "playbooks": {
      "assess-client-site.md": [
