@@ -92,6 +92,9 @@ export async function runEye(pieces, review, out, give) {
     const named = r.broken.map((b) => b.id);
     fs.writeFileSync(out, `${JSON.stringify({ ...read(), [p.id]: named },
       null, 1)}\n`);
+    // the places, to read the answers by; never pushed for a master
+    fs.appendFileSync(`${out}.where`, `${JSON.stringify({ id: p.id,
+      broken: r.broken.map((b) => `${b.id} ${b.where}`) })}\n`);
     console.log(`${p.id} calls ${r.calls} usd ${r.costUsd.toFixed(2)}`
       + ` named ${named.join(',') || 'none'}`);
   }
