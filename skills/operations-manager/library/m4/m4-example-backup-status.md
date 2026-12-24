@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Invented agency: Sahar Studio, Abu Dhabi. One server holds the client
 portal's database and uploads (about 40 GB) and a Docker-based task
 tool. The operations manager's brief: "daily backup, offsite copy,
-restore inside 30 minutes, and tell us before a client does if a site
+restore inside 30 minutes, and tell us before a client does if our platform
 falls over."
 
 ## Choice
@@ -15,8 +15,8 @@ falls over."
   storage ([backup](backup-restic-borg.md)). A database dump runs first;
   restic backs up the dump and the uploads folder. Cost of the storage
   plan needs the owner; the memo names it.
-- Status: Uptime Kuma on a second small server for per-client status
-  pages and push monitors for the backup job; Gatus is kept in reserve
+- Status: Uptime Kuma on a second small server for our own status pages and
+  push monitors for the backup job; Gatus is kept in reserve
   for configuration kept in git ([status](status-uptime.md)).
 - Workflow: none for clients now; n8n stays internal
   ([workflow](workflow-open-source.md)).

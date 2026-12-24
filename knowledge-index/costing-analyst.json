@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"54b741645b",
+   "hash":"77c6432044",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -701,7 +701,7 @@
   ]},
   {"file":
    "shared-and-fixed-costs.md",
-   "hash":"2d59aceb2f",
+   "hash":"df87eadac5",
    "tags":[
    "monthly","client","lines","plan","costs","share","active","count"
   ],"sections":[
@@ -716,9 +716,10 @@
   ]},
   {"file":
    "terms-and-over-budget-offers.md",
-   "hash":"6add72f06b",
+   "hash":"b371e04380",
    "tags":[
-   "rounds","costing","terms","client","offers","work","amount","budget"
+   "rounds","costing","terms","offers","amount","budget","client",
+   "revision"
   ],"sections":[
    [1,1,"Terms and over-budget offers (LEDGER 4qr)"],
    [10,2,"What the terms are"],
@@ -1076,9 +1077,9 @@
   ]},
   {"file":
    "contingency-sizing.md",
-   "hash":"21b34caed5",
+   "hash":"29d70a52d5",
    "tags":[
-   "class","line","contingency","sheet","simulated","budget","price",
+   "class","line","sheet","contingency","price","simulated","budget",
    "figure"
   ],"sections":[
    [1,1,"Contingency sized by uncertainty"],

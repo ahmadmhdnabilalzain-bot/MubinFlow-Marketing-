@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Read before running an automation tool that holds client credentials.
+Read before running an automation tool that holds connection tokens.
 Not legal advice.
 
 ## Licence first
@@ -31,8 +31,8 @@ reading it the same way. Paid cloud plans need the owner.
   workflow so one loop cannot flood a client's API.
 - Export workflows to git as JSON on every change; review diffs.
 
-Trap: a workflow that holds a client's live key in a node field and
-is copied to another client's folder. Credentials stay in the store.
+Trap: a workflow that holds a live connection token in a node field and
+is copied to another client's folder. Tokens stay in the store.
 
 ## Choosing
 

@@ -16,16 +16,15 @@ month; correct in the next, with a note.
 
 1. Cut-off: stop at midnight on the last day; every invoice and bill
    dated in the month is in the month.
-2. Revenue: all delivered work invoiced; work done but not invoiced
-   accrued; deferred revenue for prepaid packages.
+2. Revenue: prepaid orders are deferred revenue until the work is delivered.
 3. Costs: supplier bills in; accrue received but not billed; check
    suppliers and media against purchase orders
    ([procure to pay](procure-to-pay.md)).
 4. Payroll: posted, with leave and gratuity accruals.
 5. Bank: reconcile every account; list differences with age.
 6. Receivables and payables: ageing (the managing director's script
-   `agency-sums.mjs` has an ageing sum); chase and flag; provision
-   for doubtful debts after 90 days overdue [judgment].
+   `agency-sums.mjs` has an ageing sum); an unpaid order starts no work
+   [judgment].
 7. Media and pass-through: client money held, spent, left; the
    balance must tie to the client statement.
 8. VAT: we charge none now; once registered: collected, paid, net, return

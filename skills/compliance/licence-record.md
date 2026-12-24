@@ -161,7 +161,8 @@ sign-off.
 ## 6. Expiry and the live-content rule
 
 1. Diarise 60, 30 and 7 days before expiry. [judgment]
-2. At the 30-day mark list every live item using the asset (the
+2. During a live order (after it, tell the client), at the 30-day mark list
+   every live item using the asset (the
    "where used" field) and decide: renew, replace or retire.
 3. Check what the licence says about items live at expiry. Some end on
    publication; some require removal. Paid use usually stops at expiry.

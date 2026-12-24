@@ -16,7 +16,7 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Creative check, 1 a ad*: quality rev. S, 20 x 0.498 = 9.96
 - Reel cut-down edit, 20 cut-downs*: film editor S, 20 x 0.453 = 9.06
 - Tracking health, weekly: paid media S, 4 x 0.618 = 2.47
-- Weekly report: account mgr S, 4 x 0.424 = 1.70
+- Weekly dashboard check: account mgr S, 4 x 0.424 = 1.70
 - Monthly report and review: analyst S, 1 x 1.198 = 1.20
 - Monthly base: Fable 110.10; mix 33.73.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 44.16; mix 14.14.

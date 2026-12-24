@@ -77,8 +77,8 @@ input tax. Agency lines below apply only if it ever registers.
 2. Corrections are credit notes. The decisions require a credit note
    when the transaction is cancelled, the price falls, the money is
    returned, or there is an administrative or numerical error [S150].
-   For an agency: make-goods, kill fees, under-delivered media, a wrong
-   PO number or a wrong client name each need a credit note and a new
+   For an agency: a wrong PO number or a wrong client name each need a credit
+   note and a new
    invoice. Do not overwrite or re-send a changed PDF. [judgment]
 3. Supplier invoices arrive the same way. The agency is the recipient of
    media owner, production house, freelancer and platform invoices and
@@ -122,7 +122,7 @@ input tax. Agency lines below apply only if it ever registers.
 ## Contract and workflow changes a senior makes
 
 - Add to the master service agreement: invoices travel through the
-  ASP; disputes use credit notes; the client names its ASP and
+  ASP; corrections use credit notes; the client names its ASP and
   contact for invoice rejection. [judgment]
 - Put the purchase-order number, the campaign code and the right legal
   entity on every media order, so the invoice data matches before it is

@@ -151,10 +151,10 @@
   ]},
   {"file":
    "comparative-and-endorsements.md",
-   "hash":"f4336b840a",
+   "hash":"bd1edb416e",
    "tags":[
-   "judgment","claim","reviews","client","advertising","date","label",
-   "naming"
+   "judgment","claim","reviews","client","client's","advertising",
+   "creator","date"
   ],"sections":[
    [1,1,"Comparative advertising, testimonials, reviews and endo…"],
    [10,2,"1. What the rules are, and what I could not open"],
@@ -164,8 +164,8 @@
    [99,2,"5. Reviews and ratings"],
    [121,2,"6. Influencers: disclosure"],
    [155,2,"7. Worked example (fictional)"],
-   [174,2,"8. Hold the item and ask the client in writing when"],
-   [186,2,"Choosing"]
+   [175,2,"8. Hold the item and ask the client in writing when"],
+   [187,2,"Choosing"]
   ]},
   {"file":
    "consumer-protection.md",
@@ -254,9 +254,9 @@
   ]},
   {"file":
    "data-breach-communications.md",
-   "hash":"32d6a5c11c",
+   "hash":"581fd73849",
    "tags":[
-   "client","client's","data","posts","hours","judgment","done","agency"
+   "client's","client","data","posts","hours","judgment","done","agency"
   ],"sections":[
    [1,1,"After a leak: communications when customer data is expo…"],
    [12,2,"What the law fixes and what it leaves open"],
@@ -264,9 +264,9 @@
    [53,2,"The statement: what a senior drafts for the client to a…"],
    [78,2,"Choosing"],
    [93,2,"Channels and timing [judgment]"],
-   [109,2,"Timeline the agency keeps [judgment]"],
-   [116,2,"When the standard move is wrong"],
-   [125,2,"Hold the item and ask the client in writing when"]
+   [110,2,"Timeline the agency keeps [judgment]"],
+   [117,2,"When the standard move is wrong"],
+   [126,2,"Hold the item and ask the client in writing when"]
   ]},
   {"file":
    "data-protection-choosing.md",
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "e-invoicing-agency-invoices.md",
-   "hash":"12423914db",
+   "hash":"369b099a3d",
    "tags":[
    "invoices","decisions","agency","s150","system","months","notes",
    "dates"
@@ -400,9 +400,9 @@
   ]},
   {"file":
    "financial-promotion.md",
-   "hash":"41b9e08c62",
+   "hash":"91bcfd537b",
    "tags":[
-   "licence","client","product","judgment","licensed","marketing","vara",
+   "client","licence","product","judgment","licensed","marketing","vara",
    "agency"
   ],"sections":[
    [1,1,"Financial promotion: working rules for a marketing agen…"],
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "healthcare-advertising.md",
-   "hash":"fac30b4332",
+   "hash":"66e89568d5",
    "tags":[
    "patients","medical","facility","products","licence","clinics","posts",
    "claims"
@@ -471,12 +471,12 @@
    [117,2,"Before-and-after images"],
    [139,2,"Doctor reviews, testimonials, patient content"],
    [157,2,"Doctors, influencers and creators"],
-   [184,2,"Medical products: prescription medicines, botox, fillers"],
-   [210,2,"Mini worked example (fictional)"],
-   [229,2,"Stop rules (ask the client in writing)"],
-   [241,2,"Patient-data link"],
-   [250,2,"Gaps"],
-   [257,2,"Choosing"]
+   [185,2,"Medical products: prescription medicines, botox, fillers"],
+   [211,2,"Mini worked example (fictional)"],
+   [230,2,"Stop rules (ask the client in writing)"],
+   [242,2,"Patient-data link"],
+   [251,2,"Gaps"],
+   [258,2,"Choosing"]
   ]},
   {"file":
    "ip-and-likeness-more.md",
@@ -517,7 +517,7 @@
   ]},
   {"file":
    "labour-and-admin-dates.md",
-   "hash":"a6c9773854",
+   "hash":"650f148bd8",
    "tags":[
    "years","client","creator","dates","days","freelancer","gratuity",
    "packs"
@@ -526,13 +526,13 @@
    [12,2,"Where the text is"],
    [22,2,"What a marketing agent may and may not do with it"],
    [40,2,"Read today (2026-12-14), from the government portal"],
-   [69,2,"Choosing"]
+   [70,2,"Choosing"]
   ]},
   {"file":
    "licence-record.md",
-   "hash":"3b22477dbc",
+   "hash":"6c0a9c0df3",
    "tags":[
-   "licence","asset","paid","record","date","client","term","logos"
+   "licence","asset","paid","record","client","date","term","logos"
   ],"sections":[
    [1,1,"The licence record: what to log for every asset"],
    [16,2,"1. Why the record matters"],
@@ -541,10 +541,10 @@
    [95,2,"4. By asset type: what usually goes wrong"],
    [135,2,"5. AI-generated assets: the tool's terms are the licence"],
    [161,2,"6. Expiry and the live-content rule"],
-   [175,2,"7. The record as a template"],
-   [198,2,"8. Failure modes"],
-   [212,2,"9. Worked example (fictional)"],
-   [227,2,"Choosing the record depth"]
+   [176,2,"7. The record as a template"],
+   [199,2,"8. Failure modes"],
+   [213,2,"9. Worked example (fictional)"],
+   [228,2,"Choosing the record depth"]
   ]},
   {"file":
    "map-of-regulators.md",
@@ -570,7 +570,7 @@
   ]},
   {"file":
    "media-access-and-retention.md",
-   "hash":"c358a0a46b",
+   "hash":"8b079fe37c",
    "tags":[
    "data","files","keep","recordings","rule","copies","deletion","access"
   ],"sections":[

@@ -27,7 +27,8 @@ a client's login in their own memory or in chat.
   public sign-up off, invitations only, mandatory two-step sign-in,
   HTTPS only, daily encrypted backup tested as in the
   [restore drill](restore-and-recovery-drill.md). [unverified]
-- One vault per client, one for the agency; access by role (see
+- Vaults for the agency's own secrets only, no client password; access by role
+  (see
   [access management](../../frameworks/access-management.md)).
 
 ## Secrets for tools and agents

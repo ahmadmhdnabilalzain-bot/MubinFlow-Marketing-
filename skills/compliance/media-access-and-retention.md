@@ -77,7 +77,7 @@ Rules:
 
 ## 3. Unreleased campaigns: who may see them
 
-- The need is "must see to do their part". A creator hired for one reel
+- The need is "must see to do their part". A supplier given one reel
   sees that reel's brief, not the campaign plan.
 - Written confidentiality before access, for every freelancer,
   creator, printer, translator and tool vendor. The term names the

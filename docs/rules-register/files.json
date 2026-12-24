@@ -88105,7 +88105,7 @@
    "kinds": "all",
    "words": [
     "hours, never by a call; after about a month the case ",
-    "closes. Credit notes"
+    "closes. A credit note only"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88294,9 +88294,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "Read when the agency must know that a client's site, a ",
-    "webhook or its ⏎ HTTPS and sign-in; do not leave port 3001 ",
-    "open to the internet."
+    "Read when the agency must know that its own pages, a ",
+    "webhook or a tool is up ⏎ HTTPS and sign-in; do not leave ",
+    "port 3001 open to the internet."
    ],
    "check": "review",
    "reasonKey": "guidance",

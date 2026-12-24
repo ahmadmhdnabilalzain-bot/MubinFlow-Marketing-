@@ -34,8 +34,8 @@ quote with a stated price.
 - A separate line "contingency", not folded into unit rates, so the
   [variance check](../../playbooks/monthly-variance-check.md) can
   show how much was used.
-- Apart budgets: above the fee base, shown to the client as a
-  line; unused contingency is returned or shown as unspent, never
+- Apart budgets: above the fee base, a line inside the one price, paid in
+  advance and final; never
   kept as a hidden margin.
 - The cost sheet: no line. A hidden contingency is a margin by
   another name ([quotes](../../frameworks/hybrid-shoot-and-quotes.md)).

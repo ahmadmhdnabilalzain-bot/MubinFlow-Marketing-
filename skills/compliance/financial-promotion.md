@@ -143,7 +143,7 @@ otherwise. [judgment]
 - Check three things per creator: media or influencer permit, finance
   registration (if they give recommendations), and the client's
   approval of each post. [judgment]
-- Brief creators with the approved script and the mandatory warning.
+- A client using its own creator gets the approved script and warning from us.
   Do not let them improvise returns, "my results" or referral
   incentives. [judgment]
 - Failure mode: a creator posts "I made X% last month" in a story.

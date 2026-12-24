@@ -41,8 +41,8 @@ We take no credit: the client pays the full price once intake is complete,
 before any concept, with no deposit and no credit terms, so no work starts
 on an unpaid order. Issue the invoice on payment with the purchase order
 number the client requires. An unpaid order is reminded by email every 24
-hours, never by a call; after about a month the case closes. Credit notes
-need an approver.
+hours, never by a call; after about a month the case closes. A credit note only
+corrects a wrong invoice, with an approver.
 
 ## Controls
 

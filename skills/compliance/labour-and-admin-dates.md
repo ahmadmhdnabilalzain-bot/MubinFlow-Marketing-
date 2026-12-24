@@ -40,7 +40,8 @@ not drift apart.
 ## Read today (2026-12-14), from the government portal
 
 What follows is a dated check of the points an agency meets when it
-hires a creator, editor or freelancer. It is not a payroll guide;
+meets a supplier or freelancer question; we arrange no creators. It is not a
+payroll guide;
 the operations pack holds the calendar.
 
 - Contracts under Federal Decree-Law 33 of 2021 (in force 2

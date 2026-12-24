@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Read when the agency must know that a client's site, a webhook or its
-own tool is up before the client does, and when a client asks for a
+Read when the agency must know that its own pages, a webhook or a tool is up
+(no client site after delivery), and when a client asks for a
 status page. Nothing is adopted; a server and any paid alert channel
 (SMS, voice) need the owner. The signals and alert rules are in
 [ai run observability](../g12/ai-run-observability.md); this file holds
@@ -35,7 +35,7 @@ the two tools' own settings.
 
 Settings that matter (names from the product; check the version):
 
-- Interval 60 seconds for client sites, 20 for the platform's own
+- Interval 60 seconds for our public pages, 20 for the platform's own
   health endpoint [judgment]; retries 2 before an alert, so one lost
   packet does not page.
 - Keyword or JSON-query monitors for pages that return 200 with an
@@ -44,8 +44,7 @@ Settings that matter (names from the product; check the version):
   at 7 days [judgment].
 - Push monitors for scheduled jobs: the job calls a URL on success; no
   call within the period is the alarm. Use for backups.
-- Maintenance windows for planned work; one notification group per
-  client; a status page per client with its own domain.
+- Maintenance windows for planned work; one notification group per service.
 - Two-factor on; one admin; settings backed up with the data folder.
 
 ## Gatus
@@ -70,7 +69,7 @@ Settings that matter (names from the product; check the version):
 
 ## Which signals to watch for an AI agency
 
-- Each client's public site and its form endpoint.
+- Our public pages and their form endpoints.
 - The platform's health endpoint and its queue length.
 - Webhook receivers: one request a minute with a known signature.
 - Scheduled jobs (backup, restore drill) through push monitors.

@@ -144,7 +144,7 @@ Consumer-law basics are in
   [advertiser-and-creator-permits.md](advertiser-and-creator-permits.md)
   for the rules. Ask for the permit number before any contract and
   before a paid post. [judgment]
-- The agency brief carries the label wording, position and the claims
+- The client's creator brief carries the label wording, position and the claims
   the creator may and may not make. The brief is a record of what
   the client approved. [judgment]
 - Account holders answer for their content; the advertiser answers for
@@ -168,7 +168,8 @@ the UAE, way better than [rival]. Use code LAYLA for 20% off."
 5. Check the creator's advertiser permit number; do not brief
    without it. [judgment]
 
-Result: a creator brief with approved claims, label wording and
+Result: wording for the client's creator brief with approved claims, label
+wording and
 permit proof attached.
 
 ## 8. Hold the item and ask the client in writing when

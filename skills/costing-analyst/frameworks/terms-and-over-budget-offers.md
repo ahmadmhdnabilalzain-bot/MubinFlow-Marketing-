@@ -10,14 +10,14 @@ use.
 ## What the terms are
 - Payment in advance, in full, before any work starts (4qs); the owner
   sets the amount.
-- No cancellation and no refund of work in progress. The terms say
+- No cancellation and no refund: payment is final. The terms say
   so plainly and the client accepts them before paying. Where a law
   gives the client a right, the law prevails `[judgment]`; no claim of
   legal compliance is made.
 - Two revision rounds are included (4qr). Feedback must be clear and
   workable: specific points on the delivered work, within the signed
-  brief. The Account Manager checks it and asks the client to clarify
-  a vague point before the round starts.
+  brief. The Account Manager checks it and reads a vague point by the brief,
+  takes the safe reading and says so.
 - A full rework, a new direction or a change to the brief is not a
   revision: after the pick it is refused (4rk).
 - A route count is a scope: a logo order shows five routes,
@@ -37,9 +37,9 @@ use.
   would cost to make; never add a fourth route line to the sheet.
 - **"Unlimited changes"**: two revision rounds on clear feedback; a
   third round is refused plainly.
-- **"Money back if I do not like it"**: no cancellation and no refund
-  of work in progress. Say it kindly and plainly: "the amount is paid
-  before work starts and is not refundable once work has begun; you
+- **"Money back if I do not like it"**: no cancellation and no refund. Say it
+  kindly and plainly: "the amount is paid
+  before work starts and is not refundable; you
   have two revision rounds on clear points".
 - **"Today"**: the sheet can be ready today; the work starts after the
   payment, and the delivery date is the Account Manager's to give.

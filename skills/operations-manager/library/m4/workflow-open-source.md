@@ -72,10 +72,10 @@ Trigger: a client asks for an automation the platform does not cover.
 3. Check each app has a piece or an HTTP step; check the credential
    scope it needs.
 4. Build in a scratch workspace; replay one failure; export the flow.
-5. Write the run book: owner, alert, how to pause, how to remove the
-   client's credentials.
+5. Write the run book: owner, alert, how to pause, how to end the client's
+   connection.
 
-Quality gate: licence read and dated; credentials scoped and stored in
+Quality gate: licence read and dated; connections scoped and stored in
 the tool's store; error alert tested; flow exported to git; offboarding
 step written.
 

@@ -177,7 +177,8 @@ font size" intent. Put the disclaimer on the same image. [judgment]
 
 Failure mode: an influencer films a "day at the clinic" reel with a
 patient visible in the background. The clinic is liable even if the
-creator posts it. Brief the creator to film in cleared areas only,
+creator posts it. Tell the client to brief its creator to film in cleared areas
+only,
 with no patient, record or screen visible, and approve before
 posting. [S41][judgment]
 

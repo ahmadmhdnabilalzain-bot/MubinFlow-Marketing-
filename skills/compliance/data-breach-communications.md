@@ -102,7 +102,8 @@ Leave out:
   rumour about the breach gets the same factual statement, not a reply
   thread.
 - A hacked social or ad account that is posting scams: report it through
-  the platform's business support, post a short warning from another
+  the platform's business support, with the client's yes, post a short warning
+  from another
   owned channel, and tell the client the same day.
 - Paid media stays paused on affected posts until the client agrees.
 

@@ -45,8 +45,8 @@ flow metrics.
 
 ## Password and access managers
 
-**1Password** (or similar). Use: shared vaults per client, no shared
-logins in chat.
+**1Password** (or similar). Use: vaults for our own secrets only; no client
+password, ever.
 - API: service accounts read items with limits (10,000 reads and
   1,000 writes an hour per token on the business tier; far less on
   family and team tiers) and a daily cap across service accounts

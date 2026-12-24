@@ -184,7 +184,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"bc704a13c0",
+   "hash":"4f1e24136b",
    "tags":[
    "limits","tokens","accounts","pitfalls","service","cost","task","time"
   ],"sections":[
@@ -806,22 +806,22 @@
   ]},
   {"file":
    "month-end-close.md",
-   "hash":"27097ffcf3",
+   "hash":"6334760653",
    "tags":[
-   "month","bank","balance","bill","close","working","client","days"
+   "month","bank","balance","bill","close","order","working","client"
   ],"sections":[
    [1,1,"Month-end close and reporting"],
    [9,2,"Rule"],
    [15,2,"Steps"],
-   [40,2,"Quality gate"],
-   [49,2,"Choosing"]
+   [39,2,"Quality gate"],
+   [48,2,"Choosing"]
   ]},
   {"file":
    "procure-to-pay.md",
-   "hash":"339d72a813",
+   "hash":"fe7763ec04",
    "tags":[
-   "approved","client","invoice","payment","request","match","needs",
-   "order"
+   "invoice","approved","client","payment","request","match","order",
+   "owner"
   ],"sections":[
    [1,1,"Procure to pay: purchase approval, payables and receiva…"],
    [9,2,"Rule"],
@@ -862,18 +862,18 @@
   ]},
   {"file":
    "secrets-and-devices.md",
-   "hash":"56bac30a05",
+   "hash":"9d47708ad4",
    "tags":[
-   "vault","access","file","fits","devices","encrypted","every","keys"
+   "vault","access","file","fits","secrets","devices","encrypted","every"
   ],"sections":[
    [1,1,"Secrets, devices and network basics"],
    [10,2,"Rule"],
    [16,2,"Password manager"],
-   [33,2,"Secrets for tools and agents"],
-   [50,2,"Devices"],
-   [59,2,"Network"],
-   [66,2,"Leaver steps (same day)"],
-   [72,2,"Choosing"]
+   [34,2,"Secrets for tools and agents"],
+   [51,2,"Devices"],
+   [60,2,"Network"],
+   [67,2,"Leaver steps (same day)"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "security-controls.md",
@@ -907,10 +907,10 @@
   ]},
   {"file":
    "workflow-n8n-settings.md",
-   "hash":"73afd17f9d",
+   "hash":"8fb175d485",
    "tags":[
-   "workflow","credentials","licence","tools","client","client's","every",
-   "read"
+   "workflow","licence","tools","credentials","tokens","every","read",
+   "cannot"
   ],"sections":[
    [1,1,"Workflow tools: n8n settings and alternatives"],
    [8,2,"Licence first"],
@@ -1041,7 +1041,7 @@
   ]},
   {"file":
    "m4-example-backup-status.md",
-   "hash":"845d9a1052",
+   "hash":"bd38744fc6",
    "tags":[
    "backup","drill","status","client","inside","minutes","restore",
    "server"
@@ -1052,21 +1052,21 @@
   ]},
   {"file":
    "status-uptime.md",
-   "hash":"61b5754924",
+   "hash":"edd153638d",
    "tags":[
-   "monitoring","page","status","alert","s10365","server","arabic",
-   "client"
+   "monitoring","pages","status","alert","s10365","server","arabic",
+   "http"
   ],"sections":[
    [1,1,"Status and uptime: Uptime Kuma and Gatus"],
    [12,2,"Uptime Kuma"],
-   [51,2,"Gatus"],
-   [71,2,"Which signals to watch for an AI agency"],
-   [80,2,"Trap"],
-   [87,2,"Choosing"]
+   [50,2,"Gatus"],
+   [70,2,"Which signals to watch for an AI agency"],
+   [79,2,"Trap"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "workflow-open-source.md",
-   "hash":"5825d87e1b",
+   "hash":"7aef472aef",
    "tags":[
    "clients","licence","needs","read","automation","file","service",
    "flow"

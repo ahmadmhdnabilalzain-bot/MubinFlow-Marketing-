@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675187
+   "bytes": 15675085
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198363
+   "bytes": 11198261
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884687
+   "bytes": 12884585
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846922
+   "bytes": 13846820
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246937
+   "bytes": 11247020
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127818
+   "bytes": 6127901
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521285
+   "bytes": 10521368
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568857
+   "bytes": 6568940
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11165099
+   "bytes": 11165182
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171466
+   "bytes": 10171549
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432621
+   "bytes": 5432519
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490542
+   "bytes": 4490440
   },
   "social-content/rules": {
    "files": 34,
@@ -17800,9 +17800,9 @@
     "comparative-and-endorsements.md": [
      "Comparative advertising, testimonials, reviews...",
      "Verified: 2026-12-06",
-     "e2818e23ced580be",
+     "bb3f5f95f9f9538d",
      "craft",
-     10537
+     10570
     ],
     "consumer-protection.md": [
      "Consumer protection: claims, prices, offers, gu...",
@@ -17842,9 +17842,9 @@
     "data-breach-communications.md": [
      "After a leak: communications when customer data...",
      "Verified: 2026-12-14",
-     "900f0ebf59b7741b",
+     "6199859b3f6d5245",
      "craft",
-     6288
+     6313
     ],
     "data-protection-choosing.md": [
      "Personal data: choosing the regime, basis and a...",
@@ -17870,9 +17870,9 @@
     "e-invoicing-agency-invoices.md": [
      "E-invoicing: what changes for an agency's invoices",
      "Verified: 2026-12-14",
-     "c298caa06bbc3f7f",
+     "8e5c63ef48043f9f",
      "craft",
-     11547
+     11504
     ],
     "education-advertising.md": [
      "Education advertising",
@@ -17905,9 +17905,9 @@
     "financial-promotion.md": [
      "Financial promotion: working rules for a market...",
      "Verified: 2026-12-06",
-     "8e6407c5cef6256c",
+     "fa3a2bc1a06eec97",
      "craft",
-     11480
+     11490
     ],
     "food-supplements-cosmetics.md": [
      "Food, supplements and cosmetics",
@@ -17926,9 +17926,9 @@
     "healthcare-advertising.md": [
      "Healthcare advertising",
      "Verified: 2026-12-06",
-     "7cc96bfba1841511",
+     "3e3d234f7fc13ef6",
      "craft",
-     13065
+     13084
     ],
     "ip-and-likeness-more.md": [
      "Likeness, places, drones, national symbols; AI...",
@@ -17947,16 +17947,16 @@
     "labour-and-admin-dates.md": [
      "Labour law and corporate-administration dates:...",
      "Verified: 2026-12-14",
-     "23f1a9f409715a26",
+     "735223188359f21a",
      "craft",
-     4152
+     4178
     ],
     "licence-record.md": [
      "The licence record: what to log for every asset",
      "Verified: 2026-12-14",
-     "d607ba3beab92c31",
+     "5d06a1201096f91b",
      "craft",
-     11641
+     11693
     ],
     "map-of-regulators.md": [
      "Map of regulators: who regulates a marketer, an...",
@@ -17968,9 +17968,9 @@
     "media-access-and-retention.md": [
      "Unreleased campaigns, access, retention and min...",
      "Verified: 2026-12-14",
-     "ffc11a0235321567",
+     "a0534ace041ee541",
      "craft",
-     10756
+     10753
     ],
     "media-content-standards.md": [
      "Media and advertising content standards",
@@ -20129,9 +20129,9 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "00fbb87301cfa866",
+      "30870e7171f81fa2",
       "craft",
-      8339
+      8348
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
@@ -20157,16 +20157,16 @@
      "shared-and-fixed-costs.md": [
       "Shared and fixed costs",
       "Use for costs that are not made by one client's...",
-      "536eb6ddd45d1a80",
+      "366d12dd5b92a0e4",
       "craft",
-      3521
+      3507
      ],
      "terms-and-over-budget-offers.md": [
       "Terms and over-budget offers (LEDGER 4qr)",
       "Use when a small client of a standalone service...",
-      "965feaae206c56f4",
+      "9d89e6751a18c579",
       "craft",
-      3790
+      3752
      ],
      "token-budgets.md": [
       "Token counts",
@@ -20358,9 +20358,9 @@
       "contingency-sizing.md": [
        "Contingency sized by uncertainty",
        "Verified: 2026-12-14",
-       "7cb379314b603272",
+       "a0a018fb75ed4d75",
        "studies",
-       2919
+       2892
       ],
       "cost-simulation.md": [
        "Ranges and Monte Carlo for cost",
@@ -34046,16 +34046,16 @@
       "month-end-close.md": [
        "Month-end close and reporting",
        "Verified: 2026-12-14",
-       "a0024493d63ef997",
+       "5661610347422f41",
        "studies",
-       2465
+       2387
       ],
       "procure-to-pay.md": [
        "Procure to pay: purchase approval, payables and...",
        "Verified: 2026-12-14",
-       "bc61bfaf43011e0e",
+       "ae713284c2f45584",
        "studies",
-       2469
+       2501
       ],
       "prompt-and-eval-ops.md": [
        "Prompt, model and evaluation operations",
@@ -34074,9 +34074,9 @@
       "secrets-and-devices.md": [
        "Secrets, devices and network basics",
        "Verified: 2026-12-14",
-       "a0b5d66c2b86a760",
+       "da00fe318b5ab686",
        "studies",
-       3503
+       3525
       ],
       "security-controls.md": [
        "Security control list",
@@ -34095,9 +34095,9 @@
       "workflow-n8n-settings.md": [
        "Workflow tools: n8n settings and alternatives",
        "Verified: 2026-12-14",
-       "cb2a4d26ac7ea818",
+       "a304a748306821e0",
        "studies",
-       1917
+       1915
       ]
      },
      "l5": {
@@ -34169,23 +34169,23 @@
       "m4-example-backup-status.md": [
        "Example: Sahar Studio chooses backup and status...",
        "Verified: 2026-12-14",
-       "f41276097cf42820",
+       "a527832fea53fa92",
        "studies",
-       1664
+       1667
       ],
       "status-uptime.md": [
        "Status and uptime: Uptime Kuma and Gatus",
        "Verified: 2026-12-14",
-       "c7240a64e60da200",
+       "d624fa169ccffc12",
        "studies",
-       4772
+       4724
       ],
       "workflow-open-source.md": [
        "Workflow automation: Activepieces and n8n, read...",
        "Verified: 2026-12-14",
-       "6e7efaac81b316ba",
+       "c5e3aed866210946",
        "studies",
-       4815
+       4811
       ]
      }
     },
@@ -34406,9 +34406,9 @@
     "tools.md": [
      "Tools the Operations Manager runs",
      "Verified: 2026-12-06",
-     "f38db5b5e9b8e62b",
+     "66f8f4f1924158c8",
      "craft",
-     4307
+     4314
     ],
     "uae.md": [
      "The UAE and the operations role",

@@ -13,7 +13,7 @@ the card shows each at its monthly figure.
 - Cloudflare Workers Paid plan: USD 5 a month for the account, plus
   request and CPU overage after the included 10 million requests and
   30 million CPU ms [S9]. The Gemini and Google relays run on it.
-- Hosting for the client's reports and pages: at the account's
+- Hosting for our report pages: at the account's
   monthly cost, from the invoice.
 - Allocation on sheets: the Workers Paid plan, USD 5 a month [S9],
   shared equally by the active clients; with 10 active clients, USD
