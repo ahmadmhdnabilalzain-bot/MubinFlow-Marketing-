@@ -7,7 +7,7 @@ Industries as first pushed). A statement is a list line or table row in
 parts 2 to 9. Rows marked "timed" that the reader could not confirm are
 not counted as held.
 
-| Case | Statements | Held | Faults | State at 2c65b9fa4 |
+| Case | Statements | Held | Faults | State at 934523dc1 |
 |------|------------|------|--------|--------------------|
 | Polestar | 55 | 43 | 9 | mended |
 | Rivian | 60 | 43 | 10 | mended |
@@ -16,9 +16,9 @@ not counted as held.
 | General Fusion | 52 | 50 | 3 | mended |
 | Zettajoule | 56 | 51 | 3 | mended |
 | On Energy | 55 | 48 | 3 | mended |
-| Hanwha Ocean | 54 | 52 | 4 | 4 open |
-| Terminal Industries | 55 | 52 | 4 | 3 open |
-| All | 510 | 432 | 48 | 41 mended, 7 open |
+| Hanwha Ocean | 54 | 52 | 4 | mended |
+| Terminal Industries | 55 | 52 | 4 | mended |
+| All | 510 | 432 | 48 | all mended |
 
 ## Polestar
 - L33: rec shows the last site at 0 to 0.5 s; all is up by 1.5 s.
@@ -74,17 +74,17 @@ not counted as held.
 - Omitted: the technology page (desktop-pages ~946 s) and "One Focus".
 - L51-56: timings unconfirmed: study unless seen.
 
-## Hanwha Ocean (open)
+## Hanwha Ocean
 - L5: the FPSO page ends at chapter 3, not at performance records.
 - L48: the tab change takes about 0.8 s (walk 51.5 to 52.3 s).
 - Omitted: the LNGC / FPSO / Submarine chooser and "Record Proven".
 - L45: loader "once 46" was not confirmed: study.
 
-## Terminal Industries (one of four mended)
-- L31, open: 0 to 2 s is a mauve-grey screen with "100%", no route lines.
-- L75, mended: type size was about half.
-- L35, L50, open: "scroll to explore" shows on the phone only.
-- Part 3, open: still 34 (client logos) is missing from "Look at".
+## Terminal Industries
+- L31: 0 to 2 s is a mauve-grey screen with "100%", no route lines.
+- L75: type size was about half.
+- L35, L50: "scroll to explore" shows on the phone only.
+- Part 3: still 34 (client logos) is missing from "Look at".
 
 ## Would an agent know what to build from part 6
 Yes for all nine: each effect names what is seen and a way to make it.
