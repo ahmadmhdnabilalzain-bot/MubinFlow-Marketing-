@@ -3,6 +3,7 @@
 // made by the road's real doors under the order's job and spend.
 import fs from 'node:fs';
 import path from 'node:path';
+import { directorScript } from './film-director.mjs';
 import { conceptText } from './preview-prompt.mjs';
 import { filmScriptOf, showScript } from './website-film-script.mjs';
 
@@ -58,17 +59,30 @@ export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
   const plate = plateOf(order);
   if (!plate) return { refusal: 'the order has no visual to start the '
     + 'film from, or it is not signed off' };
-  const wrote = await script({ ask, concept, dir, id },
-    filmScriptOf(order)?.change);
+  const write = (words) => script({ ask, concept, dir, id }, words);
+  let wrote = await write(filmScriptOf(order)?.change);
   if (wrote.refusal) return wrote;
-  const { film } = wrote;
-  showScript(file, id, film);
-  // nothing is paid for a film before the client approves its script
-  // (4xa): the same record the social films read
-  const { assertApproved } = await import('./social-script-approval.mjs');
-  try { assertApproved(dir, id, { kind: 'reel', film }); } catch (e) {
-    return { refusal: e.message, waits: true };
+  // nothing is paid for a film before its script is approved (4xa): the
+  // same record the social films read
+  const { assertApproved, fileApproval } = await import(
+    './social-script-approval.mjs');
+  const approved = () => assertApproved(dir, id,
+    { kind: 'reel', film: wrote.film });
+  if (order.motion?.from === 'pick') {
+    try { approved(); } catch {
+      // not yet approved: the director's verdict, not the client's (5bu)
+      wrote = await directorScript({ ask, concept: conceptText(concept),
+        wrote, write });
+      if (wrote.refusal) return wrote;
+      fileApproval(dir, id, { kind: 'reel', film: wrote.film });
+    }
+  } else {
+    showScript(file, id, wrote.film);
+    try { approved(); } catch (e) {
+      return { refusal: e.message, waits: true };
+    }
   }
+  const { film } = wrote;
   const road = deps.filmRoad
     ?? (await import('./social-genfilm.mjs')).makeGenFilm;
   const ports = deps.filmPorts ?? (await import(

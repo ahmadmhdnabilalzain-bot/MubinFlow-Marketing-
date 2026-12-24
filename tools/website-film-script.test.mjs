@@ -29,19 +29,20 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const shots = (scene) => ({ size: '720p', shots: [{ scene, seconds: 4 }] });
 
-function world() {
+function world(answers, motion = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'script-'));
   const png = path.join(dir, 'plate.png');
   fs.writeFileSync(png, 'png');
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ job: 'INT-f', motion: {
-    motion: 'film' }, signed: ['website-visuals'], records: [{
+    motion: 'film', ...motion }, signed: ['website-visuals'], records: [{
     artifact: 'website-design', kind: 'make', design: 'c1', richMedia: {
       routes: [{ kind: 'film', why: 'it shows the work' }],
       references: ['https://example.com/'] } },
   { artifact: 'website-visuals', kind: 'make', files: [png] }] }));
   const seen = { asked: [], paid: [] };
-  const said = [shots('a baker lifts a loaf'), shots('a full shelf')];
+  const said = answers
+    ?? [shots('a baker lifts a loaf'), shots('a full shelf')];
   const maker = motionMaker({ filmPorts: async () => ({}),
     loop: config(false),
     ask: stepAsk(async (q) => { seen.asked.push(q.task);
@@ -152,3 +153,28 @@ test('a picked card\'s order waits on its film script too', () => {
   assert.equal(stateOf({ ...card, filmScript: { n: 1, approved: false } })
     .step, 'website-film-script');
 });
+
+// 5bu: the film of a picked concept is the director's to approve
+test('after a pick the director approves; the client sees no script',
+  async () => {
+    const answers = [shots('a baker lifts a loaf'), { score: 70,
+      asks: 'show the shelf' }, shots('a full shelf'), { score: 95 }];
+    const { file, run, seen } = world(answers, { from: 'pick' });
+    const got = await run();
+    assert.equal(got.waits, undefined, got.message);
+    assert.equal(seen.paid.length, 1);
+    assert.match(seen.paid[0].shots[0].scene, /full shelf/);
+    assert.match(seen.asked[2], /show the shelf/);
+    assert.equal(filmScriptOf(read(file)), null);
+  });
+
+test('a script the director will not pass is never filmed or shown',
+  async () => {
+    const no = { score: 40, asks: 'not the concept' };
+    const { file, run, seen } = world([shots('a'), no, shots('b'), no],
+      { from: 'pick' });
+    const got = await run();
+    assert.match(got.message, /director did not pass.*not the concept/);
+    assert.equal(seen.paid.length, 0);
+    assert.equal(filmScriptOf(read(file)), null);
+  });
