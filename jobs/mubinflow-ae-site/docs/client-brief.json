@@ -2,41 +2,35 @@
   "envelope": {
     "artifact": "client-brief",
     "client": "mubinflow-ae-site",
-    "version": 9,
-    "date": "2026-12-21",
+    "version": 11,
+    "date": "2026-12-24",
     "author": "client-onboarding",
     "status": "signed-off",
     "builtFrom": [],
     "reviews": [],
     "signOff": {
       "by": "account-manager",
-      "date": "2026-12-21"
-    },
-    "clientApproval": {
-      "name": "owner",
-      "role": "owner",
-      "date": "2026-12-22",
-      "proof": "typed \"approved\" at 2026-12-22T00:01:00.863+04:00 through the signoff command"
+      "date": "2026-12-24"
     },
     "openItems": [
       {
-        "item": "Questions list is not sent as is: per 4bq/4fu no asking for figures the client holds (requests, capacity, reply times, close rates); no launch-date question (intake answered it); no ad-budget questions (no ads in order). Only approver, inbox, app address, accounts go out.",
-        "owner": "account-manager",
-        "due": "2026-12-23",
-        "point": "questions-filter"
+        "item": "The brief does not say what makes a buyer look for a system, or what they use today; the trigger is Not known with no question in section 13. Research both per product in the rival scan, and put anything that cannot be found to the account manager as one plain question for the client.",
+        "owner": "marketing-strategist",
+        "due": "2026-12-28",
+        "point": "buyer-trigger"
       },
       {
-        "item": "Next version: tidy questionsForClient to match the questions-filter item; those figures stay Not known until access.",
-        "owner": "client-onboarding",
-        "due": "2026-12-24",
-        "point": "questions-tidy"
+        "item": "Point site-vs-order: do not ask the client an open question. Amendments 7, 12, 13 and 14 already settle it: all copy is rewritten and the site shows three sector products. State in the read-back that the current home page's module content is replaced, for the client to correct.",
+        "owner": "account-manager",
+        "due": "2026-12-28",
+        "point": "site-vs-order-readback"
       }
     ],
     "handOff": [
       {
         "to": "all",
-        "next": "Start here. Two products only: MubinFlow - Insurance Brokers (contact form) and MubinFlow - Marketing (client app). No coming-soon products, roadmap or prices. Strategist: rival scan. Analyst: form requests by product. Smart leads.",
-        "by": "2026-12-24"
+        "next": "Start here. Three products: MubinFlow - Insurance Brokers (contact form), MubinFlow - Marketing (client app), MubinFlow - Projects (Book a walkthrough, Projects preselected). No prices, roadmap or readiness marks. Strategist: rival scan, incl. project software for Projects. Analyst: form requests by product. Project manager: start waits for accepted terms and approved plan; app address and Projects screens are open.",
+        "by": "2026-12-26"
       }
     ]
   },
@@ -45,7 +39,7 @@
       "numbers": [
         {
           "number": "Contact requests per month",
-          "sourceAndWindow": "Not known: taken after access; none stated by the client, 2026-12-21",
+          "sourceAndWindow": "Not known: taken after access; none stated by the client, 2026-12-24",
           "trackingClass": "broken",
           "value": {
             "askedOf": "client",
@@ -53,7 +47,7 @@
           }
         }
       ],
-      "takenOn": "2026-12-21"
+      "takenOn": "2026-12-24"
     },
     "brandAndAssets": {
       "approvalRoute": {
@@ -65,13 +59,15 @@
         "Any compliance or certification claim",
         "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them (Amendment 9)",
         "Describing any product as only a CRM or ERP (Amendments 9, 12)",
-        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture (Amendment 11)",
+        "Any readiness mark on a product, any roadmap or any count of further products, on any page, concept, card or picture (Amendments 11, 13, 14)",
         "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
         "Any wording that narrows the company to small businesses (Amendments 3, 12)",
         "Naming a rival on the site",
         "Legal substance drafted or changed without the managing director",
         "The short word for smart tools as the headline idea or the emphasis of a page or concept; it never describes our agency's own work to clients (Amendment 12)",
-        "The Vision stated as a fact of leadership: it states an aim only"
+        "The Vision stated as a fact of leadership: it states an aim only",
+        "That any UAE authority approves, endorses or works with MubinFlow - Projects: it tracks approval steps only",
+        "Any example project, company, person or figure from the Projects product specification shown as real, as a client or as a result"
       ],
       "inventoryResultPerAsset": [
         {
@@ -106,7 +102,7 @@
         },
         {
           "asset": "Product page text",
-          "finding": "Our copy team writes the two product pages from the filed order materials, names stripped (Amendment 8), each as the complete system for its sector (Amendments 9, 12). Smart tools are named only where accurate and in context (Amendment 12).",
+          "finding": "Our copy team writes the three product pages: Insurance Brokers and Marketing from the filed order materials, names stripped (Amendments 6, 8); Projects from its product source (Amendment 13). Each reads as the complete system for its sector. Smart tools are named only where accurate and in context.",
           "result": "missing"
         },
         {
@@ -120,6 +116,16 @@
           "result": "present"
         },
         {
+          "asset": "Projects product specification",
+          "finding": "The owner's reference, held as the order's product source. It describes the product and its look (ink-black and white, one warm yellow accent); the site keeps its own approved concept.",
+          "result": "present"
+        },
+        {
+          "asset": "Projects app screenshots",
+          "finding": "None in the upload record; see Open items.",
+          "result": "missing"
+        },
+        {
           "asset": "Privacy and Terms text",
           "finding": "On the current site in EN and AR. Amendment 8: re-edited for language only, legal substance kept, nothing drafted beyond it; owner is the managing director.",
           "result": "present"
@@ -130,8 +136,8 @@
         "Read as a large, international technology leader, never a small-business tool",
         "Aim to be the strongest and most advanced software solution provider in the region (stated as an aim, in a Vision section on About)",
         "Each product the complete system for its sector, smoothing workflow and reporting, connecting with smart tools (Amendments 9, 12)",
-        "The marketing product live and linked to the client app",
-        "Insurance Brokers demo requests",
+        "MubinFlow - Marketing linked to the client app",
+        "Demo requests for Insurance Brokers and walkthrough requests for Projects",
         "Website quality at the level of horizonx.so for scrolling and UI (Amendments 8, 12)"
       ],
       "toneOfVoiceObserved": "Amendment 2: a big, ambitious, international technology company; calm, ultra-luxury, minimal, never loud. Agency copy says 'smart', never as the emphasis (Amendment 12)."
@@ -180,8 +186,8 @@
       }
     },
     "businessGoal": {
-      "quote": "Ambition (owner, 2026-12-20/21): \"we are a software solution company that is literally doing everything for different sectors\"; \"the vision should be always really big and ambition\"; \"we're aiming to be the strongest and most advanced software solution provider company in the region\"; \"It's an all-in-one solution for business sectors.\" Revenue events: a Contact request for MubinFlow - Insurance Brokers; MubinFlow - Marketing Start into the client app.",
-      "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees within seconds that this is a world-class technology company with a complete system for their sector, in either language, and can reach the team or start the marketing product in one step; the team answers every request."
+      "quote": "Ambition (owner, 2026-12-20/21): \"we are a software solution company that is literally doing everything for different sectors\"; \"the vision should be always really big and ambition\"; \"we're aiming to be the strongest and most advanced software solution provider company in the region\"; \"It's an all-in-one solution for business sectors.\" Revenue events: a Contact request for MubinFlow - Insurance Brokers; a walkthrough request for MubinFlow - Projects; MubinFlow - Marketing Start into the client app.",
+      "successAtDay90": "No day-90 measure stated. Working test, for the client to confirm: a visitor sees within seconds that this is a world-class technology company with a complete system for their sector, in either language, and can ask for a demo, book a walkthrough or start the marketing product in one step; the team answers every request."
     },
     "channelsAndHistory": {
       "accounts": [
@@ -243,9 +249,10 @@
         "No prices anywhere; no compliance, certification or regulator claims; no result promises",
         "Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (Amendment 9)",
         "Smart leads; the short word for smart tools only where accurate and in context, never the emphasis (Amendment 12)",
-        "Only MubinFlow - Insurance Brokers and MubinFlow - Marketing appear; no coming-soon product, roadmap or count of further products (Amendment 11)",
+        "Only three products appear: MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects; none carries a readiness mark and there is no roadmap (Amendments 11, 13, 14)",
         "Marketing Start opens the client app, where prices are seen; the app address is not known yet",
         "MubinFlow - Insurance Brokers leads to a contact form for a demo or inquiry",
+        "MubinFlow - Projects: Book a walkthrough by the site form with Projects already chosen; no authority is shown as approving or working with us",
         "The Vision on About states an aim, never a claim of fact",
         "Footer lines exactly as given in the signed intake, including the company line, 'DET Dubai Trader Licence No. 1633275' and the 2026 QuotesDone Technologies copyright; no TRN",
         "Privacy and Terms: language-only re-edit, legal substance kept; any change of substance stops with the managing director",
@@ -264,7 +271,7 @@
     "customers": {
       "buyerVersusUser": {
         "askedOf": "client",
-        "notKnown": "Not known: owners and managers pay and decide; their teams and clients use the screens; not separated by the client."
+        "notKnown": "Not known: not separated by the client; in MubinFlow - Projects the developer, consultant and contractor each use their own view."
       },
       "idealCustomerLanguage": [
         "en",
@@ -273,8 +280,8 @@
       "idealCustomerObjection": "Not stated. Stated reasons to choose: a complete system for the sector rather than separate modules, built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost.",
       "idealCustomerTrigger": "Not known: not stated; the strategist treats it as open.",
       "idealCustomerWhere": "United Arab Emirates",
-      "idealCustomerWho": "UAE businesses of every company size: small, mid-sized and large (Amendments 3, 12). Owners and managers decide.",
-      "secondSegment": "Insurance brokers' staff and their clients use the demo screens.",
+      "idealCustomerWho": "UAE businesses of every company size: small, mid-sized and large (Amendments 3, 12). Owners and managers decide. For MubinFlow - Projects: developers and consultants, with the main contractor on the same record.",
+      "secondSegment": "Insurance brokers' staff and their clients use the insurance screens; main contractors and their subcontractors submit and record in MubinFlow - Projects.",
       "sourceOfClaims": "stated",
       "statedBy": [
         {
@@ -299,7 +306,7 @@
             "askedOf": "client",
             "notKnown": "Not known: not stated."
           },
-          "step": "Contact request to demo"
+          "step": "Contact request to demo or walkthrough"
         }
       ],
       "costCeiling": {
@@ -307,7 +314,7 @@
         "notKnown": "Not known: no ceiling given."
       },
       "leadDefinition": {
-        "counts": "A completed Contact form with a product chosen, sent to the team inbox.",
+        "counts": "A completed Contact form with a product chosen, sent to the team inbox: a demo or inquiry for Insurance Brokers, a walkthrough request for Projects.",
         "doesNotCount": "Visits, scrolls, clicks on a card without a sent form, Marketing Start clicks into the client app, spam or test sends."
       },
       "metric": "Contact requests sent through the site form, by product",
@@ -331,13 +338,13 @@
     },
     "offerAndSalesProcess": {
       "categoryConventions": "Not known: depends on the rival scan.",
-      "competitivePosition": "Stated: most business software sells separate modules; each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections (Amendments 9, 12); built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost.",
+      "competitivePosition": "Stated: most business software sells separate modules; each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections (Amendments 9, 12); built for UAE businesses, Arabic and English; the client approves every piece of work and sees what was done and its cost. MubinFlow - Projects: one shared record that developer, consultant and main contractor each see from their own view (Amendment 13 product source).",
       "enquiryChannels": [
         "form"
       ],
       "enquiryToSale": {
         "askedOf": "client",
-        "notKnown": "Not known: steps from request to demo to sale, and decision time."
+        "notKnown": "Not known: steps from request to sale, and decision time. For MubinFlow - Projects the product source gives the start: walkthrough, own copy, project set-up, team training, go-live."
       },
       "heroStock": [
         {
@@ -350,7 +357,13 @@
           "date": "2026-12-21",
           "inStock": true,
           "product": "MubinFlow - Marketing",
-          "source": "Amendments 5 and 12: live; Start opens the client app, where prices are seen; app address is an open item for the client"
+          "source": "Amendments 5 and 12: Start opens the client app, where prices are seen; app address is an open item"
+        },
+        {
+          "date": "2026-12-24",
+          "inStock": true,
+          "product": "MubinFlow - Projects",
+          "source": "Amendment 13: Book a walkthrough by the site form with Projects already chosen"
         }
       ],
       "marginPercent": {
@@ -358,8 +371,8 @@
         "notKnown": "Not known: not stated."
       },
       "offerTerms": {
-        "commercialTerms": "No commercial terms stated; MubinFlow - Insurance Brokers is sold as a tailored system by demo or inquiry through Contact; Marketing prices are seen in the client app.",
-        "eligibility": "Not stated by the client.",
+        "commercialTerms": "No commercial terms stated. MubinFlow - Insurance Brokers: demo or inquiry through Contact. MubinFlow - Projects: Book a walkthrough through Contact, in English or Arabic. MubinFlow - Marketing: started in the client app, where its prices are seen.",
+        "eligibility": "MubinFlow - Projects is made for developers and consultants in the UAE, with the main contractor on the same record (product source). Not stated for the others.",
         "limits": "No prices on the site; no compliance or certification claims; no promised efficiency or staffing result."
       },
       "openingHours": {
@@ -505,7 +518,7 @@
           "why": "Gives context to requests."
         },
         {
-          "ask": "What share of requests become demos?",
+          "ask": "What share of requests become demos or walkthroughs?",
           "field": "goalTargetCeilingLeadDefinition.closeRates.0.rate",
           "group": "customers",
           "why": "Shows the step from request to demo."
@@ -639,14 +652,14 @@
       ]
     },
     "sector": "software",
-    "sectorWords": "We build all-in-one business solutions for UAE companies, one complete system for each sector, covering everything a business in that sector needs: a marketing product and a product for insurance brokers",
+    "sectorWords": "We build all-in-one business solutions for UAE companies, one complete system for each sector, covering everything a business in that sector needs: products for insurance brokers, marketing and projects",
     "snapshot": {
       "address": {
         "askedOf": "client",
         "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
       },
-      "business": "The site mubinflow.ae is made by QuotesDone Technologies, Dubai. It is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each product is a complete system for one sector, covering everything a business in that sector needs. The aim is to be the strongest and most advanced software solution provider in the region, for UAE businesses of every size. Two products show on the site, under one logo: MubinFlow - Insurance Brokers (live; covers everything an insurance brokerage needs; Contact form for a demo or inquiry) and MubinFlow - Marketing (live; covers everything a company's marketing needs; Start opens the client app, where prices are seen). Order: upgrade of mubinflow.ae. Pages: Home, Insurance Brokers, Marketing, About (with a Vision section), Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left; no prices anywhere. No roadmap, coming-soon mark or count of further products appears on any page (Amendment 11). Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 12.",
-      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form for MubinFlow - Insurance Brokers; MubinFlow - Marketing started in the client app (stated).",
+      "business": "mubinflow.ae is made by QuotesDone Technologies, Dubai: all-in-one business solutions, built sector by sector, for UAE businesses of every size. Where most business software sells separate modules, each product is a complete system for one sector. The aim is to be the strongest and most advanced software solution provider in the region. Three products, one logo: MubinFlow - Insurance Brokers (demo or inquiry through Contact); MubinFlow - Marketing (Start opens the client app, where prices are seen); MubinFlow - Projects (for developers and consultants, with the main contractor on the same record: drawings, approvals, site, quality, people and money from design to handover; Book a walkthrough). Upgrade order. Pages: Home, Products, Insurance Brokers, Projects, Marketing, About (with Vision), Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left; no prices. Sources: signed intake v2, Amendments 1 to 14; site read 2026-12-18 and home page seen 2026-12-24.",
+      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo, inquiry or walkthrough through a contact form for Insurance Brokers and Projects; Marketing started in the client app (stated).",
       "contractStart": {
         "askedOf": "client",
         "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
@@ -671,11 +684,13 @@
       },
       "revenueDrivers": [
         "Marketing starts in the client app",
-        "Demo and inquiry requests for Insurance Brokers"
+        "Demo and inquiry requests for Insurance Brokers",
+        "Walkthrough requests for Projects"
       ],
       "serviceLines": [
-        "MubinFlow - Insurance Brokers (live)",
-        "MubinFlow - Marketing (live)"
+        "MubinFlow - Insurance Brokers",
+        "MubinFlow - Marketing",
+        "MubinFlow - Projects"
       ],
       "tradeName": "mubinflow.ae (products are named in the form MubinFlow - Marketing)",
       "website": "https://mubinflow.ae/",

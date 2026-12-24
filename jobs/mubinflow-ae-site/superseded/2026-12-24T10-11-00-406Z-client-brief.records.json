@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-5",
+      "round": 0,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-21T23:58:55.958+04:00",
+      "finished": "2026-12-21T23:59:44.725+04:00",
+      "costUsd": 1.944172,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4ym",
+        "words": "Okay, fine, but what's the point if the account manager"
+      },
+      "fingerprints": {
+        "docs/client-brief.json": "v2:2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
+      }
+    },
+    {
+      "artifact": "client-brief",
+      "role": "owner",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "typed": "approved",
+      "round": 1,
+      "done": true,
+      "at": "2026-12-22T00:01:00.892+04:00",
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/client-brief.json": "2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
+      }
+    }
+  ],
+  "awaiting": null
+}

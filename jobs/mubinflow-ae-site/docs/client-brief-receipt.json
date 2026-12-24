@@ -1,0 +1,53 @@
+{
+ "piece": "client-brief",
+ "calls": [
+  {
+   "step": "client-brief",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "doc-client-brief",
+    "client-question"
+   ],
+   "opened": [
+    "skills/client-onboarding/playbooks/discovery-interview.md",
+    "skills/client-onboarding/frameworks/plain-word-intake.md",
+    "skills/client-onboarding/frameworks/question-design.md",
+    "skills/client-onboarding/frameworks/client-words.md"
+   ],
+   "followed": "followed G1; followed G2; followed G3; followed G4"
+  },
+  {
+   "step": "client-brief",
+   "piece": null,
+   "judged": false,
+   "actions": [
+    "doc-client-brief",
+    "client-question"
+   ],
+   "opened": [
+    "skills/client-onboarding/playbooks/discovery-interview.md",
+    "skills/client-onboarding/frameworks/plain-word-intake.md",
+    "skills/client-onboarding/frameworks/question-design.md",
+    "skills/client-onboarding/frameworks/client-words.md"
+   ],
+   "followed": "followed G1; followed G2; followed G3; followed G4"
+  },
+  {
+   "step": "client-brief",
+   "piece": null,
+   "judged": true,
+   "actions": [
+    "judge:doc-client-brief",
+    "judge:client-question"
+   ],
+   "opened": [
+    "skills/client-onboarding/playbooks/discovery-interview.md",
+    "skills/client-onboarding/frameworks/plain-word-intake.md",
+    "skills/client-onboarding/frameworks/client-words.md"
+   ],
+   "followed": "broke G1"
+  }
+ ],
+ "unguided": []
+}

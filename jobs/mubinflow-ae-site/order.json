@@ -55,7 +55,6 @@
   "signed": [
     "assessment-website",
     "council-record",
-    "client-brief",
     "website-concept",
     "website-concept-pictures",
     "measurement-plan",
@@ -207,55 +206,6 @@
       "costUsd": 3.702859,
       "orderFileVersion": 1,
       "fingerprints": {}
-    },
-    {
-      "artifact": "client-brief",
-      "role": "account-manager",
-      "kind": "sign-off",
-      "model": "claude-opus-5-5",
-      "round": 0,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "account-manager",
-      "done": true,
-      "started": "2026-12-21T23:58:55.958+04:00",
-      "finished": "2026-12-21T23:59:44.725+04:00",
-      "costUsd": 1.944172,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4ym",
-        "words": "Okay, fine, but what's the point if the account manager"
-      },
-      "fingerprints": {
-        "docs/client-brief.json": "v2:2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
-      }
-    },
-    {
-      "artifact": "client-brief",
-      "role": "owner",
-      "kind": "sign-off",
-      "verdict": "approved",
-      "typed": "approved",
-      "round": 1,
-      "done": true,
-      "at": "2026-12-22T00:01:00.892+04:00",
-      "files": [
-        "jobs/mubinflow-ae-site/docs/client-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/client-brief.json": "2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
-      }
     },
     {
       "artifact": "website-concept",
@@ -1057,6 +1007,53 @@
         "build/en/terms.html",
         "build/ar/terms.html"
       ]
+    },
+    {
+      "artifact": "client-brief",
+      "role": "client-onboarding",
+      "kind": "make",
+      "model": "claude-sonnet-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-24T14:08:04.020+04:00",
+      "finished": "2026-12-24T14:10:19.021+04:00",
+      "costUsd": 1.455083,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/client-brief.json": "v2:54b3c54b6ef303e683ac87ea8f8d0125fe57f28e250b8715b646856a78d97311"
+      }
+    },
+    {
+      "artifact": "client-brief",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-24T14:10:19.250+04:00",
+      "finished": "2026-12-24T14:11:00.351+04:00",
+      "costUsd": 2.277346,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "5bl",
+        "words": "Allow all site reviews"
+      },
+      "fingerprints": {}
     }
   ],
   "sent": [],
@@ -1100,6 +1097,12 @@
       "version": 4,
       "since": "2026-12-22T13:00:53.645+04:00",
       "doc": "jobs/mubinflow-ae-site/docs/website-copy.json"
+    },
+    {
+      "artifact": "client-brief",
+      "version": 11,
+      "since": "2026-12-24T14:11:00.419+04:00",
+      "doc": "jobs/mubinflow-ae-site/docs/client-brief.json"
     }
   ],
   "remakes": [
@@ -1209,6 +1212,13 @@
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.records.json",
       "why": "source corrected before the client's approval"
+    },
+    {
+      "at": "2026-12-24T10:11:00.406Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-11-00-406Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-11-00-406Z-client-brief.records.json"
     }
   ],
   "amendments": [
@@ -1864,6 +1874,15 @@
       "decidedBy": "creative-director",
       "via": "make",
       "at": "2026-12-22T13:00:53.645+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-24T14:11:00.419+04:00",
+      "docMark": "sha256:0a33bb7fa5ccf6a1ab1fa9d64c475922d54c31db87ea78af82a05743148aa664"
     }
   ],
   "standIn": {
