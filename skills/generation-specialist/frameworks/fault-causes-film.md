@@ -2,8 +2,8 @@
 
 Dated 2026-12-11. Part of [fault causes](fault-causes.md); the layers and
 the five-question trace are there. Counts are mentions across the 81 film
-samples that had a fault line. Case rows: [film cases](
-fault-causes-cases-film.md). Evidence is "stated" when a sample's own
+samples that had a fault line. Case rows are not held in
+this pack. Evidence is "stated" when a sample's own
 notes name it, else "inferred"; no cause was tested by generation.
 
 Each code gives: how it looks, the cause chain, the layer, a test that

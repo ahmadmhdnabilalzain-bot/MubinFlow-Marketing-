@@ -44,8 +44,8 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 
 1. **A dialect is the client's ask, not our default** (4rh). Without
    the ask every line is formal MSA. When the client asks, the
-   Arabic Editor's [dialect by placement](
-   ../../arabic-editor/frameworks/gulf-dialect-by-placement.md)
+   Arabic Editor's dialect by placement (
+   `../../arabic-editor/frameworks/gulf-dialect-by-placement.md`)
    gives the placement rules, and each dialect word goes through the
    Arabic gate (4me) and the Claude Opus second check (4mn).
 2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
@@ -74,8 +74,8 @@ A UAE client's own voiceover in another Arabic dialect is not work
 for another country: any dialect the client asks for is voiced (4um).
 
 For a UAE product, dose and ingredient flags use only the UAE position
-in [food supplements and cosmetics](
-../../compliance/food-supplements-cosmetics.md). If the pack does not
+in food supplements and cosmetics (
+`../../compliance/food-supplements-cosmetics.md`). If the pack does not
 hold the figure, write "not in pack, unverified" and stop. No figures
 from memory.
 

@@ -32,8 +32,8 @@ pack; this file is the timing.
   film's hero title holds 3.5 s and its studio mark 3 s.
 - An end card with a price or terms takes the longer sum instead: counted
   characters / 17, plus 2 s to recognise it, plus 2 s for the price or
-  terms ([words on screen](
-  ../../quality-reviewer/frameworks/words-on-screen-and-captions.md)).
+  terms (words on screen (
+  `../../quality-reviewer/frameworks/words-on-screen-and-captions.md`)).
 
 ## Subtitle limits for longer lines
 

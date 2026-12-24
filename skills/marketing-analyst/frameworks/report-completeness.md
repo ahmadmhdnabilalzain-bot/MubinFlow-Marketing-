@@ -39,8 +39,8 @@ Read with the [client report template](../templates/client-report.md).
 ## Minimum sample for a learning
 
 A test result is "Adopt" only with a stated sample: conversions per
-cell (test sample sums in the [PPC pack](
-../../ppc-specialist/SKILL.md)), the dates
+cell (test sample sums in the PPC pack (
+`../../ppc-specialist/SKILL.md`)), the dates
 and the gap. Nine posts or a thousand impressions is "Not learnt".
 Compare like with like: five against five, not five against one.
 
@@ -56,8 +56,8 @@ Details and arithmetic: [UAE specifics](../uae.md).
 
 Show the arithmetic for each total in a footnote or appendix. A figure
 that cannot be rebuilt from the sheet is not reported. Cross-check
-with the tie-out checklist of the [performance lead](
-../../performance-lead/SKILL.md).
+with the tie-out checklist of the performance lead (
+`../../performance-lead/SKILL.md`).
 
 ## Done when
 
