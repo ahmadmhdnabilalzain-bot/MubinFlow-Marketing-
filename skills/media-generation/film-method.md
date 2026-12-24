@@ -209,7 +209,7 @@ is refused by name and nothing paid is sent. Parts and what each holds:
 
 - `beatSheet`: first. `{kind: "social", pace}`, or for a trailer or
   launch film `{kind, acts: [{act, shots, secondsAShot}]}`.
-- `shape`: "9:16"; every reference picture has it.
+- `aspect`: "9:16"; every reference picture has that shape.
 - `story`: scenes, each `{line, place}`.
 - `look`: `{light, colour, lens, texture}`.
 - `storyboard`: a frame per beat, `{beat, who, size, camera}`.

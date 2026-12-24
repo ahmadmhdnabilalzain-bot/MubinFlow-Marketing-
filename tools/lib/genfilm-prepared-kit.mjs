@@ -18,7 +18,7 @@ export function wholeList(dir) {
   }
   fs.writeFileSync(path.join(dir, 'test.mp4'), 'file');
   return {
-    shape: '9:16',
+    aspect: '9:16',
     beatSheet: { kind: 'social', pace: 'the line in the first 2 s' },
     story: [{ line: 'The first loaves come out', place: 'bakery counter' }],
     look: { light: 'the window', colour: 'brown and cream',

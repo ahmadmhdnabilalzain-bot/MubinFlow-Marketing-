@@ -46,8 +46,8 @@ const nineBySixteen = (s) => s && Math.abs(s.w / s.h - 9 / 16) < 0.0057;
 
 /** Every reference picture of the list has the film's shape. */
 export function shapeFaults(list, dir) {
-  if (list.shape !== SHAPE) return [`shape is ${SHAPE} for this platform, `
-    + 'named on the list as `shape`'];
+  if (list.aspect !== SHAPE) return [`shape is ${SHAPE} for this platform, `
+    + 'named on the list as `aspect`'];
   const rows = (x) => Array.isArray(x) ? x : [];
   const files = [...rows(list.cast).map((c) => c?.sheet),
     ...rows(list.places).map((c) => c?.picture),

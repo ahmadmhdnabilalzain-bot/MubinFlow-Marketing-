@@ -18,7 +18,8 @@ method is in `media-generation`, `film-method.md`). Settle the story
 before the shots. Write the parts that are words:
 
 - `beatSheet`: { kind: "social", pace } (a trailer or launch film: its
-  acts, each { act, shots, secondsAShot }), and `shape`: "9:16".
+  acts, each { act, shots, secondsAShot }), and `aspect`: "9:16"
+  (inside `prepared`; the film's own `shape` is the ad or short-film name).
 - `story`: scenes, each { line, place }.
 - `look`: { light, colour, lens, texture }, light from named sources.
 - `storyboard`: a frame per beat, { beat, who, size, camera }.

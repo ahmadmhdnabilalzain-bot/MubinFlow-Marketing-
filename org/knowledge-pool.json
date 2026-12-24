@@ -653,7 +653,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1505,
-   "bytes": 10201879
+   "bytes": 10201888
   },
   "website/order-steps": {
    "files": 61,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 359338
+   "bytes": 359414
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -32645,9 +32645,9 @@
     "film-method.md": [
      "A film is prepared before any request is written",
      "Verified: 2026-12-23",
-     "1664267e1d4f7b3a",
+     "937a90821be353d8",
      "craft",
-     11679
+     11688
     ],
     "judging.md": [
      "Judging a result",
@@ -39979,9 +39979,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "39041eba68adab63",
+      "bba4185bcd4fab6d",
       "order-steps",
-      7752
+      7828
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",

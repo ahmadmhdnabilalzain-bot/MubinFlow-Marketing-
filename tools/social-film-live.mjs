@@ -8,7 +8,9 @@
 // replaces only the writer (a given film ask, with `--dub ar` a spoken
 // reel dubbed to Arabic); the seat stays the real one.
 //   node --import tsx tools/social-film-live.mjs [--writer real|scripted]
-//     [--dub ar] [--out dir]
+//     [--dub ar] [--out dir] [--free]
+// `--free` (5at): no paid picture or film. The plate is a stand-in, every
+// paid door throws, and the run ends where the prepared-film gate stops it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -25,12 +27,14 @@ import { socialOrderWiring } from './lib/social-order-wiring.mjs';
 import { testPayment } from './lib/social-order-pay.mjs';
 import { catalogueSummary } from './lib/social-motion.mjs';
 import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
+import { standInPng } from './lib/social-pictures.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
   return i < 0 ? d : process.argv[i + 1]; };
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(arg('out', `${repo}/lab/reach/soc-film`));
 const writer = arg('writer', 'real'), dub = arg('dub');
+const free = process.argv.includes('--free');
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'socfilm-'));
 process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
@@ -38,7 +42,7 @@ process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
 // the MediaPipe face model: set both, there is no default on a host
 const python = process.env.VIDEO_TOOLS_PYTHON;
 const faceModel = process.env.VIDEO_TOOLS_FACE_MODEL;
-if (!python || !faceModel) {
+if (!free && (!python || !faceModel)) {
   console.error('set VIDEO_TOOLS_PYTHON (a Python with the video-tools '
     + 'requirements) and VIDEO_TOOLS_FACE_MODEL (face_landmarker.task); '
     + 'without them the mouth and face measures cannot run');
@@ -90,6 +94,11 @@ const agents = { ...real,
 
 const jobOf = (o) => `INT-social-${String(o).toLowerCase()
   .replace(/[^a-z0-9]+/g, '-')}`;
+// the free run: a paid door reached is a failure, recorded and thrown
+const reached = [];
+const shut = (ports) => ({ ...ports, ...Object.fromEntries(['picture',
+  'portrait', 'speech', 'shot', 'restyle', 'music', 'dubRelip'].map((n) => [n,
+  async () => { reached.push(n); throw new Error(`paid door ${n}`); }])) });
 const portsFor = (job, dir) => genFilmPorts({ job,
   jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'direct', python,
   faceModel, capUsd: 12, brief: { business: brief.business, order: O } });
@@ -98,8 +107,13 @@ const wiring = await socialOrderWiring({ records, model, agents,
   base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(), briefOf: async () => brief,
   capUsd: 12,
-  genPorts: async (_c, o, dir) => portsFor(jobOf(o), dir),
-  pictures: async (p) => (await portsFor(p.job, p.dir)).picture(p) });
+  genPorts: async (_c, o, dir) => {
+    const ports = await portsFor(jobOf(o), dir);
+    return free ? shut(ports) : ports;
+  },
+  pictures: free ? async () => ({ bytes: standInPng(), standIn: true,
+    costUsd: 0 })
+    : async (p) => (await portsFor(p.job, p.dir)).picture(p) });
 const env = { records, settings: SERVICE_DEFAULTS, owner: 'socfilm-live',
   ports: { socialOrders: wiring.ports },
   host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
@@ -177,6 +191,7 @@ for (const v of log.verdicts) say(`${v.kind} ${v.day} by ${v.seat}: ${
   JSON.stringify(v.answer)}; film: ${JSON.stringify(v.film)}`);
 say(`repairs sent to the writer: ${log.repairs.length} ${JSON.stringify(
   log.repairs.map((r) => r.why))}`);
+if (free) say(`paid doors reached: ${reached.join(', ') || 'none'}`);
 say(`fal calls: ${fal.length}; fal spend USD ${usd(fal).toFixed(4)}; `
   + `all usage lines ${usage.length}, USD ${usd(usage).toFixed(4)}`);
 for (const u of fal) say(`  ${u.step} ${u.model ?? ''} ${u.costUsd}`);

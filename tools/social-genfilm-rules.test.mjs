@@ -34,7 +34,7 @@ const filmOf = (i, patch) => ({ ...FILM, shots: FILM.shots.map((s, k) =>
 test('a whole list has no rule fault', () => assert.equal(faults(), ''));
 
 const CASES = [
-  ['the shape follows the platform', (l) => { l.shape = '21:9'; },
+  ['the shape follows the platform', (l) => { l.aspect = '21:9'; },
     /shape is 9:16/],
   ['every reference has that shape', (l, d) => fs.writeFileSync(
     path.join(d, 'place.png'), header(160, 90)), /place\.png is not a 9:16/],
