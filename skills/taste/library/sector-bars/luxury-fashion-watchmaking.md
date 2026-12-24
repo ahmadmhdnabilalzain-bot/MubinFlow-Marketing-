@@ -121,7 +121,7 @@ with related pieces and a named person or a booking.
   from the brand's shape, the fixed furniture, one sound switch.
 - Made smaller: three rooms or three products as stills or short rendered
   turns with soft parallax instead of modelled rooms; under 8 MB; price or
-  "book a visit" one tap away.
+  "book a visit" one tap away. [judgment]
 - Never dropped to a plain grid. A true model of a client's bottle or watch
   comes from their file or a shoot; it is never invented from one photograph.
 
