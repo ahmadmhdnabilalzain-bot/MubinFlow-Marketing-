@@ -316,7 +316,7 @@
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"8b3b45eb0d",
+   "hash":"0ce7cf9535",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -327,15 +327,15 @@
    [70,2,"Check report"],
    [92,2,"Maker's scores"],
    [108,2,"Rights and assets"],
-   [139,2,"Cost"],
-   [145,2,"Still to confirm"],
-   [152,2,"Changelog"],
-   [158,2,"Open items"],
-   [166,2,"Hand-off"]
+   [140,2,"Cost"],
+   [146,2,"Still to confirm"],
+   [153,2,"Changelog"],
+   [159,2,"Open items"],
+   [167,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"b2e56903dd",
+   "hash":"3b454ebc85",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
@@ -347,11 +347,11 @@
    [52,2,"Check report"],
    [71,2,"Maker's scores"],
    [87,2,"Rights and assets"],
-   [113,2,"Cost"],
-   [119,2,"Still to confirm"],
-   [126,2,"Changelog"],
-   [133,2,"Open items"],
-   [140,2,"Hand-off"]
+   [114,2,"Cost"],
+   [120,2,"Still to confirm"],
+   [127,2,"Changelog"],
+   [134,2,"Open items"],
+   [141,2,"Hand-off"]
   ]},
   {"file":
    "sidr-recitation-cut.md",
@@ -912,9 +912,9 @@
   ]},
   {"file":
    "multicam-method.md",
-   "hash":"abe7668b4f",
+   "hash":"e5f5e81493",
    "tags":[
-   "cameras","sync","audio","multicam","angle","clip","angles","s7100"
+   "cameras","sync","multicam","angle","audio","clip","angles","s7100"
   ],"sections":[
    [1,1,"Framework: multicam and sync, per editing seat"],
    [5,2,"When to use"],
@@ -1701,9 +1701,9 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"6c615d9716",
+   "hash":"df17a9dfb7",
    "tags":[
-   "generated","clips","faults","real","shot","limits","every","claims"
+   "generated","real","clips","faults","film","shot","limits","every"
   ],"sections":[
    [1,1,"Playbook: \"fully generated\" claims and limits from smal…"],
    [5,2,"Trigger"],
@@ -1775,7 +1775,7 @@
   ]},
   {"file":
    "take-in-the-assets.md",
-   "hash":"3ea701718b",
+   "hash":"a84066a44e",
    "tags":[
    "assets","shot","plan","rate","window","frame","seconds","accepted"
   ],"sections":[
@@ -1783,12 +1783,12 @@
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [18,2,"Steps"],
-   [48,2,"Decision points"],
-   [62,2,"Quality gate"],
-   [68,2,"Output"],
-   [73,2,"Failure modes"],
-   [80,2,"Effort"],
-   [84,2,"Choosing"]
+   [49,2,"Decision points"],
+   [64,2,"Quality gate"],
+   [70,2,"Output"],
+   [75,2,"Failure modes"],
+   [82,2,"Effort"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "take-in-the-passes.md",
@@ -1809,21 +1809,21 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"b9e4babfca",
+   "hash":"09665b1a77",
    "tags":[
-   "versions","name","cover","loop","shorts","done","film","frame"
+   "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [79,2,"Worked example: safe name rule"],
-   [102,2,"Decision points"],
-   [112,2,"Quality gate"],
-   [117,2,"Output"],
-   [122,2,"Failure modes"],
-   [129,2,"Effort"],
-   [133,2,"Choosing"]
+   [80,2,"Worked example: safe name rule"],
+   [104,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [119,2,"Output"],
+   [124,2,"Failure modes"],
+   [131,2,"Effort"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "words-and-captions.md",

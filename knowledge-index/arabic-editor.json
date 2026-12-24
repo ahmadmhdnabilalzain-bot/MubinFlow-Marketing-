@@ -1422,19 +1422,19 @@
   ]},
   {"file":
    "review-timed-text.md",
-   "hash":"ef7b50f408",
+   "hash":"e50a51e284",
    "tags":[
-   "line","direction","arabic","mark","characters","rule","second",
+   "line","direction","arabic","mark","second","characters","rule",
    "adult"
   ],"sections":[
    [1,1,"Review Arabic timed text (subtitle files)"],
    [3,2,"Trigger"],
    [10,2,"Limits (Netflix Arabic guide, read 2026-12-14) [S32200]"],
-   [33,2,"Numbers in mixed lines (Unicode bidi, rule W2) [S32201]"],
-   [46,2,"Right to left in each format"],
-   [65,2,"Steps"],
-   [85,2,"Worked case"],
-   [94,2,"Failure modes"]
+   [35,2,"Numbers in mixed lines (Unicode bidi, rule W2) [S32201]"],
+   [48,2,"Right to left in each format"],
+   [67,2,"Steps"],
+   [87,2,"Worked case"],
+   [96,2,"Failure modes"]
   ]},
   {"file":
    "review-titles-and-graphics.md",

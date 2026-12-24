@@ -160,9 +160,9 @@
   ]},
   {"file":
    "rimal-production-plan.md",
-   "hash":"8fd47ce672",
+   "hash":"3878c7394b",
    "tags":[
-   "evidence","layla","line","raise","signed","shoot","filmed","release"
+   "evidence","layla","line","raise","signed","shoot","filmed","plan"
   ],"sections":[
    [1,1,"Production plan (production-plan)"],
    [11,2,"Piece"],
@@ -174,11 +174,11 @@
    [52,2,"Steps"],
    [62,2,"Right size"],
    [70,2,"Rights"],
-   [82,2,"Who does what"],
-   [91,2,"Shoots"],
-   [95,2,"Plan score"],
-   [122,2,"Open items"],
-   [129,2,"Hand-off"]
+   [83,2,"Who does what"],
+   [92,2,"Shoots"],
+   [96,2,"Plan score"],
+   [123,2,"Open items"],
+   [130,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-production-plan.md",
@@ -261,24 +261,24 @@
   ]},
   {"file":
    "durations-and-versions.md",
-   "hash":"87a9a949b1",
+   "hash":"1f8573cf5d",
    "tags":[
    "shot","seconds","plan","first","judgment","length","files","read"
   ],"sections":[
    [1,1,"Durations and versions"],
    [17,2,"The rule"],
    [35,2,"Duration by destination"],
-   [70,2,"The nest"],
-   [94,2,"Words per cut"],
-   [111,2,"Versions by language"],
-   [125,2,"Versions by shape"],
-   [142,2,"Counting versions and cost"],
-   [157,2,"File naming"],
-   [163,2,"Worked mini-example"],
-   [173,2,"YouTube lengths, read again 2026-12-14 [S12711] [S12712]"],
-   [194,2,"Choosing"],
-   [206,2,"When the standard move is wrong"],
-   [217,2,"What to check first when a version fails"]
+   [69,2,"The nest"],
+   [93,2,"Words per cut"],
+   [110,2,"Versions by language"],
+   [124,2,"Versions by shape"],
+   [141,2,"Counting versions and cost"],
+   [156,2,"File naming"],
+   [162,2,"Worked mini-example"],
+   [172,2,"YouTube lengths, read again 2026-12-14 [S12711] [S12712]"],
+   [193,2,"Choosing"],
+   [205,2,"When the standard move is wrong"],
+   [216,2,"What to check first when a version fails"]
   ]},
   {"file":
    "flicker-and-tlci.md",
@@ -299,28 +299,28 @@
   ]},
   {"file":
    "format-and-look.md",
-   "hash":"9372decabd",
+   "hash":"fad80d5465",
    "tags":[
    "look","frame","degrees","rate","light","shots","judgment","motion"
   ],"sections":[
    [1,1,"Format and look"],
    [13,2,"The decision, in order"],
    [23,2,"Aspect ratios and where they live"],
-   [58,2,"Frame rate and what it says"],
-   [81,2,"Shutter angle"],
-   [99,2,"Resolution, codec and the master"],
-   [114,2,"Colour, grade and look"],
-   [132,2,"Shutter and flicker, computed 2026-12-14"],
-   [156,2,"Choosing"],
-   [169,2,"Looks by brief"],
-   [185,2,"Words a video model obeys"],
-   [196,2,"When the standard move is wrong"],
-   [205,2,"What to check first when a look will not match"],
-   [213,2,"Sources used in this file"]
+   [59,2,"Frame rate and what it says"],
+   [82,2,"Shutter angle"],
+   [100,2,"Resolution, codec and the master"],
+   [115,2,"Colour, grade and look"],
+   [133,2,"Shutter and flicker, computed 2026-12-14"],
+   [157,2,"Choosing"],
+   [170,2,"Looks by brief"],
+   [186,2,"Words a video model obeys"],
+   [197,2,"When the standard move is wrong"],
+   [206,2,"What to check first when a look will not match"],
+   [214,2,"Sources used in this file"]
   ]},
   {"file":
    "frame-rate-arithmetic.md",
-   "hash":"1d4b3c32da",
+   "hash":"e60b4cd505",
    "tags":[
    "rate","frames","frame","arithmetic","runtime","played","conform",
    "every"
@@ -328,9 +328,9 @@
    [1,1,"Frame rate and timebase arithmetic"],
    [9,2,"Exact rates"],
    [23,2,"Rules first"],
-   [36,2,"Worked cases"],
-   [63,2,"The timebase of a file"],
-   [75,2,"Checks"]
+   [37,2,"Worked cases"],
+   [64,2,"The timebase of a file"],
+   [76,2,"Checks"]
   ]},
   {"file":
    "light-design.md",
@@ -447,21 +447,21 @@
   ]},
   {"file":
    "dcp-delivery.md",
-   "hash":"e114d0a451",
+   "hash":"7e28b0f5f4",
    "tags":[
-   "cinema","frame","audio","mbit","s10901","dcp-o-matic","delivery",
-   "file"
+   "cinema","frame","audio","mbit","s10901","container","dcp-o-matic",
+   "delivery"
   ],"sections":[
    [1,1,"DCP delivery for cinema"],
-   [11,2,"What a DCP is, and the tool"],
-   [18,2,"Settings that matter [S10901][S10902][S10906]"],
-   [38,2,"The 25 to 24 slowdown"],
-   [45,2,"A test frame (run 14 Dec 2026)"],
-   [51,2,"Verify before shipping"],
-   [59,2,"Delivery media"],
-   [68,2,"Ask the cinema seller (in writing)"],
-   [75,2,"Trap"],
-   [80,2,"Choosing"]
+   [15,2,"What a DCP is, and the tool"],
+   [22,2,"Settings that matter [S10901][S10902][S10906]"],
+   [42,2,"The 25 to 24 slowdown"],
+   [49,2,"A test frame (run 14 Dec 2026)"],
+   [55,2,"Verify before shipping"],
+   [63,2,"Delivery media"],
+   [72,2,"Ask the cinema seller (in writing)"],
+   [79,2,"Trap"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "event-and-documentary-plan.md",
@@ -1101,7 +1101,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"a3adf9d3c3",
+   "hash":"7c726fbb10",
    "tags":[
    "plan","line","steps","every","shot","estimate","attempt","piece"
   ],"sections":[

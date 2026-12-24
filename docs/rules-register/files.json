@@ -32447,8 +32447,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// to; a key makes the send act once. A send a person must ",
-    "release, or ⏎ * not withdrawn. A people port that is off ",
+    "// send act once. A send a person must release, or one the ",
+    "flagger ⏎ * not withdrawn. A people port that is off ",
     "refuses the whole send. */"
    ],
    "check": "code",
@@ -48088,8 +48088,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
-    "fits, say so. ⏎ second (5ai); never hold a pose for two ",
-    "frames to halve the render."
+    "fits, say so. ⏎ frames a second (5ai); never hold a pose ",
+    "for two frames to halve the render."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50312,12 +50312,12 @@
   },
   {
    "id": "skills/business-kit-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54520,12 +54520,12 @@
   },
   {
    "id": "skills/community-manager/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58736,12 +58736,12 @@
   },
   {
    "id": "skills/copywriter/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63425,7 +63425,7 @@
   },
   {
    "id": "skills/crm-email-specialist/library/e3/uae-benchmarks.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "one. Do not use as an excuse to skip measurement: a ",
@@ -63844,12 +63844,12 @@
   },
   {
    "id": "skills/crm-email-specialist/playbooks/core-flows.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "review page; route low scorers to service first. Never ",
-    "gate public ⏎ [upgrade flow](upgrade-flow.md); do not ",
-    "build it as a basket flow."
+    "welcome conversion [S25]: a sanity check, never a target. ",
+    "⏎ review page; route low scorers to service first. Never ",
+    "gate public"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63860,7 +63860,7 @@
   },
   {
    "id": "skills/crm-email-specialist/playbooks/crm-setup-clean.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "digits only, 15 at most [S4011]; for a UAE mobile 05x xxx ",
@@ -63908,7 +63908,7 @@
   },
   {
    "id": "skills/crm-email-specialist/playbooks/email-campaign.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "do not write brand copy yourself. Done when versions are ",
@@ -64007,7 +64007,7 @@
   },
   {
    "id": "skills/crm-email-specialist/playbooks/lifecycle-report.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
     "its window. Do not call it the channel's contribution. ⏎ ",
@@ -64253,7 +64253,7 @@
    "words": [
     "- Suppression and priority: who never receives it and ",
     "which flow wins. ⏎ the agent is held, never scheduled, ",
-    "until the automated Arabic checks"
+    "until the automated Arabic checks,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64369,12 +64369,12 @@
     "skills/cro-specialist/examples/landing-page-spec-sahaab-",
     "skin-clinic.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "month at no more than AED 260 each (`marketing-strategy`). ",
-    "Target ⏎ at most 5 third-party requests, total transfer ",
-    "500 KB; targets LCP"
+    "Target ⏎ - Content required: headline (2 to 4 words is the ",
+    "aim; no count refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64629,8 +64629,8 @@
    "kinds": "website",
    "words": [
     "2. Lead generation: ask for the minimum to respond, plus ",
-    "at most ⏎ [judgment]. Never split a short form just to ",
-    "look shorter."
+    "at most ⏎ progress from 8. Below 8, use steps only when ",
+    "logic branches"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64774,7 +64774,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/prompts-and-overlays.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "route. Run the audit first; add an overlay only if all ",
@@ -64891,6 +64891,21 @@
     "method shown: use them only as the reason to test, never ",
     "as the ⏎ - Shoppers are approved per basket by the ",
     "provider, so some never see"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/cro-specialist/library/examples/cro-tooling-gym.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "- Strict: the trial form asks for health notes; that field ",
+    "is never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65218,7 +65233,7 @@
   },
   {
    "id": "skills/cro-specialist/library/f5/test-build-and-launch.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "8. Do not read before the planned size; read the plan's ",
@@ -65391,12 +65406,10 @@
   },
   {
    "id": "skills/cro-specialist/library/j8/saas-activation.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "sign-up page. Sign-ups that never activate are not wins. ⏎ ",
-    "details later. Arabic and English set-up paths must both ",
-    "work:"
+    "sign-up page. Sign-ups that never activate are not wins."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65520,8 +65533,8 @@
    "kinds": "website",
    "words": [
     "the editor and Present in a separate tab, and the design ",
-    "must sit inside ⏎ must read. Use the real Arabic and ",
-    "English copy and real prices."
+    "must sit inside ⏎ must read. Use the real copy in the ",
+    "languages the client chose and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65595,7 +65608,7 @@
   },
   {
    "id": "skills/cro-specialist/playbooks/assess-from-outside.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "leave is at best `inferred`, and is usually `assumed`. ",
@@ -65647,8 +65660,8 @@
    "kinds": "website",
    "words": [
     "belongs to the trust and value lenses. Never name a cause ",
-    "from the ⏎ - Fewer than 100 conversions in the data ",
-    "window: do not quote rates"
+    "from the ⏎ - Fewer than 100 conversions in the data window ",
+    "[judgment]: do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65737,12 +65750,12 @@
   },
   {
    "id": "skills/cro-specialist/playbooks/hypotheses-and-backlog.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
-    "4. Cap work in progress: no more than two live tests per ",
-    "page, and no ⏎ because they do not use test traffic. Done ",
-    "when the next 30 days"
+    "because they do not use test traffic. Done when the next ",
+    "30 days ⏎ extra lead is then worth at most 0.46 x 122 = ",
+    "AED 56."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65832,11 +65845,12 @@
   },
   {
    "id": "skills/cro-specialist/playbooks/store-conversion.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "the main option (62% of sites do not make it prominent ",
-    "[S62]);"
+    "[S62]); ⏎ 6. Subscription and sign-up capture: never block ",
+    "purchase; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65847,12 +65861,12 @@
   },
   {
    "id": "skills/cro-specialist/playbooks/test-platform-statistics.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
-    "- SEO: a split test must not hide content from Google; see ",
-    "⏎ may fit; two arms: never. Bandit effects are biased: ",
-    "report a"
+    "planned ratio by chi-square: below p 0.001 do not read; ",
+    "0.001 to ⏎ - SEO: a split test must not hide content from ",
+    "Google; see"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65884,9 +65898,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "page with at least about 1,000 views per device in the ",
-    "window ⏎ - Need a number: a survey with a random sample or ",
-    "a test; never five"
+    "page with at least a few hundred sessions per device in ",
+    "the window ⏎ sample; never five interviews."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65982,7 +65995,7 @@
    "words": [
     "page goes live only when the client releases it (release ",
     "level, ⏎ - Cold-build read: n blocking questions, ",
-    "YYYY-MM-DD (must be 0)"
+    "YYYY-MM-DD (must be 0;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66139,11 +66152,12 @@
   },
   {
    "id": "skills/design-foundations/fonts/catalogue-latin-sans.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "[judgment]. A family marked Reserved Font Name must be ",
-    "renamed if you subset"
+    "renamed if you subset ⏎ Fails: never the design face ",
+    "otherwise. Pair: Noto Sans Arabic."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -66524,7 +66538,7 @@
   },
   {
    "id": "skills/design-foundations/type/arabic-latin-pairing.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "[measure and leading](measure-leading-tracking.md)). Never ",
@@ -66833,12 +66847,12 @@
   },
   {
    "id": "skills/ecommerce/amazon-ads.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "- Send traffic to a Brand Store only when the store has a ",
-    "clear ⏎ - Decision rule: reserve only when competitors bid ",
-    "on your brand"
+    "UAE figure only when the client's account shows one ",
+    "[unverified]; see ⏎ - Send traffic to a Brand Store only ",
+    "when the store has a clear"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67068,7 +67082,7 @@
   },
   {
    "id": "skills/ecommerce/seasonal-playbooks.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "door is at most 4 days. Show the date on the product page ",
@@ -67227,7 +67241,7 @@
   },
   {
    "id": "skills/elevenlabs/dubbing.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "45 minutes and 1 GB at most [S44]. ⏎ `ready` after ",
@@ -70204,12 +70218,12 @@
   },
   {
    "id": "skills/film-editor/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72974,12 +72988,12 @@
   },
   {
    "id": "skills/generation-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78393,12 +78407,12 @@
   },
   {
    "id": "skills/logo-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88896,12 +88910,12 @@
   },
   {
    "id": "skills/performance-lead/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91495,12 +91509,12 @@
   },
   {
    "id": "skills/ppc-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94471,12 +94485,12 @@
   },
   {
    "id": "skills/quality-reviewer/owner-terms.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96483,12 +96497,12 @@
   },
   {
    "id": "skills/seo-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98731,12 +98745,12 @@
   },
   {
    "id": "skills/social-media-manager/owner-terms.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100481,11 +100495,11 @@
   },
   {
    "id": "skills/sound-designer/owner-terms.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "invention and is never made. ⏎ keep a client. Pricing is ",
-    "parked: never quote or hint at a price (4qq, 4qy)."
+    "invention and is never made. ⏎ 8,000 a month; never quote ",
+    "or hint at any other price (4ro, 4qq). We charge"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109268,12 +109282,12 @@
   },
   {
    "id": "skills/web-developer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",

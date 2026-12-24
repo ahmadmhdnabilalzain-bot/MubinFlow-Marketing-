@@ -490,20 +490,20 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"9266c22a48",
+   "hash":"a0e3df4780",
    "tags":[
    "line","sheet","cost","price","rate","package","film","never"
   ],"sections":[
    [1,1,"Method and formula"],
    [9,2,"The six steps"],
    [27,2,"Two owner rules on every line (LEDGER 4db, 4dc)"],
-   [39,2,"One piece, every platform (LEDGER 4df)"],
-   [44,2,"Formula"],
-   [57,2,"What the formula never does"],
-   [66,2,"When the standard move is wrong"],
-   [78,2,"Other ways in"],
-   [88,2,"Check first when a sheet looks wrong"],
-   [94,2,"Choosing"]
+   [41,2,"One piece, every platform (LEDGER 4df)"],
+   [46,2,"Formula"],
+   [59,2,"What the formula never does"],
+   [68,2,"When the standard move is wrong"],
+   [80,2,"Other ways in"],
+   [90,2,"Check first when a sheet looks wrong"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "pass-through-lines.md",

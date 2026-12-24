@@ -5,23 +5,23 @@ y found, N not found, - the rule does not bind that service.
 film (social-content): 279 cards
   media-generation: 166740 bytes handed, 0 cards not found
   social-media-manager: 129487 bytes handed, 0 cards not found
-  judge: 441754 bytes handed, 0 cards not found
+  judge: 441852 bytes handed, 0 cards not found
 carousel (social-content): 279 cards
-  graphic-designer: 441754 bytes handed, 0 cards not found
-  copywriter: 441754 bytes handed, 0 cards not found
-  judge: 441754 bytes handed, 0 cards not found
+  graphic-designer: 441852 bytes handed, 0 cards not found
+  copywriter: 441852 bytes handed, 0 cards not found
+  judge: 441852 bytes handed, 0 cards not found
 website (website): 272 cards
-  web-developer: 409257 bytes handed, 0 cards not found
-  copywriter: 409257 bytes handed, 0 cards not found
-  judge: 409257 bytes handed, 0 cards not found
+  web-developer: 409268 bytes handed, 0 cards not found
+  copywriter: 409268 bytes handed, 0 cards not found
+  judge: 409268 bytes handed, 0 cards not found
 logo (logo-and-identity): 200 cards
-  logo-designer: 376045 bytes handed, 0 cards not found
-  copywriter: 376045 bytes handed, 0 cards not found
-  judge: 376045 bytes handed, 0 cards not found
+  logo-designer: 376381 bytes handed, 0 cards not found
+  copywriter: 376381 bytes handed, 0 cards not found
+  judge: 376381 bytes handed, 0 cards not found
 ad (social-campaigns): 277 cards
   media-generation: 132102 bytes handed, 0 cards not found
-  copywriter: 296404 bytes handed, 0 cards not found
-  judge: 296404 bytes handed, 0 cards not found
+  copywriter: 296415 bytes handed, 0 cards not found
+  judge: 296415 bytes handed, 0 cards not found
 
 rule  film     carousel website  logo     ad       
 4t    yyy      yyy      yyy      yyy      yyy
