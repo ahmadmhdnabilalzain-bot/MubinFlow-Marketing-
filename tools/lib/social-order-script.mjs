@@ -16,6 +16,7 @@ import { requiredScriptReasons }
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
+import { passedTakes } from './social-genfilm-prepared.mjs';
 import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
@@ -127,6 +128,9 @@ export function scriptSeams(k) {
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
+    /** A film held for its test take is made again when the take's
+     * verdict on file says pass: how many takes there are then. */
+    filmPassed: async (c, o, p) => passedTakes(k.dir(c, o), p.id),
     /** One video, from its approved script and no other. */
     makeVideo: (c, o, p, script) => k.forPiece(o, p.id, async () => {
       const w = k.written(c, o, p.id);

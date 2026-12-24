@@ -66,7 +66,7 @@ const SCRIPT = { kind: 'reel', platform: 'instagram', day: '2026-12-23',
   caption: { en: 'Fresh from the oven at seven. Dune Bakery, Al Quoz.',
     ar: 'خبز طازج من الفرن في السابعة. مخبز ديون في القوز.' },
   film: { speaker: { look: 'A woman in her thirties in a plain dark '
-    + 'abaya and headscarf, behind a bakery counter', voice: {
+    + 'long-sleeved top and headscarf, behind a bakery counter', voice: {
     id: 'EXAVITQu4vr4xnSDxMaL', language: 'en' } }, shots: [
   { scene: 'She stands behind the counter in warm morning light and '
     + 'greets the camera', seconds: 4,

@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { keepResult, modelFaults, readRecord, unbacked }
   from './social-genfilm-models.mjs';
+import { currentTakes, tieOf } from './social-genfilm-tie.mjs';
 import { ruleFaults, saidOf } from './social-genfilm-rules.mjs';
 
 const str = (x) => typeof x === 'string' && x.trim() !== '';
@@ -154,9 +155,12 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   }
   fs.mkdirSync(dir, { recursive: true });
   const made = readMade(madeFile(dir, id));
-  const takes = Array.isArray(made.testTake) ? made.testTake : [];
-  takes.forEach((take, index) => keepResult({ id, take, index,
+  const filed = Array.isArray(made.testTake) ? made.testTake : [];
+  filed.forEach((take, index) => keepResult({ id, take, index,
     file: record, dir }));
+  // a take counts while the script, cast and place it tested stand
+  const tie = tieOf({ film, list: { ...film.prepared, ...made }, dir });
+  const takes = currentTakes(filed, tie);
   const list = obj(film.prepared) || Object.keys(made).length
     ? { ...film.prepared, ...made, testTake: takes } : undefined;
   if (list && !takes.length) delete list.testTake;
@@ -176,7 +180,14 @@ export function preparedGate({ film, plan, id, dir, approved = false,
     && x !== 'the list has no testTake');
   const shot = list && tested(list, open, plan);
   if (takeAllowed({ rest, takes, shot, approved })) return { test: { list,
-    takes, shot, pair: open.length > 0, name } };
+    takes, tie, shot, pair: open.length > 0, name } };
   return { refused: refused(name, [...why, ...approved ? []
     : ['the script is not approved, so no test take is asked']]) };
+}
+
+/** How many takes are on file once the last is judged to pass, else 0. */
+export function passedTakes(dir, id) {
+  const takes = readMade(madeFile(dir, id)).testTake;
+  return Array.isArray(takes) && takes.at(-1)?.pass === true
+    ? takes.length : 0;
 }
