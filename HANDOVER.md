@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T17:48Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T18:10Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -9,9 +9,8 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 ## FREEZE (24 Dec, 16:20Z)
 
-The lead's own pushes cancelled most GitHub runs, so faults piled up. Until
-PR 69 is green and merged only mends of the main check are joined. Then the
-waiting branches join a few at a time, each run whole first.
+Until PR 69 is green and merged only mends of the main check are joined;
+then the waiting branches a few at a time, each run whole first.
 
 ## THE ORDER IN FORCE (5bh)
 
@@ -72,6 +71,10 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
    STAMPS, 17:47Z: 921 files have no valid one here; joining every open
    branch leaves 602: 407 free now (page-reading/left-407.md: A to 4, B to
    5, C to 6, D to 7), 193 after their branches join, 2 deleted pages.
+   PROOF, 18:08Z: 60 approved pages drawn by lot, read afresh: 17 HAD A
+   REAL FAULT. Approvals are not trusted: the missed kinds are hunted
+   through all packs (page-reading/missed-kinds.md), then a new lot of 100;
+   accepted at 3 faults or fewer, else a whole second reading.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
@@ -98,13 +101,9 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 ## Other sessions
 
-- INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients`: a reply went from
-  336,000 to 53,000 tokens (1.38 to 0.10 dollars); four worst
-  practice clients scored 71, 52, 48, 46 (90 needed), 23 to 46 turns, 29
-  dollars over a limit of 25: paid runs stopped. Four mends for all
-  clients are in; working days show before payment (none set = cannot be
-  paid). ONE paid talk (mina) with the live watch runs now; the other
-  three only if it reaches 90.
+- INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients` 11f599429: mina
+  scored 46, 33, 46 (90 needed). Being split: one agent only talks (one
+  page of rules), a silent one keeps records; one blind pair on mina next.
 - CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` 097f4b1e1: proved in a
   browser with real agents from hello to the approved list. Resend and server
   kill proved with stand-ins; web suite running. NOT joined.
