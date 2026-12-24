@@ -13,6 +13,7 @@ blacklist/colour.md  tried -  read -  used -  missing: tried read used
 blacklist/components.md  tried -  read -  used -  missing: tried read used
 blacklist/drawn.md  tried -  read -  used -  missing: tried read used
 blacklist/first-screen.md  tried -  read -  used -  missing: tried read used
+blacklist/hosting.md  tried -  read -  used -  missing: tried read used
 blacklist/index.md  tried -  read -  used -  missing: tried read used
 blacklist/layout.md  tried -  read -  used -  missing: tried read used
 blacklist/money.md  tried 8PMwfr  read -  used -  missing: read used
@@ -108,11 +109,10 @@ concept/no-case.md  tried FxWoxZ  read -  used -  missing: read used
 concept/pictures.md  tried FxWoxZ  read -  used -  missing: read used
 concept/story.md  tried -  read -  used -  missing: tried read used
 facts.json  tried -  read -  used -  missing: tried read used
-motion/arrival.md  tried FxWoxZ  read -  used -  missing: read used
 motion/by-hand.md  tried FxWoxZ  read -  used -  missing: read used
 motion/camera.md  tried FxWoxZ  read -  used -  missing: read used
 motion/index.md  tried FxWoxZ  read -  used -  missing: read used
-motion/pointer.md  tried FxWoxZ  read -  used -  missing: read used
+motion/panels.md  tried FxWoxZ  read -  used -  missing: read used
 motion/words.md  tried FxWoxZ  read -  used -  missing: read used
 pictures.json  tried uJYybX  read -  used -  missing: read used
 sheets/anduril.json  tried -  read -  used -  missing: tried read used

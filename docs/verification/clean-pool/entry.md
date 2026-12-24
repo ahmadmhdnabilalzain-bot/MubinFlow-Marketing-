@@ -99,3 +99,11 @@ pass. Of the first build's refusals, each was removed from the code in turn
   to 87. Refused: the blacklist pages holding newer entries, and pages with
   an edited line (scroll-scene, concept index, story, finder).
 - `list` writes `docs/verification/clean-pool/pages.md`, one line a file.
+
+## Joined with the shape branch at 14a0964ad
+
+- A page in `websites/pictures/` is a file of the pool; what `.gitignore`
+  keeps out there (the fetched pictures) is not. Before, the whole folder
+  was skipped, so a page filed there would have been checked by nothing.
+- `status`: files 165, rows 165, tried 32, read 54, served 0, servedDraft
+  86. Blacklist pages the shape worker reworded are untried.

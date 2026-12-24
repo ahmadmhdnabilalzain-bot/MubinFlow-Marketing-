@@ -55,8 +55,8 @@ Write each concept as this card. An empty line means it is not ready.
 
 Figures: first content within 2.5 s (R22); no loader holding the action,
 even where a case opens slower (B27). A scene change about 2 s, text in
-under 1 s (`standard/cases-share.md`). Menus and hovers:
-take the nearest case's time.
+under 1 s (`standard/cases-share.md`). Menus and hovers: take the nearest case's
+time.
 Goes wrong: a hover that is the only way to learn something (B29); a
 "pointer" moment on a phone left blank (C100); sound that starts itself.
 Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble

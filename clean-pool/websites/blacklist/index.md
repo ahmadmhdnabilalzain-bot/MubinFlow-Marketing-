@@ -1,6 +1,6 @@
 # Banned: the index, and how a line is read
 
-Count: B1 to B55, C1 to C131.
+Count: B1 to B60, C1 to C131.
 
 Read with `standard/rules.md`. Every line stops the piece (LEDGER 5co).
 No score, seat, setting or flag lets one pass; no "minor"; the client never
@@ -30,6 +30,7 @@ says when the thing is cheap; where a master does it well, it is not.
 | `blacklist/whole-page.md` | the page as a whole |
 | `blacklist/broken.md` | broken, unfinished or machine-made |
 | `blacklist/tools.md` | tools and models |
+| `blacklist/hosting.md` | hand-over, domain and hosting |
 | `blacklist/process.md` | how the work is run |
 | `blacklist/money.md` | money |
 

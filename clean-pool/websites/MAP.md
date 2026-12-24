@@ -2,32 +2,41 @@
 
 A row names a folder and its pages: `blacklist/` colour is
 `blacklist/colour.md`. A new page: one matter, said in its first line, at most
-150 lines, and its name added to its folder's row.
+150 lines, and its name added to its folder's row. A folder shown with no
+names has no page yet.
 
-| I need | open |
-|---|---|
-| what a great site does; the top rules (R) | `standard/` cases-share rules |
-| what is banned (B, C), by subject | `blacklist/` 3d arabic broken colour |
-| (more) | `blacklist/` components drawn first-screen index layout money |
-| (more) | `blacklist/` movement phone pictures process speed surface tools |
-| (more) | `blacklist/` type whole-page words |
-| one site; which to open | `cases/` finder and `cases/*.md`, one a site |
-| idea, story, first screen, pages | `concept/` brief concepts grid-and-tools |
-| (more) | `concept/` idea index live-or-prepared missing no-case pictures |
-| (more) | `concept/` story |
-| layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask |
-| (more) | `build/` enquire film index phone reduced-motion scroll-scene |
-| (more) | `build/` states type walk-in |
-| what a movement feels like | `motion/` arrival by-hand camera index pointer |
-| (more) | `motion/` words |
-| live 3D: light, materials, models, shaders | `3d/` model |
-| films, stills, models made in advance | `blender/` |
-| Nano Banana 3: prompts, edits, people | `pictures/` |
-| copywriting, English and Arabic | `words/` |
-| tools, libraries, ready materials | `kit/` |
-| loading, caching, streaming | `speed/` first-content |
-| headers, forms, data, payments | `security/` |
-| the client's PDF and the hand-over | `hosting/` |
+- what a great site does; the top rules (R):
+  `standard/` cases-share rules
+- what is banned (B, C), by subject:
+  `blacklist/` 3d arabic broken colour components drawn first-screen hosting
+  index layout money movement phone pictures process speed surface tools type
+  whole-page words
+- one site studied; which to open:
+  `cases/` finder and `cases/*.md`, one a site
+- idea, story, first screen, pages:
+  `concept/` brief concepts grid-and-tools idea index live-or-prepared missing
+  no-case pictures story
+- layout, type, scroll, film, Arabic, phone, a form (`build/enquire.md`):
+  `build/` arabic base clip-mask enquire film index phone reduced-motion
+  scroll-scene states type walk-in
+- what a movement feels like:
+  `motion/` by-hand camera index panels words
+- live 3D: light, materials, models, shaders:
+  `3d/` model
+- films, stills, models made in advance:
+  `blender/`
+- Nano Banana 3: prompts, edits, people:
+  `pictures/`
+- copywriting, English and Arabic:
+  `words/`
+- tools, libraries, ready materials:
+  `kit/`
+- loading, caching, streaming:
+  `speed/` first-content
+- headers, data safety, payments:
+  `security/`
+- the client's PDF and the hand-over:
+  `hosting/`
 
 ## Filing what you tried (your own pages)
 
@@ -49,12 +58,13 @@ node tools/clean-pool-entry.mjs add clean-pool/websites/3d/model.md \
 
 ## Who opens what (the door reads this table)
 
-Before it starts, a seat is given every `.md` file of its folders, whole, and
-`cases/finder.md`. A folder with no file yet gives nothing.
+Before it starts, a seat is given what its row names, in that order, whole,
+and `cases/finder.md`. `x/` is every page in the folder. A folder enters a
+row only once it has a page: an empty one stops the step.
 
 | family | folders |
 |---|---|
-| concept | standard, blacklist, concept, motion |
-| design | standard, blacklist, concept, motion, pictures, words |
-| motion | standard, blacklist, motion |
-| build | standard, blacklist, build, motion, 3d, speed |
+| concept | concept/, standard/, blacklist/, motion/ |
+| design | concept/, standard/, blacklist/, motion/ |
+| motion | motion/, standard/, blacklist/ |
+| build | build/, motion/, standard/, blacklist/, 3d/, speed/ |
