@@ -4,6 +4,7 @@
 // differ in mark family, idea, palette and type, and a second set must
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
+import { withActions } from './actions.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
 import { symbolFaults as drawnMarkFaults } from './lettering-craft.mjs';
 import './logo-tsx.mjs';
@@ -269,7 +270,7 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
   }
   let notes = [];
   // the strategy is filed before a route is written (5cm)
-  const above = chain ? `${await chain.above(brief)}\n\n` : '';
+  const above = chain ? `${await chain.above(brief, sector)}\n\n` : '';
   for (let n = 0; n < ROUNDS.words; n++) {
     const task = above + routesTask(brief, set, earlier, sector)
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
@@ -286,8 +287,10 @@ export async function makeRoutes({ brief, name, nameAr, set = 1,
       name: r.name, idea: r.idea })), drafts.map((r) => r.symbol ?? r.mark))
       : [];
     if (notes.length) continue;
-    const made = await symbolsFor(drafts, { symbols, sector,
-      names: { en: name, ar: nameAr } });
+    // the gateway reads the set's chain by this id before each symbol
+    const made = await withActions({ pieceId: `set${set}` },
+      () => symbolsFor(drafts, { symbols, sector,
+        names: { en: name, ar: nameAr } }));
     if (!made.ok) return { ok: false, set, problems: made.faults };
     const routes = made.routes;
     // pictures are paid for once a set: what is wrong now ends it

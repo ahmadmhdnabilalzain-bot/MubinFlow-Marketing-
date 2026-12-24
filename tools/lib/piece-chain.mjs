@@ -94,6 +94,14 @@ export function judgeFaults(verdict, script, shown) {
 /** Why the piece may not be paid for; [] when the chain stands. */
 export function chainFaults(chain) {
   if (!chain) return ['the piece has no filed chain (5cm)'];
+  // an order made from one brief (logo, website) has no plan row or
+  // scenario: its strategy, what was drafted and the judge
+  if (chain.kind === 'brief') {
+    return [...strategyFaults(chain.strategy),
+      ...(chain.script && chain.shown
+        ? judgeFaults(chain.judge, chain.script, chain.shown)
+        : ['the chain has no words or pictures'])];
+  }
   return [...strategyFaults(chain.strategy),
     ...planFaults(chain.plan, chain.strategy),
     ...scenarioFaults(chain.scenario),

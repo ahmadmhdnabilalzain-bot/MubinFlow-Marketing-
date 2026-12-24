@@ -118,17 +118,20 @@ function briefWriter({ dir, job, orderFile, facts, call = raw }) {
 
 /** The strategy and its judge, each call under the order's meter (5cm);
  * loaded on use, after the .ts hook is in place. */
-function chainPorts({ job, dir, orderDir }) {
+function chainPorts({ job, dir, orderDir, ask }) {
   let made;
   const real = async () => {
     if (made) return made;
     const { chainSeats } = await import('./social-chain-seats.mjs');
-    made = briefChain({ dir: orderDir, service: 'logo', seats: chainSeats(raw),
+    made = briefChain({ dir: orderDir, jobDir: dir, service: 'logo',
+      seats: chainSeats(ask),
+      // the strategist is handed the strategy's pages (5cm)
       metered: (step, role, fn) => withUsage({ job, dir, root: dir, step,
-        role, service: 'logo-and-identity', actions: ACTIONS }, fn) });
+        role, service: 'logo-and-identity', actions:
+          role === 'marketing-strategist' ? ['strategy'] : ACTIONS }, fn) });
     return made;
   };
-  return { above: async (brief) => (await real()).above(brief),
+  return { above: async (...a) => (await real()).above(...a),
     faults: async (...a) => (await real()).faults(...a) };
 }
 
@@ -139,7 +142,9 @@ export const gateJob = (job) => (/^C-\d{4}-J\d{3}$/.test(job) ? job
   : `INT-${job.toLowerCase().replace(/[^a-z0-9-]+/g, '-')}`);
 
 /** { ask, seatAsk, readBack, symbols } of one order's folder. */
-export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
+export function orderPorts({ dir, job, brief, sheet, signed, cap = 3,
+  // the chain seats' model (a test's stand-in; never paid by default)
+  chainAsk = raw }) {
   const jobDir = path.join(dir, 'job');
   fs.mkdirSync(jobDir, { recursive: true });
   writeCap(jobDir, cap);
@@ -153,5 +158,6 @@ export function orderPorts({ dir, job, brief, sheet, signed, cap = 3 }) {
     seatAsk: approver({ job: id, orderFile, dir: jobDir }),
     readBack: readBack({ job: id, dir: jobDir }),
     symbols: symbolPorts({ job: id, dir: jobDir, maxUsd: cap, orderFile }),
-    chain: chainPorts({ job: id, dir: jobDir, orderDir: dir }) };
+    chain: chainPorts({ job: id, dir: jobDir, orderDir: dir,
+      ask: chainAsk }) };
 }

@@ -4,13 +4,14 @@
 // creative director judges by meaning before a picture is paid for.
 import fs from 'node:fs';
 import path from 'node:path';
-import { chainText, judgeFaults, shaOf, strategyFaults }
+import { chainText, fileChain, judgeFaults, shaOf, strategyFaults }
   from './piece-chain.mjs';
+import { researchFor } from './social-research.mjs';
 
 /** `seats` are the chain seats (social-chain-seats.mjs), each call under
  * the order's meter by `metered(step, role, fn)`; `dir` keeps the files;
  * `service` names the steps. */
-export function briefChain({ dir, service, seats, metered }) {
+export function briefChain({ dir, jobDir, service, seats, metered }) {
   const at = (name) => path.join(dir, 'chain', name);
   const put = (name, value) => {
     fs.mkdirSync(path.dirname(at(name)), { recursive: true });
@@ -19,15 +20,16 @@ export function briefChain({ dir, service, seats, metered }) {
   let links;
   return {
     /** The strategy as text for the maker; filed once. */
-    async above(brief) {
+    async above(brief, sector) {
       let s = fs.existsSync(at('strategy.json'))
         ? JSON.parse(fs.readFileSync(at('strategy.json'), 'utf8')) : null;
       if (!s) {
+        const { studies, missing } = researchFor({ sector });
         const { plain: _plain, ...said } = await metered(`${service
         }-strategy`, 'marketing-strategist', () => seats.strategy({
-          brief: { brief }, languages: ['en'] }));
+          brief: { brief }, languages: ['en'], studies }));
         // who buys is only what the brief says
-        s = { positioning: {}, ...said };
+        s = { positioning: {}, ...said, missing };
         put('strategy.json', s);
       }
       const why = strategyFaults(s);
@@ -44,7 +46,11 @@ export function briefChain({ dir, service, seats, metered }) {
         'creative-director', () => seats.judge({ chain: chainText(links),
           script, shown }));
       const judge = { ...said, sha: shaOf(script, shown) };
-      put(`${name}.json`, { ...links, script, shown, judge });
+      const filed = { kind: 'brief', piece: name, ...links, script, shown,
+        judge };
+      put(`${name}.json`, filed);
+      // where the media gateway reads it, under the job folder
+      if (jobDir) fileChain(jobDir, filed);
       return judgeFaults(judge, script, shown);
     },
   };
