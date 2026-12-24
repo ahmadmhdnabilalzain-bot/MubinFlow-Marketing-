@@ -12,6 +12,7 @@ const task = (concept) => 'Write the film of a brand website hero as JSON '
 
 /** The picture the film starts from: the order's approved visual. */
 function plateOf(order) {
+  if (!(order.signed ?? []).includes('website-visuals')) return null;
   const rec = (order.records ?? []).findLast((r) =>
     r.artifact === 'website-visuals' && r.kind === 'make');
   const f = rec?.files?.find((x) => /\.png$/i.test(x) && fs.existsSync(x));
@@ -24,7 +25,7 @@ export const siteFilm = (deps) => async ({ ask, concept, order, dir, id,
   jobNumber }) => {
   const plate = plateOf(order);
   if (!plate) return { refusal: 'the order has no visual to start the '
-    + 'film from' };
+    + 'film from, or it is not signed off' };
   const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
     task: task(concept), files: [] });
   const film = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
