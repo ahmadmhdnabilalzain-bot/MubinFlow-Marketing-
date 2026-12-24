@@ -66,8 +66,30 @@ export function madeMedia(order) {
 }
 
 /** The made films a build is given to place. */
-export const madeFilms = (order) => [...madeMedia(order).values()]
-  .map((m) => m.file).filter((f) => FILM.test(f));
+/** Every file the motion step made: the films and their still. */
+export const motionFiles = (order) => [...madeMedia(order).values()]
+  .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
+
+/** The page each route's media stands on, once: the design's `page`. */
+function pageProblems(dir, all, routes, choice) {
+  const pages = all.filter((f) => /\.html?$/i.test(f)).map((f) => ({
+    name: path.relative(dir, f).split(path.sep).join('/'),
+    text: fs.readFileSync(f, 'utf8') }));
+  return routes.filter((r) => r.kind !== 'live-3d' && r.files?.length)
+    .flatMap((r) => {
+    const page = choice.routes.find((x) => x.kind === r.kind).page
+      ?? 'index.html';
+    const holds = pages.filter((p) => r.files.some((f) =>
+      p.text.includes(path.posix.basename(f)))).map((p) => p.name);
+    const others = holds.filter((n) => n !== page);
+    if (others.length) {
+      return [`website-build: ${r.kind} media stands on ${others.join(', ')}; `
+        + `it stands once, on only ${page}`];
+    }
+    return pages.some((p) => p.name === page) && !holds.length
+      ? [`website-build: ${page} does not show the ${r.kind} media`] : [];
+  });
+}
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
@@ -135,6 +157,7 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
+  problems.push(...pageProblems(dir, all, routes, choice));
   return { plan: { routes, references: choice.references }, problems };
 }
 

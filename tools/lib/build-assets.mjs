@@ -5,7 +5,7 @@
 import { missingTools } from './build-machine.mjs';
 import { keptLogos, wordmarkFile } from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
-import { madeFilms } from './rich-media-record.mjs';
+import { designRich, motionFiles } from './rich-media-record.mjs';
 
 /** { files, note } for the build, or { refusal } with the reason.
  * `deps`: { assets (a test's or a caller's own list), brandDir, ask,
@@ -31,10 +31,14 @@ export function buildInputs(order, concept, deps = {}) {
   }
   const files = [...(mark ? [mark] : []), ...screens.found.map((s) =>
     s.file)];
-  const films = madeFilms(order);
+  const films = motionFiles(order);
+  const page = designRich(order)?.routes?.find((r) => r.kind !== 'live-3d')
+    ?.page ?? 'index.html';
   files.push(...films);
-  const uses = [films.length && 'each film file is shown in a <video> with '
-    + 'a poster picture, preload="none" and controls, never autoplay',
+  const uses = [films.length && `the motion files stand once, on ${page} `
+    + 'alone: one <video> with the still as its poster, preload="none", '
+    + 'controls, never autoplay, and a data-src <source> each for the phone '
+    + 'file (media="(max-width: 767px)") and the desktop file',
   mark && 'the header shows the wordmark file as an image',
     screens.found.length && 'the screen files are real screenshots of the '
       + 'product, shown where the concept names them, each with a '
