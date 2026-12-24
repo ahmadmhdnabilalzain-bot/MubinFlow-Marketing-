@@ -1,6 +1,6 @@
 // Real renders through Blender. Skipped where bpy is not installed.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -13,35 +13,44 @@ const bpy = findBpyPython();
 const run = bpy ? describe : describe.skip;
 const tmp = () => mkdtempSync(path.join(tmpdir(), "scene-kit-"));
 
-const bottle: ObjectSpec = { id: "bottle", material: { color: "#2f6f5e",
-  roughness: 0.3 }, product: { kind: "bottle", heightMm: 200,
-  bodyDiameterMm: 64, neckDiameterMm: 24, neckHeightMm: 28,
-  shoulderHeightMm: 26 } };
+// A 64 x 64 x 200 mm block written as an OBJ file (y up).
+const blockFile = (): string => {
+  const at = [-1, 1];
+  const v = at.flatMap((x) => at.flatMap((y) => at.map((z) =>
+    `v ${x * 0.032} ${0.1 + z * 0.1} ${-y * 0.032}`)));
+  const f = ["1 2 4 3", "5 7 8 6", "1 5 6 2", "3 4 8 7", "1 3 7 5",
+    "2 6 8 4"];
+  const file = path.join(tmp(), "block.obj");
+  writeFileSync(file, [...v, ...f.map((q) => `f ${q}`), ""].join("\n"));
+  return file;
+};
+const block = (): ObjectSpec => ({ id: "block", model: blockFile(),
+  material: { color: "#2f6f5e", roughness: 0.3 } });
 
 run("renders", () => {
   it("makes beauty, depth and mask files that agree", async () => {
     const dir = tmp();
-    const spec = packshotSet({ object: bottle, width: 256, height: 256,
+    const spec = packshotSet({ object: block(), width: 256, height: 256,
       samples: 8, passes: ["beauty", "depth", "mask", "normal"] },
     ["front", "top"]);
     const r = await renderScene(spec, dir);
     expect(r.manifest.frames.map((f) => f.label)).toEqual(["front", "top"]);
     const f = r.manifest.frames[0]!.files;
-    const [l, , rt] = f.masks!.boxes["bottle"]!;
-    expect(rt! - l!).toBeGreaterThan(20); // box wraps the bottle
+    const [l, , rt] = f.masks!.boxes["block"]!;
+    expect(rt! - l!).toBeGreaterThan(20); // box wraps the block
     expect(rt! - l!).toBeLessThan(120);
     const nrm = readPng(path.join(dir, "front_normal.png"));
     // world normal of the side facing the lens (-y) is (0, -1, 0)
     expect(at(nrm, 128, 128, 1)).toBeLessThan(0.2);
     expect(at(nrm, 128, 128, 0)).toBeGreaterThan(0.3);
-    const mask = readPng(path.join(dir, "front_mask_bottle.png"));
+    const mask = readPng(path.join(dir, "front_mask_block.png"));
     const depth = readPng(path.join(dir, f.depth!));
     expect(depth.depth).toBe(16);
-    expect(at(mask, 128, 128)).toBe(1); // the bottle is in the middle
+    expect(at(mask, 128, 128)).toBe(1); // the block is in the middle
     expect(at(mask, 5, 5)).toBe(0); // the corner is empty
     const inside = at(depth, 128, 128), outside = at(depth, 5, 5);
     expect(inside).toBeGreaterThan(0.05);
-    expect(inside).toBeLessThan(outside); // the bottle is nearer
+    expect(inside).toBeLessThan(outside); // the block is nearer
     // the same pixels on every pass: mask edge sits on the depth edge
     let agree = 0, total = 0;
     for (let y = 0; y < 256; y += 4) {
@@ -56,7 +65,7 @@ run("renders", () => {
 
   it("gives an alpha channel when the background is transparent", async () => {
     const dir = tmp();
-    const spec = packshotSet({ object: bottle, width: 192, height: 192,
+    const spec = packshotSet({ object: block(), width: 192, height: 192,
       samples: 8, background: { transparent: true },
       floor: { color: "#ffffff", shadowCatcher: true },
       passes: ["beauty", "mask"] }, ["front"]);
