@@ -145,7 +145,8 @@ or rate card, and no discount is offered.
    (4qr); a logo is shown as five routes and a swap to another route counts
    as a round; a social piece has one round (5ba). A further round is
    refused plainly, and a new direction after the pick is refused because the
-   pick is locked after 5 minutes (4rk, 4rn) (`request-routing`). A correction
+   logo pick is locked after 5 minutes (4rn) and a website build starts at
+   once (4yc) (4rk, `request-routing`). A correction
    of the
    client's own facts is free and never a round (4rl).
 3. **State what is not in scope:** media, the client's own approvals

@@ -1,7 +1,7 @@
 {
  "topic": "line audit unit 22",
  "note": [
-  "One clash met in the CRM email pack; no settled answer yet."
+  "One clash met in the CRM email pack; settled by the lead."
  ],
  "questions": [
   {
@@ -11,35 +11,35 @@
     "recorded consent to opt in (a re-permission series)?"
    ],
    "answer": [
-    "Open. Until answered, an agent should say the client's lawyer",
-    "confirms before such a mail; ask at checkout or on the form instead."
+    "No. A mail that asks for consent is marketing; the client asks",
+    "at the form, the till or on the page (org/settled/README.md)."
    ],
    "condition": [
     "Advice only: the agency sends nothing (4uf). SMS is already",
     "barred (compliance, sms-sender-ids-and-opt-out).",
     "Also in the Klaviyo and Mailchimp framework file, line 54."
    ],
-   "authority": "none yet",
+   "authority": "org/settled/README.md (the higher standard)",
    "date": "2026-12-24",
-   "needsOwner": true,
+   "needsOwner": false,
    "places": [
     {
      "file": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
      "line": 30,
      "says": "run a re-permission series: 2 messages, only clickers stay",
-     "becomes": "open"
+     "becomes": "no mail without consent on file"
     },
     {
      "file": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
      "line": 43,
      "says": "T1 re-permission, 2 emails to 1,900 with no consent",
-     "becomes": "open"
+     "becomes": "no mail without consent on file"
     },
     {
      "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
      "line": 36,
      "says": "a send once to ask is a marketing message; ask at checkout",
-     "becomes": "open"
+     "becomes": "no mail without consent on file"
     }
    ]
   }

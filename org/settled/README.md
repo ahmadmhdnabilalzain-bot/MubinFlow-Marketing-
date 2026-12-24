@@ -44,6 +44,12 @@ the topic files.
   a duty start, only for the client's release. Reply windows longer than 15
   minutes and cover budgets are for the client's own people alone, and the
   text says so.
+- **No consent, no mail**: a client's list is never mailed to ask for consent
+  it does not have; such a mail is itself marketing. The client asks at the
+  form, the till or on the page (advice only, we send nothing, 4uf).
+- **A client's website is never put on its host by us** (4qt, 4rx, 4rz): we
+  deliver the zip and the guide and answer questions in the chat. Only our
+  own site goes live through our tools, on the owner's yes.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website

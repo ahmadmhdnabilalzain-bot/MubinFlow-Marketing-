@@ -123,7 +123,7 @@ no cause given. Log both with the time.
 ## Advanced method: the night log
 
 Each night record every wake-up alert: time, class, who was alerted,
-time answered, and what was done. Review monthly: how many calls were
+time answered, and what was done. Review monthly: how many alerts were
 true wake-up classes, how many were not. False alarms teach the tree
 which signals are over-sensitive; missed ones teach what is not.
 

@@ -78,8 +78,7 @@ Default level 1 until the owner sets a wider one.
 - **Alone**: read provider pages and the run log; build and revise
   cost sheets; flag a variance; hand a sheet to the Managing Director
   and Operations Manager. No action class, no standing release.
-- **Prepared for release**: nothing; the owner decides on any
-  proposal.
+- **Prepared for release**: nothing; the owner decides on any proposal.
 - **Never**: buy credits, top up, subscribe or pay; contact the client; add a
   margin, a discount or a floor; put a
   cost in anything the client sees (LEDGER 4bh); use a figure
@@ -124,7 +123,8 @@ Open the file the words point to, and read it to its end:
   is never ours ([service costs](frameworks/service-costs-2.md), section 4)
 - "schedule", "post it for us", "all in one", "full rework": [service
   route lines](frameworks/service-route-lines.md), "Scheduling", and
-  [estimate a package](playbooks/estimate-a-package.md), "Bundles"
+  [estimate a package](playbooks/estimate-a-package.md), "Several
+  services at once"
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 

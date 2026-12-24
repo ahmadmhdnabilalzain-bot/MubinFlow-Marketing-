@@ -3,11 +3,12 @@
 The concept of a whole website: five landing-page designs, then, from
 the chosen one, the page map, the look, the tone and the 3D direction.
 Each landing concept is a whole page design (`LEDGER.md` 4lj, 4ll): it
-is written from the signed client brief, before any route is fixed (a
-strategy or brand sheet is read when it exists). The marketing strategist
-reads it for the fit to the client's business; the creative director
-signs it off. The client approves no concept, page map or tone: it sees
-the five pictures and picks one (4ld). Length: three to five
+is written from the signed strategy and brand, before any route is
+fixed. The marketing strategist reads it for the fit to the client's
+business; the creative director signs it off; the client approves the
+idea, page map and tone before copy starts; the picture look is the
+creative director's choice in `website-concept-pictures`, not the
+client's. Length: three to five
 pages. Each field line says what a senior fills in; write "Not known:"
 and how it will be found where a fact is missing, or "Not applicable:"
 and why.
@@ -23,8 +24,8 @@ and why.
 - Built from: `client-brief` v<n>, `assessment-website` v<n> (the
   strategy and brand sheet too, when they exist)
 - Sign-off: `creative-director`, YYYY-MM-DD
-- Client approval: Not applicable: the client approves no concept (4ld)
-- Release: Not applicable: nothing of this document is released
+- Client approval: name and role, YYYY-MM-DD, where the proof is
+- Release: who, YYYY-MM-DD, level <n>, standing release name
 
 ## The idea
 Big idea: the idea of the whole site in one line.
@@ -94,8 +95,8 @@ must differ from it. Empty otherwise.
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
-One row per page; languages: the ones the client chose (5bf), en, ar or
-both; the action is the one thing the visitor does there.
+One row per page; languages: those the client chose (5bf); the action is the
+one thing the visitor does there.
 
 ## Look and motion
 Typography: families and use, Arabic and Latin.

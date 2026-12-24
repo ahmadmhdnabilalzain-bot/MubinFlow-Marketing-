@@ -45,8 +45,8 @@ section of the update. There is no meeting.
 Client: Rimal Roastery. The three-reel set comes back with comments from Layla
 ("make it pop and more premium"), Omar ("too slow, cut to 15 seconds, show the
 stock levels") and Layla's brother, copied on the thread ("why not use the Dubai
-skyline, like the other brands?"). The revision allowance is two rounds; this is
-round two.
+skyline, like the other brands?"). Each social reel has one free round of
+changes; this is that round.
 
 Task: consolidate, interpret, say what you will push back on, and write the
 brief for the specialist and the reply to Layla.

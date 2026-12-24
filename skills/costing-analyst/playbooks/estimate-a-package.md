@@ -45,15 +45,13 @@ durations, periods); the client's plan of post types if one exists; the
 9. Run the [checks](../checklists/cost-sheet-checks.md), then hand the
    sheet to the Managing Director and Operations Manager.
 
-## Bundles: all in one, and all in one plus full rework
-(LEDGER 4gq)
-- **All in one** = SEO, website, scheduling, content, campaigns.
-  **All in one plus full rework** = all in one plus logo and brand
-  identity (a full rebrand).
+## Several services at once
+No bundle is sold: five services only, each its own order (4rw, 4vi);
+scheduling is inside the content package (4ul).
 - Cost each service on its own sheet at its own formula
   ([service lines](../frameworks/service-route-lines.md)); only the
   social packages have a told price, every other one is held (4ro).
-  No bundle discount (LEDGER 4cl, 4ml).
+  No discount (LEDGER 4cl, 4ml).
 - **Campaigns are ads management** (LEDGER 4un, 4uo): one service with
   the daily replies; its price is held until cost is measured (4ro),
   never worked from its cost lines (profile audit, build, launch,
@@ -62,8 +60,7 @@ durations, periods); the client's plan of post types if one exists; the
   appears on the agency's invoice. Other pass-throughs stay at cost,
   outside the sum ([apart](../frameworks/pass-through-lines.md)).
 - A client who wants less is sold fewer services, never a lower
-  price. Done when the bundle sheet lists each service and its cost,
-  and the sum equals the parts.
+  price. Done when each service has its own sheet and cost.
 
 ## Decision points
 - The plan was chosen by the agent, not the client: cost that plan;
