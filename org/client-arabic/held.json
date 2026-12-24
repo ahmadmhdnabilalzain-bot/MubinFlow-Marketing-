@@ -857,6 +857,7 @@
    ]
   },
   "order": {
+   "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."

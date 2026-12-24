@@ -12,3 +12,10 @@ for (const id of ['piece.preview', 'social.ui.hint']) {
     assert.equal(line.ar, line.en);
   });
 }
+
+test('the hand-over step asks nothing of the client, held in English',
+  () => {
+    const line = marketingClientLine('order.step.hosting');
+    assert.match(line.en, /finished files and hand-over guide/);
+    assert.equal(line.ar, line.en);
+  });
