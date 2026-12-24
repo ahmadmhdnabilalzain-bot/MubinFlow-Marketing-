@@ -68,16 +68,17 @@ robot covering the phone number and insurers listed in a PDF.
 
 ## Lessons for our agent
 
-- Put the top four tasks on the hero as cards.
+- Put the top four tasks on the hero, not as a row of equal cards.
 - Keep WhatsApp, phone and booking in one fixed bar on phones.
 - Show accepted insurers as logos on the home page.
-- Cast the hero for the local patient.
+- Cast the hero for the local patient; national dress only in the client's
+  own photograph of Emiratis.
 - State where complaints go; it earns more trust than an award.
 
 ## Suits and does not suit
 
-- Suits: a hospital or clinic hero with the top four tasks as cards, one fixed
+- Suits: a hospital or clinic hero with the top four tasks in view, one fixed
   contact bar and accepted insurers
-- Does not suit: a small clinic with one service; four cards would be padding
+- Does not suit: a small clinic with one service; four entries would be padding
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

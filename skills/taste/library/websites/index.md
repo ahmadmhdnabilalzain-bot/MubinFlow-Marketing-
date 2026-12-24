@@ -10,10 +10,9 @@ How to read "Seen": D desktop stills, P phone stills, V scroll video. "door"
 means the site sits behind an enter or language control that the capture tool
 does not press, so only the opening screen was judged.
 
-Fifteen Gulf sites were added in round 52 (files named `gulf-*`), found by
-web search and captured the same way on the same day. For these, "EN AR"
-means both language pages were seen; the scroll video is of the English page.
-Round 58 added three UAE government sites; round 59 added two more.
+Eleven UAE sites (files named `gulf-*`) were found by web search and
+captured the same way in rounds 52, 58 and 59. For these, "EN AR" means
+both language pages were seen; any scroll video is of the English page.
 
 ## Pieces
 
@@ -97,11 +96,10 @@ Round 58 added three UAE government sites; round 59 added two more.
    carrying the meaning.
    Seen in: the-great-harvest, breakpoint-club, rasa-mantle, content-software,
    factura, ventra-marketing, m-mode.
-6. **Waiting is designed and can be skipped.** Loaders and intros carry the
-   story (a year count, falling cubes, a headline-sized percentage) and offer
-   skip, sound and motion switches. Three candidates never got past their
-   loader in two minutes and were lost to us, as they would be to a hurried
-   visitor.
+6. **Nobody is made to wait.** Some tell the story in a loader or intro (a
+   year count, falling cubes, a headline-sized percentage): theirs. Ours is
+   short, skippable and holds nothing back. Three candidates never got past
+   their loader in two minutes and were lost to us.
    Seen in: monet-100, simetra-bio, slx-management, one-grain,
    wix-studio-agency, kvart-cafe.
 7. **One action, always in the same place.** A single button or field per
@@ -127,7 +125,7 @@ Round 58 added three UAE government sites; round 59 added two more.
 
 Sites of UAE businesses, each seen in English and Arabic except
 where the table says otherwise. They are commercial sites doing a job, not
-award entries, and are judged as such: two are kept as plain contrast
+award entries, and are judged as such: one is kept as a plain contrast
 piece (aldar) and two more are middling with one strong part
 (emirates-nbd, mashreq-neo). Government services were closed to the tool
 in round 52 and were studied in round 58: see "Gulf government services"
@@ -135,35 +133,35 @@ below.
 
 What the strong ones share:
 
-1. **Arabic is written, not converted.** Dialect in headings, a slogan that
-   rhymes only in Arabic, Eastern numerals chosen on purpose.
-   Seen in: gulf-emaar, gulf-jumeirah.
+1. **Arabic is written, not converted.** A hero is rebuilt around the Arabic
+   word and signs on figures are placed for Arabic.
+   Seen in: gulf-dmcc.
 2. **One type family for both scripts, or a pair matched in weight.** Where
    the Arabic falls to a system face the page changes character.
    Seen in: gulf-emirates-nbd; contrast: gulf-emaar.
 3. **The mark is drawn in both scripts.** An Arabic wordmark, or a lockup
-   carrying both names, so neither page shows a foreign logo.
+   carrying both names (ours only where the client already uses an Arabic
+   name).
    Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
 4. **The first screen is a tool.** A search strip, a calculator, a planner,
    four task cards, pickup or delivery.
    Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
 5. **Price and proof in figures on the picture.** From-price, units left,
-   per-person price, rate beside the result, homes and square metres.
+   rate beside the result.
    Seen in: gulf-emaar, gulf-emirates-nbd.
 6. **Contact the way people here make contact.** WhatsApp and a short phone
    number beside the booking button, fixed in reach.
    Seen in: gulf-ccad, gulf-emaar.
-7. **Local without cliché.** A logo pattern made into an object, a tile
-   motif in corners, arches used as picture frames, customers in their own
-   dress. No lanterns, no stock skyline.
-   Seen in: gulf-jumeirah.
+7. **Local without cliché.** Box patterns cut into step marks, arches used
+   as picture frames, a local face first. No lanterns, no stock skyline.
+   National dress only in the client's own photograph of Emiratis.
+   Seen in: gulf-bateel, gulf-jumeirah, gulf-ccad.
 
 Faults seen again and again, each a check for our own Arabic pages:
 
-- English left behind: a band, a button, a store badge, the whole cookie
-  notice (gulf-jumeirah, gulf-aldar).
-- Raw keys and empty states shipped live: "PLEASE_SELECT", "no items in
-  All", blank embeds (gulf-aldar).
+- English left behind: a band, a button, a footer link (gulf-jumeirah,
+  gulf-aldar), the whole cookie notice (gulf-dmcc).
+- An empty state shipped live: "no items in All" (gulf-aldar).
 - Full stops on the wrong side of right-to-left headings (gulf-jumeirah).
 - Consent with no plain refusal, or a consent box that covers the main
   action on a phone (gulf-emaar, gulf-aldar); fair buttons are in
@@ -189,16 +187,15 @@ What the better ones share:
 
 1. **Tasks on the first screen, as checks that need no account:** five
    cards, a search field, a planner (gulf-rta).
-2. **The awkward facts on the service card:** fee, speed and channel as
-   chips, "details" beside "start" (gulf-mohre).
-3. **Sorted by the citizen, not the department:** life events, audience
-   tabs, "most used" open by default (gulf-mohre).
-4. **Proof the site is real and kept:** a verification strip, a
-   last-changed date, sourced legal notes (gulf-rta, gulf-dmcc).
+2. **Each service says what it is** in two plain lines before "start"
+   (gulf-mohre).
+3. **Sorted by the citizen, not the department:** audience tabs, "most
+   used" open by default (gulf-mohre).
+4. **Proof the site is kept:** a last-changed date, sourced legal notes
+   (gulf-rta, gulf-dmcc).
 5. **People can be reached:** short numbers printed large, WhatsApp, a
    help bar fixed in reach (gulf-mohre, gulf-rta).
-6. **One kit across a family of sites, one face across two scripts**
-   (gulf-rta).
+6. **One face across two scripts** (gulf-rta).
 7. **Arabic designed, not flipped:** a hero rebuilt around the Arabic
    word (gulf-dmcc).
 8. **Fair consent:** accept and reject at equal size (gulf-dmcc).
@@ -208,8 +205,7 @@ Faults seen, each a check for our own service pages:
 - A slogan, mission or campaign carousel in the best space
   (gulf-mohre, gulf-rta).
 - Left-to-right dates dropped into right-to-left fields (gulf-rta).
-- English left in the Arabic page: consent text, events, a film frame
-  (gulf-dmcc).
+- English left in the Arabic page: consent text, events (gulf-dmcc).
 
 ## Not studied
 

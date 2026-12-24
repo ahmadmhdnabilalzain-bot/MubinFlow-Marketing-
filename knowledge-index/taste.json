@@ -3061,18 +3061,18 @@
   ]},
   {"file":
    "breakpoint-club.md",
-   "hash":"19f79f255e",
+   "hash":"f5033da09c",
    "tags":[
    "club","type","courts","film","members","suits","book","real"
   ],"sections":[
    [1,1,"Break Point tennis club"],
    [11,2,"What you see"],
-   [29,2,"The idea"],
-   [33,2,"Why it works"],
-   [44,2,"Why it sells"],
-   [50,2,"What a weak version does instead"],
-   [55,2,"Lessons for our agent"],
-   [63,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [36,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [53,2,"What a weak version does instead"],
+   [58,2,"Lessons for our agent"],
+   [66,2,"Suits and does not suit"]
   ]},
   {"file":
    "cartier-le-choeur-des-pierres.md",
@@ -3231,18 +3231,18 @@
   ]},
   {"file":
    "colors-la-garriga.md",
-   "hash":"39dee7280e",
+   "hash":"9340ae3326",
    "tags":[
-   "colour","names","screen","venue","entry","gate","mood","site"
+   "colour","names","page","screen","venue","choice","entry","gate"
   ],"sections":[
    [1,1,"Colors La Garriga"],
    [13,2,"What you see"],
-   [27,2,"The idea"],
-   [32,2,"Why it works"],
-   [40,2,"Why it sells"],
-   [46,2,"What a weak version does instead"],
-   [51,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [30,2,"The idea"],
+   [35,2,"Why it works"],
+   [43,2,"Why it sells"],
+   [49,2,"What a weak version does instead"],
+   [54,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
   ]},
   {"file":
    "content-software.md",
@@ -3340,18 +3340,18 @@
   ]},
   {"file":
    "estheet.md",
-   "hash":"14d20f3a18",
+   "hash":"951ba24a2d",
    "tags":[
    "black","dark","frame","phone","screen","small","suits","wordmark"
   ],"sections":[
    [1,1,"Estheet"],
    [13,2,"What you see"],
-   [29,2,"The idea"],
-   [33,2,"Why it works"],
-   [42,2,"Why it sells"],
-   [48,2,"What a weak version does instead"],
-   [52,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [36,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
   ]},
   {"file":
    "everswap.md",
@@ -3633,7 +3633,7 @@
   ]},
   {"file":
    "gulf-bateel.md",
-   "hash":"3191fad411",
+   "hash":"8359d68777",
    "tags":[
    "page","arabic","gift","hero","shop","black","logo","packaging"
   ],"sections":[
@@ -3649,9 +3649,9 @@
   ]},
   {"file":
    "gulf-ccad.md",
-   "hash":"181f98c4f5",
+   "hash":"9394c703c0",
    "tags":[
-   "patients","cards","four","phone","hospital","arabic","first","clinic"
+   "patients","four","phone","cards","hospital","arabic","first","clinic"
   ],"sections":[
    [1,1,"Cleveland Clinic Abu Dhabi"],
    [13,2,"What you see"],
@@ -3660,7 +3660,7 @@
    [57,2,"Why it sells"],
    [64,2,"What a weak version does instead"],
    [69,2,"Lessons for our agent"],
-   [77,2,"Suits and does not suit"]
+   [78,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-dmcc.md",
@@ -3679,7 +3679,7 @@
   ]},
   {"file":
    "gulf-emaar.md",
-   "hash":"90d9ece234",
+   "hash":"59796f9a88",
    "tags":[
    "search","arabic","page","bedrooms","black","price","buyers",
    "community"
@@ -3691,7 +3691,7 @@
    [54,2,"Why it sells"],
    [61,2,"What a weak version does instead"],
    [67,2,"Lessons for our agent"],
-   [77,2,"Suits and does not suit"]
+   [78,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-emirates-nbd.md",
@@ -3725,7 +3725,7 @@
   ]},
   {"file":
    "gulf-mashreq-neo.md",
-   "hash":"73c05196ba",
+   "hash":"0f68995c45",
    "tags":[
    "bank","numbers","arabic","hero","page","beside","card","offers"
   ],"sections":[
@@ -3736,7 +3736,7 @@
    [50,2,"Why it sells"],
    [56,2,"What a weak version does instead"],
    [61,2,"Lessons for our agent"],
-   [69,2,"Suits and does not suit"]
+   [70,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-mediclinic.md",
@@ -3892,29 +3892,29 @@
   ]},
   {"file":
    "index.md",
-   "hash":"69261b3ce5",
+   "hash":"ae18aa07f1",
    "tags":[
-   "seen","pages","sites","study","arabic","kind","round","tool"
+   "seen","pages","sites","arabic","study","kind","rounds","tool"
   ],"sections":[
    [1,1,"Websites: studied library"],
-   [18,2,"Pieces"],
-   [74,2,"Ten patterns that separate the top from the average"],
-   [126,2,"Gulf and Arabic pieces"],
-   [181,2,"Gulf government services"],
-   [214,2,"Not studied"],
-   [263,2,"Choosing"],
-   [278,2,"The sector references (23 December 2026)"],
-   [283,3,"gaming-sports-entertainment"],
-   [293,3,"automotive-mobility"],
-   [303,3,"real-estate-architecture-hospitality"],
-   [313,3,"luxury-fashion-watchmaking"],
-   [323,3,"finance-commodities-web3"],
-   [333,3,"tech-ai-saas"],
-   [343,3,"healthcare-biotech-wellness"],
-   [353,3,"energy-industrial-engineering"],
-   [363,3,"food-beverage-culinary"],
-   [373,3,"museums-culture-education"],
-   [383,3,"climate-sustainability-non-profit"]
+   [17,2,"Pieces"],
+   [73,2,"Ten patterns that separate the top from the average"],
+   [124,2,"Gulf and Arabic pieces"],
+   [179,2,"Gulf government services"],
+   [210,2,"Not studied"],
+   [259,2,"Choosing"],
+   [274,2,"The sector references (23 December 2026)"],
+   [279,3,"gaming-sports-entertainment"],
+   [289,3,"automotive-mobility"],
+   [299,3,"real-estate-architecture-hospitality"],
+   [309,3,"luxury-fashion-watchmaking"],
+   [319,3,"finance-commodities-web3"],
+   [329,3,"tech-ai-saas"],
+   [339,3,"healthcare-biotech-wellness"],
+   [349,3,"energy-industrial-engineering"],
+   [359,3,"food-beverage-culinary"],
+   [369,3,"museums-culture-education"],
+   [379,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",
@@ -4042,18 +4042,18 @@
   ]},
   {"file":
    "kvart-cafe.md",
-   "hash":"ea29a0553f",
+   "hash":"39aaa7a7dc",
    "tags":[
-   "product","locals","business","name","time","words","café","line"
+   "product","locals","business","name","opening","time","café","line"
   ],"sections":[
    [1,1,"Kvart café"],
    [12,2,"What you see"],
-   [33,2,"The idea"],
-   [37,2,"Why it works"],
-   [47,2,"Why it sells"],
-   [53,2,"What a weak version does instead"],
-   [57,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [36,2,"The idea"],
+   [40,2,"Why it works"],
+   [50,2,"Why it sells"],
+   [56,2,"What a weak version does instead"],
+   [60,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
   ]},
   {"file":
    "landonorris.md",
@@ -4279,7 +4279,7 @@
   ]},
   {"file":
    "monet-100.md",
-   "hash":"cb7ba4d07d",
+   "hash":"7f1da6bc96",
    "tags":[
    "painting","years","return","gallery","framed","phone","works",
    "corridor"
@@ -4388,18 +4388,18 @@
   ]},
   {"file":
    "nether.md",
-   "hash":"5f223e661b",
+   "hash":"730e2104f6",
    "tags":[
    "card","company","window","logo","glass","suit","door","firm"
   ],"sections":[
    [1,1,"Nether Inc."],
    [13,2,"What you see"],
-   [31,2,"The idea"],
-   [36,2,"Why it works"],
-   [45,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [34,2,"The idea"],
+   [39,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [70,2,"Suits and does not suit"]
   ]},
   {"file":
    "nova-pharmaceuticals.md",
@@ -4817,33 +4817,33 @@
   ]},
   {"file":
    "simetra-bio.md",
-   "hash":"cb5c9cc960",
+   "hash":"b43333951a",
    "tags":[
    "intro","number","shows","animal","skip","suits","colour","cream"
   ],"sections":[
    [1,1,"Simetra Biosciences"],
    [11,2,"What you see"],
-   [30,2,"The idea"],
-   [35,2,"Why it works"],
-   [45,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [64,2,"Suits and does not suit"]
+   [33,2,"The idea"],
+   [38,2,"Why it works"],
+   [48,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
   ]},
   {"file":
    "slx-management.md",
-   "hash":"4493442837",
+   "hash":"4973eb334a",
    "tags":[
-   "field","black","first","person","question","suits","action","bottom"
+   "field","black","first","opens","person","question","suits","action"
   ],"sections":[
    [1,1,"SLX Management"],
    [11,2,"What you see"],
-   [28,2,"The idea"],
-   [32,2,"Why it works"],
-   [41,2,"Why it sells"],
-   [47,2,"What a weak version does instead"],
-   [52,2,"Lessons for our agent"],
-   [60,2,"Suits and does not suit"]
+   [31,2,"The idea"],
+   [35,2,"Why it works"],
+   [44,2,"Why it sells"],
+   [50,2,"What a weak version does instead"],
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
   ]},
   {"file":
    "springs.md",
@@ -4956,19 +4956,18 @@
   ]},
   {"file":
    "the-great-harvest.md",
-   "hash":"e304f3e6d3",
+   "hash":"b1b92903bd",
    "tags":[
-   "name","colour","poster","screen","language","opening","subtitle",
-   "suits"
+   "name","colour","poster","screen","choice","language","opening","page"
   ],"sections":[
    [1,1,"The Great Harvest (La Grande Récolte)"],
    [12,2,"What you see"],
-   [29,2,"The idea"],
-   [34,2,"Why it works"],
-   [44,2,"Why it sells"],
-   [51,2,"What a weak version does instead"],
-   [56,2,"Lessons for our agent"],
-   [64,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [47,2,"Why it sells"],
+   [54,2,"What a weak version does instead"],
+   [59,2,"Lessons for our agent"],
+   [67,2,"Suits and does not suit"]
   ]},
   {"file":
    "tracing-art.md",
@@ -5109,9 +5108,9 @@
   ]},
   {"file":
    "wf-flipcards.md",
-   "hash":"78775640ee",
+   "hash":"3a45cc515a",
    "tags":[
-   "cards","offer","plus","demo","page","suits","terms","webflow"
+   "cards","offer","plus","page","demo","suits","terms","webflow"
   ],"sections":[
    [1,1,"Flipping Cards (Webflow demo)"],
    [14,2,"What you see"],
@@ -5120,7 +5119,7 @@
    [40,2,"Why it sells"],
    [46,2,"What a weak version does instead"],
    [51,2,"Lessons for our agent"],
-   [59,2,"Suits and does not suit"]
+   [60,2,"Suits and does not suit"]
   ]},
   {"file":
    "wf-glassmorphism.md",
@@ -5169,18 +5168,18 @@
   ]},
   {"file":
    "wix-studio-agency.md",
-   "hash":"54a28ba6ad",
+   "hash":"ebce204c09",
    "tags":[
    "cubes","platform","screen","agency","glass","page","site","suits"
   ],"sections":[
    [1,1,"Wix Studio for Agency (Japan)"],
    [13,2,"What you see"],
-   [29,2,"The idea"],
-   [34,2,"Why it works"],
-   [42,2,"Why it sells"],
-   [48,2,"What a weak version does instead"],
-   [53,2,"Lessons for our agent"],
-   [62,2,"Suits and does not suit"]
+   [32,2,"The idea"],
+   [37,2,"Why it works"],
+   [45,2,"Why it sells"],
+   [51,2,"What a weak version does instead"],
+   [56,2,"Lessons for our agent"],
+   [65,2,"Suits and does not suit"]
   ]},
   {"file":
    "woodbase.md",
