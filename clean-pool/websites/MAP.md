@@ -2,7 +2,8 @@
 
 A row names a folder and its pages: `blacklist/` colour is
 `blacklist/colour.md`. A new page: one matter, said in its first line, at most
-150 lines, and its name added to its folder's row.
+150 lines, and its name added to its folder's row. A folder shown with no
+names has no page yet.
 
 - what a great site does; the top rules (R):
   `standard/` cases-share rules
@@ -15,7 +16,7 @@ A row names a folder and its pages: `blacklist/` colour is
 - idea, story, first screen, pages:
   `concept/` brief concepts grid-and-tools idea index live-or-prepared missing
   no-case pictures story
-- layout, type, scroll, film, Arabic, phone:
+- layout, type, scroll, film, Arabic, phone, a form (`build/enquire.md`):
   `build/` arabic base clip-mask enquire film index phone reduced-motion
   scroll-scene states type walk-in
 - what a movement feels like:
@@ -32,7 +33,7 @@ A row names a folder and its pages: `blacklist/` colour is
   `kit/`
 - loading, caching, streaming:
   `speed/` first-content
-- headers, forms, data, payments:
+- headers, data safety, payments:
   `security/`
 - the client's PDF and the hand-over:
   `hosting/`
