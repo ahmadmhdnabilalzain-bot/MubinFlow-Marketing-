@@ -5,7 +5,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { eyeReview, faultText } from './eye.mjs';
+import { faultText } from './eye.mjs';
+import { judgeEye } from './judge.mjs';
 import { lookFaults } from './page.mjs';
 import { planFaults } from './plan.mjs';
 import { pageStills } from './stills.mjs';
@@ -22,7 +23,8 @@ export const shaFile = (file) => shaOf(fs.readFileSync(file));
 
 /** `eye`: the eyeReview result of the very file at `file`. */
 export const recordFor = (file, eye) => ({ sha: shaFile(file), ok: eye.ok,
-  broken: eye.broken, faults: eye.faults });
+  broken: eye.broken, faults: eye.faults, remarks: eye.remarks,
+  whole: eye.whole });
 
 /** Why the file may not be shown on its record; [] when it may. */
 export function recordFaults(file, record) {
@@ -41,7 +43,7 @@ export const lookPath = (dir) => path.join(dir, 'cheap-look.json');
 /** The review of one concept picture, filed beside it. `bytes` is the
  * small copy the reviewer sees; the record is bound to `file`. */
 export async function eyePicture(file, bytes, { ask, model }) {
-  const eye = await eyeReview({ ask, model, pictures: [{ view: 'desktop',
+  const eye = await judgeEye({ ask, model, pictures: [{ view: 'desktop',
     name: 'concept.jpg', bytes }] });
   const record = recordFor(file, eye);
   fs.writeFileSync(lookPath(path.dirname(file)), `${JSON.stringify(record,
@@ -64,7 +66,7 @@ export function pictureFaultsOnFile(file) {
 
 /** The reviewer's look at a built page, every view; [] when clear. */
 export async function eyePage(file, { ask, model, stills = pageStills }) {
-  const eye = await eyeReview({ ask, model, kind: 'page',
+  const eye = await judgeEye({ ask, model, kind: 'page',
     pictures: await stills(file) });
   const record = recordFor(file, eye);
   fs.writeFileSync(lookPath(path.dirname(file)), `${JSON.stringify(record,

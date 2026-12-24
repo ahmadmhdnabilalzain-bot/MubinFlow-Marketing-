@@ -29,7 +29,8 @@ test('a compact answer passes; a repeated or missing id is refused',
     assert.match(twice.faults.join(' '), /C1 is answered twice/);
     const short = await run(JSON.stringify({ clear: ids.slice(1) }));
     assert.match(short.faults.join(" "), /1 lines skipped \(C1\)/);
-    const broke = await run(compact({ broken: { C2: 'the top' } }));
+    const broke = await run(compact({ broken: { C2: { where: 'the top',
+      seen: 'a centred pair', how: 'nothing composed' } } }));
     assert.deepEqual(broke.broken.map((b) => b.id), ['C2']);
   });
 

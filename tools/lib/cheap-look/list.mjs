@@ -21,8 +21,8 @@ export function parseList(md) {
     const m = /^(C\d+)\. ([\s\S]*)/.exec(block);
     if (!m) continue;
     const text = m[2].replace(/\s*\n\s*/g, ' ').trim();
-    const tag = /\[(code|eye|both)\]/.exec(text)?.[1];
-    const instead = /\*\*instead\*\* (.*?) \[(?:code|eye|both)\]/
+    const tag = /\[(code|eye|both|remark)\]/.exec(text)?.[1];
+    const instead = /\*\*instead\*\* (.*?) \[(?:code|eye|both|remark)\]/
       .exec(text)?.[1];
     out.push({ id: m[1], text, tag, instead });
   }

@@ -49,8 +49,11 @@ function unseenNote(pictures, list) {
 /** Carried whole in the cached system text: the same on every call. */
 const shape = (md) => `The whole list:\n${md}\n\nAnswer with compact `
   + 'JSON only: {"clear":["C1",...],"unseen":[ids],"absent":[ids],'
-  + '"broken":{"C2":"the place on the picture"}}. Every id of the list '
-  + 'appears exactly once. "unseen": no attached picture can show the line '
+  + '"broken":{"C2":{"where":"the place","seen":"what is there","how":"how '
+  + 'the line\'s own test is met","picture":1,"box":[x,y,w,h]}}}, box as '
+  + 'fractions of that picture. Without seen and how it is only a remark. '
+  + 'Every id of the list appears exactly once. "unseen": no attached '
+  + 'picture can show the line '
   + '(no phone, Arabic or movement picture). "absent": the picture is here '
   + 'but the thing the line is about (a form, a menu) is not on it, or a '
   + 'still picture cannot show it (a link, a focus); never "clear" for what '
@@ -70,14 +73,17 @@ export function reviewTask({ pictures, sheets, list, faults = [] }) {
 
 /** The verdict of each id, from the compact answer (or the older
  * {"lines":{...}} one); an id answered twice is marked so. */
-export function parseAnswer(text) {
+/** The JSON object inside an answer's text, or null. */
+export function parseJson(text) {
   const from = String(text).indexOf('{');
   const to = String(text).lastIndexOf('}');
   if (from < 0 || to < from) return null;
-  let said;
-  try { said = JSON.parse(text.slice(from, to + 1)); } catch {
-    return null;
-  }
+  try { return JSON.parse(text.slice(from, to + 1)); } catch { return null; }
+}
+
+export function parseAnswer(text) {
+  const said = parseJson(text);
+  if (!said) return null;
   if (said.lines) return said.lines;
   if (!said.clear && !said.broken) return null;
   const out = {};
@@ -85,8 +91,9 @@ export function parseAnswer(text) {
   for (const verdict of ['clear', 'unseen', 'absent']) {
     for (const id of said[verdict] ?? []) put(id, { verdict });
   }
-  for (const [id, where] of Object.entries(said.broken ?? {})) {
-    put(id, { verdict: 'broken', where });
+  for (const [id, hit] of Object.entries(said.broken ?? {})) {
+    put(id, { verdict: 'broken', ...typeof hit === 'string' ? { where: hit }
+      : hit });
   }
   return out;
 }
@@ -116,9 +123,18 @@ export function answerFaults(lines, views, list = readList()) {
   return out;
 }
 
-export const brokenOf = (lines, list = readList()) => list
-  .filter((l) => lines[l.id]?.verdict === 'broken').map((l) => ({ id: l.id,
-    where: lines[l.id].where, instead: l.instead }));
+/** A hit stops only with its place, what is seen and the line's own
+ * test; a [remark] line never stops alone. */
+const full = (a, l) => l.tag !== 'remark'
+  && [a.where, a.seen, a.how].every((x) => String(x ?? '').trim());
+const hits = (lines, list, want) => list
+  .filter((l) => lines[l.id]?.verdict === 'broken'
+    && full(lines[l.id], l) === want)
+  .map((l) => ({ id: l.id, where: lines[l.id].where, seen: lines[l.id].seen,
+    picture: lines[l.id].picture, box: lines[l.id].box, instead: l.instead }));
+export const brokenOf = (lines, list = readList()) => hits(lines, list, true);
+export const remarksOf = (lines, list = readList()) => hits(lines, list,
+  false);
 
 export const faultText = (b) => `cheap look ${b.id}: ${b.where}; instead ${
   b.instead}`;
@@ -152,6 +168,7 @@ export async function eyeReview({ ask, pictures, kind = 'concept',
     if (!faults.length) {
       const broken = brokenOf(lines, list);
       return { ok: broken.length === 0, broken, lines, costUsd, calls: n,
+        remarks: remarksOf(lines, list),
         faults: broken.map(faultText) };
     }
   }

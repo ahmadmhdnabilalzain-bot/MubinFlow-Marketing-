@@ -11,6 +11,8 @@ import { answerFaults, eyeReview, reviewTask, viewOf,
 import { eyePage, eyePicture, pictureFaultsOnFile, PAID_LIMIT, recordFaults,
   recordFor } from './lib/cheap-look/gate.mjs';
 import { readList } from './lib/cheap-look/list.mjs';
+import { CONFIRM_SYSTEM, WHOLE_SYSTEM }
+  from './lib/cheap-look/judge.mjs';
 import { planFaults } from './lib/cheap-look/plan.mjs';
 import { previewOne } from './lib/preview-run.mjs';
 import { clearEye, concept, facts, prompt, seams }
@@ -23,8 +25,24 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cheap-gate-'));
 const answers = (over = {}, views = ['desktop']) => Object.fromEntries(
   list.map((l) => [l.id, over[l.id] ?? { verdict: views.includes(viewOf(l.id))
     ? 'clear' : 'unseen' }]));
-const say = (lines) => async () => ({ text: JSON.stringify({ lines }),
-  costUsd: 0.01 });
+// two case sheet pictures for the whole comparison
+process.env.MF_CASE_SHEETS = fs.mkdtempSync(path.join(os.tmpdir(), 'cases-'));
+for (const n of ['a.jpg', 'b.jpg']) {
+  fs.writeFileSync(path.join(process.env.MF_CASE_SHEETS, n), n);
+}
+/** A reader: the lines answer, a second look that agrees, and a whole
+ * comparison that finds nothing. */
+const say = (lines) => async (r = {}) => {
+  if (r.system === CONFIRM_SYSTEM) {
+    const agree = [...r.task.matchAll(/^(C\d+) /gm)].map((m) => m[1]);
+    return { text: JSON.stringify({ agree }), costUsd: 0.01 };
+  }
+  const text = r.system === WHOLE_SYSTEM
+    ? '{"cheapest":"A","apart":"none"}' : JSON.stringify({ lines: Object
+      .fromEntries(Object.entries(lines).map(([id, a]) => [id, a.where
+        ? { seen: 'seen there', how: 'its test is met', ...a } : a])) });
+  return { text, costUsd: 0.01 };
+};
 const shot = (view = 'desktop') => [{ view, name: 'a.jpg',
   bytes: Buffer.from('x') }];
 
