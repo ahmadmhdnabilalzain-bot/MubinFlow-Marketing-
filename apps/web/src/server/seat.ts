@@ -1,6 +1,6 @@
 // The signed-in person's seat: read from the session cookie, asked of
 // the Identity port, never from what the cookie says about itself.
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { MarketingSigner } from "@payroll/contract";
 import { kit } from "./host";
@@ -35,7 +35,11 @@ export async function currentSeat(): Promise<Seat | null> {
 /** Any signed-in person; others go to the sign-in page. */
 export async function requireSeat(): Promise<Seat> {
   const s = await currentSeat();
-  if (!s) redirect("/sign-in");
+  if (!s) {
+    // a sign-in that ran out on a chat leads back to it (5bz)
+    const to = (await headers()).get("x-mf-back");
+    redirect(to ? `/sign-back?to=${encodeURIComponent(to)}` : "/sign-in");
+  }
   return s;
 }
 

@@ -346,11 +346,13 @@ test('4gi: no pack escalates a client matter to the owner', () => {
 // in a line that says it is the fallback or forbidden.
 const MANUAL = new RegExp('(add (the agency|us)[^.\\n]{0,30}partner'
   + '|invite (the agency|us)\\b[^.\\n]{0,20}admin'
+  + '|(add|adds) [^.\\n]{0,40}\\b(the agency|us) as (a )?(Full|admin) user'
   + '|share (your|the) (login|password))', 'i');
 export function manualAccessProblems(files) {
   return files.flatMap(({ f, t }) => t.split('\n').flatMap((l, i, all) => {
     const near = all.slice(Math.max(0, i - 1), i + 1).join(' ');
-    return MANUAL.test(l) && !/\b(never|only if|not|insists)\b/i.test(near)
+    const excused = /\b(never|only if|not|insists|no\s+Connect button)\b/i;
+    return MANUAL.test(l) && !excused.test(near)
       ? [`${f}:${i + 1}`] : [];
   }));
 }
@@ -359,6 +361,9 @@ test('4gm: packs pin the one-click Connect route', () => {
   assert.deepEqual(manualAccessProblems(skills()), []);
   assert.deepEqual(manualAccessProblems([{ f: 'a.md',
     t: 'Ask the client to add the agency as a partner.' }]), ['a.md:1']);
+  assert.deepEqual(manualAccessProblems([{ f: 'b.md',
+    t: 'Add the client admin, and the agency as Full user.' }]),
+  ['b.md:1']);
   assert.match(rd('skills/client-onboarding/frameworks/setup-meta.md'),
     /default is the app's Connect consent/);
   assert.match(rd('skills/client-onboarding/templates/access-checklist.md'),

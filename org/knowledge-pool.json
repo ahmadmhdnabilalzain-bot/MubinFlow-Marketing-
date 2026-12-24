@@ -824,123 +824,123 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15667470
+   "bytes": 15667596
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11196131
+   "bytes": 11196124
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12874646
+   "bytes": 12874772
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13838430
+   "bytes": 13838556
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11248828
+   "bytes": 11251335
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127926
+   "bytes": 6128587
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10509955
+   "bytes": 10512428
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568265
+   "bytes": 6569066
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11152415
+   "bytes": 11154893
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10150028
+   "bytes": 10152880
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430568
+   "bytes": 430557
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233656
+   "bytes": 233637
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378652
+   "bytes": 378594
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148317
+   "bytes": 148298
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308316
+   "bytes": 308305
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259748
+   "bytes": 259737
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 286685
+   "files": 33,
+   "bytes": 288384
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425781
+   "bytes": 5425907
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488846
+   "bytes": 4488839
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 262324
+   "files": 34,
+   "bytes": 264023
   },
   "seo-geo/rules": {
-   "files": 27,
-   "bytes": 211018
+   "files": 28,
+   "bytes": 212717
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 225679
+   "files": 30,
+   "bytes": 227378
   },
   "website/review-bar": {
-   "files": 283,
-   "bytes": 1520235
+   "files": 284,
+   "bytes": 1525747
   },
   "logo-and-identity/review-bar": {
-   "files": 249,
-   "bytes": 1404252
+   "files": 250,
+   "bytes": 1409492
   },
   "social-content/review-bar": {
-   "files": 278,
-   "bytes": 1507519
+   "files": 279,
+   "bytes": 1513031
   },
   "seo-geo/review-bar": {
-   "files": 256,
-   "bytes": 1450942
+   "files": 257,
+   "bytes": 1456190
   },
   "social-campaigns/review-bar": {
-   "files": 292,
-   "bytes": 1554434
+   "files": 293,
+   "bytes": 1559940
   },
   "ugc-photo-video/review-bar": {
-   "files": 267,
-   "bytes": 1480326
+   "files": 268,
+   "bytes": 1485832
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 240149
+   "files": 30,
+   "bytes": 241848
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 204026
+   "files": 28,
+   "bytes": 205725
   },
   "website/taste": {
    "files": 91,
@@ -12156,6 +12156,13 @@
      "craft",
      35026
     ],
+    "talk-rules.md": [
+     "Rules that bind a reply to a client",
+     "Carried on every reply of a client talk. Everyt...",
+     "8c52e09f33e159a1",
+     "rules",
+     1699
+    ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
@@ -12948,9 +12955,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "8cba84e089d03d69",
+      "c1d24d0a94a7a624",
       "craft",
-      14978
+      14974
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -14309,9 +14316,9 @@
       "character-lipsync.md": [
        "Characters: lip sync to an ElevenLabs voice",
        "Read: 2026-12-13 from the Rhubarb Lip Sync READ...",
-       "2e27d0e2ce3ca5ec",
+       "d92dcd31e6122704",
        "studies",
-       9899
+       9924
       ],
       "character-looks-photoreal.md": [
        "Characters: photoreal skin, eyes and light",
@@ -14372,9 +14379,9 @@
       "playbook-char-lipsync-talker.md": [
        "Playbook: a talking character with an ElevenLab...",
        "Read: 2026-12-13; the cue script and its Blende...",
-       "47a49376bfe861b7",
+       "4608f093df196df9",
        "studies",
-       4183
+       4146
       ],
       "playbook-char-mascot-3d.md": [
        "Playbook: a 3D mascot film, brief to FFmpeg",
@@ -15705,9 +15712,9 @@
      "access-limits-and-states.md": [
       "Access limits and states, by platform",
       "Verified: 2026-12-14 [S36200 to S36207]. Read b...",
-      "b3eb3b731bbe2cbb",
+      "dd2be8c8c3bfea2f",
       "craft",
-      6975
+      7123
      ],
      "assumed-path.md": [
       "The assumed path: a truthful brief that does no...",
@@ -15789,16 +15796,16 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "a6f64e68c278d2dc",
+      "2a68610d64ca59d4",
       "craft",
-      5212
+      5239
      ],
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "fde8e1ae8e2d6ad7",
+      "27f99342dde6b3a5",
       "craft",
-      8741
+      8998
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15838,16 +15845,16 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "fdd445af0bf12c71",
+      "22fb1f9d6d63c974",
       "order-steps",
-      9287
+      9268
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "9d241b6f5db92133",
+      "3710618a8c30e617",
       "craft",
-      13173
+      12885
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -15859,16 +15866,16 @@
      "setup-google.md": [
       "Set-up: Google properties, links and roles",
       "Verified: 2026-12-13; GA4, Tag Manager, Search...",
-      "70b39009818052e5",
+      "28e4ca09421a7f6c",
       "craft",
-      9768
+      9820
      ],
      "setup-meta.md": [
       "Set-up: Meta business portfolio, assets, verifi...",
       "Verified: 2026-12-13; portfolio, people and dom...",
-      "e4cf222d8dc6346d",
+      "285b3bb29ce7f479",
       "craft",
-      9426
+      9383
      ],
      "setup-other-platforms.md": [
       "Set-up: TikTok, Snapchat, LinkedIn, app stores",
@@ -15880,9 +15887,9 @@
      "setup-search-console.md": [
       "Set-up: Search Console properties, verification...",
       "Verified: 2026-12-14 on the Search Console help...",
-      "e792f85bab66af07",
+      "e7fc7f693e477cc6",
       "craft",
-      5510
+      5650
      ],
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
@@ -16126,9 +16133,9 @@
      "discovery-interview.md": [
       "Playbook: read the intake and list what it must...",
       "Trigger: the client has submitted the intake sc...",
-      "961901a1029b00f3",
+      "50cf00e69728f083",
       "craft",
-      5901
+      5883
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -16154,9 +16161,9 @@
      "platform-setup-and-audit.md": [
       "Playbook: platform set-up and tracking audit, b...",
       "Verified: 2026-12-13. Trigger: the client brief...",
-      "fccf4dd511674b90",
+      "c258c2a14dc3a96b",
       "craft",
-      6893
+      6849
      ],
      "project-setup.md": [
       "Playbook: set up the project",
@@ -18010,9 +18017,9 @@
     "people-consent-in-media.md": [
      "People in media: releases, children, vulnerable...",
      "Verified: 2026-12-06",
-     "9808568136cfd8bc",
+     "42c18ec8dadc7bad",
      "craft",
-     11518
+     11990
     ],
     "permit-chain-check.md": [
      "Permit chain check",
@@ -20059,9 +20066,9 @@
      "pass-through-lines.md": [
       "Lines kept apart",
       "Ad spend is not here: it is the client's own mo...",
-      "0f0c634512e0bd95",
+      "2ccd6ca3fa53c668",
       "craft",
-      4080
+      4156
      ],
      "price-ladder-and-cuts.md": [
       "Tier ladders and requests to cut the price",
@@ -21216,9 +21223,9 @@
       "sonic-direction.md": [
        "Framework: sound, music and voice direction",
        "Verified: 2026-12-14",
-       "971f96dd44572a65",
+       "3a3ffce87d1bc977",
        "studies",
-       4652
+       4645
       ]
      },
      "j9": {
@@ -23743,9 +23750,9 @@
     "SKILL.md": [
      "ElevenLabs",
      "The sound designer, the generation specialist a...",
-     "7c3fdaba3e5a0a62",
+     "818fe9caee1d5768",
      "craft",
-     6207
+     6259
     ],
     "adapter-and-gaps.md": [
      "The product's adapter",
@@ -23841,9 +23848,9 @@
     "recipes.md": [
      "Recipes by piece",
      "Verified: 2026-12-10",
-     "0fff0d75da737536",
+     "7a30ddeb20f9d152",
      "craft",
-     4731
+     4764
     ],
     "sound-effects.md": [
      "Sound effects",
@@ -23876,9 +23883,9 @@
     "terms-and-rights.md": [
      "Terms and rights",
      "Verified: 2026-12-10",
-     "e871ee54b2229a28",
+     "937bd96a3c2bcd41",
      "craft",
-     7373
+     7517
     ],
     "transcription-and-alignment.md": [
      "Transcription and alignment",
@@ -23890,16 +23897,16 @@
     "voice-design.md": [
      "Voice design and remix",
      "Verified: 2026-12-24",
-     "6c9f3a0e6d006845",
+     "8bdd9251d081e306",
      "craft",
-     4846
+     4874
     ],
     "voice-job-router.md": [
      "Which tool for a voice job: isolation, changer...",
      "Verified: 2026-12-14",
-     "55a7aacf5ec395db",
+     "c55efbd8297fb0d2",
      "craft",
-     4396
+     4409
     ],
     "voice-settings.md": [
      "Voice settings",
@@ -23911,9 +23918,9 @@
     "voices.md": [
      "Voices",
      "Verified: 2026-12-24",
-     "8662e32cd02ad318",
+     "4eb535b06a7d767f",
      "craft",
-     4647
+     4745
     ],
     "worked-examples.md": [
      "Worked examples",
@@ -25864,9 +25871,9 @@
       "voice-casting.md": [
        "Voice casting and direction",
        "Verified: 2026-12-14. Topic T26. The recording...",
-       "2ed28a96beeaf375",
+       "dbdbd416401974f0",
        "studies",
-       2721
+       2814
       ]
      },
      "money-development": {
@@ -26247,9 +26254,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "dc251b82126da8a4",
+     "2532196061f77a42",
      "craft",
-     14030
+     13973
     ],
     "checklists": {
      "before-submit.md": [
@@ -26285,9 +26292,9 @@
      "dar-al-hilwa-sweets-film.md": [
       "Example: a 20 s film on a small reserve (invent...",
       "Client Dar Al Hilwa, a one-shop sweets maker in...",
-      "c21912a56a6b0be7",
+      "788cfe027022d122",
       "studies",
-      2048
+      2072
      ],
      "glass-ferry-trailer-plates.md": [
       "Example: plates for \"The Last Ferry\" (invented)",
@@ -26651,9 +26658,9 @@
      "sound-method-arabic-voice.md": [
       "Sound method: Arabic voice and music",
       "Verified: 2026-12-11",
-      "8da1705acc9ab4b5",
+      "0f7d799c01235896",
       "craft",
-      9859
+      9924
      ],
      "sound-method-beats-and-timing.md": [
       "Sound method: beats and timing to picture",
@@ -26729,9 +26736,9 @@
      "after-a-refusal.md": [
       "Playbook: after a refused attempt",
       "Verified: 2026-12-06",
-      "c3eb789cb65ce792",
+      "efd29c8621d33464",
       "craft",
-      5921
+      6216
      ],
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
@@ -26771,9 +26778,9 @@
      "choose-the-model.md": [
       "Playbook: choose the model for a job",
       "Verified: 2026-12-20",
-      "2011d5e2c7b68a34",
+      "07aa38549e4b0ec9",
       "craft",
-      7072
+      7089
      ],
      "client-in-the-room.md": [
       "Playbook: the client in the room (a person's sc...",
@@ -26834,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "6dc3ded491a5602b",
+      "4daa0c5ce321333c",
       "craft",
-      15024
+      15169
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -26848,9 +26855,9 @@
      "match-generated-to-live.md": [
       "Playbook: match generated footage to live footage",
       "Verified: 2026-12-10",
-      "62a8d9ce41e0816b",
+      "afc69ea78bd358cf",
       "craft",
-      4865
+      4869
      ],
      "match-reencoded-delivery.md": [
       "Playbook: match a re-encoded delivery to its ma...",
@@ -26904,9 +26911,9 @@
      "queues-and-limits.md": [
       "Playbook: queues, refusals and limits",
       "Verified: 2026-12-20",
-      "9ecb6440c605489f",
+      "e1a5f6ef5971b436",
       "craft",
-      5803
+      5941
      ],
      "read-the-tool-first.md": [
       "Playbook: read the tool's minimums and defaults...",
@@ -26953,9 +26960,9 @@
      "speech-to-camera.md": [
       "Playbook: speech to camera",
       "Verified: 2026-12-06",
-      "45225493de7bacdf",
+      "3f75883338749869",
       "craft",
-      6280
+      6314
      ],
      "stall-plan-no-photographs.md": [
       "Playbook: stall plan when no client photographs...",
@@ -26981,9 +26988,9 @@
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
       "Verified: 2026-12-06",
-      "339190ea2e5da66c",
+      "0e0b3f767bfc4459",
       "craft",
-      10144
+      10157
      ]
     },
     "sources.md": [
@@ -27011,9 +27018,9 @@
      "generation-plan.md": [
       "Template: generation-plan",
       "One per generated piece, written after the `pro...",
-      "5d82471f2068829a",
+      "92b8c5b829e72a51",
       "craft",
-      4595
+      4624
      ],
      "website-concept-pictures.md": [
       "Template: website-concept-pictures",
@@ -27525,9 +27532,9 @@
      "product-interface.md": [
       "Product interface in design: screens, labels, f...",
       "Verified: 2026-12-06",
-      "babb36164b12152a",
+      "471f576382c97f8f",
       "craft",
-      6159
+      6236
      ],
      "register.md": [
       "Polished or creator style",
@@ -30300,9 +30307,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "66efa22d294d0bca",
+      "d294d85a5490dc81",
       "craft",
-      10004
+      9976
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -32880,16 +32887,16 @@
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
      "Verified: 2026-12-21",
-     "6d0e3f2412219f5a",
+     "f260270036e291b9",
      "craft",
-     7495
+     7443
     ],
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "15bbf2a224ca48d0",
+     "db67baeef00addd6",
      "review-bar",
-     6351
+     6598
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
@@ -32901,9 +32908,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-23",
-     "335e79cb03a7db01",
+     "4c7e4a0cecfe7d27",
      "craft",
-     7135
+     7184
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -33006,9 +33013,9 @@
     "second-attempt.md": [
      "The second attempt",
      "The second attempt of a step changes exactly on...",
-     "f4e1a1a0cf4a5cea",
+     "2a556ef862d5e8ba",
      "craft",
-     6817
+     6843
     ],
     "shot-library-places.md": [
      "The shots a top-five film is built from: proper...",
@@ -33083,16 +33090,16 @@
     "voice.md": [
      "Voice",
      "Verified: 2026-12-06",
-     "1fcb4abf201f5599",
+     "96d7f68843d7b24a",
      "craft",
-     8502
+     8806
     ],
     "worked-decisions.md": [
      "Worked decisions",
      "Ten decisions in the form a senior media direct...",
-     "ce5c573d520de51b",
+     "108386d978cd75e9",
      "craft",
-     5656
+     5784
     ]
    },
    "motion-design": {
@@ -37404,9 +37411,9 @@
     "SKILL.md": [
      "Quality Reviewer",
      "You are the reviewer who did not make the piece...",
-     "df0945d418a1add3",
+     "c6176b9df7612479",
      "review-bar",
-     14609
+     14680
     ],
     "checklists": {
      "attempt-acceptance.md": [
@@ -37454,16 +37461,16 @@
      "logo-sheet.md": [
       "Logo sheet: 20 points, pass 16, with floors",
       "Use to score a logo or mark, ours or a referenc...",
-      "0c6c43bfe327adff",
+      "8132c617db35bd0a",
       "review-bar",
-      4339
+      4345
      ],
      "plan-review.md": [
       "Checklist: plan review",
       "Use before a verdict on a `generation-plan`. Ea...",
-      "1968f51d171dc966",
+      "0df64b9076ee478b",
       "review-bar",
-      1684
+      1702
      ],
      "pre-handoff.md": [
       "Checklist: before sending any review",
@@ -37489,9 +37496,9 @@
      "social-post-sheet.md": [
       "Social post sheet: score before a verdict",
       "Use for one organic or paid post (a still, a ca...",
-      "b7f7b7530a0446c6",
+      "a8a0911331a913bd",
       "review-bar",
-      3223
+      3229
      ],
      "website-sheet.md": [
       "Website sheet: score before a verdict",
@@ -37596,9 +37603,9 @@
      "wahat-cinema-review.md": [
       "Example: Wahat Clinics, 45-second cinema film",
       "Invented clinic group. Launch film for cinema s...",
-      "0f661511f87f1e84",
+      "5360adb14480fa77",
       "review-bar",
-      4096
+      4167
      ],
      "zahra-batch-under-deadline.md": [
       "Example: Zahra Linens, 480 stills and 72 clips,...",
@@ -37682,9 +37689,9 @@
      "fault-catalogue.md": [
       "The catalogue of faults",
       "Read to name a fault, to see which input shows...",
-      "da85f82b6bf35cdf",
+      "3ad72582f02d77fc",
       "review-bar",
-      7124
+      7118
      ],
      "field-data-after-launch.md": [
       "Field data after launch",
@@ -37749,6 +37756,13 @@
       "review-bar",
       6068
      ],
+     "rubric-by-deliverable.md": [
+      "Rubric by deliverable",
+      "Generated by `node tools/gen-deliverable-rubric...",
+      "2d0086b2218adb29",
+      "review-bar",
+      5083
+     ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
       "Read before you accept a sample size, agree to...",
@@ -37780,16 +37794,16 @@
      "voice-and-likeness-stop.md": [
       "A voice or face that stands for a real person:...",
       "Read when a synthetic voice, a face or a look i...",
-      "fbda834ef7f41a27",
+      "a502ee51c83f17f5",
       "review-bar",
-      4713
+      4709
      ],
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
       "Read before reviewing any website, landing page...",
-      "18942a8ff47f70bf",
+      "be2382dbb0274482",
       "review-bar",
-      9605
+      9613
      ],
      "words-on-screen-and-captions.md": [
       "Words on screen, lettering and captions",
@@ -38021,9 +38035,9 @@
      "accept-voice-effects-music.md": [
       "Playbook: accept or refuse a voice, effect or m...",
       "A request of kind `voice`, `effects` or `music`...",
-      "0aa88aa75030b710",
+      "386999413c7049e2",
       "review-bar",
-      8414
+      8415
      ],
      "audit-finished-film.md": [
       "Playbook: audit a finished film",
@@ -39795,9 +39809,9 @@
      "sonic-branding.md": [
       "Audio and sonic branding, inside the licensing...",
       "Use when briefing music, voice-over and sound e...",
-      "ab2a8685dd1d034e",
+      "d6bdf3955b7c26ff",
       "craft",
-      3629
+      3635
      ],
      "staff-authored-content.md": [
       "Client staff as authors: one editor, one voice",
@@ -40204,9 +40218,9 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "eff26fef2e473b7e",
+      "d2b428753e05c1bd",
       "order-steps",
-      14963
+      14916
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
@@ -40281,9 +40295,9 @@
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",
       "Shoot steps are advice only: not a service we s...",
-      "f5a788e8d0ee146f",
+      "b7b9c542bab06f8b",
       "craft",
-      6113
+      6102
      ],
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
@@ -40594,17 +40608,17 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "6747fabf83914bdd",
+     "af8e3dc7a8984729",
      "craft",
-     13677
+     13711
     ],
     "checklists": {
      "pre-handoff.md": [
       "Pre-hand-off check",
       "Run before every hand-over to the `film-editor`...",
-      "1cbb32357d418dac",
+      "e75c554c62b03604",
       "review-bar",
-      2127
+      2138
      ],
      "review-check.md": [
       "Review check",
@@ -40667,9 +40681,9 @@
      "worked-decisions.md": [
       "Worked decisions",
       "Read for judgement calls with their numbers. Ev...",
-      "8f5f3d7c526b745e",
+      "d1dcb6aefa7e3962",
       "studies",
-      2866
+      2894
      ]
     },
     "frameworks": {
@@ -40725,9 +40739,9 @@
      "gulf-and-standard-arabic.md": [
       "Gulf and standard Arabic in a voice",
       "Verified: 2026-12-07",
-      "afe02c1aeca38521",
+      "6af0000900049957",
       "craft",
-      4414
+      4445
      ],
      "gulf-voice-shortlist.md": [
       "Gulf voice shortlist (dated)",
@@ -40802,9 +40816,9 @@
      "sound-rights-and-consent.md": [
       "Sound rights and consent",
       "Verified: 2026-12-07",
-      "c55d355cf135375c",
+      "933af5930fdd568d",
       "craft",
-      6284
+      6511
      ],
      "spatial-and-delivery-formats.md": [
       "Spatial and delivery formats",
@@ -41048,9 +41062,9 @@
      "cast-a-brand-voice.md": [
       "Cast a brand voice",
       "Read when choosing a voice for a brand or check...",
-      "125233eeb852514d",
+      "0d20bd188c9f6da1",
       "craft",
-      5538
+      5723
      ],
      "cinema-trailer-sound.md": [
       "Cinema trailer sound",
@@ -41076,9 +41090,9 @@
      "dub-an-arabic-film.md": [
       "Dub an Arabic film",
       "Read when a finished film in another language m...",
-      "849b06649cef3011",
+      "9f6bd8b5850ef2b1",
       "craft",
-      8722
+      8860
      ],
      "effects-to-picture.md": [
       "Effects to picture",
@@ -41167,9 +41181,9 @@
      "repair-dialogue.md": [
       "Repair dialogue",
       "Verified: 2026-12-10",
-      "71cee6a9f59e6b2b",
+      "f75221710b967084",
       "craft",
-      5230
+      5215
      ],
      "sound-off-and-silence.md": [
       "Sound off and silence",
@@ -44830,9 +44844,9 @@
     "SKILL.md": [
      "Video production",
      "Used by the social media manager, creative dire...",
-     "ff4c82d722106d5f",
+     "e2eb8e827edbe61f",
      "order-steps",
-     8756
+     8764
     ],
     "accessibility.md": [
      "Accessibility",
@@ -44844,9 +44858,9 @@
     "ai-video.md": [
      "AI-generated video, voice and avatars",
      "Read when generating or cloning video, voice or...",
-     "86f4e34b093fb0eb",
+     "44bacf09f80c1563",
      "craft",
-     7510
+     7561
     ],
     "budgets-and-roles.md": [
      "Budgets and roles",
@@ -44858,9 +44872,9 @@
     "camera-movement-and-lenses.md": [
      "Cinematography: camera movement and lenses",
      "Read when choosing how the camera moves, which...",
-     "fdeff91f32f14542",
+     "4b0de0dba34ec133",
      "craft",
-     13746
+     13692
     ],
     "captions.md": [
      "Captions and subtitles in Arabic and English",
@@ -44991,9 +45005,9 @@
     "phone-shooting.md": [
      "Shooting on a phone",
      "Advice only: shoots are not a service we sell.",
-     "8ce9fc8c796b0b16",
+     "cb6b13964d445190",
      "craft",
-     4315
+     4276
     ],
     "photography.md": [
      "Photography direction by subject",
@@ -45054,9 +45068,9 @@
     "software-demos.md": [
      "Filming software and product demonstrations",
      "Read when a video shows a website, an app, a da...",
-     "7ff01500136c665f",
+     "6cd85f70cc9ab019",
      "craft",
-     10214
+     10347
     ],
     "sources.md": [
      "Sources",
@@ -45290,9 +45304,9 @@
      "design-review.md": [
       "Design review checklist",
       "Run on rendered work only: a hero, a staging pa...",
-      "28feb551807f820d",
+      "2ea61d8d1d0c1b4e",
       "review-bar",
-      5812
+      5818
      ],
      "master-guide-2.md": [
       "Moved",

@@ -32,14 +32,28 @@ export function pageFacts(f, name) {
     ...mine('unbuilt', unbuilt) };
 }
 
+/** Approving is part of what the product does: its own filed facts say
+ * so. Its sentences about approving are then the product, not our line. */
+const approvesAsWork = (f, product) => list(ownOf(f, product)?.say)
+  .some((x) => /\bapprov/i.test(x.fact));
+
+/** How often the approval line is said: each sentence that tells the
+ * reader who approves, or, where approving is the product's own work,
+ * each such sentence said again. */
+function approvalRepeats(f, product, english) {
+  const said = sentences(english).filter((s) => /\bapprov\w+/i.test(s)
+    && /\b(you|your|we|clients?)\b/i.test(s)).map((s) => s.trim()
+    .toLowerCase());
+  return approvesAsWork(f, product) ? said.length - new Set(said).size
+    : said.length - 1;
+}
+
 export function productFaults(f, name, english) {
   const product = productOf(f, name);
   if (!product) return [];
   const filed = lineOf(f, product.name)?.en;
   // the line says who approves; approvals as a part of the product's
-  // own work (drawings, authorities) are not that line
-  const approvals = sentences(english).filter((s) => /\bapprov\w+/i.test(s)
-    && /\b(you|your|we|clients?)\b/i.test(s)).length;
+  // own work (drawings, authorities, posts) are not that line
   return [
     ...(/\beverything\b/i.test(english)
       ? ['says "everything": name what the product covers'] : []),
@@ -49,7 +63,8 @@ export function productFaults(f, name, english) {
       .map((w) => `writes "${w}", which this page must not`),
     ...(filed && !english.includes(filed)
       ? [`leaves out the filed line, word for word: "${filed}"`] : []),
-    ...(approvals > 1 ? ['says the approval line more than once'] : []),
+    ...(approvalRepeats(f, product, english) > 0
+      ? ['says the approval line more than once'] : []),
   ].map((fault) => ({ field: 'english', fault }));
 }
 
@@ -59,7 +74,8 @@ function filedTask(f, name) {
   const filed = product && lineOf(f, product.name)?.en;
   if (!filed) return '';
   return ` Say what it covers with this filed sentence, word for word: `
-    + `"${filed}" Never write "everything". ${/\bapprov/i.test(filed)
+    + `"${filed}" Never write "everything". ${
+    approvesAsWork(f, product) ? '' : /\bapprov/i.test(filed)
       ? 'That sentence already gives the approval line: write no other '
         + 'sentence with "approve".' : 'Say the approval line once only.'}`;
 }
