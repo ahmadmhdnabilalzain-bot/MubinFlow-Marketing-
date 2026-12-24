@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ template); how-to-move.md being written; must ",
-    "send two concepts whole"
+    "(4zr). ⏎ invented businesses, at most 10 Claude calls, ",
+    "after the lead's word."
    ],
    "check": "review",
    "reasonKey": "guidance",
