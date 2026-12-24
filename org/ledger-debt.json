@@ -1126,5 +1126,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bc",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "One list of his noes, each with its block and a refused attempt;",
+   "a check fails when either is missing."
+  ],
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
