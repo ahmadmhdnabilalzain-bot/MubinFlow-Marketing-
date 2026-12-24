@@ -7,7 +7,7 @@
 // fails is recorded, never hidden; a measure that cannot run says so.
 // Every call is a port of `d` (tests replace them; ./social-genfilm-
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
-import { holdsOf } from './film-holds.mjs';
+import { rated } from './film-cut-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
@@ -230,7 +230,7 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
-    ...(extension ? { extension } : {}), holds: holdsOf(film),
+    ...(extension ? { extension } : {}), ...r.rate,
     ...await longRecord(film, cut),
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
@@ -267,8 +267,9 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
     : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d });
+  const rate = await rated({ film, made, files, out, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,
-    animatic, checks, sound }, film, cut, id, dir, out, d });
+    animatic, checks, sound, rate }, film, cut, id, dir, out, d });
 }

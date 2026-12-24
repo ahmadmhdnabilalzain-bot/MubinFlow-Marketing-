@@ -207,7 +207,7 @@ test('the film port asks the writer and uses the film road', async () => {
     paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
-    return { spendUsd: 0.7, holds: holdsOf(w.film) };
+    return { spendUsd: 0.7, holds: holdsOf(w.film, [4]) };
   };
   const film4 = maker({ filmRoad: road, filmPorts: async () => ({}),
     ask: async () => { written += 1; return { text: JSON.stringify(asked),
