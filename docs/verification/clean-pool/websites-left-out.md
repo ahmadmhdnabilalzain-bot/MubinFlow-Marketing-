@@ -41,14 +41,13 @@ repository, lead and workers, or a go-ahead for one task
 4cp 4cq 4cr 4cs 4ct 4cu 4cv 4cw 4cy 4cz 4dd 4de 4dg 4dh 4di 4dk 4dl 4dm 4do 4dp
 4dr 4ds 4dt 4dz 4ec 4ef 4eg 4eh 4er 4et 4eu 4ex 4ey 4ez 4fb 4fc 4fd 4fe 4fg 4fh
 4fi 4fj 4fk 4fl 4fr 4fw 4fy 4gd 4ge 4gf 4gp 4gs 4gt 4gu 4gw 4gz 4ha 4hc 4hf 4hl
-4im 4io 4it 4iu 4iv 4jc 4jd 4je 4jf 4ji 4jj 4jl 4ju 4jv 4kf 4kh 4ki 4kr 4kw 4la
-4le 4lg 4lh 4ll 4ln 4lq 4lr 4lv 4lx 4ma 4md 4me 4mg 4ml 4mq 4mu 4mv 4mx 4nb 4nc
-4nd 4nn 4nv 4nx 4ny 4nz 4ob 4oc 4od 4oe 4of 4ol 4on 4oo 4op 4oq 4pd 4pf 4pg 4pi
-4pv 4pw 4pz 4qb 4qi 4qo 4rc 4si 4sl 4sn 4so 4sy 4tc 4tk 4tp 4tq 4tr 4tt 4tv 4tx
-4ub 4uh 4uq 4ur 4us 4ut 4uv 4uw 4va 4vc 4vd 4ve 4vg 4vh 4vi 4vj 4vn 4vo 4vp 4vq
-4vr 4vs 4vt 4vx 4wa 4wb 4wg 4wj 4wp 4ws 4wt 4wu 4wv 4xc 4xf 4xj 4xk 4xl 4xq 4xx
-4xy 4yd 4yf 4yg 4yi 4yr 4ys 4yt 4zn 4zo 4zr 4zx 4zy 4zz 5ae 5ah 5aj 5ak 5al 5an
-5ap 5az 5ba 5bc 5bj 5bm 5bn 5cl
+4im 4io 4it 4iu 4iv 4jc 4jd 4je 4jf 4ji 4jj 4jl 4ju 4jv 4kf 4kh 4ki 4kr 4la 4le
+4lg 4lh 4ll 4ln 4lq 4lr 4lv 4lx 4ma 4md 4me 4mg 4ml 4mq 4mu 4mv 4mx 4nb 4nc 4nd
+4nn 4nv 4nx 4ny 4nz 4ob 4oc 4od 4oe 4of 4ol 4on 4oo 4op 4oq 4pd 4pf 4pg 4pw 4pz
+4qb 4qi 4qo 4rc 4si 4sl 4so 4sy 4tk 4tr 4tt 4tv 4tx 4ub 4uh 4uq 4ur 4us 4ut 4uv
+4uw 4va 4vc 4vd 4ve 4vg 4vh 4vi 4vj 4vn 4vo 4vp 4vq 4vr 4vs 4vt 4vx 4wb 4wg 4wj
+4wp 4ws 4wt 4wu 4wv 4xc 4xf 4xj 4xk 4xl 4xx 4xy 4yd 4yf 4yg 4yi 4yr 4ys 4yt 4zn
+4zr 4zx 4zy 4zz 5ae 5ah 5aj 5ak 5al 5an 5az 5ba 5bj 5bm 5bn 5cl
 
 ## Replaced by a later word or ruling (old>new)
 
@@ -70,14 +69,20 @@ repository, lead and workers, or a go-ahead for one task
 4wr>4yu+4yy+4zu 4xd>4xj+5ag+5am+5bh 4xe>4xl 4xu>4yg 4xw>4xx 4xz>4yd 4ya>5bi
 4yb>4yj+5bi 4ye>4yf 4yp>4yr 4yu>4yy+4zu 4yz>5bf 4zv>5ae 5aa>5ae 5am>5bh
 
-## Not the owner's: ask the lead
+## Second reading of the own-team group
 
-- Removing smooth-scroll libraries (B26): the owner once asked for one (4iz,
-  4jb); the lead's later list takes it out.
-- 44 px tap targets, one primary action on the first screen, 3-4 header links,
-  3-5 form fields: lead rulings. Only the tap target is written (R23).
-- The thresholds 2.5 s, 200 ms, 0.1 and score 90: lead rulings; only 2.5 s is
-  written, as an aim (R22).
-- The app standards 5cg and 5ch (movement, depth, loading): said of the app;
-  whether they also bind client sites is not said.
-- "smart" instead of "AI" (4kl, 4to): said of our own site only.
+A fresh reader read all 276 entries first sorted there, whole. Those that
+hold a no or must for a client site are now cited in the two files.
+Weighed and still left out: 4qo (4tp is later), 5ak (a measure of our
+pool), 5ah (the study wins over pool text; the owner's 5bb stands), 4cc
+(a skill floor for agents), 4af 4nx 4zy (our repository), 4ch 4vj 4dz
+(billing, names), 4nb 5bm 4yr 5bn (our models), 4ki 4wj (the app), 4ai
+(no body in the ledger).
+
+## Settled by the lead
+
+- Smooth-scroll libraries stay out (B26): the owner's latest word.
+- What code can tell is blocked in code, the rest judged by meaning (R30).
+- The app lists 5cg and 5ch, and 4kl and 4to, do not bind client sites.
+- The hold on generating while the audit runs is code, not knowledge (B56
+  removed).

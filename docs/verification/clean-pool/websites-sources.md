@@ -7,25 +7,25 @@ pack were used only to see nothing was missed.
 ## Lines and their entries
 
 B1: 4tj 4se. B2: 4mt 4pk. B3: 4ix 4sd 4sh. B4: 4jb. B5: 4se. B6: 4ix 4sd 4se.
-B7: 4iz. B8: 4jg 4se. B9: 4sd. B10: 4sd 4sh 4lu. B11: 4jg 4se 4sh. B12: 4sd 4se.
-B13: 4sh. B14: 5bd 5be 4sf. B15: 4sf 4ix. B16: 4iy 5af 5ad. B17: 4zi 4zl 5as.
-B18: 4og. B19: 5bs 5ce. B20: 5bv. B21: 4lu. B22: 5ay. B23: 4qg 4mn. B24: 4kv.
-B25: 4ix 4sh. B26: 4sh. B27: 4sh 5af. B28: 5ai. B29: 4sd 4sh. B30: 4sh. B31: 5bb
-4za. B32: 4sh. B33: 4se 4qm 4qn. B34: 4jh. B35: 4xp. B36: 4rb. B37: 4bn 4in.
-B38: 4ze 4yj. B39: 4fq. B40: 5bf. B41: 4sd 4se 4rh. B42: 4ep 4ni 4dx. B43: 4zm
-4pa. B44: 4lc 5ad 4zt. B45: 4nt 4ss. B46: 4qp 4gi. B47: 5by 4bp. B48: 4re 4qs.
-B49: 5ca. B50: 4ea 4no 4qy 4qx 4ru 4rj. B51: 4qr 4rq. B52: 4xs 4xr. B53: 4xt.
-B54: 4qt 4rz. B55: 5bz. B56: 5cm.
+B7: 4iz. B8: 4jg 4se. B9: 4sd. B10: 4sd 4sh 4lu 4xq. B11: 4jg 4se 4sh. B12: 4sd
+4se. B13: 4sh. B14: 5bd 5be 4sf. B15: 4sf 4ix. B16: 4iy 5af 5ad. B17: 4zi 4zl
+5as. B18: 4og. B19: 5bs 5ce. B20: 5bv. B21: 4lu. B22: 5ay. B23: 4qg 4mn. B24:
+4kv. B25: 4ix 4sh. B26: 4sh. B27: 4sh 5af. B28: 5ai. B29: 4sd 4sh. B30: 4sh.
+B31: 5bb 4za. B32: 4sh. B33: 4se 4qm 4qn. B34: 4jh. B35: 4xp. B36: 4rb. B37: 4bn
+4in. B38: 4ze 4yj. B39: 4fq. B40: 5bf. B41: 4sd 4se 4rh 4wa. B42: 4ep 4ni 4dx
+5ap. B43: 4zm 4pa. B44: 4lc 5ad 4zt. B45: 4nt 4ss. B46: 4qp 4gi 4zo. B47: 5by
+4bp 4pi. B48: 4re 4qs. B49: 5ca. B50: 4ea 4no 4qy 4qx 4ru 4rj. B51: 4qr 4rq.
+B52: 4xs 4xr. B53: 4xt. B54: 4qt 4rz. B55: 5bz.
 
-R1: 4jz 4bp 5by. R2: 5bv 5bw. R3: 4lu 4rk. R4: 5bf. R5: 4re 5bx. R6: 4px 4su 4tz
-4zt. R7: 5cm 5ck. R8: 4rf 4rp 4xs 4lj. R9: 5cd. R10: 5bq. R11: 4yh 4qf 4qj. R12:
-5bb. R13: 4yc 5cc. R14: 5cc. R15: 5bu. R16: 4in 4rb 4qv 4vy. R17: 4mw 5af 5ag.
-R18: 5cb. R19: 4rr 4qn 4jh 4zc. R20: 5ce. R21: 4zk 5as. R22: 5bb. R23: 4sh. R24:
-4ty 4uc 4oi. R25: 4xm 4yc. R26: 4qr 4rl. R27: 4kg 4yx. R28: 4rx 4nf 4ne. R29:
-4yn. R30: 4zh 5br 4pt. R31: 4xn.
+R1: 4jz 4bp 5by. R2: 5bv 5bw. R3: 4lu 4rk. R4: 5bf. R5: 4re 5bx 4pv. R6: 4px 4su
+4tp 4tz 4zt. R7: 5cm 5ck. R8: 4rf 4rp 4xs 4lj. R9: 5cd. R10: 5bq. R11: 4yh 4qg
+4qf 4qj. R12: 5bb. R13: 4yc 5cc. R14: 5cc. R15: 5bu. R16: 4in 4rb 4qv 4vy. R17:
+4mw 4sn 5af 5ag. R18: 5cb. R19: 4rr 4qn 4jh 4zc. R20: 5ce. R21: 4zk 5as. R22:
+5bb. R23: 4sh 4xq. R24: 4ty 4uc 4oi 4tq. R25: 4xm 4yc. R26: 4qr 4rl. R27: 4kg
+4yx. R28: 4rx 4nf 4ne. R29: 4yn. R30: 4zh 5br 5bc 4pt. R31: 4xn 4kw 4tc.
 
-Lines that rest on the lead's ruling, not only the owner's words: B26 and R23
-(4sh, the lead's reading), R22 (org/settled websites rulings).
+Lines that rest on a lead ruling, not only the owner's words: B10 (4xq), B26,
+R23 (4sh, 4xq), R22 (org/settled websites rulings).
 
 ## Entries quoted
 
@@ -64,6 +64,8 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   function or loop ... you have to test it on spot", "tested by code ...
 4kv Client concept pictures carry a watermark : Owner: "later for customers,
   when we generated these pictures for concept, we will add a water mark so ...
+4kw Search work adds AEO, AIO and SXO : Owner: "also for the seo and geo. i
+  think we need to add AEO, AIO and SXO".
 4lc Owner rules must be enforced in the code : Owner: "if such mistakes are
   happening then maybe you are not fixing the code as per my instructions".
 4lj A concept is a whole landing-page design : Owner: "i am waiting for concepts
@@ -92,10 +94,14 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   the agent who generated what was the mistake? are you sure they are in a ...
 4pa (2026-12-18) Owner: "the only models for videos that we will use from now on
   are: the new muse from meta, the new happy wan from ali baba. these ...
+4pi (2026-12-18) Owner, amends 4ph: the intake agent never shows the client a
+  list of the sectors we cover. It asks an open question and records the ...
 4pk (2026-12-18) Owner: Google's video reports are references for how our agents
   think about motion, never templates. A maker never copies a ...
 4pt (2026-12-18) Owner: "make sure any mistake the agent makes get fixed in
   code".
+4pv (2026-12-18) Owner: "once he fix it consider the brief confirmed. it has
+  been the 3rd time we repeat the same steps".
 4px (2026-12-18) Owner: "it should be in the code that the brief for any client
   should be shared with everybody, and the study that the agent makes in ...
 4qf (2026-12-19) Owner, on the lead's plan for coded preview pages: "Previews
@@ -156,12 +162,20 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   no hand-coded SVG illustration (inline SVG only for 16-24 px one- ...
 4sh (2026-12-20) Owner sent 200 banned patterns in ten groups (layout, type,
   colour, artwork, icons, motion, forms and flows, copy and bilingual ...
+4sn (2026-12-20) Owner, the most important part of 4sl: "there isnt a thing that
+  they can do and we cant". Rule: for each launch service, every ...
 4ss (2026-12-20) Owner showed two designs (an app screen set and a business-kit
   company profile) that broke 4sd-4sh and asked why. Cause found by the ...
 4su (2026-12-20) Owner: "its not just who makes the design. everyone involved
   need to have the same guidelines and brief". Rule: every agent that ...
+4tc (2026-12-20) Owner gave "100 THINGS TOP BRANDS NEVER DO IN SEO & GEO
+  (FLAGSHIP BLACKLIST)" in five groups.
 4tj (2026-12-20) Owner, on rival sector sites: "no ready made sites. the whole
   point is that we tailor designs for our clients as per their need. if ...
+4tp (2026-12-20) Owner, on 4tn: "but the agent shouldnt even generate them
+  because there are guideliness. what is point if they generate non accepted ...
+4tq (2026-12-20) Owner: "the whole point of the quality review part with the
+  creative director who is on opus is to reach "perfection" instead of ...
 4ty (2026-12-20) Owner, the workflow before any generation: "1- prior any
   generation, the agent will go the related part of pool 2- generate on sonnet
   ...
@@ -171,6 +185,8 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   90 of 100, for every judged piece of every service; the 80, 85 and 90 ...
 4vy (2026-12-20) Owner, on what closing a gap means: "there is no single design
   of a website, for example, that Horizon X can do and we can't ... They ...
+4wa (2026-12-21) Owner: "Dont spend more time on arabic. We will launch with the
+  current existing level we reached and do upgrade on weekly basis. So ...
 4xm (2026-12-21) Owner: "in website service, there is no 2 days or nothing. We
   develop straight away. ... once the concepts are done, there should be ...
 4xn (2026-12-21) Owner sent a 200-point website checklist (performance,
@@ -178,6 +194,8 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   ...
 4xp (2026-12-21) Owner, on the website checklists: "yea motion win. and yea only
   UAE. and tell me why no compliance? anything that lowers the quality ...
+4xq (2026-12-21) Owner: "pick what you see better in such technical details. i
+  am not an expert". Lead's calls under it: small metadata text rises ...
 4xr (2026-12-21) Owner, judging the mubinflow.ae concepts: "concept 5 is purely
   about marketing and it ignored the rest of the products. why? concept ...
 4xs (2026-12-21) Owner, widening 4xr: "I understand the priority if it's gonna
@@ -210,6 +228,8 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   about the camera. It can be a cinematic camera ... This is how all our ...
 4zm (2026-12-22) Owner: "I don't mind if you use Muse 2 as well, and even Flux
   3.1 for images ... why I said Nano Banana first, because especially ...
+4zo (2026-12-22) Owner: "We cant stop the work if the agent didnt find a
+  referral in the pool, thats why he need find a solution or you know audit ...
 4zt (2026-12-23) Owner: "Am quite sure the agent is not following the pool
   standards." Found true: no recorded call of our social order opened its ...
 5ad (2026-12-23) Owner, on page designs that worker sessions had drawn in code
@@ -220,12 +240,16 @@ The entry as the ledger opens it; the owner's words are in quote marks.
   these like a real human ... You don't browse these by code, you browse ...
 5ai (2026-12-23) Owner: "all animation in general must be 30 fps at least with
   max at 60 fps"; then: "films follow current instagram limits"; ...
+5ap (2026-12-23) Owner, on 13 public video repositories he sent: "fine install
+  what is needed only and skip the rest", naming "favstash / ReelCue / ...
 5as (2026-12-23) Owner, on the visuals of those films: "this is not about 480p
   or 4k. this is about how people are generated in a very realistic way ...
 5ay (2026-12-23) Owner, asked 4K or the current size: "yea no 4k. 1080p and
   720p". Rule: films are made and delivered in 1080p and 720p only; no 4K ...
 5bb (2026-12-24) Owner, on three website rules his 53 sites would fail: "black
   is not a rule. relax for 3d but eventually he need to pick one of the 3 ...
+5bc (2026-12-24) Owner: "when i say no to something then it should be enforced
+  so no agent can use it". Rule: every no of his is a block in code, not ...
 5bd (2026-12-24) Owner: "when its a text like a logo for example i dont mind
   doing it by code but it has to be extremely done well with advanced code ...
 5be (2026-12-24) Owner, asked how a logo symbol is made if not by code (generate
