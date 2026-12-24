@@ -22,3 +22,13 @@ Line numbers are those of the text as read.
   smooth scroll on desktop; now says the source does and we do not.
 - skills/web-library/sources.md:24: counts fifteen showcase hosts, while
   the entry files read eighteen. Left as the raw record; not mended.
+
+## Website guide
+
+- skills/website-guide/anti-patterns.md:131: the text item said contrast
+  is checked mechanically; no site_check id measures it (G4 says so);
+  now by eye and by hand.
+- skills/website-guide/master-guide-2.md:101: offered Next.js App Router,
+  not on the install allowlist; now an SPA router in the Vite build.
+- skills/website-guide/master-guide.md:165: the display size range read
+  "3rem to 9rem to 10rem"; now a floor of 3rem and a top of 9 to 10rem.
