@@ -727,3 +727,72 @@ One line a fault: file, line after mending, said, now, why.
   said: real iPhone held for the owner.
   says: real iPhone stated `not run`.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+
+## Lead rulings, reading-9
+
+- evals/motion-design/d6c-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/questions-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/rubric-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/rubric-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/rubric.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/scenarios-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/scenarios-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/operations-manager/scenarios.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/out-of-home/d26-questions-2.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/out-of-home/d26-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/out-of-home/questions-gaps.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/out-of-home/questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/performance-lead/questions-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/performance-lead/rubric-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/performance-lead/scenarios-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/g10-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/questions-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/rubric-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/rubric-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/scenarios-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/project-manager/scenarios-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/protocol/scenarios.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

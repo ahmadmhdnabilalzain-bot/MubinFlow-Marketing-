@@ -120,17 +120,18 @@ A report for an order 3 to 6 hours; the client's weekly check 30 minutes
 
 ## More Choosing
 
-- Brief: client wants daily data. Offer alerts, not daily reports.
+- Brief: client wants daily data. List alerts for the client's team,
+  not daily reports.
 - Brief: new client in first 90 days. Add the leading list each report.
 - Brief: low-traffic site. Report the 3-month range and impressions, not
   week-on-week clicks.
 
 ## Choosing the cadence
 
-- Brief: small client, one language. One report per order, light
-  alert check. Why not weekly reports: noise.
-- Brief: retailer in a peak season. Weekly during the window, daily
-  indexing and 5xx alerts around a release.
+- Brief: small client, one language. One report per order; the
+  client's team runs the alerts. Why not weekly reports: noise.
+- Brief: retailer in a peak season. The client's team checks weekly
+  during the window and sets daily indexing and 5xx alerts around a release.
 - Brief: after a core update. Wait for the rollout to finish plus a
   week before attributing a change [S17039].
 - Brief: executive reader. One page: clicks, non-brand split,

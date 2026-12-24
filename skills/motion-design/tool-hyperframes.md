@@ -91,7 +91,7 @@ html, body { width: 1080px; height: 1920px; background: #000;
     data-duration="6" data-track-index="2" data-volume="1"></audio>
 </div>
 <script>
-// anime.js v4 (MIT): durations in ms, one paused timeline, registered
+// anime.js (MIT): durations in ms, one paused timeline, registered
 // on window.__hfAnime so HyperFrames can seek it
 const tl = anime.createTimeline({ autoplay: false });
 const n = { v: 0 };
@@ -246,10 +246,8 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
   shapes and text. Rendering at 2x (`--resolution portrait-4k`) and
   downscaling with lanczos moved a 2 px line from 133 to 145
   intermediate grey levels and text from 194 to 202: barely visible at 4x
-  zoom, for 12.6 s against 7.1 s. Spend it on WebGL and canvas content
-  ([tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)), not on CSS.
-  The 2x file is a step, not the deliverable: deliver 1080 x 1920. No
-  film is exported or made in 4K.
+  zoom, for 12.6 s against 7.1 s. Not used: films are rendered at
+  1080 x 1920, and no film is exported or made in 4K.
 - **Colour management.** HyperFrames writes `yuv420p`, limited range,
   BT.709 primaries, transfer and matrix: the only tool here that tags its
   output. A custom `-vf` re-encode must keep the tags

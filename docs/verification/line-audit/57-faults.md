@@ -455,3 +455,12 @@
   says: too few visits to read and CrUX may have no data. A beacon is the
     client's own to run; we keep no watch.
   why: 4qt, 4rz: no watch, monitoring or rollback after delivery
+
+## Lead rulings, reading-9
+
+- evals/web-developer/w2-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/web-developer/w2-selection-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

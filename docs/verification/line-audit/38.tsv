@@ -45,7 +45,7 @@ skills/quality-reviewer/library/review-method/provenance-check.md	158	6a570085a4
 skills/quality-reviewer/library/review-method/regression-review.md	121	7377de423b57	-	0	re-review a changed piece by impact, not memory
 skills/quality-reviewer/library/review-method/review-method-run.md	115	069c15acaecf	33f13daa2ffe	2	review a bilingual piece from brief to hand-in
 skills/quality-reviewer/library/review-method/test-case-design.md	136	35a62156b8f0	-	0	choose the inputs that test a deliverable
-skills/quality-reviewer/owner-terms.md	57	c9004dbf2f6a	-	1	answer a client push without conceding money or rounds
+skills/quality-reviewer/owner-terms.md	57	c9004dbf2f6a	9b9053316d26	2	answer a client push without conceding money or rounds
 skills/quality-reviewer/playbooks/accept-a-picture.md	88	accfbbccc27e	-	0	accept or refuse one generated picture against its plan
 skills/quality-reviewer/playbooks/accept-a-shot.md	90	feefffd7cd63	-	0	accept or refuse a generated shot and give its range
 skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0	386999413c70	1	accept sound assets and hold sacred audio
@@ -98,7 +98,7 @@ skills/scrapecreators/tiktok.md	132	e12dd7937ef5	80dfc54f727b	1	video, comment, 
 skills/scrapecreators/uae-use.md	106	00544601a9ee	-	0	Arabic handles, regions, calendar and sector cautions
 skills/scrapecreators/x-twitter.md	92	eb0d65c8fb5a	-	0	X, Threads and Bluesky reads and their windows
 skills/scrapecreators/youtube.md	90	4ff2c94b4d02	-	0	channel, video, comment and search endpoints
-skills/seo-specialist/SKILL.md	248	afa1fb4d8d66	-	2	how the SEO agent judges, its tools, limits and router
+skills/seo-specialist/SKILL.md	248	afa1fb4d8d66	9a6c48f2f8cb	3	how the SEO agent judges, its tools, limits and router
 skills/seo-specialist/checklists/change-set-review.md	49	eae083c554cc	-	0	verify a change set on staging, launch and week one
 skills/seo-specialist/checklists/pre-handoff.md	48	3e6cc25db64f	-	0	evidence and honesty gate before any hand-off
 skills/seo-specialist/checklists/seo-geo-rubric.md	118	6486e2da1972	-	0	the owner's never items a judge must score

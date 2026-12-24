@@ -38,8 +38,8 @@ expensive or cheap in this tool", with settings and what was seen.
 - **Frame pacing**: render at the delivery rate; 24 to 30 fps conversion
   repeated every fifth frame (judder).
 - **Light and depth**: shadows, tone mapping and a 2x pixel ratio changed
-  a three.js sphere from floating plastic to grounded (tool-motion-
-  libraries.md).
+  a three.js sphere from floating plastic to grounded
+  (tool-motion-libraries.md).
 
 ## The test piece, so the figures mean something
 

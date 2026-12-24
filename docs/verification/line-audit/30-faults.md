@@ -672,3 +672,12 @@ Line numbers are those of the text as read.
   emirate's authority for the page of the day;"; now "have the client ask their
   landlord or the emirate's authority for the page of the day;". Why: nobody of
   ours contacts real people.
+
+## Lead rulings, reading-9
+
+- skills/managing-director/frameworks/client-ai-policy-template.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- skills/managing-director/library/g12/banking-and-credit.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

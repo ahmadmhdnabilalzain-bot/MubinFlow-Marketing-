@@ -1054,7 +1054,7 @@
   ]},
   {"file":
    "tool-hyperframes.md",
-   "hash":"fc0aa25bda",
+   "hash":"f4dc936140",
    "tags":[
    "hyperframes","rendered","clip","frame","font","anime","looks",
    "frames"
@@ -1071,8 +1071,8 @@
    [194,2,"Sound"],
    [201,2,"Failure modes met, and how each looks in frames"],
    [219,2,"What makes the output look expensive or cheap in this t…"],
-   [262,2,"Checks on the output"],
-   [271,2,"Choosing"]
+   [260,2,"Checks on the output"],
+   [269,2,"Choosing"]
   ]},
   {"file":
    "tool-lottie-rive.md",
@@ -1094,21 +1094,21 @@
   ]},
   {"file":
    "tool-motion-libraries.md",
-   "hash":"e8eccc51a5",
+   "hash":"7ada8405fe",
    "tags":[
    "three","rendered","scene","motion","canvas","scroll","anime","const"
   ],"sections":[
    [1,1,"anime.js, three, PixiJS and D3: movement, depth, 3D, da…"],
    [12,2,"Licence rules, one line each (no legal advice)"],
    [32,2,"anime.js (GSAP is kept out of the product)"],
-   [48,2,"three: depth and 3D"],
-   [94,2,"PixiJS: filtered 2D"],
-   [120,2,"D3: a chart in SVG"],
-   [139,3,"What makes three look expensive or cheap"],
-   [175,2,"Motion and native scroll for the live web, read 2026-12…"],
-   [205,2,"Choosing"],
-   [228,2,"Failure modes met"],
-   [237,2,"Checks on the output"]
+   [49,2,"three: depth and 3D"],
+   [95,2,"PixiJS: filtered 2D"],
+   [121,2,"D3: a chart in SVG"],
+   [140,3,"What makes three look expensive or cheap"],
+   [176,2,"Motion and native scroll for the live web, read 2026-12…"],
+   [206,2,"Choosing"],
+   [230,2,"Failure modes met"],
+   [239,2,"Checks on the output"]
   ]},
   {"file":
    "tool-remotion.md",
@@ -1136,7 +1136,7 @@
   ]},
   {"file":
    "toolbox.md",
-   "hash":"24b3212348",
+   "hash":"ba996b260c",
    "tags":[
    "tool","hyperframes","proved","arabic","motion","piece","canvas",
    "rendered"

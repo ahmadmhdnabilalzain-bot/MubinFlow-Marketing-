@@ -63,7 +63,7 @@ skills/seo-specialist/library/s3/question-mining.md	139	1c108b9c7ad8	46f251143f3
 skills/seo-specialist/library/s3/research-depth-brief.md	121	19060ed236c9	-	0	Size a content plan to real demand and questions
 skills/seo-specialist/library/s3/research-example-hamsa-cooling.md	55	4847aea89ad3	-	0	Show a demand study for an invented cooling company
 skills/seo-specialist/library/s3/scaled-content-policy.md	134	3fb3d8cc6db3	-	0	Decide when tool-made pages would breach Google's spam policy
-skills/seo-specialist/owner-terms.md	38	70357ee11de3	-	1	Refuse concessions when a client pushes on payment or rounds
+skills/seo-specialist/owner-terms.md	38	70357ee11de3	55c35b865d54	2	Refuse concessions when a client pushes on payment or rounds
 skills/seo-specialist/playbooks/assess-from-outside.md	217	75bad87272ef	ac4bc5a6c479	2	Assess a new client's search presence before any access
 skills/seo-specialist/playbooks/competitive-gap-analysis.md	205	8ddf2a62d0cb	fc1aff2778d0	4	Compare named rival agencies or firms on search coverage
 skills/seo-specialist/playbooks/content-gap-brief.md	128	03407dc732b0	a50d1ac4ba23	1	Find missing topics and write the search content brief
@@ -82,8 +82,8 @@ skills/seo-specialist/playbooks/local-seo-multi-location.md	195	fcb592074ba8	9d5
 skills/seo-specialist/playbooks/local-seo.md	197	79ac597fc9f3	b24096091434	1	Improve one business's map and local results presence
 skills/seo-specialist/playbooks/log-file-analysis.md	286	e377b15fb215	c6a9fc84af93	2	Analyse server logs to see what crawlers actually fetch
 skills/seo-specialist/playbooks/marketplace-and-feed-seo.md	99	a7867333899c	-	0	Advise marketplace, product feed and store search listings
-skills/seo-specialist/playbooks/migration-protection.md	264	bb9ab40c49be	880a1f356b97	1	Keep search traffic through a redesign or platform change
-skills/seo-specialist/playbooks/monitoring-report.md	135	05763e4c567e	898547c19d8a	1	Watch results and write the monthly ranking report
+skills/seo-specialist/playbooks/migration-protection.md	264	bb9ab40c49be	a865a2c7cc0d	2	Keep search traffic through a redesign or platform change
+skills/seo-specialist/playbooks/monitoring-report.md	135	05763e4c567e	17a4654abc97	2	Watch results and write the monthly ranking report
 skills/seo-specialist/playbooks/multilingual-seo.md	150	ec43176996d3	542caf5fe7f2	1	Plan separate Arabic and English search work and pages
 skills/seo-specialist/playbooks/on-page-change-set.md	145	ac42485de8d2	-	0	Write on-page and template changes for release
 skills/seo-specialist/playbooks/penalty-security-recovery.md	218	821bb0b088d1	37d9b54a5a65	5	Recover from manual actions, hacks and spam attacks

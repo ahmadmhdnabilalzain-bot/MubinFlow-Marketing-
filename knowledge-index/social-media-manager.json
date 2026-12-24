@@ -734,20 +734,20 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"1a4d2dce2b",
+   "hash":"35f8082af3",
    "tags":[
-   "language","arabic","posting","client","caption","audience","platform",
+   "language","arabic","posting","client","caption","order","platform",
    "accounts"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
-   [11,2,"Decision rule"],
-   [31,2,"Craft rules"],
-   [49,2,"Community rule"],
-   [56,2,"Worked mini-example"],
-   [65,2,"Platform controls for two languages (read 2026-12-14)"],
-   [78,2,"Traps"],
-   [89,2,"Choosing"]
+   [10,2,"Decision rule"],
+   [30,2,"Craft rules"],
+   [48,2,"Community rule"],
+   [55,2,"Worked mini-example"],
+   [63,2,"Platform controls for two languages (read 2026-12-14)"],
+   [76,2,"Traps"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",

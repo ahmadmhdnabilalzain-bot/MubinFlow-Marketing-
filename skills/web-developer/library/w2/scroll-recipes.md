@@ -11,7 +11,7 @@ Build only the open twin (LEDGER 4dx); the GSAP version is for reading a
 reference and is never copied into a build. Every snippet below was run.
 
 Default: stacked panels in CSS; a row, a pin and snap only at 900 px
-and wider with motion allowed; reveal batches of four at 0.1 s.
+and wider with motion allowed; reveal batches of four, 80 ms apart.
 Depart when the panels must be compared side by side or read with a
 form nearby: keep them stacked.
 
@@ -73,7 +73,12 @@ const wide = matchMedia('(min-width: 900px)');
 export function horizontal(wrap, track) {
   if (calm.matches || !wide.matches) return;
   const dist = () => track.scrollWidth - innerWidth;
-  wrap.style.height = `${dist() + innerHeight}px`;
+  const size = () => {
+    wrap.style.height = `${dist() + innerHeight}px`;
+  };
+  size();
+  addEventListener('resize', size);
+  document.fonts.ready.then(size);
   scroll(animate(track, { x: [0, -dist()] }, { ease: 'linear' }),
     { target: wrap, offset: ['start start', 'end end'] });
 }
@@ -108,8 +113,8 @@ default (LEDGER 4gx).
 ## Failure modes
 
 - A sideways section with no stacked fallback.
-- Snap on a long page without `inertia: false`: the page throws the
-  visitor past what they were reading.
+- A script that snaps a long page: it throws the visitor past what
+  they were reading.
 - Two pin libraries on one page.
 - Sideways travel computed once at load: fonts and the viewport change
-  it. Use a function for the distance and `invalidateOnRefresh`.
+  it. Recompute the distance on resize and after fonts load.

@@ -407,3 +407,15 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 
 - `skills/sound-designer/owner-terms.md` line 18: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Lead rulings, reading-9
+
+- skills/sound-designer/playbooks/make-the-sound-pass.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+
+## Lead rulings, reading-9
+
+- skills/sound-designer/owner-terms.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

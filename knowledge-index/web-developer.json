@@ -5360,15 +5360,15 @@
   ]},
   {"file":
    "scroll-recipes.md",
-   "hash":"6ee3916694",
+   "hash":"d741600152",
    "tags":[
    "scroll","page","panels","snap","stacked","reveals","sideways","track"
   ],"sections":[
    [1,1,"Scroll recipes: sideways story, snap and batch reveals"],
    [24,2,"Sideways scroll with snap"],
-   [89,2,"Reveal in batches"],
-   [96,2,"Fits and does not fit"],
-   [108,2,"Failure modes"]
+   [94,2,"Reveal in batches"],
+   [101,2,"Fits and does not fit"],
+   [113,2,"Failure modes"]
   ]},
   {"file":
    "scroll-sequence.md",
@@ -5416,7 +5416,7 @@
   ]},
   {"file":
    "type-and-arabic.md",
-   "hash":"8e77d7040a",
+   "hash":"bd373af614",
    "tags":[
    "word","arabic","splitting","heading","line","text","letters","span"
   ],"sections":[

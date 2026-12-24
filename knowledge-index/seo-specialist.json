@@ -2143,7 +2143,7 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"765c318ca5",
+   "hash":"098be09ed7",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2160,15 +2160,15 @@
    [162,2,"The old domain's robots.txt stays open"],
    [173,2,"Numeric rollback triggers"],
    [193,2,"Launch runbook by clock time"],
-   [216,2,"Forecast as ranges by phase"],
-   [253,2,"The board paragraph"],
-   [263,2,"Settings, methods and choosing"]
+   [217,2,"Forecast as ranges by phase"],
+   [254,2,"The board paragraph"],
+   [264,2,"Settings, methods and choosing"]
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"4eb9edb76f",
+   "hash":"7d236d259b",
    "tags":[
-   "report","clicks","weekly","alerts","checks","pages","client's",
+   "report","clicks","client's","weekly","alerts","checks","pages",
    "brief"
   ],"sections":[
    [1,1,"Playbook: monitoring and the ranking report"],
@@ -2182,7 +2182,7 @@
    [91,2,"Settings read 2026-12-14"],
    [105,2,"Advanced methods"],
    [121,2,"More Choosing"],
-   [128,2,"Choosing the cadence"]
+   [129,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",

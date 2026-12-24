@@ -129,7 +129,7 @@ description, so the label carries the sentence. [S602]
   premium default: duration 0.7 to 0.9 s, ease-out strong, stagger 60
   to 90 ms. [S634][S632] [judgment]
 - Never animate type before the font is loaded: the metrics change
-  and the split is wrong. Wait for `document.fonts.ready`, as above.
+  and the split is wrong. Wait for `document.fonts.ready`.
 - A headline is LCP on most pages. Do not hold it hidden for more than
   the tween; a split reveal delays LCP by the font wait plus the
   tween. For the above-the-fold heading, use a CSS-only rise.

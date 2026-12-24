@@ -90580,7 +90580,7 @@
   },
   {
    "id": "skills/platform-specs/ads/ceilings-ads.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "- Do not export a banner at twice the slot size and rely ",

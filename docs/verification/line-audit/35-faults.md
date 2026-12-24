@@ -426,3 +426,15 @@
 - `skills/performance-lead/tools.md` line 153: said "say who is looking and
   when the answer comes."; now "say that we are looking and when the answer
   comes."; 4er/4gi no person of ours in the loop.
+
+## Lead rulings, reading-9
+
+- skills/platform-specs/ads/ceilings-ads.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+
+## Lead rulings, reading-9
+
+- skills/performance-lead/owner-terms.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

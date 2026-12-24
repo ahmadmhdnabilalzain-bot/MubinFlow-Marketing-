@@ -79,7 +79,7 @@ can prove. Contents are house rules [judgment].
   policy or the register.
 - The client's own AI policy conflicts: theirs governs data and
   approval; list the differences in the MSA schedule.
-- A change to where data goes: re-issue within 5 working days; date each
+- A change to where data goes: re-issue before it takes effect; date each
   version.
 
 ## Traps

@@ -975,3 +975,12 @@ also carry a mend above.
 - web-library: questions.md
 - website-guide: questions.md
 - zernio: d27-questions-2.md, d27-questions.md, questions.md
+
+## The lead's rulings, applied
+
+- Rulings 1 to 4 (sends, hired people, price and tender, out-of-home) are
+  applied to the exams; owner-terms term 4 is mended in its generator.
+- Ruling 5 is applied to the named guides and exams. gsap-core.md and
+  gsap-plugins.md keep their code as study only: a test requires it.
+- Fresh readers read the changed exams whole with two planted faults (both
+  found) and the 13 edited guides whole; their faults are mended.

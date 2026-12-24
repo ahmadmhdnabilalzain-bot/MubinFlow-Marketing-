@@ -341,3 +341,63 @@
     the booking page and the story page both keep it (pinned chapters keep the
     visitor speed).
   why: settled: native scroll is read, never taken over
+
+## Lead rulings, reading-9
+
+- evals/managing-director/d36-questions-1.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/g12-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/l5-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/questions-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric-4fy.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric-a18.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric-u08.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/rubric.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/scenarios-a18.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/scenarios-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/scenarios-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/scenarios-u08.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/managing-director/scenarios.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/marketing-strategist/rubric-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/marketing-strategist/scenarios-bar.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/motion-design/catalogue-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/motion-design/d41-questions.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

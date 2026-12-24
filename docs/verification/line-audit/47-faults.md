@@ -188,3 +188,9 @@ Line numbers are those of the text as read.
 
 - `skills/web-developer/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Lead rulings, reading-9
+
+- skills/web-developer/owner-terms.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

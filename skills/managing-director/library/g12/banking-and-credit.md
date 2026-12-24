@@ -11,7 +11,7 @@ so each is compared on the day.
 ## Accounts
 
 - Rule: keep two buckets apart: the operating account and a tax and
-  payroll reserve account. We hold no client media money: the client
+  cost reserve account. We hold no client media money: the client
   pays the platform direct.
 - Starting point: a main account in dirhams plus a foreign-currency
   account when more than 20% of receipts or platform costs are in
@@ -49,12 +49,8 @@ We fund no media: the client pays the platform direct. Knowledge only.
 - For a client's own books (advice only): it never funds more media
   than its cash model carries for the longest payment gap plus a
   safety week; new buyers and poor payers prepay in full.
-- Platform credit lines: some platforms extend a credit line on
-  application; it is the agency's debt even if the client is late,
-  so treat the line as the agency's own liability, not as float.
-- Trap: pass-through that is not agreed in writing. State in the
-  contract who is liable to the platform and what happens on
-  non-payment (see
+- No platform credit line or media pass-through is taken or offered:
+  the client is liable to the platform (see
   [media money](../../frameworks/media-money-and-transparency.md)).
 
 ## Choosing (media is knowledge only; our price is paid in advance)

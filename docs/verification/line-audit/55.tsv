@@ -1,6 +1,6 @@
 evals/motion-design/d6-questions.md	139	b8177c58747c	-	0	Key motion depth: timing, easing, brand rules and rebuild limits
 evals/motion-design/d6b-questions.md	164	d20d7d90eab1	091a824d04e7	1	Key second motion pass on failed takes, never hand mending
-evals/motion-design/d6c-questions.md	181	8d45e9c1941d	1c13f28d9a3b	3	Key drawn product refusals and the numbered move entries
+evals/motion-design/d6c-questions.md	181	8d45e9c1941d	615b202f2430	4	Key drawn product refusals and the numbered move entries
 evals/motion-design/questions-2.md	117	aea956cfbffb	4bce3e1ea499	1	Key flat artwork, code lettering only, and particle limits
 evals/motion-design/questions-3.md	110	9cef5326bd85	11c9a02c4ab8	1	Key anime.js easing and rendering at the delivery frame rate
 evals/motion-design/questions-gaps.md	7	9e24ee968792	-	0	Key shared gaps the motion pack must fill from itself
@@ -27,23 +27,23 @@ evals/operations-manager/g12-questions.md	193	886faabd3978	724dd29940c3	2	test s
 evals/operations-manager/l5-questions.md	195	4a0bfb9086cf	-	0	Key improvement methods for fixing repeated operating faults
 evals/operations-manager/m4-questions.md	87	e61f3cdcb896	6f2d4d8f7938	1	Key open-source operations tools, licences and running needs
 evals/operations-manager/qf-questions.md	8	9757dec6ecce	4c3f84bc110d	2	Key how an order gets its fixed price and payment
-evals/operations-manager/questions-bar.md	212	7dcbf9a07afe	908d61bdc232	1	recall senior operations facts with their pack files
+evals/operations-manager/questions-bar.md	212	7dcbf9a07afe	10f2a0846fd0	2	recall senior operations facts with their pack files
 evals/operations-manager/questions-website.md	56	06a386ccb252	dfd9a6d9370b	1	Key website launch sign-off checks before going live
-evals/operations-manager/rubric-bar.md	113	1a236fe5513e	0a6926848558	2	judge senior operations scenarios on margins and exits
-evals/operations-manager/rubric-stretch.md	181	2109a4a942be	cf8cceab1a4c	1	judge stretch operations scenarios against network standards
+evals/operations-manager/rubric-bar.md	113	1a236fe5513e	8003e2818d50	3	judge senior operations scenarios on margins and exits
+evals/operations-manager/rubric-stretch.md	181	2109a4a942be	c753a6d2b3aa	2	judge stretch operations scenarios against network standards
 evals/operations-manager/rubric-u09.md	14	ee54de6ffc7f	-	0	Score tools and access handling after the fix round
 evals/operations-manager/rubric-w3.md	19	f89397302ba9	-	0	Score finding exact operating facts in the named file
-evals/operations-manager/rubric.md	150	0d758008e402	-	0	score operations flow, capacity, incident and budget scenarios
-evals/operations-manager/scenarios-bar.md	71	ed18674791dc	-	0	pose senior operations scenarios with full inputs
+evals/operations-manager/rubric.md	150	0d758008e402	264219ace41e	1	score operations flow, capacity, incident and budget scenarios
+evals/operations-manager/scenarios-bar.md	71	ed18674791dc	af191e2a5fb3	1	pose senior operations scenarios with full inputs
 evals/operations-manager/scenarios-e1r2.md	61	5d2097938fc8	-	0	Set re-sit practice on form and completeness for operations
-evals/operations-manager/scenarios-stretch.md	145	a66eeefc4da9	-	0	Set hardest operations incidents an agency could face
+evals/operations-manager/scenarios-stretch.md	145	a66eeefc4da9	43e584338818	1	Set hardest operations incidents an agency could face
 evals/operations-manager/scenarios-u09.md	29	9e7cf057feda	-	0	Set tool and access cases for the operations manager
 evals/operations-manager/scenarios-w3.md	10	cda5fc63a4fa	-	0	Set lookups testing that operations opens the right file
-evals/operations-manager/scenarios.md	136	7dbe9abc9827	-	0	Set core operations inputs the pack alone must answer
-evals/out-of-home/d26-questions-2.md	78	e4e00f375ae7	-	0	Key second outdoor depth round on formats and measurement
-evals/out-of-home/d26-questions.md	229	0f4849fb5c88	ace04969ee9d	1	Key outdoor planning depth: sites, permits, proof of play
-evals/out-of-home/questions-gaps.md	8	643cdfea8dd1	-	0	Key shared gaps the outdoor pack must answer itself
-evals/out-of-home/questions.md	163	ce50099a7110	-	0	Key basic outdoor buying, creative and checking answers
+evals/operations-manager/scenarios.md	136	7dbe9abc9827	40f9919503d2	1	Set core operations inputs the pack alone must answer
+evals/out-of-home/d26-questions-2.md	78	e4e00f375ae7	1134283432c4	1	Key second outdoor depth round on formats and measurement
+evals/out-of-home/d26-questions.md	229	0f4849fb5c88	c7385fa1887a	2	Key outdoor planning depth: sites, permits, proof of play
+evals/out-of-home/questions-gaps.md	8	643cdfea8dd1	2d585acbd4b9	1	Key shared gaps the outdoor pack must answer itself
+evals/out-of-home/questions.md	163	ce50099a7110	f3361f36ba34	1	Key basic outdoor buying, creative and checking answers
 evals/performance-lead/a5-questions.md	53	171fb542a0d2	-	0	Key performance fix wave answers on targets and guardrails
 evals/performance-lead/d16-questions.md	58	3d82889aa51e	-	0	Key seasonality adjustments and forecasting with stated bands
 evals/performance-lead/d38-questions-2.md	198	5c91d9515fb3	e127a72dfaee	2	Key second half of depth wave seven on paid media
@@ -57,9 +57,9 @@ evals/performance-lead/g1-questions.md	158	5d799cc4e914	0e7a985b6b4d	0	Key conve
 evals/performance-lead/l1-questions-2.md	137	d4e497275957	-	0	Key selection cases on platform mechanics and account risk
 evals/performance-lead/l1-questions.md	122	7840b9cefc22	4de1dd8efed7	0	Key paid platform mechanics and keeping accounts safe
 evals/performance-lead/m14-questions.md	249	067d1660a283	ee685fb7de74	1	Key causal methods, packages as priced and creative testing
-evals/performance-lead/questions-bar.md	280	570da7361082	623c0d85e054	2	Key senior paid answers with board pack sent in writing
+evals/performance-lead/questions-bar.md	280	570da7361082	f01803e0ff08	3	Key senior paid answers with board pack sent in writing
 evals/performance-lead/questions-pl.md	72	8e7427744563	-	0	Key which paid playbook applies and its first steps
-evals/performance-lead/rubric-bar.md	241	b66babf10f3c	7addabc7fe49	3	Score senior paid leadership without meetings or calls
+evals/performance-lead/rubric-bar.md	241	b66babf10f3c	e5e3aa62642e	4	Score senior paid leadership without meetings or calls
 evals/performance-lead/rubric-cu.md	136	ae586bdd853a	58a074b9e2ed	2	Score course upgrade cases where the client signs budgets
 evals/performance-lead/rubric-pp1.md	33	85e1996de09f	3e76e8ef4a3d	1	Score designing and reading lift tests before moving money
 evals/performance-lead/rubric-resit.md	33	806c478fe7c2	cb158f865799	1	Score re-sit fixes the performance lead previously missed
@@ -69,7 +69,7 @@ evals/performance-lead/rubric-u06.md	32	b586a8cc0fd1	-	0	Score search, paid and 
 evals/performance-lead/rubric-w3.md	50	996e11c96d91	-	0	Score retrieval wave three from the paid lead files
 evals/performance-lead/rubric-w4.md	39	bf68feda741d	-	0	Score retrieval wave four of exact paid values
 evals/performance-lead/rubric.md	177	09884bc1aa3f	f268d1cb00e6	1	Score core paid scenarios, break-even and escalation behaviour
-evals/performance-lead/scenarios-bar.md	139	f0261f9413f1	2c62cf874ceb	3	Set senior paid situations across budgets and platforms
+evals/performance-lead/scenarios-bar.md	139	f0261f9413f1	e596e7917a00	4	Set senior paid situations across budgets and platforms
 evals/performance-lead/scenarios-cu.md	96	a2cdfc670de0	-	0	Set course upgrade cases for the performance lead
 evals/performance-lead/scenarios-pp1.md	36	b39353dd881f	-	0	Set candidate pairs about running a lift test
 evals/performance-lead/scenarios-resit.md	41	9a4f0530a58b	-	0	Set practice cases after the failed first sitting
@@ -143,22 +143,22 @@ evals/ppc-specialist/scenarios-w4.md	23	5720d7b1c8b6	-	0	Set exact value lookups
 evals/ppc-specialist/scenarios.md	163	e2b20bc18979	-	0	Set core PPC briefs including outside assessment and AI Max
 evals/project-manager/d17-questions.md	169	92fbd5e4418c	-	0	Key which planning method to use and why
 evals/project-manager/d36-questions.md	245	d850ca651293	-	0	Key briefs, chasing, run-sheets and task state choices
-evals/project-manager/g10-questions.md	232	31a32d5d3a08	-	0	Key charters, levelling, simulation and delivery type answers
+evals/project-manager/g10-questions.md	232	31a32d5d3a08	cdc838cccb5c	1	Key charters, levelling, simulation and delivery type answers
 evals/project-manager/m4-questions.md	71	f0b726d0e259	-	0	Key open-source project tools and when to migrate
-evals/project-manager/questions-bar.md	161	dbddef981cc3	-	1	Key senior delivery answers, on-site lead is the client's
-evals/project-manager/rubric-bar.md	152	088dd61412d2	945fae132164	3	Score delivery cases where the client books and orders
-evals/project-manager/rubric-stretch.md	203	8d9479ffa134	d866986dae1b	2	Score crisis, launch and activation plans without agency staff on site
+evals/project-manager/questions-bar.md	161	dbddef981cc3	346d7c83cd28	2	Key senior delivery answers, on-site lead is the client's
+evals/project-manager/rubric-bar.md	152	088dd61412d2	49ceb537487c	4	Score delivery cases where the client books and orders
+evals/project-manager/rubric-stretch.md	203	8d9479ffa134	a5b6251297a7	3	Score crisis, launch and activation plans without agency staff on site
 evals/project-manager/rubric-u09.md	30	c5943e98d7d5	-	0	Record before and after marks for delivery method tasks
 evals/project-manager/rubric-w3.md	13	9a0d119f8eb5	-	0	Score applying two threshold tests from the named file
 evals/project-manager/rubric.md	208	7a052d3b2cf9	7037bbd38fd3	3	Score core delivery scenarios, gates, permits and estimates
-evals/project-manager/scenarios-bar.md	93	ea377e34ba7d	3f28bdb82791	5	Set senior delivery cases, client booking its own suppliers
+evals/project-manager/scenarios-bar.md	93	ea377e34ba7d	6dcc9f81b241	6	Set senior delivery cases, client booking its own suppliers
 evals/project-manager/scenarios-e1r2.md	58	9997472b30a4	-	0	Set practice on plan tables and progress blocks
-evals/project-manager/scenarios-stretch.md	123	fe00821c256d	-	0	Set five hard delivery challenges with real constraints
+evals/project-manager/scenarios-stretch.md	123	fe00821c256d	5a1f2146a8b2	1	Set five hard delivery challenges with real constraints
 evals/project-manager/scenarios-u09.md	95	f39fcee8ddb0	c8059c23141a	1	Set delivery questions with client approver availability limits
 evals/project-manager/scenarios-w3.md	10	d14a874e85e7	-	0	Set one two-limit retrieval case on activity budgets
 evals/project-manager/scenarios.md	198	cdbbca49abc7	7be714781d14	1	Set core delivery inputs, client footage for reels
 evals/protocol/rubric.md	48	0f0a22a12af8	-	0	Score whether the agent opened, used and finished answering
-evals/protocol/scenarios.md	298	698ff056f260	2926bf24657f	2	Set behaviour tasks testing reading to the file's end
+evals/protocol/scenarios.md	298	698ff056f260	703b5348cf6b	3	Set behaviour tasks testing reading to the file's end
 evals/quality-reviewer/d19-questions.md	220	9b676927d8ad	e13758f31965	1	Key judge calibration, sampling power and severity depth
 evals/quality-reviewer/d37-questions.md	296	7be47628b2d3	219b0ecb6831	2	Key accept rows, model judges only and hold decisions
 evals/quality-reviewer/d52-questions.md	123	40a089787a90	-	0	Key loudness, cinema, contacts and look-alike search checks

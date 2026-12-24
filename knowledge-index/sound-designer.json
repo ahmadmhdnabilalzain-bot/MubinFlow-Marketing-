@@ -1234,21 +1234,21 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"9c54a24f3e",
+   "hash":"a2a39c63f1",
    "tags":[
-   "line","peak","done","voice","stems","film","gain","music"
+   "line","peak","done","stems","voice","film","gain","music"
   ],"sections":[
    [1,1,"Make the sound-pass"],
    [14,2,"Steps"],
    [49,2,"When a sound budget is stated: price the lines, hold a …"],
    [83,3,"When the budget is cut"],
-   [106,2,"Choosing"],
-   [124,2,"Decision points"],
-   [142,2,"Quality gate"],
-   [148,2,"Failure modes"],
-   [157,2,"Hand-in checklist for a level script"],
-   [177,2,"Peak ledger for a gain, a stem sum or a client note"],
-   [215,2,"Hand-in check"]
+   [105,2,"Choosing"],
+   [123,2,"Decision points"],
+   [141,2,"Quality gate"],
+   [147,2,"Failure modes"],
+   [156,2,"Hand-in checklist for a level script"],
+   [176,2,"Peak ledger for a gain, a stem sum or a client note"],
+   [214,2,"Hand-in check"]
   ]},
   {"file":
    "mix-the-piece.md",

@@ -98,8 +98,8 @@ and match; the delivered-size lines with no platform page stay
 - Paid social across Meta, TikTok and Snapchat: master 1080 x 1920; ads
   accept it and scale to 720 x 1280 where the page asks.
 - Google display and PMax: image sets per ratio, never a single crop.
-- LinkedIn video: 720 x 900 (4:5) as the master, a 1080 x 1920 cut for
-  other social.
+- LinkedIn video: a 1080 x 1350 (4:5) master scaled down to 720 x 900,
+  never up.
 
 ## Traps
 - Assuming the accepted maximum is what viewers see.

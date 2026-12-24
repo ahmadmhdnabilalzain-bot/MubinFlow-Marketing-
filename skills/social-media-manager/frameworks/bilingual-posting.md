@@ -2,10 +2,9 @@
 
 ## When to use
 
-Use when a client's audience reads Arabic, English or both. Decide
-once for the client, the same on every platform, record it in the
-platform strategy, and review it after 90 days with the account's own
-data. Facts on language use in the
+Use when a client's audience reads Arabic, English or both. Ask on
+every order, keep it the same on every platform within the order, and
+record it in the platform strategy. Facts on language use in the
 UAE are in the [UAE market pack](../../uae-market/SKILL.md).
 
 ## Decision rule
@@ -55,12 +54,11 @@ private with the client contact.
 
 ## Worked mini-example
 
-Tharwa Advisory posts on LinkedIn in English only because the audience
-is English-first; the managing partner adds an Arabic summary on posts
-about owner-level topics (corporate tax registration deadlines for
-family firms), in a second paragraph with Arabic subtitles on the
-video. Review at 90 days: Arabic summaries drew 22% of comments, so
-they stay on owner topics only.
+Tharwa Advisory orders LinkedIn posts in English, with an Arabic summary
+on posts about owner-level topics (corporate tax registration deadlines
+for family firms), in a second paragraph with Arabic subtitles on the
+video. At the next order we show that Arabic summaries drew 22% of
+comments, and the client chooses again.
 
 ## Platform controls for two languages (read 2026-12-14)
 

@@ -62,7 +62,7 @@ skills/film-editor/library/m10/playbook-seasonal-cutdown.md	56	244193f97a13	-	0	
 skills/film-editor/library/m10/seasonal-cutdowns.md	61	8d58ae7425d4	-	0	Plans seasonal slots in the master and holds spares
 skills/film-editor/library/m10/tool-route-choice.md	54	dcafa8337991	5170e2b4a7ff	1	Chooses the seat or script for each kind of brief
 skills/film-editor/library/m10/upscale-and-interpolate.md	77	ebf79c63e92e	60a9d00dcd02	1	Allows only plain resizes and measured interpolation
-skills/film-editor/owner-terms.md	38	70357ee11de3	-	1	Holds the client terms on payment, rounds and threats
+skills/film-editor/owner-terms.md	38	70357ee11de3	55c35b865d54	2	Holds the client terms on payment, rounds and threats
 skills/film-editor/examples/wahat-batch-plan.md	79	10fc65c2fac6	09a49677de96	1	Plans a 180 file sale batch and holds bad rows
 skills/film-editor/playbooks/ai-assisted-post.md	118	f0bdf835ea77	50e87ba4f3b9	3	Checks and logs every AI-made piece before it ships
 skills/film-editor/playbooks/auto-captions.md	209	268997dd06b0	-	0	Gets timed words by the best route and checks them

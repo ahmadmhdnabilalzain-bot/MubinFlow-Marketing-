@@ -32,8 +32,9 @@ pixi.js 8.23.0, d3 7.9.2 [S53][S60][S61][S62][S65][S66]
 ## anime.js (GSAP is kept out of the product)
 
 HyperFrames' own documents assume GSAP, which is not used; anime.js
-is the engine of the pack's skeleton ([tool-hyperframes.md]
-(tool-hyperframes.md)). Rules that held in the render [S52][S65]:
+is the engine of the pack's skeleton
+([tool-hyperframes.md](tool-hyperframes.md)). Rules that held in the render
+[S52][S65]:
 
 - Place tweens at absolute times; give both ends of every tween
   (`[from, to]` arrays in anime.js).
@@ -167,8 +168,8 @@ render here, so cost counts); method in the research note [S65].
 - **Easing and weight.** Drive position from an eased `u` (the bounce
   height above was `abs(sin)` of it) and let something react: a landing
   needs a squash of a few frames and a shadow that tightens; a hard stop
-  at constant speed reads as weightless [judgment] (principles-as-
-  numbers.md).
+  at constant speed reads as weightless [judgment]
+  (principles-as-numbers.md).
 - **Frame pacing.** Seek-driven, so exact: the same time gives the same
   frame; a heavy scene costs time, not pacing.
 
@@ -214,8 +215,9 @@ out (LEDGER 4dx). Facts from their own references:
   everywhere [S16003].
 - Native scroll, always: a scene that follows scroll reads the position
   and never takes it over; with reduced motion set, skip the follow, as
-  in [reduced-motion-and-lottie-weight.md]
-  (reduced-motion-and-lottie-weight.md) [S16001].
+  in
+  [reduced-motion-and-lottie-weight.md](reduced-motion-and-lottie-weight.md)
+  [S16001].
 - anime.js against Motion: anime.js for a HyperFrames render, where the
   host seeks time; Motion for the live page.
 - three, PixiJS or D3: three for real depth, PixiJS for a filtered

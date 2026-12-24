@@ -274,3 +274,9 @@ Line numbers are those of the text as read.
   release against a written purchase order: fits a client with a finance
   process; the f..."; now "Full payment comes first (4qs); no purchase order
   stands in for it.". Why: full price paid before any work; only Stripe.
+
+## Lead rulings, reading-9
+
+- skills/logo-designer/owner-terms.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

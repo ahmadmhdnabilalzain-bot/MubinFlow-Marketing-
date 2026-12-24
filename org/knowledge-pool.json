@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15673699
+   "bytes": 15673550
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198948
+   "bytes": 11198717
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885247
+   "bytes": 12885016
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847606
+   "bytes": 13847375
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249117
+   "bytes": 11248938
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,19 +848,19 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523791
+   "bytes": 10523611
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571641
+   "bytes": 6571749
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167666
+   "bytes": 11167482
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174040
+   "bytes": 10173860
   },
   "website/order-steps": {
    "files": 61,
@@ -892,15 +892,15 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433245
+   "bytes": 5433014
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491127
+   "bytes": 4490896
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264060
+   "bytes": 263971
   },
   "seo-geo/rules": {
    "files": 28,
@@ -29835,9 +29835,9 @@
      "client-ai-policy-template.md": [
       "Client-facing AI policy (template)",
       "Verified: 2026-12-13. Use when a client, a secu...",
-      "4f3c0db52f8ba55a",
+      "4687e8f309d84e0a",
       "craft",
-      3897
+      3898
      ],
      "client-honesty.md": [
       "Honesty with clients",
@@ -30034,9 +30034,9 @@
       "banking-and-credit.md": [
        "Banking, card acceptance and media credit",
        "Verified: 2026-12-14",
-       "4ce179b1e2d21bc2",
+       "421209d8c82b99ff",
        "studies",
-       3169
+       2938
       ],
       "cash-model.md": [
        "13-week cash model",
@@ -33623,9 +33623,9 @@
     "tool-hyperframes.md": [
      "HyperFrames: HTML rendered to video",
      "Read when the piece is built in HyperFrames (th...",
-     "923b8cdb7f4af4ad",
+     "1aa6e18dd064b219",
      "craft",
-     14605
+     14477
     ],
     "tool-lottie-rive.md": [
      "Lottie and Rive: ready-made animation inside a...",
@@ -33637,9 +33637,9 @@
     "tool-motion-libraries.md": [
      "anime.js, three, PixiJS and D3: movement, depth...",
      "Read when a HyperFrames (or other page-based) p...",
-     "7fcf3be1773d2ac6",
+     "425d71f9bad7c0bf",
      "craft",
-     11965
+     11964
     ],
     "tool-remotion.md": [
      "Remotion: React components rendered to video",
@@ -33651,9 +33651,9 @@
     "toolbox.md": [
      "Toolbox: choosing the tool for the piece",
      "Read when a piece is to be built in code and th...",
-     "22ac2bd86d28162f",
+     "d4d7015ad47e6431",
      "craft",
-     14071
+     14070
     ],
     "tracking-and-repair.md": [
      "Tracking, stabilising, clean plates and repair",
@@ -35350,9 +35350,9 @@
      "ceilings-ads.md": [
       "Paid delivery ceilings",
       "Verified: 2026-12-14",
-      "878b52d89dda5f5b",
+      "fd5c8eba76b3e2f9",
       "craft",
-      5632
+      5628
      ],
      "display-banners.md": [
       "Display banners and HTML5",
@@ -39137,16 +39137,16 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "ca889e8158b480ad",
+      "a865a2c7cc0d8bdc",
       "craft",
-      13431
+      13467
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
       "Trigger: each order's report, and after a relea...",
-      "aef5c5b9d7496fe9",
+      "17a4654abc977567",
       "craft",
-      6040
+      6112
      ],
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
@@ -39620,9 +39620,9 @@
      "bilingual-posting.md": [
       "Bilingual posting: one caption, two captions or...",
       "Use when a client's audience reads Arabic, Engl...",
-      "a4afacc0d41d618a",
+      "25a00e91b273eb37",
       "rules",
-      4597
+      4508
      ],
      "brand-safety.md": [
       "Brand safety, disclosure and AI labels",
@@ -41132,9 +41132,9 @@
      "make-the-sound-pass.md": [
       "Make the sound-pass",
       "Read first, for any film. It runs the other pla...",
-      "fcfbaaa48184c243",
+      "57c37554ff135412",
       "craft",
-      11186
+      11136
      ],
      "mix-the-piece.md": [
       "Mix the piece",
@@ -47214,9 +47214,9 @@
       "scroll-recipes.md": [
        "Scroll recipes: sideways story, snap and batch...",
        "Use when a page needs a section that scrolls si...",
-       "02be8ca5d876a7a9",
+       "8cb7800859de127d",
        "studies",
-       5110
+       5202
       ],
       "scroll-sequence.md": [
        "Scroll-scrubbed image sequence on a canvas",
@@ -47242,9 +47242,9 @@
       "type-and-arabic.md": [
        "Type motion: splitting text, Arabic shaping and...",
        "Use when a heading should reveal by line or wor...",
-       "15131d4ca9419172",
+       "d96632176a942353",
        "studies",
-       7712
+       7702
       ]
      },
      "w3": {

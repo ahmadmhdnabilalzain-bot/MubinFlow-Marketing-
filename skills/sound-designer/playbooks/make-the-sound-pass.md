@@ -68,8 +68,8 @@ one voice line from the owner's mother, a recorded phone clip.
 | Line | Basis | AED |
 |---|---|---|
 | Repair of the phone clip | sheet line, repair pass [unverified] | 600 |
-| Recording a cast voice | half-day studio quote [unverified] | 900 |
-| Cast voice fee, two lines | agent quote [unverified] | 700 |
+| Second repair pass on the clip | sheet line [unverified] | 900 |
+| Third repair pass on the clip | sheet line [unverified] | 700 |
 | Library music licence, online | licence price [unverified] | 450 |
 | Generated effects, 10 of 10 s | USD 0.12 a minute [rate card] | 5 |
 | Generated speech, 6 takes of 400 chars | USD 0.08 per 1,000 [rate card] | 7 |
@@ -87,8 +87,7 @@ figure [judgment]:
 
 1. Reuse before you remake: one music bed cut to each film, one
    effects set, one locked voice across the series.
-2. Drop what no listener misses: custom stings, extra stems, a
-   studio session where a library voice serves.
+2. Drop what no listener misses: custom stings, extra stems.
 3. Plan no more rounds than the order holds: one free round on a social
    piece (5ba); a further round or a remake is a new order.
 
@@ -186,7 +185,7 @@ ledger shows both before you agree. Worked example:
    came, ask for the lossless master (a lossy file adds encoder delay
    and overshoot); write what was measured and on what. Done when
    every spot has three figures and a file type.
-2. For every gain proposed: peak after = peak + gain. Apply by reading
+2. For every gain proposed: peak after = peak + gain. Apply by running
    `scripts/peak-ledger.mjs gain <peak> <gain> [ceiling]` and
    paste the output. The excess over the ceiling is the reduction a
    limiter must supply. When it is more than about 3 dB [judgment],

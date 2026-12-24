@@ -88,8 +88,8 @@ evals/web-developer/scenarios.md	154	bf9713b966a8	ea3f2601b0ee	3	Poses build, tr
 evals/web-developer/senior-website-questions.md	97	de111417f8a9	258ecb938c63	1	Tests locale redirects, plurals, prerender and WhatsApp consent.
 evals/web-developer/u11-questions.md	24	36e54925027a	9bfc3bd8ee68	2	Tests which picture model makes site pictures and refusals.
 evals/web-developer/w1-questions.md	280	b4a11e5c285a	-	0	Tests three.js loading, compression, budgets and 3D route choices.
-evals/web-developer/w2-questions.md	298	b3a1aa5062f4	5d1d2b2523f9	1	Tests motion, native scroll, transitions and Arabic animation.
-evals/web-developer/w2-selection-questions.md	62	a8c8885e4e2f	ed6b52f6f6c6	1	Tests choosing a motion approach and rejecting near alternatives.
+evals/web-developer/w2-questions.md	298	b3a1aa5062f4	42ae7e230fb4	2	Tests motion, native scroll, transitions and Arabic animation.
+evals/web-developer/w2-selection-questions.md	62	a8c8885e4e2f	8a45069fc69a	2	Tests choosing a motion approach and rejecting near alternatives.
 evals/web-developer/w3-questions.md	295	a1f149df6cbd	3dfafc18b5fb	1	Tests teardown findings, loading gates and configurator routes.
 evals/web-developer/w4-questions.md	281	cc13de36861b	-	0	Tests rich page loading, Arabic fonts, budgets and field data.
 evals/web-developer/w4-selection-questions.md	85	477c0d8b386e	63e29e98b1c2	1	Tests choosing rich-site rungs, URLs and measurement for briefs.

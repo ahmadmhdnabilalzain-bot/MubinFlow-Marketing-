@@ -287,3 +287,21 @@ now expects; both say we send no such campaign. No fault.
   said: 4 hours of a person's check.
   says: 4 hours of the client's check.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+
+## Lead rulings, reading-9
+
+- evals/seo-specialist/rubric-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/seo-specialist/scenarios-stretch.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/social-media-manager/d31c-questions-2.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/social-media-manager/m6-questions-2.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- evals/social-media-manager/rubric-e1r2.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.

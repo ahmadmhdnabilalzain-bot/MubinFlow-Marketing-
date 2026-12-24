@@ -537,3 +537,15 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+## Lead rulings, reading-9
+
+- skills/motion-design/tool-hyperframes.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- skills/motion-design/tool-motion-libraries.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
+- skills/motion-design/toolbox.md
+  brought to the owner rules (price, sends, hiring, sources) and
+  mended after a fresh read.
