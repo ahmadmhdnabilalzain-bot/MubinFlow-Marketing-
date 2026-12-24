@@ -1,8 +1,7 @@
 // The fal body of a picture, in each allowed model's own fields and
 // sizes (LEDGER 4zm, 4pc). Sizes come from what is already on record:
 // Nano Banana 3's ratio table, Flux 3.1's ratios in fal's schema, and
-// Muse Image 2's reach in the craft table.
-import craft from "../../../org/craft-handover.json";
+// Muse Image 2's exact size field with the maker's pixel range.
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
 import { refuseArabic } from "./arabic-guard";
@@ -47,18 +46,18 @@ function flux({ w, h }: Size, sheet: Sheet): Body {
     resolution: w * h <= 1024 ** 2 ? "1k" : "2k" };
 }
 
-const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
+// The maker's reach for an exact size (docs/benchmarks/makers,
+// picture-muse-image-2-road). It rounds each side up to a multiple of
+// 16, so a returned picture can be a few pixels larger than asked.
+const MUSE_PIXELS = { least: 262_144, most: 4_608_000 };
 
-/** fal renders Muse Image 2 from a ratio alone, at about 2.4 MP. */
 function museImage({ w, h }: Size, sheet: Sheet): Body {
-  const most = craft.pictureModels.people.coversPixels;
-  if (w * h > most) return refuse(`Muse Image 2 is asked by ratio and `
-    + `renders ${most} pixels at most: ${w}x${h} is more; name another `
-    + "model");
+  const { least, most } = MUSE_PIXELS;
+  if (w * h < least || w * h > most) return refuse(`Muse Image 2 renders `
+    + `${least} to ${most} pixels: ${w}x${h} is outside that`);
   if (w > 4 * h || h > 4 * w) return refuse(`Muse Image 2 takes ratios `
     + `from 1:4 to 4:1, not ${w}x${h}`);
-  const g = gcd(w, h);
-  return { aspect_ratio: `${w / g}:${h / g}`,
+  return { image_size: { width: w, height: h },
     num_images: sheet.images ?? 1 };
 }
 
