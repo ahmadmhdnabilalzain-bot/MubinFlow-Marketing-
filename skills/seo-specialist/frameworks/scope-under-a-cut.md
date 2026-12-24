@@ -24,8 +24,8 @@ the client must still be told what happened. Name that sum first.
 1. **List the fixed-cost items** that cannot shrink: monitoring
    (weekly indexing and ranking checks), the technical-blocker minimum
    (anything that keeps a revenue page out of the index or off the
-   fast path), and reporting. Their sum, in hours and in AED at cost
-   the owner's fixed price, is the floor.
+   fast path), and reporting. Their sum in hours is the floor; no AED
+   figure is written, since price is parked.
 2. **Cut in this order**, and state what each cut loses in a range:
    new pages first, then outreach and link work, then refreshes
    (revenue pages last). Say what the client will not get and when the
