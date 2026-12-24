@@ -22,3 +22,5 @@
 - `evals/sound-designer/questions-bar.md` line 103: gave the DAW work to "a person"; the pack says the client's engineer
 - `evals/sound-designer/rubric-bar.md` line 74: gave DAW work to "a person"; the pack says the client's engineer
 - `evals/sound-designer/rubric-bar.md` line 114: had the account manager direct a session; the pack says client
+- `evals/sound-designer/sound-craft-questions-2.md` line 190: gave the DAW job to "a person"; the pack says the client's engineer
+- `evals/sound-designer/sound-craft-questions-2.md` line 193: the answer key gave the job to "a person's workstation"
