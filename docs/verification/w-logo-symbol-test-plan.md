@@ -55,8 +55,7 @@ invoice.
 ## Proposed first paid test: one symbol only
 
 One invented cafe, one written idea, three pictures, no order around
-it: the idea judge, then for each candidate the prompt through the loop,
-the prompt through the loop once, then each
+it: the idea judge, the prompt through the loop once, then each
 candidate's picture and letter reader. About 7 calls.
 
 - expected about USD 4.05 (warm cache), USD 0.17 of it pictures
