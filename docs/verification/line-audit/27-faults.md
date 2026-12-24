@@ -352,3 +352,9 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+## Lead rulings, reading-9, second round
+
+- skills/film-producer/playbooks/qc-time-and-technical-rejection.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

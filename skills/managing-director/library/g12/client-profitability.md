@@ -15,12 +15,12 @@ mislead: the biggest client can be the least profitable.
 
 1. Revenue per client for the period, excluding pass-through media
    (report media separately).
-2. Direct cost: people time at cost (salary plus on-costs per hour,
-   from time records), freelancers, tools and AI run costs traced to
-   the client (see the operations pack's run traces).
-3. Shared cost (rent, management, tools nobody owns, admin): allocate
-   by direct cost share, or by hours; pick one base and keep it for
-   the year [judgment].
+2. Direct cost: agent and maker cost (model, picture, film, voice and
+   hosting use from the run traces, see the operations pack) and the
+   supplier bills for that client. We have no staff.
+3. Shared cost (hosting, licences, tools nobody owns, suppliers not
+   traced to a client): allocate by direct cost share, or by runs; pick
+   one base and keep it for the year [judgment].
 4. Margin after shared cost, in AED and per cent; rank.
 5. Concentration: share of revenue of the top client and the top
    three; the sum of squared shares (0.46 here, where 0.25 is four
@@ -56,8 +56,8 @@ over-servicing of small ones.
 
 - Allocate by direct cost: fits agencies with mixed work. Why not by
   revenue: punishes success.
-- Allocate by hours: fits time-driven packages. Why not for
-  production-heavy work: tool and licence cost is not time.
+- Allocate by runs: fits packages of like-sized runs. Why not for
+  production-heavy work: a film run costs far more than a text run.
 - Margin before shared cost only: fits a fast scan; why not for
   pricing: it ignores overhead and prices too low.
 

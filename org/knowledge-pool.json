@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15673884
+   "bytes": 15673926
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199090
+   "bytes": 11199132
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885350
+   "bytes": 12885392
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847709
+   "bytes": 13847751
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247055
+   "bytes": 11247063
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128703
+   "bytes": 6128711
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521728
+   "bytes": 10521736
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570079
+   "bytes": 6570087
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11165599
+   "bytes": 11165607
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171874
+   "bytes": 10171884
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433348
+   "bytes": 5433390
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491269
+   "bytes": 4491311
   },
   "social-content/rules": {
    "files": 34,
@@ -26072,9 +26072,9 @@
      "qc-time-and-technical-rejection.md": [
       "Playbook: QC time for mixed files, and a techni...",
       "Verified: 2026-12-14",
-      "a185acad13f96085",
+      "6fb20a81f3575969",
       "craft",
-      10302
+      10304
      ],
      "review-gates.md": [
       "Playbook: review gates for a generated film",
@@ -30055,9 +30055,9 @@
       "client-profitability.md": [
        "Client profitability and concentration",
        "Verified: 2026-12-14",
-       "a5f511f43ee450ea",
+       "033791e7cfff5b73",
        "studies",
-       2622
+       2664
       ],
       "continuity-and-security.md": [
        "Continuity, security posture and insurance (man...",
@@ -33917,9 +33917,9 @@
      "agency-financials.md": [
       "Agency financials: P&L, margin, realisation, fo...",
       "Verified: 2026-12-10",
-      "816f5e5b0be0f213",
+      "d6286317e9641ef6",
       "craft",
-      14475
+      14469
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -34235,9 +34235,9 @@
      "cost-control.md": [
       "Cost control",
       "or model provider; per-client margin below targ...",
-      "2ffb1c16654d948a",
+      "1192fa2c965132d2",
       "craft",
-      3262
+      3276
      ],
      "cost-per-piece-and-messages.md": [
       "Cost per approved piece, and WhatsApp message cost",

@@ -690,3 +690,9 @@ Line numbers are those of the text as read.
 - skills/managing-director/library/g12/g12-example-cash.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/library/g12/client-profitability.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

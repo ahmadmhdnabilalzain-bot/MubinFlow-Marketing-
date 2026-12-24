@@ -68,8 +68,8 @@ model that fails more often is dearer per accepted item.
 
 ## Failure modes
 
-- Counting only direct costs: omit staff time and margins look
-  better than they are.
+- Counting only direct costs: omit shared tools and hosting and margins
+  look better than they are.
 - Budget used for the first half of the month: pace by week.
 - Unbounded loop: spend spike in one run. Detect with the 70 per cent
   alert and the hard stop.

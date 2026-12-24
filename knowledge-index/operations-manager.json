@@ -543,9 +543,9 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"fd91d4ed57",
+   "hash":"3de1434b38",
    "tags":[
-   "margin","cost","hours","client","fees","monthly","cent","delivery"
+   "margin","cost","client","fees","hours","monthly","delivery","cent"
   ],"sections":[
    [1,1,"Agency financials: P&L, margin, realisation, forecast"],
    [17,2,"What a senior owns"],
@@ -1170,7 +1170,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"22a047e99f",
+   "hash":"708a4fd20d",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[

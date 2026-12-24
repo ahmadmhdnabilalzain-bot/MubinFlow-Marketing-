@@ -567,3 +567,12 @@ Line numbers are those of the text as read.
 - skills/operations-manager/playbooks/reviews-in-the-room.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/operations-manager/frameworks/agency-financials.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/operations-manager/playbooks/cost-control.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

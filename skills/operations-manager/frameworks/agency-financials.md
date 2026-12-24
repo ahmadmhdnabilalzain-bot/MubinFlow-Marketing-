@@ -24,8 +24,8 @@ seat) signs the numbers that leave the agency.
 3. Realisation: how much of the work done was paid for.
 4. A three-month forecast that is rebuilt every month and scored
    against what happened.
-5. The refusal to publish a margin that leaves out staff time,
-   director time, or unbilled overrun.
+5. The refusal to publish a margin that leaves out run costs,
+   supplier bills, or unbilled overrun.
 
 ## Sources of numbers, and who gets them
 
@@ -268,9 +268,9 @@ cost-sheet review of A.
 
 ## Failure modes and how to catch them
 
-- Margin shown without staff time or director time: reconcile logged
-  hours to paid hours each month; below 85 per cent logged means the
-  margin is flattered [judgment].
+- Margin shown without all run costs: reconcile the run traces to the
+  model and tool bills each month; an untraced bill means the margin
+  is flattered [judgment].
 - Averaging hides a loser: always show the client list, not only the
   agency total.
 - Realisation read as billing rate: say which of the two splits moved.

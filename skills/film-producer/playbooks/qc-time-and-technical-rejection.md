@@ -78,7 +78,7 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    say 3 hours fix + 1 hour QC. Total about 10 hours.
 4. Lay it on the calendar in working hours. Tuesday 18:00 lock to
    Thursday 12:00 is the Tuesday evening, all Wednesday and Thursday
-   morning: about 2 evening hours + 8 + 3 = 13 hours of staff time.
+   morning: about 2 evening hours + 8 + 3 = 13 hours of working time.
    10 needed of 13 leaves 3 hours, about 23 per cent. Done when
    needed hours, available hours and the margin are written.
 5. Decide. Margin under 25 per cent [judgment] with a hard external

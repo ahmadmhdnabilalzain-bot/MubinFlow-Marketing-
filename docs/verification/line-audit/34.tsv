@@ -42,7 +42,7 @@ skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure 
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
 skills/operations-manager/frameworks/access-management.md	160	fb80c3d1fa03	-	0	joiners, leavers, client roles and urgent recovery
 skills/operations-manager/frameworks/ad-account-risk.md	96	3f542cc96dfd	-	0	preventing and appealing ad account restrictions
-skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	816f5e5b0be0	7	margin, realisation, forecast and board numbers
+skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	d6286317e964	8	margin, realisation, forecast and board numbers
 skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	90a950d99191	2	run logs, caps, retries, release levels and audit
 skills/operations-manager/frameworks/api-limits-and-errors.md	129	a0eec837374b	-	0	Claude API spend, ramp and size errors
 skills/operations-manager/frameworks/auto-adjust-ladder.md	122	f63dcb606a4e	3cc4a89e1bfe	1	four rungs of what may change without release
@@ -86,7 +86,7 @@ skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	-	1	We
 skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	2de2fdef1338	1	Handing back client assets, access removal and the deletion list
 skills/operations-manager/playbooks/client-service-levels.md	199	c8768420599f	a7310041789b	1	Triage tiers, response targets, escalation and monthly breach report
 skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	19afd4346af5	2	Confirming hours, seats, access and start date for new clients
-skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	-	0	Monthly cost per client, model spend and saving levers
+skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	1192fa2c9651	1	Monthly cost per client, model spend and saving levers
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	9ab61f994d66	-	1	Cost per approved piece and WhatsApp send pricing advice
 skills/operations-manager/playbooks/incident-response.md	275	89332e5a082a	f2716c6880c4	1	Containment, recovery order, replay, wrong posts and review record
 skills/operations-manager/playbooks/meeting-retro.md	171	6865cb4d06ef	-	0	Chairing a blameless retrospective with at most three changes
