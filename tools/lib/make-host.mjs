@@ -166,7 +166,7 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps, lc) {
+export function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,

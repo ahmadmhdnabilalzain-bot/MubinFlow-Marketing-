@@ -20,6 +20,10 @@ export type LogoEvent =
   | ({ kind: "intake" | "brief-confirmed" | "paid" } & Dated)
   | { kind: "routes"; set: number; routes: number; at: string }
   | { kind: "more-asked"; at: string }
+  /** A fact the kit needs and the intake lacks, and the client's own
+   * answer to it. */
+  | { kind: "facts-asked"; fact: string; at: string }
+  | { kind: "facts-given"; fact: string; text: string; at: string }
   | { kind: "picked"; concept: string; at: string }
   | { kind: "feedback"; at: string; text?: string; concept?: string }
   | { kind: "adjusted"; at: string }
@@ -32,7 +36,7 @@ export type LogoEvent =
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
-  "pick", "review"] as const;
+  "facts", "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
 export const PAID_STEPS = ["routes", "routes-more", "adjust",
   "revise", "kit"] as const;
@@ -67,6 +71,13 @@ export function pickState(ev: LogoEvent[], now: string) {
 export type Refusal = { ok: false; code: string; message: string };
 const no = (code: string, message: string): Refusal =>
   ({ ok: false, code, message });
+
+/** The fact the client has been asked for and not yet given. */
+export function openFact(ev: LogoEvent[]): string | undefined {
+  const asks = all(ev, "facts-asked");
+  return asks.length > all(ev, "facts-given").length
+    ? asks.at(-1)!.fact : undefined;
+}
 
 /** May the client take this action now? */
 export function mayAsk(ev: LogoEvent[], now: string,
@@ -110,6 +121,7 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "intake"), "intake"],
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
+    [openFact(ev) !== undefined, "facts"],
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],

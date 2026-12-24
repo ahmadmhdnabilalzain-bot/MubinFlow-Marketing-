@@ -107,8 +107,7 @@ Documents: keyword-map.
 
 #### `email-and-messaging`
 Email and messaging: not available yet.
-Documents: assessment-lifecycle, lifecycle-map, email-campaign,
-lifecycle-report.
+Documents: assessment-lifecycle, lifecycle-map, lifecycle-report.
 
 #### `conversion`
 Conversion: not available yet.
@@ -125,7 +124,7 @@ website-design, website-motion, website-build, website-launch.
 The agency's own work: not available yet.
 Documents: proposal, proposal-draft, cost-model, security-questionnaire-answers,
 resource-confirmation, ops-review, agency-scorecard, account-plan,
-effectiveness-case.
+effectiveness-case, email-campaign.
 
 #### `logo-identity`
 Logo and identity: available.

@@ -44,10 +44,12 @@ describe("the logo order on the production host", () => {
 
   it("imports no stand-in maker anywhere in the host", () => {
     const src = path.join(import.meta.dirname, "../src");
-    const bad = fs.readdirSync(src, { recursive: true, encoding: "utf8" })
-      .filter((f) => f.endsWith(".ts"))
-      .filter((f) => fs.readFileSync(path.join(src, f), "utf8")
-        .includes("standInMakers"));
+    const files = fs.readdirSync(src, { recursive: true, encoding: "utf8" })
+      .filter((f) => f.endsWith(".ts"));
+    // the search reached the host's source, so an empty answer means none
+    expect(files).toContain("build.ts");
+    const bad = files.filter((f) =>
+      fs.readFileSync(path.join(src, f), "utf8").includes("standInMakers"));
     expect(bad).toEqual([]);
   });
 });

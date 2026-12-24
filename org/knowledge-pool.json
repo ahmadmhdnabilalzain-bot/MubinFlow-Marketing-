@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378774
+   "bytes": 378747
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288187
+   "bytes": 288165
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262813
+   "bytes": 262791
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211375
+   "bytes": 211353
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226036
+   "bytes": 226014
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240506
+   "bytes": 240484
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204383
+   "bytes": 204361
   },
   "website/taste": {
    "files": 91,
@@ -11823,9 +11823,9 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "ea84ea7555b9f879",
+     "c3779524f7423c16",
      "rules",
-     5621
+     5620
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
@@ -11844,7 +11844,7 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the person who makes the grant.",
-     "49f6d777ff26e973",
+     "83c906c386b85917",
      "rules",
      9537
     ],
@@ -11865,9 +11865,9 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: organic-social. Cadence: weekly.",
-     "fe77e6fc9bb17fa9",
+     "5e1fc5658ad4080f",
      "rules",
-     8461
+     8440
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
@@ -40295,9 +40295,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "9a79849bebfc7e99",
+      "c4aefed17a8a94e8",
       "order-steps",
-      8047
+      8020
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",

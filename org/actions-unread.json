@@ -32,6 +32,11 @@
    "count": 1
   },
   {
+   "why": "for reading: writers are handed the whole Muse guide (5aw)",
+   "match": "^skills/media-generation/muse-prompting\\.md$",
+   "count": 1
+  },
+  {
    "why": "maker indexes and study pages: no guide to one action",
    "match": "^docs/benchmarks/",
    "count": 16
@@ -63,7 +68,7 @@
      "specialist|sound-designer|elevenlabs|gemini)/"
     ]
    },
-   "count": 629
+   "count": 630
   },
   {
    "why": "platform, tool, market facts: reached by retrieval",
