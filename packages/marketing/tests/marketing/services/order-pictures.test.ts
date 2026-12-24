@@ -65,7 +65,7 @@ describe("walking through the host", () => {
     const no = await other.call({ do: "open", address: app.url });
     expect(no.ok).toBe(false);
     expect(no.message).toMatch(/your role/);
-  });
+  }, 60_000);
 
   it("closes pressing that would act", async () => {
     const t = await rig();

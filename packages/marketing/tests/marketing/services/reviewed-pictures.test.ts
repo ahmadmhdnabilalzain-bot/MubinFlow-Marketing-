@@ -80,7 +80,7 @@ describe("a signer sees what it signs", () => {
       .replace(/[a-z0-9_]+_img_4x5_en_v1\.jpg/, NAME));
     const a = await read("design-deliverable", "review",
       { pictureFile: HOST.pictureFile }, { assets });
-    expect(a.output.pictures.map((p: { name: string }) => p.name))
+    expect(a.output.madePictures.map((p: { name: string }) => p.name))
       .toContain(NAME);
     expect(a.output.images).toHaveLength(1);
     // the names nobody can show are said, not dropped
@@ -98,7 +98,7 @@ describe("a signer sees what it signs", () => {
   it("shows nothing on a film document (LEDGER 4ox)", async () => {
     const a = await read("video-deliverable");
     expect(a.ok, a.message).toBe(true);
-    expect(a.output.pictures).toBeUndefined();
+    expect(a.output.madePictures).toBeUndefined();
     expect(a.output.images).toBeUndefined();
   });
 

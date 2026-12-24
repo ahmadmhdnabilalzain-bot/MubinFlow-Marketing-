@@ -31,7 +31,7 @@ const READERS: Record<string, (o: Obj) => Source[]> = {
   site_check: pictures,
   order_pictures: shot,
   // the pictures a judging seat is shown with the document
-  artifact_read: pictures,
+  artifact_read: (o) => pictures({ pictures: o["madePictures"] }),
   web_capture: (o) => list(o["files"]).map((f) => ({
     ref: str(obj(f)["id"]) ?? "", ...(str(obj(f)["name"]) ? { name:
       str(obj(f)["name"])! } : {}), strict: false })),

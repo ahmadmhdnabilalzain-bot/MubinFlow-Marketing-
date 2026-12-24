@@ -76,7 +76,8 @@ export async function marketingWithPictures(env: MarketingToolEnv,
   const note = notShown.length ? "you have not seen these: do not pass "
     + "what rests on them" : pictures.length === 0 ? "no picture of what "
     + "this document describes was found: you have not seen it" : null;
-  return marketingOk({ output: { ...answer.output as object, pictures,
+  return marketingOk({ output: { ...answer.output as object,
+    madePictures: pictures,
     ...(notShown.length ? { picturesNotShown: notShown } : {}),
     ...(note ? { picturesNote: note } : {}) } });
 }
