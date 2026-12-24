@@ -589,3 +589,24 @@ Line numbers are those of the text as read.
   now "a client's performance-fee request is declined kindly in the first
   answer"; lead's ruling (e): results bonus declined kindly at once, passed to
   no one.
+- `skills/out-of-home/landscape-and-owners.md` line 28: said "The PDF was not
+  readable; its creative clauses are [unverified]."; now "Its language, motion
+  and brightness clauses were read on 2026-12-14 ([bilingual
+  lockups](bilingual-lockups.md), [loops and motion](loops-and-motion.md)).";
+  lead's ruling on clash 6: the newer dated read of the manual [S14500].
+- `skills/out-of-home/refresh-and-gaps.md` line 16: said "## Known gaps on
+  2026-12-10"; now "## Known gaps on 2026-12-14"; lead's ruling on clash 6: the
+  newer dated read of the manual [S14500].
+- `skills/out-of-home/refresh-and-gaps.md` line 21: said "2. The Dubai
+  Out-of-Home Advertising Manual (RTA) PDF and its Administrative Resolution
+  No. 180 of 2025 were not readable."; now "2. Administrative Resolution No.
+  180 of 2025 was not readable. The Dubai manual itself was read on 2026-12-14
+  ([loops and motion](loops-and-motion.md))."; lead's ruling on clash 6: the
+  newer dated read of the manual [S14500].
+- `skills/out-of-home/refresh-and-gaps.md` line 29: said "5. Roadside motion,
+  brightness and dwell rules for the UAE: no figure found. Ask the owner for
+  its limits; quote no foreign code."; now "5. Roadside motion, brightness and
+  dwell figures: Dubai's are in [loops and motion](loops-and-motion.md) and
+  [type and contrast](type-and-contrast.md); none read for the other emirates.
+  Ask the owner; quote no foreign code."; lead's ruling on clash 6: the newer
+  dated read of the manual [S14500].

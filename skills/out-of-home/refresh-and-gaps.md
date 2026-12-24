@@ -13,20 +13,23 @@ Pages likely to change soon: Dubai content guidelines (new, October
 2026) [S1]; RTA speed limits (revised November 2026) [S26]; Abu Dhabi
 food and drink policy (late 2025) [S10].
 
-## Known gaps on 2026-12-10
+## Known gaps on 2026-12-14
 
 1. No UAE media owner's own spec sheet was public. Owner portals and
    trade sites that blocked automated reading: madamedia.com, the
    campaign trade site and the Dubai legislation portal.
-2. The Dubai Out-of-Home Advertising Manual (RTA) PDF and its
-   Administrative Resolution No. 180 of 2025 were not readable.
+2. Administrative Resolution No. 180 of 2025 was not readable. The
+   Dubai manual itself was read on 2026-12-14
+   ([loops and motion](loops-and-motion.md)).
 3. The Dubai Municipality content guidelines text was not read; only the
    press release and two news reports.
 4. The Abu Dhabi Media Office content guideline and the DoH food
    policy text were not read; the latter is reported by one regional
    news article.
-5. Roadside motion, brightness and dwell rules for the UAE: no
-   figure found. Ask the owner for its limits; quote no foreign code.
+5. Roadside motion, brightness and dwell figures: Dubai's are in
+   [loops and motion](loops-and-motion.md) and
+   [type and contrast](type-and-contrast.md); none read for the other
+   emirates. Ask the owner; quote no foreign code.
 6. Arabic legibility at distance: no readable study.
 7. Sharjah and the northern emirates: nothing read.
 8. Dubai Metro, Etihad, airport and mall owner specs: nothing read.

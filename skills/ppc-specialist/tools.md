@@ -187,14 +187,12 @@ own help, policy and API pages (lines end with the source id).
   35 characters each, and both lines or neither [S18803]. Two sitelinks
   with the same link text are refused even to different pages [S18802].
   Sitelink URLs should match the ad's domain [S18802].
-- Auto-apply recommendations: account level only, off unless someone
-  opts in. It never raises a budget, but it can add broad match
-  keywords, turn on Search partners and Display expansion, and change
-  bidding targets. "Add responsive search ads" left auto-apply on
-  26 January 2026. Read the History tab and Change history for what
-  ran; a weekly email is available [S18804]. Audit step: untick every
-  item that changes reach or targets, unless the performance lead signs
-  it.
+- Auto-apply recommendations: account level only, off
+  ([guardrails](frameworks/guardrails.md), rule 8). It never raises a budget,
+  but it can add broad match keywords, turn on Search partners and Display
+  expansion, and change bidding targets. "Add responsive search ads" left
+  auto-apply on 26 January 2026. Read the History tab and Change history for
+  what ran; a weekly email is available [S18804]. Audit step: untick every item.
 - Search partners: a new Search campaign includes them by default;
   untick "Include Google search partners" under Networks to opt out.
   Partner clicks do not affect Quality Score, and Google says partner

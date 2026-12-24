@@ -25,8 +25,9 @@ advertiser licence and content law sit in
   Municipality in August 2024: 112 pages on image types, sizes,
   lighting, dimensions and locations. Exceptions go to a technical
   committee, and either body may remove a non-compliant asset [S4].
-  The PDF could not be read in full; use the secondary summary and
-  ask the media owner for the current manual.
+  Its motion rules were read on 2026-12-14 ([loops and
+  motion](../out-of-home/loops-and-motion.md)); ask the media owner for the
+  current manual.
 - Road rules in that manual, as reported: video or animated signs
   visible to drivers on road reserves are not approved; avoid large
   red areas on lit signs; no reflectors; angle a sign five degrees
@@ -108,8 +109,8 @@ advertiser licence and content law sit in
 - A static line is quoted but the site was converted to digital in a
   tender: check the current asset type [S5][S24].
 - Creative with video for a road site: not approved if visible to
-  drivers [S4]. Use a still or a frame sequence with the owner's
-  consent.
+  drivers [S4]. Use a still: each frame whole, never a story
+  sequence ([loops and motion](../out-of-home/loops-and-motion.md)).
 - A permit expires mid-campaign: the sign may be removed; ask for
   the expiry date in the order.
 
@@ -122,7 +123,8 @@ Pick the first question by the site type, in this order [judgment].
 - Dubai site: the media owner names the permit holder, number and
   expiry; the concession holder under Mada Media answers who permits it.
 - Dubai creative: read the content guidelines first; road-visible
-  video is not approved, so use a still or a frame sequence [S4].
+  video is not approved, so use a still, never a story sequence
+  ([loops and motion](../out-of-home/loops-and-motion.md)) [S4].
 - Abu Dhabi site: DMT in writing for a road-network buy; note the
   tiered fine so the client sees the risk [S8].
 - Sharjah, Ras Al Khaimah: municipal portals; RAK states 16 working

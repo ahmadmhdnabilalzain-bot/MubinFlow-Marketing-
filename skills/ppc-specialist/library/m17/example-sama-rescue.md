@@ -19,7 +19,7 @@ switched off [S11601].
 Money map: 4 campaigns make 83% of spend. Tracking: every call over
 1 second and every page view of the price list counted. Platform
 380, CRM 71 booked: a gap of over 400%, so tracking first. The
-script marks tracking not sound, so no campaign is paused on
+money map marks tracking not sound, so no campaign is paused on
 performance grounds.
 
 ## Day 4 to 30

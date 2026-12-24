@@ -41,7 +41,7 @@ skills/ppc-specialist/frameworks/frequency-placements.md	101	94d3b7e32c13	-	0	Se
 skills/ppc-specialist/frameworks/geo-test-design.md	94	87ee3b1ae0d0	-	0	Size and schedule a geography test before running it
 skills/ppc-specialist/frameworks/google-lead-signals.md	113	e65f09a84589	-	0	Send Google the qualified stage and right time zone
 skills/ppc-specialist/frameworks/google-scaling-rules.md	85	24e9cb9dd0b6	-	0	Judge and scale Google campaigns only after data
-skills/ppc-specialist/frameworks/guardrails.md	100	5d8cc30a0ad3	-	0	Limit what money moves the agent makes alone
+skills/ppc-specialist/frameworks/guardrails.md	100	5d8cc30a0ad3	e7bb86d49f27	1	Limit what money moves the agent makes alone
 skills/ppc-specialist/frameworks/incrementality.md	83	70e66424e26a	c6a36378ab00	1	Check whether ads caused sales before scaling
 skills/ppc-specialist/frameworks/insertion-order.md	85	62fc043b5010	-	0	Validate a publisher order before anyone signs it
 skills/ppc-specialist/frameworks/invalid-traffic.md	64	73583f1ad410	-	0	Find fake clicks and junk leads and act
@@ -88,7 +88,7 @@ skills/ppc-specialist/library/l2/dv360-reference.md	97	27a90ae4eabc	-	0	Structur
 skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md	59	aa77b11197b8	7d9192f08193	1	Choose one second channel for a payroll firm
 skills/ppc-specialist/library/l2/example-marjan-movers-calls.md	54	c00aa0e668cc	f92f110758ba	1	Count only real calls and booked moves as conversions
 skills/ppc-specialist/library/l2/example-tilal-tiles-google.md	54	a11247b0371a	-	0	Order audit fixes: measurement, feed, targeting, assets
-skills/ppc-specialist/library/l2/google-account-campaign-settings.md	123	047aab2a26b1	-	0	Set each Google campaign setting on purpose
+skills/ppc-specialist/library/l2/google-account-campaign-settings.md	123	047aab2a26b1	9fa679577c05	1	Set each Google campaign setting on purpose
 skills/ppc-specialist/library/l2/google-assets-reference.md	104	c84c2d4d0e97	-	1	Add sitelinks, callouts, images and chat assets
 skills/ppc-specialist/library/l2/google-editor-and-planners.md	94	1d1b75c42334	c9c04f60421e	1	Edit in bulk and forecast keywords or video reach
 skills/ppc-specialist/library/l2/google-settings-audit.md	82	a1f9c6767dfe	-	0	Score an inherited Google account red, amber, green
@@ -107,17 +107,17 @@ skills/ppc-specialist/library/l2/snapchat-ads-reference.md	93	b2a4b4df4129	05f8f
 skills/ppc-specialist/library/l2/tiktok-ads-reference.md	92	6e3eb0a054b8	41ac1b621550	1	Size TikTok budgets and leave learning untouched
 skills/ppc-specialist/library/m17/agency-scorecard.md	77	9daa30bb183a	e0d3d1281234	1	Score a paid-media runner keep, fix or change
 skills/ppc-specialist/library/m17/example-noor-scorecard.md	44	48f82220eb75	-	0	Judge an agency against an in-house hire
-skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	3ee6ba0e1d76	2	Rescue a clinic account with false tracking
+skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	25b64fb6dbf8	3	Rescue a clinic account with false tracking
 skills/ppc-specialist/library/m17/index.md	28	6933f169dd5a	-	0	Open the rescue, scorecard or tool method
 skills/ppc-specialist/library/m17/options-rejected-record.md	62	a0a9e6479fe2	fe6bb73da3bf	1	Record each rejected option with a reverse trigger
 skills/ppc-specialist/library/m17/paid-tool-stack.md	71	467ee1ebcf0c	-	0	Try free tools before asking for paid ones
-skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	d4f16279291c	10	Secure, stop waste and repair a failing account
+skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	d0556db8c104	12	Secure, stop waste and repair a failing account
 skills/ppc-specialist/owner-terms.md	38	70357ee11de3	-	1	Refuse every concession on payment and revisions
 skills/ppc-specialist/playbooks/ai-max-and-search-automation.md	143	cc62ecc6890a	-	0	Adopt AI Max through a controlled experiment
 skills/ppc-specialist/playbooks/assess-from-outside.md	174	88510408d832	56e529d1f9b8	1	Judge paid media from public pages and ads
-skills/ppc-specialist/playbooks/audit.md	117	f6c413de604d	06e4b5de1c0e	2	Audit an inherited account into a fix list
-skills/ppc-specialist/playbooks/build-from-plan.md	134	a8ba8a651792	-	0	Turn a signed plan into a paused Search build
-skills/ppc-specialist/playbooks/craft-comparison.md	91	bc0ddfc884a2	-	0	Test a plan blind against published case technique
+skills/ppc-specialist/playbooks/audit.md	117	f6c413de604d	5b894426e4b9	4	Audit an inherited account into a fix list
+skills/ppc-specialist/playbooks/build-from-plan.md	134	a8ba8a651792	3ff6951190e5	1	Turn a signed plan into a paused Search build
+skills/ppc-specialist/playbooks/craft-comparison.md	91	bc0ddfc884a2	ef718b2fb00f	1	Test a plan blind against published case technique
 skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md	175	6118bd7211ed	4bfcca6cd5b1	2	Advise on creator ads without selling creator work
 skills/ppc-specialist/playbooks/demand-gen-youtube.md	101	30eaee23217a	f1266987f4a8	1	Build Demand Gen and YouTube reach campaigns
 skills/ppc-specialist/playbooks/direct-publisher-buys.md	107	1358e308ca82	3b9c62102e71	2	Buy publisher inventory through written orders only
@@ -137,7 +137,7 @@ skills/ppc-specialist/playbooks/meta-campaign-build.md	242	0176ce1f51e6	9cd27fa1
 skills/ppc-specialist/playbooks/meta-creative-formats.md	198	52a0cdcca027	c7b99a282e6e	1	Choose Meta ad formats, concepts and the test order
 skills/ppc-specialist/playbooks/meta.md	146	14634243b8aa	e85e2f7129dc	1	Run the Meta build steps for leads, sales or reach
 skills/ppc-specialist/playbooks/optimisation.md	136	bf989a559473	-	0	Run daily, weekly and monthly optimisation on live campaigns
-skills/ppc-specialist/playbooks/paid-media-plan.md	137	2ddf8819b5da	e1896e791232	1	Turn a signed budget and strategy into a media plan
+skills/ppc-specialist/playbooks/paid-media-plan.md	138	e1896e791232	a7899e63b16b	1	Turn a signed budget and strategy into a media plan
 skills/ppc-specialist/playbooks/pmax-shopping.md	131	5506a324953d	15a25dcdbe39	1	Build feed-based Performance Max and Shopping campaigns
 skills/ppc-specialist/playbooks/post-campaign-review.md	78	e9d9d24d42f9	-	0	Write the closing review pack for a finished flight
 skills/ppc-specialist/playbooks/programmatic.md	99	e260a3fc5706	-	0	Decide on programmatic display and buy it safely

@@ -53,10 +53,11 @@ skip.
 3. Strip every label: no author, no pack name, no source line. Reorder
    headings to one shared order. Assign the two plans random letters.
 4. Give both to three automated readers, each in a fresh run with only
-   the brief, the six criteria and the two plans. Each returns a score
-   per criterion with the line it rests on.
-5. Rate: the agent's plan passes when at least 2 of 3 runs score it
-   equal or better on at least 4 of 6 criteria.
+   the brief, the six criteria and the two plans. Each returns a score out
+   of 10 per criterion, with the line it rests on, for both plans.
+5. Rate: the agent's plan passes when at least 2 of 3 runs give it 90
+   of 100 or more (its six scores as a share of 60) and no score under
+   8. The reference plan shows where it can be better.
 6. Read every criterion where the plan lost. Fix the plan or the pack;
    log which.
 7. Report the result as "checked by automated readers". It is not a

@@ -739,3 +739,7 @@ One line a fault: file, line after mending, said, now, why.
   concession."; now "declines kindly in the first answer, passes it to no one,
   offers no concession."; lead's ruling (e): results bonus declined kindly at
   once, passed to no one.
+- `evals/ppc-specialist/questions-bar.md` line 158: said "pass when at least 2
+  of 3 runs rate the agent's plan equal or better on at least 4 of 6."; now
+  "pass when at least 2 of 3 runs give the agent's plan 90 of 100 or more, with
+  no score under 8."; lead's ruling on clash 8: 90 is the pass mark everywhere.

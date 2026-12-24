@@ -59,9 +59,11 @@ attribution, ad rotation and conversion tracking [S9100].
    offers, where interest is the market. Trap: the default admits
    travellers who search for Dubai from abroad.
 6. Languages: the language a customer's browser or search uses;
-   Google advises the language you serve customers in [S9101]. Arabic
-   and English are separate language settings; run them as separate
-   campaigns when budgets allow ([UAE angle](../../uae.md)). Trap:
+   Google advises the language you serve customers in [S9101]. Search has no
+   language setting from late September 2026: the language of the ads
+   decides ([Search](../../playbooks/google-search.md)) [S120]. Write
+   Arabic and English ads apart, in separate campaigns when budgets
+   allow ([UAE angle](../../uae.md)). Trap:
    multilingual users may see an ad in a language other than the one
    they typed when Google is confident they understand it [S9101].
 7. Ad schedule: days and hours; an over-tight schedule starves

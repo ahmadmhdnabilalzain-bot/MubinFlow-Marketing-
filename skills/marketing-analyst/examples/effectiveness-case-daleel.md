@@ -50,7 +50,7 @@ Illustrative figures for a fictional client; no real data.
 - Business result: 571 less the seasonal 425 gives 146 extra jobs a
   month, at AED 290 average and 42% margin, AED 17,780 a month of
   contribution against an added media and tracking cost of AED 2,300:
-  positive, also after the package fee.
+  positive.
 - Other factors: price unchanged (price list); no promotion ran
   (calendar); competitor spend unknown; stock of parts normal; heat was
   higher than last year (weather log), which lifts demand, so the

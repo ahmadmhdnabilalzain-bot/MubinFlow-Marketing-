@@ -297,3 +297,25 @@
   owners as roles, open items and hand-off in one page"; now "a client part and
   an internal part apart"; lead's ruling (b): client sees no seat names,
   hand-off or open items.
+- `skills/marketing-analyst/playbooks/effectiveness-case.md` line 43: said
+  "Contribution after media and the agency's cost, using the client's margin;";
+  now "Contribution after the client's ad spend, using the client's margin; our
+  price never appears;"; lead's ruling on clash 7: our price never appears, ad
+  spend may.
+- `skills/marketing-analyst/playbooks/effectiveness-case.md` line 45: said
+  "Done when the cost of the work is inside the number."; now "Done when the ad
+  spend is inside the number."; lead's ruling on clash 7: our price never
+  appears, ad spend may.
+- `skills/marketing-analyst/playbooks/effectiveness-case.md` line 76: said "-
+  Cost of the work counted; figures in AED."; now "- Ad spend counted, our
+  price absent; figures in AED."; lead's ruling on clash 7: our price never
+  appears, ad spend may.
+- `skills/marketing-analyst/playbooks/effectiveness-case.md` line 111: said "4.
+  **Cost inside the number.** Contribution after media and the agency's fee,
+  with the margin the client stated;"; now "4. **Cost inside the number.**
+  Contribution after the client's ad spend, never our price, with the margin
+  the client stated;"; lead's ruling on clash 7: our price never appears, ad
+  spend may.
+- `skills/marketing-analyst/templates/effectiveness-case.md` line 58: said
+  "Include the cost of the work."; now "Include the client's ad spend; never
+  our price."; lead's ruling on clash 7: our price never appears, ad spend may.

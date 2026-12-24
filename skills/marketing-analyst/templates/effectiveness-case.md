@@ -55,7 +55,8 @@ Example: [Daleel summer peak](../examples/effectiveness-case-daleel.md).
 - Method: the source of each figure, the attribution or lift method,
   and the interval or sample.
 - Business result: revenue or contribution, and cost per outcome
-  against target. Use AED. Include the cost of the work.
+  against target. Use AED. Include the client's ad spend;
+  never our price.
 - Other factors: one line per rival cause (price, promotion, season,
   distribution, competitor, PR, organic trend, platform change),
   with the evidence that it cannot explain the result.

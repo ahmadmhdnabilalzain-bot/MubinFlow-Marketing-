@@ -744,3 +744,6 @@ Line numbers are those of the text as read.
   emirate's authority for the page of the day;"; now "have the client ask their
   landlord or the emirate's authority for the page of the day;". Why: nobody of
   ours contacts real people.
+- `skills/marketing-analyst/examples/effectiveness-case-daleel.md` line 53:
+  said "positive, also after the package fee."; now "positive."; lead's ruling
+  on clash 7: our price never appears, ad spend may.

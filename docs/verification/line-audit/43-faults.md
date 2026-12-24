@@ -232,3 +232,19 @@ One entry a fault. Line numbers are those before the mend.
   route does not fit; give the reason in the client's terms."; now "- When a
   route does not fit, give the reason in the client's terms and the route that
   does."; a client is never turned away with a plain no.
+- `skills/uae-media-buying/public-space-rules.md` line 112: said "Use a still
+  or a frame sequence with the owner's consent."; now "Use a still: each frame
+  whole, never a story sequence ([loops and
+  motion](../out-of-home/loops-and-motion.md))."; lead's ruling on clash 5: the
+  Dubai manual's rule on moving pictures.
+- `skills/uae-media-buying/public-space-rules.md` line 126: said "video is not
+  approved, so use a still or a frame sequence [S4]."; now "video is not
+  approved, so use a still, never a story sequence ([loops and
+  motion](../out-of-home/loops-and-motion.md)) [S4]."; lead's ruling on clash
+  5: the Dubai manual's rule on moving pictures.
+- `skills/uae-media-buying/public-space-rules.md` line 28: said "The PDF could
+  not be read in full; use the secondary summary and ask the media owner for
+  the current manual."; now "Its motion rules were read on 2026-12-14 ([loops
+  and motion](../out-of-home/loops-and-motion.md)); ask the media owner for the
+  current manual."; lead's ruling on clash 6: the newer dated read of the
+  manual [S14500].

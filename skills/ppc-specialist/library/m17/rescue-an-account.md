@@ -19,8 +19,9 @@ needed: the client's break-even cost per result (from the
 [plan template](../../templates/paid-media-plan.md)), 90 days of
 campaign data, the change history and billing summary read through the
 connection, CRM lead
-counts for the same weeks. Run the check script on the money map:
-`scripts/triage-account.mjs account.json`.
+counts for the same weeks. Ask the client for
+the exported campaign file and work the money map from it. The sums
+are those in `scripts/triage-account.mjs`: read it, never run it.
 
 ## Steps
 
@@ -34,7 +35,7 @@ counts for the same weeks. Run the check script on the money map:
    [S11601]. Check the change history for who changed what in the
    last 30 days. Done when no automatic change can occur unseen.
 3. Hour 4 to 24: money map. Spend by campaign for 90 days, results,
-   cost per result; the script lists the campaigns that make 80% of
+   cost per result; list the campaigns that make 80% of
    spend and those that spent over three times the target cost with
    no counted result [judgment]. Done when you can say where the
    AED went.

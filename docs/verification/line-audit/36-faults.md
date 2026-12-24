@@ -535,3 +535,61 @@ Line numbers are those of the text as read.
   change is the client's; a consent change not clearly allowed is held at the
   stricter setting."; lead's ruling (g): hold the claim, take the safe wording,
   wait for nobody.
+- `skills/ppc-specialist/frameworks/guardrails.md` line 46: said "8. Never
+  accept platform recommendations that apply automatically (auto-apply). Read
+  each; act only inside rules 3 and 4."; now "8. Never accept platform
+  recommendations that apply automatically (auto-apply): every item is off, in
+  a new build, an audit and a rescue. Read each; act only inside rules 3 and
+  4."; lead's ruling on clash 1: the stricter rule, auto-apply off.
+- `skills/ppc-specialist/library/l2/google-account-campaign-settings.md` line
+  62: said "Arabic and English are separate language settings; run them as
+  separate campaigns when budgets allow ([UAE angle](../../uae.md))."; now
+  "Search has no language setting from late September 2026: the language of the
+  ads decides ([Search](../../playbooks/google-search.md)) [S120]. Write Arabic
+  and English ads apart, in separate campaigns when budgets allow ([UAE
+  angle](../../uae.md))."; lead's ruling on clash 2: Google's blog of 13 August
+  2026 [S120].
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 21: said "The
+  script marks tracking not sound,"; now "The money map marks tracking not
+  sound,"; lead's ruling on clash 9: a seat never runs a script it does not
+  hold.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 22: said "Run
+  the check script on the money map: `scripts/triage-account.mjs
+  account.json`."; now "Ask the client for the exported campaign file and work
+  the money map from it. The sums are those in `scripts/triage-account.mjs`:
+  read it, never run it."; lead's ruling on clash 9: a seat never runs a script
+  it does not hold.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 38: said "the
+  script lists the campaigns that make 80% of spend"; now "list the campaigns
+  that make 80% of spend"; lead's ruling on clash 9: a seat never runs a script
+  it does not hold.
+- `skills/ppc-specialist/playbooks/audit.md` line 91: said "without the
+  client's approval, so untick them unless signed [S18804]."; now "without the
+  client's approval, so untick them ([guardrails](../frameworks/guardrails.md),
+  rule 8) [S18804]."; lead's ruling on clash 1: the stricter rule, auto-apply
+  off.
+- `skills/ppc-specialist/playbooks/audit.md` line 111: said "- Auto-apply off:
+  fits every account until the queue has been read. On for one item: fits only
+  a low-risk item the lead signed."; now "- Auto-apply: off on every account
+  ([guardrails](../frameworks/guardrails.md), rule 8)."; lead's ruling on clash
+  1: the stricter rule, auto-apply off.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 94: said "Leave
+  auto-apply recommendations as the account has them and list them in the
+  `campaign-build`, since they can add broad match keywords later [S18804].";
+  now "Turn auto-apply recommendations off
+  ([guardrails](../frameworks/guardrails.md), rule 8) and list what was on in
+  the `campaign-build` [S18804]."; lead's ruling on clash 1: the stricter rule,
+  auto-apply off.
+- `skills/ppc-specialist/playbooks/craft-comparison.md` line 56: said "Each
+  returns a score per criterion with the line it rests on. 5. Rate: the agent's
+  plan passes when at least 2 of 3 runs score it equal or better on at least 4
+  of 6 criteria."; now "Each returns a score out of 10 per criterion, with the
+  line it rests on, for both plans. 5. Rate: the agent's plan passes when at
+  least 2 of 3 runs give it 90 of 100 or more (its six scores as a share of 60)
+  and no score under 8. The reference plan shows where it can be better.";
+  lead's ruling on clash 8: 90 is the pass mark everywhere.
+- `skills/ppc-specialist/playbooks/paid-media-plan.md` line 72: said "lists
+  auto-apply recommendations as off unless signed [S18804]."; now "lists
+  auto-apply recommendations as off ([guardrails](../frameworks/guardrails.md),
+  rule 8) [S18804]."; lead's ruling on clash 1: the stricter rule, auto-apply
+  off.

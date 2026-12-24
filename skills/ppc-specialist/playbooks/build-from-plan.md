@@ -91,10 +91,9 @@ here than in the account.
   more with descriptions raise Ad strength. Dynamic sitelinks stay on
   unless turned off, so check what Google adds [S16915].
 - New Search campaigns include Search partners by default; the build
-  writes the setting on purpose, not by inheritance [S18805]. Leave
-  auto-apply recommendations as the account has them and list them in
-  the `campaign-build`, since they can add broad match keywords later
-  [S18804].
+  writes the setting on purpose, not by inheritance [S18805]. Turn
+  auto-apply recommendations off ([guardrails](../frameworks/guardrails.md),
+  rule 8) and list what was on in the `campaign-build` [S18804].
 - Google advises at least 2 responsive search ads per ad group, each
   with its own final URL and rated Good or Excellent for Ad Strength
   [S16914]. The check script's limits (30, 90, 3 headlines and 2

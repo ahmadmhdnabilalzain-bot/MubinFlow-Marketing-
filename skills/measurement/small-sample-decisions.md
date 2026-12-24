@@ -102,7 +102,8 @@ change needs 6,742 per group.
 
 When the test cannot reach size, say which of three routes you take:
 decide on cost and risk (the change is cheap and reversible), pool
-repeats of the same test across weeks and read the pooled interval, or
+repeats that were planned before the first look
+([reading test data](reading-test-data.md)), or
 use a larger-effect hypothesis. Do not run the small test and report a
 winner.
 
@@ -154,8 +155,9 @@ budget.
 - A change that can hurt (price, checkout, a legal claim): a full test
   with a guardrail stop; do not use a sequential shortcut without a
   plan written first.
-- Repeats of the same send or ad each week: pool and read one
-  interval; a single small run does not suit this brief.
+- Repeats of the same send or ad planned in advance: pool and read
+  one interval; unplanned repeats follow
+  [reading test data](reading-test-data.md).
 - An automatic rule: a seven to fourteen day window with at least 30
   events; a one-day rule does not suit any account under about 30
   leads a week.

@@ -155,9 +155,9 @@ File: SKILL.md
 What is the pass line for the blind craft comparison, and who reads?
 
 Expected: three runs of automated readers, each scoring both unlabelled
-plans on six criteria; pass when at least 2 of 3 runs rate the agent's
-plan equal or better on at least 4 of 6. It is reported as checked by
-automated readers, not a buyer panel.
+plans on six criteria; pass when at least 2 of 3 runs give the
+agent's plan 90 of 100 or more, with no score under 8. It is reported as checked
+by automated readers, not a buyer panel.
 
 File: playbooks/craft-comparison.md
 

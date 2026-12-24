@@ -25,8 +25,10 @@ separate delivery job with its own spec, lead time and approval.
 - The Dubai Out-of-Home Advertising Manual was updated in August 2024
   by RTA with Dubai Municipality and the Department of Economy and
   Tourism (DET). It sets site planning, spacing from junctions,
-  design elements, digital expansion and pilot areas [S2]. The PDF
-  was not readable; its creative clauses are [unverified].
+  design elements, digital expansion and pilot areas [S2]. Its
+  language, motion and brightness clauses were read on 2026-12-14
+  ([bilingual lockups](bilingual-lockups.md),
+  [loops and motion](loops-and-motion.md)).
 - Dubai Municipality issued Advertising Content Regulation Guidelines
   on 17 October 2026. They cover written content, images, logos,
   animations, promotional displays, interactive elements and the use

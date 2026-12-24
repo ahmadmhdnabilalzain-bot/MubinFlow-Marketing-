@@ -58,7 +58,7 @@ skills/marketing-analyst/playbooks/attribution-incrementality.md	140	8f8cdfb0913
 skills/marketing-analyst/playbooks/dashboard-build.md	148	662b95853a15	98575916f2a6	2	Design, test and hand over a dashboard.
 skills/marketing-analyst/playbooks/data-collection.md	129	0e3e26c22432	-	0	Join sources at one grain, currency and time zone.
 skills/marketing-analyst/playbooks/deep-dive.md	131	e1d2e7070411	-	0	Answer one decision with hypotheses, counts and intervals.
-skills/marketing-analyst/playbooks/effectiveness-case.md	142	773729f00771	c824acf3879f	1	Write an effectiveness case from baseline and evidence.
+skills/marketing-analyst/playbooks/effectiveness-case.md	142	773729f00771	ce2a637209c3	5	Write an effectiveness case from baseline and evidence.
 skills/marketing-analyst/playbooks/experiment-analysis.md	183	193e34d50467	39c806a9a23c	1	Check design, read effect, decide by the preset rule.
 skills/marketing-analyst/playbooks/forecast-and-pacing.md	192	ba627819ccec	-	0	Forecast with a range and judge pacing to date.
 skills/marketing-analyst/playbooks/measurement-method.md	144	a23bf99c857b	889bbbf50407	0	Pick the method, check limits, claim no more.
@@ -69,7 +69,7 @@ skills/marketing-analyst/playbooks/report-automation.md	115	c182f590186d	-	0	Aut
 skills/marketing-analyst/playbooks/tracking-audit.md	199	421954ba8553	-	0	Audit events, consent and settings by script.
 skills/marketing-analyst/playbooks/weekly-analysis.md	137	aacdd67e9b72	-	0	Write the weekly read with bridge and verdicts.
 skills/marketing-analyst/templates/client-report.md	95	9628736dd06e	3d8805880ea1	4	Shape the client report and Arabic summary.
-skills/marketing-analyst/templates/effectiveness-case.md	90	62ba78cd368c	-	0	Shape an effectiveness case in four parts.
+skills/marketing-analyst/templates/effectiveness-case.md	90	62ba78cd368c	775a061fd68d	1	Shape an effectiveness case in four parts.
 skills/marketing-analyst/templates/learning-log.md	68	e2292cee746a	-	0	Shape the monthly learning log.
 skills/marketing-analyst/templates/measurement-plan.md	108	a9e79e2294d5	-	0	Shape the measurement plan.
 skills/marketing-analyst/templates/performance-dashboard.md	73	651b408bba9b	-	0	Shape a dashboard specification.

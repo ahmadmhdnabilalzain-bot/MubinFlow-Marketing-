@@ -88,8 +88,9 @@ Half a day to a day.
 - Auto-apply recommendations: account level, opt-in. Read the
   History tab and Change history; items that add broad match keywords,
   Search partners, Display expansion or bidding targets change reach
-  without the client's approval, so untick them unless signed
-  [S18804]. Settings are read once in [tools](../tools.md).
+  without the client's approval, so untick them
+  ([guardrails](../frameworks/guardrails.md), rule 8) [S18804]. Settings are
+  read once in [tools](../tools.md).
 - Search partners: included by default in a new Search campaign;
   clicks there may not be highly targeted and do not touch Quality
   Score [S18805]. Read the placement report (Content suitability): it
@@ -107,8 +108,8 @@ Half a day to a day.
 - Repair: fits sound tracking and a structure near the volume rules.
   Rebuild: fits tracking that is wrong or more than half of spend on
   irrelevant terms.
-- Auto-apply off: fits every account until the queue has been
-  read. On for one item: fits only a low-risk item the lead signed.
+- Auto-apply: off on every account ([guardrails](../frameworks/guardrails.md),
+  rule 8).
 - Partners off: fits thin volume. Partners kept: fits an account whose
   placement report shows converting sites.
 - Outside-in audit: fits a prospect with no access. Inside audit: fits

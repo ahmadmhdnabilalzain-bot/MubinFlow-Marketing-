@@ -30,8 +30,8 @@ File: measurement.md
 ### Q4 (expert)
 Road-visible video creative for a Dubai site?
 
-Expected: Not approved; use a still or frame sequence with the owner's
-  consent.
+Expected: Not approved; use a still, each frame whole, never a story sequence,
+with the owner's consent.
 
 File: public-space-rules.md
 

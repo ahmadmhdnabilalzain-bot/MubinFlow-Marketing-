@@ -71,6 +71,8 @@ Pages read: 469 of 469.
   share AED 4,000: positive."; now "against an added media and tracking cost of
   AED 2,300: positive, also after the package fee."; 5ca no price stated and no
   zero.
+- Page line 53: said "positive, also after the package fee."; now "positive.";
+  lead's ruling on clash 7: our price never appears, ad spend may.
 
 ### skills/marketing-analyst/examples/geo-limits-qasr.md
 
@@ -270,6 +272,21 @@ Pages read: 469 of 469.
 - Page line 44: said "Rimal costs per order come from the fixture file."; now
   "costs per order are the client's own figures, never a test file's.";
   changeable facts need a real source.
+- Page line 43: said "Contribution after media and the agency's cost, using the
+  client's margin;"; now "Contribution after the client's ad spend, using the
+  client's margin; our price never appears;"; lead's ruling on clash 7: our
+  price never appears, ad spend may.
+- Page line 45: said "Done when the cost of the work is inside the number.";
+  now "Done when the ad spend is inside the number."; lead's ruling on clash 7:
+  our price never appears, ad spend may.
+- Page line 76: said "- Cost of the work counted; figures in AED."; now "- Ad
+  spend counted, our price absent; figures in AED."; lead's ruling on clash 7:
+  our price never appears, ad spend may.
+- Page line 111: said "4. **Cost inside the number.** Contribution after media
+  and the agency's fee, with the margin the client stated;"; now "4. **Cost
+  inside the number.** Contribution after the client's ad spend, never our
+  price, with the margin the client stated;"; lead's ruling on clash 7: our
+  price never appears, ad spend may.
 
 ### skills/marketing-analyst/playbooks/monthly-client-report.md
 
@@ -308,6 +325,12 @@ Pages read: 469 of 469.
 - Page line 1: said "header, owners as roles, open items and hand-off in one
   page"; now "a client part and an internal part apart"; lead's ruling (b):
   client sees no seat names, hand-off or open items.
+
+### skills/marketing-analyst/templates/effectiveness-case.md
+
+- Page line 58: said "Include the cost of the work."; now "Include the client's
+  ad spend; never our price."; lead's ruling on clash 7: our price never
+  appears, ad spend may.
 
 ### skills/marketing-analyst/uae.md
 
@@ -493,6 +516,16 @@ Pages read: 469 of 469.
 - Page line 77: said "Worked wording (Rimal Roastery, fictional)."; now "Worked
   wording (Rimal Roastery, fictional; its own send, we only advise)."; 4uf we
   send no campaign.
+- Page line 104: said "pool repeats of the same test across weeks and read the
+  pooled interval, or"; now "pool repeats that were planned before the first
+  look ([reading test data](reading-test-data.md)), or"; lead's ruling on clash
+  4: the stricter rule, pool planned repeats only.
+- Page line 158: said "- Repeats of the same send or ad each week: pool and
+  read one interval; a single small run does not suit this brief."; now "-
+  Repeats of the same send or ad planned in advance: pool and read one
+  interval; unplanned repeats follow [reading test
+  data](reading-test-data.md)."; lead's ruling on clash 4: the stricter rule,
+  pool planned repeats only.
 
 ### skills/measurement/tracking-stack.md
 
@@ -555,11 +588,37 @@ Pages read: 469 of 469.
   supplier, and we send nothing to an owner."; 4vi outdoor and offline media
   are advice only.
 
+### skills/out-of-home/landscape-and-owners.md
+
+- Page line 28: said "The PDF was not readable; its creative clauses are
+  [unverified]."; now "Its language, motion and brightness clauses were read on
+  2026-12-14 ([bilingual lockups](bilingual-lockups.md), [loops and
+  motion](loops-and-motion.md))."; lead's ruling on clash 6: the newer dated
+  read of the manual [S14500].
+
 ### skills/out-of-home/led-wall-test-card.md
 
 - Page line 43: said "## Run it"; now "## Run it The client's supplier runs
   this; we give it as advice and book nothing."; 4vi outdoor and offline media
   are advice only.
+
+### skills/out-of-home/refresh-and-gaps.md
+
+- Page line 16: said "## Known gaps on 2026-12-10"; now "## Known gaps on
+  2026-12-14"; lead's ruling on clash 6: the newer dated read of the manual
+  [S14500].
+- Page line 21: said "2. The Dubai Out-of-Home Advertising Manual (RTA) PDF and
+  its Administrative Resolution No. 180 of 2025 were not readable."; now "2.
+  Administrative Resolution No. 180 of 2025 was not readable. The Dubai manual
+  itself was read on 2026-12-14 ([loops and motion](loops-and-motion.md)).";
+  lead's ruling on clash 6: the newer dated read of the manual [S14500].
+- Page line 29: said "5. Roadside motion, brightness and dwell rules for the
+  UAE: no figure found. Ask the owner for its limits; quote no foreign code.";
+  now "5. Roadside motion, brightness and dwell figures: Dubai's are in [loops
+  and motion](loops-and-motion.md) and [type and
+  contrast](type-and-contrast.md); none read for the other emirates. Ask the
+  owner; quote no foreign code."; lead's ruling on clash 6: the newer dated
+  read of the manual [S14500].
 
 ### skills/out-of-home/restricted-content-flags.md
 
@@ -1001,6 +1060,15 @@ Pages read: 469 of 469.
   documents on the platform."; 4gm Connect only, no invite or settings asked of
   the client.
 
+### skills/ppc-specialist/frameworks/guardrails.md
+
+- Page line 46: said "8. Never accept platform recommendations that apply
+  automatically (auto-apply). Read each; act only inside rules 3 and 4."; now
+  "8. Never accept platform recommendations that apply automatically
+  (auto-apply): every item is off, in a new build, an audit and a rescue. Read
+  each; act only inside rules 3 and 4."; lead's ruling on clash 1: the stricter
+  rule, auto-apply off.
+
 ### skills/ppc-specialist/frameworks/meta-automation-controls.md
 
 - Page line 54: said
@@ -1076,6 +1144,16 @@ Pages read: 469 of 469.
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
 
+### skills/ppc-specialist/library/l2/google-account-campaign-settings.md
+
+- Page line 62: said "Arabic and English are separate language settings; run
+  them as separate campaigns when budgets allow ([UAE angle](../../uae.md)).";
+  now "Search has no language setting from late September 2026: the language of
+  the ads decides ([Search](../../playbooks/google-search.md)) [S120]. Write
+  Arabic and English ads apart, in separate campaigns when budgets allow ([UAE
+  angle](../../uae.md))."; lead's ruling on clash 2: Google's blog of 13 August
+  2026 [S120].
+
 ### skills/ppc-specialist/library/l2/meta-capi-quality.md
 
 - Page line 88: said "- Direct server (GTM server container or own code): fits
@@ -1114,6 +1192,9 @@ Pages read: 469 of 469.
   consent text."; now "60-day plan; patient-data consent text stays at the
   stricter setting."; lead's ruling (g): hold the claim, take the safe wording,
   wait for nobody.
+- Page line 21: said "The script marks tracking not sound,"; now "The money map
+  marks tracking not sound,"; lead's ruling on clash 9: a seat never runs a
+  script it does not hold.
 
 ### skills/ppc-specialist/library/m17/rescue-an-account.md
 
@@ -1157,6 +1238,14 @@ Pages read: 469 of 469.
   change."; now "- A billing change is the client's; a consent change not
   clearly allowed is held at the stricter setting."; lead's ruling (g): hold
   the claim, take the safe wording, wait for nobody.
+- Page line 22: said "Run the check script on the money map:
+  `scripts/triage-account.mjs account.json`."; now "Ask the client for the
+  exported campaign file and work the money map from it. The sums are those in
+  `scripts/triage-account.mjs`: read it, never run it."; lead's ruling on clash
+  9: a seat never runs a script it does not hold.
+- Page line 38: said "the script lists the campaigns that make 80% of spend";
+  now "list the campaigns that make 80% of spend"; lead's ruling on clash 9: a
+  seat never runs a script it does not hold.
 
 ### skills/ppc-specialist/playbooks/audit.md
 
@@ -1167,6 +1256,35 @@ Pages read: 469 of 469.
   if needed."; now "never a login or an invite; screenshots for what Connect
   does not give."; 4gm Connect only, no invite, role or settings asked of the
   client.
+- Page line 91: said "without the client's approval, so untick them unless
+  signed [S18804]."; now "without the client's approval, so untick them
+  ([guardrails](../frameworks/guardrails.md), rule 8) [S18804]."; lead's ruling
+  on clash 1: the stricter rule, auto-apply off.
+- Page line 111: said "- Auto-apply off: fits every account until the queue has
+  been read. On for one item: fits only a low-risk item the lead signed."; now
+  "- Auto-apply: off on every account
+  ([guardrails](../frameworks/guardrails.md), rule 8)."; lead's ruling on clash
+  1: the stricter rule, auto-apply off.
+
+### skills/ppc-specialist/playbooks/build-from-plan.md
+
+- Page line 94: said "Leave auto-apply recommendations as the account has them
+  and list them in the `campaign-build`, since they can add broad match
+  keywords later [S18804]."; now "Turn auto-apply recommendations off
+  ([guardrails](../frameworks/guardrails.md), rule 8) and list what was on in
+  the `campaign-build` [S18804]."; lead's ruling on clash 1: the stricter rule,
+  auto-apply off.
+
+### skills/ppc-specialist/playbooks/craft-comparison.md
+
+- Page line 56: said "Each returns a score per criterion with the line it rests
+  on. 5. Rate: the agent's plan passes when at least 2 of 3 runs score it equal
+  or better on at least 4 of 6 criteria."; now "Each returns a score out of 10
+  per criterion, with the line it rests on, for both plans. 5. Rate: the
+  agent's plan passes when at least 2 of 3 runs give it 90 of 100 or more (its
+  six scores as a share of 60) and no score under 8. The reference plan shows
+  where it can be better."; lead's ruling on clash 8: 90 is the pass mark
+  everywhere.
 
 ### skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md
 
@@ -1277,6 +1395,13 @@ Pages read: 469 of 469.
   a shape the buyer knows, with the buyer's pain, never a copied meme or
   template; cheap, to find angles."; no copied or ready-made templates.
 
+### skills/ppc-specialist/playbooks/paid-media-plan.md
+
+- Page line 72: said "lists auto-apply recommendations as off unless signed
+  [S18804]."; now "lists auto-apply recommendations as off
+  ([guardrails](../frameworks/guardrails.md), rule 8) [S18804]."; lead's ruling
+  on clash 1: the stricter rule, auto-apply off.
+
 ### skills/ppc-specialist/playbooks/pmax-shopping.md
 
 - Page line 21: said "2. Shopping feed: create the Merchant Center account,
@@ -1381,6 +1506,20 @@ Pages read: 469 of 469.
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+- Page line 190: said "- Auto-apply recommendations: account level only, off
+  unless someone opts in. It never raises a budget, but it can add broad match
+  keywords, turn on Search partners and Display expansion, and change bidding
+  targets. "Add responsive search ads" left auto-apply on 26 January 2026. Read
+  the History tab and Change history for what ran; a weekly email is available
+  [S18804]. Audit step: untick every item that changes reach or targets, unless
+  the performance lead signs it."; now "- Auto-apply recommendations: account
+  level only, off ([guardrails](frameworks/guardrails.md), rule 8). It never
+  raises a budget, but it can add broad match keywords, turn on Search partners
+  and Display expansion, and change bidding targets. "Add responsive search
+  ads" left auto-apply on 26 January 2026. Read the History tab and Change
+  history for what ran; a weekly email is available [S18804]. Audit step:
+  untick every item."; lead's ruling on clash 1: the stricter rule, auto-apply
+  off.
 
 ### skills/uae-media-buying/SKILL.md
 
@@ -1425,6 +1564,23 @@ Pages read: 469 of 469.
 - Page line 116: said "Choose digital for sequential messages and for day-part
   control;"; now "Choose digital to change messages by day-part (no story
   frames);"; the manual bans story-boarding.
+
+### skills/uae-media-buying/public-space-rules.md
+
+- Page line 112: said "Use a still or a frame sequence with the owner's
+  consent."; now "Use a still: each frame whole, never a story sequence ([loops
+  and motion](../out-of-home/loops-and-motion.md))."; lead's ruling on clash 5:
+  the Dubai manual's rule on moving pictures.
+- Page line 126: said "video is not approved, so use a still or a frame
+  sequence [S4]."; now "video is not approved, so use a still, never a story
+  sequence ([loops and motion](../out-of-home/loops-and-motion.md)) [S4].";
+  lead's ruling on clash 5: the Dubai manual's rule on moving pictures.
+- Page line 28: said "The PDF could not be read in full; use the secondary
+  summary and ask the media owner for the current manual."; now "Its motion
+  rules were read on 2026-12-14 ([loops and
+  motion](../out-of-home/loops-and-motion.md)); ask the media owner for the
+  current manual."; lead's ruling on clash 6: the newer dated read of the
+  manual [S14500].
 
 ### skills/uae-media-buying/route-map.md
 
@@ -1472,7 +1628,6 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/frameworks/geo-test-design.md
 - skills/ppc-specialist/frameworks/google-lead-signals.md
 - skills/ppc-specialist/frameworks/google-scaling-rules.md
-- skills/ppc-specialist/frameworks/guardrails.md
 - skills/ppc-specialist/frameworks/incrementality.md
 - skills/ppc-specialist/frameworks/insertion-order.md
 - skills/ppc-specialist/frameworks/invalid-traffic.md
@@ -1510,7 +1665,6 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md
 - skills/ppc-specialist/library/l2/example-marjan-movers-calls.md
 - skills/ppc-specialist/library/l2/example-tilal-tiles-google.md
-- skills/ppc-specialist/library/l2/google-account-campaign-settings.md
 - skills/ppc-specialist/library/l2/google-assets-reference.md
 - skills/ppc-specialist/library/l2/google-editor-and-planners.md
 - skills/ppc-specialist/library/l2/google-settings-audit.md
@@ -1531,8 +1685,6 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/owner-terms.md
 - skills/ppc-specialist/playbooks/ai-max-and-search-automation.md
 - skills/ppc-specialist/playbooks/assess-from-outside.md
-- skills/ppc-specialist/playbooks/build-from-plan.md
-- skills/ppc-specialist/playbooks/craft-comparison.md
 - skills/ppc-specialist/playbooks/demand-gen-youtube.md
 - skills/ppc-specialist/playbooks/disapproval.md
 - skills/ppc-specialist/playbooks/google-ads-build.md
@@ -1544,7 +1696,6 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/playbooks/meta-andromeda.md
 - skills/ppc-specialist/playbooks/meta.md
 - skills/ppc-specialist/playbooks/optimisation.md
-- skills/ppc-specialist/playbooks/paid-media-plan.md
 - skills/ppc-specialist/playbooks/post-campaign-review.md
 - skills/ppc-specialist/playbooks/programmatic.md
 - skills/ppc-specialist/playbooks/search-term-waste-review.md
@@ -1716,7 +1867,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/playbooks/tracking-audit.md
 - skills/marketing-analyst/playbooks/weekly-analysis.md
 - skills/marketing-analyst/sources.md
-- skills/marketing-analyst/templates/effectiveness-case.md
 - skills/marketing-analyst/templates/learning-log.md
 - skills/marketing-analyst/templates/measurement-plan.md
 - skills/marketing-analyst/templates/performance-dashboard.md
@@ -1766,7 +1916,6 @@ Pages read: 469 of 469.
 - skills/uae-media-buying/measurement.md
 - skills/uae-media-buying/ooh-abu-dhabi-and-north.md
 - skills/uae-media-buying/press.md
-- skills/uae-media-buying/public-space-rules.md
 - skills/uae-media-buying/rates-and-budgets.md
 - skills/uae-media-buying/retail-media.md
 - skills/uae-media-buying/sources.md
@@ -1774,10 +1923,8 @@ Pages read: 469 of 469.
 - skills/out-of-home/daypart-and-weather.md
 - skills/out-of-home/formats-and-networks.md
 - skills/out-of-home/glance-reading.md
-- skills/out-of-home/landscape-and-owners.md
 - skills/out-of-home/loops-and-motion.md
 - skills/out-of-home/reading-a-spec-sheet.md
-- skills/out-of-home/refresh-and-gaps.md
 - skills/out-of-home/sources.md
 - skills/out-of-home/static-and-print-files.md
 - skills/out-of-home/type-and-contrast.md

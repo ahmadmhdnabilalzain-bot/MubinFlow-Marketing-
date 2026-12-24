@@ -40,9 +40,9 @@ in the `uae-market` pack, and the client's own figures. Template:
 6. **Write the chain.** Challenge, insight, idea, execution, result, so
    each result answers an objective. Done when a reader can follow one
    objective from the first section to the fourth.
-7. **State the business result in AED.** Contribution after media and
-   the agency's cost, using the client's margin; costs per order are the
-   client's own figures, never a test file's. Done when the cost of the work is
+7. **State the business result in AED.** Contribution after the client's
+   ad spend, using the client's margin; our price never appears; costs per order
+   are the client's own figures, never a test file's. Done when the ad spend is
    inside the number.
 8. **Add the honest miss.** At least one objective missed or one
    assumption wrong. Done when it is written plainly.
@@ -73,7 +73,7 @@ an award or a pitch, the client releases it (release level, LEDGER 4a); the
 - Every result traces to an objective set before launch.
 - Baseline has period, source and seasonal comparison.
 - At least three rival causes tested.
-- Cost of the work counted; figures in AED.
+- Ad spend counted, our price absent; figures in AED.
 - One miss stated; limits stated.
 - Client release recorded.
 
@@ -108,9 +108,9 @@ case: 1 to 2 days, mostly step 5 and the client's release.
    objective from challenge to result without leaving the page; the
    summary uses the inverted pyramid: the strongest result first
    [S14111].
-4. **Cost inside the number.** Contribution after media and the agency's
-   fee, with the margin the client stated; a range if the margin is
-   estimated.
+4. **Cost inside the number.** Contribution after the client's ad
+   spend, never our price, with the margin the client stated; a range if the
+   margin is estimated.
 5. **Honest miss.** A missed objective or a wrong assumption is written
    in the same tone as the wins.
 

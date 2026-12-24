@@ -553,3 +553,14 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/tracking-stack.md` line 221: said "ad pixels, server-side
   where justified,"; now "ad pixels, conversion APIs where justified,"; lead's
   ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/small-sample-decisions.md` line 104: said "pool repeats
+  of the same test across weeks and read the pooled interval, or"; now "pool
+  repeats that were planned before the first look ([reading test
+  data](reading-test-data.md)), or"; lead's ruling on clash 4: the stricter
+  rule, pool planned repeats only.
+- `skills/measurement/small-sample-decisions.md` line 158: said "- Repeats of
+  the same send or ad each week: pool and read one interval; a single small run
+  does not suit this brief."; now "- Repeats of the same send or ad planned in
+  advance: pool and read one interval; unplanned repeats follow [reading test
+  data](reading-test-data.md)."; lead's ruling on clash 4: the stricter rule,
+  pool planned repeats only.

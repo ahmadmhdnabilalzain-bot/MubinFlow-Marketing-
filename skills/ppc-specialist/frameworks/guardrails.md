@@ -44,7 +44,8 @@ the plan; the client's written limits override them if tighter.
 7. Never add audiences built from customer lists unless consent for
    that use is recorded in the access checklist.
 8. Never accept platform recommendations that apply automatically
-   (auto-apply). Read each; act only inside rules 3 and 4.
+   (auto-apply): every item is off, in a new build, an audit and a
+   rescue. Read each; act only inside rules 3 and 4.
 9. Never ask for, store or paste a client login, token or card number.
    Work from exports and from access granted through the platform.
 10. Automation that writes ads or widens targeting (AI Max, text

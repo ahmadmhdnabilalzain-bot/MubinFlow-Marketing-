@@ -69,8 +69,9 @@ design.
   a plan target [S18811].
 - New Search campaigns include Search partners by default; the plan
   states partners on or off per campaign with its reason [S18805]. The
-  plan lists auto-apply recommendations as off unless signed
-  [S18804]. See [tools](../tools.md) for the Google settings read.
+  plan lists auto-apply recommendations as off
+  ([guardrails](../frameworks/guardrails.md), rule 8) [S18804]. See
+  [tools](../tools.md) for the Google settings read.
 - Display Expansion on Search moves to channel prioritization in
   February 2027 (tiers from October 2026): a plan that runs past that
   date names the Display share it accepts [S18807].

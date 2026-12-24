@@ -455,3 +455,7 @@
   says: too few visits to read and CrUX may have no data. A beacon is the
     client's own to run; we keep no watch.
   why: 4qt, 4rz: no watch, monitoring or rollback after delivery
+- `evals/uae-media-buying/d49-questions.md` line 33: said "use a still or frame
+  sequence with the owner's"; now "use a still, each frame whole, never a story
+  sequence, with the owner's"; lead's ruling on clash 5: the Dubai manual's
+  rule on moving pictures.

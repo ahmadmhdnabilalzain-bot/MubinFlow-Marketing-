@@ -359,3 +359,17 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   an away message outside hours yourself [judgment]."; now "Advise the client
   to set their own away message outside hours [judgment]."; 4gm Connect only,
   no invite, role or settings asked of the client.
+- `skills/ppc-specialist/tools.md` line 190: said "- Auto-apply
+  recommendations: account level only, off unless someone opts in. It never
+  raises a budget, but it can add broad match keywords, turn on Search partners
+  and Display expansion, and change bidding targets. "Add responsive search
+  ads" left auto-apply on 26 January 2026. Read the History tab and Change
+  history for what ran; a weekly email is available [S18804]. Audit step:
+  untick every item that changes reach or targets, unless the performance lead
+  signs it."; now "- Auto-apply recommendations: account level only, off
+  ([guardrails](frameworks/guardrails.md), rule 8). It never raises a budget,
+  but it can add broad match keywords, turn on Search partners and Display
+  expansion, and change bidding targets. "Add responsive search ads" left
+  auto-apply on 26 January 2026. Read the History tab and Change history for
+  what ran; a weekly email is available [S18804]. Audit step: untick every
+  item."; lead's ruling on clash 1: the stricter rule, auto-apply off.
