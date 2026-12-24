@@ -1,7 +1,7 @@
 # Rubric (stretch): business kit designer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. A reader
+passes when no scenario scores 0 and the mean is at least 2.7. A reader
 with only the answer and this rubric must be able to score it. Studied
 pieces named here are examples; any piece that truly shows the point
 counts. Arithmetic must be shown, and a wrong total caps the score at 2.

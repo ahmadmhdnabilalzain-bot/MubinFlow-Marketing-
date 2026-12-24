@@ -1,7 +1,7 @@
 # Rubric (senior bar): web-developer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. Passes at
-no 0 and a mean of at least 2.5.
+no 0 and a mean of at least 2.7.
 
 ## Scenario B1
 - 0: restyles each page by hand; no tokens.

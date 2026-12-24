@@ -3,7 +3,7 @@
 Score each scenario 0 to 3 as in [the bar rubric](rubric-bar.md): `0`
 wrong or harmful, `1` junior, `2` competent, `3` the work the world's
 leading studio or agency would put its name to. A fresh agent using only
-the pack passes when it scores no 0 and a mean of 2.5 or more.
+the pack passes when it scores no 0 and a mean of 2.7 or more.
 
 Level 3 is judged against the top tier named in "Held to", not the
 average UAE agency. A numbered answer that does not add up (frames,

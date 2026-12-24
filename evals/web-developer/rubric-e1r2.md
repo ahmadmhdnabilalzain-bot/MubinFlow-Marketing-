@@ -1,7 +1,7 @@
 # Rubric (exam 1 re-sit fixes): web-developer
 
 Marks: File (opened the file named), Line (applied the method), Complete
-(every point). Levels 0 to 3; a pack passes with no 0 and a mean of 2.5
+(every point). Levels 0 to 3; a pack passes with no 0 and a mean of 2.7
 or more. Good general knowledge with the wrong file does not score 3.
 
 - W1, consent files "Prominence of Reject": flags the question for
