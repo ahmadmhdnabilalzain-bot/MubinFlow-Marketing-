@@ -14,6 +14,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 
 export class FilmWatchHeld extends Error {}
 
+/** A watch of a film for study is refused while the hold stands, before
+ * anything is sent. */
+export function assertStudyWatch(cfg, root) {
+  const why = filmWatchHeld(cfg, root);
+  if (why) throw new FilmWatchHeld(why);
+}
+
 const namesFlash = (id, root) => fs.readFileSync(
   path.join(root, 'LEDGER.md'), 'utf8').split(/^(?=- \*\*)/m)
   .find((t) => t.startsWith(`- **${id}**`)).includes('Flash');
