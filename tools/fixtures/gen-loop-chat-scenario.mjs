@@ -9,6 +9,7 @@
 // tool; (B) with the hold flipped in a test config only, draft, Opus
 // review, adjust, and one filing of the adjusted artefact.
 //   node --import tsx tools/fixtures/gen-loop-chat-scenario.mjs
+import { isRuleRead, ruleAnswer } from "../lib/rule-read-standin.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -51,7 +52,10 @@ function fakeModel(log) {
   } };
 }
 
-const review = (log) => async (a) => { log.reviews.push(a.model);
+const review = (log) => async (a) => {
+  if (isRuleRead(a)) return { text: ruleAnswer(a.task), costUsd: 0,
+    model: a.model };
+  log.reviews.push(a.model);
   return { text: JSON.stringify({ adjustments: [{ what: "shorter",
     where: "item 1", rule: "document-shapes" }, { what: "name the "
     + "owner", where: "item 2", rule: "document-shapes" }], checked: [] }),

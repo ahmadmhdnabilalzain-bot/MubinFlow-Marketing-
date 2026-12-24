@@ -49,7 +49,8 @@ async function withRead(name, change) {
   const file = openOrder(w.dir, change);
   const o = { 'job-number': w.job, ...NAME };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   return { ...w, file, o };
 }
@@ -304,16 +305,17 @@ test('a trial may run the agents on one named Claude model, and no '
   const file = openOrder(w.dir);
   const seen = [];
   const spy = inOrder(...[writesRead(readText()),
-    says('VERDICT: approved\nGrounded.')].map((s) => ({ run: (r) => {
+    says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')].map((s) => ({ run: (r) => {
     seen.push(r.model); return s.run(r); } })));
   const o = { 'job-number': w.job, ...NAME };
   const bad = await run('make', file, 'business-read',
     { ...o, model: 'gemini-4-carbon' }, spy);
   assert.match(bad.out, /REFUSED make-model: "gemini-4-carbon"/);
   const ok = await run('make', file, 'business-read',
-    { ...o, model: 'claude-sonnet-5-5' }, spy);
+    { ...o, model: 'claude-sonnet-5-6' }, spy);
   assert.equal(ok.code, 0, ok.out);
-  assert.deepEqual(seen, ['claude-sonnet-5-5', 'claude-sonnet-5-5']);
+  assert.deepEqual(seen, ['claude-sonnet-5-6', 'claude-sonnet-5-6']);
 });
 
 const fixed = (point) => ({ point, done: 'Put the open item right.' });
@@ -323,7 +325,7 @@ test('a document the signer returns is revised by its maker and '
   const w = await withRead('returned');
   const order = read(w.file);
   const b = await run('make', w.file, 'client-brief', { ...w.o,
-    model: 'claude-sonnet-5-5' }, inOrder(
+    model: 'claude-sonnet-5-6' }, inOrder(
     submits(briefInput(order)),
     signs('demo-bakery', 'client-brief', 'return'),
     submits(briefInput(order, 'for-review', 2, [fixed('s1-1')])),
@@ -335,7 +337,7 @@ test('a document the signer returns is revised by its maker and '
     ['make:', 'sign-off:changes-asked', 'make:', 'sign-off:approved']);
   assert.deepEqual(recs.map((r) => r.round), [1, 1, 2, 2]);
   assert.deepEqual([...new Set(recs.map((r) => r.model))],
-    ['claude-sonnet-5-5'], 'the record names the model that answered');
+    ['claude-sonnet-5-6'], 'the record names the model that answered');
   assert.equal(read(path.join(w.dir, 'docs', 'client-brief.json'))
     .envelope.version, 2);
 });
@@ -413,7 +415,8 @@ test('a kept Latin name passes the real store and is recorded as '
   const o = { 'job-number': w.job, 'name-en': 'Rasid',
     'name-ar': 'Rasid' };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   assert.deepEqual(read(file).names,
     { en: 'Rasid', ar: 'Rasid', arKept: true });

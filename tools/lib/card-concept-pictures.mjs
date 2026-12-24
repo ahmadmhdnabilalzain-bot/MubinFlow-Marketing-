@@ -3,8 +3,10 @@
 // the client already saw, with the fixes the pick named beside it. No
 // picture is made, nothing is picked again, and the document carries no
 // review, ranking or hero judgement, because none was held.
+import fs from 'node:fs';
 import path from 'node:path';
-import { cardPictureProblems } from './card-pick.mjs';
+import { cardPictureProblems, pictureFingerprint } from './card-pick.mjs';
+import { STILL_WAITS, stillOnly } from './still-only.mjs';
 import { fileDoc, fileStep, readOrder } from './card-record.mjs';
 import { pickedIdOf, withCardPick } from './concept-set.mjs';
 import { conceptOf } from './website-makers.mjs';
@@ -32,6 +34,12 @@ function problems(order) {
 /** The document: the one concept and the picture it was picked from. */
 function documentOf(order, concept) {
   const { card } = order.ownerPick;
+  const still = stillOnly(concept, order) ? order.openingStill.file : null;
+  const picture = still ? { file: still,
+    sha256: pictureFingerprint(path.resolve(still)),
+    readerOutcome: 'opening still', fixes: card.fixes ?? {} }
+    : { file: card.pictureFile, sha256: card.picture,
+      readerOutcome: card.readerOutcome, fixes: card.fixes ?? {} };
   const made = list(order.records).findLast((r) => r.artifact
     === 'website-concept');
   return { envelope: { artifact: ART, client: order.client, version: 1,
@@ -41,9 +49,7 @@ function documentOf(order, concept) {
     reviews: [], openItems: [], handOff: [] },
   body: { concepts: [Object.fromEntries(FIELDS.filter((k) => concept[k]
     !== undefined).map((k) => [k, concept[k]]))],
-  cardPick: { id: card.id, picture: { file: card.pictureFile,
-    sha256: card.picture, readerOutcome: card.readerOutcome,
-    fixes: card.fixes ?? {} } } } };
+  cardPick: { id: card.id, picture } } };
 }
 
 /** Files the step on the order; refused with the reasons. The one code
@@ -56,6 +62,11 @@ export async function fillCardPictures(file) {
   if (!concept) {
     return fail(bad.join('; ') || `${ART}: the order holds no concept of `
       + 'the picked card');
+  }
+  const file3d = order.openingStill?.file;
+  if (stillOnly(concept, order)
+    && !(file3d && fs.existsSync(path.resolve(file3d)))) {
+    return fail(`${ART}: ${STILL_WAITS}`);
   }
   const rule = await import('../../packages/contract/src/index.ts');
   const doc = documentOf(order, concept);

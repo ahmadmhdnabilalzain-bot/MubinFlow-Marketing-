@@ -19,7 +19,7 @@ test('a reel that asks for film reaches the film flow', () => {
   assert.equal(x.ok, true, x.message);
   assert.deepEqual(x.calls, ['animatic', 'portrait', 'faces', 'speech',
     'seconds',
-    'shot', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
+    'shot', 'face', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe', 'sync',
     'face']);
   assert.deepEqual(x.film, { file: 'p1.mp4', route: 'generated',
     shots: 2, voice: 'en' });

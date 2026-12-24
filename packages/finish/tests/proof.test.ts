@@ -1,7 +1,9 @@
 // The proof of part F, scripted, no model and no paid call: a film of
 // three shots walked from a signed generation plan through media_make
 // (scripted adapters, real small files; one redo, one refused
-// over-estimate, one refused unplanned asset) and film_finish (the
+// over-estimate, one refused unplanned asset). The shots are films:
+// the film flow makes them with its journal, and media_make files them
+// (act film) for the reviewer. Then film_finish (the
 // Blender engine) to a deliverable that passes the reel profile and
 // the viewer; the cost of the piece from its records. Each act of
 // the finish is a unit of the queue (a worker takes it, with a lease);
@@ -31,6 +33,7 @@ import {
   said, storeDoc,
 } from "../../marketing/tests/marketing/services/m2a-kit";
 import { ask, CLIENT, finishRig, PIECE, planBody } from "./kit";
+import { flowFilm } from "./flow-films";
 
 const OUT = path.join(os.tmpdir(), "finish-proof-out");
 const hasBlender = (() => { try {
@@ -72,24 +75,41 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     expect(said(await gen.call("media_make", make("voice-one",
       "key-voice")))).toMatch(/over-estimate/);
     expect(r.media.log).toHaveLength(0);
-    // The still: refused once, redone, accepted; then the shots, music.
+    // The still: refused once, redone, accepted; then the music.
     await call(gen, "media_make", make("still-one", "key-still-1"));
     await call(rev, "media_make", judge("still-one", 1, "refuse",
       { note: "The light is cold" }));
     await call(gen, "media_make", make("still-one", "key-still-2",
       { redo: { replaces: 1, why: "The light is cold" } }));
     await call(rev, "media_make", judge("still-one", 2, "accept"));
-    for (const id of ["shot-one", "shot-two", "shot-three", "music-one"]) {
-      expect((await call(gen, "media_make", make(id, `key-${id}`)))
+    expect((await call(gen, "media_make", make("music-one", "key-music")))
+      .output.usable).toBe(true);
+    await call(rev, "media_make", judge("music-one", 1, "accept"));
+    // A plan that lists films does not finish before they are accepted.
+    const early = await r.run("film-editor", "rough-cut");
+    expect(said(await early.call("film_finish", fin("conform",
+      "key-early-1", "none")))).toMatch(
+      /not-ready: assets not yet accepted: shot-one, shot-two, shot-three/);
+    // Films have one road: none is made here; the flow's are filed.
+    const filing = (id: string) => ({ ...make(id, `key-${id}`),
+      act: "film" });
+    expect(said(await gen.call("media_make", make("shot-one",
+      "key-shot-made")))).toMatch(/a film is made in the film flow/);
+    expect(said(await gen.call("media_make", filing("shot-one"))))
+      .toMatch(/no-journal/);
+    for (const [i, id] of ["shot-one", "shot-two", "shot-three"]
+      .entries()) {
+      flowFilm(id, 90 * i);
+      expect((await call(gen, "media_make", filing(id)))
         .output.usable).toBe(true);
       await call(rev, "media_make", judge(id, 1, "accept"));
     }
-    expect(r.media.log).toHaveLength(6);
+    expect(r.media.log).toHaveLength(3);
     // The plan is amended without the voice and signed again.
     await storeDoc(r, "generation-plan", 2, "signed-off", signed, CLIENT,
       false, (b: any) => ({ ...planBody(b), total: { total: 2_000_000 },
-        rejected: planBody(b).rejected.map((x) => ({ ...x,
-          covers: x.covers.filter((c) => c !== "voice-one") })),
+        rejected: planBody(b).rejected.map((x: { covers: string[] }) => ({
+          ...x, covers: x.covers.filter((c) => c !== "voice-one") })),
         assets: planBody(b).assets.filter((a: any) =>
           a.id !== "voice-one") }));
     const files = (await r.attempts.list(CLIENT, PIECE))

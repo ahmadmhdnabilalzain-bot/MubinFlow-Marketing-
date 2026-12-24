@@ -27,7 +27,7 @@ function moves(text) {
 }
 
 /** { text, studies: Map id -> whole text } for this order. */
-export function studyLines(order, root = ROOT) {
+export function studyIndex(order, root = ROOT) {
   const rows = barData(barRoot()).sectors;
   const own = new Set(stems(rows.find((s) => s.id === rowFor(order)?.id)
     ?.references ?? []));

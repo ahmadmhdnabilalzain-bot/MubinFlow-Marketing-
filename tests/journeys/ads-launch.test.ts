@@ -6,6 +6,7 @@
 // No account is real, nothing is published, nobody is contacted.
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import { marketingClientLine } from "../../packages/contract/src";
 import { actAds, allOrderWatch } from "../../packages/host-prod/src";
 import { adsFormStore } from "../../packages/host-prod/src/ads-form";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
@@ -78,7 +79,11 @@ async function brief(c: C) {
   w.clock.set(Date.UTC(2026, 11, 20, 9));
   const unit = await payAndStart(w, { did: () => undefined },
     up as Required<typeof up>);
-  reads(lang, "paid", await said(env, client, lang, `ads/${order}/paid`));
+  // the one payment message; its Arabic is held for its gate record
+  // (LEDGER 4me), so the client reads what the line itself gives
+  const told = await said(env, client, lang, `order/${order}/received`);
+  expect(told).toBe(marketingClientLine("order.received")[lang]);
+  note(lang, "paid", told!);
   note(lang, "unit", unit);
   const f = (await allOrderWatch(w.h, w.wiring)!.facts(client))
     .find((x) => x.order === order);
@@ -220,7 +225,8 @@ async function languages(c: C) {
     // the figures lines are in org/client-arabic (group `ads`): the
     // client reads English there until the group's gate record passes
     // (LEDGER 4me), so only the other messages must hold Arabic
-    if (m.key.includes("/figures/")) continue;
+    // the payment line's Arabic is held the same way
+    if (m.key.includes("/figures/") || m.key.endsWith("/received")) continue;
     expect(ARABIC.test(m.ar), `${m.key}: no Arabic text`).toBe(true);
   }
 }

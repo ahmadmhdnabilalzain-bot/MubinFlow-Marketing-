@@ -52,7 +52,7 @@ async function sit(phase = "brainstorm") {
     "../src/council-member");
   let n = 0;
   const m = marketingClaudeCouncilMember({ id: "claude-sonnet",
-    agent: "marketing-strategist", model: "claude-sonnet-5-5", root: ROOT,
+    agent: "marketing-strategist", model: "claude-sonnet-5-6", root: ROOT,
     client: "demo-bakery", clock, ids: () => `00000000-0000-4000-8000-${
       (n += 1).toString(16).padStart(12, "0")}`, maxTurns: 30,
     maxCostUsd: 1, maxSeconds: 30, perPhaseLimits: true });

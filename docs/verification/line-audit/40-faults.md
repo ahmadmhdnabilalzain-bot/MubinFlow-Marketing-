@@ -574,3 +574,6 @@ One line a fault: file, line after mending, said, now, why.
   arrives.
 - skills/social-media-manager/playbooks/crisis.md T0+10 row: said: alert by
   call; now: alert; why: nobody phones; the alert is in the app and by email.
+
+- `skills/social-media-manager/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

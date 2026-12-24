@@ -23,9 +23,12 @@ const Kept = z.strictObject({
     id: MarketingStepId, lens: boundedText(1, 40, "id"), idea: Words,
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
     motion: Words, sectorPattern: Words,
-    /** Both absent from a card filed before them. */
+    /** Beside the seven fields (LEDGER 4qg, 5af, 5ag, 5bb). */
+    reaches: Words.optional(), studyLines: Words.optional(),
+    phone: Words.optional(), carries: Words.optional(),
+    /** How the card's own idea is best made (LEDGER 5bt). */
     suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
-    from: Words.optional(),
+    headlineAr: text(1, 200).optional(), leadAr: Words.optional(),
   }),
 });
 
@@ -38,6 +41,17 @@ export const MarketingConceptCardsBody = z.strictObject({
   drafted: z.number().int().min(0),
   gateDropped: Dropped,
   readerDropped: Dropped,
+  /** Below the pass mark or the same as another (4uc, 4rf); internal. */
+  judgeDropped: Dropped.optional(),
+  /** Each card as it stood before and after the review (4ty); internal. */
+  adjusted: z.array(z.looseObject({ id: boundedText(1, 40, "id") }))
+    .optional(),
+  /** A card that fell after the review and the one in its place. */
+  replaced: z.array(z.looseObject({ out: boundedText(1, 40, "id") }))
+    .optional(),
+  /** The rule reader's record per card (LEDGER 5br); internal. */
+  ruleReads: z.record(z.string(), z.looseObject({ status:
+    z.enum(["clear", "blocked", "set-aside"]) })).optional(),
   costUsd: Money,
   sheetBytes: z.number().int().min(0),
   status: z.enum(["ready", "held"]),
@@ -76,5 +90,6 @@ export const MARKETING_CONCEPT_CARDS_SECTIONS = {
   "Cards": "kept",
 } as const;
 export const MARKETING_CONCEPT_CARDS_HEADER = ["mode", "rounds", "seats",
-  "drafted", "gateDropped", "readerDropped", "costUsd", "sheetBytes",
+  "drafted", "gateDropped", "readerDropped", "judgeDropped", "adjusted",
+  "replaced", "ruleReads", "costUsd", "sheetBytes",
   "status", "reasons", "shown", "spare", "asked", "at"] as const;

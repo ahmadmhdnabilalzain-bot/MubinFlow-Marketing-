@@ -69,6 +69,35 @@ export function readText() {
   return { items: out, text: bodyFg, bg: hb };
 }
 
+/** How far each visible line of words and each rule stands from the
+ * nearer side of the window, and the margin of the page's own grid (its
+ * `.wrap` blocks; 0 without one). What is off the screen is not seen. */
+export function readEdges() {
+  const out = [];
+  const W = document.documentElement.clientWidth;
+  for (const el of document.body.querySelectorAll('*')) {
+    const words = el.tagName === 'HR' || [...el.childNodes].some((n) =>
+      n.nodeType === 3 && n.textContent.trim().length > 1);
+    if (!words || /^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(el.tagName)
+      || !el.checkVisibility({ visibilityProperty: true,
+        opacityProperty: true })) continue;
+    // the words' own box, not the block's: centred words stand clear
+    const box = document.createRange();
+    box.selectNodeContents(el);
+    const r = el.tagName === 'HR' ? el.getBoundingClientRect()
+      : box.getBoundingClientRect();
+    if (!r.width || r.bottom + scrollY <= 0 || r.right <= 0
+      || r.left >= W) continue;
+    out.push({ what: `<${el.tagName.toLowerCase()}> "${
+      el.textContent.trim().slice(0, 24)}"`,
+    gap: Math.round(Math.min(r.left, W - r.right)) });
+  }
+  const sides = [...document.querySelectorAll('.wrap')]
+    .map((w) => w.getBoundingClientRect()).filter((r) => r.width > 0)
+    .map((r) => Math.min(r.left, W - r.right)).filter((g) => g > 0);
+  return { grid: sides.length ? Math.round(Math.max(...sides)) : 0, out };
+}
+
 /** A full-screen cover at load: the loader or loading screen. */
 export function readLoader() {
   const out = [];
@@ -108,7 +137,7 @@ export function readPictures() {
         ?.querySelector('source[sizes]')),
       fold: H, area: r.width * r.height,
       mount: !!i.closest('[data-mf-block]'),
-      opening: !!i.closest('.hero.st, .ab-open') };
+      opening: !!i.closest('.hero.st, .ab-open, .pp-hero') };
   });
 }
 

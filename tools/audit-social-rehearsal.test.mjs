@@ -1,5 +1,6 @@
 // A rehearsal on stand-ins leaves our own client's filed profile as it
 // found it: what stand-ins say is learned by a copy, never by the file.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

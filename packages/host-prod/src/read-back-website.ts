@@ -6,11 +6,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO } from "./model-ask";
+import { writeAtomic } from "./runner-orders";
 
 export type Seat = (a: { seat: string; system: string; task: string;
   actions: string[] }) => Promise<{ text: string }>;
 type Page = { en: string; ar: string };
-type Order = { intake?: { kind?: string }; client: string };
+type Added = { readBack?: { status?: string } | undefined;
+  clientQueue?: unknown };
+type Order = { intake?: { kind?: string; file?: string }; client: string;
+  amendments?: Amendment[] };
+type Amendment = { date: string; by: string; said: string;
+  changes: object[]; from?: string };
+/** Runs a write of the order file under its lock. */
+export type Under = <T>(fn: () => T) => Promise<T>;
 type Lib = {
   readBack: (o: Order, d: { ask: Seat }) => Promise<{ problems?: string[];
     order: Order; readBack: { status: string; summary: Page } }>;
@@ -29,28 +37,67 @@ function fileOf(dir: string, client: string): { file: string;
   return order.intake?.kind === "chat" ? { file, order } : null;
 }
 const write = (file: string, order: Order) =>
-  fs.writeFileSync(file, JSON.stringify(order, null, 2));
+  writeAtomic(file, JSON.stringify(order, null, 2));
 
-/** The page of the order file's read-back; null when the seat gives
- * none or the diff holds it; undefined for an order with no such file. */
-export async function websitePage(dir: string, client: string,
-  seat: Seat | null): Promise<Page | null | undefined> {
+/** The order's brief takes what its client corrected, as an amendment in
+ * their own words, each one once; the seat restates every amendment. */
+function amend(order: Order, client: string, said: string[], at: string):
+Order {
+  const had = order.amendments ?? [];
+  const done = had.filter((a) => a.from === "read-back").length;
+  if (said.length <= done) return order;
+  return { ...order, amendments: [...had, ...said.slice(done).map((x) => ({
+    date: at.slice(0, 10), by: client, said: x, changes: [],
+    from: "read-back" }))] };
+}
+
+/** What the page of a website order is made from, besides what the client
+ * corrected; undefined for an order with no file on a signed chat. */
+export function websiteInputs(dir: string, client: string) {
   const f = fileOf(dir, client);
-  if (!f) return undefined;
-  if (!seat) return null;
-  const r = await (await lib()).readBack(f.order, { ask: seat });
-  if (r.problems) return null;
-  write(f.file, r.order);
+  return f && { intake: f.order.intake, said: f.order.amendments ?? [] };
+}
+
+/** The page of the order file's read-back; null when no seat may be
+ * asked, { refused } when the one asked gave none that stands; undefined
+ * for an order with no such file. */
+export async function websitePage(w: { dir: string; client: string;
+  seat: Seat | null; corrections: string[]; at: string; under: Under }):
+Promise<Page | null | { refused: string } | undefined> {
+  const order = await w.under(() => {
+    const f = fileOf(w.dir, w.client);
+    if (!f) return undefined;
+    const next = amend(f.order, w.client, w.corrections, w.at);
+    if (next !== f.order) write(f.file, next);
+    return next;
+  });
+  if (!order) return undefined;
+  if (!w.seat) return null;
+  const r = await (await lib()).readBack(order, { ask: w.seat });
+  if (r.problems) return { refused: r.problems.join("; ") };
+  // the seat takes long: what was put on the file meanwhile (a payment)
+  // stays, and only what the read-back adds is laid over it
+  await w.under(() => {
+    const now = fileOf(w.dir, w.client)!;
+    const { readBack, clientQueue } = r.order as Order & Added;
+    const next: Order & Added = { ...now.order, readBack,
+      ...(clientQueue ? { clientQueue } : {}) };
+    write(now.file, next);
+  });
   return r.readBack.status === "awaiting-client" ? r.readBack.summary
-    : null;
+    : { refused: "the page disagrees with the signed brief" };
 }
 
 /** The client's own reply, already read as a confirming word. */
-export async function websiteConfirm(dir: string, client: string,
-  typed: string, by: string): Promise<void> {
-  const f = fileOf(dir, client);
-  if (!f) return;
-  const r = (await lib()).confirmReadBack(f.order, typed, by, () => true);
-  if (r.problems) throw new Error(`read-back: ${r.problems.join("; ")}`);
-  write(f.file, r.order);
+export function websiteConfirm(dir: string, client: string, typed: string,
+  by: string, under: Under): Promise<void> {
+  return lib().then((l) => under(() => {
+    const f = fileOf(dir, client);
+    // confirmed already: a step that failed after it comes through again
+    const had = (f?.order as Order & Added | undefined)?.readBack?.status;
+    if (!f || had === "confirmed") return;
+    const r = l.confirmReadBack(f.order, typed, by, () => true);
+    if (r.problems) throw new Error(`read-back: ${r.problems.join("; ")}`);
+    write(f.file, r.order);
+  }));
 }

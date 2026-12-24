@@ -164,6 +164,10 @@ const shape = {
   cd: MarketingCdVerdict.optional(),
   outcome: z.enum(["pass", "fail"]),
   at: Timestamp,
+  /** A site page judged beside the sector's own references, those
+   * bar-compare shows (LEDGER 5af), not the whole list: at least three;
+   * one with no picture is named in `notSeen` and does not decide. */
+  basis: z.literal("bar").optional(),
 };
 type Shape = z.infer<z.ZodObject<typeof shape>>;
 
@@ -195,6 +199,16 @@ export function marketingVisualLiveProblems(v: Shape): string[] {
   return out;
 }
 
+/** The fewest of the sector's references a page is judged beside. */
+export const MARKETING_BAR_LEAST = 3;
+const barProblems = (v: Pick<Shape, "kind" | "basis" | "references">) =>
+  v.basis === undefined ? []
+    : [...(v.kind === "page" ? [] : ["only a site page is judged beside "
+      + "the sector's references"]),
+    ...(v.references.length >= MARKETING_BAR_LEAST ? [] : ["a page is "
+      + `judged beside at least ${MARKETING_BAR_LEAST} of the sector's `
+      + `references; this verdict has ${v.references.length}`])];
+
 /** Why a verdict's figures do not follow from its scores; []. */
 export function marketingVisualFigureProblems(v: Shape): string[] {
   const c = marketingFloorCompare(v.ours, v.references.map((r) => r.scores),
@@ -214,7 +228,8 @@ export function marketingVisualFigureProblems(v: Shape): string[] {
   const live = marketingVisualLiveProblems(v);
   out.push(...live);
   const pass = c.falls.length === 0 && af.length === 0
-    && v.notSeen.length === 0 && v.references.length > 0
+    && (v.basis === "bar" || v.notSeen.length === 0)
+    && v.references.length > 0 && barProblems(v).length === 0
     && v.liveGaps.length === 0 && live.length === 0
     && marketingCdGateProblems(v).length === 0;
   if (v.outcome !== (pass ? "pass" : "fail")) out.push("the outcome does "
@@ -233,7 +248,9 @@ export function marketingVisualListProblems(v: Shape): string[] {
   const out: string[] = [];
   if (new Set(ids).size !== ids.length) out.push("a reference is listed "
     + "twice");
-  const odd = ids.filter((id) => !own.includes(id));
+  out.push(...barProblems(v));
+  const odd = v.basis === "bar" ? [] : ids.filter((id) =>
+    !own.includes(id));
   if (odd.length > 0) out.push(`not references of ${v.kind}: `
     + odd.join(", "));
   return out;
@@ -263,10 +280,12 @@ export const marketingVisualKey = (v: { kind: string; subject: string;
 /** Why a verdict does not cover the references that have pictures now:
  * each must be judged, each without pictures must be named not seen. */
 export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
-  | "references" | "notSeen" | "ours" | "aspects" | "arabic">,
+  | "references" | "notSeen" | "ours" | "aspects" | "arabic" | "basis">,
 evidence: MarketingVisualEvidence,
 unreachable?: readonly string[],
 scope?: { sector?: string | undefined; raw?: unknown }): string[] {
+  // the sector's references are not the filed list: their count decides
+  if (v.basis === "bar") return barProblems(v);
   const now = marketingVisualState(v.kind, evidence, unreachable, scope);
   const have = v.references.map((r) => r.id);
   const out: string[] = [...marketingCategoryProblems(v.kind, now.judge,
@@ -282,7 +301,8 @@ scope?: { sector?: string | undefined; raw?: unknown }): string[] {
 }
 
 type Row = Pick<Shape, "kind" | "subject" | "version" | "outcome"
-  | "references" | "notSeen" | "ours" | "aspects"> & { at?: string;
+  | "references" | "notSeen" | "ours" | "aspects" | "basis">
+  & { at?: string;
   cd?: { pass: boolean } | undefined };
 
 /** Why a piece may not be shown or delivered: no verdict that passed

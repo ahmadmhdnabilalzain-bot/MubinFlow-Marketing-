@@ -15,6 +15,7 @@ import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
+import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 
@@ -46,10 +47,13 @@ const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
   promptSha: sha(prompt), ...more });
 
 test('the writer gets the guides whole, the card and the facts', () => {
-  assert.deepEqual(screenIdsOf(card), ids);
+  assert.deepEqual(screenIdsOf(card, ownOrder()), ids);
   const t = writeTask(card, brief, ['the lead']);
+  // the guides travel in the cached system text, whole, once
+  const sent = guidesText(GUIDES, {});
   for (const g of GUIDES) {
-    assert.ok(t.includes(fs.readFileSync(path.join(ROOT, g), 'utf8')), g);
+    const whole = fs.readFileSync(path.join(ROOT, g), 'utf8').trim();
+    assert.ok(sent.includes(whole), g);
   }
   for (const s of [card.headline, card.lead, card.firstScreen,
     'Book a demo', 'Reference 3', 'faults of the last attempt: the lead']) {
@@ -64,9 +68,9 @@ test('code holds a written prompt to the facts and the guides', () => {
   const bad = (more, why) => assert.match(promptFaults({ ...answer(),
     ...more }, brief).join(), why);
   bad({ followed: ['a line no guide holds at all'] }, /quote at least/);
-  bad({ crops: [] }, /no close crop/);
-  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 1, 1] })) },
-    /no close crop/);
+  bad({ crops: [] }, /no nearly whole view/);
+  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5] })) },
+    /no nearly whole view/);
   bad({ prompt: answer().prompt.replace(card.headline, 'Monay') },
     /not quoted exactly/);
 });
@@ -123,7 +127,9 @@ async function run(reads, more = {}) {
     } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
-    { out, order: {}, opts, facts }, d);
+    // our own order: its wordmark says so, so our screens are known
+    { out, order: { brand: { logo: {
+      file: 'mubinflow-wordmark-paper.svg' } } }, opts, facts }, d);
   return { row, sent, asked, read, dir: path.join(out, card.id) };
 }
 
@@ -177,8 +183,7 @@ test('a card with no plan call is held before any call', async () => {
 test('a writer\'s call id is filed on each of its cards', async () => {
   const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
     .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
-      .map((f) => [f, f === 'suits' ? 'film' : f === 'from' ? 'kpr: a'
-        : MOVES]))) }) });
+      .map((f) => [f, f === 'suits' ? 'film' : MOVES]))) }) });
   const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
     'mubinflow-ae-site', 'order.json'), 'utf8'));
   const cwd = process.cwd();

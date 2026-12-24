@@ -8,6 +8,8 @@ import {
   marketingToolHost, type FinishJobs,
 } from "@payroll/marketing/marketing";
 import type { MarketingStep } from "@payroll/engine/marketing";
+import { flowFilmReader } from "../../host-prod/src/flow-film";
+import { FILMS } from "./flow-films";
 import { fakeViewer } from "../../marketing/tests/marketing/media-fake";
 import {
   CLIENT, PERIOD, m2aRig, storeDoc,
@@ -72,7 +74,9 @@ export async function finishRig(work: string, jobs?: FinishJobs) {
     classifier: marketingScriptedClassifier(() => undefined) });
   const attempts = marketingStoreMakeAttempts(ports.store);
   const runner = finishRunner({ files: ports.files, work });
-  const tools = marketingToolHost(ports, flagger, { make: { attempts },
+  const film = flowFilmReader(() => FILMS);
+  const tools = marketingToolHost(ports, flagger, { make: { attempts,
+    film },
     finish: { runner, ...(jobs ? { jobs } : {}) } });
   async function run(agent: string, artifact: string) {
     const step = { kind: "start", artifact, version: 1, period: PERIOD,

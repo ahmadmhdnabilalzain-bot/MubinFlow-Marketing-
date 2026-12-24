@@ -14,6 +14,8 @@ import { BAR } from './sector-bar-step.mjs';
 import { tileBrief } from './site-build/blocks/shots.mjs';
 import { wantedTiles } from './tile-pictures.mjs';
 import { conceptOf } from './concept-of.mjs';
+import { ENDPOINT } from './preview-image.mjs';
+import { secondReading } from './prompt-write.mjs';
 import { FIRST_MODEL, PICTURE_MODELS } from './picture-models.mjs';
 import { remakeRefs, remakeTask } from './picture-remake.mjs';
 import fs from 'node:fs';
@@ -77,6 +79,15 @@ export const GAPS = {
 const SYSTEM = 'You write one image prompt for a picture model. Answer '
   + 'with the prompt alone: plain text, English only, no title, no code '
   + 'fence, no claim of compliance or certification.';
+
+/** The words that are paid for: the draft read a second time against
+ * the maker's pages, and its record filed for the gateway (5bq). */
+async function reviewed(draft, planId, brief, ask, model) {
+  const got = await secondReading({ ask, prompt: draft, brief,
+    writerCallId: planId, maker: model ?? ENDPOINT });
+  if (!got.prompt) throw new Error(got.faults.join('; '));
+  return got.prompt;
+}
 
 /** One picture maker. `deps`: { live, ask, image, jobsRoot } (a test's
  * stand-ins replace the real seams). */
@@ -144,11 +155,14 @@ function pictureMaker(step, deps) {
       `${id}-${q.step}`),
     { config: deps.loop, render: async ({ plan, stage, planId }) => {
       // the gateway refuses a render that names no plan call (4tz)
-      const prompt = promptOf(plan);
-      const pic = await paid.render([id, stage, prompt, ctx.model,
-        refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, () => meter(
-        () => image({ prompt, refs, planId, model: ctx.model }),
-        `${id}-render-${stage}`)));
+      const draft = promptOf(plan);
+      const pic = await paid.render([id, stage, draft, ctx.model,
+        refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, async () => {
+        const prompt = await reviewed(draft, planId, asked, (q) => meter(
+          () => ask(q), `${id}-reading-${stage}`), ctx.model);
+        return meter(() => image({ prompt, refs, planId,
+          model: ctx.model }), `${id}-render-${stage}`);
+      }));
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,

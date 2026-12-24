@@ -3,7 +3,8 @@
  "version": 1,
  "products": [
   "Insurance Brokers",
-  "Marketing"
+  "Marketing",
+  "Projects"
  ],
  "facts": [
   {
@@ -1010,244 +1011,971 @@
   {
    "id": "f87-my02yyo0",
    "area": "difference",
+   "product": "Insurance Brokers",
    "say": "One complete system built for insurance brokers, instead of a separate quotation system, CRM and ERP that are not linked",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zd/4zf"
    },
-   "product": "Insurance Brokers"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f88-my02yyo0",
    "area": "buyer",
+   "product": "Marketing",
    "say": "A UAE company of any sector that would otherwise need a full marketing team",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f89-my02yyo0",
    "area": "today",
+   "product": "Marketing",
    "say": "A company's marketing needs a full team of its own",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f90-my02yyo0",
    "area": "cost",
+   "product": "Marketing",
    "say": "A full marketing team to build and keep",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f91-my02yyo0",
    "area": "difference",
+   "product": "Marketing",
    "say": "One marketing manager is enough, instead of a full marketing team in the company",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f92-my02yyo0",
    "area": "difference",
+   "product": "Marketing",
    "say": "A company of any sector uses it directly",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f93-my02yyo0",
    "area": "not-yet",
+   "product": "Marketing",
    "say": "Say the need for a team, never a promise about anyone's job",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f94-my02yyo0",
    "area": "not-yet",
+   "product": "Marketing",
    "say": "Never sell it by a demo: a company opens it and uses it",
-   "at": "2026-12-23T12:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "LEDGER 4zg"
    },
-   "product": "Marketing"
+   "at": "2026-12-23T12:00:00.000Z"
   },
   {
    "id": "f87-mxzs95s0",
    "area": "business",
+   "key": "org.name",
    "say": "QuotesDone Technologies",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.name"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f88-mxzs95s0",
    "area": "business",
+   "key": "org.url",
    "say": "https://quotesdone-technologies.ae/",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.url"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f89-mxzs95s0",
    "area": "business",
+   "key": "org.founder",
    "say": "Ahmad Alzain",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.founder"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f90-mxzs95s0",
    "area": "business",
+   "key": "org.founder-ar",
    "say": "أحمد الزين",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.founder-ar"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f91-mxzs95s0",
    "area": "business",
+   "key": "org.founder-title",
    "say": "Founder, QuotesDone Technologies",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.founder-title"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f92-mxzs95s0",
    "area": "business",
+   "key": "org.founding-date",
    "say": "2026-06-25",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.founding-date"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f93-mxzs95s0",
    "area": "business",
+   "key": "org.licence",
    "say": "1633275",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.licence"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f94-mxzs95s0",
    "area": "business",
+   "key": "org.form",
    "say": "Sole Establishment in Dubai, licensed by the Dubai Department of Economy and Tourism",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.form"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f95-mxzs95s0",
    "area": "business",
+   "key": "org.locality",
    "say": "Dubai",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.locality"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f96-mxzs95s0",
    "area": "business",
+   "key": "org.logo",
    "say": "https://quotesdone-technologies.ae/apple-touch-icon.png",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.logo"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f97-mxzs95s0",
    "area": "business",
+   "key": "org.same-as",
    "say": "https://www.instagram.com/quotesdone.technologies https://www.linkedin.com/company/quotesdone/ https://www.tiktok.com/@quotesdone.technologies https://youtube.com/@quotesdone.technologies https://www.facebook.com/share/1Bm84ttJGy/",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.same-as"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f98-mxzs95s0",
    "area": "business",
+   "key": "founder-background",
    "say": "Ahmad Alzain founded QuotesDone Technologies and leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in the UAE and the wider Middle East in systems engineering, technical sales and procurement.",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "founder-background"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f99-mxzs95s0",
    "area": "business",
+   "key": "org.brand-of",
    "say": "MubinFlow is a software product that belongs to QuotesDone Technologies; it is not a separate company.",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "the owner, 23 December 2026"
    },
-   "key": "org.brand-of"
+   "at": "2026-12-23T07:00:00.000Z"
   },
   {
    "id": "f108-mxzs95s0",
    "area": "business",
+   "key": "org.founder-page",
    "say": "https://quotesdone-technologies.ae/company/",
-   "at": "2026-12-23T07:00:00.000Z",
    "source": {
     "kind": "link",
     "ref": "https://quotesdone-technologies.ae/company/"
    },
-   "key": "org.founder-page"
+   "at": "2026-12-23T07:00:00.000Z"
+  },
+  {
+   "id": "f109-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "MubinFlow - Projects is one live record of a building project: drawings, approvals, site, quality, people and money in one place, from design to handover.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "the promise",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f110-my0sow00",
+   "area": "buyer",
+   "product": "Projects",
+   "say": "Developers and consultants in the UAE building a project; the main contractor works on the same record.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "the promise",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f111-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "The developer sees the full picture: progress, days to handover and what holds it up, departures from the specification, authority inspections, contracts, variation prices and payment claims.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "three views",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f112-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "The consultant has a review desk that keeps the clock: drawings, samples and method statements in one queue with due dates, marked, decided, signed and stamped.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "three views",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f113-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "The main contractor has one place to submit and record: submissions, revisions, daily reports, labour, deliveries and permits to work; own costs are seen by no other party.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "three views",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f114-my0sow00",
+   "area": "difference",
+   "product": "Projects",
+   "say": "Specified against submitted, clause by clause; a clock on every decision, held by one company; every screen in English and Arabic.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "three views",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f115-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "It runs from design through tender and construction to handover, and records who fixed each thing and when.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "stages",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f116-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "Rights follow the company, the role and the project.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "the right eyes only",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f117-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "Drawings and submittals are submitted, reviewed, decided, signed and stamped, with the register holding concept to as-built.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "what it does",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f118-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "Authority approvals are tracked emirate by emirate: which is needed, who obtains it, where it stands and when it expires.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "what it does",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f119-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "Site progress from the programme, quality and safety checks, meetings, letters, contracts, money and supply sit in the same record.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "what it does",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f120-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "It starts with a walkthrough as developer, consultant and contractor on an example project; then the client’s own copy, set up and the team trained.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "how we start",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f121-my0sow00",
+   "area": "product",
+   "product": "Projects",
+   "say": "Each client has its own copy on its own installation, hosted in the UAE with a provider agreed with the buyer.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "IT",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f122-my0sow00",
+   "area": "brand",
+   "product": "Projects",
+   "say": "The product itself is ink-black and white with one warm yellow accent; the building shown is a mid-rise concrete tower under construction in warm evening light.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "look",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f123-my0sow00",
+   "area": "not-yet",
+   "product": "Projects",
+   "say": "Name no project, company, person or figure from the specification’s screens: they hold invented example data.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "source",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f124-my0sow00",
+   "area": "not-yet",
+   "product": "Projects",
+   "say": "No claim of compliance, certification or regulator acceptance, and never that an authority approves or works with us.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "source",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f125-my0sow00",
+   "area": "link",
+   "product": "Projects",
+   "say": "Source of the Projects screens: the owner’s product specification (ten pages, a PDF, not committed); its screens hold invented example data.",
+   "source": {
+    "kind": "brief",
+    "ref": "docs/briefs/site-v3-client/projects.md",
+    "page": "source",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f126-my0sow00",
+   "area": "refusal",
+   "say": "No product carries \"live\" or \"coming soon\".",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 5bk",
+    "seat": "account-manager",
+    "words": "the brief is fine. just i think there is no point of mentioning \"live\" on an app since we are mentioning only ready productions. earlier we mentioned that word cause we had some apps as \"coming soon\" which is not applicable anymore"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f127-my0sow00",
+   "area": "answer",
+   "product": "Projects",
+   "say": "Projects leads to the contact form.",
+   "source": {
+    "kind": "owner",
+    "ref": "LEDGER 5bo",
+    "seat": "account-manager",
+    "words": "the projects product also lead to contact form"
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f128-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - Projects Management: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f129-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - Legal: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f130-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - F&B: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f131-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - Event Management: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f132-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - Facilities Management: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f133-mxwidc00",
+   "area": "not-yet",
+   "say": "Do not show MubinFlow - Factories: the client took it out.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 11 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i have an idea. lets remove all coming soon products and keep only the live ones"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f134-mxv2xhc0",
+   "area": "brand",
+   "key": "brand-tone",
+   "say": "brand tone: A big, ambitious, international technology company: the most advanced in its field. Never the voice of a small-business tool.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 2 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "MubinFlow (mubinflow.ae) is a massive, multi-sector software and technology company, the most advanced in its field, building complete systems for every sector (insurance brokers live; marketing next; six more sectors coming). It must read as an international tech leader, never as a small-business tool. Owner, on the last five concepts: \"in terms of the text ... trash, absolute trash. ... we are a software solution company that is literally doing everything for different sectors. ... This is literally the strongest, most advanced tech company in the world ... if I open a new session that does not know anything about my repo ... it will come with better options than this.\" And: \"the vision should be always really big and ambition. every client would like to have the best thing.\""
+   },
+   "at": "2026-12-20T00:00:00.000Z",
+   "replacedBy": "f158-my1g814n"
+  },
+  {
+   "id": "f135-my0sow00",
+   "area": "brand",
+   "say": "brand guidelines: No product carries a readiness mark: no \"live\" and no \"coming soon\", in the brief, copy, cards or page; a product that is named is ready. \"Live\" may stay where it means something else, such as a record that updates as people work or the go-live step of a set-up; where a reader could take it for a status, reword it (\"one shared record\"). The site shows three products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price and no roadmap (LEDGER 4ya, 5bi, 5bk).",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 14 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "the brief is fine. just i think there is no point of mentioning \"live\" on an app since we are mentioning only ready productions. earlier we mentioned that word cause we had some apps as \"coming soon\" which is not applicable anymore"
+   },
+   "products": [
+    "Insurance Brokers",
+    "Marketing",
+    "Projects"
+   ],
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f136-mxv2xhc0",
+   "area": "brand",
+   "key": "brand-logo",
+   "say": "brand logo: All products share the one official MubinFlow logo; the product name after the dash is the only difference.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 4 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "all apps are labeled this way: MubinFlow - Insurance Brokers, MubinFlow - Marketing, MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. they all share the same logo. the extension after the dash is difference. all those apps will be tailored systems that will be sold for related companies. only the marketing app is what lives on our website. the rest are directed to contact page for demo booking or any inquiry."
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f137-mxv2xhc0",
+   "area": "answer",
+   "key": "service-Contact for a demo or inquiry, product preselected,",
+   "say": "service Contact for a demo or inquiry, product preselected, for every product except MubinFlow - Marketing (no sign-up, price or start): add service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 4 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "all apps are labeled this way: MubinFlow - Insurance Brokers, MubinFlow - Marketing, MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories. they all share the same logo. the extension after the dash is difference. all those apps will be tailored systems that will be sold for related companies. only the marketing app is what lives on our website. the rest are directed to contact page for demo booking or any inquiry."
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f138-mxv2xhc0",
+   "area": "answer",
+   "key": "service-MubinFlow - Marketing Start opens our client app (si",
+   "say": "service MubinFlow - Marketing Start opens our client app (sign-in and start), not Contact: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 5 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "marketing app should launch soon so keep it \"live\" and its linked to the app you are building now"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f139-mxv2xhc0",
+   "area": "answer",
+   "key": "page-Products",
+   "say": "page Products: add page",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 6 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f140-mxv2xhc0",
+   "area": "answer",
+   "key": "page-MubinFlow - Insurance Brokers (product page)",
+   "say": "page MubinFlow - Insurance Brokers (product page): add page",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 6 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f141-mxv2xhc0",
+   "area": "answer",
+   "key": "page-MubinFlow - Marketing (own page, Live, Start opens our",
+   "say": "page MubinFlow - Marketing (own page, Live, Start opens our client app): add page",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 6 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "pages should have products and all apps should be there except the marketing since its treated differently. and within it there is a detailed explanation that is written professionally about every product. (Products section: the seven tailored products, each with its own detailed, professionally written page reached from it, each leading to Contact with the product preselected; MubinFlow - Marketing keeps its own treatment.)"
+   },
+   "at": "2026-12-20T00:00:00.000Z",
+   "removedAt": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f142-mxv2xhc0",
+   "area": "answer",
+   "key": "service-All site copy is rewritten and upgraded by the copy",
+   "say": "service All site copy is rewritten and upgraded by the copy agents, never carried over; Privacy and Terms keep their legal substance but are re-edited: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 7 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "for content written, the agents should upgrade."
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f143-mxv2xhc0",
+   "area": "answer",
+   "key": "service-Product pages: our copy team writes every product pa",
+   "say": "service Product pages: our copy team writes every product page; facts come only from the filed order materials (the MubinFlow product repository, project.management and the factories repository), with names stripped. This closes the open item product-text (LEDGER 4te, 4tf, 4tg, 4th): change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 8 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f144-mxv2xhc0",
+   "area": "answer",
+   "key": "service-Privacy and Terms: re-edited for language only, keep",
+   "say": "service Privacy and Terms: re-edited for language only, keeping their legal substance; the owner is the managing director; nothing is drafted beyond the existing substance. This closes the open item legal-text (LEDGER 4te): change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 8 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f145-mxv2xhc0",
+   "area": "answer",
+   "key": "service-Benchmark: horizonx.so is the website bar and the ma",
+   "say": "service Benchmark: horizonx.so is the website bar and the main aspirational benchmark, not only a taste reference (LEDGER 4tl): add service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 8 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "project management is half way built; factories almost built; \"its live of course\" (Insurance Brokers); \"for content written, the agents should upgrade.\"; \"for websites to me horizonx has the strongest library and kits and models\" (LEDGER 4te, 4tf, 4tg, 4th, 4tl)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f146-mxv2xhc0",
+   "area": "answer",
+   "key": "service-Every product is an all-in-one system for its sector",
+   "say": "service Every product is an all-in-one system for its sector, never described as only CRM or ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools. Efficiency and leaner staffing are what the system makes possible, never a promised result or a figure (LEDGER 4tm): change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 9 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "but those apps are not just erp and crm. they go beyond that and they significantly smoothen companies' workflow and reporting and could lead into higher efficiency and possibility of less staff and they integrate with AI and relative tools. so my apps cover every aspect that a company would require. its like an all in one solution that will cover all their needs. (LEDGER 4tm; the word for the integration follows 4kl: smart)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f147-mxv2xhc0",
+   "area": "answer",
+   "key": "service-The word AI: a product page may say AI (and its Arab",
+   "say": "service The word AI: a product page may say AI (and its Arabic) only where it states that the product integrates with AI tools; everywhere else on the site the word is smart, and AI never describes our agency's own work to clients (LEDGER 4to, 4kl): change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 10 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "about the AI its fine for that purpose (LEDGER 4to: a product page may say AI where it states that the product integrates with AI tools; everywhere else smart stays, 4kl)"
+   },
+   "at": "2026-12-20T00:00:00.000Z"
+  },
+  {
+   "id": "f148-mxwidc00",
+   "area": "answer",
+   "say": "service What MubinFlow is (brand definition, sectorWords and competitive position): MubinFlow is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs. MubinFlow - Marketing covers everything a company's marketing needs; MubinFlow - Insurance Brokers covers everything an insurance brokerage needs.",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "products": [
+    "Insurance Brokers",
+    "Marketing"
+   ],
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f149-mxwidc00",
+   "area": "answer",
+   "say": "service Actions: MubinFlow - Insurance Brokers goes to a contact form (demo or inquiry); MubinFlow - Marketing goes straight into the client app, where prices are seen; no prices appear anywhere on the site: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "products": [
+    "Insurance Brokers",
+    "Marketing"
+   ],
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f150-mxwidc00",
+   "area": "answer",
+   "key": "page-Vision (a section of About): We aim to be the strongest",
+   "say": "page Vision (a section of About): We aim to be the strongest and most advanced software solution provider in the region. It states an aim, never a claim of fact: add page",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f151-mxwidc00",
+   "area": "answer",
+   "key": "service-Customers: UAE businesses of every company size; no",
+   "say": "service Customers: UAE businesses of every company size; no wording that narrows MubinFlow to small businesses: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f152-mxwidc00",
+   "area": "answer",
+   "key": "service-The word AI (replaces Amendment 10): smart leads; AI",
+   "say": "service The word AI (replaces Amendment 10): smart leads; AI appears only where it is accurate and in context, never in the headline idea or as the emphasis of a page or concept: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f153-mxwidc00",
+   "area": "answer",
+   "key": "service-Competitors for the creative director's sector study",
+   "say": "service Competitors for the creative director's sector study: horizonx.so is a benchmark for scrolling and UI only, not a rival; direct rivals are large multi-solution software companies: Odoo (named by the owner), and for the owner to confirm Zoho, Microsoft Dynamics 365 and Salesforce; rivals are never named on the site: change service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f154-mxwidc00",
+   "area": "answer",
+   "key": "service-Look, tone, pages, Privacy, Terms and footer stay as",
+   "say": "service Look, tone, pages, Privacy, Terms and footer stay as they are: keep service",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 12 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)"
+   },
+   "at": "2026-12-21T00:00:00.000Z"
+  },
+  {
+   "id": "f155-my0sow00",
+   "area": "answer",
+   "key": "page-Projects",
+   "say": "page Projects: add page",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 13 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i am adding one more product to it. I have attached a reference so the agents know everything about the product."
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f156-my0sow00",
+   "area": "answer",
+   "key": "service-Actions: MubinFlow - Projects",
+   "say": "service Actions: MubinFlow - Projects: Book a walkthrough, by the site form with Projects already chosen; no price is shown",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 13 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "i am adding one more product to it. I have attached a reference so the agents know everything about the product."
+   },
+   "at": "2026-12-24T00:00:00.000Z"
+  },
+  {
+   "id": "f157-my1g814n",
+   "area": "brand",
+   "key": "colours",
+   "say": "Brand colours: 10151C, 232B36, F4F6F8, 434C59, 5B6471, AEB7C4, F7C948",
+   "source": {
+    "kind": "form",
+    "ref": "the signed intake of order mubinflow-ae-site",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T10:58:44.279Z"
+  },
+  {
+   "id": "f158-my1g814n",
+   "area": "brand",
+   "key": "brand-tone",
+   "say": "Brand tone: Ultra-luxury and minimal, calm modern motion, never loud; offer clear in seconds. Never pure white.",
+   "source": {
+    "kind": "form",
+    "ref": "the signed intake of order mubinflow-ae-site",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T10:58:44.279Z"
+  },
+  {
+   "id": "f159-my1g814n",
+   "area": "link",
+   "say": "Source material (insurance-brokers): docs/broker/brochure/brochure2.html",
+   "source": {
+    "kind": "link",
+    "ref": "material ib-brochure of order mubinflow-ae-site",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T10:58:44.279Z"
+  },
+  {
+   "id": "f160-my1g814n",
+   "area": "link",
+   "say": "Source material (insurance-brokers): docs/broker/VOCABULARY.md",
+   "source": {
+    "kind": "link",
+    "ref": "material ib-vocabulary of order mubinflow-ae-site",
+    "seat": "client-onboarding"
+   },
+   "at": "2026-12-24T10:58:44.279Z"
+  },
+  {
+   "id": "f161-my0sow00",
+   "area": "answer",
+   "say": "opening arrival: 2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 15 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+   },
+   "key": "opening-arrival"
+  },
+  {
+   "id": "f162-my0sow00",
+   "area": "answer",
+   "say": "opening pointer: 1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 15 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+   },
+   "key": "opening-pointer"
+  },
+  {
+   "id": "f163-my0sow00",
+   "area": "answer",
+   "say": "opening hover-focus: 3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 15 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+   },
+   "key": "opening-hover-focus"
+  },
+  {
+   "id": "f164-my0sow00",
+   "area": "answer",
+   "say": "opening press: I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 15 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+   },
+   "key": "opening-press"
   }
  ],
  "documents": [
@@ -1285,5 +2013,33 @@
    }
   }
  ],
- "approved": []
+ "approved": [
+  {
+   "id": "website/mubinflow-ae-site/pick",
+   "service": "website",
+   "order": "mubinflow-ae-site",
+   "say": "Website concept card-b-1; they said: yea concept 1 is good and we can proceed. and as a note that you need to check since this is also testing the system, confirm that the agents didnt break any role while designing these.",
+   "kind": "chosen",
+   "seat": "account-manager",
+   "at": "2026-12-24T10:47:11.414Z"
+  },
+  {
+   "id": "app-look/INT-mubinflow-app-look/app-pick",
+   "service": "website",
+   "order": "INT-mubinflow-app-look",
+   "say": "app-pick: b; they said: option B is good.",
+   "kind": "chosen",
+   "seat": "account-manager",
+   "at": "2026-12-23T11:51:29.501Z"
+  },
+  {
+   "id": "website/mubinflow-ae-site/brief-11",
+   "service": "website",
+   "order": "mubinflow-ae-site",
+   "say": "The website brief, version 11 (LEDGER 5bo); they said: brief confirmed",
+   "kind": "approved",
+   "seat": "account-manager",
+   "at": "2026-12-24T00:00:00.000Z"
+  }
+ ]
 }

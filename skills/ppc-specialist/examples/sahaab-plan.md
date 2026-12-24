@@ -177,6 +177,6 @@
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `graphic-designer` | Make Arabic and English creatives | 2027-01-08 |
+| `graphic-designer` | Make creatives in the chosen languages | 2027-01-08 |
 | `copywriter` | Write ads from the offer and claims | 2027-01-08 |
 | `marketing-analyst` | Build the tracking items | 2027-01-10 |

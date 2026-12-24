@@ -1,6 +1,7 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
+import { pageFacts } from './site-product-page.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
@@ -26,13 +27,16 @@ import {
 } from './site-copy-page.mjs';
 import { wants } from './scope-languages.mjs';
 
-async function writePage(ctx, f, name) {
+export async function writePage(ctx, f, name, englishOnlyNow = false) {
   const step = stepOf(name);
-  const spec = { role: ROLE, system: RULES, facts: f };
+  // answers kept before pages had their own facts are still found (`was`)
+  const { productFacts: _own, ...was } = f;
+  const spec = { role: ROLE, system: RULES, facts: pageFacts(f, name), was };
   if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
   const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
     task: englishTask(name, f) }, englishFaults(name, f));
-  if (!wants(f, 'ar')) return { name, en };
+  // pages written in turn are English; Arabic waits its own gate
+  if (englishOnlyNow || !wants(f, 'ar')) return { name, en };
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
     task: arabicTask(name, en, f) }, arabicFaults(f, name,
     { ...en, arabicHeadline: f.concept.headline.ar }));
@@ -145,14 +149,21 @@ export function framed(order, f, body, changes, extra = []) {
     + `copy, ${said(f)}.` + formChoices(f) }] }, body };
 }
 
-export async function websiteCopy(order, given, seats) {
-  const ctx = { ...seats, gateRecords: new Set() };
+/** The facts every page is written from. One maker of them, so a page
+ * written in turn is the same call as in the whole run, and is kept. */
+export async function copyFacts(ctx, order, given) {
   // a line the concept lacks is refused before any seat is paid
   const concept = conceptOf(order);
   englishOfScreen(concept);
   const f = { ...given, concept: { ...given.concept, headline:
     { ...given.concept.headline, ...(wants(given, 'ar')
       ? { ar: await headlineAr(ctx, given) } : {}) } } };
+  return { concept, f };
+}
+
+export async function websiteCopy(order, given, seats) {
+  const ctx = { ...seats, gateRecords: new Set() };
+  const { concept, f } = await copyFacts(ctx, order, given);
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
   const wanted = f.pages.filter((p) => !missingLegal(f, p));

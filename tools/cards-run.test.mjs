@@ -22,18 +22,20 @@ test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
   const o = ownOrder();
   const r = await runCards(o, d(o));
   assert.equal(r.status, 'ready');
-  assert.equal(r.rounds, 1);
+  // one seat loses a card and writes once more (4uc); a typed name is
+  // filled by code and a twin goes back, neither is a refusal (5br)
+  assert.equal(r.rounds, 2);
   assert.equal(r.kept.length, 6);
   assert.equal(r.shown.length, 5);
   assert.ok(r.spare && !r.shown.includes(r.spare));
   assert.equal(r.costUsd, 0);
-  assert.equal(r.drafted, 12);
+  assert.equal(r.drafted, 16);
   assert.ok(r.kept.every((k) => /MubinFlow - /.test(k.filled.idea)
     || /MubinFlow - /.test(k.filled.lead)), 'facts filled by code');
   assert.deepEqual(r.reasons, []);
 });
 
-test('fewer than five survive: drafting runs once more, then holds with '
+test('fewer than five survive: two remakes, then a matter for the team '
   + 'reasons', async () => {
   const o = ownOrder();
   let calls = 0;
@@ -42,22 +44,23 @@ test('fewer than five survive: drafting runs once more, then holds with '
       calls += 1;
       return { text: JSON.stringify({ cards: Array(4).fill({ idea: 'x',
         firstScreen: 'y', headline: 'z', lead: 'w', look: 'v', motion: MOVES,
-        suits: 'film', from: 'kpr: a',
+        suits: 'film',
         sectorPattern: 't' }) }), costUsd: 0, model: q.model };
     }
     return standInAsk(o)(q);
   };
   const r = await runCards(o, d(o, ask));
-  assert.equal(calls, 6, 'two rounds of three writers, no more');
-  assert.equal(r.rounds, 2);
+  assert.equal(calls, 9, 'the writing and two remakes, no more');
+  assert.equal(r.rounds, 3);
+  assert.match(r.reasons[0], /matter for the team/);
+  assert.ok(r.gateDropped.every((x) => x.draft.headline), 'drafts kept');
   assert.equal(r.status, 'held');
   assert.deepEqual(r.shown, []);
-  assert.match(r.reasons[0], /0 of 24 cards survived; 5 are needed/);
+  assert.match(r.reasons[0], /0 of 36 cards survived; 5 are needed/);
   assert.ok(r.reasons.length > 1);
 });
 
-test('one writer failing in round one: five still stand, no second '
-  + 'round', async () => {
+test('a writer failing in round one is asked once more with why', async () => {
   const o = ownOrder();
   let first = true;
   const ask = async (q) => {
@@ -69,10 +72,9 @@ test('one writer failing in round one: five still stand, no second '
   };
   const r = await runCards(o, d(o, ask));
   assert.ok(r.seats.some((s) => s.error === 'network'));
-  assert.equal(r.rounds, 1);
+  assert.equal(r.rounds, 2);
   assert.equal(r.status, 'ready');
-  assert.equal(r.kept.length, 5, 'five kept, no spare');
-  assert.equal(r.spare, null);
+  assert.ok(r.seats.some((s) => s.round === 2 && s.lens === 'brand-led'));
 });
 
 test('the same run serves another order', async () => {
@@ -82,12 +84,21 @@ test('the same run serves another order', async () => {
   warnOver('the run\'s sheet', r.sheetBytes, 8192);
 });
 
-test('preflight lists every call and a worst case of two rounds', () => {
+test('preflight lists every call and a worst case of three rounds', () => {
   const p = preflight(ownOrder(), MODELS);
-  assert.equal(p.calls.length, 5);
-  assert.ok(p.oneRoundUsd > 0 && p.oneRoundUsd < 2);
+  // the five of the round, then the review (5br, 4ty)
+  assert.deepEqual(p.calls.slice(5).map((c) => c.call), [
+    'rule read (all cards)', 'rule read (changed)',
+    'rule read (last, whole)', 'corrections (writers)', 'score again']);
+  // sized as sent (call-cost): filed calls of this step carried 254,739
+  // tokens and cost 2.14 USD each, so a round is not under 2 USD
+  for (const c of p.calls.slice(0, 5)) {
+    assert.ok(c.tokens > 127_000 && c.tokens < 382_000, `${c.call}`);
+  }
+  assert.ok(Math.abs(p.oneRoundUsd - p.calls.reduce((n, c) => n + c.usd, 0))
+    < 1e-3);
   assert.equal(Math.round(p.worstCaseUsd * 1e3), Math.round(
-    p.oneRoundUsd * 2e3));
+    p.oneRoundUsd * 3e3));
 });
 
 const cli = (...a) => {
@@ -103,7 +114,7 @@ test('the command: preflight, rehearse (filed), and no paid run without '
   assert.match(cli('--preflight'), /"oneRoundUsd"/);
   const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cr-')),
     'r.json');
-  assert.match(cli('--rehearse', '--out', out), /^READY: 6 cards kept of 12/);
+  assert.match(cli('--rehearse', '--out', out), /^READY: 6 cards kept of 16/);
   const rec = JSON.parse(fs.readFileSync(out, 'utf8'));
   assert.equal(rec.mode, 'rehearsal');
   assert.equal(rec.costUsd, 0);

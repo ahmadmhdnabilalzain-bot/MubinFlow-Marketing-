@@ -307,7 +307,8 @@
   "make": [
    "craft",
    "taste",
-   "studies"
+   "studies",
+   "order-steps"
   ],
   "review": [
    "review-bar",
@@ -3228,6 +3229,18 @@
  ],
  "leftOut": [
   {
+   "match": "org/film-audits.json",
+   "why": "the list of studied films paid for: data a gate reads"
+  },
+  {
+   "match": "org/film-bar.json",
+   "why": "the bar a finished film is compared with: read by the flow"
+  },
+  {
+   "match": "org/own-modules.json",
+   "why": "the list of our own page parts: read by the design step"
+  },
+  {
    "match": "org/sector-bar.json",
    "why": "the list of sector references; its guides are pool files (5af)"
   },
@@ -3244,8 +3257,8 @@
    "why": "a copy of lines of pool files, checked by test"
   },
   {
-   "match": "org/own-modules.json",
-   "why": "the modules proven on earlier orders: a list the index reads"
+   "match": "org/step-needs.json",
+   "why": "what each step asks of a tool, read by tools/step-tools.mjs"
   },
   {
    "match": "org/actions.json",
@@ -3835,7 +3848,8 @@
   {
    "match": "skills/ecommerce",
    "services": [
-    "website"
+    "website",
+    "social-campaigns"
    ]
   },
   {
@@ -3953,7 +3967,8 @@
   },
   {
    "match": "skills/gulf-reader",
-   "services": "all"
+   "services": "all",
+   "segment": "review-bar"
   },
   {
    "match": "skills/higgsfield",
@@ -5206,6 +5221,13 @@
    "match": "docs/standards/quality-bar",
    "services": "all",
    "segment": "rules"
+  },
+  {
+   "match": "docs/standards/app-look",
+   "services": [
+    "website"
+   ],
+   "segment": "studies"
   },
   {
    "match": "docs/standards/app-design",

@@ -3,7 +3,7 @@
 // for work, and the runner port that turns every agent run into a unit
 // and waits for it. Several processes may serve one queue.
 import { randomUUID } from "node:crypto";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,6 +29,7 @@ import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { loggedAll } from "./error-log";
+import { PAIR } from "../../../tools/lib/claude-pair.mjs";
 import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
@@ -72,6 +73,8 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The profile study step of a content order (see `Work.study`). */
   study?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
+  /** A real host: a making or reviewing step needs the full search. */
+  strictSearch?: boolean;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
@@ -139,19 +142,30 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
+    strictSearch: d.strictSearch === true,
     services: storedServices(d.ports.store),
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;
-  const model = d.config.vendors.model;
   const tools = (u: { payload: unknown }) => {
     const run = (u.payload as { run?: RunOf } | null)?.run;
     return (run ? inner.forRun(run) : noRun) as never;
   };
-  return agentHandler(real, tools, () => ({ needs: [{
-    vendor: `anthropic:${model.name}`, keyId: "default", want: {
+  // each run is held against the limit of its own agent's model
+  return agentHandler(real, tools, (u) => ({ needs: [{
+    vendor: `anthropic:${modelOfAgent(d.config, u)}`, keyId: "default", want: {
       requests: RUN_PLAN.requests, "input-tokens": RUN_PLAN.inputTokens,
       "output-tokens": RUN_PLAN.outputTokens } }],
   costCeilingMicros: d.config.queue.runCeilingMicros }));
+}
+
+/** The model the agent of a run is seated on (org/runtime.json); the
+ * configured default where the roster names none. */
+function modelOfAgent(config: QueueDeps["config"], u: Unit): string {
+  const agent = (u.payload as { task?: { agent?: string } } | null)?.task
+    ?.agent ?? "";
+  const roster = JSON.parse(readFileSync(path.join(ROOT,
+    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
+  return roster.models[agent] ?? config.vendors.model.name;
 }
 
 /** Finishing on the queue: the host's runner joined to jobs the queue
@@ -192,8 +206,10 @@ export function buildQueue(d: QueueDeps) {
       background: d.config.queue.background }),
     /** The vendor limits and budgets the queue binds the kinds by. */
     init: async () => {
-      if (model.on) await setLimits(d.db, limitRowsFor(model.name,
-        model.tier));
+      if (model.on) {
+        await setLimits(d.db, PAIR.flatMap((m) =>
+          limitRowsFor(m, model.tier)));
+      }
       d.parts.on("queue", `${kinds.length} kinds; ${settings.leaseMs} ms `
         + "leases");
     } };

@@ -6,11 +6,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
-import { header } from './lib/genfilm-prepared-kit.mjs';
+import { header, keptRecord }
+  from './lib/genfilm-prepared-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
-import { RECORD } from './lib/social-genfilm-models.mjs';
 import { readMade, madeFile } from './lib/social-genfilm-prepared.mjs';
 import { shotUsd } from './lib/social-genfilm-price.mjs';
+import { RECORD } from './lib/social-genfilm-models.mjs';
 import { inOrderJob, partsPorts }
   from './lib/social-genfilm-parts-ports.mjs';
 import { usageContext } from './lib/usage.mjs';
@@ -19,10 +20,11 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rfp-'));
 const FILM = { ...SPOKEN, shots: SPOKEN.shots.map((s) => ({ ...s,
   seconds: 4 })) };
 
-async function make({ film = FILM, dir = tmp(), doors = {}, files } = {}) {
+async function make({ film = FILM, dir = tmp(), doors = {}, files,
+  record = keptRecord } = {}) {
   const log = [];
   const modelRecord = path.join(dir, 'record.json');
-  if (!fs.existsSync(modelRecord)) fs.copyFileSync(RECORD, modelRecord);
+  if (!fs.existsSync(modelRecord)) record(modelRecord);
   const d = { ...fakePorts(log), prepared: undefined, modelRecord,
     parts: partsDoors(log, { list: textList(dir), ...doors }) };
   const r = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
@@ -59,7 +61,9 @@ test('a pair verdict must name one of the two models', async () => {
   const list = textList(tmp());
   list.shotList[0].person = true;
   list.shotList[0].placement = 'left of the frame';
-  const first = await make({ doors: { list, verdict: () => (
+  // nothing kept backs this person's shot, so the pair is asked
+  const real = (file) => fs.copyFileSync(RECORD, file);
+  const first = await make({ record: real, doors: { list, verdict: () => (
     { pass: true, judged: 'holds', moreReal: 'the second one' }) } });
   assert.match(first.r.error, /names no model/);
   assert.equal(first.made().testTake[0].pass, undefined);

@@ -15,8 +15,10 @@ export const OMITTED = {
   // videos are made one by one from approved scripts; a revision only
   // follows a change; the campaign ideas are chosen on the month page
   social: ["video", "revise", "direction"],
-  logo: ["intake", "routes-more", "adjust", "fix", "revise",
-    "kit-gates", "approval"],
+  // the logo brief is sent and confirmed on the thread, and has no line
+  // of its own yet
+  logo: ["intake", "brief", "brief-approval", "routes-more", "adjust",
+    "fix", "revise", "kit-gates", "approval"],
   ads: ["running"],
 };
 

@@ -7,24 +7,16 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listFaults, standInFaults } from './lib/social-piece-faults.mjs';
+import { listFaults, standInHits } from './lib/social-piece-faults.mjs';
 import { buyerFaults, buyerReader } from './lib/social-buyer.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
 
-test('a stand-in object is refused in the picture brief', () => {
-  const brief = { languages: ['en'],
-      business: 'K', sector: 'software for brokers' };
-  const w = { picture: 'Three people and three identical folders',
-    design: { slides: [{ picture: 'A puzzle piece on the desk' }] } };
-  const got = standInFaults(w, brief).join();
-  assert.match(got, /folders/);
-  assert.match(got, /puzzle/);
-  assert.match(standInFaults({ picture: 'A rope that stands for the link' },
-    brief).join(), /stands for/);
-  assert.deepEqual(standInFaults({ picture: 'A desk with a monitor' },
-    brief), []);
-  assert.deepEqual(standInFaults({ picture: 'Folders on a shelf' },
-    { business: 'We print folders' }), []);
+test('a stand-in word is a note for the reader, not a fault (5br)', () => {
+  assert.match(standInHits('Three people and three identical folders. '
+    + 'A puzzle piece on the desk').join(), /folders.*puzzle/);
+  assert.match(standInHits('A rope that stands for the link').join(),
+    /stands for/);
+  assert.deepEqual(standInHits('A desk with a monitor'), []);
 });
 
 test('a list of the same features stands once in a piece', () => {
@@ -108,16 +100,16 @@ test('a repair under review carries the review, not the old scene',
       'Show one screen');
     assert.equal(got.design.copy.en.headline, 'Typed once.');
     assert.match(why.join(), /Show one screen/);
-    assert.match(why.join(), /stand-in/);
+    // the printouts are a note to the reader now, not a fault (5br)
+    assert.doesNotMatch(why.join(), /stand-in \(/);
     assert.match(why.join(), /Typed once\./);
     assert.doesNotMatch(why.join(), /Three people with paper/);
   });
 
-test('paper standing for a record is a stand-in too', () => {
-  assert.match(standInFaults({ picture: 'Each holds a copy of the client '
-    + 'file' }, {}).join(), /client file/);
-  assert.match(standInFaults({ picture: 'Three printouts in a row' }, {})
-    .join(), /printouts/);
+test('paper standing for a record is noted too', () => {
+  assert.match(standInHits('Each holds a copy of the client file').join(),
+    /client file/);
+  assert.match(standInHits('Three printouts in a row').join(), /printouts/);
 });
 
 test('shared words are no repeated list', () => {

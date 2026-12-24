@@ -103,7 +103,7 @@ skills/cro-specialist/library/examples/index.md	7	9369801513b3	-	0	Points to the
 skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md	102	e67bd0b25da2	d8c40d6a81e1	3	Run card sorts and tree tests to fix a menu.
 skills/cro-specialist/library/f5/channel-scent.md	104	21c1a52e5bb4	d1a6024a45a2	1	Match each ad channel to the first screen it lands on.
 skills/cro-specialist/library/f5/experiment-qa.md	77	f0ff228cc0b9	-	0	Inspect devices, consent and tracking before a test goes live.
-skills/cro-specialist/library/f5/feature-flags.md	98	bc0f990deea2	-	0	Use flags to split, expose, ramp and retire changes.
+skills/cro-specialist/library/f5/feature-flags.md	97	3de70bd1a025	-	0	Use flags to split, expose, ramp and retire changes.
 skills/cro-specialist/library/f5/first-click-and-five-second.md	79	cdae43b087df	-	0	Test first-screen clarity with simulated visitor runs before traffic.
 skills/cro-specialist/library/f5/growthbook-decisions-bandits-holdouts.md	137	662c0d349e15	-	0	Set stop rules, bandits and holdouts in GrowthBook.
 skills/cro-specialist/library/f5/growthbook-rollouts-and-ramps.md	98	244b7febfb7a	82e09ff835da	1	Ramp a fix with guardrails and handle stalled steps.

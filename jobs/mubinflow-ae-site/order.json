@@ -54,7 +54,8 @@
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",
-    "client-brief"
+    "client-brief",
+    "website-concept"
   ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -250,6 +251,63 @@
       "decidedBy": null,
       "costUsd": 0,
       "orderFileVersion": 1,
+      "fingerprints": {}
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "unknown",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-24T18:34:48.093+04:00",
+      "finished": "2026-12-24T18:34:48.093+04:00",
+      "costUsd": 1.413438,
+      "orderFileVersion": 1,
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-4.md",
+      "reviewFiles": [
+        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-4.md"
+      ],
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5",
+      "fingerprints": {
+        "docs/website-concept.json": "v2:08fecd48dd57ff9b27ca7db196bff913b548ee7e24521fea239131e32f22ebcb"
+      }
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "creative-director",
+      "done": true,
+      "started": "2026-12-24T18:41:17.574+04:00",
+      "finished": "2026-12-24T18:41:17.574+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "version": 36,
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-4.md",
+      "reviewFiles": [
+        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-4.md"
+      ],
       "fingerprints": {}
     }
   ],
@@ -461,6 +519,13 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.records.json"
+    },
+    {
+      "at": "2026-12-24T14:34:49.223Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T14-34-49-223Z-website-concept.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T14-34-49-223Z-website-concept.records.json"
     }
   ],
   "amendments": [
@@ -830,6 +895,37 @@
           "to": "No product carries a readiness mark: no \"live\" and no \"coming soon\", in the brief, copy, cards or page; a product that is named is ready. \"Live\" may stay where it means something else, such as a record that updates as people work or the go-live step of a set-up; where a reader could take it for a status, reword it (\"one shared record\"). The site shows three products, MubinFlow - Insurance Brokers, MubinFlow - Marketing and MubinFlow - Projects. No price and no roadmap (LEDGER 4ya, 5bi, 5bk)."
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "these are the options to animate this i believe:\n1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts.\n\n2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`).\n\n3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards.\n\nwhy didnt the agent think of any of these?\n\nI'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen",
+      "changes": [
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "arrival",
+          "to": "2. Scroll-Driven Unfold (Entering the Viewport)\nInstead of the cards sitting static on load, have them settle into their angled\npositions as the user loads or scrolls the page.\n\n* How it works: Start the left and right cards folded inward (`rotateY(35deg)`\n  and `rotateY(-35deg)`) with `opacity: 0` and `translateY(40px)`. Animate them\n  out to a subtle resting angle (`rotateY(10deg)` and `rotateY(-10deg)`) using a\n  spring physics curve (`stiffness: 100, damping: 20`)."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "pointer",
+          "to": "1. Interactive Mouse-Tilt (Parallax Hover)\nThis gives the cards a tactile, physical feel as the user moves their cursor\nacross the hero section.\n\n* How it works: Wrap the three-card container in `perspective: 1200px`. Track\n  the user's cursor `(x, y)` coordinates relative to the center of the screen\n  and map them to `rotateX` and `rotateY` (usually capped between `-8deg` and\n  `8deg`).\n* Pro tip: Give the middle card (`MubinFlow - Marketing`) a slightly higher\n  `translateZ(30px)` value than the side cards so it pops forward as the group\n  tilts."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "hover-focus",
+          "to": "3. Hover Focus Pop-Out\nWhen a user hovers over one specific product card, bring it to the front.\n\n* How it works: On hover of an individual card, smoothly transition its\n  `rotateY` to `0deg` (facing flat toward the user), scale it up slightly\n  (`scale(1.04)`), and brighten its border glow while slightly dimming the other\n  two cards."
+        },
+        {
+          "kind": "opening",
+          "action": "add",
+          "name": "press",
+          "to": "I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
+        }
+      ]
     }
   ],
   "spend": {
@@ -1125,6 +1221,24 @@
       "via": "make",
       "at": "2026-12-24T14:11:00.419+04:00",
       "docMark": "sha256:0a33bb7fa5ccf6a1ab1fa9d64c475922d54c31db87ea78af82a05743148aa664"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-24T16:26:11.362+04:00",
+      "docMark": "sha256:d3bd0a23d5d39603d1df0fdec292427dea396c0a730bd3dc810de80573c9c860"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-24T18:34:48.093+04:00",
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5"
     }
   ],
   "standIn": {
@@ -1358,6 +1472,30 @@
       "id": "projects-signature",
       "product": "MubinFlow - Projects",
       "file": "docs/briefs/site-v3-client/screens/projects/projects-signature.png",
+      "demo": true
+    },
+    {
+      "id": "view-claim-broker",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp",
+      "demo": true
+    },
+    {
+      "id": "view-claim-broker-phone",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker-phone.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-month",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-ideas",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
       "demo": true
     }
   ],
@@ -1839,5 +1977,47 @@
         "picture": "sha256:5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695"
       }
     ]
-  }
+  },
+  "unbuilt": {
+    "MubinFlow - Projects": [
+      "quality",
+      "safety",
+      "permit",
+      "authority approval",
+      "authority inspection",
+      "authority permission",
+      "material",
+      "delivery",
+      "deliveries",
+      "budget",
+      "cost",
+      "money",
+      "claim",
+      "variation",
+      "tender",
+      "client decision",
+      "handover",
+      "chat",
+      "specified",
+      "specification"
+    ]
+  },
+  "conceptNotes": [
+    {
+      "by": "lead",
+      "ledger": [
+        "5bs",
+        "5bt"
+      ],
+      "screenIds": [
+        "broker-home",
+        "broker-quotes",
+        "marketing-month",
+        "marketing-ideas",
+        "projects-project-home",
+        "projects-review"
+      ],
+      "text": "Screens: those chosen on record, from which a stranger says what each product does; a panel may show two views in turn, each whole or nearly whole. Motion: say what the visitor can do and what moves at rest, on hover, on press, on scroll, on a phone, with reduced motion and by keyboard. Pressing a panel walks in through its screen to that product's page, with a way back; the card's scroll that turns the leaves stays as the second way in. Depth: live 3D with the light baked in advance, and a lighter version for weak phones."
+    }
+  ]
 }

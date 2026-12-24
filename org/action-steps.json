@@ -353,10 +353,16 @@
   "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
+  "screen-choice": {
+   "add": true, "does": "call",
+   "artefact": "page",
+   "actions": ["website-guide", "page-layout", "app-screen"]},
   "card-preview": {
    "add": true, "does": "call",
    "artefact": "page",
    "actions": ["website-guide", "page-layout", "picture-product"]},
+  "screen-choice": {"add": true, "does": "judge",
+   "actions": ["website-guide", "app-screen"]},
   "cards-preview": {"add": true, "does": "judge",
    "actions": ["website-guide", "picture-product"]},
   "concept-distinct": {"does": "judge", "actions": ["strategy"]},

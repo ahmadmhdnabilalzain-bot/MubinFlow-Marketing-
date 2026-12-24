@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { keepOrderFile } from './order-profile.mjs';
 
 /** False once any file of the record was changed outside the flow. */
 export const madeByAgent = (rec) => !rec?.handEdited?.length;
@@ -145,5 +146,7 @@ export function refiled(file, order, doc) {
 
 export function writeOrderFile(file, order) {
   stampNew(file, order);
-  fs.writeFileSync(file, `${JSON.stringify(order, null, 2)}\n`);
+  // 4zq: what the client said is on their profile in the same step
+  const kept = keepOrderFile(file, order);
+  fs.writeFileSync(file, `${JSON.stringify(kept, null, 2)}\n`);
 }

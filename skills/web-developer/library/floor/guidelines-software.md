@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: software
 
@@ -28,9 +28,8 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   name, role and company.
   Gate: page-capture. Sites: decagon.ai, dust.tt.
 
-- **software-face-jobs** (type): At most three faces appear, each with one job:
-  display for headlines, a plain face for text, and a mono face only for labels,
-  commands or quotes.
+- **software-face-jobs** (type): At most two font families appear; a mono face
+  for labels, commands or quotes is one of the two, never a third.
   Gate: page-capture. Sites: dust.tt, baseten.co, langchain.com, gorgias.com.
 
 - **software-accent-not-text** (colour): A bright accent that fails 4.5:1 on its

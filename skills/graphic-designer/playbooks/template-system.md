@@ -23,8 +23,8 @@ month) or more than one person or agent will produce on-brand work.
    story 9:16, ad 1.91:1). Maximum 12 masters to start.
 4. Define fields: what is editable (headline, image, price, badge) and
    what is locked (logo position, grid, footers). Set character
-   limits per field from real copy, in both languages.
-5. Build Arabic and English versions as sibling templates with the
+   limits per field from real copy, in each chosen language.
+5. Build one sibling template per chosen language (5bf), with the
    same fields; the Arabic is designed, not flipped (bilingual
    playbook).
 6. Build in the client's tool: Canva brand templates with data fields,

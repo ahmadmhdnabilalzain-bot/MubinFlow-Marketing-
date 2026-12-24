@@ -3,6 +3,7 @@
 // phone's answer, the reduced-motion answer and a figure from a study,
 // or that nothing moves and why. The builder gets all four whole; a
 // build that lacks one is refused with the moment's name.
+import { holds } from './study-lines.mjs';
 
 export const MOMENTS = ['arrival', 'pointer', 'hover-focus', 'press'];
 export const NAMES = { arrival: 'on arrival',
@@ -10,12 +11,11 @@ export const NAMES = { arrival: 'on arrival',
   press: 'on press' };
 /** The words a concept card's motion names them by. */
 export const CARD_LABELS = ['Arrival:', 'Pointer:', 'Hover:', 'Press:'];
-export const CARD_ASK = ` \`from\` is one study of the list and the move you `
-  + 'take from it, as "<id>: <move>". `motion` gives the four moments of '
-  + `the opening, each begun with its word: ${CARD_LABELS.join(' ')} one `
-  + 'short line each with its figure as that study writes it and the '
-  + 'phone\'s answer ("phone ..."); where nothing moves, write nothing, '
-  + 'why, and the phone\'s answer. Use no number that study does not.';
+export const CARD_ASK = ' `motion` gives the four moments of the '
+  + `opening, each begun with its word: ${CARD_LABELS.join(' ')} one short `
+  + 'line each with its figure, as a study of your `studyLines` writes it, '
+  + 'and the phone\'s answer ("phone ..."); where nothing moves, write '
+  + 'nothing, why, and the phone\'s answer. Use no other number.';
 
 /** The moments a card's motion text does not give in full. */
 export function cardMomentFaults(motion) {
@@ -31,15 +31,34 @@ export function cardMomentFaults(motion) {
   });
 }
 
-/** Why the card's study does not stand. */
-export function cardStudyFaults(card, studies, holds) {
-  const id = /^\s*([a-z0-9-]+)\s*:/.exec(String(card.from))?.[1];
-  const text = studies.get(id);
-  if (!text) return [`the card names no filed study ("${card.from}")`];
-  return (String(card.motion).match(/\d+(?:[.,]\d+)*/g) ?? [])
-    .filter((f) => !holds(text, f))
-    .map((f) => `the figure "${f}" is not in the study ${id}`);
+const flat = (t) => String(t).replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** The studies a card's quoted lines come from. */
+const named = (card, studies) => String(card.studyLines ?? '')
+  .split(/\s*(?:\|\||\n)\s*/).filter(Boolean)
+  .flatMap((line) => {
+    const id = /^([a-z0-9-]+)(?: \(this sector\))?\s*[:-]/.exec(line)?.[1];
+    if (studies.has(id)) return [studies.get(id)];
+    const words = flat(line);
+    return [...studies.values()].filter((t) => flat(t).includes(words));
+  });
+
+/** Why the card's figures do not stand: each is in a study it names. */
+export function cardStudyFaults(card, studies) {
+  const figures = String(card.motion).replace(/\{[^}]*\}/g, '')
+    .match(/\d+(?:[.,]\d+)*/g) ?? [];
+  if (!figures.length) return [];
+  const texts = named(card, studies);
+  if (!texts.length) {
+    return ['the card gives figures and its studyLines name no study'];
+  }
+  return figures.filter((f) => !texts.some((t) => holds(t, f)))
+    .map((f) => `the figure "${f}" is in no study the card names`);
 }
+
+/** The exact facts of a card that code may refuse. */
+export const cardExactFaults = (card, studies) => [
+  ...cardMomentFaults(card.motion), ...cardStudyFaults(card, studies)];
 
 export const MOMENTS_TASK = 'Name the four moments of this opening for '
   + 'the picked concept. Each: "does" (what moves and how far), "phone", '

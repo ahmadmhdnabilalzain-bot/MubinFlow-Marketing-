@@ -7,7 +7,6 @@
 import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { CONCEPT_GATES } from './gate-rules-concept.mjs';
 import { briefFaults, producedFaults } from './make-facts.mjs';
-import { readinessFaults } from './readiness-mark.mjs';
 
 /** The gates of a made document of any other artifact (make's own
  * check before the sign-off, LEDGER 4pt). ctx: { m, order, body,
@@ -19,11 +18,10 @@ export const DOCUMENT_GATES = [
       + 'file was not read), says nothing of your tools or session, and '
       + 'keeps the brand as the order holds it.',
     run: (c) => producedFaults(c.m, c.order, c.body) },
-  { id: 'ready', ledger: '5bk', by: 'code',
-    checks: 'On our own site no product carries a readiness mark: no '
-      + '"live", no "coming soon" (a record that updates live, or a '
-      + 'go-live step, is not a mark).',
-    run: (c) => (c.order.ownSite ? readinessFaults(c.body) : []) },
+  // a mark is a note to the rule read, never a drop (5br)
+  { id: 'ready', ledger: '5bk', by: 'host',
+    checks: 'On our own site no product carries a readiness mark; the '
+      + 'rule read judges a "live" or "coming soon" by what it means.' },
   { id: 'brief-counts', ledger: 'am-13', by: 'code',
     checks: 'In a client brief, a counted line in the service lines or '
       + 'the hero stock names each product it counts.',

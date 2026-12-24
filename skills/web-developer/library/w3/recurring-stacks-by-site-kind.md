@@ -86,8 +86,9 @@ Film and photography lead; real-time 3D belongs to a separate configurator (1 of
 
 ## 6. Restaurant, café, hospitality
 
-A photograph and a reservation button first; 3D only where a dish or a
-room needs turning. See [food and hospitality 3D](food-and-hospitality-3d.md).
+A photograph and a reservation button first; live 3D only where a dish
+or a room needs turning, else film or 3D made in advance (5bb). See [food and
+hospitality 3D](food-and-hospitality-3d.md).
 
 ## 7. Campaign game
 
@@ -108,7 +109,8 @@ requests; set a request budget too.
 ## Kinds with no teardown playbook
 
 No award teardown covers these. Defaults are judgment, DOM-first, no 3D
-engine unless the client's idea needs one. [judgment] UAE only; Arabic
+engine unless the client's idea needs one; a brand page still carries
+film or 3D made in advance (5bb). [judgment] UAE only; Arabic
 and right-to-left in each.
 
 - **Industrial B2B with technical data**: static or server-rendered

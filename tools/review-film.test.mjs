@@ -39,8 +39,8 @@ test('a music bed that was paid for but could not be laid still counts '
   assert.ok(r.spendUsd >= 0.3, `spendUsd ${r.spendUsd}`);
 });
 
-test('a second take refused (cap or fal) keeps the first take and the '
-  + 'film, and says so', async () => {
+test('5as replaces "recorded only": a second take refused keeps the '
+  + 'first take, and a failed face holds the film', async () => {
   const log = [];
   const p = fakePorts(log);
   let n = 0;
@@ -49,10 +49,9 @@ test('a second take refused (cap or fal) keeps the first take and the '
       + 'order cap'); return p.shot(a); },
     face: async () => ({ verdict: 'fail' }) };
   const { r } = await run({ ...SPOKEN, retry: true }, d);
-  assert.equal(r.error, undefined, r.error);
-  const s1 = r.shots.find((s) => s.id === 's1');
-  assert.equal(s1.takes.length, 1);
-  assert.match(s1.takes[0].stopped, /over the order cap/);
+  assert.match(r.error, /film held: shot s1: the face does not match/);
+  assert.match(r.error, /after 1 take/);
+  assert.equal(log.filter((l) => l.name === 'join').length, 0);
 });
 
 test('the pre-check counts retakes and the music bed in the estimate',

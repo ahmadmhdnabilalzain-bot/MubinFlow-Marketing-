@@ -10,7 +10,7 @@
  * (Haiku: 5.5), as tools/lib/usage-prices.json holds them (held equal
  * by tools/review-models-56.test.mjs): written to the one hour cache, read
  * from it, and output. The estimate is the cold one, the worst. */
-const PRICE = { sonnet: { write: 4, read: 0.1, out: 10 },
+export const PRICE = { sonnet: { write: 4, read: 0.1, out: 10 },
   haiku: { write: 0.2, read: 0.01, out: 0.5 },
   opus: { write: 8, read: 0.2, out: 20 } };
 /** What the command itself carries on a lean call (measured: 4,239
@@ -46,4 +46,14 @@ export function estimateSeatUsd(alias, system, task, pictures = 0,
   const preRate = opts.warm ? p.read : p.write;
   return ((tokens - pre) * p.write + pre * preRate
     + OUT_TOKENS * p.out) / 1e6;
+}
+
+/** The same call said apart: the first one, which writes the cached
+ * system text, and one that reads it. The message (pictures and task)
+ * is written each time. `system` is the whole stable text sent. */
+export function estimateSeatCalls(alias, system, message, pictures = 0) {
+  const at = (warm) => estimateSeatUsd(alias, system, message, pictures,
+    { prefix: system, warm });
+  return { tokens: estimateSeatTokens(system, message, pictures),
+    firstUsd: at(false), cachedUsd: at(true) };
 }

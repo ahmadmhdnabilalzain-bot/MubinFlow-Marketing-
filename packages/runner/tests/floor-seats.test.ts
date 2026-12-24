@@ -32,7 +32,7 @@ const lines = (f: string) => readUsage(path.dirname(f)) as
 
 const inner = (cost: number, vendor = "anthropic"):
   MarketingCouncilMember & { n: number; sent: string } => {
-  const m = { n: 0, id: "c", vendor, model: "claude-sonnet-5-5", sent: "",
+  const m = { n: 0, id: "c", vendor, model: "claude-sonnet-5-6", sent: "",
     async ask(a: { system: string }) {
       m.n += 1; m.sent = a.system;
       return { text: `ok${barLines(a.system)}`, costUsd: cost }; } };
@@ -62,7 +62,7 @@ describe("the metered checker seat", () => {
     const [l] = lines(f);
     expect(l).toMatchObject({ job: "INT-floor-seat", step: "floor-check",
       role: "web-developer", provider: "anthropic",
-      model: "claude-sonnet-5-5", costUsd: 0.37, outcome: "ok" });
+      model: "claude-sonnet-5-6", costUsd: 0.37, outcome: "ok" });
   });
   it("is held against the one cap at its ceiling before it is called",
     async () => {
@@ -97,7 +97,7 @@ describe("the metered checker seat", () => {
   it("logs a call that failed, held at its ceiling", async () => {
     const f = job(5);
     const bad: MarketingCouncilMember = { id: "c", vendor: "anthropic",
-      model: "claude-sonnet-5-5", async ask() { throw new Error("no"); } };
+      model: "claude-sonnet-5-6", async ask() { throw new Error("no"); } };
     await expect(seat(bad).ask(ask())).rejects.toThrow("no");
     expect(lines(f)[0]).toMatchObject({ outcome: "unknown", costUsd: 0.5 });
   });

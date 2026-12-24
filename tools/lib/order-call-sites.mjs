@@ -55,12 +55,18 @@ export const ORDER_CALL_SITES = [
     needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
     needle: 'orderAsk(raw, o.orderFile)' },
+  { file: 'tools/lib/prompt-write.mjs',
+    call: 'maker prompt writer and its second reading (5bq)',
+    needle: 'orderContext(order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/screen-choice-command.mjs',
+    why: 'screens are read against the signed brief\'s stock line; the '
+      + 'blind reader goes by the picture alone, so no order context' },
   { file: 'tools/lib/interaction-trial.mjs',
     why: 'the director sees filmed frames and the plan made from the '
       + 'order context; it scores and writes nothing for the order' },

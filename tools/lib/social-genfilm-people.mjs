@@ -56,9 +56,9 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
 /** The real viewer and judge seat of an order. */
 export function filmJudges({ job, dir }) {
   const seat = meteredAsk(job);
-  return { watch: (file) => watchPeople(file, { job, dir,
+  return { watch: (file, prompt) => watchPeople(file, { job, dir,
     step: 'social-film-people', role: 'motion-notes',
-    service: 'social-content' }),
+    service: 'social-content' }, prompt),
   async ask(call) {
     const { loopConfig, loopModels } = await import(
       './gen-loop-config.mjs');
@@ -69,7 +69,7 @@ export function filmJudges({ job, dir }) {
 /** '' when every shot passes, else why the film is stopped. Every shot
  * is looked at, and the store is told which were refused. A refused
  * extension that holds its source takes the source shot with it. */
-export async function shotsLookMade(made, d) {
+export async function shotsLookMade(made, d, keep) {
   if (!d.looksReal) return '';
   const ok = [], no = [], why = [];
   for (const [i, s] of made.entries()) {
@@ -81,7 +81,11 @@ export async function shotsLookMade(made, d) {
       why: v.change ?? '' })));
     why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
   }
-  d.refusals?.judged({ ok, no });
-  return why.length ? `${why.join('; ')} (LEDGER 4zj), so the film is not `
-    + 'shown' : '';
+  // `keep(shot, why)` says which refused takes stay paid for
+  const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;
+  d.refusals?.judged({ ok, no: kept });
+  if (!why.length) return '';
+  const text = why.join('; ');
+  return keep ? { text, no } : `${text} (LEDGER 4zj), so the film is not `
+    + 'shown';
 }

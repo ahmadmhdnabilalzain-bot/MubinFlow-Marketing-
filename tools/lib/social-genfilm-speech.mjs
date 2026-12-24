@@ -1,6 +1,9 @@
 // The spoken line of a film, straight from ElevenLabs with the cast
 // voice. The writer's seat may only add delivery tags: the words are the
 // client's approved ones, checked before anything is paid.
+import { approvalOf, fileRecord, speechRecord }
+  from './prompt-record.mjs';
+
 const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);
 const MODEL = 'eleven_v4';
@@ -22,6 +25,9 @@ export async function speakFilm({ text, voice, language }, p) {
     if (words(prompt) !== words(text)) throw new Error('the voice writer '
       + 'changed the approved words: only tags in square brackets may be '
       + 'added, so nothing was sent');
+    // speech needs no prompt: the client's approved script is its record
+    fileRecord(speechRecord({ script: text,
+      approval: approvalOf(p.o.dir, text) }));
     const req = { piece: p.o.job, step: 'generate', stepId: 'film-voice',
       component: 'film', kind: 'voice', provider: 'elevenlabs',
       model: MODEL, requestSheet: '', asked: { format: 'mp3' } };

@@ -1,0 +1,44 @@
+{
+  "answers": [
+    {
+      "point": "s1-1",
+      "done": "The baseline is now \"Contact requests per month\", Not known until inbox or analytics access, with nothing measurable for it today, and the unset inbox address is recorded in the data sources and open items."
+    },
+    {
+      "point": "s1-2",
+      "done": "The expected events now list form requests for MubinFlow - Insurance Brokers only, and count MubinFlow - Marketing as clicks that open the client app."
+    },
+    {
+      "point": "s1-3",
+      "done": "Both decisions are dropped rather than given new events or parameters, and the baseline faults record that the request's source page and where visitors leave the form are not measured."
+    },
+    {
+      "point": "s1-4",
+      "done": "The site's server count is now a data source (daily export, one-day lag, web-developer owner) that counts clicks, not sign-ins, with its counting setting to be named at build, the app address an open item and page visits not counted."
+    },
+    {
+      "point": "s1-5",
+      "done": "The attribution stance now says that which source and which link sent requests are not answered, because no link tag is kept with a request or in the browser."
+    },
+    {
+      "point": "s1-6",
+      "done": "The UTM rules now list allowed utm_source values and a utm_campaign naming pattern, and utm_medium holds referral, social and email, with cpc removed."
+    },
+    {
+      "point": "s1-7",
+      "done": "Form counts are now checked weekly against the inbox, whose number wins, with any difference looked into instead of a numeric tolerance, and TEST-marked sends, spam and twice-sent requests left out before counting."
+    },
+    {
+      "point": "s1-8",
+      "done": "The build list now covers the count, both events in English and Arabic on staging with a pass before launch, and the weekly inbox match, each with a verifier and method, due 2027-01-05 as a working date that moves with staging."
+    },
+    {
+      "point": "s1-9",
+      "done": "The build list now requires a browser check of no cookie or stored item, and request emails are kept 12 months by consent and deleted by the company, citing the filed Privacy text, but no web-developer confirmation is recorded yet."
+    },
+    {
+      "point": "s1-10",
+      "done": "Both KPIs now name marketing-analyst as owner with a weekly read, an open item says the plan rests on the client brief only and is revised after strategy approval, and the hand-off names web-developer and account-manager."
+    }
+  ]
+}

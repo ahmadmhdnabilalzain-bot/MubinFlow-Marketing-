@@ -3,7 +3,7 @@
 // word, the home actions in the first screen's own words, the privacy
 // subject as the legal text quotes it, a claims row for each feature,
 // one tanwin form and the two language names on the switch.
-import { isClientApp } from './site-cta.mjs';
+import { actionsOn, isClientApp } from './site-cta.mjs';
 import { footerOf, lineOf } from './site-filed.mjs';
 import { quotedPrivacy } from './site-legal-subjects.mjs';
 import { withClaims } from './site-claims.mjs';
@@ -12,12 +12,16 @@ import { chosenOf } from './scope-languages.mjs';
 
 export const SWITCH = { ar: 'العربية', en: 'English' };
 
-/** The home page's buttons read as the first screen's, word for word. */
-function homeActions(pages, screen) {
+/** The home page's buttons read as the first screen's, word for word:
+ * each takes its own product's, for the two lists are in different
+ * orders. */
+export function homeActions(f, pages, screen) {
   if (!screen) return pages;
+  const own = actionsOn('home', f).map((p) => screen.actions
+    .find((a) => a.product === p.name));
   return pages.map((p) => (p.path !== '/' ? p : { ...p,
-    callsToAction: p.callsToAction.map((c, i) => (screen.actions[i]
-      ? { ...c, label: screen.actions[i].label } : c)) }));
+    callsToAction: p.callsToAction.map((c, i) => (own[i]
+      ? { ...c, label: own[i].label } : c)) }));
 }
 
 const isApp = (c) => isClientApp(c.destination);
@@ -79,7 +83,7 @@ function oneTanwin(value) {
 }
 
 export function withFixed(f, body) {
-  const pages = filedFooter(f, oneLabel(homeActions(body.pages,
+  const pages = filedFooter(f, oneLabel(homeActions(f, body.pages,
     body.firstScreen)));
   return oneTanwin(withClaims(f, { ...body, pages,
     ...filedLines(f, body.home), ...legalSubject(f, body.contactForm),

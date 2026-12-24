@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
   marketingCheckFixedLine, marketingFixedPriceFils,
@@ -7,6 +7,10 @@ import {
   marketingPieceApiMicros,
   marketingProposalPrice,
 } from "../../src/marketing";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../org/prices.json", () =>
+  import("./frozen-prices.json"));
 
 const rate = { aedPerUsd: "3.6725" } as never;
 const piece = { id: "p1", generateMicros: 1_000_000,
@@ -77,13 +81,13 @@ describe("proposal price (4ml: never cost times a number)", () => {
 });
 
 const table = JSON.parse(readFileSync(
-  new URL("../../../../org/prices.json", import.meta.url), "utf8")) as {
+  new URL("./frozen-prices.json", import.meta.url), "utf8")) as {
   items: { id: string; price: number }[]; notOffered: string[];
   talentMultiplier: number; vat: string;
 };
 
 describe("fixed price table (4hj, 4ho, 4hq, 4hs, 4hz)", () => {
-  it("engine table equals org/prices.json, no VAT line", () => {
+  it("engine table equals the price file, no VAT line", () => {
     const fromFile = Object.fromEntries(table.items.map((i) =>
       [i.id, i.price]));
     expect(MARKETING_FIXED_PRICES).toEqual(fromFile);

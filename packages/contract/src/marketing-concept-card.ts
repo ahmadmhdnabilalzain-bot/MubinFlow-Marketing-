@@ -64,8 +64,6 @@ export const MarketingConceptCard = z.strictObject({
   /** How the movement is made; the pick chooses it. A card filed
    * before this field has none. */
   suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
-  /** The study and the move taken from it: "<id>: <move>". */
-  from: Field(200).optional(),
   /** One of the sheet's list, and why it fits. */
   sectorPattern: Field(200),
 });

@@ -47,7 +47,7 @@ const newId = (prefix, list, at) =>
   `${prefix}-${Date.parse(at).toString(36)}-${list.length + 1}`;
 
 const rowOf = (id, area, say, meta, extra = {}) => ({ id, area, say,
-  at: meta.at, source: { kind: 'comment',
+  at: meta.at, source: { kind: 'comment', seat: 'account-manager',
     ref: `${meta.service}: ${meta.piece || 'a piece'}` },
   comment: comment({ ...meta, ...extra, say }) });
 

@@ -56,9 +56,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"2aee8340d5",
+   "hash":"e0002344d5",
    "tags":[
-   "round","client","hours","never","terms","owner","leave","payment"
+   "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -294,9 +294,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"9f52d51a3a",
+   "hash":"87c99bd723",
    "tags":[
-   "read","tools","search","text","client's","pages","arabic",
+   "read","tools","text","search","client's","pages","arabic",
    "description"
   ],"sections":[
    [1,1,"Tools the copywriter operates"],
@@ -1209,7 +1209,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"30444a3ed9",
+   "hash":"d7b13a47a6",
    "tags":[
    "arabic","public","compliance","copy","dates","entity","lines",
    "entity's"
@@ -2149,7 +2149,7 @@
   ]},
   {"file":
    "push-and-chatbot-copy.md",
-   "hash":"f448ee02a0",
+   "hash":"7b0c1cd3cd",
    "tags":[
    "push","trigger","write","hand-off","first","in-app","message",
    "question"

@@ -7,7 +7,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { cardMomentFaults, cardStudyFaults, momentFaults, MOMENTS }
   from './lib/opening-moments.mjs';
-import { holds } from './lib/study-lines.mjs';
 import { momentsFor, TAKEN_DOC } from './lib/studies-choice.mjs';
 
 const one = { does: 'the frame tilts a little', phone: 'a tap tilts it too',
@@ -51,12 +50,12 @@ test('planted: a build whose filed moments lack one is refused',
     assert.match(got.refusal.message, /"on press" moment is missing/);
   });
 
-test('planted: a card with an unfiled study or a false figure', () => {
+test('planted: a card figure in no study it names', () => {
   const studies = new Map([['s', 'a fade of 2 s']]);
-  const card = { from: 's: a slow fade', motion: 'Arrival: 2 s' };
-  assert.deepEqual(cardStudyFaults(card, studies, holds), []);
-  assert.match(cardStudyFaults({ ...card, from: 'x: y' }, studies, holds)
-    .join(), /no filed study/);
-  assert.match(cardStudyFaults({ ...card, motion: '7 s' }, studies, holds)
-    .join(), /"7" is not in the study/);
+  const card = { studyLines: 'a fade of 2 s', motion: 'Arrival: 2 s' };
+  assert.deepEqual(cardStudyFaults(card, studies), []);
+  assert.match(cardStudyFaults({ ...card, studyLines: 'x y' }, studies)
+    .join(), /name no study/);
+  assert.match(cardStudyFaults({ ...card, motion: '7 s' }, studies)
+    .join(), /"7" is in no study/);
 });

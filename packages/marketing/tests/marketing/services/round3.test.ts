@@ -1,5 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { addJob, addPiece, fx, rig, uid, OPERATOR } from "./kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const CARD = "4111 1111 1111 1111";
 const ATTACKS = [`on 2026-12-06 ${CARD}`, "ref 12 4111111111111111",
