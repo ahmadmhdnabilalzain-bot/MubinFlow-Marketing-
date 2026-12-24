@@ -143,3 +143,31 @@
   lockup test; now two fresh reader agents (the pack's test).
 - `evals/copywriter/questions-bar.md` line 85: "an agency person" on
   camera; removed (the pack: creator, client's face or generated).
+- `evals/copywriter/scenarios.md` line 9: an "onboarding call"; now the
+  onboarding form (no calls).
+- `evals/copywriter/scenarios.md` line 72: "write the sequence" for a list
+  send; now answer Omar (no campaign service, 4uf).
+- `evals/copywriter/rubric.md` line 22: "owner interview questions"; now
+  questions in writing.
+- `evals/copywriter/rubric.md` lines 95-104: scored writing and planning a
+  send sequence; now scored on saying we send none and on the refusals.
+- `evals/copywriter/rubric-bar.md` line 119 and `scenarios-bar.md` line 68:
+  "briefs a creator"; now the client's own creator (creator work held).
+- `evals/copywriter/scenarios-a18.md` line 14: an SMS going out as our job;
+  now the client's own send (we send none).
+- `evals/copywriter/rubric-iq-hooks.md` line 23: "Media Council" rules; now
+  National Media Authority (renamed).
+- `evals/copywriter/rubric-iq-hooks.md` line 111: the agent records her
+  voice; now she records on her phone.
+- `evals/copywriter/rubric-iq-hooks.md` line 121: "read aloud by a speaker";
+  now the listening tool (no person checks).
+- `evals/copywriter/rubric-stretch.md` lines 154-166: a paid native reader
+  for Urdu and Hindi; now written and marked "not Arabic-checked" (4rk).
+- `evals/copywriter/website-questions.md` line 16: stranger test by "a
+  person"; now a fresh reader agent.
+- `evals/copywriter/website-questions.md` lines 55-57: "Decline the dialect";
+  now a dialect the client asks for is written (4rh, 4um).
+- Outside this unit: `skills/copywriter/playbooks/website-order-copy-run.md`
+  lines 59-60, 93, 116 still refuse any dialect on a site, against the
+  settled answer (4rh, 4um); `skills/copywriter/frameworks/website-copy-kit.md`
+  lines 25-26 give the stranger test to a person.
