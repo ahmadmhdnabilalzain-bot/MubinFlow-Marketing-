@@ -8,8 +8,8 @@ Seen live on 23 December 2026; written from our own recordings of it.
 ## 2. Why it is the standard
 One idea: show real hardware on black, very large, and let one aircraft
 be handled.
-- Every tile on the home page is a moving film, graded cold, on a strict
-  grid with hairline black gaps.
+- Films of many colours hold together: black surround, mostly dark low
+  light, one lime accent.
 - A product is named huge, then shown; the dense facts come after.
 - The Fury aircraft turns under the hand and flies the camera to a part.
 ## 3. The pictures
@@ -20,7 +20,7 @@ number and the second of the recording it came from.
 |-----|-------------------|---------|
 | 1-2 | home, 144.6 and 4 | headline on film, then film alone |
 | 3 | home, 28 | product grid: films, small names, thin gaps |
-| 4 | home, 56 | two posters in olive and grey |
+| 4 | home, 56 | two colour posters on olive and grey |
 | 5-7 | Fury page, 7 to 24 | name, doors, "Take Control", aircraft |
 | 8 | lattice page, 296 | dot pictures for three steps |
 | 9-10 | factory page, 18 and 36 | factory render; four figures |
@@ -51,7 +51,7 @@ a button opens the viewer. Then four build tabs, "Fight Unfair", footer.
 | Header and film | page load | about 0.4 s | fade | timed |
 | Headline typing | page load | 0.8 s | letters settle | timed |
 | Year counter | page load | about 1.2 s | counts up | timed |
-| Home film cuts | by itself | 1.6 to 2.2 s | hard cut | study |
+| Home film cuts | by itself | 1.7 to 2.3 s | hard cut | timed |
 | Hangar doors | scroll | follows wheel | with scroll | timed |
 | "Take Control" | scroll | about 0.8 s | fade | timed |
 | Camera to a part | arrow press | 0.8 to 1 s | eases to rest | timed |
@@ -64,32 +64,34 @@ How they are built is read from the pictures; the code was not read.
 - **Assembling headline.** Large centred capitals start as random
   letters and lock in one by one while a film plays behind. Text in the
   page, swapped by a small script, once per load. Real letters only.
-- **A film in every tile.** Each product is a short loop, all graded cold
-  with one warm note, in a grid with black gaps of about 12 px. We would
-  make them as prepared films or made pictures, with one grade for all.
+- **A film in every tile.** Products are short loops in their own
+  colours (amber hangar, green field, blue sea) in a grid with black gaps
+  of about 12 px. Make: prepared films or made pictures on one surround.
 - **Hangar doors on scroll.** Two ribbed steel doors slide apart and a
   lit aircraft stands in front of a wind tunnel. A prepared film or
   frame run that the scroll scrubs; native scroll, no hijack.
 - **Aircraft on black.** A matt black airframe, one hard light raking
-  along its top edge, so only the edges shine. A real 3D model in
-  three.js, black floorless stage, one key light and a faint fill.
+  along its top edge, so the edges stand out. Make: a real 3D model on a
+  black floorless stage, one key light and a faint fill.
 - **Part by part.** Ringed dots on the model. Press an arrow: the camera
-  swings and closes on one part, its ring turns lime, a label and two
-  lines of text fade in. Make: saved camera positions on the real model,
+  swings and closes on one part, its dot turns lime, a label and a short
+  paragraph fade in. Make: saved camera positions on the real model,
   eased between, and text in the page tied to each position.
 - **Dot pictures.** Three black panels hold moving fields of white dots
   (sea, bands, ringed disc), one per step. Live dots from data or a film;
   never shapes standing in for a real product.
 ## 7. Light, material, colour, type, layout
-- Light: film grade cold and dim; flame and sunset are the warm notes.
+- Light: mostly low and dim; amber hangar and silhouette beside blue
+  water and green field.
 - Material: matt black aircraft; frosted menu panels over blurred page.
 - Colour (study): black #000000, white #fcfcfc, pale grey #d2d2d2 on the
-  software pages, off-white about #f0eee8 on mission and news, lime for
-  the load line, lit arrows and the chosen part.
+  software pages, off-white about #f0eee8 on mission and news; lime is
+  the one accent, on the load line and the chosen part.
 - Type: Helvetica Now Display, very large and tight; small labels in
   spaced capitals; part names in a small lime typewriter-like face.
 - Layout: media edges about 12 px; grids of two and three; a left label
-  column with a right text column. Headline text and header are small.
+  column with a right text column. The headline is large; header words
+  and body text are small.
 ## 8. Pointer, sound, phone, load
 - Pointer: system cursor. Header words drop a full-width panel; tiles
   show a second line and arrow; job rows turn black.
@@ -103,7 +105,8 @@ How they are built is read from the pictures; the code was not read.
   14 on the software page at rest while recorded; viewer 60.
 ## 9. Take this, go further, not ours
 Take this:
-- One film grade for everything: separate products read as one firm.
+- One black surround and one accent: films of different colour read as
+  one firm.
 - Name the thing huge, then show it moving: people look before reading.
 - Let one product be turned and questioned, with one short fact per part:
   a hand on the thing builds more belief than a paragraph.

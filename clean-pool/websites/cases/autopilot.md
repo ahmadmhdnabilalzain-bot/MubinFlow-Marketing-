@@ -3,12 +3,12 @@
 https://launch.joinautopilot.com/ is the launch page of an
 investing app. A "pilot" publishes trades and followers copy them. The page
 is pitched to people who would run such a fund; at the end they press
-"Launch a Fund" and give a phone number.
+"Launch a Fund" and give a phone number (study).
 Seen live on 23 December 2026; written from our own recordings of it.
 ## 2. Why it is the standard
 One idea: one man, one story, one way of changing the picture.
 - The same person is portrait, hand with a phone, driver and hill sitter.
-- Every change is the same sweep of dots, so the whole page reads as one.
+- Scene changes share a sweep of dots, so the page reads as one.
 - The earning claim is an event: a white curve draws across the mountains.
 ## 3. The pictures
 In the store, listed in `pictures.json`: `autopilot-1-visit.webp`,
@@ -42,7 +42,7 @@ Then scrolling moves from scene to scene, each change playing itself:
 5. Through the windscreen to the mountains: about $10,000,000, 50,000.
 6. The picture shrinks to a rounded card: "Become a Pilot today".
 7. A light page: a comparison, videos, three totals, investor names,
-   five questions. Then the hill scene and the footer.
+   six questions. Then the hill scene and the footer.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
@@ -83,7 +83,7 @@ How they are built is read from the pictures and the study's notes.
 - Material: frosted half-clear glass cards; film-look photography.
 - Colour: near black rgb 13,13,13, white, market green and red, peach for
   the sweep; light pages rgb 252,252,252.
-- Type: one grotesque, FKGrotesk, weight 400. At 1920 x 1080: name 160 px,
+- Type (study): FKGrotesk, weight 400. At 1920 x 1080: name 160 px,
   headings 91 and 64 px, promise 37 px, body 18 px. Sentence case, tight.
 - Layout: figure centred; promise top left, name bottom left; step words
   bottom left with a step pill 01 02 03; dash rail at the right.
@@ -101,7 +101,7 @@ Take this:
 - Invent one change and reuse it: the visitor learns it is the same world.
 - Give one claim a moment the visitor scrolls into: it is remembered.
 - Turn to a calm light page for proof: feeling first, then evidence.
-- Keep one button, "Launch a Fund", on every screen: no hunting.
+- Keep one button, "Launch a Fund", on every screen after the loader.
 Go further: show a real pilot's name and figures beside the claim, so the
 earning number has a proof that can be checked.
 Not ours:
