@@ -179,7 +179,7 @@ announced; say so in client documents. What changes for SEO:
   the pages that show Arabic demand; keep mixed queries in the test
   set.
 - Brief: government-linked or local-language audience. Arabic first,
-  Gulf phrasing, native editor.
+  formal Modern Standard Arabic (4rh), passed by the Arabic gate.
 - Brief: new business choosing a domain. .ae if the brand is UAE only
   and registrar rules fit; .com with folders if it may add markets later
   [judgment]; no other-country work in this pack.

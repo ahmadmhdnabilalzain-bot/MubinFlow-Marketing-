@@ -1,0 +1,138 @@
+Lane seo: skills/seo-specialist. Every file read first line to last.
+Format: file | whole | mended
+
+SKILL.md | whole | -
+checklists/change-set-review.md | whole | -
+checklists/pre-handoff.md | whole | -
+checklists/seo-geo-rubric.md | whole | item 27: no rival named
+examples/daleel-seo-audit.md | whole | -
+examples/rimal-change-set.md | whole | -
+examples/sahaab-keyword-map.md | whole | -
+examples/tharwa-assessment-search.md | whole | -
+examples/tharwa-ranking-report.md | whole | -
+frameworks/ai-overviews-ai-mode.md | whole | -
+frameworks/answer-engine-optimisation.md | whole | -
+frameworks/arabic-english-search-craft.md | whole | Arabic gate release; MSA
+frameworks/architecture-linking.md | whole | -
+frameworks/b2b-software-site-seo.md | whole | no rival naming
+frameworks/clusters-eeat.md | whole | -
+frameworks/core-web-vitals.md | whole | -
+frameworks/crawl-render-index.md | whole | -
+frameworks/duplicates-facets.md | whole | -
+frameworks/executive-seo-communication.md | whole | written updates; no price
+frameworks/forecasting-testing.md | whole | update dates refreshed
+frameworks/geo-aeo-strategy.md | whole | -
+frameworks/google-updates-december-2026.md | whole | dates refreshed 2026-12-24
+frameworks/html-css-basics.md | whole | -
+frameworks/indexing-triage.md | whole | -
+frameworks/kpis-share-of-search.md | whole | -
+frameworks/link-quality-spam.md | whole | -
+frameworks/locale-redirect-testing.md | whole | -
+frameworks/multi-channel-search-alignment.md | whole | -
+frameworks/other-engines.md | whole | -
+frameworks/programmatic-seo-guardrails.md | whole | automated sample read
+frameworks/pruning-consolidation.md | whole | -
+frameworks/scope-under-a-cut.md | whole | AED figure out
+frameworks/search-console-reports.md | whole | client adds DNS
+frameworks/search-experience-sxo.md | whole | price on booking pages only
+frameworks/search-intent-serp.md | whole | -
+frameworks/seo-for-3d-and-scroll-sites.md | whole | refused button text out
+frameworks/seo-test-designs.md | whole | -
+frameworks/structured-data-entity-graph.md | whole | -
+frameworks/structured-data.md | whole | -
+frameworks/the-bar-to-beat.md | whole | -
+frameworks/titles-media.md | whole | -
+frameworks/youtube-and-video-seo.md | whole | agent seat named
+frameworks/zero-click-ai.md | whole | -
+library/d21/case-study-evidence.md | whole | reader is agent or client
+library/d21/case-study-template.md | whole | -
+library/d21/index.md | whole | -
+library/d21/log-file-analysis-methods.md | whole | -
+library/d21/migration-protection-methods.md | whole | -
+library/d21/reviews-capture-display.md | whole | -
+library/examples/index.md | whole | -
+library/examples/seo-tooling-cafe.md | whole | -
+library/examples/seo-tooling-clinic.md | whole | -
+library/examples/seo-tooling-home-services.md | whole | -
+library/l6/arabic-url-design.md | whole | -
+library/l6/brand-mentions.md | whole | -
+library/l6/category-page-craft.md | whole | -
+library/l6/devtools-rich-results-workflow.md | whole | -
+library/l6/discover-and-news.md | whole | -
+library/l6/edge-seo.md | whole | -
+library/l6/image-font-script-recipes.md | whole | -
+library/l6/index.md | whole | -
+library/l6/local-example-bait-al-khair.md | whole | -
+library/l6/local-pack-and-citations.md | whole | -
+library/l6/local-pack-weighting.md | whole | -
+library/l6/mobile-first-parity.md | whole | -
+library/l6/open-graph-and-sharing.md | whole | -
+library/l6/pagination-and-urls.md | whole | -
+library/l6/rank-tracking-design.md | whole | -
+library/l6/reviews-for-seo.md | whole | -
+library/l6/screaming-frog-reference.md | whole | -
+library/l6/service-area-pages.md | whole | -
+library/l6/technical-example-souq-basma.md | whole | -
+library/l6/technical-recipes-brief.md | whole | -
+library/l6/uae-citation-directories.md | whole | -
+library/l6/vendor-scorecard.md | whole | no native editor or call
+library/s3/bigquery-for-seo.md | whole | -
+library/s3/demand-forecasting.md | whole | -
+library/s3/google-trends-craft.md | whole | MSA leads copy (4ke)
+library/s3/index.md | whole | -
+library/s3/log-analyser-tools.md | whole | -
+library/s3/python-for-seo.md | whole | -
+library/s3/question-mining.md | whole | -
+library/s3/research-depth-brief.md | whole | -
+library/s3/research-example-hamsa-cooling.md | whole | MSA title (4ke)
+library/s3/scaled-content-policy.md | whole | Arabic gate, automated read
+owner-terms.md | whole | -
+playbooks/assess-from-outside.md | whole | -
+playbooks/competitive-gap-analysis.md | whole | copy never names a rival
+playbooks/content-gap-brief.md | whole | -
+playbooks/content-refresh-decay.md | whole | -
+playbooks/crawl-audit-settings.md | whole | -
+playbooks/cross-functional-alignment.md | whole | written sprint items
+playbooks/digital-pr-data-studies.md | whole | -
+playbooks/first-90-days.md | whole | written results, client expert
+playbooks/governance-and-training.md | whole | written modules, no live talk
+playbooks/hreflang-pairs.md | whole | -
+playbooks/javascript-rendering-diagnostics.md | whole | -
+playbooks/keyword-competitor-data.md | whole | -
+playbooks/keyword-research.md | whole | -
+playbooks/link-building.md | whole | -
+playbooks/local-seo-multi-location.md | whole | -
+playbooks/local-seo.md | whole | client's own photos
+playbooks/log-file-analysis.md | whole | -
+playbooks/marketplace-and-feed-seo.md | whole | -
+playbooks/migration-protection.md | whole | client admin and owners
+playbooks/monitoring-report.md | whole | -
+playbooks/multilingual-seo.md | whole | -
+playbooks/on-page-change-set.md | whole | -
+playbooks/penalty-security-recovery.md | whole | -
+playbooks/read-site-audit.md | whole | -
+playbooks/revenue-attribution-forecast.md | whole | -
+playbooks/search-console-settings.md | whole | -
+playbooks/seo-audit-run.md | whole | -
+playbooks/seo-tool-build.md | whole | check runs on text
+playbooks/site-move-redirects.md | whole | -
+playbooks/site-order-seo-brief.md | whole | -
+playbooks/speed-schema-bing-tools.md | whole | -
+playbooks/store-seo.md | whole | -
+playbooks/traffic-drop-diagnosis.md | whole | update dates refreshed
+playbooks/update-and-spam-watch.md | whole | dates marked made-up
+scripts/audit-url.test.mjs | whole | -
+scripts/check-demand-series.mjs | whole | -
+scripts/check-demand-series.test.mjs | whole | -
+scripts/check-seo-tooling.mjs | whole | -
+scripts/check-seo-tooling.test.mjs | whole | -
+scripts/check-url-design.mjs | whole | -
+scripts/check-url-design.test.mjs | whole | -
+sources.md | whole | S123 update dates, retrieved 2026-12-24
+templates/assessment-search.md | whole | -
+templates/keyword-map.md | whole | -
+templates/ranking-report.md | whole | -
+templates/seo-audit.md | whole | -
+templates/seo-change-set.md | whole | -
+tools.md | whole | -
+uae.md | whole | MSA and Arabic gate (4rh)
