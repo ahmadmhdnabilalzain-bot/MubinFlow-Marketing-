@@ -149,8 +149,9 @@ export async function publishAtTheHours(r: Road) {
   if (state(1).state !== "public") {
     const ref: string = state(1).media[0];
     const got: any = await r.w.ports.files.read(client, ref);
-    const checked = await profileCheck(() =>
-      new Date(r.w.time.ms() + 4 * 3_600_000).toISOString().slice(0, 10))({ client,
+    const today = () => new Date(r.w.time.ms() + 4 * 3_600_000)
+      .toISOString().slice(0, 10);
+    const checked = await profileCheck(today)({ client,
       platform: "tiktok", kind: "video", file: ref, bytes: got.bytes,
       rateClass: state(1).rateClass });
     expect(state(1).state, JSON.stringify({ checked,
