@@ -52,6 +52,12 @@ from the menu or from inside a page have no gate.
 From the menu, "Legal" shows a gate of its own again (tagline words and
 a loading line, "Enter") before the Cookies tab.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Home is one column; a hairline along the foot shows progress and the
@@ -167,6 +173,9 @@ Specification" held on the left while the form passes on the right; a
 full-bleed photo of gloved hands polishing with "A Considered Process
 Built Around You"; three frosted cards rising at different speeds (01
 review, 02 call or visit, 03 proposal).
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -357,7 +366,7 @@ change and a bright gradient button.
   paint, glass and metal.
 - Ask the right facts once, on one form, with an answer time and what
   happens next.
-- Keep labels at 12 px or more; do not gate inner pages.
+- Keep labels at 12 px or more; do not gate any page.
 
 For a small client: eight to twelve good photos, the two-colour ground,
 the serif, scroll reveals and one signature wipe; skip the gate.

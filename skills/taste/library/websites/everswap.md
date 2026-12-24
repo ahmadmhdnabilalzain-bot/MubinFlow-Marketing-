@@ -40,6 +40,9 @@ a Reload button: no designed not-found page (j-054, 4:18).
   mountain 2.7 to 3.1 s; outline name from 3.5 s, header 4.4 s, "Scroll to
   start" 4.7 s, name filled 5.5 s. No gate.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Scroll drives a camera on a fixed path through one painted 3D valley; no
@@ -91,6 +94,9 @@ Ch 7, foot (232 to 282 s; ch7-climb)
 - The scene shrinks into a diamond window on dark green (232 to 241 s, a
   pause at large size); "Stay close to the summit" and "Climb with EverSwap"
   from blur 241.1 to 241.7 s; a lime pill "Telegram | Twitter (X)". Still.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 

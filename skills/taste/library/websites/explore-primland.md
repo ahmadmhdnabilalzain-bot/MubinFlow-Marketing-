@@ -64,6 +64,12 @@ with no error words (status 404).
 - Explore: the words grow and fade (0.6 to 0.9 s), the camera dips and
   the clouds part (about 1.5 s), and the gesture lessons begin.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The camera is driven by the visitor, not by scroll.
@@ -258,6 +264,9 @@ it holds still, with no zoom and no auto advance.
 - Unseen: the sound heard by ear; this study judges it from levels and
   spectrogram, since no listener or listening model is used.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 A welcome of place and one line about an "adventure paradise", then very
@@ -345,7 +354,7 @@ over the plan, and a brochure download.
   let the buyer go from the estate to one home and its facts.
 - Principle: teach the gesture once with a moving hand, then get out of the
   way; end the lesson by itself if the visitor does not act, on every device.
-- Principle: offer to start without sound.
+- Principle: keep sound off until its own control is pressed.
 - Principle: every place card says what it is, and every home panel ends in
   an inquiry already naming that home.
 - Principle: one change of state can show the land's other face (season, time

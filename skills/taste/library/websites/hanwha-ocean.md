@@ -37,6 +37,9 @@ every page change. Other loads ran from 2 s to 14 s; one directions
 page load held the rings for about 46 s. On the visit machine a home
 load held them for about 15 s.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Home hero film, one long loop of about 85 s: sea and cloud from above;

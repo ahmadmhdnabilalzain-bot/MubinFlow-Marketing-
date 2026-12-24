@@ -59,6 +59,9 @@
   and nav letters decode by w 11.3. No start button.
 - Later page loads: about 6 to 10 s, each with the same loader.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 A push starts the next chapter; text is centred low and decodes letter by
 letter in random order (about 1.2 s) after the camera arrives; the left rail
@@ -103,6 +106,9 @@ Headline subjects, in order: building the future of property; leading in
 development; a network of experts; building what others only imagine; shaping
 land with purpose; defining tomorrow's landscape. Share of the scroll: one push
 each; no free scrolling to measure.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 - Hero cube: one box with shallow stepped panels and, on one face, the logo's
@@ -241,6 +247,9 @@ news (press cuttings and event photographs). No film seen.
   It goes quiet when the loader for the map comes (about 101 s).
 - On walk 2 sound starts with the press on the switch (w 113).
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 Confident company voice, "we". Each chapter: a headline of 4 to 8 words, two or
 three lines of support, at most one button. Order: future claim, innovation,
@@ -326,10 +335,10 @@ the return visit the loader took about 6 s.
 - Principle: keep contact one tap away on every screen.
 - Recipe: a night scene of low-detail ridges and a rippling mirror plane; one
   self-lit hero block with bloom; per chapter a camera move on a fixed path
-  started by a push; tile-dissolve between chapters; decoded headlines; a road
-  map as lines that glow, with zoom and drag; one looping track, off until
-  asked. The client supplies project names, places, status, renderings,
-  registration numbers and figures.
+  that follows native scroll or a press; tile-dissolve between chapters;
+  decoded headlines; a road map as lines that glow, with zoom and drag; one
+  looping track, off until asked. The client supplies project names, places,
+  status, renderings, registration numbers and figures.
 - A small client's site would do less: one scene that loads in under 5 s or a
   still of it at once, readable body text on a solid backing, free scrolling
   instead of locked pushes, words on screen within a second of any tap, and a

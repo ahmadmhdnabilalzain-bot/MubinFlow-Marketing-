@@ -31,6 +31,9 @@ No gate and no loader on first load. The split hero is complete in the first
 recorded frame. First picture 1.1 s desktop, 0.6 s phone. The visitor can
 scroll at once.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 First screen, nobody touching: 0 to 7 s desktop, 137 to 171 s after

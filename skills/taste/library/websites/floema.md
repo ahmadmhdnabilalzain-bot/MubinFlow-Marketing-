@@ -110,6 +110,9 @@ photographs at different speeds, a "same collection" grid whose chips
 colour in under the pointer, and a yellow footer whose line drawing
 draws itself (A 237.7 to 238).
 
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
+
 ## 4. Models and scenes
 
 - The material cube: a real-time textured cube (dark plastic, tan HPL,
@@ -233,6 +236,9 @@ about -49 dB mean) and from 8:52 to the end (the cube section, about
 are silent throughout. From levels and the spectrogram, not by ear: a
 quiet bed of held low tones with regular high chirps, like an outdoor
 ambience with birds.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

@@ -18,3 +18,13 @@ gate, unasked sound or taken-over scroll; no private name or contact.
 | cartier-watches-and-wonders | added loader, sound, scroll; recipe mended |
 | casa-momo | added loader; host's first name removed |
 | chartogne-taillet | added gate, loader, sound |
+| everswap | added loader, scroll |
+| explore-primland | added gate, loader, sound; principle mended |
+| floema | added sound, scroll |
+| forge-automotive | added gate, loader, scroll; principle mended |
+| general-fusion | ok |
+| good-meat | added loader (page change) |
+| google-cloud-healthcare | ok |
+| gucci-dive | ok (films only, and says so) |
+| hanwha-ocean | added loader |
+| hubtown | added loader, sound, scroll; recipe mended |
