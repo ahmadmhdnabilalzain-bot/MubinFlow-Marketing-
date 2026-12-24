@@ -35,7 +35,7 @@ first price was padded.
 - Scope for price: fewer deliverables, each package at its own fixed price.
 - Speed for premium: rush work is priced from its own fixed price.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
-- Payment extension for a cheque on file or a deposit.
+- Payment: paid in full before work; no extension, deposit or instalments.
 - Goodwill for a testimonial or a review, only if offered freely.
 
 Say it as a pair: "We can do X if you can do Y."
@@ -129,7 +129,7 @@ Never say "that is not in the contract" first. Lead with the path.
 Tharwa's partner asks for a weekly LinkedIn newsletter on top of the agreed
 monthly one, at no extra cost. Interest: stay visible through tax season.
 Options: weekly during the filing weeks only (swap with two blog posts), or a
-paid newsletter add-on at AED 4,500 per period. She picks the swap
+paid new order for the newsletter (not a service we sell). She picks the
 for two periods;
 the review decides after.
 
@@ -149,8 +149,7 @@ the review decides after.
   later start. The managing-director agent settles any exception.
 - Faster delivery: a rush price from the cost sheet, or reduced scope
   at the same date.
-- Longer payment terms: the contract's terms stand; offer a dated
-  instalment plan inside them if the managing-director agent allows.
+- Longer payment terms: none; work starts after payment in full.
 - A performance-linked fee: only the design in the performance-fee
   section, never an uncapped one.
 

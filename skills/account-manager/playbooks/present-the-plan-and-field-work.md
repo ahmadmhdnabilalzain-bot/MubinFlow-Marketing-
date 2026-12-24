@@ -1,5 +1,7 @@
 # Playbook: present the plan and the field work to a client
 
+Advice only: not a service we sell (we sell no shoots).
+
 ## Trigger
 The strategist chose the plan for a client who is not a marketer, or a
 quotation holds a shoot or another real-world service, or the client
