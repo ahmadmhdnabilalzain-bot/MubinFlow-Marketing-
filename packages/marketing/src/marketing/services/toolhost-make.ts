@@ -21,6 +21,7 @@ import {
   marketingMakeProfile, marketingMakeSeed, marketingMakeSheet, settingOf,
 } from "./make-sheet";
 import type { MakeAttempt } from "./make-attempts";
+import { marketingToolFilm } from "./toolhost-make-film";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
   firstShotGate, proposeCause, recordShot, secondAttemptGate, settleShot,
@@ -62,12 +63,14 @@ export async function marketingToolMake(env: MarketingToolEnv,
   if (early) return early;
   const plan = await loadPlan(env, i);
   if (!("view" in plan)) return plan;
+  if (i.act === "film") return marketingToolFilm(env, i, plan.view);
   return i.act === "judge" ? marketingToolJudge(env, i)
     : make(env, i, plan.view);
 }
 
 const FILM_ELSEWHERE = "a film is made in the film flow, with its "
-  + "prepared list (cast, places, shot list, judged test take), not here";
+  + "prepared list (cast, places, shot list, judged test take), not here; "
+  + "then file it with act film";
 
 async function make(env: MarketingToolEnv, i: Input,
   view: MarketingGenerationPlanView): Promise<MarketingToolAnswer> {
