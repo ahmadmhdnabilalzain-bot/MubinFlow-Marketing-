@@ -9,8 +9,8 @@ those marked "ran here" were run on test files in this session.
 ## Brief
 
 A 30-second launch film for a new gold-wrapped single-origin bag. The
-footage: eleven clips from a creator's phone in Apple Log (hand-held,
-day), four clips from a hired cinema camera in Log C (studio product),
+footage, sent by the client: eleven clips from their phone in Apple
+Log (hand-held, day), four from their cinema camera in Log C (product),
 and one Blender render of the bag on a table. Delivery: SDR 1080x1920
 for Instagram and TikTok, SDR 16:9 for the site, and a label colour
 check for the printer. No HDR route was verified for any destination.

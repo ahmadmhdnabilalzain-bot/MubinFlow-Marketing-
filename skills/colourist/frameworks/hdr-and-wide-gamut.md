@@ -164,7 +164,7 @@ numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
 - SDR short films (the default): BT.709, limited range. Not HDR for
   its own sake.
 - A camera HDR source with a verified platform row: an HDR master with
-  metadata, checked by a person. Not an SDR master with an HDR tag.
+  metadata, checked by measure. Not an SDR master with an HDR tag.
 - A phone HLG clip in a generated film: convert once to SDR and match
   the others. Not an HDR delivery with mixed sources.
 - A wide-gamut source going to SDR: map the gamut yourself. Not the
