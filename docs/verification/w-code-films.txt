@@ -52,3 +52,12 @@ client gem render: refused: objects are never drawn in code; give a supplied,
 tower block script, no --use: exit 1 | refused: these towers are built from
   shapes, for a camera plan or a test only (--use camera-plan or --use test);
   for a client render give a supplied, scanned or generated model
+
+CHECKS (24 December, after joining the lead branch)
+  package tests: media-gen 678 pass, 1 skipped; delivery-profiles 134;
+  edit 178, 2 skipped; finish 27, 1 skipped; motion-html 152;
+  marketing route tests 69. Typecheck clean in the first five.
+  tool tests naming a changed file: 890 pass, 7 fail; all 7 also fail on
+  the lead branch (which shows 9).
+  weak-tests: same output as the lead branch. check-lines: only the long
+  lines of org/pool-ingests.json, as on the lead branch.

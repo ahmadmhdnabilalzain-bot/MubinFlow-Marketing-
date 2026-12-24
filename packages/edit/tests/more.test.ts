@@ -62,6 +62,12 @@ describe("what needs more than this is refused", () => {
       const r = marketingEditRefuse(k);
       expect(r.ok).toBe(false);
       expect(r.code).toBe("not-connected");
+      if (["enlarge", "newframes", "removal"].includes(k)) {
+        // no such service is used, so none is named (see refuse.ts)
+        expect(r.whatDoesIt).toMatch(/no service/);
+        expect(r.adapterTakes).toBe("nothing");
+        continue;
+      }
       expect(r.whatDoesIt.length).toBeGreaterThan(30);
       expect(r.adapterTakes.length).toBeGreaterThan(10);
     }
