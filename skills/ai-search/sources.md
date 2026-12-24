@@ -352,7 +352,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: beta status; CPC and conversion measurement; no benchmarks;
+- supports: beta status; CPC and conversion measurement; no benchmarks
 
 ## S46
 - title: Creating campaigns for ChatGPT Ads
@@ -379,7 +379,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: geographic
+- supports: geographic targeting options
 
 ## S49
 - title: About ads in AI-powered experiences in Google Search
@@ -388,7 +388,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: eligible campaign types; country and language list; no opt-out;
+- supports: eligible campaign types; country and language list; no opt-out
 
 ## S51
 - title: Featured snippets and your website
@@ -753,7 +753,7 @@ S reputable secondary, X practitioner or vendor.
 - url: https://arxiv.org/html/2311.09735v3
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: X
+- tier: S
 - supports: GEO-bench; visibility gains up to 40%; Cite Sources +115.1% for
   fifth-ranked sites; academic 2023-24
 

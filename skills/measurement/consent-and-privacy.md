@@ -179,5 +179,4 @@ date read before acting.
 - Email metrics under Apple Mail Privacy Protection: judge by clicks
   and conversions, not opens [S34].
 - A client who wants opens for send times: decline and offer click
-  time; the managing-director agent settles any dispute under the
-  standing rules.
+  time; a dispute goes to the account manager.

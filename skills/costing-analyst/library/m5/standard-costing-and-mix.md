@@ -50,7 +50,7 @@ signed mix, or a re-count if inside.
   service types per client.
 - Depart: skip mix for a package with a single service type.
 - Trap: reading a rate variance as bad when the vendor cut a price;
-  it is a saving and the price still follows the sheet.
+  it is a saving, and the price stays the owner's.
 
 ## Choosing
 

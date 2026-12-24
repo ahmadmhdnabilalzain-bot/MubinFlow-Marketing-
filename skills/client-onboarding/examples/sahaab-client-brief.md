@@ -174,7 +174,7 @@ trusts.
 - `goalTargetCeilingLeadDefinition.capacityCeiling` (business): How many
   patients can you serve a month? Why: A target above capacity makes a queue.
 - `budget.vatBasis` (money): Are your budget figures with VAT or without? Why:
-  Otherwise a fifth could be counted wrongly.
+  Otherwise 5 per cent could be counted wrongly.
 - `competitors.3.siteAddress` (customers): Which clinic did Dr Reem mean, and
   its website? Why: We study it only from what it publishes.
 - `offerAndSalesProcess.pricePoints.1.amount` (money): Please send the

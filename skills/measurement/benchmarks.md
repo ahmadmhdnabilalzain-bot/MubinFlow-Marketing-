@@ -102,7 +102,8 @@ readers to check each partner's method [S51].
 - Use the report for scale and for year-on-year direction only with the
   caution that most of its data date from late 2025 and the publisher
   warns against comparing across editions because of source corrections
-  [S50].
+  [S50]. A newer 2027 edition (data to October 2026) exists: take
+  current scale from the uae-market pack.
 
 ## Building the client's own baseline
 

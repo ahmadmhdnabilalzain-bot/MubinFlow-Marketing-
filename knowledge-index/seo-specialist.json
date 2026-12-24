@@ -2,19 +2,19 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"db40057991",
+   "hash":"a08d48f777",
    "tags":[
-   "read","playbooks","frameworks","page","site","indexing","links",
-   "audits"
+   "read","playbooks","frameworks","page","site","audits","indexing",
+   "links"
   ],"sections":[
    [14,1,"SEO Specialist"],
    [16,2,"Role"],
    [29,2,"How to judge"],
    [53,2,"Make first, filter after"],
    [66,2,"The agency's tools (use them, then judge)"],
-   [80,2,"Definition of done"],
-   [85,2,"Escalate"],
-   [108,2,"Acting alone"],
+   [81,2,"Definition of done"],
+   [86,2,"Escalate"],
+   [109,2,"Acting alone"],
    [131,2,"Router"],
    [132,3,"Playbooks"],
    [181,3,"Frameworks"],
@@ -531,7 +531,7 @@
   ]},
   {"file":
    "tharwa-ranking-report.md",
-   "hash":"2c09f44a05",
+   "hash":"cb7f4c7111",
    "tags":[
    "clicks","known","pages","guide","month","november","search","console"
   ],"sections":[
@@ -551,7 +551,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-overviews-ai-mode.md",
-   "hash":"f533d87b1c",
+   "hash":"e00374d93c",
    "tags":[
    "page","answers","linked","query","search","site","s46130","generated"
   ],"sections":[
@@ -559,15 +559,15 @@
    [17,2,"How Google picks sources"],
    [48,2,"What can be influenced and what cannot"],
    [65,2,"Method (in order)"],
-   [97,2,"Measurement"],
-   [119,2,"Decisions a senior makes"],
-   [133,2,"Choosing"],
-   [144,2,"Failure modes"],
-   [153,2,"Worked mini-example: Daleel Home Care"]
+   [98,2,"Measurement"],
+   [120,2,"Decisions a senior makes"],
+   [134,2,"Choosing"],
+   [145,2,"Failure modes"],
+   [154,2,"Worked mini-example: Daleel Home Care"]
   ]},
   {"file":
    "answer-engine-optimisation.md",
-   "hash":"0a6b138cf9",
+   "hash":"dd080d0346",
    "tags":[
    "page","answer","question","blocks","arabic","word","query","date"
   ],"sections":[
@@ -580,14 +580,14 @@
    [98,2,"Voice and assistant answers"],
    [110,2,"Arabic and English"],
    [123,2,"Measuring"],
-   [135,2,"Decisions a senior makes"],
-   [148,2,"Choosing"],
-   [159,2,"Failure modes"],
-   [171,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [136,2,"Decisions a senior makes"],
+   [149,2,"Choosing"],
+   [160,2,"Failure modes"],
+   [172,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "arabic-english-search-craft.md",
-   "hash":"1c650d019c",
+   "hash":"c000b1fff4",
    "tags":[
    "arabic","pages","claims","search","results","briefs","word","console"
   ],"sections":[
@@ -600,7 +600,7 @@
    [89,2,"Choosing"],
    [102,2,"Failure modes"],
    [110,2,"Worked mini-example: Sahaab Skin Clinic"],
-   [117,2,"Two Arabic markets, kept as separate rows"],
+   [117,2,"Two Arabic registers, kept as separate rows"],
    [131,2,"Regulated services: the claims list"],
    [157,2,"Thin pair pages: merge by rule"],
    [173,2,"The first 30 days, with the compliance wait"],
@@ -657,7 +657,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"cf66b10442",
+   "hash":"b2fd3ea79c",
    "tags":[
    "data","time","first","field","poor","s17025","delay","good"
   ],"sections":[
@@ -671,7 +671,7 @@
    [87,2,"Choosing"],
    [103,2,"Reading vitals in one visit with our own tool"],
    [114,2,"UAE notes"],
-   [121,2,"Worked mini-example"]
+   [122,2,"Worked mini-example"]
   ]},
   {"file":
    "crawl-render-index.md",
@@ -716,9 +716,9 @@
   ]},
   {"file":
    "executive-seo-communication.md",
-   "hash":"4811b39003",
+   "hash":"ac58e0b87e",
    "tags":[
-   "lead","update","decision","range","date","month","pages","need"
+   "lead","update","decision","range","date","month","pages","report"
   ],"sections":[
    [1,1,"Framework: explaining SEO and algorithm change to leade…"],
    [11,2,"What a senior does"],
@@ -738,7 +738,7 @@
   ]},
   {"file":
    "forecasting-testing.md",
-   "hash":"e40e0d191c",
+   "hash":"4b0c951b12",
    "tags":[
    "page","control","testing","change","variant","traffic","forecasting",
    "weeks"
@@ -748,9 +748,9 @@
    [36,2,"Testing SEO changes"],
    [68,2,"Settings read 2026-12-14"],
    [80,2,"Advanced methods"],
-   [102,2,"Choosing"],
-   [115,2,"Failure modes"],
-   [122,2,"Worked mini-example"]
+   [105,2,"Choosing"],
+   [118,2,"Failure modes"],
+   [125,2,"Worked mini-example"]
   ]},
   {"file":
    "geo-aeo-strategy.md",

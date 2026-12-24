@@ -11,10 +11,12 @@ Copy the stored month figure of the package from
 [agent work](average-agent-work.md): P1 USD 45.10, P2 75.81, the
 agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
-work after acceptance. Priced at the models of `org/runtime.json`:
-Sonnet 5.6 for every agent, Opus 5.6 for the Managing Director and
-the three prompt writers ([token counts](token-budgets.md)). Do not
-recount playbook characters.
+work after acceptance. The stored figures price the Managing Director
+and the three prompt writers on Opus 5.6 and every other agent on
+Sonnet 5.6; `org/runtime.json` now also puts the Account Manager,
+Client Onboarding and the Creative Director on Opus (4lf, 4na), so
+they are understated: say so on the sheet ([token counts](
+token-budgets.md)). Do not recount playbook characters.
 - **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static
   posts, 4 carousels, 4 motion reels, 4 cinematic reels = 16 pieces.
   P2: 6 static posts, 8 carousels and 16 videos = 30 pieces; the
@@ -98,7 +100,9 @@ Unit costs:
   3.051 + 1.05 + 0.654 = 28.755.
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
   are the lead's working [judgment]; film is billed by the second
-  at the allowed models' rates ([rate card](rate-card.md)).
+  at the allowed models' rates ([rate card](rate-card.md)). No generated
+  music goes into a client piece until the plan that covers agency use
+  is in place; the music line stays as the cost once it is.
 
 ### Packages, a month
 - P1: 4 x (0.452 + 2.26 + 9.345 + 28.755) = 4 x 40.812 = 163.25.

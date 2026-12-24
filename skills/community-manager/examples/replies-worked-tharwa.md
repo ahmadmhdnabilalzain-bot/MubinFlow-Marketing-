@@ -82,7 +82,7 @@ Comment: "Tharwa handled our first corporate tax filing without a single
 chase from us. Thank you, Huda and team."
 
 - Class: praise with a named staff member. Handler: machine drafts, the
-  the client's managing partner approves.
+  client's managing partner approves.
 - Reply: "Thank you, and thank you for your trust. We will pass this to
   Huda and the team."
 - Idea logged: ask the client for permission to use the quote as a proof
