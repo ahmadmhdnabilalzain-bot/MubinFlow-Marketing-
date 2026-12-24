@@ -58,17 +58,18 @@ All of this is craft practice [judgment].
 
 ## Requests and counting
 
-- Each distinct effect and the music track are pieces with their own
-  steps, so the plan counts them before the first call
-  (attempt-budget.md). A finished 15-second film with one music bed,
-  six effects and a room tone is eight sound pieces: if that passes
-  the plan's estimate, use licensed library effects in the edit and
-  generate only what the library lacks. Write the choice on the sheet.
+- Each distinct effect is a piece with its own
+  steps (the music is a licensed track, not generated), so the plan
+  counts them before the first call (attempt-budget.md). A finished
+  15-second film with one music bed, six effects and a room tone is
+  eight sound pieces: if that passes the plan's estimate, use licensed
+  library effects in the edit and generate only what the library lacks.
+  Write the choice on the sheet.
 - Sound effects: describe action, setting, atmosphere; one hit and
   repeat it in the edit; length of the action plus a short tail
   (sound-and-music.md).
-- Music: one route, instrumental under speech, set `force_instrumental`
-  (sound-and-music.md).
+- Music: a licensed track, instrumental under speech; none is generated
+  for a client piece.
 - Native sound in a generated clip is off when the piece has its own
   sound design (video-from-image.md).
 

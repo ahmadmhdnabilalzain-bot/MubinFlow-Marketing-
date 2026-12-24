@@ -89,7 +89,7 @@ Fields: id; date raised; description; effect; owner; due; status
 decision id.
 
 Ageing rule [judgment]: an issue open more than five working days
-with no movement goes to the weekly meeting; more than ten to the
+with no movement goes to the weekly written review; more than ten to the
 decider; one blocking the critical path goes to the decider the day it
 is raised.
 

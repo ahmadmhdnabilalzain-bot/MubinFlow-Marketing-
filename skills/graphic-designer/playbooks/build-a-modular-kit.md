@@ -79,7 +79,7 @@ cells), `content-calendar` (volume and dates).
 ## Quality gate
 
 Every master passes at 360 px; contrast pairs measured; stress test
-signed; both languages exist; lock layer cannot be moved; licences
+signed; every chosen language exists; lock layer cannot be moved; licences
 recorded; the guide has been used by someone outside the designer's
 chair; the pre-hand-off checklist passes on evidence.
 

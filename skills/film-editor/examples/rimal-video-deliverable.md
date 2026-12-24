@@ -124,7 +124,7 @@ different, smaller film with its own hook line, signed with the master.
 |---|---|---|---|
 | Shots s01 to s06 | video-provider-a | video-model-1 | shots |
 | Voice | voice-provider-a | voice-model-1 | voice-ar |
-| Music bed | music-provider-a | music-model-1 | music-bed |
+| Music bed | music-provider-a | library track, not generated | music-bed |
 
 - Disclosure:
 

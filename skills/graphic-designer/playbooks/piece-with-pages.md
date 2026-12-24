@@ -14,8 +14,8 @@ to the `business-kit-designer`.
 ## Inputs
 
 `creative-brief`, `creative-direction`, `brand-guidelines`,
-`copy-deliverable` (the full signed text, figures and both
-languages), supplied photographs with their rights, `review-decision`.
+`copy-deliverable` (the full signed text and figures in each
+chosen language), supplied photographs with their rights, `review-decision`.
 
 ## Steps
 
@@ -53,12 +53,12 @@ languages), supplied photographs with their rights, `review-decision`.
 9. Build out on one template. Redraw every chart in the device and
    the accent; give pictures one treatment. Done when the pages in
    a row read as one piece with the cover hidden.
-10. Build the Arabic edition as a design job: its own cover, type
-    re-set, charts and numerals re-drawn for right to left. For
-    long printed Arabic use the shaped and justified rendering
-    described in the round-53 section of [tools](../tools.md) and
-    look at every page it returns. Done when both editions were
-    looked at spread by spread.
+10. Where Arabic was chosen, build its edition as a design job: its own
+    cover, type re-set, charts and numerals re-drawn for right to left.
+    For long printed Arabic use the shaped and justified rendering
+    described in the round-53 section of [tools](../tools.md) and look
+    at every page it returns. Done when both editions were looked at
+    spread by spread.
 11. Run the floor, the slop file and the pre-handoff checklist
     once, check every figure against the signed copy, and hand to
     print preparation or export. Done when the note and the results
@@ -91,7 +91,7 @@ Then each spread at reading size. Then the measured checks, once.
 
 `design-deliverable` ([template](../templates/design-deliverable.md))
 with the choice note, the test set for the pick and the runner-up,
-the pace row, both editions, and the print-ready or screen files.
+the pace row, each chosen edition, and the print-ready or screen files.
 
 ## Failure modes
 

@@ -88,8 +88,8 @@ date read before acting.
 - A brief wants words in the picture: the renderer lays them from the
   client's files; the request asks only for clean space, stated positively.
 - A model with an exclusion field in the host's list: use it; with none:
-  describe the wanted scene and nothing unwanted, because naming an unwanted
-  object invites it.
+  describe the wanted scene positively and add only the short exclusion
+  wording above, because naming an unwanted object invites it.
 - A real person's likeness or voice requested: stop for consent on file; no
   rewording or "inspired by" route makes it acceptable.
 - A rule that blocks a good idea: change the idea's carrier (a label becomes

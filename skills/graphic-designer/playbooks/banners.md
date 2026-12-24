@@ -56,9 +56,9 @@ its URL and the date read in the deliverable (step 1).
    way to stop [S19704].
 7. Build the static fallback (the end card) for every size; it is what
    many placements show.
-8. Export: MP4 or HTML5, never GIF, JPG or PNG
-   with the compression flags in tools; check weight against the
-   spec. HTML5: weigh the ZIP.
+8. Export: animation as MP4 or HTML5, never GIF; the static fallback
+   as JPG or PNG; video and HTML5 with the compression flags in tools;
+   check weight against the spec. HTML5: weigh the ZIP.
 9. Preview each size in a browser at 100% on a phone and desktop.
 10. Self-check, name, submit.
 

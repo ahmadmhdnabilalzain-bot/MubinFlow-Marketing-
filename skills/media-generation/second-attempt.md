@@ -141,7 +141,8 @@ The agent cannot detect these. They arrive in the viewer's report
 ## Choosing
 
 - The cause is the model's family weakness (hands, text, a printed pack):
-  change the model or the route, not the wording; wording will not fix it.
+  change the shot or the route, not the wording; no second model unless it
+  was asked for.
 - The cause is a gap in the sheet (no `must_remain`, no end state): the one
   change is to fill that field; say so in the report.
 - Two causes, or a cause you cannot name: no second attempt; fallbacks.md.

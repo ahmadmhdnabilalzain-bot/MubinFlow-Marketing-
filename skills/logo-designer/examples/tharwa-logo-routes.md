@@ -76,9 +76,10 @@ lettering is made by code (5bd).
   fails at 16 without a small form; the small form is the keystone
   alone. Mock-ups: proposal cover. Weakest point: the shape is close
   to many advisory and bank marks.
-- Recommendation: route A. It is the only route that is not a
-  monogram in a square, and it passes without a small form. Routes C
-  to E are sound; each depends on a small form.
+- Recommendation: route A. It passes at 16 pixels without a
+  small form and is not the monogram in a square that many firms use.
+  C and E depend on a small form; D passes without one but can read as
+  a plain cross.
 
 ## Check plan
 - Revised mark at 16 px: test sheet against `tharwa-r2.svg`; the

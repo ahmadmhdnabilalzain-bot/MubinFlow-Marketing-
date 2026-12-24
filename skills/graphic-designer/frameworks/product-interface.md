@@ -40,10 +40,9 @@ product, so it carries the same duty as a written claim
    date from the live screen, not from memory. If the design needs a
    shorter label, ask the client for approved short copy; do not
    re-type the interface and call it the screen.
-5. Rebuild only what you must. A redrawn screen is allowed to fix
-   legibility or to create an empty-state demo, if it matches the live
-   product in layout, labels and behaviour and the client approves it.
-   A rebuilt screen that shows a feature that does not exist fails.
+5. Never rebuild or redraw a screen (5bd): it is the client's own
+   capture. If it reads badly or an empty state is needed, ask the client
+   for a new capture of that state.
 6. Choose crop and zoom to the claim. Crop to the part that proves the
    one message. A crop that hides a limit (a "pro plan only" badge, a
    "coming soon" label) misleads: keep it, or choose another screen.

@@ -12,10 +12,9 @@ cent, a
   07:30 to 15:30, Friday to 12:00. Shared window 09:00 to 15:30; Friday
   09:00 to 12:00. No review window where they are away.
 - **Tier 1, live harm:** acknowledge target 30 minutes, update every 2
-  hours. Out of hours only with a named on-call rota (primary and
-  secondary, phones); until named, "next service hour". Log: 2 of 3 met
-  it; one took 52 minutes at 22:10 with nobody on call (n = 3,
-  indicative).
+  hours. Our agents answer at any hour, so we name no on-call rota
+  and no person of ours is on a phone. Log: 2 of 3 met
+  it; one took 52 minutes at 22:10 (n = 3, indicative).
 - **Tier 2, blocks a live campaign:** acknowledge target 2 service hours
   (8 of 9 met); answer in 2 working days.
 - **Tier 3, standard:** turnaround target 3 working days net of client

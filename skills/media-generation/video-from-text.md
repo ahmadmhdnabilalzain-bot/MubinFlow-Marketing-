@@ -74,8 +74,9 @@ on top; no people, no product. One piece, one step; worst case two
 paid calls. Size: the vertical master (model-parameters.md, sizes),
 so tier 1080p.
 
-- Model: chosen from kept results, here Happy Wan text to video;
-  duration 4; resolution 1080p; aspect ratio 9:16; audio off.
+- Model: chosen from kept results, here Happy Wan from a first picture
+  made and checked first; duration 4; resolution 1080p; aspect ratio
+  9:16; audio off.
 - Request: "Slow fixed shot of a bright empty living room floor with
   pale tiles. Warm morning sunlight enters from a window on the left
   and the patch of light drifts slowly to the right across the

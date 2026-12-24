@@ -50,7 +50,8 @@ For a carousel, a story run or an ad set in many sizes:
   thing a frame (scene, pose or crop) [S17630] (official).
 - One ratio per placement: recompose a finished post into a 9:16 story
   by editing, keeping the product whole and space above and below for
-  app overlays [S17632] (reported); upscale last.
+  app overlays [S17632] (reported); upscale only for print past the
+  model's largest size.
 - A walkthrough reports a face and a product held across many
   variants [S17635] (reported); a test saw a character change by
   round 3 [S17633] (reported). Lay the frames side by side and check.
