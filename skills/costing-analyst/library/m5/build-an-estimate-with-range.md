@@ -32,9 +32,9 @@ assumptions, validity.
    P80.
 6. Rebuild the cost with `rebuildSheet` and compare it with the
    spreadsheet ([model craft](model-craft-and-documents.md)).
-7. Set the P80 beside the counted total; if it is more than 15%
-   above [judgment], find the wide line and re-count it. No price or
-   margin is worked (4qq, 4qy).
+7. Set the P80 beside the counted total; if it is more than 20%
+   above (the variance flag line, [judgment]), find the wide line and
+   re-count it. No price or margin is worked (4qq, 4qy).
 8. Apply the [calibration](estimate-calibration.md) factor for any
    service with 3 months of actuals.
 9. Write validity and lapse

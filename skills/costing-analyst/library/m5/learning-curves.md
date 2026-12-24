@@ -37,16 +37,15 @@ at the fourth.
   [judgment]; the bias log supplies the real rate
   ([calibration](estimate-calibration.md)).
 - Depart: reset after a model change.
-- Trap: pricing period 6 at period-6 cost for a six-period package: the
-  early months cost more. Price the average, or the client pays the
-  learning in the first months and the agency loses them.
+- Trap: costing a six-period package at period-6 cost: the early
+  months cost more. Cost the average.
 
 ## Worked
 
 First reel costs 4 text-and-edit runs at USD 0.90 a run = USD 3.60
 of reject-prone work. At a 90% curve the 8th reel costs 3.60 x
 8^(log2 0.9) = USD 2.62. Average over 8 reels: about USD 2.96, so
-the package is priced from USD 2.96, not 3.60 or 2.62.
+the package is costed at USD 2.96, not 3.60 or 2.62.
 
 ## Choosing
 
