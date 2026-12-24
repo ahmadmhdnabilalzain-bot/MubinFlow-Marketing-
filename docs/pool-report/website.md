@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 
-Ingest journal: 4325 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4326 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes

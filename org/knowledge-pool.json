@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15638984
+   "bytes": 15638986
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -45313,9 +45313,9 @@
      "clinic-landing-page-build.md": [
       "Built landing page with tracking (`landing-page...",
       "thread of the staging page (copy only; gallery...",
-      "a21305f236afcdd5",
+      "229bacacf0363366",
       "studies",
-      6353
+      6355
      ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",

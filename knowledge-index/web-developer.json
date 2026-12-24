@@ -1419,7 +1419,7 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"0899615905",
+   "hash":"776464e298",
    "tags":[
    "page","laser","analytics","clinic","event","form","once","checks"
   ],"sections":[
@@ -1435,10 +1435,10 @@
    [99,2,"Search basics"],
    [107,2,"Restore point and rollback"],
    [113,2,"Maintenance"],
-   [122,2,"Grade"],
-   [131,2,"Review loop"],
-   [135,2,"Open items"],
-   [141,2,"Hand-off"]
+   [123,2,"Grade"],
+   [132,2,"Review loop"],
+   [136,2,"Open items"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",

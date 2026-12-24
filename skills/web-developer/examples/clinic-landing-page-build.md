@@ -112,7 +112,8 @@
 
 ## Maintenance
 - Owners: domain and hosting, `client`; tags and analytics, `client`; CRM,
-  Not known: the clinic has none; the `account-manager` proposes one by 2026-12-12.
+  Not known: the clinic has none; the `account-manager` proposes one by
+  2026-12-12.
 - Renewal dates: domain 2027-03-02; certificate Not known: it renews
   itself and the host's certificate page shows the next date.
 - Hand-over notes: attached to this build, in English.

@@ -13,8 +13,9 @@ export const isSite = (text) =>
   /^# .*\(`(website-concept|website-build|landing-page-build)`\)$/m.test(text)
   || /^Artifact id `(website-build|landing-page-build)`/m.test(text)
   || /^# Template: website-concept$/m.test(text);
-export const namesDepth = (text) => /^[- ]*Depth[^:\n]{0,30}:[^\n]*(\n[^-\n#][^\n]*)*?(live 3D|film|3D made in advance)/m
-  .test(text);
+const DEPTH = new RegExp('^[- ]*Depth[^:\\n]{0,30}:[^\\n]*'
+  + '(\\n[^-\\n#][^\\n]*)*?(live 3D|film|3D made in advance)', 'm');
+export const namesDepth = (text) => DEPTH.test(text);
 
 const pages = ['examples', 'templates'].flatMap((kind) => fs.readdirSync(
   path.join(ROOT, 'skills')).flatMap((pack) => {
