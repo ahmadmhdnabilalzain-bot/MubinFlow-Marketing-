@@ -33,6 +33,7 @@ Answer, unedited apart from line wrapping:
   facial features, hand gestures, and lip-sync. Dareen, a woman in a white top,
   black skirt, and prosthetic left leg, must hold consistent facial features,
   prosthetic leg mechanics, racket handling, and lip-sync.
+  (their answer; we never recreate a real person)
 - product_shots: Close-up of barista holding Costa Protein Iced Matcha and
   Protein Iced Latte cans; close-up of both cans on an outdoor table with Burj
   Al Arab behind.

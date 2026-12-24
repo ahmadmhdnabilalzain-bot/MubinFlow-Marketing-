@@ -27,6 +27,7 @@ Answer, unedited apart from line wrapping:
   cap, white tee, beige shorts, watch, consistent lip-sync. Woman (Hind):
   ponytail, black jumpsuit, sneakers, consistent face, body, and lip-sync.
   Instructor: dark hair, white wrap top, olive leggings.
+  (their answer; we never recreate a real person)
 - product_shots: Close-up of two green Costa Coffee Protein Iced Matcha cans on
   a glass table (1:27-1:30), plus cans on table in 1:18-1:42.
 - set_and_location: Outdoor Costa Coffee patio, paved park path, and House of

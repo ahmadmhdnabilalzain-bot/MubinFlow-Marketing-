@@ -31,6 +31,7 @@ Usage: 7847 in, 1009 out, 1364 thought tokens
   abayas/hijabs); male executive (grey suit); entourage and camera crew. AI
   would need to maintain facial/clothing continuity, natural walking gaits,
   and realistic hand interactions during the ribbon cut.
+  (their answer; we never generate Emirati dress)
 - product_or_property_shots: Binghatti residential tower exterior, signature
   angular balconies, marble lobby, reception desk, apartment kitchen and
   private balcony pool, playroom, Matrix-equipped gym, indoor plunge pool,

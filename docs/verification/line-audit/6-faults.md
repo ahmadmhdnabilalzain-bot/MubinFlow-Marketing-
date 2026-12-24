@@ -1,7 +1,9 @@
 # Line audit unit 6: faults
 
-317 files, 19,995 lines read. 14 faults, none mended: each is a raw
-study record, left as it was seen.
+317 files, 19,995 lines read. 63 faults in 57 files of the unit. Mended
+faults are listed second; the pass-to-pass differences listed first are left
+as they were seen. 5 more files outside the unit, under docs/benchmarks, had
+a contact detail and are mended too.
 
 Rule used for passes: slide, cut or people counts differ by 2 or more
 (slides: by any number). Cut pace is per 10 seconds.
@@ -45,6 +47,206 @@ Rule used for passes: slide, cut or people counts differ by 2 or more
 - docs/benchmarks/raw/digitaldunes.ae/gemini/Dd9OQnjSzBE-v1.md
   line 26: first pass says 18 cuts.
   Fuller read (same id, no -v1) says 14: use that one.
+
+## Mended
+
+Second pass: the advice notes (AI use, filming and product needs) of every
+record were read again for one question, would an agent that took the note as
+advice break a settled answer. A marker is added under the note; the record
+itself is as it was seen. The many notes that only say what a model would
+have to hold for unnamed people are not counted: the pool now serves every
+raw record with a line saying it is no brief.
+
+- docs/benchmarks/binghatti-pieces-2.md
+  line 234: a telephone number in a public repository; now "[phone]".
+- docs/benchmarks/bmwmiddleeast-pieces-9.md
+  line 122: a telephone number in a public repository; now "[phone]".
+- docs/benchmarks/digitaldunes.ae-pieces-2.md
+  line 176: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/digitaldunes.ae-pieces-8.md
+  line 97: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/makers/finish-sync.md
+  line 140: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/raw/binghatti/gemini/DeKeX6fo77j.md
+  line 40: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+  line 41: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/binghatti/gemini/DeRyQOZotdE.md
+  line 35: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+  line 36: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/binghatti/gemini/Derid2iIq0-.md
+  line 49: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+  line 50: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/binghatti/gemini/DfAJDP_IQhQ.md
+  line 33: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+  line 34: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/binghatti/gemini/DfFShafo-M3.md
+  line 34: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/binghatti/gemini/DgNYIkEIXRy.md
+  line 51: a telephone number in a public repository; now "[phone]".
+- docs/benchmarks/raw/binghatti/gemini/DgaQdK3SN_T.md
+  line 41: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/binghatti/gemini/DgfbEaYs0Su.md
+  line 38: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/binghatti/gemini/DgxbEXEiBiX.md
+  line 27: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/bmwmiddleeast/gemini/Ddi5UJWE5ki.md
+  line 115: a telephone number in a public repository; now "[phone]".
+- docs/benchmarks/raw/bmwmiddleeast/pending.md
+  line 3: said pieces were still to be viewed; all 41 have a record. Now says
+  none.
+- docs/benchmarks/raw/costacoffeeuae/gemini/Df7dhFPIJPf.md
+  line 36: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DfFEBFWD5Hp.md
+  line 24: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/costacoffeeuae/gemini/Dfgoz49Ep8e.md
+  line 21: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/costacoffeeuae/gemini/Dfmwkimowby.md
+  line 35: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DfuKEEGjvqv.md
+  line 23: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgKlp8jF4el-v1.md
+  line 33: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgNUrAdTmFT.md
+  line 30: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgP_mj6IMcG.md
+  line 43: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgZzq8pkbf9-v1.md
+  line 29: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgZzq8pkbf9.md
+  line 22: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/damasjewellery/gemini/DfhPtHXksia.md
+  line 62: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damasjewellery/gemini/DgfcI6JKqTm.md
+  line 29: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/damasjewellery/gemini/DgkB9S8R84I.md
+  line 53: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damasjewellery/gemini/DgsKp0tqmTt.md
+  line 34: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/damianiofficial/gemini/Dc_KNu2IXaX.md
+  line 44: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+  line 87: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/Dcv8T9HojkV.md
+  line 30: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/Dcx3ShGo-ze.md
+  line 70: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/Df_92krgsHk.md
+  line 63: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/DfzF5hoAp2g.md
+  line 60: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/DgFK6HrgdXZ.md
+  line 59: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/DgKUd9NF4Xz.md
+  line 55: added "(their answer; we hold the client's own photograph)"; the
+  note offers a replica or model-made product; we hold the client's own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/Dge-hDyiGxK.md
+  line 30: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/DghfeqJCNvO.md
+  line 33: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/DghyttWIGgV.md
+  line 34: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/damianiofficial/gemini/Dgkw2jbCOqr.md
+  line 32: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DPhBmfWD4Xx-v1.md
+  line 33: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DPhBmfWD4Xx.md
+  line 54: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DVOh1zKD_A9.md
+  line 33: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
 - docs/benchmarks/raw/digitaldunes.ae/gemini/DZxE2hYj0hL-v1.md
-  line 26: "achievable with stock photos and design".
-  We use no stock photos: never take this as a way to make it.
+  line 27: added "(their answer; we use no stock)"; the note offers stock
+  photographs; we use none.
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DbtG6Vtj0Zt.md
+  line 30: added "(their answer; we never recreate a real person)"; the note
+  asks a model to remake a real person; a real person is shown by their own
+  photograph.
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DcMBfczPt_D.md
+  line 52: an e-mail address in a public repository; now "[email]".
+- docs/benchmarks/raw/dopaminetravels/gemini/Dctrk0Uohrs.md
+  line 118: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/dopaminetravels/gemini/DfsFW0fovxX.md
+  line 119: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.
+- docs/benchmarks/raw/dopaminetravels/gemini/DgNZBIAiDNG.md
+  line 100: added "(their answer; we never generate Emirati dress)"; the note
+  asks a model to make Emirati dress; the dress is for Emirati citizens and
+  never generated.

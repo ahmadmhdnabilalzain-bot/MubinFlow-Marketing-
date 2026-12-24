@@ -32,6 +32,7 @@ Answer, unedited apart from line wrapping:
   backwards yellow cap, brown shirt/shorts) must hold natural lip-sync, sweat
   progression, and consistent outfit. Danny (fit man, blonde hair, grey Adidas
   tank, grey shorts) must hold athletic running form and natural lip-sync.
+  (their answer; we never recreate a real person)
 - product_shots: Close-up of two iced Costa Coffee cups (brown latte, green
   matcha) on a wooden table in front of a protein sign, plus handheld shots
   while walking.

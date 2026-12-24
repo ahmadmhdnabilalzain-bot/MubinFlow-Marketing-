@@ -40,6 +40,7 @@ Answer, unedited apart from line wrapping:
   expressions, and accurate lip-sync. Guest (Sam) must hold his reddish-brown
   hair, blue Nike t-shirt, blue shorts, and sneakers, with consistent cycling
   motion and lip-sync.
+  (their answer; we never recreate a real person)
 - product_shots: Costa Protein Iced Latte can on the cafe table (00:00-00:23),
   cooler bag packed with Latte and Matcha cans (00:20-00:21), cans in spin bike
   cup holders (00:45-00:57), and both men holding, opening, and drinking from

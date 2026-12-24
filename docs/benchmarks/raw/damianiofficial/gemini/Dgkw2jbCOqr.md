@@ -29,6 +29,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   facial features, hairstyles, outfits, and specific jewelry (rings, necklaces,
   bracelets) across paired slides (1-2, 3-4, 5-6, 7-8). Static poses, no
   lip-sync or motion required.
+  (their answer; we never recreate a real person)
 
 **product_shots**: Jewelry (necklaces, rings, bracelets, earrings) worn by
   subjects; no standalone product shots.

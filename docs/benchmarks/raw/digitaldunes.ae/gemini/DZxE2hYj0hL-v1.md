@@ -24,3 +24,4 @@ Answer, unedited apart from line wrapping:
 - call_to_action: None
 - why_it_works: Bold color contrast, punchy contrarian copy, cohesive collage
 - needs_real_filming_or_people: No, achievable with stock photos and design
+  (their answer; we use no stock)
