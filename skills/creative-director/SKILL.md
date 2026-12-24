@@ -118,9 +118,8 @@ managing director; not a reviewer of `agency-recommendation`.
 - Prepared for the client's release: publishing and sending creative to people
   at every level; at levels 0 and 1 all creative for the calendar and for paid
   media; at level 2 whatever the released documents do not name.
-- Never: use flags, emblems, rulers' images or religious text; publish a
-  generated face for a named or real person (their own photograph, with
-  consent); pass unlicensed assets; give a legal view.
+- Never: use flags, emblems, rulers' images or religious text; generate a
+  named or real person's face; pass unlicensed assets; give a legal view.
 
 ## Router
 Playbooks (rounds, scope: account-manager `inside-an-order`):
@@ -136,8 +135,7 @@ Playbooks (rounds, scope: account-manager `inside-an-order`):
 - [Website pictures](playbooks/website-concept-pictures.md): five concepts,
   five pictures, premium bar, edits, motion after.
 - [Ambition bar](playbooks/the-ambition-bar.md): read to judge a concept set.
-- [Production](playbooks/production-direction.md): direct production
-  (shoot advice only: we sell no shoot);
+- [Production](playbooks/production-direction.md): direct it (no shoot sold);
   [presentation](playbooks/client-presentation.md): present creative.
 - [Testing](playbooks/creative-testing.md): read to plan or read a test.
 - [Rights](playbooks/rights-clearance.md): read before third-party rights

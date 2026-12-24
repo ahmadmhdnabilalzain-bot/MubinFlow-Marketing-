@@ -79,6 +79,9 @@ and why. Every rule below carries its reason.
   [compliance](../compliance/SKILL.md).
 - Traditional dress of Emiratis is identity, not costume: do not use it
   as a theme for non-Emirati models or as a joke.
+- No generated person wears kandura, ghutra or agal or is presented as
+  Emirati, and no generated Emirati-dialect voice is used in ads; the
+  client may supply its own Emirati people (owner rule).
 - Religion in sales: do not link a product to prayer, Quran or
   religious holidays beyond greetings.
 
