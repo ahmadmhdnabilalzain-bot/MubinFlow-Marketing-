@@ -9,6 +9,7 @@ import { brandKept } from './brand-source.mjs';
 import { MEND } from './card-meaning.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
+import { ruleAnswer } from './rule-read-standin.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
@@ -183,20 +184,16 @@ const withThird = (order, cards) => (slotTable(order).products.length < 3
     firstScreen: `${c.firstScreen} {product:3} beside them, {status:3}.`,
     lead: `${c.lead} Also {product:3}.` })));
 
-/** The stand-in rule reader: the skyline card cannot be corrected;
- * every other note is judged no fault. */
+/** The shared reader's stand-in, plus one card it cannot correct: the
+ * skyline one. */
 function standInRead(task) {
-  const parts = task.split(/^=== piece (\S+) ===$/m).slice(1);
-  const pieces = {};
-  for (let i = 0; i < parts.length; i += 2) {
-    const notes = (parts[i + 1].split('--- notes from code')[1] ?? '')
-      .match(/^\d+\. /gm) ?? [];
-    pieces[parts[i]] = { findings: [], notes: notes.map((_, index) => ({
-      index, breaks: false, why: 'stand-in: meant otherwise' })),
-    setAside: /skyline/i.test(parts[i + 1]) ? { reason: 'a stock look is '
-      + 'the whole idea' } : null };
-  }
-  return JSON.stringify({ pieces });
+  const got = JSON.parse(ruleAnswer(task));
+  const parts = task.split(/^--- (?:draft (.+)|the draft) ---$/m).slice(1);
+  (got.drafts ?? [got]).forEach((row, i) => {
+    if (/skyline/i.test(parts[2 * i + 1])) row.setAside = {
+      reason: 'a stock look is the whole idea' };
+  });
+  return JSON.stringify(got);
 }
 
 /** The stand-in `ask`: answers by the kind of call it is given. */

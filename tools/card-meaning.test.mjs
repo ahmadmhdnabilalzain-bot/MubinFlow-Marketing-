@@ -5,7 +5,7 @@ import { cardFindings, fillTyped, MEND, meaningRead,
 } from './lib/card-meaning.mjs';
 import { runCards } from './lib/cards-run.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
-import { ruleBatches } from './lib/rule-reader-batch.mjs';
+import { batchesOf, sectionsOf } from './lib/rule-sections.mjs';
 import { draftCards } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
@@ -14,12 +14,18 @@ import { ownOrder } from './lib/cards-test-kit.mjs';
 const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
 const SEAT = () => ({ model: MODELS.sonnet, role: 'copywriter',
   system: 'You write cards.' });
-/** A batch answer that gives every piece of the message one verdict. */
-const answer = (task, of) => JSON.stringify({ pieces: Object.fromEntries(
-  task.split(/^=== piece (\S+) ===$/m).slice(1).reduce((rows, x, i, all) => (
-    i % 2 ? rows : [...rows, [x, of(all[i + 1], (all[i + 1].match(
-      /^\d+\. "/gm) ?? []).map((_, index) => ({ index, breaks: false,
-      why: 'meant otherwise' })))]]), [])) });
+/** An answer that gives every draft of the message a verdict. */
+const answer = (task, of) => {
+  const parts = task.split(/^--- (?:draft (.+)|the draft) ---$/m).slice(1);
+  const rows = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    const notes = (parts[i + 1].match(/^\d+\. "/gm) ?? []).map((_, index) =>
+      ({ index, breaks: false, why: 'meant otherwise' }));
+    rows.push({ id: parts[i], ...of(parts[i + 1], notes) });
+  }
+  return JSON.stringify(rows.length === 1 && !rows[0].id ? rows[0]
+    : { drafts: rows });
+};
 const clear = (task) => answer(task, (_, notes) => ({ findings: [],
   setAside: null, notes }));
 
@@ -129,12 +135,12 @@ test('one read for all the cards, and it is the system text', async () => {
   const d = { models: MODELS, job: 'J1', ask };
   const r = await draftCards(o, d);
   const got = await meaningRead(o, r.cards, d, SEAT);
-  const { batches } = ruleBatches('website');
+  const batches = batchesOf(sectionsOf('website'));
   assert.equal(reads.length, batches.length, 'one call a batch, not a card');
   assert.ok(reads.every((q) => q.system.includes('\n### ')));
   assert.equal(got.kept.length, 11);
   for (const c of got.kept) {
-    assert.ok(reads[0].task.includes(`=== piece ${c.id} ===`), c.id);
+    assert.ok(reads[0].task.includes(`--- draft ${c.id} ---`), c.id);
   }
 });
 

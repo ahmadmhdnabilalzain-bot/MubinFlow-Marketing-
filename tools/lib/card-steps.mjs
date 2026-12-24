@@ -9,7 +9,7 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { MEND } from './card-meaning.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { BATCH_SYSTEM as RULE_SYSTEM } from './rule-reader-batch.mjs';
+import { isRuleSystem } from './rule-reader.mjs';
 import { parseCards } from './concept-cards.mjs';
 import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
@@ -36,8 +36,10 @@ export const isCardStep = (order, step) => onCardPath(order)
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
   try {
-    if (q.system?.startsWith(RULE_SYSTEM)) return Boolean(jsonOf(text,
-      'the rule read').pieces);
+    if (isRuleSystem(q.system)) {
+      const got = jsonOf(text, 'the rule read');
+      return Boolean(got.findings ?? got.drafts);
+    }
     if (MEND.test(q.task)) return Boolean(jsonOf(text, 'the card').card);
     if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
     if (q.system === rankSystem) {

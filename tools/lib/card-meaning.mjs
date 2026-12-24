@@ -8,8 +8,7 @@ import { CARD_ART } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { shortOf, slotTable } from './concept-slots.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
-import { ROUNDS } from './rule-reader.mjs';
-import { readPieces } from './rule-reader-batch.mjs';
+import { mendRound, ROUNDS } from './rule-reader.mjs';
 import { withUsage } from './usage.mjs';
 
 export const STEP_RULES = 'concept-rules';
@@ -99,52 +98,33 @@ async function exactly(order, row) {
   row.faults = cardFindings(order, row.card).exact;
 }
 
-const pieceOf = (order, row) => ({ id: row.id, draft: cardText(row.card),
-  notes: cardFindings(order, row.card).notes, earlier: row.findings });
-
-/** A verdict of one read: clear, set aside, blocked, or to be mended. */
-function judged(row, got, last) {
-  const broken = got.answers.filter((a) => a.breaks);
-  row.findings = got.findings;
-  const open = got.findings.length + broken.length > 0;
-  const status = got.setAside ? 'set-aside' : !open ? 'clear'
-    : last ? 'blocked' : null;
-  row.record = { reader: 'rule-reader', status: status ?? 'blocked',
-    rounds: row.rounds, findings: got.findings, answers: got.answers,
-    ...(got.setAside ? { reason: got.setAside } : {}) };
-  if (status === 'set-aside') row.faults = [`the rule reader set it aside: ${
-    got.setAside}`];
-  if (status === 'blocked') row.faults = [...got.findings, ...broken]
-    .map(told).concat('still open after the corrections: a matter for the '
-    + 'team');
-  return status ? null : got.findings.length ? got.findings : broken;
+/** The reader's verdict on one card, as its faults. */
+function judged(row, record) {
+  row.record = record;
+  if (record.status === 'set-aside') row.faults = [`the rule reader set it `
+    + `aside: ${record.reason}`];
+  if (record.status === 'blocked') row.faults = [...record.findings,
+    ...record.answers.filter((a) => a.breaks)].map(told)
+    .concat('still open after the corrections: a matter for the team');
 }
 
-/** One read for all the cards of a round, then only the changed cards
- * against the batches that held a finding. */
+/** One read for all the cards of a round (the shared reader): only the
+ * changed ones are read again, against the batches that held a fault. */
 async function readLoop(order, rows, d, spend, rounds) {
-  let todo = rows.filter((r) => !r.faults.length);
-  let only;
-  for (let round = 0; todo.length; round += 1) {
-    const got = await readPieces({ services: 'website', only,
-      pieces: todo.map((r) => pieceOf(order, r)),
-      ask: (q) => paid(d, 'rule-reader', { ...q, model: d.models.cd },
-        spend) });
-    const next = [];
-    only = new Set();
-    for (const row of todo) {
-      row.rounds = round;
-      const fix = judged(row, got.pieces[row.id], round >= rounds);
-      if (!fix) continue;
-      await row.write(fix);
+  const by = new Map(rows.filter((r) => !r.faults.length)
+    .map((r) => [r.id, r]));
+  if (!by.size) return;
+  const got = await mendRound({ services: 'website', rounds,
+    drafts: [...by.values()].map((r) => ({ id: r.id, text: cardText(r.card),
+      notes: cardFindings(order, r.card).notes })),
+    ask: (q) => paid(d, 'rule-reader', { ...q, model: d.models.cd }, spend),
+    write: async (_, found, id) => {
+      const row = by.get(id);
+      await row.write(found);
       await exactly(order, row);
-      if (row.faults.length) continue;
-      next.push(row);
-      for (const f of fix) if (f.batch !== undefined) only.add(f.batch);
-    }
-    if (!only.size) only = undefined;
-    todo = next;
-  }
+      return cardText(row.card);
+    } });
+  for (const [id, { record }] of got) judged(by.get(id), record);
 }
 
 /** Every card read and mended: { kept, dropped: [{ id, faults }],
@@ -166,7 +146,7 @@ export async function meaningRead(order, cards, d, seatOf, o = {}) {
     await readLoop(order, rows, d, spend, o.rounds ?? ROUNDS);
   } catch (e) {
     for (const r of rows.filter((x) => !x.faults.length
-      && x.record?.status !== 'clear')) r.faults = [`not read: ${e.message}`];
+      && !x.record)) r.faults = [`not read: ${e.message}`];
   }
   return { kept: rows.filter((r) => !r.faults.length).map((r) => r.card),
     dropped: rows.filter((r) => r.faults.length).map((r) => ({
