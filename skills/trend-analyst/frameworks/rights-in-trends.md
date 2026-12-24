@@ -18,7 +18,7 @@ brand's material as part of a ride.
 - Instagram and Facebook have their own business-account music rules
   and a Sound Collection for business use; what each account type may
   use was not confirmed on a page read [unverified]. For an Instagram
-  Reel, a sound is `not known` until a person shows the business
+  Reel, a sound is `not known` until the client shows the business
   library lists it. A music claim
   in the UAE may differ from one elsewhere: read the UAE setting.
 - Rule: for every sound row, write `cleared` (named in the platform's

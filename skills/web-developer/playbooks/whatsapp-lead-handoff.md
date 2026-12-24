@@ -61,7 +61,7 @@ WhatsApp](forms-crm-whatsapp.md).
    person can edit it, so it is a hint. [judgment]
 3. The button is a real link (`<a href>`), reachable by keyboard, with
    an accessible name in the page language. On desktop it opens
-   WhatsApp Web or the app; test both.
+   WhatsApp Web or the app; check the link; the client tries both.
 4. Count a click as an event named `whatsapp_click`, not as a lead.
    A lead exists when the first message arrives; your counts will
    differ, so report both and do not force them to match. [judgment]

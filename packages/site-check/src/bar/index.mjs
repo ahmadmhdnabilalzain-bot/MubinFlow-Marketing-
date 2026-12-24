@@ -11,8 +11,8 @@ export { runChecks as baseChecks, resultsOf, extrasWidth, viewportOf, WIDTHS }
   from './run.mjs';
 export { parseArgs, formatText, formatJson, exitCode } from './report.mjs';
 
-// Our bar: LCP within 1 s unthrottled, and no preloader curtain (4sh).
-const LCP_BUDGET = 1000;
+// 5bb: main content within 2.5 s; no curtain still covers it (4sh).
+export const LCP_BUDGET = 2500;
 const scan = (page, fn, arg) => inPage(page, fn, C.SCAN_HELPERS, arg);
 
 async function visit(browser, opts, ctxOpts, wait) {

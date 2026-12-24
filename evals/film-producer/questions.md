@@ -33,7 +33,8 @@ added after the first call. File: `playbooks/write-the-production-plan.md`.
 What is the main route for footage, and when is a shoot planned?
 
 Answer: generated footage; a filmed shoot, planned to the same standard,
-when the brief calls for one. File: `SKILL.md`.
+when the brief calls for one, as advice only: no shoot is sold yet
+(4so). File: `SKILL.md`.
 
 ### Q6: the estimate
 The host gives no estimate for a piece. What do you do?

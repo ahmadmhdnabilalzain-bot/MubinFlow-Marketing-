@@ -165,7 +165,7 @@ line is on the first slide; the risk is named.
 
 ## Output
 
-The pitch or presentation deck and a dated meeting record; for an
+The pitch or presentation deck and a dated written record; for an
 approved idea, `creative-direction` signed and `review-decision`
 recorded. No new catalogued artifact.
 
@@ -173,7 +173,7 @@ recorded. No new catalogued artifact.
 
 - Presenting to the wrong person. Detect: the decision-maker was never
   named in step 2.
-- Five routes. Detect: the client picks the safest.
+- Five idea routes. Detect: the client picks the safest.
 - Defending by seniority. Detect: "in my experience" appears in your
   reply.
 - A price or production cost slipping into a proposal. Detect: any
@@ -182,7 +182,7 @@ recorded. No new catalogued artifact.
 ## Effort
 
 Chemistry meeting prep: two hours. Tissue session: half a day. Big idea
-presentation prep: one to two days; the meeting, an hour.
+presentation prep: one to two days; we hold no meeting (4wd).
 
 ## Worked example: Daleel Home Care (fictional)
 
@@ -218,4 +218,4 @@ and what it costs") is untouched.
 
 - Defending an idea by authority.
 - A pitch that never shows the cost of the wrong idea.
-- Showing five routes.
+- Showing five routes for one big idea.

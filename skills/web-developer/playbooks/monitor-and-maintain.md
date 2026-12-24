@@ -8,6 +8,10 @@ and any alert.
 **Inputs**: list of client sites with URLs, hosts, owners, risk level.
 **Output**: a monitoring set-up, a weekly log, and incident notes.
 
+We never host or sign in to a client's site (4qt, 4rz): these steps
+are run on our own site; for a client's site they are advice in the
+chat, and the client or their host does them.
+
 ## Set up monitoring
 
 1. **Uptime**: check the home page, the main landing page and the

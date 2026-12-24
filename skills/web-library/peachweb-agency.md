@@ -1,7 +1,8 @@
 # PeachWeb: agency and studio sites
 
 Read from page text, asset lists and published scene settings; the
-effects are inferred, not seen running. Technique only.
+effects are inferred, not seen running. Technique only. Where a source
+uses Lenis it is studied only: our builds keep native scroll.
 
 ### Horizon Studio (https://horizon.peachworlds.com/)
 - Sector: studio

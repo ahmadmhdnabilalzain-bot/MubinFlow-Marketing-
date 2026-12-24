@@ -23,6 +23,11 @@ used no 3D engine at all. [S724] A 3D engine is a cost the idea must pay for.
 Done when the brief's one-sentence idea (see award techniques, section 1) still
 reads with the engine switched off.
 
+The defaults below record the trade's stacks. A build made with
+`site_workspace` installs only its allowlist (no Next.js, Astro, Rive
+or Spline): use Vite with React or static HTML, and report the rest as
+not built.
+
 ## 1. Single-object launch (one product, one hero)
 
 - **Default**: Three.js or React Three Fiber, one glb of 1.5 MB or less,
@@ -66,8 +71,8 @@ reads with the engine switched off.
 ## 4. Technology product page
 
 - **Default**: DOM, product UI as the hero, Rive for UI loops, an
-  optional small Spline or r3f object. Two sites used a Spline scene
-  file of 0.08 to 0.5 MB as an accent. [S724]
+  optional small r3f object. Two sites used a Spline scene file of 0.08
+  to 0.5 MB as an accent. [S724]
 - **Depart when**: the product is a 3D tool; then the scene is the proof
   and gets the stage limits of the ledger.
 - **Trap**: a scene exported for one graphics backend only; the console

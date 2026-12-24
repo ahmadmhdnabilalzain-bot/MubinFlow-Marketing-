@@ -1,4 +1,4 @@
-// The client-work guard: barred tiers, 480p and 4K without the ask.
+// The client-work guard: barred tiers, 480p and any 4K.
 import { describe, expect, it } from "vitest";
 import {
   briefGuard, clearanceGuard, clientWorkGuard, gateGuard, gateIsOpen,
@@ -21,13 +21,13 @@ describe("clientWorkGuard", () => {
     expect(clientWorkGuard({ model: "Wan", size: "480p" })?.ok).toBe(false);
     expect(clientWorkGuard({ model: "x:480-720" })?.ok).toBe(false);
   });
-  it("refuses 4K without the written ask and allows it with", () => {
+  it("refuses 4K, asked for in writing or not (5ay, 4vz)", () => {
     expect(clientWorkGuard({ model: "Kling", size: "4K" })?.ok)
       .toBe(false);
     expect(clientWorkGuard({ model: "Kling", row: "x/4k/y" })?.ok)
       .toBe(false);
-    expect(clientWorkGuard({ model: "Kling", size: "4K" }, true))
-      .toBeUndefined();
+    expect(clientWorkGuard({ model: "Kling", size: "4K" })?.message)
+      .toMatch(/4K is not made/);
   });
   it("does not trip on 1480 or 4000 style numbers", () => {
     expect(clientWorkGuard({ model: "m", size: "1480" })).toBeUndefined();

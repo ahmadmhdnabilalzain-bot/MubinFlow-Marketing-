@@ -1,32 +1,32 @@
 skills/web-developer/library/floor/index.md	64	064043c200cd	-	0	Sends the builder to the sector floor before designing
-skills/web-developer/library/floor/guidelines-general.md	170	f3783ac3f124	-	1	Sets the type, speed and control floor for every page
-skills/web-developer/library/floor/guidelines-automotive.md	52	9176b47cab59	-	0	Floors vehicle blocks, rental search and two fixed actions
-skills/web-developer/library/floor/guidelines-beauty-salons.md	42	dd98304eff01	-	0	Floors booking reach, named stylists and real rooms
-skills/web-developer/library/floor/guidelines-construction.md	47	41d2afc6c06f	-	0	Floors real projects, plain trade name and core menu
-skills/web-developer/library/floor/guidelines-consultancy.md	45	d9fb63c5aa9c	-	0	Floors one large idea, proof figures and people faces
-skills/web-developer/library/floor/guidelines-consumer.md	49	a4a3ea04f8f2	-	0	Floors product hero, cart tools and shipping terms shown
-skills/web-developer/library/floor/guidelines-education.md	45	9eb3e1913397	-	0	Floors next-step panel, fee route and real learners
-skills/web-developer/library/floor/guidelines-events.md	57	b426f437a1c9	-	0	Floors dates, venue, one action and sound off default
-skills/web-developer/library/floor/guidelines-fashion-jewellery.md	47	6d9193f0cd03	-	0	Floors signature type, worn pieces and delivery line
-skills/web-developer/library/floor/guidelines-finance.md	44	100319a9bcd6	-	0	Floors huge headline, money job line and fee examples
-skills/web-developer/library/floor/guidelines-fitness-wellness.md	37	711916d6fc26	-	0	Floors dark ground, booking strip and club finder
-skills/web-developer/library/floor/guidelines-food-drink.md	46	f7f465bc8d1f	-	0	Floors food first, place finder and product facts
-skills/web-developer/library/floor/guidelines-hardware.md	54	5b91655f81fa	-	0	Floors product edge-to-edge, signal colour and order bar
-skills/web-developer/library/floor/guidelines-health.md	58	a944c7a10318	-	0	Floors sourced figures, real clinicians and no first film
-skills/web-developer/library/floor/guidelines-home-services.md	38	67c702f54227	-	1	Floors call bar, price check and own staff photos
-skills/web-developer/library/floor/guidelines-hotels-hospitality.md	47	7bde88d58198	-	0	Floors reserve bar, owned hero scene and no accent
-skills/web-developer/library/floor/guidelines-industrial.md	45	317d5731f59e	-	0	Floors real plant, two-step product finding and search
-skills/web-developer/library/floor/guidelines-interiors-architecture.md	41	85dffbee2b00	-	0	Floors large project pictures, neutral ground, short menu
-skills/web-developer/library/floor/guidelines-law.md	57	4f81bc55a88e	-	0	Floors firm identity, lawyer portraits and contrast
-skills/web-developer/library/floor/guidelines-logistics.md	54	5cd495c4a450	-	0	Floors sourced scale figures, tracking route and map
-skills/web-developer/library/floor/guidelines-property.md	43	feee64cf7b29	-	0	Floors search first, selling path and pinned contact
-skills/web-developer/library/floor/guidelines-software.md	57	00c4e9e6d9be	-	0	Floors real product shown, working action and logo proof
-skills/web-developer/library/floor/guidelines-travel-tourism.md	23	b17a8b773fb5	-	0	Floors destination rails and pale rounded hero
+skills/web-developer/library/floor/guidelines-general.md	170	f3783ac3f124	e40dc258dd51	1	Sets the type, speed and control floor for every page
+skills/web-developer/library/floor/guidelines-automotive.md	52	9176b47cab59	0116bdb94e55	0	Floors vehicle blocks, rental search and two fixed actions
+skills/web-developer/library/floor/guidelines-beauty-salons.md	42	dd98304eff01	ce90d4b28226	0	Floors booking reach, named stylists and real rooms
+skills/web-developer/library/floor/guidelines-construction.md	47	41d2afc6c06f	185be7f0755d	0	Floors real projects, plain trade name and core menu
+skills/web-developer/library/floor/guidelines-consultancy.md	45	d9fb63c5aa9c	3a777e6029de	0	Floors one large idea, proof figures and people faces
+skills/web-developer/library/floor/guidelines-consumer.md	49	a4a3ea04f8f2	0f73436f7f39	0	Floors product hero, cart tools and shipping terms shown
+skills/web-developer/library/floor/guidelines-education.md	45	9eb3e1913397	246095ad56d9	0	Floors next-step panel, fee route and real learners
+skills/web-developer/library/floor/guidelines-events.md	57	b426f437a1c9	6ee06c9b55b2	0	Floors dates, venue, one action and sound off default
+skills/web-developer/library/floor/guidelines-fashion-jewellery.md	47	6d9193f0cd03	3b10e2e43942	0	Floors signature type, worn pieces and delivery line
+skills/web-developer/library/floor/guidelines-finance.md	44	100319a9bcd6	de5ddf8672c6	0	Floors huge headline, money job line and fee examples
+skills/web-developer/library/floor/guidelines-fitness-wellness.md	37	711916d6fc26	984fd6f5d907	0	Floors dark ground, booking strip and club finder
+skills/web-developer/library/floor/guidelines-food-drink.md	46	f7f465bc8d1f	cf27ba160599	0	Floors food first, place finder and product facts
+skills/web-developer/library/floor/guidelines-hardware.md	54	5b91655f81fa	cd637fd0062a	0	Floors product edge-to-edge, signal colour and order bar
+skills/web-developer/library/floor/guidelines-health.md	58	a944c7a10318	29f67e520b30	0	Floors sourced figures, real clinicians and no first film
+skills/web-developer/library/floor/guidelines-home-services.md	38	67c702f54227	1a4d331d5efd	1	Floors call bar, price check and own staff photos
+skills/web-developer/library/floor/guidelines-hotels-hospitality.md	47	7bde88d58198	b33663a85e65	0	Floors reserve bar, owned hero scene and no accent
+skills/web-developer/library/floor/guidelines-industrial.md	45	317d5731f59e	d679cb3f16cd	0	Floors real plant, two-step product finding and search
+skills/web-developer/library/floor/guidelines-interiors-architecture.md	41	85dffbee2b00	db5bd82eaf8d	0	Floors large project pictures, neutral ground, short menu
+skills/web-developer/library/floor/guidelines-law.md	57	4f81bc55a88e	45a1cda66695	0	Floors firm identity, lawyer portraits and contrast
+skills/web-developer/library/floor/guidelines-logistics.md	54	5cd495c4a450	f358138c8a1f	0	Floors sourced scale figures, tracking route and map
+skills/web-developer/library/floor/guidelines-property.md	43	feee64cf7b29	a57d68e0176b	0	Floors search first, selling path and pinned contact
+skills/web-developer/library/floor/guidelines-software.md	57	00c4e9e6d9be	4c82fe583928	0	Floors real product shown, working action and logo proof
+skills/web-developer/library/floor/guidelines-travel-tourism.md	23	b17a8b773fb5	357ccb49560c	0	Floors destination rails and pale rounded hero
 skills/web-developer/library/floor/automotive.md	169	0e49cd9c78b0	-	0	Raises vehicle pages with price blocks and rental search
 skills/web-developer/library/floor/beauty-salons.md	188	86557d0f10ae	-	0	Requires booking controls, faces and price lists for salons
 skills/web-developer/library/floor/construction.md	134	6b545e8db42d	-	0	Demands real project pictures and dated proof from contractors
 skills/web-developer/library/floor/consultancy.md	130	cf86fa98f26c	-	0	Asks one confident idea, specific figures and leaders' faces
-skills/web-developer/library/floor/consumer.md	244	204b2875f795	165e78084cfb	1	Sets one picture, one line, one action for goods
+skills/web-developer/library/floor/consumer.md	244	204b2875f795	3f952be1ec03	1	Sets one picture, one line, one action for goods
 skills/web-developer/library/floor/consumer-2.md	198	af9bae4bd941	-	0	Records four more goods sites and what not to copy
 skills/web-developer/library/floor/education.md	184	64330de24409	-	0	Leads students to apply, fees and programmes immediately
 skills/web-developer/library/floor/events.md	222	ad4380736b05	-	0	Puts date, venue and one action on first screen

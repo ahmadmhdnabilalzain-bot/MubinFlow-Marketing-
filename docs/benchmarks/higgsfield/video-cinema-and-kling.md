@@ -1,7 +1,10 @@
 # Higgsfield video models: Cinema Studio and Kling
 
 Dated 2026-12-10. Same sources and reading rules as `video-seedance.md`.
-Vendor recipes: `frameworks/higgsfield-cookbook-2.md`.
+
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
 
 ## Cinema Studio 4.0 (`cinematic_studio_video_4_0`)
 
