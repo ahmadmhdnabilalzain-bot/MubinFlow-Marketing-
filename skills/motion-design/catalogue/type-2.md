@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - kinetic type rows, typewriter by clip: line 15
-- gradient sweep text, odometer digits: line 69
-- blur focus-in, outline draw: line 133
-- marker highlight: line 186
+- gradient sweep text, odometer digits: line 72
+- blur focus-in, outline draw: line 139
+- marker highlight: line 195
 
 ## 56. Kinetic type rows
 
