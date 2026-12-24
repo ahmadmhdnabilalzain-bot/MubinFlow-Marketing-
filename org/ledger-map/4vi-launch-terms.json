@@ -1464,6 +1464,6 @@
   "evidence": [
    "org/ledger-scope.json"
   ],
-  "why": "handed to every agent; intake asks it, the gates are briefed in w-language-asked"
+  "why": "handed to every agent; the gates are briefed"
  }
 ]

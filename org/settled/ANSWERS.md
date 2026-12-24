@@ -741,8 +741,8 @@ the README settles it.
 - **How fast are comments and DMs answered (ads service)?** Within 15 minutes,
   any hour, from the client's reply sheet. (Meta channels, not WhatsApp. A
   platform's 24-hour window still applies to late messages.)
-- **Which languages is a social piece made in?** English alone, unless the
-  client's brief asks for Arabic. (The same for every service (5bf).)
+- **Which languages is a social piece made in?** The languages the client
+  chose for the order (5bf). (The same for every service (5bf).)
 - **Is a deposit taken?** No. Full price before work starts. (A supplier or
   talent deposit the agency pays on is a different matter; say so where it is
   meant.)

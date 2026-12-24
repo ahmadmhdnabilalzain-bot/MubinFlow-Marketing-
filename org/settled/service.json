@@ -641,7 +641,7 @@
   {
    "id": "S14",
    "question": "Which languages is a social piece made in?",
-   "answer": "English alone, unless the client's brief asks for Arabic.",
+   "answer": "The languages the client chose for the order (5bf).",
    "condition": "The same for every service (5bf).",
    "authority": "LEDGER.md 4yz",
    "date": "2026-12-22",

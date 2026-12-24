@@ -29919,6 +29919,29 @@
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5bf",
+   "source": {
+    "ledger": "5bf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"language is always a question asked to the client. ",
+    "whatever he decides will apply\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "No order starts without the client's language answer; ",
+    "every gate reads that answer instead of a default."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
