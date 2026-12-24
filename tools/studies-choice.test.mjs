@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { barData } from './lib/sector-bar.mjs';
-import { openFaults, ownStudies, SEATS, studiesFor, studyList, TAKEN_DOC,
+import { momentsFor, openFaults, ownStudies, SEATS, studiesFor, studyList,
+  TAKEN_DOC,
   takenFaults } from './lib/studies-choice.mjs';
 
 const list = studyList();
@@ -79,4 +80,24 @@ test('planted: a seat with no true entry goes back', async (t) => {
   const { ctx, deps } = run(t, [taken(a, '987.6 s')]);
   const got = await studiesFor(ctx, deps, 'build');
   assert.match(got.refusal.message, /not in that study/);
+});
+
+const owned = Object.fromEntries(['arrival', 'pointer', 'hover-focus',
+  'press'].map((m) => [m, { does: 'the lid unfolds toward the visitor',
+  phone: 'the same on a tap of the lid', reduced: 'the lid stands open',
+  figure: '14 degrees' }]));
+
+test('the owner\'s own moments on the order stand, and no call writes '
+  + 'them', async (t) => {
+  const { dir, ctx, deps } = run(t, [taken(a), taken(b)]);
+  await studiesFor(ctx, deps, 'build');
+  const mine = { ...ctx, order: { ...ctx.order, openingMoments: owned } };
+  const got = await momentsFor(mine, deps, 'build');
+  assert.deepEqual(got.moments, owned);
+  assert.equal(got.costUsd, 0);
+  assert.ok(fs.existsSync(path.join(dir, TAKEN_DOC)));
+  const short = { ...owned, press: undefined };
+  const bad = await momentsFor({ ...ctx, order: { ...ctx.order,
+    openingMoments: short } }, deps, 'build');
+  assert.match(bad.refusal.message, /"on press" moment is missing/);
 });

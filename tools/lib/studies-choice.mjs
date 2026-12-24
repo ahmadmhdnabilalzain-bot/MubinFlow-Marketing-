@@ -244,8 +244,13 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
   const has = (study, figure) => Boolean(bodies.get(study))
     && holds(flat(bodies.get(study)), figure);
   const calls = [];
-  let kept = all.moments;
+  // the owner's own moments on the order stand in place of written ones
+  const owned = ctx.order.openingMoments;
+  let kept = owned ?? all.moments;
   try {
+    // their figures are the owner's: no study is asked to hold them
+    const bad = owned ? momentFaults(owned, () => true) : [];
+    if (bad.length) throw new Error(bad.join('; '));
     if (!kept) {
       const ask = caller(ctx, deps, seat, calls);
       const task = `${MOMENTS_TASK}\nOpened: ${ids.join(', ')}\n\n${data(
