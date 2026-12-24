@@ -97,6 +97,7 @@ async function report(run, rec, fakes, say) {
   const messages = await run.ws.queuedMessages?.(run.records, C) ?? [];
   if (messages.length) say(`messages to the owner: ${messages.map((m) =>
     m.key.replace(`social/${O}/`, '')).join(', ')}`);
+  say(`p1 says why to the client: ${rec.pieces[0]?.why?.en}`);
   for (const p of rec.pieces) {
     say(`delivered piece ${shape(p)}: ${p.files.join(' ')}`);
   }

@@ -140,8 +140,13 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
           o, await k.vetted(c, o, await k.fresh(c, o,
             gateCopy(w0, languagesOf(brief)), id)), undefined, id,
           lineOf(at0) ?? '')));
-        return month ? judgedPiece(k, c, o, at0, links.get(at0), w, brief,
-          lineOf(at0)) : w;
+        if (!month) return w;
+        const done = await judgedPiece(k, c, o, at0, links.get(at0), w,
+          brief, lineOf(at0));
+        // the client reads the strategy with the first preview (5cm);
+        // kept with the piece, so its Arabic is gated like the captions
+        return at0 === 0
+          ? { ...done, why: { ...month.strategy.plain } } : done;
       }));
   const b = await k.briefOf(c, o);
   // one invented character across the posts that show a person
@@ -149,7 +154,7 @@ export const monthWriter = (k) => async (c, o, n, at, firstDay, mix,
   const people = one ? {} : await peopleFrames({ ws: made, business: b.business,
     order: o, job: k.jobOf(o), dir: jobDir(k.jobsRoot, k.jobOf(o)),
     door: k.peopleDoor });
-  return { made, people, win, why: month?.strategy.plain };
+  return { made, people, win };
 };
 
 /** Why a made piece is not what its kind names, or ''. */
@@ -175,11 +180,9 @@ export const nextSeam = (writeMonth, whole, forPiece) => ({
     }
     try {
       const piece = await forPiece(o, `p${n + 1}`, async () => {
-        const { made, people, why } = await writeMonth(c, o, month.count, at,
+        const { made, people } = await writeMonth(c, o, month.count, at,
           month.firstDay, month.mix, { n, comments });
-        const x = await whole(c, o, made[0], `p${n + 1}`, people[0]);
-        // the client reads the strategy with the first preview (5cm)
-        return n === 0 && why ? { ...x, why } : x;
+        return whole(c, o, made[0], `p${n + 1}`, people[0]);
       });
       const why = kindFault(piece);
       return why ? { ok: false, message: why } : { ok: true, piece };

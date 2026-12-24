@@ -51,7 +51,10 @@ export function chainDoors(k) {
       const said = await door('social-strategy', 'marketing-strategist', c,
         o, () => chain.strategy({ brief, languages: languagesOf(brief),
           studies: found.studies }));
-      const s = { positioning: brief.positioning, ...said,
+      // only the order's languages are ever said to the client
+      const plain = Object.fromEntries(languagesOf(brief)
+        .filter((l) => said.plain?.[l]).map((l) => [l, said.plain[l]]));
+      const s = { positioning: brief.positioning, ...said, plain,
         missing: found.missing };
       const why = strategyFaults(s);
       if (why.length) {

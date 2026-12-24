@@ -29,7 +29,8 @@ const STRATEGY = 'You are the marketing strategist of a UAE agency. Before '
   + '"constraints": ["..."]}], "notMaking": [{"item": "what we will not '
   + 'make", "reason": "why"}], "plain": {"en": "", "ar": ""}}. Two to four '
   + 'pillars. `plain` says the strategy to the client in three or four '
-  + `plain sentences, in the order's languages only. Use the studies `
+  + `plain sentences, in the order's languages only, in the client's `
+  + 'everyday words with no marketing terms. Use the studies '
   + 'given. With a rivals study, add "rivals": {"allShow": ["what every '
   + 'rival shows"], "weDoNot": "what we therefore do not do, and why"}. '
   + `${HONEST}`;
