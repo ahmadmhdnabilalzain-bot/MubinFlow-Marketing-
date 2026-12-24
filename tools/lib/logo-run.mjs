@@ -21,6 +21,7 @@ import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
 import { newIdea, redesigner, shownRoute, SYMBOL_CHANGE } from
   './logo-symbol-redesign.mjs';
+import { withRivals } from './logo-symbol-rivals.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
 import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, lowerSpec, markColours, onlyPantone,
@@ -118,7 +119,8 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       }
       const r = await makeRoutes({ brief: await briefed(),
         name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector,
-        symbols: { ...symbols, taken: sets.flatMap((s) => s.routes)
+        symbols: { ...await withRivals(symbols, profile), taken: sets
+          .flatMap((s) => s.routes)
           .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });
       if (!r.ok) {
         st.save(`routes/problems-set${set}.txt`, r.problems.join('\n'));
@@ -128,10 +130,10 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       for (const x of r.routes) st.save(`routes/set${set}/${x.id}.svg`, x.svg);
       return ok;
     },
-    adjust: (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said,
-      symbols),
-    revise: (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said,
-      symbols),
+    adjust: async (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said,
+      await withRivals(symbols, profile)),
+    revise: async (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said,
+      await withRivals(symbols, profile)),
     async fix(_c, _o, said) {
       if (said?.length) {
         const r = await correctSheet(st, ask, said);

@@ -50,13 +50,15 @@ export function atSize(d: string, px: number): Mask {
 /** A silhouette on a 64 pixel square, for look-alikes. */
 export const silhouette = (d: string): Mask => atSize(d, 64);
 
-export function lookAlikes(d: string,
-  others: { id: string; d: string }[]): string[] {
+/** A mark to stay unlike: our own path, or a rival's picture shapes. */
+export type Other = { id: string } & ({ d: string } | { shapes: Mask[] });
+
+export function lookAlikes(d: string, others: Other[]): string[] {
   const mine = silhouette(d);
   return others.flatMap((o) => {
-    const theirs = silhouette(o.d);
-    const near = Math.max(overlapOf(mine, theirs),
-      overlapOf(mine, mirrored(theirs)));
+    const theirs = "d" in o ? [silhouette(o.d)] : o.shapes;
+    const near = Math.max(...theirs.flatMap((t) =>
+      [overlapOf(mine, t), overlapOf(mine, mirrored(t))]));
     return near >= LOOK_ALIKE
       ? [`looks like ${o.id} (${Math.round(near * 100)}% the same)`] : [];
   });
@@ -103,7 +105,7 @@ export type Read = (png: Buffer) => Promise<string>;
 
 export async function checkMaster(input: {
   master: Master; picture: Mask; read: Read;
-  others: { id: string; d: string }[];
+  others: Other[];
 }): Promise<{ faults: string[]; overlay: number }> {
   const { master, picture, read } = input;
   const drawn = drawMaster(master.d, picture.w, picture.h, bounds(picture));

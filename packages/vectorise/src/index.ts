@@ -87,3 +87,4 @@ export { WEB_BLOCKS } from "./web-blocks";
 export * from "./mask";
 export * from "./master";
 export * from "./master-check";
+export * from "./rival";
