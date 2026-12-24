@@ -23,8 +23,9 @@ advice only: we sell neither.
    take the principle (warmth from real people), leave the staging.
 3. **Make once, cut many.** The client films one half-day; six to ten
    pieces. Arabic first where the brief asks for Arabic.
-4. **Cap production at about a fifth of the budget** and keep a 10
-   per cent reserve. Spend the rest where a buyer is, with a code that
+4. **Cap production at about a fifth of the budget** and keep a reserve for
+   listed second attempts ([production budgets](production-budgets.md)). Spend
+   the rest where a buyer is, with a code that
    counts orders.
 5. **Do the break-even before the plan.** If the margin cannot repay
    the spend at the target, change the spend or the target first.
@@ -88,15 +89,16 @@ shots ordered by the day's real work, so nothing is staged.
 
 ## Spend shares
 
-Method: production at most a fifth, a 10 per cent reserve, the rest
-where buyers are; add the shares and say the sum.
+Method: production at most a fifth, a reserve sized from the listed second
+attempts, the rest where buyers are; add the shares and say the sum.
 
-- Production, one half-day, one camera operator, editing: 30 per cent.
-- Paid media, Instagram and WhatsApp click-to-chat: 40 per cent.
+- Production, one half-day, one camera operator, editing: 20 per cent.
+- Paid media, Instagram and WhatsApp click-to-chat: 50 per cent.
 - One micro creator (advice only: the client's own arrangement) with
   the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
-- Reserve: 10 per cent. Sum: 30+40+10+10+10 = 100.
+- Reserve: one more take of the oven shot and one re-cut, here 10 per
+  cent. Sum: 20+50+10+10+10 = 100.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
 budget; a boosted post with no target; stock footage; smart faces.
@@ -140,7 +142,7 @@ only the break-even of 112 extra. Claim no more than the codes show.
 
 ## Choosing
 
-- One idea, six pieces from a half-day shoot: fits a client with a
+- One idea, six pieces from a half-day the client films: fits a client with a
   small budget, one product and a real ledger. Near alternative, one
   hero film: why not, a single piece cannot be tested or repeated.
 - Break-even before plan: fits any client; if the margin cannot repay
@@ -157,7 +159,7 @@ only the break-even of 112 extra. Claim no more than the codes show.
 
 - Nielsen's reading of about 500 campaigns puts creative at 47 per cent
   of sales lift [S41]; with a small budget the idea is the cheapest
-  lever, which is why the half-day shoot is spent on one idea.
+  lever, which is why the client's half-day of filming is spent on one idea.
 - Paid social posts by creators need the advertiser permit; the rule is
   in the National Media Authority's pages [S56][S50].
 
@@ -165,4 +167,4 @@ only the break-even of 112 extra. Claim no more than the codes show.
 
 - A copy of a big brand's film on a phone budget.
 - No dated comparison period for the result line.
-- A budget with no 10 per cent reserve.
+- A budget with no reserve for listed second attempts.

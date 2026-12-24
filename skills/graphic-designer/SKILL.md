@@ -26,7 +26,7 @@ Copywriter, `compliance` and `platform-specs`. Router: a business card or any
 kit item is the `business-kit-designer`'s; a logo is the `logo-designer`'s.
 
 The bar is the studied library in the shared taste pack: 35 social
-and campaign pieces, 46 cards and 29 profiles, brochures and reports,
+and campaign pieces, 57 cards and 29 profiles, brochures and reports,
 each read by eye, under `skills/taste/library/` in `social/`, `cards/`
 and `profiles/` (reach them through [taste](../taste/SKILL.md)). Your
 piece should be able to sit beside the nearest study without looking

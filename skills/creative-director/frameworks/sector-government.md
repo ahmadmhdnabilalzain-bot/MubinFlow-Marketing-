@@ -77,7 +77,7 @@ Sign language for service videos [S38911][S38913]:
 3. Beside it, not instead of it: captions (1.2.2, A), audio
    description (1.2.5, AA) and a transcript.
 4. The interpreter is a person fluent in the signing language of the
-   audience; a Deaf reviewer approves the cut. The policy and the
+   audience; the client's own Deaf reviewer approves the cut. The policy and the
    source give no minimum frame size or length: say "not stated".
 5. Packaging: allow a picture-in-picture area that stays clear of
    captions and the logo; deliver a clean version and a signed version.

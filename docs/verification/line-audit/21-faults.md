@@ -438,3 +438,5 @@ Each entry: file, line as read, what it said, what it says now, why.
   agent cannot act.
 - `skills/creative-director/frameworks/ownable-idea-and-hero-story.md` line 42.
   Said: "an smart character". Now: "a smart character". Why: grammar.
+- `skills/costing-analyst/library/m5/quote-validity-and-new-orders.md` lines
+  6-7, 57 kept a "client quote" and re-quote text; now none.
