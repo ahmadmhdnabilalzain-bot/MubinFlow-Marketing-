@@ -192,8 +192,10 @@ async function measured(browser, url, options) {
   const context = await browser.newContext(options);
   const page = await context.newPage();
   const sizes = [];
-  page.on('response', (r) => {
-    if (r.ok()) sizes.push(r.body().then((b) => b.length));
+  // counted off the network record: a body is gone once the page has
+  // left for the next one, as an entered opening does
+  page.on('requestfinished', (req) => {
+    sizes.push(req.sizes().then((s) => s.responseBodySize));
   });
   await page.goto(url, { waitUntil: 'networkidle' });
   const fps = await page.evaluate(() => new Promise((done) => {
