@@ -2,8 +2,8 @@
 
 Read this whole, then open three to five cases from `cases/<name>.md`. The
 first name in a row is the one to open first. Where a case and this page
-differ, the case wins. Numbers for what the cases share: `standard.md`.
-A case is borrowed for how it works, never copied (B2).
+differ, the case wins. Numbers for what the cases share:
+`standard/cases-share.md`. A case is borrowed for how it works, not copied (B2).
 
 ## By business
 
@@ -147,4 +147,4 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Doors part on the scroll | anduril | follows wheel | 19-24 |
 | Season spreads on a map | explore-primland | about 1.5 s | 21-28 |
 | Camera circles a model at sea | hanwha-ocean | with the hand | 7 |
-| Real place turns into data | terminal-industries | about 80 s of hand | 19-24 |
+| Real place turns into data | terminal-industries | 80 s of hand | 19-24 |

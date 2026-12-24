@@ -162,6 +162,13 @@ test('one key with two values in two pages fails', () => {
   put(root, 'clean-pool/websites/two.md', '# Two\n`--gap: 8px`\n');
   assert.doesNotMatch(check(root), /two values/);
 });
+test('two recipes may set one element state apart: no claim', () => {
+  const root = pool();
+  put(root, PAGE, '# Light\n```css\n.panel{--rx:10deg;}\n```\n');
+  put(root, 'clean-pool/websites/two.md',
+    '# Two\n```css\n.row:hover{--rx:0deg}\n```\n');
+  assert.doesNotMatch(check(root), /two values/);
+});
 test('draft lists what is missing and passes, strict fails', () => {
   const root = pool();
   add(root, [PAGE], { writer: W });

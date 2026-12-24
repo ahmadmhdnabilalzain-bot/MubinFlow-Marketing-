@@ -19,7 +19,9 @@ import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
 
 // the build maker runs the five-step loop (4ty): the stub answers the
 // draft, the review has nothing to adjust
-const loopy = (ask) => ({ ask: stepAsk(ask), loop: loopOf(false) });
+// the cheap-look reviewer (5co) is a model: a stand-in finds no broken line
+const loopy = (ask) => ({ ask: stepAsk(ask), loop: loopOf(false),
+  eye: async () => ({ ok: true, faults: [], costUsd: 0 }) });
 
 register();
 const PAID = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
@@ -179,7 +181,9 @@ const ANSWER = 'Mubin is a marketing studio in Dubai that serves businesses '
 const PAGE = `<!doctype html>\n<html lang="en" dir="ltr"><head><title>Mubin
 </title>
 <link rel="apple-touch-icon" href="/a.png">
-<meta property="og:image" content="/o.png"></head>
+<meta property="og:image" content="/o.png"><style>body{margin:24px;
+background:#f4f1ea;color:#14211c;font-family:Inter,sans-serif;line-height:1.5}
+h1{font-size:48px;line-height:1.1;text-wrap:balance}</style></head>
 <body><header>Mubin</header><main><h1>Clear</h1>
 <p>${ANSWER}</p>${'<p>x</p>'.repeat(400)}</main></body></html>`;
 

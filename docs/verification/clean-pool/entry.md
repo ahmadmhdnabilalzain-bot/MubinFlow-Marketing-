@@ -75,3 +75,16 @@ pass. Of the first build's refusals, each was removed from the code in turn
   `servedFiles(copy, {draft: true})` gave 61 paths, the same count as in
   the repository. Tests cover a changed file being refused there.
 - `node --import tsx --test tools/clean-pool*.test.mjs`: 74 pass.
+
+## The pool split into folders (merge of 7785be52a)
+
+- `add` carried the one unchanged moved page (standard.md to
+  standard/cases-share.md). The pages that were split or edited lost their
+  `tried` records: their text changed, and none was invented.
+- Every new page has a row naming its writers from git, nothing more.
+- A CSS property now counts as a claim only when set on `:root`: two
+  recipes setting one element's state differently are not two claims.
+- 13 lines over 80 characters in the split pages were wrapped.
+- `status`: files 170, rows 170, tried 1, read 54, served 0, servedDraft
+  55: the 54 cases and pictures.json. No rule or how-to page is served
+  until a run of it is filed.

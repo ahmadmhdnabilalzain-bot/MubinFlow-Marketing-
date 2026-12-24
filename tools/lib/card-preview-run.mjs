@@ -2,6 +2,7 @@
 // picture, the fact reader, one remake with the faults spelled out,
 // then held. Every part that reaches a model or the network is passed
 // in (`d`): { image, ask, model, rasterise? }.
+import { eyePicture } from './cheap-look/gate.mjs';
 import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,9 +78,14 @@ async function attempt(card, k, d, fix) {
   fs.writeFileSync(png, img.png);
   recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
     costUsd: img.costUsd });
-  const read = await readPicture(card, k, d, smallOf(img.png));
+  const small = smallOf(img.png);
+  const read = await readPicture(card, k, d, small);
   k.lines = read?.lines ?? [];
-  return read ? readFaults(read, card, k.facts, k.ids) : null;
+  if (!read) return null;
+  // 5co: every line of the list is looked for before the card is shown
+  const eye = await (d.eye ?? ((f) => eyePicture(f, small.bytes, d)))(png);
+  k.cost += eye.costUsd ?? 0;
+  return [...readFaults(read, card, k.facts, k.ids), ...eye.faults];
 }
 
 /** The references as files a model is shown. */
