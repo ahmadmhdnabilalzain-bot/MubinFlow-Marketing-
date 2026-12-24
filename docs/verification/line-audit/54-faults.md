@@ -16,3 +16,14 @@
   step waits for a person's ear; now an "accent not verified" note.
 - `evals/gulf-reader/website-questions.md` QG1: website Arabic "no dialect"
   with no exception; a client who asks for a dialect gets it (4rh).
+- evals/logo-designer/j6-questions.md: J9 said auto-trace is banned for a
+  final mark; now a raw trace is never delivered, and a generated symbol
+  becomes a clean vector master (settled: symbol by our picture models).
+- evals/logo-designer/j7-questions.md: J31 said never ship a generated
+  image or its trace as the logo; now never a raw one (settled 5be).
+- evals/logo-designer/j7-questions.md: J33 said hand-drawn throughout; no
+  person draws for us, so letters only drawn by code.
+- evals/logo-designer/rubric.md: S10 said no generated picture is the mark
+  and no bitmap is traced and the kit refuses both; now the client's
+  picture is not traced, our models may design a symbol, and the checklist
+  fails a raw trace.
