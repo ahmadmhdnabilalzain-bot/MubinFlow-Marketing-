@@ -33,3 +33,74 @@
   removed pack files | added dated note | some target files are gone
 - docs/benchmarks/repos/wuyoscar-GPT-Image2-Skill.md:7 | proposals name
   removed pack files | added dated note | some target files are gone
+- docs/benchmarks/routes/README-gc1.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/README-gc2.md:3 | route relies on other film or
+  picture models and Gemini checking Arabic | added dated note | settled
+  answers on models, Arabic checks and music
+- docs/benchmarks/routes/a3-client-product-venue-property-inputs.md:3 | route
+  relies on other film or picture models | added dated note | settled answers
+  on models, Arabic checks and music
+- docs/benchmarks/routes/g01-product-held-true.md:3 | route relies on other
+  film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g02-cards-and-stamps.md:3 | route relies on other
+  film or picture models and Gemini checking Arabic | added dated note |
+  settled answers on models, Arabic checks and music
+- docs/benchmarks/routes/g03-music-bed.md:3 | route relies on generated music
+  for client pieces | added dated note | settled answers on models, Arabic
+  checks and music
+- docs/benchmarks/routes/g04-ai-character.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/g05-captions.md:3 | route relies on Gemini checking
+  Arabic | added dated note | settled answers on models, Arabic checks and
+  music
+- docs/benchmarks/routes/g06-edit-craft.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/g07-macro-shots.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/g08-talking-head.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/g10-cgi-3d.md:3 | route relies on other film or
+  picture models | added dated note | settled answers on models, Arabic checks
+  and music
+- docs/benchmarks/routes/g11-handheld-selfie-pov.md:3 | route relies on other
+  film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g12-same-room-across-shots.md:3 | route relies on
+  other film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g13-sound-effects-and-mix.md:3 | route relies on
+  generated music for client pieces | added dated note | settled answers on
+  models, Arabic checks and music
+- docs/benchmarks/routes/g14-vocal-and-trending-music.md:3 | route relies on
+  generated music for client pieces | added dated note | settled answers on
+  models, Arabic checks and music
+- docs/benchmarks/routes/g15-arabic-type-in-stills-and-video.md:3 | route
+  relies on other film or picture models and Gemini checking Arabic | added
+  dated note | settled answers on models, Arabic checks and music
+- docs/benchmarks/routes/g16-aerial-drone-and-timelapse.md:3 | route relies on
+  other film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g17-two-to-five-people-contact-crowds.md:3 | route
+  relies on other film or picture models | added dated note | settled answers
+  on models, Arabic checks and music
+- docs/benchmarks/routes/g18-mascot-across-clips.md:3 | route relies on other
+  film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g19-long-films-60s-or-more.md:3 | route relies on
+  other film or picture models | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md:3 | route relies
+  on Gemini checking Arabic | added dated note | settled answers on models,
+  Arabic checks and music
+- docs/benchmarks/routes/a2-licensed-and-third-party-footage.md:16 | client
+  may buy from a stock library | no stock photograph or video | settled
+  answer: no stock or free-library photograph
+- docs/benchmarks/routes/g19-long-films-60s-or-more.md:19 | upscale with Topaz
+  or Bytedance upscale | plain resize | settled answer: no generation upscaler

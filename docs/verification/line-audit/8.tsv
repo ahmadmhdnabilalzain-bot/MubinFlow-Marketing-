@@ -214,3 +214,28 @@ docs/benchmarks/repos/summary-rp4.md	54	ec3a47b58cb8	-	0	summary of four visual 
 docs/benchmarks/repos/summary-rp5.md	31	d61236786855	-	0	summary of two film production studies
 docs/benchmarks/repos/summary-rp6.md	46	e577e845cfb0	-	0	summary of three film studio studies
 docs/benchmarks/repos/wuyoscar-GPT-Image2-Skill.md	113	17049fb9d3d8	5bb822d045f4	1	picture prompt gallery study: layout contract idea
+docs/benchmarks/routes/README-gc1.md	63	9bb24edd4e47	212738840c74	1	route table gaps 1-10, verdicts and proof costs
+docs/benchmarks/routes/README-gc2.md	57	b914c05ecff6	1130a2231c3a	1	route table gaps 11-20 and how verdicts were set
+docs/benchmarks/routes/a1-named-real-people.md	46	836b3fb73fed	-	0	route for named people: invented character or signed footage
+docs/benchmarks/routes/a2-licensed-and-third-party-footage.md	41	d77f1ff5a36c	b243f47d951a	2	route for third-party footage: licence log, no stock
+docs/benchmarks/routes/a3-client-product-venue-property-inputs.md	43	888413a88186	7dc2dbc6bfa3	1	route for client product and property inputs
+docs/benchmarks/routes/g01-product-held-true.md	73	7e6183cbdb3d	332372690975	1	route to hold real product true, plate compositing
+docs/benchmarks/routes/g02-cards-and-stamps.md	84	470a5cb2da57	8eadd5dbfd65	1	route for cards and carousels with code-set type
+docs/benchmarks/routes/g03-music-bed.md	59	e0df2a9cff75	a55cafe3f40f	1	route for music bed cut to measured beat
+docs/benchmarks/routes/g04-ai-character.md	62	fb4e33446f9c	fa28d6cd12ae	1	route for one AI character across shots
+docs/benchmarks/routes/g05-captions.md	82	a8744d03606d	8e11bb53dadd	1	route for burned-in captions with timed words
+docs/benchmarks/routes/g06-edit-craft.md	80	f18ce60daec1	cececf46738d	1	route for edit effects on the beat
+docs/benchmarks/routes/g07-macro-shots.md	101	28f54994c129	2f78d4c6caf0	1	route for macro food and jewellery shots
+docs/benchmarks/routes/g08-talking-head.md	87	72359a609b22	89af1cf02244	1	route for talking head with lip-sync
+docs/benchmarks/routes/g09-english-voiceover.md	49	73558a5f225a	-	0	route for English voice-over, checked by transcript
+docs/benchmarks/routes/g10-cgi-3d.md	113	7c7f41091972	c6677e71d017	1	route for CGI towers and turntables in Blender
+docs/benchmarks/routes/g11-handheld-selfie-pov.md	74	62b6ed9423fd	c47df2d06b52	1	route for creator-style handheld footage
+docs/benchmarks/routes/g12-same-room-across-shots.md	74	14fcd66ca16f	375a3395da28	1	route to keep one room across shots
+docs/benchmarks/routes/g13-sound-effects-and-mix.md	53	175d0bb741b5	85e5a5d83760	1	route for sound effects and final mix loudness
+docs/benchmarks/routes/g14-vocal-and-trending-music.md	59	b3f1abb3b299	db914b481bdc	1	route for original vocal or instrumental music
+docs/benchmarks/routes/g15-arabic-type-in-stills-and-video.md	81	ae0c2e721f16	b21a8b808554	1	route for Arabic type set by code
+docs/benchmarks/routes/g16-aerial-drone-and-timelapse.md	87	47f9599d605b	dd3a7a23f17e	1	route for aerial and time-lapse shots
+docs/benchmarks/routes/g17-two-to-five-people-contact-crowds.md	92	79bbc0fe0b9e	a1cf2efd518e	1	route for people, contact as cuts, crowds
+docs/benchmarks/routes/g18-mascot-across-clips.md	81	197367a734bc	5c86621c6a6e	1	route for mascot held across clips
+docs/benchmarks/routes/g19-long-films-60s-or-more.md	65	78812c67e45c	f962b43844fc	2	route for films of 60 seconds or more
+docs/benchmarks/routes/g20-arabic-gulf-voice-and-lipsync.md	118	467f58658985	6388efcf023f	1	route for Gulf Arabic voice and lip-sync
