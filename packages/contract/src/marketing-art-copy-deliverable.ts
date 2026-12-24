@@ -1,3 +1,4 @@
+import { MarketingArabicRegister } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import { MarketingUtm } from "./marketing-fields-b4b";
@@ -67,7 +68,7 @@ const Words = z.strictObject({
 });
 
 const ArabicRoute = marketingSection({
-  register: z.enum(["msa", "khaleeji"]),
+  register: MarketingArabicRegister,
   digits: z.enum(["western", "eastern"]),
   route: z.enum(["translated", "localised", "transcreated", "original"]),
 });

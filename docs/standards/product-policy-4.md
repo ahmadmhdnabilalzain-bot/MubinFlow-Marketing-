@@ -1,12 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 9.
-
-#### `test-programme`
-Test programme.
-Agent: cro-specialist. In product: yes.
-Based on: landing-page-spec. From level 2.
-Must state: named pages, traffic share, guardrails, owner, end date.
+Part 4 of 8.
 
 #### `research-pull-rules`
 Research pull rules.
@@ -285,3 +279,9 @@ Review: on.
 Performed by: the person the class names.
 Release or refuse prepared actions, one by one or all.
 People: client, operator.
+
+#### `grant`
+Performed by: the person who makes the grant.
+Make a standing release no plan document creates.
+Grants: test-programme (client), research-pull-rules (client),
+template-reexport-rules (client), ops-queue-rules (operator).

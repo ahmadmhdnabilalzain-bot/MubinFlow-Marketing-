@@ -535,13 +535,6 @@
     "skills/crm-email-specialist/templates/lifecycle-map.md"
    ]
   },
-  "email-campaign": {
-   "actions": ["client-message", "headline-hook"],
-   "guides": [
-    "skills/crm-email-specialist/playbooks/email-campaign.md",
-    "skills/crm-email-specialist/templates/email-campaign.md"
-   ]
-  },
   "optimisation-plan": {
    "actions": [],
    "guides": ["skills/performance-lead/templates/optimisation-plan.md"]

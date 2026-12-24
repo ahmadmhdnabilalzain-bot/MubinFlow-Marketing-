@@ -1,13 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 9.
-
-#### `launch-or-unpause-campaign`
-Launch or unpause a campaign
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
-Person: client.
+Part 3 of 8.
 
 #### `auto-create-ads-or-targeting`
 Auto-created ads and auto-set targeting
@@ -287,3 +280,9 @@ Routine client updates.
 Agent: account-manager. In product: no.
 Based on: client-update. From level 2.
 Must state: documents, recipients, frequency, limits, owner, end date.
+
+#### `test-programme`
+Test programme.
+Agent: cro-specialist. In product: yes.
+Based on: landing-page-spec. From level 2.
+Must state: named pages, traffic share, guardrails, owner, end date.

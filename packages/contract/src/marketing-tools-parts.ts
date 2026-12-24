@@ -1,4 +1,4 @@
-// The tools of the newer parts: `brand_kit`, `message_send`,
+// The tools of the newer parts: `brand_kit`,
 // `ad_build`, `reply_send`, `comment_moderate` and `hour_to_post`.
 // The caller and the client are the host's; each input names the
 // signed document it rests on and a key that makes the call act once.
@@ -17,7 +17,6 @@ import { MarketingMakeKey } from "./marketing-tools-make";
 /** The roles that may call each of these tools. */
 export const MARKETING_PARTS_CALLERS = {
   brand_kit: ["graphic-designer"],
-  message_send: ["crm-email-specialist"],
   ad_build: ["ppc-specialist"],
   reply_send: ["community-manager"],
   comment_moderate: ["community-manager"],
@@ -40,43 +39,6 @@ export const MarketingBrandKitInput = z.strictObject({
   identity: z.record(z.string(), z.json()),
 });
 export type MarketingBrandKitInput = z.infer<typeof MarketingBrandKitInput>;
-
-type Send = { channel: string; subject?: string | undefined;
-  template?: string | undefined };
-
-function checkSend(v: Send, ctx: z.RefinementCtx) {
-  const email = v.channel === "email";
-  if (email && v.subject === undefined) {
-    ctx.addIssue({ code: "custom", path: ["subject"],
-      message: "an email has a subject" });
-  }
-  if (!email && v.template === undefined) {
-    ctx.addIssue({ code: "custom", path: ["template"],
-      message: "a WhatsApp message is a named template" });
-  }
-  if (email && v.template !== undefined) {
-    ctx.addIssue({ code: "custom", path: ["template"],
-      message: "only a WhatsApp message has a template" });
-  }
-}
-
-/** An email or WhatsApp campaign from a signed plan, to customers
- * named by id; the host reads their consent. */
-export const MarketingMessageSendInput = z.strictObject({
-  client, key: MarketingMakeKey,
-  campaign: only("email-campaign"),
-  channel: z.enum(["email", "whatsapp"]),
-  flow: z.boolean().optional(),
-  audience: z.array(z.string().regex(/^[a-z0-9][a-z0-9-]{1,62}$/))
-    // bound: security: how many people one send may reach
-    .min(1).max(MARKETING_SEND_MAX),
-  subject: text(1, 200).optional(),
-  template: z.string().regex(/^[a-z0-9_]{1,80}$/).optional(),
-  body: marketingData(5000),
-  standingRelease: standing,
-}).superRefine(checkSend);
-export type MarketingMessageSendInput =
-  z.infer<typeof MarketingMessageSendInput>;
 
 type Ad = { act: string; spec?: string | undefined;
   campaign?: string | undefined };

@@ -17,7 +17,7 @@ The block below is the whole structure; an example repeats its headings.
 - Version: v<n>, <YYYY-MM-DD>
 - Author: `crm-email-specialist`
 - Status: draft | in review | changes requested | signed off
-- Built from: `lifecycle-map` v<n>, `email-campaign` v<n>
+- Built from: `lifecycle-map` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>
 
 ## Period

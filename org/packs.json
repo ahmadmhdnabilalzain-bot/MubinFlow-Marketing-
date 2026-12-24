@@ -228,7 +228,6 @@
       "minSources": 30,
       "templates": [
         "lifecycle-map",
-        "email-campaign",
         "lifecycle-report",
         "assessment-lifecycle"
       ]

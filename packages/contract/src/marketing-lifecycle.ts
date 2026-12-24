@@ -317,44 +317,6 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "client",
     feeds: [],
   },
-  "email-campaign": {
-    stage: "execution",
-    needs: [
-      { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "measurement-plan", status: "signed-off" },
-      { artifact: "lifecycle-map", status: "signed-off" },
-      { artifact: "usage-report", status: "signed-off" },
-    ],
-    needsWhen: [
-      {
-        artifact: "copy-deliverable",
-        status: "signed-off",
-        when: "the email carries a piece's copy",
-        whenId: "email-carries-copy",
-        holdsWhen: "agent",
-      },
-      {
-        artifact: "design-deliverable",
-        status: "signed-off",
-        when: "the email carries designed assets",
-        whenId: "email-carries-designs",
-        holdsWhen: "agent",
-      },
-      {
-        artifact: "arabic-brand-sheet",
-        status: "signed-off",
-        when: "the piece carries Arabic",
-        whenId: "piece-carries-arabic",
-        holdsWhen: "plan",
-      },
-    ],
-    cadence: "per-campaign",
-    clientApproval: "unless-standing",
-    waivedBy: ["approved-message-flow"],
-    release: true,
-    releasedBy: "client",
-    feeds: [],
-  },
   "cost-model": {
     stage: "onboarding",
     needs: [
@@ -1248,11 +1210,7 @@ export const MARKETING_LIFECYCLE = {
     ],
     cadence: "per-campaign",
     clientApproval: "unless-standing",
-    waivedBy: [
-      "released-content-calendar",
-      "approved-message-flow",
-      "released-paid-plan",
-    ],
+    waivedBy: ["released-content-calendar", "released-paid-plan"],
     release: true,
     releasedBy: "client",
     feeds: [
@@ -1582,10 +1540,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "lifecycle-report": {
     stage: "reporting",
-    needs: [
-      { artifact: "lifecycle-map", status: "signed-off" },
-      { artifact: "email-campaign", status: "signed-off" },
-    ],
+    needs: [{ artifact: "lifecycle-map", status: "signed-off" }],
     cadence: "monthly",
     clientApproval: "none",
     release: false,
@@ -1833,7 +1788,6 @@ export const MARKETING_ORDER = {
     "website-build",
     "website-launch",
     "lifecycle-map",
-    "email-campaign",
   ],
   onboarding: [
     "client-brief",
@@ -1998,13 +1952,6 @@ export const MARKETING_STARTS_ON = {
       when: "signed-off",
       starts: ["generation-plan"],
       declares: { path: ["firstScreen", "declares"], is: "piece-is-generated" },
-    },
-  ],
-  "lifecycle-map": [
-    {
-      when: "signed-off",
-      starts: ["email-campaign"],
-      each: { path: ["flows", "flows"], name: "flow" },
     },
   ],
 } as const;

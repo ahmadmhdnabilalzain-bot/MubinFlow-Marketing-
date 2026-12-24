@@ -12,6 +12,11 @@ import { readSocialForm } from "./social-form";
 const SERVICE = "organic-social";
 type Store = ProdHost["ports"]["store"];
 
+/** A variety the chat recorded, as the dialect asked for. */
+const varietyAsked = (v: string | undefined) => v === undefined
+  || v === "msa" ? undefined
+  : v === "gulf" ? "Emirati dialect" : `${v} dialect`;
+
 /** The dialect the order's client asked for, if any. The website
  * study's languages are not the client's words. */
 export async function socialDialect(store: Store,
@@ -23,7 +28,7 @@ Promise<string | undefined> {
   const said = chat?.prefilled?.["language"] === "site-study"
     ? undefined : chat?.floor["language"]?.value;
   const asked = dialectAsked(said)
-    ?? (chat?.arabicVariety === "gulf" ? "Emirati dialect" : undefined);
+    ?? varietyAsked(chat?.arabicVariety);
   if (asked || formalAsked(said)) return asked;
   const form = forms && await readSocialForm(forms, client, order);
   return form ? form.answers.dialect : undefined;

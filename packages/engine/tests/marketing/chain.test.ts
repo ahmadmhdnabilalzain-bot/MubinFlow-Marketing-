@@ -311,20 +311,4 @@ describe("what a document starts when it reaches a status", () => {
         .toContain("qa-report/camp-a");
     }
   });
-  it("starts an email campaign for each flow of a signed lifecycle map",
-    () => {
-      const map = loadFixture("lifecycle-map").body;
-      const keys = (map.flows.flows as { flow: string }[]).map((f) =>
-        `email-campaign/${f.flow.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-+|-+$/g, "")}`);
-      const have = [sign("lifecycle-map", "signed-off"),
-        sign("access-checklist", "signed-off")];
-      const started = startsOf(have, [doc("lifecycle-map", "signed-off",
-        undefined, map)]);
-      expect(keys.length).toBeGreaterThan(1);
-      for (const k of keys) expect(started).toContain(k);
-      expect(startsOf([sign("lifecycle-map", "in-review")],
-        [doc("lifecycle-map", "in-review", undefined, map)]).filter((x) =>
-        x.startsWith("email-campaign"))).toEqual([]);
-    });
 });
