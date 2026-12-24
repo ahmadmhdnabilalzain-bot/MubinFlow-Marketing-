@@ -17,6 +17,21 @@ function pictures(cell) {
   });
 }
 
+const rangeOf = (cell) => cell.replace(NAMES, ' ')
+  .match(new RegExp(`${NUM}\\s*(?:to|-)\\s*${NUM}`));
+
+/** A range also says how far the row's pictures reach. */
+function span(numbers, cell, times, line) {
+  const range = rangeOf(cell);
+  if (!range || numbers.length < 2) return [];
+  const said = [Number(range[1]), Number(range[2])].sort((a, b) => a - b);
+  const all = numbers.map((n) => times[n - 1]);
+  const got = [Math.min(...all), Math.max(...all)];
+  if (got.every((s, i) => Math.abs(s - said[i]) <= SLACK)) return [];
+  return [`pictures run from ${got[0]} to ${got[1]} s on the sheet,`
+    + ` not ${range[1]} to ${range[2]}: ${line}`];
+}
+
 /** Which picture should be at which second. A range, or fewer seconds
  * than pictures, compares the first and the last. */
 function pairs(numbers, cell) {
@@ -50,9 +65,11 @@ function oneRow(line, times, seen) {
   if (!timed.length) return [];
   const found = pairs(timed, second);
   if (!found.length) return [`no second in ${line}`];
-  return found.filter(([n, s]) => !(Math.abs(times[n - 1] - s) <= SLACK))
+  const ends = found
+    .filter(([n, s]) => !(Math.abs(times[n - 1] - s) <= SLACK))
     .map(([n, s]) => `picture ${n} is at ${times[n - 1]} s on the sheet,`
       + ` not ${s}: ${line}`);
+  return ends.concat(span(timed, second, times, line));
 }
 
 /** What is wrong with a part 3 table, each naming its row. */
