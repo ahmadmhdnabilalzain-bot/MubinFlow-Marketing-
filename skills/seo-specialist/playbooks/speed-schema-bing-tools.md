@@ -58,7 +58,8 @@ whether the client has Bing Webmaster Tools access.
 - Bing's guidelines say SEO basics also support Copilot and
   grounding eligibility; they use the same crawl and index base
   [S4221].
-- Default: sitemap plus IndexNow key file; check the IndexNow tab.
+- Default: sitemap plus IndexNow key file; check the IndexNow tab. The
+  client or web-developer sets this up from your list.
 - Depart when: the client's buyers are not on Bing; keep the setup,
   skip the weekly work.
 - Trap: pushing every URL daily; submit changes only.
@@ -91,7 +92,7 @@ whether the client has Bing Webmaster Tools access.
 4. Third-party audit: list scripts by transfer size and blocking time;
    the owner of each decides keep, defer or remove.
 5. Real-device check on a mid-range phone on a UAE mobile network for
-   the home and one money page.
+   the home and one money page, by the client's team.
 6. Release gate: a performance budget per template (LCP target, script
    size) checked on staging.
 
@@ -108,8 +109,9 @@ whether the client has Bing Webmaster Tools access.
 
 ## Quality gate
 
-`check-seo-tooling.mjs` flags a speed plan that reports lab score as
-field, tests fewer than three templates, or has no mobile run.
+`check-seo-tooling.mjs`, run by the web-developer, flags a speed plan that
+reports lab score as field, tests fewer than three templates, or has no mobile
+run.
 
 ## Hand-off
 

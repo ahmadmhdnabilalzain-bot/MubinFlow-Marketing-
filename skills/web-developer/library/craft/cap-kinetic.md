@@ -119,6 +119,9 @@ row.style.transform = `scale(${innerWidth / row.offsetWidth})`;
 
 ## 5. Spiral text
 
+Not buildable today: the build refuses inline SVG that is not one of our
+icons or the logo file (5ad). The notes below are the record of the lab.
+
 Generate the path in JavaScript (a clockwise polyline, 3 degree steps,
 radius 470 to 120 over 3.1 turns) and lay the text on it:
 
@@ -192,7 +195,8 @@ holds the job shape `{id, prompt, width, height, seed}`; rewrite the
 prompts for the client (art-directed, no text or logos, one subject) and
 run them through `media_make`. Files land in `public/assets/generated/`
 (git-ignored); the pages read `/assets/generated/<id>.jpg` with `width`,
-`height` and a real `alt`. An empty slot stays a plain dark box.
+`height` and a real `alt`. A slot with no picture is removed, never
+left as a box.
 
 ## Pitfalls
 

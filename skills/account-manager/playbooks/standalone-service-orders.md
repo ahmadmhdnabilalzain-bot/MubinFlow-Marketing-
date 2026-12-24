@@ -33,8 +33,9 @@ price; the terms of the order; the delivered items.
    that can be done, inside the signed brief. Done when every point
    passes.
 5. A vague point goes back to the client with a plain question and a
-   date. A new direction after the pick is refused: the pick is locked (4rk). A
-   new page or an extra language is inside the order. Another service gets the
+   date. A new direction after the pick is refused: a logo pick locks (4rn), a
+   website pick follows 4yc. A new page or an extra language is inside the
+   order. Another service gets the
    link to its own chat.
 6. Count a round only when it starts. Two rounds are included (4qr); a
    third is a new order.

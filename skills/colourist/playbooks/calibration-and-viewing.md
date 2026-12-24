@@ -75,7 +75,7 @@ code below about 12, 19 or 26 per cent of range (arithmetic,
    highlights clip, the screen does not brighten.
 
 A grade cannot: raise nits, cut reflections, fix a sun angle. Ask
-the owner for peak and day or night levels (out-of-home pack); state
+the media owner for peak and day or night levels (out-of-home pack); state
 "unproved on screen" until a site check measures it.
 
 ## Claims seen on screen

@@ -28,7 +28,7 @@ frames, the measures, the brief, the brand palette.
    with an unlabelled flip (the client sees B then A).
 3. Write the cover note for the client: what each look says in one line, what
    it does to skin and product, the one you recommend and why.
-4. Put the viewing method in the invite: on a phone at full
+4. Put the viewing method in the message: on a phone at full
    brightness first (that is where it will be seen), then a larger
    screen (calibration-and-viewing).
 5. Ask for the decision in a form: pick one, with a sign-off recorded
@@ -142,7 +142,7 @@ Account Manager records the choice; the version is `look-v1`.
 - A taste-only note ("warmer"): make it one step, versioned
   (`look-v2`). Not an edit to the signed look.
 
-Traps: approval by chat only; changing the look during the call;
+Traps: approval by chat only; changing a signed look on a chat note;
 showing a sheet from the draft engine as a final.
 
 Reopen if: the approver changes, or the delivery spec does.

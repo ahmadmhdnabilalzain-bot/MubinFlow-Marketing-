@@ -35,7 +35,7 @@ designer meets at the mix, where a beat-synced flash is added. Verified:
   size, which is easier to test; seven transitions would be 3.5 flashes
   (over the limit), six is three [S7444].
 - Method (screen): mean luma per frame, count opposing pairs of 10 per
-  cent or more per second; or count by eye on the waveform. The count
+  cent or more per second, from the frame-luma list. The count
   script is `quality-reviewer/scripts/flash-window.mjs` (fps, then the
   frame number of each flash). Run on the platform's processed file.
 - Rule [judgment]: sound is a trigger, not a cure. A bass hit with a

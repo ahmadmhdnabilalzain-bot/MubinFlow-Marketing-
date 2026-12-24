@@ -15,9 +15,9 @@ numbers, and judges the photographs and notes they bring back with
 
 ## Who does it
 
-- The client's marketing person, a person from the agency side, the
-  printer's account manager with a client's written sign-off, or a
-  hired production manager. Name one person and a stand-in before the
+- The client's marketing person, the printer's account manager with a
+  client's written sign-off, or a production manager the client hires.
+  We send nobody. The client names one person and a stand-in before the
   day. The client releases (release level, LEDGER 4a): the client's
   authorised user prints their name on the proof record
   (`prepare-print-files.md`).
@@ -33,12 +33,12 @@ numbers, and judges the photographs and notes they bring back with
    the point of the job (a brand colour on a pack, foil, spot UV, a
    luxury piece) or the run is large; not needed for a short digital
    run with a signed printer proof [judgment, `packaging-and-finishing.md`].
-2. Send the printer the ten questions (`prepare-print-files.md`) and get
-   the answers in writing.
+2. Have the client send the printer the ten questions
+   (`prepare-print-files.md`) and get the answers in writing.
 3. Write the check sheet (below) and a reference: the signed proof, the brand
    colour values (Lab or CMYK, never RGB alone), and the approved Arabic text
    with its attested-usage sheet.
-4. Book: date, hour, the printer's contact, who attends, how long
+4. The client books: date, hour, the printer's contact, who attends, how long
    (about 1 to 2 hours for the first sheets), lighting. Ask for a
    daylight-balanced viewing booth (about 5,000 K, the print industry's
    usual standard) so the sheet is judged under the same light as the

@@ -112,7 +112,8 @@ The sheet of the video-production pack (plan scoring).
   brand, platform, cost, risk. Each gives its score from 1 to 10, its
   evidence, and what would raise it.
 - Average: the mean of the seven scores, to one decimal.
-- Verdict: to sign-off or returned.
+- Verdict: to sign-off (average 9 or more, no line under 8) or
+  returned.
 
 ## Open items
 | Item | Owner | Due |

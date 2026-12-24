@@ -16,8 +16,8 @@ are they". Re-read at least quarterly.
   ad libraries [S5][S45][S46][S47], app store pages, Business Profile
   counts, review pages, trade press.
 - **Cannot**: a paid traffic panel (Similarweb, Semrush Traffic
-  Analytics, Ahrefs) needs a login. Say so plainly. The client, holding a
-  licence, or the SEO specialist's tool seat, runs the pull from the
+  Analytics, Ahrefs) needs a login. Say so plainly. The client, if it holds
+  a licence, runs the pull (a new licence needs the owner) from the
   agent's written spec and sends back the export; the agent reads it.
   Similarweb's free pages blocked automated reading on 2026-12-10
   [unverified].
@@ -76,7 +76,7 @@ are they". Re-read at least quarterly.
 Five rivals chosen; head terms "AC repair Abu Dhabi" and its Arabic
 form. The agent reads each rival's Business Profile (rating, count,
 reviews a month), live ads and share of search, then writes the spec
-for the Performance Lead: "12-month visits by channel for five domains,
+for the client's licence holder: "12-month visits by channel for five domains,
 UAE, mobile and desktop, export to CSV". The result comes back as
 ranges. The dossier says "estimated, inferred, panel tool, read on
 the date, re-read by the next quarter".

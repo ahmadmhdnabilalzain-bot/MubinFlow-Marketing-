@@ -39184,21 +39184,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3620",
-   "file": "org/knowledge-map.json",
-   "line": 3620,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3624",
    "file": "org/knowledge-map.json",
    "line": 3624,
@@ -39241,6 +39226,133 @@
    "evidence": [
     "tools/gen-loop-services.test.mjs",
     "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3636",
+   "file": "org/knowledge-map.json",
+   "line": 3636,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5232",
+   "file": "org/knowledge-pool.json",
+   "line": 5232,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5796",
+   "file": "org/knowledge-pool.json",
+   "line": 5796,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5824",
+   "file": "org/knowledge-pool.json",
+   "line": 5824,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:5838",
+   "file": "org/knowledge-pool.json",
+   "line": 5838,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6017",
+   "file": "org/knowledge-pool.json",
+   "line": 6017,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6059",
+   "file": "org/knowledge-pool.json",
+   "line": 6059,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6073",
+   "file": "org/knowledge-pool.json",
+   "line": 6073,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:6241",
+   "file": "org/knowledge-pool.json",
+   "line": 6241,
+   "words": [
+    "\"so the rest were likely never seen.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
    ]
   },
   {
@@ -39389,6 +39501,20 @@
    "line": 11974,
    "words": [
     "\"Checklist: the standard an internal brief must...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:12075",
+   "file": "org/knowledge-pool.json",
+   "line": 12075,
+   "words": [
+    "\"Advice only: not a service we sell. Do not send...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -44189,6 +44315,22 @@
    ]
   },
   {
+   "id": "skills/account-manager/checklists/client-report-review.md:14",
+   "file": "skills/account-manager/checklists/client-report-review.md",
+   "line": 14,
+   "words": [
+    "- [ ] Ad spend equals platform billing; it is never on our ",
+    "invoice."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/account-manager/checklists/client-report-review.md:26",
    "file": "skills/account-manager/checklists/client-report-review.md",
    "line": 26,
@@ -44237,6 +44379,22 @@
    ]
   },
   {
+   "id": "skills/account-manager/checklists/creative-review.md:21",
+   "file": "skills/account-manager/checklists/creative-review.md",
+   "line": 21,
+   "words": [
+    "- [ ] Pictures are generated or the client's own, never ",
+    "stock; no generated"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/account-manager/checklists/dashboard-review.md:19",
    "file": "skills/account-manager/checklists/dashboard-review.md",
    "line": 19,
@@ -44253,9 +44411,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:13",
+   "id": "skills/account-manager/checklists/onboarding-review.md:14",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 13,
+   "line": 14,
    "words": [
     "line marked `[ ]` is a note: advice that never holds the ",
     "document. An"
@@ -44269,9 +44427,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:14",
+   "id": "skills/account-manager/checklists/onboarding-review.md:15",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 14,
+   "line": 15,
    "words": [
     "honest \"Not known:\" is never a ground to block."
    ],
@@ -44284,9 +44442,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:21",
+   "id": "skills/account-manager/checklists/onboarding-review.md:22",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 21,
+   "line": 22,
    "words": [
     "is an honest \"Not known:\" with who is asked, never a ",
     "fault."
@@ -44300,9 +44458,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:33",
+   "id": "skills/account-manager/checklists/onboarding-review.md:34",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 33,
+   "line": 34,
    "words": [
     "granted to named agency users, never shared logins."
    ],
@@ -44315,9 +44473,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:45",
+   "id": "skills/account-manager/checklists/onboarding-review.md:46",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 45,
+   "line": 46,
    "words": [
     "client must supply."
    ],
@@ -44330,9 +44488,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:51",
+   "id": "skills/account-manager/checklists/onboarding-review.md:52",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 51,
+   "line": 52,
    "words": [
     "release (release level, LEDGER 4a); the agent never drafts ",
     "or changes"
@@ -44346,9 +44504,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:55",
+   "id": "skills/account-manager/checklists/onboarding-review.md:56",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 55,
+   "line": 56,
    "words": [
     "document to the Client Onboarding agent. The one thing ",
     "that never fails"
@@ -44362,9 +44520,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:61",
+   "id": "skills/account-manager/checklists/onboarding-review.md:62",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 61,
+   "line": 62,
    "words": [
     "answer is never sent up to a manager."
    ],
@@ -45168,9 +45326,9 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:85",
+   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:86",
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
-   "line": 85,
+   "line": 86,
    "words": [
     "- **Refuse to drop**: the price rule (the owner's fixed ",
     "price, no discount), the"
@@ -45232,9 +45390,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/pre-handoff.md:81",
+   "id": "skills/creative-director/checklists/pre-handoff.md:82",
    "file": "skills/creative-director/checklists/pre-handoff.md",
-   "line": 81,
+   "line": 82,
    "words": [
     "- [ ] One decision; at most five ranked issues."
    ],
@@ -45679,10 +45837,10 @@
   {
    "id": [
     "skills/creative-director/checklists/vendor-and-craft-che",
-    "cks.md:23"
+    "cks.md:27"
    ],
    "file": "skills/creative-director/checklists/vendor-and-craft-checks.md",
-   "line": 23,
+   "line": 27,
    "words": [
     "- [ ] One consolidated note, five changes at most, ranked."
    ],
@@ -46085,9 +46243,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rights-scope-check.md:41",
+   "id": "skills/film-editor/checklists/rights-scope-check.md:42",
    "file": "skills/film-editor/checklists/rights-scope-check.md",
-   "line": 41,
+   "line": 42,
    "words": [
     "sponsor's mark is never made by generation."
    ],
@@ -46100,9 +46258,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rights-scope-check.md:49",
+   "id": "skills/film-editor/checklists/rights-scope-check.md:50",
    "file": "skills/film-editor/checklists/rights-scope-check.md",
-   "line": 49,
+   "line": 50,
    "words": [
     "with a \"not covered\" use goes only where the row covers. ",
     "Never say a"
@@ -46116,9 +46274,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rights-scope-check.md:58",
+   "id": "skills/film-editor/checklists/rights-scope-check.md:59",
    "file": "skills/film-editor/checklists/rights-scope-check.md",
-   "line": 58,
+   "line": 59,
    "words": [
     "- **A holder who cannot be found is never a pass**: the ",
     "element is"
@@ -46488,11 +46646,11 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:24",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:25",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 24,
+   "line": 25,
    "words": [
-    "(4er) before release; if it has not, say \"do not release\"."
+    "alone passes nothing. If it has not, say \"do not release\"."
    ],
    "kinds": "all",
    "check": "review",
@@ -46503,9 +46661,9 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:61",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:62",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 61,
+   "line": 62,
    "words": [
     "- Never write \"checked by a native Gulf reader\", ",
     "\"approved\", \"cleared"
@@ -52255,6 +52413,22 @@
    ]
   },
   {
+   "id": "skills/project-manager/checklists/brief-coverage.md:22",
+   "file": "skills/project-manager/checklists/brief-coverage.md",
+   "line": 22,
+   "words": [
+    "- [ ] A service we do not sell (creators, events, shoots) ",
+    "is written as"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/checklists/cross-document-gate.md:25",
    "file": "skills/project-manager/checklists/cross-document-gate.md",
    "line": 25,
@@ -54045,6 +54219,22 @@
    ]
   },
   {
+   "id": "skills/taste/library/logos/gota.md:55",
+   "file": "skills/taste/library/logos/gota.md",
+   "line": 55,
+   "words": [
+    "mark and send a scan; never pass off an imitation as a ",
+    "real one."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/logos/harpercollins.md:64",
    "file": "skills/taste/library/logos/harpercollins.md",
    "line": 64,
@@ -55824,8 +56014,8 @@
    "file": "skills/web-developer/checklists/design-review.md",
    "line": 108,
    "words": [
-    "- [ ] No more than two review rounds; decisions logged ",
-    "with the"
+    "- [ ] No more than two review rounds (a premium review ",
+    "loop runs"
    ],
    "kinds": "website",
    "check": "review",
@@ -55948,9 +56138,25 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:136",
+   "id": "skills/web-developer/checklists/pre-handoff.md:126",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 136,
+   "line": 126,
+   "words": [
+    "5at, never delivered, is the exception); a second paid ",
+    "attempt"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/checklists/pre-handoff.md:137",
+   "file": "skills/web-developer/checklists/pre-handoff.md",
+   "line": 137,
    "words": [
     "quality reviewer names at most five highest-impact ",
     "defects; fix them,"
@@ -55964,9 +56170,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:156",
+   "id": "skills/web-developer/checklists/pre-handoff.md:157",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 156,
+   "line": 157,
    "words": [
     "- **Evidence, never recall**: an item with no evidence in ",
     "the"

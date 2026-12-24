@@ -109,8 +109,8 @@ that will be voiced, run this pass in the Emirati accent.
 4. Look for a split: does the line break across a word so that two
    short words read as a third?
 5. Mark a collision `unsure` and name the check: a transcript of the
-   voice-over by an automated reader and its accent rating. The
-   agent cannot hear; it never says a voice is clear.
+   voice-over (words only; the accent is not rated). The agent cannot
+   hear; it never says a voice is clear.
 
 Worked collisions [judgment, from the sound shifts in S2]:
 - `رجال` ("men") with `ج` said as `ي` gives `ريال`, the coin. A line

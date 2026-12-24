@@ -27,8 +27,8 @@ is an idea: "a modern, clean wordmark" is a style and has none;
    colour, in a circle, with the Arabic typeset beneath. Check it
    against the logo entry of [defaults](../../taste/defaults.md). Done when
    the default is one line.
-2. Mine the name before the business. For each of the Arabic and
-   Latin names write: the meaning and any second sense (`dadu.md`:
+2. Mine the name before the business. For each script the name has
+   (4pu) write: the meaning and any second sense (`dadu.md`:
    the mark a swing leaves); a place where the two scripts could
    share a form (`mira.md`: one stroke is apostrophe and vowel
    sign); the most shaped letter in each script; a feature of
@@ -45,8 +45,8 @@ is an idea: "a modern, clean wordmark" is a style and has none;
    X, which says Y". Each a different idea: cover the lines and ask
    whether any two would look the same once drawn; merge those.
    None may be a cliché on the list. Spread the kinds: at least two
-   wordmark ideas, two symbol ideas and one that starts from the
-   Arabic. Say for each which script leads. Done when 8 to 12
+   wordmark ideas, two symbol ideas and, where the name has Arabic,
+   one that starts from it. Say for each which script leads. Done when 8 to 12
    distinct lines exist.
 5. Pick five, and say why in one sentence each. Use
    [judging between marks](../frameworks/judging-a-mark.md):

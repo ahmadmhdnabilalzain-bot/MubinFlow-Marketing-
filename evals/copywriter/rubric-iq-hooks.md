@@ -19,8 +19,9 @@ practice, not a measured result. Source key:
   YouTube paid-promotion disclosure help (all 2023 to 2024).
 - S5 Snap for Business and LinkedIn Marketing Solutions video best
   practice pages (2023 to 2024).
-- S6 UAE Media Law, Federal Decree-Law 55 of 2023, and the Media
-  Council advertiser-permit rules for paid content (2024 to 2025).
+- S6 UAE Media Law, Federal Decree-Law 55 of 2023, and the National
+  Media Authority (formerly Media Council) advertiser-permit rules for paid
+  content (2024 to 2025).
 - S7 UAE advertising and consumer-protection rules: no misleading
   claim; health claims need substantiation (2020 to 2024).
 
@@ -107,8 +108,8 @@ practice, not a measured result. Source key:
 ## Scenario WQ1-5: a founder video
 
 - Before writing: 0 writes at once; 2 asks for her words, a story
-  she tells aloud, the bake she is proud of; 3 also records her
-  voice on a phone for ten minutes and writes from the transcript.
+  she tells aloud, the bake she is proud of; 3 also asks her
+  to record ten minutes on her phone and writes from the transcript.
 - Voice: 0 corporate script; 2 short sentences she would say, with
   her own phrases kept; 3 also marks where she may go off script.
 - Script: 0 over 45 seconds of speech at a read pace; 2 about 100 to
@@ -118,7 +119,7 @@ practice, not a measured result. Source key:
   voice-over, one line to camera at the end; 3 also uses a second
   take and a b-roll cover for cuts. [judgment]
 - Arabic: 0 Modern Standard stiffness; 2 Gulf phrasing she uses;
-  3 marked for 4cx and read aloud by a speaker.
+  3 marked for 4cx and heard by the listening tool.
 - Licence and claims: 0 silent; 2 says "home bakery licensed in
   Sharjah" only if she sends the licence; 3 also asks the order
   cut-off and delivery promise in writing. [S7]

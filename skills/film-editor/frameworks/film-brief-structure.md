@@ -20,7 +20,8 @@ client.
 - Place: one real named place, the hour, the light; or "invented place"
   marked as such. No "city in four cuts"
 - People: each an AI character with a character-sheet id
-  (see the generation-specialist's AI characters playbook)
+  (see the generation-specialist's AI characters playbook), or a named or
+  real person shown only by the client's own photo or footage with consent
 - Make route: one route per shot; no "or generated if the shoot fails"
 - Sound: bed, spot sounds, music or none, silence, loudness target
 

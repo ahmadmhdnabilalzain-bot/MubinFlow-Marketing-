@@ -11,14 +11,16 @@ by a 30-line capture loop of my own [S52][S65]
 
 Fits: a piece, or part of one, drawn with the browser's own drawing APIs:
 Canvas 2D paths, SVG strokes and filters, a WebGL transition, for
-lettering and figures only: code draws no particles, backgrounds made as
-pictures or objects.
+lettering and figures, plus plain colour fields, gradients, wipes and
+particles that move over a real picture and never form one. Backgrounds
+made as pictures and objects are never drawn by code.
 
-Not for: a piece built in HyperFrames, which has its own file
-(tool-hyperframes.md). Remotion is not used.
+Not for: how a HyperFrames page is built (tool-hyperframes.md).
+Remotion is not used.
 
-**Code draws lettering only.** The particle and background snippets below
-show the method; never use them for a client's picture.
+**No picture is drawn by code.** The particle and background snippets
+below show the method: particles only over a real picture, and the
+background only as a plain gradient, never a scene.
 
 ## The one rule
 
@@ -259,23 +261,23 @@ Arabic joined and ordered; two renders compared by checksum.
 
 ## Choosing
 
-- Canvas 2D, SVG or WebGL: SVG for a few shapes that need crisp edges,
-  masks and path draws; Canvas 2D for hundreds of particles or a
-  procedural texture; WebGL with GLSL for a full-frame background,
-  a displacement or a shader transition. Do not reach for WebGL for
+- Canvas 2D, SVG or WebGL: SVG for lettering and bars that need crisp
+  edges, masks and path draws; Canvas 2D for particles over a real
+  picture; WebGL with GLSL for a plain gradient field, a displacement
+  of a real picture or a shader transition. Do not reach for WebGL for
   something an SVG filter does in ten lines.
 - Hand-drawn or library: a hand-written `renderAt(t)` when determinism
   matters and the effect is small; three or PixiJS ([tool-motion-
   libraries.md](tool-motion-libraries.md)) when the scene needs
-  models, lights or hundreds of sprites.
+  lights on 3D lettering or hundreds of particles.
 - Live page or render: on a live page the same drawing needs a frame
   budget (about 16 ms at 60 fps) and a pause when off screen and under
   reduced motion; in a render the only budget is time to finish.
   [judgment]
-- Shader background or video loop: a shader stays sharp at any size and
+- Shader gradient or video loop: a shader stays sharp at any size and
   weighs a few kilobytes; a video loop of the same look is simpler to
-  guarantee on old phones. Choose the shader when the audience is on
-  recent devices and the look is abstract.
+  guarantee on old phones. Code may make only the plain gradient; an
+  abstract picture is generated or supplied.
 
 Traps: `requestAnimationFrame` left in; random numbers without a seed;
 a shader that compiles on one GPU and not another; filters on large

@@ -65,7 +65,7 @@ Input. Three reels with the same body: hook rate 24 per cent on
 3-second views for A, 11 per cent for B, 25 per cent for C; hold rate
 (15 seconds over 3 seconds) is 18 per cent for all three. Each has
 about 800 impressions. Task: say what the numbers allow, what you
-rewrite, and what you brief the film editor and a creator.
+rewrite, and what you brief the film editor and the client's creator.
 
 ## Scenario B9: a page with fixed lines (Sahaab Skin Clinic)
 

@@ -85,8 +85,8 @@ change often and none is quoted. Platform limits are in
   documentation before choosing it. [unverified]
 
 Selecting a scheduler [judgment]: choose the one whose approval flow
-fits the sign-off chain, whose Arabic text handling you tested on a
-phone preview, and that publishes your formats natively; run one test
+fits the sign-off chain, whose Arabic text handling you tested in a
+phone-size preview, and that publishes your formats natively; run one test
 post on a spare account.
 
 ## Listening and trend tools
@@ -139,7 +139,8 @@ equivalent, the agent says "not available" and writes the spec.
 - Premiere Pro, CapCut, DaVinci Resolve, After Effects: cutting,
   captions, grade and effects. Spec: the edit brief in
   [direct a video](playbooks/direct-the-video.md). Result: a master and
-  exports the agent judges by frames, never by ear. Edit craft sits in
+  exports the agent judges from the measures and the video reader's
+  report, never by ear. Edit craft sits in
   the film-editor pack.
 - Figma, Canva, Adobe Creative Suite: carousels, covers, thumbnails.
   Spec: [carousel brief](playbooks/carousel-and-thumbnail-brief.md).

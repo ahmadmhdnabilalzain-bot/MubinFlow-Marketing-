@@ -47,8 +47,9 @@ The real path, step by step:
    is not configured, `media_make` for a site picture is refused in
    words and nothing is spent: say so in your report and ask for the
    picture to be supplied, never draw a stand-in.
-2. A signed generation plan exists for your piece. Today the
-   generation specialist writes and signs it, and it lists each site
+2. A signed generation plan exists for your piece. The generation
+   specialist writes it, the Creative Director signs it, and it lists
+   each site
    picture as an asset of kind `picture` with the setting
    `need: site-imagery` (that setting sends it to Nano Banana 3, and so
    does `need: people`). You do not write the plan yourself.

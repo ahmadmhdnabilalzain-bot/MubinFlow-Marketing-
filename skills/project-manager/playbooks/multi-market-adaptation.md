@@ -72,8 +72,9 @@ approval.
 
 ### Questions for the client, in both languages
 
-When the brief leaves out a budget, a creator fee or an approver, ask
-one question each, in English and in Arabic, for the Account Manager to
+When the brief leaves out a budget, a creator fee (advice only: we sell
+no creator work) or an approver, ask one question each, in each language
+the client reads, for the Account Manager to
 send. The Arabic is marked for the Arabic editor to review first and
 is never sent as it stands. Brackets are filled from the brief.
 
@@ -131,8 +132,8 @@ the gulf-reader's attested-usage check
 ## Choosing
 
 Verified: 2026-12-14. One locked master and derived versions is a
-house method [judgment]; Arabic and English are the two languages in
-scope. Any other country is out of scope (LEDGER 4fq).
+house method [judgment]; the languages are the ones the client chose
+(5bf), none assumed. Any other country is out of scope (LEDGER 4fq).
 
 - Legal lines, specifications, prices: translate; the Arabic editor
   reads.

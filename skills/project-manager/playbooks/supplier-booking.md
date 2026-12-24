@@ -76,12 +76,12 @@ provider [S24].
 8. **Receive and judge.** Check against the brief and acceptance
    criteria ([scope and acceptance](scope-and-acceptance.md)); then
    the [gate](../checklists/pre-delivery-gate.md). Rounds counted.
-9. **Reconcile.** Each invoice against the order: number, scope, price,
-   VAT and tax registration number shown, supplier name and bank
-   details as on the vendor record, delivery accepted. Variance to the
-   quote is a flag, not a payment. A change of bank details is checked
-   by call-back by a person; the FTA's TRN verification service can
-   check a tax registration number [S28]. Update actual and committed cost
+9. **Reconcile.** Each invoice against the order: number, scope, price, VAT and
+   tax registration number shown, supplier name and bank details as on the
+   vendor record, delivery accepted. Variance to the quote is a flag, not a
+   payment. A change of bank details is checked by the managing director, who
+   pays, on a known number; the FTA's TRN verification service can check a tax
+   registration number [S28]. Update actual and committed cost
    ([budget](../frameworks/budget-and-commercials.md)).
 10. **Close.** Rate the supplier (on time, first-pass yield, rework);
     return rates and times to the vendor record; release access.
@@ -111,12 +111,12 @@ for the suppliers' day-of rules, venue permits and who attends.
 
 ## Worked example (Rimal Roastery)
 
-Eid gift-box photography: 1 studio day. Three quotes in AED excluding
-VAT; one omits retouching and rights, one is 40 per cent above the
+Eid gift-box print run. Three quotes in AED excluding
+VAT; one omits delivery and proofs, one is 40 per cent above the
 rates card (reason asked), one fits but lead time 12 working days.
 Latest start from the plan: 19 February 2027 for a launch in March
 (estimate). Recommendation sent to the Operations Manager with the
 third supplier, backup the second, and the risk that Ramadan hours
-slow retouching. Invoice later arrives with a day more retouching:
+slow printing. Invoice later arrives with an extra proof round:
 flagged as variance, not paid until the Account Manager confirms the
 extra scope was requested.

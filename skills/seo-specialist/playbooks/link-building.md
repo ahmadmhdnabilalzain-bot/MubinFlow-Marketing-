@@ -37,7 +37,8 @@ mentions, fixing broken links to the client.
    [quality framework](../frameworks/link-quality-spam.md).
 4. Pitch with a reason for that editor's readers; a named spokesperson;
    data in the pitch. Done when each pitch is individually written.
-5. Follow up once after about a week; then stop. Never send a
+5. The client sends each pitch and follow-up; you draft. Follow up once
+   after about a week; then stop. Never send a
    mass template with exact-match anchor requests.
 6. Track in a sheet: target, date, response, link, anchor, follow or
    `nofollow`, page linked. Done when every win has a live URL checked.

@@ -29,15 +29,16 @@ client's licences (see the pack's design deliverable template).
 5. If it goes to a store: export per [store screenshots](
    store-screenshots.md) and run `../../scripts/store-shot-check.mjs`.
    Done when it passes.
-6. If it goes to a sign or a press: spec, three quotes and the permit
-   pack ([UAE print and sign](uae-print-and-sign-market.md)). Done when
-   lead time is counted back from the date.
+6. If it goes to a sign or a press: the spec, three quotes the client
+   collects and the permit pack ([UAE print and
+   sign](uae-print-and-sign-market.md)). Done when lead time is counted back
+   from the date.
 7. If the client lacks Adobe: pick the tool by file chain ([tools](
    adobe-affinity-and-image-tools.md)). Done when the Arabic test
    paragraph is shown.
 8. If an identity or kit leaves with the work: write the rules
    ([guidelines](brand-guidelines-authoring.md)) and test with a
-   stranger. Done when no question is left open.
+   blind model reader. Done when no question is left open.
 9. Write the design note: choices and reasons, files, licences.
 
 ## Decision points
@@ -47,7 +48,8 @@ client's licences (see the pack's design deliverable template).
   they sign.
 - The only available image is weak: type-led or a better crop before
   a bad stock frame.
-- Permit path unknown: stop at the concept and ask the site owner.
+- Permit path unknown: stop at the concept and ask the client to ask
+  the site owner.
 
 ## Quality gate
 
@@ -64,7 +66,8 @@ where relevant.
 
 Brief: "Something for our Eid sale" from Sidra Home, a Dubai
 homeware shop. Format: a story set plus a window poster; the price
-changes daily so no offset. Image: shot hero product, type-led price
+changes daily so no offset. Image: the client's own hero product
+photo, type-led price
 strip. Composition: asymmetric, offer at top right for Arabic. Store:
 not needed. Sign: the window poster is vinyl on glass; a vendor quote
 from three; lead time counted back from the first day of the sale.

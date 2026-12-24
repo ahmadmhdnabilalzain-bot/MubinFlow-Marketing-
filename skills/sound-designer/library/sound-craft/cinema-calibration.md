@@ -1,5 +1,8 @@
 # Cinema calibration: from digital level to what the room plays
 
+**Advice only: not a service we sell** (we make no cinema master).
+
+
 Verified: 2026-12-14
 
 Read when a cinema trailer, a pre-show spot or a film will be mixed or

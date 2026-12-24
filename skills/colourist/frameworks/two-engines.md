@@ -1,11 +1,11 @@
 # Two engines: DaVinci Resolve Studio and Blender
 
 Read when a grade will be made, or checked, in either engine. The
-craft is the same; this file maps it. The finishing engine is Resolve
-Studio, a paid edition with 32-bit float processing and a wide-gamut
-working space as the vendor describes it [S16]. Blender is the second
-engine and its colour management is OpenColorIO with ACES available
-[S7]. A draft engine (FFmpeg) exists for checking only.
+craft is the same; this file maps it. The agency's engine is Blender,
+whose colour management is OpenColorIO with ACES available [S7].
+Resolve Studio, a paid edition with 32-bit float processing as the
+vendor describes it [S16], is not bought (LEDGER 4bv): use it only
+where a host passes it. A draft engine (FFmpeg) is for checking only.
 
 ## What the default engine refuses
 

@@ -6,14 +6,14 @@ Read when Arabic is finished and no native reader or listener is
 available. There is none (`LEDGER.md` 4cx, 4er): this check and the
 reader panel (`docs/standards/automated-review.md`)
 replace every route to one. It does not make a model native. It makes each risky
-word earn its place by real, dated Gulf use, and it lets the plainer
+word earn its place by real, dated UAE use, and it lets the plainer
 Modern Standard line win where nothing settles it.
 
 ## The seven steps
 
-Before launch no new paid model run is made: steps 1 and 2 with
-Claude Opus run only in the weekly upgrades after launch. Until then
-the gulf-reader's own read, attestation and the plain line decide.
+Before launch no new paid model run is made (`LEDGER.md` 4wa): Arabic
+the gate has not already passed shows English. The Claude Opus reads in
+steps 1 and 2 run in the weekly upgrades after launch.
 
 1. **Two blind reads.** The gulf-reader reads the text for the named
    buy. Claude Opus (the `arabic-second` seat of `org/runtime.json`)
@@ -25,8 +25,8 @@ the gulf-reader's own read, attestation and the plain line decide.
    literally, with the gender it hears. The English must match the
    brief line by line. A mismatch is a finding, whoever is right.
 3. **Attestation.** Every dialect word, idiom, slogan, pun and call to
-   action is found in real Gulf use in two dated public sources:
-   Gulf government sites, Gulf newspapers, Gulf brands' own posts, or
+   action is found in real UAE use in two dated public sources:
+   UAE government sites, UAE newspapers, UAE brands' own posts, or
    the captions in `docs/benchmarks/raw/*/data.json`. Record the link
    and the date. A phrase found nowhere is replaced by one that is.
 4. **Disagreement.** When the two reads differ and attestation does

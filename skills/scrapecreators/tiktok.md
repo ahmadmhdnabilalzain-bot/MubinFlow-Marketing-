@@ -121,8 +121,8 @@ language and region-tagged search, and say it is an inference.
 - What people say under a rival's post: comments, 1 credit a page with
   data, deduped by `cid`; read the language mix before quoting.
 - What a rival's video says: native captions through `get_transcript`
-  (free in the base price) before the AI transcript, which costs 1 to
-  10 credits a minute.
+  (free in the base price) before the AI transcript: 1 credit up to
+  120 seconds, or 10 a started minute with long transcription on.
 - Where a rival's audience lives: audience countries only at 26
   credits and only when a decision turns on it (above); otherwise
   infer and say so.

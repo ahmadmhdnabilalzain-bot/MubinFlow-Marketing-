@@ -131,8 +131,8 @@ clients may require it from the agency earlier, so ask each buyer.
 ## Worked example (the agency's January)
 
 On 2 January 2027 the agent lists: the VAT return for the quarter
-ended 31 December, due 28 January; the licence renewal falling on 15
-March (reminders at 60, 30 and 10 days: 14 January, 13 February, 5
+ended 31 December, due 28 January (only once registered); the licence renewal
+falling on 15 March (reminders at 60, 30 and 10 days: 14 January, 13 February, 5
 March); one designer's Emirates ID expiring on 20 March; the project
 tool's renewal on 1 April with notice by 1 March; corporate tax for
 FY2026 due 30 September. It sends the accountant the VAT input list on

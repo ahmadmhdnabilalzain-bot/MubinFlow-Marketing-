@@ -150,7 +150,7 @@ Read at step 4; the next re-read is due within 7 days of any release.
   C2PA metadata or detected content, so a stripped or kept C2PA mark
   changes what the viewer sees. Disclosure alone does not limit
   audience or earning. [S16310]
-- **TikTok** (creator label "creator labeled as smart-made"):
+- **TikTok** (creator label "Creator labeled as AI-generated"):
   labelling is required for realistic AI images, audio and video, and
   encouraged for fully generated or significantly edited content
   (a person made to do or say what they did not, a face swap).

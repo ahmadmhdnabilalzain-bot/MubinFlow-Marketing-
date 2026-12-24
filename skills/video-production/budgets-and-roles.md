@@ -33,9 +33,9 @@ edits with templates or code, captions and checks. Output: 4 to
 month for the client; 1 to 2 hours agent work per video. [judgment]
 
 **Tier 1: phone plus kit (about AED 1,500 to 4,000 for kit once).**
-Tripod, clip-on microphone, small LED panel, lens cloth. Person at
-the agency or a freelancer films half a day a month; agent does the
-rest. [judgment]
+Tripod, clip-on microphone, small LED panel, lens cloth. A person
+on the client's side, or a freelancer the client hires, films half a
+day a month; agent does the rest. [judgment]
 
 **Tier 2: half-day shoot (freelance crew).** Videographer,
 photographer or both, one location, 4 to 10 deliverables; agent

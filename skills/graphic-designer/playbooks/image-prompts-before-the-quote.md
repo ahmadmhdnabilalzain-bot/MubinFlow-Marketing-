@@ -1,16 +1,16 @@
-# Playbook: the final image prompts, before the quote
+# Playbook: the final image prompts, after payment and intake
 
 Verified: 2026-12-14
 
 ## Trigger
 
-A new social-media client's 24-piece `content-calendar` is signed and
-its pictures and carousels are to be planned before the quote. You
+A new social-media client has paid, intake is done and the month's
+`content-calendar` is signed, so its pictures and carousels are to be
+planned. We send no quote. You
 write the final prompt of every generated image, a month's pieces of
 one kind (all the carousels, all the pictures) in one run. Nothing is
-generated now: the client's approval of `agency-recommendation` is
-the only gate, and after it the agency presses generate. The 16-piece
-package is a list of the same piece ids; it gets no prompts of its own.
+generated now: the prompts are checked, and the pictures are made once
+the plan is approved.
 
 ## Inputs
 
@@ -26,7 +26,8 @@ photographs, and the stored top five of the client's category
    ([make first, then filter](../frameworks/make-then-filter.md)) and
    the look the set shares. Done when the set has one sentence, one
    palette and one type rule, each as data.
-2. Decide for each image whether it is shot, composited or generated
+2. Decide for each image whether it is the client's photograph,
+   composited or generated
    ([AI images](ai-images.md), step 1). A real product is a reference
    or a composite, never invented. Done when each image has its
    route and the real photograph it needs from the client.
@@ -39,18 +40,17 @@ photographs, and the stored top five of the client's category
 4. Keep the set one set: the same recipe across the pieces of a
    series, the variation in the one thing the series varies. Done
    when two prompts of a series differ only there.
-5. Mark each piece with the packages that hold it (package 2 only,
-   or both) and give the generation specialist the prompts
-   for the plan and the cost lines. Done when every image is in a
+5. Give the generation specialist the prompts for the plan and the
+   cost lines. Done when every image is in a
    plan row.
 6. Send to the Creative Director, the one signer. Done when signed.
-7. After the client accepts, the prompts are run as written; a change
+7. After the plan is approved, the prompts are run as written; a change
    is a new version through the same signer.
 
 ## Decision points
 
 - The client has no usable photograph of the product: say so in the
-  plan, and ask for it through the account-manager at acceptance.
+  plan, and ask for it through the account-manager.
 - A person appears: a real person needs written consent; a generated
   person is never shown as a customer, doctor or staff member.
 - The prompt cannot pass the brand rules: send it back to the
@@ -72,4 +72,4 @@ One run for a kind of piece.
 - Composite from the client's own photograph: any real product,
   person or place.
 Near alternative: leave the prompts to the generation day; not
-allowed, since the quote is priced from them.
+allowed, since the plan is checked from them.

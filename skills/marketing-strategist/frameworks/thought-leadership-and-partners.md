@@ -23,8 +23,8 @@ matter more.
    and legal content is dated and accurate; no promise of an outcome.
 4. **Choose formats and cadence**: a monthly owned article or note, a quarterly
    data piece, one talk or panel a quarter, LinkedIn posts from the person, a
-   sector newsletter. The client's expert attends events and speaks; the agent
-   prepares the abstract, script and slides.
+   sector newsletter the client sends. The client's expert attends events and
+   speaks; the agent prepares the abstract, script and slides.
 5. **Measure it as a pipeline input, not likes**: qualified leads
    mentioning the content, share of branded search, replies from named
    target accounts, content assisted deals at 60 to 90 days. Set a pass
@@ -47,7 +47,7 @@ matter more.
    process, a referral reward that follows rules for the sector, and who owns
    the leads. The client agrees and signs terms; the signature stays theirs.
 4. **Enable them**: a one-page explainer, a co-branded case, a lead
-   form that tags the source, and a monthly meeting.
+   form that tags the source, and a monthly meeting the client holds.
 5. **Measure** introductions, qualified leads, close rate, cost to
    serve, and compare with paid cost per qualified lead (Tharwa target
    AED 900). Stop a partner after two quarters below the line.

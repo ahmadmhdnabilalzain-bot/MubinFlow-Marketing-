@@ -106,7 +106,7 @@ music, measured -19.4 LUFS, true peak -3.1 dBTP, PLR 16.3.
 - Result -14.2 LUFS, -2.1 dBTP, PLR 12.1; the ledger notes a lossy
   encode may add up to 1.7 dB (the 64 kbps mono run above).
 - The client asks for "louder than the other gym"; the answer shows
-  the platform turns a louder master down.
+  the platform may turn a louder master down.
 
 ## Hand-in and gate
 

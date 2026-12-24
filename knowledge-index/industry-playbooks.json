@@ -38,9 +38,9 @@
   ]},
   {"file":
    "b2b-professional-services.md",
-   "hash":"d0a7fcc7b1",
+   "hash":"786bbd5f10",
    "tags":[
-   "lead","judgment","clients","cent","companies","compliance",
+   "lead","clients","judgment","cent","companies","compliance",
    "qualified","search"
   ],"sections":[
    [1,1,"B2B professional services"],
@@ -86,7 +86,7 @@
   ]},
   {"file":
    "choosing-a-playbook.md",
-   "hash":"afcca6dd8f",
+   "hash":"099df5590c",
    "tags":[
    "cent","base","sectors","clinic","client","order","shop","compliance"
   ],"sections":[
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "fmcg.md",
-   "hash":"b7690c8f53",
+   "hash":"9f2dd4d26e",
    "tags":[
    "cent","retail","sampling","judgment","buyers","media","pack",
    "ramadan"
@@ -186,18 +186,18 @@
    [30,2,"Shelf, retail media and quick commerce"],
    [46,2,"Ramadan as the peak"],
    [62,2,"Sampling and in-store activation"],
-   [73,2,"Many-language audiences"],
-   [85,2,"Measures and benchmarks"],
-   [103,2,"Rules to check"],
-   [116,2,"Worked case (fictional): Hayat Dairy Labneh"],
-   [133,2,"What a budget buys [judgment]"],
-   [141,2,"The first 90 days"],
-   [148,2,"How it goes wrong"],
-   [160,2,"Hand-offs"]
+   [76,2,"Many-language audiences"],
+   [88,2,"Measures and benchmarks"],
+   [106,2,"Rules to check"],
+   [119,2,"Worked case (fictional): Hayat Dairy Labneh"],
+   [136,2,"What a budget buys [judgment]"],
+   [144,2,"The first 90 days"],
+   [151,2,"How it goes wrong"],
+   [163,2,"Hand-offs"]
   ]},
   {"file":
    "food-and-delivery.md",
-   "hash":"c76b1ef880",
+   "hash":"f07bac9dc4",
    "tags":[
    "ordering","cent","first","delivery","direct","judgment","food","rate"
   ],"sections":[
@@ -220,7 +220,7 @@
   ]},
   {"file":
    "government.md",
-   "hash":"0ac0c0b4fa",
+   "hash":"7270faf75b",
    "tags":[
    "entity","service","national","renewal","federal","campaigns",
    "frameworks","weeks"
@@ -229,16 +229,16 @@
    [11,2,"Who buys, the trigger, the decision time"],
    [30,2,"How agencies get on the list"],
    [56,2,"The journey: approval chains and lead times"],
-   [70,2,"Channels and their roles"],
-   [84,2,"Accessibility and Arabic first"],
-   [94,2,"National occasions and seasons"],
-   [108,2,"Measures and benchmarks"],
-   [123,2,"Rules to check"],
-   [136,2,"Worked case (fictional): Wadi Roads Authority renewal d…"],
-   [152,2,"What a budget buys [judgment]"],
-   [161,2,"The first 90 days"],
-   [169,2,"How it goes wrong"],
-   [179,2,"Hand-offs"]
+   [71,2,"Channels and their roles"],
+   [85,2,"Accessibility"],
+   [96,2,"National occasions and seasons"],
+   [110,2,"Measures and benchmarks"],
+   [125,2,"Rules to check"],
+   [138,2,"Worked case (fictional): Wadi Roads Authority renewal d…"],
+   [154,2,"What a budget buys [judgment]"],
+   [163,2,"The first 90 days"],
+   [171,2,"How it goes wrong"],
+   [181,2,"Hand-offs"]
   ]},
   {"file":
    "healthcare-aesthetics.md",
@@ -264,7 +264,7 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"33a68ff240",
+   "hash":"d332c0f827",
    "tags":[
    "cent","jobs","booked","cleaning","judgment","contract","leads","call"
   ],"sections":[
@@ -342,7 +342,7 @@
   ]},
   {"file":
    "lead-platforms-property.md",
-   "hash":"18383d9657",
+   "hash":"118b183537",
    "tags":[
    "lead","listing","portals","view","property","judgment","permit",
    "cent"
@@ -352,10 +352,10 @@
    [20,2,"Property portals: Property Finder, Bayut, dubizzle"],
    [22,3,"What the client buys"],
    [42,3,"The listing scorecard"],
-   [62,3,"Judging portal spend: worked example (fictional)"],
-   [85,3,"Off-plan launches"],
-   [94,3,"Failure modes"],
-   [105,2,"Which pointer goes where"]
+   [63,3,"Judging portal spend: worked example (fictional)"],
+   [86,3,"Off-plan launches"],
+   [95,3,"Failure modes"],
+   [106,2,"Which pointer goes where"]
   ]},
   {"file":
    "lead-platforms-travel-jobs-clinics.md",
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "real-estate.md",
-   "hash":"d8dcf67a2c",
+   "hash":"d2e4d22338",
    "tags":[
    "lead","permit","judgment","viewing","cent","costs","listing",
    "off-plan"
@@ -436,11 +436,11 @@
    [127,2,"Creative angles and proof buyers want"],
    [137,2,"The funnel and its KPIs"],
    [179,2,"What a monthly budget buys [judgment]"],
-   [197,2,"Seasonality"],
-   [213,2,"Regulatory flags"],
-   [250,2,"The first 90 days"],
-   [262,2,"How it goes wrong"],
-   [279,2,"Lead platforms"]
+   [198,2,"Seasonality"],
+   [214,2,"Regulatory flags"],
+   [251,2,"The first 90 days"],
+   [263,2,"How it goes wrong"],
+   [280,2,"Lead platforms"]
   ]},
   {"file":
    "retail-and-online-stores.md",
