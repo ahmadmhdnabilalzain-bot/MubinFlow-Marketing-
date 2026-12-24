@@ -18,7 +18,7 @@ test('every artifact has exactly one rubric or is internal', () => {
 test('each rubric weighs 100, or is one the rubric file carries', () => {
   const cd = json('org/cd-rubric.json').kinds;
   assert.equal(Object.keys(kinds).filter((k) => !kinds[k].cdRubric).length,
-    12);
+    13);
   for (const [id, kind] of Object.entries(kinds)) {
     if (kind.cdRubric) {
       for (const k of kind.cdRubric) assert.ok(cd[k], `${id}: ${k}`);
