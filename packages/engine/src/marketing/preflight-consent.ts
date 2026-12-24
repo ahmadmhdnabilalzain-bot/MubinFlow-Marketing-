@@ -88,8 +88,8 @@ function sendWindow(f: z.infer<typeof Input>, hold: Hold): void {
   const [from, to] = f.widerWindowConfirmed
     ? ["07:00", "21:00"] : ["09:00", "18:00"];
   if (f.sendTime === undefined) {
-    if (f.channel === "sms") hold("send-time-missing",
-      "No send time is given for the SMS.", TDRA);
+    hold("send-time-missing", "No send time is given for the message.",
+      TDRA);
   } else if (f.sendTime < from! || f.sendTime >= to!) hold(
     "outside-send-window", `${f.sendTime} is outside ${from} to ${to}.`,
     TDRA);
