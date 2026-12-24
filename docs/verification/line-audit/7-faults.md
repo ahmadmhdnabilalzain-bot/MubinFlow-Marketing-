@@ -11,3 +11,15 @@
   neither is needed to study the piece. The same two stand in
   docs/benchmarks/etihadarena.ae-pieces-6.md lines 33 and 36 (not unit 7,
   not edited).
+
+- docs/benchmarks/raw/fitnglamgym/gemini/De631l5FMQy.md line 11: said a
+  coach's first name beside their health history; now says [Coach]. Why:
+  public repository, health detail about a named person; the neighbouring
+  DehH3LEFO6_ record already redacts its doctor. The same name stands in
+  docs/benchmarks/fitnglamgym-pieces-5.md line 112 (not unit 7, not edited).
+
+- docs/benchmarks/raw/fitnglamgym/gemini/DgsQouyTZY4.md line 36: said a
+  trainer's name, and the record also gives their health history; now says
+  [Trainer]. Why: public repository, health detail about a named person. The
+  same name stands in docs/benchmarks/fitnglamgym-pieces-1.md line 39 (not
+  unit 7, not edited).
