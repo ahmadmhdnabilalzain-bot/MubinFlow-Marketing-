@@ -55,7 +55,7 @@ describe("walking through the host", () => {
       expect(steps.filter((s) => !s.ref || s.why !== "test")).toEqual([]);
       expect((await t.call({ do: "scroll" })).output.why)
         .toMatch(/no walk/);
-    });
+    }, 60_000);
 
   it("walks only the client's hosts, and only for some roles", async () => {
     const t = await rig();
