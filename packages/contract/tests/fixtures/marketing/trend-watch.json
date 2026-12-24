@@ -60,6 +60,7 @@
             "coffee accounts we follow."
           ]
         },
+        "rulesMet": "search, posts",
         "firstSeen": "2027-02-09",
         "fit": {
           "$lines": [

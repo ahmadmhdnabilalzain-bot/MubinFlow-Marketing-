@@ -1909,6 +1909,15 @@
     "We could not read the figures of {list}, so they are not ",
     "counted here."
    ]
+  },
+  "schedule-order": {
+   "postYourself": [
+    "The post \"{id}\" could not be published. Please post it ",
+    "yourself: the files and the caption are on your page."
+   ],
+   "slotMoved": [
+    "The post \"{id}\" has a new time: {when} (Gulf time)."
+   ]
   }
  }
 }

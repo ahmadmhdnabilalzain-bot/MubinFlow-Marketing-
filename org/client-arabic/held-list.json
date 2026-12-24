@@ -313,6 +313,8 @@
   "profile.title",
   "profile.unread",
   "profile.unsure",
+  "schedule-order.postYourself",
+  "schedule-order.slotMoved",
   "search.fix.cro-cta-below-fold",
   "search.fix.cro-cta-missing",
   "search.fix.cro-form-long",
