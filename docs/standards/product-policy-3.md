@@ -2,13 +2,6 @@
 
 Part 3 of 9.
 
-#### `pause-own-campaign`
-Pause own campaign when a stop rule trips
-Agent: ppc-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
-
 #### `optimise-bids-and-budgets`
 Auto-optimise bids and budgets in limits
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -286,3 +279,10 @@ Agent: community-manager. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
+
+#### `send-reply-in-listed-classes`
+Send a reply of a listed class
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.

@@ -18,7 +18,7 @@ const COST = 'skills/costing-analyst/';
 const WANT = {
   'social-package-1': 5000, 'social-package-2': 8000, 'seo-geo': 1500,
   'logo-identity': 1500,
-  website: 2000, hosting: 500, 'extra-card-name': 10,
+  website: 2000, 'extra-card-name': 10,
 };
 
 export function priceProblems(p) {

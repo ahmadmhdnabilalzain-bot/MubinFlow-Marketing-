@@ -103,12 +103,12 @@ export const MarketingGuideTask = z.strictObject({
 });
 export type MarketingGuideTask = z.infer<typeof MarketingGuideTask>;
 
-export const MARKETING_REQUEST_ROUTING_STATES = ["awaiting-quote", "quoted",
-  "paid", "used"] as const;
+export const MARKETING_REQUEST_ROUTING_STATES = ["recorded"] as const;
 
 /** A change asked for beyond the two revision rounds, or that is not a
- * revision (LEDGER 4ea): quoted, paid, and only then does a round
- * open. Key: job and number. */
+ * revision (LEDGER 4qy): recorded for the client's file. Nobody quotes
+ * or prices it; it is a new order the client places and pays first.
+ * Key: job and number. */
 export const MarketingJobRequestRouting = z.strictObject({
   client: MarketingClientId,
   jobNumber: MarketingJobNumber,
@@ -117,19 +117,6 @@ export const MarketingJobRequestRouting = z.strictObject({
   reason: z.enum(["second-adjustment", "not-a-revision"]),
   state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
-  /** The price the owner set for this new order, in fils (LEDGER
-   * 4mm: the owner decides each; nothing is priced by a formula). */
-  ownerPriceFils: z.number().int().min(1).optional(),
-  priceSetBy: text(1, 80).optional(),
-  priceSetAt: Timestamp.optional(),
-  /** The quoted price in fils, once quoted. */
-  priceFils: z.number().int().min(1).optional(),
-  quotedAt: Timestamp.optional(),
-  /** The sign-up order that paid it. */
-  order: text(1, 100).optional(),
-  paidAt: Timestamp.optional(),
-  /** The round it opened. */
-  round: z.number().int().min(1).optional(),
 });
 export type MarketingJobRequestRouting =
   z.infer<typeof MarketingJobRequestRouting>;
