@@ -737,27 +737,27 @@
   },
   "website/taste": {
    "files": 99,
-   "bytes": 355002
+   "bytes": 354734
   },
   "logo-and-identity/taste": {
    "files": 145,
-   "bytes": 441067
+   "bytes": 440799
   },
   "social-content/taste": {
    "files": 81,
-   "bytes": 274322
+   "bytes": 274054
   },
   "seo-geo/taste": {
    "files": 45,
-   "bytes": 172677
+   "bytes": 172409
   },
   "social-campaigns/taste": {
    "files": 81,
-   "bytes": 274322
+   "bytes": 274054
   },
   "ugc-photo-video/taste": {
    "files": 45,
-   "bytes": 172677
+   "bytes": 172409
   }
  },
  "tree": {
@@ -42126,9 +42126,9 @@
       "any-site.md": [
        "Any website: the minimum we make",
        "The floor for every website we make, whatever t...",
-       "067745a73186f3b6",
+       "78dddca0d126e02a",
        "taste",
-       9234
+       8966
       ],
       "energy-industrial-engineering.md": [
        "Energy, industrial and engineering: the minimum...",

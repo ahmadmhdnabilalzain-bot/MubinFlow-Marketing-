@@ -52734,6 +52734,182 @@
    ]
   },
   {
+   "id": "skills/taste/library/sector-bars/any-site.md:6",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 6,
+   "words": [
+    "think, never a design to copy. Where a study and an older ",
+    "line of ours"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:19",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 19,
+   "words": [
+    "at least three chapters? ([Artis][artis]: one object goes ",
+    "from light to"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:26",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 26,
+   "words": [
+    "3. Shown working: is the subject seen moving or changing ",
+    "in at least two"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:35",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 35,
+   "words": [
+    "5. Scale: is one name, claim or figure set very large, at ",
+    "least four times"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:63",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 63,
+   "words": [
+    "11. Where it leads: if something is offered, is the next ",
+    "step at most two"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:73",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 73,
+   "words": [
+    "- Tie movement to the visitor's hand or to the subject, ",
+    "never to ornament."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:84",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 84,
+   "words": [
+    "- A price or how to ask for one is never hidden behind the ",
+    "show."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:85",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 85,
+   "words": [
+    "- The finished studies show faults we do not repeat: a ",
+    "dead cart or"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:109",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 109,
+   "words": [
+    "- Shader: at most one signature effect for the change ",
+    "between chapters."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:126",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 126,
+   "words": [
+    "Never dropped to: one video at the top with rows of cards ",
+    "below."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/any-site.md:141",
+   "file": "skills/taste/library/sector-bars/any-site.md",
+   "line": 141,
+   "words": [
+    "- Accepting or refusing cookies never covers the whole ",
+    "phone screen."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
     "eering.md:4"

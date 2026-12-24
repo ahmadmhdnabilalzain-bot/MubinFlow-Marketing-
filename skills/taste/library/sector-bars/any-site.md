@@ -23,11 +23,11 @@ back.
    client's own thing, graded as one set? ([BBF][bbf]: its own homes in
    low sun; [M2 Clinic][m2]: one tooth model lit like a jewel;
    [Chartogne-Taillet][chartogne]: one engraving style everywhere.)
-3. The visitor changes the picture: does scroll, drag or press take the
-   subject itself through at least three states, not only move text past?
-   ([Lightship][lightship]: paint, camp, road and a 360 turn;
-   [Cartier watches][watches]: six rooms, one watch each, turned by the
-   wheel; [Kombu][kombu]: a swipe bends the band and brings the next can.)
+3. Shown working: is the subject seen moving or changing in at least two
+   places, by the visitor's hand or in pictures made to explain it?
+   ([Seed][seed]: a capsule parts and closes, a body turns;
+   [Lightship][lightship]: paint, camp, road and a 360 turn;
+   [Cartier watches][watches]: six rooms, turned by the wheel.)
 4. One colour rule: can it be said in a sentence, and is it held on every
    chapter and page? ([Rivian][rivian]: one amber for every action;
    [Forge][forge]: black and one oxblood; [Kombu][kombu]: one colour per
@@ -39,33 +39,28 @@ back.
 6. Room: is there one idea to a screen, with the words clear of the
    subject? ([Artis][artis]: words sit in a corner; [BBF][bbf]: one idea
    on a screen; [Monet][monet]: the statement clears before the painting.)
-7. Changes are designed: does one chapter or page give way to the next by
-   a move of its own, not only a blink? ([Lightship][lightship]: the star
-   mark opens as a window, about 1.8 s; [BBF][bbf]: fade, colon, new
-   picture, about 1.7 s; [Sea Shepherd][sea]: a white sheet in 1.1 s.
-   [Seed][seed] and [Polestar][polestar] load pages plainly and keep the
-   moves inside the page.)
+7. Changes are designed: do the menu, panels, pictures or chapters that
+   open move in by a move of their own, not only blink?
+   ([Lightship][lightship]: the star mark opens as a window, about 1.8 s;
+   [Sea Shepherd][sea]: a white sheet in 1.1 s; [Seed][seed]: menu panel
+   in 0.25 to 0.3 s, though its pages load plainly.)
 8. Controls answer: does each button, menu word and card answer the
    pointer or finger with a move or fill of its own within about 0.5 s?
    ([Pebble][pebble]: a sand pill in 0.2 s; [Siena][siena]: fill and
    rolling label in 0.3 s; [Cartier watches][watches]: black fill in
    0.25 s.)
-9. A signature returns: is one shape or move of the brand's own used in at
-   least two places (loader, page change, pointer, menu)?
-   ([BBF][bbf]: the logo's colon; [Lando Norris][lando]: the number "4"
-   and the monogram; [Explore Primland][primland]: the leaf.)
-10. Arrival: is there a picture or the brand's mark within about 3 s, and
+9. Arrival: is there a picture or the brand's mark within about 3 s, and
     can the visitor act within about 10 s on a fresh load? ([Good
     Meat][goodmeat]: about 1 s; [Forge][forge]: about 5 s;
     [Tracing Art][tracing]: about 10 s. A slow exception, not to copy:
     [Hubtown][hubtown], about 64 s cold.)
-11. Phone: is it recomposed for an upright screen, the subject still large
+10. Phone: is it recomposed for an upright screen, the subject still large
     and workable, the same story, with no sideways overflow or words over
     words? ([Monet][monet]: a portrait corridor; [Santioni][santioni]:
     tall panels, holds still work; [Lightship][lightship]: the same
     choices with swipe cards. Faults seen: [Casa Momo][momo] and
     [Chartogne-Taillet][chartogne] print labels over text.)
-12. Where it leads: if something is offered, is the next step at most two
+11. Where it leads: if something is offered, is the next step at most two
     presses from any screen; if nothing is sold, does the end say what to
     do next? ([Rivian][rivian]: one press; [Kombu][kombu]: price and add
     to cart on the first screen; [Tracing Art][tracing]: the index linked
@@ -78,6 +73,8 @@ back.
 - Tie movement to the visitor's hand or to the subject, never to ornament.
 - Let one change do the work between chapters, used the same way each time.
 - Say one short thing, then give it room.
+- Let one shape of the brand's own return (loader, page change, pointer):
+  [BBF][bbf]'s colon, [Lando Norris][lando]'s number "4".
 - Draw the small places too: loader, menu, not-found page, cookie card.
 
 ## How it still sells
@@ -150,7 +147,6 @@ Floors that most sites pass, so they are not the bar:
 [momo]: ../websites/casa-momo.md
 [chartogne]: ../websites/chartogne-taillet.md
 [esa]: ../websites/esa-eclipse-trio.md
-[primland]: ../websites/explore-primland.md
 [forge]: ../websites/forge-automotive.md
 [goodmeat]: ../websites/good-meat.md
 [hubtown]: ../websites/hubtown.md

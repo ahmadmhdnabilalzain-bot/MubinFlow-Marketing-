@@ -21,7 +21,8 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 127 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 129 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
@@ -31,7 +32,7 @@ Ingest journal: 127 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | --- | --- | --- |
 | rules | 27 | 199 KB |
 | craft | 1504 | 9951 KB |
-| taste | 45 | 169 KB |
+| taste | 45 | 168 KB |
 | studies | 988 | 5408 KB |
 | review-bar | 226 | 1251 KB |
 | order-steps | 36 | 238 KB |
@@ -45,7 +46,7 @@ Ingest journal: 127 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1791 sources (10666 KB) are common to every service and copied into this one;
+1791 sources (10665 KB) are common to every service and copied into this one;
 835 (5247 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
