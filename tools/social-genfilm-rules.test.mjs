@@ -152,7 +152,8 @@ test('the picture path offers no Emirati national dress', async () => {
     assert.equal(characterOf({ business: 'b', order: 'o', dress: d }).ok,
       false);
   }
-  assert.doesNotMatch(guidesFor(['a post (kind post)'], { facts: 1 }),
+  assert.doesNotMatch(guidesFor(['a post (kind post)'],
+    { facts: 1, languages: ['en'] }),
     /abaya|kandura/);
 });
 

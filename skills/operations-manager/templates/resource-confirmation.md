@@ -42,10 +42,10 @@ personal or client data enters it), region, renewal date (YYYY-MM-DD).
 Cost and renewal date may be a dash
 only for a tool marked excluded. Then two access tables. Owners: asset,
 owner (`client` or named person with role), second admin. Grants:
-asset, person or agent, holder type (agent | staff | freelancer |
-client), role granted, grant date (YYYY-MM-DD), expiry (YYYY-MM-DD for
-a freelancer; a dash for any other holder type, whose access ends at
-the leaver steps).
+asset, person or agent, holder type (agent | staff | client), role
+granted, grant date (YYYY-MM-DD), expiry (YYYY-MM-DD only for a client
+holder with an end date; else a dash, and access ends at the leaver
+steps).
 
 ## Start date
 The date (YYYY-MM-DD); the earliest date at which People, Hours and
