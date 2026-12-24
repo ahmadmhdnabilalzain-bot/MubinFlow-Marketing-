@@ -24,16 +24,16 @@ Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2102 sources, 12687 KB.
+2102 sources, 12690 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 205 KB |
-| craft | 963 | 6542 KB |
+| craft | 944 | 6408 KB |
 | taste | 41 | 131 KB |
-| studies | 836 | 4517 KB |
-| review-bar | 215 | 1148 KB |
-| order-steps | 21 | 144 KB |
+| studies | 814 | 4382 KB |
+| review-bar | 256 | 1417 KB |
+| order-steps | 21 | 146 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,7 +44,7 @@ Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10637 KB) are common to every service and copied into this one;
+1792 sources (10640 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -58,18 +58,18 @@ own.
 The door: every call of the service carries 29 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 174 cards of 114 owner rules (16783 characters) bind this service;
+Rule cards: 192 cards of 121 owner rules (18822 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77857 |
-| review | 213 KB | 54460 |
-| plan | 181 KB | 46322 |
-| study | 289 KB | 73945 |
-| all | 178 KB | 45637 |
+| make | 302 KB | 77309 |
+| review | 217 KB | 55668 |
+| plan | 181 KB | 46317 |
+| study | 286 KB | 73271 |
+| all | 178 KB | 45632 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 278680 | 69670 |
+| stable door prefix (cached) | 280843 | 70211 |
 | pack list after it | 462 | 116 |
 
-By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

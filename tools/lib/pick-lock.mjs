@@ -15,6 +15,7 @@ import { pickProblems } from './step-loop.mjs';
 import { onCardPath } from './card-path.mjs';
 import { takeCardPick } from './card-pick.mjs';
 import { CLIENT_WORDS } from './card-expand-live.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -63,7 +64,8 @@ export function takeLockedPick(file, rec, now) {
   const kept = keepShown({ ...card.order,
     picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
-  writeAtomic(file, JSON.stringify(kept, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(keepOrderFile(file, kept), null, 2)
+    + '\n');
   return { status: 'taken' };
 }
 
@@ -110,7 +112,8 @@ export function takeClientActs(file, acts) {
   }
   if (next.approved === order.approved
     && next.hosting === order.hosting) return false;
-  writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
+  writeAtomic(file, JSON.stringify(keepOrderFile(file, next), null, 2)
+    + '\n');
   return true;
 }
 

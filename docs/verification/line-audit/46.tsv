@@ -104,7 +104,7 @@ skills/web-developer/library/w1/3d-gltf-pipeline.md	229	e5c9323b6389	-	0	Turns B
 skills/web-developer/library/w1/3d-menu-site.md	146	80fd80b8d151	5f09dc67ad9f	1	Builds a turning dish menu over an HTML list
 skills/web-developer/library/w1/3d-post-and-budgets.md	211	a565aebdf848	31d8fcb824c9	1	Adds effects one at a time under measured budgets
 skills/web-developer/library/w1/3d-r3f-patterns.md	293	38541ad54f4f	b9c69e93875f	1	Writes scroll menus and URL-state configurators in React
-skills/web-developer/library/w1/3d-shaders-glsl-tsl.md	243	3ffa3da53cf9	75a57f5e3b37	2	Patches materials or writes shaders for reveals and glows
+skills/web-developer/library/w1/3d-shaders-glsl-tsl.md	247	293d7564c998	c5c2e55e5172	3	Patches materials or writes shaders for reveals and glows
 skills/web-developer/library/w1/3d-three-core.md	299	734c801285e5	185e2f79e954	1	Writes plain three.js loaders, light, shadows and cleanup
 skills/web-developer/library/w1/index.md	134	a8afd19606be	8f9280b55c19	2	Routes 3D work to the matching method or playbook
 skills/web-developer/library/w1/our-effects-library.md	39	4e6cd510d93b	b792daa5c2a8	1	Takes galleries and beams from our own effects package

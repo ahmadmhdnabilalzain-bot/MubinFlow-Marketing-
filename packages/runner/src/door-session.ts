@@ -4,26 +4,25 @@
 // missing; the text it hands over is added to the call's system
 // prompt, and the usage line records what the call carried. The caller
 // names its job, step and role with `withUsage`.
-import { runUnits, systemWith } from "../../../tools/lib/prompt-cache.mjs";
+import { messageOf, runUnits, systemWith }
+  from "../../../tools/lib/prompt-cache.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import { guideless } from "../../../tools/lib/guideless.mjs";
 import { barless } from "../../../tools/lib/sector-bar-door.mjs";
+import { leadCache } from "../../../tools/lib/cache-lead.mjs";
 import type { ModelSession } from "./types";
 
-/** The system text of a call with the door's knowledge: the stable
- * rules first (so a call can cache them), the call's own system, then
- * the agent's pack list. */
+/** The system text of a call with the door's knowledge: the rules,
+ * the step's guides, the call's own system, then the pack list. */
 export const knowledgeSystem = (system: string,
-  k: { prefix: string; tail: string; order?: string;
-    passageBlock?: string }): string =>
-  systemWith(k, system);
+  k: { prefix: string; tail: string; order?: string; guides?: string;
+    barBlock?: string; stepGuides?: boolean }): string => systemWith(k, system);
 
-/** The call's own message with this call's passages in front: the only
- * per-call part of the door's text, so it rides after the cached system
- * (LEDGER 4tz). */
+/** The call's own message with this task's passages in front. */
 export const knowledgeMessage = (text: string,
-  k: { passageBlock?: string; guides?: string }): string =>
-  [k.passageBlock, k.guides, text].filter(Boolean).join("\n\n");
+  k: { passageBlock?: string; taskPassages?: string; guides?: string;
+    stepGuides?: boolean }): string =>
+  messageOf(text, k);
 
 export type DoorSessionSpec = { model?: string; estimateUsd: number;
   actions?: string[] };
@@ -38,9 +37,11 @@ export function doorSession(inner: ModelSession,
       actions: spec.actions }, async (k) => {
       // the sector bar's point lines are taken off the messages (5af)
       const said: string[] = [];
-      end = await barless(guideless(inner), said).run({ ...r,
-        system: knowledgeSystem(r.system, k),
-        first: knowledgeMessage(r.first, k) });
+      const system = knowledgeSystem(r.system, k);
+      const model = spec.model ?? r.model;
+      end = await leadCache([k.prefix, system], model, (started) =>
+        barless(guideless(inner), said).run({ ...r, system, started,
+          first: knowledgeMessage(r.first, k) }));
       // `images`: the pictures the call carried (fix-seat-sees)
       // `wrote`: a loop seat's work is in its tool inputs, not its answer
       const { followed, wrote } = end as { followed?: string;

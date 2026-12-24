@@ -1949,7 +1949,8 @@
   "grade": "enforced",
   "evidence": [
    "tools/check-product-names.test.mjs: planted: Marketing not live",
-   "tools/live-mark.test.mjs: family file states Marketing live"
+   "tools/live-mark.test.mjs: family file states Marketing live",
+   "tools/readiness-mark.test.mjs: 5bk: a built page shows no mark"
   ],
   "why": "owner: Marketing shows Live and links to our client app"
  },

@@ -2,11 +2,16 @@
 // the prompt from the card, the references, the reader's refusal, one
 // remake and the hold. Nothing is paid.
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { cardPrompt, markNameOf, screenIdsOf } from './lib/card-preview.mjs';
+import { cardFacts, markNameOf, screenIdsOf } from
+  './lib/card-preview.mjs';
+import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
+  writeTask, writerModel } from './lib/card-prompt-write.mjs';
+import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
@@ -23,18 +28,59 @@ const facts = { products: ['A - One', 'A - Two'], marks: ['Live'],
   footer: ['DET Licence No. 1633275', '\u00a9 2026 Q'] };
 const good = [card.headline, card.lead, ...facts.products,
   ...facts.actions, ...facts.marks, ...facts.footer];
-const faultsOf = (extra, lines = good) => readFaults({ faults: [],
+const same = { logo: { differences: [] }, screens: ['client-home',
+  'company-fleet'].map((id) => ({ id, differences: [] })) };
+const faultsOf = (extra, lines = good) => readFaults({ faults: [], ...same,
   lines: [...lines, ...extra] }, card, facts);
 
-test('the prompt is built from the card, with no Arabic type', () => {
-  assert.deepEqual(screenIdsOf(card), ['client-home', 'company-fleet']);
-  const p = cardPrompt(card, facts, screenIdsOf(card), ['the lead']);
+const ids = ['client-home', 'company-fleet'];
+const brief = briefOf(card, facts, ids);
+const answer = () => JSON.parse(standInWriter({ brief,
+  prompting: 'write' }).text);
+const sha = (t) => crypto.createHash('sha256').update(t).digest('hex');
+const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
+  reviewCallId: 'r', followed: ['x'], guides: GUIDES.map((file) => ({ file })),
+  promptSha: sha(prompt), ...more });
+
+test('the writer gets the guides whole, the card and the facts', () => {
+  assert.deepEqual(screenIdsOf(card), ids);
+  const t = writeTask(card, brief, ['the lead']);
+  for (const g of GUIDES) {
+    assert.ok(t.includes(fs.readFileSync(path.join(ROOT, g), 'utf8')), g);
+  }
   for (const s of [card.headline, card.lead, card.firstScreen,
-    'Book a demo', 'faults: the lead']) assert.ok(p.includes(s), s);
-  assert.ok(!p.includes('Plex Sans Arabic'));
-  // the gateway reads the copyright sign as an emoji (4sd)
-  assert.ok(!/\p{Extended_Pictographic}/u.test(p));
+    'Book a demo', 'Reference 3', 'faults of the last attempt: the lead']) {
+    assert.ok(t.includes(s), s);
+  }
+  assert.equal(writerModel(), 'claude-opus-5-6');
   assert.equal(markNameOf(card), 'mubinflow-wordmark-paper.svg');
+});
+
+test('code holds a written prompt to the facts and the guides', () => {
+  assert.deepEqual(promptFaults(answer(), brief), []);
+  const bad = (more, why) => assert.match(promptFaults({ ...answer(),
+    ...more }, brief).join(), why);
+  bad({ followed: ['a line no guide holds at all'] }, /quote at least/);
+  bad({ crops: [] }, /no close crop/);
+  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 1, 1] })) },
+    /no close crop/);
+  bad({ prompt: answer().prompt.replace(card.headline, 'Monay') },
+    /not quoted exactly/);
+});
+
+test('a prompt made by the fixed form alone is refused', () => {
+  assert.match(recordFaults(undefined, 'Design one finished first screen')
+    .join(), /no written record/);
+});
+
+test('a prompt whose record lacks a guide is refused', () => {
+  assert.deepEqual(recordFaults(record('p'), 'p'), []);
+  const lacking = record('p', { guides: GUIDES.slice(1)
+    .map((file) => ({ file })) });
+  assert.match(recordFaults(lacking, 'p').join(), /lacks the guide/);
+  assert.match(recordFaults(record('p'), 'other').join(), /not the prompt/);
+  assert.match(recordFaults(record('p', { model: 'claude-sonnet-5-6' }), 'p')
+    .join(), /specialist's model/);
 });
 
 test('the reader holds the lettering to the card and records', () => {
@@ -57,16 +103,25 @@ async function run(reads, more = {}) {
     fs.writeFileSync(path.join(dir, f), PNG);
   }
   const sent = [];
+  const asked = [];
+  const read = [];
   let n = 0;
   const d = { model: 'm',
     image: async (a) => { sent.push(a); return { png: PNG,
       costUsd: 0.1 }; },
-    ask: async () => ({ costUsd: 0.01, text: JSON.stringify({ faults: [],
-      lines: reads[Math.min(n++, reads.length - 1)] }) }) };
+    ask: async (q) => {
+      if (q.prompting) {
+        asked.push(q);
+        return standInWriter(q);
+      }
+      read.push(q.files.map((f) => f.name));
+      return { costUsd: 0.01, text: JSON.stringify({ faults: [], ...same,
+        lines: reads[Math.min(n++, reads.length - 1)] }) };
+    } };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
   const row = await previewCard({ ...card, planId: 'call-1', ...more },
     { out, order: {}, opts, facts }, d);
-  return { row, sent, dir: path.join(out, card.id) };
+  return { row, sent, asked, read, dir: path.join(out, card.id) };
 }
 
 test('references go with the call; one remake fixes it', async () => {
@@ -75,8 +130,11 @@ test('references go with the call; one remake fixes it', async () => {
   assert.equal(r.row.rounds, 2);
   assert.deepEqual(r.sent[0].refs.map((x) => x.label), ['wordmark',
     'screen client-home', 'screen company-fleet']);
-  assert.match(r.sent[1].prompt, /headline .* is missing/);
-  for (const f of ['prompt.txt', 'preview.png', 'check.json']) {
+  assert.match(r.asked[2].task, /headline .* is missing/);
+  assert.deepEqual(r.read[0].slice(1), ['logo.png',
+    'screen-client-home.png', 'screen-company-fleet.png']);
+  for (const f of ['prompt.txt', 'preview.png', 'check.json',
+    'prompt-record.json']) {
     assert.ok(fs.existsSync(path.join(r.dir, f)), f);
   }
 });
@@ -90,7 +148,7 @@ test('still wrong after the remake: held with its reasons', async () => {
 
 test('the writer call is the render\'s plan id', async () => {
   const r = await run([good]);
-  assert.equal(r.sent[0].planId, 'call-1');
+  assert.equal(r.sent[0].planId, 'stand-in-write');
   const line = (callId, costUsd, more) => ({ callId, costUsd,
     step: 'concept-cards', outcome: 'ok', role: 'marketing-strategist',
     delivered: true, pool: { segments: ['s'] }, ...more });
@@ -127,4 +185,27 @@ test('a writer\'s call id is filed on each of its cards', async () => {
     assert.deepEqual([...new Set(got.cards.map((c) => c.planCallId))],
       ['w-1']);
   } finally { process.chdir(cwd); }
+});
+
+test('5bk: our own order sends no status mark and no "null"', () => {
+  const f = cardFacts(ownOrder());
+  assert.deepEqual(f.marks, []);
+  assert.doesNotMatch(writeTask(card, briefOf(card, f, ['client-home'])),
+    /Status marks|^"null"$|^"Live"$/m);
+});
+
+test('a card may name any screen the order has on file', () => {
+  const said = { firstScreen: 'Marketing approvals and broker renewals.' };
+  assert.deepEqual(screenIdsOf(said, ownOrder()).sort(),
+    ['broker-renewals', 'marketing-approvals']);
+});
+
+test('Projects has its own button to the contact form; no drawing is '
+  + 'lettered', () => {
+  const f = cardFacts(ownOrder());
+  assert.deepEqual(f.actions, ['Start Marketing', 'Book a demo',
+    'Book a walkthrough']);
+  const t = writeTask(card, briefOf(card, f, ['client-home']));
+  assert.match(t, /"Book a walkthrough"/);
+  assert.match(t, /Drawings are fine lines without text/);
 });

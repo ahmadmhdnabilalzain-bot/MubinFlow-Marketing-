@@ -1,0 +1,39 @@
+Review of the day's joins: checks run on claude/w-review-today.
+Scripted runs only: no paid call, no live model seat.
+
+packages/host-prod: vitest run
+ Test Files  161 passed | 4 skipped (165)
+      Tests  765 passed | 4 skipped (769)
+exit 0
+
+packages/worker-service: vitest run
+(one failed file is a temporary scratch file removed mid-run;
+the 2 failed tests are in tests/social-order.test.ts)
+ Test Files  2 failed | 162 passed | 1 skipped (165)
+      Tests  2 failed | 1142 passed | 2 skipped (1146)
+exit 1
+
+packages/media-gen: vitest run
+ Test Files  82 passed | 1 skipped (83)
+      Tests  728 passed | 1 skipped (729)
+exit 0
+
+packages/arabic-gate: vitest run
+ Test Files  13 passed (13)
+      Tests  182 passed | 1 skipped (183)
+exit 0
+
+node --test (paid asks, shelf, site media, logo kit)
+# pass 46
+# fail 0
+exit 0
+
+Read-back and order file, on the real host test world:
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+
+line length ok (max 80)
+names ok (every name a tool uses is defined)
+exit 0
+weak tests: none new; 601 filed
+exit 0

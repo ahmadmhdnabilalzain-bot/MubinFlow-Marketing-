@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "artifact": "measurement-plan",
+      "role": "marketing-analyst",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T04:36:19.734+04:00",
+      "finished": "2026-12-22T04:36:19.734+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "fingerprints": {
+        "docs/measurement-plan.json": "v2:168b9fd1eb3c9acd4ddeccff9d29c03085a820f6d66356eb033be29d12af6e94"
+      }
+    },
+    {
+      "artifact": "measurement-plan",
+      "role": "account-manager",
+      "kind": "sign-off",
+      "model": "claude-opus-5-6",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": "account-manager",
+      "done": true,
+      "started": "2026-12-22T04:34:41.973+04:00",
+      "finished": "2026-12-22T04:36:19.688+04:00",
+      "costUsd": 2.483428,
+      "orderFileVersion": 1,
+      "verdict": "approved",
+      "ownerLift": {
+        "ledger": "4yq",
+        "words": "allow all"
+      },
+      "fingerprints": {
+        "docs/measurement-plan.json": "f3c2af426c784d6d26059721b7deed60ae5f7816aea176b34badbf7232304272"
+      }
+    }
+  ],
+  "awaiting": null
+}

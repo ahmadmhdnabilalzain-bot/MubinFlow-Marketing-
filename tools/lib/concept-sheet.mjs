@@ -151,6 +151,17 @@ const rivalSection = (rv) => (rv.rivals.length === 0 ? [] : [
     + 'our standard is far higher, with 3D, motion graphics and advanced '
     + 'design. Never copy them, never name them on the page.', '']);
 
+/** The business line; a product an older brand definition does not
+ * name (added later, 5bi) is told in the signed brief's own words. */
+function businessLine(order, t) {
+  const brief = briefWords(order);
+  const w = amendedWords(order, brief);
+  const untold = t.products.filter((p) => !w.business.includes(p.name));
+  const told = String(brief.business).split(/(?<=[.;])\s+/).filter((s) =>
+    untold.some((p) => s.includes(p.name)));
+  return clean([w.business, ...told].join(' '), order, t);
+}
+
 /** The sheet of an order: { text, bytes }. */
 export function conceptSheet(order) {
   const t = slotTable(order);
@@ -162,7 +173,7 @@ export function conceptSheet(order) {
   const lines = [`# Concept sheet: ${t.brand || order?.client || 'client'}`,
     '', 'You write short concept cards for the first screen of a '
     + 'website. Nothing else is asked of you.', '',
-  ...sec('The business', clean(w.business, order, t),
+  ...sec('The business', businessLine(order, t),
     order?.sector ? `Sector: ${order.sector}.` : ''),
   ...sec('The offer: every card carries every product, by slot',
     ...slotLines(t), `${briefItemsOf(order, suiteRecordOf(order)).length}`

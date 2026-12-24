@@ -6,6 +6,8 @@ import { nextStep } from './brand-source.mjs';
 import { deliveryCommand } from './delivery-dispatch.mjs';
 import { holdProblems } from './order-holds.mjs';
 import { readText } from './read-text.mjs';
+import { profileRefusals } from './order-profile.mjs';
+import { refuse } from './make-util.mjs';
 
 /** A command's module is loaded when the command is run: the owner's
  * signing waits for what signing needs and nothing else (the whole tool
@@ -34,6 +36,8 @@ const visualFloorCommand = from('./visual-floor-cli.mjs',
   'visualFloorCommand');
 const amendCommand = from('./visual-flow-amend.mjs', 'amendCommand');
 const councilCommand = from('./visual-flow-council.mjs', 'councilCommand');
+const newConceptsCommand = from('./visual-flow-new-concepts.mjs',
+  'newConceptsCommand');
 const floorReady = from('./visual-flow-council.mjs', 'floorReady');
 const legalCommand = from('./visual-flow-legal.mjs', 'legalCommand');
 const makeDispatch = from('./visual-flow-make.mjs', 'makeDispatch');
@@ -98,6 +102,7 @@ const COMMANDS = {
     return cardsExpandCommand(file, opts, deps);
   },
   amend: withIo(amendCommand),
+  'new-concepts': withIo(newConceptsCommand),
   material: withIo(materialCommand),
   screens: withIo(screensCommand),
   legal: withIo(legalCommand),
@@ -126,9 +131,16 @@ const COMMANDS = {
     opts),
 };
 
+const PAID = new Set(['make', 'council', 'cards', 'cards-expand']);
+
 export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
+  }
+  // 4zq: no paid step while the profile lacks what the order holds
+  if (PAID.has(cmd)) {
+    const lacks = profileRefusals(flow.read(file));
+    if (lacks.length > 0) return refuse(lacks);
   }
   await COMMANDS[cmd]({ cmd, file, rec, opts, flow });
 }

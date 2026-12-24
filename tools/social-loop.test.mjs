@@ -2,6 +2,7 @@
 // review held it stops at the draft and makes no post; with the hold
 // off (a test config only) all five steps run. A scripted ask stands in
 // for the seat: no model call.
+import { isRuleRead, ruleAnswer } from './lib/rule-read-standin.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loopConfig } from './lib/gen-loop-config.mjs';
@@ -14,6 +15,8 @@ const post = { kind: 'post', platform: 'instagram', day: '2026-12-28',
 const calls = [];
 const ids = (t) => [...t.matchAll(/## segment (\S+)/g)].map((m) => m[1]);
 const ask = async (c) => {
+  if (isRuleRead(c)) return { text: ruleAnswer(c.task), costUsd: 0,
+    model: c.model };
   calls.push(c.step);
   const text = c.step === 'review'
     ? JSON.stringify({ adjustments: [], checked: ids(c.carried).map(

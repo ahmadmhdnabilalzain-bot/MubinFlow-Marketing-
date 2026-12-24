@@ -43,7 +43,7 @@ function written(order, c, suite) {
     type: { families: 'Inter Display; IBM Plex Sans Arabic',
       scale: 'Display 64 px, Arabic line height 1.4, body 18 px' },
     suite: { live: suite.live, coming: suite.coming ?? [],
-      how: `${live}, each with a Live mark and its action.` },
+      how: `${live}, each with its action.` },
     productAndWork: figureScreens(order).length > 0
       ? `The screens as filed (${screens}), ${none} among them.`
       : `The broker screens as filed; ${none} by name and action only, `

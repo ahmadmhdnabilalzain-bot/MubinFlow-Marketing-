@@ -211,3 +211,10 @@
 - skills/community-manager/frameworks/holding-statement.md
 - skills/community-manager/frameworks/incident-conflicting-orders.md
 - skills/community-manager/frameworks/measuring-answers.md
+
+## Sweep 15
+
+- skills/community-manager/frameworks/escalation-speed.md: said: replies
+  wait, with no holding line, and a second paragraph repeating the
+  hand-over with one. Now one section: one holding line may stand. Why:
+  org/settled/README.md, replies at an urgent matter.

@@ -1,7 +1,7 @@
 {
   "preview.png": {
-    "sha256": "4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+    "sha256": "5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695",
     "model": "google/nano-banana-3/edit",
-    "backfilled": "from the job's cards-preview spend rows, 2026-12-24"
+    "costUsd": 0.081657
   }
 }

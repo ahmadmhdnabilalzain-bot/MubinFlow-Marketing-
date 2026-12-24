@@ -3,7 +3,7 @@
 import { ideaFaults, tourFaults } from './social-idea.mjs';
 import { strangerFaults } from './social-stranger.mjs';
 import { backToIdeas, buyerFaults } from './social-buyer.mjs';
-import { listFaults, standInFaults } from './social-piece-faults.mjs';
+import { listFaults } from './social-piece-faults.mjs';
 import { refusedFaults } from './social-refused.mjs';
 import { claimFaults } from './social-positioning.mjs';
 import { bestLeft, buyerNo, VERSIONS } from './social-best.mjs';
@@ -76,7 +76,7 @@ export function judgingDoors(k) {
           : await designReasons(cur, { proof, brand: await brandFor(c, o),
             business: b.business, trial, languages: langs })];
       const set = await setOfPiece(c, o, id, asked);
-      why.push(...standInFaults(cur, b), ...listFaults(cur));
+      why.push(...listFaults(cur));
       if (b.positioning) why.push(...refusedFaults(set.things, cur,
         set.passed));
       why.push(...claimFaults(cur, b.positioning, b));

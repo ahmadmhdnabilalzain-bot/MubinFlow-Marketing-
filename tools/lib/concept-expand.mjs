@@ -56,7 +56,7 @@ function screensFor(order, card) {
   const extra = figureScreens(order);
   const first = extra.filter((a, i) => extra.findIndex((b) => b.product
     === a.product) === i);
-  const own = screenIdsOf(card).slice(0, SCREENS_MAX - first.length);
+  const own = screenIdsOf(card, order).slice(0, SCREENS_MAX - first.length);
   return [...new Set([...own, ...first.map((a) => a.id),
     ...extra.map((a) => a.id)])].slice(0, SCREENS_MAX);
 }
@@ -76,7 +76,7 @@ const PAGE_LAYOUT = (menu, products, f) => [
   'First screen: the picked card\'s scene, headline and actions',
   'What we are: the offer in one plain line from the brief',
   ...products.map((p) => `${p}: a tour of its own screens`),
-  'Products: each live product by name, its Live mark and its action',
+  'Products: each product by name and its action, with no status mark',
   'Footer: maker, licence, copyright, Privacy and Terms',
   ...(wants(f, 'ar') ? ['Arabic: the first screen mirrored, right to left']
     : []),

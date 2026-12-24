@@ -1177,9 +1177,8 @@ replaced is left out. The full entry is in LEDGER.md
   and every approval shows who it goes to. It is not a picture: it is the code.
   - **Owner, later**: a client with a website already has a logo; do not read
   the owner's words literally where logic fills the gap.
-- 4lz: "Do you have a website?" is the first question (owner, 16 Dec) | -
-  **Owner**: whether the client has a website is asked at the start of the chat,
-  before any requirements, because everything after depends on it.
+- 4lz: Settle whether the client has a website, by looking or asking, before any
+  requirement is written. (Replaced in part by 5by.)
 - 4lz-a: On an upgrade, ask for the logo file (owner, 16 Dec) | - **Owner**:
   with a website the logo is there, but we still ask the client for the logo
   file; it is easier than pulling it off the site.
@@ -1426,20 +1425,20 @@ replaced is left out. The full entry is in LEDGER.md
   w-motion-notes.
 - 4pg: there is no "general" sector. A check fails on a "general" or missing
   sector label, and no judge or maker reads a "General" reference group.
-- 4ph: Ask the business sector first and record it on the order; every later
-  step reads it from there. The order carries the sector as a required field.
-  (Replaced in part by 4pi.)
+- 4ph: The order carries the business sector, in the client's own words; no
+  order moves on without it, and every later step reads it there. (Replaced in
+  part by 4pi, 5by.)
 - 4pi: the intake agent never shows the client a list of the sectors we cover.
   It asks an open question and records the client's own words. If they match one
   of our sectors, the order takes that sector; if not, we improvise: a new
   sector is added to the list for that order (its guidelines and references are
   gathered then), and the order is never refused for being outside our list. The
   sector list is open, not fixed at 22.
-- 4pj: Each service's order chat asks in stages, adding what the business needs.
-  Show permit numbers as given, never as a compliance claim; offer three style
-  directions when no sites are named, flag missing assets, and wait for the
-  client's "Confirmed" on the deliverable list before building. (Replaced in
-  part by 4um, 4vk.)
+- 4pj: Each service's order chat is an open talk led by the agent, asking what
+  this business needs. Show permit numbers as given, never as a compliance
+  claim; offer three style directions when no sites are named, flag missing
+  assets, and wait for the client's "Confirmed" on the deliverable list before
+  building. (Replaced in part by 4um, 4vk, 5by.)
 - 4pk: Google's video reports are references for how our agents think about
   motion, never templates. A maker never copies a reference's timeline, captions
   or wording into a client's piece; each client is treated on its own. A check
@@ -2708,3 +2707,37 @@ replaced is left out. The full entry is in LEDGER.md
   pool section line by line and judges by meaning; a word found by code is only
   a note to it, never a reason to drop, and a mend is made for every client,
   never one case.
+- 5bs: a screen shown for a product is chosen by an agent because a stranger
+  would know from it what the product does, never a near-empty crop; and a
+  website concept names what the visitor can do in its opening and what then
+  moves. On mubinflow.ae each panel is pressed and the visitor goes in through
+  its screen to that product.
+- 5bt: the opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary laptop and
+  phone before the rest of the site is built.
+- 5bu: after the client's pick no step asks or waits for the client's ideas;
+  every choice still open is made by a named agent, from the brief, the pick and
+  the pool, with its reason on record; the depth of 5bb is chosen with the pick.
+- 5bv: before the concepts, the account manager gets from each client the real
+  material its kind of business must show (for an app, its screens), by asking,
+  or by capturing what is public with the client's yes; it is checked, filed on
+  the order and used; what is missing is asked for again by name, and never
+  invented.
+- 5bw: an interview is worked out from what the finished work and its later
+  steps need, for this client, never from a list by kind of business; it looks
+  before it asks, and ends when an agent who reads only the brief has nothing
+  left to guess; every step has a tool its agent can reach, checked by code.
+- 5bx: the payment page does not open while a later step would have to guess
+  something only the client knows; the module takes no real client until the
+  interview, as it stands that day, has passed a round of practice clients it
+  has never met, judged by agents who took no part; in real talks a second agent
+  reads each reply before it is sent.
+- 5by: the interview is an open conversation led by the agent, with no stages,
+  no fixed order and no scripted question (this replaces the staged questions of
+  4pj); it ends when the agent is confident the work can be built and an
+  independent check by meaning agrees; behind a sign-in the client is asked for
+  screenshots, never for an account.
+- 5bz: a client's chat is never silent, a sign shows what is truly being done
+  and the agent speaks again within 3 minutes; a client who writes meanwhile is
+  answered at once; no chat is ever reset, lost or started again by itself;
+  every chat is kept in the client's profile and the agent knows it.

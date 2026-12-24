@@ -1,6 +1,7 @@
 // Plan trace (W-PLAN-TRACE): the free checks that keep a film plan, its
 // prompts and its media in step. Plain node: no model, no file, no
 // spend. The same checks run inside the order in plan-trace-seams.test.
+import { isRuleRead, ruleAnswer } from './lib/rule-read-standin.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { appliedFaults, claimsText } from './lib/plan-applied.mjs';
@@ -225,7 +226,10 @@ const segs = (t) => [...t.matchAll(/## segment (\S+)/g)].map((m) => m[1]);
 test('retrieved: the writer keeps the sections of its own step record '
   + 'on every piece, and no others', async () => {
   let carried = '';
-  const ask = async (c) => { carried = c.carried; return { model: c.model,
+  const ask = async (c) => {
+    if (isRuleRead(c)) return { text: ruleAnswer(c.task), costUsd: 0,
+    model: c.model };
+    carried = c.carried; return { model: c.model,
     text: c.step === 'review' ? JSON.stringify({ adjustments: [],
       checked: segs(c.carried).map((id) => ({ segment: id,
         reason: 'read' })) }) : JSON.stringify([POST]) }; };
