@@ -1,5 +1,8 @@
 # Worked example: a margin memo with a check row (Ajman fit-out brand)
 
+Advice only: not a service we sell (we shoot nothing, 4so). Read it for the
+memo shape and the check row only.
+
 Invented client, invented figures. Use it with the memo steps 7 to 10
 in [scope and new orders](../playbooks/scope-and-new-orders.md).
 

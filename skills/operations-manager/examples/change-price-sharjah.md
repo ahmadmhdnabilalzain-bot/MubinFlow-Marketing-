@@ -6,17 +6,17 @@ Invented client, invented figures. Read it with "Measure the change" in
 [scope and new orders](../playbooks/scope-and-new-orders.md).
 
 **Case.** A Sharjah homeware retailer buys social content: 12 posts a
-month, two revision rounds each. In November the log shows 96 hours. The
+month, one free round on each. In November the log shows 96 hours. The
 loaded hourly cost is AED 140. The account manager asks "what did the
 extra work cost, and what should the order say".
 
 ## Step 1. Label every hour against the signed scope
 
-- 50 hours, in scope: 12 posts, two revision rounds each (clause 2.1).
+- 50 hours, in scope: 12 posts, one free round each (clause 2.1).
 - 16 hours, in scope but over volume: posts 13 to 17 (clause 2.1 caps
   the month at 12).
-- 30 hours, out of scope: Arabic and English versions of every post
-  (not in 2.1) and two Eid banners (excluded, clause 4).
+- 30 hours, out of scope: a LinkedIn version of every post (not in 2.1)
+  and two Eid banners (excluded, clause 4).
 
 Each of the 96 hours has one label and one scope line. About a third
 (30 of 96, 31 per cent) is out of scope.
