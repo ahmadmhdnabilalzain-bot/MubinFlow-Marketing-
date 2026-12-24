@@ -148,14 +148,15 @@ File: checklists/master-guide-3.md
 ### Case 23 [Fail]
 Hero headline: "Revolutionize your workflow with seamless digital
 solutions".
-Expected: fail, G43 and G44 and C7: generic fluff and more than 4
-words.
+Expected: fail, G44 and C7: generic fluff; also ask for a shorter line
+(G43), though no word count alone refuses.
 File: checklists/master-guide-3.md
 
-### Case 24 [Fail]
+### Case 24 [Ask shorter]
 Headline: "We build beautiful websites that help your business grow
 online" (9 words).
-Expected: fail, G43: 2 to 4 words, with the rest as subtext.
+Expected: ask for a shorter line, 2 to 4 words with the rest as
+subtext (G43); the count alone does not refuse it.
 File: checklists/master-guide-3.md
 
 ### Case 25 [Fail]

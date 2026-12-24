@@ -58,3 +58,15 @@
   line 56. Said: median premium score at least 8.5.
   Now: at least 9, i.e. 90 of 100.
   Why: 4uc: one pass mark of 90 for every judged piece.
+- evals/web-developer/master-guide-cases.md
+  line 151. Said: fail G43 for more than 4 words.
+  Now: fail for fluff; ask shorter.
+  Why: 4qm, 4zc: no count alone refuses a headline.
+- evals/web-developer/master-guide-cases.md
+  line 155. Said: Case 24 [Fail].
+  Now: [Ask shorter].
+  Why: a nine-word headline is not refused on count alone.
+- evals/web-developer/master-guide-cases.md
+  line 158. Said: fail G43 on word count.
+  Now: ask for shorter; no refusal.
+  Why: 4qm, 4zc.
