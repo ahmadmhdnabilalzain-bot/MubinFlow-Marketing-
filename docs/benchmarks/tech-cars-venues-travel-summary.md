@@ -56,8 +56,8 @@ generated item is Close at best until the lead tests it.
    colourist and sound-designer pass on supplied footage.
 
 What the app can already do for this sector: captions in the client's
-languages (formal MSA unless a dialect is asked), Arabic headline carousels, poster and promo stills,
-credited end cards, cuts and resizes of supplied footage, date
+languages (formal MSA unless a dialect is asked), Arabic headline
+carousels, poster and promo stills, credited end cards, cuts and resizes of supplied footage, date
 and price lines. Claims on prices, dates and giveaways need the
 compliance check.
 

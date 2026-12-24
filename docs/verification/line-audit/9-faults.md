@@ -67,6 +67,14 @@ says the new words.
   Arabic. Now the Arabic gate, on request only.
 - 57-58: "bilingual and Gulf captions" as default. Now client languages.
 
+## web-award-sites
+
+- index.md 21: "10 car makers and one configurator"; the file holds nine car
+  makers and one configurator.
+- tech.md 162: Notion "a model for right-to-left pages"; no RTL page was
+  seen. Now a font-loading idea [judgment].
+- libraries-seen.md 8: link to repos-w3 broken; now points to library/w3.
+
 ## ufcmena pieces (left as seen)
 
 - pieces-2.md 217, pieces-4.md 167, pieces-3.md 87: viewer's reads do not
