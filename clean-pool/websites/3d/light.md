@@ -46,13 +46,12 @@ model.traverse(o => { if (o.isMesh)
 ```
 Clear glass casts no shadow (`castShadow=false`); its liquid does.
 
-## D32. In a real place
-- One light means something: the lamp's own flame. `PointLight(0xff9b45,
-  .55, 4, 2)` at the flame, `castShadow`, map 1024 (phone 512), `bias
-  -.004`. The part that surrounds it must not cast (`castShadow=false`).
-- Low sun through a window: a `SpotLight(0xffc58a, 60, 9, .42, .35, 2)`
-  with `map` = a 512 canvas of blurred panes (it shapes light, it draws
-  nothing). Map 2048 (phone 1024).
-- Studio HDRI only as fill: `environmentIntensity=.22`.
-- Surfaces are textured, so use `receiveShadow` on them, not
-  `ShadowMaterial` (D5).
+## D32. In a real place (`room.html`)
+- Flame: `PointLight(0xff9b45, .5, 4, 2)` casting (512 phone, 1024),
+  bias -.004. Its flicker: two sine waves that never line up, scale and
+  power moved by a few per cent; still under reduced motion.
+- Window: `SpotLight` with a canvas of panes as its `map`, angle .46.
+- Day to dusk on scroll: sun white to amber, environment .75 to .1,
+  exposure 1.15 to .95, wall tint pale to clay. Two palettes, one set.
+- A flame card with a black ground: `AdditiveBlending`, no depth write.
+- Set `shadow.autoUpdate = false` and ask for an update when p changes.

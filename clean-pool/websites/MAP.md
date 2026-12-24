@@ -24,6 +24,7 @@ A row names a folder and its pages: `blacklist/` colour is
 | (more) | `3d/` setup camera light materials models textures loading |
 | (more) | `3d/` animation turning labels shaders webgpu instancing effects |
 | (more) | `3d/` phones arabic clean-up faults cases done when place evening |
+| (more) | `3d/` budget loses |
 | films, stills, models made in advance | `blender/` |
 | Nano Banana 3: prompts, edits, people | `pictures/` |
 | copywriting, English and Arabic | `words/` |

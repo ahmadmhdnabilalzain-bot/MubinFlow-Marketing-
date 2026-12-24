@@ -9,7 +9,7 @@ was looked at, unless its page says "not run". Full working pages:
 [model.md](model.md), and nothing here changes it.
 
 A new scene: read when, place, setup, camera, light, materials, models, loading,
-phones, then only what the idea needs, then done.
+phones, budget, then only what the idea needs, then done.
 
 - [when.md](when.md): When to use live 3D, and with what thing (D1)
 - [setup.md](setup.md): Setting three.js up with no build step (D2)
@@ -17,7 +17,9 @@ phones, then only what the idea needs, then done.
 - [light.md](light.md): Light: environment, key and contact shadow (D4, D5)
 - [evening.md](evening.md): A lit lamp, dusk to night by scroll (D24-D26)
 - [model.md](model.md): The short recipe to start from (H5)
-- [place.md](place.md): A real place round the object (D27-D31)
+- [budget.md](budget.md): What a room may weigh and what shows first
+- [loses.md](loses.md): Where our best scene still loses to a case
+- [place.md](place.md): A real place round the object (D27-D30)
 - [materials.md](materials.md): Real materials: metal, glass, liquid, cloth, lamps (D6)
 - [models.md](models.md): GLB models: loading and compression (D7)
 - [textures.md](textures.md): Textures you add to a model (D8)

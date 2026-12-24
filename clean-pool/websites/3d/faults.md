@@ -16,6 +16,8 @@
 | Page will not scroll | `touch-action` not set to `pan-y` |
 | Smooth on desktop, jerky on phone | pixel ratio, bloom, shadow size |
 | Text on glass unreadable | words beside, not over, or on a scrim |
+| Black box behind a flame | its card has a black ground: additive blend |
+| Table top smeared up close | a grain plane at true size over it |
 
 Cheap looks to reject: one flat light, a default blue-grey background,
 a floating thing, spinning for no reason (B29), glow on everything.

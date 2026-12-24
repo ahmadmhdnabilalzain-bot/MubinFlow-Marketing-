@@ -13,12 +13,16 @@ pictures in `seen/room.jpg`, `room-phone.jpg`, `before-after.jpg`.
 |---|---|---|
 | floats on a flat colour | stands on a worn chest, to scale | 1 |
 | nothing behind | plaster wall and wood floor, scanned maps | 2 |
-| alone | vase, goblets: they give size and depth | 3 |
-| flat light; brass black | its own flame lights and casts shadows | 4 |
-| even light | low sun through window panes on the wall | 5 |
-| dead air | a little dust in the beam | 6 |
-| all sharp | the lens focuses on the object | 7 |
-| words on top | words pinned to the wall, one at a time | 8 |
+| alone | the buyer's own things, none taller | 3 |
+| floating feet | a soft dark patch under every object | 4 |
+| flat light | its own flame, small slow flicker | 5 |
+| even light | sun through window panes on the wall | 6 |
+| words on top | headline in the room, behind the object | 7 |
+| one palette | white day turns to amber dusk on scroll | 8 |
+
+Companions come from the buyer's life (here a tea set: a teapot and two
+cups). Wine goblets in a UAE majlis were wrong. No fit thing? Leave the
+space empty.
 
 ## D28. Real scale
 - Keep the model's own metres; do not rescale a to-scale model. Lantern
@@ -28,6 +32,8 @@ pictures in `seen/room.jpg`, `room-phone.jpg`, `before-after.jpg`.
 - Scanned CC0 pieces (Poly Haven) carry the wear you cannot invent:
   colour, normal and roughness maps. Fetch at build time and check each
   by sha256 (`assets.cjs`, `assets.sha256`); keep the licence.
+- A scanned top seen close can smear. Lay a plane over it with a grain
+  at true size (0.6 m a repeat).
 - Remove what makes no sense there: a hanging chain on a standing lamp
   (`getObjectByName(...).visible = false`).
 
@@ -40,14 +46,6 @@ scaled by distance, held inside the screen.
 
 ## D30. Where live 3D stops: send these to film or stills
 Draping or soft cloth, poured or moving liquid, smoke, skin, food, hair.
-Our linen shade read as plastic and our bottled water as tinted glass,
-with more settings tried than a page is worth. Make them as film or
-stills (`../build/film.md`, `../blender/`, `../pictures/`).
-
-## D31. Where this scene still loses to a case
-Judged against the oryzo and dior-dioriviera sheets:
-- No large type played against the object (oryzo's words behind it).
-- One warm colour throughout; no second palette or second place.
-- Flat contact under the vases: no ambient occlusion.
-- Wood is smooth up close; few props; the flame does not move.
-- Frame rate on a real phone is unproven.
+Our linen shade read as plastic and our bottled water as tinted glass.
+Make them as film or stills (`../build/film.md`, `../blender/`,
+`../pictures/`).

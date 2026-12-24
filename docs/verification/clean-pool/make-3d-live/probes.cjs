@@ -104,12 +104,12 @@ module.exports = {
   },
   room: async (p, base, file) => {
     const out = {};
-    for (const [k, q, s] of [['bad', '?bad', 0], ['open', '', 0],
-      ['place', '', 1.08], ['drawers', '', 2.4]]) {
+    for (const [k, q, at] of [['bad', '?bad', 0], ['open', '', 0],
+      ['place', '', 1.1], ['drawers', '', 2.4], ['ar', '?ar', 0]]) {
       await p.goto(`${base}room.html${q}`);
       await ready(p, 'done');
-      await p.evaluate((n) => scrollTo(0, n * innerHeight), s);
-      await p.waitForTimeout(3500);
+      await p.evaluate((n) => scrollTo(0, n * innerHeight), at);
+      await p.waitForTimeout(3000);
       await shot(p, file, `-${k}`);
       out[k] = await p.evaluate(() => window.done());
     }

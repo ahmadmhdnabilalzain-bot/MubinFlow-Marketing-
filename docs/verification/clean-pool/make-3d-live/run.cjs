@@ -36,13 +36,14 @@ const SIZES = { desktop: { width: 1440, height: 900 },
 const only = process.env.ONLY?.split(',');
 // the room's pieces are fetched at build time, never committed
 async function prepare(browser, base) {
-  await require('./assets.cjs')(path.join(work, 'ph'));
+  await require('./room-build.cjs')(work);
   const p = await browser.newPage();
   await p.goto(`${base}clips.html`);
   await p.waitForFunction(() => window.glb, null, { timeout: 150000 });
   fs.writeFileSync(path.join(work, 'drawer-open.glb'),
     Buffer.from(await p.evaluate(() => window.glb), 'base64'));
   await p.close();
+  await require('./room-build.cjs').stills(browser, base, work, SIZES);
 }
 server.listen(0, async () => {
   const base = `http://127.0.0.1:${server.address().port}/`;
