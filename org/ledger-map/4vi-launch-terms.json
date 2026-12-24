@@ -1669,5 +1669,14 @@
    "org/prices.json"
   ],
   "why": "one price file; setting it to 0 and its blocks are being built"
+ },
+ {
+  "id": "5cb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "why": "the walk still ends on a summary; full pages are being joined"
  }
 ]

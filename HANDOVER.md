@@ -206,7 +206,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cb. A push of notes alone carries [skip ci].
+- Next ledger number: 5cc. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
