@@ -17,7 +17,9 @@ afterAll(async () => { await w?.kit.close(); });
 
 // A joined maker is what the runner is given at `seams.website`: the
 // host's makers hold it in place of the named gap.
-const JOINED = { "website-motion": async () => ({ ok: true }) };
+// The host below can render: `findBpy` stands in for the Blender found.
+const JOINED = { "website-motion": async () => ({ ok: true }),
+  findBpy: () => "/stand-in/python" };
 const JOBS = { MF_JOBS_ROOT: os.tmpdir() };
 
 function ordersDir(job: string, picked = true) {
@@ -98,6 +100,18 @@ describe("the client's choice of motion", () => {
   it("offers motion on a host that runs the repository's maker", async () => {
     expect(await motionOffered({ ...JOBS, MARKETING_MOTION_MAKER: "on" }))
       .toBe(true);
+  });
+  it("never shows made 3D on a host that cannot render it", async () => {
+    const o = ordersDir(w.job);
+    const env = { MARKETING_ORDERS_DIR: o.dir, ...JOBS,
+      MARKETING_MOTION_MAKER: "on" };
+    const blind = { ...JOINED, findBpy: () => undefined };
+    const c = await motionCard(w.owner, CLIENT, w.job, env, blind);
+    expect(c).toMatchObject({ ok: true, value: {
+      offered: ["live-3d", "film"], motionOffered: true } });
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "made-3d", env,
+      blind)).toMatchObject({ ok: false, code: "not-offered" });
+    expect(read(o.file).motion).toBeUndefined();
   });
   it("never offers a joined maker the owner has switched off", async () => {
     expect(await motionOffered({ ...JOBS }, JOINED)).toBe(false);

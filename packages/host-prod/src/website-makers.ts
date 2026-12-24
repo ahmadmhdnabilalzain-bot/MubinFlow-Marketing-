@@ -13,20 +13,23 @@ import { REPO } from "./model-ask";
 type Env = Record<string, string | undefined>;
 export type Makers = Record<string, unknown>;
 type Mod = { makersFor(d: object): Makers;
-  motionJoined(m: Makers): boolean };
+  motionJoined(m: Makers): boolean;
+  canRender(d: object): Promise<boolean> };
 
 /** The makers over the host's model door, or null where the tools
  * folder or the jobs root (the usage gateway's) is not there. */
 export async function websiteMakers(env: Env, extra: object = {}):
-Promise<{ makers: Makers; motion: boolean } | null> {
+Promise<{ makers: Makers; motion: boolean; made3d: boolean } | null> {
   const file = path.join(REPO, "tools/lib/website-makers.mjs");
   if (!env.MF_JOBS_ROOT || !fs.existsSync(file)) return null;
   const m = await import(pathToFileURL(file).href) as Mod;
-  const makers = m.makersFor({ live: true, arabicLive: true,
+  const deps = { live: true, arabicLive: true,
     judgeLive: true,
     ...(env.MARKETING_MOTION_MAKER === "on" ? { motionLive: true } : {}),
     jobsRoot: env.MF_JOBS_ROOT,
     ...(env.MARKETING_BRAND_DIR ? { brandDir: env.MARKETING_BRAND_DIR }
-      : {}), ...extra });
-  return { makers, motion: m.motionJoined(makers) };
+      : {}), ...extra };
+  const makers = m.makersFor(deps);
+  const motion = m.motionJoined(makers);
+  return { makers, motion, made3d: motion && await m.canRender(deps) };
 }

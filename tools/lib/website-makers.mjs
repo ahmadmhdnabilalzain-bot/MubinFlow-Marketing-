@@ -35,6 +35,8 @@ import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
+
+export { canRender } from './website-motion-maker.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 

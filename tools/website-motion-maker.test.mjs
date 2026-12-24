@@ -306,7 +306,14 @@ test('a scene that names a file is refused', async () => {
 test('no render machine and no matching route are refused', async () => {
   const none = await maker({ ask: writer, motionRender: null,
     findBpy: () => undefined })(ctxOf(orderOf('made-3d')));
-  assert.match(none.message, /no render machine/);
+  // it waits for a host that can render, and the lead is told: never a
+  // failure, and the client is not the one waited for
+  assert.equal(none.code, 'not-connected');
+  assert.match(none.message, /no Blender/);
+  const { waitedFor } = await import(
+    '../packages/worker-service/src/order-waiting.ts');
+  assert.equal(waitedFor({ step: 'website-motion' }, none.message).who,
+    'team');
   const other = await maker({ motionFilm: film })(ctxOf({
     ...orderOf('film'), records: [design('live-3d')] }));
   assert.match(other.message, /design names no film/);
