@@ -251,10 +251,8 @@ a spotting list.
 - Model-switch rule: switch the model for that shot only, never
   for the film. When the first take shows a fault that the fault table
   ([fault causes](../frameworks/fault-causes-film.md)) puts in the
-  model's behaviour, not the prompt, the second take may go to the
-  other model, chosen by [choose the model](choose-the-model.md); never
-  a cheaper or draft tier. Log the switch and check the new take
-  against the design block, since the look may move. Take 2 is the
+  model's behaviour, not the prompt, the second take changes the shot;
+  no second film model is taken unasked. Take 2 is the
   last: no third exists and nobody signs one (`LEDGER.md` 4k); the shot
   is changed or held.
 

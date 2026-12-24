@@ -90,36 +90,36 @@
   ]},
   {"file":
    "cgi-vfx-method.md",
-   "hash":"f38846e546",
+   "hash":"627880f2de",
    "tags":[
-   "effects","product","plate","element","shot","never","still","light"
+   "effects","product","plate","element","never","shot","still","light"
   ],"sections":[
    [1,1,"CGI and visual effects: the method"],
    [16,2,"What the craft is"],
    [25,2,"The ladder: choose the cheapest route that reads as real"],
-   [48,2,"Five questions before a shot is written"],
-   [63,2,"Truth of the product"],
-   [80,2,"Camera and grain, the quiet half"],
-   [98,2,"Pacing"],
-   [108,2,"Per-model rules that follow from the above"],
-   [123,2,"Where each kind of effect is made"],
-   [137,2,"Evidence the agent cites"],
-   [146,2,"Sources"]
+   [49,2,"Five questions before a shot is written"],
+   [64,2,"Truth of the product"],
+   [81,2,"Camera and grain, the quiet half"],
+   [99,2,"Pacing"],
+   [109,2,"Per-model rules that follow from the above"],
+   [124,2,"Where each kind of effect is made"],
+   [138,2,"Evidence the agent cites"],
+   [147,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"1d6e5667a9",
+   "hash":"6a040511fa",
    "tags":[
-   "change","shot","cause","effects","checks","plate","single","typical"
+   "shot","change","effects","cause","checks","plate","single","typical"
   ],"sections":[
    [1,1,"CGI and effects: the review bar, failures and gaps"],
    [14,2,"The bar: ten checks, each pass or fail"],
    [45,2,"Scoring in four bands"],
    [58,2,"Failures and fixes, in one index"],
    [82,2,"Routes when a model is the cause"],
-   [92,2,"The line plan: what a plan names"],
-   [107,2,"Gaps: tools and models we lack"],
-   [137,2,"Sources"]
+   [88,2,"The line plan: what a plan names"],
+   [103,2,"Gaps: tools and models we lack"],
+   [133,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"42f8fb66aa",
+   "hash":"88446e971d",
    "tags":[
    "model","shot","video","still","happy","muse","take","fields"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
    [28,2,"Step 2: choose by shot type"],
-   [57,2,"Step 3: what each family does badly"],
-   [89,2,"Step 4: mode inside a model"],
-   [111,2,"Decision rule when two models fit"],
-   [120,2,"Failure modes"],
-   [127,2,"Choosing"]
+   [56,2,"Step 3: what each family does badly"],
+   [88,2,"Step 4: mode inside a model"],
+   [110,2,"Decision rule when two models fit"],
+   [119,2,"Failure modes"],
+   [126,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -388,9 +388,9 @@
   ]},
   {"file":
    "second-attempt.md",
-   "hash":"95269c818e",
+   "hash":"47d1018fe6",
    "tags":[
-   "change","cause","wording","model","wrong","attempt","length","fields"
+   "change","cause","model","wording","wrong","attempt","length","second"
   ],"sections":[
    [1,1,"The second attempt"],
    [10,2,"Procedure"],
@@ -616,9 +616,9 @@
   ]},
   {"file":
    "voice.md",
-   "hash":"d18fd5f9fd",
+   "hash":"44fcfba46a",
    "tags":[
-   "voice","part","models","script","step","read","requested","judgment"
+   "voice","part","models","script","read","requested","step","judgment"
   ],"sections":[
    [1,1,"Voice"],
    [12,2,"Piece and step"],
@@ -630,12 +630,12 @@
    [107,2,"Rewriting the script for the ear"],
    [123,2,"One voice across a series or several clips"],
    [162,2,"Cloning"],
-   [175,2,"Judging speech"],
-   [180,2,"Failure modes"]
+   [169,2,"Judging speech"],
+   [174,2,"Failure modes"]
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"b010b236d0",
+   "hash":"9b3f38a83e",
    "tags":[
    "senior","junior","options","situation","words","attempt","generate",
    "calls"
@@ -650,8 +650,8 @@
    [75,2,"7. The voice-over that is too long"],
    [85,2,"8. A name said wrongly"],
    [97,2,"9. A clone without consent"],
-   [108,2,"10. The third attempt"],
-   [120,2,"Choosing"]
+   [106,2,"10. The third attempt"],
+   [118,2,"Choosing"]
   ]}
  ]}
 ]}

@@ -125,8 +125,8 @@ The agent cannot detect these. They arrive in the viewer's report
 
 - Signs: the same failure in every sample; the shot is in the
   weakness list (choosing-models.md); the wording already follows
-  the model's guide. Change: another model that fits the shot type.
-  Say which and why. Keep the wording except field names.
+  the model's guide. Change: another shot. No second film
+  model is taken unless it was asked for.
 - Never bounce between wordings on one model: that spends both
   attempts on one cause.
 

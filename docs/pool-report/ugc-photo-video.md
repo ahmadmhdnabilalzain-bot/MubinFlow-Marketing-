@@ -20,17 +20,17 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 430 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 499 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2832 sources, 17243 KB.
+2832 sources, 17240 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 199 KB |
-| craft | 1495 | 9914 KB |
+| craft | 1495 | 9912 KB |
 | taste | 41 | 131 KB |
 | studies | 966 | 5299 KB |
 | review-bar | 267 | 1446 KB |
@@ -45,8 +45,8 @@ Ingest journal: 430 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1794 sources (10647 KB) are common to every service and copied into this one;
-835 (5269 KB) are shared with some services; 203 (1344 KB) are this service's
+1794 sources (10646 KB) are common to every service and copied into this one;
+835 (5267 KB) are shared with some services; 203 (1344 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 354918 | 88730 |
+| stable door prefix (cached) | 354910 | 88728 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

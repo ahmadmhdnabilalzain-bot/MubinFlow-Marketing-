@@ -85,10 +85,8 @@ that misleads [S12].
   only, with a verification step [S18][S19].
 - Voice recordings of anyone under 18 may not be used to make a voice
   model; no voice of a specific real minor [S14].
-- Rule for the product: a clone needs a signed consent from the speaker,
-  naming the client, the uses, the languages, the term and how to
-  withdraw; keep it with the job. A fictional client's founder is
-  voiced only if the founder has signed [judgment].
+- Rule for the product: no real person's voice is cloned, consent or
+  not. A client founder is heard in their own recording [judgment].
 - Do not impersonate organisations, create deceptive advertisements or
   imply endorsement [S14].
 - Political campaigning needs ElevenLabs' prior written consent; do not
@@ -126,8 +124,8 @@ that misleads [S12].
 
 ## Choosing
 
-- Voice of a real person for a client: a signed consent file first;
-  without it, a designed or library voice with a plain role description.
+- Voice of a real person for a client: their own recording; else a
+  designed or library voice with a plain role description.
 - Sensitive client text: a workspace with the training opt-out set and
   a note in the job; without a written yes, do not send it.
 - Music for online ads: Scale or above, within Exhibit A; for broadcast,
@@ -140,7 +138,7 @@ that misleads [S12].
 ## Operating rules
 
 1. Every job names the plan tier used and whether the opt-out was set.
-2. A voice clone job starts only with a consent file attached.
+2. No clone job is started for a real person's voice.
 3. Music for broadcast, radio or a game is checked against Exhibit A
    before it is made.
 4. Where the terms are silent, the agent says so and refuses the use; the

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"37eca47fb9",
+   "hash":"2d693a635b",
    "tags":[
-   "playbooks","frameworks","examples","prompts","model","plan","picture",
+   "playbooks","frameworks","prompts","examples","model","plan","picture",
    "film"
   ],"sections":[
    [14,1,"Generation Specialist"],
@@ -163,7 +163,7 @@
   ]},
   {"file":
    "dar-al-hilwa-sweets-film.md",
-   "hash":"c65ce9ed1e",
+   "hash":"a34c645322",
    "tags":[
    "generations","shots","free","pass","card","estimate","first","limit"
   ],"sections":[
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"a68aade84a",
+   "hash":"69f7b4df81",
    "tags":[
    "arabic","voice","line","accent","tests","english","names","read"
   ],"sections":[
@@ -989,10 +989,10 @@
    [103,2,"Gulf and national settings in sound"],
    [121,2,"Voices, rights and labels"],
    [132,2,"Fall-backs and accent carry-over"],
-   [151,2,"When the standard method is wrong"],
-   [163,2,"Failure modes"],
-   [181,2,"Choosing"],
-   [196,2,"Decision rule"]
+   [150,2,"When the standard method is wrong"],
+   [162,2,"Failure modes"],
+   [180,2,"Choosing"],
+   [195,2,"Decision rule"]
   ]},
   {"file":
    "sound-method-beats-and-timing.md",
@@ -1124,22 +1124,22 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"b29a709305",
+   "hash":"3577d0bebc",
    "tags":[
-   "shot","attempt","change","model","failing","fault","first","refusal"
+   "shot","attempt","change","failing","fault","model","refusal","cause"
   ],"sections":[
    [1,1,"Playbook: after a refused attempt"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [55,2,"Stop numbers from the rate in the failure"],
-   [83,2,"When to change the shot instead of trying again"],
-   [92,2,"Choosing"],
-   [104,2,"Decision points"],
-   [115,2,"Quality gate"],
-   [120,2,"Output"],
-   [125,2,"Failure modes"],
-   [132,2,"Effort"]
+   [50,2,"Stop numbers from the rate in the failure"],
+   [78,2,"When to change the shot instead of trying again"],
+   [87,2,"Choosing"],
+   [99,2,"Decision points"],
+   [110,2,"Quality gate"],
+   [115,2,"Output"],
+   [120,2,"Failure modes"],
+   [127,2,"Effort"]
   ]},
   {"file":
    "ai-characters-across-shots.md",
@@ -1239,9 +1239,9 @@
   ]},
   {"file":
    "choose-the-model.md",
-   "hash":"5c2315d7de",
+   "hash":"4b0ceffac1",
    "tags":[
-   "model","film","never","shot","kind","asset","judgment","picture"
+   "model","never","shot","film","kind","asset","judgment","picture"
   ],"sections":[
    [1,1,"Playbook: choose the model for a job"],
    [5,2,"Trigger"],
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"65aed181c7",
+   "hash":"af6001f8a6",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[
@@ -1415,10 +1415,10 @@
    [206,3,"Sound"],
    [217,2,"How long a film can run"],
    [229,2,"Past 30 seconds, and one shot that fails"],
-   [261,2,"Decision points"],
-   [280,2,"Output"],
-   [287,2,"Failure modes"],
-   [296,2,"Effort"]
+   [259,2,"Decision points"],
+   [278,2,"Output"],
+   [285,2,"Failure modes"],
+   [294,2,"Effort"]
   ]},
   {"file":
    "mascot-held-across-clips.md",
@@ -1438,7 +1438,7 @@
   ]},
   {"file":
    "match-generated-to-live.md",
-   "hash":"f093881d87",
+   "hash":"b16df8eab6",
    "tags":[
    "live","shot","generated","match","grade","rate","clips","footage"
   ],"sections":[
@@ -1576,23 +1576,23 @@
   ]},
   {"file":
    "queues-and-limits.md",
-   "hash":"ae1e936156",
+   "hash":"4ac5ba9b90",
    "tags":[
-   "request","model","wave","time","judgment","minutes","rounds","asset"
+   "request","wave","time","judgment","minutes","model","rounds","asset"
   ],"sections":[
    [1,1,"Playbook: queues, refusals and limits"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"What the queue does"],
    [31,2,"Steps"],
-   [65,2,"Choosing"],
-   [76,2,"Decision points"],
-   [83,2,"A model blocked or retired"],
-   [88,2,"Time for a batch"],
-   [115,2,"Quality gate"],
-   [121,2,"Output"],
-   [125,2,"Failure modes"],
-   [132,2,"Effort"]
+   [63,2,"Choosing"],
+   [74,2,"Decision points"],
+   [81,2,"A model blocked or retired"],
+   [86,2,"Time for a batch"],
+   [113,2,"Quality gate"],
+   [119,2,"Output"],
+   [123,2,"Failure modes"],
+   [130,2,"Effort"]
   ]},
   {"file":
    "read-the-tool-first.md",
@@ -1702,16 +1702,16 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"2428c328da",
+   "hash":"e077ad35c7",
    "tags":[
-   "voice","clip","judgment","line","mouth","words","face","person"
+   "voice","clip","judgment","line","mouth","words","face","real"
   ],"sections":[
    [1,1,"Playbook: speech to camera"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [72,2,"Choosing"],
-   [86,2,"Decision points"],
+   [73,2,"Choosing"],
+   [87,2,"Decision points"],
    [97,2,"Quality gate"],
    [102,2,"Output"],
    [107,2,"Failure modes"],
@@ -1767,7 +1767,7 @@
   ]},
   {"file":
    "write-the-generation-plan.md",
-   "hash":"20c8000950",
+   "hash":"02e282d1ed",
    "tags":[
    "asset","plan","attempts","shot","film","done","first","model"
   ],"sections":[
@@ -1804,7 +1804,7 @@
   ]},
   {"file":
    "generation-plan.md",
-   "hash":"030fbefbe3",
+   "hash":"0ca799c783",
    "tags":[
    "asset","plan","model","accepted","line","consent","date","order"
   ],"sections":[

@@ -63,7 +63,7 @@ Facts are in
 
 - The speaker in the source recording consents in writing to the
   change and to the use; the target voice owner consents to being
-  imitated; a clone needs signed consent from the speaker [S18]
+  imitated; no real person's voice is cloned [S18]
   (see [terms and rights](terms-and-rights.md), which covers
   impersonation and disclosure).
 - Never change a voice to imitate a real person, living or dead,

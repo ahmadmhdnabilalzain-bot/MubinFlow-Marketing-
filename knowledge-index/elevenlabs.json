@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d48537591a",
+   "hash":"910b5c7ef8",
    "tags":[
    "read","voice","calls","models","audio","every","music","speech"
   ],"sections":[
@@ -10,7 +10,7 @@
    [18,2,"What this pack is for"],
    [37,2,"How to use it"],
    [46,2,"Operating principles"],
-   [72,2,"Router"]
+   [71,2,"Router"]
   ]},
   {"file":
    "adapter-and-gaps.md",
@@ -222,10 +222,10 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"a48da956a9",
+   "hash":"c2f356d0ea",
    "tags":[
    "route","speech","voice","judgment","adapter","check","prompt",
-   "recorded"
+   "dialogue"
   ],"sections":[
    [1,1,"Recipes by piece"],
    [10,2,"1. Short reel voice-over (English, 10 to 20 s)"],
@@ -366,9 +366,9 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"5ff03160f4",
+   "hash":"ea801f3b89",
    "tags":[
-   "music","terms","voice","plan","consent","rights","client","needs"
+   "music","voice","terms","plan","rights","client","consent","output"
   ],"sections":[
    [1,1,"Terms and rights"],
    [11,2,"Ownership of what you make"],
@@ -376,10 +376,10 @@
    [46,2,"Commercial use"],
    [70,2,"What may not go in a prompt (music)"],
    [78,2,"Voices, consent and impersonation"],
-   [99,2,"Disclosure and marking"],
-   [112,2,"Traps"],
-   [127,2,"Choosing"],
-   [140,2,"Operating rules"]
+   [97,2,"Disclosure and marking"],
+   [110,2,"Traps"],
+   [125,2,"Choosing"],
+   [138,2,"Operating rules"]
   ]},
   {"file":
    "transcription-and-alignment.md",
@@ -399,7 +399,7 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"c6cf0a9384",
+   "hash":"c7ddcb1ebd",
    "tags":[
    "voice","design","description","previews","default","remix","eleven",
    "generated"
@@ -414,9 +414,9 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"4b89bf7a7c",
+   "hash":"16c2a3c945",
    "tags":[
-   "voice","dubbing","changer","consent","isolation","recording","right",
+   "voice","dubbing","changer","isolation","consent","recording","right",
    "file"
   ],"sections":[
    [1,1,"Which tool for a voice job: isolation, changer or dubbi…"],
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "voices.md",
-   "hash":"053947cc2f",
+   "hash":"74a2bb720d",
    "tags":[
    "voice","clone","voices","library","line","models","cannot","clones"
   ],"sections":[
@@ -456,9 +456,9 @@
    [43,2,"Professional clones [S19][S10]"],
    [57,2,"v4 accent rule"],
    [65,2,"Choosing a voice (procedure)"],
-   [84,2,"Consent file for a cloned voice"],
-   [91,2,"Things the voice cannot fix"],
-   [99,2,"Traps"]
+   [84,2,"No clone of a real person"],
+   [89,2,"Things the voice cannot fix"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "worked-examples.md",

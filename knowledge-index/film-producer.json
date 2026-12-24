@@ -561,16 +561,15 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"d2dc4e8436",
+   "hash":"ee17e75f49",
    "tags":[
-   "voice","read","direction","casting","consent","fits","pack",
-   "recording"
+   "voice","direction","read","casting","pack","recording","brand","fits"
   ],"sections":[
    [1,1,"Voice casting and direction"],
    [11,2,"Method"],
-   [37,2,"Human or generated"],
-   [44,2,"Trap"],
-   [49,2,"Choosing"]
+   [38,2,"Human or generated"],
+   [45,2,"Trap"],
+   [50,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/money-development","files":[

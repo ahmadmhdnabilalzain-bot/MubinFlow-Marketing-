@@ -56,8 +56,7 @@ release (the client releases: release level, LEDGER 4a).
    markers for pauses; fix the script before touching settings.
 5. Change one setting at a time and keep the seed and the text
    fixed when comparing takes.
-6. Cloning a real person's voice needs that person's recorded
-   consent; the product never clones a voice without it.
+6. The product never clones a real person's voice, consent or not.
 7. Arabic is a language with many spoken forms: say which form the audience
    speaks, check the voice on the exact lines (free previews, transcript), and
    let the gulf-reader's

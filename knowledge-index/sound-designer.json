@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"04b1a639ba",
+   "hash":"5e17b0e997",
    "tags":[
-   "reads","sound","voice","music","playbook","frameworks","film",
+   "reads","sound","music","playbook","voice","frameworks","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Designer and Mixer"],
@@ -184,16 +184,16 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"84d300a137",
+   "hash":"bb0e483fea",
    "tags":[
-   "every","line","voice","check","music","name","stems","written"
+   "every","line","voice","check","music","name","stems","effect"
   ],"sections":[
    [1,1,"Pre-hand-off check"],
    [7,2,"Rights and sources"],
-   [17,2,"Voice"],
-   [27,2,"Effects and music"],
-   [36,2,"Mix"],
-   [47,2,"Stems and honesty"]
+   [18,2,"Voice"],
+   [28,2,"Effects and music"],
+   [37,2,"Mix"],
+   [48,2,"Stems and honesty"]
   ]},
   {"file":
    "review-check.md",
@@ -305,7 +305,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"e50b995fcf",
+   "hash":"6c63cbf528",
    "tags":[
    "voice","decisions","asked","beats","file","measured","music","social"
   ],"sections":[
@@ -427,17 +427,17 @@
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
-   "hash":"35e2462ece",
+   "hash":"5b6e5e5e9f",
    "tags":[
    "voice","arabic","read","words","gulf","line","judgment","name"
   ],"sections":[
    [1,1,"Gulf and standard Arabic in a voice"],
    [10,2,"The registers"],
    [19,2,"What a generated voice can do"],
-   [34,2,"Choosing the register for a piece"],
-   [46,2,"Writing for the ear"],
-   [74,2,"Failure modes"],
-   [83,2,"Mini-example"]
+   [33,2,"Choosing the register for a piece"],
+   [45,2,"Writing for the ear"],
+   [73,2,"Failure modes"],
+   [82,2,"Mini-example"]
   ]},
   {"file":
    "gulf-voice-shortlist.md",
@@ -591,22 +591,22 @@
   ]},
   {"file":
    "sound-rights-and-consent.md",
-   "hash":"6ceac0dfcd",
+   "hash":"352659321e",
    "tags":[
-   "voice","consent","sound","film","generated","library","person's",
-   "records"
+   "voice","library","sound","film","generated","never","records",
+   "rights"
   ],"sections":[
    [1,1,"Sound rights and consent"],
    [12,2,"Voices"],
-   [33,2,"Music"],
-   [43,2,"Effects"],
-   [49,2,"Trending sounds"],
-   [55,2,"A late person's voice"],
-   [84,2,"A sound-alike"],
-   [98,2,"A leaked or uploaded voice"],
-   [115,2,"The rights row"],
-   [122,2,"Choosing"],
-   [137,2,"Failure modes"]
+   [30,2,"Music"],
+   [40,2,"Effects"],
+   [46,2,"Trending sounds"],
+   [52,2,"A late person's voice"],
+   [81,2,"A sound-alike"],
+   [95,2,"A leaked or uploaded voice"],
+   [112,2,"The rights row"],
+   [119,2,"Choosing"],
+   [134,2,"Failure modes"]
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
@@ -1090,16 +1090,16 @@
   ]},
   {"file":
    "cast-a-brand-voice.md",
-   "hash":"6162c12ff1",
+   "hash":"b8f0338797",
    "tags":[
-   "voice","line","done","library","person","rights","arabic","consent"
+   "voice","line","done","library","real","rights","arabic","person"
   ],"sections":[
    [1,1,"Cast a brand voice"],
    [16,2,"Steps"],
-   [50,2,"The client message"],
-   [75,2,"Choosing"],
-   [94,2,"Decision points"],
-   [108,2,"Failure modes"]
+   [49,2,"The client message"],
+   [74,2,"Choosing"],
+   [92,2,"Decision points"],
+   [105,2,"Failure modes"]
   ]},
   {"file":
    "cinema-trailer-sound.md",
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"9cc4ffc93c",
+   "hash":"13c165db60",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -1157,8 +1157,8 @@
    [91,2,"Who signs"],
    [105,2,"Sign-off chain for a dubbed film"],
    [132,2,"Decision points"],
-   [150,2,"Quality gate"],
-   [158,2,"Failure modes"]
+   [148,2,"Quality gate"],
+   [156,2,"Failure modes"]
   ]},
   {"file":
    "effects-to-picture.md",
@@ -1336,10 +1336,9 @@
   ]},
   {"file":
    "repair-dialogue.md",
-   "hash":"4f981b7374",
+   "hash":"f2639eb628",
    "tags":[
-   "noise","repair","word","transcript","de-clip","file","check",
-   "clipping"
+   "noise","repair","word","transcript","de-clip","file","voice","check"
   ],"sections":[
    [1,1,"Repair dialogue"],
    [16,2,"Order of repair (always this order)"],
@@ -1347,9 +1346,9 @@
    [49,2,"Read-back check (automated, from the not-heard list)"],
    [58,2,"A late or absent speaker's recording"],
    [76,2,"When to stop"],
-   [82,2,"Worked example"],
-   [89,2,"Choosing"],
-   [107,2,"Failure modes"]
+   [83,2,"Worked example"],
+   [90,2,"Choosing"],
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "sound-off-and-silence.md",

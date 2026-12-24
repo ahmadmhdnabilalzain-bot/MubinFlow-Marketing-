@@ -15,7 +15,7 @@ the viewer's report).
 
 `Code`: the refusal code. `Shows in`: the input that can show it.
 `Tier`: usual tier. `Cure`: the one change to name. Where the cause
-is the model, the cure is the plan's fall-back, not a prompt.
+is the model, the cure is another shot, not a second model unasked.
 
 ## Pictures
 

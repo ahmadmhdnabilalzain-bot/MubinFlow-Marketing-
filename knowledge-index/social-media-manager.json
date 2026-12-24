@@ -1204,7 +1204,7 @@
   ]},
   {"file":
    "sonic-branding.md",
-   "hash":"01ad4fbb14",
+   "hash":"e3de0eb3b0",
    "tags":[
    "tracks","music","voice","licence","checks","sound","account",
    "business"
@@ -1212,10 +1212,10 @@
    [1,1,"Audio and sonic branding, inside the licensing rules"],
    [3,2,"When to use"],
    [10,2,"The sonic identity, in four parts"],
-   [25,2,"Licensing: what a business account may use"],
-   [47,2,"Choosing and checking"],
-   [64,2,"Failure modes"],
-   [71,2,"Worked mini-example"]
+   [26,2,"Licensing: what a business account may use"],
+   [48,2,"Choosing and checking"],
+   [65,2,"Failure modes"],
+   [72,2,"Worked mini-example"]
   ]},
   {"file":
    "staff-authored-content.md",
@@ -2097,7 +2097,7 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"a2c2431654",
+   "hash":"f0fea338b3",
    "tags":[
    "never","arabic","question","posting","price","promise","asks",
    "package"
@@ -2112,9 +2112,9 @@
    [128,2,"What the package is: say it right"],
    [169,2,"The price rule"],
    [192,2,"Limits: say it plainly, offer the nearest thing"],
-   [227,2,"Words the house rules refuse"],
-   [239,2,"Never"],
-   [256,2,"Ending the meeting"]
+   [228,2,"Words the house rules refuse"],
+   [240,2,"Never"],
+   [257,2,"Ending the meeting"]
   ]},
   {"file":
    "briefing-first-meeting.md",
@@ -2313,7 +2313,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"285873c3b8",
+   "hash":"d01f355bdc",
    "tags":[
    "second","shoot","shot","brief","hook","tools","captions","edit"
   ],"sections":[
@@ -2327,7 +2327,7 @@
    [99,2,"Platform facts for the direction (read 2026-12-14)"],
    [108,2,"Advanced method: the shot-list priority"],
    [116,2,"Traps"],
-   [124,2,"Choosing (additional)"]
+   [125,2,"Choosing (additional)"]
   ]},
   {"file":
    "generated-film-for-reels.md",

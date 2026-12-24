@@ -11,7 +11,8 @@ rights. Do not add music to a post only because a trend uses it.
 
 1. Voice: who speaks (founder, doctor, a recorded voice), in which
    language and dialect, at what pace; one description a new editor can
-   follow. A cloned or synthetic voice needs consent (see below).
+   follow. No real person's voice
+   is cloned (see below).
 2. Music: a set of 3 to 5 cleared tracks of one mood and tempo, rotated;
    a short sting (2 to 3 seconds) for the start or end of series.
 3. Effects: a small set of sounds for the same moments each time

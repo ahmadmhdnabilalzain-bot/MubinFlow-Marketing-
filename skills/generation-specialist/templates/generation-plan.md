@@ -59,8 +59,7 @@ One block per asset, in the order they will be made. Fields, in order:
 
 ## Risks
 One block per asset with a risk: what may fail the first time, the
-trigger, the fall-back (another model, a changed shot, a composite, a cheaper
-test) and the cost of it.
+trigger, the fall-back (a changed shot or a composite) and the cost of it.
 
 ## Alternatives rejected
 One block per asset, named with the asset id. Fields, in order:

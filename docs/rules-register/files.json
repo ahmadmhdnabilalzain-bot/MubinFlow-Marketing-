@@ -49142,7 +49142,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "do not (LEDGER 4gx). ⏎ character and a voice choice. ",
-    "Refuse a cloned voice without the"
+    "Refuse a cloned voice; no real person's voice is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56561,7 +56561,7 @@
   },
   {
    "id": "skills/compliance/people-consent-in-media.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "sections 3 and 4; do not restate it here. The labels for ",
@@ -68095,8 +68095,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "(`adapter-and-gaps.md`); this pack never authorises a paid ",
-    "call by ⏎ consent; the product never clones a voice ",
-    "without it."
+    "call by ⏎ 6. The product never clones a real person's ",
+    "voice, consent or not."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68374,7 +68374,7 @@
   },
   {
    "id": "skills/elevenlabs/terms-and-rights.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "infringes no one's rights; for music you must review the ",
@@ -68406,7 +68406,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-design.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "already running. Wait and retry once; do not fire a second ",
@@ -72167,8 +72167,8 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "do not see the price. ⏎ - **Cloning a person** fits only ",
-    "with written consent; never as a"
+    "do not see the price. ⏎ - **Cloning a person**: never, ",
+    "with consent or without."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74203,7 +74203,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/make-a-full-film.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "character made by a model is never a real person's ",
@@ -74384,7 +74384,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/queues-and-limits.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "and stills first, because they gate the rest through ",
@@ -74503,12 +74503,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/speech-to-camera.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "often at first attempt, because the model must make a ",
-    "face, a mouth, a ⏎ than a close-up of a mouth. Where the ",
-    "mouth must show, the face is"
+    "face, a mouth, a ⏎ person who does not exist, never an ",
+    "extension of a real person's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85751,7 +85751,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
@@ -85767,10 +85767,11 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-review-bar.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "(M20); never a third try."
+    "(M20); never a third try. ⏎ If the same fault returns on ",
+    "the second attempt, do not fall back to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86179,7 +86180,7 @@
   },
   {
    "id": "skills/media-generation/voice.md",
-   "rules": 11,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "voice-over, so a voice-over is never requested from them. ",
@@ -99805,7 +99806,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/briefing-conduct.md",
-   "rules": 47,
+   "rules": 48,
    "kinds": "social-content",
    "words": [
     "opinion and you give it when it helps him decide. You ",
@@ -101001,12 +101002,11 @@
   },
   {
    "id": "skills/sound-designer/frameworks/sound-rights-and-consent.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "- A famous voice, or a voice \"in the style of\" someone: do ",
-    "not. ⏎ see compliance. Never remove a provenance mark or ",
-    "watermark to hide"
+    "designed or library voice; never a clone. ⏎ - A famous ",
+    "voice, or a voice \"in the style of\" someone: do not."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101535,7 +101535,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/cast-a-brand-voice.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "never a person. Risky wording is avoided and the risk is ",
@@ -101596,7 +101596,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/dub-an-arabic-film.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a finished film in another language must speak ",
@@ -105236,7 +105236,7 @@
   },
   {
    "id": "skills/video-production/ai-video.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "faces. Never generate a person in Emirati dress or as an ",
@@ -105267,7 +105267,7 @@
   },
   {
    "id": "skills/video-production/camera-movement-and-lenses.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "measured check does. The agent never says it watched a ",

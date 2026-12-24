@@ -168,8 +168,8 @@ follow
 
 ## Rights and disclosure
 
-- The voice must be one the client may use; cloning a real
-  person's voice needs that person's consent
+- The voice must be one the client may use; no real person's voice is
+  cloned
   ([terms-and-rights.md](../../../elevenlabs/terms-and-rights.md)).
 - The character is invented; a synthetic voice on a synthetic
   character is disclosed where the platform or the client requires

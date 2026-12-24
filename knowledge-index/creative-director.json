@@ -1752,9 +1752,10 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"5d6f65d695",
+   "hash":"b9a9085f10",
    "tags":[
-   "sound","music","loudness","voice","carry","fits","generated","lufs"
+   "sound","music","voice","loudness","carry","fits","generated",
+   "library"
   ],"sections":[
    [1,1,"Framework: sound, music and voice direction"],
    [5,2,"When to use"],
