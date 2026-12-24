@@ -22,8 +22,9 @@ export const refuse = (where: string, message: string): Refused =>
   ({ ok: false, refusals: [{ where, message }] });
 
 /** Why a template that builds a thing from shapes is refused. */
-export const DRAWN = "refused: objects are never drawn in code; ask the "
-  + "picture seat for a generated film, or give a supplied 3D model";
+export const DRAWN = "refused: objects are never drawn in code; give a "
+  + "supplied, scanned or generated model, or ask the picture seat for a "
+  + "generated film";
 
 /** Delivery size: even sides, whole fps, 1080p or 720p only (5ay). */
 export function checkSize(s: Size): Refusal[] {

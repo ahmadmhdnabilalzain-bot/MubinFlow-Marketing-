@@ -44,3 +44,11 @@ reel at 24 fps, frame faults: none
 170 wpm: a script for a set length is planned at 2.5 words a second, not
   2.8333333333333335
 LinkedIn ad deliver fps 29.97 | Spotify peak -2
+
+POINT 6 (node --import tsx <script>: real template door and tower script;
+  Blender itself is not installed here, so no scene was built)
+client gem render: refused: objects are never drawn in code; give a supplied,
+  scanned or generated model, or ask the picture seat for a generated film
+tower block script, no --use: exit 1 | refused: these towers are built from
+  shapes, for a camera plan or a test only (--use camera-plan or --use test);
+  for a client render give a supplied, scanned or generated model
