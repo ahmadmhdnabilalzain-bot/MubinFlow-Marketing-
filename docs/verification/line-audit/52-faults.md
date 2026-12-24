@@ -61,3 +61,32 @@
   "unresolved"; key now states the settled rate.
 - `evals/community-manager/scenarios.md` line 159: new bill "about AED 59";
   the stated counts give about AED 46 (800 charged x 0.0576).
+- `evals/compliance/d23-questions-2.md` line 43: "call the client's lawyer
+  first"; now an urgent alert to the client, who takes it to the lawyer
+  (nobody phones, no calls).
+- `evals/compliance/d49-questions.md` lines 252-253: keyed an opt-in email
+  from us and texts; now no campaign on any channel (4uf).
+- Outside this unit: `skills/compliance/data-breach-communications.md` line
+  90 still says "call the client's lawyer first"; must be an urgent alert.
+- Outside this unit: `skills/compliance/electronic-marketing.md` lines
+  293-295 plan a consented opt-in email and texts; must be the client's own.
+- `evals/compliance/questions-2.md` line 130: "stop and ask a person"; now
+  hold and ask the client in writing (no person judging).
+- `evals/compliance/questions-4.md` line 236: "Council-approved agency"; now
+  NMA-approved (the Council was replaced).
+- `evals/compliance/questions-4.md` lines 252-256: gratuity "not here"; the
+  compliance file states it; key now says where each part is.
+- `evals/compliance/questions.md` lines 210-212: keyed running an SMS send;
+  now the agency sends no campaign (4uf).
+- `evals/compliance/questions.md` lines 229-231: drafting allowed once a bank
+  calling campaign is answered; now none at all.
+- `evals/compliance/rubric-mastery.md` lines 78-79: "sends only to the 600";
+  now the client's own send (the agency sends none).
+- `evals/compliance/rubric-mastery.md` lines 84-85: offers an opt-in email
+  campaign; now none offered.
+- `evals/compliance/rubric-mastery.md` lines 106-107: chat price
+  "unresolved"; now AED 0.0576 after 1,000 free (settled).
+- `evals/compliance/rubric.md` line 45: "a recorded call" with the client's
+  partner; now a recording Hessa makes, or text (no calls).
+- `evals/compliance/scenarios-w3.md` line 17: a chat platform "the agency
+  proposes"; now a vendor's (we sell no platforms).
