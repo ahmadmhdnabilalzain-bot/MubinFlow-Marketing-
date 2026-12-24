@@ -92,3 +92,33 @@
   they are the client's
 - `skills/marketing-strategist/library/m14/community-motives.md` line 30: did
   not say who interviews
+- `skills/marketing-strategist/playbooks/audience-segmentation.md` line 126:
+  read as the agent booking the interviews
+- `skills/marketing-strategist/playbooks/capture-the-client-vision.md` line 11:
+  listed a call as a source; we hold no client calls
+- `skills/marketing-strategist/playbooks/competitor-analysis.md` line 196:
+  offered mystery shopping; the agent can visit and phone no one
+- `skills/marketing-strategist/playbooks/competitor-watch.md` line 54: did not
+  say who interviews the customers
+- `skills/marketing-strategist/playbooks/gulf-audience-research.md` line 31:
+  "never fields it alone" let the agent field with someone
+- `skills/marketing-strategist/playbooks/gulf-audience-research.md` line 76:
+  "recruit lower" was not an instruction anyone could follow
+- `skills/marketing-strategist/playbooks/journey-channel-plan.md` line 65: only
+  the Creative Director reviews a strategy
+- `skills/marketing-strategist/playbooks/launch-with-uncertain-date.md` line 55:
+  said three completion dates inside Ramadan; none were named
+- `skills/marketing-strategist/playbooks/launch-with-uncertain-date.md` line 89:
+  did not say the client sends it; we send to no list
+- `skills/marketing-strategist/playbooks/market-read-traffic.md` line 19:
+  claimed a tool seat for the SEO specialist that does not exist
+- `skills/marketing-strategist/playbooks/market-read-traffic.md` line 78: sent a
+  paid-panel pull to an agent with no panel tool
+- `skills/marketing-strategist/playbooks/naming.md` line 36: did not say who
+  runs the test with people
+- `skills/marketing-strategist/playbooks/strategy-document.md` line 66: only the
+  Creative Director reviews a strategy
+- `skills/marketing-strategist/playbooks/team-briefing.md` line 27: only the
+  Creative Director reviews a strategy
+- `skills/marketing-strategist/playbooks/team-briefing.md` line 30: only the
+  Creative Director reviews a strategy
