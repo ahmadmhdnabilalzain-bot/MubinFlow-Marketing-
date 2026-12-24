@@ -40,17 +40,17 @@ Not for: cutting craft itself (rhythm, take choice), which is video-editing
   engine (engine-support.md).
 - Rule: a speed change under 0.9 or over 1.1 on dialogue is audible;
   keep dialogue at 100%. [judgment]
-- Slow motion needs frames: a ramp to 50% of 25 fps footage plays 12.5
-  real frames a second and shows judder. Shoot at 50 fps or higher
+- Slow motion needs frames: a ramp to 50% of 30 fps footage plays 15
+  real frames a second and shows judder. Shoot at 60 fps or higher
   for 50%, or use optical-flow interpolation outside Blender (see
   playbook-product.md). [judgment]
 
 ## Joins
 
-- A cut is the default join. A dissolve of 8 to 12 frames at 25 fps
-  reads as a soft cut; over 25 frames it reads as a statement.
+- A cut is the default join. A dissolve of 10 to 14 frames at 30 fps
+  reads as a soft cut; over 30 frames it reads as a statement.
   [judgment]
-- The engine's eight kinds are in engine-support.md. Pick by purpose:
+- The engine's nine kinds are in engine-support.md. Pick by purpose:
   `dip` to black between chapters; `whip` and `push` for energy at
   creator pace; `luma` and `wipe` only when a graphic idea justifies
   them; `light-leak` for warmth in lifestyle. A join earns its place

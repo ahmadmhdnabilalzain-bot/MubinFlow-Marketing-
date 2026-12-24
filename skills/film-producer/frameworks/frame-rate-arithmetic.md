@@ -27,8 +27,9 @@ a delivery spec or a source asks for them.
 2. A shot rate and a playback rate are different numbers. Slow factor =
    shot rate / playback rate. 100 fps played at 25 is 4x; 120 fps at 24
    is 5x; 120 fps at 23.976 is 5.005x [arithmetic].
-3. A conform between rates changes the runtime or drops or repeats
-   frames; the plan names which. Runtime change = old rate / new rate.
+3. A conform between rates changes the runtime or drops frames; the
+   plan names which. Repeated frames are never used to reach a rate
+   (5ai). Runtime change = old rate / new rate.
 4. Frames in a runtime = seconds x rate, rounded to a whole frame. Say
    whether the plan counts the first or last frame.
 5. One rate for the whole film: [format-and-look](format-and-look.md).
@@ -78,7 +79,7 @@ a delivery spec or a source asks for them.
    source rate. Done when no rounded decimal appears.
 2. Every shot rate row has a playback rate and its slow factor. Done
    when each slow-motion row shows the factor.
-3. Every conform names the runtime change or the dropped or repeated
-   frames, and the audio treatment. Done when the audio line is there.
+3. Every conform names the runtime change or the dropped frames (never
+   repeated ones), and the audio treatment. Done when the audio line is there.
 4. Every "exact length" is stated to the frame with its side. Done
    when the frame count is on the row.

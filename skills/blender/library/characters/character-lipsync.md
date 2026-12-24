@@ -130,7 +130,8 @@ every line [judgment]. Decision rule:
 - The plan makes, for each cue, value 1 on that key at its start
   and 0 at the next cue, so one shape is on at a time. Rest shape X is
   the basis, so it needs no key unless asked.
-- **Lead** the audio by 2 frames at 24 fps (about 80 ms) [judgment];
+- **Lead** the audio by about 80 ms (2 to 3 frames at 30 fps)
+  [judgment];
   eyes read the mouth before the ears hear the sound. The script has
   a `--lead` option in seconds.
 - Hold each shape at least 2 frames; merge shorter cues [judgment].
@@ -147,10 +148,11 @@ every line [judgment]. Decision rule:
 
 ## Mux and check
 
-- Join: `ffmpeg -framerate 24 -i %05d.png -i voice.wav -c:v libx264
+- Join: `ffmpeg -framerate 30 -i %05d.png -i voice.wav -c:v libx264
   -pix_fmt yuv420p -c:a aac -shortest out.mp4`.
 - Frame rate: sync is in seconds; frames are `round(t x fps)`. If
-  the film is 25 fps, set the script's `--fps 25`, never reuse 24.
+  Give the script's `--fps` the scene's own rate: 30 by default, 24
+  only for cinematic film (5ai).
 - Check: step the clip at P, B, M sounds (closed lips) and wide
   vowels; the mouth must be closed on the first and open on the
   second within one frame.
@@ -172,6 +174,7 @@ follow
 - The character is invented; a synthetic voice on a synthetic
   character is disclosed where the platform or the client requires
   it; no claim of compliance is made here.
+- No generated Emirati voice in an advert.
 
 ## Cost
 
@@ -186,7 +189,7 @@ separately.
 
 - Mouth moves in silence: no X (rest) at pauses.
 - Mouth lags the sound: no lead.
-- Slow-motion look: cues at 24 fps keyed on a 25 fps scene.
+- Slow-motion look: cues keyed at one rate on a scene of another.
 - Arabic sync off: English recogniser used [S728].
 - Keys jitter: min hold too low.
 

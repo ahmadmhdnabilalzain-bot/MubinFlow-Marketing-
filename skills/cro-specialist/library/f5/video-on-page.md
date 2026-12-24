@@ -65,8 +65,9 @@ file is small.
    players tells only that players differ (they chose to watch). Only
    the arm comparison counts.
 5. Size with [test statistics](../../frameworks/test-statistics.md); below the
-   floor, compare weeks and read replay ([replay](session-replay-and-
-   privacy.md)). Trap: a video that pushes the form below the fold on a phone.
+   floor, compare weeks and read [replay](
+   ../../frameworks/session-replay-and-privacy.md). Trap: a video that
+   pushes the form below the fold on a phone.
 
 ## Choosing
 

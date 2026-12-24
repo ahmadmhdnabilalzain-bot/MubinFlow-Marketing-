@@ -101,8 +101,9 @@ limits are [unverified]. The agent has no DM tool and writes a spec
 
 ## Checkers
 
-- Google Postmaster Tools: spam rate, reputation, authentication,
-  delivery errors for Gmail traffic, with up to 24 hours lag [S9].
+- Google Postmaster Tools: spam rate, authentication and
+  delivery errors for Gmail traffic, with up to 24 hours lag [S9];
+  the domain and IP reputation dashboards are being retired.
 - Seed and inbox-placement testers (mail-tester, GlockApps): use for
   pre-send placement and header checks; treat scores as indicative.
 - DMARC report processors: read aggregate reports; see
@@ -123,7 +124,7 @@ Choose the tool the client will keep using after the engagement.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor

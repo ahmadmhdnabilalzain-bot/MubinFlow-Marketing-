@@ -87,8 +87,8 @@ when the built-in box is usable.
 ## Choosing
 
 - Body face by size: a face that reaches an 8 px x-height at 16 px
-  (most sans and many serifs) for body; faces that need 18 px or more
-  (Pacifico, Caveat, Dancing Script, Great Vibes) are for display only.
+  (most sans and many serifs) for body; the script faces (Pacifico,
+  Caveat, Dancing Script, Great Vibes) are for display only.
 - Condensed display faces (Bebas Neue, Anton, Staatliches) are for
   headings and labels; body in them is a trap whatever the table says.
 - Table or render: shortlist here, then render the real copy at 360 px;

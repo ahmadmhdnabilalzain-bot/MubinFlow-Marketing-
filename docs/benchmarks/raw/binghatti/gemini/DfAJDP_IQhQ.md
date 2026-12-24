@@ -30,6 +30,8 @@ Usage: 2701 in, 1227 out, 2000 thought tokens
   hands, non-speaking); two Emirati men standing (00:09, non-speaking). AI
   must hold Benzema's facial likeness, beard, white watch, and natural
   handshake physics.
+  (their answer; we never generate Emirati dress)
+  (their answer; we never recreate a real person)
 - product_or_property_shots: Lit architectural scale model in background
   (00:09-00:10) and full CGI exterior flyovers of curved luxury skyscrapers
   and central spire (00:10-00:13).

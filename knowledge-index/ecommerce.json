@@ -14,7 +14,7 @@
   ]},
   {"file":
    "amazon-ads.md",
-   "hash":"308b076da7",
+   "hash":"4dca3481cf",
    "tags":[
    "brand","amazon","sponsored","display","products","pages","listings",
    "sellers"
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "checkout.md",
-   "hash":"b6af0bfeb4",
+   "hash":"fc2272a064",
    "tags":[
    "payment","checkout","cent","judgment","step","order","shows","test"
   ],"sections":[
@@ -54,10 +54,10 @@
   ]},
   {"file":
    "customer-service.md",
-   "hash":"f5cd502535",
+   "hash":"f990604283",
    "tags":[
    "messages","service","marketing","read","charges","business","free",
-   "meta"
+   "staff"
   ],"sections":[
    [1,1,"Customer service norms"],
    [9,2,"Norms"],
@@ -70,8 +70,8 @@
    [99,2,"Rimal Roastery example"],
    [110,2,"Advanced methods"],
    [123,2,"Choosing"],
-   [131,2,"Traps"],
-   [137,2,"Read log 2026-12-14"]
+   [132,2,"Traps"],
+   [138,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "delivery-returns.md",
@@ -113,7 +113,7 @@
   ]},
   {"file":
    "marketplace-listings.md",
-   "hash":"3766cb2db4",
+   "hash":"19aa45d04b",
    "tags":[
    "pages","cent","price","listings","product","brand","referral",
    "return"
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "payments.md",
-   "hash":"1f4550f5f3",
+   "hash":"dbe376af08",
    "tags":[
    "cent","order","card","payments","page","judgment","later","cost"
   ],"sections":[
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "pricing-promotions.md",
-   "hash":"03a4fc2c4a",
+   "hash":"a9b851d7ef",
    "tags":[
    "price","cent","discount","order","judgment","contribution","bundles",
    "margin"
@@ -208,7 +208,7 @@
   ]},
   {"file":
    "product-page.md",
-   "hash":"eb55ed5750",
+   "hash":"6df97b9c6b",
    "tags":[
    "page","price","product","delivery","feeds","review","check","image"
   ],"sections":[
@@ -218,16 +218,16 @@
    [50,2,"Writing rules"],
    [59,2,"Structured data"],
    [65,2,"Quality gate"],
-   [73,2,"When the standard move is wrong"],
-   [80,2,"Rimal Roastery worked example"],
-   [92,2,"Advanced methods"],
-   [106,2,"Choosing"],
-   [116,2,"Traps"],
-   [122,2,"Read log 2026-12-14"]
+   [74,2,"When the standard move is wrong"],
+   [81,2,"Rimal Roastery worked example"],
+   [93,2,"Advanced methods"],
+   [107,2,"Choosing"],
+   [117,2,"Traps"],
+   [123,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "quick-commerce-retail-media.md",
-   "hash":"a2161d3fab",
+   "hash":"1d868c1f82",
    "tags":[
    "brand","networks","judgment","media","reports","sales","careem",
    "advertising"
@@ -245,7 +245,7 @@
   ]},
   {"file":
    "referral-and-affiliate.md",
-   "hash":"902e7a56ae",
+   "hash":"8f70335175",
    "tags":[
    "judgment","customers","reward","returns","code","link","order","page"
   ],"sections":[
@@ -253,16 +253,16 @@
    [15,2,"Pick the type"],
    [31,2,"Size the reward from margin"],
    [56,2,"Design the loop"],
-   [72,2,"Run an affiliate programme"],
-   [91,2,"Disclosure and rules"],
-   [105,2,"Advanced methods"],
-   [118,2,"Choosing"],
-   [128,2,"Fraud and abuse checks"],
-   [137,2,"Measure"],
-   [147,2,"When the standard move is wrong"],
-   [159,2,"Traps"],
-   [165,2,"Vendor basis for link handling, read 2026-12-14"],
-   [174,2,"Read log 2026-12-14"]
+   [73,2,"Run an affiliate programme"],
+   [92,2,"Disclosure and rules"],
+   [106,2,"Advanced methods"],
+   [119,2,"Choosing"],
+   [129,2,"Fraud and abuse checks"],
+   [138,2,"Measure"],
+   [148,2,"When the standard move is wrong"],
+   [160,2,"Traps"],
+   [166,2,"Vendor basis for link handling, read 2026-12-14"],
+   [175,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "retail-media-measurement.md",
@@ -287,7 +287,7 @@
   ]},
   {"file":
    "retention.md",
-   "hash":"0e51b1ab67",
+   "hash":"2dc4f6f82c",
    "tags":[
    "monthly","order","cent","subscriptions","judgment","churn","product",
    "repeat"
@@ -306,10 +306,10 @@
   ]},
   {"file":
    "reviews-ugc.md",
-   "hash":"d2111e30c9",
+   "hash":"288aa80aad",
    "tags":[
-   "reviews","products","page","request","ratings","read","check",
-   "judgment"
+   "reviews","products","page","request","client","ratings","read",
+   "check"
   ],"sections":[
    [1,1,"Reviews and user content"],
    [6,2,"Rules of the platforms"],
@@ -326,7 +326,7 @@
   ]},
   {"file":
    "seasonal-playbooks.md",
-   "hash":"fd251d6a56",
+   "hash":"d625344f0b",
    "tags":[
    "dates","dubai","gifting","march","ramadan","sale","last","calendar"
   ],"sections":[
@@ -457,10 +457,10 @@
   ]},
   {"file":
    "store-structure.md",
-   "hash":"8960be585f",
+   "hash":"d2d9eeaaef",
    "tags":[
-   "page","product","collections","filters","search","judgment","arabic",
-   "read"
+   "page","product","collections","filters","search","judgment","read",
+   "arabic"
   ],"sections":[
    [1,1,"Store structure and merchandising"],
    [8,2,"Navigation and collections"],

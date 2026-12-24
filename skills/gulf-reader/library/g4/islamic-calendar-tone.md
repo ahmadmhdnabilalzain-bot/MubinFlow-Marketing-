@@ -19,8 +19,8 @@ tone against the occasion, and states both in the finding.
 ## Map
 
 - The dates (read today), line 26; Hajj season and Arafah Day, 48; Eid Al
-  Adha, 78; Hijri New Year and the Prophet's birthday, 91; Fridays and
-  prayer, 103; Greeting table, 128; Choosing: post, stay silent or go quiet,
+  Adha, 77; Hijri New Year and the Prophet's birthday, 90; Fridays and
+  prayer, 102; Greeting table, 128; Choosing: post, stay silent or go quiet,
   140; Fixes, 162.
 
 ## The dates (read today)
@@ -66,9 +66,8 @@ another holiday [S5922]. Re-read the page the day the copy is read.
   going or returned [judgment][unverified]. A travel brand's Hajj line
   is a religious-service line: the client's sheet decides whether the
   brand may speak of it at all. A line congratulating or praying for
-  pilgrims uses the exact religious formulas; unsure wording is a
-  finding settled by the attested-usage check, never by a person and
-  never guessed.
+  pilgrims uses the exact religious formulas; unsure wording is
+  `refused-risky`: left out, the client told, never guessed.
 - Charity: appeals go through licensed charities; route to
   [compliance](../../../compliance/SKILL.md) [judgment].
 - `الأضحية` (the sacrifice) is a rite. A butcher or delivery brand

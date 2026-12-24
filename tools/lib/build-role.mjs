@@ -140,7 +140,7 @@ const TOOL_NOTE = {
   brand_kit: 'build the brand kit under the signed `brand-guidelines`',
   'media_make:make': 'make each asset of a signed generation plan',
   'media_make:judge': 'accept or refuse each attempt of a generated asset',
-  message_send: 'send a signed `email-campaign` to customers who consented',
+  message_send: 'refused: we sell no campaigns, only order service mail',
   ad_build: 'build a campaign of a signed `paid-media-plan`, paused',
   reply_send: 'reply under the signed `community-rules`',
   comment_moderate: 'hide or delete a comment under the signed rules',

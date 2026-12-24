@@ -35,12 +35,11 @@ rest is method, marked `[judgment]`.
 
 ## Two viewers
 
-Ask two different viewers (two model families, or the frames viewer and the film
-viewer) and keep the stricter answer per question: a found problem beats a clean
-answer; a lower confidence is kept; a viewer that cannot hear does not veto
-sound [judgment]. Disagreement of one grade or more goes to the reviewing
-Claude seat for
-a verdict; Gemini decides nothing.
+Ask two different viewers (two model families, both watching the film; no
+frames go to Claude, 4ox) and keep the stricter answer per question: a found
+problem beats a clean answer; a lower confidence is kept; a viewer that cannot
+hear does not veto sound [judgment]. Disagreement of one grade or more goes to
+the reviewing Claude seat for a verdict; Gemini decides nothing.
 
 ## Scoring the viewer itself [judgment]
 

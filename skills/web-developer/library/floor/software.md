@@ -39,9 +39,9 @@ criteria (LEDGER 4mg).
 7. Rhythm: 8 to 20 bands, each one headline, one picture and at most two
    sentences; a closing band that repeats the first action; FAQ or pricing
    before the footer.
-8. Imagery matches what we can make: product UI, a drawn mechanism or a mascot
-   are weekend-grade; authored 3D (Clay) and a shot film (Sierra) are
-   agency-scale and only with the assets.
+8. Imagery matches what we can make: product UI from the client's capture, a
+   generated mechanism or mascot are weekend-grade; authored 3D (Clay) and a
+   shot film (Sierra) are agency-scale and only with the assets.
 9. Overlays: no consent panel, pop-up or store switch covers the headline or
    action on either size, and consent offers refuse and accept with equal weight
    (Glean and Clay offer no refuse in view; Gorgias covers half of the first

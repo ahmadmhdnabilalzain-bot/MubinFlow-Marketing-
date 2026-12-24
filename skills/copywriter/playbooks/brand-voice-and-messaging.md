@@ -38,7 +38,8 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    [specificity and proof](../frameworks/specificity-proof-claims.md));
    objection answers; the words we use and the words we avoid.
    Done when each pillar has a proof or is marked "needs proof".
-7. **Add the Arabic voice.** Set the register (formal MSA; a dialect only when
+7. **Add the Arabic voice** where the client chose Arabic (5bf). Set the
+   register (formal MSA; a dialect only when
    the client asked, 4rh), address form, and which
    English terms stay Latin. Write the three traits in Arabic, in Arabic, not
    from the English. See [Arabic craft](../frameworks/arabic-craft.md). Choose
@@ -115,8 +116,8 @@ Two working days; the owner answers in writing.
    respondents, tone changes shifted ratings of friendliness
    and formality by about 0.5 to 1 point on a 5-point scale, yet
    consistently [S14110]. The sample and market were not UAE, so run
-   the masked test with the client's own Arabic and English readers
-   rather than assume the same size.
+   the masked test with a fresh reader agent for each language rather
+   than assume the same size.
 5. **Keep personality, vary tone.** The voice stays; the tone moves
    with the reader's state and the topic: a refund apology is not the
    Ramadan greeting [S14110].
@@ -130,9 +131,9 @@ Two working days; the owner answers in writing.
    catchphrases; mark which channels she signs.
 4. **If two writers still differ after the guide**, add two before/after
    pairs per trait, not more adjectives.
-5. **Arabic voice** is placed on the same four dimensions by a native
-   reader, separately from English; the two should land within a notch
-   of each other.
+5. **Arabic voice** is placed on the same four dimensions by a fresh
+   Arabic reader agent, separately from English; the two should land within a
+   notch of each other.
 
 ## Traps
 - Traits that every brand could claim; the cure is a boundary and an
@@ -149,8 +150,8 @@ Two working days; the owner answers in writing.
   must agree a position; a single before/after pair is enough for a
   small client with one writer.
 - Masked test with the Creative Director: fits a guide with
-  three or more writers; the Arabic gate fits a client with enough
-  customers to ask.
+  three or more writers; the audience rating (method 3) fits a client
+  with enough customers to ask.
 - Strong irreverent voice: fits a challenger brand with a young
   audience and no regulator; does not fit finance, health, tax or a
   heritage luxury brand.

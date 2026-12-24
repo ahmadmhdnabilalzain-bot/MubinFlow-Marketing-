@@ -56,7 +56,7 @@ unaccounted. Request: deferral and block codes for those 900 ids, from
 the platform's support contact, by the specialist, by tomorrow noon.
 Reading: a rate limit or a reputation block at one provider is likely
 [judgment]. The dashboard shows 8,400 delivered against the log's
-8,100 for that day: finding two, a 300 gap, asked of the platform.
+8,100 in all its columns: finding two, a 300 gap, asked of the platform.
 
 ## Output
 

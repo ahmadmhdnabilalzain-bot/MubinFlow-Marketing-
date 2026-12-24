@@ -68,7 +68,7 @@ compare only with the same respondents. File: client-satisfaction.md.
 ### QM34 [expert]: what does a price-rise reservation point protect, and where
 is it set?
 It stops a concession below the agreed floor; it is set in writing with the
-managing director agent before the call and not moved in the room. File:
+managing director agent before any client talk and not moved in it. File:
 price-rise-talk.md.
 
 ### QM35 [expert]: why is 'all IP at signing' a clause to push back on?
@@ -77,7 +77,8 @@ payment of the final deliverables. File: clause-reading.md.
 
 ### QM36 [selection]: a family group, first meeting, a founder who rarely uses
 email. Which format?
-In person with a long opening, no deck, WhatsApp recap after. Not agenda-first
+Advice for the client's own meeting (we hold none): in person, a long
+opening, no deck, a written recap after. Not agenda-first
 15 minutes (reads as disrespect), not a long deck. File:
 gulf-meeting-protocol.md.
 
@@ -99,7 +100,8 @@ price-rise-talk.md.
 
 ### QM40 [selection]: a new marketing head replaces your sponsor two months
 before renewal. Which play?
-An executive reset meeting with a one-page plan. Not a renewal letter. File:
+A written reset to the new sponsor with a one-page plan. Not a bare renewal
+letter. File:
 renewal.md.
 
 ### QM41 [selection]: a client sends a mark-up with uncapped liability and
@@ -114,6 +116,6 @@ Not AI-assisted volume without checks. File: ai-talk-tracks.md.
 
 ### QM43 [selection]: a client asks to see another route after your single
 recommended one. What do you do?
-Ask what the others must do that this does not; if it is a new brief, price it
-as scope. Not produce a quick second route for free. File: present-creative.md.
+Ask what the others must do that this does not; if it is a new brief, it is a
+new order. Not produce a quick second route for free. File: present-creative.md.
 

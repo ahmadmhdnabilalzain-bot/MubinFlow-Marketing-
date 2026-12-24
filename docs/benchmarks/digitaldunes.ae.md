@@ -88,8 +88,8 @@ are public Instagram plays and likes, not reach, saves or shares.
 - Curiosity-gap carousel (apology hook, contrarian claims) with a portfolio.
   Agent and tool: copywriter, graphic-designer. Verdict: Can today.
 - AI luxury image carousel with the prompt printed on the slide. Agent and
-  tool: graphic-designer on GPT Image 2.6 or Nano Banana 2.1. Verdict: Can
-  today.
+  tool: graphic-designer on Nano Banana 3, Flux 3.1 or Muse Image 2; code
+  lays the printed words. Verdict: Can today.
 - Agency showreel with kinetic type synced to a beat drop and a proof grid of
   logos. Agent and tool: film-editor, motion-design, sound-designer; client
   logos need permission. Verdict: Can today.
@@ -101,13 +101,14 @@ are public Instagram plays and likes, not reach, saves or shares.
   generation-specialist with an invented host, ElevenLabs voice, compositor.
   Verdict: Close (spoken English on camera; the clone is a composite).
 - Hospitality reels: slow-motion pours, macro coffee, plated food. Agent and
-  tool: generation-specialist on Seedance 2.5 from a venue still; colourist.
+  tool: generation-specialist on Muse Video 2 or Happy Wan from a venue still;
+  colourist.
   Verdict: Close (liquids and flame need a review pass).
 - Live-event reels: stage, audience, crew, a comedian's joke. Agent and tool:
   generation-specialist, film-editor. Verdict: Gap (a real event, real audio
   and real laughter).
-- Arabic and Qatar or Morocco versions of the same pieces. Agent and tool:
-  arabic-editor, copywriter, gcc-markets. Verdict: Close (the account has
+- Arabic versions of the same pieces, for the UAE only. Agent and tool:
+  arabic-editor, copywriter, uae-market. Verdict: Close (the account has
   none; the app can add them).
 
 ## People as AI characters (owner, 4cq)

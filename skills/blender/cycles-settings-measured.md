@@ -13,10 +13,10 @@ use for which brief.
 Not for: the full parameter list (cycles-settings.md) or engine and price
 choices (render-engines-and-cost.md).
 
-## Re-read today and measured trade-offs
+## Re-read 2026-12-14 and measured trade-offs
 
-All 110 settings listed above were compared with `bpy` 5.3.1 read
-today: names, types and defaults matched, and no Cycles scene
+All 110 settings in cycles-settings.md were compared with `bpy`
+5.3.1 on that date: names, types and defaults matched, and no Cycles scene
 property of 5.3.1 is missing from this file [S13921].
 
 Measured here (bpy 5.3.1, Cycles on 4 CPU cores, 480 x 270): four

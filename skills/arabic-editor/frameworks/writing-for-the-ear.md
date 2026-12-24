@@ -66,8 +66,9 @@ predicate. The counted noun then follows the number's rule. [judgment]
 Points that fail most often:
 - **Polarity.** For 3 to 10 the number is the opposite gender of the
   noun: ثلاثة أيام (masculine noun, ta marbuta), ثلاث ساعات (feminine
-  noun, none). The tens and the 11 to 19 compounds take agreement of
-  the units part: ثلاثة عشر يوماً, ثلاث عشرة ساعة.
+  noun, none). The tens do not change with gender. In 13 to 19 the unit
+  takes the opposite gender and the ten agrees: ثلاثة عشر يوماً,
+  ثلاث عشرة ساعة.
 - **Tens end in ون or ين**: nominative أربعون, otherwise أربعين. "قطرها
   واحد وأربعون ملّيمتراً" (predicate, nominative); "في اثنين
   وأربعين يوماً" (after "في", genitive).

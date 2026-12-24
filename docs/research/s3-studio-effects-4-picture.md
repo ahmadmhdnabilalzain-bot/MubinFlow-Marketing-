@@ -120,7 +120,7 @@ Shared rules for the family:
 
 ## P6 `pic.device-frame`: a screen inside a device, animated
 
-- Sees: a phone or laptop frame holds a recording or a rebuilt screen;
+- Sees: a phone or laptop frame holds the client's own screen capture;
   the device tilts a little; the screen content scrolls or taps.
 - Params: device (generic phone, laptop, tablet; no brand shell),
   tilt rotateX/Y up to 12 degrees, screen content source, scroll

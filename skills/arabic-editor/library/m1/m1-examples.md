@@ -22,7 +22,7 @@ Findings, in the order read:
 | `رسوم الزيارة 150 درهما` | `250 درهمًا` (sheet) | 3 |
 | `قم بتأكيد الحجز` | `أكّد حجزك` | 5 |
 
-Why each: a ن stays after `لم` in the first (a jussive loses it); the
+Why each: the first keeps a ن after `لم` that the jussive drops; the
 second is the nominative after `إنّ` and needs the accusative; the
 third is the wrong governed preposition; the fourth contradicts the
 sheet and blocks release; the fifth is stiff, not wrong.
@@ -31,8 +31,8 @@ Score: `node scripts/mqm-score.mjs 150 3 4 4 4 5` returned total 8 and
 53.3 per 1000 words, pass true because no limit was agreed. With a
 client limit of 40 the same piece fails until the figure is fixed:
 after the price is corrected, `150 4 4 4 5` is total 3 and 20 per 1000.
-Hand-in states the limit used and that the piece was not
-back-translated, since it holds a price.
+Hand-in states the limit used and that only the price line was
+back-translated.
 
 Note: the back-translation was required for the price line only. A
 second reader given only the Arabic would return "visit fee 150
@@ -64,15 +64,15 @@ display text of each stays as the merchant wrote it. Without
 brand name decision, `راصد` for `Rasid`, is in
 [the name file](name-form-choice.md), with the not-chosen reason.
 
-## 3. Rimal Roastery: replies and a press line (culture)
+## 3. Mawj Coffee: replies and a press line (culture)
 
 Brief: replies on Instagram for a coffee roastery with a youth voice
-that the sheet allows in Gulf dialect; one press line for a launch.
+in Gulf dialect, which the client asked for; one press line for a launch.
 Follow [the culture playbook](play-culture-and-name-check.md).
 
 Findings:
 
-- A follower wrote `شخبارك`. The draft reply `مرحبا بك في رمال` is an
+- A follower wrote `شخبارك`. The draft reply `مرحبا بك في موج` is an
   MSA answer to a Gulf greeting; the table gives `الحمد لله طيب،
   حياك الله` ([greetings](greetings-table.md)). Level 5; the sheet
   allowed it, so the author kept the draft and the note stayed.

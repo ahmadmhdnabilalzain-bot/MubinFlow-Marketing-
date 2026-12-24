@@ -60,7 +60,7 @@ Interests, the BATNA, a written reservation point and a ranked list of tradeable
 items. File: negotiation-moves.md.
 
 ### QM12 [core]: what is the trade form for a concession?
-If-then: 'if payment is 50% on signing, we can include two rounds'. Never
+If-then: 'if the brief is signed today, we can start this week'. Never
 concede twice before the first is traded. File: negotiation-moves.md.
 
 ### QM13 [core]: what goes in the first minutes of a creative presentation?
@@ -83,10 +83,11 @@ executive-notes.md.
 Say you will record, ask for consent, store the recording with the project,
 delete it on the promised schedule. File: remote-meetings.md.
 
-### QM18 [core]: at which point before the renewal date does the owner call with
-the sponsor happen?
-T-90 days; T-120 is the health check, T-75 the QBR, T-60 the proposal, T-30
-signature. File: renewal.md.
+### QM18 [core]: at which point before the renewal date is the sponsor asked,
+in writing, how they judge the year?
+No call is held: at T-90 a written note goes to the sponsor; T-120 is the
+health check, T-75 the written review, T-60 the proposal, T-30 signature.
+File: renewal.md.
 
 ### QM19 [core]: how is a Net Promoter score computed and what is a small-base
 rule?

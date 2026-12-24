@@ -42,20 +42,13 @@ forward with a six-month measurement date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.
 
-## Fees tied to results
+## Fees tied to results: not offered
 
-Existing guidance holds ([pricing models](pricing-models.md)): base fee
-from the owner's fixed price, a bonus on a tiered target, a cap, a locked
-definition, window and data source. Add three checks:
-
-- The data source is the client's own system (a booked job), written
-  into the SOW with the extraction date.
-- The bonus is paid on results the agency can influence; stock, price
-  and sales-team follow-up are the client's. Take them out of the target
-  or the client's failure becomes the agency's loss.
-- A regulated sector never carries an outcome promise in marketing copy
-  or in the SOW wording the regulator could read as one
-  ([compliance](../../compliance/SKILL.md)).
+No results bonus and no results-linked fee on top of a price: the price
+is the catalogue's and paid in advance. Report the result against the
+client's own data; more work is a new order.
+A regulated sector never carries an outcome promise
+([compliance](../../compliance/SKILL.md)).
 
 ## Willingness to pay
 
@@ -107,11 +100,5 @@ the answer is the smaller scope, never a smaller price.
 
 - **Package at the owner's fixed price with a value test**: fits most briefs.
   Misfit: a client with no baseline; get the baseline first.
-- **Base plus tiered bonus**: fits a client with a trusted data source
-  and a sales process that converts. Misfit: seasonal or regulated
-  business.
-- **Value share** (a percentage of incremental contribution): the
-  existing pricing-models file allows it only after six months of data
-  and a package base. Misfit: any new account.
 - **Fixed project fee**: fits a defined end product. Misfit: ongoing
   optimisation.

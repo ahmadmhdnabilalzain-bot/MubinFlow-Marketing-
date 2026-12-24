@@ -3,6 +3,10 @@
 Read when the piece needs volume, liquid, glass or a miniature world.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Isometric miniature
 
 - Fits: a property community, logistics, a data or app system, a

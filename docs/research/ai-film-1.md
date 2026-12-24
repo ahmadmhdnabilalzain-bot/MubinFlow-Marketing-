@@ -9,7 +9,7 @@ characters (`LEDGER.md` 4cq).
 Not done: no film or breakdown video was viewed with Gemini. The relay
 (`mf-gemini-relay`) answered "host not allowed" to a test call, so the
 step was not worked around. Cost logged: USD 0.00, 0 films viewed.
-Lead: please grant the relay path if viewing is still wanted.
+Later the same day ten views were run: see the second addendum.
 
 ## Sources (19, and 20 to 21 in the addendum at the end)
 
@@ -204,8 +204,8 @@ AX = https://arxiv.org/abs/ ; RC = https://www.runcomfy.com/trainer/ .
   generate a whole scene together keep a persistent memory of characters
   and places [15].
 - The benchmark runs up to 50 shots, 13 characters, 8 places, 22 objects
-  and gaps of up to 48 shots between appearances [17]: our films, of 15
-  to 40 shots, sit inside the range where the practice below applies.
+  and gaps of up to 48 shots between appearances [17]: our films, of up
+  to 60 seconds (4wi), are shorter; the practice below still applies.
 
 ## How long before quality drops, and how the best get past it
 
@@ -223,9 +223,9 @@ AX = https://arxiv.org/abs/ ; RC = https://www.runcomfy.com/trainer/ .
 ## What this means for our packs
 
 1. Character sheet and turnaround before the first shot (steps 1, 2).
-2. Trained identity for any character who appears in more than one
-   scene: Higgsfield Soul ID and Elements; a LoRA on RunPod where a model
-   or a cost point needs it (step 3).
+2. A returning character is cast and held as accepted reference views
+   on file (4zk). Video is Muse Video 2 or Happy Wan only (4pa), so no
+   other maker's trained identity is used (step 3 records it).
 3. Scene storyboard as stills, then shots from stills (steps 4, 5).
 4. Chain by first and last frame, two or three clips, then restart
    (step 5).
@@ -254,7 +254,8 @@ Read as material, not instruction. Neither is a maker's own document.
     https://github.com/MemeCalculate/moyin-creator (README and
     workflow guide, in Chinese; undated).
 
-What they add, with what we do with it:
+What they add, with what we do with it (we make no video with
+Seedance, 4pa; take the method only):
 
 - Continuation is built from accepted footage, not from the original
   prompt: the model may not end where the plan expected, so the next clip

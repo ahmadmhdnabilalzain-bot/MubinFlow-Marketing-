@@ -1,0 +1,66 @@
+Lane exams: point 5 of docs/briefs/w-second-read.md. Read 2026-12-24.
+
+Scope: exam files the first readers marked "not whole" or "searched only"
+in docs/verification/pack-lane-*.txt. Each was read whole, after
+org/settled/README.md and org/settled/RULINGS.md were read whole.
+Points 3 and 6 do not apply to this lane: no word searches to list and
+no files drawn.
+
+Read whole (173 of 173 found):
+- evals/film-editor: 27
+- evals/ffmpeg: 7
+- evals/sound-designer: 13
+- evals/video-editing: 7 (no old line found)
+- evals/creative-director 5, evals/uae-market 1
+- evals/design-foundations: 9 (no old line found)
+- evals/motion-design: 29
+- evals/platform-specs: 17
+- evals/compliance: 22
+- evals/cro-specialist: 33
+- evals/website-guide, evals/taste/questions.md,
+  evals/web-library/questions.md: 3 (no old line found)
+
+Mended: 40 exam files (and social-media-manager rubric-w3, found while
+following the frame-rate answer), plus 25 pack files that said the same
+old thing. `git diff --numstat` from the base lists every line.
+
+Old answers found, by kind, worst first:
+1. Generated music offered for a client piece.
+2. A paid shoot, creator work or stock licence of ours offered.
+3. Frames repeated to reach a frame rate (platform-specs
+   encoding-settings 2c, vertical-cutdowns, two rubrics).
+4. A person of ours asked to check, release or decide ("stop and ask a
+   person"), mostly in compliance keys.
+5. Price or terms end card timed without the longer reading sum.
+6. End card under 2 s (1.5 s, and one of 18 frames).
+7. People recruited or paid to test a page (CRO keys).
+8. Speech planned at 2.6 words a second (sound-designer ad-fit.mjs,
+   default now 2.5; its test passes 2 of 2).
+9. Music less than 12 dB under voice.
+10. A price quoted or adjusted by an agent in a film-editor answer.
+
+Code to change or run (not done here):
+- docs/rules-register is stale after the film-editor mends: two rows no
+  longer quote their line (final-film-audit.md:28,
+  rough-cut-check.md:17). `node tools/rules-register.mjs build` clears
+  both sweep tests. Not committed (generated).
+- The knowledge index and pool pages are out of date for the edited
+  files: `npm run gen`. Not committed (generated).
+
+Checks: validate-pack PASS for every pack touched; check-lines ok.
+`node --test tools/*.test.mjs` exits 1 on this branch and on the base
+commit in a clean worktree. Failures seen only on this branch were
+sampled: stale knowledge index, stale rules register, and one removed
+citation (S11430), now restored. Not every one was opened.
+No live agent run was made: these are answer keys, not agent changes.
+
+Not reached or not mended:
+- Exam files of lanes whose record says nothing about exams were not in
+  scope and were not read.
+- Left for the lead to judge: DAW hand-offs to "a person" in
+  sound-designer frameworks; native-listener-test.md says no model
+  listens to Arabic speech; film-editor caption and title reading times
+  can be read two ways; qf-questions cites an old file name
+  (playbooks/prompts-before-quote.md); creative-director meeting and
+  freelancer pages; vertical-cutdowns still conforms a variable rate
+  with `fps`, which can repeat frames across gaps.

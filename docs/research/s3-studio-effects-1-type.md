@@ -170,8 +170,8 @@ Shared rules for the family (they bind every item):
 - Time: primary first, secondary 4 frames later, same curve and length.
 - Use: UAE brand pieces. Misuse: translating the motion by flipping the
   picture; English leading when the brief is Arabic-first.
-- AR: the layout engine decides, not the animator; check by native
-  reader (viewer question Q3).
+- AR: the layout engine decides, not the animator; the Arabic gate and
+  editor check it (viewer question Q3).
 - Test: both lines' baselines on the grid; entry order matches the
   primary-language flag; mirrored composition passes the safe zone.
 - Seen: bilingual layout requirements [V AR]; the packs' own rules.

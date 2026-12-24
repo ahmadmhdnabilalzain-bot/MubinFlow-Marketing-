@@ -43,9 +43,10 @@
 ## Checks
 
 - `pub_dal_202704_031`: 30-minute check pass; deviations: none.
-- `pub_dal_202704_034`: 30-minute check fail: the Arabic line was
-  missing, added at 13:25; deviations: the Arabic line was approved by
-  phone and confirmed by Mariam, dispatcher, at 13:40.
+- `pub_dal_202704_034`: 30-minute check fail: the signed-off
+  Arabic line was missing and was put back at 13:25 to match the
+  approved version; deviations: live without it from 13:10; Mariam,
+  dispatcher, told in writing at 13:40.
 
 ## Reading
 
@@ -58,7 +59,7 @@
 
 | Item | Owner | Due |
 |---|---|---|
-| Record the Arabic line approval | `social-media-manager` | 2027-04-19 |
+| Record why the line was left out | `social-media-manager` | 2027-04-19 |
 
 ## Hand-off
 

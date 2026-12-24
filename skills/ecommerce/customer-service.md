@@ -113,8 +113,8 @@ date read before acting.
    marketing even when sent after an order [judgment; Meta decides
    the category].
 2. **Cost per resolved ticket.** Messages per ticket x R_msg plus
-   agent minutes; compare with the cost of a call back.
-3. **Service-window discipline.** Train agents to reply inside the 24
+   staff minutes; compare with the cost of a call back.
+3. **Service-window discipline.** The client's staff reply inside the 24
    hours; after it, a template is needed, and each template may be
    charged.
 4. **Intent routing.** Classify first messages by reason code; send
@@ -125,7 +125,8 @@ date read before acting.
   charges; plan only template costs.
 - Ad-driven enquiries: click-to-WhatsApp ads; replies inside the free
   entry point window avoid charges.
-- Large store: a bot for status and policy, a person for complaints;
+- Large store: a bot for status and policy, the client's staff for
+  complaints;
   not a bot for refusing returns.
 
 ## Traps

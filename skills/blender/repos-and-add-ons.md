@@ -32,6 +32,10 @@ vendored into this repository.
   context; a job runs one on a machine with a screen, saves a
   `.blend`, and renders headless from the saved file.
 
+Client pieces (`LEDGER.md` 5bd): objects and buildings come from
+generated, scanned or supplied models. A generator or modeller below is
+for tests, layout and camera plans, not for what the client is shown.
+
 ## Map and terrain import
 
 **BlenderGIS** (github.com/domlysz/BlenderGIS). Licence GPL-3.0
@@ -85,7 +89,7 @@ its district and street method.
 (LICENSE read). Last push 2026-09-24; 1,555 stars. Interactive floor
 plans, floors, doors, windows and roofs; the README names version
 1.0.13 and Blender 4.0 compatibility [S422]. Headless: no, it is
-operator-driven. Verdict: **use** for modelling hero buildings by hand.
+operator-driven. Verdict: **use** for test massing only.
 
 **Blender Procedural Buildings** (github.com/wsparcie/procedural_
 buildings). Licence MIT (LICENSE read). Last push 2025-05-24. Geometry
@@ -209,9 +213,8 @@ beyond the machines. For one machine, a plain script is simpler.
   (city-streets-blocks-terrain.md), with the building and
   district generators studied for method; not a generator whose
   licence is missing.
-- Hero buildings: Building Tools (MIT) by hand, or the grammar
-  generator (Apache-2.0) from footprints; not a Pro or paid add-on
-  nobody has bought.
+- Hero buildings: a supplied, scanned or generated model (5bd); not a
+  hand build, and not a paid add-on nobody has bought.
 - One rented machine: a script; two or more at once: Flamenco; not
   hand-splitting frame ranges.
 - Assets: Poly Haven and ambientCG (CC0); not unlicensed models.

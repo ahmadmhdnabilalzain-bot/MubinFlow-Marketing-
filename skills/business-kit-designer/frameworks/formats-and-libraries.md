@@ -39,8 +39,8 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 - `docx` 9.16.2, MIT [S7]; PptxGenJS 4.0.1, MIT [S8]; pdf-lib 1.17.1,
   MIT [S9]; fontkit 3.0.0 on the registry, MIT [S10] (the repository
-  pins its own version); a QR encoder such as `qrcode` 1.5.4, MIT [S11],
-  which the writer package must vet before use.
+  pins its own version). QR codes: the business kit uses
+  `qrcode-generator`, MIT, pinned in its package file.
 - Ghostscript is used only as an unmodified separate program, as the
   brand kit's print code does now. The licence question is the owner's.
 - LibreOffice (as a check tool), Scribus, sharp's bundled libraries and

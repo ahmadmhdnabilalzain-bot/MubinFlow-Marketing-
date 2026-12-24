@@ -62,7 +62,7 @@ read it as a direction, and get the sponsor in the room.
 - Probability from the health check, not from the relationship's tone:
   green health 80 per cent, amber 50, red 20 [judgment; calibrate each
   half year against what happened].
-- A renewal with no meeting in the last 90 days is amber at best.
+- A renewal with no written contact in the last 90 days is amber at best.
 - Procurement-led clients (a large buyer, a government-linked body)
   run a tender or a re-quote on their own calendar; start at T-180
   and treat it as a bid ([large buyer](large-buyer-procurement.md)).

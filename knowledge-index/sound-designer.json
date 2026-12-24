@@ -661,7 +661,7 @@
   ]},
   {"file":
    "voice-led-timing.md",
-   "hash":"ffd74ea001",
+   "hash":"b7737960c8",
    "tags":[
    "lines","scene","voice","film","picture","starting","captions","clip"
   ],"sections":[
@@ -689,7 +689,7 @@
   ]},
   {"file":
    "audio-description.md",
-   "hash":"dc388ca0a1",
+   "hash":"8be488251c",
    "tags":[
    "description","voice","lines","fitting","words","film","audio","track"
   ],"sections":[
@@ -705,9 +705,9 @@
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"8ecf42e8bd",
+   "hash":"b67ecd0c58",
    "tags":[
-   "captions","sound","sign","film","level","speech","ffmpeg","hear"
+   "captions","sound","sign","film","level","speech","ffmpeg","language"
   ],"sections":[
    [1,1,"Access for viewers who cannot hear well: captions, cues…"],
    [9,2,"What was run, and what was not"],
@@ -715,7 +715,7 @@
    [30,2,"2. The sound designer's rules for captions"],
    [45,2,"3. Clarity: a mix that more people can follow"],
    [64,2,"4. Sign language"],
-   [76,2,"5. Choosing"]
+   [75,2,"5. Choosing"]
   ]},
   {"file":
    "index.md",
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "playbook-described-video.md",
-   "hash":"848beabfcc",
+   "hash":"d451c812c0",
    "tags":[
    "description","done","file","film","captions","version","cues","plain"
   ],"sections":[

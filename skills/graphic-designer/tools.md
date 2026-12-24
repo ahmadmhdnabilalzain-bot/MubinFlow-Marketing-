@@ -41,7 +41,8 @@ limits change; read the live page before relying on a limit.
 - Photoshop: raster, retouching, composites, PSD templates. Export As
   for web: JPEG quality 80 to 90 per cent, convert to sRGB on, metadata
   none [judgment]. Photoshop API v2 takes files to 5 GB, UXP scripting,
-  Generative Fill and Expand, remove background and autocrop [S50].
+  remove background and autocrop [S50]; its generative tools are not
+  used, because pictures come through fal only.
 - Illustrator: logos and icons; SVG with outlined text, PDF for print;
   scripts or actions batch artboard exports. API scripting model is not
   stated on its page [unverified].
@@ -114,7 +115,7 @@ sizes [S62]; IAB lightweight guidance [S63]. See banners playbook.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor

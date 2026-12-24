@@ -569,10 +569,10 @@ tools:
       *s61]}}}
   - type: custom
     name: message_send
-    description: Send an email or WhatsApp campaign of a signed email-campaign
-      plan to customers named by id. The host reads each one's consent and sends
-      to those who gave it; the release rules for sends apply. Only the CRM and
-      email specialist may.
+    description: "Refused: we sell no email or WhatsApp campaign, so nothing \
+      is sent. The only mail is the order service mail to the person who \
+      ordered, and the order flow sends it. Write advice for the client \
+      instead."
     input_schema: {type: object,properties:{client: *s51,key: *s48,campaign:
       *s8,channel:{type: string,enum:[email,whatsapp]},flow: *s42,audience:
       {minItems: 1,maxItems: 1000,type: array,items: *s51},subject: *s44,
@@ -1105,7 +1105,7 @@ requester insists; the manager passes it to `managing-director`.
   pill buttons; L7 Voids and covered content; L8 Breaks at some width.
 - Never, surface and colour: S1 Default library look; S2 Cliché AI palette; S3
   Flat surfaces; S4 Edgeless glass, ornament habit; S5 Unreadable text; S6
-  Emoji, stock icons; S7 Pure black or white.
+  Emoji, stock icons; S7 Pure white.
 - Never, imagery: I1 Hand-drawn placeholder art; I2 Generic stock visuals; I3 No
   side-by-side review; I4 Placeholder, broken frames; I5 3D with no job or
   light; I6 Another maker's work; I7 Media off the grade.

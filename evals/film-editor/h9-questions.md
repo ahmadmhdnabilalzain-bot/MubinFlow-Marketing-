@@ -79,8 +79,8 @@ first 50. Re-encode or cut on keyframes.
 
 ### H15 (selection) A 4-hour event recording needs a shot log. Detector, FFmpeg
   select or a person?
-A detector with a minimum length plus a person checking a contact sheet. select
-gives times only; manual is too slow.
+A detector with a minimum length, then you check a contact sheet. select
+gives times only; logging by hand is too slow.
 `film-editor/library/h9/scene-and-shot-detection.md` [S7603]
 
 ### H16 (selection) Handheld action footage floods ContentDetector with false

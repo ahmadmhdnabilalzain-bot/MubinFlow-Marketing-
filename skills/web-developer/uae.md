@@ -26,7 +26,8 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Language and direction
 
-- Most clients need English and Arabic; Hindi and Urdu appear on
+- Ask which languages (5bf); English and Arabic are the usual answer,
+  and Hindi and Urdu appear on
   service trades (Daleel Home Care customers). Arabic is a separate URL
   and a separate test pass: [bilingual RTL](playbooks/bilingual-rtl-pages.md).
 - Use `lang="ar" dir="rtl"`. `lang` does not set direction. [S13]

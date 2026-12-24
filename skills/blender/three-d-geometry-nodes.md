@@ -130,7 +130,7 @@ last lines made a state with one item, Geometry [S40].
 import bpy, bmesh
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
-sc.render.fps, sc.frame_start, sc.frame_end = 24, 1, 48
+sc.render.fps, sc.frame_start, sc.frame_end = 24, 1, 48  # as run; 30
 bm = bmesh.new()
 bmesh.ops.create_cube(bm, size=1)
 me = bpy.data.meshes.new('unit')

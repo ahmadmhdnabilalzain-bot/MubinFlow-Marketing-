@@ -85,10 +85,10 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"5d6bb1a418",
+   "hash":"a6c3ba8c08",
    "tags":[
    "generation","code","client's","footage","product","real","shot",
-   "never"
+   "file"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
    [21,2,"What is judged, and what makes a render cheap"],
@@ -98,9 +98,9 @@
    [82,2,"What generation must never be asked for"],
    [89,2,"Deciding a shot"],
    [102,2,"After a shot is generated"],
-   [118,2,"Worked mini-example"],
-   [128,2,"Failure modes"],
-   [148,2,"Choosing"]
+   [120,2,"Worked mini-example"],
+   [130,2,"Failure modes"],
+   [150,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",
@@ -349,22 +349,22 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"9ab4dc19c3",
+   "hash":"1f86b545e3",
    "tags":[
-   "frames","screens","zooms","product","cursor","capture","real","time"
+   "frames","screens","zooms","product","capture","cursor","real","time"
   ],"sections":[
    [1,1,"Interface and app walkthrough animation"],
    [19,2,"Truth rules for screens"],
    [47,2,"Capture or rebuild"],
-   [59,2,"The cursor"],
-   [78,2,"Typing and scroll"],
-   [91,2,"Zoom and framing"],
-   [103,2,"Moves between screens"],
-   [114,2,"Notifications and toasts"],
-   [119,2,"Checks"],
-   [132,2,"Worked mini-example"],
-   [140,2,"Failure modes"],
-   [149,2,"Choosing"]
+   [61,2,"The cursor"],
+   [80,2,"Typing and scroll"],
+   [93,2,"Zoom and framing"],
+   [105,2,"Moves between screens"],
+   [116,2,"Notifications and toasts"],
+   [121,2,"Checks"],
+   [134,2,"Worked mini-example"],
+   [142,2,"Failure modes"],
+   [151,2,"Choosing"]
   ]},
   {"file":
    "keying-and-roto.md",
@@ -687,21 +687,21 @@
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"5e595262f7",
+   "hash":"1c470eb8a5",
    "tags":[
    "film","frame","shots","page","generated","scroll","text","product"
   ],"sections":[
    [1,1,"Repository patterns: generated film looks, scroll sites…"],
    [13,2,"1. The ten looks and how to adapt one"],
-   [44,2,"2. Shot map and the meaning test"],
-   [60,2,"3. Review against the brief"],
-   [79,2,"4. Fast versus smooth, storyboard sheet, code motion"],
-   [98,2,"5. Scroll-driven pages"],
-   [147,2,"6. One technique per page"],
-   [163,2,"7. Gated film production"],
-   [193,2,"8. Ad craft notes from prompt packs"],
-   [208,2,"What to leave"],
-   [219,2,"Choosing"]
+   [45,2,"2. Shot map and the meaning test"],
+   [61,2,"3. Review against the brief"],
+   [80,2,"4. Fast versus smooth, storyboard sheet, code motion"],
+   [99,2,"5. Scroll-driven pages"],
+   [148,2,"6. One technique per page"],
+   [164,2,"7. Gated film production"],
+   [194,2,"8. Ad craft notes from prompt packs"],
+   [209,2,"What to leave"],
+   [220,2,"Choosing"]
   ]},
   {"file":
    "restraint.md",
@@ -1282,7 +1282,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"176e966ee0",
+   "hash":"bf862b56b1",
    "tags":[
    "frames","frame","junior","case","cent","senior","arabic","situation"
   ],"sections":[
@@ -1291,9 +1291,9 @@
    [34,2,"2. A logo reveal under a no-distortion rule"],
    [56,2,"3. A chart that wants to look dramatic"],
    [77,2,"4. A walkthrough capture with a secret in it"],
-   [100,2,"5. Steam over a cup"],
-   [117,2,"6. A bilingual title with Arabic leading"],
-   [141,2,"Choosing"]
+   [98,2,"5. Steam over a cup"],
+   [115,2,"6. A bilingual title with Arabic leading"],
+   [139,2,"Choosing"]
   ]}
  ]},
  {"dir":"catalogue","files":[
@@ -1560,42 +1560,42 @@
  {"dir":"library/styles","files":[
   {"file":
    "depth-and-material.md",
-   "hash":"8f3d35e6d0",
+   "hash":"29a8c5a9f7",
    "tags":[
    "judgment","s50001","blur","arabic","builds","product","faults","fits"
   ],"sections":[
    [1,1,"Styles: depth, material and light"],
-   [6,2,"Isometric miniature"],
-   [24,2,"Soft 3D product ident"],
-   [41,2,"Liquid motion"],
-   [57,2,"Soft gradient and frosted glass"],
-   [74,2,"Tilt-shift miniature"]
+   [10,2,"Isometric miniature"],
+   [28,2,"Soft 3D product ident"],
+   [45,2,"Liquid motion"],
+   [61,2,"Soft gradient and frosted glass"],
+   [78,2,"Tilt-shift miniature"]
   ]},
   {"file":
    "drawn-and-paper.md",
-   "hash":"d08cdc7c59",
+   "hash":"70f8a33676",
    "tags":[
-   "judgment","layers","arabic","paper","frames","grain","s50001","build"
+   "judgment","layers","frames","arabic","paper","draws","grain","s50001"
   ],"sections":[
    [1,1,"Styles: hand-drawn, paper and print"],
-   [6,2,"Line boil, frame by frame"],
-   [23,2,"Cut-paper collage"],
-   [42,2,"Marker and whiteboard explainer"],
-   [59,2,"Paper pop-up and cut layers"],
-   [78,2,"Risograph print"]
+   [10,2,"Line boil, frame by frame"],
+   [28,2,"Cut-paper collage"],
+   [47,2,"Marker and whiteboard explainer"],
+   [64,2,"Paper pop-up and cut layers"],
+   [83,2,"Risograph print"]
   ]},
   {"file":
    "flat-and-line.md",
-   "hash":"b2afdb003d",
+   "hash":"0b9e0911a2",
    "tags":[
-   "judgment","s50001","line","arabic","shape","build","colours","faults"
+   "judgment","s50001","line","arabic","shape","colour","draws","build"
   ],"sections":[
    [1,1,"Styles: flat, line and geometry"],
-   [7,2,"Flat vector"],
-   [26,2,"Line art, one continuous line"],
-   [45,2,"Shape morph"],
-   [61,2,"Geometric grid poster"],
-   [79,2,"Pictogram motion"]
+   [11,2,"Flat vector"],
+   [30,2,"Line art, one continuous line"],
+   [49,2,"Shape morph"],
+   [65,2,"Geometric grid poster"],
+   [83,2,"Pictogram motion"]
   ]},
   {"file":
    "index.md",
@@ -1611,29 +1611,29 @@
   ]},
   {"file":
    "information.md",
-   "hash":"4db8fbda7b",
+   "hash":"8044ab2fac",
    "tags":[
-   "judgment","labels","arabic","part","axis","build","draw","faults"
+   "judgment","labels","draws","arabic","part","axis","build","code"
   ],"sections":[
    [1,1,"Styles: information"],
-   [6,2,"Blueprint and teardown"],
-   [22,2,"Data story"],
-   [37,2,"Map explainer"]
+   [10,2,"Blueprint and teardown"],
+   [26,2,"Data story"],
+   [41,2,"Map explainer"]
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"afec3b86af",
+   "hash":"035282c63c",
    "tags":[
    "judgment","s50001","arabic","frames","line","build","fits","faults"
   ],"sections":[
    [1,1,"Styles: type, screens and eras"],
-   [6,2,"Reaction captions"],
-   [22,2,"Sticker explainer"],
-   [39,2,"Retro neon"],
-   [55,2,"Pixel art"],
-   [70,2,"Interface overlay"],
-   [87,2,"Dark keynote"],
-   [102,2,"Swiss type grid"]
+   [10,2,"Reaction captions"],
+   [26,2,"Sticker explainer"],
+   [43,2,"Retro neon"],
+   [60,2,"Pixel art"],
+   [75,2,"Interface overlay"],
+   [92,2,"Dark keynote"],
+   [107,2,"Swiss type grid"]
   ]}
  ]}
 ]}

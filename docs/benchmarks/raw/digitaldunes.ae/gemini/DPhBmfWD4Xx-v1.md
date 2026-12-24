@@ -30,7 +30,7 @@ Answer, unedited apart from line wrapping:
 - language_and_dialect: English
 - edit_pace: Very fast, beat-synced
 - cut_count_estimate: 35
-- call_to_action: Email (connect@thedigitalnuts.com) and Instagram handle
+- call_to_action: Email ([email]) and Instagram handle
   (digitaldunes.ae)
 - why_it_works: High-energy pacing and sleek monochrome branding grab attention,
   while rapid grids prove their portfolio

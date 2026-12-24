@@ -99,7 +99,7 @@ regulator governs [S67].
   first", "a plan explained before you decide".
 - Before-and-after: the standard's conditions include the same
   individual, same conditions, no editing software, a no-guarantee
-  statement and the risks in the same size type [S67]. Dubai's
+  statement and the risks in the same size type [S67].
   Our judgement: assume edited images can bring disciplinary action (a
   press report of such a warning, [S68], is not confirmed by us). Agency working
   rule for Sahaab [judgment]: before-and-after images are not used in

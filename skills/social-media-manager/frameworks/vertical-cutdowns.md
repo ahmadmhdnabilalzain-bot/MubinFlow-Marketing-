@@ -101,11 +101,11 @@ upload. Keep the recorded rate inside the range (see
    +faststart`; no pixel is touched [S39602]. If the file has
    B-frames this shifts the start by one gap (0.08 s on a 25 fps
    bench); re-encode once with `-bf 0` first, then re-mux.
-4. Rate under 23 or over 60: re-encode with `fps`. Repeat frames up
-   (15 to 30 repeats each frame) and drop frames down (120 to 60
-   drops every second); pick the nearest whole ratio inside 23 to 60.
+4. Rate under 23: true in-between frames (`minterpolate`) or refuse the
+   take; never repeated frames. Over 60: `fps` drops frames down (120 to
+   60 drops every second). Pick the nearest rate inside 23 to 60.
 5. Count frames after: 10 s at 30 fps is 300.
 
-Worked case: a 15 fps, 2 s clip. Step 4: `-vf fps=30`: bench read
-30 frames at 15 fps, 60 at 30 fps. A 120 fps clip of 2 s: 240 frames,
-`fps=60` gives 120.
+Worked case: a 15 fps, 2 s clip, draft preview only: `-vf fps=30`,
+bench read 30 frames at 15 fps, 60 at 30 fps; never delivered (5ai). A
+120 fps clip of 2 s: 240 frames, `fps=60` gives 120.

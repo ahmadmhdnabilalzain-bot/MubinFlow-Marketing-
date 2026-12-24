@@ -556,10 +556,10 @@ tools:
       *s61]}}}
   - type: custom
     name: message_send
-    description: Send an email or WhatsApp campaign of a signed email-campaign
-      plan to customers named by id. The host reads each one's consent and sends
-      to those who gave it; the release rules for sends apply. Only the CRM and
-      email specialist may.
+    description: "Refused: we sell no email or WhatsApp campaign, so nothing \
+      is sent. The only mail is the order service mail to the person who \
+      ordered, and the order flow sends it. Write advice for the client \
+      instead."
     input_schema: {type: object,properties:{client: *s51,key: *s48,campaign:
       *s8,channel:{type: string,enum:[email,whatsapp]},flow: *s42,audience:
       {minItems: 1,maxItems: 1000,type: array,items: *s51},subject: *s44,

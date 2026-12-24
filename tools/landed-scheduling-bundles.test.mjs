@@ -39,7 +39,8 @@ test('the scheduling playbook exists and the Router names it', () => {
 test('peak-time step and posting-only access are stated', () => {
   const play = flat(read(PLAY));
   assert.match(play, /peak-time method/);
-  assert.match(play, /four weeks of (its|the account's) own insights/);
+  // 4wm: own best hours start at 40 posts, no longer at four weeks
+  assert.match(play, /from 40 posts of the account's own insights/);
   assert.match(play, /own best hours/);
   assert.match(play, /recheck monthly/);
   assert.match(play, /gulf standard time/);

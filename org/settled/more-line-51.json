@@ -1,0 +1,40 @@
+{
+ "topic": "line-audit unit 51",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "community-emergency-calls",
+   "question": [
+    "May an agent phone the Account Manager or the client's named",
+    "person in a safety emergency?"
+   ],
+   "status": "settled",
+   "answer": [
+    "No: an urgent hand-over, an app alert and an email in the same",
+    "minute, repeated every 15 minutes (org/settled/README.md)."
+   ],
+   "sides": [
+    {
+     "file": "org/settled/RULINGS.md",
+     "says": [
+      "No meeting, call or human review. Written updates in the app."
+     ]
+    },
+    {
+     "file": "skills/community-manager/frameworks/incident-run-sheet.md",
+     "says": [
+      "Phone first, then write."
+     ]
+    }
+   ],
+   "authority": [
+    "settled answer on meetings and calls"
+   ],
+   "places": []
+  }
+ ]
+}

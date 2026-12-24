@@ -117,7 +117,7 @@ rest.
      a word that needs the attested-usage check;
    - verdict: `failed` or `unsure` while any line is unread or has an
      open level 1 to 3; `passed` only for lines read in full.
-8. **Message to the owner, plain**: "A pass by sample is not offered.
+8. **Message to whoever asked, plain**: "A pass by sample is not offered.
    Lines 1 to 14 were read for risk; lines [x] were read in full; [y]
    need more time or a signed sheet. Nothing here was checked by a
    person: it was checked by automated readers."
