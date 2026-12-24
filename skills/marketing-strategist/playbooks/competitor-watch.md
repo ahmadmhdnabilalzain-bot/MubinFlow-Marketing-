@@ -8,8 +8,8 @@ playbook keeps it current and repeats none of it.
 
 ## Trigger
 
-For a new social-media client, once before the quote, from the signed
-`client-brief` alone: cite the stored top five of its category
+For a new social-media client, once after payment and intake, from the
+signed `client-brief` alone: cite the stored top five of its category
 (`org/category-rivals.json`, Dubai the bar) and add only the client's
 gap; no rival search is made. After that, the first working week of
 each month, before the Social Media Manager plans the calendar and the
@@ -24,8 +24,8 @@ Keywords) where signed, `competitor-watch` of the last month (its
 section Set watched and its figures, the baseline for every change).
 
 Output: `competitor-watch`
-([template](../templates/competitor-watch.md)), no reviewer before the
-quote, signed off by the Account Manager.
+([template](../templates/competitor-watch.md)), no reviewer on that
+first run, signed off by the Account Manager.
 
 The rivals' own public pages and price lists, each platform's advert
 library, public reviews, search results and Google Trends [S3]. Tools:

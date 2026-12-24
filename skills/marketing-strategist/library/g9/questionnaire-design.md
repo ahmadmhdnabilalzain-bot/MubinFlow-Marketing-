@@ -7,7 +7,7 @@ Verified: 2026-12-14 (Pew Research Center's survey-writing guide read
 that day [S18301]).
 
 Decision rule: one idea per question, neutral words, balanced answers,
-pilot with five people in each language before launch.
+pilot with five people in each language before launch (client runs it).
 
 ## Writing rules
 
@@ -41,9 +41,9 @@ pilot with five people in each language before launch.
 
 1. Write in Modern Standard Arabic with plain, short sentences; do not
    write in spoken forms, which vary between communities.
-2. Translate by two people: one translates, one translates back, and
-   the editor settles differences with the strategist. Use the
-   Arabic editor agent for review.
+2. One agent translates, a second translates back blind, and the Arabic
+   editor settles differences with the strategist. No step waits for a
+   person.
 3. Right-to-left layout: check scale direction, numerals (state the
    numeral style once, use it throughout), and that each option stays
    on one line on a phone.
@@ -61,8 +61,8 @@ releases (see the pack's Acting alone).
 1. **Frozen pair.** The English and Arabic forms are frozen with version
    and date; each question has an id in both. Done when no later edit
    is possible without a new version.
-2. **Independent back-translation.** A reader who has not seen the
-   English translates the Arabic back; differences are listed by
+2. **Independent back-translation.** A second agent that has not seen
+   the English translates the Arabic back; differences are listed by
    meaning unit: number, negation, scale words, time frame, quantifier
    ([back-translation](
    ../../../arabic-editor/library/m1/back-translation.md)). Done when
@@ -73,7 +73,7 @@ releases (see the pack's Acting alone).
 4. **Digits and direction.** One digit family, answer options on one
    line on a phone, right-to-left preview of every screen. Done when
    screenshots from a phone are on file.
-5. **Cognitive pretest in Arabic.** Five people in the Arabic version
+5. **Cognitive pretest in Arabic** (client runs it). Five people in it
    say each question in their own words [S6426]. Done when no question
    is read two ways by two people, or it is reworded and re-tested.
 6. **Same logic both languages.** Skips and quotas give the same path;
@@ -84,9 +84,8 @@ Fail rule: a failed check holds the release; the form is not "nearly
 ready". Worked: the Arabic reads "كثيراً" for "somewhat" at the scale's
 fourth step, a back-translation shows "very"; fixed, retested, then
 released.
-Not read today: a primary source for the translation method (the WHO
-and survey-research translation guides were unreachable); the gate
-stands on the pack's own back-translation and pretest files.
+The translation method is our own judgement: it rests on the pack's
+back-translation and pretest files [judgment].
 
 ## Tools
 

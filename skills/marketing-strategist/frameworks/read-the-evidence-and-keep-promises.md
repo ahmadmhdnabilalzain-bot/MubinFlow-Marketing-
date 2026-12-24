@@ -73,6 +73,6 @@ night replies, an on-call) is a cost.
    not known: asked of the Account Manager", never a figure.
 3. Write the three choices: fund it; narrow the promise (Monday
    confirmation with a stated cut-off); drop it.
-4. Raise a change request through the Account Manager: scope, hours,
-   cost line, start, review date. Until signed, the roadmap carries no
-   weekend promise and no public claim of one.
+4. We take no change orders: added paid work is a new order, paid
+   first; a duty of the client's stays theirs. Until then the roadmap
+   carries no weekend promise and no public claim of one.

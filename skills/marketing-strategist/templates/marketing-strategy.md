@@ -102,8 +102,8 @@ bridge per scenario. At most three objectives.
 - First five tests table: Test | Hypothesis | Metric | Stop date.
 
 ## Reporting rhythm
-- Weekly check day, fortnightly client update, day-45 and day-90
-  review dates, and who decides what.
+- Weekly check day (internal), the client report once per period
+  (ads: monthly), day-45 and day-90 review dates, who decides what.
 
 ## Open items
 | Item | Owner | Due |

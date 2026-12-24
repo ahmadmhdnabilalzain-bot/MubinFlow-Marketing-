@@ -53,19 +53,18 @@ A package of N pieces for a period, split by goal [judgment]:
 Low budget tick: trim reels first. Say the total adds to N.
 
 ## Media source
-Each piece takes one source (intake rule): the client's own, AI-made
-from their material, or a shoot. Pick per piece: a hero piece with the
-real venue or product needs the client's own (if it passes) or a
-shoot; a menu list or an offer card can be AI-made. A shoot goes
-first in the calendar. A reshoot is never in a counted round.
+Each piece takes one source: the client's own, or AI-made from their
+material. A hero piece with the real venue or product starts from the
+client's own photo (if it passes), with the scene generated round it; a
+menu list or an offer card can be AI-made. We sell no shoots until
+talent signs up.
 
 ## Calendar
-A shoot is booked before the first piece that needs it, so order the
-calendar to hold the opening or offer date. A product set puts the 360
+Ask for the client's photos before the first piece that needs them, and
+order the calendar to hold the opening or offer date. A product set puts the 360
 video on the hero items: the best sellers and the highest priced.
-A service with no set price (voice-over, stylist, drone): hand the
-costing desk its spec; it prices it, you never do, and the plan waits
-if the price cannot be read.
+A need we do not sell (shoot, stylist, drone, outside voice artist):
+say so and plan without it; never price it yourself.
 
 ## The one line
 "I chose [platforms] with [formats], because [customer behaviour];

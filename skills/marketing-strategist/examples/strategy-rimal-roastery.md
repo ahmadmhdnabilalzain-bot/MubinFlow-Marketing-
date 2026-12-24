@@ -1,5 +1,8 @@
 # Marketing strategy (`marketing-strategy`)
 
+Note: email and WhatsApp sends are the client's own task (not sold);
+creator work is not sold until talent signs up.
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-06
 - Author: `marketing-strategist`
@@ -34,7 +37,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 
 | Action | Owner | Date |
 | --- | --- | --- |
-| Klaviyo flows to consented contacts | `crm-email-specialist` | 2027-01-08 |
+| Email flows to consented list (client's) | `client` | 2027-01-08 |
 | Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
 | Gift-box landing page | `cro-specialist` | 2027-02-05 |
@@ -140,7 +143,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | TikTok | Reach | Brewers | Reason 2 | CAC | 5,000 | `ppc-specialist` |
 |Search, Shopping|Capture|Brewers|Promise|CAC|8,000|`ppc-specialist`|
 |Creator boosts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
-|Email, WhatsApp|Retain|Customers|CTA, return|Reorder|0|`crm-email-specialist`|
+|Email, WhatsApp|Retain|Customers|CTA, return|Reorder|0|`client`|
 
   Rows sum to AED 35,000 a month, the total monthly budget (email
   platform AED 2,500 is non-media).
@@ -249,7 +252,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
   baseline, which this budget will not buy.
 
 ## Reporting rhythm
-- Weekly check Monday; client update every second Thursday with Layla;
+- Weekly check Monday; written report to Layla once per period;
   day-45 review 2027-02-05 and day-90 review 2027-03-26, decided by the
   Account Manager with Layla.
 
@@ -258,7 +261,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | --- | --- | --- |
 | Reconcile platform sales to Shopify | `marketing-analyst` | 2027-01-15 |
 | Test fulfilment above 12,000 orders | Omar, operations | 2027-01-15 |
-| Confirm consent for 6,100 addresses | `crm-email-specialist` | 2026-12-20 |
+| Confirm consent for 6,100 addresses | `client` | 2026-12-20 |
 | Stop rule: cost above AED 71.80 | `performance-lead` | 2027-01-15 |
 | Cap promotions at three a year | Layla, founder | 2027-01-15 |
 
@@ -273,6 +276,6 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `seo-specialist` | Arabic and English product pages | 2026-12-21 |
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
 | `cro-specialist` | Gift-box landing page | 2026-12-21 |
-| `crm-email-specialist` | Four flows to consented contacts | 2026-12-21 |
+| `crm-email-specialist` | Advice only: flows are client's | 2026-12-21 |
 | `community-manager` | Voice and boundaries for replies | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

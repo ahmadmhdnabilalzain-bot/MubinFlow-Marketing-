@@ -39,8 +39,8 @@ Alert when any one signal trips; escalate on two.
   minutes.
 - Level 2, crisis: two signals, or a safety, health, legal or religious
   claim, or a regulator or media account involved. Tell the account
-  manager and the client contact at once; pause scheduled posts
-  until the client decides.
+  manager at once; the client gets a written alert (app and email);
+  pause scheduled posts until the client decides.
 - Level 3, major: sustained for 6 hours, or press coverage. The
   managing director is told; the client owns every public statement.
 
@@ -58,13 +58,13 @@ Before escalating, read 50 posts and answer, with links:
 3. Who started it, and who is amplifying? See
    [reading results](reading-results.md).
 4. Is it a coordinated burst of near-identical posts?
-5. Is the language Arabic, English or mixed? Staff who read the language
-   must read the posts; machine translation misses sarcasm [S18].
+5. Is the language Arabic, English or mixed? The Arabic reader agents
+   read the Arabic posts; machine translation misses sarcasm [S18].
 
 ## 5. Time zones and hours
 
-Alerts run 24 hours; staffing does not. Set a night rule: level 2 pages
-the on-call person; level 0 and 1 wait for the morning shift
+Alerts run 24 hours; staffing does not. Set a night rule: level 2 sends
+the written alert at once; level 0 and 1 wait for the morning shift
 [judgment]. Weekend and Ramadan evening peaks are normal for many
 sectors; keep separate baselines for them.
 
@@ -74,8 +74,8 @@ Daleel Home Care, Abu Dhabi. Baseline: 12 mentions an hour. At 21:00 a
 video of a flooded flat tagged with the brand gets 60 mentions in an
 hour (5 times) and 38 of 55 labelled posts are negative; a news account
 with 400,000 followers quotes it. Three signals trip: level 2. The
-community manager pauses scheduled posts, the account manager calls the
-client, and the copywriter drafts the reply for the client's release.
+community manager pauses scheduled posts, the account manager writes to
+the client, and the copywriter drafts the reply for the client's release.
 Cause found by 21:40: a
 technician's visit three days ago; the client confirms and prepares a
 fix. A tool that missed a third of negatives would have shown 25 of
@@ -99,9 +99,9 @@ fix. A tool that missed a third of negatives would have shown 25 of
 - A sector with claim risk (clinic, bank, food safety): the voice
   signal and the level 2 rule for credible claims. Not a volume rule
   alone.
-- A client with no night staff: level 2 pages one named on-call
-  person who can reach the client; levels 0 and 1 wait. Not a
-  rota nobody owns.
+- A client with no night staff: level 2 sends the written alert to
+  their named contact; levels 0 and 1 wait. Not a rota nobody
+  owns.
 - A tool with its own spike alert: use it as a second signal after
   reading how it defines a spike. Not as the only alert.
 

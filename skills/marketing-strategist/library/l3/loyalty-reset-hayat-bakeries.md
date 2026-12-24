@@ -1,5 +1,7 @@
 # Example: Hayat Bakeries rebuilds its points card
 
+Advice only: not a service we sell.
+
 Invented business: Hayat Bakeries, six shops in Sharjah and Dubai.
 Invented figures; none are market data.
 
