@@ -823,8 +823,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2822,
-   "bytes": 15638350
+   "files": 2826,
+   "bytes": 15664925
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "36d3f93602f0d14e",
+   "61d5a0c94dfc6044",
    "rules",
-   301575
+   302329
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "01c9aabc86e1dd2b",
+     "04a3e2dc3d668e9c",
      "order-steps",
      32033
     ]
@@ -11752,10 +11752,38 @@
     ],
     "app-design.md": [
      "App design language",
-     "The look and feel of the MubinFlow - Marketing...",
-     "313f042eda878579",
+     "This is the present look. New work follows `app...",
+     "941476544055280d",
      "studies",
-     4145
+     4245
+    ],
+    "app-look-2.md": [
+     "The app's new look, part 2: pictures, films and...",
+     "The owner's words: `app-look-owner-2.md` (`LEDG...",
+     "e163526b61df20b3",
+     "studies",
+     3531
+    ],
+    "app-look-owner-2.md": [
+     "What the owner asks of the app's pictures, film...",
+     "The owner's second message of 24 December 2026...",
+     "47ef4c279762af98",
+     "studies",
+     6734
+    ],
+    "app-look-owner.md": [
+     "What the owner asks of the app's look and feel",
+     "The owner's message of 24 December 2026, whole;...",
+     "d34ed0de05100044",
+     "studies",
+     11431
+    ],
+    "app-look.md": [
+     "The app's new look: how the owner's list is used",
+     "The owner's words stand whole in `app-look-owne...",
+     "2ffa53a3123e6ee8",
+     "studies",
+     4779
     ],
     "automated-review.md": [
      "Automated review: the checks that replace a person",

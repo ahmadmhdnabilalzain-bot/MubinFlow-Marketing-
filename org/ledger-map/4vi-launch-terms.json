@@ -1728,5 +1728,14 @@
    "docs/standards/app-look.md"
   ],
   "why": "the standard is filed; the first page is being made to it"
+ },
+ {
+  "id": "5ch",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/standards/app-look-2.md"
+  ],
+  "why": "the standard is filed; the first page is being made to it"
  }
 ]

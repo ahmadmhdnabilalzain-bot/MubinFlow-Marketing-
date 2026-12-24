@@ -5223,6 +5223,13 @@
    "segment": "rules"
   },
   {
+   "match": "docs/standards/app-look",
+   "services": [
+    "website"
+   ],
+   "segment": "studies"
+  },
+  {
    "match": "docs/standards/app-design",
    "services": [
     "website"

@@ -30570,6 +30570,52 @@
    "kinds": "all"
   },
   {
+   "id": "L-5cg",
+   "source": {
+    "ledger": "5cg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"these stuff need to be considered in the app\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ch",
+   "source": {
+    "ledger": "5ch",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, with a second list, on how pictures and films load, ",
+    "open, play, compare and are approved, kept whole in ",
+    "`docs/standards/app-look-owner-2.md`: \"these too\". Rule: ",
+    "the app's new look is held to it as to the first list ",
+    "(5cg), as set out"
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

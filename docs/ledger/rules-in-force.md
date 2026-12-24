@@ -2758,3 +2758,8 @@ replaced is left out. The full entry is in LEDGER.md
   later, as its own job; until then its present look is no example for any work,
   no other page is restyled, and the one new home page made for the website is
   the first proposal of the new look. Website screens are retaken after it.
+- 5cg: the new look of the app is built and judged by that list, point by point,
+  as `docs/standards/app-look.md` sets it out; a point that is left out is named
+  with its reason. The new client home is the first page held to it.
+- 5ch: the app's new look is held to it as to the first list (5cg), as set out
+  in `docs/standards/app-look-2.md`.

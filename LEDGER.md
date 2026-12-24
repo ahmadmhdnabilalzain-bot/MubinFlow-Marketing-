@@ -5338,3 +5338,8 @@ The owner's words are in
   point by point, as `docs/standards/app-look.md` sets it out; a point that
   is left out is named with its reason. The new client home is the first
   page held to it.
+- **5ch** (2026-12-24) Owner, with a second list, on how pictures and films
+  load, open, play, compare and are approved, kept whole in
+  `docs/standards/app-look-owner-2.md`: "these too". Rule: the app's new
+  look is held to it as to the first list (5cg), as set out in
+  `docs/standards/app-look-2.md`.
