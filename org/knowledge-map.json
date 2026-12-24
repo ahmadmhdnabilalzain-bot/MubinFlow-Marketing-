@@ -7485,7 +7485,13 @@
     "skills/design-foundations/interface/navigation-car",
     "ds-tables.md"
    ],
-   "services": "all",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
    "byName": true
   },
   {
