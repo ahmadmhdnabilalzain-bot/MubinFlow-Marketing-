@@ -2,10 +2,13 @@ Lane web-1: web-developer pack without library/.
 Each file: path under skills/web-developer, read whole or not, mended
 lines (added/removed against the base branch) or no change.
 owner-terms.md is generated and was not edited.
+Live check: touch-emulated Pixel 7 (Chromium), each starter's own CSS on
+its own header markup: every tapped element measured 44x44 or larger
+(.mark 68x44). Full starter builds were not run: packages not installed.
 Files: 581; read whole: 490; not read (binary, lock, model): 91.
 
 [.]
-  SKILL.md | whole | mended +2 -2
+  SKILL.md | whole | mended +4 -4
 [checklists]
   anti-patterns-2.md | whole | no change
   anti-patterns.md | whole | no change
@@ -29,7 +32,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
 [frameworks]
   3d-asset-rules.md | whole | mended +9 -5
   ab-test-hooks.md | whole | mended +2 -2
-  accessibility-aa.md | whole | mended +10 -11
+  accessibility-aa.md | whole | mended +11 -11
   accessible-design.md | whole | mended +8 -7
   ai-assisted-design.md | whole | mended +6 -5
   auto-fix-limits.md | whole | mended +3 -2
@@ -37,11 +40,11 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   award-teardown-b.md | whole | no change
   award-teardown-c.md | whole | mended +3 -2
   award-techniques.md | whole | mended +14 -11
-  brand-and-art-direction.md | whole | mended +8 -7
+  brand-and-art-direction.md | whole | mended +10 -8
   brand-design-references.md | whole | no change
   build-choice.md | whole | mended +5 -3
   colour-modes-and-status.md | whole | no change
-  colour-tokens-oklch.md | whole | mended +3 -2
+  colour-tokens-oklch.md | whole | mended +5 -4
   consent-and-data-layer.md | whole | mended +8 -8
   consent-and-trust-design.md | whole | no change
   cro-page-design.md | whole | mended +7 -4
@@ -62,7 +65,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   page-patterns-from-teardown.md | whole | no change
   performance-budget.md | whole | mended +8 -5
   platform-limits.md | whole | no change
-  premium-brand-sites.md | whole | mended +3 -4
+  premium-brand-sites.md | whole | mended +14 -15
   prerender-and-passkeys.md | whole | mended +3 -0
   responsive-layout.md | whole | mended +10 -6
   scene-craft-techniques.md | whole | mended +9 -6
@@ -83,7 +86,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   assess-client-site.md | whole | no change
   automated-ux-checks.md | whole | mended +5 -4
   bilingual-rtl-pages.md | whole | mended +5 -4
-  brief-to-build.md | whole | no change
+  brief-to-build.md | whole | mended +2 -2
   core-web-vitals.md | whole | mended +3 -2
   design-to-dev-handoff.md | whole | mended +4 -3
   domains-dns-hosting.md | whole | mended +2 -3
@@ -91,7 +94,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   first-screen-category-leader.md | whole | no change
   forms-crm-whatsapp.md | whole | no change
   handover-notes.md | whole | mended +1 -1
-  hero-first.md | whole | no change
+  hero-first.md | whole | mended +3 -2
   host-and-domain-setup.md | whole | no change
   integrations-more.md | whole | mended +4 -3
   integrations.md | whole | no change
@@ -460,7 +463,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   router.js | whole | no change
   scene.js | whole | no change
   smooth.js | whole | no change
-  style.css | whole | mended +2 -2
+  style.css | whole | mended +7 -2
   tier.js | whole | no change
   world.js | whole | no change
 [templates/cap-transitions-starter]
@@ -495,7 +498,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   vite.config.js | whole | no change
 [templates/hero-glass-starter]
   LICENCE.md | whole | no change
-  README.md | whole | no change
+  README.md | whole | mended +2 -2
   index.html | whole | no change
   package-lock.json | generated or model data: not read | no change
   package.json | whole | no change
@@ -511,7 +514,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   clock.js | whole | no change
   copy.js | whole | no change
   glyph.js | whole | no change
-  hero.css | whole | mended +2 -2
+  hero.css | whole | mended +7 -2
   magnet.js | whole | no change
   main.jsx | whole | no change
   noon.json | whole | no change
@@ -536,7 +539,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   shader.js | whole | no change
   slot.js | whole | no change
   slots.json | whole | no change
-  style.css | whole | mended +1 -1
+  style.css | whole | mended +6 -1
 [templates/imagery-starter]
   vite.config.js | whole | no change
 [templates/kinetic-starter]
@@ -553,7 +556,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
 [templates/kinetic-starter/public]
   grain.svg | whole | no change
 [templates/kinetic-starter/src/css]
-  base.css | whole | mended +1 -1
+  base.css | whole | mended +6 -1
   fonts.css | whole | no change
   sections.css | whole | no change
   wall.css | whole | no change
@@ -593,7 +596,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   route-mid-375.jpg | not text (binary asset): not read | no change
   team-hover-1440.jpg | not text (binary asset): not read | no change
 [templates/micro-starter/src]
-  base.css | whole | mended +1 -1
+  base.css | whole | mended +6 -1
   brief.ts | whole | no change
   button.ts | whole | no change
   controls.css | whole | no change
@@ -606,7 +609,7 @@ Files: 581; read whole: 490; not read (binary, lock, model): 91.
   light.ts | whole | no change
   main.ts | whole | no change
   motion.ts | whole | no change
-  page.css | whole | mended +1 -1
+  page.css | whole | mended +6 -1
   submit.ts | whole | no change
   team-view.ts | whole | no change
   team.ts | whole | no change
