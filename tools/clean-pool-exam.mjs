@@ -63,7 +63,7 @@ export function mark(piece, named, { allow = [], tags = null } = {}) {
   const wrong = [...new Set(named.filter((id) => !ok.has(id)))];
   let verdict = caught.length ? 'caught' : 'missed';
   // rejected work is caught when anything at all stops it
-  if (piece.stop && !all.length) {
+  if (piece.stop) {
     return { id: piece.id, verdict: named.length ? 'caught' : 'missed',
       caught, missed, wrong };
   }

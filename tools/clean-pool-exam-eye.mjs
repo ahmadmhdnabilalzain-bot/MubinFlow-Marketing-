@@ -5,7 +5,8 @@
 // block's tree, which holds no answers, under neutral picture names.
 //
 //   node tools/clean-pool-exam-eye.mjs --block <tree> --pictures <dir>
-//     --out named.json [--only r01,m01] [--extra dir]
+//     --out named.json --beside <dir> [--only r01,m01] [--extra dir]
+//     [--budget 10]   (beside: <dir>/<id>/ two case pictures, another site)
 //
 // Then mark: node tools/clean-pool-exam.mjs --named named.json
 import { execFileSync } from 'node:child_process';
@@ -83,20 +84,25 @@ export async function picturesOf(piece, { dir, browser }) {
 }
 
 /** Asks for each piece not yet in `out`, writing after every one. */
-export async function runEye(pieces, review, out, give) {
+export async function runEye(pieces, review, out, give, budget = Infinity) {
   const read = () => (fs.existsSync(out)
     ? JSON.parse(fs.readFileSync(out, 'utf8')) : {});
+  let spent = 0;
   for (const p of pieces.filter((x) => !read()[x.id])) {
-    const r = await review(await give(p));
+    if (spent >= budget) throw new Error(`budget reached: ${spent} usd`);
+    const r = await review(await give(p), p);
+    spent += r.costUsd;
     if (!r.lines) throw new Error(`${p.id}: ${r.faults.join('; ')}`);
-    const named = r.broken.map((b) => b.id);
+    const named = [...r.broken.map((b) => b.id),
+      ...r.whole?.below ? ['WHOLE'] : []];
     fs.writeFileSync(out, `${JSON.stringify({ ...read(), [p.id]: named },
       null, 1)}\n`);
     // the places, to read the answers by; never pushed for a master
     fs.appendFileSync(`${out}.where`, `${JSON.stringify({ id: p.id,
-      broken: r.broken.map((b) => `${b.id} ${b.where}`) })}\n`);
+      broken: r.broken.map((b) => `${b.id} ${b.where}`), faults: r.faults,
+      remarks: r.remarks, readers: r.whole?.readers })}\n`);
     console.log(`${p.id} calls ${r.calls} usd ${r.costUsd.toFixed(2)}`
-      + ` named ${named.join(',') || 'none'}`);
+      + ` of ${spent.toFixed(2)} named ${named.join(',') || 'none'}`);
   }
 }
 
@@ -106,10 +112,13 @@ async function main(argv) {
     return i < 0 ? null : argv[i + 1];
   };
   const [block, dir, out] = ['block', 'pictures', 'out'].map(opt);
-  if (!block || !dir || !out) throw new Error('--block --pictures --out');
+  const beside = opt('beside');
+  if (!block || !dir || !out || !beside) {
+    throw new Error('--block --pictures --out --beside');
+  }
   const lib = (f) => import(pathToFileURL(path.resolve(block,
     'tools/lib', f)).href);
-  const { eyeReview } = await lib('cheap-look/eye.mjs');
+  const { judgeEye, caseSheetPictures } = await lib('cheap-look/judge.mjs');
   const { claudeAsk } = await lib('claude-ask.mjs');
   const { withUsage } = await lib('usage.mjs');
   const { cardOrder } = await lib('card-steps-testkit.mjs');
@@ -123,9 +132,11 @@ async function main(argv) {
   const ctx = { job: 'INT-cheap-look-exam', step: 'eye', service: 'website',
     role: 'creative-director', root: ROOT };
   try {
-    await runEye(pieces, (pictures) => withUsage(ctx, () => eyeReview(
-      { ask: claudeAsk, pictures, kind: 'concept' })), path.resolve(out),
-    (p) => picturesOf(p, { dir, browser }));
+    await runEye(pieces, (pictures, p) => withUsage(ctx, () => judgeEye(
+      { ask: claudeAsk, pictures, kind: 'concept',
+        sheetPictures: caseSheetPictures(path.join(beside, p.id)) })),
+    path.resolve(out), (p) => picturesOf(p, { dir, browser }),
+    Number(opt('budget') ?? 10));
   } finally { await browser.close(); }
 }
 
