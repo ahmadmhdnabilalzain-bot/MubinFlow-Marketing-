@@ -77,7 +77,7 @@ body {
 .link:hover .label::after, .link:focus-visible .label::after {
   transform: scaleX(1);
 }
-.link:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+.link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .cta { padding-inline: .1rem; }
 .cta .label::after { transform: scaleX(1); opacity: .45; }
 .cta:hover .label::after { opacity: 1; }
