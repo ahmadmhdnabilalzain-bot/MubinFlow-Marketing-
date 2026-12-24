@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
@@ -191,6 +192,7 @@ export async function genFilmPorts(o) {
   };
   return {
     parts: partsPorts(o),
+    ...titlePorts(),
     animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
       { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),

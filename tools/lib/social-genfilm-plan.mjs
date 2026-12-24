@@ -12,6 +12,7 @@ import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
 import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
+import { titleFaults } from './social-genfilm-title.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { assemblyFaults } from './social-genfilm-assemble.mjs';
 import { overLong } from './client-bounds.mjs';
@@ -101,7 +102,7 @@ export function filmRefusal(film) {
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),
-    ...assemblyFaults(film));
+    ...assemblyFaults(film), ...titleFaults(film));
   if (film.dub !== undefined) out.push(DUB_REFUSED);
   const plan = out.length ? null : planShots(film);
   if (plan && plan.total > LIMITS.totalSeconds) out.push('the film is '

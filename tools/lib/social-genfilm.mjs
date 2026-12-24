@@ -15,6 +15,7 @@ import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
 import { expandFilm, longRecord, shotsApproved, spendRefusal }
   from './social-genfilm-long.mjs';
 import { shapeOf, shapeOfFilm } from './social-genfilm-shape.mjs';
+import { laidTitle, readyTitle } from './social-genfilm-title.mjs';
 import { faceGate, faceRef } from './social-genfilm-face.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
@@ -244,6 +245,7 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
     ...(extension ? { extension } : {}), ...r.rate,
+    ...(r.title ? { title: r.title } : {}),
     ...await longRecord(film, cut),
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
@@ -253,6 +255,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   // price is recorded on the piece, never a stop (4ys)
   const over = spendRefusal(film);
   if (over.length) throw new Error(over.join('; '));
+  await readyTitle({ film, d, seconds: planShots(film).total });
   const looked = anchorsOf(await looksOf({ plan: planShots(film), d }));
   const plan = bindShots({ list, dir, plan: { ...looked, shots: looked
     .shots.map((s) => ({ ...s, ...models[s.id] })) } });
@@ -281,6 +284,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
     d });
   await d.join(files, out, film.shape);
+  const title = await laidTitle({ film, out, dir, d });
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
     : bed && film.score
       ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
@@ -290,5 +294,5 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,
-    animatic, checks, sound, rate }, film, cut, id, dir, out, d });
+    animatic, checks, sound, rate, title }, film, cut, id, dir, out, d });
 }
