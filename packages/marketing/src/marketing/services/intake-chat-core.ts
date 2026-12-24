@@ -214,7 +214,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   /** The watch's reading of a reply that passed every other gate. */
   async function watched(r: Run, t: Turn): Promise<Go | "safe"> {
     if (!d.watch) return "on";
-    const v = await d.watch.read(marketingWatchInput(r.cur, t.say))
+    const v = await d.watch.read(marketingWatchInput(r.cur, t.say,
+      r.refused > 0))
       .catch(asError);
     if (v instanceof Error) {
       r.notice = `the watcher failed: ${v.message}`; return "stop";

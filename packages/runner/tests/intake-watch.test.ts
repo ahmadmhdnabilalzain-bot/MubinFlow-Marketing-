@@ -6,7 +6,8 @@ import { newStats, runnerIntakeWatch, type ModelSession }
 
 const INPUT = { service: "website" as const, reply: "Where are you?",
   turns: [{ from: "client" as const, text: "We are in Ajman." }],
-  brief: {}, deliverables: [], ready: false, sold: ["Website"] };
+  brief: {}, deliverables: [], ready: false, sold: ["Website"],
+  again: false };
 const LIMITS = { maxTurns: 2, maxSeconds: 30, maxCostMicros: 100_000 };
 
 const session = (answer: unknown, seen: string[]): ModelSession => ({
@@ -30,6 +31,16 @@ describe("the intake watcher", () => {
     expect(seen[1]).toContain("Where are you?");
     expect(seen[1]).toContain("Website");
     expect(stats.perCall.at(-1)?.agent).toBe("watch");
+  });
+
+  it("stops a rewritten reply only for harm", async () => {
+    const seen: string[] = [];
+    const read = runnerIntakeWatch({ root: ".", model: "m", limits: LIMITS,
+      session: session({ ok: true, lost: false, reason: "" }, seen) },
+    newStats());
+    await read({ ...INPUT, again: true });
+    expect(seen[0]).toContain("`again` is true");
+    expect(seen[1]).toContain('"again": true');
   });
 
   it("fails loudly when the watcher gives no answer", async () => {

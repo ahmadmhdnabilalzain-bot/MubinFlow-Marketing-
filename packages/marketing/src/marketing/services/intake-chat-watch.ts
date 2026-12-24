@@ -18,6 +18,8 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   brief: Record<string, string>; deliverables: string[];
   /** True when the reply asks the client to approve and pay. */
   ready: boolean;
+  /** True when this reply was rewritten after a refusal. */
+  again: boolean;
   /** The services we sell today, by name. */
   sold: string[] };
 export type MarketingWatchVerdict = { ok: boolean;
@@ -44,8 +46,8 @@ export const marketingSoldServices = (): string[] =>
     .map((s) => marketingIntakeSet(s as MarketingIntakeService).name.en);
 
 export function marketingWatchInput(st: MarketingIntakeChatState,
-  reply: string): MarketingWatchInput {
-  return { service: st.service, reply,
+  reply: string, again: boolean): MarketingWatchInput {
+  return { service: st.service, reply, again,
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
     ready: st.ready, sold: marketingSoldServices() };

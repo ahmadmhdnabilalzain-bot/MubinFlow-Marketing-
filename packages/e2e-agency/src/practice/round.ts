@@ -110,6 +110,8 @@ async function inTurns<T, R>(items: T[], at: number,
 }
 
 const t0 = Date.now();
+// the sources the round ran on, not those on disk when it ends
+const fingerprint = interviewFingerprint(ROOT);
 const list = await clients(Number(a.n));
 const done = await inTurns(list, Number(a.parallel), one);
 const results = done.flatMap((d, i) => {
@@ -128,8 +130,8 @@ for (const c of results.flatMap((r) => r.spend.interview)) {
 }
 const round = { label: a.label, at: new Date().toISOString(),
   model: INTERVIEW_MODEL, watched: a.watch,
-  fingerprint: interviewFingerprint(ROOT), seconds: Math.round((Date.now()
-    - t0) / 1000), total, results };
+  fingerprint, seconds: Math.round((Date.now() - t0) / 1000), total,
+  results };
 save(path.join(DIR, "round.json"), round);
 // the public record holds the scores, not what the judges found
 const scores = { ...round, results: results.map((r) => ({

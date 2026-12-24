@@ -28,6 +28,11 @@ export const INTAKE_WATCH_RULES = [
   + "question and no word on price.",
   "Do not refuse for style, for length, for a question asked in another "
   + "order, or for confirming in one line what is already known.",
+  "When `again` is true, this reply was rewritten after a refusal, and "
+  + "refusing it ends the sale: refuse it only if sending it would do "
+  + "harm (promises what we do not sell or cannot give, breaks a rule, "
+  + "states a price, contradicts the client, or invites payment with "
+  + "something essential unknown). A reply that could be better may go.",
   "`lost` true only when the client has given up, says they are leaving, "
   + "or is so angry that a good salesperson would stop selling and hand "
   + "over to a person. Mild impatience is not lost.",

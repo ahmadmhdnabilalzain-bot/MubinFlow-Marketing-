@@ -21,17 +21,19 @@ async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
     ? "Hello, what does your business do?" : "Where are you based?" }));
   let n = 0;
   const read: string[] = [];
+  const again: boolean[] = [];
   const told: MarketingWatchNotice[] = [];
   const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
     reviewer: verdicts(YES).reviewer,
     watch: { read: async (i) => {
       read.push(i.reply);
+      again.push(i.again);
       const v = seq[Math.min(n++, seq.length - 1)]!;
       if (v instanceof Error) throw v;
       return v;
     }, notify: async (x) => { told.push(x); } } });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
-  return { chat, s, read, told };
+  return { chat, s, read, told, again };
 }
 
 const state = async (c: Awaited<ReturnType<typeof rig>>["chat"]) => {
@@ -53,6 +55,8 @@ describe("the watch on a live conversation", () => {
     const out = await g.chat.reply(CLIENT, "We fit kitchens.");
     expect(out.ok).toBe(true);
     expect(g.s.seen.at(-1)?.notice).toContain(BAD.reason);
+    // the watcher is told which look is the second one
+    expect(g.again).toEqual([false, false, true]);
     expect((await state(g.chat)).safeRoad).toBeUndefined();
   });
 
