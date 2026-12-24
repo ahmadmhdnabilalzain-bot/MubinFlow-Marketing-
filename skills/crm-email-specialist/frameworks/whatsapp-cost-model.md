@@ -1,9 +1,9 @@
 # Framework: WhatsApp cost model
 
-Verified: 2026-12-14 (rules; UAE rates read that day are in section 2).
-prices only on 1 January, 1 April, 1 July and 1 October, with at least
-one month's notice for a rate change [S10][S4010]. Re-read the rate
-card on each of those dates.
+Verified: 2026-12-14 (rules; UAE rates read that day are in section 2). Meta
+changes prices only on 1 January, 1 April, 1 July and 1 October, with at least
+one month's notice for a rate change [S10][S4010]. Re-read the rate card on
+each of those dates.
 
 The sums below keep the rates as symbols (`m`, `u`, `s`) so they hold
 between card changes; section 2 gives the UAE values read on 14 Dec
@@ -22,8 +22,8 @@ the 1,000 free service messages a month per number with no
 roll-over, the free entry-point window of up to 7 days, tiers for
 utility and authentication only, and rate cards effective 1 October
 2026 and 1 January 2027. The UAE is a named market (+971); its rate
-figures sit in the card's CSV and PDF files, which were not read
-here, so no rate is printed. The WhatsApp Business website page
+figures sit in the card's CSV and PDF files; the UAE row read from
+them is in section 2. The WhatsApp Business website page
 [S16212] still says 72 hours and free service messages and says
 utility replies are not charged; it is older. Plan on the developer
 page and tell the client the two disagree.

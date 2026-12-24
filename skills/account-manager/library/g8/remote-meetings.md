@@ -1,8 +1,11 @@
 # Online and hybrid client meetings
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Verified: 2026-12-13
 
-Read before a video or WhatsApp call with a client. Tools in use are
+Background only; no agent holds or arranges a call. Tools in use are
 Google Meet, Zoom, Microsoft Teams and WhatsApp; free tiers are usable
 and paid plans need the managing-director agent.
 
@@ -31,9 +34,7 @@ and paid plans need the managing-director agent.
 
 ## WhatsApp calls
 
-Use for quick matters only. Anything with money, scope or approval
-moves to email in the same hour. Do not record a WhatsApp call without
-saying so.
+Never used with clients. A client who wants one is sent to the app.
 
 ## Choosing
 

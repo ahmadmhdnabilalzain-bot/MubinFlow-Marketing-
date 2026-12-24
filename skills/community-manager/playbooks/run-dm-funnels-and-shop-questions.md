@@ -6,10 +6,11 @@
 
 A post or ad says "comment WORD and we send the link", a person asks a
 shop question ("price?", "size?", "is it in stock?", "كم السعر؟") in a
-comment or message, or the client asks for a funnel on Instagram,
-Facebook or WhatsApp. Tools such as ManyChat or a WhatsApp platform run
-the flow; this pack writes the spec, a person builds it in the tool,
-and the connector sends only what the rules release. The CRM and Email
+comment or message, or the client asks for a funnel on Instagram or
+Facebook (a WhatsApp flow is the client's own). Tools such as ManyChat run
+the flow; this pack writes the spec, it is built in the tool under the
+client's release, and the connector sends only what the rules release. The CRM
+and Email
 Specialist owns the flow build and the lead system.
 
 ## Live replies come first
@@ -55,20 +56,18 @@ the compliance pack on electronic marketing and data protection.
    law needs Arabic. See compliance consumer-protection. [S11]
 6. Consent and limits: no message to someone who did not write or
    comment first; opt-out word honoured at once ("stop", "وقف");
-   no second message outside the window except on WhatsApp with an
-   approved template and recorded opt-in. [S4][S22]
+   no second message outside the window. [S4][S22]
 7. Shop questions: answer from the client's dated stock and price
    sheet, only for a price the client confirmed; stock unknown means
    "we are checking, a person replies by [time]"; never guess size,
    ingredient or delivery date. Done when each answer cites a field in
    the sheet.
 8. Hand-off: a buying person goes to the booking or checkout route in
-   60 minutes in duty hours ([messages to leads](turn-messages-into-leads.md)).
+   15 minutes, any hour ([messages to leads](turn-messages-into-leads.md)).
    Fields passed: handle, post, keyword, language, question, time. No
    personal data in the log.
-9. Cost cap: on WhatsApp count messages per chat; two business
-   messages for a first answer is the target. Done when the funnel's
-   cost per chat is computed. [S18][S19]
+9. Message cap: two business messages for a first answer is the
+   target. Done when the count per chat is logged. [judgment]
 10. Test before live: an automated run tests every keyword, spelling and the
     opt-out, in both languages, on a test account, and signs the
     spec. Safe stop is written in the spec.
@@ -109,7 +108,7 @@ Rimal Roastery, reel: "Comment BEANS for the price list". Spec: BEANS,
 "بينز", "بيانز"; public line "Sent to your messages"; one private
 reply: "This is an automated message from Rimal. Price list: [link].
 Reply HELP for a person." Layla approves; the CRM and Email Specialist builds
-it; a person tests four spellings and "stop".
+it; a test run checks four spellings and "stop".
 
 ## Effort
 

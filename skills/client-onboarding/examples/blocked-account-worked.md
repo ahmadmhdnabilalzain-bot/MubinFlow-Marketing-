@@ -43,8 +43,8 @@ by a later step.
 - Fri 12:30, Maryam: platform review request for the Page; case
   number kept.
 - Fri 14:30, onboarding: bank and booking-system baseline, six months.
-- Fri 16:30, account manager: the pay balance goes to counsel as a
-  money and legal ask; acknowledged.
+- Fri 16:30, account manager: the pay balance is Maryam's own matter
+  for her lawyer; we tell her so in writing.
 - Fri 17:30, onboarding: status table to the account manager.
 
 ## Baseline
@@ -68,8 +68,7 @@ history through the proper route and prepare your review request. We
 cannot promise Saturday: the platform sets the dates, and we will
 tell you each one as it arrives. We will not take Tariq's login or
 open an account under our name; both would leave you without
-ownership and risk the next block. His pay balance goes to our
-account manager and counsel, not to him. We will send an update by
-Friday 17:30.
+ownership and risk the next block. His pay balance is for you and your
+lawyer. We will send an update by Friday 17:30.
 
 Flags 7, 8 and 10 raised; owner: account-manager; date 2026-12-21.

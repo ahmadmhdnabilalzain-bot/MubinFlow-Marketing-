@@ -96,8 +96,8 @@ price, place or service word gives 3, otherwise 2) was run on five
 invented Daleel queries and matched my expected stage on all five; the
 last ("best AC service") matched only because it contains "service", so
 a comparison query without that word would print 2: add "best", "top"
-and "vs" to the stage 3 list. A rule classifies the batch; a human reads the
-first twenty.
+and "vs" to the stage 3 list. A rule classifies the batch; the writer reads
+the first twenty.
 
 ## Methods
 1. **Stage from traffic, then from the query.** Source gives the first

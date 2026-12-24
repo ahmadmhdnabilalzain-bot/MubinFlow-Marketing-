@@ -35,7 +35,9 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 1. Shot list with camera type (first person, over the shoulder, kill
    cam), length and action beat per shot. Done when the total length
    fits and each shot has one beat.
-2. Previz in EEVEE with a box level and a camera on a curve. Done when
+2. Previz in EEVEE with a box level and a camera on a curve (the
+   final level and props are supplied, scanned or generated models,
+   `LEDGER.md` 5bd). Done when
    the route shows no clipping and the FOV is set in degrees and mm
    ([shooter-style-action.md](shooter-style-action.md)).
 3. Build the packages: flash (3 frames), tracer, sparks, impact.
@@ -68,7 +70,7 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 18 \
+ffmpeg -framerate 30 -i frames/%04d.png -c:v libx264 -crf 18 \
   -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
 Add a short audio hit on every flash frame: cut the sound on the
@@ -107,19 +109,18 @@ in Cycles. [judgment]
 ## Worked example (invented client)
 
 Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
-15 s vertical reel, 1080 x 1920, 25 fps, first-person run through a
+15 s vertical reel, 1080 x 1920, 30 fps, first-person run through a
 neon arena with invented cyan and magenta emitters, three hits, a
 final score board.
-- Shots (375 frames at playback): corridor run 4 s, firefight 5 s,
-  slow-motion hit 2 s at 5x (render 250 frames for it), score board
+- Shots (450 frames at playback): corridor run 4 s, firefight 5 s,
+  slow-motion hit 2 s at 5x (render 300 frames for it), score board
   4 s.
 - Look: EEVEE, FOV 90 degrees (18 mm), tracers 60 m/s cyan and magenta,
   flash 3 frames, sparks 40 per hit, bob 3 cm at 1.9 Hz, recoil 2
   degrees over 8 frames.
-- Cost (example): EEVEE 3 s a frame; frames rendered: 100 + 125 + 250 +
-  100 = 575 (the earlier line said 125 for the 4 s run and 600 in all;
-  4 s at 25 fps is 100); 1,725 s, 0.48 h, USD 0.52, plus 20% USD 0.63,
-  AED 2.3, so budget AED 3. [judgment]
+- Cost (example): EEVEE 3 s a frame; frames rendered: 120 + 150 + 300 +
+  120 = 690; 2,070 s, 0.58 h, USD 0.63, plus 20% USD 0.75, AED 2.8, so
+  budget AED 3. [judgment]
 - Why this fits: a bright stylised look on a small budget, so EEVEE
   with emissive streaks fits; Cycles volumes would cost far more for a
   look the brief does not ask for.

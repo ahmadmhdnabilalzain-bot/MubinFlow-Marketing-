@@ -4,9 +4,10 @@ Verified: 2026-12-14
 
 ## Technique
 
-Use an openly licensed glTF when procedural modelling cannot reach the
-detail. Load, normalise size and position, set anisotropy, and write
-the licence next to the file. Demo: `04-gltf`.
+A thing on the page is a glTF with a record: the client's own, a
+generated or scanned one, or an openly licensed one. Load, normalise
+size and position, set anisotropy, and write the licence next to the
+file. Demo: `04-gltf`.
 
 ## Who uses it
 

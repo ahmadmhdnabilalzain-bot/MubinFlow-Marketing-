@@ -1,5 +1,7 @@
 # Playbook: set up an ABM programme
 
+Advice only: not a service we sell.
+
 Trigger: a B2B client with a nameable target list asks for "more
 big clients". Hand-in: a one-page ABM plan with account list, tiers,
 plays, hand-off terms and a weekly meeting sheet. Time: three days.
@@ -17,7 +19,8 @@ Decision rule: no plan until sales has signed the account list.
 5. Choose two or three plays per tier, each with owner, date, cost.
 6. Write the hand-off terms: first contact in one working day, a
    status on every handed lead in 14 days.
-7. Build the live account sheet and the weekly meeting agenda.
+7. Build the live account sheet and the agenda for the client's own
+   weekly meeting.
 8. Set the measures and the first review date (day 90).
 9. Hand-in: plan, sheet, play calendar, budget by tier.
 

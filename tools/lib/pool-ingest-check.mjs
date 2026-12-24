@@ -43,9 +43,9 @@ const write = (root, rel, o) => fs.writeFileSync(path.join(root, rel),
 
 export const loadIngests = (root) => read(root, INGESTS)?.ingests ?? [];
 
-export function addRecord(root, rec) {
+export function addRecord(root, ...recs) {
   const old = read(root, INGESTS);
-  write(root, INGESTS, shape([...(old?.ingests ?? []), rec]));
+  write(root, INGESTS, shape([...(old?.ingests ?? []), ...recs]));
 }
 
 /** The file's content for a list of records. */

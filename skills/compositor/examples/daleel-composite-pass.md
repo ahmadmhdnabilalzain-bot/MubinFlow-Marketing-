@@ -19,8 +19,8 @@
     from the supplied service-van photograph of the same unit type,
     tracked on the unit's front face by a planar track (four points),
     with the plate's light and a 1.5 per cent grain pass. No claim
-    mark was removed. Route: desk tool for the track, bench for the
-    measures. No paid asset. Measures: track slip 1.4 px at frames 91,
+    mark was removed. Route: Blender through the engine for the track, bench
+    for the measures. No paid asset. Measures: track slip 1.4 px at frames 91,
     135, 180 and 2.0 px at the worst frame 152 (limit 2); patch edge
     halo 3 levels (limit 6); no text left on the panel.
   - Held for machine check: frames 152 to 160, a hand crosses the
@@ -32,42 +32,34 @@
   - Work: removal of a loose cable on the villa wall behind the
     technician. Rung 3, patch from a still plate frame by a planar
     track on the wall; the wall texture is plaster, so repeats are
-    checked. Route: person. Measures: patch difference 0.7 points
+    checked. Route: bench. Measures: patch difference 0.7 points
     from its neighbour's (limit 1.0); no repeated tile at 100 per
     cent; plate grain 2.4 per cent, patch 2.3.
   - Held for machine check: None.
   - Before: `ref/S4-before-sheet.png` (frames 181, 210, 240).
   - After: `ref/S4-after-sheet.png` (frames 181, 210, 240).
 - S6 (frames 301 to 390, 3.0 s):
-  - Work: enlarge a 720 x 1280 generated clip to 1080 x 1920, factor
-    1.5. The shot was a leading cutaway, the generation specialist
-    judged a re-run not worth its estimate. Method: video enlargement
-    service, `effects` asset A7 of generation plan v2, estimate
-    3000000 USD micros for the test span and the full run. Test of two
-    seconds first: the technician's face was changed in the test
-    (jaw line and a moustache edge); the setting was lowered and the
-    second test held the face. Measures: structural similarity against
-    the plain resize in the face area 0.93 (floor 0.9); luminance jump
-    between frames under 1.4 per cent (limit 2); text on the van door
-    read correctly: unchanged.
+  - Work: bring a 720 x 1280 generated clip into the 1080 x 1920 film,
+    factor 1.5. The shot is a leading cutaway. Method: plain resize on
+    the bench (no upscaler). Measures: round trip similarity against
+    the source 0.97 (floor 0.95); luminance jump between frames under
+    1.4 per cent (limit 2); text on the van door reads as the source.
   - Held for machine check: face of the technician, frames 301 to
-    390, read at full size by the blind viewers (`viewer-frames`);
-    the score cannot say it is the same man.
+    390, read at full size by the blind viewers (`viewer-frames`).
   - Before: `ref/S6-before-sheet.png` (frames 301, 345, 390).
   - After: `ref/S6-after-sheet.png` (frames 301, 345, 390).
 
 Outcomes:
 - Shots in the rough cut: 8.
-- Done: 2; Held: 1; Changed shot: 0; Declined: 0; No work: 5. The five
+- Done: 1; Held: 2; Changed shot: 0; Declined: 0; No work: 5. The five
   add up to the shots in the cut.
-- Paid tasks: A7, 3000000 USD micros, inside the asset's estimate.
+- Paid tasks: None.
 
 Labels and records:
 - Generated or altered content to label: S1 to S8 hold generated
-  picture; S6 was enlarged by a model: noted for the Social Media
-  Manager.
-- Content Credentials: kept; the enlargement service's output was
-  checked and the data is present on S6.
+  picture; S6 is resized only.
+- Content Credentials: Not known: the bench re-render's manifest is
+  not confirmed; `film-editor` finds out at the host's signing step.
 - Source of truth for the product: supplied photographs `P-0112` to
   `P-0114` (van and service panel).
 
@@ -84,16 +76,16 @@ Labels and records:
 - S4: Chosen: still-plate patch, because the wall is plain plaster.
   - Rejected 1: clone from the next frame. Why: the cable crosses the
     seam, so the copy repeats it. Tried: yes (2 frames).
-  - Rejected 2: reshoot the wall. Why: no shoot day is booked. Tried:
-    no.
-  - Reopen when: a reshoot day is booked.
-- S6: Chosen: enlargement service, because a re-run was judged dearer
-  than its 3000000 USD micros estimate.
-  - Rejected 1: plain resize. Why: it softened the van-door text below
-    a legible edge at 1080 x 1920. Tried: yes (2 s span).
+  - Rejected 2: a new take of the wall. Why: the patch passes and a
+    take costs a new run. Tried: no.
+  - Reopen when: a new take is needed for another reason.
+- S6: Chosen: plain resize, because no upscaler is used and the
+  1.5 times resize keeps the van-door text the source has.
+  - Rejected 1: a video enlargement service. Why: we use no generation
+    upscaler (4pa, 5ay). Tried: no.
   - Rejected 2: re-run the generation. Why: the first run took four
     attempts to hold the face. Tried: no.
-  - Reopen when: the re-run estimate falls under the enlargement's.
+  - Reopen when: a new take at 1080p passes the face check.
 
 ## Open items
 | Item | Owner | Due |
@@ -104,4 +96,4 @@ Labels and records:
 | To | What they do next | By |
 |----|-------------------|----|
 | `film-editor` | Place files for S3, S4, S6 by frame range | 2027-04-22 |
-| `creative-director` | Release S6 only after the person check | 2027-04-23 |
+| `creative-director` | Note the blind read on S6 | 2027-04-23 |

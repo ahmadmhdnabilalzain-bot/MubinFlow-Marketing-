@@ -15,8 +15,9 @@ the Creative Director signs off a change.
 2. Give the first level 2 to 3 times the visual weight of the second.
    Weight comes from size, contrast, colour and isolation, in that
    order. If two items tie, one of them is wrong.
-3. Pick a base unit and build everything from it. Default: 8 px unit,
-   with a 4 px half-step for tight text blocks [judgment].
+3. Pick a base unit and build everything from it. Default: 4 px
+   base on screens; posts and print may use 8 px with a 4 px half-step
+   [judgment].
 4. Pick a grid for the canvas and keep to it (table below).
 5. Set margins first, then gaps, then padding. Margins are never smaller
    than the largest gap.
@@ -30,8 +31,8 @@ the Creative Director signs off a change.
 - 1080 x 1920 vertical full-screen: margin 72 px sides; top and bottom
   keep-clear zones come from `platform-specs`, never from memory.
 - Landscape 1200 x 628: margin 60 px, 12 columns, 20 px gutters.
-- Web desktop: 12 columns, 24 px gutters, 1200 px container, 80 px side
-  padding at 1440 px viewport. Mobile: 4 columns, 16 px gutters, 16 px
+- Web desktop: 12 columns, 24 px gutters, container 1200 px at most, 32 px
+  side margin at least. Mobile: 4 columns, 16 px gutters, 16 px
   side padding.
 
 These are working defaults [judgment]. A client system overrides them.

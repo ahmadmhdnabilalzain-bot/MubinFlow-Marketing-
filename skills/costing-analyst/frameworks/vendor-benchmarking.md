@@ -29,8 +29,8 @@ in the same unit.
    (the same Arabic read-back, brand-fit and artefact checks that the
    package uses). A vendor that fails the gate at the same price is not
    cheaper; it is unusable.
-3. **Same conditions.** Output size (1080 x 1920 for vertical, never 4K
-   without a brief, 4dc), clip length, language, licence for commercial
+3. **Same conditions.** Output size (1080 x 1920 for vertical; films
+   never 4K), clip length, language, licence for commercial
    use, region of the price (a provider's price page may be for customers
    in another region).
 4. **Same date.** Read both prices today from the provider's page and

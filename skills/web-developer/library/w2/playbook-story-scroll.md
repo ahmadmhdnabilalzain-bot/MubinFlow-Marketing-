@@ -39,10 +39,10 @@ The scene is never the only carrier of a fact. See
 
 - Reveals: CSS `view()` timeline ([CSS file](css-scroll-vt.md)).
 - The pinned sequence: sticky wrapper plus Motion `scroll()`
-  ([open twins](open-twins.md)); ScrollTrigger
-  only for a client who holds GSAP or when beats overlap with labels.
+  ([open twins](open-twins.md)); never ScrollTrigger (4dx).
 - Headline reveal: the splitter ([type motion](type-and-arabic.md)).
-- Smooth scroll: only if a scene is scroll-driven; else native.
+- Scroll: native; a scroll-driven scene smooths its own number
+  ([smooth scroll](smooth-scroll.md)).
 - A 3D object: a lazy scene after first paint; the scene work is the
   3D units' ([award techniques](../../frameworks/award-techniques.md)).
 Done when each part has one named tool and the page has one animation
@@ -69,7 +69,7 @@ a line of motion is written. The CSS default is the end state.
    not under reduced motion; phones get stacked beats, each with its
    own reveal.
 3. Type reveals; Arabic by word.
-4. Smooth scroll last, if at all.
+4. The scene last; no smooth-scroll library.
 Durations from [timing and easing](timing-easing.md): story beats 0.7 to 1.0 s
 of
 scroll each. Pin length at most four screens.
@@ -87,9 +87,10 @@ into the `qa-report`.
 
 Read [the motion audit](../../scripts/motion-audit.mjs) for what it
 flags, and check the page's CSS and JS against those rules. Fix
-every finding or write why it stays. Then record a trace on a mid
-phone, or a 4x CPU slowdown labelled as such, while scrolling the
-whole story. Done when no scroll frame has a task over 50 ms. [S1][S2]
+every finding or write why it stays. Then record a trace on an
+emulated mid phone with a 4x CPU slowdown, labelled as such, while
+scrolling the whole story. Done when no scroll frame has a task over
+50 ms. [S1][S2]
 
 ## 9. Arabic and keyboard pass
 
@@ -123,8 +124,7 @@ The page ships only if every row holds. [judgment unless a source]
 
 - LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
   percentile; the LCP element is not hidden by an animation. [S1][S2]
-- Script on the page at most 100 KB gzipped before the lazy scene
-  (GSAP with ScrollTrigger is 44.5 KB gzipped by itself).
+- Script on the page at most 100 KB gzipped before the lazy scene.
 - No long task over 50 ms in the scroll trace.
 - Reduced motion: every beat visible, no movement, no smooth scroll.
 - No script: the page reads in full.

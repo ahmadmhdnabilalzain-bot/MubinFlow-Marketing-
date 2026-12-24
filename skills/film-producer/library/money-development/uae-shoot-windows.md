@@ -1,5 +1,7 @@
 # UAE shoot windows by month: heat, humidity, light, rain
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T40. Climate figures: Dubai Meteorological
 Office and NOAA data as tabulated in [S7300]; light times computed
 with `scripts/sun-times.mjs` (NOAA solar method [S7303]). Abu Dhabi
@@ -90,5 +92,5 @@ and moves the actors' hot-weather dress to the interior.
 
 ## Run here
 
-`scripts/sun-times.mjs` for the 15th of each month; table copied
+`scripts/sun-times.mjs` for the 15th of five months; table copied
 from [S7300] on 2026-12-14. No forecast was read.

@@ -127,6 +127,8 @@ differ by 5 percent.
 
 ## Email and messaging metrics
 
+Advice only: not a service we sell. The client runs its own lists.
+
 - **Delivery rate** = delivered / sent. **Bounce**: hard = cannot be
   delivered; soft = temporarily returned [S35 for definitions used by
   one sender; vendor definitions vary].
@@ -209,7 +211,8 @@ Meta's pricing page (rate cards effective 1 October 2026) [S14348]:
 
 - Lead follow-up after a click-to-WhatsApp ad: answer inside the free
   window; cost per conversation is near zero for that thread.
-- Reminders and promotions to a list: marketing template at the AED
+- Advice only (we sell no campaigns): a client's own reminders and
+  promotions to a list use a marketing template at the AED
   rate for the country of the number; cost per delivered message
   times list size, before any reply.
 - Order updates: utility template; check the tier you will reach.

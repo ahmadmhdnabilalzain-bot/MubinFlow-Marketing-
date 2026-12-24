@@ -2026,9 +2026,9 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo",
+          "ledger": "4lm 6, 4lo, 5bb",
           "text": [
-            "the client chooses static, 3D or animated after",
+            "the client picks live 3D, film or made 3D after",
             "the pick"
           ],
           "proven": true,
@@ -2337,8 +2337,8 @@
           "id": "motion-build",
           "ledger": "4lm 6",
           "text": [
-            "motion is built only when the client chose 3D or",
-            "animated"
+            "motion is built only when the client chose a",
+            "film or made 3D"
           ],
           "proven": true,
           "probes": [
@@ -4736,7 +4736,7 @@
       {
         "id": "motion-choice",
         "kind": "step",
-        "label": "Static, 3D or animated",
+        "label": "Live 3D, film or made 3D",
         "step": "motion-choice",
         "actors": [
           "client"
@@ -4762,9 +4762,9 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo",
+            "ledger": "4lm 6, 4lo, 5bb",
             "text": [
-              "the client chooses static, 3D or animated after",
+              "the client picks live 3D, film or made 3D after",
               "the pick"
             ],
             "proven": true,
@@ -4919,8 +4919,8 @@
             "id": "motion-build",
             "ledger": "4lm 6",
             "text": [
-              "motion is built only when the client chose 3D or",
-              "animated"
+              "motion is built only when the client chose a",
+              "film or made 3D"
             ],
             "proven": true,
             "probes": [
@@ -8289,7 +8289,7 @@
       "rules": {
         "checklists": 5,
         "frameworks": 26,
-        "playbooks": 34,
+        "playbooks": 35,
         "named": {
           "count": 2,
           "files": [
@@ -8621,7 +8621,7 @@
       "rules": {
         "checklists": 4,
         "frameworks": 23,
-        "playbooks": 25,
+        "playbooks": 26,
         "named": {
           "count": 1,
           "files": [

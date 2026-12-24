@@ -95,7 +95,7 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio, source, sourceSeconds }) {
+  end, refs, audio, source, sourceSeconds, size = '720p' }) {
   const ups = [];
   const add = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
@@ -112,7 +112,7 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
   return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
-    resolution: '480p', ...(ext ? {} : { aspect_ratio: '9:16' }),
+    resolution: size, ...(ext ? {} : { aspect_ratio: '9:16' }),
     audio: true }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
 }
@@ -238,7 +238,8 @@ export async function genFilmPorts(o) {
     readAt: (await mod('packages/media-gen/src/fal-ops.ts')).FAL_READ_ON,
     secrets: () => [process.env.FAL_KEY, process.env.FAL_API_KEY,
       process.env.ELEVENLABS_API_KEY, o.brief?.business].filter(Boolean),
-    ...(await finishPorts({ async music({ prompt, seconds: secs }) {
+    ...(await finishPorts({ musicPlanInPlace: o.musicPlanInPlace,
+      async music({ prompt, seconds: secs }) {
       const { elevenMusic } = await mod(
         'packages/media-gen/src/eleven-music.ts');
       const { MUSIC_MODELS } = await mod(

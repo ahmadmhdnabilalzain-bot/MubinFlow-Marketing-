@@ -67,8 +67,8 @@ File: playbooks/platform-tiktok.md
 ### D1B-Q8 (expert)
 Why must an Arabic Pin title put its promise early?
 
-Expected: On Pinterest only the first 30 characters of double-byte language
-titles show in feeds (40 otherwise).
+Expected: Only the first 30 characters of an Arabic Pin title may show
+in feeds (20 to 25 for other languages).
 
 File: playbooks/platform-pinterest.md
 

@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e2d05051a",
+   "hash":"aa2416628a",
    "tags":[
-   "part","concepts","list","every","items","website","copy","minimum"
+   "part","concepts","every","list","website","items","owner's","copy"
   ],"sections":[
    [14,1,"Website guide (shared pack)"],
    [24,2,"What is here"],
-   [38,2,"The owner's benchmark"],
-   [46,2,"How to use it"]
+   [41,2,"The owner's benchmark"],
+   [49,2,"How to use it"]
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"a87ba4cfb9",
+   "hash":"03b3da32bc",
    "tags":[
-   "rules","checked","instead","motion","page","copy","scene","scroll"
+   "rules","checked","instead","motion","page","copy","scroll","arabic"
   ],"sections":[
    [1,1,"The web never list (part 2: Motion, Copy, Tech, 2D SaaS…"],
    [10,2,"Motion and interaction"],
@@ -30,29 +30,29 @@
    [62,3,"C2. Brand copy that is not real"],
    [68,3,"C3. A fact, figure, review, logo or person not supplied"],
    [74,3,"C4. A claim of compliance or approval without evidence"],
-   [80,3,"C5. Machine-written phrasing"],
-   [88,3,"C6. Arabic that is wrong or flipped English"],
-   [96,2,"Tech"],
-   [98,3,"T1. GSAP and other closed motion tools"],
-   [106,3,"T2. Controls you cannot reach or see by keyboard"],
-   [113,3,"T3. A form or button that does nothing"],
-   [119,3,"T4. A consent choice that is not even-handed"],
-   [126,3,"T5. A scene or film that blocks the first paint"],
-   [132,2,"2D SaaS widgets"],
-   [139,3,"D1. Mock browser windows and app-window frames"],
-   [146,3,"D2. Dashboards and widget panels as page content"],
-   [154,3,"D3. Pill buttons and pill filter or segment bars"],
-   [161,3,"D4. Rounded rectangular cards as the content unit"],
-   [169,3,"D5. HTML boxes on dark standing in for an experience"],
-   [175,2,"Added from the master guide (LEDGER 4jg)"],
-   [182,3,"S7. Pure black or pure white"],
+   [81,3,"C5. Machine-written phrasing"],
+   [89,3,"C6. Arabic that is wrong or flipped English"],
+   [97,2,"Tech"],
+   [99,3,"T1. GSAP and other closed motion tools"],
+   [107,3,"T2. Controls you cannot reach or see by keyboard"],
+   [114,3,"T3. A form or button that does nothing"],
+   [120,3,"T4. A consent choice that is not even-handed"],
+   [127,3,"T5. A scene or film that blocks the first paint"],
+   [133,2,"2D SaaS widgets"],
+   [140,3,"D1. Mock browser windows and app-window frames"],
+   [147,3,"D2. Dashboards and widget panels as page content"],
+   [155,3,"D3. Pill buttons and pill filter or segment bars"],
+   [162,3,"D4. Rounded rectangular cards as the content unit"],
+   [170,3,"D5. HTML boxes on dark standing in for an experience"],
+   [176,2,"Added from the master guide (LEDGER 4jg)"],
+   [183,3,"S7. Pure white"],
    [192,3,"M7. transition: all and unnamed fades"],
    [200,3,"C7. Generic fluff or labels"],
-   [209,3,"I7. Media off the site's grade"]
+   [210,3,"I7. Media off the site's grade"]
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"885f925399",
+   "hash":"165858444f",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -60,45 +60,44 @@
    [20,2,"Layout"],
    [22,3,"L1. Generic three-column feature grid"],
    [29,3,"L2. Cookie-cutter hero"],
-   [38,3,"L3. Alternating image and text rows"],
-   [46,3,"L4. Boxed-in monotony"],
-   [52,3,"L5. Stacked flat colour-block bands"],
-   [58,3,"L6. Default tiny pill buttons"],
-   [65,3,"L7. Voids, filler and covered content"],
-   [73,3,"L8. A page that breaks at some width"],
-   [80,2,"Surface and colour"],
-   [82,3,"S1. Default library look"],
-   [88,3,"S2. Cliché AI palettes"],
-   [103,3,"S3. Flat, lifeless surfaces"],
-   [109,3,"S4. Glass with no edge, or ornament by habit"],
-   [121,3,"S5. Text that cannot be read"],
-   [129,3,"S6. Emoji or stock icons as decoration"],
-   [135,2,"Imagery"],
-   [137,3,"I1. Hand-drawn placeholder art"],
-   [146,3,"I2. Generic stock visuals"],
-   [152,3,"I3. Work that would not sit on the reference page"],
-   [158,3,"I4. Placeholder, lorem or broken frames"],
-   [165,3,"I5. 3D with no job or no light"],
-   [172,3,"I6. Another maker's work"]
+   [40,3,"L3. Alternating image and text rows"],
+   [48,3,"L4. Boxed-in monotony"],
+   [54,3,"L5. Stacked flat colour-block bands"],
+   [62,3,"L6. Default tiny pill buttons"],
+   [69,3,"L7. Voids, filler and covered content"],
+   [77,3,"L8. A page that breaks at some width"],
+   [84,2,"Surface and colour"],
+   [86,3,"S1. Default library look"],
+   [92,3,"S2. Cliché AI palettes"],
+   [107,3,"S3. Flat, lifeless surfaces"],
+   [113,3,"S4. Glass with no edge, or ornament by habit"],
+   [125,3,"S5. Text that cannot be read"],
+   [133,3,"S6. Emoji or stock icons as decoration"],
+   [139,2,"Imagery"],
+   [141,3,"I1. Hand-drawn placeholder art"],
+   [151,3,"I2. Generic stock visuals"],
+   [158,3,"I3. Work that would not sit on the reference page"],
+   [164,3,"I4. Placeholder, lorem or broken frames"],
+   [171,3,"I5. 3D with no job or no light"],
+   [178,3,"I6. Another maker's work"]
   ]},
   {"file":
    "concept-lessons.md",
-   "hash":"00cb4568a9",
+   "hash":"5cbfdcff72",
    "tags":[
-   "concept","five","idea","product","every","headline","lessons",
-   "picture"
+   "concept","five","idea","product","headline","every","lessons","never"
   ],"sections":[
    [1,1,"Concept lessons"],
    [7,2,"A concept is a whole page design"],
    [15,2,"Why the first sets lost to a plain chat"],
    [29,2,"What is checked at the idea stage"],
-   [38,2,"The test every set faces"]
+   [40,2,"The test every set faces"]
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"51d0f200ce",
+   "hash":"f3c8fb4bc7",
    "tags":[
-   "checked","never","motion","scrolls","read","shows","site",
+   "checked","never","scrolls","motion","read","shows","site",
    "transitions"
   ],"sections":[
    [1,1,"The master guide (part 2: layout, motion, loading, perf…"],
@@ -119,105 +118,134 @@
    [112,3,"G33. Interactive lerp cursor"],
    [123,3,"G34. Magnetic controls"],
    [130,3,"G35. Audio: Web Audio, muted by default"],
-   [139,2,"Loading, pacing and atmosphere"],
-   [141,3,"G36. No preloader curtain"],
-   [151,3,"G37. Visual pacing"],
-   [157,3,"G38. The 60 fps GPU budget"],
-   [166,3,"G39. Mobile gets lighter work"],
-   [174,3,"G40. Grain or vignette"],
-   [182,2,"Tools the guide names, and what you use"],
-   [184,3,"G41. Substitutions (LEDGER 4jg)"],
-   [192,2,"The guide's avoid list, mapped to the never list"],
-   [208,3,"G42. Report"]
+   [140,2,"Loading, pacing and atmosphere"],
+   [142,3,"G36. No preloader curtain"],
+   [155,3,"G37. Visual pacing"],
+   [161,3,"G38. The 60 fps GPU budget"],
+   [172,3,"G39. Mobile gets lighter work"],
+   [180,3,"G40. Grain or vignette"],
+   [188,2,"Tools the guide names, and what you use"],
+   [190,3,"G41. Substitutions (LEDGER 4jg)"],
+   [198,2,"The guide's avoid list, mapped to the never list"],
+   [214,3,"G42. Report"]
   ]},
   {"file":
    "master-guide-3.md",
-   "hash":"23e56a9cb9",
+   "hash":"c02bf44aa6",
    "tags":[
-   "checked","light","link","every","glass","media","edge","fails"
+   "checked","every","light","page","glass","link","media","button"
   ],"sections":[
    [1,1,"The master guide (part 3: copy, light, wayfinding, medi…"],
    [9,2,"Copy and microcopy"],
    [11,3,"G43. Short headlines, human subtext"],
-   [18,3,"G44. No generic fluff"],
-   [25,3,"G45. Bespoke microcopy"],
-   [33,2,"Light, depth and glass"],
-   [35,3,"G46. Directional light hierarchy"],
-   [44,3,"G47. Layered glass"],
-   [55,2,"Navigation and wayfinding"],
-   [57,3,"G48. Minimal floating header"],
-   [65,3,"G49. Progress or chapter indicator"],
-   [73,3,"G50. Full-screen menu drawer"],
-   [82,2,"Asset and media direction"],
-   [84,3,"G51. One grade across all media"],
-   [93,3,"G52. Looping video where real-time 3D is too heavy"]
+   [20,3,"G44. No generic fluff"],
+   [27,3,"G45. Bespoke microcopy"],
+   [35,2,"Light, depth and glass"],
+   [37,3,"G46. Directional light hierarchy"],
+   [46,3,"G47. Layered glass"],
+   [57,2,"Navigation and wayfinding"],
+   [59,3,"G48. Minimal floating header"],
+   [67,3,"G49. Progress or chapter indicator"],
+   [75,3,"G50. Full-screen menu drawer"],
+   [88,2,"Asset and media direction"],
+   [90,3,"G51. One grade across all media"],
+   [99,3,"G52. Looping video where real-time 3D is too heavy"]
   ]},
   {"file":
    "master-guide.md",
-   "hash":"7b51e2e15e",
+   "hash":"e5c0cfcc82",
    "tags":[
-   "check","token","text","colour","every","read","fail","accent"
+   "check","text","token","colour","every","fail","read","accent"
   ],"sections":[
    [1,1,"The master guide (part 1: colour, spacing, type)"],
    [25,2,"Colour"],
    [27,3,"G1. 60-30-10 balance"],
-   [35,3,"G2. No pure black or white"],
-   [48,3,"G3. Tinted neutrals"],
-   [54,3,"G4. Contrast ratio"],
-   [63,3,"G5. Three text tones"],
-   [72,3,"G6. Semantic colours only for feedback"],
-   [84,3,"G7. Saturation and harmony"],
-   [90,3,"G8. Palette size"],
-   [96,3,"G9. OKLCH in the CSS"],
-   [104,3,"G10. 3D light over flat fills"],
-   [113,2,"Spacing"],
-   [115,3,"G11. The spacing scale, in rem"],
-   [123,3,"G12. Proximity"],
-   [130,3,"G13. Fluid spacing and gutters"],
-   [137,3,"G14. Buttons"],
-   [143,3,"G15. Paragraph measure"],
-   [149,3,"G16. Negative space"],
-   [155,3,"G17. Gap over margins; optical alignment"],
-   [162,2,"Typography"],
-   [164,3,"G18. Extreme scale contrast"],
-   [181,3,"G19. Tight display tracking"],
-   [187,3,"G20. Kinetic split-text reveals"],
-   [200,3,"G21. At most two typefaces"]
+   [35,3,"G2. No pure white"],
+   [47,3,"G3. Tinted neutrals"],
+   [53,3,"G4. Contrast ratio"],
+   [62,3,"G5. Three text tones"],
+   [71,3,"G6. Semantic colours only for feedback"],
+   [83,3,"G7. Saturation and harmony"],
+   [89,3,"G8. Palette size"],
+   [95,3,"G9. OKLCH in the CSS"],
+   [103,3,"G10. 3D light over flat fills"],
+   [112,2,"Spacing"],
+   [114,3,"G11. The spacing scale, in rem"],
+   [122,3,"G12. Proximity"],
+   [129,3,"G13. Fluid spacing and gutters"],
+   [136,3,"G14. Buttons"],
+   [142,3,"G15. Paragraph measure"],
+   [148,3,"G16. Negative space"],
+   [154,3,"G17. Gap over margins; optical alignment"],
+   [161,2,"Typography"],
+   [163,3,"G18. Extreme scale contrast"],
+   [180,3,"G19. Tight display tracking"],
+   [186,3,"G20. Kinetic split-text reveals"],
+   [199,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"0f14bb8f1e",
+   "hash":"313bb0034f",
    "tags":[
-   "sets","item","site","apple","siri","fail","first","real"
+   "sets","site","first","item","screen","apple","fail","real"
   ],"sections":[
    [1,1,"Minimum bar: beat the showcases"],
    [14,2,"First screen"],
-   [23,2,"Type"],
-   [32,2,"Scroll story, no voids"],
-   [42,2,"Real product or work shown"],
-   [55,2,"3D, light and material"],
-   [65,2,"Micro-interactions"],
-   [73,2,"Phone and Arabic parity"],
-   [82,2,"Speed"],
-   [91,2,"Scoring rule"],
-   [102,2,"Gates in code"]
+   [25,2,"Type"],
+   [34,2,"Scroll story, no voids"],
+   [44,2,"Real product or work shown"],
+   [57,2,"3D, light and material"],
+   [67,2,"Micro-interactions"],
+   [75,2,"Phone and Arabic parity"],
+   [84,2,"Speed"],
+   [93,2,"Rich media (5bb): one of three, and fast"],
+   [113,2,"Scoring rule"],
+   [124,2,"Gates in code"]
+  ]},
+  {"file":
+   "owner-guide-2.md",
+   "hash":"fb1626c957",
+   "tags":[
+   "page","site","first","never","words","every","fine","headline"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 2"],
+   [7,2,"5. Words on the page"],
+   [21,2,"6. Look and layout"],
+   [42,2,"7. Depth, motion, speed"],
+   [65,2,"8. Delivery and hosting"],
+   [75,2,"9. Studies and checklists"],
+   [87,2,"10. Our own website (mubinflow.ae)"],
+   [103,2,"Sources"]
+  ]},
+  {"file":
+   "owner-guide.md",
+   "hash":"40beff67d1",
+   "tags":[
+   "site","concept","every","agent","client","design","look","shows"
+  ],"sections":[
+   [1,1,"The owner's website guide: all that is in force, part 1"],
+   [9,2,"1. The standard"],
+   [46,2,"2. Rules the agents follow"],
+   [67,2,"3. Intake, money and the order"],
+   [99,2,"4. Concepts and pictures"],
+   [125,2,"Sources"]
   ]},
   {"file":
    "premium-brand-site.md",
-   "hash":"484794dd5f",
+   "hash":"f55eadc0c9",
    "tags":[
    "scene","never","scroll","motion","section","skills","type",
    "web-developer"
   ],"sections":[
    [1,1,"Premium brand site checklist"],
    [10,2,"Concept"],
-   [17,2,"The 3D scene"],
-   [27,2,"Scroll choreography"],
-   [37,2,"The type system"],
-   [43,2,"Composition, section by section"],
-   [50,2,"Arabic hero, designed in RTL"],
-   [58,2,"Video capture for review"],
-   [64,2,"Performance gates"]
+   [17,2,"Depth"],
+   [29,2,"Scroll choreography"],
+   [39,2,"The type system"],
+   [45,2,"Composition, section by section"],
+   [52,2,"Arabic hero, designed in RTL"],
+   [60,2,"Video capture for review"],
+   [66,2,"Performance gates"]
   ]},
   {"file":
    "sources.md",

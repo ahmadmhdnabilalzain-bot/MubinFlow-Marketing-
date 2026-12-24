@@ -43,7 +43,7 @@ Fields, in order. Each field is a sentence or a figure, never blank.
 10. Benefit owner: the person on the client side who will read the
     outcome number after launch.
 
-Starting point: fill it in the kickoff call from the signed brief;
+Starting point: fill it in from the signed brief and written answers;
 the decider signs it before any task is booked.
 
 Depart from it when: the project is a repeat of a signed pattern
@@ -101,7 +101,7 @@ each on two lines: power over the project and interest in it.
 
 | Power | Interest | Treatment |
 |-|-|-|
-| high | high | manage closely: named in the weekly report, a standing call |
+| high | high | manage closely: named in the weekly report, a written note |
 | high | low | keep satisfied: short note at each gate, no surprises |
 | low | high | keep informed: the status report |
 | low | low | monitor: copy only on a change that touches them |
@@ -114,13 +114,13 @@ Depart from the grid when the client is one person: there is nothing
 to grid. Use the decider and delegate fields of the charter only.
 
 Trap: leaving the person who holds payment or the licence off the
-list because they never join calls. They stop projects.
+list because they never write. They stop projects.
 
 ## Communications matrix
 
 | Audience | What | How | When | From |
 |-|-|-|-|-|
-| decider | red items, decisions | call, then note | same day | PM |
+| decider | red items, decisions | written note | same day | PM |
 | approvers | what needs approval | board or email | at the gate | PM |
 | client team | status | report | weekly | PM |
 | agents | task changes | task board | on change | PM |

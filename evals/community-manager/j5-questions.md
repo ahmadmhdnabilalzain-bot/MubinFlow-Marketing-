@@ -224,7 +224,7 @@ File: library/j5/chatbot-handoff.md
 ### Q28 (expert)
 A rumour claims food poisoning at a bakery. What level and what first move?
 
-Expected: Level 3 at once; call the client; check inspection and batch records
+Expected: Level 3 at once; alert the client; check inspection and batch records
   within 30 minutes before any post.
 
 File: library/j5/rumour-response.md

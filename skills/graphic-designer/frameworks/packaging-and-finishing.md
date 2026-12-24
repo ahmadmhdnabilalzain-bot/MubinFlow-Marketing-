@@ -65,8 +65,9 @@ starting points to question [judgment].
   spot layer, 100 per cent, named after the foil, never overprinting
   other ink without a decision. A UAE printer asks for separate,
   clearly identified effect artwork and an approved finish sample
-  [S74]. Keep strokes at about 0.25 mm or thicker and gaps about the
-  same [judgment]; Arabic joins, dots and thin strokes fill in first.
+  [S74]. Keep foil strokes 0.3 mm or wider (0.1 mm needs the
+  finisher to confirm) and gaps about the same [judgment]; Arabic joins, dots
+  and thin strokes fill in first.
 - Emboss and deboss: a raised or pressed shape made with a die. Shapes
   need space around them; fine joined strokes lose their form. Provide
   a vector shape on its own layer; stock, thickness, motif and tooling
@@ -108,8 +109,8 @@ Climb as far as the risk requires.
    stock. Shows fit, panel order and fold safety.
 4. Printed sample with finishing: the only proof of foil, emboss and
    spot UV. For a first run of a new pack, ask for one.
-5. Press check: someone attends the first sheets. Needed when colour
-   or finish is the point of the pack.
+5. Press check: the client or the printer checks the first sheets. Needed when
+   colour or finish is the point of the pack.
 
 Gate: the white mock-up gets a Claude read-back before the printed sample is
 paid for [judgment].
@@ -138,7 +139,7 @@ the real minimum, and a rule's own limit outranks these.
   above and below the line, so it needs the larger size and leading of
   1.4 times the point size at least.
 - Small-print x-height: 1.2 mm or more for Latin, the Arabic at the
-  ratio in `arabic-type.md` (about 10 to 15 per cent larger).
+  ratio in `arabic-type.md` (match, then up to 10 per cent).
 - Dark on light for all panel text; reversed text 1 pt larger and one
   or two colours behind it.
 - One row per mandatory item (net weight, origin, dates, barcode, the

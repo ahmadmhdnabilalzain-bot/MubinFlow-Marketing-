@@ -1,5 +1,7 @@
 # Events and sponsorship around the big UAE moments
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-10. Dates move each year; take them from the
 [uae-market](../../uae-market/SKILL.md) calendar and confirm with the
 organiser. Fees and permits are `[unverified]`.
@@ -14,7 +16,7 @@ guests or press.
 ## Which moments
 
 - Fixed or Hijri-moving: Ramadan (evening-skewed viewing and buying,
-  charity and gifting), Eid, National Day (2 December), New Year.
+  charity and gifting), Eid, National Day (2 and 3 December), New Year.
   Calendar files in [seasonality planning](seasonality-planning.md).
 - Commerce: the large Dubai shopping season, Dubai Food Festival-type
   events, trade shows in the business calendar (technology, health,

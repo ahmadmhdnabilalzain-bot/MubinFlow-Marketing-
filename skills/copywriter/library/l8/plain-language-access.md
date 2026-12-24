@@ -43,8 +43,9 @@ confirmed against the official UAE source of the day.
    chains where a verb will do, no calques
    ([calques](../../checklists/arabic-calques-and-surfaces.md)); add
    short vowels only where a word is ambiguous.
-8. Test: read the text to someone who is not in the business. Where
-   they stumble, rewrite. A reading-level formula is a rough guide for
+8. Test: a fresh reader agent with no brief reads it; where it
+   stumbles, rewrite. The client may also try it on an outsider. A
+   reading-level formula is a rough guide for
    English only; do not use it for Arabic and do not treat a score as
    proof [judgment].
 9. Provide an alternative route for dense terms: a one-page summary, a
@@ -57,8 +58,8 @@ confirmed against the official UAE source of the day.
 - Marketing copy for a mass audience: short sentences and common
   words; keep the voice.
 - Technical or specialist buyers: precise terms kept, defined once.
-- A public-sector or health message: the strictest bar, tested with
-  real readers.
+- A public-sector or health message: the strictest bar; advise the
+  client to try it on real readers.
 
 Why not "simplify everything": precision matters to specialist readers
 and in conditions; plain does not mean vague.
@@ -75,7 +76,7 @@ and in conditions; plain does not mean vague.
 
 - Answer first; one idea per sentence; terms defined.
 - Conditions and fees in the plain version as well as the full one.
-- Read-aloud test with a non-expert logged.
+- Fresh reader agent's read logged.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

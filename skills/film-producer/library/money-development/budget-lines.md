@@ -1,5 +1,7 @@
 # Budget lines: the full cost report for a shoot or a film
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T16. No UAE price table is held here; every
 amount comes from a written UAE quote. Costing of shoots and licences
 in more depth is in the `costing-analyst` pack (library/g5, "Budget
@@ -20,7 +22,7 @@ The layout is a convention of commercial producers, not a law
 [judgment].
 
 1. **Top sheet.** One row per section, one total, then the fee and
-   the contingency as their own rows, then tax.
+   the contingency as their own rows; our price has no tax line.
 2. **Sections, in the order a shoot happens:**
    - A. Development and treatment (writer, designer, test).
    - B. Pre-production labour (producer, director, line producer,
@@ -32,7 +34,7 @@ The layout is a convention of commercial producers, not a law
    - F. Equipment hire (camera, lenses, lights, drone, vehicles).
    - G. Art, props, wardrobe and make-up purchases.
    - H. Post (offline, grade, mix, subtitles, versions, QC).
-   - I. Licences (music, stock, fonts) and generated-media cost.
+   - I. Licences (music, fonts) and generated-media cost.
    - J. Insurance, then contingency, then production fee.
 3. **Each detail line has five cells:** description, quantity,
    unit (day, hour, item), rate, total. A line with a lump sum and

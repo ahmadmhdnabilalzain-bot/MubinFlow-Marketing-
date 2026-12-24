@@ -1,6 +1,6 @@
 # Skill matrix: the app itself
 
-Version 2, 2026-12-11 (audit 49, `docs/assessment/audit-49/web.md`).
+Version 2, 2026-12-11 (audit 49).
 Owner directions: `LEDGER.md` 4el (every
 website and app interface, our own included, is judged against the
 six galleries and returned below it), 4ei (our own app is client
@@ -38,7 +38,7 @@ claims compliance or regulator acceptance.
 
 ## Summary of state
 
-Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
+Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 
 ## Rows
 
@@ -111,19 +111,22 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 
 ### A05. Plan, tiers and price lines
 
-- Mastery: the client sees what each tier buys in plain lines, the total, and
-  VAT as its own line, and chooses or declines.
+- Mastery: the client sees what each tier buys in plain lines and chooses or
+  declines; a price shows only for the two content packages (4ro, 4vf), with
+  VAT as its own line.
 - Proof task: open the plan and tiers as owner and as member.
 - Measured by: the journey, client and plain-words tests.
-- Pass line: every line priced; VAT a line of its own; a member is refused the
-  choice and the owner is not; money is AED and a figure.
-- State: built
+- Pass line: the two content packages show price and VAT line, no other
+  price shows; a member is refused the choice and the owner is not; money is
+  AED and a figure.
+- State: partly built
 - Backed by: apps/web/src/app/client/plan/page.tsx,
   apps/web/src/components/client/tiers.tsx,
   apps/web/src/components/client/priced.tsx, apps/web/src/server/money.ts,
   apps/web/tests/e2e/journeys.test.ts, apps/web/tests/plain-words.test.ts
-- Gap: None for function. Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
-  tests pass, browser tests among them. Whether the page sells is row A18.
+- Gap: the pages and tests as run 2026-12-11 (audit 49, 132 tests pass) price
+  every line; only the two content packages may be told. Whether the page sells
+  is row A18.
 
 ### A06. Payment
 
@@ -139,7 +142,8 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
   apps/web/src/app/api/pay/callback/route.ts, apps/web/tests/e2e/signup.test.ts,
   packages/pay-stripe/tests/stripe.test.ts, packages/pay-stripe/src/index.ts
 - Gap: The live gateway test needs keys and has not run; no real card has been
-  charged; no refund or dispute path is tested. The forged call-back and failed
+  charged; no reversal or dispute path is tested
+  (we issue no refund, 4no). The forged call-back and failed
   payment tests pass (Ran 2026-12-11 (audit 49): apps/web 24 test files, 132
   tests pass, browser tests among them.).
 
@@ -251,7 +255,8 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 
 ### A13. Arabic wording
 
-- Mastery: every client line reads as natural Gulf business Arabic, with the
+- Mastery: every client line reads as natural formal Arabic (MSA, 4rh), with
+  the
   Arabic gate (4me)'s attestation, not a literal translation.
 - Proof task: send every Arabic line in the messages file to the gulf-reader's
   attested-usage check and read the verdict.
@@ -265,7 +270,7 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
   packages/reader-panel/src/panel.ts
 - Gap: Message-key parity passes. New Arabic lines wait for the Arabic gate
   (4me) (built, run on recorded answers only; live readers need the key, 4eg);
-  today nothing says an Arabic line was read as Gulf Arabic.
+  today nothing says an Arabic line was read as natural Arabic.
 
 ### A14. Arabic layout
 

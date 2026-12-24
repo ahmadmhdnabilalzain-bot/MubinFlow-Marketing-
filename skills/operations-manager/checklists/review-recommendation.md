@@ -12,7 +12,7 @@ while drafting; you have no veto. You are the reviewer of
 `cost-model`. State your position in the first line: `agree` or
 `change: <what and why>`. You judge what the agency can run, hold and
 keep safe; the managing director signs; the client then chooses a
-package and accepts. You do not rewrite another discipline's content.
+package and pays. You do not rewrite another discipline's content.
 
 1. [!] Each action in `programme` has an owner who exists in the
        roster, and each owner's load for the period is within what the
@@ -21,19 +21,19 @@ package and accepts. You do not rewrite another discipline's content.
        does now; `after-connection` names the connection;
        `not-yet` is said plainly. Check each against the product's
        services, not against what the actions' makers expect.
-3. [!] Each tier is a plan: by platform, the pieces a month with a
+3. [!] Each package is a plan: by platform, the pieces a month with a
        reason, inside the product's sizing as its ceiling and inside
        what an account keeps. A tier that states the ceiling as its
        plan is returned.
 4. [!] Everything that needs the client's access (site, tags, ad
-       accounts, email platform, social logins) is listed once, with
+       accounts, social logins) is listed once, with
        who asks and by when; nothing is scheduled before its access.
 5. [!] Every action that makes something public, spends money or reaches
    real people says it waits for the client's release or the Managing
    Director's decision.
 6. [!] The first 30 days could start on Monday with the access the
        client can give in a week; if not, the gap is named.
-7. [!] Cost: nothing in a tier needs a tool or vendor not already
+7. [!] Cost: nothing in a package needs a tool or vendor not already
        approved; any new one is named with a cost.
 8. [!] Each assessment chosen for this client is in `whatWeSaw` with its
        version, and each is signed; the recommendation does not

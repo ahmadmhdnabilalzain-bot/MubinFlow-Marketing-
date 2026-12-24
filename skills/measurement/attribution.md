@@ -204,6 +204,8 @@ investigate rather than choose one [judgment].
 
 ## Choosing a window and a model
 
+- Meta names no default window. Judging decisions on a 7-day click is our
+  house choice: choose and record the window for each ad set [judgment].
 - Retail with short decisions: Meta 7-day click, 1-day view as a
   second column; Google 30-day click; GA4 30 days.
 - Clinic, property, car: Google 90-day click, GA4 90 days, Meta 7-day

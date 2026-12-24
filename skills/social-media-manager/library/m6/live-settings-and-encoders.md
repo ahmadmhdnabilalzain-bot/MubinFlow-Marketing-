@@ -5,6 +5,9 @@ Verified: 2026-12-14
 The [live and event playbook](../../playbooks/live-and-event-coverage.md)
 plans who does what. This file holds the technical settings.
 
+**Advice only: not a service we sell.** Live streaming and event
+coverage are the client's.
+
 ## When to use, and when not
 
 Use before any live that is more than one phone in one hand: a launch,
@@ -104,8 +107,8 @@ time; a stop word. See the
   does not fit a multi-camera show.
 - **Encoder (free software or a hardware box) with a stream key** fits
   a panel, a launch or a two-camera event; it needs a trained operator
-  and a rehearsal. Software is free; a hardware switcher is spend the
-  managing-director agent approves under the owner's standing rules.
+  and a rehearsal. Software is free; a hardware switcher is a
+  purchase for the client, as the owner of the kit, to approve.
 - **Recorded and posted as a reel** fits a message a 30-second cut
   carries; it does not fit a Q and A.
 

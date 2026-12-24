@@ -26,7 +26,8 @@ All names are fictional.
 - Markets served: Dubai.
 - Languages of customers: Arabic and English; share Not known: Faisal
   counts from the booking log by 2026-12-11.
-- Service lines: paid search, paid social, content, site fixes.
+- Service lines: search and AI search, paid ads, social content, website
+  fixes.
   Contract start 2027-01-04, subject to access.
 - Business model: fees per consultation and per treatment
   programme; no memberships.
@@ -67,7 +68,7 @@ trusts.
 ## 5. Budget
 - Media budget per month: AED 25,000.
 - VAT basis: Not known: Faisal confirms by 2026-12-09.
-- Agency fee per period: AED 12,000, per the proposal.
+- Our price: held; not told until cost is measured.
 - Who pays the platforms: client card, on the client's accounts.
 - Results the media buys at the ceiling: 25,000 / 260 = 96 booked
   consultations a month.
@@ -136,8 +137,7 @@ trusts.
   is linked from the clinic's own site: origin "linked from the
   site", confirmation "asked" (the clinic confirms it on the intake
   screen).
-- No paid history known. Not tried: paid search, WhatsApp
-  follow-up flows.
+- No paid history known. Not tried: paid search.
 - Conversion events tracked today: page_view; tool site analytics;
   fires on every page; last verified 2026-12-06.
 
@@ -174,7 +174,7 @@ trusts.
 - `goalTargetCeilingLeadDefinition.capacityCeiling` (business): How many
   patients can you serve a month? Why: A target above capacity makes a queue.
 - `budget.vatBasis` (money): Are your budget figures with VAT or without? Why:
-  Otherwise a fifth could be counted wrongly.
+  Otherwise 5 per cent could be counted wrongly.
 - `competitors.3.siteAddress` (customers): Which clinic did Dr Reem mean, and
   its website? Why: We study it only from what it publishes.
 - `offerAndSalesProcess.pricePoints.1.amount` (money): Please send the

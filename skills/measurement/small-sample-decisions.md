@@ -17,7 +17,7 @@ interval behind a figure see [intervals](intervals.md).
 - Lines 85-107: how big, and a test that cannot be sized.
 - Lines 108-119: noise in counts and ratios.
 - Lines 120-147: why automatic rules misfire.
-- Lines 148-154: what usually goes wrong.
+- Lines 162-168: what usually goes wrong.
 
 ## Can we stop or call it
 
@@ -133,10 +133,11 @@ Design an automatic rule like a test:
    deviation of 6.5, or 15 percent.
 2. Set the threshold from break-even, not from the average, and add the
    noise band: a pause line of 1.5 times target on a 7-day window.
-3. Use a stop-loss for the no-result case: pause when spend reaches two
-   to three times target cost with zero conversions [judgment].
-4. Require two consecutive windows before pausing, and let a person
-   confirm a pause that would remove a major share of spend.
+3. Use a stop-loss for the no-result case: at two times target cost with
+   no result, alert and check tracking and the funnel; at three times,
+   pause, once tracking is confirmed working [judgment].
+4. Require two consecutive windows before pausing, and let the client confirm a
+   pause that would remove a major share of spend.
 5. Log every automatic action; review the false-pause rate monthly.
 6. Never let a rule act on an ad set that is inside its platform
    learning period; the figures are not stable there.

@@ -93,6 +93,25 @@ over unchanged.
   grid). Its sound files are not brought in.
 - `lottiefiles-motion-design`: timing, easing and choreography tables.
 
+## Where our rules win
+
+Where a brought-in skill differs from these, follow this list.
+
+- **Frame rate.** 24 for a cinematic film, 30 to 60 for all other motion,
+  GIFs included; prefer MP4 to GIF.
+- **Size.** Export 1080p or 720p, vertical films 1080 x 1920. No
+  generation upscaler and nothing past 1080p.
+- **Loudness.** A social film is -14 LUFS integrated with a true peak of
+  -1 dBTP, whatever figure a skill gives. Music sits 12 to 18 dB under
+  speech, never less than 12 dB under.
+- **Music.** No generated music in a client piece until the plan that
+  covers agency use is in place.
+- **Sound check.** Agents check sound: code measures it and an agent
+  hears it. No piece waits for a person with headphones.
+- **No questions.** Never send a draft to the user for changes, or ask
+  where a video is published. The signed brief decides, and it gives the
+  language; none is assumed.
+
 ## What stays as it is
 
 The bar and the route rule are those of the packs: `motion-design` and

@@ -45,6 +45,10 @@ bake the element onto its background in the render and deliver that.
 
 ## Producing alpha in a code renderer
 
+In HyperFrames, the product's renderer: `--format webm` or `mov` with a
+transparent page ([tool-hyperframes.md](tool-hyperframes.md)). The codec
+and profile flags below are Remotion's, read for study only.
+
 - Leave the composition background empty (no solid colour) so the
   checker pattern shows in the preview [S6].
 - WebM: PNG frames, VP8 or VP9, pixel format `yuva420p` [S6].

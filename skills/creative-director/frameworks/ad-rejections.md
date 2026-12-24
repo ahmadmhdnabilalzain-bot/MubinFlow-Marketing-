@@ -21,11 +21,11 @@ offer the replacement. Never reply "we cannot" without a way forward.
 **Engagement pods and groups.** Likes and comments traded in groups to
 lift reach. They fake the audience signal and breach platform terms
 [judgment]. Replace with a reason to comment (a question, a prompt,
-a creator collaboration) and read replies for the real signal.
+a creator collaboration, advice only) and read replies for the signal.
 
 **Follow and unfollow.** Mass-following to farm follow-backs. It builds
 an audience that does not want the brand and risks the account.
-Replace with search-led content, collaborations and paid reach to a
+Replace with search-led content and paid reach to a
 named audience.
 
 **Bought followers, likes, views or comments.** A fake number. It
@@ -72,13 +72,14 @@ stated [judgment]. Replace with a clear label.
 **smart-drawn marks.** "Four hundred marks from a generator, we pick the
 best." A mark must be drawn by a named maker with rights assigned in
 writing; a generated mark has no clear author, may echo a real one,
-and breaks at small sizes. Replace with a commissioned drawing from
-three paid explorations ([logo](logo-identity.md)).
+and breaks at small sizes. Replace with five logo routes drawn as
+vector by the studio ([logo](logo-identity.md)).
 
 **Auto-transliteration.** The English name run through a tool to make
 an Arabic wordmark. It reads as a foreign word set in Arabic letters
-and often gets joins and sounds wrong. Replace with a name written
-natively by the Arabic editor and drawn by hand, Arabic first.
+and often gets joins and sounds wrong. A Latin brand name is not
+written in Arabic letters; an Arabic wordmark is only for a name that
+already exists in Arabic, written natively and checked.
 
 **A verse or divine name as the logo.** Religious text on a mark of
 commerce, on a bag, a carpet or a till receipt. Decline in one

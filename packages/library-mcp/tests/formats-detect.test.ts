@@ -21,11 +21,11 @@ describe("feature detection", () => {
     expect(m.marketingOfferedFormats()).toEqual(["html", "react"]);
     const cat = m.marketingBuildCatalogue();
     const col = ["#101820", "#2d6bff"];
-    const bad = m.marketingExport(cat, { id: "effect/orb", colours: col,
+    const bad = m.marketingExport(cat, { id: "effect/beams", colours: col,
       format: "svelte" });
     expect(bad).toMatchObject({ ok: false, error: {
       code: "format_unavailable" } });
-    const ok = m.marketingExport(cat, { id: "effect/orb", colours: col,
+    const ok = m.marketingExport(cat, { id: "effect/beams", colours: col,
       format: "react" });
     expect(ok).toMatchObject({ ok: true, format: "react" });
   });

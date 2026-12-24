@@ -32,8 +32,8 @@ Checks: vitest in every touched package (all files, not only yours),
 tsc --noEmit in each, node tools/check-lines.mjs. Not the whole npm run
 check.
 
-Branch `claude/w-review-<scope id>`, based on
-`claude/magical-wright-yhgtbn`; push there only; no pull request. Time
+Branch `claude/w-review-<scope id>`, based on the branch named in the
+message that started you; push there only; no pull request. Time
 limit 60 minutes. Report by send_message to the lead: each bug (file,
 line, what breaks, the test that shows it), the fix, test counts before
 and after, and the non-bug notes.

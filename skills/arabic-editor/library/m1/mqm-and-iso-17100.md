@@ -49,18 +49,19 @@ pack already works ([severity](../../frameworks/severity-ranking.md)).
 
 Category mapping for the review record [judgment]: wrong meaning or a
 claim not in the brief is Accuracy; wrong name, number or date is
-Accuracy or Locale convention; spelling, agreement, mood are Fluency;
-a settled term broken is Terminology; register mix and calques are
-Style or Fluency; digits and date form are Locale convention.
+Accuracy or Locale convention; spelling, agreement, mood are
+Linguistic conventions; a settled term broken is Terminology; register
+mix and calques are Style or Linguistic conventions; digits and date
+form are Locale convention.
 
-## Running it
+## What the score gives
 
-`node scripts/mqm-score.mjs <words> <level>[:kind] ...` returns the
+The check runs on your text: `scripts/mqm-score.mjs` returns the
 total, the penalty per 1000 words, whether level 1 blocks, and pass.
 
-Ran here: an 800-word piece with one level 2, one level 4, one level 4
-punctuation and one level 5 gives total 6.1 and 7.6 per 1000 words
-(the test file holds the same cases). The script does not decide a
+From the pack's test: an 800-word piece with one level 2, one level 4,
+one level 4 punctuation and one level 5 gives total 6.1 and 7.6 per 1000
+words (the test file holds the same cases). The script does not decide a
 pass mark; the caller passes `limit`.
 
 Rule: normalise per 1000 words, never compare raw totals of unequal

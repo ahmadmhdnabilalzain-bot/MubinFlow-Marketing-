@@ -1,7 +1,8 @@
 # Worked example: a timed spot, route said twice (invented client)
 
 Method: [radio](../playbooks/radio-copy.md), steps 6a and 11a. Client:
-Nahar Car Wash, Ajman. Flight 1 to 14 February 2027. All invented.
+Nahar Car Wash, Ajman. Flight 1 to 14 February 2027. All invented. Radio
+is not a service we sell; this shows the method only.
 
 ## Notes (step 11a)
 

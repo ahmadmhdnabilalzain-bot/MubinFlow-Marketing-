@@ -9,7 +9,8 @@ brochure, a shop wall. The mark is rarely seen alone; the pictures
 around it decide whether it reads as one brand. The logo designer
 writes the image rules that protect the mark; commissioning and
 directing a shoot belong to the creative director's photo direction
-file and the photographer's own pack (named, not linked here).
+file and the photographer's own pack (named, not linked here). We
+sell no shoot until talent signs up.
 
 ## The method
 
@@ -29,7 +30,7 @@ mark. Write fewer rules, each testable.
    [brand elements](../j6/brand-elements.md)), and the pictures it may
    not sit on (busy, same hue as the mark).
 4. Set the grade: one sentence on light (hard sun, shade, dusk), one
-   on colour (the palette's two accent hues may appear in the picture
+   on colour (the palette's brand and accent hues may appear in the picture
    as a rule of thumb, never as a filter laid over it) [judgment].
 5. Test the mark on five pictures chosen to be hard: a bright sky, a
    white shirt, a patterned fabric, a dark interior, a gold-lit hall.
@@ -67,8 +68,8 @@ mark. Write fewer rules, each testable.
   [S11404].
 - Stock that looks like every competitor; run the field study's
   look-alike list over the picture set.
-- Rules written for photography only; most UAE use is vertical video
-  stills and cut-outs. Add one line for each.
+- Rules written for photography only; much use is vertical video
+  stills and cut-outs [judgment]. Add one line for each.
 
 ## Choosing
 

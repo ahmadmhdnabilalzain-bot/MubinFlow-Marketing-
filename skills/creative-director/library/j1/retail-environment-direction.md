@@ -1,5 +1,7 @@
 # Framework: retail, store and environmental direction
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 ## When to use
@@ -16,9 +18,9 @@ the day.
 
 1. **Approach (outside).** Read the front from the walkway at speed
    and distance. A sign must be read in 3 seconds at the distance a
-   passer-by first sees it [judgment]. Rule of thumb for letter
-   height: about 25 mm per metre of reading distance for a sign that
-   must be read, to be checked on a mock-up [judgment].
+   passer-by first sees it [judgment]. Letter height for shop,
+   site and vehicle signs: 25 mm per 3 m of reading distance (about
+   8 mm per metre), checked on a mock-up; a maker's table wins.
 2. **Threshold.** One clear entry, the hero offer, no clutter. The
    first 3 metres are a decompression zone where people slow down
    [judgment]; do not place the checkout or a promotion there.
@@ -63,12 +65,13 @@ the day.
 
 The sign-reading arithmetic ran in `scripts/craft-checks.mjs`
 (`legible`). No site visit was possible. A fit-out contractor, a
-lighting designer and a lux meter go to the managing-director agent.
+lighting designer and a lux meter are the client's to hire.
 
 ## Trap
 
 Designing the shop as a poster. People walk, turn, queue and carry
-bags: test the path on a floor plan with a stopwatch and a bag.
+bags: ask the client's team to walk the path on a floor plan with a
+stopwatch and a bag.
 
 ## When to depart
 

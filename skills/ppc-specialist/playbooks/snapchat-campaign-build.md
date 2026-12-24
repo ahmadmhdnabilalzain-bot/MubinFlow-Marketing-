@@ -49,8 +49,8 @@ offer uses the regulated-content flag
   Prospecting and retargeting apart.
 - Minimum: the API table gives a daily budget minimum of 5,000,000 micro
   "across all supported currencies", read as 5 in the account's
-  currency [S4230]. The older pack text says USD 5 or equivalent; the
-  account governs [unverified].
+  currency [S4230]. That is AED 5 on an AED account; the account
+  governs [unverified].
 - Lifetime spend cap on a campaign can be raised or removed; lowering it
   must stay at 1.1 times what is already spent [S4231].
 - Default: one campaign, one ad set, one budget until the ad set earns
@@ -105,8 +105,9 @@ offer uses the regulated-content flag
 - Decision rule: locations are categories or point radius circles
   [S4236]; a multi-country spec needs a languages entry [S4236]. UAE
   only: one country entry, then emirates or districts.
-- Default: UAE or the emirate, 18+, all genders; Arabic and English
-  as separate ads ([Arabic copy](../frameworks/arabic-ad-copy.md)).
+- Default: UAE or the emirate, 18+, all genders; ads in the languages
+  the client chose (5bf), one per ad ([Arabic
+  copy](../frameworks/arabic-ad-copy.md)).
 - Depart when: a women-only class or a sector age limit; write why.
 - Trap: a 1 km radius around a villa area; no pool.
 
@@ -149,15 +150,15 @@ offer uses the regulated-content flag
   commercials of up to three minutes [S4237][S4239]. Dynamic ads cannot
   mix with non-dynamic ones [S4230].
 - A frequency cap on an ad set blocks multi-format delivery [S4230].
-- Default: 4 different vertical concepts, sound on, Arabic and English
-  subtitles, the offer in the first two seconds [judgment].
+- Default: 4 different vertical concepts, sound on, subtitles in the ad's
+  language, the offer in the first two seconds [judgment].
 - Trap: a horizontal ad cropped to 9:16; the offer is cut.
 
 ## 9. Lead forms and the reply process
 
 - The Leads objective takes forms or clicks to a site [S4238]. A clinic
-  form asks name and phone only. Leads go to the client's CRM inside the
-  hour; an unanswered lead after 5 minutes is wasted media [judgment].
+  form asks name and phone only. Leads go to the client's CRM at once;
+  an unanswered lead after 5 minutes is wasted media [judgment].
 - Trap: a long form; cheap leads that never answer.
 
 ## 10. Naming, launch checks and the first 72 hours

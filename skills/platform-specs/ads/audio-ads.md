@@ -25,7 +25,8 @@ figures could not be re-checked.
   192 kbps minimum, 320 kbps maximum.
 - Loudness: integrated -16 LUFS, plus or minus 1.5 LUFS.
 - True peak: -2.0 dBTP limit, stated on Spotify's own creative guide
-  [S112]. Measure the encoded file, not the WAV: lossy encoding can
+  [S112] (our default elsewhere is -1; a stated sheet wins). Measure the
+encoded file, not the WAV: lossy encoding can
   add peak [judgment]. Use a BS.1770 meter.
 - Script: no more than 65 words for 30 seconds; 100 for 60 seconds.
 - Advertiser name up to 25 characters (music); a CTA from a fixed
@@ -52,7 +53,7 @@ figures could not be re-checked.
   Anghami sales contact in writing.
 - Ask for: file type, maximum size, bit depth, sample rate, loudness
   target, true-peak limit, companion image size, Arabic copy rules
-  and approval time. Record the date and the person in this file.
+  and approval time. Record the date and the name in the order's notes.
 
 ## Amazon (Alexa, Twitch, Fire TV) [S92]
 
@@ -85,7 +86,7 @@ figures could not be re-checked.
    -14 dBFS RMS and -0.2 dBFS peak from the stems, not by gain.
 2. **Script to length.** Count words, not seconds: 65 words for 30
    seconds is the ceiling; Arabic runs at a different words-per-second
-   rate, so time a read-through [judgment].
+   rate, so time the generated voice [judgment].
 3. **Encoded peak check.** Export the delivered MP3 and re-measure true
    peak on the encoded file with a BS.1770 meter.
 4. **Companion image.** Build a 1:1 image at 600 x 600 minimum under 200

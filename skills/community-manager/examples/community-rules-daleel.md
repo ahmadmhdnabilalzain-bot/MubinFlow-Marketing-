@@ -21,8 +21,9 @@
 - Channels and languages: Instagram, Facebook, Google Business Profile
   (Abu Dhabi and Al Ain), WhatsApp Business. Arabic and English. Urdu
   and Hindi get an English line, a call offer and an automated-check mark.
-- Duty hours (Gulf Standard Time): every day 07:00 to 21:00. Emergencies
-  at any hour go to Mariam's phone. Cover: Khalid. Holidays: the same.
+- Duty hours, Daleel's own people (Gulf Standard Time): every day 07:00 to
+  21:00. Emergencies at any hour alert Mariam (app and email). Cover:
+  Khalid. Holidays: the same.
 - Voice: plain, quick, accountable. Use "we will", "today", a name and a
   time. Avoid "best", "guaranteed", "cheapest", "no problem". Arabic:
   Modern Standard, short, "نعتذر عن التأخير" for a delay.
@@ -31,17 +32,17 @@
 
 | type | handler | window | reply pattern |
 |---|---|---|---|
-| praise, review thanks | machine | 24 h any hour | one specific line |
-| hours, area | machine | 2 h duty | dated FAQ line |
-| booking | me | 30 min duty | move to WhatsApp |
-| price question | me drafts | 2 h duty | public from-price, visit |
-| complaint | me drafts | 60 min duty | harm, Mariam, time |
-| emergency | Mariam | 15 min any | phone, no triage |
-| technician late | me drafts | 60 min duty | Mariam checks, time |
+| praise, review thanks | machine | 15 min any | one specific line |
+| hours, area | machine | 15 min any | dated FAQ line |
+| booking | me | 15 min any | move to WhatsApp |
+| price question | me drafts | 15 min any | public from-price, visit |
+| complaint | me drafts | 15 min any | harm, Mariam, time |
+| emergency | Mariam | 15 min any | alert, no triage |
+| technician late | me drafts | 15 min any | Mariam checks, time |
 | damage claim | client contact | 4 h duty | Khalid decides |
-| contract question | client contact | 4 h duty | Mariam by phone |
+| contract question | client contact | 4 h duty | Mariam by message |
 | spam, rival advert | me | 4 h duty | hide, report |
-| troll | me | 2 h duty | hide, no argument |
+| troll | me | 15 min any | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |
 
 A water leak, a gas smell, a sparking socket or someone alone in heat
@@ -67,9 +68,9 @@ never diagnoses.
 | level | who | route | deadline |
 |---|---|---|---|
 | 1 | Mariam | message | window |
-| 2 | Khalid; account manager | phone | 2 hours |
-| 3 | Khalid; account manager | phone | 30 minutes |
-| 4 | Khalid; account manager | phone | 15 minutes |
+| 2 | Khalid; account manager | app message | 2 hours |
+| 3 | Khalid; account manager | app alert, email | 30 minutes |
+| 4 | Khalid; account manager | app alert, email | 15 minutes |
 
 A complaint with a repeat customer, money over AED 500 or a photo of
 damage is level 2. A job gone wrong in public with a repost is level 3.
@@ -80,11 +81,11 @@ damage is level 2. A job gone wrong in public with a repost is level 3.
 
 - Class praise and review thanks. One specific line. Limits: Instagram,
   Facebook, GBP. Owner `community-manager`; ends 2027-07-31.
-- Class hours and area. Dated FAQ line. Limits: Instagram, Facebook,
-  WhatsApp. Owner `community-manager`; ends 2027-07-31.
-- Class out-of-hours holding line (21:00 to 07:00). Sends "Mariam will
-  call you by 09:00". Limits: WhatsApp, inside its 24-hour window.
-  Owner `community-manager`; ends 2027-07-31.
+- Class hours and area. Dated FAQ line. Limits: Instagram,
+  Facebook. Owner `community-manager`; ends 2027-07-31.
+- WhatsApp night holding line: the client's staff own it; it is not
+  an agency line. On Instagram and Facebook we reply from the reply
+  sheet within 15 minutes, any hour.
 - Never: triage a repair, quote a fault or a price for a visit, promise
   a time the dispatcher has not confirmed, answer a complaint, argue.
 - Disclosure: an automated reply says a person follows up.

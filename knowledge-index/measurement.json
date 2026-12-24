@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"066d79d254",
+   "hash":"21c42ed0b3",
    "tags":[
    "reading","event","test","reports","tracking","intervals","rate",
    "reached"
@@ -18,9 +18,9 @@
   ]},
   {"file":
    "attribution.md",
-   "hash":"d910e8a72f",
+   "hash":"33fbac23f1",
    "tags":[
-   "click","windows","platform","conversion","models","view","claims",
+   "windows","click","platform","conversion","models","view","claims",
    "days"
   ],"sections":[
    [1,1,"Attribution"],
@@ -36,27 +36,27 @@
    [186,2,"Self-reported attribution"],
    [194,2,"Failure modes"],
    [205,2,"Choosing a window and a model"],
-   [218,2,"Traps"]
+   [220,2,"Traps"]
   ]},
   {"file":
    "benchmarks.md",
-   "hash":"83b8286a61",
+   "hash":"893455fe91",
    "tags":[
-   "benchmarks","weeks","baseline","date","definition","lines","range",
-   "rate"
+   "benchmarks","weeks","baseline","date","definition","client","lines",
+   "range"
   ],"sections":[
    [1,1,"Using benchmarks"],
    [11,2,"Map"],
    [23,2,"What a benchmark is good for"],
    [37,2,"Why the client's baseline wins"],
    [54,2,"Ranges: what this pack gives"],
-   [66,2,"How to cite a benchmark"],
-   [82,2,"Worked example: reading a market-size benchmark"],
-   [103,2,"Building the client's own baseline"],
-   [129,2,"Survey figures: a worked caution"],
-   [140,2,"Choosing"],
-   [153,2,"What to say to a client who insists"],
-   [160,2,"Failure modes"]
+   [70,2,"How to cite a benchmark"],
+   [86,2,"Worked example: reading a market-size benchmark"],
+   [108,2,"Building the client's own baseline"],
+   [134,2,"Survey figures: a worked caution"],
+   [145,2,"Choosing"],
+   [158,2,"What to say to a client who insists"],
+   [165,2,"Failure modes"]
   ]},
   {"file":
    "choosing-a-method.md",
@@ -87,20 +87,20 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"b277d5eabb",
+   "hash":"2a453ea2e0",
    "tags":[
-   "consent","tracking","data","page","identifiers","measurement",
-   "banners","browser"
+   "consent","tracking","data","page","identifiers","judgment",
+   "measurement","read"
   ],"sections":[
    [1,1,"Consent and privacy limits"],
    [13,2,"Map"],
    [22,2,"The law: one home"],
    [46,2,"Consent banners and the data gap"],
-   [65,2,"Browser and platform limits"],
-   [117,2,"What to do about it"],
-   [134,2,"Messaging and email measurement"],
-   [148,2,"Failure modes"],
-   [163,2,"Choosing"]
+   [70,2,"Browser and platform limits"],
+   [122,2,"What to do about it"],
+   [139,2,"Messaging and email measurement"],
+   [155,2,"Failure modes"],
+   [170,2,"Choosing"]
   ]},
   {"file":
    "data-quality-checklist.md",
@@ -159,7 +159,7 @@
   ]},
   {"file":
    "first-party-data-stack.md",
-   "hash":"dbc42855ba",
+   "hash":"0b9415a519",
    "tags":[
    "data","lists","customer","events","google","lines","match","records"
   ],"sections":[
@@ -181,7 +181,7 @@
   ]},
   {"file":
    "funnel-metrics.md",
-   "hash":"b856e7aee8",
+   "hash":"3fa65284bb",
    "tags":[
    "rate","metrics","leads","cost","funnel","steps","pages","campaign"
   ],"sections":[
@@ -354,7 +354,7 @@
   ]},
   {"file":
    "google-ads-upload-errors.md",
-   "hash":"457da7f94a",
+   "hash":"807926cadb",
    "tags":[
    "click","data","upload","conversion","action","events","hours",
    "errors"
@@ -368,7 +368,7 @@
   ]},
   {"file":
    "gtm-consent-mode.md",
-   "hash":"c3c29f4885",
+   "hash":"76ad813e21",
    "tags":[
    "consent","default","pages","tags","google","denied","storage",
    "update"
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "gtm-server-side.md",
-   "hash":"eba18711af",
+   "hash":"1665f97f29",
    "tags":[
    "server","event","client","tagging","preview","container","google",
    "bill"
@@ -421,10 +421,10 @@
    [18,2,"Decision"],
    [42,2,"How it works"],
    [57,2,"Hosting and cost"],
-   [81,2,"Domain and cookies"],
-   [97,2,"Clients, tags and transformations"],
-   [114,2,"Preview and release"],
-   [124,2,"Quality gate"],
+   [80,2,"Domain and cookies"],
+   [96,2,"Clients, tags and transformations"],
+   [113,2,"Preview and release"],
+   [123,2,"Quality gate"],
    [134,2,"Failure modes"],
    [144,2,"Read again on 2026-12-14"],
    [164,2,"Choosing"],
@@ -453,7 +453,7 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"781851711a",
+   "hash":"2d54f1a796",
    "tags":[
    "test","conversions","lift","control","incremental","holdout",
    "percent","spend"
@@ -462,12 +462,12 @@
    [13,2,"Map"],
    [23,2,"The question"],
    [38,2,"Methods, from best to weakest"],
-   [84,2,"Can a small advertiser use them?"],
-   [113,3,"Worked example: holdout for Rimal's email list"],
-   [131,2,"Choosing"],
-   [149,2,"Designing any test (checklist)"],
-   [165,2,"Reading a result"],
-   [176,2,"Failure modes"]
+   [85,2,"Can a small advertiser use them?"],
+   [114,3,"Worked example: holdout for Rimal's email list"],
+   [132,2,"Choosing"],
+   [150,2,"Designing any test (checklist)"],
+   [166,2,"Reading a result"],
+   [177,2,"Failure modes"]
   ]},
   {"file":
    "intervals.md",
@@ -489,7 +489,7 @@
   ]},
   {"file":
    "kpi-cost-revenue-retention.md",
-   "hash":"9a11493d0f",
+   "hash":"8b76c8b2e9",
    "tags":[
    "rate","cost","spend","delivered","customer","revenue","order","click"
   ],"sections":[
@@ -499,11 +499,11 @@
    [66,2,"Revenue metrics"],
    [96,2,"Retention and loyalty"],
    [128,2,"Email and messaging metrics"],
-   [170,2,"When two figures disagree"],
-   [178,2,"Failure modes"],
-   [190,2,"WhatsApp cost, read again on 2026-12-14"],
-   [208,2,"Choosing"],
-   [219,2,"Traps"]
+   [172,2,"When two figures disagree"],
+   [180,2,"Failure modes"],
+   [192,2,"WhatsApp cost, read again on 2026-12-14"],
+   [210,2,"Choosing"],
+   [222,2,"Traps"]
   ]},
   {"file":
    "kpi-reach-engagement.md",
@@ -567,7 +567,7 @@
   ]},
   {"file":
    "ltv-and-cac-uncertainty.md",
-   "hash":"473d5fece7",
+   "hash":"7fe26a9db3",
    "tags":[
    "monthly","customers","percent","spend","churn","cost","cohorts",
    "discounting"
@@ -585,10 +585,10 @@
   ]},
   {"file":
    "naming-conventions.md",
-   "hash":"1fabd679a6",
+   "hash":"116c0754a6",
    "tags":[
-   "names","campaigns","fields","lines","list","client","language",
-   "creative"
+   "names","campaigns","fields","lines","client","list","language",
+   "pattern"
   ],"sections":[
    [1,1,"Naming conventions"],
    [10,2,"Map"],
@@ -598,11 +598,11 @@
    [72,2,"Ad name"],
    [86,2,"Creative file name"],
    [106,2,"Email and message names"],
-   [121,2,"What breaks reports"],
-   [135,2,"Quality gate"],
-   [143,2,"Platform rules that constrain a name, read 2026-12-14"],
-   [165,2,"Choosing"],
-   [176,2,"Traps"]
+   [123,2,"What breaks reports"],
+   [137,2,"Quality gate"],
+   [145,2,"Platform rules that constrain a name, read 2026-12-14"],
+   [167,2,"Choosing"],
+   [178,2,"Traps"]
   ]},
   {"file":
    "offline-events-to-ga4.md",
@@ -693,10 +693,10 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"38a4725d2b",
+   "hash":"1e18345ac2",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
-   "judgment"
+   "client"
   ],"sections":[
    [1,1,"Heatmap and session-recording: consent patterns"],
    [11,2,"What these tools collect"],
@@ -709,21 +709,21 @@
   ]},
   {"file":
    "reporting-cadence.md",
-   "hash":"8416779f69",
+   "hash":"b2713fb84e",
    "tags":[
-   "reporting","daily","monthly","weekly","days","lead","lines","client"
+   "reporting","daily","monthly","weekly","days","lead","lines","against"
   ],"sections":[
    [1,1,"Reporting cadence"],
    [14,2,"Map"],
    [25,2,"Principle"],
    [32,2,"Daily (analyst and channel specialist; ten minutes)"],
    [48,2,"Weekly (analyst, channel specialist, performance lead; …"],
-   [66,2,"Monthly (analyst, performance lead, account manager; cl…"],
+   [66,2,"Monthly (analyst, performance lead, account manager)"],
    [82,2,"Quarterly (strategist, performance lead, managing direc…"],
-   [100,2,"Seasonality rule"],
-   [108,2,"Report design rules"],
-   [119,2,"Failure modes"],
-   [132,2,"What the numbers can bear, read 2026-12-14"]
+   [99,2,"Seasonality rule"],
+   [107,2,"Report design rules"],
+   [118,2,"Failure modes"],
+   [131,2,"What the numbers can bear, read 2026-12-14"]
   ]},
   {"file":
    "server-side-and-dedup.md",
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "small-sample-decisions.md",
-   "hash":"b2646aaf66",
+   "hash":"729dae3de4",
    "tags":[
    "test","rule","stopping","percent","counts","interval","leads",
    "change"
@@ -759,8 +759,8 @@
    [85,2,"Sizing and the test that cannot be sized"],
    [108,2,"Noise in counts and ratios"],
    [120,3,"Automatic rules fire on noise"],
-   [148,2,"Choosing"],
-   [161,2,"Failure modes"]
+   [149,2,"Choosing"],
+   [162,2,"Failure modes"]
   ]},
   {"file":
    "sources.md",
@@ -1164,24 +1164,24 @@
   ]},
   {"file":
    "spend-for-target.md",
-   "hash":"2ae36a5408",
+   "hash":"ffdf56c0c6",
    "tags":[
-   "cost","result","spend","marginal","curve","average","ceiling",
+   "cost","result","spend","curve","marginal","average","ceiling",
    "planning"
   ],"sections":[
    [1,1,"From a target to the spend it needs"],
    [13,2,"Map"],
-   [20,2,"Why the old average does not carry over"],
-   [34,2,"The procedure"],
-   [80,2,"Attributed against incremental return"],
-   [108,2,"What to hand the client"],
-   [114,2,"When the power curve is not enough: the methods mix mod…"],
-   [138,2,"Choosing the curve"],
-   [152,2,"Traps"]
+   [22,2,"Why the old average does not carry over"],
+   [36,2,"The procedure"],
+   [82,2,"Attributed against incremental return"],
+   [110,2,"What to hand the client"],
+   [116,2,"When the power curve is not enough: the methods mix mod…"],
+   [140,2,"Choosing the curve"],
+   [154,2,"Traps"]
   ]},
   {"file":
    "test-statistics.md",
-   "hash":"058a068587",
+   "hash":"049e4e9d97",
    "tags":[
    "percent","test","results","groups","stopping","metrics","rate",
    "reading"
@@ -1207,7 +1207,7 @@
   ]},
   {"file":
    "tracking-stack.md",
-   "hash":"aa6c96b73b",
+   "hash":"19749bf2c6",
    "tags":[
    "event","conversions","data","google","consent","pixels","tagging",
    "days"
@@ -1261,7 +1261,7 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"b93dc33993",
+   "hash":"d5806733e3",
    "tags":[
    "campaign","source","medium","link","name","lists","paid","parameters"
   ],"sections":[
@@ -1271,11 +1271,11 @@
    [39,2,"Agency rules"],
    [62,2,"Controlled values"],
    [131,2,"Examples (fictional clients)"],
-   [196,2,"Platform tagging mechanics"],
-   [244,2,"What breaks reports and how to detect it"],
-   [266,2,"Quality gate"],
-   [274,2,"Choosing"],
-   [286,2,"Traps"]
+   [197,2,"Platform tagging mechanics"],
+   [245,2,"What breaks reports and how to detect it"],
+   [267,2,"Quality gate"],
+   [275,2,"Choosing"],
+   [287,2,"Traps"]
   ]}
  ]},
  {"dir":"library/examples","files":[
@@ -1290,7 +1290,7 @@
   ]},
   {"file":
    "tracking-build-b2b.md",
-   "hash":"d19423cade",
+   "hash":"a9d8556691",
    "tags":[
    "lead","qualified","true","days","events","false","sale","booked"
   ],"sections":[
@@ -1300,13 +1300,13 @@
    [17,2,"Events"],
    [25,2,"Choices and why"],
    [33,2,"Settings read 2026-12-14"],
-   [44,2,"Choosing"],
-   [53,2,"Plan and checker"],
-   [115,2,"Non-expert version"]
+   [46,2,"Choosing"],
+   [55,2,"Plan and checker"],
+   [117,2,"Non-expert version"]
   ]},
   {"file":
    "tracking-build-cafe.md",
-   "hash":"816e6b2884",
+   "hash":"76218ce9d6",
    "tags":[
    "book","mode","order","true","click","consent","false","link"
   ],"sections":[
@@ -1322,7 +1322,7 @@
   ]},
   {"file":
    "tracking-build-clinic.md",
-   "hash":"05630d16d7",
+   "hash":"42f5029a27",
    "tags":[
    "bookings","first","true","events","visit","consent","days","false"
   ],"sections":[
@@ -1331,14 +1331,14 @@
    [10,2,"Decisions the numbers serve"],
    [16,2,"Events"],
    [25,2,"Choices and why"],
-   [34,2,"Settings read 2026-12-14"],
-   [45,2,"Choosing"],
-   [55,2,"Plan and checker"],
-   [116,2,"Non-expert version"]
+   [35,2,"Settings read 2026-12-14"],
+   [46,2,"Choosing"],
+   [56,2,"Plan and checker"],
+   [117,2,"Non-expert version"]
   ]},
   {"file":
    "tracking-build-home-services.md",
-   "hash":"053b8cc3df",
+   "hash":"44837a1625",
    "tags":[
    "calls","true","consent","counted","events","false","mode","tracking"
   ],"sections":[
@@ -1347,14 +1347,14 @@
    [10,2,"Decisions the numbers serve"],
    [16,2,"Events"],
    [24,2,"Choices and why"],
-   [31,2,"Settings read 2026-12-14"],
-   [42,2,"Choosing"],
-   [52,2,"Plan and checker"],
-   [109,2,"Non-expert version"]
+   [32,2,"Settings read 2026-12-14"],
+   [43,2,"Choosing"],
+   [53,2,"Plan and checker"],
+   [110,2,"Non-expert version"]
   ]},
   {"file":
    "tracking-build-shop.md",
-   "hash":"c684bf9a3e",
+   "hash":"d10d061b72",
    "tags":[
    "events","order","true","consent","days","page","server","checkout"
   ],"sections":[
@@ -1362,17 +1362,17 @@
    [5,2,"The business"],
    [10,2,"Decisions the numbers serve"],
    [16,2,"Events"],
-   [25,2,"Choices and why"],
-   [35,2,"Settings read 2026-12-14"],
-   [49,2,"Choosing"],
-   [58,2,"Plan and checker"],
-   [119,2,"Non-expert version"]
+   [26,2,"Choices and why"],
+   [36,2,"Settings read 2026-12-14"],
+   [52,2,"Choosing"],
+   [61,2,"Plan and checker"],
+   [122,2,"Non-expert version"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "gtm-ga4-build.md",
-   "hash":"e72112a2a2",
+   "hash":"245dc0e3f7",
    "tags":[
    "event","done","client","data","consent","booking","property",
    "testing"

@@ -68,6 +68,9 @@ each fee until the post is live and the label is checked [judgment].
 
 ## Tiered seeding
 
+Advice only: we sell no influencer or creator work until talent
+signs up (4so). The client arranges it, or the tier is left out.
+
 - Tier A: one paid creator with reach (one post, one story set, fee
   fixed, usage rights for paid use priced apart). Posts only after the
   client's release, at the agreed minute, labelled "Ad" or the Arabic

@@ -46,8 +46,8 @@ or product name.
 
 - A reply template: steps 1, 5 only. Why not the whole playbook: no
   title or name is in it.
-- A press line naming an official: steps 2 and 3, then the adviser.
-  Why not skip the adviser: a wrong title offends.
+- A press line naming an official: steps 2 and 3, against the person's
+  own materials. Why not from memory: a wrong title offends.
 - A new brand name: step 6 first. Why not the rest: no copy yet.
 
 Fits: replies, press, naming. Does not fit: grammar review of formal

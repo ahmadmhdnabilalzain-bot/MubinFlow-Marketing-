@@ -6,10 +6,10 @@ An example for the fixture client Anbar Perfumers. Fictional.
   craft award; texts version 2
 - Author: `copywriter`
 - Reviewer: `gulf-reader`
-- Sheet: `arabic-brand-sheet` v1, signed off (white-dialect; no Gulf
-  word listed)
-- Reader: scent buyers 25 to 45 in the UAE; voice-over by an
-  Emirati woman; the jury reads English and hears the Arabic
+- Sheet: `arabic-brand-sheet` v1, signed off (white-dialect, asked
+  for by the client; no Gulf word listed)
+- Reader: scent buyers 25 to 45 in the UAE; voice-over by the
+  client's own Emirati voice artist; the jury reads English and hears the Arabic
 - Market: the UAE
 - Verdict: unsure (sound and a verse cannot be settled by text)
 - Limits: a model's read of text; checked by automated readers

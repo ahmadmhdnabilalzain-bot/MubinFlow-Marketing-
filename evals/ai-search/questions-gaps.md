@@ -2,7 +2,8 @@
 
 ### Q1. What five forms does one Arabic prompt-set intent take?
 - answer: English; Modern Standard Arabic; Gulf colloquial in Arabic
-  script (native-written); Arabizi; and a mixed Arabic and English form.
+  script (attested by the agency's agents); Arabizi; and a mixed Arabic and
+  English form.
   Score each language apart.
 - file: skills/ai-search/arabic-prompt-sets.md
 

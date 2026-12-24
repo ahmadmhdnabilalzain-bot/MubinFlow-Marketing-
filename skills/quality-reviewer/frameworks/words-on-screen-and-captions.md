@@ -31,6 +31,8 @@ person's clothing or badge, or in the first two seconds are critical.
   (24 px, or about 19 px bold, on screen). A 14 px line is not
   large; time on screen long enough to read (see
   below); not cut off, not under an interface area.
+- **Line length**: at most 42 characters on a wide frame and 32 on
+  an upright one [judgment].
 - **Reading time**: a leading streamer's style guide for Arabic
   subtitles sets up to 20 characters a second for adult programmes
   and 17 for children's, 42 characters a line, two lines at most
@@ -41,9 +43,9 @@ person's clothing or badge, or in the first two seconds are critical.
   latest change is 19 December 2025. Short
   social captions are read on a small screen with the sound often
   off, so hold them to 17 a second and a two-second minimum for a
-  full line [judgment]. A title of a few words needs at least 1.5
-  seconds [judgment]. An end card's hold follows the end-card rule
-  below. The film editor owns the timing; you
+  full line [judgment]. A title or end card with words holds at
+  least 1.5 seconds plus 0.3 seconds a word. An end card's hold follows the
+  end-card rule below. The film editor owns the timing; you
   report text that cannot be read, with its timecode and the rate.
 
 ## Counting Arabic captions, and the order of fixes
@@ -74,9 +76,10 @@ only where their absence changes the meaning. The rule the pack uses
 
 Two speed guides can disagree (17 and 20 characters a second). Apply
 the `stricter guide` (17) until the client rules in writing; do not
-rule one guide away by destination. Run `node
-skills/quality-reviewer/scripts/caption-timing.mjs caption <shot_s>
-<text>`; it prints both counts and both rates.
+rule one guide away by destination. Work both counts and both rates by
+the rule above (the sum in
+`skills/quality-reviewer/scripts/caption-timing.mjs`, which you cannot
+run) and show them.
 
 When a line is over, the order of fixes follows the limit it breaks:
 
@@ -105,8 +108,11 @@ approved again. Do not fix by breaking the line.
 
 ## End cards: hold by language
 
-The hold is worked from the reading speed the pack already uses for
-captions (17 characters a second for social, 20 for adult programmes
+A plain end card, with no price or terms, holds the reading time of
+everything on it plus 1 s, never under 2 s. A price or terms card
+takes the longer sum below. The hold is worked from the reading speed the pack
+already uses for captions (17 characters a second for social, 20 for adult
+programmes
 [S18600]) plus a recognition allowance [judgment]. Where the UAE channel
 or cinema gives its own sheet, that sheet governs.
 
@@ -123,7 +129,7 @@ or cinema gives its own sheet, that sheet governs.
 - Give the hold for a single-language reader and for a bilingual
   reader; the bilingual card holds for the longer, not the sum.
 - Check a Latin URL or number inside Arabic text for direction on the
-  export (the bidi check above): "092" for 290 is a fail whatever the
+  export (the bidi check below): "092" for 290 is a fail whatever the
   hold.
 - Check the music tail ends inside the card: a bed that runs past
   the last frame is cut, a bed that stops before the card leaves a
@@ -132,8 +138,8 @@ or cinema gives its own sheet, that sheet governs.
   `end-card share` = hold / film length. A hold that fits the reading
   can still take a fifth of a short film; say so, and name the choice
   (shorter copy, the number alone, or a longer film) with its owner.
-  Run `caption-timing.mjs endcard <chars> [<chars2>] [--number]
-  [--price] --film <seconds>`; it prints both holds and the share.
+  Work both holds and the share by the sum above (the same one
+  `caption-timing.mjs` holds).
 
 Worked case (invented): the Arabic tagline is 28 counted characters
 and the phone number is 13. Reading 41 / 17 = 2.4 s, plus 2 for
@@ -176,7 +182,7 @@ check:
   letter alone.
 Refuse the export with the line, the string as it should read, and
 the string as it shows; the designer fixes the direction setting.
-The person who confirms Arabic lettering confirms these too.
+The machine Arabic check and the reader panel confirm these too.
 
 ## Captions
 

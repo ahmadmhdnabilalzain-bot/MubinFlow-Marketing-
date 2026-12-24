@@ -21,11 +21,12 @@ printer's spec sheet.
 
 ## Steps
 
-1. Get the printer's own spec sheet before you build the file. Done
+1. Get the printer's own spec sheet, through the client, before you
+   build the file. Done
    when you hold answers to the ten questions below, in writing.
    A UAE flyer printer published 3 mm bleed and
-   a 5 mm safe margin [S17][S18]; large-format printers ask for more
-   [judgment], so never assume.
+   a 5 mm safe margin [S17][S18] (6 mm on a business card);
+   large-format printers ask for more [judgment], so never assume.
 2. Set up the document at trim plus bleed, with the dieline layer if
    a pack. Done when trim, bleed and safe lines show on screen.
 3. Place content: live text inside the safe margin, background inside
@@ -60,10 +61,10 @@ printer's spec sheet.
    black and the limit is on file.
 9. Export PDF/X: supply the flavour the printer names (X-1a for CMYK
    with flattened transparency, X-4 for live transparency) [S13].
-   When the printer is silent, send X-1a with the transparency
-   flattened by you and say so in the cover note; X-4 only when the
-   printer asks. Done when the printer's profile is embedded or
-   declared and the preflight report passes.
+   When the printer is silent, send CMYK PDF/X-3 from our kit,
+   fonts embedded, 3 mm bleed, and say so in the cover note; X-4 or
+   X-1a only when the printer asks. Done when the printer's profile is
+   embedded or declared and the preflight report passes.
 10. Preflight with a profile that checks fonts, images, ink limits,
     bleed and overprint. Done when the report is saved to the job
     folder.
@@ -72,8 +73,9 @@ printer's spec sheet.
     every Arabic line: words, order, numerals, dots. Done when each transcript
     matches the approved text and the words have passed the attested-usage
     check.
-12. Send with a cover note: files, size, quantity, finish list,
-    profile used and anything unusual. Ask for a proof before the run.
+12. Hand to the client for the printer with a cover note: files, size,
+    quantity, finish list, profile used and anything unusual. Ask for a proof
+    before the run.
 13. Work the dates back from delivery in working days, with the
     printer's days from approved proof: files, proof, approval, run.
     A table of day, step and owner goes in the cover note. Cut scope
@@ -98,8 +100,8 @@ printer's spec sheet.
 
 ## Decision points
 
-- No reply from the printer by the deadline: send PDF/X-1a with the
-  transparency flattened by you and the paper's profile, and say so
+- No reply from the printer by the deadline: send CMYK PDF/X-3 from
+  our kit with the paper's profile, and say so
   in the cover note (`print.md` rule).
 - RGB-only brand colour in print: ask the Creative Director whether a
   spot or a CMYK equivalent is brand-correct.
@@ -155,7 +157,7 @@ finishing: one to two days plus proof time [judgment].
   no sheet the job waits for one, since bleed and profile differ.
 - Outline Arabic: only after the text is final and shaped; keep a live
   copy. Misfit: a job still taking edits, which ships live fonts.
-- X-1a flattened by you: the printer is silent. Misfit: a printer that
-  asks for X-4 (see print depth in `library/d13`).
+- CMYK PDF/X-3 from our kit: the printer is silent. Misfit: a printer
+  that asks for X-4 (see print depth in `library/d13`).
 - Foil as its own spot layer: any foil or emboss. Misfit: a finish the
   printer builds by hand; send the artwork and a note, not a layer.

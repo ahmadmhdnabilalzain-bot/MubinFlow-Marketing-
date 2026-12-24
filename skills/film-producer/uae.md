@@ -60,8 +60,9 @@ version. [judgment]
 
 - Dubai: the Dubai Film and TV Commission is the sole authority for
   shooting permits [S7]. Abu Dhabi: the Abu Dhabi Film Commission
-  issues permits to companies with a valid media-zone trade licence
-  [S7]. The compliance pack holds the other emirates and the drone
+  handles shooting permits; confirm its applicant licence condition
+  with it before quoting [S7]. The compliance pack holds the other emirates
+  and the drone
   rules (`ip-and-likeness-more.md`, `outdoor-and-site-permits.md`).
 - Production steps, lead times and the permit table: `video-production`
   pack, `permits-and-consent.md`. Start a public-place or drone

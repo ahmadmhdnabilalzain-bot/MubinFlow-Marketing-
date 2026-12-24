@@ -1,5 +1,9 @@
 # Framework: the vendor package
 
+> Advice only: not a service we sell.
+> We use no outside vendor. Films are 1080p at most (1920 wide): no
+> 4K, 2K cinema or broadcast master (5ay).
+
 Verified: 2026-12-11
 
 ## When to use
@@ -79,8 +83,8 @@ LED wall loop   7680 x 1080 own composition (4 x 16:9)  V-A  extra
 - 7680 x 1080 is four 1920 x 1080 panels side by side and a ratio of
   7.11 to 1; it needs its own composition.
 - Social deliveries stay at the network's size ([delivery profiles](
-  ../../platform-specs/SKILL.md)); 4K only where the client asked in
-  writing for a network that keeps it.
+  ../../platform-specs/SKILL.md)); films are 1080p or 720p only, never
+  4K.
 - An HDR master is a grade, not a conversion: the vendor returns
   ACEScg EXR; the named grade owner sets the transfer curve, the
   primaries and the peak, and the vendor never picks them [judgment].

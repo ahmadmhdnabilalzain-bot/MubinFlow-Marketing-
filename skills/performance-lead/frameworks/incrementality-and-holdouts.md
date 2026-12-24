@@ -32,7 +32,8 @@ competitors. Use them to corroborate a design, not to replace one.
 
 ## Write down
 
-- Owner (a named person), start date, end date, who reads it.
+- Owner (an agent or the client's named contact), start date, end date, who
+  reads it.
 - Size: a conversion count per cell, not impressions
   (PPC pack: test sample sums; [ppc-specialist](
   ../../ppc-specialist/SKILL.md)).
@@ -78,8 +79,8 @@ the same window.
 Rule and reason: a result confounded by a concurrent change cannot
 be repaired by analysis; only a new design can separate the effects.
 
-Worked case, unlike a paused-spend test: an email send went out in
-the same week as a price change, and orders rose 12 per cent
+Worked case, unlike a paused-spend test: the client's own email went out
+in the same week as a price change, and orders rose 12 per cent
 [judgment]. Confound: price and send overlap. Can show: the pair
 lifted orders. Cannot show: which one did. Redesign: next send goes
 to a random 90 per cent with 10 per cent held out, price unchanged
@@ -144,7 +145,7 @@ nothing. If the second is larger, test.
 
 ## Choosing
 
-- Owned list, retargeting or reactivation (email, WhatsApp): a random
+- Owned list (the client's own email or WhatsApp) or retargeting: a random
   holdout of 10 per cent. Does not fit: a geo split (the list has no
   geography). Near alternative: a send-time holdout, weaker.
 - One emirate or city-level local service: matched areas inside the

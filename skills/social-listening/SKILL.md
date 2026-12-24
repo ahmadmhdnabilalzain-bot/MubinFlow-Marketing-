@@ -4,7 +4,7 @@ description: >-
   Shared pack on social listening for UAE and Gulf brands in Arabic and
   English: building queries (dialect spellings, Franco-Arabic, hashtags,
   misspelt brand names), testing a query, testing a listening tool or a
-  model's sentiment on 200 hand-labelled Gulf posts with a confusion
+  model's sentiment on 200 reader-labelled Gulf posts with a confusion
   table, a pass line and a re-test cadence, reading results (share of
   voice, topic clusters, who is speaking), crisis thresholds, Arabic news
   monitoring, platform data access, and what to do where a tool cannot be
@@ -45,7 +45,7 @@ anyone reads a chart.
    negative score without the neutral and unreadable shares beside it.
 5. Read before alerting. A spike is a prompt to open 50 posts, not a
    conclusion.
-6. A hand-read sample beats a dashboard that failed its test.
+6. A sample read by the reader agents beats a dashboard that failed its test.
 7. Private data stays private. Collect public posts only; see
    [privacy and terms](privacy-and-terms.md).
 

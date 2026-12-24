@@ -98,7 +98,7 @@ File: delivery-ceilings.md
 ### Q87 (expert)
 When 4K?
 
-Expected: Only when the brief asks in writing.
+Expected: Never for a film: 1080p is the ceiling, even on request.
 
 File: delivery-ceilings.md
 

@@ -62,9 +62,10 @@ that a banner makes a site compliant.
 3. Store the choice in a first-party cookie or storage; replay it
    with an `update` before the tag manager reads state on later pages.
 4. Provide a link to change the choice from every page's footer.
-5. If Google tags will not load until the banner is answered, Google
-   may be unable to verify consent and data can be lost; use consent
-   mode so tags load with denied states. [S70]
+5. In basic mode (the default, below) Google tags do not load until the
+   banner is answered; Google may then be unable to verify consent and
+   data can be lost. That is the accepted cost until the client's
+   lawyer accepts advanced mode in writing. [S70]
 
 ## Prominence of Reject
 
@@ -106,11 +107,10 @@ date read before acting.
 
 ## Choosing
 
-- **Consent mode "basic", or "advanced"**: basic (tags do not load until
-  the visitor chooses) when the compliance pack asks for no pings
-  before consent; advanced (tags load and send cookieless pings while
-  denied) only where the compliance pack has approved it and the
-  client accepts the modelling. Check Google's page that day for what
+- **Consent mode "basic", or "advanced"**: basic (no tag loads before a
+  yes) by default; advanced (tags load and send cookieless pings while
+  denied) only after the client's lawyer accepts the pings in writing,
+  which suits a high-traffic site. Check Google's page that day for what
   each mode sends [S15].
 - **Banner from the CMP vendor, or custom**: a vendor CMP when the
   client runs several tags and needs a consent log; custom only for a

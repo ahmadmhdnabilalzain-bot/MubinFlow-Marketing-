@@ -5,16 +5,19 @@
 Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
-are working rules [judgment] and every price is the costing analyst's
-the owner's fixed price, in AED, never a client rate card or a discount.
+are working rules [judgment]. No price is quoted from this file.
+
+Settled: our agents answer comments and DMs within 15 minutes, any
+hour, from the client's reply sheet. The hours and gap below are for
+the client's own people who decide, and for their WhatsApp.
 
 ## Step 0: Which hours count
 
 The hours that count are the hours of the contact list: the list that
-names who can be reached, by phone, when a case must be decided (the
+names who answers an app alert when a case must be decided (the
 client's named people). They are not the hours of the reception desk,
 the agency's agents or any other team. Each person on the list gives
-the hours they will pick up; write the union as one weekly figure.
+the hours they will answer; write the union as one weekly figure.
 
 1. Ask the client for the contact list and the hours each person
    answers. Done when every hour has a name against it or is marked
@@ -35,14 +38,14 @@ A regulated or fraud event (a health claim, a fraud account asking for
 money, a legal threat) never waits for the next duty start, whatever
 the hour.
 
-1. Alert the client's named person by phone inside 15 minutes, at any
-   hour; a second number after 5 minutes without an answer.
+1. Alert the client's named person in the app and by email inside 15
+   minutes, at any hour; repeat every 15 minutes until answered.
 2. Put the holding line in the platform window, with the next duty
    hour named ([holding lines](holding-lines.md)).
 3. Leave the case itself to the next duty start; do not answer it in
    public at night.
 
-Done when the log shows the phone alert time and the holding line time.
+Done when the log shows the alert time and the holding line time.
 
 ## Then: count the hours, and the share outside them
 
@@ -86,10 +89,10 @@ nights, sets the on-call tier. [judgment]
 
 | Platform | At night | First human reply | Wake-up |
 |---|---|---|---|
-| Instagram DM | holding line | next duty start | phone |
-| WhatsApp | holding line | next duty start | phone |
+| Instagram DM | holding line | next duty start | app alert |
+| WhatsApp | holding line | next duty start | app alert |
 | Google review | none | next duty start | morning |
-| X | none; filter set | next duty start | phone |
+| X | none; filter set | next duty start | app alert |
 
 4. Write the holding line with the next duty hour, not "today": on
    Friday it reads "by 09:00 on Sunday". Done when no line promises an
@@ -108,8 +111,8 @@ no window, so the gap is only delay: the matrix says so.
 ## A legal threat at 02:00 on Friday
 
 The line is the one neutral line in [holding lines](holding-lines.md),
-with the next duty hour named; then level 4: call inside 15 minutes,
-second number after 5, hand-up in five lines, no more public words
+with the next duty hour named; then level 4: app alert and email inside
+15 minutes, repeated until answered, hand-up in five lines, no more words
 ([escalation](escalation-speed.md)). The on-call person is the
 client's own, named in the matrix; the agency has no person to wake.
 If the client has named none, the agent alerts the Account Manager,
@@ -118,12 +121,11 @@ which tells the client, and the gap goes to "Cost the gap".
 ## Cost the gap
 
 1. Count uncovered hours: 168 less the funded hours. Here 123.
-2. Count what is actually promised in them: the wake-up phone route
-   (the client's named on-call person, two numbers) and any replies.
-3. Send each kind of hour to the costing analyst; the price is the
-   the owner's fixed price in AED, with a night or weekend line only if the
-   sheet has one. No sheet yet means the line reads "price not known:
-   asked of the costing analyst", never a guess.
+2. Count what is actually promised in them: the wake-up alert route
+   (the client's named on-call person and a cover) and any replies.
+3. Give no price and no estimate: these hours are the client's own
+   staff. Work of ours outside the order is a new order, placed and
+   paid first.
 4. For true 24/7 replies: the agent drafts at any hour, but a reply
    outside the rules waits for the client's release. Releasing at all
    hours needs 168 / 40 = 4.2 of the client's staff before leave and
@@ -131,16 +133,16 @@ which tells the client, and the gap goes to "Cost the gap".
 5. Write the choice the client has: (a) holding line plus on-call for
    wake-up classes only; (b) funded blocks at the busiest evening
    hours, measured by the share answered inside the window; (c) full
-   cover with the cost line. Recommend one, with its reason.
-6. Raise a change request through the Account Manager: scope, hours,
-   cost line, start date, review date. Until it is signed, the matrix
-   stands as written and the agency does not promise cover it has not
-   priced. Never write "we reply 24/7" on the client's page unless it
-   is true ([cover budget](cover-budget-and-honest-figure.md)).
+   cover by the client's staff. Recommend one, with its reason.
+6. Send the choice to the client through the Account Manager, in the
+   app. There are no change requests. Until the client names its
+   people, the matrix stands as written. Never write "we reply 24/7"
+   on the client's page unless it is true ([cover
+   budget](cover-budget-and-honest-figure.md)).
 
-Worked case, Hibr Stationery: contact hours Sun to Thu 09:00 to 18:00;
-asks for 24/7 WhatsApp. Gap 123 hours. Recommendation (a) plus (b):
-on-call phone for the six wake-up classes, one funded block Thu
-18:00 to 22:00. Change request sent to the Account Manager Mon by
-12:00 Gulf with the rate line read that day; the client's page says
-"we reply by 09:00 on Sunday".
+Worked case, Hibr Notebooks: contact hours Sun to Thu 09:00 to 18:00;
+asks for 24/7 WhatsApp, which we do not
+answer. Its own staff gap is 123 hours. Recommendation (a) plus (b):
+on-call alerts for the six wake-up classes, one funded block Thu
+18:00 to 22:00, staffed by Hibr. Sent to the Account Manager; Hibr's
+WhatsApp auto-reply says "we reply by 09:00 on Sunday".

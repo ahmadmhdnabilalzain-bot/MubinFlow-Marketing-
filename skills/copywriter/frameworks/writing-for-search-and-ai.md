@@ -53,8 +53,8 @@ sit in [AI search](../../ai-search/SKILL.md).
 7. Write a unique title and description per page. Titles should be
    descriptive and concise, avoid stuffing, and match the page's
    language [S4]. Descriptions summarise the page accurately; Google
-   may rewrite either and sets no fixed length, so front-load the
- point and check display lengths in a SERP preview tool [S4][S5].
+   may rewrite either and sets no fixed length [S4][S5]. Our house limit:
+   title 55 to 60 characters, description 150 to 155; front-load.
 8. Structure for scanning and extraction: one idea per heading, short
    paragraphs, lists for steps and comparisons, tables only where
    the reader compares. Questions as subheadings when readers ask them.

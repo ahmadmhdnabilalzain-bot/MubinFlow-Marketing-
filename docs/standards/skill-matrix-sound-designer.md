@@ -76,8 +76,9 @@ S10 and S11 were corrected. S13 to S19 are new.
 
 ### S02. Gulf and standard Arabic speech
 
-- Mastery: the right register for the piece, Gulf or standard, with
-  names, numbers and brand terms pronounced as a local would.
+- Mastery: formal Modern Standard Arabic, or a dialect only when the
+  client asks, with names, numbers and brand terms pronounced as a local
+  would.
 - Proof task: voice twenty lines (prices, phone numbers, place names)
   and read each back by speech-to-text and the Arabic gate (4me).
 - Measured by: the voice test sheet and the pronunciation

@@ -5,8 +5,8 @@ Verified: 2026-12-14
 ## When to use
 
 Use before a moderator, paid or volunteer, starts, when a space draws
-abuse, and after any incident that shocked the team. This is also a
-duty to the agency's own staff.
+abuse, and after any incident that shocked the team. The moderators are
+the client's own people; we advise.
 
 ## The rule
 
@@ -37,9 +37,9 @@ Starting point (all [judgment], not clinical advice):
 - **Signs to watch** in a team member: sleep trouble, dread of the
   inbox, anger at members, avoidance. Raise with the Account Manager
   in private; offer a lighter rota.
-- **Help**: the agency's own staff channel and a named route to
-  professional support. Support routes for the UAE are chosen by the
-  lead the day they are needed; this pack names none.
+- **Help**: a named person on the client's side and a route to
+  professional support. The client chooses UAE support routes the day
+  they are needed; this pack names none.
 
 When to depart: a space with rare abuse needs only the stop rule and
 the buddy. A space after an incident adds the cap and the debrief.

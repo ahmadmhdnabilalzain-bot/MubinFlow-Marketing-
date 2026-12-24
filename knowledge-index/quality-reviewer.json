@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d5f1906f67",
+   "hash":"d11dec20ac",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -10,20 +10,20 @@
    [20,1,"Quality Reviewer"],
    [21,2,"Role in brief"],
    [35,2,"Operating principles"],
-   [71,2,"Definition of done"],
-   [83,2,"Acting alone"],
-   [101,2,"Router"]
+   [70,2,"Definition of done"],
+   [82,2,"Acting alone"],
+   [100,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e9693c9012",
+   "hash":"2cd7f9c434",
    "tags":[
    "round","client","never","work","hours","terms","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
-   [40,2,"For a reviewer"],
-   [48,2,"Worked case (fictional)"]
+   [41,2,"For a reviewer"],
+   [49,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
@@ -206,9 +206,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"523bcd614f",
+   "hash":"807d0c0892",
    "tags":[
-   "host","checks","file","page","read","gemini","viewer","film"
+   "check","file","host","film","gemini","read","page","viewer"
   ],"sections":[
    [1,1,"Tools the Quality Reviewer uses"],
    [7,2,"The viewer"],
@@ -222,21 +222,21 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"172edd4795",
+   "hash":"9b65111a82",
    "tags":[
-   "judgment","read","dress","pages","brand","sheet","compliance",
-   "person"
+   "judgment","dress","read","brand","pages","sheet","person",
+   "compliance"
   ],"sections":[
    [1,1,"The UAE angle for the Quality Reviewer"],
    [16,2,"The cultural check, in four questions"],
-   [60,2,"Symbols and text"],
-   [73,2,"People generated and people real"],
-   [95,2,"Sector sensitivities"],
-   [110,2,"Calendar and timing"],
-   [123,2,"Language and voice"],
-   [134,2,"Choosing"],
-   [147,2,"Traps"],
-   [158,2,"Worked mini-example"]
+   [62,2,"Symbols and text"],
+   [75,2,"People generated and people real"],
+   [97,2,"Sector sensitivities"],
+   [112,2,"Calendar and timing"],
+   [125,2,"Language and voice"],
+   [136,2,"Choosing"],
+   [149,2,"Traps"],
+   [160,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -271,17 +271,17 @@
   ]},
   {"file":
    "creator-piece.md",
-   "hash":"a0d9207f2a",
+   "hash":"dac038e792",
    "tags":[
-   "file","price","piece","claim","creator","release","check","creator's"
+   "file","price","creator","piece","claim","release","check","creator's"
   ],"sections":[
    [1,1,"Checklist: a creator-led piece"]
   ]},
   {"file":
    "design-review.md",
-   "hash":"696684a107",
+   "hash":"e7d1d64a5a",
    "tags":[
-   "check","equals","every","arabic","export","item","order","read"
+   "check","equals","every","arabic","export","item","order","none"
   ],"sections":[
    [1,1,"Checklist: design deliverable review"],
    [6,2,"Must pass"],
@@ -372,7 +372,7 @@
   ]},
   {"file":
    "set-consistency.md",
-   "hash":"80558adf2c",
+   "hash":"0ace1356a0",
    "tags":[
    "plan","carries","checks","client","dates","every","files","goes"
   ],"sections":[
@@ -380,9 +380,9 @@
   ]},
   {"file":
    "social-post-sheet.md",
-   "hash":"6923d93108",
+   "hash":"277a971537",
    "tags":[
-   "line","post","first","size","evidence","film","labels","link"
+   "line","post","first","size","check","evidence","film","labels"
   ],"sections":[
    [1,1,"Social post sheet: score before a verdict"],
    [10,2,"Header"],
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"f4442f252f",
+   "hash":"65d96f9769",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "disclosure-record-picture.md",
-   "hash":"10e26780ea",
+   "hash":"0a78bdf28e",
    "tags":[
    "page","post","generated","label","organic","record","account",
    "assumed"
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"25ade0d5c6",
+   "hash":"cca9c01b28",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -513,7 +513,7 @@
   ]},
   {"file":
    "jazeel-plan-review.md",
-   "hash":"1d28c268f9",
+   "hash":"3db7922e0d",
    "tags":[
    "pass","assets","label","stop","honey","plan","compliance","consent"
   ],"sections":[
@@ -531,7 +531,7 @@
   ]},
   {"file":
    "nakhla-reel-beats-field.md",
-   "hash":"f9bbc84740",
+   "hash":"6a68b0b15c",
    "tags":[
    "pass","reel","against","d-08","equal","fail","ours","ratings"
   ],"sections":[
@@ -558,9 +558,9 @@
   ]},
   {"file":
    "rimal-logo-critique.md",
-   "hash":"323749d320",
+   "hash":"ea171e143b",
    "tags":[
-   "beans","route","arabic","latin","name","sheets","stroke","logo"
+   "beans","arabic","latin","logo","name","route","sheets","stroke"
   ],"sections":[
    [1,1,"Critique: two logo routes"],
    [14,2,"Route A: the stretched grain"],
@@ -570,9 +570,9 @@
   ]},
   {"file":
    "rimal-plan-review.md",
-   "hash":"7c72b829f9",
+   "hash":"8b91db5f7d",
    "tags":[
-   "names","assets","pass","return","fall-back","hands","total","arabic"
+   "names","pass","assets","return","fall-back","hands","total","fail"
   ],"sections":[
    [1,1,"Plan review"],
    [10,2,"Summary"],
@@ -587,9 +587,9 @@
   ]},
   {"file":
    "rimal-shot-attempt.md",
-   "hash":"59ef1b9508",
+   "hash":"023a4dfe8c",
    "tags":[
-   "pass","stream","accept","attempt","clip","first","light","note"
+   "pass","stream","accept","attempt","clip","note","light","range"
   ],"sections":[
    [1,1,"Attempt review"],
    [10,2,"Inputs used"],
@@ -622,9 +622,9 @@
   ]},
   {"file":
    "wahat-cinema-review.md",
-   "hash":"eba443d81f",
+   "hash":"6681052258",
    "tags":[
-   "shots","owner","arabic","change","line","read","cinema","fault"
+   "shots","owner","arabic","change","film","line","cinema","held"
   ],"sections":[
    [1,1,"Example: Wahat Clinics, 45-second cinema film"],
    [9,2,"Verdict: return"],
@@ -638,7 +638,7 @@
   ]},
   {"file":
    "zahra-batch-under-deadline.md",
-   "hash":"e615b2dc71",
+   "hash":"a957d17d28",
    "tags":[
    "arabic","cards","stills","cent","code","groups","asset","critical"
   ],"sections":[
@@ -654,7 +654,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accept-rows.md",
-   "hash":"0b582b0f3e",
+   "hash":"e397eadf79",
    "tags":[
    "rows","input","loudness","plan","number","page","pass","return"
   ],"sections":[
@@ -666,13 +666,13 @@
    [75,2,"Rows and the first-attempt share"],
    [82,2,"Worked mini-example"],
    [91,2,"A loudness row: windows first"],
-   [118,2,"Thresholds read today (2026-12-14)"],
-   [139,2,"Traps"],
-   [149,2,"Choosing"]
+   [117,2,"Thresholds read today (2026-12-14)"],
+   [138,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "accessibility-rows.md",
-   "hash":"73bf294618",
+   "hash":"210d621436",
    "tags":[
    "text","fail","order","read","export","contrast","words","test"
   ],"sections":[
@@ -692,16 +692,16 @@
   ]},
   {"file":
    "arabic-edition-rows.md",
-   "hash":"3a07635f86",
+   "hash":"82fd8f573b",
    "tags":[
    "arabic","direction","icons","mirrored","reads","right","first","left"
   ],"sections":[
    [1,1,"The Arabic edition of a page: rows the reviewer reads"],
    [9,2,"Rows"],
-   [51,2,"Failure modes"],
-   [56,2,"Read today (2026-12-14)"],
-   [66,2,"Choosing"],
-   [80,2,"Traps"]
+   [52,2,"Failure modes"],
+   [57,2,"Read today (2026-12-14)"],
+   [67,2,"Choosing"],
+   [81,2,"Traps"]
   ]},
   {"file":
    "arabic-letterforms.md",
@@ -737,9 +737,9 @@
   ]},
   {"file":
    "blind-comparison.md",
-   "hash":"e76553e260",
+   "hash":"a8263ad22d",
    "tags":[
-   "judge","ours","piece","order","judged","rank","result","five"
+   "judge","ours","piece","order","judged","rank","result","model"
   ],"sections":[
    [1,1,"Blind comparison: ours among the field"],
    [13,2,"Why blind"],
@@ -794,7 +794,7 @@
   ]},
   {"file":
    "evidence-and-sampling.md",
-   "hash":"79e6305f9e",
+   "hash":"08ae1c2692",
    "tags":[
    "interval","share","accepts","kappa","units","count","asset","first"
   ],"sections":[
@@ -802,7 +802,7 @@
    [7,2,"Check every attempt; sample the rest"],
    [18,2,"Reading a share from a small count"],
    [39,2,"Agreement between reviewers"],
-   [63,2,"Sampling a film's frames"],
+   [63,2,"Sampling a film"],
    [71,2,"What a number is for"],
    [77,2,"Worked mini-example"],
    [85,2,"Checked 2026-12-14"],
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"714851fee7",
+   "hash":"3deaf6a730",
    "tags":[
    "cure","shows","major","code","critical","shot","faults","picture"
   ],"sections":[
@@ -844,7 +844,7 @@
   ]},
   {"file":
    "field-data-after-launch.md",
-   "hash":"0d939adff0",
+   "hash":"b64f638832",
    "tags":[
    "read","field","page","public","data","dataset","site","visitors"
   ],"sections":[
@@ -855,7 +855,7 @@
    [48,2,"How to read it when it arrives"],
    [63,2,"Outside sites"],
    [69,2,"Failure modes"],
-   [75,2,"Read today (2026-12-14)"],
+   [75,2,"Read on 2026-12-14"],
    [86,2,"Choosing"],
    [99,2,"Traps"]
   ]},
@@ -923,7 +923,7 @@
   ]},
   {"file":
    "marks-through-the-chain.md",
-   "hash":"c5c2091151",
+   "hash":"9c4421ba51",
    "tags":[
    "credentials","label","read","marks","file","platform","visible",
    "export"
@@ -959,7 +959,7 @@
   ]},
   {"file":
    "reading-the-viewer.md",
-   "hash":"db0bceb554",
+   "hash":"c2f1f695a0",
    "tags":[
    "viewer","answer","questions","reading","measured","clean","motion",
    "problem"
@@ -977,7 +977,7 @@
   ]},
   {"file":
    "reference-sets.md",
-   "hash":"0ffabbd555",
+   "hash":"be5ad33d8a",
    "tags":[
    "sector","piece","never","pieces","record","anchor","judge","date"
   ],"sections":[
@@ -995,7 +995,7 @@
   ]},
   {"file":
    "sampling-power.md",
-   "hash":"c6cedd7dbb",
+   "hash":"54b673ba04",
    "tags":[
    "cent","sample","drawing","critical","fault","share","assets","groups"
   ],"sections":[
@@ -1080,9 +1080,9 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"56e308e4d0",
+   "hash":"656c1a5189",
    "tags":[
-   "lines","page","score","fails","loaded","check","first","idea"
+   "lines","page","score","fails","loaded","check","first","evidence"
   ],"sections":[
    [1,1,"The website standard: the minimum, and how to score it"],
    [15,2,"What the standard is built on"],
@@ -1099,22 +1099,22 @@
   ]},
   {"file":
    "words-on-screen-and-captions.md",
-   "hash":"862744adf6",
+   "hash":"2746cb63d1",
    "tags":[
-   "line","arabic","seconds","read","captions","counting","words","holds"
+   "line","arabic","read","seconds","counting","holds","captions","words"
   ],"sections":[
    [1,1,"Words on screen, lettering and captions"],
    [10,2,"Words the model drew"],
    [23,2,"Words that were set"],
-   [49,2,"Counting Arabic captions, and the order of fixes"],
-   [106,2,"End cards: hold by language"],
-   [146,2,"Arabic lettering"],
-   [160,2,"Arabic text mixed with other text"],
-   [181,2,"Captions"],
-   [196,2,"Flashing text and effects"],
-   [205,2,"Traps"],
-   [220,2,"Choosing"],
-   [233,2,"Worked mini-example"]
+   [51,2,"Counting Arabic captions, and the order of fixes"],
+   [109,2,"End cards: hold by language"],
+   [152,2,"Arabic lettering"],
+   [166,2,"Arabic text mixed with other text"],
+   [187,2,"Captions"],
+   [202,2,"Flashing text and effects"],
+   [211,2,"Traps"],
+   [226,2,"Choosing"],
+   [239,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"library/film-review","files":[
@@ -1161,18 +1161,18 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"656692e172",
+   "hash":"ce6878ce54",
    "tags":[
-   "judgment","size","text","print","read","test","arabic","line"
+   "judgment","size","text","print","read","test","arabic","card"
   ],"sections":[
    [1,1,"Design and print QA: type, layout, preflight and the gl…"],
    [11,2,"1. Typography rows"],
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
    [99,2,"4. Print preflight, run from a PDF"],
-   [159,2,"Choosing"],
-   [170,2,"Traps"],
-   [177,2,"5. The glance test as a reviewer's row"]
+   [161,2,"Choosing"],
+   [172,2,"Traps"],
+   [179,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",
@@ -1189,40 +1189,40 @@
   ]},
   {"file":
    "measured-qc-run.md",
-   "hash":"e652deedb6",
+   "hash":"b2914a07c9",
    "tags":[
-   "file","film","done","pass","against","lines","steps","fail"
+   "file","film","pass","done","lines","against","held","steps"
   ],"sections":[
    [1,1,"Measured QC run for a finished film: brief to hand-in"],
    [14,2,"Steps"],
-   [46,2,"Quality gate"],
-   [58,2,"Choosing the route"],
-   [72,2,"Worked example A (invented): Sidr Bakery, 25 second Ram…"],
-   [87,2,"Worked example B (invented): Marsa Cycle Club, 90 secon…"],
-   [97,2,"Limits"]
+   [50,2,"Quality gate"],
+   [62,2,"Choosing the route"],
+   [76,2,"Worked example A (invented): Sidr Bakery, 25 second Ram…"],
+   [91,2,"Worked example B (invented): Marsa Cycle Club, 90 secon…"],
+   [101,2,"Limits"]
   ]},
   {"file":
    "measured-qc.md",
-   "hash":"cc68967bfb",
+   "hash":"62f15c10ef",
    "tags":[
    "read","black","file","freeze","here","frame","clips","film"
   ],"sections":[
    [1,1,"Measured film QC: the numbers behind a picture and soun…"],
-   [16,2,"1. Read the file before you read the picture (ffprobe, …"],
-   [48,2,"2. Frame rate, field order, pulldown, drops"],
-   [82,2,"3. Black, freeze and duplicate frames"],
-   [114,2,"4. Levels, range and colour tags"],
-   [143,2,"5. Sound sync: how far is too far"],
-   [180,2,"6. Sound faults you can measure: loudness, silence, noi…"],
-   [214,2,"Choosing"],
-   [226,2,"Traps"],
-   [233,2,"7. What a measure cannot tell you"]
+   [20,2,"1. Read the file before you read the picture (ffprobe, …"],
+   [52,2,"2. Frame rate, field order, pulldown, drops"],
+   [86,2,"3. Black, freeze and duplicate frames"],
+   [118,2,"4. Levels, range and colour tags"],
+   [147,2,"5. Sound sync: how far is too far"],
+   [184,2,"6. Sound faults you can measure: loudness, silence, noi…"],
+   [218,2,"Choosing"],
+   [230,2,"Traps"],
+   [237,2,"7. What a measure cannot tell you"]
   ]},
   {"file":
    "qc-tools-register.md",
-   "hash":"cb13817191",
+   "hash":"0a8d56e87e",
    "tags":[
-   "reads","here","tools","s18616","host","installed","build","filters"
+   "reads","here","tools","s18616","host","installed","paid","build"
   ],"sections":[
    [1,1,"QC tools register: what is free, what it reads, what it…"],
    [17,2,"Film"],
@@ -1233,46 +1233,46 @@
   ]},
   {"file":
    "timed-text-conformance.md",
-   "hash":"db2e2065b8",
+   "hash":"6c88d72a45",
    "tags":[
-   "line","file","read","cues","judgment","language","text","film"
+   "line","file","cues","read","judgment","language","text","film"
   ],"sections":[
    [1,1,"Timed text conformance: subtitles and captions as a file"],
    [12,2,"1. Which file, and why"],
    [33,2,"2. The Netflix limits, as one example set"],
-   [65,2,"3. A check you can run: the ten-line reader"],
-   [113,2,"4. Conversion and the empty language"],
-   [133,2,"5. Sync of the text to the picture"],
-   [143,2,"6. The record"]
+   [65,2,"3. A check for a host with a shell: the ten-line reader"],
+   [114,2,"4. Conversion and the empty language"],
+   [134,2,"5. Sync of the text to the picture"],
+   [144,2,"6. The record"]
   ]},
   {"file":
    "video-metrics.md",
-   "hash":"c987ecc1f2",
+   "hash":"b0b70a93b5",
    "tags":[
    "file","ssim","psnr","vmaf","here","frame","s6800","clip"
   ],"sections":[
    [1,1,"Video metrics: VMAF, SSIM and PSNR for a re-encode or a…"],
    [14,2,"What was run, and what was not"],
-   [26,2,"1. The three metrics and what each is for"],
-   [58,2,"2. The rules for a fair comparison"],
-   [89,2,"3. VMAF settings (documented, not run here)"],
-   [125,2,"4. Choosing the metric"]
+   [29,2,"1. The three metrics and what each is for"],
+   [61,2,"2. The rules for a fair comparison"],
+   [92,2,"3. VMAF settings (documented, not run here)"],
+   [128,2,"4. Choosing the metric"]
   ]},
   {"file":
    "web-qa-run.md",
-   "hash":"d405bcb6f4",
+   "hash":"b3dfc18022",
    "tags":[
-   "done","site","held","page","failing","field","steps","baseline"
+   "site","done","held","page","failing","field","steps","baseline"
   ],"sections":[
    [1,1,"Web QA run: brief to hand-in"],
    [12,2,"Steps"],
-   [39,2,"Quality gate"],
-   [48,2,"Choosing the route"],
-   [62,2,"Worked example (invented): Falaj Cafe, ordering page, A…"]
+   [44,2,"Quality gate"],
+   [53,2,"Choosing the route"],
+   [67,2,"Worked example (invented): Falaj Cafe, ordering page, A…"]
   ]},
   {"file":
    "web-qa.md",
-   "hash":"93024815ba",
+   "hash":"2cd20ab2e8",
    "tags":[
    "page","here","judgment","test","site","blocking","field","pass"
   ],"sections":[
@@ -1290,7 +1290,7 @@
  {"dir":"library/review-method","files":[
   {"file":
    "acceptance-sampling.md",
-   "hash":"1135d37ce7",
+   "hash":"045e7c5a0d",
    "tags":[
    "plans","cent","accepted","rules","sample","faulty","fault","read"
   ],"sections":[
@@ -1298,43 +1298,43 @@
    [13,2,"What was read, run and not read"],
    [36,2,"1. The words"],
    [53,2,"2. The method"],
-   [98,2,"3. Lot rules that keep the plan honest"],
-   [122,2,"4. Choosing"]
+   [99,2,"3. Lot rules that keep the plan honest"],
+   [123,2,"4. Choosing"]
   ]},
   {"file":
    "approach-fit.md",
-   "hash":"92cf5c1ce5",
+   "hash":"c32f698516",
    "tags":[
-   "plan","alternatives","brief","misfit","film","approach","rejected",
+   "plan","brief","alternatives","misfit","film","approach","rejected",
    "change"
   ],"sections":[
    [1,1,"Approach fit and rejected alternatives"],
    [12,2,"1. Why a separate check"],
    [20,2,"2. The fit test: five questions, each scored fit, parti…"],
-   [52,2,"3. Rejected alternatives: the row"],
-   [76,2,"4. How the two rows fit together"],
-   [86,2,"5. Choosing"]
+   [51,2,"3. Rejected alternatives: the row"],
+   [75,2,"4. How the two rows fit together"],
+   [85,2,"5. Choosing"]
   ]},
   {"file":
    "arabic-proof-rows.md",
-   "hash":"0996beee07",
+   "hash":"1c04ac7906",
    "tags":[
-   "line","mark","spelling","arabic","reads","word","fault","names"
+   "line","mark","reads","spelling","arabic","word","fault","names"
   ],"sections":[
    [1,1,"Arabic proofreading rows: what the reviewer reads, in w…"],
    [13,2,"What was read and run"],
    [26,2,"1. The passes"],
-   [45,2,"2. What the lint finds, and why each matters"],
-   [69,2,"3. Spelling rows the eye owns"],
-   [105,2,"4. Diacritics: when to add them"],
-   [123,2,"5. When to send it on"],
-   [131,2,"6. Choosing"]
+   [46,2,"2. What the lint finds, and why each matters"],
+   [70,2,"3. Spelling rows the eye owns"],
+   [106,2,"4. Diacritics: when to add them"],
+   [124,2,"5. When to send it on"],
+   [132,2,"6. Choosing"]
   ]},
   {"file":
    "back-translation-panel.md",
-   "hash":"cd903fd7a2",
+   "hash":"5b2166c6f0",
    "tags":[
-   "line","reader","read","panel","back-translation","source","english",
+   "line","read","reader","back-translation","panel","source","arabic",
    "forward"
   ],"sections":[
    [1,1,"Back-translation and the reader panel"],
@@ -1342,8 +1342,8 @@
    [23,2,"1. What each test can and cannot see"],
    [35,2,"2. The back-translation method"],
    [70,2,"3. The reader panel"],
-   [106,2,"4. The record"],
-   [114,2,"5. Choosing"]
+   [97,2,"4. The record"],
+   [104,2,"5. Choosing"]
   ]},
   {"file":
    "brief-traceability.md",
@@ -1377,10 +1377,10 @@
   ]},
   {"file":
    "claim-substantiation.md",
-   "hash":"8397969a0b",
+   "hash":"87b977e64b",
    "tags":[
-   "claim","compliance","evidence","price","grade","record","results",
-   "customer"
+   "claim","compliance","evidence","price","grade","offers","record",
+   "results"
   ],"sections":[
    [1,1,"Claim substantiation: grading the evidence behind a mar…"],
    [11,2,"What was read"],
@@ -1393,7 +1393,7 @@
   ]},
   {"file":
    "claims-and-provenance-run.md",
-   "hash":"0039f99915",
+   "hash":"588326cfd8",
    "tags":[
    "claims","platform","done","provenance","every","file","piece",
    "record"
@@ -1408,7 +1408,7 @@
   ]},
   {"file":
    "defect-root-cause.md",
-   "hash":"d499fa7b39",
+   "hash":"5f565cf629",
    "tags":[
    "cause","defect","check","causes","change","code","record","counts"
   ],"sections":[
@@ -1424,9 +1424,9 @@
   ]},
   {"file":
    "gulf-register-rubric.md",
-   "hash":"a5ec15e226",
+   "hash":"e0c5cc282a",
    "tags":[
-   "line","word","register","arabic","criterion","read","scored","reader"
+   "line","word","arabic","register","criterion","read","scored","reader"
   ],"sections":[
    [1,1,"Gulf register and tone: a scored rubric for UAE Arabic"],
    [15,2,"What was read"],
@@ -1451,7 +1451,7 @@
   ]},
   {"file":
    "platform-policy-rows.md",
-   "hash":"a31edd7a7e",
+   "hash":"6fe87a2d8e",
    "tags":[
    "read","page","areas","policy","platform","compliance","content",
    "review"
@@ -1463,11 +1463,11 @@
    [86,2,"3. The method"],
    [123,2,"4. What to write down"],
    [130,2,"5. Choosing"],
-   [149,2,"6. Traps"]
+   [150,2,"6. Traps"]
   ]},
   {"file":
    "provenance-check.md",
-   "hash":"b85bafb139",
+   "hash":"46f57272bb",
    "tags":[
    "file","manifests","marks","read","claim","record","valid","found"
   ],"sections":[
@@ -1476,15 +1476,15 @@
    [37,2,"1. What each mark is"],
    [55,2,"2. What validation means"],
    [67,2,"3. The method"],
-   [104,2,"4. What to do with the result"],
-   [125,2,"5. Choosing"],
-   [149,2,"6. Traps"]
+   [105,2,"4. What to do with the result"],
+   [126,2,"5. Choosing"],
+   [150,2,"6. Traps"]
   ]},
   {"file":
    "regression-review.md",
-   "hash":"0fdd3ca40f",
+   "hash":"32f0ba0961",
    "tags":[
-   "changes","change","diff","same","impact","list","full","pass"
+   "changes","change","diff","same","impact","list","pass","regression"
   ],"sections":[
    [1,1,"Regression and change review: what moved since the last…"],
    [11,2,"What was read and run"],
@@ -1497,21 +1497,21 @@
   ]},
   {"file":
    "review-method-run.md",
-   "hash":"18d7cd25c8",
+   "hash":"4a1756f455",
    "tags":[
    "done","plan","arabic","checks","brief","cause","every","fault"
   ],"sections":[
    [1,1,"Review method run: a bilingual piece, brief to hand-in"],
    [11,2,"Steps"],
-   [50,2,"Quality gate"],
-   [63,2,"Worked example 1 (invented)"],
-   [86,2,"Worked example 2 (invented)"],
-   [97,2,"Rejected alternatives"],
-   [107,2,"Choosing"]
+   [51,2,"Quality gate"],
+   [64,2,"Worked example 1 (invented)"],
+   [87,2,"Worked example 2 (invented)"],
+   [98,2,"Rejected alternatives"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "test-case-design.md",
-   "hash":"ae4af0e655",
+   "hash":"59220e0dd6",
    "tags":[
    "pairwise","test","case","faults","rule","inputs","lines","limit"
   ],"sections":[
@@ -1565,7 +1565,7 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"03148fcbb8",
+   "hash":"3b459a1d4f",
    "tags":[
    "audio","voice","test","file","read","sound","track","blocked"
   ],"sections":[
@@ -1574,21 +1574,21 @@
    [6,2,"Inputs"],
    [13,2,"Steps"],
    [44,2,"Pre-spend test of a generated music bed"],
-   [81,2,"Sacred audio"],
-   [119,2,"Choosing"],
-   [130,2,"Traps"],
-   [138,2,"Decision points"],
-   [148,2,"Quality gate"],
-   [151,2,"Output"],
-   [154,2,"Failure modes"],
-   [159,2,"Hand-in check"],
-   [166,2,"Effort"]
+   [83,2,"Sacred audio"],
+   [121,2,"Choosing"],
+   [132,2,"Traps"],
+   [140,2,"Decision points"],
+   [150,2,"Quality gate"],
+   [153,2,"Output"],
+   [156,2,"Failure modes"],
+   [161,2,"Hand-in check"],
+   [168,2,"Effort"]
   ]},
   {"file":
    "audit-finished-film.md",
-   "hash":"6d6ddad7a6",
+   "hash":"d045e847db",
    "tags":[
-   "file","platform","film","flash","seconds","line","measured","test"
+   "file","platform","film","flash","line","seconds","test","every"
   ],"sections":[
    [1,1,"Playbook: audit a finished film"],
    [3,2,"Trigger"],
@@ -1596,13 +1596,13 @@
    [16,2,"Steps"],
    [71,2,"Size to bitrate"],
    [94,2,"Platform re-encode flash test"],
-   [111,2,"Choosing"],
-   [127,2,"Decision points"],
-   [144,2,"Quality gate"],
-   [147,2,"Output"],
-   [150,2,"Failure modes"],
-   [155,2,"Hand-in check"],
-   [162,2,"Effort"]
+   [112,2,"Choosing"],
+   [128,2,"Decision points"],
+   [145,2,"Quality gate"],
+   [148,2,"Output"],
+   [151,2,"Failure modes"],
+   [156,2,"Hand-in check"],
+   [163,2,"Effort"]
   ]},
   {"file":
    "beat-the-field-side-by-side.md",
@@ -1624,9 +1624,9 @@
   ]},
   {"file":
    "check-contact-points.md",
-   "hash":"56ee6b01d4",
+   "hash":"8cf291c8a8",
    "tags":[
-   "numbers","string","link","phone","test","contacting","export","sheet"
+   "string","numbers","link","phone","test","contacting","export","sheet"
   ],"sections":[
    [1,1,"Playbook: check that phone numbers, URLs and QR codes r…"],
    [3,2,"Trigger"],
@@ -1641,7 +1641,7 @@
   ]},
   {"file":
    "critique-rendered-work.md",
-   "hash":"0ff5c7616c",
+   "hash":"fe01a58509",
    "tags":[
    "level","piece","check","pass","moves","returns","done","critique"
   ],"sections":[
@@ -1678,7 +1678,7 @@
   ]},
   {"file":
    "hold-or-release.md",
-   "hash":"d5a653b5c2",
+   "hash":"02b0fe028e",
    "tags":[
    "hold","item","answered","pass","bleed","checked","cost","accept"
   ],"sections":[
@@ -1719,7 +1719,7 @@
   ]},
   {"file":
    "label-the-piece.md",
-   "hash":"1a38b72fa9",
+   "hash":"72e01d46d7",
    "tags":[
    "piece","label","rule","platform","read","pages","record","every"
   ],"sections":[
@@ -1738,22 +1738,22 @@
   ]},
   {"file":
    "review-a-page-film.md",
-   "hash":"82de4d0ad1",
+   "hash":"8ed0fddc40",
    "tags":[
-   "film","arabic","read","page","check","clipped","finding","judge"
+   "film","arabic","page","read","check","stills","clipped","finding"
   ],"sections":[
    [1,1,"Playbook: judge a film of a page"],
    [5,2,"Trigger"],
    [19,2,"What a film settles and what it does not"],
    [31,2,"Steps"],
-   [81,2,"A hero with a scroll-driven scene"],
-   [107,2,"Choosing"],
-   [116,2,"Accept rows"],
-   [123,2,"Failure modes"]
+   [83,2,"A hero with a scroll-driven scene"],
+   [109,2,"Choosing"],
+   [118,2,"Accept rows"],
+   [125,2,"Failure modes"]
   ]},
   {"file":
    "review-a-website.md",
-   "hash":"dcf57d25d6",
+   "hash":"706993b8b2",
    "tags":[
    "page","checks","lines","done","pass","never","numbers","score"
   ],"sections":[
@@ -1767,21 +1767,21 @@
   ]},
   {"file":
    "review-cinema-frames.md",
-   "hash":"eb4c90bf99",
+   "hash":"bd48eaf6d5",
    "tags":[
-   "frame","read","film","shot","cinema","line","every","frames"
+   "film","cinema","frame","line","read","shot","note","hand"
   ],"sections":[
    [1,1,"Playbook: review a film for the big screen, frame by fr…"],
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [58,2,"Hands and small anatomy"],
-   [79,2,"Choosing"],
-   [92,2,"Decision points"],
-   [102,2,"Quality gate"],
-   [106,2,"Output"],
-   [110,2,"Failure modes"],
-   [116,2,"Effort"]
+   [57,2,"Hands and small anatomy"],
+   [75,2,"Choosing"],
+   [88,2,"Decision points"],
+   [98,2,"Quality gate"],
+   [102,2,"Output"],
+   [106,2,"Failure modes"],
+   [112,2,"Effort"]
   ]},
   {"file":
    "review-design-deliverable.md",
@@ -1806,9 +1806,9 @@
   ]},
   {"file":
    "review-generation-plan.md",
-   "hash":"6656ec4f74",
+   "hash":"e7d8e99836",
    "tags":[
-   "asset","plan","money","return","cost","expected","shot","check"
+   "plan","asset","money","return","expected","shot","check","cost"
   ],"sections":[
    [1,1,"Playbook: review a generation plan before money is spent"],
    [3,2,"Trigger"],
@@ -1826,7 +1826,7 @@
   ]},
   {"file":
    "review-under-deadline.md",
-   "hash":"a7fec0cfd9",
+   "hash":"f2b56bbba1",
    "tags":[
    "group","asset","list","minutes","plan","hours","rank","booked"
   ],"sections":[
@@ -1845,7 +1845,7 @@
   ]},
   {"file":
    "run-a-blind-comparison.md",
-   "hash":"a7fff0b881",
+   "hash":"ad144b733f",
    "tags":[
    "judge","done","judges","result","piece","sheet","blind","calibration"
   ],"sections":[
@@ -1881,9 +1881,9 @@
   ]},
   {"file":
    "search-for-look-alikes.md",
-   "hash":"a8d19ce1a8",
+   "hash":"9d1ce3a57e",
    "tags":[
-   "search","mark","near","copy","date","class","markets","sources"
+   "search","mark","near","copy","date","class","sources","words"
   ],"sections":[
    [1,1,"Playbook: search for look-alike designs and copy"],
    [3,2,"Trigger"],
@@ -1899,7 +1899,7 @@
   ]},
   {"file":
    "write-a-refusal.md",
-   "hash":"2f7e2a42d7",
+   "hash":"46a0f6f777",
    "tags":[
    "attempt","change","fault","cause","fall-backs","refusal","shot",
    "maker"
@@ -1929,7 +1929,7 @@
   ]},
   {"file":
    "review-attempt.md",
-   "hash":"f4d176b615",
+   "hash":"45f59cdbef",
    "tags":[
    "asset","attempt","review","accept","inputs","line","verdict",
    "against"

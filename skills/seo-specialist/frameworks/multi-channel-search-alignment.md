@@ -24,7 +24,8 @@ every surface reinforces the same entity. [judgment]
    surface: web results, YouTube, social search, app store, marketplace,
    maps. Mark where the buyer actually searches, using evidence: Search
    Console queries, YouTube Studio search terms, store search-term
-   data, marketplace search suggestions, and interviews. Done when each
+   data, marketplace search suggestions, and the client's own enquiry
+   records. Done when each
    cluster has a primary and a secondary surface.
 2. Rule: invest in a surface only where it is primary for a money
    cluster or its cost is near zero [judgment]. UAE search is mostly
@@ -42,8 +43,9 @@ name in the organisation node ([entity graph](structured-data-entity-graph.md)).
 
 ## Step 3: app stores (alignment, not the craft)
 
-The `app-marketing` pack owns listings, keywords and tests; this role
-owns the bridge:
+App-store listings are not a service we sell (4vi), so what is said
+about the store side is advice to the client. The `app-marketing` pack
+owns listings, keywords and tests; this role owns the bridge:
 - Web to app: a page for each app feature with the same words the store
   uses; a smart banner or store badge; a deep link that opens the right
   screen (see `deep-links.md` in app-marketing). Test that the link
@@ -165,7 +167,8 @@ next action. Keep surfaces apart; do not add impressions across them.
 ## Tools and how this agent gets the result
 
 - App Store Connect, Play Console, YouTube Studio, TikTok analytics:
-  the client's logins; a person exports reports; the agent reads them.
+  the client's logins; the client's team exports reports; the agent
+  reads them.
 - Search Console, GA4 for the web side: read directly where access
   exists. [tools](../tools.md)
 - The agent briefs and reviews store, video and social work against the

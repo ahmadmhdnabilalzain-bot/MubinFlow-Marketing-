@@ -16,7 +16,7 @@ scale factor 1. [S635]
 
 Map: why letters break, line 21; the
 splitter, line 47; GSAP SplitText, line
-93; type motion rules, line 148.
+93; type motion rules, line 151.
 
 ## What breaks Arabic, measured
 
@@ -90,7 +90,10 @@ Trap: split text that never un-splits. On resize the line breaks
 change and a per-line split is wrong. Re-split on resize and after
 fonts load, or split by word only.
 
-## GSAP SplitText
+## GSAP SplitText (reading a reference only)
+
+Not used in our builds (4dx): split with the open splitter above. What
+follows is how to read a page that runs SplitText.
 
 SplitText (in the free GSAP plugins since the licence change)
 splits into `lines`, `words`, `chars`; adds `aria-label` to the parent

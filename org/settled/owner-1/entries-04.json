@@ -1,0 +1,338 @@
+[
+ [
+  "4da",
+  "2026-12-10",
+  "and for consistency. i asked you to make sur..",
+  "-",
+  3,
+  "skills/generation-specialist/playbooks/make-a-full-film.md",
+  "test"
+ ],
+ [
+  "4db",
+  "2026-12-10",
+  "we dont use cheap models. and accordingly yo..",
+  "-",
+  26,
+  "skills/costing-analyst/SKILL.md",
+  "test"
+ ],
+ [
+  "4dc",
+  "2026-12-10",
+  "and we will never generate 4k media unless c..",
+  "SCU",
+  18,
+  "skills/colourist/frameworks/masters-and-spec.md",
+  "test"
+ ],
+ [
+  "4dd",
+  "2026-12-10",
+  "i have collected as much as i can online to ..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4de",
+  "2026-12-10",
+  "it doesnt take a real try to actually estima..",
+  "-",
+  10,
+  "skills/costing-analyst/frameworks/coverage-and-film-seconds.md",
+  "test"
+ ],
+ [
+  "4df",
+  "2026-12-10",
+  "we wont generate separate content for the cl..",
+  "SCU",
+  10,
+  "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+  "test"
+ ],
+ [
+  "4dg",
+  "2026-12-10",
+  "dont give me excuses about commercial usage...",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4dh",
+  "2026-12-10",
+  "this video for example is really a good stan..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4di",
+  "2026-12-10",
+  "no you need to finish the build and the higg..",
+  "-",
+  1,
+  "packages/media-gen/src/catalogue-data.ts",
+  "test"
+ ],
+ [
+  "4dk",
+  "2026-12-11",
+  "When it comes to prompts. I believe its not ..",
+  "-",
+  1,
+  "skills/generation-specialist/frameworks/fault-causes.md",
+  "test"
+ ],
+ [
+  "4dl",
+  "2026-12-11",
+  "Fine give me a prompt for the local session ..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4dm",
+  "2026-12-11",
+  "We have to reach 10/10 on them all except pr..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4do",
+  "2026-12-11",
+  "Topaz is useless i tried it before ignore it..",
+  "-",
+  1,
+  "skills/media-generation/transformations.md",
+  "test"
+ ],
+ [
+  "4dp",
+  "2026-12-11",
+  "check all these",
+  "-",
+  1,
+  "skills/generation-specialist/frameworks/picture-lessons.md",
+  "test"
+ ],
+ [
+  "4dq",
+  "2026-12-11",
+  "Also i think in parallel you need to make su..",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4dr",
+  "2026-12-11",
+  "You have to build their workflow the same wa..",
+  "all",
+  2,
+  "packages/contract/src/marketing-meeting.ts",
+  "test"
+ ],
+ [
+  "4ds",
+  "2026-12-11",
+  "Reverse engineer firecrawl. Find a way to bu..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4dt",
+  "2026-12-11",
+  "Also our agents should develop with time. So..",
+  "-",
+  6,
+  "skills/creative-director/playbooks/website-concept-pictures.md",
+  "test"
+ ],
+ ["4du","2026-12-11","Btw the app will be \\","-",0,"","test"],
+ [
+  "4dv",
+  "2026-12-11",
+  "And in terms of the web developer we have, h..",
+  "-",
+  2,
+  "skills/web-developer/library/w1/index.md",
+  "test"
+ ],
+ [
+  "4dw",
+  "2026-12-11",
+  "Our website builder should be easily able to..",
+  "-",
+  10,
+  "skills/account-manager/playbooks/standalone-service-orders.md",
+  "test"
+ ],
+ [
+  "4dx",
+  "2026-12-11",
+  "Find an alternative with similar quality i d..",
+  "W",
+  19,
+  "skills/motion-design/tool-motion-libraries.md",
+  "test"
+ ],
+ [
+  "4dy",
+  "2026-12-11",
+  "Yea the client will pay and give us the acce..",
+  "-",
+  4,
+  "skills/costing-analyst/frameworks/service-route-lines.md",
+  "test"
+ ],
+ ["4dz","2026-12-11","Yea the service names are fine","-",0,"","test"],
+ [
+  "4ea",
+  "2026-12-11",
+  "There is nothing called we cant deliver. Lit..",
+  "all",
+  13,
+  "packages/contract/src/marketing-product-adjust.ts",
+  "test"
+ ],
+ [
+  "4eb",
+  "2026-12-11",
+  "Weak quality is strictly forbidden. We are b..",
+  "all",
+  21,
+  "skills/film-producer/frameworks/takes-and-attempt-budget.md",
+  "test"
+ ],
+ [
+  "4ec",
+  "2026-12-11",
+  "We dont need access to actually check the cl..",
+  "S",
+  8,
+  "skills/social-media-manager/playbooks/assess-new-client.md",
+  "test"
+ ],
+ [
+  "4ed",
+  "2026-12-11",
+  "You can use this for inspiration and build a..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4ee","2026-12-11","Another useful source for inspiration","-",0,"","test"],
+ [
+  "4ef",
+  "2026-12-11",
+  "Alternatives:",
+  "-",
+  1,
+  "packages/web-read/src/deny.ts",
+  "n/a"
+ ],
+ [
+  "4eg",
+  "2026-12-11",
+  "Leave claude api key. We didnt finish buildi..",
+  "-",
+  1,
+  "packages/stranger-test/README.md",
+  "test"
+ ],
+ [
+  "4eh",
+  "2026-12-11",
+  "No need for envato elements. From now on we ..",
+  "-",
+  1,
+  "skills/quality-reviewer/frameworks/reference-sets.md",
+  "test"
+ ],
+ [
+  "4ei",
+  "2026-12-11",
+  "What about the app design interface? Actuall..",
+  "-",
+  1,
+  "skills/quality-reviewer/frameworks/website-standard.md",
+  "test"
+ ],
+ [
+  "4ej",
+  "2026-12-11",
+  "So once you are done with the build. Actuall..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ek",
+  "2026-12-11",
+  "So basically we will test the app capabiliti..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4el",
+  "2026-12-11",
+  "This is the minimum standard",
+  "-",
+  9,
+  "skills/quality-reviewer/SKILL.md",
+  "test"
+ ],
+ [
+  "4en",
+  "2026-12-11",
+  "I am expecting perfection and mastery. Not j..",
+  "-",
+  1,
+  "skills/quality-reviewer/frameworks/blind-comparison.md",
+  "test"
+ ],
+ [
+  "4eo",
+  "2026-12-11",
+  "The web developer service for us should be s..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ep",
+  "2026-12-11",
+  "Keep gsap out",
+  "W",
+  1,
+  "skills/web-library/sources.md",
+  "test"
+ ],
+ [
+  "4eq",
+  "2026-12-11",
+  "Once merged. Show me an example of a logo ge..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ]
+]

@@ -29,6 +29,9 @@ Calendar, reels and photos, community rules.
   per Page in 24 hours. [S72] The reels page, read 2026-12-14, gives
   no scheduling range: the earlier "10 minutes to 29 days" is
   [unverified].
+- In the app every video is shared as a Reel, any length (since
+  September 2025). Export 30 fps or lower; audio 48 kHz through the API,
+  44.1 kHz by hand upload.
 - API feed posts: the publish time must lie 10 minutes to 30 days after
   the request; the earlier "75 days" reading is gone from the page, so
   plan with 30. [S71]

@@ -1,17 +1,19 @@
 # Playbook: UAE content rules for a send programme
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 Brief to hand-in. Use after the lifecycle map is agreed and before the
 first build, or to audit a live programme. Output: one spec sheet the
-builder and the Arabic reader can run without asking.
+builder and the Arabic editor can run without asking.
 
 ## Brief (what the client or lead gives)
 
 - Business, channels held, languages served, and consent sources.
 - Contact fields held today (name, gender, language, phone).
 - The flows planned and the next two quarters of campaigns.
-- Who approves Arabic and who answers a bot hand-over.
+- Who on the client side approves the work and answers a bot hand-over.
 
 ## Steps
 
@@ -31,8 +33,9 @@ builder and the Arabic reader can run without asking.
    callback rules ([chatbots](chatbot-voice-callback.md)).
 7. **Baseline sheet** instead of a benchmark table
    ([benchmarks](uae-benchmarks.md)).
-8. **Review**: the Arabic reader reads the rendered test, a named owner
-   signs the spec, and the client's adviser confirms any legal reading.
+8. **Review**: the automated Arabic checks and the Arabic editor read
+   the rendered test (no person of ours reads Arabic), the client signs
+   the spec, and the client's adviser confirms any legal reading.
 
 ## Quality gate
 
@@ -40,7 +43,7 @@ Pass only when all hold: language field live; merge spec and HTML pass
 the script; no token without a fallback; channel table, flow set and
 why-not log written; calendar layers filled with no unannounced day in
 copy; bot or callback rules complete or marked out of scope; baseline
-sheet created; reader and owner named.
+sheet created; Arabic checks passed and owner named.
 
 ## Worked example 1: Wadi Fresh Grocers (invented)
 
@@ -82,7 +85,7 @@ A physiotherapy clinic in Abu Dhabi, 900 patients, WhatsApp bookings.
 
 - Monolingual English list: skip steps 1 and 2's Arabic parts; keep the
   calendar and baseline.
-- Arabic and English: the full playbook, with the Arabic reader named.
+- Arabic and English: the full playbook, with the automated Arabic checks run.
 - No bot planned: mark step 6 out of scope.
 - A live programme audit: run the quality gate only and list the
   failures; do not rebuild.
@@ -91,5 +94,5 @@ A physiotherapy clinic in Abu Dhabi, 900 patients, WhatsApp bookings.
 
 - A merge token with no fallback printing a blank greeting.
 - Copy naming a holiday date before it is announced.
-- The Arabic reader reviewing a design file, not the rendered test.
+- Checking the Arabic on a design file, not on the rendered test.
 - Signing the spec without the client's adviser on any legal reading.

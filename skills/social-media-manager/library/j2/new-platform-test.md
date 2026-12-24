@@ -85,7 +85,7 @@ run the gates on the date. A watch with no date becomes an ignore.
 
 ## Choosing (additional)
 
-- Four or more passes and no fail on gates 1 or 5: a 60-day pilot with
+- Four or more passes and no fail on gates 1 or 5: a 6-week pilot with
   an exit line. Not a full plan.
 - A fail on audience: ignore, date to re-check. Not enter for
   novelty.

@@ -59,4 +59,16 @@ describe("review-host-backup: files the route cannot copy", () => {
     expect(freeChecks(input({ hostBackups: kept, backup: more })).ok)
       .toBe(false);
   });
+  it("counts no confirmation for another folder or publish", async () => {
+    const store = marketingMemoryStore();
+    const given = { host, now: NOW, files: ["img/Logo.png"],
+      by: { kind: "person", id: "sara" }, attempt: "another" };
+    const other = { ...host, facts: { ...host.facts, docroot: "/shop" } };
+    await confirmHostBackup(store, { ...given, host: other });
+    expect(await hostBackups(store, host)).toEqual([]);
+    await confirmHostBackup(store, given);
+    const hostBackupsKept = await hostBackups(store, host);
+    expect(freeChecks(input({ hostBackups: hostBackupsKept,
+      attempt: "this-one" })).ok).toBe(false);
+  });
 });

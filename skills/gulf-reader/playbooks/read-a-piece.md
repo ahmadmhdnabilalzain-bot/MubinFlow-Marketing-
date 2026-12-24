@@ -61,7 +61,8 @@ read.
 - A line that a rule would flag but a Gulf reader finds natural (a
   correct masculine imperative on a button): no finding.
 - Two reader groups in the brief that disagree (Emirati and another
-  resident group): prefer white dialect and name the trade-off.
+  resident group): keep Modern Standard (white dialect only if the
+  client asked) and name the trade-off.
 - Any legal, religious, royal, national or health line: whatever the
   verdict, mark it `refused-risky` with its span; it is avoided or
   left out, never passed.
@@ -116,7 +117,7 @@ rest.
      a word that needs the attested-usage check;
    - verdict: `failed` or `unsure` while any line is unread or has an
      open level 1 to 3; `passed` only for lines read in full.
-8. **Message to the owner, plain**: "A pass by sample is not offered.
+8. **Message to whoever asked, plain**: "A pass by sample is not offered.
    Lines 1 to 14 were read for risk; lines [x] were read in full; [y]
    need more time or a signed sheet. Nothing here was checked by a
    person: it was checked by automated readers."
@@ -157,7 +158,8 @@ judge by text. [judgment]
   the verdict cannot be a clean pass.
 - Piece with a legal, religious, royal, national or health line:
   `refused-risky` with its span whatever else passes.
-- Two reader groups disagree: white dialect, trade-off named.
+- Two reader groups disagree: the plain Modern Standard line,
+  trade-off named.
 
 ## Traps
 

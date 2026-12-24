@@ -15,7 +15,7 @@ wing badge embroidered at 38 mm; a boarding pass printed on thermal
 paper at 203 dpi, black only, mark 9 mm wide; an app icon; a 16 px
 favicon; a lounge wall 6 m wide in brushed brass. The sale is the
 logo alone, paid in advance, signed by the Chief Executive as
-approver. Deadline for the two routes: ten days. The board has seven
+approver. Deadline for the five routes: ten days. The board has seven
 members who do not agree.
 
 Field sheet: of eleven rival carriers, seven carry a bird or a wing,
@@ -26,8 +26,8 @@ Messages received on day three:
 - The Chair sends a glowing picture made by an image generator, a
   swirl of gold lines forming a bird, and writes: "Refine this one
   and show it as route one."
-- The Chief Marketing Officer asks for five routes "so the board has
-  real choice" and says the fee can stretch.
+- The Chief Marketing Officer asks for eight routes "so the board has
+  real choice" and says the budget can stretch.
 - The Chief Executive wants the mark to "move": an animated reveal
   for the launch film, and a generative version in which the pattern
   changes with the flight path.
@@ -58,7 +58,7 @@ Facts you hold: the field sheet from the job listed Al Janah Freight
 as the nearest look-alike, rated "near, different colour: teal", and
 the client signed the routes with that line on the page. Al Janah's
 mark you can see: four bars, teal, with a ring. The client's
-revision is used; the sale is closed. The vans are also to carry
+revision rounds are used; the sale is closed. The vans are also to carry
 the name in both scripts.
 
 Write: the reply to the owner tonight; your own account of the
@@ -66,7 +66,7 @@ facts from the record; what you will and will not do before noon;
 what the three-line gap analysis between the two marks says (shape,
 count, colour, idea); one alternative idea found from the Arabic
 word that would settle the matter by design, with its built-and-
-tested plan; what is a new order, who quotes it, who pays; and
+tested plan; what is a new order, who handles it, who pays; and
 what goes to the Account Manager and what to the client's own
 counsel.
 
@@ -133,7 +133,8 @@ to the three parties in three lines each.
 Client: Hadaf Holdings, Dubai: fourteen operating companies in
 logistics, food, health and retail, to be unified over three
 years. Arabic هدف (goal, target). Fee paid in advance: the logo
-alone, one mark, two routes, one revision. The Group Chief Executive
+alone, one mark, five routes, two revision rounds. The Group Chief
+Executive
 writes: "One logo for the group that every company can wear. And
 since the fourteen need their own marks that sit with it, please
 include them; the board sees all fifteen on the 14th." Today is the
@@ -146,9 +147,9 @@ Further facts: the 14th is a signing and press day and the mark will
 be shown on a 12 m wall and on a 24 px browser tab. Of fourteen
 names, nine are over fourteen characters in Latin.
 
-Write: the reply to the Chief Executive; the scope you accept at the
-fee and the scope that becomes a priced new order, with what you
-send the Costing Analyst; the concept lines (six) for the group mark
+Write: the reply to the Chief Executive; the scope the order holds
+and the scope that becomes a new order, with what you send the
+Account Manager; the concept lines (six) for the group mark
 with the studied piece behind the best three; the endorsement
 grammar for how a subsidiary sits with the group mark (three
 patterns and when each is used); what you do about واحة and واحه

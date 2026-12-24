@@ -27,7 +27,7 @@ are in [compliance](../compliance/SKILL.md).
   closure or cancellation of a licence or permit [S36].
 - Advertiser and creator permits: see the [compliance](
   ../compliance/SKILL.md) pack, file on advertiser and creator permits.
-  Check them before any influencer work is sold.
+  Influencer work is not sold until talent signs up: advice only.
 
 ## VAT and pricing
 
@@ -65,8 +65,8 @@ are in [compliance](../compliance/SKILL.md).
   periods ending on or before 31 December 2029 [S34]. A qualifying free
   zone person gets 0% only on qualifying income [S32].
 - Return and payment: nine months after the end of the period [S59].
-- Pricing consequence: price on a pre-tax margin; do not assume a free
-  zone licence means 0% tax on mainland-client revenue.
+- Margin reading: it is pre-tax; do not assume a free zone licence means
+  0% tax on mainland-client revenue. The price itself is the owner's.
 
 ## Payment and contracting
 
@@ -100,8 +100,9 @@ Money: government-linked buyers often pay in 60 to 90 days after a
 verified invoice, against the one-month terms most private businesses
 offer [S14]. [judgment] Price the cost of money: fee uplift is the
 annual cost of capital times days outstanding over 365. At 8% a year and
-75 days that is about 1.6% of the fee; add it, or take part-payment
-upfront. [judgment] Keep a cash reserve for the slowest payer.
+75 days that is about 1.6% of the fee. That matters for supplier
+terms only: our price is fixed, paid in full before work, so nothing is
+added to it. [judgment] Keep a cash reserve for the slowest payer.
 
 ## Calendar
 

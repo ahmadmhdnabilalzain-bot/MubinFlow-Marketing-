@@ -2,6 +2,8 @@ Verified: 2026-12-14
 
 # Marketing SMS: sender IDs, opt-out and the sending window
 
+Advice only: not a service we sell.
+
 Read before registering a sender ID, scheduling a promotional text or
 answering "why did our SMS not deliver". Calls, the DNCR and the other
 channels are in [electronic marketing](electronic-marketing.md); this
@@ -66,8 +68,8 @@ with a discount code is marketing: test in the main file, section 4.
 - A marketing call: 09:00 to 18:00 (Resolution 56 of 2024, Art 5(3)),
   which also defines telemarketing to include marketing texts and
   social-app messages [S31].
-- Agency rule [judgment]: send promotional SMS and WhatsApp inside
-  09:00 to 18:00 unless the client confirms a wider window in writing.
+- Agency advice [judgment]: the client sends promotional SMS and
+  WhatsApp inside 09:00 to 18:00; we send to no list.
 
 ## 4. Sender ID registration (operator rules)
 
@@ -183,7 +185,7 @@ Resolution 56, Art 3(2) [S31].
 
 Example (fictional). Najm Dates wants a 20:00 Ramadan promotion to 6,000
 past buyers. Check: consent proof per number (none for 2,200); window
-fits (20:00 is inside 07:00 to 21:00 but outside the agency rule);
+fits (20:00 is inside 07:00 to 21:00 but outside the agency advice);
 sender ID not registered. Decision: register AD-NajmDates in the retail
 class with an NOC; upload the 3,800 consents; send at 11:00; leave the
 2,200 out and collect their consent on the shop receipt QR code.

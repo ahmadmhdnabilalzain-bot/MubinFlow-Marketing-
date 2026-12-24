@@ -52,7 +52,7 @@ Measured with Playwright and axe-core, 1440x900, decoded bytes:
   `button aria-pressed` for the motion toggle, labelled inputs. ARIA
   appears only for `aria-expanded/controls` (menu), `aria-pressed`,
   `aria-invalid/describedby` (form), `role=alert/status`.
-- Focus ring: `outline: 3px solid var(--focus); outline-offset: 3px`
+- Focus ring: `outline: 3px solid var(--focus); outline-offset: 2px`
   on `:focus-visible`. Never `outline: none` without a replacement.
 - Sticky header: `html { scroll-padding-top: 88px }` so a focused
   field is never hidden under it (2.4.11) [S39580].
@@ -156,8 +156,9 @@ export function heroMode(state) {
   WebP q72, JPEG q76 mozjpeg. Measured on grained art, work-c-800:
   AVIF 23.8 KB, JPEG 39.8 KB, WebP 50.9 KB. WebP lost to JPEG on
   noisy images; do not assume it is the middle format. Measure.
-- System font stack only: zero font bytes. A web font costs 20 to
-  100 KB per face.
+- The demo used the system font stack (zero font bytes). A client page
+  takes the brand's faces, else Inter and IBM Plex Sans Arabic,
+  self-hosted; a web font costs 20 to 100 KB per face.
 - Posters: cut from the live scene
   (1600x1280 and 1000x1000), same camera as live, no text baked in.
 
@@ -239,7 +240,7 @@ in the error state, menu and Escape, skip link).
 
 Real screen-reader passes (NVDA, VoiceOver, TalkBack), a real
 Windows contrast theme, real devices for frame time. axe finds about
-a third of issues; run these by hand before release.
+a third of issues; say in the report that these were not run.
 
 ## Sources
 

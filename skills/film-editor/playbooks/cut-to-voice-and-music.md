@@ -43,7 +43,7 @@ and phase from `edit_look` with `beats` [S19]; the `copy-deliverable`
 7. Arabic voice: cut after the end of a phrase; keep 2 frames after the
    last word so the last sound is not clipped; never cut inside a
    code-switched phrase (an Arabic sentence with an English brand name).
-   Gulf speech runs about 10 to 15 per cent fewer words than English
+   Arabic speech runs about 10 to 15 per cent fewer words than English
    at the same comfort. [judgment]
 8. Silence is a choice: a 6 to 12 frame silence before the payoff. A
    speech that fills every second tires; leave 12 frames of picture with
@@ -78,8 +78,9 @@ the sound pass takes.
 - Rights: music with no licence record stays out of the timeline. A
   sound trending in a platform's app is not a licence for a business
   film: TikTok points advertisers to its Commercial Music Library [S2].
-  Ask the `sound-designer` for a licensed or generated track; a sound
-  played in the background of client footage is a track too.
+  Ask the `sound-designer` for a licensed track; no generated music goes
+  into a client piece until the plan that covers agency use is in place. A
+  sound played in the background of client footage is a track too.
 
 ## Effort
 
@@ -98,5 +99,6 @@ the sound pass takes.
   change (see [voice hand-over](../frameworks/voice-handover-elevenlabs.md)
   for per-line files).
 - **Lip sync** is judged by `viewer-av` and never claimed by the editor.
-- **Cut away from the mouth** fits a generated voice over a face; a
-  recorded take and a voice change fit a face that must speak.
+- **Cut away from the mouth** fits an off-screen voice over a face; a face
+  that must speak gets a shot made by Muse Video 2 or Happy Wan with the
+  recorded voice. No lip-sync tool moves a mouth on a finished clip.

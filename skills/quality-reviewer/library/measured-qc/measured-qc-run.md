@@ -13,6 +13,10 @@ Rules and numbers: [measured QC](measured-qc.md),
 
 ## Steps
 
+You have no command line: these commands are run by the
+host or by someone with the tools. Ask for their output; with none,
+the row is `held for machine check`, never a pass.
+
 1. **Take the inputs.** The file as delivered, the brief, the platform
    list, the client's contract lines on loudness and captions, the cut
    sheet, the master (for a re-encode), the subtitle files. Done when each
@@ -79,7 +83,7 @@ an SRT, 25 fps. Probe against `{"width":1080,"height":1920,"fps":25,
 planned fade; `freezedetect` clear; loudness I -15 LUFS against the
 client's -14 target: within the stated tolerance. Sync: 40 ms late on the
 voice-over, edit rule one frame at 25 fps: pass at the limit, noted.
-Timed text: 2 of 9 cues over 20 characters a second; fix list names cue
+Timed text: 2 of 9 cues over 17 characters a second; fix list names cue
 numbers 4 and 7. Verdict: return for tags and two cues; chosen route
 "floor plus text", rejected a VMAF run because Instagram re-encodes, and
 rejected the broadcast sync window because the file never airs.

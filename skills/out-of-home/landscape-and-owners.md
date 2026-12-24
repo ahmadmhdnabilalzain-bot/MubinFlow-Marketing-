@@ -32,8 +32,9 @@ separate delivery job with its own spec, lead time and approval.
   animations, promotional displays, interactive elements and the use
   of landmarks and symbols, for use from the earliest design stage
   [S1]. The guideline text itself was not opened; only the press
-  release [S1] and two news reports [S6][S7]. Call 800900 to obtain
-  it, then read it before any Dubai creative [S1].
+  release [S1] and two news reports [S6][S7]. The client or its permit
+  holder can ask for it on 800900 [S1]; read it before any Dubai
+  creative.
 - DET issues permits and inspects shopfront trade-name signs [S4].
 - Free-zone land is separate. The Dubai Development Authority (DDA)
   issues advertising permits in TECOM areas and lists the no-objection

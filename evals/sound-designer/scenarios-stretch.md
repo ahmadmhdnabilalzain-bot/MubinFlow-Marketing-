@@ -112,7 +112,7 @@ entry's sound statement, true to what was and was not made.
 
 Dukkan Fatima, a spice shop in a Sharjah souq, marks its 30th
 anniversary in 14 days. The whole sound budget is AED 2,400: three
-Reels (15, 20 and 30 s) in Emirati Arabic. The founder died last year.
+Reels (15, 20 and 30 s) in Arabic. The founder died last year.
 His widow and daughter want his voice in the films; the family holds
 a 38-second voicemail he left, recorded on a phone, with hiss, wind
 and a clip at 0:21. A son objects in writing: "leave him alone". The

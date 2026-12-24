@@ -14,8 +14,11 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
 ## Method
 - **Worst case**: every run at Fable 5.2, USD 8 in and 40 out per
   million [S1]. **Mix**: the 4hg models (`org/runtime.json`): Sonnet 5.6
-  (a quarter of Fable) for every agent, Opus 5.6 (half) for the
-  Managing Director and the three prompt writers (marked O in a row).
+  (a quarter of Fable), Opus 5.6 (half) for the rows marked O. The
+  figures mark only the Managing Director and the three prompt
+  writers; `org/runtime.json` now also puts the Account Manager, Client
+  Onboarding and the Creative Director on Opus (4lf, 4na), so the mix
+  is understated on their rows until re-priced.
 - **Rework** (lead, 4hm "never simplify"): every quality-gated task
   (marked *, anything a reviewer or checker can return) takes x1.5
   runs [estimate], shown as its own line in each section so the base
@@ -24,7 +27,9 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
   and [run counts](service-run-counts.md), tokens counted 2026-12-10,
   no cache credit. A task with no counted run takes the nearest counted
   run of the same kind, tagged [estimate].
-- Pictures at Nano Banana 3 4K USD 0.113 [S35494]; GPU at L40S USD 1.09
+- Pictures at Nano Banana 3 4K USD 0.113 [S35494] in these figures;
+  the only route is fal at USD 0.133 (4pc), so re-price them at the
+  next refresh ([rate card](rate-card.md)). GPU at L40S USD 1.09
   an hour with 20% [S6] ([rate card](rate-card.md)). Ad spend is the
   client's, never here (4hn).
 
@@ -47,8 +52,8 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
 ## New rates read 2026-12-14
 OpenAI web search USD 10 per 1,000 calls plus tokens [S35495];
 Perplexity web search USD 0.0025 a call [S35496]; DataForSEO Google
-SERP from USD 0.0006 a SERP [S35497]; Resend Pro USD 20 a month for
-50,000 emails [S35498]; WhatsApp UAE per message, marketing 0.0576
+SERP from USD 0.0006 a SERP [S35497]; Resend (unused) Pro USD 20 a
+month for 50,000 emails [S35498]; WhatsApp UAE, marketing USD 0.0576
 [S35499], reference only (not offered, 4ho); Zernio Inbox 10,000
 messages included [S23].
 See [rate card](rate-card.md).
@@ -223,7 +228,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 | 3 Logo package | - (-) | - (-) | 157.97 (34.25) | 88.40 (14.60) |
 | 4 Paid ads | 178.88 (74.56) | 72.49 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
 | 5 Community | 64.05 (32.75) | 16.09 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
-| 6a Website | - (-) | - (-) | 141.00 (39.23) | 36.95 (11.50) |
+| 6a Website | - (-) | - (-) | 126.80 (39.23) | 33.39 (11.50) |
 | 6b Email, ref. | 43.76 (284.73) | 25.95 (264.87) | 10.87 | 4.05 |
 
 6b is reference only: email is not offered (4hq), WhatsApp left out (4ho).

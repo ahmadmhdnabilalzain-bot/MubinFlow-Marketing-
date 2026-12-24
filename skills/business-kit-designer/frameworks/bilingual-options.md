@@ -11,7 +11,8 @@ kit.
 
 ## The four options [judgment]
 
-1. Two editions, one per language. Default. Each is complete and
+1. Two editions, one per language. The usual pick when two languages
+   were chosen (5bf). Each is complete and
    designed in its own language; no shrinking, no compromise. Cost:
    two print runs and two files kept in step.
 2. Back-to-back (tête-bêche) binding: English from the front, Arabic
@@ -39,7 +40,8 @@ kit.
 ## Rules for every option
 
 - Design the Arabic beside the English from the same grid, not a mirror at
-  the end. Numbers, logos and charts do not mirror.
+  the end. Numbers and logos do not mirror; of charts, only a time axis
+  does (data-charts.md).
 - Page order and page numbers follow each language's direction.
 - Photographs that carry text, a logo or a recognisable place are
   re-cropped, never flipped.
@@ -69,7 +71,7 @@ two editions and a one-page bilingual capability sheet.
 
 ## Choosing
 
-- Two editions: the default; a tender or bank reader who reads the
+- Two editions: the usual pick; a tender or bank reader who reads the
   Arabic first. Misfit: a one-off object handed at a meeting, which
   suits parallel pages.
 - Back-to-back binding: one object with two covers and a printer who

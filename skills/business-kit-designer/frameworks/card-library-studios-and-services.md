@@ -28,7 +28,7 @@ readable (S12).
 
 ### D3 Heavy cotton
 - Layout: very plain face, deep impression, little ink.
-- Type and colour: one mark, one line.
+- Type and colour: one mark, the name.
 - Stock and finish: thick cotton, letterpress or deep deboss.
 - Says: craft. Not for: a high-volume run.
 - Arabic: deboss Arabic only at 10 pt up; thin strokes close.
@@ -65,11 +65,11 @@ readable (S12).
 - Seen: V1 cheat sheet (consulting).
 
 ### A3 Two-tone with a bold back
-- Layout: white front; back a deep colour with one line.
+- Layout: white front; back a deep colour with the mark.
 - Type and colour: sans; navy and white.
 - Stock and finish: matt.
 - Says: organised. Not for: a loud brand.
-- Arabic: the line on the back is the Arabic one.
+- Arabic: the Arabic face takes the back, when Arabic was chosen.
 - Print: full-bleed back needs bleed; reversed text at 7.5 pt or above.
 - Seen: V1 two-tone minimalism.
 
@@ -85,12 +85,14 @@ readable (S12).
 ## Home and field services
 
 ### M1 Emergency line first
-- Layout: phone number large, service line above, name below.
+- Layout: phone number leads by weight and place, service line above,
+  name below; sizes stay within the card sizes.
 - Type and colour: heavy sans; high contrast.
 - Stock and finish: durable coated 350 gsm.
 - Says: call now. Not for: a design-led brand.
 - Arabic: Arabic line first when the buyer reads Arabic.
-- Print: number 12 pt up; digits checked against the sheet.
+- Print: number large, within the card sizes (name 9.5 to 12.5 pt);
+  digits checked against the sheet.
 - Seen: V1 focus on one line (24/7 example).
 
 ### M2 Magnet card
@@ -150,12 +152,12 @@ readable (S12).
 - Seen: V2 colour rules (duotone).
 
 ### K4 Founder card, short
-- Layout: name, role, one line, QR.
+- Layout: name, role, contacts, QR; no slogan line.
 - Type and colour: sans; neutral.
 - Stock and finish: soft-touch.
 - Says: direct. Not for: a firm needing a licence line.
-- Arabic: Arabic name second line.
-- Print: QR 20 mm up.
+- Arabic: Arabic name at least the same optical size as the Latin.
+- Print: QR at most 14 x 14 mm.
 - Seen: V4 QR cards.
 
 ## Eco and sustainable brands
@@ -170,7 +172,7 @@ readable (S12).
 - Seen: V4 eco-friendly cards.
 
 ### E2 Seed or plant card
-- Layout: card as a small insert, name, one line.
+- Layout: card as a small insert, name only.
 - Type and colour: earthy palette.
 - Stock and finish: special paper by a specialist.
 - Says: living brand. Not for: a client who cannot supply it.

@@ -15,7 +15,7 @@ file is the full rule set. Script:
 
 Use for every template with a token in Arabic text. Do not use to
 decide register or dialect: that is the client's `arabic-brand-sheet`
-and the Arabic reader's call ([languages](../../../uae-market/languages.md)).
+and the Arabic editor's call ([languages](../../../uae-market/languages.md)).
 
 ## 1. Names
 
@@ -138,7 +138,7 @@ plural forms of six, a field with no fallback): it named every missing
 category and the fallback and exited 1. On an Arabic line with a bare
 `{{first_name}}` it reported the token outside `<bdi>`. Six unit tests
 pass. The Arabic wording itself was not judged by the script; the
-client's Arabic reader does that.
+Arabic editor and the automated checks do that.
 
 ## Quality gate
 
@@ -146,4 +146,4 @@ Pass when: every token has a fallback and an empty test; a Latin name,
 an Arabic name, a five-part name and a title-bearing name render; the
 plural spec passes with all six categories; each gendered line has
 three variants; name and money tokens sit in `<bdi>`; and the Arabic
-reader has read the rendered test, not the template.
+gate and editor have checked the rendered test, not the template.

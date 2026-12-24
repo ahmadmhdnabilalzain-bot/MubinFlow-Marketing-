@@ -21,8 +21,9 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 - Sizes all on the pack scale (12 to 72 px list) [S63][S56]; 4 to 6
   sizes on the page.
-- Body at least 16 px on a phone [S65]; measure 60 to 75 characters
-  [S34]; leading 1.4 to 1.6, Arabic 1.7 to 1.9 [S35].
+- Body at least 16 px on a phone [S65]; measure 60 to 75 characters,
+  Arabic 40 to 70, never above 75 [S34]; leading 1.4 to 1.6, Arabic 1.6
+  to 1.8 [S35].
 - At most 2 families and 3 weights, 150 KB WOFF2; licences are recorded
   ([licences](../fonts/licences-in-practice.md)).
 - Heading levels in order (one h1); no skipped levels.
@@ -38,7 +39,8 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 ## Phone
 
-- 360, 390, 430 px: no horizontal scroll; target size at least 44 px
+- 320, 390, 768, 1024, 1440, 1920 px and a phone sideways (the release
+  set); on 360, 390, 430 px: no horizontal scroll; target size at least 44 px
   [S5], never below 24 px [S4].
 - Main action reachable in the lower two thirds; fixed bar clears the
   home indicator [S12].

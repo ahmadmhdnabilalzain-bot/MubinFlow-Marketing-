@@ -4,11 +4,11 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A concept is approved and one or more crafts must be made: a shoot, a
-render, motion, sound, a pack or a space. Use this to write the craft
-hand-in that goes to the producer, studio or maker. It is the bridge
-from the [creative direction](../../playbooks/creative-direction.md)
-to the work.
+A concept is approved and one or more crafts must be made: a render, motion,
+sound, or (advice only: we sell none) a shoot, a pack or a space. Use this to
+write the craft hand-in that goes to the producer, studio or maker. It is the
+bridge from the [creative direction](../../playbooks/creative-direction.md) to
+the work.
 
 ## Inputs
 
@@ -28,8 +28,9 @@ producer or compliance agent has confirmed.
    [pack](packaging-direction.md) or [space](retail-environment-direction.md).
 3. **Write the must-haves** (three), the never list (three) and the
    references (five and five anti-references, with a line on each).
-4. **Set the review points** with the number of rounds, who signs and
-   the date of each. Late changes after a sign-off are a new quote.
+4. **Set the review points** with the rounds the order carries (two on
+   a website or logo, one free on each social piece), who signs and the
+   date of each. Extra work after that is a new order.
 5. **Write the delivery spec**: formats, sizes, colour space, loudness,
    file names, languages, hand-off pack.
 6. **Check the budget arithmetic** with the script (`shotday`,
@@ -51,7 +52,7 @@ cost check, legal and cultural notes, signatory.
 ## Starting points
 
 - Three must-haves and three nevers: more means none are held.
-- Two review rounds; a third is refused plainly [judgment].
+- Free rounds: two (website, logo), one (social piece); no third.
 - References: image, link and one line saying what to copy and what
   not to.
 
@@ -82,9 +83,10 @@ the right size. Smallest view: a 1:1 stills thumbnail on a phone.
 Must-haves: the box in a hand, a host's smile, the closing logo.
 Never: a gold overload, a luxury-car prop, any person's face without a
 release. Crafts: photography (soft window light, 50 mm), sound (a
-quiet oud, a female Gulf voice, loudness −23 LUFS for TV), motion (two
-transitions only), pack (sleeve over the stock box). Day: 22 shots,
-10 set-ups: `shotday 22 10` gives a check on capacity. Legal: no
+quiet oud, a female Arabic voice, loudness −23 LUFS for TV), motion (two
+transitions only), pack (sleeve over the stock box). Shots:
+generated scenes round the client's own photographs of the box (we
+sell no shoot). Legal: no
 health claims on the dates.
 
 ## Choosing

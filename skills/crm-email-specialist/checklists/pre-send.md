@@ -1,5 +1,7 @@
 # Checklist: pre-send
 
+**Advice only: not a service we sell.**
+
 Run before any email, WhatsApp or SMS send is prepared for release.
 Every item passes or fails on evidence; attach the
 evidence to the build sheet.
@@ -48,7 +50,8 @@ evidence to the build sheet.
 - [ ] Sender passes SPF, DKIM and DMARC alignment in a test message.
 - [ ] Bulk email carries one-click unsubscribe; the link works.
 - [ ] Test send reached the seed list: Gmail, Outlook, Apple Mail,
-      one Android and one iPhone; screenshots attached.
+      one Android and one iPhone (the client's team runs it);
+      screenshots attached.
 - [ ] For WhatsApp: template is approved, category fits the content,
       the variables match the approved sample.
 

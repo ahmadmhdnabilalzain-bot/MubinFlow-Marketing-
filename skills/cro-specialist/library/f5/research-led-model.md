@@ -55,14 +55,14 @@ backlog row.
 Starting point: all eight stages for a client with 10,000 visits a
 month; stages 1 to 3 and 5 for under 3,000, because stages 4 and 6
 need traffic or people. Depart: a client with a launch in six weeks:
-run stages 1, 2, 3 and 6 on five users only.
+run stages 1, 2, 3 and 6 with five task-visitor runs.
 Trap: running a stage to feel thorough when nothing in it can change a
 decision; skip the stage and say so. Another: ranking by who shouted.
 
 ## Choosing
 
 - Full model: fits a package with a 90-day horizon and a client who
-  lets you interview buyers; does not fit a two-week assessment.
+  shares its call notes and chats; does not fit a two-week assessment.
 - Compressed model (stages 1, 2, 3, 5): fits assessment-conversion work
   from outside ([assess from outside](../../playbooks/assess-from-outside.md)).
 - Opinion-led design review: fits an owner who has already decided and

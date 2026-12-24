@@ -160,9 +160,8 @@ number is only that audit; it is not a conformance claim.
    model; confirm no easing and the poster rung.
 4. Lighthouse accessibility audits and an axe run on each template; fix
    what they list (axe-core is MPL-2.0; see [repos](../../repos-w4.md)).
-5. Real screen reader pass on a real device (VoiceOver, TalkBack,
-   NVDA) before a client launch; here none was run, so write "not
-   run" in the `qa-report`.
+5. No screen reader runs here and no step waits for a person: write
+   "screen reader: not run" in the `qa-report`.
 6. List what was checked; never write that the site meets WCAG.
 
 ## Fits and does not fit

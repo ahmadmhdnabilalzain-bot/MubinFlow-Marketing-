@@ -106,9 +106,10 @@ Rules:
    query; the other clients keep the light one [judgment].
 4. Text colour: set both `color` and a background on the cell, so the
    pair travels together; never dark text with no background.
-5. Test: light and dark in Gmail, Outlook (desktop and web) and Apple
-   Mail, a screenshot each, saved with the file. Done when the logo and
-   the contact lines read in every screenshot.
+5. Test: render light and dark in code. The client checks Gmail,
+   Outlook (desktop and web) and Apple Mail and sends a screenshot each;
+   else write "not checked in <app>". Done when the logo and contact
+   lines read in every render and screenshot.
 Worked case (invented): a Sharjah clinic's logo is a transparent PNG with
 navy lettering. Staff use Outlook Windows and Gmail: both ignore the
 media query, so a swapped white logo never shows. Fix: one PNG with a
@@ -154,5 +155,5 @@ table is `dir="ltr" align="left"`.
 
 Table layout; fixed width; PNG logo that holds on both grounds; `dir`
 on the Arabic table, its cells and each Latin run; English block
-`ltr`; no `start` or `end`; screenshots for Gmail, Outlook and Apple
-Mail in both modes; the data date written on the sheet.
+`ltr`; no `start` or `end`; renders in both modes and the client's
+screenshots or "not checked"; the data date written on the sheet.

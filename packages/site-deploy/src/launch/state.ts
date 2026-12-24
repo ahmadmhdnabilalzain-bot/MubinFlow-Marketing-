@@ -11,6 +11,8 @@ import type { SiteFile } from "../adapter";
 export type Staged = { fingerprint: string; stamp: string; url: string;
   at: string };
 export type Released = Staged & { deployId: string;
+  /** What was live before that, on a host that is not Cloudflare. */
+  earlier?: Released | undefined;
   /** The secret our own calls to that version's form Worker carry. */
   mark?: string | undefined;
   workerVersion?: string | undefined;
@@ -22,14 +24,31 @@ export type LaunchState = {
   prepared?: { fingerprint: string; mark: string;
     before?: string | undefined };
   live?: Released; previous?: Released;
+  /** A build being switched in on a host that is not Cloudflare. */
+  asked?: Staged;
   /** The client's domain as the launch last read it at their host:
    * `seenAt` once the host sees their record. */
   domain?: { host: string; target: string; checkedAt: string;
     seenAt?: string | undefined };
+  /** The host and folder or site the two records below are of. */
+  place?: string;
+  /** A host of files: our folders and the one block (../switch). */
+  switch?: import("../switch/engine").SwitchState;
+  /** Pages: the release being made live, and what was live before. */
+  pages?: { mark: string; before: string;
+    /** Runs that could not settle it. */
+    tries?: number };
+  /** A host of releases. */
+  release?: import("../switch/releases").ReleaseState;
+  /** Their site as it stood before the first launch. */
+  copy?: { taken: boolean; limits: string[] };
   /** The build taken down by hand: it is not put up again. */
   rolledBack?: string;
   /** Switches of one build that were put back, and when the last. */
-  failed?: { fingerprint: string; n: number; at: number };
+  failed?: { fingerprint: string; n: number; at: number;
+    /** Why it waits for a person, where it is more than the count:
+     * kept, for every build, until one of the team clears it. */
+    code?: string; why?: string };
 };
 
 export type Site = { job: string; client: string; files: SiteFile[];

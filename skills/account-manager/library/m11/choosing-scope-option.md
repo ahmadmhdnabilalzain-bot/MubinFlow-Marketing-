@@ -13,8 +13,8 @@ from "Decision record".
 
 ## Options
 
-1. New order: the new work priced from the rate sheet as the pack
-   sets it (see negotiation and scope), with a date.
+1. New order: the new work is placed and paid first by the client; no
+   price is set by hand, with a date.
 2. Swap: the new work replaces agreed work of the same size, no
    change to the fee.
 3. Defer: the new work goes to the next period or a later phase, with
@@ -35,14 +35,14 @@ from "Decision record".
   reads a smaller piece as a downgrade.
 - Decline: fits work the agency cannot do well; say who might.
 
-The three-hour rule: if the extra work is under roughly three
-hours and the client is in good standing, absorb once and say so in
-writing [judgment]; a second time becomes an option above.
+Extra work outside the order is never absorbed: it is a new order, paid
+first. New pages or languages asked inside an order, and fact corrections,
+are included (4rk, 4rl).
 
 ## Decision record
 
 One row per change: request in the client's words; options offered;
-option chosen; options not chosen with the reason; price and date;
+option chosen; options not chosen with the reason; date;
 who approved and when. Kept in the client's Drafts or project tool,
 never in a chat.
 

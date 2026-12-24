@@ -24,15 +24,16 @@ returns.
    speed, join, in frames at the film's rate) and mark each row `locked`
    or `open`. Done when a row the person may not touch says so.
 3. Pick the interchange form: EDL (CMX3600) for cuts and speed only;
-   FCPXML 1.10 for Final Cut and for Resolve or Premiere when colour and
-   markers matter; OTIO for a pipeline or a person who has the adapter
+   FCPXML 1.10 for Final Cut, and for Resolve or Premiere when speed and
+   joins matter (ask the person to confirm their build takes it); OTIO for a
+   pipeline or a person who has the adapter
    [S19][S7]. Write one form from the saved timeline, not by hand.
 4. Say what the form loses, in the package, per row of this table:
 
 | Form | Keeps | Loses |
 |---|---|---|
 | EDL | source, in, out, order | titles, layers, most effects |
-| FCPXML | cuts, speed, markers, roles hint | masks, stabilising |
+| FCPXML | cuts, speed, joins; grade as metadata | layers, masks, markers |
 | OTIO | tracks, source ranges, metadata | effects, grades unless a CDL |
 
    Rows are the suite's own statement [S19] plus [judgment] for the
@@ -75,8 +76,9 @@ returns.
 
 The client's editor says "send me the Premiere project". You cannot make
 one. Offer in this order: the interchange file with the media; a person
-with a seat who builds the project from it (cost to the Creative
-Director first); or a conformed master with clean stems and the caption
+with a seat who builds the project from it (a new paid service needs the
+owner: raise it with the Creative Director); or a conformed master with
+clean stems and the caption
 files, if the client only needs to re-cut or re-brand. Never send a file
 named `.prproj` that the suite did not make.
 
@@ -119,7 +121,7 @@ Medium: a morning for a first hand-over, an hour once the template exists.
   in the note.
 - **Package the cut** fits a person who will change it; **a reference
   render only** fits a person who will review.
-- **Give the project file back** fits a client who asks and a licence row
-  that allows it.
+- **Give our own timeline and media back** fits a client who asks and a
+  licence row that allows it; we make no other application's project.
 - **Check what returns** by clip count, duration and first and last
   source in-points before it enters the film.

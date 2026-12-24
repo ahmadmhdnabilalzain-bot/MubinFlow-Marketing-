@@ -68,7 +68,8 @@ an "Ad" label.
 
 ## Instagram Reels ads
 
-- Ratio 9:16; recommended 1440 x 2560 px; MP4 or MOV [S12].
+- Ratio 9:16; MP4 or MOV [S12]. The page recommends 1440 x 2560; we
+  make films at 1080 x 1920.
 - Settings: H.264, square pixels, fixed frame rate, progressive
   scan, stereo AAC at 128 kbps or more [S12].
 - Length up to 15 minutes; max 4 GB; minimum width 250 px under 30
@@ -84,11 +85,11 @@ an "Ad" label.
   to 150 characters; headline 27 characters [S11].
 - Minimum width 600 px, minimum height 750 px at 4:5; tolerance 3%
   [S11].
-- Primary text 50 to 150 characters; headline 27 characters [S11].
 
 ## Facebook Feed video
 
-- Ratio 4:5, 1440 x 1800 px; MP4, MOV or GIF [S13].
+- Ratio 4:5; MP4, MOV or GIF [S13]. The page names 1440 x 1800; we
+  make films at 1080 x 1350.
 - Length 1 second to 241 minutes; max 4 GB; min 120 x 120 px [S13].
   The carousel page says 240 minutes [S10]; both are published, so
   plan any Feed video under 240 minutes.
@@ -159,7 +160,7 @@ date read before acting.
    placement group (Feed, Stories and Reels) and read cost per result
    by placement before dropping one.
 4. **Creative test grid.** Test one variable per cell: hook (first 3
-   seconds), format (static or video), language (Arabic or English);
+   seconds), format (static or video), language (where the order names two);
    judge after each cell has about 50 results, not on impressions
    [judgment].
 

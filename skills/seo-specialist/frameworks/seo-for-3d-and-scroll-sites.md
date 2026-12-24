@@ -40,7 +40,7 @@ tests that prove it.
 4. **Horizontal or infinite scroll gets paged URLs**: each chunk has a
    persistent, unique URL with the same content every time, linked in
    sequence. [S38924]
-5. **Real links.** Navigation, hotspots and "learn more" in the scene
+5. **Real links.** Navigation, hotspots and buttons in the scene
    have an `<a href>` equivalent. A click handler alone is not a link
    for discovery.
 6. **Title, description, canonical and robots in the initial HTML.**
@@ -84,7 +84,10 @@ tests that prove it.
 
 ## Tests before launch
 
-1. Fetch the page with script off (`curl` or the crawl tool's raw HTML):
+Tests 2, 4 and 5 need a browser you do not drive: ask the web-developer
+for their output.
+
+1. Fetch the page with script off (`web_fetch` gives the raw response):
    the headline, body text, links, title, canonical and hreflang are
    there. The list of what is missing is the finding.
 2. Run the URL Inspection live test: the rendered HTML and screenshot

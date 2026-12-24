@@ -17,13 +17,13 @@ import { at, own, rig, START }
   from "../../../../packages/worker-service/tests/ads-kit";
 
 type Kept = { rows: Record<string, Record<string, unknown>>;
-  log: string[]; hours: number };
+  log: string[]; hours: number; sent: Record<string, string[]> };
 const FILE = process.env["MARKETING_ADS_FIXTURE_FILE"] as string;
 
 const world = (async () => {
   const kept: Kept = fs.existsSync(FILE)
     ? JSON.parse(fs.readFileSync(FILE, "utf8"))
-    : { rows: {}, log: [], hours: 0 };
+    : { rows: {}, log: [], hours: 0, sent: {} };
   const r = rig();
   for (const [c, rows] of Object.entries(kept.rows)) {
     for (const [k, v] of Object.entries(rows)) await r.records.put(c, k, v);
@@ -38,6 +38,14 @@ const world = (async () => {
           "Bread baked daily.", "Come and see us."] } }))
     : standInCreatives;
   r.ports.preview = adsPreviewOver(r.e as never, make, now);
+  // the words each campaign is built with: what a platform is sent
+  for (const w of Object.values(r.ports.writers)) {
+    const build = w.build;
+    w.build = async (c, o, p, ads) => {
+      kept.sent[p.platform] = ads.map((a) => a.text.en);
+      return build(c, o, p, ads);
+    };
+  }
   const save = async () => {
     const rows: Kept["rows"] = {};
     for (const c of ["ads-order-config", "ads-order", "ads-act-row",
@@ -47,7 +55,7 @@ const world = (async () => {
         [x.key, x.value as unknown]));
     }
     fs.writeFileSync(FILE, JSON.stringify({ rows, log: r.log,
-      hours: kept.hours }));
+      hours: kept.hours, sent: kept.sent }));
   };
   if (!fs.existsSync(FILE)) {
     r.st.linked = [own("meta"), own("tiktok")];

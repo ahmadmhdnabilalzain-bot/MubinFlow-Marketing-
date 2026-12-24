@@ -21,8 +21,9 @@ respect. Limits for ad fields live in
 - **AI-text detectors**: never use as a gate; one study found them
   biased against non-native English writers [S50]; another found
   them neither accurate nor reliable [S51].
-- **Assistants for drafting**: allowed for options and structure; a
-  person verifies every fact. Keep the claims log as the record.
+- **Assistants for drafting**: allowed for options and structure; every
+  fact is verified against its source. Keep the claims log as the
+  record.
 
 ## Keyword and search tools
 
@@ -45,7 +46,8 @@ respect. Limits for ad fields live in
 ## Ad platform copy fields
 
 Ask the PPC Specialist or Social Media Manager for the current
-field list; this pack does not restate limits.
+field list. The figures below were read on the dates shown; check
+`platform-specs` on the day.
 
 - **Google responsive search ads**: 3 to 15 headlines of 30
   characters and 2 to 4 descriptions of 90, two paths of 15; assets
@@ -72,7 +74,8 @@ field list; this pack does not restate limits.
   @ or hashtags; display name 20 characters [S20123].
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
-- **WhatsApp Business templates**: authored in WhatsApp Manager or via
+- **WhatsApp Business templates** (advice only; the client submits and
+  sends them): authored in WhatsApp Manager or via
   API; each template needs a category (marketing, utility or
   authentication); only approved ones send [S16]. Read 14 December
   2026: utility must be non-promotional and tied to the user's order,
@@ -84,6 +87,9 @@ field list; this pack does not restate limits.
 
 ## Email tools
 
+We send no campaign or bulk email for anyone; this is advice for the
+client's own tool.
+
 - Klaviyo, Mailchimp or the client's tool: write in the editor's
   preview at mobile width; add preheader and plain-text part; check
   dynamic fields with fallbacks.
@@ -91,8 +97,8 @@ field list; this pack does not restate limits.
   low spam-complaint rates [S21][S22]. Read 14 December 2026: spam rate
   under 0.3% for all senders; 5,000 a day to Gmail adds DMARC and
   one-click unsubscribe with a visible link [S17507]; Yahoo wants
-  unsubscribes honoured within 2 days [S17508]. The CRM Specialist
-  sets headers; you supply the visible unsubscribe copy.
+  unsubscribes honoured within 2 days [S17508]. The client's own tool
+  sets headers; advise the visible unsubscribe copy.
 - Vendor subject-line studies are correlational or give no method
   [S23][S24]; test locally.
 
@@ -138,12 +144,12 @@ field list; this pack does not restate limits.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
-  own website, a failed look counted; 45 seconds a look; up to four
-  pictures. Only the client's own site, a link given at intake, and a
-  rival's own website that a signed research dossier or competitor
-  watch names. The assessments come before the dossier, so they look at
-  no rival's site. Private and local addresses are refused.
+- Limits: 120 looks a task at the client's pages; at a rival's own website
+  only a loop guard of 300 (4za); a failed look counts; 45 seconds a look;
+  up to four pictures. Only the client's own site, a link given at intake,
+  and a rival's own website that a signed research dossier or competitor
+  watch names. The assessments come before the dossier, so they look at no
+  rival's site. Private and local addresses are refused.
 - Does not: type, log in, send a form or keep a cookie. A page behind a
   sign-in is refused: write "not seen: behind a sign-in".
 - Pitfall: a load time is one lab reading from one machine; a fact
@@ -160,8 +166,9 @@ no logged-in app. For each tool a human senior uses, the route:
   to frame names; the designer places it
   ([UX writing](frameworks/ux-writing-and-content-design.md)).
 - **Platform search boxes and autocomplete** (Instagram, TikTok,
-  YouTube): the client's own user types the seed phrases and sends the
-  completions with the date; the agent can read public pages with `web_search`
+  YouTube): where the client offers it, their own user types the seed
+  phrases and sends the completions with the date; the agent can read
+  public pages with `web_search`
   and `web_fetch`, which are not the app's own search
   ([social search](frameworks/social-search-words.md)).
 - **TikTok Creative Center, YouTube Studio, Instagram insights**: the
@@ -179,9 +186,9 @@ no logged-in app. For each tool a human senior uses, the route:
   the date status line per asset is the hand-off
   ([seasonal copy](playbooks/seasonal-copy.md)).
 - **Speaking the line**: the agent cannot voice or time a read; a
-  creator, the client's own face, a generated presenter (the
-  ElevenLabs pack) or an agency person does, and the agent judges the
-  take from a transcript.
+  generated presenter or voice (the
+  ElevenLabs pack) does, or the client's own team, and the agent judges
+  the take from a transcript. No shoot or creator can be ordered yet.
 
 Website and landing-page copy: read the
 [website guide](../website-guide/SKILL.md) (copy rules, never list) before

@@ -16,6 +16,8 @@ files, the language decision, where the deck will be shown.
 
 1. Choose the length: 10 to 20 slides from one master [judgment]. Done
    when the slide list is agreed and each slide has one message.
+   Type: projected to a room, body at least 28 pt; read on screen or
+   sent as a PDF, body 24 pt and nothing under 18 pt.
 2. Build the master with named layouts: section, text, two columns,
    image, quote, figures, team, contact. Real placeholders, not text
    boxes. Done when a new slide from each layout needs no manual fix.
@@ -33,8 +35,9 @@ files, the language decision, where the deck will be shown.
 6. Speaker notes only if the client asks; if included, the client's
    words. Done when notes match the slide.
 7. Write the PPTX with the writer package; set direction per paragraph
-   for Arabic. Test in PowerPoint and Google Slides. Done when the Arabic
-   slide, checked in each app, keeps order, joins and alignment.
+   for Arabic. Test in PowerPoint and Google Slides where either can be
+   opened. Done when the Arabic slide keeps order, joins and alignment in
+   each app opened, and any other is noted "not checked in <app>".
 8. Export a PDF for sending, under the client's mail limit. Done when the
    PDF matches the PPTX slide by slide.
 9. Google Slides copy only by import of the PPTX into the client's own

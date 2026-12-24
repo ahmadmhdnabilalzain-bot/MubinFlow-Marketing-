@@ -39,7 +39,7 @@ then set a band per platform.
 
 Brand: a Dubai family dental clinic. Humour 2, formality 3, respectfulness 5,
 enthusiasm 3. Instagram: humour 3, enthusiasm 4. LinkedIn: humour 1, formality
-4. WhatsApp replies: formality 3, enthusiasm 2, with one sample line in each
+4. Comment replies: formality 3, enthusiasm 2, with one sample line in each
 language.
 
 ## Choosing

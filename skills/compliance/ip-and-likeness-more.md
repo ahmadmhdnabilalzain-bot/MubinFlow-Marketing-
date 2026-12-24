@@ -149,9 +149,10 @@ What this means in practice:
   place [S86] Sch 2, Art 11. This resolution is from 2014 and
   later changes or exemptions were not checked [unverified].
   Ask the DFTC for current rules.
-- Outside Dubai, no filming permit page was opened for Abu Dhabi,
-  Sharjah or other emirates [unverified]. Ask the client's
-  location owner and the emirate's media or tourism authority.
+- Abu Dhabi: the Abu Dhabi Film Commission; confirm the applicant
+  licence condition with it. Sharjah and other emirates: no page was
+  opened [unverified]; ask the location owner and the emirate's media
+  or tourism authority.
 - A phone-only shoot on a public street for a commercial is still
   "photography" in the Dubai definition [S86] Art 1. Treat any
   paid-ad shoot as needing a permit check [judgment].

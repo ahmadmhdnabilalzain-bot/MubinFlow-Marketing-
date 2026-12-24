@@ -1,15 +1,16 @@
 # Playbook: brief the shooter so the grade starts clean
 
-Read when a film is to be shot (by a crew, a creator or a client
-phone) or when footage arrives badly shot. You cannot be on set. A
+Read when a client is to film (their own crew or phone) or when
+footage arrives badly shot. You cannot be on set. A
 person shoots; you write the brief that the producer or the Account
 Manager sends, and you judge the footage that comes back. The shoot
-plan itself is in video-production.
+plan itself is in video-production. We book no shoot and no creator
+until talent signs up (4so): this is for footage the client films or
+already has.
 
 ## Trigger
 
-A shoot is booked, a creator is briefed, or a client sends phone
-footage.
+A client plans to film, or sends phone or camera footage.
 
 ## Inputs
 
@@ -95,7 +96,7 @@ Khalid's team.
 - A crew on set: a written brief with a grey card, a colour chart in
   the first frame, the camera log setting and the white balance fixed.
   Not a note to "shoot neutral": it cannot be measured.
-- A creator or client on a phone: lock exposure and white balance,
+- A client on a phone: lock exposure and white balance,
   film in the phone's standard (SDR) mode where HDR is not wanted, ask
   for a neutral in frame. Not auto settings: they drift in a take.
 - Footage that already arrived badly shot: judge it, list the faults,

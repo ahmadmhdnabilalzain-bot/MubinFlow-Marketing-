@@ -3,8 +3,8 @@
 Use when an inquiry for a standalone service is costed (LEDGER 4dw,
 4qr). One block per route. Units, prices and dates come from the
 [rate card](rate-card.md); this file only says which lines a route has.
-The price is the work the owner's fixed price, with the
-one sold revision round costed and priced apart
+The price is the owner's fixed price, never worked from
+these lines; the included rounds are never a line
 ([method](method-and-formula.md)). Provider fees are never a line
 (LEDGER 4dy).
 
@@ -22,28 +22,27 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
   ([pass rate](retries-and-rejects.md)).
 - Files: vector and raster exports by the agency's own tools, zero
   paid cost; one line saying "exports: none paid".
-- Round: two revision rounds, costed as a smaller run of the same agents and
-  half the stills; shown apart.
+- Rounds: two included (4qr), never a line.
 
 ## Website design and build
 - Claude runs: Web Developer (design, build, tests), Copywriter and
-  Arabic Language Editor per language, Quality Reviewer, Creative
-  Director review; scaled by page count.
+  Arabic Language Editor for Arabic, Quality Reviewer, Creative
+  Director review; scaled by page count and languages.
 - Generation: stills and, where the brief has them, short loops per
   page type; 3D or rendered scenes add GPU time at the rate card.
 - Staging and checks on the agency's own tools; the client's domain,
   host, gateway and shop are the client's own, never a line.
-- Round: two revision rounds on the delivered pages, costed apart.
+- Rounds: two included on the delivered pages, never a line.
 
 ## Company profile and business kit
 - Claude runs: Business Kit Designer (profile, kit), Copywriter and
-  Arabic Language Editor per language, Graphic Designer, Gulf Arabic
-  Reader, Quality Reviewer; scaled by page count and kit items.
+  Arabic Language Editor and Gulf Arabic Reader for Arabic, Graphic
+  Designer, Quality Reviewer; scaled by page count and kit items.
 - Generation: one still per page that needs a picture, per language
   edition only where the picture changes.
 - Print files by the agency's own tools; printing and paper are a
   line kept apart ([apart](pass-through-lines.md)).
-- Round: two revision rounds on the delivered pages and items, costed apart.
+- Rounds: two included on pages and items, never a line.
 
 ## Scheduling (posting a client's content, LEDGER 4gq)
 - Access: one connected account per platform, posting rights only;
@@ -66,18 +65,18 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 
 ## Campaigns (LEDGER 4gr)
 - Lines: the model and API costs of the profile audit, the build, the
-  launch, optimisation and reporting. Price: not set, quoted (4un, 4uo),
+  launch, optimisation and reporting. Price: held until cost is measured (4ro),
   no VAT charged; the lines are our cost. Content the campaigns use
   is costed as content. Ad spend is the client's own, on its own ad
   account and card, and is never on the agency's invoice or sheet.
 
 ## Never
 A fourth route line, a cost shown to the client, or a
-sheet with no revision round block.
+revision line or allowance for the included rounds.
 
 ## Choosing
-- Website, logo, profile and kit: one block per route; the sold
-  revision round costed apart. Does not fit: a monthly social package
+- Website, logo, profile and kit: one block per route; the included
+  rounds are never a line. Does not fit: a monthly social package
   ([estimate a package](../playbooks/estimate-a-package.md)).
 - Provider fees (domain, host, gateway, shop): never a line.
 - Near alternative, a fixed price per route: ignores page count and

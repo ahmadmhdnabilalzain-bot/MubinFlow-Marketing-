@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Read when a job goes to a person's digital audio workstation (a DAW):
-a dubbing mixer, a freelance editor, a client's own studio. The map of
+Read when the client's own engineer or studio takes a job into a
+digital audio workstation (a DAW). We hire no mixer or freelancer. The map of
 routes (engine, ElevenLabs, a person's DAW) is in
 [DAW and tool map][daw-and-tool-map]; the open tools the agent runs
 itself are in [audio open tools](audio-open-tools.md). The agent cannot
@@ -30,7 +30,7 @@ what was not.
 - Project: title, version, date, the person who owns the session.
 - Rate and depth: 48 kHz, 24-bit, WAV (or BWF). [judgment] Never 44.1
   for a film.
-- Frame rate and start time: for example 25 fps, start 01:00:00:00;
+- Frame rate and start time: for example 24 fps, start 01:00:00:00;
   2-pop one frame, two seconds before the first picture frame.
 - Reference picture: file name, codec, burnt-in timecode yes or no.
 - Tracks by name: dialogue (one per speaker), voice-over, music,
@@ -68,11 +68,11 @@ what was not.
 
 ## Choosing
 
-- Ask a person with a workstation when the job is a hero film, a
+- Ask for the client's engineer when the job is a hero film, a
   multi-voice mix, an Atmos or 5.1 deliverable or a stage booking; the
   agent's own FFmpeg and Python route fits a spot, a social cut and a
   batch.
-- Reaper fits a freelancer who wants a low licence price and
+- Reaper fits an engineer who wants a low licence price and
   scripting; Audacity fits a quick edit; an editor's own suite
   (Fairlight, Premiere's audio tools) fits a job already in that suite.
 - Never pick a workstation because it is fashionable; pick the one the
@@ -80,8 +80,8 @@ what was not.
 
 ## Worked example, invented
 
-Hatta Honey House's film goes to a freelance mixer with Pro Tools.
-The sheet: 48 kHz, 24-bit, 25 fps, start 01:00:00:00, 2-pop at
+Hatta Honey House's film goes to the client's own mixer (Pro Tools).
+The sheet: 48 kHz, 24-bit, 24 fps, start 01:00:00:00, 2-pop at
 00:59:58:00, tracks dialogue (founder, beekeeper), voice-over, music,
 effects, ambience; loudness -23 LUFS (0.2 LU meter error), true peak
 -1 dBTP for a broadcaster [S6900]; stems and M and E due as 24-bit

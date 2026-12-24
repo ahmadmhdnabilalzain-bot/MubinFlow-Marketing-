@@ -13,11 +13,12 @@ The client wants the site entered for a design gallery after launch.
    weights were taken from that page, not memory.
 2. Jury pass scores: idea 5, usability 3, craft 5, mobile 3, speed 3,
    accessibility 4, content 4. Two scores were at 3.
-3. Fixes: the 6 second intro now skips after a tap and never blocks
-   the menu; the phone layout got its own hero; the heaviest video
-   was recompressed. Re-scored: usability 4, mobile 4, speed 4.
+3. Fixes: the intro is now short and skippable and never delays the
+   headline, menu or main action; the phone layout got its own hero;
+   the heaviest video was recompressed. Re-scored: usability 4, mobile
+   4, speed 4.
 4. Entry pack: stable URL, idea paragraph, a 20 second recording,
-   Lighthouse and screen-reader records, client approval.
+   Lighthouse and accessibility-tree records, client approval.
 5. The shop's order rate is compared for two weeks after the intro
    change, so a conversion cost would show.
 

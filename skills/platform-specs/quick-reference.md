@@ -42,7 +42,8 @@ Help Center is the limit a person meets [S16602][S16604].
 - Google RSA headline 30, description 90, path 15 [S1].
 - PMax headline 30, long headline 90, business name 25 [S16].
 - LinkedIn ad: intro 150, headline 70 [S5].
-- Pinterest title 100, first 40 show; 30 for Arabic [S34].
+- Pinterest title 100; only the first 20 to 25 may show (30 for
+  Arabic), so put the point first [S34][judgment].
 - X: 280 characters [S32]. Threads: 500 [S36].
 - Instagram caption 2,200 [S38]; hashtags up to 5 a post [S126],
   working rule 3 to 5 [judgment].
@@ -52,15 +53,17 @@ Help Center is the limit a person meets [S16602][S16604].
 ## Weights and lengths
 - Meta ad image 30 MB, video 4 GB [S11][S13].
 - Instagram Reel via API: 300 MB, 15 minutes [S38].
-- X photo 5 MB; Post video 20 min and 512 MB for a free account, 6 h and
-  16 GB Premium; 140 s is the DM cap [S16600][S16601].
+- X photo 5 MB; video in the app 140 s and 512 MB free (Premium under
+  4 h, 16 GB); by API 20 min and 512 MB default, 6 h and 16 GB Premium
+  [S16600][S16601]. Keep our films under 140 s [judgment].
 - LinkedIn video ad 500 MB, 3 s to 30 min [S26]. Photo 5 MB [S22].
 - TikTok ad video 500 MB, up to 10 minutes [S35].
 - Google display image 150 KB; HTML5 600 KB [S20].
 - YouTube Short 3 minutes; bumper 5 to 6 seconds [S45][S19].
 - WhatsApp image 5 MB, video 16 MB, document 100 MB [S47].
 - Google Business Profile photo 5 MB, video 30 s and 75 MB [S3].
-- Email: HTML under 102 KB (aim under 85 KB) [S49][S50].
+- Email (advice only, not sold): HTML under 102 KB (aim under 85 KB)
+  [S49][S50].
 
 ## Display banners that cover most buys
 - 300x250, 728x90, 160x600, 300x600, 320x50, 970x250 [S20].
@@ -82,6 +85,6 @@ against the page text by script, with every mismatch read by hand: [S12] [S35]
 [S126] [S13] [S26] [S22] [S20] [S19] [S47] [S3] [S49] [S50].
 Not readable today (bot check, script-only page or empty): [S32] [S46]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

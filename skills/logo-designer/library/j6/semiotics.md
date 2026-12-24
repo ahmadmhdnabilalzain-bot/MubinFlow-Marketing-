@@ -76,8 +76,8 @@ check three things:
 Reading the sign from the designer's culture. A hand, a bird, a colour
 or a star can mean welcome to one reader and an insult or a claim to
 another. Another trap: "everyone will get it" for a symbol the design
-team got from a brief. Ask three people outside the team to say what
-it means before it goes in a route; use the machine stranger test in
+team got from a brief. Ask three cold automated readers what it
+means before it goes in a route; use the machine stranger test in
 [pre-hand-off](../../checklists/pre-handoff.md) only as a first screen.
 
 ## Choosing

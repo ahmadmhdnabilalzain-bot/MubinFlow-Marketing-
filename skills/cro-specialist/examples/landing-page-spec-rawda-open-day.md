@@ -68,9 +68,9 @@ Section 8: Footer. Approval number as instructed, school name, privacy
 notice, languages, address.
 
 ## First screen
-- English headline (10 words): "British curriculum in Sharjah, years 1 to 9,
+- English headline (13 words): "British curriculum in Sharjah, years 1 to 9,
   from AED 28,000 a year".
-- English support line (14 words): "Register for the open day on Saturday
+- English support line (15 words): "Register for the open day on Saturday
   20 February and see the full fee list."
 - English button: "Register for the open day". Second button: "Chat on
   WhatsApp".
@@ -85,8 +85,8 @@ notice, languages, address.
   the currency amount stay left to right inside the line.
 - Visible at 360 by 640 CSS px: headline, support line, register
   button, WhatsApp button, the approval line in small print.
-- Review: the arabic-editor with the machine Arabic check and the
-  reader panel before release; "checked by automated readers" is the
+- Review: the arabic-editor and the Arabic gate with its Opus second
+  check before release; "checked by automated readers" is the
   most the page claims.
 
 ## Proof and trust
@@ -117,7 +117,8 @@ First form, name and mobile on screen one:
 - After submit: thank-you with the open-day details and "An admissions adviser
   will
   WhatsApp you within one working day"; an instant WhatsApp
-  confirmation goes to those who ticked WhatsApp.
+  confirmation goes to those who ticked WhatsApp, sent by the client's
+  own system (we send no messages).
 - Tiers (set from budget and timeline in the CRM): A within 4 hours,
   up to 70 a week; B within 24 hours, up to 80; C message and
   brochure only. 70 + 80 = 150, the weekly capacity. The promise
@@ -189,6 +190,9 @@ Content not allowed on the page, and what stands in its place:
   spend; read form starts, errors, load speed; fix defects.
 - Weeks 3 and 4 (to 19 Feb): full spend; daily check of callbacks
   against the tier promises; places-open count refreshed each morning.
+- Ramadan (estimate: about 8 February to 9 March 2027) covers weeks 3
+  and 4 and the open day: the signer confirms the event time, and the
+  page states it.
 - After the event: attendance and qualified registrants per AED go in
   the report; no result is promised in advance.
 

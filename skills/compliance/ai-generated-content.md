@@ -249,7 +249,7 @@ The agency labels first. Platform labels are the second layer.
 4. Record each piece in the disclosure record, one line per piece:
    piece id; tool and version; what the AI did (generated, edited,
    upscaled, voice); human edit made; label applied and where; the
-   client's approval (LEDGER 4a). An artifact id `disclosure-record` is planned.
+   client's approval (LEDGER 4a). This is the `disclosure-record` artifact.
 5. Done when the record line exists before the piece is released and the
    automated readers have checked the label on the final export.
 
@@ -271,7 +271,7 @@ TikTok ad. Fully AI, no real person: label under the AIGC rule [S101].
 Layla then asks to add a famous local chef's face. STOP: no consent on
 file, public figure rule [S101], and a possible UAE approval issue
 (see section 1). Offer a synthetic, non-identifiable barista labelled
-as such, or a real photoshoot.
+as such, or the client's own consented photo.
 
 ## Choosing
 
@@ -281,7 +281,7 @@ Choose the label route by what the asset shows, not by the tool.
 - Only grammar, resizing, colour or background clean-up: no label
   [S101][S108]; still log the tool in the record.
 - Real person's face or voice: written AI-specific consent first;
-  without it, offer a non-identifiable synthetic person or a shoot.
+  without it, offer a non-identifiable synthetic person.
 - UAE leader, flag, landmark of state or public figure: stop; no
   generator choice fixes it [judgment].
 - Health or finance result image: use photographed, consented results

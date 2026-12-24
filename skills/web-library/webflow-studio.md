@@ -1,7 +1,8 @@
 # Webflow: studios and portfolios
 
 Read from live sites with a browser: headings, libraries, media counts
-and weight. Effects inferred, not source. Technique only.
+and weight. Effects inferred, not source. Technique only. Where a source
+uses Lenis it is studied only: our builds keep native scroll.
 
 ### Matteo Fabbiani - Personal Website & Po (https://matteofabbiani.webflow.io/)
 - Sector: studio

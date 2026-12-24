@@ -17,7 +17,7 @@ bank account unless counsel has set up a client-money arrangement.
 ## Why
 
 - Cash: media is several times the package price. Floating AED 35,000 of
-  media on a AED 11,000 fee puts three months of fee at risk on one
+  media on a AED 8,000 fee puts over four months of fee at risk on one
   late payment. See [pipeline and cash flow](pipeline-and-cash-flow.md).
 - Liability: the party billed by the platform is liable. TikTok's
   billing page says the billing party stays liable for the spend of the
@@ -50,13 +50,11 @@ bank account unless counsel has set up a client-money arrangement.
 |---|---|---|
 | Client pays platform direct | No | Default |
 | Client pre-funds platform wallet | No | Small clients |
-| Agency credit line, client reimburses | Liable | Only by exception |
-| Agency buys as principal | Yes | Only if disclosed |
+| Agency credit line, client reimburses | Liable | Not offered |
+| Agency buys as principal | Yes | Not offered |
 
-Exception rule: use the third row only for clients with a clean payment
-record and a written cap of one month's media; you sign off and
-record the decision. Principal buying needs the client to opt in on
-paper. The client should always know whether the agency acts as agent
+The last two rows are shown so a buyer's request is recognised and
+declined. The client should always know whether the agency acts as agent
 or principal; the ANA's 2026 guidance says the same [S49].
 
 ## Rebates, mark-ups and disclosure
@@ -94,10 +92,8 @@ costs AED 800,000 a year, more than a 4% fee on AED 24m of media
 earns after cost. Answer: client-owned accounts paid direct, or
 pre-funded monthly; never agency cash.
 
-If the client insists on credit, set a written cap of one month's
-media (the exception row above), a stop on spend at 30 days overdue,
-and a guarantee or deposit. Price the cost of float into the fee as
-a separate line, never inside the price.
+If the client insists on credit, decline: media is paid by the client
+direct to the platform; no deposit, guarantee or float line is offered.
 
 ## Rebate disclosure form
 

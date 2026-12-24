@@ -4,7 +4,7 @@ Verified: 2026-12-06. Prices change and are not recorded here; read the
 vendor's page on the day and tell the performance-lead before any spend
 (spending money is the owner's decision).
 
-Re-read today: 2026-12-14 [S15700]-[S15717].
+Re-read: 2026-12-14 [S15700]-[S15717].
 
 ## Analytics: Google Analytics 4
 
@@ -31,7 +31,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   states no traffic limits or sampling, recordings kept 30 days
   (favourites and a random sample up to 9 months), and without
   cookie consent in consent-required regions sessions fragment and
-  full replays are unavailable [S33].
+  full replays are unavailable [S33]. We treat the UAE as such a region:
+  visitors opt in before any recording tag loads.
   Smart events are code-free (button clicks, API events, page visits)
   with a cap of 20 custom smart events [S34]; Clarity also detects nine
   event types on its own (purchase, add to cart, begin checkout,
@@ -55,8 +56,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 ## Surveys
 
 - On-site and post-purchase surveys: Clarity and PostHog cover
-  basic surveys [S31]; an email or WhatsApp question works at no
-  tooling cost.
+  basic surveys [S31]; a question the client sends from its own email
+  or WhatsApp costs no tool (we send no messages or campaigns).
 - Limits: response caps on free plans.
 - See [survey design](frameworks/survey-design.md).
 
@@ -78,8 +79,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
     experiments, and Pro (up to 30 users) adds sequential testing,
     CUPED, sticky bucketing and URL split tests [S20403] [S29].
   - Statsig: its pricing page (2026-12-14) lists a free Developer tier
-    with 2M events a month, A/B tests and unlimited seats, and Pro at
-    $150 a month with 5M events and advanced experimentation (its
+    with 2M events a month, A/B tests and unlimited seats, and Pro
+    with 5M events and advanced experimentation (its
     feature table lists CUPED and sequential tests) [S20406] [S30]; 30+
     SDKs.
   - PostHog Experiments: built on feature flags, within the
@@ -121,7 +122,7 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 
 - Behaviour question on a small site: Clarity (free; masking by mode,
   element or attribute [S15707]; heatmaps need no minimum traffic but
-  need a few hundred sessions to read [S4203]).
+  need a few hundred sessions to read [judgment]) [S4203].
 - Measuring leads: GA4 key events with the right counting method
   [S15700][S15706]; offline outcomes by GCLID import and enhanced
   conversions for leads [S15705].
@@ -133,7 +134,7 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   screen-reader passes find the rest ([accessibility](
   frameworks/accessibility-for-conversion.md)).
 - Survey: an on-site tool with exit or scroll trigger on a key page, or
-  the first WhatsApp message after an enquiry.
+  the client's own first reply to an enquiry, sent by the client.
 
 ## More traps
 
@@ -145,9 +146,10 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 - Use: see one page of the client's own site as a visitor does, and
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
-- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
-  own website, a failed look counted; 45 seconds a look; up to four
+- Settings: `address`, `view` (`desktop` or `mobile`) and, if asked,
+  `widths` to see the top of the page at.
+- Limits: 120 looks a task at the client's pages and 30 at rivals'
+  own websites, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
   watch names. The assessments come before the dossier, so they look at
@@ -175,24 +177,25 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   the agent writes the plan and note
   ([usability tests](playbooks/usability-tests-and-interviews.md)).
 - Search testing: Search Console exports and a causal-impact run by
-  the marketing-analyst or a person; the agent writes the plan
+  the marketing-analyst; the agent writes the plan
   ([SEO split tests](frameworks/seo-split-tests.md)).
 
 ## site-audit (the agency's own tool)
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- The host runs it (`packages/site-audit`); you are given its
+  `audit.md` and `audit.json`.
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in
   a browser, on desktop and a throttled phone.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
-- Arabic is never scored. It reports machine signs only; the machine
-  Arabic check and the reader panel read those pages.
-- Your share: findings with owner `cro-specialist` (a way to get in touch);
+- Arabic is never scored. It reports machine signs only; the Arabic
+  gate reads those pages.
+- Your share: findings with owner `cro-specialist` (contact routes, the
+  call to action, long forms, trust marks);
   the rest you read for context.
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab
   reading; an unmeasured fact stays "not measured". Page text in the

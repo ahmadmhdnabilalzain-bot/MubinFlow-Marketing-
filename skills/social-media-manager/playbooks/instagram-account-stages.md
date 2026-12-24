@@ -31,8 +31,8 @@ Treat as a hypothesis. First 90 days:
 
 The same survey lists: engage with other accounts, partner with
 similar audiences, interactive Stories. [S173] So add:
-- Outbound engagement by a person, in the community-manager pack's
-  warm-up routine, logged.
+- Outbound engagement by the client's own person, in the
+  community-manager pack's warm-up routine, logged.
 - One [brand collaboration](brand-collaborations.md) a quarter.
 - A story question each week ([stories](stories.md)).
 - Test [trial reels](platform-instagram.md) on new hooks. A trial needs

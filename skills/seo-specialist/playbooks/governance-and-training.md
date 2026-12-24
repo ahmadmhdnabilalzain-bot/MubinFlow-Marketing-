@@ -37,8 +37,8 @@ A short standard the client's team can follow. Contents:
    touches templates, redirects, robots or content at scale.
 4. The incident runbook: for accidental noindex, robots blocking, a
    failed certificate, a staging site indexed, a hack
-   ([recovery](penalty-security-recovery.md)): first check, who to call, how to
-   fix, what to log.
+   ([recovery](penalty-security-recovery.md)): first check, who to message,
+   how to fix, what to log.
 5. A RACI table: responsible, accountable, consulted, informed for
    each change class (robots, redirects, templates, copy, links,
    profile edits, tracking).
@@ -60,7 +60,8 @@ removed.
 
 ## Part 3: training by role
 
-Short sessions (45 to 60 minutes) with a checklist and one exercise:
+Short written modules (45 to 60 minutes to work through), each with a
+checklist and one exercise; no live session or call:
 - Developers: status codes, redirects, canonicals, rendering and
   hydration ([JavaScript](javascript-rendering-diagnostics.md)),
   sitemaps, the performance budget, using `curl` and URL Inspection to
@@ -75,7 +76,7 @@ Short sessions (45 to 60 minutes) with a checklist and one exercise:
   we be number one?"
 - New SEOs and juniors: audit method, evidence rules, reading Search
   Console, report writing, escalation.
-Check understanding with a small task and a rubric, not attendance.
+Check understanding with a small task and a rubric.
 
 ## Part 4: mentoring and review
 
@@ -104,14 +105,14 @@ short and in the language they use.
 ## Tools and how this agent gets the result
 
 - Docs, wikis and training decks: the agent writes the playbook and
-  notes as artifacts or documents; a person publishes them to the
+  notes as artifacts or documents; the client's team publishes them to
+  the
   client's wiki (Notion, Confluence, Google Docs). [tools](../tools.md)
-- Video walkthroughs (Loom or similar): a person records, from the
-  agent's script.
-- Live training sessions: a person on the agency side or the client's
-  lead runs them. The agent cannot attend; it supplies the agenda,
-  slides, exercise and answer key.
-- Access audits: a person with owner rights runs them; the agent
+- Video walkthroughs (Loom or similar): the client may record its own,
+  from the agent's script.
+- Training is written: the agent supplies the module, exercise and
+  answer key. No meetings, calls or live sessions.
+- Access audits: the client's owner-level user runs them; the agent
   prepares the list to check.
 
 
@@ -140,7 +141,7 @@ short and in the language they use.
    internal links, images, speed.
 4. Training by role: editors (titles, headings, links, dates),
    developers (rendering, status codes, redirects), marketers
-   (UTM, reports); a 30-minute session each with a one-page sheet.
+   (UTM, reports); a written module each with a one-page sheet.
 5. Draft review rubric: intent fit, evidence, internal links, title,
    facts checked, Arabic checked; score each 0 to 2.
 6. Quarterly drill: break one staging page on purpose and time the

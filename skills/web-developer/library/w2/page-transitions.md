@@ -18,13 +18,17 @@ first rung that does the job.
    media element alive across pages when the framework cannot.
 4. Your own router: never; a transition is not a reason to write one.
 
+Astro, Next.js, SvelteKit and Swup are not on the `site_workspace`
+install allowlist: on a build made there, use rung 1, or report the
+router as not built.
+
 Verified: 2026-12-13. Astro 7.5.1 was built and run here (Playwright,
 Chromium 158); Next.js
 and SvelteKit are read from their docs and not run. [S607]
 
-Map: Astro, line 29; Next.js and SvelteKit,
-line 106; a living scene,
-line 131; accessibility, line 151.
+Map: Astro, line 33; Next.js and SvelteKit,
+line 110; a living scene,
+line 135; accessibility, line 155.
 
 ## Astro, built and run
 
@@ -183,5 +187,5 @@ default (LEDGER 4gx).
 - Back button broken by a router that does not push history.
 - A persisted element whose script runs twice after navigation.
 - Page A's scripts still running on page B (event listeners leaked).
-  Clean up in the page's `astro:before-swap`-style hook, or in
-  `useGSAP` in React ([GSAP core](gsap-core.md)).
+  Clean up in the page's `astro:before-swap`-style hook, or in the
+  effect's cleanup function in React.

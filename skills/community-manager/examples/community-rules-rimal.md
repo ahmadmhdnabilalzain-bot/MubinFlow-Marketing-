@@ -21,9 +21,10 @@
 - Channels and languages: Instagram, TikTok, WhatsApp Business; Arabic
   and English. Any other language gets one English line, an offer of a
   call, and a mark for the automated check.
-- Duty hours (Gulf Standard Time): Monday to Saturday 09:00 to 20:00;
-  Sunday a check at 10:00. Cover: Omar for orders, the account manager
-  for everything else. Ramadan: 10:00 to 16:00 and 20:00 to 23:00.
+- Duty hours, Rimal's own people (Gulf Standard Time): Monday to Saturday
+  09:00 to 20:00; Sunday a check at 10:00. Cover: Omar for orders, the
+  account manager for everything else. Ramadan: 10:00 to 16:00 and 20:00 to
+  23:00.
 - Voice: friendly, exact, a little wit on praise. Use "fresh", "roasted
   on", "we will check". Avoid "best", "guaranteed", "cure". Arabic:
   Modern Standard with Gulf warmth, "نعتذر عن ذلك" for an apology; the
@@ -33,18 +34,18 @@
 
 | type | handler | window | reply pattern |
 |---|---|---|---|
-| praise | machine | 24 h any hour | one specific line |
-| delivery policy | machine | 2 h duty | dated FAQ line |
-| order status | me, then Omar | 60 min duty | ask by DM, Omar checks |
-| missing or damaged | me drafts | 60 min duty | harm, Omar, time |
-| allergy report | client contact | 60 min any | stop, name, call today |
-| health question | client contact | 60 min duty | a doctor can advise |
-| subscription | me drafts | 2 h duty | steps, DM for account |
+| praise | machine | 15 min any | one specific line |
+| delivery policy | machine | 15 min any | dated FAQ line |
+| order status | me, then Omar | 15 min any | ask by DM, Omar checks |
+| missing or damaged | me drafts | 15 min any | harm, Omar, time |
+| allergy report | client contact | 15 min any | stop, name, call today |
+| health question | client contact | 15 min any | a doctor can advise |
+| subscription | me drafts | 15 min any | steps, DM for account |
 | giveaway entry | none | none | leave as it is |
 | spam, scam | me | 4 h duty | hide, report |
-| troll | me | 2 h duty | hide, no argument |
+| troll | me | 15 min any | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |
-| other language | me | 4 h duty | English line, check |
+| other language | me | 15 min any | English line, check |
 
 Allergy and health items are never a machine row; the public line asks
 for the batch and date by private message and gives no cause.
@@ -69,13 +70,13 @@ for the batch and date by private message and gives no cause.
 | level | who | route | deadline |
 |---|---|---|---|
 | 1 | Omar | message | window |
-| 2 | Layla; account manager | phone | 2 hours |
-| 3 | Layla; account manager | phone | 30 minutes |
-| 4 | Layla; account manager | phone | 15 minutes |
+| 2 | Layla; account manager | app message | 2 hours |
+| 3 | Layla; account manager | app alert, email | 30 minutes |
+| 4 | Layla; account manager | app alert, email | 15 minutes |
 
-Out of hours, an allergy report wakes Layla; everything else waits for
-09:00. A second report on one product inside seven days is level 3: the
-Social Media Manager holds posts that name the product.
+Out of hours, an allergy report wakes Layla; what needs Rimal's people waits
+for 09:00, our replies do not. A second report on one product inside seven
+days is level 3: the Social Media Manager holds posts that name the product.
 
 - Early review trigger: any level 3 incident.
 
@@ -84,11 +85,10 @@ Social Media Manager holds posts that name the product.
 - Class praise. Sends one specific thank-you. Limits: Instagram, TikTok;
   one reply per thread. Owner `community-manager`; ends 2027-06-30.
 - Class delivery policy. Sends the dated FAQ line on delivery areas and
-  roast dates. Limits: Instagram, WhatsApp; the line is under 90 days
+  roast dates. Limits: Instagram; the line is under 90 days
   old. Owner `community-manager`; ends 2027-06-30.
-- Class out-of-hours holding line. Sends "We reply by 10:00 tomorrow".
-  Limits: WhatsApp, inside its 24-hour window. Owner `community-manager`;
-  ends 2027-06-30.
+- WhatsApp holding lines belong to the client's own staff; on our
+  channels we reply within 15 minutes, any hour.
 - Never: advice on health, pregnancy, caffeine or allergies; a reply to
   a complaint; a refund or a promise; a reply after a safe stop.
 - Disclosure: an automated reply says a person follows up; each platform's

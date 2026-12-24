@@ -26,7 +26,8 @@ Hand-in: the CSV, the outputs, the probe report, the sheet.
 ## Quality gate
 
 - Every output passes its spec (codec, size, rate, audio codec).
-- No cut-down starts or ends mid-word; a person listened to the joins.
+- No cut-down starts or ends mid-word; the listening tool checked the
+  joins.
 - File names follow the pack's safe-name script.
 - The list and the outputs are one-to-one: no extra, no missing.
 
@@ -45,4 +46,5 @@ list asked for 15 s and 6 s versions, each with an English and an Arabic
 end card: four outputs. The script wrote four timelines, the checker
 passed all four, and four H.264 files with AAC audio were probed against
 the social spec; one failed on the audio codec (MP3 by default in
-MoviePy) and was re-rendered. A person listened to both Arabic joins.
+MoviePy) and was re-rendered. The listening tool checked both Arabic
+joins.

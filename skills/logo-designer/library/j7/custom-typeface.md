@@ -21,7 +21,7 @@ Rule: scope the character set before drawing one letter.
    forms (isolated, initial, medial, final), joins, ligatures and
    mark positions, which a shaping engine applies through OpenType
    features: `isol`, `init`, `medi`, `fina`, `rlig`, `calt`, `curs`,
-   `mark`, `mkmk` [S8317][S8318]. Count them before quoting time.
+   `mark`, `mkmk` [S8317][S8318]. Count them before estimating time.
 2. Draw in vector at one master size, on a grid with set overshoot
    ([optical correction](../../frameworks/optical-correction.md)).
    Draw the Latin and Arabic with matched stroke weight

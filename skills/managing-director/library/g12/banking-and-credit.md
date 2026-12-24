@@ -10,9 +10,9 @@ so each is compared on the day.
 
 ## Accounts
 
-- Rule: keep three buckets apart: operating account, a tax and
-  payroll reserve account, and a client money account for pre-paid
-  media. Client money is never counted as agency cash.
+- Rule: keep two buckets apart: the operating account and a tax and
+  payroll reserve account. We hold no client media money: the client
+  pays the platform direct.
 - Starting point: a main account in dirhams plus a foreign-currency
   account when more than 20% of receipts or platform costs are in
   one other currency [judgment]. Dollar platform bills paid from
@@ -32,16 +32,17 @@ so each is compared on the day.
   settlement time, chargeback fee, monthly fee, reserve held back,
   and currency conversion on foreign cards.
 - Starting point: for invoices above AED 10,000 prefer bank transfer;
-  cards suit small packages and trials, where the fee is a few per
-  cent. [judgment]
+  cards suit small packages, where the fee is a few per cent.
+  [judgment]
 - Depart: card links make sense for a client that insists on paying
-  by card or a self-serve product; then add the fee to the price
-  in the contract and show it as a line.
+  by card; the card fee is our cost, never added to the price.
 - Trap: a processor holding a rolling reserve. Model the held amount
   as cash not available in the 13-week model
   ([cash model](cash-model.md)).
 
 ## Media float and credit
+
+We fund no media: the client pays the platform direct. Knowledge only.
 
 - Rule: the agency should never fund more media than the cash model
   can carry for the longest payment gap plus a safety week. Set a
@@ -60,7 +61,7 @@ so each is compared on the day.
   non-payment (see
   [media money](../../frameworks/media-money-and-transparency.md)).
 
-## Choosing
+## Choosing (media is knowledge only; our price is paid in advance)
 
 - Prepay: fits new, small or late clients and volatile budgets. Not
   for a government body or a large corporate on fixed terms, which

@@ -63,7 +63,7 @@ placements and safe zones from `platform-specs`.
 - A client who must see it on a pack, sign or vehicle: a mockup, flat
   first, photographic or 3D only after direction is agreed.
 - A photograph with a defect: retouch if under 5% of the area [judgment] and the
-  defect is not the product; otherwise reshoot.
+  defect is not the product; otherwise ask the client for a new one.
 - A free tool or a paid one: free first ([free tool route](free-tool-route.md));
   name any paid step as needs the owner.
 
@@ -71,7 +71,7 @@ placements and safe zones from `platform-specs`.
 
 - Each image has a stated job, a size list and a crop for each.
 - Nothing in the picture changes a claim: size, colour, finish,
-  result (`../compliance/SKILL.md`).
+  result (`../../../compliance/SKILL.md`).
 - Releases exist for every face; rights exist for every asset
   (`licensing.md`).
 - Layered source and flat export both saved; names follow `naming.md`.
@@ -105,7 +105,7 @@ mockup: one hour [judgment].
 - A pattern: construct on a unit and test the repeat. Near
   alternative: a licensed pattern; check the licence.
 - A mockup: only to show; mark it as a mockup (see mockups).
-- A client photo that is poor: say so and plan a reshoot. Not a
+- A client photo that is poor: say so and ask for a better one. Not a
   filter.
 
 ## Traps

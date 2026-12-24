@@ -35,9 +35,9 @@ detail closes at embroidery and favicon size. `mark-types.md`.
 Volume of ideas means volume of meanings; labels show whether the spread is
 real or one idea drawn 40 times. `sketching-method.md`.
 
-### J9 Why is auto-trace banned for a final mark?
-The pack rule: no traced bitmap as the mark; hand-trace a person's sketch in
-vector. `sketching-method.md`.
+### J9 Why is a raw auto-trace never the final mark?
+It keeps the errors of its pixels. A generated symbol is made a clean
+vector master and checked against the picture (5be). `sketching-method.md`.
 
 ### J10 What is a mascot's minimum set?
 Master, construction sheet, about eight drawings (four expressions, four
@@ -86,12 +86,11 @@ Recognition, use, equity, fit, cost of change, 0 to 2 each. `refresh-or-
 replace.md`.
 
 ### J21 What is the agency price rule, and does the fees file change it?
-The owner's fixed price in AED, set by the Costing Analyst; the fees file only
-teaches scope and models. `fees.md`.
+Pricing is parked: no figure, fee model or quote; paid in full in advance
+(4qq, 4qs). The fees file only teaches scope. `fees.md`.
 
 ### J22 What VAT rate goes on a UAE quote?
-5 per cent, on its own line; confirm the client's registration on the day.
-`fees.md` [S8217].
+None: we charge no VAT (4ru). `fees.md`.
 
 ### J23 Parallel versus ingredient co-branding?
 Parallel combines brands as equals; ingredient shows a supplier's brand inside
@@ -163,8 +162,8 @@ equalise?
 Equal optical weight, not equal width: a wide wordmark about 80 per cent of a
 round symbol's height [judgment]. `co-brand-marks.md`.
 
-### J39 (expert) A refresh has no roll-out list. What happens to the quote?
-Price the audit first; a fixed fee for an unknown roll-out fails. `fees.md`.
+### J39 (expert) A refresh has no roll-out list. What happens to the scope?
+Audit first; no scope is fixed on an unknown roll-out. `fees.md`.
 
 ### J40 (expert) How is a face in a character judged in an Emirates brief?
 As a portrait: dress and skin carry meaning; faceless or abstract avoids it;
@@ -212,5 +211,5 @@ A pictorial or wordmark; abstract needs spend to be learned. `mark-types.md`.
 case-study form?
 Process book for the pitch; one-pager for the sale. `case-studies.md`.
 
-### J51 (selection) Brief: scope unknown for a roll-out. Fee model?
-Hourly with a cap, or price the audit first; not a fixed fee. `fees.md`.
+### J51 (selection) Brief: scope unknown for a roll-out. What first?
+Audit first, then the scope line; no fee model is named. `fees.md`.

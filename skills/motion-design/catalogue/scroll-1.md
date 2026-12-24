@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - reveal on enter (intersectionobserver), reveal with view() timeline: line 15
-- scroll progress bar, sticky pin with steps: line 79
-- text fill on scroll, parallax layers (css): line 143
-- horizontal scroll section, image sequence scrub: line 206
+- scroll progress bar, sticky pin with steps: line 83
+- text fill on scroll, parallax layers (css): line 151
+- horizontal scroll section, image sequence scrub: line 220
 
 ## 27. Reveal on enter (IntersectionObserver)
 
@@ -256,7 +256,8 @@ display:block;padding:40px}}
 ## 34. Image sequence scrub
 
 - Looks: Scrolling plays 60 pre-rendered frames of a product turning.
-- Fits: A hero object rendered in Blender (frames from a turntable).
+- Fits: A hero object shown in frames from the client's own turntable
+  footage or photographs, never a code-drawn model.
 - Not for: More than 90 frames on a phone; bright flat gradients (banding).
 - Near alternative: a looping video, when the sequence is over 3 MB. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.

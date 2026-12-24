@@ -72,7 +72,7 @@ none is committed.
 ## Worked mini-example
 
 Rimal Roastery (fictional): the Latin name is set in a licensed
-geometric sans, adjusted by merging the two Ls into one stroke. The
+geometric sans, adjusted so that the dot of the i is one grain. The
 Arabic is shaped by `outlineText` and kept as a joined word; its
 stroke width is matched to the Latin stem in the Arabic and Latin
 matching step.
@@ -109,7 +109,7 @@ matching step.
 
 ## Method the best specialists use
 
-1. Set the name in three licensed faces; print them; draw over the one
+1. Set the name in three licensed faces; render them; draw over the one
    whose bones are right. Only then decide level 1, 2 or 3.
 2. Kern by pairs at 24 px, then at 400 px; fix the pairs that fail
    at either, never the average.
@@ -129,12 +129,11 @@ matching step.
 
 ## Choosing
 
-- Set: fits a short job, a small fee, a name that reads well in a good
+- Set: fits a short job, a name that reads well in a good
   face. Near alternative, adjusted: why not, the licence may forbid it.
 - Adjusted: fits a name with one letter that carries the idea (a pair,
   a counter, a cut), and a licence that allows modification.
 - Custom: fits a name that will live for years, a client who needs it
-  to be ownable, and a fee that pays for drawing. Not for a one-week
-  job.
+  to be ownable. Not for a one-week job.
 - Monoline custom: fits small sizes and embroidery. Not for a heritage
   brand that wants thick and thin.

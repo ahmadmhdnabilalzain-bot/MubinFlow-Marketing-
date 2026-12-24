@@ -16,15 +16,15 @@ export const scene3d = defineComponent<Props>({
   meta: {
     id: 'scene-3d',
     family: 'made',
-    purpose: 'A lit 3D object over the picture, filmed by a moving '
-      + 'camera: a model (bottle, sculpture or block) or a line of '
-      + 'extruded type, with the camera orbiting, pushing in or flying '
-      + 'a curved path through keys. The order renders the shot with '
-      + 'the 3D engine and this plays the frames with their alpha.',
-    notFor: 'A model the list does not name; type longer than 24 '
-      + 'letters; a shot that must show the brand\'s real product (a '
-      + 'supplied picture does that). A client\'s own model is '
-      + 'subject "file" with its id.',
+    purpose: 'A lit 3D subject over the picture, filmed by a moving '
+      + 'camera: the client\'s own model or a line of extruded type, with '
+      + 'the camera orbiting, pushing in or flying a curved path through '
+      + 'keys. The order renders the shot with the 3D engine and this '
+      + 'plays the frames with their alpha.',
+    notFor: 'An object built from shapes (refused on orders); type longer '
+      + 'than 24 letters; a shot that must show the brand\'s real '
+      + 'product (a supplied picture does that). A client\'s own model '
+      + 'is subject "file" with its id.',
     languages: ['en', 'ar'],
     example: { from: 0, to: 59, props: { subject: 'text', text: 'Dubai',
       lang: 'en', flight: 'spline' } },

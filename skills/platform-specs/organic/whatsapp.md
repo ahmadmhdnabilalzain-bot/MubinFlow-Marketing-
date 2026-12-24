@@ -1,5 +1,9 @@
 # WhatsApp: templates, media, Status and Channels
 
+Advice only for campaigns and templates: not a service we sell.
+We do not answer client WhatsApp chats: an ad sends people to the
+client's WhatsApp or booking link and the client replies.
+
 Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)
 
@@ -121,7 +125,6 @@ an expiry and a running countdown on an offer code.
   sent inside an open customer-service window do not count; error
   131049 means wait at least 24 hours, and repeated retries extend the
   block for up to 24 hours [S88].
-- Marketing templates are not delivered to US (+1) numbers [S88].
 
 ## Dates that change what you can send
 - Cloud API stops sending marketing messages on 13 October 2027;
@@ -200,9 +203,9 @@ successor) were all read again and match.
   templates, which cost more.
 - Re-engagement: marketing template with a quick reply and a URL
   button; stay under 3 buttons so all show.
-- Enquiries from ads: reply inside the 24-hour window with a session
-  message and reply buttons; the entry point window avoids charges
-  [S14462].
+- Enquiries from ads: the client replies, inside the 24-hour window,
+  with a session message and reply buttons; the entry point window
+  avoids charges [S14462]. We do not answer chats.
 - Small business with the Business app: expect the 20 messages a
   second cap when Cloud API is shared.
 
@@ -217,7 +220,7 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S47] [S58]
 [S59] [S88] [S87] [S86] [S14462] [S60] [S61] [S14484].
 Not readable today (bot check, script-only page or empty): [S46]. Lines resting
-only on them keep the earlier dated reading and are [unverified] until a person
-opens the page.
+only on them keep the earlier dated reading and are [unverified] until the page
+is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

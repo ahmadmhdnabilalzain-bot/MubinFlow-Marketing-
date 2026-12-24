@@ -4,7 +4,8 @@
 
 Read before a launch. A promise of replies is not a reply: judges
 found the sets missing, and the crisis line only a draft. Write each
-one, in Arabic and English, and show it for approval before the first
+one, in the languages the client chose (5bf), and show it for
+approval before the first
 post goes live.
 
 ## Sets to write in full
@@ -15,7 +16,7 @@ post goes live.
 4. Complaint: first reply, move to a private message, close.
 5. Creator and tag answers; review replies by star rating.
 6. Seasonal greetings for each date in the calendar (Ramadan, Eid,
-   National Day, Founding Day): the wording, the hook and one
+   National Day): the wording, the hook and one
    spelling. A greeting carries no offer and no slogan.
 
 Every set is the client-confirmed reply sheet the live flow answers from

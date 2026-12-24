@@ -28,8 +28,8 @@ checklist in the `optimisation-plan`.
 2. **Pull last year's index** by week for spend, CPC, conversion rate
    and CPA ([seasonality](../frameworks/seasonality-auction.md)).
 3. **Decide the intent of the window**: capture existing demand
-   (raise capture budgets), build the list for later (creation and
-   email), or step back (capacity or low demand).
+   (raise capture budgets), build the list for later (creation; any
+   send is the client's own), or step back (capacity or low demand).
 4. **Set targets** at the allowable CPA times the seasonal index, never
    above allowable; write a burst budget and its funding source
    (the 5 per cent reserve, a reallocation, or a client top-up that
@@ -91,7 +91,7 @@ AED 35,000 base: a lift of AED 3,250, funded by the AED 1,750 reserve and AED
 from the test budget); schedule
 ads for 9 pm to 1 am; enforce the roast-to-door five-day promise by
 setting delivery cut-off banners on Tuesday for Friday dispatch;
-brief the email specialist on a gifting send. Exit: halve the lift
+tell the client a gifting send of its own may help. Exit: halve the lift
 the Monday after Eid and return to base in a week.
 
 ## Failure modes

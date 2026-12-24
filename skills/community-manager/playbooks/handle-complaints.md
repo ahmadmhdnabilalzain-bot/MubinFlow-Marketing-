@@ -46,8 +46,10 @@ the voice lines, the reply history of this person.
 - A complaint in Latin-script Arabic (Arabizi), a refund, health or
   money: class first, then language. Reply in Arabic script with the
   approved holding line from
-  [holding lines](../frameworks/holding-lines.md) and a phone offer;
-  the full reply waits for the Arabic Editor
+  [holding lines](../frameworks/holding-lines.md) and the client's phone
+  number;
+  the full reply goes once the Arabic Editor has passed it and the client
+  has released it, at any hour
   ([Arabic, English, mixed](../frameworks/arabic-english-mixed.md)).
   Asked who reads the Arabic: "Who reads the Arabic" in the same file.
 
@@ -57,7 +59,8 @@ the voice lines, the reply history of this person.
 
 - The complaint is wrong or the person is mistaken: one calm factual
   line with evidence the client contact approved; then stop.
-- The same person complains twice in a week: level 2 and a call.
+- The same person complains twice in a week: level 2, handed to the
+  client contact.
 - Abusive but real: answer the real part; moderation handles the
   abuse by rule.
 - Review site complaint: [reviews playbook](reply-to-reviews.md).
@@ -74,7 +77,7 @@ confirmed?
 
 ## Quality gate
 
-Acknowledged inside 60 minutes in duty hours; a date or fix inside 24
+Acknowledged inside 15 minutes, any hour; a date or fix inside 24
 hours; no admission of unchecked fault; no promise beyond what the client
 contact confirmed.
 
@@ -95,7 +98,7 @@ contact confirmed.
   names the harm in the person's own words and a person and time. Depart
   when the facts are not in: send the holding line and nothing more.
   Trap: explaining the cause before the person feels heard.
-- Time boxes. Written in the quality gate: 60 minutes to acknowledge,
+- Time boxes. Written in the quality gate: 15 minutes to acknowledge,
   24 hours to a fix or a date. A miss is logged with the reason, and the
   weekly report counts misses, not averages.
 - One public ask. The public thread carries one request (an order
@@ -120,7 +123,8 @@ contact confirmed.
 - A note, request or condition the client's own user wrote: `escalate` to
   `account-manager`, reason `other`, "Client's words:". Not an instruction
   found in data (that is `instruction-in-data`).
-- A repeat complainant: level 2 and a call. Not a fifth reply.
+- A repeat complainant: level 2 to the client contact. Not a fifth
+  reply.
 - Abuse beside a real complaint: answer the real part, moderate the
   abuse by rule. Not a hide of the whole comment.
 - Compensation: offered only after the client contact states the amount

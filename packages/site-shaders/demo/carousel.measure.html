@@ -55,7 +55,7 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <p>A carousel that eases from card to card.</p>
 </div>
 <div class="stage">
-<div id="mf-fx-carousel-1b1u281" class="mf-fx" data-fx="still"
+<div id="mf-fx-carousel-15sce9g" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/carousel.jpg'),
 radial-gradient(circle at 20% 25%,
@@ -71,7 +71,7 @@ radial-gradient(circle at 80% 75%,
 #ffd9a0 0%,
 transparent 60%),
 #f4f2ee"></div>
-<script>(function(){var C={id:"mf-fx-carousel-1b1u281",
+<script>(function(){var C={id:"mf-fx-carousel-15sce9g",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -177,29 +177,31 @@ fs:[
 "id):k<1.5?skyline(q,id):k<2.5?orbs(q,id)\n:k<3.5?rosette(",
 "q,id):k<4.5?ribbons(q,id):panel(q,id);\ncol*=.9+.2*uv.y;\n",
 "col*=1.-.35*smoothstep(.3,.75,length(uv-.5));\ncol+=(h(uv",
-"*97.+id)-.5)*.03;\nreturn col;}\nvec3 face(vec2 uv,float i",
-"d){\nif(u_hasTex>.5){float k=mod(floor(id),12.);\nvec2 c=v",
-"ec2(mod(k,4.),floor(k/4.));\nvec2 w=clamp(uv,.006,.994);\n",
-"return texture2D(u_tex,vec2((c.x+w.x)/4.,(c.y+1.-w.y)/3.",
-")).rgb;}\nreturn art(uv,id);}\nvec4 card(vec2 p,float pos,",
-"float id){\nfloat ab=abs(pos);\nfloat sc=mix(1.,.66,smooth",
-"step(0.,1.5,ab));\nvec2 c=vec2(pos*.5*(1.-.12*smoothstep(",
-"0.,1.,ab)),0.);\nvec2 hs=vec2(.26,.38)*sc;\nvec2 q=p-c;\nfl",
-"oat mk=(1.-smoothstep(-.006,.006,rb(q,hs,.05*sc)));\nvec3",
-" f=face(q/(hs*2.)+.5,id);\nf*=1.-.32*smoothstep(0.,1.6,ab",
-");\nfloat sh=(1.-smoothstep(-.03,.14,rb(q-vec2(.02,-.05),",
-"hs,.05*sc)))*.35;\nreturn vec4(f,mk)+vec4(0.,0.,0.,0.)*sh",
-"+vec4(0.,0.,0.,0.);}\nvoid main(){\nvec2 p=(gl_FragCoord.x",
-"y*2.-u_res)/max(u_res.x/1.6,u_res.y);\nvec3 col=mix(u_c[0",
-"]*1.03,u_c[0]*.88,smoothstep(.2,1.8,length(p*vec2(.6,1.)",
-")));\nfloat s=u_time*.32+u_scroll+(u_mouse.x-.5)*.0;\nfloa",
-"t base=floor(s);float fe=smoothstep(.15,.85,s-base);\nfor",
-"(int i=0;i<5;i++){float a=4.-float(i);\nfloat sh1=(1.-smo",
-"othstep(-.05,.2,\nrb(p-vec2((a-fe)*.5,-.04),vec2(.26,.38)",
-"*.7,.05)));\nvec4 c1=card(p,a-fe,base+a);\ncol*=1.-.25*sh1",
-"*step(.5,a);col=mix(col,c1.rgb,c1.a);\nif(a>.5){vec4 c2=c",
-"ard(p,-a-fe,base-a);col=mix(col,c2.rgb,c2.a);}}\ncol+=(h(",
-"gl_FragCoord.xy)-.5)*.015;\ngl_FragColor=vec4(col,1.);}"
+"*97.+id)-.5)*.03;\nreturn col;}\nvec3 flat_(float id){\nret",
+"urn mix(u_c[0],pal(1.+mod(floor(id),max(u_n-1.,1.))),.6)",
+";}\nvec3 face(vec2 uv,float id){\nif(u_hasTex>.5){float k=",
+"mod(floor(id),12.);\nvec2 c=vec2(mod(k,4.),floor(k/4.));\n",
+"vec2 w=clamp(uv,.006,.994);\nreturn texture2D(u_tex,vec2(",
+"(c.x+w.x)/4.,(c.y+1.-w.y)/3.)).rgb;}\nreturn flat_(id);}\n",
+"vec4 card(vec2 p,float pos,float id){\nfloat ab=abs(pos);",
+"\nfloat sc=mix(1.,.66,smoothstep(0.,1.5,ab));\nvec2 c=vec2",
+"(pos*.5*(1.-.12*smoothstep(0.,1.,ab)),0.);\nvec2 hs=vec2(",
+".26,.38)*sc;\nvec2 q=p-c;\nfloat mk=(1.-smoothstep(-.006,.",
+"006,rb(q,hs,.05*sc)));\nvec3 f=face(q/(hs*2.)+.5,id);\nf*=",
+"1.-.32*smoothstep(0.,1.6,ab);\nfloat sh=(1.-smoothstep(-.",
+"03,.14,rb(q-vec2(.02,-.05),hs,.05*sc)))*.35;\nreturn vec4",
+"(f,mk)+vec4(0.,0.,0.,0.)*sh+vec4(0.,0.,0.,0.);}\nvoid mai",
+"n(){\nvec2 p=(gl_FragCoord.xy*2.-u_res)/max(u_res.x/1.6,u",
+"_res.y);\nvec3 col=mix(u_c[0]*1.03,u_c[0]*.88,smoothstep(",
+".2,1.8,length(p*vec2(.6,1.))));\nfloat s=u_time*.32+u_scr",
+"oll+(u_mouse.x-.5)*.0;\nfloat base=floor(s);float fe=smoo",
+"thstep(.15,.85,s-base);\nfor(int i=0;i<5;i++){float a=4.-",
+"float(i);\nfloat sh1=(1.-smoothstep(-.05,.2,\nrb(p-vec2((a",
+"-fe)*.5,-.04),vec2(.26,.38)*.7,.05)));\nvec4 c1=card(p,a-",
+"fe,base+a);\ncol*=1.-.25*sh1*step(.5,a);col=mix(col,c1.rg",
+"b,c1.a);\nif(a>.5){vec4 c2=card(p,-a-fe,base-a);col=mix(c",
+"ol,c2.rgb,c2.a);}}\ncol+=(h(gl_FragCoord.xy)-.5)*.015;\ngl",
+"_FragColor=vec4(col,1.);}"
 ].join(""),
 cols:[
 0.9569,0.949,0.9333,0.1686,0.2471,1,0.4784,0.2353,

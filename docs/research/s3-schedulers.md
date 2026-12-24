@@ -1,5 +1,8 @@
 # Scout: scheduling platforms (round 4)
 
+Since ruled: the product publishes through Zernio only (4ws). The other
+schedulers here are not used and no plan here is to be bought.
+
 Read on 2026-12-06 with `curl`. Facts are `verified` (page named, read
 that date), `reported` (secondary source) or `not found: <what was
 searched>`. Vendor pages are self-description. No recommendation, no

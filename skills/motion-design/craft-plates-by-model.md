@@ -151,9 +151,8 @@ shot: size close-up, move locked-off,
 ```
 
 Cloth and light are safe. For smoke, spray, sparks or dust ask for
-"a few" of them, keep the shot to 5 s or less, or leave the particles
-to the studio's `particles` and `liquid-flow`, which are drawn by
-code, not generated.
+"a few" of them and keep the shot to 5 s or less. Code does not draw
+particles or liquid: they come from the model or from footage.
 
 ## Chaining and reference
 

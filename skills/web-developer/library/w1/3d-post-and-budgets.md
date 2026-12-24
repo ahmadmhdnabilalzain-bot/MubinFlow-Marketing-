@@ -117,6 +117,7 @@ and 2 at 60. [judgment, measured here]
 
 ```js
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);
 document.body.append(renderer.domElement);
@@ -124,7 +125,9 @@ const scene = new THREE.Scene(); scene.background = new THREE.Color(0x111114);
 const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 200);
 cam.position.set(0, 14, 28); cam.lookAt(0, 0, 0);
 scene.add(new THREE.HemisphereLight(0xffffff, 0x223, 2));
-const N = 2000; const geo = new THREE.TorusGeometry(.33, .05, 12, 32);
+const N = 2000;
+const gltf = await new GLTFLoader().loadAsync('/item.glb');   // supplied
+const geo = gltf.scene.getObjectByProperty('isMesh', true).geometry;
 const mat = new THREE.MeshStandardMaterial({ roughness: .5 });
 const out = {};
 
@@ -140,11 +143,12 @@ for (let i = 0; i < N; i++) {
   d.updateMatrix(); B.setMatrixAt(i, d.matrix);
   B.setColorAt(i, c.setHSL(i / N, .6, .5)); }
 B.instanceMatrix.needsUpdate = true; B.frustumCulled = false;
-// C: LOD, three levels by distance.
+// C: LOD, one level per file the model was supplied at.
 const lod = new THREE.LOD();
-for (const [seg, dist] of [[32, 0], [12, 15], [5, 35]])
-  lod.addLevel(new THREE.Mesh(
-    new THREE.TorusGeometry(.33, .05, 8, seg), mat), dist);
+for (const [url, dist] of [['/item.glb', 0], ['/item-mid.glb', 15],
+  ['/item-low.glb', 35]]) {
+  const level = await new GLTFLoader().loadAsync(url);
+  lod.addLevel(level.scene, dist); }
 lod.position.set(0, 1, 0);
 
 async function measure(obj, label, ms = 1500) {

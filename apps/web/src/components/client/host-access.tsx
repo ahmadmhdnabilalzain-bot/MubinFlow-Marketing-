@@ -106,6 +106,17 @@ type Props = { job: string; access: LaunchView["access"];
 
 type Choice = keyof typeof HOST_NAMES;
 
+const WAITS: Record<string, string> = { "wrong-domain": "waits-domain",
+  "rolled-back": "waits-back", "not-restored": "waits-not-restored",
+  "no-earlier-version": "waits-first", "token-rejected": "waits-key",
+  "scope-too-narrow": "waits-key", "wrong-folder": "waits-folder",
+  "host-too-old": "waits-old", "nothing-changed": "waits-nothing",
+  held: "waits-held", "another-release": "waits-another-release",
+  "theirs-live": "waits-theirs-live",
+  "unmatched-release": "waits-unmatched", restored: "waits-restored",
+  "domains-not-assigned": "waits-domains-not-assigned",
+  locked: "waits-locked", "too-far-back": "waits-too-far" };
+
 /** Which host the card shows: the one just chosen or refused, else the
  * one whose key we hold, else the one the client named. */
 export function choiceOf(picked: string | undefined,
@@ -149,7 +160,13 @@ async function Cloudflare({ job, access, held, outcome, rights, typed }:
 
 export async function HostAccess(p: Props & { named: string;
   picked?: string | undefined; kept: string | null;
-  liveAt?: string | undefined }) {
+  liveAt?: string | undefined;
+  /** Why the launch waits, as its code. */
+  waits?: string | null | undefined;
+  /** Their own new releases no longer go live by themselves. */
+  paused?: boolean | undefined;
+  /** The copy of their old site, where it is not whole. */
+  copy?: "part" | "none" | null | undefined }) {
   const { say } = await launchWords("access");
   const words = await hostSay();
   const on = choiceOf(p.picked, p.access?.held ? p.kept : null, p.named);
@@ -162,6 +179,15 @@ export async function HostAccess(p: Props & { named: string;
       hint={cf ? say("lead") : words("lead")} /></div>
     {p.liveAt ? <p data-testid="site-live" dir="auto" className={
       "app-t-body mb-4"}>{words("live", { host: p.liveAt })}</p> : null}
+    {p.paused ? <p className="app-t-body mb-4" data-testid="launch-paused"
+      dir="auto">{words("pushes-paused")}</p> : null}
+    {p.copy ? <p className="app-t-small mb-4" data-testid="launch-copy"
+      dir="auto">{words(`copy-${p.copy}`)}</p> : null}
+    {p.waits && p.waits !== "host-backup-needed" ? <p role="status"
+      data-testid="launch-waits" dir="auto" className={"app-t-body mb-4 "
+        + "rounded-app-control bg-app-bad-wash px-4 py-3 text-app-bad"}>
+      {words(Object.hasOwn(WAITS, p.waits) ? WAITS[p.waits]!
+        : "waits-other")}</p> : null}
     {!p.owner ? <p className="app-t-body" dir="auto">{p.access?.held
       ? say("held") : words("ownerOnly")}</p> : <>
       <Chooser job={p.job} on={on} />

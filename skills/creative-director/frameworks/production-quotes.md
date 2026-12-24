@@ -7,7 +7,8 @@ Verified: 2026-12-20
 Use it when a request grows, shrinks or bundles: a contingency for
 the unknown, a request to drop a film or a shoot day, or a cut-down
 cropped from a master. Pricing is parked (4qq, 4qy): this file quotes
-no price, fee, rate or figure in dirhams. For the order of what to
+no price, fee, rate or figure in dirhams. Shoot days in it are advice
+only: we sell no shoot. For the order of what to
 cut, read [production budgets](production-budgets.md) first.
 
 ## Map
@@ -77,20 +78,19 @@ A crop trades pixels for ratio. Run
 2. **Upscale factor** = delivery width / crop width. Above 1.0 the
    cut-down is soft: name it. Done when each factor is written.
 3. **Name the shots** whose subject falls outside the crop.
-4. **Fix it:** shoot or generate at a size where the crop meets the
-   delivery size, reframe the shot, or deliver smaller. State which,
+4. **Fix it:** generate the ratio natively at the delivery size,
+   reframe the shot, or deliver smaller. Films are 720p or 1080p; no
+   4K film. State which,
    and what it adds to the effort. No price is quoted (4qq).
 5. **When a cut is needed,** apply the ranked order of
    [production budgets](production-budgets.md); the hero asset goes
    last. Show what is left out.
 
-Worked case (invented, Najm Pools): a 16:9 master at 3840 x 2160 and a
-9:16 cut-down to deliver at 1080 wide. Crop width = 2160 x 9 / 16 =
-1215, so the factor is 1080 / 1215 = 0.89: sharp, though 68 per cent
-of the width is lost, so the diver at the left edge is out of the
-crop: reframe that shot. A second master shot at 1920 x 1080 gives a
-crop width of 607.5 and a factor of 1.78: soft. Fix: shoot that day
-in 4K (one more shoot setting to plan).
+Worked case (invented, Najm Pools): a 16:9 master at 1920 x 1080 and a
+9:16 cut-down to deliver at 1080 wide. Crop width = 1080 x 9 / 16 =
+607.5, so the factor is 1080 / 607.5 = 1.78: soft. Also 68 per cent of
+the width is lost, so the diver at the left edge is out of the crop.
+Fix: generate the 9:16 natively at 1080 x 1920 and reframe that shot.
 
 ## What to take to the client
 

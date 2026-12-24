@@ -85,6 +85,9 @@ export type GeneratingMediaOptions = {
    * to undefined, or throwing, refuses the call. */
   noteCheck: (client: string) =>
     Promise<import("./copy-guard").NoteCheck | undefined>;
+  /** The music maker's plan covers client work (org/settled/films.json,
+   * "music-plan"). Unset or false: generated music is refused. */
+  musicPlanInPlace?: boolean;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the

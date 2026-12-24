@@ -74,7 +74,8 @@ conversions a month (Capacity rule). All figures here are [judgment].
 2. Weeks 1 to 4, test 1: the offer and landing page for the one service
    that earns most. One change, one metric (qualified leads).
 3. Weeks 5 to 8, test 2: one creative angle, Arabic-led against
-   English-led by audience ([creative lever](creative-lever.md)).
+   English-led (where the client chose both)
+   by audience ([creative lever](creative-lever.md)).
 4. Weeks 9 to 12, test 3: a reversible switch-off of brand search for a
    fixed window with a stop rule ([holdouts](
    incrementality-and-holdouts.md)), only once tracking has held 8 weeks.

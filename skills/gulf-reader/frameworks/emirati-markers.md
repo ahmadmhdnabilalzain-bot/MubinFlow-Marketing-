@@ -123,7 +123,7 @@ Worked case (invented; the three words are made up and mean nothing).
 A fictional bank caption holds `بلزوج`, `خنتل` and `سرفيه`; none is on
 the table or in the sheet.
 - Each gets `unsure`; the check named for each is the attested-usage
-  sheet with two dated Gulf sources, filled before release.
+  sheet with two dated UAE sources, filled before release.
 - No replacement line is written. The fix offered for `خنتل` is the
   one word swapped for the sheet's white-dialect word, glossed, and
   only if the sheet's check fails.
@@ -142,7 +142,8 @@ Emirati: list its markers as table, sheet or untabled, and give the
 verdict and checks above. Never describe the other variety, never
 list its words, never guess where a word is from. Work aimed at
 another country is not read; say so and pass it to the account
-manager.
+manager. This limits the read, not what we make: a voice-over may be
+made in any dialect the client asks for.
 
 Worked case: "Does `سرفيه` sound Levantine?" Answer: the decline
 line; then "Read as Emirati, `سرفيه` is on no table: `unsure`, check
@@ -170,7 +171,8 @@ named: attested-usage sheet, two dated sources; no replacement line."
 - Sheet says white dialect, line has one Emirati marker: level 4,
   swap one word; near alternative, move the sheet if the client wants
   the voice, a decision for the editor.
-- Persona who is not Emirati: white dialect; never Emirati markers.
+- Persona who is not Emirati: Modern Standard, white dialect only if
+  asked; never Emirati markers.
 - Word on no table: `unsure` and the attested-usage sheet with two
   dated sources; never a rewritten line.
 

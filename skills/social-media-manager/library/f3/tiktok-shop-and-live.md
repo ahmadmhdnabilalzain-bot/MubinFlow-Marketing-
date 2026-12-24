@@ -9,6 +9,9 @@ Extends [the TikTok playbook](../../playbooks/platform-tiktok.md) and
 
 ## When to use, and when not
 
+**Advice only: not a service we sell.** Running a LIVE or a Shop is the
+client's.
+
 Use LIVE for a client with a host, a product that rewards showing
 (food, fashion, beauty, gadgets) and a team that can answer for an
 hour. Use Shop only where it is open to the client; availability
@@ -29,8 +32,8 @@ product or a client with no one to answer comments live.
   UAE is not offered, plan product videos with a link to the
   client's own site or WhatsApp, and say so to the client.
 - **Trap.** Selling on the strength of a blog post. Registration
-  rules, fees and commission change; this pack holds none, and the
-  managing-director agent approves any seller fee as spend.
+  rules, fees and commission change; this pack holds none, and any
+  seller fee is the client's to approve and pay.
 
 ## LIVE rules
 
@@ -82,5 +85,5 @@ Not run here: needs a seller account and a live account.
 ## Quality gate
 
 Seller Center check dated; host and desk named; stock count live;
-hide words listed; fees approved by the managing-director agent; no figure
+hide words listed; fees approved by the client; no figure
 claimed without the client's own analytics.

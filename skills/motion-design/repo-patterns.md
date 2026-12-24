@@ -28,8 +28,9 @@ generation](code-or-generation.md).
 - One complete film in one request, all timed shots inside it; many
   shots are not many jobs. Split only after a verified limit, and say so
   [S72].
-- Default for a new launch film: 15 seconds, 16:9, 30 fps, instrumental
-  music with matching effects, no narration unless asked [S72].
+- Default for a new launch film: 15 seconds, 16:9, 30 fps, licensed
+  instrumental music (no generated music in a client piece before the
+  Scale plan) with matching effects, no narration unless asked [S72].
 - References are optional. Prompt-only for type and abstract motion;
   real assets when a product's look must match; a style frame only to
   settle one named doubt. A style image must not silently become the first
@@ -85,7 +86,7 @@ generation](code-or-generation.md).
   clips [S78].
 - The storyboard is one sheet: a grid of six, eight or nine labelled
   panels in one picture, approved before the film; not six pictures [S78].
-- Code motion (Remotion style) is the right tool when text must stay
+- Code motion (in HyperFrames) is the right tool when text must stay
   crisp and editable, colours exact, physics a slider; the file is the
   deliverable [S78]. An open-source studio does the same with HTML and CSS
   scenes whose words sit in named slots, so changing a line never rebuilds
@@ -141,8 +142,8 @@ generation](code-or-generation.md).
   pixels, view in a real browser); a quick local server dies when idle;
   a false moderation flag on abstract subjects (reword to product context,
   or move that clip to a more lenient model) [S73].
-- Variants without new generation: a hue shift of the still or frames for
-  colourways [S73][judgment].
+- Variants without new generation: a hue shift of the still or frames, only
+  for colourways the client really sells [S73][judgment].
 
 ## 6. One technique per page
 

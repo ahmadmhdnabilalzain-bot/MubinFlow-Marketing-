@@ -129,11 +129,10 @@ What are the truth rules for screens in an animation, and how is a secret
 removed?
 
 Expected answer: Labels and figures exact; demo data only; nothing secret or
-personal in any frame; the rebuilt screen true to the product (unreleased
-features marked illustrative); do not cut out waiting when the piece claims
-speed. Remove a secret at the source (rebuild or recapture), not with a blur
-over live pixels.
-File: `interface-animation.md`
+personal in any frame; the client's own screen capture, true to the product
+(unreleased features marked illustrative); do not cut out waiting when the piece
+claims speed. Remove a secret at the source (recapture), not with a blur over
+live pixels. File: `interface-animation.md`
 
 ### Q16
 List the steps of a screen replacement and the luminance check.
@@ -252,8 +251,9 @@ File: `faults-and-diagnosis.md`
 When may code be replaced by generation, and what may never be asked of
 generation?
 
-Expected answer: When code, a photo with motion, client or licensed footage or
-a shoot cannot make the shot well; the route is chosen for a reason of the job,
+Expected answer: When code (lettering only), a photo with motion, or client or
+licensed footage cannot make the shot (no shoot is sold); the route is chosen
+for a reason of the job,
 and none is a sketch by nature. Never text, logos, Arabic lettering, real
 software screens, charts or a real person's likeness without consent. The
 choice is written 'code: <why>'.

@@ -16,7 +16,7 @@ Voice-over request (adapter, `kind: voice`):
 - Model `eleven_v4`; language `en`; form standard; mp3.
 - Voice: the voice id the brand voice owner (Layla, the client)
   approved; the client supplies the id. No clone is made.
-- Seed 11, 12, 13 for three takes.
+- Seed 11; one call, a second only for a named cause.
 
 Script (258 characters, tags included):
 
@@ -32,22 +32,22 @@ delivery across the UAE, five days from roast to door); two tags, one
 at the head and one before the quiet line; short sentences; no digits;
 the brand name last [S8].
 
-Cost: 3 takes x 258 characters = 774 characters = USD 0.062 at USD
-0.08 per 1,000 [S11]; about AED 0.23 at the fixed rate [unverified].
+Cost: 258 characters = USD 0.021 at USD 0.08 per 1,000 [S11]; about
+AED 0.08 at the fixed rate [unverified].
 
-Music bed (adapter, `kind: music`): `music_v2_5`, instrumental, 15 s
-(the adapter takes the length in seconds), prompt: "Warm lo-fi hip-hop, 88 BPM,
-dusty drums, soft electric piano, no vocals, light and unhurried,
-start with just drums for one bar, then piano" [S20][S5]. Cost: USD
-0.15 for one whole minute if rounded up [S11].
+Music bed (only once a Scale plan is in place [S12]; `kind: music`):
+`music_v2_5`, instrumental, 15 s (the adapter takes the length in seconds),
+prompt: "Warm lo-fi hip-hop, 88 BPM, dusty drums, soft electric piano, no
+vocals, light and unhurried, start with just drums for one bar, then piano"
+[S20][S5]. Cost: USD 0.15 for one whole minute if rounded up [S11].
 
 Sound: `eleven_text_to_sound_v3`, 1.0 s: "Soft airy whoosh into a
 warm ceramic cup set down on a wooden table" [S6]. USD 0.12.
 
-Checks: transcript match (Scribe), peak below -1 dBFS, music 18 to 24 dB
-under voice [judgment]; the word timing shows the stress on
+Checks: transcript match (Scribe), true peak below -1 dBTP, music 12 to
+18 dB under voice [judgment]; the word timing shows the stress on
 "Ours doesn't" and the final line. Rights: paid plan, Exhibit A allows social
-use with no attribution on Starter and above [S12][S13].
+use; an organisation needs Scale or above for the music [S12][S13].
 
 ## Example 2: Daleel Home Care, 20-second Arabic ad read (MSA)
 
@@ -80,11 +80,12 @@ sign-off. The reader panel (Gulf and back-translation readers) confirms that
 "دليل" is said as the family says it and that the register suits Abu Dhabi
 customers.
 
-Cost: 3 takes x 147 = 441 characters = USD 0.035 [S11]. Marketing is
+Cost: 147 characters = USD 0.012 [S11]. Marketing is
 slowed when technician capacity is full: the audio is held, not re-made.
 
 Release: the attested-usage voice step, then Khalid. The agent marks the file
-`passes measures, needs voice step` until both sign.
+`passes measures, needs voice step` until the step passes; the client
+then releases.
 
 ## Example 3: Tharwa Advisory, 12-second LinkedIn audio clip
 
@@ -106,7 +107,7 @@ in the glossary [S8][judgment]. No clone of Hessa's voice is made
 without her signed consent (see [terms-and-rights.md](terms-and-rights.md))
 [S14].
 
-Cost: 3 takes x 184 = 552 characters = USD 0.044 [S11].
+Cost: 184 characters = USD 0.015 [S11].
 
 Checks: transcript match on "VAT" and "Tharwa"; the reader panel confirms the
 sentence makes no tax claim, and the client releases it; the client's tax
@@ -120,8 +121,8 @@ content rules (accurate and dated) apply to anything longer than this clip.
   sober line with a pronunciation respelling and no dated claim. A
   long read is not shown here: see [speech request](speech-request.md)
   for splitting and stitching.
-- Seeds: three takes at fixed seeds for the choice, then one seed for
-  the approved take, written next to the file.
+- Seed: one call with a recorded seed, written next to the file; a new
+  seed only with a named cause.
 - Tags or none: tags for a warm consumer line on v4; none for a sober
   advisory or clinic read, as example 3 does.
 - What not to copy: the figures and claims in the scripts, which belong
@@ -132,7 +133,7 @@ content rules (accurate and dated) apply to anything longer than this clip.
 ## Traps
 
 - Copying an example's settings to a different voice or language;
-  they were set for that voice and need a fresh two-take check.
+  they were set for that voice and need a fresh read-back check.
 - Treating the invented businesses' figures as prices; the prices
   are in [pricing and quotas](pricing-and-quotas.md) and change.
 - Skipping the dictionary on a brand name because the example read

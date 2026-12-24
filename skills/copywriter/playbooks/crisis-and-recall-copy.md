@@ -1,5 +1,7 @@
 # Playbook: recall and crisis notices
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -12,14 +14,17 @@ posts, counsel's and the client's instructions. You write; the
 client's authorised user releases; counsel reads; the agency cannot
 publish and does not reply to complaints.
 
+A recall notice is not one of the services sold; this is advice for a
+client that has one to issue.
+
 ## Facts that shape the work
 
-- A consumer recall notice holds: the product name, size, dates and
-  batch code; an image; the reason; what to do, including whether it
-  can be eaten, whether to return it and whether a refund is due; how
-  to dispose of it; where to learn more. Posters in store, the
-  website, social media and marketing messages are all named channels
-  [S136]. Disposal advice is the local authority's to give [S136].
+- Our recall checklist [judgment, not a UAE rule]: the product name, size,
+  dates and batch code; an image; the reason; what to do, including whether
+  it can be eaten, whether to return it and whether a refund is due; how to
+  dispose of it; where to learn more. Posters in store, the website, social
+  media and marketing messages are all named channels [S136]. Disposal
+  advice is the local authority's to give [S136].
 - The regulator and the client's counsel set what must be filed and
   when. Which UAE body takes the report depends on the emirate and the
   business; ask the client, state no authority's name as having

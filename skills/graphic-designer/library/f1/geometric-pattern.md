@@ -12,8 +12,14 @@ When you need X, read from the line of Y:
 
 Use when a brand, pack, wall, sign or page needs a repeat pattern or an
 ornament with Gulf or wider Islamic geometric roots. The tone of heritage
-motifs is in `../uae-market/SKILL.md`; flat shapes in `visual-language.md`;
-the clichés to avoid are in the `taste` pack (`gulf-cliches.md`).
+motifs is in `../../../uae-market/SKILL.md`; flat shapes in
+`visual-language.md`; the clichés to avoid are in the `taste` pack
+(`gulf-cliches.md`).
+
+A pattern with pictures or ornament is made by the picture models; code
+makes only plain geometric repeats of the logo's own lettering. The
+construction below is for reading and checking a pattern, and for a
+client's own vector file.
 
 ## The families
 
@@ -76,7 +82,7 @@ rendered it to PNG [S5126]. Nine stars, repeat unit one square.
 - A seasonal (Ramadan) band: lanterns and stars are common; use a
   fresh geometric unit, not the stock lantern.
 - Religious text on a pattern: do not place Quran verses or divine
-  names on a repeating pattern, a cut or a floor (`../uae-market`).
+  names on a repeating pattern, a cut or a floor (`../../../uae-market`).
 
 ## Texture and grain
 

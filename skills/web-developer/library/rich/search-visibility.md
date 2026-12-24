@@ -125,7 +125,7 @@ changes; generate the markup from the same data as the page.
   A hero loop video gets no markup of its own.
 - The headline is HTML text, not a texture. If it appears in the scene
   too, the scene copy is `aria-hidden`.
-- - Core Web Vitals are part of Google's page experience advice; Google
+- Core Web Vitals are part of Google's page experience advice; Google
   recommends good values for success in Search. [S831] The metrics are in
   [performance budget](../../frameworks/performance-budget.md); the rich-site
   method is in [loading order](loading-order.md).

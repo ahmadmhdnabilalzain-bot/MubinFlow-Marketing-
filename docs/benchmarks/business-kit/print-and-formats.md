@@ -23,14 +23,12 @@ the build must read again before fixing a number. Sources are in
 
 ## Gaps found
 
-- Our code marks X-3. The playbook asks for X-1a or X-4. X-3 is a
-  third flavour; the build must either say so in the cover note or add
-  X-1a. The Ghostscript manual states its device supports PDF/X
-  versions 1, 3 and 4 (read 2026-12-11), so X-1a and X-4 are possible
-  with the tool we already run.
-- Multi-page documents, spreads and imposition are not built.
-- No spot-colour layers (foil, spot UV) in code; the playbook says
-  build each as a named spot layer. A human step until code does it.
+- Our code marks X-3, which goes out when the printer names none. X-4
+  or X-1a only when asked; X-1a needs a tool the kit does not run. The
+  Ghostscript manual states versions 1, 3 and 4 (read 2026-12-11).
+- Imposition is not built; the printer imposes.
+- Spot layers (foil, spot UV): `packages/brand-kit/src/print-vector.ts`
+  writes a named spot as a Separation colour.
 - No Pantone or RAL table. Pantone book values are proprietary
   `[re-read]`: the kit may name a reference (for example "Pantone
   Coated nearest match, printer to confirm") but must not ship a copied
@@ -111,12 +109,10 @@ a phone number or a page. Delivering only PDF is not a kit.
 
 ### IDML decision
 
-IDML is a zip of XML parts that InDesign reads `[re-read]`. We could
-write one with a zip library and our own XML. We cannot open it in
-InDesign here, so we could not prove it works. Recommendation: do not
-promise IDML in the first build. Offer: PDF, SVG, DOCX, PPTX, fonts and
-licences. Offer IDML only where a human designer with InDesign makes and
-checks it (an owner decision about cost and who does it).
+IDML is a zip of XML parts that InDesign reads `[re-read]`.
+`packages/business-kit/src/idml` writes our own templates, marked not
+yet opened in InDesign. No IDML of a client job is promised. A paid
+outside designer working in InDesign stays an owner decision.
 
 ### RTL in editable files [judgment]
 
@@ -151,8 +147,8 @@ none has a charge.
 - JSZip: version read: 3.10.2; licence: MIT or GPL-3.0-or-later; price: free;
   use: zip; status: allowed under MIT only.
 - sharp: version read: 0.35.6; licence: Apache-2.0 declared; bundled libvips
-  LGPL `[re-read]`; price: free; use: resize, WebP, JPG; status: owner
-  decision until the bundle is read.
+  LGPL `[re-read]`; price: free; use: resize, WebP, JPG; status: already
+  pinned in `packages/asset-pipe` and `packages/intake-reader`.
 - python-docx: version read: 1.2.0; licence: MIT; price: free; use: DOCX in
   Python; status: allowed, but the repo is TypeScript.
 - python-pptx: version read: 1.0.2; licence: MIT; price: free; use: PPTX in
@@ -182,10 +178,7 @@ of decision. No figure is stated here because none was read.
 
 ## What code can write today, and what it would take
 
-- Today: SVG, PNG, vector PDF, print PDF with bleed and X-3 marking,
-  CMYK conversion, preflight, favicon and app icons.
-- Add (allowed libraries, small): DOCX templates, PPTX decks, vCard,
-  signature HTML, QR as SVG `[re-read]` for a licence-clean QR encoder;
-  none was vetted here, so the build vets one.
-- Add (human or paid tool): IDML, INDD, foil and spot layers, press
-  proofs.
+- Today: SVG, PNG, vector and print PDF with bleed, X-3 marking, CMYK,
+  preflight, icons, multi-page profiles, DOCX, PPTX, vCard, signature
+  HTML, QR and IDML templates (`packages/business-kit`).
+- Not written: INDD, IDML of a client job, press proofs.

@@ -286,20 +286,25 @@ Built: 0 rows. Partly built: 19. Not built: 3. Rows: 22.
 - Gap: 20 tests need the browser and OCR path and are skipped here; the rendered
   proof is not read from this run (4er).
 
-### Q15. The Arabic gate (4me)
+### Q15. The Arabic gate (4me, 4mn)
 
-- Mastery: has three blind model readers read every Arabic word apart and sends
-  a disagreement back for a rewrite, at most twice.
-- Proof task: run recorded reader answers through the panel with one disagreeing
-  reader.
-- Measured by: packages/reader-panel tests (15).
-- Pass line: all three readers must pass; a disagreement goes back at most 2
-  times, then the piece is refused; risky wording is avoided, never escalated.
+- Mastery: has the Arabic editor, then a second check on a different model
+  (Opus), read every Arabic word and sends a fault back for a rewrite, at
+  most twice.
+- Proof task: run recorded seat answers through the gate with one seat
+  finding a fault.
+- Measured by: packages/arabic-gate tests (approve.test.ts).
+- Pass line: both seats must pass; after 2 rewrites a text that still fails
+  is held; the three-reader panel is an extra read and alone passes
+  nothing; risky wording is avoided, never escalated.
 - State: partly built
-- Backed by: packages/reader-panel/src/panel.ts,
-  packages/reader-panel/src/risk.ts, packages/reader-panel/tests/panel.test.ts
-- Gap: Recorded answers only; live readers wait for the key (4eg), so no reader
-  has read a real piece.
+- Backed by: packages/arabic-gate/src/approve.ts,
+  packages/arabic-gate/tests/approve.test.ts,
+  packages/reader-panel/src/panel.ts,
+  packages/reader-panel/src/risk.ts,
+  packages/reader-panel/tests/panel.test.ts
+- Gap: The panel ran on recorded answers only; live readers wait for the
+  key (4eg), so no reader has read a real piece.
 
 ### Q16. The stranger test of a mark
 

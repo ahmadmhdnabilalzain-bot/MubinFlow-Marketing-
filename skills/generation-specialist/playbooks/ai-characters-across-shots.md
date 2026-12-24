@@ -20,7 +20,8 @@ dress, setting), the Emirates frame
 
 - Character sheet, three-view anchor and stress test: every person in a
   film or set; the sheet's descriptor goes in whole, never reworded.
-- Trained identity: a character in many scenes (see [mascot across
+- A character in many scenes: accepted reference views passed on every
+  shot; no listed model trains an identity (see [mascot across
   clips](mascot-held-across-clips.md)).
 - Change the shot: a view that fails the six markers; do not repair the
   face by prompt.
@@ -35,7 +36,8 @@ specific person, and brings the consent rows.
    named scale, dress and its colours, hands (nails, rings, scars), and
    what the character never does. Done when the sheet fits one page and
    has an id.
-2. Make the anchor first: a neutral front, a three-quarter and a profile
+2. Make the anchor first: a neutral front, a three-quarter and a profile (for
+   film add a back and a full-body view)
    from one model, one seed range, no dress change. Done when the three
    agree on all six markers. This is the `references` row for every shot
    ([references](references-and-consistency.md),
@@ -113,6 +115,8 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
 
 ## Decision points
 
+- A real person, such as the owner: only from their own photographs
+  with written consent; never generated from a description.
 - The client asks for "real talent" or "no generated people": the
   decision is made: generated characters, held across shots. Say so, with the
   sheet, and ask for nothing else.

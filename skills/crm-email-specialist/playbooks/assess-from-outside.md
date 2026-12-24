@@ -1,5 +1,7 @@
 # Playbook: assess a new client from outside
 
+**Advice only: not a service we sell.**
+
 Trigger: the client brief is signed, a site address is known and no
 CRM, email or WhatsApp account is connected. Output:
 `assessment-lifecycle`

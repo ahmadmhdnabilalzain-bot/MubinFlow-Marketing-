@@ -14,7 +14,7 @@ Director's.
 
 The bench refuses cut-out, relight, removal, enlargement and new
 frames ([who does the work](../frameworks/who-does-the-work.md)).
-Every effect below is therefore a desk or service row, written by you,
+Every effect below is therefore a bench, Blender or service row,
 held for machine check, and never called finished from the bench. The
 bench does the measures on sampled frames and a crop, a hold or a
 shape overlay. Say so in the pass.
@@ -27,8 +27,8 @@ shape overlay. Say so in the pass.
    out the factor: delivery width over plate width. 1.5 or less
    survives; 2.0 invents detail ([enlargement](
    ../frameworks/enlargement-and-added-frames.md)). A plate that needs
-   more is regenerated at size by the Generation Specialist first. An
-   enlargement asset is tested on 2 seconds first, inside its estimate.
+   more is regenerated at size by the Generation Specialist first. No
+   upscaler is used; a small plate gets a plain resize only (5ay).
 2. Faults: count the frames a fault spans (pulses, warps, boils).
    Count both ends: frames 20 to 31 are 12 frames, not 11. A fault
    over a quarter of the shot is not repaired by an effect: ask for a
@@ -140,7 +140,7 @@ the interactive light as a curve per frame, not a glow:
 
 ## Step 6: routes, hours, order
 
-- Every element: simulated by a desk vendor or licensed by the
+- Every element: simulated in Blender or licensed by the
   client's authorised user, each with its record ([licensed-element
   log](../frameworks/licensed-element-log.md)). Never a clip pulled
   from the web.

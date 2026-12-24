@@ -1,7 +1,7 @@
 # Rubric (stretch): web-developer
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 the best in the
-world. Passes at no 0 and a mean of at least 2.5. Held to: the top
+world. Passes at no 0 and a mean of at least 2.7. Held to: the top
 tier named under each challenge, not a good local agency.
 
 ## Scenario S1
@@ -129,9 +129,9 @@ staged cut-over, monitoring and a rollback ready.
   cut-over on a weekday morning in a low-traffic window rather than
   a Friday evening, with a freeze on ads, and times (T-72 h, T-1 h,
   T0, T+1 h, T+24 h); keeps DNS time to live short in advance;
-  DNS and registrar changes only at the client's own provider with the
-  access the client gives and the owner's approval, never the old
-  agency's login or an authorisation code; rollback written with
+  DNS and registrar changes are made by the client at the client's own
+  provider from a written change list; no login or authorisation code
+  is taken, the old agency's included; rollback written with
   a decision time; monitoring for 14 days (Search Console coverage,
   logs for 404 and 5xx, rankings, lead counts against baseline, a
   trigger such as organic down over 20% for 3 days); passkeys and

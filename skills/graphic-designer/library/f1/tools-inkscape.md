@@ -19,7 +19,8 @@ live path effects, and exports SVG, PDF, PNG, EPS and PS [S5100].
   or hand a PDF to the printer to convert [judgment].
 - Does not do: multi-page documents the way a layout tool does (a
   page tool arrived in later versions; check the version).
-- Paid replacement (Adobe Illustrator, Affinity Designer): needs the owner.
+- Paid replacement (Adobe Illustrator): needs the owner. Affinity is free
+  (needs a free Canva account).
 
 ## Command line
 
@@ -81,8 +82,9 @@ Traps:
 
 ## Choosing
 
-- A logo or an icon set for web: Inkscape. Name the plain SVG as the
-  master.
+- A logo master or menu icons for web: Inkscape, plain SVG. The
+  logo's symbol comes from a picture model and is then traced clean
+  (5be); code draws only letters and small one-colour menu icons (5bd).
 - A multi-page brochure: not Inkscape; Scribus or a layout tool
   (`long-documents.md`).
 - Photo retouch: not Inkscape; GIMP or Krita (`tools-krita-gimp.md`).

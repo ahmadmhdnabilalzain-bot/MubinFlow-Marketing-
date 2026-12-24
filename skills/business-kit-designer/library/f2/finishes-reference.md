@@ -18,9 +18,11 @@ films do not emboss cleanly [S5211]. Write the order on the spec.
 
 ## Hot foil
 
-Rule: positive foil lines hold to 0.1 mm (0.28 pt) [S5211].
-Starting point for a card: foil type 8 pt and up, 7 pt the floor, thin
-serifs avoided [S5211]; gaps and counters inside one foil 0.25 mm, floor
+Rule: draw foil lines 0.3 mm or wider; 0.1 mm (0.28 pt) is the
+process limit [S5211] and needs the finisher to agree [judgment].
+Starting point for a card: foil type 8 pt and up (Latin floor 7 pt,
+Arabic 8 pt or more [judgment]), thin serifs avoided [S5211]; gaps and counters
+inside one foil 0.25 mm, floor
 0.15 mm; separate foil colours that do not touch 1 mm apart; foil to
 foil register about 0.25 mm [S5211].
 Edge: keep foil 3 mm inside the trim or bleed it 3 mm; never stop

@@ -47,8 +47,9 @@ least two sources and a note of which is a guess.
 3. Page: right-to-left layout, title and description in Arabic, alt
    text, markup values, slugs (percent-encoded or transliterated, set
    by rule), hreflang pair.
-4. Release: a person releases; their name, the date and the filed sheet go in
-   the change log. Medical and tax claims also need the client's expert.
+4. Release: the Arabic gate (4me) and the client's approval release the
+   page, no person of ours; the date and the filed sheet go in the change
+   log. Medical and tax claims also need the client's expert.
 
 
 ## Facts re-read 2026-12-14
@@ -87,8 +88,8 @@ least two sources and a note of which is a guess.
 
 ## Choosing
 
-- Brief: Arabic-first local service. Arabic pages written natively,
-  Gulf phrasing, a separate keyword sheet.
+- Brief: Arabic-first local service. Arabic pages written natively in
+  formal Modern Standard Arabic (4rh), a separate keyword sheet.
 - Brief: English-first with an Arabic mirror. Parity table, one URL per
   language, mixed queries tested.
 - Brief: regulated services. Claims list and review before copy; see
@@ -113,15 +114,15 @@ after both show the same results page; the target is one `/ar/` URL;
 sources: Search Console Arabic rows, autocomplete and a tool estimate
 (labelled); the attested-usage sheet is filed; Dr Reem approves medical text.
 
-## Two Arabic markets, kept as separate rows
+## Two Arabic registers, kept as separate rows
 
-Searchers in different countries, and in different registers, use
-different words for the same job, so one Arabic row is wrong. Example
-(invented clinic chain, clear aligners): a formal written phrase and a
-spoken colloquial one are two rows, each with its country, its intent,
-its source and the page type the live results show (clinic page,
-price guide, forum thread, aggregator). Method: for each phrase read
-the results in that country, in that language; do not copy a tool's
+Searchers in the UAE write in different registers and use different
+words for the same job, so one Arabic row is wrong. Example (invented
+clinic chain, clear aligners): a formal written phrase and a spoken
+colloquial one are two rows, each with its register, its intent, its
+source and the page type the live results show (clinic page, price
+guide, forum thread, aggregator). Method: for each phrase read the
+UAE results in that language; do not copy a tool's
 volume across rows; fill the "leans" column only from the results, not
 from belief. A Latin-letter version of the same query is a variant
 noted on the Arabic row's page, not a page of its own. Reply to a

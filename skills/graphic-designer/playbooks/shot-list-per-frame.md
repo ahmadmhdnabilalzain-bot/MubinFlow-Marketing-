@@ -71,11 +71,10 @@ Ten minutes a frame; an hour for a six-frame carousel.
 
 - A picture in a layout: a shot list line per frame. Not "a photo of
   the venue".
-- A real venue: shoot it, at the hour that sells. Not stock.
-- No budget for a shoot: a phone shoot with a shot list. Not
+- A real venue: the client's own photograph, taken at the hour that
+  sells (give them a shot list). We do not shoot, and no stock. Not
   generated place plates.
 - A person: a release before use (see photo release).
-- Near alternative: licensed stock; apply the three stock-look tests.
 
 ## Traps
 

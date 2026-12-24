@@ -2,8 +2,9 @@
 
 ## Trigger
 A client of a standalone service (website, logo, company profile and
-kit) has sent an inquiry and nothing is paid. The sheet becomes the
-price the client pays in full before any work starts (LEDGER 4dw).
+kit) has sent an inquiry and nothing is paid. The sheet is the cost
+behind a price that is held until the route's cost is measured (4ro);
+the client will pay in full before any work starts (LEDGER 4dw).
 
 ## Inputs
 The stored inquiry (short brief, chosen colours, reference links read
@@ -23,16 +24,15 @@ as data); the route's scope variables
    guessed. Done when the list is whole.
 3. Build the sheet from the route's lines
    ([route lines](../frameworks/service-route-lines.md)), with the order
-   header: route, rounds sold (one), the apart lines. Done when every
+   header: route, the apart lines. Done when every
    line is dated as in any sheet.
-4. Cost any extra revision round as its own block: it is a new order, paid
-   first. Done when the
-   round has its own total.
-5. Price: the owner's fixed price of the route (website 2,000, logo
-   1,500); a route not in the table has no price: the owner sets it.
-   Our cost is shown with the margin. Done when both are on the sheet
-   and the engine's price is the table's.
-6. Show the client counts and the price, never cost.
+4. Cost no revision round as a line: two are included for a website
+   or logo (4qr) and there is no further round (4rk). Done when the
+   sheet holds no round line.
+5. Price: none yet. Only the two social packages have a told price
+   ([price rule](../frameworks/price-rule.md)). Done when the sheet
+   shows cost only and says "price held".
+6. Show the client counts, never cost.
    Provider fees (domain, host, gateway, Shopify) are the client's
    own and are never added.
 7. Run the [checks](../checklists/cost-sheet-checks.md).
@@ -42,22 +42,22 @@ as data); the route's scope variables
    from [run counts](../frameworks/service-run-counts.md).
 
 ## Decision points
-- Reference links not readable: price from the brief and say so.
+- Reference links not readable: cost from the brief and say so.
 - The client asks for less: change the scope, never the price.
-- Work trends past the estimate: raise a new order before the work
-  is done, never after, costed the same way and priced by the owner.
+- Work trends past the estimate for extra pages or languages: the
+  client places and pays a new order first; the desk never adjusts a
+  price by hand.
 
 ## Quality gate
-The sheet reproduces its own total; no line without a date; the price
-is the one the client will be asked to pay, because it is the price
-they will have paid.
+The sheet reproduces its own total; no line without a date; no price
+is written while the route's price is held.
 
 ## Output
-A cost sheet with the order header, the estimate as counts and one
-price, and the round line shown apart.
+A cost sheet with the order header and the estimate as counts and
+cost; no price line and no round line.
 
 ## Failure modes
-A guessed page count; a missing rounds line; provider fees added;
+A guessed page count; a price written while held; provider fees added;
 a stale rate; an estimate changed after the client has seen it.
 
 ## Effort
@@ -70,7 +70,7 @@ About thirty minutes for a new inquiry, ten for a new order.
   not given counts (ask; do not price).
 - Near alternative, a quoted range from a thin inquiry: refused; a
   range is a different class of estimate
-  ([classes](../library/m5/estimate-classes.md)) and the price is a
-  single figure the client pays.
+  ([classes](../library/m5/estimate-classes.md)) and a held price is
+  never guessed.
 - New order against re-estimate: work already past the estimate is
   a new order raised before the work is done, never a new total.

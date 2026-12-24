@@ -101,8 +101,8 @@ Starting matrix for a UAE client site [judgment]:
   form zoom under a 16 px font).
 - Chrome on Android, mid-range phone width 360 to 412 px.
 - Safari on a Mac and Firefox: one pass each for layout and forms.
-- Each at 390 px (phone), 768 px (tablet) and 1440 px (laptop), in English
-  and in Arabic with `dir="rtl"`.
+- Each at 390 px (phone), 768 px (tablet) and 1440 px (laptop), in each
+  language the client chose (Arabic with `dir="rtl"`).
 
 Method: Playwright's `chromium`, `firefox` and `webkit` projects run one
 script on three engines. On this host only Chromium is installed
@@ -173,8 +173,8 @@ quality, focus order sense, or a keyboard trap's cost [judgment]. Pair it
 with the manual rows in
 [accessibility rows](../../frameworks/accessibility-rows.md).
 Target size in WCAG 2.2: at least 24 by 24 CSS pixels for pointer targets
-unless spaced [S6824]; our own sites hold 44 by 44 with an 8 px gap.
-Text spacing must survive line height 1.5, letter spacing 0.12 and
+unless spaced [S6824]; our own sites hold main targets at 44 by 44 with an 8
+px gap. Text spacing must survive line height 1.5, letter spacing 0.12 and
 word spacing 0.16 times the font size [S6825]. Both are testable with
 a script that injects those values and screenshots.
 

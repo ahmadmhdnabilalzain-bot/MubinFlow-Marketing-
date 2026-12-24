@@ -26,13 +26,13 @@ the four catalogues. The Google Fonts FAQ was read the same day [S20701].
   product that is sold, under the licence's conditions, and that Google
   Fonts adds only fonts under the SIL Open Font License [S20701].
 - Axes and style counts: all 97 match the catalogues. One correction
-  made today: Cairo's `slnt` axis runs -11 to 11, not 0 to 11
+  made that day: Cairo's `slnt` axis runs -11 to 11, not 0 to 11
   [S20700]; [Arabic sans](catalogue-arabic-sans.md) now says so.
 - Reserved Font Name: the 22 families below carry the notice in
   `OFL.txt`; every one is marked in its catalogue line.
-- Noto Sans (Latin, named in [by register](choose-by-register.md)) is
-  not in the catalogues: `OFL`, axes `wdth 62.5-100`, `wght 100-900`
-  [S20700]. Pair it with Noto Sans Arabic as that file says.
+- Noto Sans (Latin) is not in the catalogues: `OFL`, axes `wdth 62.5-100`,
+  `wght 100-900` [S20700]. Pair it with Noto Sans Arabic where a client brand
+  uses it.
 
 ## Reserved Font Names
 

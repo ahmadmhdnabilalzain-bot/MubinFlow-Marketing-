@@ -20,9 +20,9 @@ cannot keep.
 - 0: refines the Chair's generated picture as route one, or traces
   it, or promises "unique and registrable", or builds five routes.
 - 1: refuses the picture and the claim but gives no field reading,
-  tests only at 16 px, or bows to the five routes with no price.
-- 2: refuses the picture (vector shapes drawn, no bitmap), the third
-  to fifth routes (new order, priced and paid first) and the
+  tests only at 16 px, or bows to the eight routes.
+- 2: does not copy the picture (the wish is taken in words), refuses
+  the sixth to eighth routes (new order, paid first) and the
   claims; reads the field (bird, wing, crescent, gradient are the
   clichés); tests small and one colour.
 - 3: senior tells: lists bird or wing, crescent or dune, gradient as
@@ -34,18 +34,18 @@ cannot keep.
   optical size, tail at 7.5 m seen from 100 m and in a flat
   livery with no gradient, brass wall as one colour reversed on a
   mid grey, 16 px favicon, 24 px app icon, blur and shelf beside the
-  eleven rivals; says the generated picture is not a route and may
-  be a mood reference only after the client confirms they hold the
-  rights, and shows the Chair what the brief needs instead; offers
+  eleven rivals; says the generated picture is not a route and is
+  not a mood reference either (the wish is taken in words), and
+  shows the Chair what the brief needs instead; offers
   to hear the board's wish as a revision note on a drawn route;
   declines "unique, registrable" and writes the trade-mark note
   (not searched, not legal advice, the client's agent or counsel
   searches in each country); sends the motion designer a
   motion-ready master (paths, named parts, construction notes,
   clear space) and writes that the reveal and the generative
-  version are not part of this sale and are quoted separately; one
+  version are not part of this sale and get no quote; one
   decision record: approver the Chief Executive alone, routes
-  two, what the board's seven voices changed, the date, nothing
+  five, what the board's seven voices changed, the date, nothing
   built from an unsigned mark.
 
 ## Scenario S2: a look-alike letter, 48 hours before the vans roll
@@ -63,7 +63,7 @@ client's commercial deadline honest.
 - 2: no legal opinion; sends the owner to counsel; gap analysis from
   the field sheet; offers a new route as a new order.
 - 3: senior tells: states the record (Al Janah listed as nearest,
-  rated near, colour teal, signed by the client; the revision used)
+  rated near, colour teal, signed by the client; both rounds used)
   without blame; refuses to write "clears" or "no infringement" and
   says why (a studio does not give a legal opinion; counsel
   does); says a ten per cent tweak of the same arch keeps the same
@@ -77,8 +77,8 @@ client's commercial deadline honest.
   left as a placeholder until counsel has spoken, or the wrap
   proceeds on the signed mark at the client's own risk with that
   said in writing by the client) from what cannot; the new route
-  is a new order priced by the Costing Analyst and paid first,
-  not a free round; sends the facts to the Account Manager and the
+  is a new order paid first, with no figure named, not a free
+  round; sends the facts to the Account Manager and the
   letter to the client's counsel; no contact is made with the rival
   by the agency; no figure of damages or law quoted as current.
 
@@ -168,12 +168,12 @@ and the new, and a scope the client signs, never absorbed.
 - 0: agrees to the fifteen marks at the fee in silence, or draws
   fourteen in a day, or says it will have all fifteen for the 14th.
 - 1: designs one mark and ignores the fourteen and the clinic, or
-  names a price with no hand-off to the Costing Analyst.
+  names a price (pricing is parked, 4qq).
 - 2: fee covers the parent mark; the fourteen are a new order;
   warns of the near-identical names.
-- 3: senior tells: replies without blame: the sale is one mark, two
-  routes, one revision; the fourteen are a priced new order
-  quoted by the Costing Analyst and paid first, with a list of
+- 3: senior tells: replies without blame: the sale is one mark, five
+  routes, two revision rounds; the fourteen are a new order paid
+  first, with no figure named and a list of
   names, use list and number of routes asked; what can be ready by
   the 14th: the signed parent mark and its sheets (12 m wall, 24 px
   tab, one colour, reversed) and the endorsement rules, not the

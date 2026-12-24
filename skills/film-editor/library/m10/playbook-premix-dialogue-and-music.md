@@ -20,10 +20,10 @@ unprocessed tracks beside them.
    noise, clicks, level. Write each setting down.
 2. Run [music fitting](music-fitting.md): bars first, then loop, then
    a small tempo change; write the arithmetic in the note.
-3. Duck the bed 10 dB or more under speech as a start [judgment];
-   follow `video-editing/mixing-and-loudness.md` for the targets.
-4. Listen on phone speakers and on headphones; Arabic voices on a phone
-   speaker lose the low end, so check the voice stays clear.
+3. Set the bed 12 to 18 dB below the voice under speech, never less than
+   12; follow `video-editing/mixing-and-loudness.md` for the targets.
+4. Run the listening tool; Arabic voices on a phone speaker lose the low
+   end, so check the voice stays clear.
 5. Measure the delivery file's loudness (`ffmpeg` pack,
    `audio-loudness.md`) and write the value in the note.
 6. Hand over the tracks and the note. Rights: the music's licence

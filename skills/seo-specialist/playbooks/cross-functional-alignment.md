@@ -18,7 +18,7 @@ testable tickets, not advice, and review the build against them.
 
 ## With the website designer (web-developer in this agency)
 
-1. Join at the sitemap and wireframe stage. Bring the `keyword-map`:
+1. Come in at the sitemap and wireframe stage. Bring the `keyword-map`:
    one target URL per cluster, the page type per intent, the
    navigation labels customers use in both languages. Done when the
    sitemap shows every mapped URL and no page without a purpose.
@@ -48,7 +48,8 @@ testable tickets, not advice, and review the build against them.
    (the raw HTML has X; the response code is Y; `curl` shows Z), the
    priority and the reason (what breaks or what it earns), owner. [S6]
    Use the [change-set template](../templates/seo-change-set.md).
-2. Join sprint planning and refinement for work that touches templates,
+2. Add written items to each sprint's ticket list for work that touches
+   templates,
    routing, redirects, rendering, caching, robots, sitemaps or
    structured data. Offer a one-page "SEO definition of done" the team
    adds to its checklist (indexable, canonical correct, status code
@@ -108,11 +109,11 @@ in outcomes, not in rank.
 - Figma or Miro: the agent cannot open them. Designers share exports or
   text descriptions; the agent annotates in a document or in the
   `seo-change-set`. [tools](../tools.md)
-- Jira, Linear, Asana or the client's backlog: a person with access
+- Jira, Linear, Asana or the client's backlog: the client's team
   creates the tickets; the agent writes them in a form to paste.
 - Staging checks: `site_look` works only on the client's own public
-  addresses; a staging site behind a sign-in is "not seen"; a person
-  runs the staging crawl.
+  addresses; a staging site behind a sign-in is "not seen"; the
+  web-developer runs the staging crawl.
 
 
 ## Settings read 2026-12-14
@@ -141,7 +142,7 @@ in outcomes, not in rank.
    credentials, compare to the requirements table.
 5. Design token for RTL: logical CSS, mirrored icons, Arabic font
    fallback tested.
-6. Standing slot: 15 minutes in each sprint review for SEO items.
+6. Standing item: an SEO section in each sprint's written review.
 
 ## Choosing
 

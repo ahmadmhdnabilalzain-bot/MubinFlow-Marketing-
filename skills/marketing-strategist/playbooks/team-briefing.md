@@ -24,11 +24,11 @@ Artifacts consumed: `marketing-strategy`, `content-pillars`,
    (claims, approvals, people in shots), the KPI the work is judged on.
    Done when the row has a date and the Creative Director has recorded a
    verdict (agree, change, object) in the header.
-2. **Row for the Performance Lead (channel plan review).** Name the
+2. **Row for the Performance Lead (channel plan).** Name the
    sections: channel jobs, budget and pacing, targets (floor, target,
    stretch), funnel rates and their grades, conversion events needed,
-   tests, decision triggers, guardrails. Done when the Performance Lead
-   has recorded a verdict in the header.
+   tests, decision triggers, guardrails. Done when the row names the
+   sections and a date.
 3. **Rows for everyone else who consumes the artifact**, from
    `org/artifacts.json`: one row for each consumer it lists, none
    dropped and none merged ([submitting](../submitting.md)). Done when
@@ -68,4 +68,4 @@ and says who decides conflicts (the Account Manager).
 
 ## Effort
 
-Half a day, plus the reconciliation meeting.
+Half a day, plus one round of written reconciliation.

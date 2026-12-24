@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - hover lift, press squish: line 15
-- underline sweep, toggle switch: line 68
-- checkbox tick draw, menu dropdown reveal: line 127
-- accordion height, modal scale-in: line 193
+- underline sweep, toggle switch: line 72
+- checkbox tick draw, menu dropdown reveal: line 135
+- accordion height, modal scale-in: line 204
 
 ## 1. Hover lift
 

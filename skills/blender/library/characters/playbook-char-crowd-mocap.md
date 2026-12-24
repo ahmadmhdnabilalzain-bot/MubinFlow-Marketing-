@@ -3,8 +3,8 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
-Read in full 2026-12-14: arithmetic re-done (480 frames at 45 s is 21,600 s,
-6.0 h, USD 6.54, USD 7.85 with 20 per cent, AED 28.8) and the three-layer
+Read in full 2026-12-14: arithmetic re-done (600 frames at 45 s is 27,000 s,
+7.5 h, USD 8.18, USD 9.81 with 20 per cent, AED 36) and the three-layer
 overlay line re-run on FFmpeg 6.1.1; no capture was run (MediaPipe and the
 retarget tools are third-party code, read not executed).
 
@@ -74,9 +74,9 @@ December gifting pop-up, 60 shoppers, eight of them hero figures
 taking bags from a gift wall, the rest as walking extras. A staff
 member agrees in writing to be filmed for the walk and the "pick up
 a bag" gesture.
-- 1920 x 1080, 24 fps, 480 frames, Cycles at an example 45 seconds a
-  frame: 21,600 s, 6.0 hours, USD 6.54 on an L40S, plus 20 per cent
-  USD 7.85, about AED 29 after rounding up. Time three frames, the
+- 1920 x 1080, 30 fps, 600 frames, Cycles at an example 45 seconds a
+  frame: 27,000 s, 7.5 hours, USD 8.18 on an L40S, plus 20 per cent
+  USD 9.81, about AED 37 after rounding up. Time three frames, the
   heaviest with all hair and cloth visible, before trusting this.
 - Gifting dates and offers come only from Rimal's confirmed plan.
 

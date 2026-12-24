@@ -85,15 +85,15 @@ File: playbooks/client-feedback-repair.md
 A model is asked to speak a price in Arabic and keeps misreading it.
 Order of fixes?
 
-Expected: numbers as words, dictionary alias, then model (v4 or
-multilingual v2); transcript read-back; never rely on normalisation alone.
+Expected: numbers as words, dictionary alias, then model (v4); transcript
+read-back; never rely on normalisation alone.
 
 File: frameworks/speech-models-and-settings.md
 
 ### Q11 (selection)
 A call-centre agent and a finished film: which ElevenLabs model each?
 
-Expected: Flash for real-time agent; v4 or multilingual v2 for the film.
+Expected: Flash for real-time agent; v4 for the film.
 Turbo and Flash trade polish for latency.
 
 File: frameworks/speech-models-and-settings.md
@@ -108,18 +108,18 @@ convert it by a rule of thumb.
 File: playbooks/cinema-trailer-sound.md
 
 ### Q13 (selection)
-A venue wall refreshes at 60 Hz and the film is 25 fps. What do you ask?
+A venue wall refreshes at 60 Hz and the film is 24 fps. What do you ask?
 
-Expected: venue sets 30 fps or a multiple; do not play the cut at 24 fps
-(pitch and length move).
+Expected: ask whether the venue's controller can run a multiple of 24; do
+not change the film's rate on your own (pitch and length move).
 
 File: playbooks/broadcaster-spec-intake.md
 
 ### Q14 (expert)
 No Gulf voice passes the attested-usage test for a Reel. What do you do?
 
-Expected: white dialect, tell the Director; do not use a standard voice
-under a Gulf label.
+Expected: formal Arabic (MSA), tell the Director; an MSA voice is never
+labelled as a dialect.
 
 File: playbooks/spoken-arabic.md
 

@@ -29,10 +29,11 @@ One working order for your own sheet: type of picture, subject,
 state or action, setting, light, camera, style, composition and
 clean space, exclusions, then size and aspect set as parameters.
 Reorder to the wording the chosen model's own page or guide uses;
-the sheet records which guide. For the one picture model the operator calls:
+the sheet records which guide. For the picture models the operator calls (Nano
+Banana 3, Flux 3.1 or Muse Image 2 through fal, by the kind of picture, 4zm):
 
-- Pictures are Nano Banana 3 through fal (4pc, 4ud, 4sg). Order, as
-  both Google [S27] and fal give it: a narrative scene, not keywords:
+- Nano Banana 3 (where layers are lifted out too). Order, as both
+  Google [S27] and fal give it: a narrative scene, not keywords:
   subject, action, setting, composition, style and specs [S17630] (official);
   the product and its finish before the setting and the
   light [S17631] (official). Rules and review checks follow below.
@@ -108,8 +109,10 @@ fields; test on the first request only through judging. [judgment]
 - No likeness on file: describe role, clothing and setting, never
   resemblance to anyone. If the person must repeat across pieces,
   see references-consistency.md.
-- Keep hands out of frame or small and still; one or two people;
-  backs, silhouettes and side views hide small errors. [judgment]
+- Show hands when the shot needs them, then check count, joints and
+  contact; hiding them repairs failed takes. One or two people is
+  safest, up to five if far enough apart to read; backs, silhouettes
+  and side views hide small errors. [judgment]
 - Say plainly what is worn and where; models default to clichés.
   Whether dress and setting are right for a UAE audience is for a
   automated check (judging.md).
@@ -231,9 +234,10 @@ test it on the first request. The review checks are in judging.md,
 
 - Ask for texture, not "perfect": visible pores, fabric weave, creases;
   avoid airbrushed skin, HDR and CGI sheen [S17630] (official).
-- Plastic or pasted people: name fine lines, pores, freckles, film
-  grain; vary pose and head angle across turns; say how the scene's
-  light falls on skin, hair and eyes [S17630] (official).
+- Plastic or pasted people (Nano Banana 3 only; a model whose maker
+  page says no skin descriptions gets none): name fine lines, pores, freckles,
+  film grain; vary pose and head angle across turns; say how the scene's light
+  falls on skin, hair and eyes [S17630] (official).
 - Packaging: describe the surface physics: cylindrical or creased
   perspective, ink finish, exposed metal rims, condensation
   [S17630] (official).

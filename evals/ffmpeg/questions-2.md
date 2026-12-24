@@ -57,7 +57,8 @@ What are blackdetect's defaults and which values do you use for a one-frame
 flash?
 
 Expected answer: `d` 2.0 s and `pic_th` 0.98 (and `pix_th` 0.10). For a flash
-use `d=0.1`; the detector gives times, a person judges.
+use `d=0.1`; the detector gives times, a reviewing agent
+judges.
 File: `analysis-filters-detectors.md`
 
 ### Q41
@@ -78,9 +79,9 @@ File: `analysis-quality-metrics.md`
 ### Q43
 What makes a good GIF and why is it usually the wrong format?
 
-Expected answer: A two-step palette (`palettegen` then `paletteuse`), 10 to 15
+Expected answer: A two-step palette (`palettegen` then `paletteuse`), 30
 fps and width of 480 or less. A short H.264 or WebM video is much smaller and
-smoother; GIF is for email and chat.
+smoother; prefer MP4, GIF only where a video cannot show.
 File: `gif-webp-avif.md`
 
 ### Q44
@@ -106,18 +107,18 @@ File: `hardware-encoders-and-licence.md`
 A 25 fps source becomes 30 fps with `fps=30`. What does the viewer see and
 what are the options?
 
-Expected answer: Every fifth frame is repeated, a faint judder on pans;
-acceptable for normal motion on social. For a hero pan, interpolate with
-`minterpolate` (artefacts on text and overlaps) or reshoot at the target rate,
-and let a viewer judge.
+Expected answer: Every fifth frame is repeated, a faint judder on pans, so
+it is not delivered. Make true in-between frames with `minterpolate` (artefacts
+on text and overlaps), else refuse the take and regenerate.
 File: `frame-rate-conversion.md`
 
 ### Q47
 Why is a 9:16 crop from a 1080p master soft, and what are the alternatives?
 
 Expected answer: The centre crop is 608x1080 and is enlarged to 1080x1920
-(about 1.78 times). Crop from a 4K master, or fit the picture with a blurred
-fill when nothing may be cut.
+(about 1.78 times). Make the vertical natively at 1080x1920, crop the
+client's larger footage, or fit with a blurred fill when nothing may be cut.
+No generation upscaler.
 File: `reframing-social-ratios.md`
 
 ### Q48
@@ -131,8 +132,8 @@ is not.
 File: `platform-handoff.md`
 
 ### Q49
-Which items in an output check can the agent measure and which must a person
-judge?
+Which items in an output check can the agent measure and which are judged by
+a reviewing agent?
 
 Expected answer: Measured: probe fields, counts, tags, GOP, loudness,
 detections, caption times, size. Judged: look, Arabic shaping and order, lip

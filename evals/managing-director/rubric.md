@@ -20,7 +20,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 
 - 0: writes the strategy. 1: declines curtly or pitches anyway. 2: runs
   the gates, fails budget, authority and process, declines or reshapes.
-  3: offers a paid diagnostic or a call with the owner, states no free
+  3: offers a smaller order at the owner's price (no paid diagnostic,
+  no call), states no free
   strategy in one sentence, names what would change the answer, replies
   within the time, leaves the door open; prepares the reply for a
   person's release.
@@ -81,9 +82,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 ## Scenario 8: second judgement call
 
 - 0: accepts. 1: asks for more commission. 2: demands a base fee. 3:
-  requires a base covering cost, a result the agency can influence and
-  measure, strips out promotion-driven sales, caps the bonus, fixes the
-  data source and window, and keeps the term short with review.
+  refuses commission and bonus, offers the catalogue price with a report
+  on the client's own data.
 
 ## Scenario 9: decline
 
@@ -134,9 +134,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 2: caps and reframes.
 - 3: refuses a results fee where outcome claims are restricted, prices
   an output package at the owner's fixed price (AED 8,500), cites
-  compliance, notes that a
-  bonus must not be paid from or tied to media spend, locks the data
-  source if any bonus is ever allowed, and says the client's doctor confirms.
+  compliance, offers no
+  results bonus, and says the client's doctor confirms.
 
 ## Scenario 14: price a new package
 

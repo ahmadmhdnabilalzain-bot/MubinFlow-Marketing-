@@ -49,8 +49,8 @@ Holm-Bonferroni (controls any false win among the family: strict)
 and Benjamini-Hochberg (controls the share of false wins among the
 wins: looser, for exploration) [S11348]. Rule: confirm a decision
 test with Holm; screen an exploratory batch with Benjamini-Hochberg,
-then re-test the survivors. Check numbers with
-`../../scripts/multiple-tests.mjs`. Trap: slicing a flat test by
+then re-test the survivors. The numbers are checked
+on your text (`../../scripts/multiple-tests.mjs`). Trap: slicing a flat test by
 device, emirate and audience until one cell wins.
 
 ## Holdouts and layers

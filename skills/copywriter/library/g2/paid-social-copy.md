@@ -45,8 +45,8 @@ conditions, the claims log, and the landing page.
 6. Write the variants as a test: change one variable (angle, offer
    frame, proof) per test
    ([testing copy](../../frameworks/testing-copy.md)).
-7. Write the Arabic as its own text, not a translation; set the
-   feminine or masculine address per the brief
+7. Where the client chose Arabic for the order (5bf), write it
+   as its own text: nouns or brand "we" for a mixed audience
    ([address and gender](../../frameworks/arabic-address-gender.md)). Check
    truncation in the right-to-left preview.
 8. Run the limits and claims check, then the pre-handoff list.

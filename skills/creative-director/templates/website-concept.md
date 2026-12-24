@@ -73,9 +73,10 @@ approved share a headline, message, lead belief or hero treatment (nor say
 them in other words), nor the same layout order with the same palette; no
 screen is in more than two; the five carry at least three statements.
 Fit is signed by `creative-director`. At this stage only fixed facts are
-checked (true product names and status, UAE only, no claims, no "AI" in
-page copy) and the suite; build rules (a real screen, the swap test,
-stock looks, a sector file's hero judgement) are run on the chosen design
+checked (true product names and status, UAE only, no claims; "AI" only
+where the page states an AI integration, never a headline) and the suite; build
+rules (a real screen, the swap test, stock looks, a sector file's hero
+judgement) are run on the chosen design
 and its pictures, not on the idea. For a rejected concept, why. A rejected
 concept stays in the record. The `generation-specialist` makes pictures
 only after five are approved.
@@ -94,8 +95,8 @@ must differ from it. Empty otherwise.
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
-One row per page; languages: en, ar or both; the action is the one thing
-the visitor does there.
+One row per page; languages: those the client chose (5bf); the action is the
+one thing the visitor does there.
 
 ## Look and motion
 Typography: families and use, Arabic and Latin.
@@ -106,7 +107,8 @@ movement is chosen later in `website-motion`, after the pictures.
 
 ## Tone and Arabic
 Tone: how the site speaks, in three words and a rule.
-Arabic note: Modern Standard Arabic, no dialect; where Arabic leads.
+Arabic note: Modern Standard Arabic unless the client asks for a
+dialect; where Arabic leads.
 Never: what the voice never does.
 
 ## Visual and 3D direction
@@ -114,7 +116,8 @@ Direction: the limits the pictures must meet (subjects, no-go
 imagery); the look is chosen in `website-concept-pictures`.
 3D: "Not applicable:" unless a real object must keep its exact shape.
 Fallback: what shows where 3D cannot load, or "Not applicable:".
-Weight limit: the page weight the visuals must stay within.
+Weight: no fixed whole-page ceiling; the budget for what arrives
+before the first words and picture, and for each scene.
 
 ## Concept review
 Who sees the five approved concepts (`LEDGER.md` 4ld).

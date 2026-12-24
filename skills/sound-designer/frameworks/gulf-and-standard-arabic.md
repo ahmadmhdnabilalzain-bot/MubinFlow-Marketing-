@@ -13,8 +13,8 @@ decision means for the ear. Facts about the language in the UAE are in
   formal speech. Understood everywhere; reads as formal and slightly
   distant in a retail advert. [judgment]
 - **Emirati**: the local spoken variety of the UAE, a Gulf (Khaleeji)
-  dialect. [S15] An Emirati line sounds close and trusted to a local
-  listener. [judgment]
+  dialect. [S15] No generated voice speaks it in an advert; a client may
+  supply their own Emirati speaker.
 
 ## What a generated voice can do
 
@@ -82,12 +82,13 @@ decision means for the ear. Facts about the language in the UAE are in
 
 ## Mini-example
 
-A home-care spot for Abu Dhabi households. The sheet says formal Arabic (MSA)
-with one Gulf greeting, confirmed by the client's reader. The voice is a
-Gulf-sample voice at stability 0.6; the number line is written in words;
-the brand name is aliased. Four takes were compared by the Arabic
-editor; take 3 was kept because it held the greeting's accent without
-bending the next line.
+A home-care spot for Abu Dhabi households. The sheet says formal Arabic
+(MSA), with a greeting in a Gulf dialect (not Emirati) that the client
+asked for. The voice is a Gulf-sample voice at stability 0.6; the number line is
+written in words;
+the brand name is aliased. The Scribe transcripts of four takes were
+compared; take 3 matched word for word and its line timings fitted.
+The accent is not verified.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

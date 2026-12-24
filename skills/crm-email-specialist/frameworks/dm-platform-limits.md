@@ -77,8 +77,8 @@ platform fact; build to it anyway [judgment].
 - A reply that the person asked for (the guide they commented for) is
   a requested response. A later promotion needs its own recorded
   opt-in; the follower relationship is not one [judgment].
-- Promotional messages go inside 09:00 to 18:00 UAE time until a
-  person confirms a wider window (the pack's working rule).
+- Promotional messages go inside 09:00 to 18:00 UAE time until the
+  client confirms a wider window in writing (the pack's working rule).
 - Restricted categories and sector claims follow the compliance pack,
   whatever the channel: a clinic's DM is healthcare advertising.
 - A "comment to win" mechanic is a promotion and may need a permit; see
@@ -94,10 +94,10 @@ platform fact; build to it anyway [judgment].
   sync, hand-over to an inbox. Their help centres blocked automated
   reading on 2026-12-10, so tool-specific limits and prices are
   [unverified]; read the live pages before quoting one.
-- This agent has no DM tool. `message_send` sends signed email and
-  WhatsApp template campaigns only. The agent's output is a funnel
-  spec the social media manager's or community manager's operator, or the
-  client's own person, builds and tests; the result comes back as
+- This agent has no DM tool. It sends no email or WhatsApp campaign
+  (not sold, 4uf). The agent's output is a funnel
+  spec that the client's own person builds and tests; the result comes
+  back as
   screenshots and an export, read against the spec
   ([build hand-off](../playbooks/platform-build-handoff.md)).
 - Cost lines: Meta lists no per-message fee for these Instagram

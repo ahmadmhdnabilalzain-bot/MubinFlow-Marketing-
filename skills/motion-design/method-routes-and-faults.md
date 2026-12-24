@@ -25,12 +25,13 @@ for each one. The test is "exact or natural".
 - Arabic lettering: **code**, and the machine Arabic check confirms the shaping.
 - Logo and guarded marks: the **client's file**, composited, never
   redrawn.
-- Chart, counter, screen: **code** with demo data; it must not mislead.
-- Shapes, grids, patterns: **code**; repeatable at every size.
-- Abstract particles and light: **code** with a seed; same every render.
+- Chart, counter: **code** from real figures; it must not mislead.
+- App screen: the **client's own capture** or recording.
+- Lettering and bars of real figures: **code**; repeatable at every size.
+- Shapes, patterns, particles, light: **generation** or a supplied file;
+  code does not draw pictures.
 - Product as sold: the **client's photo or file**, shown as it is.
-- Hands, faces, cloth, crowds: **footage**, or generation; code finds
-  these hard.
+- Hands, faces, cloth, crowds: **footage**, or generation; never code.
 - Paper, ink or stop-motion look: **generation**, then check; the
   medium hides small timing faults.
 
@@ -67,7 +68,8 @@ Each row: fault, where seen, likely cause layer, fix.
 - Layer: **spec** and **grammar**. The movement had no fixed amplitude,
   so the model re-drew the edge each frame.
 - Fix: give the model fewer moving things; one action per beat, large,
-  with a clear start and end. Draw edges in code where they must hold.
+  with a clear start and end. Composite the supplied picture where edges must
+  hold.
   Keep a craft look (paper, stop-motion) that hides small jitter.
 
 ### Sliding flat overlay over a still, reading as dead

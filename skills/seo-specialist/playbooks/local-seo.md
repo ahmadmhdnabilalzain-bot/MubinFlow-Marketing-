@@ -58,7 +58,8 @@ both languages. Close a review gap before building more pages.
    [UAE](../uae.md) file). Consistency matters more than volume
    [judgment].
 9. Keep the profile current on a fixed cadence [judgment]: add 4 or more
-   real photos a month (team, premises, completed jobs); post an update
+   of the client's own photos a month (team, premises, completed jobs); post
+   an update
    or offer every 2 weeks; seed and answer Q&A within 2 working days;
    review hours before every holiday and Ramadan. Add attributes
    (languages spoken, accessibility, payment). Proof it works: profile
@@ -150,9 +151,9 @@ reporting separates map, organic and call data.
 
 ## Advanced methods
 
-1. Grid check. Read the local pack from 9 points around the business
-   at 1 km spacing, in Arabic and English, on a UAE phone; the shape of
-   where you appear shows distance limits.
+1. Grid check. Read the local pack from 9 points around the business at 1 km
+   spacing, in Arabic and English, on a UAE phone (the client's team runs it
+   and sends screenshots); the shape of where you appear shows distance limits.
 2. Category test. Change one category at a time, log the date, and
    read profile views over 4 weeks; never change several together.
 3. Review velocity. Count new reviews per month and reply time in both

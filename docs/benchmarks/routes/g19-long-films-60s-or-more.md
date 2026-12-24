@@ -1,5 +1,9 @@
 # Long films of 60 s or more
 
+Note (2026-12-24): dated study. Film is now made only with Muse Video 2 or
+Happy Wan, and pictures only with Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; other models named here are not used.
+
 Verdict: **Route with a limit**
 
 Gap code: G19 (`capability-gaps-2.md`). No media was generated for this note:
@@ -16,8 +20,8 @@ characters, never a named real person (LEDGER 4cq).
 1. Write the storyboard and make a still for each shot.
 2. Make each shot of 8 to 15 s from its still and the character sheet.
 3. Add narration (ElevenLabs) and a bed (G14); cut on the beat.
-4. Upscale from 720p to 1080p in the edit with the catalogue upscale tools
-(Topaz, Bytedance upscale).
+4. Where 1080p is delivered, enlarge 720p by a plain resize in the edit. No
+generation upscaler.
 - Limit: one character holds across 8 shots, not across a long single take.
   Cost grows in a straight line with length; we offer 30 to 60 s as the
   standard and 60 s or more as a quoted extra.

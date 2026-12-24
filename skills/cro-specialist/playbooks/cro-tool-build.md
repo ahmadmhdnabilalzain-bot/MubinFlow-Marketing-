@@ -13,8 +13,8 @@ output. Owner rule 4gt: each step names its setting.
 
 ## Inputs
 
-The brief, pages and goals, consent method, language set (Arabic and
-English), UAE audience, traffic per week, budget.
+The brief, pages and goals, consent method, the languages the client
+chose, UAE audience, traffic per week, budget.
 
 ## Steps
 
@@ -23,8 +23,8 @@ English), UAE audience, traffic per week, budget.
    (see the script header).
 3. Behaviour data: [Clarity settings](clarity-settings.md).
 4. Testing: [test platforms and statistics](test-platform-statistics.md).
-5. Run `node skills/cro-specialist/scripts/check-cro-tooling.mjs
-   plan.json`; fix errors; explain warnings.
+5. The check `scripts/check-cro-tooling.mjs` runs on your plan text;
+   fix errors; explain warnings.
 6. Launch only after the split check and a tracking check pass.
 7. Read results with the plan's rule; never change the rule after.
 8. Hand in the decision, the evidence and the limits.
@@ -64,12 +64,12 @@ English), UAE audience, traffic per week, budget.
 
 - Checker clean; masking mode matches the page's data.
 - Sample size, horizon and engine set before launch.
-- Arabic and English versions read separately.
+- Each language version read separately.
 - Cases: [clinic](../library/examples/cro-tooling-clinic.md),
   [shop](../library/examples/cro-tooling-shop.md),
   [gym](../library/examples/cro-tooling-gym.md).
 
 ## Hand-off
 
-Plan, settings, readout, decision and next test, to the managing
-director.
+Plan, settings, readout, decision and next test, to the
+performance-lead.

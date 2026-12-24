@@ -8,7 +8,7 @@ roles, numbers and states.
 Map: roles from "Roles"; contrast from "Contrast"; dark mode from
 "Dark mode"; focus from "Focus"; modes from "Modes".
 
-Verified: 2026-12-14. Read today: WCAG contrast 4.5:1 and 3:1 large text, 18
+Verified: 2026-12-14. Read that day: WCAG contrast 4.5:1 and 3:1 large text, 18
 pt or 14 pt bold [S11]; non-text 3:1 [S8]; focus appearance, 2 CSS px and 3:1
 between states [S10]; focus not obscured [S9]; MDN :focus-visible [S17] and
 prefers-color-scheme [S18].
@@ -43,9 +43,9 @@ and a neutral ramp of 8 to 10 steps; status colours are separate.
   support with `color-scheme: light dark` so form controls and scrollbars
   follow [S70]. Offer a manual switch stored in the user's browser.
 - Do not invert. Build a second ramp: background `#101318` to `#14171c`
-  (not pure black), surfaces one or two steps lighter, text `#e8eaee`
-  (not pure white), accent lightened (the test used `#0b5fff` on light
-  and `#7fa8ff` on dark) [judgment].
+  or pure black (both allowed), surfaces one or two steps lighter, text
+  `#e8eaee` (not pure white), accent lightened (the test used `#0b5fff`
+  on light and `#7fa8ff` on dark) [judgment].
 - Desaturate large coloured areas; keep brand colour for small areas.
 - Elevation by lighter surface, not shadow.
 - Images: lower brightness slightly (`filter: brightness(.9)`); give
@@ -95,12 +95,11 @@ Pick by the brief. [judgment]
 - A dark brand page by design: fits cinema, nightlife or tech
   brands; check body text at 7:1 where space allows, because glare
   makes thin light text bleed.
-- Focus ring: a 2 px ring offset 2 px, 3:1 against the ground, always
+- Focus ring: a 3 px ring offset 2 px, 3:1 against the ground, always
   on `:focus-visible`; removing it fits nothing. Near alternative for a
   dark control: a double ring (light inside, dark outside).
 - Accent colour as a button fill against text colour: a fill needs 4.5:1
   for its label and 3:1 against the page [S12516]; if the brand colour
   fails, darken it for text and keep the brand tone for fills.
 
-Traps: grey text on a tinted card; a dark mode with pure black and
-pure white (halation); focus drawn only by colour.
+Traps: grey text on a tinted card; focus drawn only by colour.

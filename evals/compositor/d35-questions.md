@@ -91,7 +91,7 @@ black; a saturated sky tells the viewer the shot is false. File:
 ### CD214 (core)
 What must a matte hand-in say about hard frame ranges?
 
-Expected answer: Who held them: model, hand or held for check, with ranges.
+Expected answer: Who held them: model or held for check, with ranges.
 File: `library/h5/qamar-matte-and-clean.md`.
 
 ### CD215 (expert)
@@ -121,8 +121,8 @@ not guess. File: `playbooks/where-a-cut-out-runs.md`.
 ### CD219 (selection)
 Film just over budget, 30 held frames of hard edge. Pay or not?
 
-Expected answer: Hand roto the held frames, or cut only those; pay only if the
-estimate and the host's yes are in the pass. File:
+Expected answer: Cut the held frames or change the shot, no hand roto; pay
+only if the estimate and the host's yes are in the pass. File:
 `playbooks/where-a-cut-out-runs.md`.
 
 ### CD220 (core)

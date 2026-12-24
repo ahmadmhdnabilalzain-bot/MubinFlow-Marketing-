@@ -1103,7 +1103,7 @@
   },
   {
    "file": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "item": "- Gulf Arabic reply drafts, da",
+   "item": "- Arabic reply drafts, daily",
    "services": [
     "social-campaigns"
    ],
@@ -2495,6 +2495,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ty:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ua:",
    "services": [
     "lead"
@@ -2923,7 +2931,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
+   "why": "the lead's conduct or the repository (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -3066,7 +3074,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-campaign`",
    "services": [
     "seo-geo",
@@ -3384,7 +3392,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-in-listed-classes`",
    "services": [
     "social-campaigns"
@@ -3570,6 +3578,10 @@
   {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
   },
   {
    "match": "org/gate.json",
@@ -13130,6 +13142,66 @@
   },
   {
    "match": "docs/standards/knowledge-pack.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/depth-and-mate",
+    "rial.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/drawn-and-pape",
+    "r.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/flat-and-line.",
+    "md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/index.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/information.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/type-and-scree",
+    "n.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/sound-designer/playbooks/tie-sound-to-pictu",
+    "re.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/film-editor/playbooks/read-a-films-style.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/sound-designer/SKILL.md",
    "services": "all",
    "segment": "craft"
   }

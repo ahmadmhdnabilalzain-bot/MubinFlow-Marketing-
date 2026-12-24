@@ -27,7 +27,7 @@ own product pictures (their website or files: that is the real product,
    is the reference map for the steps below.
 2. Write the continuity sheet (one per film) with a block each for
    characters, products, places, wardrobe, light, lens and grade, every
-   block with its reference ids and, where trained, its identity id.
+   block with its reference ids.
    Done when no shot row names an entity the sheet lacks.
 3. Build references before any shot, in this order:
    - Characters: sheet and turnaround (front, three-quarter, profile,
@@ -79,7 +79,8 @@ own product pictures (their website or files: that is the real product,
 - Still first, then film from the approved still: every shot where the
   look must hold.
 - Chain by frames for two or three shots, then reset from a fresh still.
-- Trained identity: any character in more than one scene.
+- Accepted reference views on every shot: any character in more than
+  one scene (no listed model trains an identity).
 - Product pixels composited, never drawn.
 Near alternative: one long text-to-video take; fails on drift and
 cannot be repaired in the edit, so not for a film over a few beats.
@@ -100,8 +101,8 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
 - Every shot uses the best model for its kind: see
   [choose the model](choose-the-model.md). There is no cheap or draft
   model pass and no ladder of cheaper models.
-- Size: the film is made at the platform's delivery size. No 4K unless
-  the client's brief asks for it in writing; no upscale step by default.
+- Size: the film is made at the platform's delivery size, 1080p or
+  720p only; no 4K and no upscale past 1080p.
 
 ## Before the shot, and for each shot
 
@@ -253,7 +254,7 @@ a spotting list.
 
 ## Decision points
 
-- One character in a single shot only: skip training, use the sheet.
+- One character in a single shot only: use the sheet alone.
 - A model offers multi-shot in one pass: use it for coverage inside
   one scene, with the sheet bound to the subject; still draw the
   boundaries of the film yourself.
@@ -284,7 +285,7 @@ prompt ([method N6](../frameworks/prompt-method.md)).
 - A new hour, lens or palette inside a scene.
 - A long chain with no reset.
 - A label or logo redrawn by a model.
-- Training identity after the shots exist.
+- Making the reference views after the shots exist.
 
 ## Effort
 

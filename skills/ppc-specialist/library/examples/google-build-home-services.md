@@ -3,7 +3,7 @@
 Verified: 2026-12-13
 
 Fictional AC repair firm in Sharjah. Goal: phone calls from homes in
-Sharjah and Ajman. Budget AED 6,000 a month. A booked job is worth AED
+Sharjah and Ajman. Budget AED 6,100 a month. A booked job is worth AED
 350 gross; break-even cost per call AED 70; target AED 20.
 
 Destination: phone call (dispatch answers 07:00 to 22:00)
@@ -11,12 +11,14 @@ Destination: phone call (dispatch answers 07:00 to 22:00)
 Figures are invented for teaching, not benchmarks. Method:
 [Search build](../../playbooks/google-ads-build.md).
 
+The client chose Arabic and English for this order (5bf).
+
 ## Every setting chosen
 
 - Campaign: Search; schedule 07:00 to 22:00 only, since calls obey the
   schedule ([Google Search](../../playbooks/google-search.md)).
 - Location: presence in Sharjah and Ajman; strict service area [S48].
-- Budget: AED 200 a day; 200 >= 10 x 20 [judgment].
+- Budget: AED 200 a day (6,080 over 30.4 days); 200 >= 10 x 20 [judgment].
 - Conversions: calls over 60 seconds primary; booked jobs imported
   later with GCLID [S4261][S4273].
 - Bid: Maximise conversions, then Target CPA at the observed CPA once
@@ -29,7 +31,7 @@ Figures are invented for teaching, not benchmarks. Method:
 
 ```json
 { "platform": "google", "client": { "sector": "home_services" },
-  "budget": { "daily": 200, "targetCpa": 20, "monthly": 6000 },
+  "budget": { "daily": 200, "targetCpa": 20, "monthly": 6100 },
   "google": { "bid": "max_conversions",
     "matchTypes": ["phrase", "exact"] },
   "conversions": { "primaryCount": 1, "enhanced": true,
@@ -52,7 +54,7 @@ Target ROAS with no values.
 - One-second calls include wrong numbers.
 - Target ROAS without trusted values is an error [S4256].
 
-Cost to the client: AED 6,000 buys missed calls.
+Cost to the client: AED 6,100 buys missed calls.
 
 ## Traps in this case
 

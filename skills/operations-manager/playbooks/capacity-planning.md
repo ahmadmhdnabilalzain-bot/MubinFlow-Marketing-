@@ -113,8 +113,8 @@ grows and the wait has no upper limit.
    manager tells the client; operations never does. Do not wait for
    the next review.
 4. Then choose one option and cost it in days and AED: cut scope,
-   move work, or add capacity. Added work for a client is priced by a
-   the owner's fixed price (4ml); no discount. The Managing Director
+   move work, or add capacity. Added work for a client is priced at the
+   owner's fixed price (4ml); no discount. The Managing Director
    decides spend.
 5. Re-run the table after the change. Done when corrected load is at or
    under 80 per cent, or the residual red has a named decider.
@@ -138,7 +138,7 @@ per cent of capacity. The estimate alone (96 per cent) hid it.
   cost of AED 150 an hour, AED 3,750 a week, start in three working
   days after the Managing Director signs; review adds about 4 hours a
   week for the lead (15 per cent). Cutting scope costs nothing in AED
-  but needs a signed new order.
+  but needs the client's written agreement.
 
 
 ## Smoothing, worked weekly (never a period average)

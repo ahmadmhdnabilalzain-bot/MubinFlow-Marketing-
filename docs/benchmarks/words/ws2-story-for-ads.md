@@ -207,6 +207,8 @@ the product or the occasion.
 
 ## 8. What our packs lack
 
+These gaps are as found on the date above; read the pack before acting.
+
 Pack files read: `skills/creative-director/frameworks/`
 `story-structures.md`, `ownable-idea-and-hero-story.md`,
 `concept-routes.md`, `long-and-short.md`;

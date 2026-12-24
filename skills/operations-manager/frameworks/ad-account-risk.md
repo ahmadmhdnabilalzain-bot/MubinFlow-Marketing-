@@ -66,8 +66,8 @@ platform's current policy page before any appeal. Content rules live in the
    for 6 months cannot be reinstated, and unused prepaid balance may be
    forfeited where law allows [S23]. Do not let a Meta review sit
    unaddressed.
-8. While waiting, move work that does not need the account (organic,
-   email, search on other accounts) and plan the client message with
+8. While waiting, move work that does not need the account (organic
+   social, search on other accounts) and plan the client message with
    the account manager. Done when the client has a dated update.
 
 Google reinstates only in compelling circumstances such as a mistake

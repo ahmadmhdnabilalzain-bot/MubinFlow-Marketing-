@@ -1,5 +1,7 @@
 # Building a brand community
 
+> Advice only: not a service we sell. Do not offer it.
+
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Verified: 2026-12-11.

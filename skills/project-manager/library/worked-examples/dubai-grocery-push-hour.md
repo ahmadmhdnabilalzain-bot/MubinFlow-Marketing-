@@ -16,7 +16,7 @@ iftar), 22% 21:30 to 23:30, 9% 03:00 to 04:30 (suhoor), 3% 05:00 to
 - Push: A 15:30, B 21:30. The day before the main send, test on 8,000
   members: 4,000 each, read at 07:00 (opens, orders), then send the
   rest at the winner.
-- Email: A 14:30, B 22:00. Test on 5,000 each, read next morning.
+- Email: not offered (we run no email campaigns).
 - Paid start: A 14:00 (live before the pre-iftar peak), B 20:30.
   Test on two ad sets with equal spend for the first day.
 Done when the test is on the plan with its read time.

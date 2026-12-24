@@ -11,12 +11,10 @@ const msg = (r: { ok: boolean; refusals?: { message: string }[] }) =>
   (r.refusals ?? []).map((x) => x.message).join(" | ");
 
 describe("delivery size", () => {
-  it("refuses 4K unless asked, odd sides and odd fps", () => {
+  it("refuses 4K, odd sides and odd fps", () => {
     expect(checkSize(base)).toEqual([]);
     expect(checkSize({ ...base, width: 3840, height: 2160 })).toHaveLength(1);
-    expect(checkSize({ ...base, width: 3840, height: 2160,
-      allow4k: true })).toEqual([]);
-    expect(checkSize({ ...base, width: 1081 })).toHaveLength(1);
+    expect(checkSize({ ...base, width: 1079 })).toHaveLength(1);
     expect(checkSize({ ...base, fps: 7 })).toHaveLength(1);
   });
 });
@@ -35,6 +33,9 @@ describe("the turntable", () => {
       picture: "b" }).ok).toBe(false);
     const p = turntableJob({ ...base, seconds: 8, picture: "b" });
     expect(msg(p as never)).toMatch(/height/);
+    const lathed = turntableJob({ ...base, seconds: 8, picture: "b",
+      heightM: 0.2 });
+    expect(msg(lathed as never)).toMatch(/never drawn in code/);
   });
   it("refuses a fast spin", () => {
     expect(turntableJob({ ...base, seconds: 3, model: "a" }).ok).toBe(false);
@@ -43,10 +44,10 @@ describe("the turntable", () => {
 
 describe("the gem shot", () => {
   const g = { ...base, seconds: 6 };
-  it("keeps the stone count in the job", () => {
+  it("is refused: the band and stones are drawn from shapes", () => {
     const r = gemsJob({ ...g, stones: 7 });
-    if (!r.ok) throw new Error(msg(r));
-    expect((r.job as { stones: number }).stones).toBe(7);
+    expect(r.ok).toBe(false);
+    expect(msg(r as never)).toMatch(/never drawn in code/);
   });
   it("refuses a count that cannot sit on the arc", () => {
     expect(gapInRadii(7, 150, 0.0011)).toBeGreaterThan(2.15);
@@ -58,18 +59,21 @@ describe("the gem shot", () => {
     expect(gemsJob({ ...g, stones: 0 }).ok).toBe(false);
     expect(gemsJob({ ...g, stones: 6.5 }).ok).toBe(false);
   });
-  it("says so when Blender is missing", async () => {
+  it("is refused before Blender is ever asked for", async () => {
     const r = await renderGems({ ...g, stones: 5 }, "/tmp/x-none",
       "/nonexistent/python");
-    expect(r.ok).toBe(false);
+    expect(msg(r as never)).toMatch(/never drawn in code/);
   });
 });
 
 describe("the tower reveal", () => {
   it("needs an Arabic title picture and a sane sun", () => {
     expect(towerJob({ ...base, seconds: 12 }).ok).toBe(false);
-    const ok = towerJob({ ...base, seconds: 12, titlePng: "/t.png" });
+    const ok = towerJob({ ...base, seconds: 12, titlePng: "/t.png",
+      model: "/dev.glb" });
     expect(ok.ok).toBe(true);
+    const drawn = towerJob({ ...base, seconds: 12, titlePng: "/t.png" });
+    expect(msg(drawn as never)).toMatch(/never drawn in code/);
     expect(towerJob({ ...base, seconds: 12, titlePng: "t",
       sunElevationDeg: 120 }).ok).toBe(false);
   });
@@ -79,4 +83,12 @@ describe("the tower reveal", () => {
     expect(r).toMatchObject({ ok: false, refusals: [{ where: "title",
       message: "the title has no Arabic letter" }] });
   });
+});
+
+it("shows a supplied jewel in macro and never a built one", () => {
+  const size = { width: 1080, height: 1920, fps: 25, out: "o",
+    report: "r", seconds: 8, stones: 5 };
+  const own = gemsJob({ ...size, model: "ring.glb" });
+  expect(own.ok && (own.job as { model: string }).model).toBe("ring.glb");
+  expect(gemsJob(size).ok).toBe(false);
 });

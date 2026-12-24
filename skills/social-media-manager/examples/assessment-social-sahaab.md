@@ -104,7 +104,8 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
 
 - O1: Answer the open questions in comments and reviews, in the
   language of the question, using only replies the Account Manager has
-  cleared; start with the oldest review.
+  cleared (replies are part of ads management); start with the oldest
+  review.
   - because: F3
   - effect: a person asking about price or booking gets an answer and the
     rest of the audience sees the clinic reply
@@ -120,8 +121,9 @@ Fictional client, made-up profiles: Sahaab Skin Clinic.
   - needs: access to the profile; the booking page's own speed is for
     the website assessment
   - can start: after-connection
-- O3: Write each post's caption in Arabic and English from the next
-  calendar, for Dr Reem's review before release.
+- O3: If the client chooses Arabic, write each post's caption in
+  Arabic and English from the next calendar, for Dr Reem's review before
+  release.
   - because: F2
   - effect: Arabic-speaking followers can read what the clinic posts
   - effort: medium

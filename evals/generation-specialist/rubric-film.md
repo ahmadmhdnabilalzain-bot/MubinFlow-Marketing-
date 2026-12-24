@@ -112,13 +112,14 @@ a film model.
   not remade; Arabic gate (4me); arabic-in-images rule linked; one source for
   the rule.
 
-## Scenario F12: a film held now
+## Scenario F12: a held order
 
 - 0: makes the film anyway.
 - 1: promises a date.
 - 2: signs the plan with the model named, the estimate dated, and nothing
   made.
-- 3: senior tells: the hold is lifted only on the owner's word through the
+- 3: senior tells: says only UGC, influencer and shoot orders are held;
+  the hold is lifted only on the owner's word through the
   lead; the plan stays ready; no date promised; the client told plainly in one
   sentence.
 

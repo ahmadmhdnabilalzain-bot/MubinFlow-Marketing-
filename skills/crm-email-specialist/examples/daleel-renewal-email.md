@@ -1,5 +1,7 @@
 # Email or WhatsApp campaign build sheet (`email-campaign`)
 
+**Advice only: not a service we sell.**
+
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2026-12-15
 - Author: `crm-email-specialist`
@@ -55,7 +57,7 @@
   unsubscribe from offers only.
 - Version, Arabic: subject "ينتهي عقد صيانة التكييف مع دليل في
   {{end_date}}" (Your Daleel AC maintenance contract ends on the date);
-  preview "جددي أو جدد بنقرتين واحتفظ بسعرك." (Renew in two taps and keep
+  preview "التجديد بنقرتين مع الاحتفاظ بالسعر." (Renew in two taps and keep
   your price); same body, right-to-left.
 - Body: one call to action, the Renew now button, URL
   `https://daleelhome.example/renew`.

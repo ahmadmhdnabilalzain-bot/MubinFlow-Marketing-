@@ -1,5 +1,7 @@
 # Playbook: source, brief and manage UGC and creators
 
+> Advice only: not a service we sell. Do not offer it.
+
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 > Held (4so): UGC, photo and video are held. A creator brief is not
@@ -53,10 +55,10 @@ talks about the brand ([social-listening](../../social-listening/SKILL.md)).
    date, review step, usage rights, payment terms. Done when the Arabic
    Editor has read any Arabic. [judgment]
 5. Contract in writing: usage rights (where, how long, paid use),
-   exclusivity, edits, takedown, payment date. A person on the
-   agency or client side signs; the signature is theirs, and you
-   never promise money or rights.
-6. Manage: acknowledge in 4 hours in duty hours, send the product or
+   exclusivity, edits, takedown, payment date. The client signs;
+   the signature is theirs, and you never promise money or rights.
+6. Manage: acknowledge at any hour (a client's own person: 4 duty
+   hours), send the product or
    access, track delivery, read the draft against the brief with the
    [reply before sending](../checklists/reply-before-sending.md) eye
    for claims, send changes in one round, approve by name. Done when

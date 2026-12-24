@@ -42,8 +42,10 @@ handed to the performance lead and the PPC specialist. The files used:
 8. Run the [tracking audit](../checklists/tracking-audit.md) with five
    live test conversions. Done when each item passes or is waived with a
    date.
-9. Authenticate the sending domain if email or forms send (SPF, DKIM,
-   DMARC) and run the DNS script. Done when the headers read pass.
+9. Where the client's forms or own mail send from their domain, give the
+   client the SPF, DKIM and DMARC records (type, host, value); the client or
+   their administrator adds them, we never edit DNS. Check with the DNS
+   script. Done when the headers read pass.
    For SPF, run the envelope domain test in
    [domain and email](../frameworks/setup-domain-email.md) section 3
    for every sender (the Return-Path domain decides who goes in the
@@ -103,8 +105,8 @@ former agency's analyst and the add succeeds.
 - Lead-gen service business with a CRM: Tag Manager, enhanced
   conversions on, offline upload route planned at set-up so the first
   lead already carries the click ID; the WhatsApp number is tracked.
-- Clinic or school with enquiry volume: platform WhatsApp through a
-  vendor, server events considered, and sensitive pages kept out of
+- Clinic or school with enquiry volume: WhatsApp clicks tracked,
+  server events considered, and sensitive pages kept out of
   LinkedIn and unconsented tags.
 - App client: stores first, the mobile measurement partner second,
   ads after.

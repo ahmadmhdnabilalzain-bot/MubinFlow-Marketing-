@@ -21,7 +21,7 @@ Starting point (all [judgment]):
 - **Length**: 30 to 45 minutes online, 90 minutes in person. Questions
   collected a week ahead, so the hour is not spent waiting.
 - **Time**: evenings suit working members; during Ramadan, after iftar
-  or late; avoid Friday prayer and the hour around each prayer. Check
+  or late; keep Friday 12:30 to 14:00 clear. Check
   the live date in [calendar](../../../uae-market/calendar-moving.md).
 - **Run sheet**: host (brand), moderator (a different person), guest,
   timekeeper, a rule for off-topic questions, a fallback if the guest

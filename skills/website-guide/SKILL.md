@@ -23,6 +23,9 @@ bar whole, and the master-guide sections that match the job.
 
 ## What is here
 
+- [The owner's guide](owner-guide.md) and its
+  [part 2](owner-guide-2.md): every website ask still in force, newest
+  answer only, by ledger entry. Read it first.
 - [The never list, part 1: layout, surface, imagery](anti-patterns.md)
   and [part 2: motion, copy, tech](anti-patterns-2.md). Item ids (L1,
   S1, I1, M1, C1, T1) are quoted in work and reports. A page that

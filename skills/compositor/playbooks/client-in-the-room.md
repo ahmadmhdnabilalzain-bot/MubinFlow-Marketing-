@@ -1,5 +1,9 @@
 # Playbook: client in the room (review at the desk)
 
+> Advice only: not a service we sell.
+> We hold no meeting, call or live review with a client; written
+> updates go in the app and email. Kept to read a client's note.
+
 Verified: 2026-12-10
 
 ## Trigger

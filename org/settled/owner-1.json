@@ -1,0 +1,973 @@
+{
+ "topic": "owner",
+ "part": 1,
+ "source": "LEDGER.md, all entries 1a to 5az",
+ "read": "2026-12-23",
+ "conflicts": [
+  {
+   "n": 1,
+   "question": "How many pieces are in each social package?",
+   "answer": [
+    "Package 1: 16 a month. Package 2: 30 (6 static, 8 carousel, 16",
+    "video; 8 motion and 8 cinematic unless the client picks)."
+   ],
+   "condition": [
+    "Client orders. The owner's test orders (4yu, 4yy) have their",
+    "own."
+   ],
+   "authority": "LEDGER 4wn",
+   "date": "2026-12-21",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1178",
+     "says": "weekly: 4 or 7 pieces",
+     "becomes": "16 and 30 a month"
+    },
+    {
+     "where": "org/ledger-scope.json:1569",
+     "says": "package 1 four a week, package 2 seven",
+     "becomes": "same"
+    },
+    {
+     "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:19",
+     "says": "4 or 7 pieces a week",
+     "becomes": "16 or 30 a month"
+    },
+    {
+     "where": "skills/social-media-manager/playbooks/monthly-calendar.md:6",
+     "says": "4 or 7 pieces a week",
+     "becomes": "16 or 30 a month"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "question": "Which models may make pictures?",
+   "answer": [
+    "Nano Banana 3, Flux 3.1 and Muse Image 2, chosen by kind of",
+    "picture; Nano Banana 3 where parts are lifted out (websites)."
+   ],
+   "condition": "Films stay Muse Video 2 and Happy Wan.",
+   "authority": "LEDGER 4zm",
+   "date": "2026-12-22",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1657",
+     "says": "only Nano Banana 3",
+     "becomes": "the three models"
+    },
+    {
+     "where": "skills/media-generation/choosing-models.md:31",
+     "says": "no other picture model",
+     "becomes": "three models"
+    },
+    {
+     "where": "skills/web-developer/library/craft/licence-traps.md:14",
+     "says": "Nano Banana 3 only",
+     "becomes": "three; NB3 for layers"
+    },
+    {
+     "where": "tools/lib/pool-audit-owner.mjs:19",
+     "says": "probe words: pictures only by Nano Banana 3",
+     "becomes": "name 4zm"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "question": "May the client change the concept after picking it?",
+   "answer": [
+    "Website: no 5-minute lock; concepts stay on the client's page",
+    "and the client has the day; build starts on selection."
+   ],
+   "condition": [
+    "4yc speaks of website orders; the logo order keeps 4rn until",
+    "the owner says."
+   ],
+   "authority": "LEDGER 4yc",
+   "date": "2026-12-21",
+   "owner_to_decide": [
+    "Does the no-lock rule also apply to logo picks? Recommend yes",
+    "(4xm: every non-social step runs at once)."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1470",
+     "says": "change for 5 minutes, then lock",
+     "becomes": "4yc for websites"
+    },
+    {
+     "where": "skills/web-developer/owner-terms.md:28",
+     "says": [
+      "website concept locked after 5 minutes (all packs' owner",
+      "terms)"
+     ],
+     "becomes": "4yc wording"
+    },
+    {
+     "where": "tools/lib/build-role.mjs:280",
+     "says": "source of those owner terms",
+     "becomes": "change here, regenerate"
+    },
+    {
+     "where": [
+      "skills/creative-director/frameworks/handling-client-notes.md:169"
+     ],
+     "says": "locked 5 minutes after the pick",
+     "becomes": "4yc"
+    },
+    {
+     "where": "packages/worker-service/src/logo-order.ts:89",
+     "says": "logo pick locks after 5 minutes",
+     "becomes": "keep, or ask owner"
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "question": "Which prices may be quoted or shown?",
+   "answer": [
+    "Only the social packages (AED 5,000 and 8,000). Every other",
+    "price is held until real cost per order is measured."
+   ],
+   "condition": "Figures kept inside costing work are not quotes.",
+   "authority": "LEDGER 4ro, 4qq, 4vf",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1198",
+     "says": "logo package AED 1,500",
+     "becomes": "no figure"
+    },
+    {
+     "where": "org/ledger-scope.json:1202",
+     "says": "one package at AED 1,500",
+     "becomes": "no figure"
+    },
+    {
+     "where": "org/ledger-scope.json:1190",
+     "says": "paid ads AED 3,000 a month",
+     "becomes": "no figure"
+    },
+    {
+     "where": "org/ledger-scope.json:1194",
+     "says": "AED 3,000 a month",
+     "becomes": "no figure"
+    },
+    {
+     "where": "org/ledger-scope.json:1210",
+     "says": "extra card name AED 10",
+     "becomes": "priced extra, no figure"
+    },
+    {
+     "where": "org/ledger-scope.json:1047",
+     "says": "show every option with its total price",
+     "becomes": "only where a price is set"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "question": "What is charged for a shoot, and can one be ordered?",
+   "answer": [
+    "No shoot can be ordered until enough talent is registered.",
+    "When it can: the shooter's price plus 20 per cent."
+   ],
+   "condition": "Talent sign-up is open at launch.",
+   "authority": "LEDGER 4wc, 4gc, 4hp, 4ml",
+   "date": "2026-12-21",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1133",
+     "says": "offer a shoot; charge as stated, not x5",
+     "becomes": "no offer until talent; price plus 20 per cent"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "question": "Is any client money ever returned on UGC?",
+   "answer": [
+    "The client's held payment is reversed when no creator's work",
+    "is approved; nothing delivered is refunded."
+   ],
+   "condition": "UGC only; not at launch (4wc).",
+   "authority": "LEDGER 4nq over 4gb; 4no",
+   "date": "2026-12-17",
+   "owner_to_decide": [
+    "Confirm the 3-day full refund (4gb) still stands as the one",
+    "exception. Recommend yes, as a reversal."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1363",
+     "says": "no credits or refunds on any service",
+     "becomes": "add UGC case"
+    },
+    {
+     "where": "org/ledger-scope.json:1141",
+     "says": "no reply in 3 days: refund in full",
+     "becomes": "say reversal"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "question": "Does a client's silence count as approval?",
+   "answer": [
+    "Content piece: 48 hours after its preview email. Video script:",
+    "2 UAE working days. Brief, website, logo, payment: never",
+    "(after 7 days the client is asked what is wrong)."
+   ],
+   "condition": "By kind of thing approved.",
+   "authority": "LEDGER 4ry, 4xa, 4rm, 4xj",
+   "date": "2026-12-21",
+   "owner_to_decide": [
+    "Packs add: silence never approves for a regulated client. That",
+    "is a lead reading, not your words. Recommend keep. Also:",
+    "should the 48 hours skip weekends like scripts do?"
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1121",
+     "says": "silence on a preview is approval (all services)",
+     "becomes": "the answer by kind"
+    },
+    {
+     "where": "org/ledger-scope.json:1499",
+     "says": "no regulated-client exception",
+     "becomes": "see decision"
+    },
+    {
+     "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:71",
+     "says": "never for a regulated client",
+     "becomes": "keep"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "question": "When is Arabic made?",
+   "answer": [
+    "When the client chose it for the order; language is always asked",
+    "(5bf). Unchecked Arabic is not shown."
+   ],
+   "condition": "Every service.",
+   "authority": "LEDGER 5bf, 4wa",
+   "date": "2026-12-22",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1038",
+     "says": "Arabic when client pages carry it or box ticked",
+     "becomes": "4rs for websites, 4yz for social"
+    },
+    {
+     "where": "packages/package-plan/src/plan.ts:30",
+     "says": "ground for Arabic from 4bm",
+     "becomes": "only the brief asking"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "question": "What may the intake agent ask?",
+   "answer": [
+    "Whatever this business needs, in open conversation; always the",
+    "buyer, what they use today and why the client is different."
+   ],
+   "condition": "Tick boxes remain for the set choices.",
+   "authority": "LEDGER 4um, 4lq, 4ze",
+   "date": "2026-12-22",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1054",
+     "says": "ask only the five set questions",
+     "becomes": "remove 'only'"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "question": "Who are a client's rivals?",
+   "answer": [
+    "The biggest companies worldwide in the same kind of service;",
+    "weak sites dropped; studied, never copied or named."
+   ],
+   "condition": "Ruled for websites; social not said.",
+   "authority": "LEDGER 4yj, 4yk",
+   "date": "2026-12-21",
+   "owner_to_decide": [
+    "For social content too, worldwide leaders, or the five in the",
+    "city? Recommend both: world for craft, city for market (5ak,",
+    "4fq)."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1034",
+     "says": "five leaders of the field in the city",
+     "becomes": "4yj"
+    },
+    {
+     "where": [
+      "packages/marketing/src/marketing/services/toolhost-leaders.ts:2"
+     ],
+     "says": "dossier built on the five city leaders",
+     "becomes": "4yj for websites"
+    },
+    {
+     "where": "skills/trend-analyst/playbooks/read-named-accounts.md:11",
+     "says": "five leaders",
+     "becomes": "say which list"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "question": "May a website client choose a static site?",
+   "answer": [
+    "A simple, booking or shop site may be light. A brand site carries",
+    "live 3D, film or 3D made in advance (5bb)."
+   ],
+   "condition": "",
+   "authority": "LEDGER 4lo against 4in, 4jb, 5af",
+   "date": "2026-12-23",
+   "owner_to_decide": [
+    "4lo (16 Dec): client chooses static, 3D or animated. 5af (23",
+    "Dec): 3D worlds are the least. Recommend: drop 'static'; offer",
+    "lighter or richer motion, both above the bar."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1238",
+     "says": "make the 3D scene the page",
+     "becomes": "after decision"
+    },
+    {
+     "where": "org/ledger-scope.json:1218",
+     "says": "real 3D, advanced animation",
+     "becomes": "after decision"
+    },
+    {
+     "where": "skills/account-manager/templates/website-motion-choice.md:3",
+     "says": "client's choice is binding",
+     "becomes": "after decision"
+    },
+    {
+     "where": "org/option-sites.json:99",
+     "says": "asks the choice",
+     "becomes": "after decision"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "question": "When does the client pay?",
+   "answer": "In full once intake is complete, before any concept.",
+   "condition": "",
+   "authority": "LEDGER 4re, 4qs",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "where": "skills/account-manager/templates/website-motion-choice.md:4",
+     "says": "choice asked before the order is paid",
+     "becomes": "after payment"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "question": "May 'AI' be said on a site?",
+   "answer": [
+    "MubinFlow's site: smart first; AI only in context, never the",
+    "emphasis. Product pages may say AI for integrations."
+   ],
+   "condition": "Own site. Client sites not ruled.",
+   "authority": "LEDGER 4yb, 4to, 4kl",
+   "date": "2026-12-21",
+   "owner_to_decide": [
+    "Does 'say smart, not AI' bind client websites too? Recommend",
+    "no: it was said about your own site."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1279",
+     "says": "every client site: avoid the word AI",
+     "becomes": "limit to ours"
+    },
+    {
+     "where": "org/ledger-scope.json:1555",
+     "says": "say AI only for integrations",
+     "becomes": "4yb wording"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "question": "How are website concepts prepared?",
+   "answer": [
+    "Card path: one sheet, short cards, blind ranking, five kept;",
+    "previews by Nano Banana; full concept and review on the pick",
+    "only."
+   ],
+   "condition": "Ruled to be built and proved on mubinflow.ae first.",
+   "authority": "LEDGER 4yg, 4yh",
+   "date": "2026-12-21",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1310",
+     "says": "every council member drafts",
+     "becomes": "card path when proved"
+    },
+    {
+     "where": "org/ledger-scope.json:1298",
+     "says": "prepare over five until five pass review",
+     "becomes": "same"
+    },
+    {
+     "where": "org/ledger-scope.json:1287",
+     "says": "five concepts as five pictures",
+     "becomes": "same"
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "question": "Which exceptions to matching every rival feature stand?",
+   "answer": [
+    "Domains and hosting, outside UAE, UGC and shoots until talent,",
+    "plus self-serve logo tools, edit-in-app, studio meetings,",
+    "naming, strategy, packaging, digital cards, human calls, 4K",
+    "for now."
+   ],
+   "condition": "",
+   "authority": "LEDGER 4so, 4wb, 4wd, 4wy, 4wz, 4ue, 4vz",
+   "date": "2026-12-21",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1523",
+     "says": "no exception but domains, hosting, outside UAE",
+     "becomes": "full list; 4wy and 4wz have no card"
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "question": "Is the sector list fixed at 22?",
+   "answer": [
+    "No: open; a new sector is added when a client's words fit",
+    "none."
+   ],
+   "condition": "",
+   "authority": "LEDGER 4pi",
+   "date": "2026-12-18",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:2025",
+     "says": "a required field, one of the 22",
+     "becomes": "drop 'one of the 22'"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "question": "How long is a website headline?",
+   "answer": [
+    "As long as it takes to say what the company does and why it",
+    "leads; no word count refuses it."
+   ],
+   "condition": "2 to 4 words stays an aim at most (4za).",
+   "authority": "LEDGER 4qm, 4za, 4zc",
+   "date": "2026-12-22",
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1246",
+     "says": "2-4 word headlines",
+     "becomes": "aim, never a limit"
+    },
+    {
+     "where": "skills/website-guide/master-guide-3.md:12",
+     "says": "headlines of 2 to 4 words",
+     "becomes": "aim"
+    },
+    {
+     "where": "skills/web-developer/frameworks/ux-writing-and-content.md:43",
+     "says": "content limit per component",
+     "becomes": "aim"
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "question": "May GSAP be used?",
+   "answer": "No, on any site.",
+   "condition": "",
+   "authority": "LEDGER 4ep, 4iz",
+   "date": "2026-12-14",
+   "places": [
+    {
+     "where": "skills/web-developer/frameworks/premium-brand-sites.md:39",
+     "says": "allowed where the client holds the licence",
+     "becomes": "not used"
+    },
+    {
+     "where": "skills/web-developer/frameworks/premium-brand-sites.md:36",
+     "says": "GSAP or an open equal",
+     "becomes": "open stack only"
+    }
+   ]
+  },
+  {
+   "n": 19,
+   "question": "How many new frames a second?",
+   "answer": "30 to 60 for all animation; 24 for a cinematic film.",
+   "condition": [
+    "A held 'on twos' style shows 12 new frames a second and breaks",
+    "it."
+   ],
+   "authority": "LEDGER 5ai",
+   "date": "2026-12-23",
+   "owner_to_decide": [
+    "Is a hand-drawn 'on twos' cartoon look allowed? Recommend yes",
+    "as a style the client asks for by name."
+   ],
+   "places": [
+    {
+     "where": "skills/motion-design/character-and-rigs.md:28",
+     "says": "12 drawings a second",
+     "becomes": "owner to decide"
+    }
+   ]
+  },
+  {
+   "n": 20,
+   "question": "Is spend capped per order?",
+   "answer": "No money limit stops work before launch; each call is logged.",
+   "condition": "After launch: not ruled.",
+   "authority": "LEDGER 4ys, 4zz",
+   "date": "2026-12-23",
+   "owner_to_decide": [
+    "After launch, is a per-order spend stop wanted for films?",
+    "Recommend show and flag, no stop."
+   ],
+   "places": [
+    {
+     "where": "org/ledger-scope.json:1677",
+     "says": "spend stays capped per order",
+     "becomes": "shown, not capped"
+    }
+   ]
+  },
+  {
+   "n": 21,
+   "question": "Are the all-in-one packages still sold?",
+   "answer": "No. Five services only (4rw, 4vi).",
+   "condition": "",
+   "authority": "LEDGER 4gq against 4rw, 4vi, 4nr",
+   "date": "2026-12-20",
+   "owner_to_decide": [
+    "Sell 'All in one' and 'All in one plus full rework' at launch?",
+    "Recommend: not at launch (prices held)."
+   ],
+   "places": [
+    {
+     "where": "skills/client-onboarding/frameworks/scope-and-rounds.md:23",
+     "says": "all in one, and plus full rework",
+     "becomes": "after decision"
+    },
+    {
+     "where": [
+      "skills/account-manager/playbooks/standalone-service-orders.md:11"
+     ],
+     "says": "both offered",
+     "becomes": "after decision"
+    }
+   ]
+  },
+  {
+   "n": 22,
+   "question": "Where is a client site hosted?",
+   "answer": "Never by us; zip and set-up guides only; no domain sales.",
+   "condition": "",
+   "authority": "LEDGER 4qt, 4rz",
+   "date": "2026-12-20",
+   "note": [
+    "Replaces 4hs, 4ho (AED 500 hosting), 4dy, 4mb's access grant.",
+    "4hs, 4ho and 4dy are still in LEDGER.md (4uh says remove)."
+   ],
+   "places": []
+  }
+ ],
+ "how_to_read_entries": [
+  "Rows: id, date, first quoted words, services whose door",
+  "carries its card ('all', letters W L S G C U, '-' none),",
+  "number of pack or code files citing the id, one of them, check",
+  "from org/ledger-map (test, part, text, none, n/a). A '(no",
+  "quote)' row has no quoted words in the ledger. A file count of",
+  "0 does not prove the rule is absent: it may stand there",
+  "without its id."
+ ],
+ "totals": {
+  "entries": 713,
+  "with_card": 180,
+  "lead_only_no_card": 533,
+  "check_test": 566,
+  "check_part": 59,
+  "check_text": 8,
+  "check_none": 9,
+  "check_na": 71
+ },
+ "lost_from_doors": {
+  "meaning": [
+   "Rules about client work with no card in any service door, so",
+   "no call is handed them as an owner rule. Picked by hand from",
+   "the lead-scoped entries. Every entry from 4wj to 5az is in",
+   "this state for lack of a card."
+  ],
+  "client_work_without_card": [
+   "4da",
+   "4db",
+   "4dk",
+   "4dt",
+   "4dw",
+   "4en",
+   "4eo",
+   "4gj",
+   "4gm",
+   "4gq",
+   "4he",
+   "4hf",
+   "4hj",
+   "4hm",
+   "4ho",
+   "4hs",
+   "4iq",
+   "4ne",
+   "4np",
+   "4oi",
+   "4on",
+   "4or",
+   "4os",
+   "4ot",
+   "4ou",
+   "4ox",
+   "4oy",
+   "4oz",
+   "4pe",
+   "4pf",
+   "4py",
+   "4qs",
+   "4qu",
+   "4qv",
+   "4qw",
+   "4qx",
+   "4sa",
+   "4sc",
+   "4se",
+   "4sg",
+   "4si",
+   "4sr",
+   "4ss",
+   "4sz",
+   "4tn",
+   "4ts",
+   "4tt",
+   "4ty",
+   "4tz",
+   "4ud",
+   "4wk",
+   "4wl",
+   "4wm",
+   "4wn",
+   "4xa",
+   "4xb",
+   "4xm",
+   "4xr",
+   "4xs",
+   "4xt",
+   "4yc",
+   "4yg",
+   "4yh",
+   "4yj",
+   "4yk",
+   "4yn",
+   "4yz",
+   "4za",
+   "4zb",
+   "4zd",
+   "4ze",
+   "4zf",
+   "4zg",
+   "4zh",
+   "4zi",
+   "4zj",
+   "4zk",
+   "4zl",
+   "4zm",
+   "4zn",
+   "4zo",
+   "4zp",
+   "4zq",
+   "4zt",
+   "5ac",
+   "5ad",
+   "5af",
+   "5ag",
+   "5ah",
+   "5ai",
+   "5aj",
+   "5ar",
+   "5as",
+   "5at",
+   "5au",
+   "5av",
+   "5aw",
+   "5ax",
+   "5ay"
+  ],
+  "of_these_not_held_by_a_test": [
+   "4qv",
+   "4sa",
+   "4sc",
+   "4sr",
+   "4yk",
+   "4zt",
+   "5ac",
+   "5af",
+   "5ag",
+   "5ah",
+   "5ai",
+   "5aj",
+   "5ar",
+   "5as",
+   "5at",
+   "5au",
+   "5av",
+   "5aw",
+   "5ax",
+   "5ay"
+  ],
+  "of_these_cited_by_no_pack_or_code": [
+   "4eo",
+   "4hf",
+   "4ot",
+   "4pe",
+   "4sa",
+   "4sc",
+   "4sr",
+   "4zk",
+   "4zp",
+   "5ac",
+   "5af",
+   "5ag",
+   "5ah",
+   "5ai",
+   "5ar",
+   "5as",
+   "5at",
+   "5au",
+   "5av",
+   "5aw",
+   "5ax",
+   "5ay"
+  ]
+ },
+ "shared_by_the_owner": [
+  {
+   "what": "Module direction document",
+   "ledger": "1b",
+   "state": "used",
+   "where": "docs/direction/2026-12-06-owner-direction.md"
+  },
+  {
+   "what": "31-section media creator blueprint",
+   "ledger": "4x",
+   "state": "used",
+   "where": "docs/direction/2026-12-06-owner-direction-27-blueprint.md"
+  },
+  {
+   "what": "Three senior capability files",
+   "ledger": "4cc",
+   "state": "filed as the minimum",
+   "where": "docs/direction/2026-12-10-owner-direction-58.md"
+  },
+  {
+   "what": "25 Instagram reference accounts",
+   "ledger": "4cp",
+   "state": "used",
+   "where": "skills/taste/benchmark.md"
+  },
+  {
+   "what": "Courses collected online",
+   "ledger": "4dd",
+   "state": "named in 4dd; use not traced here",
+   "where": "-"
+  },
+  {
+   "what": "19 GitHub links (video, image and film tools)",
+   "ledger": "4dp",
+   "state": "studied; those models are now off the allowed list",
+   "where": "-"
+  },
+  {
+   "what": "Designrush business cards",
+   "ledger": "4ed",
+   "state": "used",
+   "where": "skills/business-kit-designer/sources.md"
+  },
+  {
+   "what": "Envato brochure gallery",
+   "ledger": "4ee",
+   "state": "kept as inspiration; subscription left out (4eh)",
+   "where": "skills/business-kit-designer/frameworks/brochure-library.md"
+  },
+  {
+   "what": "Behance, Magnific, BrandPacks, Dribbble",
+   "ledger": "4ef",
+   "state": "used",
+   "where": "skills/taste/library/profiles/index.md"
+  },
+  {
+   "what": "Six 3D website galleries",
+   "ledger": "4el",
+   "state": "used",
+   "where": "skills/taste/library/websites/index.md"
+  },
+  {
+   "what": "Twenty award websites",
+   "ledger": "4dw",
+   "state": "used in motion and web packs",
+   "where": "-"
+  },
+  {
+   "what": "Eleken and Lapa showcases",
+   "ledger": "4iq",
+   "state": "used",
+   "where": "skills/website-guide/minimum-bar.md"
+  },
+  {
+   "what": "Master web guide and its four added parts",
+   "ledger": "4jg, 4jh",
+   "state": "used",
+   "where": "skills/website-guide/SKILL.md"
+  },
+  {
+   "what": "Website designer manual v2.0",
+   "ledger": "4jn",
+   "state": "used (without GSAP)",
+   "where": "org/rules-register.json"
+  },
+  {
+   "what": "47 floor websites",
+   "ledger": "4mg",
+   "state": "used as the floor",
+   "where": "-"
+  },
+  {
+   "what": "horizonx.so and its beat-it blueprint",
+   "ledger": "4ng, 4nl",
+   "state": "used",
+   "where": "docs/direction/horizonx-blueprint.md"
+  },
+  {
+   "what": "Autonomous AI Company build plan",
+   "ledger": "4nn",
+   "state": "partly (debt row)",
+   "where": "docs/direction/master-build-plan.md"
+  },
+  {
+   "what": "shadcn/ui and Aceternity UI",
+   "ledger": "4ni",
+   "state": "used",
+   "where": "skills/web-developer/library/w1/shadcn-base-layer.md"
+  },
+  {
+   "what": "Rival lists: SEO, logo, social",
+   "ledger": "4nj, 4nk, 4nm",
+   "state": "filed; capability rows partly open",
+   "where": "org/seo-rivals.json"
+  },
+  {
+   "what": "Reference films: GPT Astra, Solace Agent Mesh",
+   "ledger": "4ov, 4ow",
+   "state": "used as video floor",
+   "where": "org/reference-floor.json"
+  },
+  {
+   "what": "Ban lists: UI, artwork, 200, logo, cards, SEO",
+   "ledger": "4sd-4sh, 4ta-4tc",
+   "state": "used",
+   "where": "docs/standards/ui-bans.md"
+  },
+  {
+   "what": "Two app mock-ups",
+   "ledger": "4sc",
+   "state": "not met; no check (debt)",
+   "where": "-"
+  },
+  {
+   "what": "200-point website checklist",
+   "ledger": "4xn",
+   "state": "graded; gaps kept private",
+   "where": "docs/briefs/attachments/web-200.md"
+  },
+  {
+   "what": "Insurance Broker Edition PDF",
+   "ledger": "4xk, 4zp",
+   "state": "used, own words",
+   "where": "docs/briefs/site-v3-client/insurance-brokers.md"
+  },
+  {
+   "what": "Video of a woman talking in a car",
+   "ledger": "4zj",
+   "state": [
+    "bar is in the ledger; link not in any pack; judge code cites",
+    "the rule"
+   ],
+   "where": "-"
+  },
+  {
+   "what": "Film and motion-graphics guide",
+   "ledger": "5ax",
+   "state": "filed; no pack or code points to it yet",
+   "where": "docs/briefs/attachments/owner-film-guide.md"
+  },
+  {
+   "what": "54 sector websites (53 after 5ao)",
+   "ledger": "5af, 5ao",
+   "state": "study under way",
+   "where": "org/sector-bar.json"
+  },
+  {
+   "what": "13 video repositories",
+   "ledger": "5ap",
+   "state": "3 to take in; not yet found in packs",
+   "where": "-"
+  },
+  {
+   "what": "21 films in Dropbox",
+   "ledger": "5ar, 5as",
+   "state": "bar only; audit of one film pending; no pack yet",
+   "where": "-"
+  }
+ ],
+ "entry_parts": [
+  {"file":"org/settled/owner-1/entries-01.json","from":"1a","to":"4r"},
+  {"file":"org/settled/owner-1/entries-02.json","from":"4s","to":"4bj"},
+  {"file":"org/settled/owner-1/entries-03.json","from":"4bk","to":"4cz"},
+  {"file":"org/settled/owner-1/entries-04.json","from":"4da","to":"4eq"},
+  {"file":"org/settled/owner-1/entries-05.json","from":"4er","to":"4gj"},
+  {"file":"org/settled/owner-1/entries-06.json","from":"4gk","to":"4ic"},
+  {"file":"org/settled/owner-1/entries-07.json","from":"4id","to":"4jw"},
+  {"file":"org/settled/owner-1/entries-08.json","from":"4jy","to":"4lo"},
+  {"file":"org/settled/owner-1/entries-09.json","from":"4lp","to":"4ng"},
+  {"file":"org/settled/owner-1/entries-10.json","from":"4nh","to":"4ou"},
+  {"file":"org/settled/owner-1/entries-11.json","from":"4ov","to":"4qk"},
+  {"file":"org/settled/owner-1/entries-12.json","from":"4ql","to":"4ry"},
+  {"file":"org/settled/owner-1/entries-13.json","from":"4rz","to":"4tn"},
+  {"file":"org/settled/owner-1/entries-14.json","from":"4to","to":"4vc"},
+  {"file":"org/settled/owner-1/entries-15.json","from":"4vd","to":"4wq"},
+  {"file":"org/settled/owner-1/entries-16.json","from":"4wr","to":"4ye"},
+  {"file":"org/settled/owner-1/entries-17.json","from":"4yf","to":"4zs"},
+  {"file":"org/settled/owner-1/entries-18.json","from":"4zt","to":"5az"}
+ ]
+}

@@ -24,9 +24,9 @@ Account Manager review -> client approval -> trafficking.
   without copy (a photograph, a logo) skips that link. Where the design
   does carry copy, layout may start on the approved outline with a
   stated lag of one day [judgment]; ask the Creative Director.
-- Arabic and English versions are separate tasks with the same
-  predecessors. Arabic is not a translation step at the end; it
-  doubles review and layout (right-to-left) work [judgment].
+- Each language the client chose (5bf) is a separate task with the same
+  predecessors. Arabic is not a translation step at the end; it adds
+  review and right-to-left layout work [judgment].
 - Sign-off risk sits on the Creative Director: that agent signs most
   production artifacts, so check that agent's queue each Monday
   ([capacity and flow](capacity-and-flow.md)).
@@ -103,6 +103,8 @@ person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
 
 ## 6. Creator posts: the permit gate
 
+Advice only: not a service we sell (until talent signs up).
+
 The permit gates posting only. The creator brief, the script, the shoot
 and the client's approval of the copy all go ahead while the permit is
 being filed; only the posting task waits.
@@ -141,6 +143,8 @@ Link every dependent task to it so the plan moves when the input does.
 
 ## 9. Email chain
 
+Advice only: not a service we sell.
+
 `lifecycle-map` (crm-email-specialist) -> `copy-deliverable` ->
 `email-campaign`; add `design-deliverable` before the campaign only
 when the email carries designed assets. The campaign needs the
@@ -166,8 +170,8 @@ rule that protects attribution.
 
 - Paid or email in the plan: chain 2 first; no spend before the
   tracking test is signed.
-- A new brand or site: creative chain, with Arabic and English as
-  parallel tasks, not a last step.
+- A new brand or site: creative chain, with each chosen language as a
+  parallel task, not a last step.
 - A client forcing a start: record the data gap in the risk register
   and in the report; spend before the test cannot be attributed.
 - Content-only plan: the creative chain and the calendar; skip

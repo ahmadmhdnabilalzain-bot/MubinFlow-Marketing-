@@ -24,32 +24,31 @@ this file is how to talk about it.
    first drafts, image variations) and where it does not (final
    claims, legal copy, names of real people).
 2. Say the review rule: every AI-assisted deliverable is checked by a
-   named human against facts, brand, law and language
+   checking agent against facts, brand, law and language
    ([creative review](../../checklists/creative-review.md)).
 3. State the rights position: the client receives the final work; the
    agency does not promise copyright protection for AI-made parts.
-4. Offer a choice: human-only for the hero asset, AI-assisted for
-   volume work, at a price that reflects the difference.
+4. Offer no human-only option and no price for one.
 
 ## Objections
 
 - "Is my data safe?" Approved tools only; no personal or confidential
-  data in public tools; list the tools on request.
-- "Is it original?" Run similarity checks; human artists make hero
-  assets; we do not imitate a living artist's style.
+  data in public tools; we name no model or tool.
+- "Is it original?" Run similarity checks; we do not imitate a living artist's
+  style.
 - "Then why am I paying?" You pay for strategy, taste, checking and
-  accountability; show hours saved passed on as scope.
-- "Will my rivals look the same?" Use brand-specific inputs and human
-  edits; show the variation.
-- "I want no AI." Accept; price and time it honestly.
+  accountability; the price is fixed whatever the tools.
+- "Will my rivals look the same?" Use brand-specific inputs and review
+  of each; show the variation.
+- "I want no AI." Say plainly that we cannot offer that.
 
 ## Choosing
 
 | Client | Position | Why not the others |
 | --- | --- | --- |
-| Regulated | Human-final, AI drafts | Unchecked output risks claims |
-| Volume e-commerce | AI-assisted, spot-checked | Hand work is slow |
-| Luxury brand | Human hero, AI behind | AI look cheapens |
+| Regulated | Extra claim check, client signs | Claims carry risk |
+| Volume e-commerce | Every item checked | A spot check misses errors |
+| Luxury brand | Client's own photos lead | Generic pictures cheapen |
 | Silent on AI | Disclose anyway | Late discovery harms trust |
 
 The trap: promising "100% human" when a tool touched the file.

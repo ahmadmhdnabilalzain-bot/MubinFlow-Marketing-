@@ -1,8 +1,8 @@
 # Template: website-launch
 
 Artifact id `website-launch`. Producer: Project Manager. Sign-off:
-Operations Manager. The client approves it, and only a person releases it:
-the site goes live on no one else's say. Needs `website-build` and
+Operations Manager. The client approves it, then code releases it: the
+site goes live on no one else's say. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
 ```
@@ -21,7 +21,7 @@ the site goes live on no one else's say. Needs `website-build` and
 ## Go-live
 - When: YYYY-MM-DD HH:MM (UAE time)
 - What goes live: the pages, forms and features, in a few lines
-- Released by: the named person who switches it live
+- Released by: code, on the client's approval (name the approval)
 
 ## Signed versions
 - Build: `website-build` v<n>

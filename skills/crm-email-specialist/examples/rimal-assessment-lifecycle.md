@@ -1,5 +1,7 @@
 # Lifecycle assessment (`assessment-lifecycle`)
 
+**Advice only: not a service we sell.**
+
 - Client: Rimal Roastery (fictional; the pages are invented)
 - Version: v1, 2026-12-06
 - Author: `crm-email-specialist`

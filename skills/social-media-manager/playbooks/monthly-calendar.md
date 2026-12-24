@@ -3,7 +3,7 @@
 ## Trigger
 
 Once per order for a social-media client: the calendar is planned
-for the package ordered (4 or 7 pieces a week, 4uk; work is per
+for the package ordered (16 or 30 pieces a month, 4uk; work is per
 order, 4nr). It runs when the `marketing-strategy`,
 `content-pillars` and `brand-guidelines` are signed, and nothing is
 generated for it. A later order, or a campaign added, runs it again.
@@ -37,8 +37,8 @@ approved offers and events, `copy-deliverable` and
    pieces and no more days than it gives; when it is not available, say so in
    the calendar and ask through the Account Manager, never guess a count. Set
    slot count per platform from the platform strategy, then subtract: holidays,
-   shoot days and designer capacity. Done when the slot count equals what the
-   team can deliver.
+   the client's own filming days and designer capacity. Done when the slot
+   count equals what the team can deliver.
 4. Settle the idea before any row
    ([the idea](../frameworks/campaign-idea.md)): carry the campaign
    idea you were given, or make one: ten lines, three built, one shown
@@ -65,7 +65,10 @@ approved offers and events, `copy-deliverable` and
    slot has a day and time with the reason in the header.
 9. Mark dependencies: copy due, visual due, client approval of
    claims, permit; each with a date five working days before
-   publication. [judgment]
+   publication [judgment]. The first publishing day is at least 5 UAE
+   working days after payment (4xb). The client has 2 UAE working days
+   on each video script before the video is made (4xa): place no video
+   before that deadline plus making and content review.
 10. Add two reserve posts and a safe-stop note. Done when the client
    has approved the reserve posts.
 11. Run the [calendar review checklist](../checklists/calendar-review.md)
@@ -76,24 +79,23 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The two packages: 4 and 7 pieces a week
+## The two packages: 16 and 30 pieces a month
 
-A package client buys a weekly count (LEDGER 4uk), and the calendar
-fills it exactly. Choose from the account's sizing; never plan more
-than it gives. A period is four weeks. Plan the 7-a-week period once;
-package 1 is a subset of its rows, never planned again.
+A package client buys a monthly count (LEDGER 4uk), and the calendar
+fills it exactly. Never plan more than the account's sizing gives. Plan
+the package ordered, once (16 or 30 pieces).
 
-| Package | Each week | Pieces a week | Static | Carousels | Reels |
+| Package | Static | Carousels | Motion | Cinematic | A month |
 |---|---|---|---|---|---|
-| 1 (AED 5,000) | 1 static, 1 carousel, 2 reels | 4 | 1 | 1 | 2 |
-| 2 (AED 8,000) | 2 static, 2 carousels, 3 reels | 7 | 2 | 2 | 3 |
+| 1 (AED 5,000) | 4 | 4 | 4 | 4 | 16 |
+| 2 (AED 8,000) | 6 | 8 | 8 | 8 | 30 |
 
-A reel is motion graphics, realistic footage or a mix, as the client
-chose in the briefing. Mark each row with the package that holds it
-(package 2 only, or both), keeping package 1's weekly mix. Each row of
-the sum equals the package count. Every piece, posts included, is also
-shared as a story; the story is not counted in the package. Replies to
-comments and DMs belong to the ads management service, not here.
+Package 2 has 16 videos: 8 and 8 unless the client picks another split.
+A motion reel is motion graphics; a cinematic reel is realistic footage.
+Mark each row with the package that holds it (package 2 only, or both).
+Spread each type evenly over the weeks. Every piece, posts included, is
+also shared as a story; the story is not counted in the package. Replies
+to comments and DMs belong to the ads management service, not here.
 
 1. Start from the [social study](social-study.md) and the stored
    category list: fill the gaps they found; the bar for each type is
@@ -142,8 +144,8 @@ is done, answers to questions customers ask, the craft. Posts that
 carry a result, a before-and-after, an endorsement or a regulated
 claim wait for their proof or approval, and the calendar names which.
 State what a strong first order looks like in the readable measures
-(posts published, replies answered, followers gained, enquiries the
-client reports), as targets with their basis, never as a promise.
+(posts published, followers gained, enquiries the client reports), as
+targets with their basis, never as a promise.
 
 ## Decision points
 
@@ -164,7 +166,8 @@ client reports), as targets with their basis, never as a promise.
 ## Quality gate
 
 Calendar review checklist all pass; no unsigned claim; every Arabic
-post has an Arabic caption checked by automated readers.
+post (only where the client chose Arabic) has a caption that passed the
+Arabic gate.
 
 ## Failure modes
 

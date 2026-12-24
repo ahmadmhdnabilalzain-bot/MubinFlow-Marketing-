@@ -13,7 +13,7 @@ story. The ads management service is a different service (4un).
 
 A client on the content creation and scheduling service has signed-off
 pieces and has pressed the one-click Connect buttons for its accounts
-(4ul). All in one and all in one plus full rework include this service.
+(4ul).
 
 ## Inputs
 
@@ -56,7 +56,7 @@ service" and the first draft was seen.
 5. Show the client the month's grid before the first post: day, time,
    platform, piece. Done when the client released it or changed it,
    or 48 hours passed with no reply, which counts as approval (4ry),
-   except for a regulated client, whose month a person releases.
+   except for a regulated client, whose month the client releases.
 6. At each slot open the live post within 30 minutes: media, caption,
    link, comments on. Done when the check passes; fix by editing.
    For the first live post of a run, also check its time against the
@@ -72,28 +72,26 @@ service" and the first draft was seen.
 
 - Billed monthly, paid in full in advance; no deposit, no VAT (4uo,
   4qs, 4ru). No refund and no credit (4no).
-- Two revision rounds, told up front and counted (4qr).
+- One free round of changes on each piece, told up front and counted
+  (5ba).
 - A piece the client leaves unanswered for 48 hours is approved, except
-  for a regulated client, whose pieces a person releases (4ry).
+  for a regulated client, whose pieces the client releases (4ry).
 - No email marketing and no replies to comments or DMs (4uf, 4uo).
 
 ## The peak-time method
 
-- **Starting hours** until the account has four weeks of its own
-  insights: each platform's UAE peak hours from dated sources, in
-  Gulf Standard Time ([best time to post](../frameworks/best-time-to-post.md),
-  [S12][S173][S190]). They are a hypothesis: published studies are
-  mostly outside the Gulf, so re-map them to the UAE week (weekend
-  Saturday and Sunday, Friday a half day) and the UAE overlays. Mark
-  each slot "starting hours" and the date of the source.
-- **Own best hours** from four weeks of the account's own insights:
-  the windows that beat the account median, by platform and format,
-  with the sample size. Fewer than 20 posts on a platform: keep the
-  starting hours there and say "low confidence".
-- **Recheck monthly**: re-run the windows on the last 90 days, move a
-  slot only when the new window beats the old by 20% or more on at
-  least five posts. Ramadan, Eid and the National Day week reset the
-  grid for their dates.
+- **Starting hours** while the account has under 40 posts: the UAE
+  overlay ([best time to post](../frameworks/best-time-to-post.md)),
+  in Gulf Standard Time, Friday 12:30 to 14:00 kept clear. No
+  published world table is used (4wm). Mark each slot "starting hours"
+  and "low confidence".
+- **Own best hours** from 40 posts of the account's own insights: the
+  windows that beat the account median, by platform and format, with
+  the sample size.
+- **Recheck monthly**: re-run the windows on the last 90 days; move a
+  slot only on a gap of 20% or more with at least 20 posts in each
+  slot compared. Ramadan, Eid and the National Day week reset the grid
+  for their dates.
 - **Never** promise reach, a number of views or "the best time"
   as a guarantee: say "the hours this audience is most active, as far
   as the data shows".
@@ -107,7 +105,8 @@ the reason for each miss and the one change for next month.
 ## Decision points
 
 - A queue tool times out or shows "accepted" with no post: check the
-  live account; retry once, then post by hand, then log
+  live account; retry once, then give the client the files to post
+  by hand, then log
   ([schedule and publish](schedule-and-publish.md)).
 - News breaks: safe-stop the queue, check the news, then resume
   ([crisis](crisis.md)).

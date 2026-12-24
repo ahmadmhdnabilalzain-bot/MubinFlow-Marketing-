@@ -27,10 +27,10 @@ rules in `community-rules`.
 - Photos: JPG or PNG, 10 KB to 5 MB, 720 x 720 recommended; videos up
   to 30 seconds and 75 MB; media can take 24 to 48 hours to appear.
   [S47]
-- Post text and image limits are in the
+- A post holds 1,500 characters through the publishing tool; test the
+  preview. Image limits are in the
   [platform specs pack](../../platform-specs/SKILL.md) (its Google
-  Business Profile file), which also records that the character limit
-  was not on the help page. Keep text short and test the preview.
+  Business Profile file).
 - Repetitive content and off-topic links are not allowed. [S53]
 
 ## Profile rules that get a profile suspended (read 2026-12-14)
@@ -103,7 +103,8 @@ rules in `community-rules`.
 1. Post one update a week and one offer or event when real; done when
    the calendar shows dates.
 2. Use real photos; add new photos monthly (team, premises, work).
-3. Add a clear call-to-action button type (book, call, learn more).
+3. Add the most specific call-to-action button the platform offers
+   (book, call, order).
 4. Reply to every review within 48 hours [judgment], personalised and
    short, no promotion, no personal details; flag policy-violating
    reviews. [S52]
@@ -145,7 +146,8 @@ One hour a week per profile plus review replies.
 - Google's own help on Arabic in a Business Profile: not found.
   Searched 2026-12-11; only third-party pages came back. They say a
   profile shows in the viewer's language setting `[claimed, not
-  shown]`. Write name, description and posts in the order's languages.
+  shown]`. Write description and posts in the order's
+  languages; the name follows the one-script rule above.
 
 Arabic register and dialect: see
 [arabic register](../frameworks/arabic-register.md).

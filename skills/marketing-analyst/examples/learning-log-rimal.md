@@ -14,7 +14,8 @@
 - T-0201: hypothesis, a subject line that shows the roast date lifts
   clicks over one that shows the offer. Variable: subject line.
   Variants: roast date; offer. Audience: consented subscribers, 6,100
-  addresses. Dates: 2027-02-08 to 2027-02-15. Result: winner. Sample:
+  addresses; the client sent both
+  emails itself. Dates: 2027-02-08 to 2027-02-15. Result: winner. Sample:
   6100 count. Enough: yes. Limits: click rate 3.1% against 2.4%; opens
   are not used, as 62% of opens come from Apple Mail, which preloads
   them. Decision: adopt.
@@ -56,7 +57,8 @@
 
 | Change | Based on | Owner |
 |---|---|---|
-| Roast date in every March subject line | T-0201 | `crm-email-specialist` |
+| Advise: roast date in March subjects (client sends) | T-0201 |
+`crm-email-specialist` |
 | Repeat T-0202 on one weekday | T-0202 | `social-media-manager` |
 | Head roaster on camera again | Finding 2 | `creative-director` |
 

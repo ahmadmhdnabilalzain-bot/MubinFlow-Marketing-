@@ -89,5 +89,5 @@ promising a service in another emirate or on the mainland
 - Invoice terms: offer 30 days for SMEs and 60 for large buyers only
   if the buyer asks; the data above says terms to one month are the
   norm [S46].
- advice; check the primary source and note the
-date read before acting.
+Guidance for marketers, not legal advice; check the primary source and
+note the date read before acting.

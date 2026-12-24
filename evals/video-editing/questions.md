@@ -53,12 +53,11 @@ platform-specs if a figure exists there. [judgment]
 File: `loudness-standards.md`
 
 ### Q7
-What did the ITU report list for North American broadcast loudness,
-and what must the agent do about it?
+A UAE broadcaster has sent no written delivery specification. What
+does the agent do?
 
-Expected answer: A/85 at -24 LKFS with a tolerance of 2 and -2 dB true
-peak; A/85 was revised in July 2026, so read the current text before
-delivery. [S10][S11]
+Expected answer: Ask for it; no UAE figure is confirmed in the pack;
+use the working default and record it as an assumption. [unverified]
 File: `loudness-standards.md`
 
 ### Q8
@@ -197,9 +196,9 @@ File: `dialogue-cleanup.md`
 ### Q24
 What spacing does the pack give for music under speech?
 
-Expected answer: Music 12 to 18 dB below the voice (20 dB for a calm
-wordy piece), ducked 6 to 10 dB with attack 50 to 100 ms and release
-300 to 600 ms. [judgment]
+Expected answer: Music 12 to 18 dB below the voice, never under 12 (near
+18 for a calm wordy piece), ducked 6 to 10 dB with attack 50 to 100 ms
+and release 300 to 600 ms. [judgment]
 File: `mixing-and-loudness.md`
 
 ### Q25

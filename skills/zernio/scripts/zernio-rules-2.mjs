@@ -3,7 +3,7 @@ import { flag } from './zernio-rules.mjs';
 
 const HOURLY = 25;
 const DAILY = {
-  instagram: 100, facebook: 250, threads: 250, twitter: 50,
+  instagram: 50, facebook: 250, threads: 250, twitter: 50,
   pinterest: 25, tiktok: 15,
 };
 

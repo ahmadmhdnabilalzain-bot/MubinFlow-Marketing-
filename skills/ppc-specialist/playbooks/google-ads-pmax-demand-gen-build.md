@@ -16,9 +16,9 @@ Trap. The client's own account and card carry the spend.
 ## Inputs
 
 The plan's break-even cost per result, the conversion set-up done, a
-Merchant Center feed if retail, 9:16, 1:1 and 16:9 video, Arabic and
-English copy, a customer list if consented. Property ads are held
-until the permit number, and the QR code where issued, are on file
+Merchant Center feed if retail, 9:16, 1:1 and 16:9 video, copy in the
+chosen languages (5bf), a customer list if consented. Property ads are
+held until the permit number, and the QR code where issued, are on file
 ([permits](../../compliance/property-advertising-permits.md)).
 
 ## 1. Which campaign type
@@ -117,7 +117,8 @@ until the permit number, and the QR code where issued, are on file
 - Use the Search playbook's set-up: primary and secondary actions
   [S4273], enhanced conversions [S4259], GCLID in every offline upload
   and the Data Manager route [S4261], consent mode where the site has a
-  consent banner [S4275].
+  consent banner [S4275], basic mode until the client's lawyer
+  accepts cookieless pings in writing.
 - Conversion value rules weight leads by emirate or form [S4268].
 - Trap: a Target ROAS before values are trusted.
 

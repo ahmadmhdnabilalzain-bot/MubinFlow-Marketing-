@@ -52,7 +52,7 @@ File: `audio-description.md`
 ### HA7 (core)
 What are the default speech rate, lead-in and tail in `ad-fit.mjs`?
 
-Expected answer: 2.6 words a second, 0.3 s lead-in, 0.2 s tail; all
+Expected answer: 2.5 words a second, 0.3 s lead-in, 0.2 s tail; all
 starting points to reset by timing one recorded line.
 File: `audio-description.md`
 
@@ -140,7 +140,7 @@ File: `photosensitivity-and-contrast.md`
 ### HA19 (expert)
 A 9-word cue starts at 3.1 s in a gap from 3.0 to 5.5 s. Fits?
 
-Expected answer: No: 9 / 2.6 + 0.3 + 0.2 = 3.96 s needed against 2.4 s of
+Expected answer: No: 9 / 2.5 + 0.3 + 0.2 = 4.1 s needed against 2.4 s of
 room: extended. Shorten twice, move, then pause or make an alternative
 video.
 File: `audio-description.md`
@@ -153,11 +153,10 @@ halve transitions; test the delivered file.
 File: `photosensitivity-and-contrast.md`
 
 ### HA21 (expert)
-Why does the pack refuse generated signing avatars until a Deaf reviewer
-approves?
+Why does the pack refuse generated signing avatars?
 
-Expected answer: A wrong sign is an accuracy error a hearing reviewer cannot
-see; approval by a Deaf reviewer is the check. [judgment]
+Expected answer: A wrong sign is an accuracy error no agency check can see.
+[judgment]
 File: `deaf-and-hard-of-hearing-access.md`
 
 ### HA22 (expert)
@@ -213,8 +212,8 @@ File: `audio-description.md`
 A public-information film for a Deaf audience. Captions only, a clear-speech
 mix or a signed version?
 
-Expected answer: A signed version on the client's request (plus captions),
-as a separate shoot and approval; captions alone are the floor and a
+Expected answer: A signed version, which needs a separate shoot we do not
+sell (advice only), plus captions; captions alone are the floor and a
 clear-speech mix helps but does not replace them.
 File: `deaf-and-hard-of-hearing-access.md`
 

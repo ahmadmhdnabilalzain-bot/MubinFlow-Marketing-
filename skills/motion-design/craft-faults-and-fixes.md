@@ -22,8 +22,9 @@ Not for: scoring on the one to ten sheet
 Measure first, then look ([MG-R1](craft-lines.md)):
 
 1. Run the frame checks: contrast, safe zone, speed, hold, last frame.
-2. Watch once at full speed with the sound off, once with it on.
-3. Watch the last frame as a still ([MG-R2](craft-lines.md)).
+2. Give the frames to a blind model viewer, and the sound to the
+   listening tool; never claim to have watched or heard the piece.
+3. Check the last frame as a still ([MG-R2](craft-lines.md)).
 4. Check each language, right to left included ([MG-R3](craft-lines.md)).
 5. Read the plan's `craft` lines and tick each against the render.
 
@@ -119,7 +120,7 @@ with motion blur.
 - **Plate too bright**: seen as: the 4.5 to 1 ground fails; line: MG-P5; fix:
   gain 0.6 or a scrim.
 - **Flickering sparks or dust**: seen as: speckle in Happy Wan; line: MG-P6;
-  fix: few particles, 5 s or less, or studio particles.
+  fix: few particles, 5 s or less.
 - **Face drifts after a cut**: seen as: a different face in a later shot;
   line: MG-P6; fix: repeat the face line in each shot.
 - **Loop jumps**: seen as: a pop at the seam; line: MG-P3; fix: `loop-seam`

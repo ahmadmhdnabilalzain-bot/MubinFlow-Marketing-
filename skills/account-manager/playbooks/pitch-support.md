@@ -1,5 +1,8 @@
 # Playbook: proposal, RFP and tender support
 
+Advice only: not a service we sell (we sell fixed services, with no proposals
+or tenders).
+
 Verified: 2026-12-10 (UAE tender facts marked [unverified] were not
 read at source).
 
@@ -21,13 +24,8 @@ the hand-off and do not copy it here.
   the brief-and-judge review below, the rehearsal pack, the follow-up.
 - Specialists: hours for each deliverable; the Project Manager checks
   the timeline.
-- The agent cannot attend a pitch, read a room or phone a buyer, and
-  never presents. The owner or the Account Manager attends, as the
-  managing-director pack sets it: above AED 20,000 per period the owner
-  with the Account Manager; below it the Account Manager, with the
-  owner releasing the price beforehand. A senior person on the client
-  side meets a senior person on ours [judgment]. You prepare the room
-  map and rehearsal pack for whoever attends.
+- We attend no pitch or meeting and phone no buyer; a response is
+  written only. The owner releases any price beforehand.
 - A proposal or tender response is never called compliant, certified
   or accepted by any regulator or buyer. Say "responds to the stated
   requirements; rows we cannot meet are listed".
@@ -132,6 +130,6 @@ target with a stated baseline of 8. Submitted Wednesday 11:00.
 
 - Existing client, new programme: a short proposal, not a tender.
 - Tender with a fixed template: follow it exactly; no creative extras.
-- Prospect asks for free spec work: decline and offer the paid
-  discovery scope instead.
+- Prospect asks for free spec work: decline; we sell no discovery
+  scope.
 - Price is the owner's fixed price; no discount to win.

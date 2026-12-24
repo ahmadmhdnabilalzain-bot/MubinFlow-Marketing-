@@ -6,18 +6,17 @@ client's site that already runs GSAP. It is the method for judging
 and rebuilding that work; the open twins are in
 [open twins](open-twins.md).
 
-Decision rule: build in the open stack by default (LEDGER 4dx). Reach
-for GSAP only when the client's site already holds it, or the owner
-lifts 4dx, or the effect has no open twin of the same quality (a pin
-and scrub across many sections with callbacks, Flip across nested
-transforms). Whichever tool, the method below is the same.
+Decision rule: GSAP is not used on any site we build or change (LEDGER
+4dx). This file is for reading a reference or a client's page that runs
+it; build the same effect with the open twins, Motion or CSS. The code
+below records what was studied and is never copied into a build.
 
 Verified: 2026-12-13. Every pattern here was built and run, below.
 
-Map: licence, line 34; reveal, line
-71; pinned story, line
-115; reflow, line
-192; failures, line 245.
+Map: licence, line 33; reveal, line
+67; pinned story, line
+111; reflow, line
+179; failures, line 241.
 
 ## What the code run proved
 
@@ -48,11 +47,9 @@ does not stall, never as a budget. [judgment]
 - The npm licence field reads "Standard 'no charge' license" with a
   link, not an open-source identifier; version 3.15.1, modified
   2026-12-11. [S607]
-- Reading for us: a client's website is a permitted use. A MubinFlow
-  module that let a customer build animations with no code would be
-  the prohibited use: raise it with the lead before any such feature.
-  Verdict in [repos](repos-w2.md): study only under 4dx; use on a
-  client site that already holds it. [judgment]
+- Reading for us: the licence would permit a client's website, but our
+  rule does not. Verdict in [repos](repos-w2.md): study only.
+  [judgment]
 
 ## Sizes, measured
 
@@ -234,14 +231,11 @@ without the revert the animations double. [S606]
 
 ## Fits and does not fit
 
-Fits: A client site that already runs GSAP; a pin across many beats with
-  labels; Flip across nested transforms.
-Does not fit: A plain reveal (CSS does it); a site with no GSAP licence
-  decision (4dx); a no-code animation builder (prohibited use); a content
-  page.
-Fallback when it does not fit: the open twin, then CSS. Name why this choice
-  fits the
-brief and why the near alternatives do not; no technique here is a
+Fits: reading how a reference or a client's page does a pin across many
+  beats, or a Flip across nested transforms.
+Does not fit: any build of ours (4dx).
+What we build instead: the open twin, then CSS. Name why that choice fits
+the brief and why the near alternatives do not; no technique here is a
 default (LEDGER 4gx).
 
 ## Failure modes

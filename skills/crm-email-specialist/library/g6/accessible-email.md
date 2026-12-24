@@ -66,6 +66,6 @@ State in the brief why the choice fits and why the nearest does not.
 
 ## Quality gate
 
-Contrast figures noted for text and button; alt text reviewed by a
-person; reading order checked; plain-text part present; dark mode
+Contrast figures noted for text and button; alt text read by the
+automated checks; reading order checked; plain-text part present; dark mode
 looked at in two clients; no compliance claim.

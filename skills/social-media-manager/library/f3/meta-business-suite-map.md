@@ -3,8 +3,8 @@
 Verified: 2026-12-13
 
 Extends [the Facebook playbook](../../playbooks/platform-facebook.md) and
-[tools](../../tools.md). Account recovery is an operations runbook and
-is not taught here.
+[tools](../../tools.md). Account recovery has its own
+[runbook](../m6/account-recovery.md).
 
 ## When to use, and when not
 
@@ -44,15 +44,16 @@ All from Meta's business help. [S5307][S5308][S5309]
    with full control.
 2. **Start.** Share the Page with partial access (business tools and
    Facebook) for the social manager; ad account with the task
-   "manage campaigns"; Instagram profile; WhatsApp account only if
-   the agency runs the inbox.
+   "manage campaigns"; Instagram profile. No WhatsApp account: the
+   agency does not answer a client's WhatsApp.
 3. **Depart when** a leaver or a new agency: remove the partner link
    the same day, not the person's name alone.
 4. **Trap.** An agency that created the client's portfolio. The
    client then needs the agency's permission to own its own brand.
    Never do it.
 - Two-step login for every person with access; recovery steps for a
-  lost account are an operations runbook outside this file.
+  lost account are in the [account recovery](../m6/account-recovery.md)
+  runbook.
 
 ## Business Suite daily use
 

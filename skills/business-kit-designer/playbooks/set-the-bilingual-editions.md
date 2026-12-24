@@ -2,8 +2,9 @@
 
 ## Trigger
 
-Any item that shows text in Arabic and English. Decide the edition type
-before layout; changing it later rebuilds every file.
+An item whose order chose Arabic and English (the client is asked
+before work starts, 5bf; no language is added or dropped). Decide the edition
+type before layout; changing it later rebuilds every file.
 
 ## Inputs
 
@@ -16,9 +17,9 @@ The kit list, the client's audience, the printer's binding options,
    clients often read the Arabic first [judgment]. Done when each item
    has its first language recorded.
 2. Choose the edition type with the
-   [bilingual options](../frameworks/bilingual-options.md). Default: two
-   editions, one per language, each complete. Done when the choice and
-   the reason are on the job note.
+   [bilingual options](../frameworks/bilingual-options.md). Where both
+   are chosen, start from two editions, one per language, each complete. Done
+   when the choice and the reason are on the job note.
 3. Build the Arabic beside the English from the same grid, device and
    tokens, as its own composition, never as a mirror at the end. Hold
    it against `punch-dar-al-takaful.md` and `punch-fanr.md` in the
@@ -91,7 +92,7 @@ Setting up: half a day; each page then costs a second layout.
 
 ## Choosing
 
-- Two complete editions: the default, a profile or brochure read in one
+- Two complete editions: the usual pick, a profile or brochure read in one
   language. Misfit: a one-sheet item, where both fit on one face.
 - Parallel columns: a short profile up to 12 pages. Misfit: long text,
   where the blocks differ in length and break the columns.

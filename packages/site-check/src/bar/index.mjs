@@ -1,10 +1,11 @@
 // The bar checks, as one entry for the package and the CLI: the base
-// bar (run.mjs) plus the design gates (4in, 4gv, 4jg) and the two
+// bar (run.mjs) plus the design gates (5bb, 4gv, 4jg) and the two
 // release gates (4el, 4iq).
 import { createRequire } from 'node:module';
 import { runBar as baseBar, viewportOf } from './run.mjs';
 import { inPage } from './arabic.mjs';
 import * as C from './checks.mjs';
+import { richMediaResult, scanRich } from './rich-media.mjs';
 
 export { runChecks as baseChecks, resultsOf, extrasWidth, viewportOf, WIDTHS }
   from './run.mjs';
@@ -41,7 +42,8 @@ async function normalScans(browser, opts) {
     const covers = await scan(page, C.scanCover);
     await settle(page);
     return { covers, canvas: await scan(page, C.scanCanvas),
-      colours: await scan(page, C.scanColours) };
+      colours: await scan(page, C.scanColours),
+      rich: await page.evaluate(scanRich) };
   } finally {
     await ctx.close();
   }
@@ -75,12 +77,12 @@ async function touchCursor(browser, opts) {
 }
 
 /** The design gate results. `opts.brand` false marks a page that is
- *  not a brand page (a policy page), where the canvas is only noted. */
+ *  not a brand page (a policy page), where rich media is only noted. */
 export async function runDesign(browser, opts) {
   const n = await normalScans(browser, opts);
   const c = await calmScans(browser, opts);
   const touch = await touchCursor(browser, opts);
-  return [C.canvasResult(n.canvas, opts.brand !== false),
+  return [richMediaResult(n.rich, n.canvas, opts.brand !== false),
     C.staticFallbackResult(n.canvas, c.calm), C.pureColourResult(n.colours),
     C.preloaderResult(n.covers, LCP_BUDGET),
     C.cursorResult({ 'reduced motion': c.cursor, touch })];
@@ -107,8 +109,8 @@ export async function runChecks(opts) {
 
 /** The checks every site_check run must hold before a release. */
 export const REQUIRED_CHECKS = ['voids', 'font sizes', 'overflow', 'states',
-  'covered controls', 'placeholders', 'first frame', 'timing', 'canvas',
-  'static fallback', 'pure black or white', 'preloader', 'cursor'];
+  'covered controls', 'placeholders', 'first frame', 'timing', 'rich media',
+  'static fallback', 'pure white', 'preloader', 'cursor'];
 
 /** Items in checklists/minimum-bar.md, and showcases to compare with. */
 export const BAR_ITEMS = 21;

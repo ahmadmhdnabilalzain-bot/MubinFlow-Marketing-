@@ -22,16 +22,17 @@ cast, timing table, lip-sync grade per line, mix, rights line.
    `off-camera`.
 2. Get the approved Arabic script with a timing budget per line:
    source line duration, plus the room before and after it. Arabic
-   often runs 10 to 25 percent longer than English for the same
-   idea. [judgment] Done
+   often runs longer than English for the same idea; no fixed figure
+   holds, so time the real take. [judgment] Done
    when no line is over budget by more than 10 percent; lines over go
    back to the copywriter, never squeezed by speed alone.
 3. Cast by the brand's voice, then by the speaker. A dub keeps the
    age, weight and warmth of the source speaker unless the brief
    says otherwise. Use the register decision of the
    [Gulf and standard Arabic](../frameworks/gulf-and-standard-arabic.md)
-   framework: Gulf for a neighbour-to-neighbour line, standard for a
-   corporate or formal film. Done when each speaker has a voice, its
+   framework: formal Arabic (MSA), or the dialect the client asked for
+   (never Emirati by a generated voice in an advert). Done when each speaker has
+   a voice, its
    register and its consent or licence line.
 4. Record or generate the take line by line, never the whole script
    in one request, so a line can be remade alone. Follow
@@ -75,9 +76,9 @@ cast, timing table, lip-sync grade per line, mix, rights line.
   seen from behind, wide, or not at all, or when many speakers talk
   fast. Cheapest, most forgiving, and keeps the source's tone.
 - Lip-synced: only when a speaker is in close-up for most lines, the
-  film runs a minute or more, and the client pays for the timing
-  table. A poor sync costs more trust than clean voice-over, so it
-  fits only when lines can be shortened to fit.
+  film runs a minute or more, enough to justify the timing table. A poor sync
+  costs more trust than clean voice-over, so it fits only when lines can be
+  shortened to fit.
 - UN-style (no mouths): for interviews and testimonials where the
   source voice stays audible under. Does not fit a spot that needs
   the speaker's feeling to carry.

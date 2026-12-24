@@ -6,11 +6,11 @@ the viewer; you call no paid generation service yourself.
 
 ## The viewer
 
-- **Frames viewer**: takes sampled frames or a still picture and
-  answers the fixed questions that do not need sound; for sound it
-  answers that it cannot hear. Use it for `artefacts`, `product-true`,
-  `words-on-screen-readable`, `motion` on a clip, and for a picture's
-  three attention questions.
+- **Still viewer** (`viewer-frames`): takes a still picture and
+  answers the fixed questions that need no sound; a film is refused
+  before any frame is cut (`LEDGER.md` 4ox). Use it for `artefacts`,
+  `product-true`, `words-on-screen-readable` and a picture's three
+  attention questions; `motion` on a clip is the Gemini note's.
 - **Watch-and-hear viewer**: where the host has it, takes the film
   whole with its sound and answers every question. The model is a
   setting; the provider samples video at one frame a second by
@@ -36,10 +36,12 @@ Run these in the mechanical pass, after the design director's pass
 is written ([critique](frameworks/the-critique.md)). None of them
 finds an idea; each finds one kind of fault.
 
-- **The capture tool**: `node tools/capture.mjs <url> --out <dir>
-  [--video]` gives the desktop and phone pictures and a scroll film
-  you judge from. It reads and scrolls; it never clicks, so a gated
-  page is judged at its door.
+- **The capture tool** (`web_capture`; `site_check` with `film` for
+  scroll films) gives the desktop and phone pictures you judge from.
+  It reads and scrolls; it never clicks, so a gated page is judged at
+  its door. You have no command line: where a file here or in this
+  pack shows a command, use its supplied output or write the row
+  `held for machine check`.
 - **Slop checks** (`packages/site-judge`): deterministic checks for
   the generic look of a page (default font stacks, purple-to-blue
   gradients, a centred hero, three icon cards, glass panels, emoji
@@ -47,9 +49,7 @@ finds an idea; each finds one kind of fault.
   the loop. Finding ids: `default-font`, `purple-blue-gradient`,
   `gradient-text`, `centred-hero`, `icon-card-grid`, `glass-panel`,
   `emoji-bullet`, `side-stripe`, `eyebrow-pill`, `purple-glow`. Each
-  scores off 100 and names what it saw. Run:
-  `pnpm --filter ./packages/site-judge judge slop <build-dir|url>
-  [--pages / /x] [--ar-path /ar] [--json]`. A
+  scores off 100 and names what it saw. `site_check` reports them. A
   check that fires is a question, not a verdict: one tell with a
   reason stands; several together are a habit.
 - **Eight-width render** (same package): 320, 375, 414, 768, 1024,

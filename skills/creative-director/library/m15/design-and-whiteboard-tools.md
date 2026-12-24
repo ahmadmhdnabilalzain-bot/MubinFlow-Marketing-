@@ -9,7 +9,7 @@ explored, where layouts live and where a client may look. It extends
 the one-paragraph entries in [tools](../../tools.md) with what each
 tool's own pages state today. Prices are as listed in US dollars on the
 vendor's page on 14 December 2026; no dirham price was shown, and a
-paid plan is settled by the managing-director agent, never assumed.
+new paid plan needs the owner, never assumed.
 
 ## What the pages say
 
@@ -25,7 +25,7 @@ paid plan is settled by the managing-director agent, never assumed.
   $20 per member per month, billed yearly [S11426].
 - Penpot is open source (MPL 2.0), can be self-hosted and works with
   SVG, CSS, HTML and JSON [S11428]. Self-hosting has a server cost that
-  the managing-director agent settles.
+  needs the owner.
 - Excalidraw is MIT licensed, exports PNG and SVG, and saves an open
   `.excalidraw` JSON file; its look is hand-drawn [S11429].
 - Canva and Adobe Express: the pricing and terms pages were refused from
@@ -42,8 +42,9 @@ Rule: choose by who must edit and where the file must live in a year.
 3. Layout and system library: Figma or Penpot, where styles, variants
    and comments live with the layout. Penpot fits a team that must own
    its files; Figma fits a team already on it.
-4. Review by the client: use viewer rights; a free viewer can comment
-   in Figma [S11424], so no seat is bought for a reviewer.
+4. Our client reviews and signs off in their own app page, not in a
+   design tool. A client who works in their own tool gets viewer
+   rights (a free Figma viewer can comment [S11424]).
 5. Test the Arabic in the tool before relying on it: a line with
    Arabic, Latin and Western digits, exported to PDF and looked at.
    Fonts and shaping differ by tool; look at the export.

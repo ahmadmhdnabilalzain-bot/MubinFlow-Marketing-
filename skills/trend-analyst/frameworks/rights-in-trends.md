@@ -138,9 +138,8 @@ date read before acting.
 
 ## Choosing
 
-- Own recreation: fits any meme or clip; costs make time. Near
-  alternative: a licensed stock clip, which is quicker but looks
-  generic.
+- Own recreation: fits any meme or clip; costs make time. No stock clip
+  stands in for it.
 - Library sound: fits ongoing series; does not fit "the sound is the
   trend".
 - Creator with permit: fits personality-led trends; does not fit a

@@ -21,9 +21,9 @@ Operations Manager.
    repeat it and a competitor cannot claim the same words. Narrow by
    sector, by outcome, or by method; a position of "full-service
    digital" is no position.
-4. **Build the catalogue.** Three tiers at most: a diagnostic, a core
-   package, a growth package; add projects only for repeatable work
-   (website, brand, campaign launch). Done when every item has scope
+4. **Build the catalogue** from the five services sold: website, logo
+   and brand kit, social content, search and AI search, paid ads with
+   replies. Done when every item has scope
    counts, a price, hours and an owner.
 5. **Remove.** Drop a service if it fails two of: margin at or above
    the 45% test, at least three paying clients, quality you would show a
@@ -39,7 +39,7 @@ Operations Manager.
   no pattern after 20 opportunities. [judgment]
 - Add a service: only if two existing clients have asked in writing,
   or it raises retention of core clients. Pilot it at a fixed fee for
-  one client first.
+  one client first; a sixth service needs the owner.
 - Regulated sectors: add health, finance or legal only with the compliance
   pack's automated checks ([compliance](
   ../../compliance/SKILL.md)).
@@ -53,7 +53,7 @@ client in two sentences.
 
 ## Output
 
-Updated catalogue and price list (feeds the `proposal` template) and a
+Updated catalogue with the owner's prices (feeds `proposal`) and a
 one-paragraph positioning statement. Record the decision as a row
 under Open items of the next
 `agency-scorecard`.

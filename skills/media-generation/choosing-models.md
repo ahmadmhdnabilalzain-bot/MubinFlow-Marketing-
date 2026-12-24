@@ -35,7 +35,8 @@ Done when the sheet states route and reason in one line.
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;
-  Muse Video 2.0 has no start or end frame.
+  Muse Video 2.0 has no start or end frame field; a picture can be named in the
+  prompt as the opening keyframe (judge the first frame against it).
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
@@ -58,9 +59,11 @@ Check the shot against this list; if it hits two, change the shot.
 These are craft judgments from practice unless tagged. [judgment]
 
 - Hands and fingers: wrong counts, merged fingers, in every family.
-  Keep hands out of frame or small and still.
-- Crowds: faces repeat, people merge; keep to three figures or
-  fewer, or show backs and silhouettes.
+  Show them when the shot needs them and check count, joints and
+  contact; hide them only after failed takes.
+- Crowds: faces repeat, people merge; one or two is safest, up to
+  five if far enough apart to read; a larger crowd stays distant or is
+  made in parts.
 - Fast action: motion smears and limbs break. Ask for slow, gentle,
   continuous movement over sprints and big jumps.
 - Product labels and packaging text: always wrong in text-only
@@ -86,11 +89,11 @@ These are craft judgments from practice unless tagged. [judgment]
 - Resolution is a tier of the model: Muse Video 2.0 makes 720p only;
   Happy Wan reaches 1080p. Take the master from
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
-  that reaches it; never 4K unless the client's brief asks for it in
-  writing.
+  that reaches it; a film is 1080p or 720p only, never 4K.
 - Nano Banana 3 sizes: draft at 1K or 2K; make the master at the
-  smallest tier that reaches the destination; upscale last, and only
-  when the brief asks for 4K or 8K in writing [S17630] (official) [S17631]
+  smallest tier that reaches the destination; upscale last, a still
+  only when print or a crop needs 4K or 8K; a film never past 1080p
+  [S17630] (official) [S17631]
   (official). A test saw no gain from 4K to 8K [S17633] (reported). Fields:
   `generation-specialist`,
   `frameworks/makers-picture-nano-banana.md`.
@@ -112,7 +115,7 @@ used (continuity). [judgment]
 
 - Choosing by name recognition: a famous model on a task its guide
   does not describe.
-- Choosing 4K because it exists, not because the brief asked in writing.
+- Choosing 4K because it exists: films are never 4K.
 - Using a text-to-video model for a product shot: see rule 3.
 
 ## Choosing
@@ -128,5 +131,5 @@ used (continuity). [judgment]
   cheaper estimate, then the series' earlier model.
 - A shot that hits two weaknesses in step 3 is changed, not retried
   with a better model; a better model moves the odds, not the rule.
-- Never choose 4K or a Turbo or Pro tier for the name; the estimate and
-  the brief's written ask choose it.
+- Never choose 4K or a Turbo or Pro tier for the name; the estimate
+  chooses it, and a film is 1080p or 720p only.

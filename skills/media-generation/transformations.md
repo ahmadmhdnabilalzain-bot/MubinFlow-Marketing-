@@ -105,14 +105,17 @@ the destination's ceiling; a bigger file adds weight, not detail
 (`skills/platform-specs/delivery-ceilings.md`). An upscale that would
 pass the ceiling is not made.
 
+Films use no generation upscaler: a 720p shot is enlarged to 1080p by
+a plain resize, and only Muse Video 2.0 and Happy Wan make video (4pa,
+5ay). The routes below are for stills.
+
 Providers: ElevenCreative's guide names Topaz as an app tool [S48];
 it is dropped (LEDGER 4do). Use the fal upscale routes (read
 2026-12-11, see `docs/benchmarks/makers/finish-upscale.md`). Happy
 Wan reaches 1080p at generation and Nano Banana 3 reaches 8K, its
 upsample taking 1 to 14 pictures and, for 8K, a 2K-class source
 [S17631] (official); it
-is unused beyond the master unless the client's brief asks for 4K in
-writing.
+is unused beyond the master; a film is never upscaled past 1080p.
 
 Sheet fields: `source_file` and its measured size, `target_size` from
 the ceilings file, `factor`, `reason_no_tier_reaches_it`. Usual

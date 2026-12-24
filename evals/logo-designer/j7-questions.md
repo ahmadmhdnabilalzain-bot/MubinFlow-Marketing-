@@ -46,10 +46,10 @@ Ratio about 6.7 to 1: a horizontal lockup. A stacked lockup would be 0.9 m
 tall and about 1.3 m wide and use a fifth of the width.
 `signage-and-livery.md`.
 
-### J11 (expert) Letter height for a 25 m read at 4 mm per metre?
-And what is the 4?
-100 mm; 4 mm per metre is a starting point tagged judgment; the sign maker's
-figure governs. `signage-and-livery.md`, `scripts/mark-checks.mjs`.
+### J11 (expert) Letter height for a shop sign read at 25 m?
+And what moves it?
+About 208 mm (25 mm per 3 m, judgment); Arabic 20 per cent more; the sign
+maker's figure governs. `signage-and-livery.md`, `scripts/mark-checks.mjs`.
 
 ### J12 How far does a car at 60 km/h travel in 3 seconds?
 50 m. `signage-and-livery.md`, `scripts/mark-checks.mjs letter` and
@@ -137,9 +137,10 @@ Knockout, class sweep or the agent's register search?
 Class sweep from us plus the agent's register search, which is the
 client's step. A knockout is for routes only. `trade-mark-search.md`.
 
-### J31 (expert) Why never ship a generated image or its trace as the logo?
-No construction, unclear author (UAE position not found [unverified]),
-unknown look-alike risk, malformed Arabic; the traced file keeps all.
+### J31 (expert) Why never ship a raw generated image or trace as the logo?
+No clean construction, unclear author (UAE position not found
+[unverified]) and unchecked look-alike risk; a symbol is made a clean
+vector master, checked and set with lettering code makes (5be).
 `ai-marks.md`.
 
 ### J32 What must the AI record hold?

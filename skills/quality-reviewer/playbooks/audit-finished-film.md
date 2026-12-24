@@ -71,9 +71,9 @@ stated case for attention.
 ## Size to bitrate
 
 A platform caps the file size. Convert the cap to a bitrate and
-fail the file that is over. Run `node
-skills/quality-reviewer/scripts/size-to-bitrate.mjs <cap_mb> <seconds>
-[audio_kbps] [measured_mbps]`.
+fail the file that is over. You have no command line: work the sum
+below (the same one as
+`skills/quality-reviewer/scripts/size-to-bitrate.mjs`) and show it.
 1. Total bitrate in Mbps = cap in megabytes x 8 / seconds. State the
    unit: 1 MB is 1,000,000 bytes here; a platform that counts MiB
    allows about 5 per cent more, so the decimal figure is the safe one.
@@ -98,9 +98,10 @@ flashes the master does not have.
 1. Test the platform's own processed file (a private test upload,
    downloaded or captured as processed), not a conversion you made.
 2. Run the general-flash and the red-flash tests on it [S1].
-3. List the frame number of every flash and run `node
-   skills/quality-reviewer/scripts/flash-window.mjs <fps> <frames...>`:
-   it counts flashes in any one-second window; over three fails.
+3. List the frame number of every flash and count the flashes in any
+   one-second window (the count
+   `skills/quality-reviewer/scripts/flash-window.mjs` makes; you have
+   no command line); over three fails.
 4. If no test upload is possible, write `not checked: platform
    re-encode` and hold, naming the social media manager as owner.
 Done when each platform has a result or a hold. Worked (invented):
@@ -156,8 +157,8 @@ A finished-film review; a fix list with timecodes and owners.
 Before sending, ask yourself:
 - Is each size cap converted, with the unit stated, and each platform
   flash result from its own processed file or `not checked`?
-- Is the two rounds on the agency, with no revision line, and
-  a third round refused plainly (4qr)?
+- Is the change-round line right (two for a website or logo, one
+  free on a social piece, 4qr and 5ba), and no round past it?
 
 ## Effort
 A 30-second film: 30 to 40 minutes plus the viewer's run.

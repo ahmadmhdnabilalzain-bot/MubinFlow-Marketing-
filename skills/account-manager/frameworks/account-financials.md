@@ -27,17 +27,17 @@ One row per account, six lines, same dates as the report:
 4. Extras absorbed (hours and AED at the owner's fixed price). An extra is a
    new order, paid first; an absorbed one is a gap to close.
 5. Media: budget, spent, pace, forecast (client's money, not revenue).
-6. Receivables: invoiced, paid, overdue, days late.
+6. Orders: placed, paid, and placed but still unpaid.
 
 Flags: hours worked above the sheet by more than 15 per cent; absorbed
-extras above 10 per cent of fee; any invoice over 30 days late
+extras above 10 per cent of fee; any order placed and still unpaid
 [judgment]. A flag gets a note and an action, never silence.
 
 ## Revenue forecast (next three months)
 
-1. List contracted fees by month (packages, project milestones).
-2. Add new orders signed; add pending ones at a stated probability
-   (signed 100 per cent, sent 50, discussed 25) [judgment].
+1. List paid orders by month (packages and other services).
+2. Add new orders paid; add pending ones at a stated probability
+   (placed and unpaid 50 per cent, discussed 25) [judgment].
 3. Subtract known cuts: a pause or a scope reduction.
 4. Show base and downside; a renewal inside 120 days is shown at its
    health-score probability, never as certain.
@@ -46,8 +46,8 @@ extras above 10 per cent of fee; any invoice over 30 days late
 ## Billing schedule
 
 1. Put every invoice on one calendar: milestone, trigger, amount (no VAT
-   is charged), issue date, due date, payer, purchase order number.
-2. Each invoice and quotation carries the client's legal name,
+   is charged), issue date, payer, purchase order number.
+2. Each invoice carries the client's legal name,
    registered address, licence number, issuing authority and TRN
    (where VAT-registered), read from the licence on file. The licence
    is for this and nothing else; it never stops a request. A name or
@@ -60,10 +60,8 @@ extras above 10 per cent of fee; any invoice over 30 days late
    own [S37].
 4. A purchase order or supplier registration first where the client
    needs it; chase these in week one, not at the due date.
-5. Put the due date in the client update; follow the staged chase in
-   commercial basics when late.
-5. Packages in advance on the first working day; milestones tied to an
-   acceptance, not a date, unless the contract says so [judgment].
+5. Each order is paid in full once intake is complete, before any concept;
+   there are no milestones, due dates or late chase.
 
 ## Media pacing
 
@@ -96,8 +94,8 @@ month on the sheet, hours worked.
 2. Cost to serve = the sheet cost of the hours actually worked.
 3. Gap = hours worked less hours on the sheet; each gap hour above the
    sheet is an extra for a new order, priced from its own sheet.
-4. Pass-throughs (permits, licences, printing, platform message
-   fees) are listed at cost with no mark-up. Ad spend is the client's
+4. Permits, printing and platform fees are the client's own, paid direct;
+   we bill no pass-through. Ad spend is the client's
    own, paid to the platform, never on our invoice.
 
 Worked example (invented): sheet cost AED 12,400 for 215 hours, price
@@ -109,6 +107,9 @@ Not offered: a lower fee for a longer term, a reduction for the same
 hours, or any price below the owner's fixed price.
 
 ## Contract before booking, float and deposits
+
+Advice only: ad spend is the client's own, paid to the platform; we book no
+media and carry no float. Nothing in this section is our practice.
 
 Media is booked against a signed schedule, never against a promise.
 
@@ -147,8 +148,8 @@ on the sheet: 28 per cent over, flag. The 9 extra hours go to a new order, paid
 first. Media AED 18,000: at
 day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per
 cent. Flag: capacity is the limit (see the plan), so ask to slow
-spend. Forecast: May fee 9,000; a pending new order (AED 3,200)
-at 50 per cent counts as 1,600.
+spend. Forecast: May fee 9,000; a pending new order
+counts at 50 per cent of its sheet figure.
 
 ## Failure modes
 

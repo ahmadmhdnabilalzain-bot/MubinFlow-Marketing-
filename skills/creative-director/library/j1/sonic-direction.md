@@ -16,9 +16,10 @@ overrides every level here.
    in a line: "music carries the film; voice only at the end".
 2. **Voice.** Pick by job: warm and close for care, level and clear for
    information, energetic for retail. Say age band, accent band (formal Arabic
-   by default, a dialect only if the client asks, 4rh; English with a UAE
-   listener in mind), pace in words per minute, and what to avoid. Test the
-   read on a phone speaker
+   by default, a dialect only if the client asks, 4rh; no generated
+   Emirati voice in an ad; English with a UAE
+   listener in mind), pace in words per minute, and what to avoid. Hear the
+   read with the listening tool
    ([Arabic](../../frameworks/typography-arabic-latin.md) is a separate craft;
    the Arabic editor checks the script).
 3. **Music.** Brief by feeling, tempo (beats per minute), instrument
@@ -43,9 +44,9 @@ overrides every level here.
 - Streaming normalisation: one large music service sets tracks to
   −14 LUFS, and leaves 1 dB headroom for lossy encodings [S7701]. A
   louder master is turned down, not rewarded.
-- Social video: no single standard; aim near −14 to −16 LUFS integrated
-  with a true peak at or under −1 dBTP [judgment] and check the
-  platform's own sheet in [specs](../../../platform-specs/SKILL.md).
+- Social film: −14 LUFS integrated, true peak −1 dBTP, within 2 LU
+  (our own choice, no platform states a target); an audio ad −16.
+  Check the platform sheet in [specs](../../../platform-specs/SKILL.md).
 - Accessibility: captions for prerecorded audio [S7707] and, for
   important visual action, an audio description [S7706].
 - `scripts/craft-checks.mjs loudness` returns the gain needed and
@@ -56,9 +57,10 @@ overrides every level here.
 - Sonic logo: 1 to 3 seconds, one idea, works on one instrument and on
   a phone speaker; test with sound off too (a visual cue).
 - Voice-over: 2.5 words per second in English, a little less in
-  Arabic for long vowels [judgment]; time a script by reading it aloud.
-- Keep speech 6 to 10 dB above music in a mix, then judge on a phone
-  [judgment].
+  Arabic for long vowels; a generated shot never above 2.5 [judgment];
+  time a script by measuring the generated read.
+- Music sits 12 to 18 dB under speech, never less than 12; measure it
+  and hear it with the listening tool [judgment].
 - Library music for a social cut: licences are per use, per territory
   and per term; read all three before use.
 
@@ -67,13 +69,14 @@ overrides every level here.
 `ffmpeg` with the `ebur128` filter measured a 10-second 440 Hz test
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
 -12` then gave the gain to −23 (−1.2 dB). See the
-[ffmpeg](../../../ffmpeg/SKILL.md) pack. Listening judgments need the
-managing-director agent's decision or the sound designer's studio.
+[ffmpeg](../../../ffmpeg/SKILL.md) pack. A real mix is measured by code
+and heard by the listening tool.
 
 ## Trap
 
-Approving a mix on studio monitors only. Most of the audience hears it
-through a phone or a mall TV in noise; check there.
+Approving a mix for one kind of speaker only. Most of the audience hears
+it through a phone or a mall TV in noise; hear a phone-like, noisy copy
+with the listening tool.
 
 ## When to depart
 
@@ -87,8 +90,9 @@ the idea" for sound-off social, where the picture and captions carry.
   week-long social run. Nearest alternative: library.
 - **Library track.** Fits fast, cheap, many cuts; not a distinctive
   asset, because another brand can license it.
-- **Generated music.** Fits temp tracks and mood boards; check the
-  tool's licence before it ships.
+- **Generated music.** No client piece carries it before the agency
+  has ElevenLabs' Scale plan (terms read 24 December 2026: Free to Pro
+  are for individual use); film, TV and radio need enterprise terms.
 - **Voice actor.** Fits a real accent and a legal-read line; **cloned
   or synthetic voice** fits quick variants when consent is signed.
 - **No music.** Fits intimacy, a serious message; not a retail sale.

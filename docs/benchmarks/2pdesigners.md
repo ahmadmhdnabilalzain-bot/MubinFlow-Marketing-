@@ -2,7 +2,8 @@
 
 Study date 2026-12-10. Public data only (ScrapeCreators profile,
 two pages of posts, two pages of reels; Gemini viewer on 16
-pieces, 8 of them reels). Reference account, not a client.
+pieces for this page; the piece records hold all 35). Reference
+account, not a client.
 
 ## Account facts
 
@@ -77,34 +78,36 @@ pieces, 8 of them reels). Reference account, not a client.
    https://www.instagram.com/reel/DaV_4MQql8d/
 5. Home-feeling line reel, 238,231 plays.
    https://www.instagram.com/reel/DULgfiNES4e/
-   Chosen from counts and caption only; not viewed in this study.
+   Chosen from counts and caption; its record is in
+   2pdesigners-pieces-6.md.
 
 ## What the app must make to match this account
 
-- 8 to 12 second room-reveal reels with smooth orbit or push-in.
-  generation-specialist on Seedance 2.5 from a still render or
-  photo, or Blender on RunPod for a true 3D scene.
+- Room-reveal reels with smooth orbit or push-in, at our reel length
+  (30 to 45 s; the account's own run 8 to 12 s).
+  generation-specialist on Muse Video 2 or Happy Wan, chosen per
+  shot, from a still or a photo.
   Close for render-style reveals; Gap for photoreal
   continuity across shots until a proof run shows it.
 - Stills of rooms in the warm-neutral palette. generation-
   specialist (image models) with colourist. Close.
 - Four-angle portfolio carousels of one room. graphic-designer,
   generation-specialist. Close: the four views must show the
-  same room, so a 3D scene or reference lock is needed.
+  same room, so a reference lock is needed.
 - Trending-audio matching. trend-analyst picks, sound-designer
   prepares. Close: rights to a commercial track must be cleared.
 - Text carousels with educational headlines. graphic-designer,
   copywriter. Close.
 - Presenter reel with synced captions. film-editor with the real
   presenter. Close.
-- Arabic version for a Gulf studio: the same room reels with
-  Arabic captions and a Gulf-led palette. arabic-editor. Close.
+- Arabic version for a UAE studio, where the client chose Arabic:
+  the same room reels with Arabic captions. arabic-editor. Close.
 - Daily or near-daily posting. social-media-manager. Close.
 
 ## Real products and venues generation cannot replace
 
-People are judged as AI characters in the section after this one;
-older lines here that call for real people are superseded by it.
+The section after this one reads people as AI characters; a named or
+real person is still shown by their own photograph or footage.
 
 - Real completed projects, if the studio sells delivery. A render
   that is presented as a built home misleads buyers; label it

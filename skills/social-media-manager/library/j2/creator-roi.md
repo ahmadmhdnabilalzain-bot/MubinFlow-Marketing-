@@ -6,6 +6,9 @@ Creator work is judged against the same chain as other media: did people
 think, feel or do something differently, then did the business move. Most
 dashboards stop at the first step.
 
+**Advice only: not a service we sell** (no influencer or creator
+work until talent signs up, 4so).
+
 ## When to use, and when not
 
 Use at the end of every creator campaign and in the quarterly review. Do not

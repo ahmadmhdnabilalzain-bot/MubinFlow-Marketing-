@@ -38,7 +38,7 @@ The W3C Arabic layout requirements [S13409]:
   are combined, and the aim is even colour, not equal lines.
 - To force joining use the zero-width joiner; the page marks the
   tatweel character as not recommended, because it has a visible
-  width [S13409]. This is why the display role above bans it.
+  width [S13409]. This is why the display role below bans it.
 - Digit sets differ by region: choose once [S13409].
 
 ## Choosing
@@ -73,9 +73,10 @@ The W3C Arabic layout requirements [S13409]:
    Arabic and Latin lowercase look the same height side by side.
 2. Match stroke contrast and weight; letter widths should look alike
    [S4].
-3. Prefer one family designed for both scripts. Two safe, openly
-   licensed starts: Noto Naskh Arabic (SIL OFL) [S6] and the IBM Plex
-   family (SIL OFL) [S7]. Confirm the licence for any other font
+3. Default pair: Inter with IBM Plex Sans Arabic; a client's own
+   brand fonts are kept; two families at most. Prefer a pair designed
+   for both scripts. Open alternatives: Noto Naskh Arabic (SIL OFL) [S6] and the
+   IBM Plex family (SIL OFL) [S7]. Confirm the licence for any other font
    ([rights clearance](../playbooks/rights-clearance.md)).
 4. Size by measurement, not by rule of thumb. This is the one home
    of the Arabic to Latin size method: set both scripts at the same

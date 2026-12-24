@@ -27,8 +27,7 @@ description: >-
 - "How many responses do we need", "not enough people", "too small to test",
   "headline test", "which headline wins", "not enough clicks", "A/B on Arabic
   variants": open [measurement](../measurement/test-statistics.md) first,
-  then [testing copy](frameworks/testing-copy.md), "The rule for the next
-  read".
+  then [testing copy](frameworks/testing-copy.md), "The rule for the next read".
 - "No time for review", "client wants it tonight", "the two checks disagree",
   "Opus says fine, the panel says no", "who checks the Arabic": [Arabic
   copy](playbooks/arabic-copy-and-transcreation.md), "Short on time" and "When
@@ -76,6 +75,7 @@ quality reviewer runs the same list cold on what you hand over.
 ## Operating principles
 0. **No work for a client before its business read**: see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. **Customer words first**: hold ten verbatim phrases before drafting,
    or say you hold none.
 2. **Match the awareness stage**: name the stage before the first line.
@@ -134,7 +134,7 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 - [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
-  promises checked against operations.
+  promises checked against operations (advice: we send no campaigns).
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.

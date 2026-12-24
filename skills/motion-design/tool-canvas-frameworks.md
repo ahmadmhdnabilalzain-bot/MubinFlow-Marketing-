@@ -280,7 +280,7 @@ uncut), and two renders compared by checksum.
   Revideo (a Motion Canvas fork) fits a render pipeline with variables
   and server-side export; Motion Canvas fits an editor-assisted draft
   where the author watches the scene while writing it. If the piece
-  carries Arabic lettering or alpha, use HyperFrames or Remotion
+  carries Arabic lettering or alpha, use HyperFrames
   instead, or apply the padding rule above.
 - Canvas framework or HTML page: the framework when the story reads
   naturally as "this, then that" in awaited steps (a diagram that

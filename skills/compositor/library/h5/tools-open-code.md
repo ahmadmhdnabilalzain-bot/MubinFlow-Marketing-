@@ -11,7 +11,7 @@ When you need X, read from the line of Y:
 ## When to use
 
 Free tools that run here. They make drafts and measures; the final
-composite is done in a node tool or by a person. `tools.md` has the
+composite is done in Blender or a connected service. `tools.md` has the
 host's own tools; this file is the code route.
 
 ## FFmpeg
@@ -61,7 +61,8 @@ scikit-image 0.26.0, scipy.
 
 ## ComfyUI and open models
 
-- ComfyUI runs inpainting, upscaling and depth models in a node graph.
+- Not our tool: we use no upscaler and no other picture maker (4pa).
+ComfyUI runs inpainting, upscaling and depth models in a node graph.
   Not installed here and no weights are downloaded; this is the
   hand-over route: the brief names the model, its licence read today,
   and the host.
@@ -77,6 +78,6 @@ scikit-image 0.26.0, scipy.
 - Fits a batch of many stills: Python and OpenCV. Not by hand.
 - Fits a tricky removal: a model through ComfyUI, with the licence
   checked. Not for text or faces.
-- Does not fit: a hero matte or a shot with long hair; a person or a
-  node tool does that.
+- Does not fit: a hero matte or a shot with long hair; use a matting
+  service or change the shot.
 - The commands are what the tool's manual gives, not standards.

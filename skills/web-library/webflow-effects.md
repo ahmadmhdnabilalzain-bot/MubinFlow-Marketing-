@@ -97,7 +97,8 @@ and weight. Effects inferred, not source. Technique only.
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
   Arabic headings joined, never split by letter
-- Use for: calm hero backgrounds for finance, health and spa
+- Use for: calm hero backgrounds for finance, health and spa, under real
+  imagery or motion only (a bare two-stop gradient is refused)
 
 ### Changing words in a sente (https://changing-words-in-a-sentence.webflow.io/)
 - Sector: effect demo

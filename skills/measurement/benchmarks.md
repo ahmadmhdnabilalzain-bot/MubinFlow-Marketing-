@@ -61,7 +61,11 @@ sample and the date together, or covered global populations. A number
 without all three cannot be cited under the rule below. Until a
 source with metric definition, sample, country and period is opened
 and recorded in the sources list, the rule is the 13-week baseline
-method (below) and the client's own prior year.
+method (below) and the client's own prior year. The
+[sector list](../industry-playbooks/sector-benchmarks.md) holds labelled
+figures: use one only as a sanity or planning check, never as a target or
+a quote, and drop it by day 45 to 60 when client data replaces it
+[judgment].
 
 ## How to cite a benchmark
 
@@ -98,7 +102,8 @@ readers to check each partner's method [S51].
 - Use the report for scale and for year-on-year direction only with the
   caution that most of its data date from late 2025 and the publisher
   warns against comparing across editions because of source corrections
-  [S50].
+  [S50]. A newer 2027 edition (data to October 2026) exists: take
+  current scale from the uae-market pack.
 
 ## Building the client's own baseline
 

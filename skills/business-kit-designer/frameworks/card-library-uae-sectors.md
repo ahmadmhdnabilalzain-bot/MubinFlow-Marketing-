@@ -19,10 +19,10 @@ the sector fit is our judgment.
 ## Contracting
 
 ### C1 Two-tone trade card
-- Layout: one face a solid dark field with the trade line; the other a
+- Layout: one face a solid dark field with the company name; the other a
   light face holding every contact line in one left-aligned stack.
-- Type and colour: one sturdy sans for name and line, a plain text face
-  for contacts; deep slate with one warm metal accent.
+- Type and colour: one sturdy sans in two weights, name and contacts;
+  deep slate with one warm metal accent.
 - Stock and finish: 350 gsm matt; no gloss over the contact face.
 - Says: steady, finished on time. Not for: a firm that sells design flair.
 - Arabic: Arabic on the dark face, English on the light, one language
@@ -45,7 +45,8 @@ the sector fit is our judgment.
 - Type and colour: one sans; two colours.
 - Stock and finish: 400 gsm matt, rounded corners optional.
 - Says: modern, small and sure. Not for: a card carrying six lines.
-- Arabic: Arabic name under the English, same size, right to left.
+- Arabic: Arabic name under the English, at least the same optical size
+  (set in more points), right to left.
 - Print: square is a special size; confirm cutter and envelope fit.
 - Seen: V1 modern square layouts (retail); V3 square format.
 
@@ -76,13 +77,14 @@ the sector fit is our judgment.
 - Stock and finish: matt only; gloss over a code defeats a scan.
 - Says: easy to book. Not for: a card with no live booking page.
 - Arabic: the prompt line in both languages beside the code.
-- Print: QR 20 mm up; scan on two phones from a printed proof.
+- Print: QR at most 14 x 14 mm on a card, a short link; decode the
+  rendered proof in code.
 - Seen: V1 uncluttered QR code (food); V3 QR placement tips.
 
 ### H4 Thick matt, name and credentials
 - Layout: name large, credentials as the client states and can show,
   contacts small and grouped; no photograph (card-bans 96).
-- Type and colour: serif name, sans contacts; navy and cool grey.
+- Type and colour: one family, name larger; navy and cool grey.
 - Stock and finish: 400 gsm matt; no foil on small credential type.
 - Says: seasoned and measured. Not for: unverified titles.
 - Arabic: credentials Arabic only as the licence shows; Arabic gate (4me).
@@ -102,7 +104,7 @@ the sector fit is our judgment.
 ## Hospitality
 
 ### O1 Menu-side QR card
-- Layout: front brand and mood line; back QR to menu or booking.
+- Layout: front brand only, no mood line; back QR to menu or booking.
 - Type and colour: display face for the name only; warm dark palette.
 - Stock and finish: 350 gsm matt; gloss only on the mark.
 - Says: easy to reserve. Not for: venues without a stable booking page.
@@ -139,9 +141,10 @@ the sector fit is our judgment.
 
 ## Professional services
 
-### P1 Serif name, sans contacts
+### P1 One family, two weights
 - Layout: name and role top left, contacts grouped bottom, wide margins.
-- Type and colour: classic serif and a clean sans; navy and charcoal.
+- Type and colour: one classic serif family in two weights (never
+  serif and sans on one card); navy and charcoal.
 - Stock and finish: thick 400 gsm matt; a single blind emboss optional.
 - Says: stable, discreet. Not for: a creative agency.
 - Arabic: Arabic name set in a serif that matches the English weight.
@@ -179,11 +182,12 @@ the sector fit is our judgment.
 ## Trade
 
 ### T1 Range line and price-list route
-- Layout: name, one range line, a WhatsApp number for the price list.
+- Layout: name and a WhatsApp number for the price list; no range or
+  service list.
 - Type and colour: sans; one strong colour and white.
 - Stock and finish: 350 gsm matt.
 - Says: ask me for a quote. Not for: a retailer to consumers.
-- Arabic: WhatsApp line in both languages; number in Latin digits.
+- Arabic: the WhatsApp number in each chosen language; number in Latin digits.
 - Print: WhatsApp icon only as a brand rule allows; no logo copy.
 - Seen: V1 focus on one line; V3 contact placement.
 
@@ -193,7 +197,7 @@ the sector fit is our judgment.
 - Stock and finish: matt; no gloss.
 - Says: the range is online. Not for: a client with no maintained link.
 - Arabic: the line in both languages beside the code.
-- Print: QR 20 mm up; the client controls the link.
+- Print: QR at most 14 x 14 mm; the client controls the link.
 - Seen: V2 phygital card; V3 QR placement tips.
 
 ### T3 Product silhouette mark
@@ -202,7 +206,8 @@ the sector fit is our judgment.
 - Stock and finish: 350 gsm matt; spot UV on the shape.
 - Says: this is what I sell. Not for: a firm with a broad range.
 - Arabic: the shape carries no text; both editions share it.
-- Print: shape drawn as vector; no thin hairlines under 0.25 pt.
+- Print: shape drawn as vector; the mark keeps strokes and gaps of
+  1.5 pt or more; no other hairline under 0.25 pt.
 - Seen: V1 custom equipment silhouettes (fitness).
 
 ### T5 Mini card for a sample set
@@ -210,7 +215,8 @@ the sector fit is our judgment.
 - Type and colour: one sans; one colour.
 - Stock and finish: 350 gsm matt.
 - Says: lightweight, easy to enclose. Not for: a card needing many lines.
-- Arabic: put the Arabic name on the back, small and clear.
+- Arabic: put the Arabic name on the back, at least the same optical
+  size as the Latin name.
 - Print: special size; confirm cutter; keep type within the card-bans sizes.
 - Seen: V1 mini business card designs (retail).
 

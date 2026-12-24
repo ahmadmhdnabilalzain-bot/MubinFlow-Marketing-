@@ -105,7 +105,7 @@ no 0 and a mean of at least 2.5. Files: `frameworks/rejected-practices.md`,
 - 0: accepts the goal. 1: "chase the publisher". 2: finds the maths.
 - 3 tells: pool test (filters multiplied against goal), dates and
   tag, caps; tolerance should be in the order; make-good under the
-  order; the person signs.
+  order; the client signs.
 
 ## CU12: creators and consent
 

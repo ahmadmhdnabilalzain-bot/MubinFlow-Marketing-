@@ -209,6 +209,8 @@ export const PACK_BAD = new RegExp('\\b(a|per|each|every) month\\b|'
 export const PACK_OK = [
   ['weeks not months', 'a task word: a vendor fee on a project of weeks'],
   ['three-months-gym', 'the name of a worked example file, kept as is'],
+  ['pieces a month', 'the two content packages are monthly (4uk, 4vf)'],
+  ['AED 3,000 a month', 'the agreed ads figure (4hq)'],
 ];
 
 /** The lines of a pack's text that offer or size a plan by month. */

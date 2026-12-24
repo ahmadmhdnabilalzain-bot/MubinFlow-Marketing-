@@ -24,10 +24,10 @@ files). Standards: `frameworks/studio-standards.md`.
    way, what changes. A hero film is one story, not a list of
    features [judgment]. Done when the lines name a person or a thing
    the viewer follows from first to last frame.
-3. Fix the length. Hero film: 60 to 120 s; the usual choice is 90 s
-   [judgment]. It must run long enough to carry a turn and short
-   enough that a launch page plays it through. Done when the length
-   and its destination are written.
+3. Fix the length. 30 to 45 s is standard and 60 s the most (4wi);
+   a hero film usually takes the 60 s [judgment]. It must run long
+   enough to carry a turn and short enough that a launch page plays
+   it through. Done when the length and its destination are written.
 4. Write the look bible, once, before any shot: format (Flat 1.85:1 or
    Scope 2.39:1 for a screen; 16:9 for the web) [S4], 24 fps with a
    180-degree shutter [S11], lens family, light ratio, colour
@@ -36,8 +36,8 @@ files). Standards: `frameworks/studio-standards.md`.
    and-look.md`, `camera-and-lens-language.md`, `light-design.md`.
    Done when each shot row can be checked against the block.
 5. Plan the coverage scene by scene (`playbooks/design-coverage.md`):
-   master, singles, inserts, with a reason for each. For a 90 s film
-   plan 28 to 36 shots at an average 2.5 to 3.2 s [judgment]. Done
+   master, singles, inserts, with a reason for each. For a 60 s film
+   plan 19 to 24 shots at an average 2.5 to 3.2 s [judgment]. Done
    when the shots sum to the length and each has a reason. Under the
    shot list write "Craft lines used:" with the ids from the
    [craft index](
@@ -67,7 +67,7 @@ files). Standards: `frameworks/studio-standards.md`.
     network's profile, or the exhibitor's sheet (studio-standards).
     Done when the mix sheet has a row for each beat.
 11. Plan the master and the versions. Master first, at the best size
-    the destinations need (4dc). Versions: 60 s, 30 s, 15 s, 6 s, each
+    the destinations need (4dc). Versions: 30 s, 15 s, 6 s, each
     cut from the master. Vertical 9:16 is its own composition: a 9:16
     window cut from a 16:9 frame keeps 31.6 per cent of its width, so
     plan the shots with a centre-safe subject or plan a second set of
@@ -79,23 +79,22 @@ files). Standards: `frameworks/studio-standards.md`.
     the rights, send it to review and to the Creative Director. Done
     when both are in the plan.
 
-## Chapter structure for a 90 s film [judgment]
+## Chapter structure for a 60 s film [judgment]
 
-- 0:00 to 0:08, the hook: one image that asks a question.
-- 0:08 to 0:30, the world: place, person, the want.
-- 0:30 to 1:00, the turn: the obstacle and the choice.
-- 1:00 to 1:20, the change: the payoff, the product earned not shown.
-- 1:20 to 1:30, the signature: logo, line, one hold of 2 s.
+- 0:00 to 0:05, the hook: one image that asks a question.
+- 0:05 to 0:20, the world: place, person, the want.
+- 0:20 to 0:40, the turn: the obstacle and the choice.
+- 0:40 to 0:53, the change: the payoff, the product earned not shown.
+- 0:53 to 1:00, the signature: logo, line, one hold of 2 s.
 
 ## Decision points
 
 - A person's face held for the film: film it, or plan a stand-in with
   consent rows; never a generated likeness of a real person
   (`compliance` pack, `ai-generated-content.md`).
-- The estimate covers 20 shots at two attempts, not 32: 90 s is
-  wrong; plan 60 s and let the master be shorter.
-- The client wants 4K: only if written (4dc); say what it costs
-  (the cost sheet prices 4K for YouTube only).
+- The estimate covers 15 shots at two attempts, not 20: 60 s is
+  wrong; plan 45 s and let the master be shorter.
+- The client wants 4K: no. Films top out at 1080p (5ay); say so.
 - A regulated client: no outcome claim; the plan goes to the client's
   release (LEDGER 4a), never "cleared".
 
@@ -120,13 +119,13 @@ the previs frames. Inside the agency until the client releases.
 
 ## Worked mini-example
 
-Rimal Roastery (invented) wants a 90 s film for the Ramadan
+Rimal Roastery (invented) wants a 60 s film for the Ramadan
 campaign: "The First Pour". Spine: a night baker waits for the
 first light to roast; the roast arrives; the cup is shared. Scope
-2.39:1 for the screen version, 16:9 for the page, 24 fps. 30 shots:
-22 generated plates, 6 filmed product inserts, 2 composited title
-shots. One test shot for each of hero, people and plate. Versions:
-60 s, 30 s, 15 s and a 9:16 set. Launch: after the crescent
+2.39:1 for the screen version, 16:9 for the page, 24 fps. 20 shots:
+14 generated plates, 4 inserts from the client's own product clips,
+2 composited title shots. One test shot for each of hero, people and
+plate. Versions: 30 s, 15 s and a 9:16 set. Launch: after the crescent
 announcement, never on a date set before it.
 
 ## Effort
@@ -136,21 +135,20 @@ already set by an earlier film.
 
 ## Traps
 
-- Planning 90 seconds on an estimate that covers 20 shots at two
-  attempts; plan 60 and let the master be shorter.
-- Promising 4K without the written request (4dc) and the cost.
+- Planning 60 seconds on an estimate that covers 15 shots at two
+  attempts; plan 45 and let the master be shorter.
+- Promising 4K: films top out at 1080p (5ay).
 - A hero film with one idea per chapter but no turn.
 - A real person's likeness generated "for speed".
 
 ## Choosing
 
-- **60 seconds** fits an estimate of about 20 shots at two attempts;
-  **90 seconds** fits 32 shots at two attempts; the chapter structure
-  below fits either.
+- **45 seconds** fits an estimate of about 15 shots at two attempts;
+  **60 seconds** fits about 20; the chapter structure above scales to
+  either.
 - **Film the face** fits a real person on camera; **a stand-in with
   consent rows** fits a role that need not be that person; a generated
   likeness of a real person is never chosen.
-- **4K** fits a YouTube master that was asked for in writing; **1080**
-  fits the rest.
+- **1080p** is the most any film is delivered at (5ay).
 - **No outcome claim** fits a regulated client; the plan goes to the
   client's own release, never "cleared".

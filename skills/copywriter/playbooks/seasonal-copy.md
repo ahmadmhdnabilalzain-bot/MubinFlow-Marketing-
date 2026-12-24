@@ -2,7 +2,8 @@
 
 ## Trigger
 
-A `content-calendar` row, campaign brief or lifecycle flow lands on
+A `content-calendar` row, campaign brief or a client's own lifecycle
+flow (advice only) lands on
 Ramadan, Eid al-Fitr, Eid al-Adha, National Day (Eid Al Etihad), Flag
 Day, Commemoration Day or a Hijri new year, or on the working week
 (Monday to Friday timing, Friday prayer, summer). Dates, hours and
@@ -36,10 +37,8 @@ working week and tone-and-imagery page
      Offers speak about family, sharing and the evening meal, not
      about pressure. Start messaging before day one; TikTok's Ramadan
      guidance says to show up early (`culture.md` in the market pack).
-   - *Pace*: not a rule. Think with Google (2022, second-hand via a
-     search summary, page not re-read) reports the UAE split between
-     fast, upbeat Ramadan ads and slow, relaxed; test the pace per
-     client.
+   - *Pace*: not a rule. Fast or slow Ramadan films is our
+     judgement to test per client.
    - *Eid*: gifting, family, travel, thanks. Honest cut-off dates for
      delivery, set from the confirmed date.
    - *National Day*: pride, thanks, belonging. Keep the voice proud
@@ -48,7 +47,8 @@ working week and tone-and-imagery page
      props; see `media-content-standards.md` in the compliance pack). A
      request for a flag on a product or a sales post goes in plain
      text to the Account Manager with a note for the compliance pack,
-     not only to "the client's counsel".
+     not only to "the client's counsel". It goes ahead only with written
+     permission for that use.
    - *Commemoration Day (30 November)*: no offers, no promotion; a
      short, quiet message or silence [judgment].
    - *Flag Day (3 November)*: a content moment, not a day off.
@@ -78,17 +78,21 @@ working week and tone-and-imagery page
    fasting, so no daytime food or drink invitation in image notes or
    in lines meant to be read by day; evening copy may speak of iftar
    and suhoor [judgment]. Time offers to "after iftar", not a clock
-   time that moves. For B2B, working hours are shorter in Ramadan
+   time that moves. Social posts go out after iftar. Advise a client's
+   own email after iftar and SMS or WhatsApp 09:00 to 18:00; we send none. For
+   B2B, working hours are shorter in Ramadan
    (see the working week page): promise answers by a day, not by "this morning".
 6. **Check the working week.** The federal week is Monday to Thursday
    full days and a half day on Friday; Saturday and Sunday are the
    weekend; private firms differ (the market pack's working-week page).
    Write "by Friday" only after asking which Friday the client
    delivers; write delivery promises as working days, and say
-   whether the weekend counts. Avoid a B2B ask in the Friday prayer
-   window [judgment].
-7. **Bilingual and Arabic.** Write Arabic as its own piece, in the register the
-   brief names ([Arabic craft](../frameworks/arabic-craft.md)); set the address
+   whether the weekend counts. Keep Friday 12:30 to 14:00 clear of
+   sends and asks.
+7. **Languages.** Write the languages the client chose when asked (5bf):
+   no default, none added or dropped. Write Arabic as its own piece, formal MSA
+   unless the client asked for a dialect ([Arabic
+   craft](../frameworks/arabic-craft.md)); set the address
    rule ([address and gender](../frameworks/arabic-address-gender.md)); every
    greeting passes the Arabic gate (4me), because a greeting from the wrong
    occasion is the commonest fault.
@@ -113,8 +117,8 @@ working week and tone-and-imagery page
 - **A client wants a verse or a sacred phrase as decoration**: decline
   and offer a plain greeting; no religious text as a hook.
 - **A non-Muslim or non-Emirati client voice** (a global brand): write
-  in the brand's voice with the right greeting; do not borrow
-  Emirati dialect or national dress (see
+  in the brand's voice with the right greeting; write no Emirati
+  dialect; no generated person in Emirati national dress (see
   [Arabic craft](../frameworks/arabic-craft.md) on dialect rules).
 - **December** (Rimal): "Happy holidays" or the specific occasion;
   not a religious phrase as a sales hook.
@@ -153,8 +157,9 @@ Brief: Ramadan and Eid gifting; subscription push; evening focus.
 
 - Date status: Ramadan "estimate, about 8 February 2027"; Eid asset
   `date-free`.
-- Job per asset: post 1 (week before): "Give: a box for the family
-  table"; email 1 (evening): "Coffee after iftar, at your door by
+- Job per asset (email and WhatsApp are advice for Rimal's own sends):
+  post 1 (week before): "Give: a box for the family table"; email 1
+  (evening): "Coffee after iftar, at your door by
   Thursday" (working days stated, cut-off added only once the Eid date
   is confirmed); WhatsApp template: delivery cut-off after the
   announcement.

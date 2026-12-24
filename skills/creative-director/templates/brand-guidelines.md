@@ -1,7 +1,8 @@
 # Template: brand-guidelines
 
-A small-business set runs 12 to 25 pages. Every rule is checkable and
-has a misuse example; both scripts are specified throughout. The
+The logo order's guidelines run 4 to 8 pages; a longer brand set (12
+to 25 pages) is a new order. Every rule is checkable and
+has a misuse example; every script the client chose (5bf) is specified. The
 copywriter drafts the verbal identity section (voice guide and
 messaging framework); the creative director owns the whole;
 the account manager signs it.
@@ -31,8 +32,9 @@ palette, type, voice, assets) marked supplied by the client or made by
 the agency, with a note.
 
 ## Logo system
-Versions: primary, stacked, compact, wordmark; Arabic, English,
-bilingual.
+Versions: primary, stacked, compact, wordmark; Arabic and bilingual
+only for an Arabic name the client already uses (a Latin name stays in
+Latin letters). A new logo uses two colours at most.
 Scripts: how the Arabic logotype, the Latin wordmark and the bilingual
 lockup relate.
 Clear space: the unit, in words.
@@ -55,7 +57,9 @@ Banned pairs: pairs that must not be used, with the reason.
 CMYK basis: how the CMYK values were derived and when they are proofed.
 
 ## Typography
-Families: the Arabic and Latin families, with licences.
+Families: the Arabic and Latin families, with licences; two at most.
+A client's brand fonts are kept (4lu); else Inter and IBM Plex Sans
+Arabic.
 Weight pairs: which weight serves headings and body in each script.
 Sizes: size per use in px.
 Line heights: per script.
@@ -94,12 +98,12 @@ Arabic sample: one sample line with an English gloss.
 Words to use and avoid: two lists.
 
 ## Templates and applications
-The locked templates for the five core assets in both languages, and
+The locked templates for the five core assets in each language chosen, and
 mock-ups on a phone, a pack, a vehicle or a page.
 
 ## Rights
-Font licences, stock policy, music source, consent-form rules, who
-holds the files.
+Font licences, picture source (no stock, 4sg), music source, consent-form rules,
+who holds the files.
 
 ## Governance
 Sign-off: who signs off what.

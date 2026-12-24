@@ -73,7 +73,7 @@ in the last is almost always caused in an earlier one.
    scripts ([method-type.md](method-type.md)).
 3. **Choose the route per element**, not per piece
    ([method-routes-and-faults.md](method-routes-and-faults.md)). Exact
-   things are drawn in code; natural things are footage or generated;
+   lettering and figures are set in code; pictures are footage or generated;
    supplied marks are composited from the client's file.
 4. **Write the spec**, then render a layout animatic of plain shapes
    at final timing. If the animatic does not communicate, nothing

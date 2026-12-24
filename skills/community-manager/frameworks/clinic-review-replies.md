@@ -28,8 +28,6 @@ This file gives the set; the method is in
 7. **Released by the clinic** before posting; the log shows who and
    when.
 
-## The set
-
 ## Strike the reviewer's own account
 
 A reply that repeats the reviewer's account confirms that the writer
@@ -64,6 +62,8 @@ Before and after (a review: "Waited 50 minutes, reception was rude"):
   لنا، ويتابع فريق تجربة المرضى الأمرين؛ نرجو الاتصال على <number>."
 
 Worked case: [a dental review](../examples/review-strike-dental.md).
+
+## The set
 
 ### Praise that names treatment (5 stars)
 

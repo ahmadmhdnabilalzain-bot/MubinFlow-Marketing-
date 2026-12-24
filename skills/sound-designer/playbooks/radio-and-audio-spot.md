@@ -17,10 +17,11 @@ voice, bed, mix, one master per destination, spec line, rights line.
    usual radio slots; a streaming slot is 30 s at most in the common
    case. [S17] Done when the length is written against the
    destination's own page, read today.
-2. Budget the words. At a natural Emirati Arabic read, 2.3 to 2.8 words
-   a second; English 2.5 to 3. A 30 s spot holds 55 to 65 words
-   with room for a pause and a sign-off; Spotify advises 65 words at
-   most for 30 s. [S17][judgment] Count the
+2. Budget the words. English: plan at 2.5 words a second, never above 3
+   in one line. Arabic: plan at about 2 (110 to 130 a minute) and time
+   the real take. A 30 s spot holds 55 to 65 English words or about 55
+   to 60 Arabic ones; Spotify advises 65 words at most for 30 s. [S17][judgment]
+   Count the
    words, then time with the real voice; done when the read ends
    0.5 s or more before the slot.
 3. Open on the ear's first second. There is no picture to save a
@@ -75,6 +76,8 @@ voice, bed, mix, one master per destination, spec line, rights line.
   works with no picture. If a line says "as you can see", rewrite.
 - A soundalike of a famous voice or song: decline; see
   [sound rights](../frameworks/sound-rights-and-consent.md).
+- A UAE radio or TV station master is advice only (we make no broadcast
+  master unless a station asks, and its sheet rules).
 - A spot for Ramadan: calm bed, no festive sting on the call to action
   (see [UAE angle](../uae.md)); and avoid a music bed in some
   contexts where the station asks for none. [unverified]

@@ -1,5 +1,8 @@
 # Design for message count: fast first reply, Arabic and English, low cost
 
+> Advice only. We do not answer WhatsApp chats; we direct people to the
+> client's WhatsApp or booking link.
+
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Rates here come from [WhatsApp economics](whatsapp-economics-and-policy.md),

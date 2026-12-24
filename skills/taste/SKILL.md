@@ -110,7 +110,7 @@ of work; learn the technique, never copy the design.
 - [Social posts and brand campaigns](library/social/index.md):
   read when planning or judging a post, carousel or campaign.
 - [Websites](library/websites/index.md): read when designing or
-  judging a website; 41 live sites studied by eye, with ten patterns.
+  judging a website; 53 live sites studied by eye, with ten patterns.
 
 ## Routing from agents
 
