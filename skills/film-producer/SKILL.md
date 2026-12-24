@@ -44,8 +44,8 @@ to a person.
 - Generation and compute: the owner's fixed price, in AED, no discount, no
   margin floor, no retention offer (4ch, 4bh). A generated line is unit
   cost / 0.9 first-pass aim per kept shot, shown as cost (4de).
-- A shoot (advice only, not sold yet): the shooter's own price
-  lines + 20% (4gc), not cost times a number.
+- A shoot (advice only, not sold yet): the shooter's or photographer's
+  own price lines + 20% (4gc), not cost times a number.
   Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
