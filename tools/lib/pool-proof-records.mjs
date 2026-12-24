@@ -50,6 +50,15 @@ export function saidOfCall(call) {
     .map((x) => x.file);
 }
 
+/** The files the seat named as worked from, as the door checked them. */
+export function namedOfCall(call) {
+  const w = call.pool?.worked ?? [];
+  const of = (keep) => w.filter(keep).map((c) => c.file);
+  return { shown: of((c) => c.shown),
+    unshown: of((c) => c.is === "checked" && !c.shown),
+    false: of((c) => c.is !== "checked") };
+}
+
 /** The files of a call: as recorded, or rebuilt from an older line.
  * `lost` counts segments that changed since, so their files are not
  * known. */

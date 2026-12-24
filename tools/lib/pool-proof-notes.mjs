@@ -11,6 +11,9 @@ export const notes = {
     "- used: six words in a row found in that file alone, not in what "
     + "the agent", "  was told about the job, and seen in what it wrote."
     + " A lower bound: a rule", "  followed in other words is not seen.",
+    "- unshown: files a seat named with a rule that is in the file, but whose "
+    + "words", "  are not in the work. false: claims of a file not sent or a "
+    + "rule not", "  in it.",
     "- said: guides the agent's own answer says it followed. Its word, "
     + "not proof."],
   tail: ["## What the records on file lack", "",
@@ -23,6 +26,8 @@ export const notes = {
     "- From now the door files both: `pool.carried` on the line and",
     "  beside it (ignored by git). A loop agent's writes are in "
     + "its run file.",
+    "- From now each seat also names the files it worked from and the rule;"
+    + "", "  the door checks them and records only file names and results.",
     + "its run file.",
     "- Costs are the sum of the usage lines of the stored jobs; a route "
     + "never run", "  has no figure, and none is guessed."],

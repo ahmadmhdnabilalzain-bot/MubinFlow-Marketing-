@@ -12,6 +12,7 @@ import { packOwners } from './lib/knowledge-pool.mjs';
 import { packOf, SHARED } from './lib/pool-retrieve.mjs';
 import { measure, poolTexts } from './lib/pool-proof.mjs';
 import { RECORD } from './lib/pool-proof-record-files.mjs';
+import { namedOfCall } from './lib/pool-proof-records.mjs';
 import { uniqueShingles, usedFiles, verdictOf }
   from './lib/pool-proof-used.mjs';
 import { jobCover } from './lib/pool-proof-jobs.mjs';
@@ -75,4 +76,12 @@ test('every pack file has a seat that lists its pack', () => {
   const none = [...poolTexts(REPO).keys()].map(packOf)
     .filter((p) => p && !held.has(p) && !SHARED.includes(p));
   assert.deepEqual([...new Set(none)], []);
+});
+
+test('a checked claim that shows in the work counts as used', () => {
+  assert.deepEqual(namedOfCall({ pool: { worked: [
+    { file: 'a.md', is: 'checked', shown: true },
+    { file: 'b.md', is: 'checked', shown: false },
+    { file: 'c.md', is: 'not sent', shown: false }] } }),
+  { shown: ['a.md'], unshown: ['b.md'], false: ['c.md'] });
 });

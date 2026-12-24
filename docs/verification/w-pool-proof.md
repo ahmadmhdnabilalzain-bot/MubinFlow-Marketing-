@@ -10,6 +10,9 @@ lines, run files and stored documents under `jobs/`. The file lists are in
 - used: six words in a row found in that file alone, not in what the agent
   was told about the job, and seen in what it wrote. A lower bound: a rule
   followed in other words is not seen.
+- unshown: files a seat named with a rule that is in the file, but whose words
+  are not in the work. false: claims of a file not sent or a rule not
+  in it.
 - said: guides the agent's own answer says it followed. Its word, not proof.
 
 Agents: 31.
@@ -20,43 +23,43 @@ Agents: 31.
 Pool files: 6568.
 - reached some real call: 753
 - never reached: 5817
-- no seat can be served: 1645
+- no seat can be served: 5
 
 ## Per agent
 
-|agent|verdict|served|calls|whole|part|used|said|
-|---|---|---|---|---|---|---|---|
-|managing-director|reached but not seen used|677|3|0|13|0|0|
-|account-manager|reached but not seen used|746|10|3|14|0|0|
-|client-onboarding|reached but not seen used|476|7|1|9|0|0|
-|marketing-strategist|reached but not seen used|877|28|1|16|0|0|
-|project-manager|no real record|454|0|0|0|0|0|
-|operations-manager|reached but not seen used|711|6|0|9|0|0|
-|creative-director|proved|2679|182|2|307|2|0|
-|copywriter|proved|941|192|26|141|1|5|
-|graphic-designer|reached but not seen used|1086|134|16|103|0|17|
-|arabic-editor|reached but not seen used|678|100|6|57|0|7|
-|gulf-reader|reached but not seen used|655|5|3|11|0|0|
-|social-media-manager|no real record|1098|0|0|0|0|0|
-|performance-lead|no real record|715|0|0|0|0|0|
-|seo-specialist|no real record|773|0|0|0|0|0|
-|ppc-specialist|no real record|783|0|0|0|0|0|
-|cro-specialist|no real record|813|0|0|0|0|0|
-|crm-email-specialist|no real record|707|0|0|0|0|0|
-|costing-analyst|no real record|670|0|0|0|0|0|
-|web-developer|reached but not seen used|1174|96|2|89|0|0|
-|marketing-analyst|no real record|812|0|0|0|0|0|
-|generation-specialist|reached but not seen used|1109|439|0|224|0|0|
-|film-producer|no real record|995|0|0|0|0|0|
-|film-editor|no real record|1171|0|0|0|0|0|
-|colourist|no real record|998|0|0|0|0|0|
-|sound-designer|no real record|1016|0|0|0|0|0|
-|compositor|no real record|1074|0|0|0|0|0|
-|logo-designer|no real record|724|0|0|0|0|0|
-|business-kit-designer|no real record|790|0|0|0|0|0|
-|quality-reviewer|no real record|2480|5|0|0|0|0|
-|trend-analyst|no real record|491|0|0|0|0|0|
-|community-manager|no real record|518|0|0|0|0|0|
+|agent|verdict|served|calls|whole|part|used|said|unshown|false|
+|---|---|---|---|---|---|---|---|---|---|
+|managing-director|reached but not seen used|2226|3|0|13|0|0|0|0|
+|account-manager|reached but not seen used|2293|10|3|14|0|0|0|0|
+|client-onboarding|reached but not seen used|2253|7|1|9|0|0|0|0|
+|marketing-strategist|reached but not seen used|2426|28|1|16|0|0|0|0|
+|project-manager|no real record|2233|0|0|0|0|0|0|0|
+|operations-manager|reached but not seen used|2260|6|0|9|0|0|0|0|
+|creative-director|proved|4311|182|2|307|2|0|0|0|
+|copywriter|proved|2488|192|26|141|1|5|0|0|
+|graphic-designer|reached but not seen used|2665|134|16|103|0|17|0|0|
+|arabic-editor|reached but not seen used|2225|100|6|57|0|7|0|0|
+|gulf-reader|reached but not seen used|2202|5|3|11|0|0|0|0|
+|social-media-manager|no real record|2677|0|0|0|0|0|0|0|
+|performance-lead|no real record|2266|0|0|0|0|0|0|0|
+|seo-specialist|no real record|2320|0|0|0|0|0|0|0|
+|ppc-specialist|no real record|2334|0|0|0|0|0|0|0|
+|cro-specialist|no real record|2364|0|0|0|0|0|0|0|
+|crm-email-specialist|no real record|2254|0|0|0|0|0|0|0|
+|costing-analyst|no real record|2449|0|0|0|0|0|0|0|
+|web-developer|reached but not seen used|2774|96|2|89|0|0|0|0|
+|marketing-analyst|no real record|2359|0|0|0|0|0|0|0|
+|generation-specialist|reached but not seen used|2721|439|0|224|0|0|0|0|
+|film-producer|no real record|2607|0|0|0|0|0|0|0|
+|film-editor|no real record|2783|0|0|0|0|0|0|0|
+|colourist|no real record|2578|0|0|0|0|0|0|0|
+|sound-designer|no real record|2563|0|0|0|0|0|0|0|
+|compositor|no real record|2686|0|0|0|0|0|0|0|
+|logo-designer|no real record|2271|0|0|0|0|0|0|0|
+|business-kit-designer|no real record|2337|0|0|0|0|0|0|0|
+|quality-reviewer|no real record|4062|5|0|0|0|0|0|0|
+|trend-analyst|no real record|2268|0|0|0|0|0|0|0|
+|community-manager|no real record|2295|0|0|0|0|0|0|0|
 
 ## Per service
 
@@ -91,22 +94,18 @@ Pool files: 6568.
 - copywriter: `skills/arabic-editor/library/g4/terms-technology.md`
   "يمكنك سحب موافقتك في أي وقت"
 
-## Files no seat can be served
+## Files no seat reads: kept as record
 
-|folder|files|
-|---|---|
-|docs/benchmarks|1414|
-|skills|93|
-|docs/research|77|
-|docs/standards|41|
-|docs/references|13|
-|LEDGER.md|1|
-|org/cd-rubric.json|1|
-|org/copy-gate.json|1|
-|org/gen-models.json|1|
-|org/mistakes-of-agents.json|1|
-|org/pre-make.json|1|
-|org/service-scope.json|1|
+- `LEDGER.md`
+  the owner's full ledger; seats get the generated rules-in-force digest
+- `org/copy-gate.json`
+  word lists for the copy gate, which checks the copy in code
+- `org/gen-models.json`
+  the model list the generation code enforces
+- `org/mistakes-of-agents.json`
+  the register that maps each mistake to the code fix and its test
+- `org/pre-make.json`
+  settings of the gate every make tool asks before spending
 
 ## Smallest set of real jobs for a record of every agent
 
@@ -133,6 +132,9 @@ No route's documents name: none.
 - No answer text was kept at the door, so most work is judged from stored
   documents and run files only.
 - From now the door files both: `pool.carried` on the line and
-  `answers/<callId>.txt` beside it. A loop agent's writes are in its run file.
+  beside it (ignored by git). A loop agent's writes are in its run file.
+- From now each seat also names the files it worked from and the rule;
+  the door checks them and records only file names and results.
+NaN
 - Costs are the sum of the usage lines of the stored jobs; a route never run
   has no figure, and none is guessed.

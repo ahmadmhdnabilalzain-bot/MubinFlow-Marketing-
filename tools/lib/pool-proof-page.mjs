@@ -1,25 +1,18 @@
 // The measure as two files: the page a person reads and the list of
 // files behind each number. Figures and file names only.
+import { RECORD } from "./pool-proof-record-files.mjs";
+
 const pad = (cells) => `|${cells.join("|")}|`;
 const table = (head, rows) => [pad(head), pad(head.map(() => "---")),
   ...rows.map(pad)];
 
 const agentRows = (agents) => agents.map((a) => [a.id, a.verdict,
   a.served, a.calls, a.whole.length, a.part.length, a.used.length,
-  a.said.length]);
+  a.said.length, a.unshown.length,
+  a.false.length]);
 
 const serviceRows = (agents) => agents.flatMap((a) => [...a.services]
   .map(([s, v]) => [a.id, s, v.calls, v.files.size]));
-
-const byFolder = (files) => {
-  const n = new Map();
-  for (const f of files) {
-    const top = f.split("/").slice(0, f.startsWith("skills/") ? 1 : 2)
-      .join("/");
-    n.set(top, (n.get(top) ?? 0) + 1);
-  }
-  return [...n].sort((a, b) => b[1] - a[1]);
-};
 
 function evidence(agents) {
   return agents.flatMap((a) => a.used.flatMap(([file, words]) => [
@@ -49,13 +42,15 @@ export function page(m, cover, cost, notes) {
     `- never reached: ${m.never.length}`,
     `- no seat can be served: ${m.noSeat.length}`, "", "## Per agent", "",
     ...table(["agent", "verdict", "served", "calls", "whole", "part",
-      "used", "said"], agentRows(m.agents)), "",
+      "used", "said",
+      "unshown", "false"], agentRows(m.agents)), "",
     "## Per service", "",
     ...table(["agent", "service", "calls", "files"],
       serviceRows(m.agents)), "",
     "## Evidence for each file counted as used", "",
-    ...evidence(m.agents), "", "## Files no seat can be served", "",
-    ...table(["folder", "files"], byFolder(m.noSeat)), "",
+    ...evidence(m.agents), "", "## Files no seat reads: kept as record", "",
+    ...m.noSeat.flatMap((f) => [`- \`${f}\``,
+      `  ${RECORD[f] ?? "no reason on file"}`]), "",
     "## Smallest set of real jobs for a record of every agent", "",
     ...jobLines(cover, cost), "", ...notes.tail, ""].join("\n");
 }
@@ -65,7 +60,9 @@ export function fileList(m) {
     ...a.whole.map((f) => [a.id, "whole", f]),
     ...a.part.map(([f, why]) => [a.id, why, f]),
     ...a.used.map(([f]) => [a.id, "used", f]),
-    ...a.said.map((f) => [a.id, "said followed", f])]);
+    ...a.said.map((f) => [a.id, "said followed", f]),
+    ...a.unshown.map((f) => [a.id, "named, not shown", f]),
+    ...a.false.map((f) => [a.id, "false claim", f])]);
   return `${[...rows, ...m.noSeat.map((f) => ["-", "no seat", f])]
     .map((r) => r.join("\t")).join("\n")}\n`;
 }

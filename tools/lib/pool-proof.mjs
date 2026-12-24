@@ -7,7 +7,8 @@ import { open, sourcesOf, sha16 } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { packIds } from "./model-door.mjs";
 import { packOf, SHARED } from "./pool-retrieve.mjs";
-import { filesOfCall, runOf, saidOfCall, storedWork, usageCalls, walk }
+import { filesOfCall, namedOfCall, runOf, saidOfCall, storedWork,
+  usageCalls, walk }
   from "./pool-proof-records.mjs";
 import { uniqueShingles, usedFiles, verdictOf }
   from "./pool-proof-used.mjs";
@@ -30,7 +31,8 @@ function segmentsOf(root) {
 }
 
 const row = () => ({ calls: 0, lost: 0, whole: new Set(), part: new Map(),
-  work: [], told: [], said: new Set(), services: new Map() });
+  work: [], told: [], said: new Set(), named: { shown: new Set(),
+    unshown: new Set(), false: new Set() }, services: new Map() });
 
 function note(rows, agent, services, got) {
   const a = rows.get(agent) ?? rows.set(agent, row()).get(agent);
@@ -59,6 +61,9 @@ export function recordsByAgent(root, pool) {
       filesOfCall(c, segments));
     a.work.push(c.answer);
     for (const f of saidOfCall(c)) a.said.add(f);
+    for (const [k, list] of Object.entries(namedOfCall(c))) {
+      for (const f of list) a.named[k].add(f);
+    }
     tell(a, c.job);
   }
   const runs = files.filter((f) => /[/\\]runs[/\\][^/\\]+\.jsonl$/.test(f));
@@ -120,10 +125,14 @@ export function measure(root) {
     const served = servedTo(root, id, pool, reach);
     for (const f of served) everServed.add(f);
     const reached = [...new Set([...r.whole, ...r.part.keys()])];
-    const used = usedFiles(reached, r.work.join("\n"), r.told.join("\n"),
+    const seen = usedFiles(reached, r.work.join("\n"), r.told.join("\n"),
       only);
+    const have = new Set(seen.map(([f]) => f));
+    const used = [...seen, ...[...r.named.shown].filter((f) => !have.has(f))
+      .map((f) => [f, "named by the seat, its rule seen in the work"])];
     return { id, served: served.size, calls: r.calls, lost: r.lost,
-      said: [...r.said].sort(), whole: [...r.whole].sort(),
+      said: [...r.said].sort(), unshown: [...r.named.unshown].sort(),
+      false: [...r.named.false].sort(), whole: [...r.whole].sort(),
       part: [...r.part].filter(
         ([f]) => !r.whole.has(f)).sort(), used, services: r.services,
       verdict: verdictOf({ reached: reached.length,
