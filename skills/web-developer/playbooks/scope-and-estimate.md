@@ -112,7 +112,7 @@ Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
 | 6 to 10 | page without the scene; Arabic RTL |
 | 11 to 12 | the island, lazy, with its fallbacks |
 | 13 (day 17) | gate: pass, or ship poster and loop |
-| 14 to 16 | QA at eight widths, accessibility, tracking, consent |
+| 14 to 16 | QA at [every width](eight-widths.md), access, tracking, consent |
 | 17 | content freeze; rollback owner named |
 | 18 (day 24) | release |
 

@@ -84,7 +84,7 @@
       "channels": [
         {
           "channel": "Instagram and TikTok captions",
-          "register": "white-dialect",
+          "register": "gulf",
           "whereAndWhy": {
             "$lines": [
               "Gulf home brewers aged 25 to 44 read on a phone. Plain",
@@ -119,7 +119,7 @@
         },
         {
           "channel": "Email and WhatsApp",
-          "register": "white-dialect",
+          "register": "gulf",
           "whereAndWhy": {
             "$lines": [
               "Customers write to the brand in short Gulf phrases, and the",

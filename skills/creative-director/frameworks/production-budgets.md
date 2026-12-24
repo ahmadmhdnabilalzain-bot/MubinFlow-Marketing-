@@ -88,8 +88,8 @@ read" 0.15, refused. Cut the first two, 1.5; the cast, 0.7; the grade,
 
 1. **List every part with its status:** kept, cut, refused, sunk.
 2. **A refused cut stays at full effort;** a sunk cost cannot be cut.
-3. **Gap = kept + refused + sunk - new limit.** Run
-   `node skills/creative-director/scripts/budget-gap.mjs <lines.jsonl>
+3. **Gap = kept + refused + sunk - new limit.** Apply by reading
+   `skills/creative-director/scripts/budget-gap.mjs <lines.jsonl>
    <limit>`.
 4. **The client message describes the plan whose totals include the
    refused part.** Done when the message total equals the table.

@@ -38,7 +38,7 @@ analytics; the workspace's account count (for cost).
    ([pricing](pricing-and-cost.md)).
 4. **Build the plan JSON.** One row per platform entry: time,
    `customContent`, media with size and length, key. Done when
-   `node skills/zernio/scripts/check-zernio-plan.mjs plan.json`
+   `skills/zernio/scripts/check-zernio-plan.mjs plan.json`
    prints no error.
 5. **Upload media once.** Presign, put, keep the `publicUrl` with the
    piece's sign-off record ([media](media-and-uploads.md)). Done when
@@ -60,7 +60,8 @@ analytics; the workspace's account count (for cost).
    a dry run.
 9. **At each slot.** Open the live post within 30 minutes: media,
    caption, link, comments on. Done when the check passes; fix by
-   edit, or by hand-post and log if the route cannot.
+   edit. If the route cannot, send the client the files and the
+   caption to post themselves, in the app and by e-mail, and log.
 10. **Log.** Within one working day record the target status and
     address from the webhook or the post read, not only "accepted".
 11. **Monthly check.** Posted against planned: planned, on time
@@ -72,9 +73,10 @@ analytics; the workspace's account count (for cost).
 
 - A target `failed`: read `errorCategory`, then
   [errors](errors-and-retries.md). Retry once after the wait; then
-  hand-post; log.
+  send the client the files and the caption to post themselves, in
+  the app and by e-mail; log. Nobody of ours posts by hand.
 - A TikTok post stays `uploading`: wait for `post.tiktok.url_resolved`;
-  do not retry; look by hand after 48 hours.
+  do not retry; open the live profile after 48 hours.
 - An account disconnects: client reconnects; posts cancelled meanwhile
   are rescheduled by the agency and logged; tell the client what was
   missed.
@@ -105,7 +107,7 @@ analytics; the workspace's account count (for cost).
 
 News breaks (see the crisis playbook): list scheduled posts for the
 client; move them to draft; confirm by listing; resume only after the
-managing director's go. Never delete a published post's record.
+client releases it. Never delete a published post's record.
 
 ## Quality gate
 

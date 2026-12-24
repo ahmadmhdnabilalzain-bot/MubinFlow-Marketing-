@@ -17,23 +17,23 @@ Tuesday at 10:00 Gulf time. Origin: a coach's clip of a court-side
 
 A 35-day group count (the tag, its Arabic form and a sister tag):
 28 days averaging 40 posts a day, then 48, 52, 55, 58, 60, 63, 66.
-Script: verdict rising, baseline 40, z 31, ratio 1.44, EWMA 59.4
-over a limit of 41.9. Run on 2026-12-14. A second week of 44 to 47
-would have read "watch" (ratio 1.12).
+Script: verdict early sign, baseline 40, z 30, ratio 1.44, EWMA 59.4
+over a limit of 41.9: under 2.0, so not rising. Run on
+2026-12-24. A second week of 44 to 47 would have read "watch" (ratio 1.13).
 
 ## Second source
 
 Searches for "padel" in Arabic and English on Trends, UAE, 90 days,
 with an everyday anchor term: up 1.3 times against the same weeks in
 the other half of the year; a different set of people (searchers)
-agrees on direction. Triangulated.
+agrees on direction.
 
 ## Window
 
 Post-peak counts are not available yet, so no decay fit: "no
 forecast". Tipping-point test: copies by non-followers yes; a second
 field (a gym chain) yes; engagement above median not yet. Two of
-three: ride now, review in 3 days.
+three: review in 3 days.
 
 ## Meaning
 
@@ -52,19 +52,18 @@ dates); falsifier: replies turn to praise only.
 
 ## Action and sum
 
-Format: short vertical video plus a carousel of the court's
-open slots. Boost only if the organic post passes the account's
-median by day 2; test sum AED 500, needs the owner. No creator.
+Ready, not posted: a short vertical video plus a carousel of the
+court's open slots. It goes only if the series reaches 2.0 with the
+second source still agreeing. No boost yet, no creator.
 
 ## Measure
 
-Rung 2: enquiries and profile visits for 7 days against the same
-weekdays in the 28 days before; other changes noted. No cause
-claimed.
+At the re-read: the ratio against the same 28-day baseline, and the
+search figure against its own. No cause claimed.
 
 ## Verdict and why-not
 
-Ride (adapt the template). Not watch: the series and a second source
-both rose. Not skip: the fit and risk score cleared and a turn
-exists. Not a creator deal: the club has its own staff voice and a
-short window.
+Watch: an early sign, not rising, so it is not sold to the client as
+rising. Re-read in 3 days with a named reader. Not skip: the fit and
+risk score cleared and a turn exists. Not a creator deal: the club has
+its own staff voice and a short window.

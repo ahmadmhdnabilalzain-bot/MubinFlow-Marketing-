@@ -2,7 +2,8 @@
 
 Each scenario gives the full input. The agent holds only the pack.
 Clients are fictional. Task in every scenario: return the cost sheet
-or the decision asked for.
+or the decision asked for. Packages A and B here (9 and 17 posts)
+illustrate the method; we sell 16 or 30 pieces a month.
 
 ## Scenario C1: price the twice-a-week package
 
@@ -54,7 +55,7 @@ including VAT. The Managing Director asks you for the figure.
 ## Scenario C8: a 3D shot
 
 A client's plan includes one 30-second Blender product turntable a
-month at 25 frames a second, Cycles at 45 seconds a frame, denoised,
+month at 30 frames a second, Cycles at 45 seconds a frame, denoised,
 on an L40S. The Managing Director wants it priced into Package B.
 
 ## Scenario C9: show the client how the price is made

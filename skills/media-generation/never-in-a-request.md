@@ -21,9 +21,9 @@ worst: joined letters break and dots move. [judgment]
 - Speech inside a video prompt: Google advises a colon after the
   speaker's action, not quotation marks, so words are not rendered
   as text [S25]. That model cannot be called by the operator; the
-  advice is borrowed craft [judgment]. Do not ask for in-clip speech
-  for anything the client must say word for word: use generated
-  voice (voice.md).
+  advice is borrowed craft [judgment]. Anything the client must say
+  word for word is the recorded voice (voice.md): given to the film
+  model for speech in the shot, or laid off screen.
 - Packaging: attach the client's photo, or composite the real cut-out
   (still-requests.md); never describe a label in words.
 - Signs and screens: describe the wall or surface plainly and do not

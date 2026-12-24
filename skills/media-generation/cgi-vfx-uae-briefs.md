@@ -28,8 +28,8 @@ window light from the left.
   shadow under the cup. Same words in every request.
 - Camera: locked for the pour, slow push-in of 4 percent for the end.
 - Truth: cup shape, the latte-art pattern and the logo on the cup are
-  checked at first and last frame (R1); Arabic and English titles are
-  laid on later by the studio (P21).
+  checked at first and last frame (R1); titles, in the order's
+  language, are laid on later by the studio (P21).
 
 **Craft lines used:** M2, M6, M20, S1, S2, S6, S9, S12, P9, P24, C1.
 
@@ -133,7 +133,7 @@ reception, one of a treatment room.
 - Clean plate: remove a stray cable and a poster from the reception
   still (C14 to C17).
 - Atmosphere: a very slow light shift across the room, no particles.
-- Extension: a wider ratio for a story from the same still (C20 to
+- Extension: a taller ratio for a story from the same still (C20 to
   C24).
 - No before and after, no teeth images, no invented medical device.
 
@@ -146,14 +146,14 @@ that fills and a pulse of light.
 
 **Decision.**
 
-- Route: code scene. The interface is built by the studio's own
-  layers (the screen set into a pictured device, ui motion), never
-  generated (M5 is excluded;
+- Route: code scene. The client's own screen recording or capture is
+  set into a pictured device and moved by the studio; it is never
+  generated or rebuilt in code (M5 is excluded;
   interface-animation.md and device-frames.md in the motion-design
   pack).
 - Effect: one soft light pulse behind the phone; a few particles from
   the studio's particle layer if the web version allows.
-- Truth: the interface shown is the client's real screen.
+- Truth: the interface shown is the client's real screen, captured.
 - Reduced motion: a still of the filled calendar (S32).
 
 **Craft lines used:** M5 (excluded for the interface), M6, S32.

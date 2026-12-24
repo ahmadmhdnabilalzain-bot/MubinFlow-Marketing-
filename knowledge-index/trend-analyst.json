@@ -19,9 +19,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"f5eea29888",
+   "hash":"9f0b5ff977",
    "tags":[
-   "support","https","publisher","title","published","retrieved","tier",
+   "support","https","publisher","retrieved","title","published","tier",
    "read"
   ],"sections":[
    [1,1,"Sources"],
@@ -107,7 +107,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3eae2fd639",
+   "hash":"1cb0053ae1",
    "tags":[
    "read","trend","lists","pages","searches","public","counted","data"
   ],"sections":[
@@ -178,10 +178,9 @@
   ]},
   {"file":
    "budget-trend-bahar.md",
-   "hash":"10376253d4",
+   "hash":"729ed370a7",
    "tags":[
-   "leaf","posts","account","creator","arabic","bahar","english",
-   "episodes"
+   "leaf","posts","creator","account","arabic","bahar","client","english"
   ],"sections":[
    [1,1,"Worked example: Bahar Tea House, a format set with AED …"],
    [10,2,"Format"],
@@ -190,7 +189,7 @@
   ]},
   {"file":
    "ramadan-quarter-sidra.md",
-   "hash":"a8c44af83f",
+   "hash":"5574915fff",
    "tags":[
    "ramadan","february","gardens","hour","opens","weeks","window","above"
   ],"sections":[
@@ -203,7 +202,7 @@
   ]},
   {"file":
    "trend-watch-rimal.md",
-   "hash":"d67f0815d5",
+   "hash":"5755e5b58a",
    "tags":[
    "accounts","posts","read","gift","seen","arabic","days","slots"
   ],"sections":[
@@ -218,7 +217,7 @@
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"9bad214adb",
+   "hash":"a2c7d2ce42",
    "tags":[
    "read","slot","ramadan","none","posts","rising","arabic","days"
   ],"sections":[
@@ -263,19 +262,19 @@
   ]},
   {"file":
    "dialect-checklist.md",
-   "hash":"d375dab6e8",
+   "hash":"7f6e6bc374",
    "tags":[
-   "gulf","form","arabic","read","term","editor","emirati","dialect"
+   "gulf","form","arabic","read","term","editor","dialect","emirati"
   ],"sections":[
    [1,1,"Dialect checklist"],
    [8,2,"What the sources say"],
    [18,2,"Common markers [judgment]"],
    [41,2,"The checklist"],
-   [76,2,"The reader panel for a doubtful phrase"],
-   [85,2,"Worked example"],
-   [98,2,"A worked spelling list for one term"],
-   [122,2,"Failure modes"],
-   [129,2,"Choosing"]
+   [77,2,"The reader panel for a doubtful phrase"],
+   [86,2,"Worked example"],
+   [99,2,"A worked spelling list for one term"],
+   [123,2,"Failure modes"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "fit-and-risk.md",
@@ -310,7 +309,7 @@
   ]},
   {"file":
    "language-and-search.md",
-   "hash":"c1831f0290",
+   "hash":"a873996b30",
    "tags":[
    "arabic","read","language","search","audience","captions","english",
    "spelling"
@@ -326,7 +325,7 @@
   ]},
   {"file":
    "luxury-and-hospitality-fit.md",
-   "hash":"d676170d46",
+   "hash":"a0e4e49b45",
    "tags":[
    "trend","pass","codes","fails","guest","premium","test","clinics"
   ],"sections":[
@@ -357,20 +356,20 @@
   ]},
   {"file":
    "ramadan-hours.md",
-   "hash":"67c38aedd9",
+   "hash":"ba314fc397",
    "tags":[
-   "hours","table","ramadan","read","chain","times","work","clock"
+   "hours","table","ramadan","read","work","chain","times","clock"
   ],"sections":[
    [1,1,"Ramadan hours: dayparts, timetables and the \"by\" chain"],
    [7,2,"The timetable first"],
    [29,2,"Dayparts, as offsets from the table [judgment]"],
    [61,2,"Working hours in Ramadan"],
    [71,2,"Ramadan hours in the \"by\" chain"],
-   [102,2,"Failure modes"]
+   [106,2,"Failure modes"]
   ]},
   {"file":
    "ramadan-time.md",
-   "hash":"d88947770a",
+   "hash":"abd9c514fb",
    "tags":[
    "date","days","ramadan","windows","estimate","hours","announcement",
    "even"
@@ -403,7 +402,7 @@
   ]},
   {"file":
    "rights-in-trends.md",
-   "hash":"1fce9e77a9",
+   "hash":"f529aede4a",
    "tags":[
    "sound","permit","read","library","person","post","business","cleared"
   ],"sections":[
@@ -412,12 +411,12 @@
    [31,2,"Memes, images and clips"],
    [43,2,"Brands and trademarks"],
    [50,2,"Creators and the advertiser permit"],
-   [73,2,"Data about people"],
-   [84,2,"Rank by harm, then by fix"],
-   [110,2,"Decision rules"],
-   [118,2,"Failure modes"],
-   [127,2,"Free libraries and the order of checks, read 2026-12-14…"],
-   [139,2,"Choosing"]
+   [74,2,"Data about people"],
+   [85,2,"Rank by harm, then by fix"],
+   [111,2,"Decision rules"],
+   [119,2,"Failure modes"],
+   [128,2,"Free libraries and the order of checks, read 2026-12-14…"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "sensitivity-screen.md",
@@ -441,7 +440,7 @@
   ]},
   {"file":
    "series-join-and-post-mortem.md",
-   "hash":"ba72eae8c6",
+   "hash":"cef211eb40",
    "tags":[
    "rides","export","read","query","series","week","join","window"
   ],"sections":[
@@ -460,7 +459,7 @@
   ]},
   {"file":
    "social-search.md",
-   "hash":"594aae85cd",
+   "hash":"eab81147c5",
    "tags":[
    "search","term","read","line","caption","first","tests","post"
   ],"sections":[
@@ -478,7 +477,7 @@
   ]},
   {"file":
    "sources-and-limits.md",
-   "hash":"6550db0d71",
+   "hash":"bb852836f0",
    "tags":[
    "read","source","lists","trends","accounts","official","terms",
    "creative"
@@ -486,16 +485,16 @@
    [1,1,"What the analyst may read, and its limits"],
    [8,2,"The rule"],
    [15,2,"What works, by kind of signal"],
-   [45,2,"What cannot be read officially"],
-   [53,2,"Retention"],
-   [59,2,"Say what you could not read"],
-   [64,2,"Failure modes"],
-   [73,2,"Read today, 2026-12-14 [S12908]"],
-   [81,2,"Choosing"]
+   [44,2,"What cannot be read officially"],
+   [52,2,"Retention"],
+   [58,2,"Say what you could not read"],
+   [63,2,"Failure modes"],
+   [72,2,"Read today, 2026-12-14 [S12908]"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "speed-and-timing.md",
-   "hash":"05e5f5afc2",
+   "hash":"6206a23d39",
    "tags":[
    "hours","chain","ride","time","window","gulf","call","days"
   ],"sections":[
@@ -506,11 +505,11 @@
    [37,2,"Days and hours in the Emirates"],
    [50,2,"The \"by\" hour on every call"],
    [68,2,"Build the \"by\" backwards [judgment]"],
-   [88,2,"Several sites in one window"],
-   [94,2,"When not to rush"],
-   [104,2,"Failure modes"],
-   [114,2,"First check when a ride missed"],
-   [121,2,"Choosing"]
+   [91,2,"Several sites in one window"],
+   [97,2,"When not to rush"],
+   [107,2,"Failure modes"],
+   [117,2,"First check when a ride missed"],
+   [124,2,"Choosing"]
   ]},
   {"file":
    "trend-life.md",
@@ -529,21 +528,21 @@
   ]},
   {"file":
    "what-rising-means.md",
-   "hash":"c53575859b",
+   "hash":"663d3279e4",
    "tags":[
-   "days","posts","rule","counts","rising","accounts","means","ratio"
+   "days","posts","rule","rising","counts","accounts","ratio","means"
   ],"sections":[
    [1,1,"What \"rising\" means"],
    [6,2,"The definition"],
    [20,2,"Thresholds, set before looking"],
-   [48,2,"What the sources can and cannot show"],
-   [71,2,"Worked mini-example"],
-   [81,2,"Worked near-floor example (two rules, thin, or watch)"],
-   [103,2,"A watch row names its one figure"],
-   [111,2,"When the standard move is wrong"],
-   [134,2,"When counts are gone"],
-   [155,2,"First check when the signal looks wrong"],
-   [167,2,"Choosing"]
+   [51,2,"What the sources can and cannot show"],
+   [74,2,"Worked mini-example"],
+   [84,2,"Worked near-floor example (two rules, thin, or watch)"],
+   [106,2,"A watch row names its one figure"],
+   [114,2,"When the standard move is wrong"],
+   [137,2,"When counts are gone"],
+   [158,2,"First check when the signal looks wrong"],
+   [170,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/g11","files":[
@@ -563,7 +562,7 @@
   ]},
   {"file":
    "cultural-codes.md",
-   "hash":"0bfe53c400",
+   "hash":"0ecb3328b2",
    "tags":[
    "codes","brand","group","read","test","majlis","arabic","fail"
   ],"sections":[
@@ -590,7 +589,7 @@
   ]},
   {"file":
    "example-culture-map-nakhla-bakehouse.md",
-   "hash":"8df34077c0",
+   "hash":"2323b0ee15",
    "tags":[
    "arabic","emirati","groups","test","instagram","invented","january",
    "neighbourhood"
@@ -606,7 +605,7 @@
   ]},
   {"file":
    "generations.md",
-   "hash":"c694cf33b1",
+   "hash":"5a7c9ec96f",
    "tags":[
    "youth","family","check","decision","emirati","generations","group",
    "read"
@@ -616,7 +615,7 @@
    [30,2,"Working portraits [judgment]"],
    [49,2,"Reading youth culture without chasing it"],
    [58,2,"Choosing"],
-   [69,2,"Quality check"]
+   [70,2,"Quality check"]
   ]},
   {"file":
    "index.md",
@@ -646,7 +645,7 @@
   ]},
   {"file":
    "uae-subcultures.md",
-   "hash":"f553a2fd2d",
+   "hash":"27cea716a2",
    "tags":[
    "judgment","community","uae-market","data","dubai","first","geography",
    "people"
@@ -662,21 +661,21 @@
  {"dir":"library/l9","files":[
   {"file":
    "audience-research-methods.md",
-   "hash":"ebd9a07105",
+   "hash":"6b94643805",
    "tags":[
    "interview","question","answer","people","public","s9806","survey",
-   "posts"
+   "client's"
   ],"sections":[
    [1,1,"Audience research methods: survey, interview and ethnog…"],
    [14,2,"Which method"],
    [24,2,"Surveys, from the pollster's rules"],
    [53,2,"Interviews"],
-   [62,2,"Ethnography, light"],
-   [70,2,"Choosing"]
+   [64,2,"Ethnography, light"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "creator-trend-partnership.md",
-   "hash":"fb36fc5c81",
+   "hash":"2a720ba39e",
    "tags":[
    "creator","trend","brief","rule","brand","permit","account","posts"
   ],"sections":[
@@ -703,9 +702,9 @@
   ]},
   {"file":
    "example-deep-read-hayat-padel.md",
-   "hash":"da1c3d893a",
+   "hash":"7d377198e0",
    "tags":[
-   "days","read","counts","second","turn","arabic","club","invented"
+   "days","read","counts","second","turn","against","arabic","club"
   ],"sections":[
    [1,1,"Example: deep read for Hayat Padel Club (invented)"],
    [9,2,"Lead"],
@@ -716,7 +715,7 @@
    [46,2,"Insight"],
    [53,2,"Action and sum"],
    [59,2,"Measure"],
-   [65,2,"Verdict and why-not"]
+   [64,2,"Verdict and why-not"]
   ]},
   {"file":
    "horizon-scanning.md",
@@ -733,7 +732,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"488e526c99",
+   "hash":"195228253c",
    "tags":[
    "trend","read","playbook","index","method","activation","analysis",
    "club"
@@ -759,7 +758,7 @@
   ]},
   {"file":
    "platform-trend-lists.md",
-   "hash":"192ae1d794",
+   "hash":"7bd3718631",
    "tags":[
    "lists","trend","read","search","count","creators","group","hashtag"
   ],"sections":[
@@ -813,14 +812,14 @@
   ]},
   {"file":
    "trend-effect-and-category-map.md",
-   "hash":"574d686f97",
+   "hash":"2ad4691eba",
    "tags":[
    "post","trend","ride","against","branded","category","lift","read"
   ],"sections":[
    [1,1,"Trend effect and the category trend map"],
    [14,2,"Measuring a trend's effect"],
-   [45,2,"The category trend map"],
-   [67,2,"Choosing"]
+   [46,2,"The category trend map"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "trend-forecasting.md",
@@ -840,30 +839,30 @@
   ]},
   {"file":
    "trend-formats-and-paid.md",
-   "hash":"cb2c1d8379",
+   "hash":"cbdea65233",
    "tags":[
    "post","trend","fits","boost","page","search","misfit","needs"
   ],"sections":[
    [1,1,"Trend formats by platform, paid boost and search capture"],
    [13,2,"Format by platform"],
    [40,2,"Paid boost rules"],
-   [70,2,"Search capture"],
-   [93,2,"Choosing"]
+   [71,2,"Search capture"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "trend-statistics.md",
-   "hash":"ded58b370f",
+   "hash":"7e21e56ce0",
    "tags":[
-   "baseline","rules","read","days","lambda","points","ratio","trend"
+   "baseline","read","rules","days","lambda","points","trend","counts"
   ],"sections":[
    [1,1,"Trend statistics: baselines, change points, triangulati…"],
-   [15,2,"The moving baseline"],
-   [24,2,"The z-score of a week"],
-   [34,2,"Smoothing and change points"],
-   [61,2,"Cross-platform triangulation"],
-   [72,2,"Sentiment and share of voice, tied to a decision"],
-   [87,2,"Who is driving it"],
-   [100,2,"Choosing"]
+   [16,2,"The moving baseline"],
+   [25,2,"The z-score of a week"],
+   [35,2,"Smoothing and change points"],
+   [64,2,"Cross-platform triangulation"],
+   [75,2,"Sentiment and share of voice, tied to a decision"],
+   [90,2,"Who is driving it"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "trend-to-insight.md",
@@ -886,7 +885,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-pile-on.md",
-   "hash":"ac27ffb161",
+   "hash":"f4da425f84",
    "tags":[
    "hour","posts","read","client's","hold","items","replies","alert"
   ],"sections":[
@@ -894,11 +893,11 @@
    [3,2,"Trigger"],
    [13,2,"Inputs"],
    [20,2,"Steps"],
-   [70,2,"What you will not do, with the reason"],
-   [79,2,"Failure modes"],
-   [87,2,"Effort"],
-   [95,2,"Traps"],
-   [101,2,"Choosing"]
+   [71,2,"What you will not do, with the reason"],
+   [80,2,"Failure modes"],
+   [88,2,"Effort"],
+   [96,2,"Traps"],
+   [102,2,"Choosing"]
   ]},
   {"file":
    "brief-sites-72-hours.md",
@@ -921,9 +920,9 @@
   ]},
   {"file":
    "budget-and-measure-a-trend.md",
-   "hash":"98c3d9536d",
+   "hash":"42875b503d",
    "tags":[
-   "hours","post","accounts","weeks","reserve","client","lines","read"
+   "hours","post","weeks","accounts","reserve","client","lines","read"
   ],"sections":[
    [1,1,"Playbook: budget a trend you set, and measure it clean"],
    [3,2,"Trigger"],
@@ -970,7 +969,7 @@
   ]},
   {"file":
    "daily-scan.md",
-   "hash":"e36fdc0216",
+   "hash":"5edee7b27c",
    "tags":[
    "read","alert","list","news","notes","sign","term","breaks"
   ],"sections":[
@@ -988,20 +987,20 @@
   ]},
   {"file":
    "listen-to-replies.md",
-   "hash":"65999b24ac",
+   "hash":"03ac587446",
    "tags":[
    "replies","counts","read","posts","done","idea","themes","creator"
   ],"sections":[
    [1,1,"Playbook: listen to comments, replies and creator posts"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Decision points"],
-   [55,2,"Failure modes"],
-   [62,2,"Worked example"],
-   [72,2,"Effort"],
-   [76,2,"Traps"],
-   [82,2,"Choosing"]
+   [19,2,"Steps"],
+   [47,2,"Decision points"],
+   [56,2,"Failure modes"],
+   [63,2,"Worked example"],
+   [73,2,"Effort"],
+   [77,2,"Traps"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "moments-next-30-days.md",
@@ -1023,7 +1022,7 @@
   ]},
   {"file":
    "new-client-baseline.md",
-   "hash":"55326e4025",
+   "hash":"3e8445d6f8",
    "tags":[
    "first","client's","accounts","read","client","done","leaders","list"
   ],"sections":[
@@ -1039,43 +1038,43 @@
   ]},
   {"file":
    "ramadan-quarter.md",
-   "hash":"c9b3ba189b",
+   "hash":"fb30eac2c8",
    "tags":[
-   "ramadan","last","dates","hours","days","weeks","windows","moon"
+   "ramadan","last","hours","dates","days","weeks","windows","client"
   ],"sections":[
    [1,1,"Playbook: the Ramadan quarter"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [17,2,"Steps"],
-   [53,2,"Decision points"],
-   [61,2,"Failure modes"],
-   [67,2,"Effort"],
-   [73,2,"Dates read today, 2026-12-14 [S12905]"],
-   [80,2,"Traps"],
-   [87,2,"Choosing"]
+   [54,2,"Decision points"],
+   [62,2,"Failure modes"],
+   [68,2,"Effort"],
+   [74,2,"Dates read today, 2026-12-14 [S12905]"],
+   [81,2,"Traps"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "read-ad-library.md",
-   "hash":"999579de4c",
+   "hash":"15612cc326",
    "tags":[
-   "rivals","page","library","format","read","date","done","branded"
+   "rivals","page","library","read","format","date","done","branded"
   ],"sections":[
    [1,1,"Playbook: read the Meta Ad Library for a teardown"],
    [5,2,"Trigger"],
    [12,2,"What the Library is, and is not"],
    [33,2,"Inputs"],
    [38,2,"Steps"],
-   [63,2,"Decision points"],
-   [74,2,"Cadence"],
-   [80,2,"Failure modes"],
-   [87,2,"Effort"],
-   [91,2,"What was and was not read on 2026-12-14"],
-   [102,2,"Traps"],
-   [111,2,"Choosing"]
+   [65,2,"Decision points"],
+   [76,2,"Cadence"],
+   [82,2,"Failure modes"],
+   [89,2,"Effort"],
+   [93,2,"What was and was not read on 2026-12-14"],
+   [104,2,"Traps"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "read-named-accounts.md",
-   "hash":"a19f9b293b",
+   "hash":"13c6ddc55c",
    "tags":[
    "read","accounts","post","kind","leaders","client","done","five"
   ],"sections":[
@@ -1083,11 +1082,11 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [14,2,"Steps"],
-   [37,2,"Decision points"],
-   [43,2,"Failure modes"],
-   [51,2,"Effort"],
-   [55,2,"Traps"],
-   [61,2,"Choosing"]
+   [38,2,"Decision points"],
+   [44,2,"Failure modes"],
+   [52,2,"Effort"],
+   [56,2,"Traps"],
+   [62,2,"Choosing"]
   ]},
   {"file":
    "read-search-interest.md",
@@ -1108,7 +1107,7 @@
   ]},
   {"file":
    "refresh-category-rivals.md",
-   "hash":"cc6edd1c62",
+   "hash":"4a16075e45",
    "tags":[
    "accounts","entry","category","five","read","posts","done","dubai"
   ],"sections":[
@@ -1124,19 +1123,19 @@
   ]},
   {"file":
    "replay-a-query.md",
-   "hash":"84e25822bc",
+   "hash":"3fc03160bd",
    "tags":[
-   "query","counts","done","draft","reading","steps","characters","drop"
+   "query","counts","done","draft","reading","silent","steps","weekly"
   ],"sections":[
    [1,1,"Playbook: replay a draft query before it goes live"],
    [3,2,"Trigger"],
    [8,2,"Limits [S38504][S38505]"],
    [19,2,"Steps"],
-   [41,2,"Worked case"]
+   [42,2,"Worked case"]
   ]},
   {"file":
    "review-ride-retention.md",
-   "hash":"4f532bb43b",
+   "hash":"77404fa987",
    "tags":[
    "read","ride","posts","median","month","retention","count","first"
   ],"sections":[
@@ -1154,7 +1153,7 @@
   ]},
   {"file":
    "review-rides.md",
-   "hash":"9c7ddd4aaf",
+   "hash":"aaa6cf6898",
    "tags":[
    "rides","miss","read","date","posts","release","type","first"
   ],"sections":[
@@ -1170,7 +1169,7 @@
   ]},
   {"file":
    "ride-a-trend.md",
-   "hash":"948909343b",
+   "hash":"b37413d9a7",
    "tags":[
    "ride","posts","hour","done","screen","cleared","manager","named"
   ],"sections":[
@@ -1186,9 +1185,9 @@
   ]},
   {"file":
    "set-a-trend.md",
-   "hash":"141042af35",
+   "hash":"b2fc599047",
    "tags":[
-   "hours","format","creator","weeks","done","client","client's",
+   "hours","format","client","creator","weeks","client's","done",
    "collaboration"
   ],"sections":[
    [1,1,"Playbook: set a trend, not only follow one"],
@@ -1198,10 +1197,10 @@
    [31,2,"Steps"],
    [59,2,"Sizing table for an owned format [judgment]"],
    [77,2,"Decision points"],
-   [85,2,"Failure modes"],
-   [93,2,"Worked example"],
-   [107,2,"Traps"],
-   [113,2,"Choosing"]
+   [86,2,"Failure modes"],
+   [94,2,"Worked example"],
+   [109,2,"Traps"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "vet-a-sound.md",
@@ -1221,7 +1220,7 @@
   ]},
   {"file":
    "weekly-trend-watch.md",
-   "hash":"c9e68d38e3",
+   "hash":"6fe377a50e",
    "tags":[
    "done","frameworks","weekly","client","read","slots","account","every"
   ],"sections":[
@@ -1238,7 +1237,7 @@
   ]},
   {"file":
    "when-not-to-follow.md",
-   "hash":"ee2d5def0c",
+   "hash":"593e610f1c",
    "tags":[
    "passed","stop","screen","done","fails","alert","date","failure"
   ],"sections":[

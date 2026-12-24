@@ -116,7 +116,8 @@ incident note holds.
 Input: Sahaab's WordPress site runs six marketing scripts, a CRM key in
 a theme file, 14 plugins (five deactivated) and an admin account shared
 by three staff. Task: list what you change and in which order, and what
-you refuse to do on day one.
+you refuse to do on day one. The work is an order whose delivery is
+the zip; we hold no access to the live site.
 
 ## Scenario B17: monitoring and a restore test
 

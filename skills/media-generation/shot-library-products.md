@@ -20,19 +20,19 @@ three to five seconds.
    soft edge, steam rising slowly, fixed camera, fine film grain.
    Goes wrong: steam turns to smoke or blobs; the cup rim warps.
    Judge: frames across the length, difference scores for flicker;
-   steam smoothness: viewer or person.
+   steam smoothness: viewer or reader panel.
 2. The pour or the reveal. Ask: medium close-up, a slow pour into a
    cup, the stream thin and continuous, backlight giving a rim of
    light on the liquid, camera locked, 120-fps feel slowed.
    Goes wrong: liquid breaks, splashes with no source, level jumps.
    It is the weakest family shot (choosing-models.md): prefer a held
    photograph with steam, or a cut from the pour to the cup.
-   Judge: viewer or person for physics; samples for level continuity.
+   Judge: viewer or reader panel for physics; samples for level continuity.
 3. Hands and people. Ask: a hand placing the cup on a table, side
    view, the hand relaxed and still before and after. Goes wrong:
    fingers fuse or multiply. Check finger count and
    contact; hide the hands only after failed takes.
-   Judge: finger count in samples; hero shots: viewer or person.
+   Judge: finger count in samples; hero shots: viewer or reader panel.
 4. The place. Ask: wide shot of a counter at morning light, eye level,
    locked camera, shallow depth with warm practical lights soft in
    the background. Goes wrong: invented signage, melting edges.
@@ -60,7 +60,8 @@ three to five seconds.
    fingers in frame, still. A face is a likeness and a model weakness:
    backs, profiles, partial crops, with consent on file.
    Goes wrong: skin looks waxy; eyes drift across frames.
-   Judge: viewer for faces; person for the cultural fit of styling.
+   Judge: viewer for faces; the reader panel for the cultural fit of
+   styling.
 4. The place. Ask: a clean bathroom shelf or vanity, soft window light,
    shallow depth, nothing readable. Goes wrong: invented labels on
    other bottles. Say "plain, unlabelled containers".
@@ -80,8 +81,8 @@ three to five seconds.
    frame from the right, one move. Goes wrong: extra items appear.
 3. Hands and people. Ask: from the shoulders down, a walking step,
    side view. Goes wrong: feet and hands (choosing-models.md).
-   Faces: consent and weakness as above. Cultural fit of dress is a
-   person's check for a UAE audience.
+   Faces: consent and weakness as above. Cultural fit of dress for a
+   UAE audience is the reader panel's check.
 4. The place. Ask: a plain street or showroom, golden-hour side light,
    shallow depth. Real places use real photographs.
 5. Texture detail. Ask: macro of weave, stitching or leather grain,

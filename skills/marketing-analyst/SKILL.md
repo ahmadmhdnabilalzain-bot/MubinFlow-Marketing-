@@ -103,7 +103,7 @@ Task words to file:
   audit](playbooks/tracking-audit.md), step 2.
 - "GA4 setting", "GTM", "consent mode", "key events", "BigQuery link":
   [build playbook](../measurement/playbooks/gtm-ga4-build.md), then the
-  GA4 and GTM files it names; run `scripts/check-tracking-plan.mjs`.
+  GA4 and GTM files it names; the gate runs `scripts/check-tracking-plan.mjs`.
 - "event list", "tag plan", "what do we track": [measurement
   plan](playbooks/measurement-plan.md), step 5.
 - "dashboard", "data health": [dashboard
@@ -116,7 +116,7 @@ Task words to file:
 - "after we changed the window", "the number jumped after the
   setting": [measurement method](playbooks/measurement-method.md),
   "Decision points", then [anomaly alerts](playbooks/anomaly-alerts.md),
-  step 4; run `scripts/pull-checks.mjs compare`.
+  step 4; apply by reading `scripts/pull-checks.mjs compare`.
 - "the figure quoted before", "corrected month", "why did the number
   change": [monthly report](playbooks/monthly-client-report.md), step
   5a, then the [client report template](templates/client-report.md).
@@ -126,7 +126,7 @@ Task words to file:
 - "inflation factor", "double counting", "duplicate purchases":
   [anomaly alerts](playbooks/anomaly-alerts.md), "Daily ratio check",
   then [platform vs analytics](frameworks/platform-vs-analytics.md),
-  step 5; run `scripts/pull-checks.mjs dup-ratio`.
+  step 5; apply by reading `scripts/pull-checks.mjs dup-ratio`.
 - "lender", "finance lead quotes", "a different window for the bank":
   [challenge framework](frameworks/stakeholder-challenge.md), "A
   figure that feeds a third party".

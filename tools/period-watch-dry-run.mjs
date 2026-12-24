@@ -41,7 +41,7 @@ for (const reach of [95, 70]) {
   }
 }
 say();
-say('== 3. Monthly report: what fell, and the cause ==');
+say('== 3. This period beside the last: moving dates ==');
 const jul = m.marketingComparePeriods([...run('2026-06-01', 30, 100),
   ...run('2026-07-01', 30, 80)], 'reach', '2026-07-30', 30);
 const oct = m.marketingComparePeriods([...prev, ...run('2026-10-01', 30,
@@ -50,7 +50,8 @@ const dec = m.marketingComparePeriods([...run('2026-10-26', 30, 100),
   ...run('2026-11-25', 30, 90)], 'reach', '2026-12-24', 30);
 for (const [l, c] of [['July', jul], ['October', oct], ['National Day',
   dec]]) {
-  const [x] = m.marketingPeriodReport([{ platform: 'instagram',
-    compare: c }]);
-  say(`${l}: ${x.words}\n  ${x.cause}`);
+  const when = m.marketingSeasonsOver(c.now.from, c.now.to)
+    .map((x) => `${x.name}${x.estimate ? ' (estimate)' : ''}`);
+  say(`${l}: ${m.marketingChangeWords(c)}\n  dates: ${
+    when.join(', ') || 'no season'}`);
 }

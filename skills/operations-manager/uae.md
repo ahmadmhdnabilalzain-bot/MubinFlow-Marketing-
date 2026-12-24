@@ -17,44 +17,22 @@ are forecasts until announced. What changes for operations:
 - Plan capacity at the reduced Ramadan hours and shift reviews to
   mornings; build one working day of float around each Eid and never
   fix a launch or a client approval on its first day [judgment].
-- Record each client's and each freelancer's real working days in the
+- Record each client's real working days in the
   `project-plan`; clients that need a government or government-linked
   reviewer follow the government week.
 - Private-sector hours are 8 a day or 48 a week by law [S32], so
-  overtime for a person or a freelancer is a cost, not free float.
+  overtime for a person is a cost, not free float.
 - Midday outdoor work is banned between 12.30 pm and 3 pm from 15 June
   to 15 September every year, for work in the sun and open places
   [S32, re-read 2026-12-14]; it can affect Daleel Home Care's
   technicians.
-
-## Freelancers and contractors
-
-- A freelance work permit exists for individuals who provide services
-  to individuals or companies without being employees [S33]. Working
-  without a valid permit is illegal [S33]. Free zones also issue
-  freelance licences [unverified]; a free-zone licence does not
-  necessarily cover mainland work [unverified].
-- Before engaging a freelancer, collect: the permit or licence
-  covering the activity, Emirates ID or passport, a contact, a
-  payment method in the freelancer's own name, and a signed
-  confidentiality and IP clause. Ask the account manager to have
-  legal confirm the contract; no official source in this pack states
-  what a hiring company must verify beyond the permit [unverified].
-- Part-time and second-job arrangements need a ministry permit
-  [S60]. Never ask an employee of
-  another company to work for you off the books; the risk lands on
-  the agency.
-- Employing someone without a permit carries a fine; the government
-  portal states the amount and it changes, so read it rather than
-  quote it [S60].
 
 ## Vendor payment customs
 
 - No official source found for typical payment terms between
   companies; terms are by contract [unverified]. In practice agencies
   take no client credit (our price is paid in full in advance, no
-  deposit) and expect freelancers to be paid within 14 to 30 days
-  [judgment]. Write the term into every
+  deposit). Write the term into every
   contract and purchase order.
 - Where a certain sum is late, the Commercial Transactions Law gives
   delay interest unless agreed otherwise, with no need to prove loss
@@ -62,7 +40,7 @@ are forecasts until announced. What changes for operations:
   account manager and the Managing Director.
 - Wages are separate: registered employers pay through the Wage
   Protection System, with wages due on the first of the month
-  [S62]. Freelancer and vendor invoices are
+  [S62]. Vendor invoices are
   not salaries; keep them out of payroll.
 - Cheque and bank transfer remain common; require an IBAN in the
   vendor's legal name, and verify any change of bank details on a

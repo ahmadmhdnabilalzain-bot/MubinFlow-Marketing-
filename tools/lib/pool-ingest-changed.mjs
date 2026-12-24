@@ -81,7 +81,7 @@ function verdict(before, after, ctx, batch) {
   const fault = atFault(before.items, after.items,
     batch.map((r) => r.place.target));
   for (const [f, why] of fault) {
-    lines.push(`${f}: at fault`, ...why.slice(0, 5).map((w) => `  ${w}`));
+    lines.push(`${f}: at fault`, ...why.map((w) => `  ${w}`));
   }
   if (over && !fault.size && rises(before.items, after.items).length) {
     lines.push("no finding names one file: ingest the files of the failing "

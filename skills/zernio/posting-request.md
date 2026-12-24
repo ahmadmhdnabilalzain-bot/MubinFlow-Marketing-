@@ -45,7 +45,8 @@ One request targets one or more accounts [S9][S15].
   2xx, so branch on the code or `post.status`, never on "did it
   throw" [S9].
 - `scheduledFor` set: `scheduled`. A time in the past publishes at
-  once, like `publishNow` [S9].
+  once, like `publishNow` [S9]. The product's post door refuses one,
+  so it is never sent.
 - `queuedFromProfile`: `scheduled`, with `scheduledFor` from the next
   free slot [S9].
 - Nothing set: `draft`. This is the quiet failure: a post meant for
@@ -73,7 +74,8 @@ client's approved plan names.
 - Unpublish: `published`, `partial`; supported on Threads, Facebook,
   X, LinkedIn, YouTube (permanent), Pinterest, Reddit, Bluesky,
   Google Business and Telegram [S9]. Not on Instagram or TikTok:
-  take those down by hand and log it.
+  the client takes those down in the app (send them the link, in the
+  app and by e-mail) and it is logged.
 - Edit published text: X (Premium, one hour), Facebook, LinkedIn,
   YouTube, Pinterest, Google Business and others. No edit API on
   Instagram, Threads, TikTok, Snapchat, WhatsApp, Bluesky [S9].

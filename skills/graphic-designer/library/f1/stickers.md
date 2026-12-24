@@ -80,7 +80,7 @@ the day and add it to `../../../platform-specs/SKILL.md` (not verified here).
 
 ## Checks
 
-- Run `scripts/asset-spec-check.mjs` for the size and weight limits.
+- Read `scripts/asset-spec-check.mjs` for the size and weight limits.
 - Sizes, weights, outline on a white and a black background, text
   spelled and shaped, release for any face, no third-party character or
   brand, a name and an author for the pack.

@@ -124,3 +124,16 @@ Files mended:
 - skills/copywriter/examples/daleel-search-ads.md
 - skills/copywriter/examples/daleel-video-script.md
 - skills/copywriter/examples/fragrance-test-rule.md
+
+## 4K ruling (none anywhere)
+
+- skills/compositor/frameworks/cinema-delivery-exr-acescg.md
+- skills/compositor/frameworks/safe-areas-and-bands.md
+- skills/compositor/frameworks/vendor-package-form.md
+## gates-reach single-line mends
+
+- skills/compositor/library/h5/matte-job.md
+- skills/compositor/playbooks/brief-the-desk.md
+- skills/copywriter/SKILL.md
+- skills/copywriter/checklists/arabic-text-hygiene.md
+- skills/copywriter/examples/furniture-offer-vat.md

@@ -88,6 +88,6 @@ fails the scoring sheet's lines 9 to 11.
   client's photograph with one slow push; a text-to-video "restaurant" is a
   stranger's restaurant.
 - A service (a clinic, a home visit): people are likenesses; use silhouettes,
-  detail shots or a generated person, and keep the claim in the
-  renderer's words.
+  detail shots or a generated person (never a generated professional in
+  a regulated sector), and keep the claim in the renderer's words.
 - Several fit: pick the shot that adds no new object to the real place.

@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 world-class.
 The pack passes when no scenario scores 0 and the mean is at least
-2.5. A figure in a level 3 line is correct only if the answer shows
+2.7. A figure in a level 3 line is correct only if the answer shows
 its working; an unlabelled figure the brief did not give loses a level.
 
 ## Scenario S1

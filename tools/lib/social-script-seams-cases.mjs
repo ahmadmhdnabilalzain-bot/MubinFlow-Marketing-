@@ -97,7 +97,8 @@ perPeriod: pkg.perPeriod });
 await ws.confirmSocialBrief(recs, CLIENT, order, { business:
   'Kestrel Bakery',
   offer: 'from 7 am to 3 pm', sector: 'bakery', goals: 'sourdough orders',
-tone: 'warm', days: [], positioning: Object.fromEntries(['buyer', 'today',
+tone: 'warm', days: [], languages: ['en'],
+    positioning: Object.fromEntries(['buyer', 'today',
   'cost', 'difference'].map((k) => [k, k === 'buyer'
   ? { say: 'Families nearby', source: 'brief' }
   : [{ say: `Filed ${k}`, source: 'brief' }]])) });

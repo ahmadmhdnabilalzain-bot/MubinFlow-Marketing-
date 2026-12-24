@@ -175,8 +175,9 @@ before leaning on it.
 - A different hero for the phone: `made-good.md`, `atlas-motion.md`.
 - Call, WhatsApp and appointment in one fixed bar: `gulf-ccad.md`.
 - A phone first screen that drew only the header: `motive-one.md`.
-- Method: [eight widths](../playbooks/eight-widths.md) and
-  [responsive layout](responsive-layout.md).
+- Method: [every width of the list](../playbooks/eight-widths.md) (320, 390,
+  768, 1024, 1440, 1920 px and a phone held sideways) and [responsive
+  layout](responsive-layout.md).
 
 **By accessibility lesson**
 - Colour pairs that fail contrast: `content-software.md`.

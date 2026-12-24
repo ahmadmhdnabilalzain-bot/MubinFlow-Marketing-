@@ -10,10 +10,14 @@ import { uaeToday } from './uae-today.mjs';
 import { buildRecordOf, builtSite } from './build-folder.mjs';
 import { deliveredCopy, releaseProblems } from './build-match.mjs';
 import { inboxOf } from './launch-print.mjs';
-import { BACK, LIVE, STAGING, pagesUp, unsettled }
+import { BACK, LIVE, STAGING, ownLaunch, pagesUp, unsettled }
   from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
+import { productSetFaults, projectFaults, walkthroughFaults }
+  from './site-owner-facts.mjs';
+import { slug } from './site-build/pages/slug.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 export { note };
 
@@ -90,12 +94,31 @@ const elsewhere = (order) => {
     facts: order.hostAccess.facts ?? {} } : null;
 };
 
+/** The built pages of our own site against its live products. */
+export function ownSiteProductFaults(order, file) {
+  if (order.ownSite !== true) return [];
+  const rec = (order.records ?? []).findLast((r) =>
+    r.artifact === 'website-build' && r.buildDir);
+  const live = suiteRecordOf(order)?.live ?? [];
+  if (!rec || live.length === 0) return [];
+  const dir = path.resolve(path.dirname(path.resolve(file)), rec.buildDir);
+  const pages = fs.readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith('.html')).map((f) => ({ file: f,
+      html: fs.readFileSync(path.join(dir, f), 'utf8') }));
+  return [...productSetFaults(pages, live),
+    ...(live.some((n) => slug(n) === 'projects')
+      ? [...projectFaults(pages), ...walkthroughFaults(pages)] : [])];
+}
+
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
+  // 5bi: our own site never goes live without one of its products
+  const left = ownSiteProductFaults(order, file);
+  if (left.length) return left.join('; ');
   if (!order.hosting?.domain) return 'the client has named no domain';
   if (!order.hostAccess?.ref || !deps.options) {
     return 'the client has not given access to their host '
@@ -114,14 +137,14 @@ async function up({ file, deps, order, jobNumber }, url) {
 
 /** cPanel, Netlify, Vercel: the host's own connector, the switch and
  * our form receiver. */
-async function liveElsewhere(ctx, at, host) {
+async function liveElsewhere(ctx, at, host, own) {
   const { order, file, deps, jobNumber } = ctx;
   const { goLiveElsewhere } = await pkg('launch/index.ts');
   const backups = deps.backups?.(jobNumber);
   if (!backups) return failed(ctx, LIVE, { code: 'not-connected',
     message: 'there is no sealed store to keep the old site in' });
   const state = order.siteLaunch ?? {};
-  const r = await goLiveElsewhere({ site: at.site, stamp: at.stamp,
+  const r = await goLiveElsewhere({ own, site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host,
     domain: order.hosting.domain,
     inbox: inboxOf(order, deps.env ?? process.env) ?? undefined,
@@ -183,17 +206,22 @@ async function live(ctx, at) {
   const held = ctx.order.siteLaunch?.failed;
   if (held?.code) return failed(ctx, LIVE, { code: held.code,
     message: held.why, next: 'triage' });
+  const own = ownLaunch(ctx.order);
+  if (!own) {
+    return wait('we do not put a client\'s website live: they get the '
+      + 'zip, the guide and help in the chat');
+  }
   const why = blocked(ctx);
   if (why) return failed(ctx, LIVE, { code: 'not-connected', message: why });
   const { order, file, deps } = ctx;
   const host = elsewhere(order);
-  if (host) return liveElsewhere(ctx, at, host);
+  if (host) return liveElsewhere(ctx, at, host, own);
   const env = deps.env ?? process.env;
   const { goLiveSite, SENDING } = await pkg('launch/index.ts');
   const state = order.siteLaunch ?? {};
   const confirms = await deps.hostBackups?.({ ...hostOf(order),
     type: 'cloudflare', facts: {} }) ?? [];
-  const r = await goLiveSite({ site: at.site, stamp: at.stamp,
+  const r = await goLiveSite({ own, site: at.site, stamp: at.stamp,
     tools: toolsOf(deps), options: deps.options, host: hostOf(order),
     domain: order.hosting.domain, registrar: order.hosting.registrar,
     inbox: inboxOf(order, env) ?? undefined,

@@ -5,11 +5,12 @@ import { describe, expect, it } from "vitest";
 import {
   ADS_ORDER_STATE, AnswerLost, type AdsState,
 } from "@payroll/marketing-worker-service";
+import { adsFormStore } from "../src/ads-form";
 import { editOver } from "../src/ads-edit";
 import { zernioRunDoor, type ZernioRun } from "../src/ads-run-door";
 import { pgRecords } from "../src/kv";
 import { CLIENT } from "./kit";
-import { chosen, script, world } from "./threads-google-kit";
+import { chosen, FORM, script, world } from "./threads-google-kit";
 
 const state = async () => ({ built: { meta: { campaignId: "c1" } } }) as
   never;
@@ -64,6 +65,7 @@ describe("the client's own change to the words", () => {
   async function edited(verdict: "clear" | "stop") {
     const { h } = await world();
     const rec = pgRecords(h.db, h.time.iso);
+    await adsFormStore(h.db, h.time.iso).save(CLIENT, "o1", FORM);
     await rec.put("ads-order-config", `${CLIENT}/o1`, { paid: true,
       paidAt: h.time.iso() });
     await rec.put(ADS_ORDER_STATE, `${CLIENT}/o1`, { built: {},

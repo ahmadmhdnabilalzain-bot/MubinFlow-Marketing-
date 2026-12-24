@@ -128,6 +128,8 @@ piece, with its steps, worst case, route table and evidence.
   scene exists and a clip is needed.
 - [Video from a still or frames](video-from-image.md): read when a
   clip should start from, or run between, the client's pictures.
+- [Film method](film-method.md): read before planning, writing or
+  judging any film or picture of a person.
 - [People who read as photographed](photographed-people.md): read
   whenever a person is in a picture or a film shot: casting, skin,
   light and what the judge refuses.

@@ -21,6 +21,12 @@ export const unsettled = (order) => Boolean(
 export const pagesUp = (order) => Boolean(
   order.siteLaunch?.asked && order.siteLaunch?.pages);
 
+/** Our own site's order with the owner's yes, which is its approval;
+ * undefined for every client's order: we never put theirs live. */
+export const ownLaunch = (order) => order?.ownSite === true
+  && order.orderId === 'mubinflow-ae-site' && order.approved?.at
+  ? { order: order.orderId, ownerYes: order.approved.at } : undefined;
+
 export function launchDue(order, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;
   if (order.siteLaunch?.rollbackAsked) return BACK;
@@ -32,7 +38,8 @@ export function launchDue(order, env = process.env) {
   if (at.staging?.stamp !== build.stamp) return STAGING;
   // the host the client gave access to; without one, their Cloudflare
   const chosen = order.hostAccess?.hostType;
-  const due = order.approved?.stamp === build.stamp
+  const due = Boolean(ownLaunch(order))
+    && order.approved?.stamp === build.stamp
     && (order.hosting?.host === 'cloudflare'
       || Boolean(order.hosting && chosen && chosen !== 'cloudflare'))
     && at.live?.stamp !== build.stamp && at.rolledBack !== build.stamp;

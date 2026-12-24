@@ -42,7 +42,8 @@ objects move.
 
 Reflective floor: `Reflector` with a custom shader that blurs 24 taps,
 clamps each tap to 1.4 and fades to the backdrop colour by radius
-(`src/lib/floor.js`) [S39212].
+[S39212]. Not buildable today: the build refuses a floor plane with no
+picture (5ad), so the camera starter has none.
 
 ## Settings that matter
 

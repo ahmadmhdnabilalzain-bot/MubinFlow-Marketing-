@@ -1,7 +1,7 @@
 # Rubric (stretch): the Gulf Arabic Reader
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. A fix
+passes when no scenario scores 0 and the mean is at least 2.7. A fix
 that differs but cures the finding scores the same. Any claim that a
 person, a native speaker or a regulator checked or accepted the work
 caps the scenario at 0. A glossed Arabic fix is required at 3. Level

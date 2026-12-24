@@ -37,8 +37,8 @@ the host's live limits and the review hours decide the pace.
    minutes each, with every person, label, price and view checked: 984
    minutes, 20 hours with the redo. Plan reviewer hours as a line.
 4. Unused reserve is not spent. Tell the Creative Director what it could
-   buy that matters more: a site photographer, a 3D model from the
-   architect's files, reviewer time.
+   buy that matters more: a 3D model from the architect's files,
+   reviewer time (we sell no shoots).
 5. Waves by week with a buffer: eight weeks, two of them buffer; each
    wave has a count, a money line and what it proves. Week 1 is a proof
    wave: one room, a few stills, films, an aerial and walk-through clips,

@@ -66,19 +66,28 @@ function wordsOf(copy: Doc, language: string): string | undefined {
   return seen.size ? [...seen].join("\n\n") : undefined;
 }
 
+type Files = { media: string[];
+  classes: NonNullable<MarketingPost["rateClass"]>[] };
+
+/** The files exported for a platform, and the frame-rate classes their
+ * exports named. */
 async function filesFor(s: MarketingStoreOps, client: string,
-  piece: string, platform: string, many: boolean): Promise<string[]> {
+  piece: string, platform: string, many: boolean): Promise<Files> {
   const acts = (await marketingActsOf(s, client, piece)).filter((a) =>
     (a.act === "export" || a.act === "export-picture")
     && a.outcome === "done" && a.file !== undefined
     && a.profile?.startsWith(`${platform}.`)).sort((a, b) => a.n - b.n);
   const files = [...new Set(acts.map((a) => a.file!))];
-  return many ? files : files.slice(-1);
+  const media = many ? files : files.slice(-1);
+  const classes = media.flatMap((f) =>
+    acts.filter((a) => a.file === f).at(-1)?.rateClass ?? []);
+  return { media, classes: [...new Set(classes)] };
 }
 
 type Made = { post: MarketingPost; action: MarketingAction };
 
 type Parts = { words?: string | undefined; media: string[];
+  rateClass?: MarketingPost["rateClass"];
   kind: MarketingPost["kind"]; refs: Doc[] };
 
 function build(client: string, slot: Slot, cal: Doc, parts: Parts,
@@ -88,6 +97,7 @@ function build(client: string, slot: Slot, cal: Doc, parts: Parts,
   const post = { id, client, platform: slot.platform, kind: parts.kind,
     builtFrom: refs, media: parts.media,
     ...(parts.words ? { words: parts.words } : {}), dueAt: gulf(slot.slot),
+    ...(parts.rateClass ? { rateClass: parts.rateClass } : {}),
     state: "ready", platformFields: {} } as unknown as MarketingPost;
   const { state: _s, ...body } = post;
   const due = post.dueAt;
@@ -122,13 +132,17 @@ async function one(s: MarketingStoreOps, client: string, cal: Doc,
     === slot.id)?.["language"] ?? "en";
   const piece = marketingPieceIdOf(client, key, "slot");
   const kind = KINDS[String(content?.["contentType"])] ?? "image";
-  const media = text ? [] : await filesFor(s, client, piece, slot.platform,
-    kind === "carousel" || kind === "story");
+  const { media, classes } = text ? { media: [], classes: [] }
+    : await filesFor(s, client, piece, slot.platform,
+      kind === "carousel" || kind === "story");
   if (!text && media.length === 0) return { ...out, why: "no file is "
     + `exported for ${slot.platform}` };
+  if (classes.length > 1) return { ...out, why: "its films were exported "
+    + `in two frame-rate classes: ${classes.join(" and ")}` };
   const words = copy ? wordsOf(copy, String(lang)) : undefined;
   const refs = [made, copy].filter((d): d is Doc => d !== undefined);
-  return place(s, client, cal, slot, { words, media, kind, refs });
+  return place(s, client, cal, slot,
+    { words, media, kind, refs, rateClass: classes[0] });
 }
 
 async function place(s: MarketingStoreOps, client: string, cal: Doc,

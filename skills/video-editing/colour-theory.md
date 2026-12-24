@@ -135,8 +135,8 @@ define the look as numbers and skin and product pass the checks.
    within 10 per cent of the reference. A product that looks better than
    it is, is a claim.
 7. Record every number in the grade notes
-   (artifacts-look-and-titles.md). `viewer-or-check` the look on a
-   calibrated screen and on a phone.
+   (artifacts-look-and-titles.md). `viewer-or-check` the look, phone-size
+   frames included; no screen is claimed calibrated.
 
 ## When colour meaning is over-read
 

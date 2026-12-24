@@ -236,18 +236,18 @@
   ]},
   {"file":
    "cinema-and-hdr-finishing.md",
-   "hash":"400301a688",
+   "hash":"1d6a579c85",
    "tags":[
-   "cinema","mastering","render","sheet","spec","ceiling","film","screen"
+   "cinema","mastering","render","screen","sheet","spec","ceiling","file"
   ],"sections":[
    [1,1,"Cinema and HDR finishing"],
-   [12,2,"What a cinema master is"],
-   [26,2,"Make it as its own render"],
-   [45,2,"Cinema checks that differ from a phone"],
-   [58,2,"The spec sheet and the screen"],
-   [71,2,"Worked arithmetic"],
-   [85,2,"Failure modes"],
-   [93,2,"Choosing"]
+   [13,2,"What a cinema master is"],
+   [27,2,"Make it as its own render"],
+   [46,2,"Cinema checks that differ from a phone"],
+   [59,2,"The spec sheet and the screen"],
+   [73,2,"Worked arithmetic"],
+   [87,2,"Failure modes"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "colour-pipeline.md",

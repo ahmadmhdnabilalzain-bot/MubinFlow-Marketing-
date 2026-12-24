@@ -69,7 +69,7 @@ A sample is what you read; the population is the day. Use it as follows.
    not argue it down from another source, and never write "if the other
    figure were right". Done when the share is written first.
 2. Apply it to the population: share x daily volume = expected items,
-   with a range from the interval. Run `node scripts/rates.mjs sample
+   with a range from the interval. Apply by reading `scripts/rates.mjs sample
    --hit 9 --of 60 --volume 600`. Done when the estimate and the range
    are both in the report.
 3. A safety class is level 3 whatever the share. One in 60 is still

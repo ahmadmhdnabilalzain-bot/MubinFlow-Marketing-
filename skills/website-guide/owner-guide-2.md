@@ -41,9 +41,10 @@ brackets are ledger entries [S1]; "settled" points to
 
 ## 7. Depth, motion, speed
 
-- A brand site carries one of three, chosen for the idea and recorded:
-  live 3D, film, or 3D made in advance (5bb, 5ad, 4in). None or a flat
-  page is refused. Booking pages may have none.
+- Every website we sell carries one of three, chosen for the idea and
+  recorded: live 3D, film, or 3D made in advance (5af, 5bb). None or a
+  flat page is refused. Policy, terms, booking, form and buying pages need
+  none.
 - A modelled, lit, low-poly world made as one style is fine; plain
   shapes as the subject are refused; a product is a real model (5ad,
   4iy).
@@ -68,8 +69,8 @@ brackets are ledger entries [S1]; "settled" points to
   site with a set-up guide for every common host and registrar, written
   for the least technical reader (4qt, 4rz, 4rx, 4nf); we help them link
   up in chat, never taking a password (4qt).
-- When he says a site is done, it is: he only checks it (4yx). Do not
-  send him the page text instead.
+- Tell him a site is done only when it is: he then just checks it
+  (4yx). Do not send him the page text instead.
 - Media files may be as large as the work needs (4wj).
 
 ## 9. Studies and checklists
@@ -78,8 +79,8 @@ brackets are ledger entries [S1]; "settled" points to
   would, with frequent screenshots; capture everything (5ag, 5aj, 5al,
   4nv). The study beats the pool where they clash (5ah).
 - Sector minimum sites: `org/sector-bar.json` (5af).
-- Run the [200-point checklist](
-  ../../docs/briefs/attachments/web-200.md) (4xn); he leaves fine
+- Run the 200-point checklist (
+  `../../docs/briefs/attachments/web-200.md`) (4xn); he leaves fine
   technical choices to the lead (4xq).
 - Judge by the floor; the judge reads the same knowledge as the designer
   (4mw, 4vc).
@@ -91,14 +92,17 @@ brackets are ledger entries [S1]; "settled" points to
   removed (4ya, 4qa). Three products: Insurance Brokers and Projects go to
   the contact page for a walkthrough, the Marketing start button to the
   app (5bi, 4sw, 4xh).
-- The company sells full systems per sector, like a module vendor
-  (4yb, 4zf, 4zg); Marketing is the one service that runs on our site.
+- The company sells full systems per sector, never modules (4yb, 4zf,
+  4zg); Marketing is the one service that runs on our site.
 - Headline: "Complete business systems built for the work you do."
   (4zc). Nothing silly or exaggerated:
   the buyer wants to buy the system (4zd).
 - No walkthrough films; app screenshots are allowed (4pm). Contact form
   replies go to the address kept outside the repository (4xg).
 - The website comes first, proven before other work is tested (4yf).
+- Pictures for this site may be paid for and made with Nano Banana 3
+  without asking again, each call logged (5bj); it goes live only after
+  his yes, the opening shown first (5ad).
 
 ## Sources
 

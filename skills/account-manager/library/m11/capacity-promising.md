@@ -42,7 +42,7 @@ is the estimate.
 
 ## Run it
 
-`node skills/account-manager/scripts/capacity-check.mjs` takes the
+`skills/account-manager/scripts/capacity-check.mjs` takes the
 hours needed, the people's available and booked hours, a buffer and the
 client's due days, and says whether the date can be promised and with
 what condition.

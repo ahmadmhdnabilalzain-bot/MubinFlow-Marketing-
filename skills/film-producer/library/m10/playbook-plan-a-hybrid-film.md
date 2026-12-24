@@ -27,7 +27,7 @@ title and the delivery matrix.
 4. Open the [clearance log](clearance-log.md) at the script pass; keep
    it live; add the lock pass.
 5. Build the [chain of title](chain-of-title.md) as documents arrive.
-6. Run `scripts/clearance-log-check.mjs` before release.
+6. Apply by reading `scripts/clearance-log-check.mjs` before release.
 7. Deliver (`playbooks/plan-the-deliverables.md`); for cinema see
    [DCP delivery](dcp-delivery.md).
 

@@ -40,6 +40,29 @@ describe("where the site lives", () => {
   });
 });
 
+describe("the domain panel", () => {
+  it("asks for no token and lists the records the client adds",
+    async () => {
+      const { JobHosting } = await import(
+        "../src/components/client/job-hosting");
+      const next = { kind: "connect", provider: "Cloudflare",
+        route: { method: "scoped-token", agentActs: true,
+          url: "https://dash.cloudflare.com/x", steps: ["Press"] },
+        guide: { ready: false, text: "", servedBy: "guide" },
+        preparedBy: "connection", records: { ip: "192.0.2.10",
+          cname: "site.host.test" }, domain: "kestrel.ae" };
+      const v = { hosting: { host: "cloudflare", registrar: "Cloudflare",
+        domain: "kestrel.ae" }, steps: [], next, paths: [],
+        grant: null };
+      const out = await html(await JobHosting({ v: v as never,
+        job: "J" }));
+      expect(out).not.toContain("token-form");
+      expect(out).not.toContain("dash.cloudflare.com");
+      expect(out).toContain("192.0.2.10");
+      expect(out).toContain("site.host.test");
+    });
+});
+
 describe("words for the team", () => {
   it("guards a change request against being too long", async () => {
     const { JobChanges } = await import(

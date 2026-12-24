@@ -24,8 +24,9 @@ Our own words throughout; no text is copied.
 5. One idea per clip. Keep the client's own wording rather than
    rewriting it hard; heavy rewrites make results worse. official
 6. Spoken lines go in quotes with the speaker named, each line once.
-   official. (Client words are still never spoken in a clip: the pack
-   rule stands, and any needed words are laid on in the edit.)
+   official. (Words the client needs said exactly use the recorded
+   voice, given as the audio reference, or go off screen; on-screen
+   words are laid on in the edit.)
 7. Big motion and fast camera moves cost fine detail; a "static
    camera" on a sprint rarely holds. Match the camera to the action.
    official
@@ -87,7 +88,8 @@ All reported [S17837]: write how a real phone would film the moment;
 let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
-to read. Start from a checked still as the first frame, and look at two
+to read. A made first frame is one way; try references only first, since
+a weak first frame spreads its faults. Look at two
 frames a second for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).

@@ -5,7 +5,7 @@ An example for the fixture client Hayyak Fitness. Fictional.
 - Piece: five replies on a thread about a billing fault, version 1
 - Author: `community-manager`
 - Reviewer: `gulf-reader`
-- Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect,
+- Sheet: `arabic-brand-sheet` v1, signed off (social: Gulf,
   asked for by the client)
 - Reader: gym members in the UAE, phones, late evening
 - Market: the UAE
@@ -79,7 +79,7 @@ template.
 
 ## To the Creative Director (mirroring)
 
-"One steady white-dialect voice. A reader in a billing fault hears a
+"One steady Gulf voice. A reader in a billing fault hears a
 company, and a wrong imitation of a dialect is heard as mockery. We
 echo the reader's own noun, not their accent."
 

@@ -83,3 +83,16 @@ describe("the content zip", () => {
       "x")] })).toThrow(/YYYY-MM-DD/);
   });
 });
+
+it("no 4vl: hands out nothing that carries our invoice contact", () => {
+  process.env["MARKETING_INVOICE_CONTACT"] = "bills@example.com";
+  const piece = (caption: string) => ({ date: "2026-12-24",
+    platform: "instagram", caption, files: [] });
+  const got = contentZip({ paid: true,
+    pieces: [piece("Write to Bills@Example.com")] });
+  expect(got).toMatchObject({ ok: false });
+  expect(!got.ok && got.reason).toContain("invoice contact");
+  expect(contentZip({ paid: true, pieces: [piece("Fresh bread")] }).ok)
+    .toBe(true);
+  delete process.env["MARKETING_INVOICE_CONTACT"];
+});

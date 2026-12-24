@@ -16,11 +16,12 @@ describe("catalogue", () => {
     expect(CATALOGUE.map((r) => r.id).sort())
       .toEqual(genModelIds("video").sort());
   });
-  it("takes Muse, the cheaper, and records the reason", () => {
+  it("takes the default, Muse, and records the reason", () => {
     const c: any = chooseForShot(base, price);
     expect(c.model).toBe("muse_video_2_0");
     expect(c.reason).toContain("Higgsfield connector");
     expect(c.swap).toBeUndefined();
+    expect(c.reason).not.toMatch(/cheap/i);
   });
   it("takes Happy Wan for a frame, for 1080p and for over 30 s", () => {
     for (const o of [{ needs: ["first-last-frame"] }, { needs: ["1080p"] },

@@ -1,0 +1,42 @@
+W-WEB-STARTERS: proof, 2026-12-24
+
+Each starter was built (npm ci, vite build) and opened in headless
+Chromium with software GL at 390x844 and 1440x900. One screenshot of
+each was looked at. dist is KB on disk; js is bytes of gzipped script.
+fps is measured over 2 s; software GL says nothing about real devices,
+and several starters fall back to their static view on it.
+
+starter                  dist KB    js gz  fps390 fps1440 errors
+blender-products           3696   163994      61      61  0/0
+cap-aiux                     44     8776      60      60  0/0
+cap-camera                 7616   211656      60      60  0/0
+cap-depth                  1140   147200      20       2  0/0
+cap-gpgpu                   728   136316      61      61  0/0
+cap-perf                   2416   202859      61      61  0/0
+cap-physics                2308   860951      61      60  0/0
+cap-scrollseq                28     2978      60      60  7/1
+cap-shaders                 692   132149      61      61  0/0
+cap-transitions             712   178188      60      55  0/0
+domgl                       544   131929      61      61  0/0
+imagery                      24     3019      61      61  0/0
+kinetic                     552    31137      60      60  0/0
+micro                       112    25959      60      60  0/0
+spatial                    3280   437475      42      22  0/0
+
+cap-scrollseq: the errors are its missing frames (the order supplies
+them, the page asks for them). Rebuilt with placeholder frames in a
+scratch copy: 0 errors at both widths, 60 fps.
+
+Also run at the full tier (?tier=high), 0 errors:
+- camera: four models shown, three scroll points, same picture as
+  before the floor mirror was removed.
+- shaders: the shader draws on the new quad.
+- transitions: Studio, Work, Contact. It ships no station models.
+- physics pile (scratch second page with an HDRI): the stand-in model
+  falls, collides and rests.
+- micro: the four button states and the field error mark draw.
+- spatial: stand-in clear of the headline at both widths.
+
+Look check: packages/site-workspace/tests/starter-look.test.ts seeds
+every starter folder and runs the build door: 0 refused; physics and
+spatial are refused while they hold the stand-in model.

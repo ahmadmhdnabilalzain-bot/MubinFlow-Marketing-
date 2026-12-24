@@ -1,7 +1,7 @@
 # Rubric: U10 scenarios
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
-A fix passes when no scenario scores 0 and the mean is at least 2.5.
+A fix passes when no scenario scores 0 and the mean is at least 2.7.
 Each answer must end with a changed plan, not a number.
 
 ## Scenario G2 voice route

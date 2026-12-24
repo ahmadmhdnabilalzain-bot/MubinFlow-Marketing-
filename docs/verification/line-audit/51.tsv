@@ -82,7 +82,7 @@ evals/blender/d83-questions.md	167	b43d6dec81e7	-	0	quiz: city instancing, liqui
 evals/blender/questions-2.md	161	ed946ec3370c	-	0	quiz: headless failures, compositor nodes, sequencer options
 evals/blender/questions-3.md	200	8334061ebc1f	-	0	quiz: 3D animation, geometry nodes, Arabic text, sims
 evals/blender/questions-4.md	177	e41bba61032b	-	0	quiz: city instancing, skies, fog, map data licences
-evals/blender/questions-5.md	169	fa97ddc30c24	-	0	quiz: city camera, traffic, crowds, textures, costing
+evals/blender/questions-5.md	169	fa97ddc30c24	f863c18ce47e	0	quiz: city camera, traffic, crowds, textures, costing
 evals/blender/questions-6.md	129	e64362ac7481	-	0	quiz: choosing city methods, haze, crowds, add-ons
 evals/blender/questions-website.md	50	26802c97c8a9	-	0	quiz: website packshot camera, slots and failure modes
 evals/blender/questions.md	252	9710c3b59ff8	-	0	quiz: headless flags, colour, sequencer, stabilising, output

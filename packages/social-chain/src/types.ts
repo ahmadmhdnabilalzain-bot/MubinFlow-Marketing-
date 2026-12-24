@@ -21,6 +21,8 @@ export interface ChainInput {
   url: string;
   /** The client's Instagram handle, without the @. */
   handle: string;
+  /** The languages the client chose (5bf); never assumed. */
+  languages: readonly ("en" | "ar")[];
   /** 16 or 30 posts a month. */
   pkg: PackageId;
   /** Trading name; defaults to the host. */

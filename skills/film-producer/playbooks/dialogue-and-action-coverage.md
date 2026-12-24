@@ -16,10 +16,10 @@ agree a face, a mouth, a voice and a body, or hold physics at speed
 The scene's beats from [design coverage](design-coverage.md), the
 script per language from `copy-deliverable`, the `arabic-brand-sheet`
 for Arabic lines, consent for any real face or voice, and the
-`generation-specialist` files on speech: [speech to
-camera](../../generation-specialist/playbooks/speech-to-camera.md),
-[AI characters across
-shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
+`generation-specialist` files on speech: speech to
+camera (`../../generation-specialist/playbooks/speech-to-camera.md`),
+AI characters across
+shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
 
 ## Dialogue: steps
 
@@ -45,8 +45,8 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
    - **Over-the-shoulder pair**: A over B, B over A, same lens, same
      height, same side of the line [S-p1-10]. 2 rows.
    - **Singles**: a medium close on each speaker, 85 mm equivalent or
-     longer for flattering depth ([camera and lens
-     language](../frameworks/camera-and-lens-language.md)). 2 rows.
+     longer for flattering depth (camera and lens
+     language (`../frameworks/camera-and-lens-language.md`)). 2 rows.
    - **Insert**: the object or hand the talk is about. 1 row.
    - **Reaction**: the listener's face, 1 to 2 seconds, on a pause.
    Done when every line is on screen in one row and the listener is seen
@@ -85,8 +85,9 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
    - Fast limbs, jumps, splashes, a whip pan: smear in every model family
      tested in practice [judgment]. Plan the speed in the edit: a cut on
      action, a speed ramp, a match cut, and generate the calm beats on
-     either side ([camera and motion
-     words](../../generation-specialist/frameworks/camera-and-motion-words.md)).
+     either side (camera and motion
+     words:
+     `../../generation-specialist/frameworks/camera-and-motion-words.md`).
    - A stunt, a crowd contact or a vehicle at speed: film or composite;
      never a model.
 4. Put the camera where it helps the cut: a low angle adds power to a

@@ -3,6 +3,9 @@
 // the same panels stack and open downward. Each heading is a button
 // with aria-expanded and aria-controls; arrows, Home and End move
 // between headings. In right-to-left the left and right arrows swap.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import { markReady, reserve, unmark } from "./reserve";
 
 export interface PanelsOptions { single?: boolean; initial?: number;
@@ -40,7 +43,7 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
     p.style.transition = "none";
   });
   // Motion starts after the first paint, so the page never slides on load.
-  const arm = requestAnimationFrame(() => requestAnimationFrame(() =>
+  const arm = nextFrame(() => nextFrame(() =>
     panels.forEach((p) => {
       p.style.transition = env.reducedMotion ? "none" : "flex-grow 360ms ease";
     })));
@@ -77,7 +80,7 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
   markReady(root);
   return { toggle, openIndexes: () => [...open].sort(),
     dispose() {
-      cancelAnimationFrame(arm); unmark(root); unreserve();
+      stopFrame(arm); unmark(root); unreserve();
       panels.forEach((p, i) => {   // the page as it is without script
         bodies[i]!.hidden = false; bodies[i]!.style.display = "";
         p.style.flexGrow = ""; delete p.dataset.open;

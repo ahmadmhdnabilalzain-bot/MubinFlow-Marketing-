@@ -66,14 +66,14 @@ export function identityOf(route, sheet) {
       latin: { text: sheet.tradeName.en, font: 'inter-bold',
         colour: 'primary' },
       arabic: { text: sheet.tradeName.ar ?? sheet.tradeName.en,
-        font: 'noto-sans-arabic-bold', colour: 'primary' } },
+        font: 'ibm-plex-sans-arabic-bold', colour: 'primary' } },
     clearSpace: { unit: 0.25, multiple: 1 },
     minSize: { printMm: 20, screenPx: 96, iconPx: 24 },
     lockups: { gap: 0.8, wordmarkHeight: 0.42 },
     contrast: [{ text: 'ink', background: 'paper', use: 'text' }],
     type: { latin: { heading: 'inter-bold', body: 'inter-bold' },
-      arabic: { heading: 'noto-sans-arabic-bold',
-        body: 'noto-sans-arabic-bold' } },
+      arabic: { heading: 'ibm-plex-sans-arabic-bold',
+        body: 'ibm-plex-sans-arabic-bold' } },
     pngWidths: [256] };
 }
 

@@ -129,4 +129,4 @@ Faults: <row>: <one change>
 
 ## Effort
 A mark or a post: 15 to 20 minutes. A page: 30 to 40 with the
-eight-width render. A profile or film: 45 to 60. [judgment]
+every-width render. A profile or film: 45 to 60. [judgment]

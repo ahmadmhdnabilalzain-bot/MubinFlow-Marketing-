@@ -49,7 +49,8 @@ File: checklists/challenge-platform-structure.md
 ### Q6
 When is a daily budget too small for an automated target CPA?
 
-Expected: Below about 10 times the target CPA.
+Expected: Below about 7.1 times the target cost a day on Meta (about 50
+results a week); 10 times on TikTok or Google where the page says so.
 
 File: checklists/challenge-platform-structure.md
 

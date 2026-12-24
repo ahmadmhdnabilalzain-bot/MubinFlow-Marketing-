@@ -1422,12 +1422,14 @@
     "next level, harness the power, navigate the landscape, ",
     "delve, tapestry, testament, journey (for a purchase), \"in ",
     "today's fast-paced world\", \"look no further\", \"whether ",
-    "you're X or Y\", \"it's not just X, it's Y\"."
+    "you're X or Y\", \"it's not just X, it's Y\". The one shared ",
+    "list, both languages: `org/stock-words.json`."
    ],
    "applies": [
     "page",
     "picture",
-    "arabic"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "gate": [
@@ -29627,6 +29629,9 @@
     "shot refused while any prepared part of the film is ",
     "missing."
    ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -29672,6 +29677,9 @@
     "The model of each shot is chosen from kept side-by-side ",
     "results or a small test of both; a test fails when a shot ",
     "has neither on file."
+   ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29726,6 +29734,9 @@
     "The guide reaches every film agent's call, the shape set ",
     "by platform; Blender blocking, title kit and finishing ",
     "steps, each with a check."
+   ],
+   "also": [
+    "tools/social-genfilm-rules.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

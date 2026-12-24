@@ -2,6 +2,9 @@
 // as the visitor scrolls. Plain scroll listener, one frame a change.
 // Under reduced motion the bar still tracks the scroll (it is a
 // position marker, not decoration) but never eases between values.
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 import type { Env } from "../../capabilities";
 import { clamp } from "../../scroll/math";
 
@@ -45,13 +48,13 @@ export function mountProgress(doc: Document, env: Env,
     s.transform = `scaleX(${f})`;
     el.setAttribute("aria-valuenow", String(Math.round(f * 100)));
   };
-  const on = (): void => { if (!raf) raf = win.requestAnimationFrame(paint); };
+  const on = (): void => { if (!raf) raf = nextFrame(paint, win); };
   win.addEventListener("scroll", on, { passive: true });
   win.addEventListener("resize", on, { passive: true });
   paint();
   return { el, dispose: () => {
     win.removeEventListener("scroll", on);
     win.removeEventListener("resize", on);
-    win.cancelAnimationFrame(raf); el.remove();
+    stopFrame(raf); el.remove();
   } };
 }

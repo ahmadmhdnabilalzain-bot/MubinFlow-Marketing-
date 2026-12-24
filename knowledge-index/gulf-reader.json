@@ -171,7 +171,7 @@
  {"dir":"examples","files":[
   {"file":
    "anbar-award-entry-read.md",
-   "hash":"af39517177",
+   "hash":"90885352f3",
    "tags":[
    "lines","reader","read","scent","texts","verse","hears","jury"
   ],"sections":[
@@ -187,9 +187,9 @@
   ]},
   {"file":
    "daleel-reel-read.md",
-   "hash":"050bedd6d1",
+   "hash":"c52d2eb465",
    "tags":[
-   "emirati","line","reel","reader","sheet","text","sound","cannot"
+   "emirati","line","reel","reader","gulf","sheet","text","sound"
   ],"sections":[
    [1,1,"Gulf read: Daleel summer reel"],
    [20,2,"Findings"],
@@ -201,7 +201,7 @@
   ]},
   {"file":
    "hayyak-double-charge-reply-read.md",
-   "hash":"941db2ff72",
+   "hash":"b11a3abcaa",
    "tags":[
    "reader","line","replies","members","cause","client","read","fault"
   ],"sections":[
@@ -220,9 +220,9 @@
   ]},
   {"file":
    "rimal-caption-read.md",
-   "hash":"2ea0c8685f",
+   "hash":"c9279b5423",
    "tags":[
-   "line","reader","caption","level","read","checks","dialect","figure"
+   "line","reader","caption","gulf","level","read","checks","figure"
   ],"sections":[
    [1,1,"Gulf read: Rimal Ramadan caption"],
    [22,2,"Findings"],
@@ -236,7 +236,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "address-and-honorifics.md",
-   "hash":"326a5eff2e",
+   "hash":"fa8172a951",
    "tags":[
    "names","title","level","read","wrong","feminine","person","persona"
   ],"sections":[
@@ -279,9 +279,9 @@
   ]},
   {"file":
    "emirati-markers.md",
-   "hash":"3acb74f446",
+   "hash":"9737df319e",
    "tags":[
-   "word","emirati","markers","sheet","reads","table","line","dialect"
+   "word","emirati","markers","sheet","gulf","reads","table","line"
   ],"sections":[
    [1,1,"Emirati markers: what reads Emirati, and a word on no t…"],
    [14,2,"Map"],
@@ -316,7 +316,7 @@
   ]},
   {"file":
    "locale-data-and-nlp-releases.md",
-   "hash":"c54bf57ce9",
+   "hash":"ff09e1b30f",
    "tags":[
    "date","codes","read","release","word","arabic","name","releases"
   ],"sections":[
@@ -381,9 +381,9 @@
   ]},
   {"file":
    "register-by-audience-and-channel.md",
-   "hash":"d240fff79d",
+   "hash":"5992af0a3a",
    "tags":[
-   "read","dialect","reader","line","standard","modern","emirati","gulf"
+   "read","reader","line","standard","dialect","gulf","modern","emirati"
   ],"sections":[
    [1,1,"Audience and channel: which Arabic the reader expects"],
    [13,2,"Step 1: name the reader"],
@@ -452,7 +452,7 @@
   ]},
   {"file":
    "words-that-shift-meaning.md",
-   "hash":"9c52d7eda0",
+   "hash":"860da840c0",
    "tags":[
    "words","reading","line","reader","emirati","level","speech","gulf"
   ],"sections":[
@@ -768,9 +768,9 @@
   ]},
   {"file":
    "read-a-business-website.md",
-   "hash":"4babcf65d2",
+   "hash":"c365b93ea6",
    "tags":[
-   "read","pages","arabic","reader","line","site","finding","frameworks"
+   "read","pages","arabic","reader","line","site","dialect","finding"
   ],"sections":[
    [1,1,"Playbook: read the pages of a UAE business website"],
    [5,2,"Trigger"],
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "read-a-piece.md",
-   "hash":"f5822e7184",
+   "hash":"ed3dd9cd25",
    "tags":[
    "line","read","check","segment","passes","finding","frameworks",
    "sheet"

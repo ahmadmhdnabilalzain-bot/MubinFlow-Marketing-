@@ -37,7 +37,7 @@ C as they arrive, with 50/50 assignment.
 2. Stop with no winner when T + C reaches N.
 3. Ignore failures and visitors; only successes count.
 
-Check with `scripts/check-experiment-stats.mjs miller T C N`. Example:
+See `scripts/check-experiment-stats.mjs miller T C N`. Example:
 N = 400, boundary 40; at T 130 and C 80 the gap is 50, so stop.
 
 Own run (baseline 5%, N = 400, 3,000 trials): no true effect, 3.7% false
