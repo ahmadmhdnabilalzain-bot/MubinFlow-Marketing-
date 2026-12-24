@@ -100,8 +100,8 @@ The client's switch sets the level (1 by default, 2 when off). The release
 Price is the owner's fixed price, in AED (4ml). To keep a client who threatens
 to leave, never offer a fee review, discount, free work, refund or credit: it
 buys one renewal and teaches that threats work. Offer evidence: a written read
-of what the spend did, the next three actions with dates, the two rounds,
-the tracking fix list. Fee requests go unchanged to the account manager
+of what the spend did, the next three actions with dates, the tracking
+fix list. Fee requests go unchanged to the account manager
 ([case](playbooks/post-campaign-review.md)).
 
 ## A foreign part inside a UAE brief
@@ -119,12 +119,12 @@ brand Search. Unsure of an account: audit; no access: assess outside.
 
 ## Router
 Client words: "they will not renew", "cancel the contract", "fee too
-- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 high", "discount or we leave", "give us a credit": Keeping a client.
 "also in Riyadh", "same plan for another country", "GCC", "split across
 countries": A foreign part. "created_at_utc", "the times look off",
 "upload file", "import failed", "wrong day": file time zone, in Google
 lead signals. "reconcile script", "anomaly report": API and automation.
+- [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 
 Playbooks:
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
@@ -223,7 +223,7 @@ Templates, examples, checklists, context:
   templates: read for a plan or a build
 - [Report template](templates/paid-report.md): read for a report;
   [assessment template](templates/assessment-paid.md): for an assessment
-- [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call;
+- [Rep questions](checklists/rep-meeting-brief.md): written only, no calls;
   [IO sheet](checklists/io-and-traffic-sheet.md): before signing an IO
 - Examples: [Sahaab plan](examples/sahaab-plan.md),
   [Daleel build](examples/daleel-build.md), [Rimal](examples/rimal-report.md),

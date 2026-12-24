@@ -85,9 +85,10 @@ account ([order terms](insertion-order.md)).
 
 1. The invoice must match the signed order: parties, reference, units,
    rate, tax line and currency ([media maths](media-maths.md)).
-2. Payment terms come from the order. The industry standard model sets
-   an invoice within 30 days of the first month or the campaign end,
-   all invoices within 90 days, and payment 30 days after receipt
+2. Payment terms come from the order. The IAB and 4A's model terms (a
+   model contract, not UAE law) set an
+   invoice within 30 days of the first month or the campaign end, all
+   invoices within 90 days, and payment 30 days after receipt
    [S308]. A UAE publisher may differ; the order governs.
 3. A foreign publisher billing a UAE business: the buyer may have to
    account for the VAT by reverse charge; a UAE publisher shows VAT on

@@ -1,0 +1,78 @@
+# Unit 36 faults
+
+Line numbers are those of the text as read.
+
+- skills/platform-specs/organic/whatsapp.md:4 said session replies serve
+  ad enquiries; now says we answer no client WhatsApp chats and the client
+  replies. Why: settled, the agency answers no chats.
+- skills/platform-specs/organic/whatsapp.md:127 named US (+1) numbers;
+  removed. Why: UAE only.
+- skills/platform-specs/organic/whatsapp.md:206-208 told us to reply in the
+  24-hour window; now says the client replies and we do not. Why: as above.
+- skills/platform-specs/organic/whatsapp.md:222-223 waited for a person to
+  open the page; now "until the page is read". Why: no person of ours.
+- skills/platform-specs/organic/x.md:46 called X's 1920 x 1200 ceiling
+  ours; now "X's ceiling", our films 1080p at most. Why: false.
+- skills/platform-specs/organic/x.md:175-176 waited for a person; now
+  "until the page is read".
+- skills/platform-specs/organic/youtube.md:79 and :81 made 1080p only; now
+  "unless the client asks in writing (4dc)". Why: settled.
+- skills/platform-specs/organic/youtube.md:108-109 called the upload limit
+  in the API file unverified; removed. Why: that file now agrees.
+- skills/platform-specs/organic/youtube.md:125 and :158 cited S14409
+  (pages on other platforms); now S14487, the YouTube encoding page.
+- skills/platform-specs/quick-reference.md:65 offered email as a format;
+  now marked advice only, not sold.
+- skills/platform-specs/quick-reference.md:86-87 waited for a person; now
+  "until the page is read".
+- skills/platform-specs/refresh-procedure.md:114 as above.
+- skills/platform-specs/sms-segments.md:80-81 had the agent release SMS
+  wording; now says we send nothing and the client picks. Why: 4uf.
+- skills/platform-specs/sms-segments.md:94-95 waited for a person; now
+  "until the page is read".
+- skills/ppc-specialist/SKILL.md:103 listed change rounds as keeping
+  evidence; removed. Why: rounds are for website, logo, social, not ads.
+- skills/ppc-specialist/SKILL.md:121-124 had the owner-terms link inside a
+  sentence; moved above the paragraph.
+- skills/ppc-specialist/SKILL.md:226 said read before a call; now written
+  questions only, no calls. Why: settled.
+- skills/ppc-specialist/checklists/pre-launch.md:48 said load under 3 s;
+  now main content in 2.5 s or less. Why: settled and message-match.md.
+- skills/ppc-specialist/checklists/rep-meeting-brief.md:1-end planned an
+  agency person on a rep call; now written questions and a log only. Why:
+  nobody of ours meets or calls a platform or vendor rep.
+- skills/ppc-specialist/examples/rimal-report.md:16-17 headline moved
+  AED 3,000 to Search; now the AED 6,500 freed to Google. Why: sums.
+- skills/ppc-specialist/examples/rimal-report.md:58-60 said repeat does
+  not rescue Meta below first-order cost; the sum did not hold. Now states
+  prospecting against AED 92 (138 / 1.5).
+- skills/ppc-specialist/examples/rimal-report.md:104-106 April split did
+  not sum to 35,000; now Meta 17,500, Google 17,500, TikTok 0.
+- skills/ppc-specialist/examples/sahaab-plan.md (campaign table) dailies
+  did not match the platform split; dailies and Meta share now agree.
+- skills/ppc-specialist/examples/sahaab-plan.md (test reserve) 5% sat
+  under the settled 10 to 15%; now 10%, AED 2,500.
+- skills/ppc-specialist/examples/tharwa-linkedin.md (test reserve) 8% sat
+  under 10%; now 10%, AED 1,200, with LinkedIn and daily figures to match.
+- skills/ppc-specialist/frameworks/ad-ops-glossary.md:14-15 gave a 10%
+  bonus cap as "the standard terms"; now names them as IAB and 4A's model
+  terms, not UAE law.
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:11 said English unless
+  asked (4yz); now the client's chosen language, no default (5bf).
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:44 gave 26 characters;
+  the line has 24.
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:258 gave 25; it is 24.
+- skills/ppc-specialist/frameworks/automation-controls.md:17-18 said AI
+  Max's beta label stays unverified; the page read 2026-12-14 has none.
+- skills/ppc-specialist/frameworks/bidding.md:8-26 claimed to hold every
+  platform's volume but had no Snapchat; added 25 a week (settled).
+- skills/ppc-specialist/frameworks/billing.md:89 called a US model "the
+  industry standard"; now IAB and 4A's model terms, not UAE law.
+- skills/ppc-specialist/frameworks/brand-bidding.md:19-22 said account
+  level and "override inclusions" [S27], which that page does not say;
+  now a brand list on each Performance Max campaign [S803].
+
+## Changed outside the unit
+
+- evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
+  for a rep meeting; now written questions and a log. Why: as above.
