@@ -5230,3 +5230,13 @@ The owner's words are in
   pick no step asks or waits for the client's ideas; every choice still
   open is made by a named agent, from the brief, the pick and the pool,
   with its reason on record; the depth of 5bb is chosen with the pick.
+- **5bv** (2026-12-24) Owner, on another tech company as the client: "Are
+  you sure the agent would have asked him for actual screenshots of the app
+  itself? If he doesn't, would the agent be able to access his app and take
+  screenshots? As I said, the agents need to know what to ask and how to
+  act and everything because I'm not gonna be there. It's fully automated."
+  Rule: before the concepts, the account manager gets from each client the
+  real material its kind of business must show (for an app, its screens),
+  by asking, or by capturing what is public with the client's yes; it is
+  checked, filed on the order and used; what is missing is asked for again
+  by name, and never invented.

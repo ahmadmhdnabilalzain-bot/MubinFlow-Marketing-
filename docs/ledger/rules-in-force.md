@@ -2719,3 +2719,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 5bu: after the client's pick no step asks or waits for the client's ideas;
   every choice still open is made by a named agent, from the brief, the pick and
   the pool, with its reason on record; the depth of 5bb is chosen with the pick.
+- 5bv: before the concepts, the account manager gets from each client the real
+  material its kind of business must show (for an app, its screens), by asking,
+  or by capturing what is public with the client's yes; it is checked, filed on
+  the order and used; what is missing is asked for again by name, and never
+  invented.

@@ -30300,6 +30300,33 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5bv",
+   "source": {
+    "ledger": "5bv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Are you sure the agent would have asked him for actual ",
+    "screenshots of the app itself? If he doesn't, would the ",
+    "agent be able to access his app and take screenshots? As I ",
+    "said, the agents need to know what to ask and how to act ",
+    "and everything because I'm not gonna be there. It's fully ",
+    "automated.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The interview asks by kind of business, files what comes ",
+    "and captures public pages; concepts wait for it; tests on ",
+    "each."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

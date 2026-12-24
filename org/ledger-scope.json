@@ -1270,7 +1270,8 @@
   "5br": "all",
   "5bs": "all",
   "5bt": "lead",
-  "5bu": "all"
+  "5bu": "all",
+  "5bv": "all"
  },
  "card": {
   "3g": [
@@ -2411,6 +2412,10 @@
   "5bu": [
    "After the client's pick never ask or wait for their ideas: decide",
    "from the brief, the pick and the pool, and record the reason."
+  ],
+  "5bv": [
+   "Get the client's real material before concepts (an app: its real",
+   "screens): ask, or capture public pages with a yes; never invent."
   ]
  },
  "more": {
