@@ -129,7 +129,10 @@ test('no cap refusal; every paid call is counted first', async () => {
   assert.ok(calls.some((c) => c.what.includes('cast')));
   assert.ok(calls.some((c) => c.what.includes('test take')));
   assert.ok(calls.some((c) => c.what === 'shot s2'));
-  assert.ok(calls.every((c) => c.usd > 0));
+  assert.ok(calls.filter((c) => !c.what.startsWith('voice'))
+    .every((c) => c.usd > 0));
+  assert.ok(calls.some((c) => c.what === 'speech'));
+  assert.equal(r.paidCalls.length, calls.length);
 });
 
 test('the film file is under 300 lines', () => {

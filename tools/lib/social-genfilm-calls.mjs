@@ -3,6 +3,11 @@
 // launch, so nothing is refused here; the count is shown instead).
 import fs from 'node:fs';
 import path from 'node:path';
+import { shotUsd } from './social-genfilm-price.mjs';
+import { MUSIC_MICROS } from './social-genfilm-plan.mjs';
+
+const SPEECH_CHAR = 0.0001;
+const MUSIC_MINUTE = MUSIC_MICROS / 1e6;
 
 const file = (dir, id) => path.join(dir, `${id}-paid-calls.json`);
 
@@ -12,6 +17,18 @@ export const paidCalls = (dir, id) => (fs.existsSync(file(dir, id))
 export function countCall(dir, id, what, usd) {
   fs.mkdirSync(dir, { recursive: true });
   const all = [...paidCalls(dir, id), { what,
-    usd: Math.round(usd * 1000) / 1000 }];
+    usd: usd === null ? null : Math.round(usd * 1000) / 1000 }];
   fs.writeFileSync(file(dir, id), `${JSON.stringify(all, null, 1)}\n`);
+}
+
+/** One call of a paid door of the film, written down before it is made.
+ * `usd` is null where the table in code holds no price for that door. */
+export function countDoor(dir, id, name, a) {
+  const test = name === 'shot' && /^test(\d+)$/.exec(String(a.shot));
+  const what = test ? `test take ${test[1]} ${a.model}`
+    : name === 'shot' ? `shot ${a.shot}` : name;
+  const usd = name === 'shot' ? shotUsd(a.model ?? 'happy_wan', a.seconds,
+    a.video) : name === 'speech' ? String(a.text).length * SPEECH_CHAR
+    : name === 'music' ? (a.seconds / 60) * MUSIC_MINUTE : null;
+  countCall(dir, id, what, usd);
 }

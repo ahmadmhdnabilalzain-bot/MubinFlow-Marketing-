@@ -24,8 +24,7 @@ import { paidOnce } from './social-genfilm-paid.mjs';
 import { bindShots, castPicture, readied, speakerOf }
   from './social-genfilm-ready.mjs';
 import { boundCall } from './social-genfilm-shotrefs.mjs';
-import { countCall } from './social-genfilm-calls.mjs';
-import { shotUsd } from './social-genfilm-price.mjs';
+import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -36,7 +35,14 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
+export async function makeGenFilm(a) {
+  const r = await genFilm(a);
+  // every paid call asked for so far, shown with the answer
+  const calls = paidCalls(a.dir, a.id);
+  return calls.length ? { ...r, paidCalls: calls } : r;
+}
+
+async function genFilm({ w, plate, id, dir, d: doors, files,
   approved }) {
   // what was paid for is taken up again, never bought twice
   const d = paidOnce(doors, dir, id);
@@ -95,7 +101,7 @@ async function voiceOf({ film, id, dir, d }) {
  * silent one from its start frame. The prompt keeps the shot's id and is
  * checked against the writer's plan before the call is paid for. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
-  prev, d, count }) {
+  prev, d }) {
   const prompt = shotPrompt(s, personText(film.speaker));
   let call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
     : callOf({ s, film, start, speaker, guest, plate, prompt });
@@ -104,8 +110,6 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
   if (s.bound) call = boundCall({ s, call, plate, speaker });
-  count?.(`shot ${s.id}`, shotUsd(s.model ?? 'happy_wan', s.seconds,
-    call.video));
   const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
     ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
@@ -114,7 +118,6 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
 
 async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   d }) {
-  const count = (what, usd) => countCall(dir, id, what, usd);
   const made = [];
   let start = plate;
   let prev;
@@ -125,13 +128,13 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     const one = { ...s, seconds: secs,
       scene: `${s.scene}${d.refusals.note(s.id, s.scene)}` };
     let got = await makeShot({ s: one, film, start, speaker, voice,
-      guest, plate, prev, d, count });
+      guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
     fs.writeFileSync(file, got.bytes);
     const took = film.retry ? await retake({ s: one, got, file, id,
       speaker, d, make: (extra) => makeShot({ s: { ...one, scene:
         `${one.scene} ${extra}` }, film, start, speaker, voice, guest,
-      plate, prev, d, count }) }) : undefined;
+      plate, prev, d }) }) : undefined;
     if (took) got = took.got;
     const ext = s.extends ? await settle({ prev, file, seconds: secs, d })
       : undefined;
