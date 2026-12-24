@@ -35,7 +35,7 @@ docs/benchmarks/raw/pumame/gemini/De8aJ9uoem7.md	49	e3600e0c125e	-	0	Records vox
 docs/benchmarks/raw/pumame/gemini/De_8Wb8o2zJ.md	103	52155fa93383	-	0	Records 50-second glitch-cut race montage shot by shot.
 docs/benchmarks/raw/pumame/gemini/DezOV0qIvcn.md	64	fad6b9d9609f	-	0	Records athlete tip reel with title cards and whips.
 docs/benchmarks/raw/pumame/gemini/Df4sQHiDc99.md	50	5bb7965c2f73	-	0	Records shoe unboxing carousel with ASMR sound.
-docs/benchmarks/raw/pumame/gemini/Df4vmK_DUnN.md	48	1f7b16bbea6a	-	0	Records eight-slide training carousel with motivational copy.
+docs/benchmarks/raw/pumame/gemini/Df4vmK_DUnN.md	48	1f7b16bbea6a	8786aebdee0a	1	Records eight-slide training carousel with motivational copy.
 docs/benchmarks/raw/pumame/gemini/Df5JArxxZTC.md	45	5a9cf5852111	-	0	Records Saudi heritage streetwear reel, another market's content as seen.
 docs/benchmarks/raw/pumame/gemini/Df60UP4AohX.md	46	559f34ccc6d6	-	0	Records six-slide night running shoe carousel.
 docs/benchmarks/raw/pumame/gemini/Df7RZg4RP3J.md	50	d626a1b0bbde	-	0	Records personal fitness story reel with serif captions.
@@ -44,7 +44,7 @@ docs/benchmarks/raw/pumame/gemini/DfKNwsEhUbo.md	48	79246c6c31b9	-	0	Records mac
 docs/benchmarks/raw/pumame/gemini/DfKbiOcCPdX.md	48	dc9bca5bb7e6	-	0	Records three-slide floating-shoe product carousel.
 docs/benchmarks/raw/pumame/gemini/DfU0cEPu-EP.md	52	905b15832e24	-	0	Records canister unboxing and run reel with feature callouts.
 docs/benchmarks/raw/pumame/gemini/DffGChsuJYi.md	67	5776c0488089	-	0	Records Cairo landmarks training reel for an event.
-docs/benchmarks/raw/pumame/gemini/DfnOdJtDDz2.md	46	0aac30de5434	-	0	Records golden-hour shoe action carousel.
+docs/benchmarks/raw/pumame/gemini/DfnOdJtDDz2.md	46	0aac30de5434	b2b9f7639568	1	Records golden-hour shoe action carousel.
 docs/benchmarks/raw/pumame/gemini/DfoifIVght-.md	44	3cbb1be121a6	-	0	Records four-slide low-angle shoe carousel.
 docs/benchmarks/raw/pumame/gemini/DftuhLnDN_E.md	47	89fe808fb90c	-	0	Records a runner's five-slide progress carousel.
 docs/benchmarks/raw/pumame/gemini/DfzG_WnJyyn.md	67	2ee210187bbf	-	0	Records emotional running story reel with archive montage.
@@ -147,13 +147,13 @@ docs/benchmarks/raw/ufcmena/gemini/DglPu-QoeIb.md	45	f3247356bdf4	-	0	evidence: 
 docs/benchmarks/raw/ufcmena/gemini/DglSAVHqN2G.md	50	f917b34836bb	-	0	evidence: 42s cage-side knockout sequence with live sound
 docs/benchmarks/raw/ufcmena/gemini/DglSZEUqDri.md	39	256eca3e1b5d	-	0	evidence: 11s decision moment and sportsmanship reaction
 docs/benchmarks/raw/ufcmena/gemini/DglVP0VCMt5.md	42	e93feb6015f4	-	0	evidence: three-slide post-fight emotion photo carousel
-docs/benchmarks/raw/ufcmena/gemini/DgmUI1WuiJb.md	56	ad05d5d27d1e	-	0	evidence: 43s skincare demo with English voice-over
+docs/benchmarks/raw/ufcmena/gemini/DgmUI1WuiJb.md	56	ad05d5d27d1e	-	1	evidence: 43s skincare demo with English voice-over
 docs/benchmarks/raw/ufcmena/gemini/Dgn6S-boqzJ.md	38	fc7870f4112d	-	0	evidence: 10s single-shot punching highlight with commentary
 docs/benchmarks/raw/ufcmena/gemini/Dgn_fLbI-D_.md	43	d8d401d49b3f	-	0	evidence: 32s backstage fighter talk with Arabic captions
 docs/benchmarks/raw/ufcmena/gemini/DgnhzPzKEUG.md	43	0441f05e8136	-	0	evidence: 21s fighter and son tunnel walk, subtitled
 docs/benchmarks/raw/ufcmena/gemini/DgnqYTJiIYL.md	31	94ea2241e523	-	0	evidence: three-slide fighter pose photo carousel
 docs/benchmarks/raw/ufcmena/gemini/DgnzsKdo1Eg.md	48	af765b7fed65	-	0	evidence: 57s post-fight interview with Arabic subtitles and bleeps
-docs/benchmarks/raw/ufcmena/gemini/Dgp72aOIfj6.md	43	a25d6868350f	-	0	evidence: 85s app tutorial reel with captions
+docs/benchmarks/raw/ufcmena/gemini/Dgp72aOIfj6.md	43	a25d6868350f	-	1	evidence: 85s app tutorial reel with captions
 docs/benchmarks/raw/ufcmena/gemini/DgpF4wQqYR6.md	43	1da6a6157f5b	-	0	evidence: UFC 335 collage fight poster still
 docs/benchmarks/raw/ufcmena/gemini/DgpRdA8N6YP.md	62	9c861d9875ad	-	0	evidence: 21s knockout award nomination reel with end card
 docs/benchmarks/raw/ufcmena/gemini/DgpigSwI1ZO.md	49	fe623819d263	-	0	evidence: 32s glitch-style fight week promo
@@ -164,10 +164,10 @@ docs/benchmarks/raw/ufcmena/gemini/Dgt4thfNEb0.md	49	a74b46b4a447	-	0	evidence: 
 docs/benchmarks/raw/ufcmena/gemini/Dgul0-Lo8ak.md	50	b5cb28944c67	-	0	evidence: 36s knockout montage with commentator voice
 docs/benchmarks/raw/ufcmena/gemini/DgvFSG8IfP3.md	54	e51eddb71c0b	-	0	evidence: 33s behind-the-scenes hip-hop montage
 docs/benchmarks/raw/ufcmena/gemini/DgvHwhfIW7a.md	40	1f29f4ffcee7	-	0	evidence: UFC 336 mirrored fight poster still
-docs/benchmarks/raw/ufcmena/gemini/DgvR-9PtB-6.md	54	e96e8299c9db	-	0	evidence: 53s skincare unboxing creator reel
+docs/benchmarks/raw/ufcmena/gemini/DgvR-9PtB-6.md	54	e96e8299c9db	-	1	evidence: 53s skincare unboxing creator reel
 docs/benchmarks/raw/ufcmena/gemini/Dgw3LuNIOuU.md	49	0a2aa371c24b	-	0	evidence: 33s knockout with slow-motion replay
 docs/benchmarks/raw/ufcmena/gemini/Dgx-Z1jiMA1.md	52	0b5c924356a0	-	0	evidence: four-slide fighter resume poster carousel
-docs/benchmarks/raw/ufcmena/gemini/DgxA-U3iInv.md	54	318d87b732b9	-	0	evidence: eight-slide studio portrait carousel
+docs/benchmarks/raw/ufcmena/gemini/DgxA-U3iInv.md	54	318d87b732b9	70a0cf92e261	1	evidence: eight-slide studio portrait carousel
 docs/benchmarks/raw/ufcmena/gemini/Dgxyka_o0Tk.md	62	8afffc4931b3	-	0	evidence: 37s tense staredown to knockout highlight
 docs/benchmarks/raw/zouhair_benghano/cost.md	27	8320946aea27	-	0	evidence: cost log for 18 reel analyses, sums check
 docs/benchmarks/raw/zouhair_benghano/gemini/CSxoGw3Ijej.md	59	4b541fd0c9f3	-	0	evidence: rap promo split screen, street crowds and wheelies

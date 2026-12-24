@@ -14,8 +14,9 @@
 - docs/benchmarks/repos/fujc683-seedance-2-5-flash-reference-video.md:6 |
   proposals name another film model and removed pack files | added dated note
   | films: Muse Video 2 or Happy Wan only; some target files are gone
-- docs/benchmarks/repos/sirioberati-ai-filmmaking-camera-control-seedance-2-5.
-  md:14 | proposals name another film model and removed pack files | added
+-
+docs/benchmarks/repos/sirioberati-ai-filmmaking-camera-control-seedance-2-5.md
+  line 14 | proposals name another film model and removed pack files | added
   dated note | films: Muse Video 2 or Happy Wan only; some target files are
   gone
 - docs/benchmarks/repos/smixs-visual-skills.md:7 | proposals name another film
@@ -163,3 +164,24 @@
   off Arabic | Arabic gate and editor | settled: agents own Arabic quality
 - docs/benchmarks/site-teardown/ts1-d.md:37 | GSAP left as an open owner
   decision | says GSAP is ruled out | settled: no GSAP on any site
+- docs/benchmarks/raw/ufcmena/gemini/DgmUI1WuiJb.md line 5 |
+  answer invented: 212 tokens in, so the piece was never seen; it describes
+  another subject | not mended; left to unit 7 | lead instruction; caption
+  in data.json is a fight post
+- docs/benchmarks/raw/ufcmena/gemini/Dgp72aOIfj6.md line 5 |
+  answer invented: 212 tokens in, so the piece was never seen; it describes
+  another subject | not mended; left to unit 7 | lead instruction; caption
+  in data.json is a fight post
+- docs/benchmarks/raw/ufcmena/gemini/DgvR-9PtB-6.md line 5 |
+  answer invented: 212 tokens in, so the piece was never seen; it describes
+  another subject | not mended; left to unit 7 | lead instruction; caption
+  in data.json is a fight post
+- docs/benchmarks/raw/pumame/gemini/Df4vmK_DUnN.md line 8 |
+  answer says the carousel has 8 slides | added note: 10 slides | data.json
+  lists 10
+- docs/benchmarks/raw/pumame/gemini/DfnOdJtDDz2.md line 8 |
+  answer says the carousel has 8 slides | added note: 10 slides | data.json
+  lists 10
+- docs/benchmarks/raw/ufcmena/gemini/DgxA-U3iInv.md line 8 |
+  answer says the carousel has 8 slides | added note: 10 slides | data.json
+  lists 10
