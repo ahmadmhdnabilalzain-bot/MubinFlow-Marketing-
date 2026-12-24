@@ -2,7 +2,7 @@ skills/trend-analyst/examples/brand-pile-on-lamsa.md	50	d4854ecb6d4f	-	0	Shows a
 skills/trend-analyst/examples/budget-trend-bahar.md	41	37cfaefe95d5	69fb6c25311c	1	Shows budgeting a new reel format with a written test and stop.
 skills/trend-analyst/examples/ramadan-quarter-sidra.md	59	8159b80e555e	ffdde7775a0d	2	Shows a Ramadan quarter read on same-D baselines and moon windows.
 skills/trend-analyst/examples/trend-watch-rimal.md	142	a046f29753f8	18159c8a0bc7	1	Model weekly watch for a roastery: rising, passed, slots, moments.
-skills/trend-analyst/examples/trend-watch-sahaab.md	126	13f5a9625ac2	c7633086a641	1	Model weekly watch for a regulated clinic where most items pass.
+skills/trend-analyst/examples/trend-watch-sahaab.md	126	13f5a9625ac2	ea7b229b4031	1	Model weekly watch for a regulated clinic where most items pass.
 skills/trend-analyst/frameworks/answer-a-senior.md	86	2b326c9bd633	-	0	Tells how to refuse a ride or boost order with the figure.
 skills/trend-analyst/frameworks/consumption-and-talk.md	80	69552a9261bc	-	0	Classes a rising thing by consumption against talk before spending effort.
 skills/trend-analyst/frameworks/dialect-checklist.md	136	3c92a3292278	41bac96e0f93	2	Flags another dialect's markers and sends Arabic lines to the editor.
@@ -11,12 +11,12 @@ skills/trend-analyst/frameworks/google-trends-surfaces.md	93	610b115711fc	-	0	Ke
 skills/trend-analyst/frameworks/language-and-search.md	76	cb2aef0699cf	21deb53fed62	1	Runs Arabic and English searches as separate series and names audiences.
 skills/trend-analyst/frameworks/luxury-and-hospitality-fit.md	99	f6ce6549d80d	22729cf56feb	1	Applies a sixth test, the brand code, to premium and hotel clients.
 skills/trend-analyst/frameworks/noise-and-tiny-base.md	163	b1121f538de2	-	0	Tests thin search series and small counts before any rise is claimed.
-skills/trend-analyst/frameworks/ramadan-hours.md	107	58106ec17a24	887f372452cb	1	Sets dayparts from each emirate's timetable and counts Ramadan "by" chains.
+skills/trend-analyst/frameworks/ramadan-hours.md	107	58106ec17a24	6ee9fb4ced6d	1	Sets dayparts from each emirate's timetable and counts Ramadan "by" chains.
 skills/trend-analyst/frameworks/ramadan-time.md	140	bb8f133c4577	417ea0850d46	1	Uses D-numbers and date windows for Ramadan and Eid plans.
 skills/trend-analyst/frameworks/reading-public-figures.md	107	c243a0f5b60f	-	0	Reads named public accounts and quotes engine measures with their counts.
-skills/trend-analyst/frameworks/rights-in-trends.md	147	08dca93831eb	49661985c5dc	1	Clears sounds, clips, people and creators before recommending a ride.
+skills/trend-analyst/frameworks/rights-in-trends.md	147	08dca93831eb	5eb535a3d4fd	1	Clears sounds, clips, people and creators before recommending a ride.
 skills/trend-analyst/frameworks/sensitivity-screen.md	180	1f36b4a9ffba	fb28b92d3b97	1	Seven stop questions, mourning holds and licensed-field checks before riding.
-skills/trend-analyst/frameworks/series-join-and-post-mortem.md	184	fe233e624650	-	0	Rebuilds changed series, times the join and funds rides after review.
+skills/trend-analyst/frameworks/series-join-and-post-mortem.md	184	fe233e624650	4c8400815245	0	Rebuilds changed series, times the join and funds rides after review.
 skills/trend-analyst/frameworks/social-search.md	130	0611ff70c5aa	d319f6a38472	1	Finds and tests search terms inside TikTok, Instagram and YouTube.
 skills/trend-analyst/frameworks/sources-and-limits.md	87	e4a0f90ab739	d37e767a4f3c	1	Says which sources may be read, their limits and what stays unread.
 skills/trend-analyst/frameworks/speed-and-timing.md	130	40be0ec0fd70	a36a094a5699	2	Budgets the chain and writes a "by" hour on every call.
@@ -25,11 +25,11 @@ skills/trend-analyst/frameworks/what-rising-means.md	176	079480c2b061	876c9dad14
 skills/trend-analyst/library/g11/consumer-trends-uae.md	83	29fc26cacbb6	-	0	Dates and tests consumer, AI and social-commerce claims before planning.
 skills/trend-analyst/library/g11/cultural-codes.md	83	08eecdb5f6f5	878c7561bbcb	1	Runs a four-part authenticity test before a brand borrows a code.
 skills/trend-analyst/library/g11/event-moments.md	75	594e98055957	-	0	Places sport and season events on a four-stage curve.
-skills/trend-analyst/library/g11/example-culture-map-nakhla-bakehouse.md	60	c63d19eac834	-	0	Shows a culture map for an invented bakery launch.
+skills/trend-analyst/library/g11/example-culture-map-nakhla-bakehouse.md	60	c63d19eac834	ffdbb4fda3de	0	Shows a culture map for an invented bakery launch.
 skills/trend-analyst/library/g11/generations.md	72	fb35dff65460	2782e156a230	1	Splits audiences by life stage and source-measured age groups.
 skills/trend-analyst/library/g11/index.md	30	e30c8493438a	-	0	Points to the culture-map methods, playbook and example.
 skills/trend-analyst/library/g11/playbook-uae-culture-map.md	66	1594acc38e09	-	0	Builds a two-page UAE culture map with a quality gate.
-skills/trend-analyst/library/g11/uae-subcultures.md	94	297370b57e94	-	0	Names up to three subcultures and layers emirate geography.
+skills/trend-analyst/library/g11/uae-subcultures.md	94	297370b57e94	0319c96fa924	0	Names up to three subcultures and layers emirate geography.
 skills/trend-analyst/library/l9/audience-research-methods.md	79	3f5f0199890a	873c20271667	2	Chooses survey, interview or watching when posts cannot answer why.
 skills/trend-analyst/library/l9/creator-trend-partnership.md	93	9c6cceb1db62	9dbdb27789d5	1	Advice-only playbook for a creator carrying a trend.
 skills/trend-analyst/library/l9/data-storytelling-and-sheets.md	70	e9c9aa6725e1	-	0	Gives chart and spreadsheet rules for reporting a trend series.
@@ -37,16 +37,16 @@ skills/trend-analyst/library/l9/example-deep-read-hayat-padel.md	70	3173ea90d6a0
 skills/trend-analyst/library/l9/horizon-scanning.md	78	eb6d06c76f5f	-	0	Uses scanning, PESTLE and scenarios for multi-year planning.
 skills/trend-analyst/library/l9/index.md	48	9116779db2f5	-	0	Indexes the detection, activation and analysis methods.
 skills/trend-analyst/library/l9/meme-anatomy.md	69	7a1dd6ab09e1	-	0	Breaks a meme into template, slot and turn before riding.
-skills/trend-analyst/library/l9/platform-trend-lists.md	117	8367844f5027	-	0	Treats platform lists as leads and sets Google Trends parameters.
+skills/trend-analyst/library/l9/platform-trend-lists.md	117	8367844f5027	5453b57d10d9	0	Treats platform lists as leads and sets Google Trends parameters.
 skills/trend-analyst/library/l9/playbook-deep-read-a-trend.md	76	27bec05ad46d	-	0	Steps a candidate trend to a ride, adapt, watch or skip.
 skills/trend-analyst/library/l9/read-news-and-forums.md	92	7a761a55a04d	-	0	Finds a trend's origin, news stage and public community view.
 skills/trend-analyst/library/l9/semiotics.md	72	0d71958168a3	-	0	Reads a trend's signs before the brand borrows them.
 skills/trend-analyst/library/l9/trend-effect-and-category-map.md	76	8a5dab6e1422	-	0	Limits effect claims to a ladder and maps rivals' trend use.
 skills/trend-analyst/library/l9/trend-forecasting.md	119	f688b3dabceb	-	0	Forecasts windows from decay, diffusion and smoothing, never dates.
-skills/trend-analyst/library/l9/trend-formats-and-paid.md	103	c7308741779d	-	0	Picks native formats, paid boost rules and search capture.
-skills/trend-analyst/library/l9/trend-statistics.md	114	aad3a572d975	-	0	Calls a daily series rising by z, ratio, EWMA and triangulation.
+skills/trend-analyst/library/l9/trend-formats-and-paid.md	103	c7308741779d	1486d256265a	0	Picks native formats, paid boost rules and search capture.
+skills/trend-analyst/library/l9/trend-statistics.md	114	aad3a572d975	d5a9165416a5	0	Calls a daily series rising by z, ratio, EWMA and triangulation.
 skills/trend-analyst/library/l9/trend-to-insight.md	83	72ef49ec6905	-	0	Turns a passed trend into one falsifiable insight sentence.
-skills/trend-analyst/playbooks/brand-pile-on.md	109	01e518b73ea0	-	0	Raises a HOLD with figures when a brand is mocked.
+skills/trend-analyst/playbooks/brand-pile-on.md	109	01e518b73ea0	4e64350886b4	0	Raises a HOLD with figures when a brand is mocked.
 skills/trend-analyst/playbooks/brief-sites-72-hours.md	121	ba91d5bc6b30	-	0	Briefs several client sites with one pack inside 72 hours.
 skills/trend-analyst/playbooks/budget-and-measure-a-trend.md	107	3b787aabf31a	f793860370a2	1	Budgets a set trend and counts only unseeded adopters.
 skills/trend-analyst/playbooks/calendar-slots.md	77	0bbf50fe1576	-	0	Fills open calendar slots only with things that fit.
@@ -54,7 +54,7 @@ skills/trend-analyst/playbooks/call-at-the-edge.md	78	11f522473ecd	-	0	Orders ga
 skills/trend-analyst/playbooks/daily-scan.md	95	d4be694da026	71c7e4901de5	1	Runs a morning scan and alerts only on short windows or stops.
 skills/trend-analyst/playbooks/listen-to-replies.md	91	67bdc98762bb	fe02dffb67de	1	Samples replies into counted themes and ideas without names.
 skills/trend-analyst/playbooks/moments-next-30-days.md	90	a53a25bff88a	-	0	Lists next-30-day moments with estimates and care notes.
-skills/trend-analyst/playbooks/new-client-baseline.md	65	0b8f76c16ca4	94639bb6bdc0	1	Sets up terms, accounts and first baseline for a new client.
+skills/trend-analyst/playbooks/new-client-baseline.md	65	0b8f76c16ca4	ef998bd70623	1	Sets up terms, accounts and first baseline for a new client.
 skills/trend-analyst/playbooks/ramadan-quarter.md	93	6ae9bcb44b21	692b4785197f	2	Builds a Ramadan quarter plan on D-number baselines.
 skills/trend-analyst/playbooks/read-ad-library.md	121	27ecbf422cc5	1c0d10befd46	2	Tears down rivals' ads into ten rows and test ideas.
 skills/trend-analyst/playbooks/read-named-accounts.md	67	9f5b5142c0f0	f9abf88e4881	1	Reads leaders' posts into counts and what they do not do.
@@ -96,3 +96,19 @@ skills/uae-market/scope.md	89	7f53175d70a6	-	0	Declines foreign parts of a brief
 skills/uae-market/tone-imagery.md	59	e92fe31bc6c7	-	0	Shows right and wrong UAE tone, imagery and register.
 skills/uae-market/working-week.md	73	3cfed043e2a4	-	0	Times posts and messages around weekends, Ramadan and summer.
 skills/uae-market/sources.md	1083	eafb14025868	7600f44f6447	1	Lists the source behind each tag in the market pack.
+skills/uae-media-buying/SKILL.md	115	3178542c27f3	59c19fed52b5	1	Maps media routes outside social and search; the client buys.
+skills/uae-media-buying/audio-radio.md	127	7c5afc680fe1	-	0	Chooses radio, podcast and streaming audio by language.
+skills/uae-media-buying/buying-procedure.md	106	1780134dc47e	-	0	Prepares each buying step for the client to release.
+skills/uae-media-buying/connected-tv.md	121	1e1ea020ef95	-	0	Picks living-room video routes and formats.
+skills/uae-media-buying/dooh-proof-of-play.md	103	0772599601ea	-	0	Writes the playout clause for digital screens.
+skills/uae-media-buying/measurement.md	147	de38cfde42a8	-	0	Designs lift, geo, call and footfall reads before spend.
+skills/uae-media-buying/negotiation-checklist.md	78	d0b246288406	-	0	Lists what the client asks a media owner for.
+skills/uae-media-buying/ooh-abu-dhabi-and-north.md	78	cee3910f75c2	32e6d64fe23b	1	Covers outdoor sellers and permits outside Dubai.
+skills/uae-media-buying/ooh-dubai.md	172	98e941ffea3b	15c01ca94b20	1	Plans Dubai outdoor buys and their content rules.
+skills/uae-media-buying/press.md	98	1b3fa28b2744	-	0	Says when and how to buy newspaper and publisher space.
+skills/uae-media-buying/public-space-rules.md	142	f5194b27210b	-	0	Names the permitting body for each emirate's outdoor sites.
+skills/uae-media-buying/rates-and-budgets.md	109	58ae5c9d2886	-	0	Prices plans from dated ranges and written quotes.
+skills/uae-media-buying/retail-media.md	105	911be955f0c0	-	0	Buys marketplace, grocer and delivery-app ads.
+skills/uae-media-buying/route-map.md	97	5d54a6130177	d1d925a8c691	1	Chooses routes by job and budget band.
+skills/uae-media-buying/sources.md	462	668a94c9ac4e	7604d86a4fe2	1	Lists the source behind each tag in the buying pack.
+skills/uae-media-buying/worked-examples.md	101	52dc81ba9c50	-	0	Shows two finished plans on fictional clients.

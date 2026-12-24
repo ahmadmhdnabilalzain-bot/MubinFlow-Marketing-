@@ -116,3 +116,15 @@ One entry a fault. Line numbers are those before the mend.
   A day-population figure carried no source tag or judgment mark; added S61.
 - `skills/uae-market/sources.md` line 3.
   Header gave one retrieval date; later blocks carry later dates.
+- `skills/uae-media-buying/SKILL.md` line 16.
+  Planned and priced outdoor without saying it is advice only, not sold (4vi).
+- `skills/uae-media-buying/ooh-abu-dhabi-and-north.md` line 43.
+  Said to confirm permits by phone; we phone nobody, the client asks in
+  writing.
+- `skills/uae-media-buying/ooh-dubai.md` line 103.
+  Told the agent to ask a call centre for guidelines; the client asks.
+- `skills/uae-media-buying/route-map.md` line 19.
+  Offered lampposts to small budgets while the lowest band says no outdoor.
+- `skills/uae-media-buying/sources.md` line 3.
+  Header gave one retrieval date; later blocks carry later dates (and a
+  doubled word).
