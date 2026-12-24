@@ -70,14 +70,18 @@ hours differ: do not carry the private rule over.
 
 ## Ramadan hours in the "by" chain
 
-Count only hours that fall inside the team's Ramadan hours. The chain
+Our agents work at any hour: their row, screen and any asset they make
+never wait for a duty start. For the steps people do (the client's
+making, check and release), count only hours that fall inside that
+team's Ramadan hours. The chain
 ([speed and timing](speed-and-timing.md)): row 2 hours, screen 1 hour,
 make (a film from a template 8 hours, a still 4 hours), check 4 hours
 of a person's time, then release. A release after the post-iftar peak
 or before the pre-dawn peak is a calendar slot, not a ride.
 
-Worked example. Hadiya Perfumes, hours Mon to Thu 09:00 to 16:00, Fri
-09:00 to 12:00. A format is first seen Tue 09:00 and is a rise
+Worked example. Hadiya Perfumes, whose own makers film it, hours Mon
+to Thu 09:00 to 16:00, Fri 09:00 to 12:00. A format is first seen Tue
+09:00 and is a rise
 stage: window of 4 days.
 
 1. Row 09:00 to 11:00; screen 11:00 to 12:00.

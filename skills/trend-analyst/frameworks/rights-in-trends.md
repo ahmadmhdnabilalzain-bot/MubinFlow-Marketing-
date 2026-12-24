@@ -35,8 +35,8 @@ brand's material as part of a ride.
   otherwise [judgment]. A client's own recreation (new shot, same
   idea) is safer than a copy.
 - A person's face in a meme: a private person has not agreed to be
-  in a client's advert. Recreate with an actor or the client's own
-  staff who have agreed in writing.
+  in a client's advert. Recreate with the client's own staff who have
+  agreed in writing, never with that person's likeness.
 - Never use a screenshot of another person's post, even a rival's,
   as client content.
 

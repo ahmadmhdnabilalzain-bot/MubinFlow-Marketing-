@@ -1,0 +1,48 @@
+# Line audit unit 43: faults
+
+One entry a fault. Line numbers are those before the mend.
+
+- `skills/trend-analyst/examples/ramadan-quarter-sidra.md` line 46.
+  "The team's Ramadan hours" read as our hours; they are the client team's
+  (our agents work at any hour).
+- `skills/trend-analyst/examples/trend-watch-rimal.md` line 63.
+  "31 of 182 posts" in 14 days exceeds the 164 posts read; now 14 of 82, still
+  17 per cent.
+- `skills/trend-analyst/examples/trend-watch-sahaab.md` line 50.
+  Approval "by Mon 2027-01-04" fell before the note's date; now Mon
+  2027-01-11.
+- `skills/trend-analyst/examples/ramadan-quarter-sidra.md` line 57.
+  Lane ended Sat 03-13; the pack's rule gives Mon 03-15, the day after Eid's
+  third day on the late edge.
+- `skills/trend-analyst/frameworks/language-and-search.md` line 34.
+  Said Gulf and standard Arabic suit different jobs; now formal standard
+  unless the client asks for a dialect (4rh).
+- `skills/trend-analyst/frameworks/dialect-checklist.md` line 22.
+  Rejected every non-Gulf dialect; a client may ask any dialect, so only
+  unasked ones are faults (and step 3 swaps to the asked one).
+- `skills/trend-analyst/frameworks/dialect-checklist.md` line 50.
+  "Gulf voice, with Emirati touches" for an audience; no Emirati dialect voice
+  is written for ads; removed.
+- `skills/trend-analyst/frameworks/luxury-and-hospitality-fit.md` line 30.
+  Offered Gulf Arabic as warm and formal; now formal standard Arabic unless
+  the client asks for a dialect.
+- `skills/trend-analyst/frameworks/ramadan-hours.md` line 73.
+  The "by" chain made agent steps wait for working hours; agents work at any
+  hour, only people's steps wait.
+- `skills/trend-analyst/frameworks/ramadan-time.md` line 130.
+  "Shoots: shoot before the window" read as our shoot; we run none, the client
+  films.
+- `skills/trend-analyst/frameworks/rights-in-trends.md` line 37.
+  Offered recreating a meme with an actor; no actors or shoots are sold; now
+  the client's own consenting staff.
+- `skills/trend-analyst/frameworks/sensitivity-screen.md` line 86.
+  "A person" stops or phones; the settled rule is nobody phones, the client's
+  named person holds posts.
+- `skills/trend-analyst/frameworks/speed-and-timing.md` line 74.
+  Every chain step, agents' too, counted working hours only; agents work at
+  any hour.
+- `skills/trend-analyst/frameworks/speed-and-timing.md` line 86.
+  Thursday 14:00 worked chain ends Mon 17:00 by its own hours, not Mon 12:00.
+- `skills/trend-analyst/frameworks/what-rising-means.md` line 89.
+  "Counts 11 over 6 give 1.83" matched no figure in the case (1 earlier post);
+  removed.

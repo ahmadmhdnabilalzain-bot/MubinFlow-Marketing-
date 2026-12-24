@@ -83,8 +83,8 @@ and write the hour [judgment]. A tragedy is under the rule below.
   confirms in 60 minutes, send the same to the Managing Director; (5)
   check again at hour 6 and each morning; (6) lift the hold only on a
   named person's word and say so in the notes. The agent sends alerts
-  and reads; it cannot stop a post or phone anyone: a person does that,
-  and the alert says who.
+  and reads; it cannot stop a post, and nobody phones: the client's
+  named person holds it, and the alert says who.
 - During a crisis, do not use the trend that grew around it, even
   for a charity client, without a named person's decision.
 - A war or conflict nearby: no riding of the subject; no
