@@ -45,7 +45,8 @@ contact, the stakeholder map.
 
 ## Decision points
 
-- Round count: one free round on each social piece (5ba), two on a website or
+- Round count: one round of changes on each social piece (5ba), two on a
+  website or
   logo (4qr), on clear, workable feedback; a third is refused plainly. State
   it once, kindly, before starting. No price is quoted.
 - Taste versus brief: if a request follows the brief, do it; if it contradicts
@@ -65,7 +66,8 @@ contact, the stakeholder map.
 ## A counted round, and what comes after
 
 Say this at kick-off and again in the first brief, in writing (4qr):
-1. Each social piece has **one free round**; a website or logo has **two**,
+1. Each social piece has **one round of changes**; a website or logo has
+   **two**,
    on clear, workable feedback: wording, colour, order, a swap of an image,
    a correction.
 2. A **new direction after the pick** is refused: a logo pick is locked 5
@@ -76,7 +78,8 @@ Say this at kick-off and again in the first brief, in writing (4qr):
 3. Feedback that is not clear or workable is sent back with the questions
    that would make it so; it does not use a counted round.
 4. Keep a table of piece and revision used, and show it with every round.
-5. Say it kindly: "Your order includes one free round on this post (two on a
+5. Say it kindly: "Your order includes one round of changes on this post (two
+   on a
    website or logo). A new direction is a new order, placed and paid first." 
 
 ## Two ideas, one day
@@ -149,5 +152,5 @@ Consolidate and interpret 20 to 40 minutes per round; response same day.
 - Beyond the rounds: a new order, placed and paid first; no price by hand.
 - Contradictory feedback: [translate](../frameworks/feedback-translation.md)
   and return one reconciled list.
-- Client silent: one reminder every 24 hours; 48 hours of silence approves a
-  social piece only.
+- Client silent: one reminder every 24 hours; never a regulated client, 48
+  hours of silence approves a social piece only.

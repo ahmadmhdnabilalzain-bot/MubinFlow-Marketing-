@@ -7,7 +7,8 @@ its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
 ## The service list the client is offered (LEDGER 4gk, 4gq)
 Five services only: website, logo and brand kit, social content with
 scheduling, SEO and GEO, paid ads with replies. Each is sold on its own;
-there are no bundles or all-in-one packages. UGC is not sold until talent
+there are no bundles: the old all in one and
+all in one plus full rework packages are not sold. UGC is not sold until talent
 signs up, and campaigns are not a service. Ad spend is the client's own,
 never on our invoice. Scheduling is inside content, with posting rights
 only.
@@ -43,7 +44,7 @@ price; the terms of the order; the delivered items.
   the signed brief; if it matches, the round is the answer.
 - A refund or credit is asked for: there is none (LEDGER 4no). Show
   the client the chat record of what they chose and asked for, say
-  the price held two revision rounds, and offer a round left or a
+  the price held the free rounds, and offer a round left or a
   paid new order. If the client says a law gives them a right,
   pass the facts to the managing director; promise nothing.
 

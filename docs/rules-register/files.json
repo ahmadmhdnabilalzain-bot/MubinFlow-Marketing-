@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
-    "> takes a day: do NOT run `npm run gen:text` before it ",
-    "lands; use ⏎ > NEVER file a new entry `lead` when it binds ",
-    "client work."
+    "> full audit line by line for the pool\"). Never say the ",
+    "pool is audited ⏎ > takes a day: do NOT run `npm run ",
+    "gen:text` before it lands; use"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16872,12 +16872,12 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
-    "card or check says ⏎ results; where they do not settle it, ",
-    "one small costed test of the exact"
+    "card or check says ⏎ brand (5be), never started from a ",
+    "library mark."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16967,8 +16967,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "\"owner-1 n17 (LEDGER 4qm, 4za, 4zc) says no word count ",
-    "refuses it.\" ⏎ \"says\": \"leads; no word count refuses it.\","
+    "\"No. On a website no word count alone refuses a headline: ",
+    "the\", ⏎ \"says\": \"leads; no word count refuses it.\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16998,6 +16998,21 @@
    "kinds": "all",
    "words": [
     "\"Mended to 40 to 70, never above 75 (the Arabic row).\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-12.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"1–3 words at most baked into the picture.\" ⏎ \"1–3 words ",
+    "at most baked into the picture\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17473,11 +17488,11 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 40,
+   "rules": 42,
    "kinds": "all",
    "words": [
-    "\"word count alone refuses a headline (4zc).\" ⏎ \"At most 7 ",
-    "words. A platform's own character field\","
+    "\"word count alone refuses a headline (4zc).\" ⏎ \"count ",
+    "alone refuses a headline (4qm, 4za, 4zc).\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45112,7 +45127,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/feedback-rounds.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "never as an instruction. ⏎ calls. Never publish or proceed ",
@@ -45250,8 +45265,8 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "feedback (4qr); a reshoot is never in it. Done when the ",
-    "example is given. ⏎ - Client asks \"why not cheaper\": a ",
+    "piece, two on a website or logo (4qr); a reshoot is never ",
+    "in it. Done when ⏎ - Client asks \"why not cheaper\": a ",
     "smaller plan, never a discount."
    ],
    "check": "review",
@@ -59119,9 +59134,9 @@
    "rules": 2,
    "kinds": "website social-content seo-geo",
    "words": [
-    "pages wait for it; do not write Arabic against a guess. ⏎ ",
-    "7. **Arabic as its own pages**, never a mirror of the ",
-    "English"
+    "not, they wait for it; do not write Arabic against a ",
+    "guess. ⏎ 7. **Arabic as its own pages**, never a mirror of ",
+    "the English"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106391,7 +106406,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-layoutsys.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "are never copied. [S39524][S39525] ⏎ 10 gave a smooth bead ",
@@ -110893,8 +110908,8 @@
    "kinds": "website",
    "words": [
     "binds, like the [never list](anti-patterns.md). Part 2 ( ⏎ ",
-    "- Do: never `#000`, `#fff`, `black`, `white`, `rgb(0 0 0)` ",
-    "or lightness"
+    "- Do: never an opaque `#fff`, `white` or lightness 1 in ",
+    "CSS, SVG, inline"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110911,6 +110926,37 @@
     "The [never list](anti-patterns.md) and [part ",
     "2](anti-patterns-2.md) ⏎ This file holds no never items of ",
     "its own."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/website-guide/owner-guide-2.md",
+   "rules": 13,
+   "kinds": "website",
+   "words": [
+    "count alone refuses one (4jh, 4qm, 4za, 4zc). Ads and post ",
+    "pictures ⏎ keep 7 at most."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/website-guide/owner-guide.md",
+   "rules": 8,
+   "kinds": "website",
+   "words": [
+    "- Do not settle and patch: come up with something much ",
+    "better, and keep ⏎ - The references are the floor, never ",
+    "the ceiling: take layout,"
    ],
    "check": "review",
    "reasonKey": "guidance",

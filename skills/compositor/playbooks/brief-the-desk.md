@@ -141,8 +141,8 @@ quote. The hours below are your internal measure and never the price.
    frame rate.
 4. **Give a range, not a point:** the sum of the low ends to the sum
    of the high ends.
-5. **Review rounds.** One free round on each social piece (5ba); two
-   on a website or a logo (4qr); no further round. A new direction or
+5. **Review rounds.** Free rounds: a social piece has a single one
+   (5ba), a website or a logo two (4qr); no further round. A new direction or
    rework is a new piece from the package's remainder or a new order,
    never a price set by hand (see the account manager's [standalone
    orders](

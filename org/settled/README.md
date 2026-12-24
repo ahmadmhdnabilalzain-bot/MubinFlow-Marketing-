@@ -7,6 +7,14 @@ the topic files.
 
 ## Rulings, 24 December
 
+- **A clash nobody settled** (5bh): the higher standard holds, in visuals
+  above all. The owner's own decisions stand first, and none of his noes is
+  loosened by it.
+- **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
+  the order's own service mail. What the packs know of it is advice.
+- **A mark library for logos**: study only; a symbol is generated for the
+  brand (5be), never started from a library mark.
+
 - **Film models**: Muse Video 2 or Happy Wan, chosen per shot from kept
   results; where they do not settle it, one small costed test of the exact
   movement, never delivered (5at, 5av, 5ax: newer than 4db, 4eb).
@@ -115,6 +123,9 @@ the topic files.
   or a generated shot.
 - **Speech speed**: 2.5 words a second is planned; 3 to 3.5 only when editing
   a real person's own footage.
+- **Words in a generated film**: none, as in a picture; code lays them.
+- **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
+  the code's own figure is an estimate and is marked so.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

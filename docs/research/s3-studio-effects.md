@@ -251,8 +251,8 @@ evidence) and 13 questions for a viewer model or a person are in
 ## Licence and use flags for the lead
 
 - GSAP (3.15.1) is under its own "standard no-charge" licence, not an
-  OSI licence: do not build in without a decision. We specify the
-  techniques without it. [V NPM]
+  OSI licence, and the owner ruled no GSAP: do not build it in. We
+  specify the techniques without it. [V NPM]
 - Remotion and `@remotion/transitions` carry a licence file, not MIT
   (the studio design already excludes them as a dependency); its sound
   and motion-blur packages are source-available only. [V NPM]
@@ -285,5 +285,5 @@ evidence) and 13 questions for a viewer model or a person are in
   and property clients will need their own reference study.
 - Marketplace evidence is listings only; what a pack contains is not
   verified file by file and none was downloaded.
-- Licence of GSAP, Remotion's packages and any model is a decision for
-  the lead before use.
+- GSAP and Remotion are ruled out. The licence of any model is a
+  decision for the lead before use.

@@ -207,7 +207,7 @@ Guide item: never-list id.
 - No generic SaaS templates: 3-column icon grid L1; centred headline
   with two buttons over a static image L2; alternating rows L3.
 - No default UI styling: default shadows S1; neon purple and blue
-  gradients S2; pure `#000` and `#fff` S7 (new).
+  gradients S2; pure `#fff` S7 (new).
 - No static motion: static scroll M1; lazy `transition: all` fades M7
   (new) and M2; animated layout properties M4.
 

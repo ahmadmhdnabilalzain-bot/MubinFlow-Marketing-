@@ -1182,5 +1182,47 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bh",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Audit, conflicts, website studies, conflicts again, proof that the",
+   "agents use the pool, then mubinflow.ae."
+  ],
+  "files": [
+   "org/settled/README.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bi",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "The order's own amendment adds the third product to the signed brief;",
+   "a test fails when a page set of the site leaves it out."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bj",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Record the go on the order through its own path, for pictures by",
+   "Nano Banana 3 only; a film or another model stays refused."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

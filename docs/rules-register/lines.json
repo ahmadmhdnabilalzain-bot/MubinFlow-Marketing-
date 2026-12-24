@@ -27620,44 +27620,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:68",
+   "id": "docs/standards/automated-review.md:71",
    "file": "docs/standards/automated-review.md",
-   "line": 68,
+   "line": 71,
    "words": [
     "- Legal, religious, royal, national and health wording is ",
     "never"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:77",
-   "file": "docs/standards/automated-review.md",
-   "line": 77,
-   "words": [
-    "series; the silhouette must survive (perceptual hash ",
-    "against the"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:78",
-   "file": "docs/standards/automated-review.md",
-   "line": 78,
-   "words": [
-    "256 px reference) and must not be confused with a plain ",
-    "generic"
    ],
    "kinds": "all",
    "check": "review",
@@ -27672,6 +27640,38 @@
    "file": "docs/standards/automated-review.md",
    "line": 80,
    "words": [
+    "series; the silhouette must survive (perceptual hash ",
+    "against the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:81",
+   "file": "docs/standards/automated-review.md",
+   "line": 81,
+   "words": [
+    "256 px reference) and must not be confused with a plain ",
+    "generic"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:83",
+   "file": "docs/standards/automated-review.md",
+   "line": 83,
+   "words": [
     "- The name must read back by OCR at each size."
    ],
    "kinds": "all",
@@ -27683,9 +27683,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:85",
+   "id": "docs/standards/automated-review.md:88",
    "file": "docs/standards/automated-review.md",
-   "line": 85,
+   "line": 88,
    "words": [
     "placed by at least 3 of 5."
    ],
@@ -27698,9 +27698,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:107",
+   "id": "docs/standards/automated-review.md:110",
    "file": "docs/standards/automated-review.md",
-   "line": 107,
+   "line": 110,
    "words": [
     "one, and the result never says it was."
    ],
@@ -27713,28 +27713,12 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:115",
+   "id": "docs/standards/automated-review.md:118",
    "file": "docs/standards/automated-review.md",
-   "line": 115,
+   "line": 118,
    "words": [
     "clipped or off-screen; targets are at least 44 by 44 CSS ",
     "px; no"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:126",
-   "file": "docs/standards/automated-review.md",
-   "line": 126,
-   "words": [
-    "- Each must complete the task. Record the time, the number ",
-    "of"
    ],
    "kinds": "all",
    "check": "review",
@@ -27749,6 +27733,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 129,
    "words": [
+    "- Each must complete the task. Record the time, the number ",
+    "of"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:132",
+   "file": "docs/standards/automated-review.md",
+   "line": 132,
+   "words": [
     "- Pass: at least 4 of 5 complete the task, and none stalls ",
     "at the"
    ],
@@ -27761,27 +27761,11 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:146",
+   "id": "docs/standards/automated-review.md:149",
    "file": "docs/standards/automated-review.md",
-   "line": 146,
+   "line": 149,
    "words": [
     "never published on the machine's say-so."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/automated-review.md:168",
-   "file": "docs/standards/automated-review.md",
-   "line": 168,
-   "words": [
-    "- It resumes only when the client supplies the answer in ",
-    "writing. The"
    ],
    "kinds": "all",
    "check": "review",
@@ -27796,6 +27780,22 @@
    "file": "docs/standards/automated-review.md",
    "line": 171,
    "words": [
+    "- It resumes only when the client supplies the answer in ",
+    "writing. The"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/automated-review.md:174",
+   "file": "docs/standards/automated-review.md",
+   "line": 174,
+   "words": [
     "- The client is the only person in the loop. The system ",
     "never judges"
    ],
@@ -27808,9 +27808,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:172",
+   "id": "docs/standards/automated-review.md:175",
    "file": "docs/standards/automated-review.md",
-   "line": 172,
+   "line": 175,
    "words": [
     "a matter of law, never contacts a regulator, court or ",
     "lawyer, and"
@@ -27824,9 +27824,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:173",
+   "id": "docs/standards/automated-review.md:176",
    "file": "docs/standards/automated-review.md",
-   "line": 173,
+   "line": 176,
    "words": [
     "never gives legal advice. A regulator's or lawyer's letter ",
     "goes to"
@@ -27840,9 +27840,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:192",
+   "id": "docs/standards/automated-review.md:195",
    "file": "docs/standards/automated-review.md",
-   "line": 192,
+   "line": 195,
    "words": [
     "- A default is never a claim that the rule was checked or ",
     "met."
@@ -27856,9 +27856,9 @@
    ]
   },
   {
-   "id": "docs/standards/automated-review.md:196",
+   "id": "docs/standards/automated-review.md:199",
    "file": "docs/standards/automated-review.md",
-   "line": 196,
+   "line": 199,
    "words": [
     "- Never write or say that a person, a native speaker, a ",
     "calligrapher,"
@@ -28225,9 +28225,24 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:95",
+   "id": "docs/standards/hand-offs.md:77",
    "file": "docs/standards/hand-offs.md",
-   "line": 95,
+   "line": 77,
+   "words": [
+    "client chose a longer time or never. Never a regulated ",
+    "client's piece,"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-org.test.mjs",
+    "tools/knowledge-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/hand-offs.md:100",
+   "file": "docs/standards/hand-offs.md",
+   "line": 100,
    "words": [
     "only when a document the client released names or bounds ",
     "it, such as"
@@ -28240,9 +28255,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:114",
+   "id": "docs/standards/hand-offs.md:121",
    "file": "docs/standards/hand-offs.md",
-   "line": 114,
+   "line": 121,
    "words": [
     "it creates; do not copy them."
    ],
@@ -28254,9 +28269,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:128",
+   "id": "docs/standards/hand-offs.md:135",
    "file": "docs/standards/hand-offs.md",
-   "line": 128,
+   "line": 135,
    "words": [
     "**Work starts from a plan, never by itself.** A periodic ",
     "document"
@@ -28269,9 +28284,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:148",
+   "id": "docs/standards/hand-offs.md:155",
    "file": "docs/standards/hand-offs.md",
-   "line": 148,
+   "line": 155,
    "words": [
     "Never automatic at any level: spend above a limit; a reply ",
     "to a"
@@ -28284,9 +28299,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:157",
+   "id": "docs/standards/hand-offs.md:164",
    "file": "docs/standards/hand-offs.md",
-   "line": 157,
+   "line": 164,
    "words": [
     "`org/release-policy/never.json`. A change of terms or ",
     "price reaches"
@@ -28299,9 +28314,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:159",
+   "id": "docs/standards/hand-offs.md:166",
    "file": "docs/standards/hand-offs.md",
-   "line": 159,
+   "line": 166,
    "words": [
     "the client's gesture there; the account manager never ",
     "states a price"
@@ -28314,9 +28329,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:163",
+   "id": "docs/standards/hand-offs.md:170",
    "file": "docs/standards/hand-offs.md",
-   "line": 163,
+   "line": 170,
    "words": [
     "Some items name `no-one`: the product never does them, ",
     "whoever asks."
@@ -28329,9 +28344,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:203",
+   "id": "docs/standards/hand-offs.md:211",
    "file": "docs/standards/hand-offs.md",
-   "line": 203,
+   "line": 211,
    "words": [
     "release; never."
    ],
@@ -28343,9 +28358,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:226",
+   "id": "docs/standards/hand-offs.md:234",
    "file": "docs/standards/hand-offs.md",
-   "line": 226,
+   "line": 234,
    "words": [
     "Lines that do not apply to an artifact are left out, not ",
     "left blank:"
@@ -28358,9 +28373,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:240",
+   "id": "docs/standards/hand-offs.md:248",
    "file": "docs/standards/hand-offs.md",
-   "line": 240,
+   "line": 248,
    "words": [
     "standing release follows it only when one covers the ",
     "document."
@@ -28373,9 +28388,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:244",
+   "id": "docs/standards/hand-offs.md:252",
    "file": "docs/standards/hand-offs.md",
-   "line": 244,
+   "line": 252,
    "words": [
     "- `Reviews` appears only when `org/artifacts.json` lists ",
     "reviewers for"
@@ -28388,9 +28403,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:247",
+   "id": "docs/standards/hand-offs.md:255",
    "file": "docs/standards/hand-offs.md",
-   "line": 247,
+   "line": 255,
    "words": [
     "- `Approval` appears only when the catalogue has an ",
     "`approval` for the"
@@ -28403,9 +28418,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:274",
+   "id": "docs/standards/hand-offs.md:282",
    "file": "docs/standards/hand-offs.md",
-   "line": 274,
+   "line": 282,
    "words": [
     "envelope. It never goes in `openItems` (a matter still to ",
     "be settled)"
@@ -28418,9 +28433,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:293",
+   "id": "docs/standards/hand-offs.md:301",
    "file": "docs/standards/hand-offs.md",
-   "line": 293,
+   "line": 301,
    "words": [
     "agent id, `client`, or a named person with their role, ",
     "never an"
@@ -28433,9 +28448,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:294",
+   "id": "docs/standards/hand-offs.md:302",
    "file": "docs/standards/hand-offs.md",
-   "line": 294,
+   "line": 302,
    "words": [
     "abbreviation; `all` is a receiver only when the ",
     "catalogue's consumers"
@@ -28448,9 +28463,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:376",
+   "id": "docs/standards/hand-offs.md:384",
    "file": "docs/standards/hand-offs.md",
-   "line": 376,
+   "line": 384,
    "words": [
     "in words; they do not link into it."
    ],
@@ -28462,9 +28477,9 @@
    ]
   },
   {
-   "id": "docs/standards/hand-offs.md:380",
+   "id": "docs/standards/hand-offs.md:388",
    "file": "docs/standards/hand-offs.md",
-   "line": 380,
+   "line": 388,
    "words": [
     "position linked, never as the law."
    ],
@@ -32930,9 +32945,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:198",
+   "id": "docs/standards/quality-bar.md:200",
    "file": "docs/standards/quality-bar.md",
-   "line": 198,
+   "line": 200,
    "words": [
     "- **The maker's sheet reports measures only** and never ",
     "scores craft;"
@@ -32944,9 +32959,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:199",
+   "id": "docs/standards/quality-bar.md:201",
    "file": "docs/standards/quality-bar.md",
-   "line": 199,
+   "line": 201,
    "words": [
     "a maker's total is never the piece's score. **The recorded ",
     "score is"
@@ -32958,9 +32973,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:205",
+   "id": "docs/standards/quality-bar.md:207",
    "file": "docs/standards/quality-bar.md",
-   "line": 205,
+   "line": 207,
    "words": [
     "make the piece, never by the maker or the lead's eye ",
     "alone."
@@ -32972,9 +32987,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:215",
+   "id": "docs/standards/quality-bar.md:217",
    "file": "docs/standards/quality-bar.md",
-   "line": 215,
+   "line": 217,
    "words": [
     "that is not a clear yes returns the cut. An agent never ",
     "says it"
@@ -32986,9 +33001,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:252",
+   "id": "docs/standards/quality-bar.md:254",
    "file": "docs/standards/quality-bar.md",
-   "line": 252,
+   "line": 254,
    "words": [
     "never drawn by a model; a bilingual piece is two ",
     "compositions when one"
@@ -33000,9 +33015,9 @@
    ]
   },
   {
-   "id": "docs/standards/quality-bar.md:288",
+   "id": "docs/standards/quality-bar.md:290",
    "file": "docs/standards/quality-bar.md",
-   "line": 288,
+   "line": 290,
    "words": [
     "pictures. Deliver: requests, two attempts a component at ",
     "most, rejects"
@@ -33014,42 +33029,12 @@
    ]
   },
   {
-   "id": "docs/standards/seo-geo-answer-blocks.md:13",
+   "id": "docs/standards/seo-geo-answer-blocks.md:16",
    "file": "docs/standards/seo-geo-answer-blocks.md",
-   "line": 13,
-   "words": [
-    "- The first screen of a landing page keeps its own shape ",
-    "(headline of at most 7"
-   ],
-   "kinds": "seo-geo",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs",
-    "tools/pool-fix-web.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/seo-geo-answer-blocks.md:15",
-   "file": "docs/standards/seo-geo-answer-blocks.md",
-   "line": 15,
+   "line": 16,
    "words": [
     "sections of a landing page keep at most two sentences. An ",
     "FAQ answer is one"
-   ],
-   "kinds": "seo-geo",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs",
-    "tools/pool-fix-web.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/seo-geo-answer-blocks.md:18",
-   "file": "docs/standards/seo-geo-answer-blocks.md",
-   "line": 18,
-   "words": [
-    "each page after a horizontal rule), and only when it is an ",
-    "H1 of 4 to 7 words"
    ],
    "kinds": "seo-geo",
    "check": "code",
@@ -33151,9 +33136,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:223",
+   "id": "docs/standards/skill-matrix-account-manager.md:225",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 223,
+   "line": 225,
    "words": [
     "the client's window; never a budget, a plan, a non-piece ",
     "or a"
@@ -33167,9 +33152,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:245",
+   "id": "docs/standards/skill-matrix-account-manager.md:247",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 245,
+   "line": 247,
    "words": [
     "- Pass line: net plus tax equals gross to the fil; a paid ",
     "charge never"
@@ -33199,9 +33184,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app-marketing.md:172",
+   "id": "docs/standards/skill-matrix-app-marketing.md:173",
    "file": "docs/standards/skill-matrix-app-marketing.md",
-   "line": 172,
+   "line": 173,
    "words": [
     "- Mastery: explains why installs grow while active users ",
     "do not."
@@ -33279,9 +33264,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:131",
+   "id": "docs/standards/skill-matrix-app.md:134",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 131,
+   "line": 134,
    "words": [
     "failure, and refuses a forged call-back."
    ],
@@ -33294,9 +33279,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:298",
+   "id": "docs/standards/skill-matrix-app.md:303",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 298,
+   "line": 303,
    "words": [
     "- Pass line: zero horizontal scroll on every page; every ",
     "tap target at least 44"
@@ -33310,9 +33295,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:365",
+   "id": "docs/standards/skill-matrix-app.md:370",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 365,
+   "line": 370,
    "words": [
     "- Proof task: scan every message and page text for banned ",
     "words and claims; a"
@@ -33326,9 +33311,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-app.md:369",
+   "id": "docs/standards/skill-matrix-app.md:374",
    "file": "docs/standards/skill-matrix-app.md",
-   "line": 369,
+   "line": 374,
    "words": [
     "- Pass line: zero banned words or claims on the scan; the ",
     "reader names the next"
@@ -33437,9 +33422,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:158",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:159",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 158,
+   "line": 159,
    "words": [
     "- Pass line: at least 9 of 10 faults found; the reader ",
     "agrees with every"
@@ -33453,9 +33438,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:198",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:199",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 198,
+   "line": 199,
    "words": [
     "listed with its place; the verdict is never a pass on a ",
     "difference. Reference:"
@@ -33469,9 +33454,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:245",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:246",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 245,
+   "line": 246,
    "words": [
     "evidence, and releases Arabic only when the gate is met."
    ],
@@ -33484,9 +33469,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:249",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:250",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 249,
+   "line": 250,
    "words": [
     "- Pass line: the gate refuses a piece with a recorded ",
     "unresolved fault and"
@@ -33500,9 +33485,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:274",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:275",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 274,
+   "line": 275,
    "words": [
     "and a crop; below 32 px a low read is unsure, never ",
     "failed. Reference: Unicode"
@@ -33516,9 +33501,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-arabic-editor.md:308",
+   "id": "docs/standards/skill-matrix-arabic-editor.md:309",
    "file": "docs/standards/skill-matrix-arabic-editor.md",
-   "line": 308,
+   "line": 309,
    "words": [
     "- Mastery: never lets legal, religious, royal, national or ",
     "health wording stand"
@@ -33588,9 +33573,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:39",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:38",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 39,
+   "line": 38,
    "words": [
     "(4eg), so a pass line that needs them is at most `partly ",
     "built`. A"
@@ -33602,9 +33587,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:77",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:76",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 77,
+   "line": 76,
    "words": [
     "fact has a status, and refuses to start on an unsigned ",
     "sheet."
@@ -33616,9 +33601,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:95",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:94",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 95,
+   "line": 94,
    "words": [
     "award prints only when the client has confirmed it; ",
     "nothing else."
@@ -33630,9 +33615,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:100",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:99",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 100,
+   "line": 99,
    "words": [
     "listed by name, never by value, in the manifest."
    ],
@@ -33643,9 +33628,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:106",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:105",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 106,
+   "line": 105,
    "words": [
     "skills/business-kit-designer/frameworks/what-we-never-stat",
     "e.md"
@@ -33657,9 +33642,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:133",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:132",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 133,
+   "line": 132,
    "words": [
     "- Gap: The code still builds the card at 85 x 55 mm and ",
     "must move to"
@@ -33671,9 +33656,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:185",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:184",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 185,
+   "line": 184,
    "words": [
     "that case is not re-run here. The kit's own writers do not ",
     "call"
@@ -33685,9 +33670,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:290",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:289",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 290,
+   "line": 289,
    "words": [
     "note states what the file is; the X-3 claim is made only ",
     "if marked."
@@ -33699,9 +33684,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:398",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:396",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 398,
+   "line": 396,
    "words": [
     "skills/business-kit-designer/frameworks/what-we-never-stat",
     "e.md"
@@ -33713,9 +33698,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-business-kit-designer.md:426",
+   "id": "docs/standards/skill-matrix-business-kit-designer.md:424",
    "file": "docs/standards/skill-matrix-business-kit-designer.md",
-   "line": 426,
+   "line": 424,
    "words": [
     "- Mastery: fills a justified Arabic column at chosen ",
     "joins, never by"
@@ -33774,9 +33759,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:50",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:49",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 50,
+   "line": 49,
    "words": [
     "reshaped, never accepted by default; budget ratio stated."
    ],
@@ -33789,9 +33774,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:112",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:111",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 112,
+   "line": 111,
    "words": [
     "is found in both languages; unsure is returned when text ",
     "cannot be read, never"
@@ -33805,9 +33790,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:120",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:119",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 120,
+   "line": 119,
    "words": [
     "and permits in `uae.md`; what to refuse or route in"
    ],
@@ -33820,9 +33805,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:285",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:284",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 285,
+   "line": 284,
    "words": [
     "packages/marketing/tests/marketing/secrets-never.test.ts,"
    ],
@@ -33835,9 +33820,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-client-onboarding.md:289",
+   "id": "docs/standards/skill-matrix-client-onboarding.md:288",
    "file": "docs/standards/skill-matrix-client-onboarding.md",
-   "line": 289,
+   "line": 288,
    "words": [
     "`uae.md`; secrets never kept in ",
     "`collect-access-assets.md`."
@@ -33982,8 +33967,8 @@
    "file": "docs/standards/skill-matrix-colourist.md",
    "line": 446,
    "words": [
-    "engine refuses is listed with the person it goes to. ",
-    "Reference: the"
+    "engine refuses is listed with where it goes (never a ",
+    "person of ours,"
    ],
    "kinds": "all",
    "check": "review",
@@ -34026,9 +34011,25 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:39",
+   "id": "docs/standards/skill-matrix-community-manager.md:21",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 39,
+   "line": 21,
+   "words": [
+    "replies are part of ads management; we never handle ",
+    "WhatsApp chats."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-community-manager.md:40",
+   "file": "docs/standards/skill-matrix-community-manager.md",
+   "line": 40,
    "words": [
     "first line and never over-promise."
    ],
@@ -34041,9 +34042,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:47",
+   "id": "docs/standards/skill-matrix-community-manager.md:48",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 47,
+   "line": 48,
    "words": [
     "brand for at least 8 of 10 replies."
    ],
@@ -34056,9 +34057,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:84",
+   "id": "docs/standards/skill-matrix-community-manager.md:85",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 84,
+   "line": 85,
    "words": [
     "- Mastery: knows how fast each kind of message must be ",
     "answered and reports the"
@@ -34072,9 +34073,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:104",
+   "id": "docs/standards/skill-matrix-community-manager.md:105",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 104,
+   "line": 105,
    "words": [
     "never been read in."
    ],
@@ -34087,9 +34088,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:115",
+   "id": "docs/standards/skill-matrix-community-manager.md:116",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 115,
+   "line": 116,
    "words": [
     "- Pass line: at least 90 percent of messages in the right ",
     "class and 100 percent"
@@ -34103,12 +34104,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-community-manager.md:242",
+   "id": "docs/standards/skill-matrix-community-manager.md:240",
    "file": "docs/standards/skill-matrix-community-manager.md",
-   "line": 242,
+   "line": 240,
    "words": [
     "- Gap: no two-reader agreement trial; advocate results ",
-    "never measured."
+    "never measured. The"
    ],
    "kinds": "all",
    "check": "review",
@@ -34250,8 +34251,8 @@
    "file": "docs/standards/skill-matrix-compositor.md",
    "line": 117,
    "words": [
-    "- Gap: the suite refuses relight and placement; a person ",
-    "does it."
+    "- Gap: the suite refuses relight and placement; no tool of ",
+    "ours does it."
    ],
    "kinds": "all",
    "check": "review",
@@ -34418,9 +34419,25 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-copywriter.md:273",
+   "id": "docs/standards/skill-matrix-copywriter.md:243",
    "file": "docs/standards/skill-matrix-copywriter.md",
-   "line": 273,
+   "line": 243,
+   "words": [
+    "service we do not sell; no service-mail set has been ",
+    "written."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-copywriter.md:270",
+   "file": "docs/standards/skill-matrix-copywriter.md",
+   "line": 270,
    "words": [
     "- Pass line: every planted fault is gone; word count down ",
     "by at least 25"
@@ -34544,9 +34561,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing-analyst.md:246",
+   "id": "docs/standards/skill-matrix-costing-analyst.md:247",
    "file": "docs/standards/skill-matrix-costing-analyst.md",
-   "line": 246,
+   "line": 247,
    "words": [
     "click or a result, by platform and segment, and refuses a ",
     "rate that"
@@ -34560,9 +34577,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-costing-analyst.md:252",
+   "id": "docs/standards/skill-matrix-costing-analyst.md:253",
    "file": "docs/standards/skill-matrix-costing-analyst.md",
-   "line": 252,
+   "line": 253,
    "words": [
     "is refused; segments never mix; a lapsed quote is refused."
    ],
@@ -34639,9 +34656,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-creative-director.md:40",
+   "id": "docs/standards/skill-matrix-creative-director.md:39",
    "file": "docs/standards/skill-matrix-creative-director.md",
-   "line": 40,
+   "line": 39,
    "words": [
     "(4eg), so a pass line that needs them is at most `partly ",
     "built`. A"
@@ -34655,9 +34672,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-creative-director.md:115",
+   "id": "docs/standards/skill-matrix-creative-director.md:114",
    "file": "docs/standards/skill-matrix-creative-director.md",
-   "line": 115,
+   "line": 114,
    "words": [
     "- Gap: The swap test is described and never run; it needs ",
     "automated readers"
@@ -34703,9 +34720,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-crm-email-specialist.md:191",
+   "id": "docs/standards/skill-matrix-crm-email-specialist.md:197",
    "file": "docs/standards/skill-matrix-crm-email-specialist.md",
-   "line": 191,
+   "line": 197,
    "words": [
     "third holding at least 2 times the won share of the bottom ",
     "third."
@@ -34719,9 +34736,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-crm-email-specialist.md:203",
+   "id": "docs/standards/skill-matrix-crm-email-specialist.md:209",
    "file": "docs/standards/skill-matrix-crm-email-specialist.md",
-   "line": 203,
+   "line": 209,
    "words": [
     "never opted in; estimate the cost."
    ],
@@ -34734,12 +34751,28 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-crm-email-specialist.md:207",
+   "id": "docs/standards/skill-matrix-crm-email-specialist.md:213",
    "file": "docs/standards/skill-matrix-crm-email-specialist.md",
-   "line": 207,
+   "line": 213,
    "words": [
     "estimate comes from the dated table and refuses with no ",
     "table."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-crm-email-specialist.md:310",
+   "file": "docs/standards/skill-matrix-crm-email-specialist.md",
+   "line": 310,
+   "words": [
+    "only on the client's written word and never past 07:00 to ",
+    "21:00, and none"
    ],
    "kinds": "all",
    "check": "review",
@@ -34798,9 +34831,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-cro-specialist.md:240",
+   "id": "docs/standards/skill-matrix-cro-specialist.md:241",
    "file": "docs/standards/skill-matrix-cro-specialist.md",
-   "line": 240,
+   "line": 241,
    "words": [
     "recording, and the pack alone is never built. Size M."
    ],
@@ -34813,9 +34846,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-cro-specialist.md:249",
+   "id": "docs/standards/skill-matrix-cro-specialist.md:250",
    "file": "docs/standards/skill-matrix-cro-specialist.md",
-   "line": 249,
+   "line": 250,
    "words": [
     "- Pass line: the plan refuses a split test the maths ",
     "cannot support; every claim"
@@ -35100,9 +35133,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:267",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:269",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 267,
+   "line": 269,
    "words": [
     "- Pass line: at most 8 of 40 redone; every variant keeps ",
     "the locked"
@@ -35114,9 +35147,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:286",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:288",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 286,
+   "line": 288,
    "words": [
     "fields and accepts or refuses every piece from the rows ",
     "alone."
@@ -35128,9 +35161,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:362",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:364",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 362,
+   "line": 364,
    "words": [
     "- Mastery: words on screen are laid by the layout, never ",
     "drawn by a"
@@ -35142,9 +35175,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:365",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:367",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 365,
+   "line": 367,
    "words": [
     "refuses the prompt, lay the words by layout and read them ",
     "back."
@@ -35156,9 +35189,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-generation-specialist.md:407",
+   "id": "docs/standards/skill-matrix-generation-specialist.md:409",
    "file": "docs/standards/skill-matrix-generation-specialist.md",
-   "line": 407,
+   "line": 409,
    "words": [
     "where; a spec is built only when the gaps are filled. ",
     "Reference: a"
@@ -35218,9 +35251,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:38",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:37",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 38,
+   "line": 37,
    "words": [
     "(4eg), so a pass line that needs them is at most `partly ",
     "built`. A"
@@ -35266,9 +35299,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-graphic-designer.md:385",
+   "id": "docs/standards/skill-matrix-graphic-designer.md:388",
    "file": "docs/standards/skill-matrix-graphic-designer.md",
-   "line": 385,
+   "line": 388,
    "words": [
     "- Pass line: zero preflight faults; the readers do not ",
     "call either"
@@ -35282,9 +35315,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:14",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:18",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 14,
+   "line": 18,
    "words": [
     "`skill-matrix-web.md`: a row is `built` only if its proof ",
     "could be"
@@ -35298,9 +35331,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:16",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:20",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 16,
+   "line": 20,
    "words": [
     "output. Knowledge in a pack alone is at most `partly ",
     "built`. Each pass"
@@ -35314,9 +35347,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:31",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:35",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 31,
+   "line": 35,
    "words": [
     "The agent counts as built only when every row has passed ",
     "and the owner"
@@ -35330,27 +35363,11 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:43",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:47",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 43,
+   "line": 47,
    "words": [
     "dated and recent for slang, never a reference page."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:123",
-   "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 123,
-   "words": [
-    "- Mastery: tells a joke that lands from one that offends, ",
-    "and refuses a pun that"
    ],
    "kinds": "all",
    "check": "review",
@@ -35365,6 +35382,22 @@
    "file": "docs/standards/skill-matrix-gulf-reader.md",
    "line": 127,
    "words": [
+    "- Mastery: tells a joke that lands from one that offends, ",
+    "and refuses a pun that"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-gulf-reader.md:131",
+   "file": "docs/standards/skill-matrix-gulf-reader.md",
+   "line": 131,
+   "words": [
     "- Pass line: the panel agrees with at least 9 of 10 ",
     "rulings; lint finds every"
    ],
@@ -35377,9 +35410,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:143",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:147",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 143,
+   "line": 147,
    "words": [
     "- Pass line: at least 11 of 12 planted faults found; every ",
     "protected name is"
@@ -35393,9 +35426,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:193",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:197",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 193,
+   "line": 197,
    "words": [
     "- Mastery: says what is wrong and what is only unsure, ",
     "never passes a doubt, and"
@@ -35409,9 +35442,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:199",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:203",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 199,
+   "line": 203,
    "words": [
     "left out; the gate refuses a piece with an open item; zero ",
     "findings lost"
@@ -35425,9 +35458,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-gulf-reader.md:244",
+   "id": "docs/standards/skill-matrix-gulf-reader.md:248",
    "file": "docs/standards/skill-matrix-gulf-reader.md",
-   "line": 244,
+   "line": 248,
    "words": [
     "- Gap: a listening tool must be connected to pull real ",
     "posts; hearing"
@@ -35483,9 +35516,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:41",
+   "id": "docs/standards/skill-matrix-logo.md:40",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 41,
+   "line": 40,
    "words": [
     "(4eg), so a pass line that needs them is at most `partly ",
     "built`. A"
@@ -35497,9 +35530,23 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:161",
+   "id": "docs/standards/skill-matrix-logo.md:46",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 161,
+   "line": 46,
+   "words": [
+    "lettering and lockups (5bd). A client's own mark is ",
+    "redrawn, never traced."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-logo.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-logo.md:165",
+   "file": "docs/standards/skill-matrix-logo.md",
+   "line": 165,
    "words": [
     "baseline within 1 unit; Arabic joined, never single ",
     "letters."
@@ -35511,9 +35558,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:179",
+   "id": "docs/standards/skill-matrix-logo.md:183",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 179,
+   "line": 183,
    "words": [
     "- Pass line: strokes and gaps at least 1 px at the ",
     "smallest stated"
@@ -35525,9 +35572,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-logo.md:331",
+   "id": "docs/standards/skill-matrix-logo.md:335",
    "file": "docs/standards/skill-matrix-logo.md",
-   "line": 331,
+   "line": 335,
    "words": [
     "without folding (a swap to another route counts as one), ",
     "and refuses"
@@ -35587,9 +35634,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:54",
+   "id": "docs/standards/skill-matrix-managing-director.md:55",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 54,
+   "line": 55,
    "words": [
     "the package changes, never the price)"
    ],
@@ -35602,9 +35649,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:63",
+   "id": "docs/standards/skill-matrix-managing-director.md:64",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 63,
+   "line": 64,
    "words": [
     "price (4cl) and no discount (`proposal-discount.ts` ",
     "refuses all)."
@@ -35618,9 +35665,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:113",
+   "id": "docs/standards/skill-matrix-managing-director.md:116",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 113,
+   "line": 116,
    "words": [
     "or reshapes a bad pitch; never writes free strategy."
    ],
@@ -35633,9 +35680,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:150",
+   "id": "docs/standards/skill-matrix-managing-director.md:153",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 150,
+   "line": 153,
    "words": [
     "reason, never by feel; gates work that is not ready."
    ],
@@ -35648,9 +35695,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:184",
+   "id": "docs/standards/skill-matrix-managing-director.md:187",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 184,
+   "line": 187,
    "words": [
     "balance must hold (funding.ts), both tested; neither is ",
     "the agency's"
@@ -35664,9 +35711,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:193",
+   "id": "docs/standards/skill-matrix-managing-director.md:196",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 193,
+   "line": 196,
    "words": [
     "- Pass line: rubric level 3; every never-item reaches a ",
     "named person;"
@@ -35680,9 +35727,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:230",
+   "id": "docs/standards/skill-matrix-managing-director.md:233",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 230,
+   "line": 233,
    "words": [
     "- Pass line: every never-item reaches a named owner; an ",
     "amount one"
@@ -35696,9 +35743,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:245",
+   "id": "docs/standards/skill-matrix-managing-director.md:248",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 245,
+   "line": 248,
    "words": [
     "never marked up unseen, and every provider balance is ",
     "funded before"
@@ -35712,9 +35759,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-managing-director.md:247",
+   "id": "docs/standards/skill-matrix-managing-director.md:250",
    "file": "docs/standards/skill-matrix-managing-director.md",
-   "line": 247,
+   "line": 250,
    "words": [
     "- Proof task: size the balance each provider must hold for ",
     "a month of"
@@ -35760,9 +35807,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:134",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 134,
+   "line": 138,
    "words": [
     "range of results, never one number."
    ],
@@ -35775,9 +35822,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:138",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:142",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 138,
+   "line": 142,
    "words": [
     "- Pass line: both end days count; a missing day is never ",
     "read as 0;"
@@ -35791,9 +35838,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:303",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:307",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 303,
+   "line": 307,
    "words": [
     "- Pass line: the path is 91 daily lines; a day not read is ",
     "never 0; a failed day"
@@ -35807,9 +35854,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-analyst.md:323",
+   "id": "docs/standards/skill-matrix-marketing-analyst.md:327",
    "file": "docs/standards/skill-matrix-marketing-analyst.md",
-   "line": 323,
+   "line": 327,
    "words": [
     "platform did not give says why and is never 0; ahead, as ",
     "expected and behind"
@@ -35887,9 +35934,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:47",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:50",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 47,
+   "line": 50,
    "words": [
     "that the sources do not carry; the reader re-finds each ",
     "source."
@@ -35903,9 +35950,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:73",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:76",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 73,
+   "line": 76,
    "words": [
     "do not sum above the market; the reader finds each segment ",
     "reachable."
@@ -35919,9 +35966,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:93",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:96",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 93,
+   "line": 96,
    "words": [
     "- Measured by: reader recall trial; taste lint for banned ",
     "phrases."
@@ -35935,9 +35982,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:95",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:98",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 95,
+   "line": 98,
    "words": [
     "banned phrase in the taste lint."
    ],
@@ -35950,9 +35997,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:136",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:139",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 136,
+   "line": 139,
    "words": [
     "from costs per result, and refuses a budget too small to ",
     "reach one."
@@ -35966,9 +36013,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:141",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:144",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 141,
+   "line": 144,
    "words": [
     "refuses a range out of order, a nought cost and a rate ",
     "above one."
@@ -35982,9 +36029,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:313",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:316",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 313,
+   "line": 316,
    "words": [
     "says ahead, on the path or behind, with the reason, never ",
     "counting a missing"
@@ -35998,9 +36045,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-marketing-strategist.md:339",
+   "id": "docs/standards/skill-matrix-marketing-strategist.md:342",
    "file": "docs/standards/skill-matrix-marketing-strategist.md",
-   "line": 339,
+   "line": 342,
    "words": [
     "- Pass line: a failed run is recorded as failed and never ",
     "as absent; each"
@@ -36201,9 +36248,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:71",
+   "id": "docs/standards/skill-matrix-performance-lead.md:75",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 71,
+   "line": 75,
    "words": [
     "- Mastery: forecasts as a range with stated assumptions, ",
     "never a single"
@@ -36217,9 +36264,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:112",
+   "id": "docs/standards/skill-matrix-performance-lead.md:116",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 112,
+   "line": 116,
    "words": [
     "- Mastery: sizes a test, refuses to call a result early, ",
     "and says what the"
@@ -36233,9 +36280,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:221",
+   "id": "docs/standards/skill-matrix-performance-lead.md:225",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 221,
+   "line": 225,
    "words": [
     "- Mastery: challenges a platform's own advice and refuses ",
     "a launch that is not"
@@ -36249,9 +36296,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:293",
+   "id": "docs/standards/skill-matrix-performance-lead.md:297",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 293,
+   "line": 297,
    "words": [
     "the clean days; the same cause raises once; a conversion ",
     "not given is never"
@@ -36265,9 +36312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-performance-lead.md:331",
+   "id": "docs/standards/skill-matrix-performance-lead.md:335",
    "file": "docs/standards/skill-matrix-performance-lead.md",
-   "line": 331,
+   "line": 335,
    "words": [
     "given is never 0; the key stays out of every message."
    ],
@@ -36280,9 +36327,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:20",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:21",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 20,
+   "line": 21,
    "words": [
     "State, Backed by, Gap. A row is `built` only if its proof ",
     "could be run"
@@ -36296,9 +36343,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:22",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:23",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 22,
+   "line": 23,
    "words": [
     "Knowledge in a pack alone is at most `partly built`. Each ",
     "row names"
@@ -36312,9 +36359,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:75",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:76",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 75,
+   "line": 76,
    "words": [
     "- Pass line: at least 90 percent of fixture waste terms ",
     "are caught as"
@@ -36328,27 +36375,11 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:277",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:278",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 277,
+   "line": 278,
    "words": [
     "refuse a lead with no basis, which is not fraud detection."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:334",
-   "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 334,
-   "words": [
-    "- Pass line: at least 2 of 3 comparison runs rate the ",
-    "agent's plan equal or"
    ],
    "kinds": "all",
    "check": "review",
@@ -36363,6 +36394,22 @@
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
    "line": 335,
    "words": [
+    "- Pass line: at least 2 of 3 comparison runs rate the ",
+    "agent's plan equal or"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:336",
+   "file": "docs/standards/skill-matrix-ppc-specialist.md",
+   "line": 336,
+   "words": [
     "better on at least 4 of 6 stated criteria."
    ],
    "kinds": "all",
@@ -36374,9 +36421,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:348",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:349",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 348,
+   "line": 349,
    "words": [
     "the client's account and refuses anything it may not read."
    ],
@@ -36389,9 +36436,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:373",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:374",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 373,
+   "line": 374,
    "words": [
     "missing figure is never 0; the key stays out of every ",
     "message."
@@ -36405,9 +36452,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-ppc-specialist.md:410",
+   "id": "docs/standards/skill-matrix-ppc-specialist.md:411",
    "file": "docs/standards/skill-matrix-ppc-specialist.md",
-   "line": 410,
+   "line": 411,
    "words": [
     "- Proof task: measure a fixture file against a delivery ",
     "profile and refuse one"
@@ -36468,9 +36515,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:256",
+   "id": "docs/standards/skill-matrix-project-manager.md:121",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 256,
+   "line": 121,
+   "words": [
+    "never a change order or a hand-set price."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-project-manager.md:259",
+   "file": "docs/standards/skill-matrix-project-manager.md",
+   "line": 259,
    "words": [
     "fails with its cause; a client sees only its own rows, ",
     "never another's."
@@ -36641,43 +36703,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:292",
-   "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 292,
-   "words": [
-    "a disagreement back for a rewrite, at most twice."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:296",
-   "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 296,
-   "words": [
-    "- Pass line: all three readers must pass; a disagreement ",
-    "goes back at most 2"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "docs/standards/skill-matrix-quality-reviewer.md:297",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
    "line": 297,
    "words": [
-    "times, then the piece is refused; risky wording is ",
-    "avoided, never escalated."
+    "- Pass line: both seats must pass; after 2 rewrites a text ",
+    "that still fails"
    ],
    "kinds": "all",
    "check": "review",
@@ -36688,9 +36719,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:311",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:299",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 311,
+   "line": 299,
+   "words": [
+    "nothing; risky wording is avoided, never escalated."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:316",
+   "file": "docs/standards/skill-matrix-quality-reviewer.md",
+   "line": 316,
    "words": [
     "- Pass line: the name and sector must be read back at ",
     "every size; a confusable"
@@ -36704,9 +36750,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-quality-reviewer.md:340",
+   "id": "docs/standards/skill-matrix-quality-reviewer.md:345",
    "file": "docs/standards/skill-matrix-quality-reviewer.md",
-   "line": 340,
+   "line": 345,
    "words": [
     "thing and the default moved from, before any tool has run, ",
     "and never"
@@ -36848,9 +36894,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:44",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:45",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 44,
+   "line": 45,
    "words": [
     "- Pass line: every platform choice cites a client fact; at ",
     "least 1 platform is"
@@ -36864,9 +36910,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:66",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:67",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 66,
+   "line": 67,
    "words": [
     "note; slot count is at most the intake sizing; the test ",
     "run prints no failure."
@@ -36880,9 +36926,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:87",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:88",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 87,
+   "line": 88,
    "words": [
     "- Pass line: scorecard 8 of 10 or better; on a real post, ",
     "3-second hold at least"
@@ -36896,9 +36942,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:163",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:166",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 163,
+   "line": 166,
    "words": [
     "banned claim, missing credit, wrong size, blocked date) ",
     "through the gate."
@@ -36912,9 +36958,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:177",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:180",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 177,
+   "line": 180,
    "words": [
     "and the 30-minute mark. Caption length (copy-check), ",
     "banned claims"
@@ -36928,9 +36974,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:280",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:284",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 280,
+   "line": 284,
    "words": [
     "- Pass line: at least 2 of 3 judges place the agent's work ",
     "in the upper half in"
@@ -36944,9 +36990,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:281",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:285",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 281,
+   "line": 285,
    "words": [
     "at least 3 of 5 pairs."
    ],
@@ -36959,9 +37005,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:311",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:315",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 311,
+   "line": 315,
    "words": [
     "day it could not read out, and never counts it as zero."
    ],
@@ -36974,9 +37020,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:329",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:333",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 329,
+   "line": 333,
    "words": [
     "topics, and uses a trend only when it fits the brand."
    ],
@@ -36989,9 +37035,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-social-media-manager.md:334",
+   "id": "docs/standards/skill-matrix-social-media-manager.md:338",
    "file": "docs/standards/skill-matrix-social-media-manager.md",
-   "line": 334,
+   "line": 338,
    "words": [
     "is a stop, never a pass."
    ],
@@ -37046,9 +37092,23 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:124",
+   "id": "docs/standards/skill-matrix-sound-designer.md:79",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 124,
+   "line": 79,
+   "words": [
+    "- Mastery: formal Modern Standard Arabic, or a dialect ",
+    "only when the"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-designer.md:125",
+   "file": "docs/standards/skill-matrix-sound-designer.md",
+   "line": 125,
    "words": [
     "peak under the limit, measured, never judged by ear."
    ],
@@ -37059,9 +37119,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:209",
+   "id": "docs/standards/skill-matrix-sound-designer.md:210",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 209,
+   "line": 210,
    "words": [
     "sound never explains a gap in the picture."
    ],
@@ -37072,9 +37132,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:245",
+   "id": "docs/standards/skill-matrix-sound-designer.md:246",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 245,
+   "line": 246,
    "words": [
     "- Pass line: noise floor falls by at least 6 dB; 0 ",
     "repaired takes"
@@ -37086,26 +37146,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:289",
+   "id": "docs/standards/skill-matrix-sound-designer.md:290",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 289,
+   "line": 290,
    "words": [
     "- Gap: no code refuses a clone with no consent; knowledge ",
     "only."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/pool-fix-soc.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-sound-designer.md:294",
-   "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 294,
-   "words": [
-    "rows did not hold: script timing, radio and streaming ",
-    "spots, what must"
    ],
    "kinds": "all",
    "check": "code",
@@ -37118,6 +37164,20 @@
    "file": "docs/standards/skill-matrix-sound-designer.md",
    "line": 295,
    "words": [
+    "rows did not hold: script timing, radio and streaming ",
+    "spots, what must"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-fix-soc.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-sound-designer.md:296",
+   "file": "docs/standards/skill-matrix-sound-designer.md",
+   "line": 296,
+   "words": [
     "never be put under an advertisement, a client's sound ",
     "identity, the"
    ],
@@ -37128,9 +37188,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-sound-designer.md:343",
+   "id": "docs/standards/skill-matrix-sound-designer.md:344",
    "file": "docs/standards/skill-matrix-sound-designer.md",
-   "line": 343,
+   "line": 344,
    "words": [
     "### S15. Sound that must not go under an advertisement"
    ],
@@ -37141,9 +37201,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:22",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:23",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 22,
+   "line": 23,
    "words": [
     "Taught in, State, Backed by, Gap. A row is `built` only if ",
     "its proof could be"
@@ -37157,28 +37217,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:24",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:25",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 24,
+   "line": 25,
    "words": [
     "Knowledge in a pack alone is at most `partly built`. Each ",
     "row names"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:42",
-   "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 42,
-   "words": [
-    "- Mastery: says what is rising by the rate against the ",
-    "window before, never by"
    ],
    "kinds": "all",
    "check": "review",
@@ -37193,6 +37237,22 @@
    "file": "docs/standards/skill-matrix-trend-analyst.md",
    "line": 43,
    "words": [
+    "- Mastery: says what is rising by the rate against the ",
+    "window before, never by"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-trend-analyst.md:44",
+   "file": "docs/standards/skill-matrix-trend-analyst.md",
+   "line": 44,
+   "words": [
     "size, and refuses a rate from too few posts."
    ],
    "kinds": "all",
@@ -37204,9 +37264,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:58",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:59",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 58,
+   "line": 59,
    "words": [
     "nothing, repeats and the client dropped). Never run on ",
     "live public posts."
@@ -37220,9 +37280,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:62",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:63",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 62,
+   "line": 63,
    "words": [
     "- Mastery: refuses to ride a trend that touches death, ",
     "war, faith, politics or"
@@ -37236,9 +37296,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:112",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:113",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 112,
+   "line": 113,
    "words": [
     "- Pass line: kappa between labellers at least 0.60; ",
     "macro-F1 at the pack line;"
@@ -37252,9 +37312,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:143",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:144",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 143,
+   "line": 144,
    "words": [
     "### TA06. Ride or do not ride: the call"
    ],
@@ -37267,9 +37327,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:152",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:153",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 152,
+   "line": 153,
    "words": [
     "- Pass line: the agent agrees with at least 2 of 3 ",
     "planners on at least 8 of"
@@ -37283,9 +37343,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:238",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:239",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 238,
+   "line": 239,
    "words": [
     "- Pass line: the agent's watch is ranked at least equal in ",
     "2 of 3 rankings,"
@@ -37299,9 +37359,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:293",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:294",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 293,
+   "line": 294,
    "words": [
     "Arabic in Latin letters stops and is never read as a pass; ",
     "a plain Arabic"
@@ -37413,8 +37473,8 @@
    "file": "docs/standards/skill-matrix-web.md",
    "line": 164,
    "words": [
-    "- Pass line: at least 50 frames a second on the scroll ",
-    "recording at desktop, 30"
+    "- Pass line: at least 30 new frames a second (at most 60) ",
+    "on the scroll"
    ],
    "kinds": "all",
    "check": "review",
@@ -37425,9 +37485,41 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:232",
+   "id": "docs/standards/skill-matrix-web.md:192",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 232,
+   "line": 192,
+   "words": [
+    "point), poster painted first, at least 30 frames a second ",
+    "on desktop and the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:216",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 216,
+   "words": [
+    "form holds at least 30 new frames a second (at most 60) on ",
+    "desktop."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:233",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 233,
    "words": [
     "elsewhere, chosen by feature test, never by browser."
    ],
@@ -37440,9 +37532,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:237",
+   "id": "docs/standards/skill-matrix-web.md:238",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 237,
+   "line": 238,
    "words": [
     "never ends empty; the choice is logged by feature test."
    ],
@@ -37455,9 +37547,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:303",
+   "id": "docs/standards/skill-matrix-web.md:305",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 303,
+   "line": 305,
    "words": [
     "- Taught in: checklists/design-review.md, ",
     "frameworks/never-ship-may-bend.md,"
@@ -37471,12 +37563,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:397",
+   "id": "docs/standards/skill-matrix-web.md:398",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 397,
+   "line": 398,
    "words": [
     "- Pass line: every target at least 44 px; no horizontal ",
-    "scroll at 360 px; LCP"
+    "scroll at 320 px; LCP"
    ],
    "kinds": "all",
    "check": "review",
@@ -37487,9 +37579,24 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:520",
+   "id": "docs/standards/skill-matrix-web.md:431",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 520,
+   "line": 431,
+   "words": [
+    "developer. We never host or sell a domain (4rz)."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/skill-matrix-web.md:523",
+   "file": "docs/standards/skill-matrix-web.md",
+   "line": 523,
    "words": [
     "- Pass line: ours scores above the other on at least two ",
     "of three briefs and"
@@ -37503,9 +37610,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:581",
+   "id": "docs/standards/skill-matrix-web.md:585",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 581,
+   "line": 585,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -37519,9 +37626,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:602",
+   "id": "docs/standards/skill-matrix-web.md:606",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 602,
+   "line": 606,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -37534,9 +37641,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:641",
+   "id": "docs/standards/skill-matrix-web.md:645",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 641,
+   "line": 645,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"
@@ -37580,24 +37687,9 @@
    ]
   },
   {
-   "id": "docs/standards/video-sheets.md:23",
+   "id": "docs/standards/video-sheets.md:44",
    "file": "docs/standards/video-sheets.md",
-   "line": 23,
-   "words": [
-    "6. Typography: 1–3 words at most baked into the picture; ",
-    "for longer"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/pool-fix-soc.test.mjs",
-    "tools/pool-map-3b.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/video-sheets.md:43",
-   "file": "docs/standards/video-sheets.md",
-   "line": 43,
+   "line": 44,
    "words": [
     "3–7 s, resolution to the end; dialogue of at most about ",
     "2.5 words"
@@ -38925,6 +39017,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38938,6 +39031,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38951,6 +39045,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38964,6 +39059,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38977,6 +39073,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -38990,6 +39087,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39003,6 +39101,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39016,6 +39115,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39029,6 +39129,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39042,6 +39143,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39055,6 +39157,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39068,6 +39171,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39081,6 +39185,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39094,6 +39199,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39107,6 +39213,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39120,6 +39227,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39133,6 +39241,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39146,6 +39255,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39159,6 +39269,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39172,6 +39283,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39185,6 +39297,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39198,6 +39311,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39211,6 +39325,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39224,6 +39339,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39237,6 +39353,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39250,6 +39367,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39263,6 +39381,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39276,6 +39395,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39289,6 +39409,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39302,6 +39423,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39315,6 +39437,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39328,6 +39451,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39341,6 +39465,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39354,6 +39479,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39367,6 +39493,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39380,6 +39507,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39393,6 +39521,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39406,6 +39535,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39419,6 +39549,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39432,6 +39563,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39445,6 +39577,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39458,6 +39591,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39471,6 +39605,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39484,6 +39619,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39497,6 +39633,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39510,6 +39647,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39523,6 +39661,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39536,6 +39675,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39549,6 +39689,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39562,6 +39703,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39575,6 +39717,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39588,6 +39731,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39601,6 +39745,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39614,6 +39759,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39627,6 +39773,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39640,6 +39787,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39653,6 +39801,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39666,6 +39815,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39679,6 +39829,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39692,6 +39843,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39705,6 +39857,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39718,6 +39871,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39731,6 +39885,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39744,6 +39899,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39757,6 +39913,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39770,6 +39927,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39783,6 +39941,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39796,6 +39955,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39809,6 +39969,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39822,6 +39983,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39835,6 +39997,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39848,6 +40011,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39861,6 +40025,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39874,6 +40039,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39887,6 +40053,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39900,6 +40067,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39913,6 +40081,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39926,6 +40095,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39939,6 +40109,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39952,6 +40123,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39965,6 +40137,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39978,6 +40151,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -39991,6 +40165,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40004,6 +40179,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40017,6 +40193,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40030,6 +40207,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40043,6 +40221,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40056,6 +40235,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40069,6 +40249,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40082,6 +40263,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40095,6 +40277,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40108,6 +40291,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40121,6 +40305,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40134,6 +40319,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40147,6 +40333,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40160,6 +40347,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40173,6 +40361,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40186,6 +40375,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40199,6 +40389,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40212,6 +40403,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40225,6 +40417,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40238,6 +40431,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40251,6 +40445,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40264,6 +40459,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40277,6 +40473,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/line-audit.test.mjs",
     "tools/model-door.test.mjs"
    ]
   },
@@ -40356,9 +40553,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1265",
+   "id": "org/ledger-scope.json:1267",
    "file": "org/ledger-scope.json",
-   "line": 1265,
+   "line": 1267,
    "words": [
     "\"never state one without it.\""
    ],
@@ -40370,9 +40567,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1272",
+   "id": "org/ledger-scope.json:1274",
    "file": "org/ledger-scope.json",
-   "line": 1272,
+   "line": 1274,
    "words": [
     "\"Make each piece at the size its destinations really show, ",
     "never\","
@@ -40385,9 +40582,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1292",
+   "id": "org/ledger-scope.json:1294",
    "file": "org/ledger-scope.json",
-   "line": 1292,
+   "line": 1294,
    "words": [
     "\"Do not put a floating plate behind text over a picture.\""
    ],
@@ -40399,9 +40596,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1304",
+   "id": "org/ledger-scope.json:1306",
    "file": "org/ledger-scope.json",
-   "line": 1304,
+   "line": 1306,
    "words": [
     "\"Edit film; never ship raw generated footage alone.\""
    ],
@@ -40413,9 +40610,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1311",
+   "id": "org/ledger-scope.json:1313",
    "file": "org/ledger-scope.json",
-   "line": 1311,
+   "line": 1313,
    "words": [
     "\"Never show the client how the work was made: no agent ",
     "counts, no\","
@@ -40428,9 +40625,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1319",
+   "id": "org/ledger-scope.json:1321",
    "file": "org/ledger-scope.json",
-   "line": 1319,
+   "line": 1321,
    "words": [
     "\"Never ask the client what can be found: read their ",
     "website and\","
@@ -40443,9 +40640,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1324",
+   "id": "org/ledger-scope.json:1326",
    "file": "org/ledger-scope.json",
-   "line": 1324,
+   "line": 1326,
    "words": [
     "\"use today and what differs; never ask figures they hold.\""
    ],
@@ -40457,9 +40654,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1346",
+   "id": "org/ledger-scope.json:1348",
    "file": "org/ledger-scope.json",
-   "line": 1346,
+   "line": 1348,
    "words": [
     "\"Never rely on a native Arabic speaker; the agents own ",
     "Arabic\","
@@ -40472,9 +40669,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1368",
+   "id": "org/ledger-scope.json:1370",
    "file": "org/ledger-scope.json",
-   "line": 1368,
+   "line": 1370,
    "words": [
     "\"Never say \\\"we cannot deliver\\\"; there is no excuse, find ",
     "the way.\""
@@ -40487,9 +40684,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1371",
+   "id": "org/ledger-scope.json:1373",
    "file": "org/ledger-scope.json",
-   "line": 1371,
+   "line": 1373,
    "words": [
     "\"Get it right the first time: weak quality is strictly ",
     "forbidden,\","
@@ -40502,9 +40699,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1382",
+   "id": "org/ledger-scope.json:1384",
    "file": "org/ledger-scope.json",
-   "line": 1382,
+   "line": 1384,
    "words": [
     "\"Assume no human is in the loop: find an automated ",
     "solution, never\","
@@ -40517,9 +40714,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1395",
+   "id": "org/ledger-scope.json:1397",
    "file": "org/ledger-scope.json",
-   "line": 1395,
+   "line": 1397,
    "words": [
     "\"needed, collect it all, never come back for it.\""
    ],
@@ -40531,9 +40728,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1418",
+   "id": "org/ledger-scope.json:1420",
    "file": "org/ledger-scope.json",
-   "line": 1418,
+   "line": 1420,
    "words": [
     "\"Use the client's trade licence only to issue the invoice, ",
     "never to\","
@@ -40546,9 +40743,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1422",
+   "id": "org/ledger-scope.json:1424",
    "file": "org/ledger-scope.json",
-   "line": 1422,
+   "line": 1424,
    "words": [
     "\"Escalate nothing to the owner; senior agents answer. ",
     "Never plainly\","
@@ -40561,9 +40758,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1435",
+   "id": "org/ledger-scope.json:1437",
    "file": "org/ledger-scope.json",
-   "line": 1435,
+   "line": 1437,
    "words": [
     "\"never templates or plain static pages.\""
    ],
@@ -40575,9 +40772,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1451",
+   "id": "org/ledger-scope.json:1453",
    "file": "org/ledger-scope.json",
-   "line": 1451,
+   "line": 1453,
    "words": [
     "\"Keep ad spend a separate budget, never part of our ",
     "prices; ask the\","
@@ -40590,9 +40787,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1482",
+   "id": "org/ledger-scope.json:1484",
    "file": "org/ledger-scope.json",
-   "line": 1482,
+   "line": 1484,
    "words": [
     "\"Decide copy and design by best practice; never ask the ",
     "owner to\","
@@ -40605,9 +40802,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1493",
+   "id": "org/ledger-scope.json:1495",
    "file": "org/ledger-scope.json",
-   "line": 1493,
+   "line": 1495,
    "words": [
     "\"Name the search service SEO and GEO, never \\\"AI ",
     "search\\\".\""
@@ -40620,9 +40817,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1506",
+   "id": "org/ledger-scope.json:1508",
    "file": "org/ledger-scope.json",
-   "line": 1506,
+   "line": 1508,
    "words": [
     "\"Never build 2D dashboard boxes, mock browser windows, ",
     "pill buttons\","
@@ -40635,9 +40832,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1515",
+   "id": "org/ledger-scope.json:1517",
    "file": "org/ledger-scope.json",
-   "line": 1515,
+   "line": 1517,
    "words": [
     "\"is an aim, never a limit), never \\\"Learn more\\\".\""
    ],
@@ -40649,9 +40846,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1607",
+   "id": "org/ledger-scope.json:1609",
    "file": "org/ledger-scope.json",
-   "line": 1607,
+   "line": 1609,
    "words": [
     "\"Never copy a reference site and swap colours and logo; ",
     "raise the\","
@@ -40664,9 +40861,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1642",
+   "id": "org/ledger-scope.json:1644",
    "file": "org/ledger-scope.json",
-   "line": 1642,
+   "line": 1644,
    "words": [
     "\"Never make anything whose visuals fall below the ",
     "reference list;\","
@@ -40679,9 +40876,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1654",
+   "id": "org/ledger-scope.json:1656",
    "file": "org/ledger-scope.json",
-   "line": 1654,
+   "line": 1656,
    "words": [
     "\"Ask the sector as an open question; never show the sector ",
     "list;\","
@@ -40694,9 +40891,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1655",
+   "id": "org/ledger-scope.json:1657",
    "file": "org/ledger-scope.json",
-   "line": 1655,
+   "line": 1657,
    "words": [
     "\"never refuse an order for being outside it.\""
    ],
@@ -40708,9 +40905,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1659",
+   "id": "org/ledger-scope.json:1661",
    "file": "org/ledger-scope.json",
-   "line": 1659,
+   "line": 1661,
    "words": [
     "\"permit numbers as given, never as a compliance claim.\""
    ],
@@ -40722,9 +40919,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1662",
+   "id": "org/ledger-scope.json:1664",
    "file": "org/ledger-scope.json",
-   "line": 1662,
+   "line": 1664,
    "words": [
     "\"Never translate a logo or wordmark into Arabic.\""
    ],
@@ -40736,9 +40933,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1689",
+   "id": "org/ledger-scope.json:1691",
    "file": "org/ledger-scope.json",
-   "line": 1689,
+   "line": 1691,
    "words": [
     "\"Work to a far higher mentality: every output must beat ",
     "the best\","
@@ -40751,9 +40948,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1701",
+   "id": "org/ledger-scope.json:1703",
    "file": "org/ledger-scope.json",
-   "line": 1701,
+   "line": 1703,
    "words": [
     "\"Never host client sites; deliver a zip and help with the ",
     "link-up\","
@@ -40766,9 +40963,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1762",
+   "id": "org/ledger-scope.json:1764",
    "file": "org/ledger-scope.json",
-   "line": 1762,
+   "line": 1764,
    "words": [
     "\"Never sell, register or resell domains, or host; guide ",
     "the client\","
@@ -40781,9 +40978,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1766",
+   "id": "org/ledger-scope.json:1768",
    "file": "org/ledger-scope.json",
-   "line": 1766,
+   "line": 1768,
    "words": [
     "\"Follow the banned UI/UX and visual patterns (layout, ",
     "colour, type,\","
@@ -40796,9 +40993,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1783",
+   "id": "org/ledger-scope.json:1785",
    "file": "org/ledger-scope.json",
-   "line": 1783,
+   "line": 1785,
    "words": [
     "\"Serve UAE businesses of every size; never narrow our own ",
     "audience\","
@@ -40811,9 +41008,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1808",
+   "id": "org/ledger-scope.json:1810",
    "file": "org/ledger-scope.json",
-   "line": 1808,
+   "line": 1810,
    "words": [
     "\"Never describe MubinFlow products as only CRM or ERP.\""
    ],
@@ -40825,9 +41022,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1841",
+   "id": "org/ledger-scope.json:1843",
    "file": "org/ledger-scope.json",
-   "line": 1841,
+   "line": 1843,
    "words": [
     "\"Reply to comments and DMs in the ads service only, never ",
     "in the\","
@@ -40840,9 +41037,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1855",
+   "id": "org/ledger-scope.json:1857",
    "file": "org/ledger-scope.json",
-   "line": 1855,
+   "line": 1857,
    "words": [
     "\"Never offer 4K as an export choice; when a client asks ",
     "for 4K,\","
@@ -40855,9 +41052,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1860",
+   "id": "org/ledger-scope.json:1862",
    "file": "org/ledger-scope.json",
-   "line": 1860,
+   "line": 1862,
    "words": [
     "\"editor or unlimited changes; never promise one.\""
    ],
@@ -40869,9 +41066,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1864",
+   "id": "org/ledger-scope.json:1866",
    "file": "org/ledger-scope.json",
-   "line": 1864,
+   "line": 1866,
    "words": [
     "\"studio meetings; never promise either.\""
    ],
@@ -40883,9 +41080,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1877",
+   "id": "org/ledger-scope.json:1879",
    "file": "org/ledger-scope.json",
-   "line": 1877,
+   "line": 1879,
    "words": [
     "\"goes back with what to change and never counts as ",
     "passed.\""
@@ -40898,9 +41095,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1888",
+   "id": "org/ledger-scope.json:1890",
    "file": "org/ledger-scope.json",
-   "line": 1888,
+   "line": 1890,
    "words": [
     "\"Never use a \\\"general\\\" sector: name the client's real ",
     "sector and\","
@@ -40913,9 +41110,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1892",
+   "id": "org/ledger-scope.json:1894",
    "file": "org/ledger-scope.json",
-   "line": 1892,
+   "line": 1894,
    "words": [
     "\"Take no change orders and never set or adjust a price by ",
     "hand;\","
@@ -40928,9 +41125,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1904",
+   "id": "org/ledger-scope.json:1906",
    "file": "org/ledger-scope.json",
-   "line": 1904,
+   "line": 1906,
    "words": [
     "\"Treat reference video reports as ways of thinking, ",
     "never\","
@@ -40943,9 +41140,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1937",
+   "id": "org/ledger-scope.json:1939",
    "file": "org/ledger-scope.json",
-   "line": 1937,
+   "line": 1939,
    "words": [
     "\"Take and deliver client video files of at least 500 MB.\""
    ],
@@ -40957,9 +41154,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1941",
+   "id": "org/ledger-scope.json:1943",
    "file": "org/ledger-scope.json",
-   "line": 1941,
+   "line": 1943,
    "words": [
     "\"and never repeats an earlier idea, hook or visual.\""
    ],
@@ -40971,9 +41168,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1945",
+   "id": "org/ledger-scope.json:1947",
    "file": "org/ledger-scope.json",
-   "line": 1945,
+   "line": 1947,
    "words": [
     "\"holds over enough posts; client data never enters ",
     "shared\","
@@ -40986,9 +41183,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1958",
+   "id": "org/ledger-scope.json:1960",
    "file": "org/ledger-scope.json",
-   "line": 1958,
+   "line": 1960,
    "words": [
     "\"digital cards or wallet passes; never offer them.\""
    ],
@@ -41000,9 +41197,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1970",
+   "id": "org/ledger-scope.json:1972",
    "file": "org/ledger-scope.json",
-   "line": 1970,
+   "line": 1972,
    "words": [
     "\"The first publishing day is at least 5 UAE working days ",
     "after\","
@@ -41015,9 +41212,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1971",
+   "id": "org/ledger-scope.json:1973",
    "file": "org/ledger-scope.json",
-   "line": 1971,
+   "line": 1973,
    "words": [
     "\"payment; weekends and public holidays do not count.\""
    ],
@@ -41029,9 +41226,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1986",
+   "id": "org/ledger-scope.json:1988",
    "file": "org/ledger-scope.json",
-   "line": 1986,
+   "line": 1988,
    "words": [
     "\"Small metadata text rises from 30% to at least 55% (dark) ",
     "and 60%\","
@@ -41044,9 +41241,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1991",
+   "id": "org/ledger-scope.json:1993",
    "file": "org/ledger-scope.json",
-   "line": 1991,
+   "line": 1993,
    "words": [
     "\"brief; a feature of one product is never claimed for ",
     "all.\""
@@ -41059,9 +41256,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1995",
+   "id": "org/ledger-scope.json:1997",
    "file": "org/ledger-scope.json",
-   "line": 1995,
+   "line": 1997,
    "words": [
     "\"sets emphasis (size, order, space), never scope.\""
    ],
@@ -41073,9 +41270,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2019",
+   "id": "org/ledger-scope.json:2021",
    "file": "org/ledger-scope.json",
-   "line": 2019,
+   "line": 2021,
    "words": [
     "\"shown first, how offers are found); never follow them.\""
    ],
@@ -41087,9 +41284,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2031",
+   "id": "org/ledger-scope.json:2033",
    "file": "org/ledger-scope.json",
-   "line": 2031,
+   "line": 2033,
    "words": [
     "\"No limit refuses work unless something real breaks past ",
     "it: a\","
@@ -41102,9 +41299,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2056",
+   "id": "org/ledger-scope.json:2058",
    "file": "org/ledger-scope.json",
-   "line": 2056,
+   "line": 2058,
    "words": [
     "\"that looks made never reaches the client.\""
    ],
@@ -41116,9 +41313,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2071",
+   "id": "org/ledger-scope.json:2073",
    "file": "org/ledger-scope.json",
-   "line": 2071,
+   "line": 2073,
    "words": [
     "\"A missing guide never stops an order: use the nearest ",
     "guides,\","
@@ -41131,9 +41328,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2088",
+   "id": "org/ledger-scope.json:2090",
    "file": "org/ledger-scope.json",
-   "line": 2088,
+   "line": 2090,
    "words": [
     "\"the site is called ready only when a replay shows it.\""
    ],
@@ -41145,9 +41342,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2095",
+   "id": "org/ledger-scope.json:2097",
    "file": "org/ledger-scope.json",
-   "line": 2095,
+   "line": 2097,
    "words": [
     "\"Each site at least matches its sector's reference sites: ",
     "depth by one of\","
@@ -41160,9 +41357,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2117",
+   "id": "org/ledger-scope.json:2119",
    "file": "org/ledger-scope.json",
-   "line": 2117,
+   "line": 2119,
    "words": [
     "\"editing, VFX and sound; they are studied, never copied.\""
    ],
@@ -41174,9 +41371,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2165",
+   "id": "org/ledger-scope.json:2167",
    "file": "org/ledger-scope.json",
-   "line": 2165,
+   "line": 2167,
    "words": [
     "\"audience and settings chosen wisely, never just a daily ",
     "budget.\""
@@ -41189,9 +41386,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2180",
+   "id": "org/ledger-scope.json:2182",
    "file": "org/ledger-scope.json",
-   "line": 2180,
+   "line": 2182,
    "words": [
     "\"Use the best model or tool for each kind of media, never ",
     "a cheap\","
@@ -41204,9 +41401,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2184",
+   "id": "org/ledger-scope.json:2186",
    "file": "org/ledger-scope.json",
-   "line": 2184,
+   "line": 2186,
    "words": [
     "\"Never copy a prompt blindly: work out why it works and ",
     "generalise\","
@@ -41219,9 +41416,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2204",
+   "id": "org/ledger-scope.json:2206",
    "file": "org/ledger-scope.json",
-   "line": 2204,
+   "line": 2206,
    "words": [
     "\"one on each reel, but never answer those chats.\""
    ],
@@ -41233,9 +41430,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2216",
+   "id": "org/ledger-scope.json:2218",
    "file": "org/ledger-scope.json",
-   "line": 2216,
+   "line": 2218,
    "words": [
     "\"Every access is one Connect button; never ask the client ",
     "to go\","
@@ -41248,9 +41445,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2283",
+   "id": "org/ledger-scope.json:2285",
    "file": "org/ledger-scope.json",
-   "line": 2283,
+   "line": 2285,
    "words": [
     "\"Never go below the studied references of the category: ",
     "text,\","
@@ -41263,9 +41460,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2292",
+   "id": "org/ledger-scope.json:2294",
    "file": "org/ledger-scope.json",
-   "line": 2292,
+   "line": 2294,
    "words": [
     "\"code-measured figures, never from frames cut out of it.\""
    ],
@@ -41277,9 +41474,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2350",
+   "id": "org/ledger-scope.json:2352",
    "file": "org/ledger-scope.json",
-   "line": 2350,
+   "line": 2352,
    "words": [
     "\"never copy them.\""
    ],
@@ -41291,9 +41488,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2354",
+   "id": "org/ledger-scope.json:2356",
    "file": "org/ledger-scope.json",
-   "line": 2354,
+   "line": 2356,
    "words": [
     "\"grade (pizza with pizza, new cars not used), never just ",
     "the\","
@@ -41306,9 +41503,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2359",
+   "id": "org/ledger-scope.json:2361",
    "file": "org/ledger-scope.json",
-   "line": 2359,
+   "line": 2361,
    "words": [
     "\"of 30 s), never model or tool names.\""
    ],
@@ -41320,9 +41517,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2370",
+   "id": "org/ledger-scope.json:2372",
    "file": "org/ledger-scope.json",
-   "line": 2370,
+   "line": 2372,
    "words": [
     "\"What the owner has refused is blocked. Never use it and ",
     "never look\","
@@ -41335,9 +41532,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2416",
+   "id": "org/ledger-scope.json:2418",
    "file": "org/ledger-scope.json",
-   "line": 2416,
+   "line": 2418,
    "words": [
     "\"Read public profiles our own way first; use ",
     "ScrapeCreators only if\","
@@ -41350,9 +41547,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2594",
+   "id": "org/ledger-scope.json:2596",
    "file": "org/ledger-scope.json",
-   "line": 2594,
+   "line": 2596,
    "words": [
     "\"Each agent's knowledge must be sufficient (add from ",
     "GitHub or\","
@@ -41365,9 +41562,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2631",
+   "id": "org/ledger-scope.json:2633",
    "file": "org/ledger-scope.json",
-   "line": 2631,
+   "line": 2633,
    "words": [
     "\"If something is declined, the reason must be clear and a ",
     "way\","
@@ -41380,9 +41577,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2637",
+   "id": "org/ledger-scope.json:2639",
    "file": "org/ledger-scope.json",
-   "line": 2637,
+   "line": 2639,
    "words": [
     "\"The agent who sets up and runs the campaigns must master ",
     "Meta's\","
@@ -41395,9 +41592,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2659",
+   "id": "org/ledger-scope.json:2661",
    "file": "org/ledger-scope.json",
-   "line": 2659,
+   "line": 2661,
    "words": [
     "\"Do not copy the reference websites and just change the ",
     "colours and\","
@@ -41410,9 +41607,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2703",
+   "id": "org/ledger-scope.json:2705",
    "file": "org/ledger-scope.json",
-   "line": 2703,
+   "line": 2705,
    "words": [
     "\"The intake agent never shows the client a list of the ",
     "sectors we\","
@@ -41425,9 +41622,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2709",
+   "id": "org/ledger-scope.json:2711",
    "file": "org/ledger-scope.json",
-   "line": 2709,
+   "line": 2711,
    "words": [
     "\"The owner has never seen \\\"Nike\\\" written in Arabic.\""
    ],
@@ -41439,9 +41636,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2772",
+   "id": "org/ledger-scope.json:2774",
    "file": "org/ledger-scope.json",
-   "line": 2772,
+   "line": 2774,
    "words": [
     "\"Logo blacklist: 150 things top brands never do in logo ",
     "design, in\","
@@ -41454,9 +41651,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2781",
+   "id": "org/ledger-scope.json:2783",
    "file": "org/ledger-scope.json",
-   "line": 2781,
+   "line": 2783,
    "words": [
     "\"Business card blacklist: 100 things top brands never do ",
     "in card\","
@@ -41469,9 +41666,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2791",
+   "id": "org/ledger-scope.json:2793",
    "file": "org/ledger-scope.json",
-   "line": 2791,
+   "line": 2793,
    "words": [
     "\"Avoid the 100 things top brands never do in SEO and GEO ",
     "(the\","
@@ -41484,9 +41681,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3076",
+   "id": "org/ledger-scope.json:3078",
    "file": "org/ledger-scope.json",
-   "line": 3076,
+   "line": 3078,
    "words": [
     "\"and cinematic reels; 8 and 8 when they do not choose.\""
    ],
@@ -41498,9 +41695,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3086",
+   "id": "org/ledger-scope.json:3088",
    "file": "org/ledger-scope.json",
-   "line": 3086,
+   "line": 3088,
    "words": [
     "\"Never date a video before its script deadline, its making ",
     "and the\","
@@ -41513,9 +41710,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3108",
+   "id": "org/ledger-scope.json:3110",
    "file": "org/ledger-scope.json",
-   "line": 3108,
+   "line": 3110,
    "words": [
     "\"version. Never claim compliance.\""
    ],
@@ -41527,9 +41724,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3113",
+   "id": "org/ledger-scope.json:3115",
    "file": "org/ledger-scope.json",
-   "line": 3113,
+   "line": 3115,
    "words": [
     "\"Concepts differ by angle, look and structure, never by ",
     "dropping\","
@@ -41542,9 +41739,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3127",
+   "id": "org/ledger-scope.json:3129",
    "file": "org/ledger-scope.json",
-   "line": 3127,
+   "line": 3129,
    "words": [
     "\"A reader with no brief must name the sector and offer ",
     "from the\","
@@ -41557,9 +41754,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3140",
+   "id": "org/ledger-scope.json:3142",
    "file": "org/ledger-scope.json",
-   "line": 3140,
+   "line": 3142,
    "words": [
     "\"Code never composes a preview: it supplies exact facts; a ",
     "reader\","
@@ -41572,9 +41769,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3151",
+   "id": "org/ledger-scope.json:3153",
    "file": "org/ledger-scope.json",
-   "line": 3151,
+   "line": 3153,
    "words": [
     "\"weak site; never copy or name one on the client's site.\""
    ],
@@ -41586,9 +41783,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3163",
+   "id": "org/ledger-scope.json:3165",
    "file": "org/ledger-scope.json",
-   "line": 3163,
+   "line": 3165,
    "words": [
     "\"never typed by hand; costs, seat names and review notes ",
     "stay\","
@@ -41601,9 +41798,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3169",
+   "id": "org/ledger-scope.json:3171",
    "file": "org/ledger-scope.json",
-   "line": 3169,
+   "line": 3171,
    "words": [
     "\"A length or count a writer aims for is told as an aim and ",
     "never\","
@@ -41616,9 +41813,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3173",
+   "id": "org/ledger-scope.json:3175",
    "file": "org/ledger-scope.json",
-   "line": 3173,
+   "line": 3175,
    "words": [
     "\"A static ad or post picture carries a headline of 7 words ",
     "at most.\""
@@ -41631,9 +41828,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3207",
+   "id": "org/ledger-scope.json:3209",
    "file": "org/ledger-scope.json",
-   "line": 3207,
+   "line": 3209,
    "words": [
     "\"Show the client is stronger in a catchy way, never a ",
     "feature list;\","
@@ -41646,9 +41843,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3248",
+   "id": "org/ledger-scope.json:3250",
    "file": "org/ledger-scope.json",
-   "line": 3248,
+   "line": 3250,
    "words": [
     "\"A library design enters only when the client owner says ",
     "yes; show\","
@@ -41661,9 +41858,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3257",
+   "id": "org/ledger-scope.json:3259",
    "file": "org/ledger-scope.json",
-   "line": 3257,
+   "line": 3259,
    "words": [
     "\"A count is never a reason to add a library design.\""
    ],
@@ -41675,9 +41872,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3263",
+   "id": "org/ledger-scope.json:3265",
    "file": "org/ledger-scope.json",
-   "line": 3263,
+   "line": 3265,
    "words": [
     "\"Objects in 3D are real models with real materials and ",
     "light, never\","
@@ -41690,9 +41887,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3268",
+   "id": "org/ledger-scope.json:3270",
    "file": "org/ledger-scope.json",
-   "line": 3268,
+   "line": 3270,
    "words": [
     "\"anyone sees it; they are studied, never copied.\""
    ],
@@ -41704,9 +41901,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3303",
+   "id": "org/ledger-scope.json:3305",
    "file": "org/ledger-scope.json",
-   "line": 3303,
+   "line": 3305,
    "words": [
     "\"A low frame rate is fixed by true in-between frames, ",
     "never\","
@@ -41719,9 +41916,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3355",
+   "id": "org/ledger-scope.json:3357",
    "file": "org/ledger-scope.json",
-   "line": 3355,
+   "line": 3357,
    "words": [
     "\"Exact words, cards and titles are set in type or by code, ",
     "never by\","
@@ -41734,9 +41931,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3359",
+   "id": "org/ledger-scope.json:3361",
    "file": "org/ledger-scope.json",
-   "line": 3359,
+   "line": 3361,
    "words": [
     "\"Never space out Arabic letters; use American cinema marks ",
     "only\","
@@ -41749,9 +41946,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3363",
+   "id": "org/ledger-scope.json:3365",
    "file": "org/ledger-scope.json",
-   "line": 3363,
+   "line": 3365,
    "words": [
     "\"Pick the film model per shot from kept results; where ",
     "they do not\","
@@ -41764,9 +41961,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3364",
+   "id": "org/ledger-scope.json:3366",
    "file": "org/ledger-scope.json",
-   "line": 3364,
+   "line": 3366,
    "words": [
     "\"settle it, one small costed test of the exact movement, ",
     "never\","
@@ -41779,9 +41976,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3392",
+   "id": "org/ledger-scope.json:3394",
    "file": "org/ledger-scope.json",
-   "line": 3392,
+   "line": 3394,
    "words": [
     "\"A statement is a concept's angle, never its scope.\""
    ],
@@ -41793,9 +41990,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3397",
+   "id": "org/ledger-scope.json:3399",
    "file": "org/ledger-scope.json",
-   "line": 3397,
+   "line": 3399,
    "words": [
     "\"What a client gives is never held by one order only.\""
    ],
@@ -41807,9 +42004,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3402",
+   "id": "org/ledger-scope.json:3404",
    "file": "org/ledger-scope.json",
-   "line": 3402,
+   "line": 3404,
    "words": [
     "\"The reference films are other people's: study only, never ",
     "copied.\""
@@ -41822,9 +42019,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3436",
+   "id": "org/ledger-scope.json:3438",
    "file": "org/ledger-scope.json",
-   "line": 3436,
+   "line": 3438,
    "words": [
     "\"Reply to comments only if the client says yes, within ",
     "confirmed\","
@@ -41837,9 +42034,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3524",
+   "id": "org/ledger-scope.json:3526",
    "file": "org/ledger-scope.json",
-   "line": 3524,
+   "line": 3526,
    "words": [
     "\"Objects, logo symbols and any other picture are never ",
     "drawn by\","
@@ -41852,9 +42049,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3557",
+   "id": "org/ledger-scope.json:3559",
    "file": "org/ledger-scope.json",
-   "line": 3557,
+   "line": 3559,
    "words": [
     "\"There is no human review team: never claim one.\""
    ],
@@ -41866,9 +42063,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3566",
+   "id": "org/ledger-scope.json:3568",
    "file": "org/ledger-scope.json",
-   "line": 3566,
+   "line": 3568,
    "words": [
     "\"Never soften his no, give it an exception or move it to ",
     "another\","
@@ -41881,9 +42078,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3572",
+   "id": "org/ledger-scope.json:3574",
    "file": "org/ledger-scope.json",
-   "line": 3572,
+   "line": 3574,
    "words": [
     "\"720p in a 1080p film is enlarged by plain resize, never ",
     "a\","
@@ -41896,9 +42093,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3609",
+   "id": "org/ledger-scope.json:3611",
    "file": "org/ledger-scope.json",
-   "line": 3609,
+   "line": 3611,
    "words": [
     "\"Keep music 12 to 18 dB below speech, never under 12. ",
     "Audio peaks\","
@@ -41911,9 +42108,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3645",
+   "id": "org/ledger-scope.json:3647",
    "file": "org/ledger-scope.json",
-   "line": 3645,
+   "line": 3647,
    "words": [
     "\"Arabic in a canvas or 3D texture only when the browser ",
     "shapes it\","
@@ -41926,9 +42123,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3646",
+   "id": "org/ledger-scope.json:3648",
    "file": "org/ledger-scope.json",
-   "line": 3646,
+   "line": 3648,
    "words": [
     "\"and the same words are real page text; never draw body ",
     "text.\""
@@ -41941,9 +42138,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3652",
+   "id": "org/ledger-scope.json:3654",
    "file": "org/ledger-scope.json",
-   "line": 3652,
+   "line": 3654,
    "words": [
     "\"Never say an email or WhatsApp campaign service is coming ",
     "soon; a\","
@@ -41956,9 +42153,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3738",
+   "id": "org/ledger-scope.json:3740",
    "file": "org/ledger-scope.json",
-   "line": 3738,
+   "line": 3740,
    "words": [
     "\"4zs\": \"refuses one piece of our own\","
    ],
@@ -41970,9 +42167,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3739",
+   "id": "org/ledger-scope.json:3741",
    "file": "org/ledger-scope.json",
-   "line": 3739,
+   "line": 3741,
    "words": [
     "\"4zu\": \"refuses our own earlier pieces\","
    ],
@@ -41984,9 +42181,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:4029",
+   "id": "org/ledger-scope.json:4033",
    "file": "org/ledger-scope.json",
-   "line": 4029,
+   "line": 4033,
    "words": [
     "\"4hs\": \"replaced by 4qt and 4rz: we do not host\","
    ],

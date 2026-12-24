@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"cb56eac51a",
+   "hash":"b7983bf996",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -13,14 +13,14 @@
    [89,2,"Operating principles"],
    [113,2,"Definition of done"],
    [121,2,"Acting alone"],
-   [145,2,"Escalation"],
-   [156,2,"Router"],
-   [157,3,"Playbooks"],
-   [177,3,"Frameworks"],
-   [201,3,"Templates"],
-   [206,3,"Examples"],
-   [215,3,"Checklists"],
-   [227,3,"Reference"]
+   [145,2,"Escalation Nothing goes to the owner (4gi) and no one i…"],
+   [155,2,"Router"],
+   [156,3,"Playbooks"],
+   [176,3,"Frameworks"],
+   [200,3,"Templates"],
+   [205,3,"Examples"],
+   [214,3,"Checklists"],
+   [226,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",

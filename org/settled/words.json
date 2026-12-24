@@ -93,7 +93,8 @@
       "question": "At how many words does a headline fail review?",
       "answer": [
         "8 words or more, except the signed concept's",
-        "headline word for word."
+        "headline word for word. On a website no word",
+        "count alone refuses a headline (4qm, 4za, 4zc)."
       ],
       "condition": "Creative director's scoring of concepts and pieces.",
       "authority": [
@@ -1397,8 +1398,9 @@
       "id": "page-title-length",
       "question": "How long are a page title and meta description?",
       "answer": [
-        "Title 55-60, description 150-155 characters (owner",
-        "list item 87)."
+        "Writers aim for a title of 55-60 and a description of",
+        "150-155 characters (item 87); no length stops a page",
+        "(4za)."
       ],
       "condition": [
         "Google sets no limit; 55-60 is our own rule, not",
@@ -1460,8 +1462,8 @@
       "id": "static-headline-words",
       "question": "How many words in a headline on a static ad?",
       "answer": [
-        "2 to 4 words (4jh); 4zc approved one longer line for",
-        "our own brand."
+        "At most 7 words on a static ad or post picture;",
+        "words the client or owner approved stand (4zc)."
       ],
       "condition": "Body and caption lines are not headlines.",
       "authority": "LEDGER.md 4jh",

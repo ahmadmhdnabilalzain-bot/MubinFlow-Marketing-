@@ -51,7 +51,7 @@ trailers through the Files API). Records in
 ## The 5 best pieces
 
 1. https://www.instagram.com/reel/Dginvx2S9ag/ - pixel-art city
-   map and tracker voice, 61 m plays, 27 s, dark synth score.
+   map and tracker voice, 61 m plays, 26 s, dark synth score.
 2. https://www.instagram.com/reel/DgiMPVkM7Vz/ - bruised hero close
    up, indie ballad, 17.8 m plays, about 8 cuts per 10 s.
 3. https://www.instagram.com/reel/DgdHh0aBuPQ/ - crowd cheering then
@@ -73,7 +73,8 @@ Strict verdicts: nothing was generated in this study.
   today
 - Multi-aspect versions 9:16, 16:9 - film-editor, platform-specs: Can today
 - Trailer grade and finish - colourist, compositor: Close
-- Trailer score and mix - sound-designer, ElevenLabs music: Close
+- Trailer score and mix - sound-designer, ElevenLabs music: Close (no
+  generated music in a client piece until the agency plan is in place)
 - Synthetic announcer voice - sound-designer, ElevenLabs: Close
 - 3D console renders - generation-specialist, blender: Close
 - Animated feature-grade footage - generation-specialist: Gap
@@ -82,8 +83,8 @@ Strict verdicts: nothing was generated in this study.
 
 What closes the gaps:
 - Feature-grade animation and live film scenes: a studio does
-  that; short stylised clips on Seedance 2.5 are the ceiling, with
-  character continuity and lip-sync across a scene untested.
+  that; short stylised clips on Muse Video 2 or Happy Wan are the
+  ceiling, with character continuity and lip-sync across a scene untested.
 - Rights: the app edits owned footage only; compliance flags
   licensed songs and likenesses (guidance, not clearance).
 
