@@ -6,6 +6,7 @@ import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
+import { clearMatter } from "./team-matter";
 import { logError } from "./error-log";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
@@ -200,6 +201,12 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
     if (next.state === "gave-up") await report(e, client, next, at);
+    // it works again: the matter filed when it gave up is cleared
+    // a later day's run says nothing of the day that failed
+    if (next.state === "done" && again && again.failures >= 3
+      && (again.slot === slot || row.every === "order")) {
+      await clearMatter(e, `${client}/triage/${again.job}/${again.slot}`);
+    }
     return { job: name, slot, state: next.state,
       ...(next.state === "gave-up" ? { why: next.lastError } : {}) };
   } finally {

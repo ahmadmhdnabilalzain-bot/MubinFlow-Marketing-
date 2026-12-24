@@ -12,6 +12,8 @@ import { passFloor } from
   "../../../packages/marketing/tests/marketing/floor-kit";
 import { formRequest, receiveSite } from
   "../../../packages/host-prod/src/form-receiver";
+import { sealedBackups } from
+  "../../../packages/host-prod/src/sealed-backups";
 import { build, STAGING_ENV, tools } from
   "../../../packages/site-deploy/tests/launch-site";
 import { fakeCloudflare } from
@@ -122,7 +124,7 @@ async function main() {
     fs.mkdirSync(path.dirname(path.join(at, f.path)), { recursive: true });
     fs.writeFileSync(path.join(at, f.path), f.bytes);
   }
-  // a picture this route cannot copy, on the host and in the build
+  // a picture of theirs with the same name as one of ours
   fs.writeFileSync(path.join(at, "logo.png"), "new logo");
   cp.disk.set(`${ROOT}/logo.png`, Buffer.from("their old logo"));
   cp.disk.set(`${ROOT}/index.html`, Buffer.from("<html>OLD SITE"));
@@ -143,8 +145,15 @@ async function main() {
   const picks = { ...stored, acts: async (c: string, j: string) => ({
     ...await (stored as unknown as { acts(c: string,
       j: string): Promise<object> }).acts(c, j), approval }) };
+  const rows = new Map<string, string>();
+  const sealed = sealedBackups({ get: async (k) => rows.get(k),
+    put: async (k, v) => { rows.set(k, v); },
+    keys: async (x) => [...rows.keys()].filter((k) => k.startsWith(x)),
+    drop: async (k) => { rows.delete(k); } }, Buffer.alloc(32, 3),
+  () => new Date().toISOString());
   const told: string[] = [];
   const deps = { env: process.env, tools: tools(), sleep: async () => {},
+    backups: (j: string) => sealed.for(j),
     tell: async (_c: string, _j: string, m: string) => told.push(m),
     hostBackups: (h: never) => hostBackups(w.kit.ports.store, h),
     receive: (i: never) => receiveSite(receiving, { ...i as object,
@@ -220,25 +229,30 @@ async function main() {
     "access-refused");
   say(`right key: ${await fill(TOKEN)}`);
   await shoot("?la=saved", "host-access", "access-held");
-  say("3. publishing meets files it cannot copy");
+  const front = () => String(cp.disk.get(`${ROOT}/index.html`));
+  const rules = () => cp.disk.get(`${ROOT}/.htaccess`)?.toString() ?? "";
+  const seen = async (at: string) => new TextDecoder().decode((await cp
+    .http({ method: "GET", url: `https://${DOMAIN}${at}`, headers: {},
+      manual: true })).body);
+  say("3. publishing: a host that does not follow our rules");
+  cp.state.rewrites = false;
   say(await tick());
-  const problem = read().siteLaunch.problem;
-  say(`order keeps: files ${JSON.stringify(problem.files)}, host key `
-    + problem.hostKey);
-  say(`live page still: ${cp.disk.get(`${ROOT}/index.html`)}`);
-  await shoot("", "host-backup", "backup-waiting");
-  say("4. the client confirms; the next tick goes on by itself");
-  await go(page, "?lang=en");
-  const card = page.locator("[data-testid=host-backup]");
-  await card.locator("[name=made]").check();
-  await card.locator("button[type=submit]").click();
-  await page.waitForURL(/hb=ok/, { timeout: 120_000 });
+  say(`their files: ${front()}; our block: ${rules().includes("MubinFlow")}`);
+  await shoot("", "host-access", "nothing-changed");
+  cp.state.rewrites = true;
+  say("4. the next tick publishes by one switch");
   say(await tick());
-  const served = String(cp.disk.get(`${ROOT}/en/contact/index.html`));
-  say(`served form posts to: ${/action="([^"]+)"/.exec(served)?.[1]}`);
-  say(`logo now: ${cp.disk.get(`${ROOT}/logo.png`)}`);
+  say(`their files: ${front()}, logo ${cp.disk.get(`${ROOT}/logo.png`)}`);
+  say(`their address shows ours: ${(await seen("/logo.png")) === "new logo"
+  }; block at the top: ${rules().startsWith("# BEGIN MubinFlow mf-")}`);
   say(await tick());
   await shoot("", "host-access", "access-live");
+  // what the client reads when a later launch waits on them
+  const order = read();
+  fs.writeFileSync(file, JSON.stringify({ ...order, siteLaunch: {
+    ...order.siteLaunch, problem: { code: "wrong-domain" } } }));
+  await shoot("", "host-access", "waits");
+  fs.writeFileSync(file, JSON.stringify(order));
   say(`key in the order file: ${fs.readFileSync(file, "utf8")
     .includes(TOKEN)}; in anything printed: ${logged.join("")
     .includes(TOKEN)}`);
@@ -246,6 +260,16 @@ async function main() {
     w.job);
   say(`key in the access record: ${JSON.stringify(rec).includes(TOKEN)}`);
   say(`team told: ${told.length}`);
+  say(`kept copies: ${rows.size}, readable without the key: ${[
+    ...rows.values()].join("").includes("their old")}`);
+  say("5. the client adds a rule of their own, then the way back");
+  cp.put(`${ROOT}/.htaccess`, Buffer.from(`${rules()}# theirs, added\n`));
+  const now = read();
+  fs.writeFileSync(file, JSON.stringify({ ...now, siteLaunch: {
+    ...now.siteLaunch, rollbackAsked: 1 } }));
+  say(await tick());
+  say(`their .htaccess: ${JSON.stringify(rules())}; their address shows `
+    + `theirs again: ${(await seen("/logo.png")) === "their old logo"}`);
   await browser.close();
   stop();
   cp.close();

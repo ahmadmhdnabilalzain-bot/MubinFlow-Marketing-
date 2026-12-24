@@ -30,6 +30,11 @@ export const KINDS: Record<string, L> = {
     + "بكثير. تحققوا إن كان هجومًا"),
   "form-unsent": l("Website enquiries could not be e-mailed to a client",
     "تعذر إرسال استفسارات الموقع إلى العميل بالبريد"),
+  "launch-stuck": l("A website could not be put live and is waiting",
+    "تعذر نشر أحد المواقع وهو بالانتظار"),
+  "service-silent": l("The service that does the work has stopped "
+    + "answering. It must be restarted", "توقفت الخدمة التي تنجز العمل عن "
+    + "الاستجابة. يجب إعادة تشغيلها"),
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The launch goes on by itself", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. ويستمر النشر من تلقاء نفسه"),
@@ -58,6 +63,11 @@ export const WORDS = {
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
     "ما سُجل"), view: l("Open the piece or order", "فتح القطعة أو الطلب"),
+  retryLaunch: l("Try the launch again", "إعادة محاولة النشر"),
+  retryLaunchWhy: l("This website failed to launch three times and waits. "
+    + "Put right what stopped it, then let it try again.", "تعذر نشر هذا "
+    + "الموقع ثلاث مرات وهو بالانتظار. أصلحوا سبب التعذر ثم أعيدوا "
+    + "المحاولة."),
   owner: l("Open the order on the dashboard", "فتح الطلب في اللوحة"),
   back: l("Back to the queue", "العودة إلى القائمة"),
   take: l("Take it", "أتولاها"), giveBack: l("Give it back", "أتركها"),
@@ -84,6 +94,8 @@ export const ACTS: Record<string, L> = {
 export const REFUSED: Record<string, L> = {
   taken: l("A colleague has this one.", "يتولاها أحد الزملاء."),
   done: l("This one is already closed.", "هذا البند مغلق."),
+  changed: l("This changed since the page was read. Reload it.",
+    "تغير هذا البند منذ قراءة الصفحة. أعيدوا تحميلها."),
   "note-needed": l("Write what you did first.", "اكتبوا ما فعلتم أولاً."),
   "note-long": l("Your note is over 500 letters. Shorten it.",
     "ملاحظتكم تزيد على 500 حرف. اختصروها."),
