@@ -39,11 +39,10 @@ owner, an indicator, a trigger and a response.
   account restricted. Indicator: policy rejections above 3% of ads in a
   month; a payment failure; unusual login alerts. Response: appeal via
   the platform's own route, never create replacement accounts to evade
-  a ban. Keep clients' ad accounts in the clients' names and agency
-  users as partners so a ban of one does not reach the others.
+  a ban. Keep clients' ad accounts in the clients' names, connected to
+  us with one click, so a ban of one does not reach the others.
 - Single point of access: one person holds the only admin login. Fix:
-  at least two named admins on the client side and two on the agency
-  side.
+  at least two named admins on the client side; we hold no login.
 
 ## Class 3: client dependency
 
@@ -51,7 +50,7 @@ owner, an indicator, a trigger and a response.
   [agency economics](agency-economics.md). Response: reduction plan
   within 90 days.
 - Key-person dependence on the client side (one contact who signs
-  everything). Response: second contact at each quarterly review.
+  everything). Response: ask in writing for a second contact.
 - Payment delay: overdue above 45 days. Response: Operations holds
   non-contractual work after written notice per contract.
 
@@ -79,7 +78,7 @@ owner, an indicator, a trigger and a response.
 Daleel Home Care (fictional) is 28% of revenue. Priority: likelihood 2
 times impact 3 equals 6, monthly review. Owner: Managing Director.
 Indicator: share above 25%. Response: take two new clients of AED
-10,000 a month each within a quarter, and hold the account to a fixed
+8,000 a month each within a quarter, and hold the account to a fixed
 term with no auto-renewal.
 
 ## Failure modes

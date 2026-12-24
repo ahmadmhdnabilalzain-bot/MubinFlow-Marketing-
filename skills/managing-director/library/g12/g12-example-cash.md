@@ -33,7 +33,8 @@ The week-5 breach is a timing gap (the fee is late), the week-13
 shortfall is structural: after week 10 no receipts are planned. Order
 of action: invoice the fee the day it is due and chase on day 1; ask a
 supplier for 14 days in week 5; defer the planned tool spend. Then
-close the week-13 gap of 90 with a new package or a credit line from
+close the week-13 gap of 90 with a new package or a credit line (which
+needs the owner) from
 [banking](banking-and-credit.md) before week 12.
 
 Method: [13-week cash model](cash-model.md).
