@@ -53,7 +53,8 @@ firm may use, sources, and the reviewer who owns accuracy.
    tool the reader can use today.
 6. Gate it only if the client will follow up; an ungated version earns
    links. Done when the gate decision is written with its reason.
-7. Have a subject expert and a second reader check numbers and tone.
+7. A fresh reader agent checks numbers and tone; the client's expert
+   approves facts.
 
 ## Choosing
 
