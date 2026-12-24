@@ -24,3 +24,13 @@ $ node --import tsx --test (five clean pool test files)
 # tests 59
 # pass 59
 # fail 0
+
+After the notes were closed:
+$ clean-pool-finder check
+clean pool finder ok
+$ clean-pool-pictures check
+every case passes
+$ node --import tsx --test (five clean pool test files)
+# tests 62
+# pass 62
+# fail 0

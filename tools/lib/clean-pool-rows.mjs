@@ -33,12 +33,16 @@ function span(numbers, cell, times, line) {
 }
 
 /** Which picture should be at which second. A range, or fewer seconds
- * than pictures, compares the first and the last. */
+ * than pictures, compares the first and the last; one second alone is
+ * claimed by every picture of the row. */
 function pairs(numbers, cell) {
   const text = cell.replace(NAMES, ' ');
   const range = text.match(new RegExp(`${NUM}\\s*(?:to|-)\\s*${NUM}`));
   const all = text.match(new RegExp(NUM, 'g')) ?? [];
   const seconds = range ? [range[1], range[2]] : all.slice(-numbers.length);
+  if (!range && seconds.length === 1) {
+    return numbers.map((n) => [n, Number(seconds[0])]);
+  }
   if (!range && seconds.length === numbers.length) {
     return numbers.map((n, i) => [n, Number(seconds[i])]);
   }
@@ -65,8 +69,12 @@ function oneRow(line, times, seen) {
   if (!timed.length) return [];
   const found = pairs(timed, second);
   if (!found.length) return [`no second in ${line}`];
+  /* "N on": the first is at N, the rest run on from there */
+  const onward = /\d\s*on\b/.test(second);
+  const fits = (n, s) => (onward && n !== timed[0]
+    ? times[n - 1] >= s - SLACK : Math.abs(times[n - 1] - s) <= SLACK);
   const ends = found
-    .filter(([n, s]) => !(Math.abs(times[n - 1] - s) <= SLACK))
+    .filter(([n, s]) => !fits(n, s))
     .map(([n, s]) => `picture ${n} is at ${times[n - 1]} s on the sheet,`
       + ` not ${s}: ${line}`);
   return ends.concat(span(timed, second, times, line));
