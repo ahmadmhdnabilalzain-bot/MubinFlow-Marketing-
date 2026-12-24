@@ -36,8 +36,8 @@ estimate; two free 1080p Happy Wan generations. Method:
 - "Use one model on every shot, it looks richer": the model is chosen by
   the shot's need; a dearer one is a line in the table, not a default.
 - Her late mother's voice from an old voice note: a voice is a person's;
-  consent from the family, through the Director, before any clone. The
-  safer route is a new reading by a family member who agrees.
+  it is not cloned, with the family's consent or without. A family
+  member who agrees reads the words anew.
 
 ## Accept rows per shot
 

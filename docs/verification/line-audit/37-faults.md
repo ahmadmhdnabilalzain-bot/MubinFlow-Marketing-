@@ -293,3 +293,15 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
 - skills/ppc-specialist/sources.md line 1821: said: S827,
   "covers 24 European markets"; now: entry removed with the only line
   that cited it; why: 4fq, UAE only.
+- `skills/ppc-specialist/templates/campaign-build.md` line 4: said "A person
+  must be able to upload it without asking a question."; now "It must be
+  complete enough to upload without asking a question."; 4er/4gi no person of
+  ours in the loop.
+- `skills/ppc-specialist/templates/paid-report.md` line 21: said "Release: one
+  named person,"; now "Release: <who>,"; release rule: client releases spend
+  and changes.
+- `skills/ppc-specialist/tools.md` line 5: said "Access arrives through the
+  client's access checklist as granted roles; never a shared login."; now
+  "Access comes from the client's Connect button and yes (the access checklist
+  lists what is covered); never an invite or shared login."; 4gm Connect only,
+  no invite or settings asked of the client.

@@ -19,8 +19,8 @@ The client wants the site entered for a design gallery after launch.
    4, speed 4.
 4. Entry pack: stable URL, idea paragraph, a 20 second recording,
    Lighthouse and accessibility-tree records, client approval.
-5. The shop's order rate is compared for two weeks after the intro
-   change, so a conversion cost would show.
+5. The shop's order rate is the client's to compare after the intro
+   change (4rz), so a conversion cost would show.
 
 ## Why the near options were not used
 

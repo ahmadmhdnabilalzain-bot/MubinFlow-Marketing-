@@ -39,9 +39,8 @@ Done when the sheet states route and reason in one line.
   and has no end frame field
   (https://fal.ai/models/meta/muse-video-2/image-to-video/api, read
   2026-12-24). Judge the first frame against the picture.
-- Clip from text alone: Muse Video 2.0 text to video (4 to 30
-  seconds, 720p), or Happy Wan text to video. Use only where no still
-  can exist.
+- No clip is made from text alone, ever: a first picture is prepared
+  and checked first (5at).
 - Multi-shot sequence: each shot is its own call, cut in the edit. One
   call holds several shots only when the shot list plans quick cuts of
   about 1.5 seconds and a kept result shows the model keeps their order

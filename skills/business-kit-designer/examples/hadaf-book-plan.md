@@ -18,8 +18,8 @@ day 7, Monday to Friday. Per copy: base AED 96; foil AED
 Method: pages / 2 = pages each way; each way / signature size = count;
 a remainder is a short signature or a page change, never a guess.
 80 pages is 40 each way; 40 / 16 = 2 full signatures and 8 pages over.
-Ask the printer for an 8-page signature, or move to 96 pages (48 each
-way, 3 signatures); we recommend asking first, because the content is
+Have the client ask the printer for an 8-page signature, or move to 96 pages
+(48 each way, 3 signatures); we recommend asking first, because the content is
 signed. Leaves = 80 / 2 = 40; block = 40 x 0.10 = 4.0 mm. Case and
 joint: printer to state. Arabic edition has its own cover, grid and
 numbers; its spine is on the right edge. Spine text: the mark only.

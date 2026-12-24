@@ -3,8 +3,7 @@
 Verified: 2026-12-14 (training pages read [S20907], [S20908]; fees and terms
 stay [judgment]). Read when scoring a specialist agent's work, or when a client
 asks about fee models or for "pay on results". All figures are [judgment]; no
-UAE market survey of agency fees was read today, so the agent gets the going
-rate from the client's quotes and the agency's own cost on the day.
+UAE market survey of agency fees was read, so no going rate is stated.
 
 ## Scoring a specialist's work
 
@@ -29,10 +28,9 @@ work with the [specialist review notes][notes].
 
 ## Fee types
 
-For reading a client's other contracts; not a service we sell. Never
-quote a fee, a percentage of
-media or a performance term to a client; the only prices told are the two
-content packages.
+For reading a client's other contracts; not a service we sell. Never quote a
+fee, a percentage of media or a performance term to a client, and no price of
+ours while none is set: say it is shown before they pay (5ca).
 
 - Package (fixed price per period): pays for work and judgment. Fits a
   steady account. Does not fit a client who wants fees to track
@@ -50,6 +48,9 @@ content packages.
 
 ## Performance-fee terms (starting point)
 
+For reading a client's contract with another party; we never offer or
+take a performance fee.
+
 Define the counted event (a sold lead, not a form fill); the
 baseline period and its source; the cap on the bonus; who audits the
 count; what happens on refunds or cancellations; the term and the
@@ -60,11 +61,11 @@ exit. Tie to the [contract checklist][contract].
 Two clients bidding on the same auctions or competing for one
 audience: tell both before launch and keep their data and creative
 apart. Take no rebate or commission from a platform or vendor; if one
-arrives, tell the client in writing and pass it to the owner. A client's
+arrives, tell the client in writing and pass it on to the client. A client's
 fee that rewards spend while the advice is to cut spend is a conflict:
 say so. Our own price does not move.
 
-## Choosing
+## Choosing (reading a client's other contracts; we offer none)
 
 - A shop with AED 20,000 a month media. Fits: a flat package.
   Does not fit: percentage of media (the fee would be too small to

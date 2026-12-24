@@ -1,5 +1,9 @@
 # Inputs the agent needs
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read first. An agent cannot hear a file or watch it move. Every
 judgement rests on data someone or something supplied. Done when each
 decision you are about to make has its input in hand or a written
@@ -7,8 +11,8 @@ decision you are about to make has its input in hand or a written
 
 ## What a frame gives and does not give
 
-An agent can look at a sampled frame as a still picture: framing,
-exposure, focus, what is in shot, whether text is present and where.
+No agent looks at frames cut from a video (4ox). Framing, exposure,
+focus and text are read from the Gemini watching note and code figures.
 It cannot judge motion, sound, tone of voice or lip sync. Those are
 confirmed by the viewer's report (input 14) when one is given and sure
 about that item, otherwise by a measured check: write `viewer-or-check` at the

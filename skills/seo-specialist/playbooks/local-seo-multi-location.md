@@ -3,7 +3,8 @@
 Trigger: a client with three or more real locations, a franchise or
 branch network, a clinic group with several sites, or a service
 business adding cities. Inputs: `client-brief`, `access-checklist`
-(Business Profile and Search Console access), the location master list,
+(Business Profile and Search Console exports), the location master
+list,
 `keyword-map`. Output: a location data sheet, a location-page template
 in a `seo-change-set`, a monthly per-location section in the
 `ranking-report`. Read [local SEO](local-seo.md) first; this file adds
@@ -81,7 +82,7 @@ keywords to a profile name. [S14041]
 ## Step 5: reviews at scale
 
 1. Per-location goals: volume, recency, rating, reply time. Set the
-   goal from the weakest nearby competitor, not an industry average.
+   goal from the leader in the local pack, not an industry average.
 2. One consistent, honest ask after the real visit (SMS or WhatsApp
    link, QR code at the desk); same ask for everyone; no gating, no
    incentives: Google removes reviews paid for in cash or kind, and any

@@ -107,6 +107,12 @@
   }
  ],
  "exempt": [
+  {
+   "dir": "tools/lib",
+   "file": "second-read.mjs",
+   "export": "choiceOf",
+   "why": "reads the seat's own choice of road from its answer; no options"
+  },
   {"dir": "tools/lib", "file": "card-pick.mjs", "export": "shownCheck",
     "why": ["says whether one picture passed its check or is a filed draft; ",
      "a gate, no option set"]},

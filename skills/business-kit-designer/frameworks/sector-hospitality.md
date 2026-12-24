@@ -61,8 +61,8 @@ QR the client owns.
 ## When the standard move is wrong
 
 A venue with poor photography should not lead with the place. Ask the client
-for better pictures, or make generated ones with a disclosure record,
-before layout; a weak first spread costs the
+for better pictures of the real place, or lead with something else; a
+generated picture never stands for their rooms; a weak first spread costs the
 meeting.
 
 Guidance for marketers, not legal advice; check the primary source and note the

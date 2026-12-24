@@ -51,8 +51,12 @@ inside `creative_features_spec` with `enroll_status` set to `OPT_IN` or
 `OPT_OUT` [S135]; the old "standard enhancements" bundle cannot be
 specified in newer API versions [unverified].
 
-Turn each off, and check the live ad afterwards, in these cases
-[judgment]:
+Always off: translations, text generation, background generation and
+music. We add no language, picture or sound a Meta model makes (5bf,
+4zm).
+
+Turn each of the others off, and check the live ad afterwards, in
+these cases [judgment]:
 
 - Regulated claims (clinic, finance, property): text improvements,
   text generation, translations. Reason: wording changes a claim a person

@@ -136,7 +136,8 @@ Playbooks, one per job (every prompt is built through the
   [People and consent](playbooks/people-and-consent.md): a person appears.
 - Prompts: [picture](playbooks/picture-prompt.md),
   [film from a still](playbooks/film-from-a-still.md),
-  [film from words](playbooks/film-from-words.md),
+  [film from words](playbooks/film-from-words.md) (the words of the
+  prompt only; a first picture always),
   [speech to camera](playbooks/speech-to-camera.md),
   [design a shot](playbooks/design-a-shot.md),
   [settings and cost](playbooks/settings-and-cost.md).

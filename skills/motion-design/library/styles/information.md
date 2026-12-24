@@ -45,8 +45,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   [judgment]
 - Recognised by: a calm tilted or flat map, a route that draws, a pin
   per stop, the camera travelling with it. [S50003]
-- Build: `geo-route` over a licensed map picture, its source named in
-  the credits; label only places the client names. [judgment]
+- Build: `geo-route` over the client's own map picture; label only places the
+  client names. [judgment]
 - Timing: camera eases long, 30 to 45 frames between stops; each pin
   lands as its name is said. [judgment]
 - Faults: a place in the wrong spot; a label over the pin. [judgment]

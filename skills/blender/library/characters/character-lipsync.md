@@ -1,5 +1,9 @@
 # Characters: lip sync to an ElevenLabs voice
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3 manual
 and the ElevenLabs pack; read again in full 2026-12-14, with the README
 (S728, S19012) re-read and matching (WAV or Ogg input, `pocketSphinx` the
@@ -168,8 +172,8 @@ follow
 
 ## Rights and disclosure
 
-- The voice must be one the client may use; cloning a real
-  person's voice needs that person's consent
+- The voice must be one the client may use; no real person's voice is
+  cloned
   ([terms-and-rights.md](../../../elevenlabs/terms-and-rights.md)).
 - The character is invented; a synthetic voice on a synthetic
   character is disclosed where the platform or the client requires

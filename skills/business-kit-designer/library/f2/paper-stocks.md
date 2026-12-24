@@ -36,7 +36,7 @@ sheet override every figure here; the figures are the questions to ask.
   pages. Above 170 a stitched booklet gets stiff at the fold.
 - Cover and light board, 200 to 270 gsm: brochure covers, flyers that
   stand up, certificates (uncoated) [judgment].
-- Card, 300 to 400 gsm (350 by default): business cards, tags,
+- Card, 300 to 400 gsm (350 is a common start): business cards, tags,
   vouchers. Under 300 a card feels thin; over 400 will not feed on many digital
   presses [judgment]; ask the press maximum before specifying.
 - Board and duplex: two layers glued, 600 gsm and up, for thick cards;

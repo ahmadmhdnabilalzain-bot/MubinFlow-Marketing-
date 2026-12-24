@@ -124,8 +124,7 @@ fits and why the near alternatives do not (4gx).
 - **Why not Blender's own sound baking**: the bake-sound operator is a
   graph-editor operator and needs a window context; a headless job
   keys arrays computed beforehand [judgment].
-- The sound (a licensed track; no generated music in a client piece
-  until the agency plan is in place) comes from
+- The sound (a licensed track; no generated music in a client piece) comes from
   `../elevenlabs/music-craft.md`; mix and loudness in FFmpeg.
 - **Trap**: sound drift: the video frame rate and audio sample rate
   must be set once; do not retime afterwards.

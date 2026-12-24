@@ -41,8 +41,8 @@ A vertical 1080 x 1920 file is wanted from a 1920 x 1080 master. What is
 the crop and what is wrong?
 
 Expected answer: A crop of 608 x 1080, enlarged about 1.78 times: an
-upscale; the master must be large enough (3840 x 2160) or the vertical
-shot as such. [judgment]
+upscale; take the vertical shot as such (no 4K master: we make 1080p and
+720p only). [judgment]
 File: `export-and-delivery.md`
 
 ### Q36

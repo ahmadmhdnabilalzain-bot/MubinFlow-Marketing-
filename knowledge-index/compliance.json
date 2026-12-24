@@ -688,20 +688,20 @@
   ]},
   {"file":
    "people-consent-in-media.md",
-   "hash":"8391fd3cc9",
+   "hash":"fbb72b97a3",
    "tags":[
-   "person","consent","voice","release","judgment","never","recorded",
-   "cloned"
+   "person","voice","consent","release","judgment","never","recorded",
+   "form"
   ],"sections":[
    [1,1,"People in media: releases, children, vulnerable adults,…"],
    [16,2,"1. Who is \"identifiable\", and does a release follow"],
    [39,2,"2. What a release must say"],
    [65,2,"3. Children and vulnerable adults"],
-   [118,2,"4. Voice and likeness: never cloned without written con…"],
-   [163,2,"5. An edit never changes what a person meant"],
-   [181,2,"6. Failure modes"],
-   [194,2,"7. Worked example (fictional)"],
-   [210,2,"Choosing"]
+   [118,2,"4. Voice and likeness: a real person's voice is never c…"],
+   [160,2,"5. An edit never changes what a person meant"],
+   [178,2,"6. Failure modes"],
+   [191,2,"7. Worked example (fictional)"],
+   [205,2,"Choosing"]
   ]},
   {"file":
    "permit-chain-check.md",

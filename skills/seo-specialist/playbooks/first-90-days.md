@@ -13,9 +13,10 @@ work on a site that cannot be indexed is wasted money.
 
 ## Days 1 to 14: access, baseline, safety
 
-1. Obtain access and tracking verification. Done when Search Console
-   (domain property), analytics, tag manager and CMS are confirmed and
-   the conversion events fire (the client's team sends one test lead).
+1. Get the data and check tracking; we take no login (4rz). Done when
+   the client has sent its Search Console and analytics exports in the
+   chat (or said it has none) and the client's team has sent one test
+   lead that fired the conversion event.
 2. Agree in writing what counts as a qualified lead (for example, for
    Tharwa: a company with at least AED 3 million turnover that booked a
    discovery call) and which analytics event records it; no reporting
@@ -185,6 +186,6 @@ A crawl that lists 140 issues is not a plan. Reduce it in four steps.
    client sees it was weighed. Typical keep for a small service site:
    phone as text with click to call, title and heading on the main
    pages, one page per service, speed on the main page if poor, and
-   profile categories and hours (including the Friday closure).
+   profile categories and hours (Friday hours as the client gives them).
 
 Say what you did not fix and why. The 135 left are a backlog, not a debt.

@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10 (engine note read the same day).
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: brand films, testimonials, interviews and event films shot
 on a camera. Example client: Daleel Home Care, a 60-technician
 maintenance firm; a 90-second testimonial of an annual-contract

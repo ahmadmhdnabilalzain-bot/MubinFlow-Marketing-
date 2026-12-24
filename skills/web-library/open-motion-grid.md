@@ -99,7 +99,7 @@ Speed, Phone and Arabic lines are advice for our build.
   each built from a flip of that item, with staggered starts and
   three different eases in, through and out
 - Built with: Motion layout animation, View Transitions
-- Speed: doubles as a preloader once the images are decoded
+- Speed: decode the images early; the page is never held for them
 - Phone: fewer items in the flow
 - Arabic: flow ends at the right edge
 - Use for: portfolio intros, lookbook loads

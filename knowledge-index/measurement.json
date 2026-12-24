@@ -1207,7 +1207,7 @@
   ]},
   {"file":
    "tracking-stack.md",
-   "hash":"19749bf2c6",
+   "hash":"5bc9777f02",
    "tags":[
    "event","conversions","data","google","consent","pixels","tagging",
    "days"
@@ -1216,17 +1216,17 @@
    [13,2,"Map"],
    [27,2,"The stack in one view"],
    [49,2,"Tag manager rules"],
-   [65,2,"Analytics (GA4)"],
-   [85,2,"Ad-platform pixels and their server counterparts"],
-   [102,2,"Enhanced conversions (Google)"],
-   [120,2,"Consent mode (Google)"],
-   [142,2,"Server-side tagging"],
-   [161,2,"Offline conversion import"],
-   [197,2,"Call and chat tracking"],
-   [218,2,"Build order for a new client (days)"],
-   [230,2,"Failure modes"],
-   [244,2,"Choosing"],
-   [258,2,"Traps"]
+   [66,2,"Analytics (GA4)"],
+   [86,2,"Ad-platform pixels and their server counterparts"],
+   [103,2,"Enhanced conversions (Google)"],
+   [121,2,"Consent mode (Google)"],
+   [143,2,"Server-side tagging"],
+   [162,2,"Offline conversion import"],
+   [198,2,"Call and chat tracking"],
+   [219,2,"Build order for a new client (days)"],
+   [231,2,"Failure modes"],
+   [245,2,"Choosing"],
+   [259,2,"Traps"]
   ]},
   {"file":
    "unit-economics.md",
@@ -1249,19 +1249,19 @@
   ]},
   {"file":
    "utm-case-normalisation.md",
-   "hash":"ac80e403a2",
+   "hash":"d2464d7a73",
    "tags":[
-   "source","rows","case","sessions","campaign","cost","facebook",
+   "source","rows","case","facebook","sessions","campaign","cost",
    "judgment"
   ],"sections":[
    [1,1,"UTM case: how mixed case splits rows, and the fix"],
    [10,2,"What GA4 does with case"],
    [33,2,"Normalisation rule"],
-   [47,2,"Check and worked case"]
+   [48,2,"Check and worked case"]
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"d5806733e3",
+   "hash":"bbfef98e9f",
    "tags":[
    "campaign","source","medium","link","name","lists","paid","parameters"
   ],"sections":[
@@ -1271,11 +1271,11 @@
    [39,2,"Agency rules"],
    [62,2,"Controlled values"],
    [131,2,"Examples (fictional clients)"],
-   [197,2,"Platform tagging mechanics"],
-   [245,2,"What breaks reports and how to detect it"],
-   [267,2,"Quality gate"],
-   [275,2,"Choosing"],
-   [287,2,"Traps"]
+   [198,2,"Platform tagging mechanics"],
+   [246,2,"What breaks reports and how to detect it"],
+   [268,2,"Quality gate"],
+   [276,2,"Choosing"],
+   [288,2,"Traps"]
   ]}
  ]},
  {"dir":"library/examples","files":[

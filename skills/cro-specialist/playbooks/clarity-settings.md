@@ -21,7 +21,7 @@ the person who can edit the site, and the question to answer.
   installed by tag manager or the code snippet in the head. Clarity
   is free, with no paid tier to upgrade to [S4201].
 - Default: tag manager, fired after consent; admin role held by the
-  agency lead; only admins change masking [S4202].
+  client, whose team installs it; only admins change masking [S4202].
 - Depart when: a platform blocks head code; use its plugin and say so.
 - Trap: two projects on one site, so the data splits.
 

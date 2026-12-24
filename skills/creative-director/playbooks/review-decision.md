@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 A `copy-deliverable`, `design-deliverable` or `video-brief` is
@@ -135,7 +139,7 @@ the maker can make. "Make it better", "more premium", "pop" and
 
 When the work to judge is a picture or a clip, the judgement is made by
 Claude Opus (`claude-opus-5-6`, the model of `org/runtime.json`), which
-sees pictures and the stills of a film, not by the worker. It cannot
+sees still pictures, never frames of a film, not by the worker. It cannot
 hear: sound is measured by code and heard by the listening tool; no
 step waits for a person's ear. LEDGER 4kc, 4na. Through
 `tools/media-review.mjs`:
@@ -143,16 +147,16 @@ step waits for a person's ear. LEDGER 4kc, 4na. Through
 1. Write the task as a file: what to judge, the business read, the kill
    tests and accept rows, and the order of the files. Do not put your
    own verdict in it.
-2. Run `node tools/media-review.mjs --role creative-director --task
-   task.md --frameworks critique-method.md,idea-evaluation.md --media
-   a.jpg b.jpg --out review.md`.
+2. The step loop runs `tools/media-review.mjs` (you do not run it) with
+   your role, the task file, frameworks and media, to `review.md`.
 3. File the answer verbatim, with the model, tokens and cost the tool
    adds. Add no ranking, score or fix of your own, and do not edit it.
 4. The sign-off or decline in `review-decision` quotes its reasons and
    names the review file. Each reason still names a criterion and a
    change, as above.
 
-A film goes as six stills spread over its length; a still goes whole.
+A film never goes as stills or frames (4ox): send the Gemini watching note
+and the code-measured figures. A still goes whole.
 
 ## Output
 

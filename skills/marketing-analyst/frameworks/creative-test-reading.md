@@ -159,7 +159,7 @@ worse and frequency rises over 7 days; then add ads, not money [G].
 
 **In the order.** The ads run keeps the days' plays when the platform
 gives them, and the weekly record carries an **advisory note** from
-these rules. It never pauses or deletes an ad on its own; the team
+these rules. It never pauses or deletes an ad on its own; the ads agent
 decides, and an ad is paused, never deleted (4uo). With no target cost
 set, the note says the rule waits.
 

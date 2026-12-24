@@ -28,8 +28,8 @@ picture; a riser ends on the reveal frame; accents closer than 3 s give
 a warning. The research note on them says nobody has heard them: our
 agents measure them by code and hear them with the listening tool
 before one reaches a client.
-Use them for interface motion, counters and joins; use a generated or
-licensed effect for anything that must sound physical (a pour, a door).
+Use them for interface motion, counters and joins; use a generated or recorded
+effect for anything that must sound physical (a pour, a door).
 
 ## Meanings and brand packs
 

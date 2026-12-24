@@ -99,7 +99,7 @@ Expected: INP is a field metric over real interactions. Script the
 File: frameworks/website-standard.md Measuring line 7 and 8
 
 ### Q11 (selection)
-A quarter-hour check of a live site every week, and a pre-launch
+A quarter-hour check of our own live site every week, and a pre-launch
 review: which lines and how many runs?
 
 Expected: Weekly: lines 7 and 8, same script and profile. Pre-launch:

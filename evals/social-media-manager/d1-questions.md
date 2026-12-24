@@ -82,8 +82,8 @@ File: playbooks/platform-gbp.md
 What gives a LinkedIn Page the best chance of a long life after an agency
 contract ends?
 
-Expected: Make the client the super admin and give the agency the content
-admin role; never run a shared login to a person's profile.
+Expected: The client stays super admin and we ask for no role: access is by
+the one Connect button; never run a shared login to a person's profile.
 
 File: playbooks/platform-linkedin.md
 

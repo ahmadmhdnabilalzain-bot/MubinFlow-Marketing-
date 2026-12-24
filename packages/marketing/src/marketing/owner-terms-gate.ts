@@ -20,6 +20,9 @@ const test = (k: string, l: string) => rx(k).test(l);
 const SET = prices.items.filter((x) => x.price > 0
   && x.id.startsWith("social-package-"))
   .map((x) => String(x.price).replace(/(?=\d{3}$)/, ",?"));
+/** Whether any price of ours is still to be named (5ca). */
+export const marketingPriceUnset = (): boolean =>
+  (prices.items as { price: number }[]).some((x) => x.price === 0);
 const SET_PRICES = SET.map((x) => Number(x.replace(",?", "")));
 const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
   `\\baed\\s*(?:${SET.join("|")})\\b|\\b(?:${SET.join("|")})`
@@ -84,7 +87,7 @@ export const marketingOwnerTermLines = (text: string): string[] => text
 
 /** Every fault of a text; `ids` limits the terms checked. */
 export function marketingOwnerTermFaults(text: string, ids?: string[],
-  theirs?: readonly string[]): MarketingOwnerTermFault[] {
+  theirs?: readonly string[], mail = false): MarketingOwnerTermFault[] {
   const out: MarketingOwnerTermFault[] = [];
   const hit = (id: string, line: string) => out.push({ id,
     term: TEXT[id] ?? id, line: line.trim() });
@@ -94,7 +97,7 @@ export function marketingOwnerTermFaults(text: string, ids?: string[],
   const known = theirs && theirNumbers(theirs);
   for (const raw of lines) {
     // in an agent's message a sum not the client's own is ours (5ca)
-    const sums = known && judgeSums(raw, known, SET_PRICES);
+    const sums = known && judgeSums(raw, known, SET_PRICES, mail);
     const line = sums && !sums.left ? sums.rest : raw;
     if (sums?.left && !priceFault(line)) hit("4qq/4qy", raw);
     if (waiting && test("COME_BACK", line) && !priceFault(line)) {
@@ -127,9 +130,10 @@ export function marketingOwnerTermClientFaults(text: string, where: string,
     return marketingOwnerTermFaults(t, BRAND_IDS);
   }
   if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
-  // a reply is an agent's own message; mails and briefs are written texts
+  // what the agency writes to a client: a sum there is judged (5ca)
   const f = marketingOwnerTermFaults(text, undefined,
-    kind === "reply" ? theirs : undefined);
+    ["reply", "brief", "mail"].includes(kind) ? theirs : undefined,
+    kind === "mail");
   return POSTS.includes(service) ? f.filter((x) => x.id !== "4gl") : f;
 }
 

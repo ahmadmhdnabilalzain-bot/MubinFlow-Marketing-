@@ -24,7 +24,8 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] The campaigns package only: the profile and its settings were
       checked and set, and the client's aim, post or reel, and
       destination (booking link or WhatsApp from intake) are written.
-- [ ] Two-factor sign-in is on for everyone with ad access.
+- [ ] Two-factor sign-in is on for every account we hold; for the client's
+      own it is advised, never a blocker.
 - [ ] Domain verified, or a reason for skipping is written.
 - [ ] Account spending limit set to the agreed cap itself, no margin
       added; reset date diarised.

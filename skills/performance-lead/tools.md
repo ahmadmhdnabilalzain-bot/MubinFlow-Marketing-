@@ -150,7 +150,7 @@ before building.
   thresholds shown. An alarm says a figure is off, not why. No alarm
   means no rule fired on the rows given, not that the account is well.
 - Tell the client: use the alarm's own client words and the figures;
-  say who is looking and when the answer comes. Never state a cause
+  say that we are looking and when the answer comes. Never state a cause
   the rows do not show, and never say spend was stopped.
 - Does not: pause, cap or change anything. Any stop or budget change
   is a separate decision, released by the client (release level, LEDGER

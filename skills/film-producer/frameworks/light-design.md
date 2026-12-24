@@ -1,5 +1,8 @@
 # Light design
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read to set the key-to-fill ratio, colour temperature, contrast and
 mood of a scene, to plan the light of a filmed shot, and to word light
 for a video model. Lens and movement:

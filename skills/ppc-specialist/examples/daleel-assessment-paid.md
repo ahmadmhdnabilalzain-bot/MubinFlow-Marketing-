@@ -49,8 +49,10 @@
 ## Opportunities
 - O1: Shorten the quote step to name, number and area, and add a WhatsApp
   button, before any spend. Because: F1, F2. Effect: A customer can ask for a
-  job in a few taps instead of a long form. Effort: small. Needs: Edit access to
-  the site; the dispatcher agrees the questions. Can start: needs-client.
+  job in a few taps instead of a long form. Effort: small. Needs: the client's
+  web
+  person to make the change, or a website order; the dispatcher agrees the
+  questions. Can start: needs-client.
 - O2: Open a narrow Search campaign on exact repair and contract queries in Abu
   Dhabi, in English and Arabic. Because: F3, F4. Effect: The firm's advert
   appears on the queries that are jobs, with a page that matches. Effort:

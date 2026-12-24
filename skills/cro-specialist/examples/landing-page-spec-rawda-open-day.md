@@ -188,8 +188,9 @@ Content not allowed on the page, and what stands in its place:
   events checked in both languages.
 - Week 2 (to 29 Jan): release by the client's authorised user; low
   spend; read form starts, errors, load speed; fix defects.
-- Weeks 3 and 4 (to 19 Feb): full spend; daily check of callbacks
-  against the tier promises; places-open count refreshed each morning.
+- Weeks 3 and 4 (to 19 Feb): full spend; the client's team checks
+  callbacks against the tier promises daily and refreshes the places-open
+  count.
 - Ramadan (estimate: about 8 February to 9 March 2027) covers weeks 3
   and 4 and the open day: the signer confirms the event time, and the
   page states it.

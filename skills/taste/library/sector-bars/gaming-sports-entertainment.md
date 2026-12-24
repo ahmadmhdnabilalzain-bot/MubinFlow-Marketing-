@@ -154,8 +154,9 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 
 ## What a small UAE client can have
 
-Kept at every budget: one physical idea, a signature act, a brand loader,
-designed changes, a count or proof, the action in reach, a phone version.
+Kept at every budget: one physical idea, a signature act, a brand opening
+that holds nothing back, designed changes, a count or proof, the action in
+reach, a phone version.
 Made smaller: the number of places and chapters, the models, other players.
 Never dropped to a plain page. [judgment]
 

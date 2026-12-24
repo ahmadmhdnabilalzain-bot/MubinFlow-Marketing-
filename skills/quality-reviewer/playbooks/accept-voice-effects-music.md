@@ -142,8 +142,8 @@ sacred audio route; removal; film editor; blocks release`.
   rewritten script is attempt 2 of the same step, not a new step.
 - A track that is only too loud or too quiet is not refused: level is
   set in the mix. A track that clips is refused.
-- Cloned or likeness voices need consent on file; none on file stops
-  the asset.
+- A cloned or likeness voice of a real person stops the asset, consent
+  or not.
 - Sound with no viewer that can hear: the items are
   `viewer-or-check`; the measures still decide clipping and length.
 
