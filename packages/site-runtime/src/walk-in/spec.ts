@@ -21,6 +21,8 @@ export interface WalkInSpec {
   colours: { ink: string; paper: string; accent: string; slate: string };
   /** The brand's own lettering, a picture; the name is its text. */
   wordmark?: string;
+  /** Said under the screens, as the rule on example figures asks. */
+  note?: string;
   fonts: { weight: number; file: string }[];
   links: { label: string; href: string; kind: LinkKind }[];
   /** The folio model, a glb file. */
@@ -106,6 +108,7 @@ export function parseWalkIn(v: unknown): WalkInSpec {
   return {
     brand: text(o.brand, "brand"), headline: text(o.headline, "headline"),
     lead: text(o.lead, "lead"), model: text(o.model, "model"),
+    ...(o.note === undefined ? {} : { note: text(o.note, "note") }),
     ...(o.wordmark === undefined ? {} :
       { wordmark: text(o.wordmark, "wordmark") }),
     fonts: fontsOf(o.fonts),

@@ -34,6 +34,11 @@ font-size:.92rem}
 text-decoration:none;border:1px solid var(--accent)}
 .wi-links .wi-button{background:var(--accent);color:var(--ink)}
 .wi-outline{border-color:var(--slate)}
+.wi-arrow{width:1.1em;height:.85em;margin-inline-start:.6em}
+[dir=rtl] .wi-arrow{transform:scaleX(-1)}
+.wi-note{color:var(--slate);font-size:.75rem;text-align:center;margin:0}
+.wi-3d .wi-note{position:absolute;left:0;right:0;bottom:2.5vh;
+font-size:max(.75rem,calc(var(--u,.6px)*20))}
 .wi-link{text-underline-offset:.3em}
 .wi-button:hover{filter:brightness(1.12)}
 .wi-outline:hover{border-color:var(--accent)}
@@ -68,8 +73,9 @@ font-weight:400;color:var(--slate);text-shadow:0 1px 2px var(--ink)}
 .wi-3d .wi-leaf.on .wi-name{color:var(--paper)}
 .wi-3d[data-armed] .wi-leaf.on .wi-name::after{content:"  open \203A";
 color:var(--accent);white-space:pre}
-.wi-head,.wi-3d .wi-leaf{transition:opacity .25s}
+.wi-head,.wi-note,.wi-3d .wi-leaf{transition:opacity .25s}
 .wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,
+.wi[data-inside] .wi-note,.wi[data-leaving] .wi-note,
 .wi[data-leaving] .wi-head,.wi[data-leaving] .wi-leaf{opacity:0}
 @media (min-aspect-ratio:9/10){
 .wi-3d{--u:min(100vw / 2576,100svh / 1449)}
@@ -117,7 +123,9 @@ do.</h1>
 and developers with their consultants. Each system covers the work of its
 sector, in English and Arabic.</p>
 <nav class="wi-links" aria-label="Actions"><a class="wi-button"
-href="marketing.html">Start Marketing</a><a class="wi-outline"
+href="marketing.html">Start Marketing<svg class="wi-arrow" viewBox="0 0 16 12"
+aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none"
+stroke="currentColor" stroke-width="1.6"/></svg></a><a class="wi-outline"
 href="contact.html">Book a demo</a><a class="wi-link" href="contact.html">Book
 a walkthrough</a></nav></div></div>
 </header>
@@ -136,7 +144,7 @@ class="wi-dash">-</span> Marketing</a></li>
 tabindex="-1" aria-hidden="true"><img src="screens/projects-project-home.webp"
 alt=""></a><a class="wi-name" href="projects.html">MubinFlow <span
 class="wi-dash">-</span> Projects</a></li>
-</ul></div></section>
+</ul><p class="wi-note">MubinFlow demo: fictional data</p></div></section>
 </main>
 <script>addEventListener("load",function(){
 requestAnimationFrame(function(){setTimeout(function(){

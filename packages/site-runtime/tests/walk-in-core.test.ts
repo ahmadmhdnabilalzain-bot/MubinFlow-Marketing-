@@ -4,6 +4,7 @@ import { arrivalPose, cropOf, mixCrop, projectPoint, targetRect }
   from "../src/walk-in/pose";
 import { createWalk } from "../src/walk-in/walk";
 import { spring } from "../src/walk-in/spring";
+import { pageHtml } from "../src/walk-in/page";
 import { pageFaults } from "../src/walk-in/pages";
 
 const leaf = (id: string) => ({ id, name: `MubinFlow - ${id}`,
@@ -201,5 +202,18 @@ describe("the outer leaves opening on arrival", () => {
   it("holds together after a long stall between frames", () => {
     const s = { x: 1, v: 0 };
     expect(Math.abs(spring(s, 0, 2000))).toBeLessThan(0.05);
+  });
+});
+
+describe("the words on the opening", () => {
+  it("says the screens are a demo where the data says so", () => {
+    const html = pageHtml(parseWalkIn({ ...spec(), note: "Demo data" }));
+    expect(html).toContain('<p class="wi-note">Demo data</p>');
+    expect(pageHtml(parseWalkIn(spec()))).not.toContain("wi-note");
+  });
+  it("draws the main button's arrow, never types it", () => {
+    const html = pageHtml(parseWalkIn({ ...spec(), links: [
+      { label: "Go", href: "go.html", kind: "button" }] }));
+    expect(html).toMatch(/Go<svg class="wi-arrow"[^>]*aria-hidden="true"/);
   });
 });

@@ -59,6 +59,11 @@ font-size:.92rem}
 text-decoration:none;border:1px solid var(--accent)}
 .wi-links .wi-button{background:var(--accent);color:var(--ink)}
 .wi-outline{border-color:var(--slate)}
+.wi-arrow{width:1.1em;height:.85em;margin-inline-start:.6em}
+[dir=rtl] .wi-arrow{transform:scaleX(-1)}
+.wi-note{color:var(--slate);font-size:.75rem;text-align:center;margin:0}
+.wi-3d .wi-note{position:absolute;left:0;right:0;bottom:2.5vh;
+font-size:max(.75rem,calc(var(--u,.6px)*20))}
 .wi-link{text-underline-offset:.3em}
 .wi-button:hover{filter:brightness(1.12)}
 .wi-outline:hover{border-color:var(--accent)}
@@ -91,8 +96,9 @@ font-weight:400;color:var(--slate);text-shadow:0 1px 2px var(--ink)}
 .wi-3d .wi-leaf.on .wi-name{color:var(--paper)}
 .wi-3d[data-armed] .wi-leaf.on .wi-name::after{content:"  open \\203A";
 color:var(--accent);white-space:pre}
-.wi-head,.wi-3d .wi-leaf{transition:opacity .25s}
+.wi-head,.wi-note,.wi-3d .wi-leaf{transition:opacity .25s}
 .wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,
+.wi[data-inside] .wi-note,.wi[data-leaving] .wi-note,
 .wi[data-leaving] .wi-head,.wi[data-leaving] .wi-leaf{opacity:0}
 ${WIDE}
 @media (max-aspect-ratio:9/10){

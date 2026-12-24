@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 import bpy
+import numpy as np
 from mathutils import Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -78,10 +79,28 @@ def adopt(parent, child):
     child.matrix_world = world
 
 
+def soften(image):
+    """A contact shadow only: the catcher's faint overall veil is taken
+    off, and it fades out before the ground's own edges."""
+    w, h = image.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    image.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)
+    x = np.arange(w) / w
+    y = np.arange(h) / h  # rows run up from the picture's foot
+    across = np.clip(np.minimum(x, 1 - x) / 0.12, 0, 1)
+    down = np.clip((0.21 - y) / 0.07, 0, 1) * np.clip(y / 0.05, 0, 1)
+    shade = np.clip((px[..., 3] - 0.08) * 1.5, 0, 0.85)
+    px[..., 3] = shade * across[None, :] * down[:, None]
+    image.pixels.foreach_set(px.ravel())
+    image.update()
+    image.pack()
+
+
 def ground_shadow(image, z, d, size):
     """The ground with its baked shadow, where the folio stands."""
     nx, ny = 48, 32
-    verts = [(-13 + 26 * i / nx, -4 + 9 * j / ny, z)
+    verts = [(-13 + 26 * i / nx, -4 + 18 * j / ny, z)
              for j in range(ny + 1) for i in range(nx + 1)]
     faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1,
               (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i)
@@ -118,6 +137,7 @@ def main(shots, out, samples, width):
     ground.hide_render = False
     seen(solid, False)
     shade = render(os.path.join(tmp, "shadow.png"))
+    soften(shade)
     for i, m in enumerate(made):
         pose = glass[i].matrix_world.copy()
         leaf = empty(f"leaf{i}_pose", pose)

@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
 
-THICK, RIM = 0.34, 0.17
+THICK, RIM = 0.34, 0.25
 
 
 def rounded(w, h, r, seg=10):
@@ -49,22 +49,30 @@ def loft(name, loops, mat):
     bm.free()
     mesh.materials.append(mat)
     mesh.shade_smooth()
-    mesh.set_sharp_from_angle(angle=math.radians(35))
+    mesh.set_sharp_from_angle(angle=math.radians(12))
     return link(name, mesh)
 
 
-def slab(name, w, h, r, front, depth, bevel, mat, rim=None, well=0.0):
-    """A bevelled slab; with `rim`, a framed tray `well` deep."""
+def slab(name, w, h, r, front, depth, bevel, mat, rim=None, well=0.0,
+         edge=None):
+    """A slab with flat chamfers; with `rim`, a flat-faced tray `well`
+    deep. `edge` is what the chamfers are cut in."""
     def ring(i, y):
         return (rounded(w - 2 * i, h - 2 * i, max(r - i, 0.02)), y)
     loops = [ring(bevel * (1 - s), front + depth - bevel * (1 - c))
-             for s, c in arc()]
+             for s, c in arc(3)]
     loops += [ring(bevel * (1 - c), front + bevel * (1 - s))
-              for s, c in arc()]
+              for s, c in arc(3)]
     if rim:
-        loops += [ring(rim - 0.05, front), ring(rim, front + 0.04),
-                  ring(rim + 0.02, front + well)]
-    return loft(name, loops, mat)
+        loops += [ring(rim - 0.02, front), ring(rim, front + 0.02),
+                  ring(rim + 0.003, front + well)]
+    obj = loft(name, loops, mat)
+    if edge:
+        obj.data.materials.append(edge)
+        for face in obj.data.polygons:
+            if -0.9 < face.normal.y < -0.4:
+                face.material_index = 1
+    return obj
 
 
 def project(p, lens_d):
@@ -151,6 +159,19 @@ def cylinder(name, radius, z0, z1, mat):
     return link(name, mesh)
 
 
+def screw(name, mat, dark):
+    """A button screw head with its socket, facing the camera."""
+    def circle(r):
+        return [(r * math.cos(a), r * math.sin(a)) for a in
+                (2 * math.pi * i / 32 for i in range(32))]
+    profile = [(0.05, 0.0), (0.052, -0.01), (0.046, -0.019),
+               (0.034, -0.024), (0.022, -0.022), (0.018, -0.012)]
+    obj = loft(name, [(circle(r), y) for r, y in profile], mat)
+    obj.data.materials.append(dark)
+    obj.data.polygons[-1].material_index = 1  # the floor of the socket
+    return obj
+
+
 def hinge(name, x, z, y, metal, dark):
     """A small plate hinge: two screwed plates and a knuckled barrel."""
     parts = []
@@ -160,13 +181,9 @@ def hinge(name, x, z, y, metal, dark):
         plate.location = (x + side * 0.15, y - 0.04, z)
         parts.append(plate)
         for k in (-0.22, 0.22):
-            head = slab(f"{name}s{side}{k}", 0.1, 0.1, 0.049, 0, 0.022,
-                        0.01, metal)
+            head = screw(f"{name}s{side}{k}", metal, dark)
             head.location = (x + side * 0.15, y - 0.045, z + k)
-            slot = slab(f"{name}t{side}{k}", 0.056, 0.016, 0.007, 0, 0.012,
-                        0.004, dark)
-            slot.location = (x + side * 0.15, y - 0.051, z + k)
-            parts += [head, slot]
+            parts.append(head)
     for k in range(3):
         pin = cylinder(f"{name}k{k}", 0.045, -0.33 + k * 0.224,
                        -0.115 + k * 0.224, metal)

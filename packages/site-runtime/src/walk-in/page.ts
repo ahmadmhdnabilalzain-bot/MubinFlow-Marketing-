@@ -16,9 +16,16 @@ const card = (l: WalkInLeaf, i: number): string =>
   `aria-hidden="true"><img src="${esc(l.screen.file)}" alt=""></a>` +
   `<a class="wi-name" href="${esc(l.page)}">${lettered(l.name)}</a></li>`;
 
+const ARROW = '<svg class="wi-arrow" viewBox="0 0 16 12" ' +
+  'aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" ' +
+  'stroke="currentColor" stroke-width="1.6"/></svg>';
+
 const links = (s: WalkInSpec): string => s.links.map((l) =>
-  `<a class="wi-${l.kind}" href="${esc(l.href)}">${esc(l.label)}</a>`)
-  .join("");
+  `<a class="wi-${l.kind}" href="${esc(l.href)}">${esc(l.label)}` +
+  `${l.kind === "button" ? ARROW : ""}</a>`).join("");
+
+const note = (s: WalkInSpec): string =>
+  s.note === undefined ? "" : `<p class="wi-note">${esc(s.note)}</p>`;
 
 const brand = (s: WalkInSpec): string => s.wordmark ?
   `<img src="${esc(s.wordmark)}" alt="${esc(s.brand)}">` : esc(s.brand);
@@ -38,6 +45,6 @@ document.currentScript.parentElement.classList.add("wi-3d")</script>
 <div class="wi-slot"></div>
 <ul class="wi-leaves" aria-label="Our systems">
 ${s.leaves.map(card).join("\n")}
-</ul></div></section>
+</ul>${note(s)}</div></section>
 </main>`;
 }

@@ -34,8 +34,8 @@ def detail(i, spec, plan, w, h, mats):
 def leaf(i, plan, q, mats, shots):
     """One leaf; returns its parts and its screen with the glass size."""
     spec, w, h = plan["leaves"][i], q[6], q[7]
-    tray = slab(f"tray{i}", w, h, 0.3, -THICK / 2, THICK, 0.028,
-                mats["metal"], rim=RIM, well=0.11)
+    tray = slab(f"tray{i}", w, h, 0.3, -THICK / 2, THICK, 0.022,
+                mats["metal"], rim=RIM, well=0.11, edge=mats["edge"])
     parts = [tray]
     place(tray, q)
     for obj, at in detail(i, spec, plan, w, h, mats):
@@ -76,8 +76,9 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.33, 0.345, 0.37), 0.62),
-            "hinge": material("hinge", (0.45, 0.46, 0.48), 0.55),
+    mats = {"metal": material("metal", (0.1, 0.1, 0.104), 0.5),
+            "edge": material("edge", (0.42, 0.43, 0.45), 0.34),
+            "hinge": material("hinge", (0.24, 0.245, 0.255), 0.48),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
