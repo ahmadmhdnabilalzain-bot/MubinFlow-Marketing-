@@ -30,7 +30,7 @@ function segmentsOf(root) {
   };
 }
 
-const row = () => ({ calls: 0, lost: 0, whole: new Set(), part: new Map(),
+const row = () => ({ calls: 0, lost: 0, weak: new Set(), whole: new Set(), part: new Map(),
   jobs: new Map(), said: new Set(), named: { shown: new Set(),
     unshown: new Set(), false: new Set() }, services: new Map() });
 
@@ -79,6 +79,7 @@ export function recordsByAgent(root, pool) {
     const r = runOf(f, root, pool);
     if (!r) continue;
     const a = note(rows, r.agent, [], r);
+    if (r.weak) a.weak.add(`${r.job}: ${r.weak}`);
     jobRow(a, r.job).work.push(...r.work);
     jobRow(a, r.job).told.push(...r.told);
     tell(a, r.job);
@@ -159,7 +160,9 @@ export function measure(root) {
   });
   const got = new Set(agents.flatMap((a) => [...a.whole,
     ...a.part.map(([f]) => f)]));
-  return { agents, pool: pool.size, reached: got.size,
+  const weaker = roster.flatMap((id) => [...records.get(id)?.weak ?? []]
+    .map((w) => `${id}, ${w}`));
+  return { agents, weaker, pool: pool.size, reached: got.size,
     noSeat: [...pool.keys()].filter((f) => !everServed.has(f)
       && !reach.all.has(f)).sort(),
     never: [...pool.keys()].filter((f) => !got.has(f)).sort() };

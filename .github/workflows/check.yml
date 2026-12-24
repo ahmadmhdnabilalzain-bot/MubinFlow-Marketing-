@@ -92,6 +92,25 @@ jobs:
       - run: npm run pool
       - run: ${{ matrix.command }}
         if: ${{ !cancelled() }}
+  # the search finds by meaning (w-meaning-search): the pinned runtime,
+  # the models by checksum, the index, then the live proof
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/checks-setup
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            lab/private/embeddings
+          key: search-${{ hashFiles('tools/model_pins.py',
+            'knowledge-index/**') }}
+          restore-keys: search-
+      - run: npm run pool
+      - run: npm run search:setup
+      - run: node tools/meaning-proof.mjs
   package-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
