@@ -1,6 +1,7 @@
 // The camera at rest: square on, as the folio was pictured. A wide
 // window sees it whole; a phone sees one leaf and glides to the faced one.
-import { arrivalPose, FORWARD, type Pose, type Rect, type Surface, type Viewport }
+import { arrivalPose, FORWARD,
+  type Pose, type Rect, type Surface, type Viewport }
   from "./pose";
 import type { View } from "./model";
 
