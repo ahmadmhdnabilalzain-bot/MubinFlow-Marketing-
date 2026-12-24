@@ -2,6 +2,7 @@
 // .mjs: the same patterns (owner-terms-table.ts is generated from it by
 // tools/gen-owner-terms.mjs) and the same rules, run where order mail
 // and briefs leave. A parity test holds the two to the same answers.
+import prices from "../../../../org/prices.json";
 import { OWNER_TERM_PATTERNS, OWNER_TERM_TEXTS } from "./owner-terms-table";
 
 export type MarketingOwnerTermFault = {
@@ -13,6 +14,14 @@ const P = Object.fromEntries(Object.entries(OWNER_TERM_PATTERNS)
 const TEXT = Object.fromEntries(OWNER_TERM_TEXTS) as Record<string, string>;
 const rx = (k: string): RegExp => P[k] as RegExp;
 const test = (k: string, l: string) => rx(k).test(l);
+
+// the content packages' set prices, as org/prices.json holds them (5ca)
+const SET = prices.items.filter((x) => x.price > 0
+  && x.id.startsWith("social-package-"))
+  .map((x) => String(x.price).replace(/(?=\d{3}$)/, ",?"));
+const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
+  `\\baed\\s*(?:${SET.join("|")})\\b|\\b(?:${SET.join("|")})`
+  + "\\s*(?:aed|dirhams?)\\b", "gi");
 
 // some match of the pattern has no negation just before it; the words
 // that negated an earlier match do not count again
@@ -41,7 +50,7 @@ function priceFault(l: string): boolean {
   }
   if (!test("TOPIC", l)) return false;
   const rest = test("PACKAGE_WORD", l)
-    ? l.replace(rx("PACKAGE_PRICE"), "") : l;
+    ? l.replace(PACKAGE_PRICE, "") : l;
   return test("COME_BACK", l) || plain(rest, "FIGURE");
 }
 

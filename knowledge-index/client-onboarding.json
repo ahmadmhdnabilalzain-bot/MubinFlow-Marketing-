@@ -608,9 +608,9 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"221090f99c",
+   "hash":"696304561b",
    "tags":[
-   "clients","know","line","never","questions","don't","answer","plain"
+   "clients","know","line","never","price","questions","don't","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
@@ -619,11 +619,11 @@
    [42,2,"\"I don't know\" and wrong answers"],
    [53,2,"A clear request wins"],
    [60,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [78,2,"The plan is what is costed"],
-   [83,2,"Worked"],
-   [90,2,"Failure modes"],
-   [96,2,"Choosing"],
-   [105,2,"Traps"]
+   [80,2,"The plan is what is costed"],
+   [85,2,"Worked"],
+   [92,2,"Failure modes"],
+   [98,2,"Choosing"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -717,10 +717,10 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"1536ce7aa9",
+   "hash":"dbd6c547d3",
    "tags":[
-   "rounds","client","accounts","counts","brief","manager","order",
-   "proposal"
+   "rounds","client","accounts","counts","brief","manager","proposal",
+   "order"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [12,2,"What a senior does, and refuses"],

@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"3f2ef24d2c",
+   "hash":"fde35ddb72",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [39,2,"What to do instead of conceding"],
-   [49,2,"Worked case (fictional)"],
-   [64,2,"How to use the terms in a live exchange"],
-   [75,2,"Advanced method: the written restatement"],
-   [82,2,"Traps"],
-   [90,2,"Choosing"]
+   [40,2,"What to do instead of conceding"],
+   [50,2,"Worked case (fictional)"],
+   [65,2,"How to use the terms in a live exchange"],
+   [76,2,"Advanced method: the written restatement"],
+   [83,2,"Traps"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -2097,10 +2097,10 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"bae6fcb71a",
+   "hash":"a2c2431654",
    "tags":[
-   "never","arabic","question","package","posting","promise","asks",
-   "service"
+   "never","arabic","question","posting","price","promise","asks",
+   "package"
   ],"sections":[
    [1,1,"Briefing: how you behave in the meeting"],
    [11,2,"The person you are"],
@@ -2111,10 +2111,10 @@
    [118,2,"Use what the study found"],
    [128,2,"What the package is: say it right"],
    [169,2,"The price rule"],
-   [191,2,"Limits: say it plainly, offer the nearest thing"],
-   [226,2,"Words the house rules refuse"],
-   [238,2,"Never"],
-   [255,2,"Ending the meeting"]
+   [192,2,"Limits: say it plainly, offer the nearest thing"],
+   [227,2,"Words the house rules refuse"],
+   [239,2,"Never"],
+   [256,2,"Ending the meeting"]
   ]},
   {"file":
    "briefing-first-meeting.md",
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"82ca9a4873",
+   "hash":"ad206b4bdf",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[

@@ -33,7 +33,7 @@ Ingest journal: 424 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | craft | 1494 | 9908 KB |
 | taste | 41 | 131 KB |
 | studies | 966 | 5297 KB |
-| review-bar | 267 | 1445 KB |
+| review-bar | 267 | 1446 KB |
 | order-steps | 36 | 256 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,7 +46,7 @@ Ingest journal: 424 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1792 sources (10640 KB) are common to every service and copied into this one;
-835 (5268 KB) are shared with some services; 203 (1343 KB) are this service's
+835 (5268 KB) are shared with some services; 203 (1344 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356447 | 89112 |
+| stable door prefix (cached) | 356449 | 89112 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads
