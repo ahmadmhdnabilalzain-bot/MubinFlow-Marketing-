@@ -4,7 +4,7 @@
 // one small costed test take. Capability decides only what a model
 // cannot do (fal's schemas, read 2026-12-18): Muse Video 2.0 is 4 to
 // 30 s, 720p, one first picture and no end frame; Happy Wan goes up to
-// 45 s and 1080p. Where nothing forces one, Muse is the default, and
+// 45 s and 1080p. A 1080p ask never picks a model: the export resizes. Where nothing forces one, Muse is the default, and
 // the film maker refuses a person shot, or a switch off the default,
 // that no result backs (social-genfilm-models.mjs). Pictures are chosen
 // by kind in gen-models.ts, not here.
@@ -17,8 +17,8 @@ const SRC: Source = { kind: "page", readOn: "2026-12-18",
 
 /** The rule, as data: each row says when it holds and why. */
 export const VIDEO_RULE = [
-  { model: "happy_wan", when: "a start or end frame, 1080p, or more "
-    + "than 30 seconds", source: SRC },
+  { model: "happy_wan", when: "a start or end frame, or more than 30 "
+    + "seconds", source: SRC },
   { model: "muse_video_2_0", when: "the default where nothing forces "
     + "one; a kept result or test take may name the other", source: SRC },
 ] as const;
@@ -42,14 +42,15 @@ export function chooseVideo(n: VideoNeed): VideoChoice {
   const long = (n.seconds ?? 0) > 30;
   // Muse's schema takes 20 reference pictures, Happy Wan's 50
   const many = n.roles.length > 20;
-  const why = frames ? "a start or end frame" : hd ? "1080p"
+  const why = frames ? "a start or end frame"
     : long ? "more than 30 seconds"
       : many ? "more than 20 references" : null;
   if (why) return { ok: true, model: "happy_wan", source: SRC,
     why: `happy_wan: ${why}, which Muse Video 2.0 cannot do` };
   return { ok: true, model: "muse_video_2_0", source: SRC,
     why: "muse_video_2_0: the default, nothing here needs Happy Wan; "
-      + "a kept result or test take may name the other" };
+      + "a kept result or test take may name the other"
+      + (hd ? "; made at 720p and resized to 1080p at the export" : "") };
 }
 
 export type ShotModels = { ok: true; models: Record<string, string>;
