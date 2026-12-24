@@ -124,9 +124,11 @@
     "1 round"
    ],
    "gap": [
-    "the social order code is briefed, not built"
+    "built on claude/w-settled-code (revisions.ts, social-order-",
+    "rules.ts); not merged here"
    ],
-   "due": "2026-12-28"
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
   },
   {
    "id": "4qs",

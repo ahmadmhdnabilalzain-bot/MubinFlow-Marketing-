@@ -4,6 +4,6 @@
   "either in the list or named under none, within three days of its",
   "date (LEDGER 5bc)."
  ],
- "upTo": "5bc",
- "none": []
+ "upTo": "5bg",
+ "none": ["5bf", "5bg"]
 }
