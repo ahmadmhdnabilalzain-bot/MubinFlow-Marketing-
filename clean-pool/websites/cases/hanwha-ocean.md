@@ -2,8 +2,8 @@
 ## 1. What it is
 https://www.hanwhaocean.com/en/ is the company site of a shipbuilder, for
 buyers, investors and job seekers. Its strongest part is the FPSO page
-(a floating oil production ship). It ends at performance records and a
-footer; no contact form was seen. Seen live on 23 December 2026; written
+(a floating oil production ship). That page ends on the maker's own model
+and a footer; no contact form was seen. Seen live on 23 December 2026; written
 from our own recordings of it.
 ## 2. Why it is the standard
 One idea: one believable 3D vessel on live water carries a whole product
@@ -32,8 +32,12 @@ shows its number and the second of its recording.
 - 7.8 s: sea film; the headline rises line by line.
 - Hero film loops about 85 s: sea, night FPSO, city, ships, submarine.
 - A small film chip inside a sentence grows into a full-screen bow.
+- A "Record Proven" block: a headline beside a ship at sea (walk, 34 to
+  41 s).
 - Tabs show three ship renders, then a hall with all three, blue and dark
   blocks, five photo strips, surf, news cards, dark footer.
+- Showroom entry: a three-way chooser of moving pictures, LNGC, FPSO and
+  Submarine (pages recording, 838 to 851 s; no sheet shows it).
 - FPSO page: rings, a spinner, then the live ship. The camera swings to a
   side view; scroll goes through three chapters, coming closer and then
   to the stern and along the deck.
@@ -45,7 +49,7 @@ shows its number and the second of its recording.
 | Loader | page change | 2 to 15 s, once 46 | fade | study |
 | Headline rise | load | about 0.3 s | from a mask | timed |
 | Film chip grows | scroll | about 8 s of hand | with hand | study |
-| Ship tab change | pointer | about 1.2 s | eases | timed |
+| Ship tab change | pointer | words 0.8 s, ships 1.2 | eases | timed |
 | Tab underline | pointer | about 0.4 s | grows | timed |
 | Photo slideshow | scroll | 0.1 s a picture | hard cuts | study |
 | Camera opening swing | itself | about 1.5 s | soft | study |
