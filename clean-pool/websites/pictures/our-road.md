@@ -37,7 +37,8 @@ It sends only these (`packages/media-gen/src/fal-picture.ts`): [C]
     look-alikes, clean original as image 1.
   - `dense-perception`: depth, normals or segmentation; say the colour code,
     how to treat mirrors, glass and pictures within the picture (name one
-    by box or point where words fail); PNG. We ran depth at 1K once [T: `docs/verification/cap-depth-relight.txt`].
+    by box or point where words fail); PNG. We ran depth at 1K once
+    [T: `docs/verification/cap-depth-relight.txt`].
   - `upsample`: 1 to 14 pictures, no prompt; 8K needs 2K first (print only).
   - `video_url` or `pdf_url` (15 MB): say what to take, and in what form.
 - Every picture carries a SynthID watermark and content credentials. [M]
