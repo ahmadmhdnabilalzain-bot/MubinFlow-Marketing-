@@ -10803,9 +10803,9 @@
    },
    "ledger": {
     "rules-in-force.md": [
-     "Rules in force: the owner's ledger, one line each",
+     "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "75ed97224d81442d",
+     "a54c26b195e833c6",
      "order-steps",
      29092
     ]
