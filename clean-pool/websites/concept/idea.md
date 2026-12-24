@@ -35,14 +35,22 @@ is filed.
    that the eye knows (a hatch, a rail, a sign); the moments (the buyer
    decides to call; work starts; it is handed over; the buyer comes
    back).
-2. Write what THIS buyer is working out as they arrive: the one sum,
-   doubt or wait in their head (T13 gives the hurry).
+2. Write what THIS buyer is working out as they arrive, and take the
+   HARD one: the sum or doubt they cannot settle in their head (a
+   cost that depends on their own case; a date that must be counted
+   back; whether theirs is too large, too many or too late). A sum
+   they can do unaided needs no device.
 3. Cross the two. For each thing ask: could it carry that working-out
    on the page? Write six or more crossings as "<their thing> becomes
    <what the page does> so the buyer can <work it out>". Six, because
    the first two are what anyone would write.
 4. Throw out, and write why:
    - the trade's emblem, on every rival's sign already (C53);
+   - the first one you wrote, and any that only shows their thing or
+     previews it: that is what every reader reaches first. [tried]
+     eight fresh readers, two trades: all four of each trade took the
+     same first device, whatever these pages said;
+   - one that answers an easy sum and leaves the hard one a side line;
    - one that only decorates: take it away and the page works the same;
    - one from no trade in particular (a plain timeline, a map with
      pins, a slider), unless their own object is doing it;
