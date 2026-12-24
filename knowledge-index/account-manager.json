@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"39c3020f73",
+   "hash":"9a505a8f76",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "field-work-and-reshoot-mina-grill.md",
-   "hash":"53d87c89de",
+   "hash":"a2e5af87bf",
    "tags":[
    "photos","price","reshoot","shoots","order","session","words","again"
   ],"sections":[
@@ -734,7 +734,7 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"fac2b78f1d",
+   "hash":"f1449ebc4b",
    "tags":[
    "rules","step","date","client","contract","instructions","give","name"
   ],"sections":[
@@ -742,11 +742,11 @@
    [11,2,"1. End on the next step"],
    [16,2,"2. When the agency itself failed"],
    [35,2,"3. Carrying contract rules into the words you send"],
-   [55,2,"4. When two senior instructions pull apart"],
-   [68,2,"5. Working back from a target"],
-   [77,2,"6. When a rule bars a step"],
-   [90,2,"Choosing"],
-   [102,2,"Traps"]
+   [56,2,"4. When two senior instructions pull apart"],
+   [69,2,"5. Working back from a target"],
+   [78,2,"6. When a rule bars a step"],
+   [91,2,"Choosing"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "shown-document.md",
@@ -1401,23 +1401,23 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"b7223facf0",
+   "hash":"04fee73b5d",
    "tags":[
-   "rounds","brief","feedback","client","client's","counted","items",
-   "done"
+   "rounds","brief","feedback","client","changes","client's","counted",
+   "items"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [17,2,"Steps"],
    [46,2,"Decision points"],
-   [65,2,"A counted round, and what comes after"],
-   [82,2,"Two ideas, one day"],
-   [116,2,"Quality gate"],
-   [121,2,"Output"],
-   [129,2,"Failure modes"],
-   [142,2,"Effort"],
-   [146,2,"Choosing"]
+   [66,2,"A counted round, and what comes after"],
+   [85,2,"Two ideas, one day"],
+   [119,2,"Quality gate"],
+   [124,2,"Output"],
+   [132,2,"Failure modes"],
+   [145,2,"Effort"],
+   [149,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1535,7 +1535,7 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"dd62f4778f",
+   "hash":"34b5f239d9",
    "tags":[
    "lines","client","done","date","shoots","work","piece","reshoot"
   ],"sections":[
@@ -1665,21 +1665,21 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"2a882995af",
+   "hash":"1f5a007b41",
    "tags":[
    "client","rounds","orders","service","asks","done","inquiry","point"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
    [7,2,"The service list the client is offered (LEDGER 4gk, 4gq)"],
-   [15,2,"Inputs"],
-   [19,2,"Steps"],
-   [41,2,"Decision points"],
-   [50,2,"Quality gate"],
-   [54,2,"Output"],
-   [57,2,"Failure modes"],
-   [62,2,"Effort"],
-   [65,2,"Choosing"]
+   [16,2,"Inputs"],
+   [20,2,"Steps"],
+   [42,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [55,2,"Output"],
+   [58,2,"Failure modes"],
+   [63,2,"Effort"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "team-leadership.md",

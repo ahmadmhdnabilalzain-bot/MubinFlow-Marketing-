@@ -617,95 +617,95 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14720745
+   "bytes": 14720715
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11296455
+   "bytes": 11296670
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12957515
+   "bytes": 12957730
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13897214
+   "bytes": 13897429
   },
   "website/craft": {
-   "files": 1743,
-   "bytes": 11349196
+   "files": 1745,
+   "bytes": 11362391
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6252255
+   "bytes": 6253538
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10604186
+   "bytes": 10605534
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6689826
+   "bytes": 6690694
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11200761
+   "bytes": 11202671
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10241244
+   "bytes": 10242519
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 426090
+   "bytes": 427012
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 230855
+   "bytes": 231332
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 374492
+   "bytes": 374987
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 145747
+   "bytes": 146224
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 306804
+   "bytes": 307299
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 257640
+   "bytes": 258135
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289550
+   "bytes": 289782
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5547394
+   "bytes": 5547609
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4613851
+   "bytes": 4614066
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263469
+   "bytes": 263775
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205587
+   "bytes": 205819
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 228482
+   "bytes": 228702
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1321516
+   "bytes": 1321526
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241143
+   "bytes": 241476
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 205351
+   "bytes": 205571
   },
   "website/taste": {
    "files": 95,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "aed3f902f104056f",
+   "19bde8800a328439",
    "rules",
-   281572
+   282968
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "f6204858e15ab07b",
+     "671a5cbcc8da77f4",
      "order-steps",
      29092
     ]
@@ -11504,9 +11504,9 @@
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
      "Second half of the matrix. Rows CD01 to CD09, t...",
-     "fd57e15fb22d14de",
+     "7c2dc2d133e01ad7",
      "rules",
-     9248
+     9263
     ],
     "external-skills.md": [
      "Skills brought in from public sources",
@@ -11525,9 +11525,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "be5fd2304160a224",
+     "601d0aff27c0a274",
      "order-steps",
-     19957
+     20383
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11539,16 +11539,16 @@
     "knowledge-pack.md": [
      "Knowledge pack standard",
      "A knowledge pack is the expertise one agent loa...",
-     "419c90f1b36be4b0",
+     "d42e98a9f90b3849",
      "craft",
-     14501
+     14574
     ],
     "logo-bans.md": [
      "Logo bans: 150 things top brands never do in lo...",
      "The owner's flagship blacklist for logos (LEDGE...",
-     "54d96d54cb8710a7",
+     "937fabce90bd7ec0",
      "rules",
-     19728
+     19841
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",
@@ -11616,121 +11616,121 @@
     "quality-bar.md": [
      "Standard: the quality bar",
      "Version 2, 2026-12-06. It adds to `docs/standar...",
-     "fb831920f08cc5cb",
+     "c9184227945234fb",
      "rules",
-     17163
+     17323
     ],
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
      "Binds the copywriter on every page, article and...",
-     "fa537e81f39e641b",
+     "c8465f88d0206571",
      "rules",
-     2024
+     1950
     ],
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
      "Strict. Every agent that plans, writes, builds,...",
-     "7bb5e00734a46df3",
+     "df9f19515e0e47c0",
      "rules",
-     24915
+     25001
     ],
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "f0aae2a43047af27",
+     "0e818ee159841933",
      "craft",
-     14647
+     14819
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
      "Version 1, 2026-12-11 (round 59). Owner directi...",
-     "4e859f26cc74e281",
+     "9e5992ee4956650a",
      "craft",
-     8894
+     8986
     ],
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
-     "Version 2, 2026-12-11 (audit 49, `docs/assessme...",
-     "81e475a5d38b688a",
+     "Version 2, 2026-12-11 (audit 49).",
+     "f38d1df2b92544ae",
      "craft",
-     24100
+     24210
     ],
     "skill-matrix-arabic-editor.md": [
      "Skill matrix: the Arabic editor",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "0cf26bdac7f0d33a",
+     "87ab4c6308d29248",
      "craft",
-     18000
+     18024
     ],
     "skill-matrix-business-kit-designer.md": [
      "Skill matrix: the business kit designer",
      "Version 2, 2026-12-11 (round 56). Owner directi...",
-     "4827b08d3c85860c",
+     "69b70fe1b8db194a",
      "craft",
-     21995
+     21922
     ],
     "skill-matrix-client-onboarding.md": [
      "Skill matrix: client onboarding",
      "Version 2, 2026-12-11 (round 58 finishing pass:...",
-     "5d5c4cc16dd2e5a1",
+     "be1b7bfcc2cf68d6",
      "craft",
-     14062
+     14041
     ],
     "skill-matrix-colourist.md": [
      "Skill matrix: the colourist",
      "Version 3, 2026-12-11 (round 58 finishing pass;...",
-     "a3d67873ac103f92",
+     "40df41268cb52ca8",
      "craft",
-     22780
+     22836
     ],
     "skill-matrix-community-manager.md": [
      "Skill matrix: the community manager",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "2263edba886539d4",
+     "bc4877871632cbb7",
      "craft",
-     18316
+     18375
     ],
     "skill-matrix-compositor.md": [
      "Skill matrix: the compositor",
      "Version 4, 2026-12-11 (round 59: K16 and K17 ta...",
-     "8b52cb6691ba8ec8",
+     "e9158ec7eaaac5cb",
      "craft",
-     20865
+     20880
     ],
     "skill-matrix-copywriter.md": [
      "Skill matrix: the copywriter",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "15bfb03cf1e7566e",
+     "905acde2806e86d3",
      "craft",
-     21857
+     21707
     ],
     "skill-matrix-costing-analyst.md": [
      "Skill matrix: the costing analyst",
      "Version 2, 2026-12-11 (round 58 finishing pass).",
-     "61cfcb8c93b2de2f",
+     "f4218bb2f62f3a1a",
      "craft",
-     13134
+     13242
     ],
     "skill-matrix-creative-director.md": [
      "Skill matrix: the creative director",
      "Version 2, 2026-12-11 (round 58 finishing pass:...",
-     "1bfe6306be18439e",
+     "86b44b73ccbb315e",
      "craft",
-     12329
+     12371
     ],
     "skill-matrix-crm-email-specialist.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "045a227e03ed385c",
+     "5bd4aee772d7c77c",
      "craft",
-     15728
+     16098
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "12d55ddf7882b27f",
+     "302de6ee81da306a",
      "craft",
-     18549
+     18580
     ],
     "skill-matrix-film-editor.md": [
      "Skill matrix: the film editor",
@@ -11742,65 +11742,65 @@
     "skill-matrix-generation-specialist.md": [
      "Skill matrix: the generation specialist",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "450b83c1434edc29",
+     "d396f15085614bd6",
      "craft",
-     21586
+     21700
     ],
     "skill-matrix-graphic-designer.md": [
      "Skill matrix: the graphic designer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "c73b1d6c2bde83ef",
+     "62fddf740da0a657",
      "craft",
-     19709
+     19857
     ],
     "skill-matrix-gulf-reader.md": [
      "Skill matrix: the Gulf Arabic reader",
      "Version 3, 2026-12-11 (round 58: a Taught in fi...",
-     "546b034e77e28270",
+     "ce830638cf950f1e",
      "craft",
-     13732
+     13953
     ],
     "skill-matrix-logo.md": [
      "Skill matrix: the logo designer",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "3ae1981df403e24a",
+     "15dd121458e24d82",
      "craft",
-     17607
+     17802
     ],
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "922a154a86bd6380",
+     "2cf49214cefd98be",
      "craft",
-     14182
+     14335
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
      "Version 2 (round 58: a Taught in field per row;...",
-     "b6396bbade0a8579",
+     "1ee2e83e050e44eb",
      "craft",
-     22039
+     22214
     ],
     "skill-matrix-marketing-strategist.md": [
      "Skill matrix: the marketing strategist",
      "Version 2, 2026-12-11 (round 58 finishing pass)...",
-     "00bbce4f1e31cff1",
+     "26708916a2dd999c",
      "craft",
-     24615
+     24774
     ],
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
      "Version 2, 2026-12-11 (round 58: a \"Taught in...",
-     "9c9f9105ab58e365",
+     "27a6647de7d6d8e0",
      "craft",
-     14740
+     14732
     ],
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "12042d3165891243",
+     "78852c90fe8b6135",
      "craft",
-     20734
+     20856
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -11951,9 +11951,9 @@
     "SKILL.md": [
      "Account Manager",
      "You are the client's voice inside the agency an...",
-     "abed34d75857852a",
+     "d9773f9e903a3256",
      "craft",
-     14261
+     14267
     ],
     "checklists": {
      "asset-verdicts.md": [
@@ -12073,9 +12073,9 @@
      "field-work-and-reshoot-mina-grill.md": [
       "Example: presenting field work and a reshoot (M...",
       "Advice only: not a service we sell (we sell no...",
-      "621daa1d0fd35a64",
+      "2c16234b66689f89",
       "studies",
-      1502
+      1508
      ],
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
@@ -12222,9 +12222,9 @@
      "senior-method.md": [
       "Senior method: the closing moves",
       "Verified: 2026-12-13",
-      "3e99c435eae84e32",
+      "a14120fef5dbc4c2",
       "craft",
-      4947
+      4962
      ],
      "shown-document.md": [
       "A shown document carries no message",
@@ -12573,9 +12573,9 @@
      "feedback-rounds.md": [
       "Playbook: handle feedback and revision rounds",
       "A client reacts to a deliverable in any form: c...",
-      "cf15e7c9df2b6380",
+      "83cf241170d1b1ef",
       "craft",
-      7609
+      7661
      ],
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
@@ -12629,9 +12629,9 @@
      "present-the-plan-and-field-work.md": [
       "Playbook: present the plan and the field work t...",
       "Advice only: not a service we sell (we sell no...",
-      "a04185919b246e2e",
+      "1003cb9d62558af4",
       "craft",
-      3145
+      3151
      ],
      "preview-clock.md": [
       "Playbook: the preview clock",
@@ -12685,9 +12685,9 @@
      "standalone-service-orders.md": [
       "Playbook: standalone service orders",
       "A client asks for a website, a logo or a compan...",
-      "f4f43096effa6f72",
+      "4fea59aabfdc5ba0",
       "order-steps",
-      3084
+      3135
      ],
      "team-leadership.md": [
       "Playbook: lead and mentor the account team",
@@ -18308,9 +18308,9 @@
      "brief-the-desk.md": [
       "Playbook: brief the desk (roto, clean-up, relight)",
       "Verified: 2026-12-10",
-      "e3b969e9c62737cf",
+      "5fe1e41dad8c051b",
       "craft",
-      9690
+      9696
      ],
      "clean-up-and-remove.md": [
       "Playbook: clean up and remove",
@@ -18876,11 +18876,11 @@
       7428
      ],
      "site-text-we-write.md": [
-      "Framework: we write and rework all site text, i...",
-      "Verified: 2026-12-20 (LEDGER 4rr, 4rs, 4rk, 4rl).",
-      "61d5257b27a072ba",
+      "Framework: we write and rework all site text",
+      "Verified: 2026-12-24 (LEDGER 4rr, 5bf, 4rk, 4rl).",
+      "0de08bf421686143",
       "craft",
-      1942
+      1962
      ],
      "social-search-words.md": [
       "Social search: the words that get found",
@@ -19506,9 +19506,9 @@
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
       "Verified: 2026-12-16",
-      "538bf423a856a32e",
+      "f6068e5f60a9eeb4",
       "order-steps",
-      5666
+      5670
      ]
     },
     "sources.md": [
@@ -19551,9 +19551,9 @@
     "uae.md": [
      "The UAE: what changes for the copywriter",
      "Verified: 2026-12-06",
-     "bfbbc7b76717430e",
+     "24271a31228d5e57",
      "rules",
-     8363
+     8408
     ]
    },
    "costing-analyst": {
@@ -25404,9 +25404,9 @@
     "SKILL.md": [
      "Producer-Director",
      "You plan every media piece the agency makes bef...",
-     "88169ccbe1d7295a",
+     "09717124d960471d",
      "order-steps",
-     13422
+     13440
     ],
     "checklists": {
      "plan-check.md": [
@@ -28598,9 +28598,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "62ad724b9d761146",
+     "d7f61178398a738f",
      "order-steps",
-     14840
+     15045
     ]
    },
    "judge-standards": {
@@ -29399,7 +29399,7 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "f33c78ac6d6c76d5",
+     "16b810dc9b94e6fc",
      "order-steps",
      14750
     ],
@@ -44131,9 +44131,9 @@
     "budgets-and-roles.md": [
      "Budgets and roles",
      "Advice only: shoots are not a service we sell....",
-     "5e65e96cdfb3fe9e",
+     "2bd3ff54fd054c6f",
      "craft",
-     3998
+     4004
     ],
     "camera-movement-and-lenses.md": [
      "Cinematography: camera movement and lenses",
@@ -44145,9 +44145,9 @@
     "captions.md": [
      "Captions and subtitles in Arabic and English",
      "Read when producing captions, translating speec...",
-     "a1bf014a8dde5fb5",
+     "3ae1cfeded19fe20",
      "craft",
-     7840
+     7938
     ],
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
@@ -44159,9 +44159,9 @@
     "capture-sound-and-voice.md": [
      "Capturing sound and directing a voice",
      "Read when briefing a person who records speech...",
-     "10eea0450960dda0",
+     "2cde4299ef2774c2",
      "craft",
-     9588
+     9606
     ],
     "continuity.md": [
      "Continuity: the sheet and the method",
@@ -44194,9 +44194,9 @@
     "format-methods-campaigns.md": [
      "Format methods: products, campaigns, property a...",
      "Read when the brief names a product advertiseme...",
-     "00f025fb3e0c2a93",
+     "220ec892f1675175",
      "craft",
-     10388
+     10423
     ],
     "format-methods-stories.md": [
      "Format methods: stories, people and events",
@@ -44208,9 +44208,9 @@
     "formats-and-trends.md": [
      "Formats and trends",
      "Read when choosing a short-form format for an i...",
-     "2d1df04a659cf331",
+     "a113fb3262b1c8c0",
      "craft",
-     12054
+     12097
     ],
     "framing-composition.md": [
      "Cinematography: framing and composition",
@@ -44243,9 +44243,9 @@
     "music-and-sound.md": [
      "Music and sound",
      "Read when choosing music, voice-over or sound e...",
-     "cdbcf81ecfdc8007",
+     "35363ce1be117674",
      "craft",
-     4883
+     4844
     ],
     "performance-creative.md": [
      "Performance creative: the production side",
@@ -44257,9 +44257,9 @@
     "performance-rights-and-screens.md": [
      "Authorisation, Arabic-first variants and screens",
      "Advice only: creator posts are not sold until t...",
-     "6d251edd3f0bb14e",
+     "825f46c5db39068c",
      "craft",
-     8929
+     8920
     ],
     "permits-and-consent.md": [
      "Permits, consent and drones",
@@ -44306,16 +44306,16 @@
     "programmatic-video.md": [
      "Programmatic video",
      "Read when building videos from code, templates...",
-     "e523a5389bc2ee29",
+     "26f1755c8f652f22",
      "craft",
-     4845
+     4902
     ],
     "quality-checklist.md": [
      "Quality checklist before sign-off",
      "Read before any video or photo set goes to the...",
-     "608a4896f3fab1e8",
+     "fc5300ec04fb8bea",
      "craft",
-     4301
+     4333
     ],
     "repurposing.md": [
      "Repurposing long video into short",
@@ -44541,9 +44541,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design, build and maintain client websites,...",
-     "2ebc67f19c037371",
+     "7353680dfca91991",
      "order-steps",
-     15008
+     15027
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -44570,9 +44570,9 @@
      "design-review.md": [
       "Design review checklist",
       "Run on rendered work only: a hero, a staging pa...",
-      "841a8aff7ead1d62",
+      "840146793b3ca55c",
       "review-bar",
-      5721
+      5726
      ],
      "master-guide-2.md": [
       "Moved",
@@ -44605,9 +44605,9 @@
      "pre-handoff.md": [
       "Pre-handoff checklist",
       "Run before sending a build to the operations-ma...",
-      "5a6e318e8cf9f6be",
+      "cc242554629a0eff",
       "review-bar",
-      8074
+      8079
      ],
      "premium-brand-site.md": [
       "Moved",
@@ -45258,9 +45258,9 @@
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
        "Verified: 2026-12-14. Starter: `templates/image...",
-       "8819286f1dbaf3eb",
+       "01d9fce90f96ff19",
        "studies",
-       7868
+       7859
       ],
       "cap-kinetic.md": [
        "Kinetic type and page transitions",
@@ -45272,9 +45272,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "ca96a23a2ae7c893",
+       "625b40658c8e6905",
        "studies",
-       7936
+       7918
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
@@ -45475,9 +45475,9 @@
       "svg-for-sites.md": [
        "SVG for sites: coordinates, effects, motion, sa...",
        "Use when a page draws a logo, icon set, diagram...",
-       "e75722dcbf6dc89f",
+       "0d28c74922d80b08",
        "studies",
-       8834
+       8825
       ]
      },
      "f4": {
@@ -46653,9 +46653,9 @@
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
       "Map: read the brief and discovery sheet, 24; th...",
-      "f26d4902b5ed6ad0",
+      "1b8f5560d200fc7c",
       "order-steps",
-      12976
+      13011
      ],
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
@@ -46681,14 +46681,14 @@
      "eight-widths.md": [
       "Playbook: render and look at eight widths",
       "and handed on; or any change to layout, type or...",
-      "29cc2f2454aed0a3",
+      "6f493e3e7b894aff",
       "craft",
-      7686
+      7704
      ],
      "first-screen-category-leader.md": [
       "Playbook: the first screen of a category leader",
       "When you need the parts in order, read from \"A...",
-      "411dbbb3ebea45e6",
+      "393b146194a7965c",
       "craft",
       5425
      ],
@@ -46779,9 +46779,9 @@
      "pre-launch-qa.md": [
       "Playbook: pre-launch QA",
       "Verified: 2026-12-06. Vitals targets re-read 20...",
-      "3f870cb8b4dc1500",
+      "2a1706261756739d",
       "craft",
-      8026
+      8038
      ],
      "present-design-decisions.md": [
       "Playbook: present and defend design decisions",
@@ -47242,9 +47242,9 @@
     "uae.md": [
      "UAE specifics for the web developer",
      "Scope: the agency serves the UAE only. A task a...",
-     "6a3df023f049f7a9",
+     "22cd3192a93535c6",
      "craft",
-     9849
+     9885
     ],
     "w2-index.md": [
      "Motion, scroll and transitions: the W2 index",
@@ -47484,16 +47484,16 @@
     "SKILL.md": [
      "Website guide (shared pack)",
      "Verified: 2026-12-16. One home for the owner's...",
-     "ecb6292f0e76f27c",
+     "aca88651dcafc616",
      "order-steps",
-     2509
+     2673
     ],
     "anti-patterns-2.md": [
      "The web never list (part 2: Motion, Copy, Tech,...",
      "Verified: 2026-12-14",
-     "1e59b93c88b704c2",
+     "35aac39b18650014",
      "craft",
-     10499
+     10466
     ],
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
@@ -47512,9 +47512,9 @@
     "master-guide-2.md": [
      "The master guide (part 2: layout, motion, loadi...",
      "Verified: 2026-12-14",
-     "0769441aa3e036d7",
+     "56cb9684b3c3e430",
      "craft",
-     10631
+     10620
     ],
     "master-guide-3.md": [
      "The master guide (part 3: copy, light, wayfindi...",
@@ -47526,23 +47526,37 @@
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",
      "Verified: 2026-12-14",
-     "8caefa264b066418",
+     "b77a62d7e9b48ffa",
      "craft",
      10066
     ],
     "minimum-bar.md": [
      "Minimum bar: beat the showcases",
      "Owner rule (LEDGER 4iq): every site we build be...",
-     "0a6cad873d7e96e3",
+     "4d72eb5b46d08908",
      "craft",
-     5110
+     5274
+    ],
+    "owner-guide-2.md": [
+     "The owner's website guide: all that is in force...",
+     "Verified: 2026-12-24. Continues [part 1](owner-...",
+     "5a69052680eeef9f",
+     "craft",
+     4943
+    ],
+    "owner-guide.md": [
+     "The owner's website guide: all that is in force...",
+     "Verified: 2026-12-24. Every website ask of the...",
+     "60c9b24df932e706",
+     "craft",
+     6785
     ],
     "premium-brand-site.md": [
      "Premium brand site checklist",
      "Run for a brand or agency site that sells a pre...",
-     "0c778805ec2a21ff",
+     "542b82e1a7b4a792",
      "craft",
-     3485
+     3644
     ],
     "sources.md": [
      "Sources",

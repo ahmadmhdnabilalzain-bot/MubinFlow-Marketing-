@@ -17597,7 +17597,7 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Btw the app will be \\\""
+    "\"Btw the app will be \""
    ],
    "applies": [
     "copy"
@@ -27538,7 +27538,7 @@
    },
    "words": [
     "\"once you finish the current running tasks. we should ",
-    "finish website upgrade first. \\\""
+    "finish website upgrade first. \""
    ],
    "applies": [
     "flow"
@@ -29968,6 +29968,58 @@
    ],
    "also": [
     "tools/line-audit.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bh",
+   "source": {
+    "ledger": "5bh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Finish the full audit of the pool, remove conflicts by ",
+    "picking the higher standards specially in visuals. Then ",
+    "start injecting the study of websites we did, double check ",
+    "conflicts again for websites after adding them. Confirm ",
+    "agents are having full access and utilizing the pool ",
+    "perfectly, then start upgrading my website \""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Audit, conflicts, website studies, conflicts again, proof ",
+    "that the agents use the pool, then mubinflow.ae."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bi",
+   "source": {
+    "ledger": "5bi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i am adding one more product to it. I have attached a ",
+    "reference so the agents know everything about the ",
+    "product.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order's own amendment adds the third product to the ",
+    "signed brief; a test fails when a page set of the site ",
+    "leaves it out."
    ],
    "kinds": "all"
   },

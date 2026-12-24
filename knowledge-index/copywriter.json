@@ -313,18 +313,18 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9b4b5b1700",
+   "hash":"48fa8abb33",
    "tags":[
-   "arabic","compliance","copy","dates","pack","word","keeps","offered"
+   "compliance","copy","dates","pack","arabic","word","keeps","language"
   ],"sections":[
    [1,1,"The UAE: what changes for the copywriter"],
    [12,2,"Language"],
-   [50,2,"Calendar and greetings"],
-   [86,2,"National symbols and content that stays out"],
-   [114,2,"Price and offer wording"],
-   [133,2,"Messaging and consent"],
-   [145,2,"Healthcare, tax and other regulated copy"],
-   [156,2,"Buying behaviour that changes the words"]
+   [51,2,"Calendar and greetings"],
+   [87,2,"National symbols and content that stays out"],
+   [115,2,"Price and offer wording"],
+   [134,2,"Messaging and consent"],
+   [146,2,"Healthcare, tax and other regulated copy"],
+   [157,2,"Buying behaviour that changes the words"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -1280,11 +1280,11 @@
   ]},
   {"file":
    "site-text-we-write.md",
-   "hash":"cd71bd6ace",
+   "hash":"a23e82bbe3",
    "tags":[
-   "text","site","pages","write","client","read","arabic","lines"
+   "text","site","write","client","pages","read","lines","order"
   ],"sections":[
-   [1,1,"Framework: we write and rework all site text, in Englis…"],
+   [1,1,"Framework: we write and rework all site text"],
    [9,2,"What it means"],
    [28,2,"Method"],
    [38,2,"Traps"]
@@ -2704,9 +2704,9 @@
   ]},
   {"file":
    "website-order-copy-run.md",
-   "hash":"2fc687701c",
+   "hash":"b76a0c91a5",
    "tags":[
-   "page","arabic","copy","claims","done","every","order","reads"
+   "page","arabic","copy","claims","done","every","reads","deck"
   ],"sections":[
    [1,1,"Playbook: the copy run on a website order"],
    [5,2,"Trigger"],
