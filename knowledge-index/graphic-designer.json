@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d389ff1889",
+   "hash":"cddee59f2c",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -264,19 +264,19 @@
    [39,2,"Adobe Creative Cloud"],
    [60,2,"Image tools on the command line"],
    [82,2,"AI image models"],
-   [98,2,"Ad network specs (reference)"],
-   [104,2,"Script pattern for batch export"],
-   [112,2,"sitelook (the agency's own tool)"],
-   [129,2,"brandkit (the agency's own tool)"],
-   [147,2,"filmfinish, act export-picture (the host's finishing to…"],
-   [169,2,"Round-53 tools: when to use each and how to read it"],
-   [177,3,"Colour ramps and pairs (packages/brand-kit)"],
-   [202,3,"Token capture from a client's site (packages/brand-kit)"],
-   [216,3,"Raster to vector (packages/vectorise)"],
-   [234,3,"Shaped Arabic and kashida in print (packages/business-k…"],
-   [256,3,"Motion templates (packages/motion-html)"],
-   [265,2,"Choosing"],
-   [281,2,"Traps"]
+   [99,2,"Ad network specs (reference)"],
+   [105,2,"Script pattern for batch export"],
+   [113,2,"sitelook (the agency's own tool)"],
+   [130,2,"brandkit (the agency's own tool)"],
+   [148,2,"filmfinish, act export-picture (the host's finishing to…"],
+   [170,2,"Round-53 tools: when to use each and how to read it"],
+   [178,3,"Colour ramps and pairs (packages/brand-kit)"],
+   [203,3,"Token capture from a client's site (packages/brand-kit)"],
+   [217,3,"Raster to vector (packages/vectorise)"],
+   [235,3,"Shaped Arabic and kashida in print (packages/business-k…"],
+   [257,3,"Motion templates (packages/motion-html)"],
+   [266,2,"Choosing"],
+   [282,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -2438,7 +2438,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"5380d65ae8",
+   "hash":"c8f32ea547",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"45166265b5",
+   "hash":"7328206bbb",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[

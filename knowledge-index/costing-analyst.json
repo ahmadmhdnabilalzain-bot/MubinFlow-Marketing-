@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e24a00045",
+   "hash":"c809f2c700",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
@@ -255,10 +255,10 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"84c4dd4817",
+   "hash":"66ac393207",
    "tags":[
-   "periods","films","costed","client","method","lines","three",
-   "carousels"
+   "periods","films","costed","client","method","three","carousels",
+   "count"
   ],"sections":[
    [1,1,"Three periods: Sadaf Fitness, a new branch"],
    [11,2,"1. The mix by period"],
@@ -489,7 +489,7 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"b80491b9c4",
+   "hash":"e2122604dd",
    "tags":[
    "line","sheet","cost","price","rate","package","film","never"
   ],"sections":[
@@ -596,14 +596,14 @@
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"02ec85600a",
+   "hash":"a5a6eb21dd",
    "tags":[
-   "films","line","landscape","priced","second","still","estimate","size"
+   "films","landscape","line","priced","second","size","still","estimate"
   ],"sections":[
    [1,1,"Resolution, 4K and resizes"],
    [6,2,"The rule (owner, LEDGER 4dc, 5ay)"],
-   [13,2,"Best upload size, read 2026-12-11 from the profiles"],
-   [22,2,"What counts as a written request"],
+   [14,2,"Best upload size, read 2026-12-11 from the profiles"],
+   [23,2,"What counts as a reason for 4K"],
    [28,2,"The 4K line"],
    [41,2,"A landscape version of a vertical master"],
    [58,2,"Still pictures"],

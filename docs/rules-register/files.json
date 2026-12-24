@@ -60639,8 +60639,8 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "are 1080p or 720p only, never 4K. A still may be larger ",
-    "when print or ⏎ - Coverage ratios do not apply: an ",
+    "are 1080p or 720p only, never 4K. A still is 2K at most ",
+    "for screens and ⏎ - Coverage ratios do not apply: an ",
     "outpaint is a pass on a made"
    ],
    "check": "review",
@@ -76825,7 +76825,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/paid-ads.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "(conversions never above clicks, clicks never above ",
@@ -76998,7 +76998,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
@@ -77156,12 +77156,12 @@
   },
   {
    "id": "skills/graphic-designer/tools.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (above 2K only when print needs it, ",
-    "upscaled from an"
+    "that could not be measured says so, and is never filled ",
+    "in."
    ],
    "check": "review",
    "reasonKey": "guidance",
