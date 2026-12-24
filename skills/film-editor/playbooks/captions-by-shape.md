@@ -127,7 +127,8 @@ Run: the same Arabic line, "مرحبا بكم في المتجر", burned on a
 
 Rules from the run: set `FontName` to a font with every glyph and
 `fontsdir` to where it lives (a missing font falls back silently);
-render a frame per shape and language and look at it; keep Arabic and
+render each shape and language, check the boxes in code and read the
+watching note (for Arabic, a cropped still of the caption); keep Arabic and
 Latin in separate styles so one style's size or spacing never leaks.
 
 ## Choosing

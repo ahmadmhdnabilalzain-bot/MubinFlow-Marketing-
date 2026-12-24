@@ -41,8 +41,8 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
    a pale square.
 5. Check the patch over time on a locked shot: its frame-to-frame
    difference matches its neighbour within 1 percentage point; more is
-   "boiling". [judgment] Check a still of the patch at 100 per cent for
-   a repeated texture tile.
+   "boiling". [judgment] Measure the patch for a repeated texture tile
+   and ask the watching note.
 6. For a logo on a generated product, ask what the shot must show. A
    real product of the client's (or one it services): the supplied
    artwork is placed over the area and tracked; a blank panel there
@@ -76,8 +76,8 @@ Go by the object, from the cheapest rung up:
 
 ## Quality gate
 
-Patch is invisible at 100 per cent at normal speed and in a frame
-step; no boiling; no repeated tile; grain matches; no truthful mark
+The watching note does not see the patch; no boiling by measure; no repeated
+tile; grain matches; no truthful mark
 removed; a record of what was removed exists.
 
 ## Output

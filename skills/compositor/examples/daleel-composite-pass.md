@@ -26,8 +26,7 @@
   - Held for machine check: frames 152 to 160, a hand crosses the
     panel; the thumb over the panel edge is asked about by time in the
     watching note.
-  - Before: `ref/S3-before-sheet.png` (frames 91, 135, 152, 180).
-  - After: `ref/S3-after-sheet.png` (frames 91, 135, 152, 180).
+  - Before and after: code figures at frames 91, 135, 152, 180.
 - S4 (frames 181 to 240, 2.0 s):
   - Work: removal of a loose cable on the villa wall behind the
     technician. Rung 3, patch from a still plate frame by a planar

@@ -201,7 +201,7 @@ Deepened on `ffmpeg 6.1.1-3ubuntu5`, source `in.mp4` (keyframe every
   encode time, see seeking-and-keyframes.md).
 
 Trap: shipping a copy cut after checking only the duration. Count
-frames and look at the first and last second.
+frames and ask the watching note about the first and last second.
 
 ## Choosing
 

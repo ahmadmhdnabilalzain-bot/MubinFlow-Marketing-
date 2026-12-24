@@ -7,16 +7,16 @@ result is one of: pass, fail, not checked, viewer confirmed, held for
 machine check, automated check, not applicable. A pass needs evidence.
 
 1. A1 Opening. The first two seconds read as a cover, muted and with
-   sound. Evidence: three stills and the muted draft.
+   sound. Evidence: the watching note on the muted draft.
 2. A2 Faults. No fault of the catalogue shows at phone size or at speed in
    any file, and no second holds more than three flashes [S6]. Evidence:
    code measures of every join and the draft's watching note.
 3. A3 Hidden faults. Each fault noted in the `rough-cut` is unseen in the
-   export. Evidence: the frames named in the notes.
+   export. Evidence: the watching note at the times named.
 4. A4 Product. The product is shown as it is: shape, colour, label read
-   against the reference. Evidence: frame ids against the reference.
+   against the reference. Evidence: the watching note, by time.
 5. A5 Lettering. No generated lettering is visible; every word on screen is
-   set type. Evidence: a frame list at every title change.
+   set type. Evidence: the watching note at every title change.
 6. A6 Pace. No stretch without a change over the limit for the length.
    Evidence: shot boundaries and `Rhythm`.
 7. A7 Words and voice. Each on-screen line meets its hold and sits on its
@@ -25,9 +25,10 @@ machine check, automated check, not applicable. A pass needs evidence.
    are measured on the master before the encode and on each export.
    Evidence: strings and numbers ([tools](../tools.md), loudness).
 9. A9 End. One call to action; an end card holds its reading time plus
-   1 s, never under 2 s (price or terms: the longer sum). Evidence: frames.
+   1 s, never under 2 s (price or terms: the longer sum). Evidence:
+   frame counts.
 10. A10 Cover. Read at 120 pixels wide and at the grid crop; no claim on
-    it that the film lacks. Evidence: the shrunk stills.
+    it that the film lacks. Evidence: the cover still we made, shrunk.
 11. A11 Versions. Each version holds the master's claims and no new one.
     Evidence: strings compared.
 12. A12 Provenance. The exported file is read for its Content Credentials

@@ -18,8 +18,8 @@ a second attempt was made); the assets' windows from
 ## Steps
 
 1. Put the takes side by side with `edit_try` op `takes`: the same
-   frames of each, the same measures (sharpness, exposure, shake,
-   loudness) in one row each [S19]. Done when you hold one sheet.
+   measures (sharpness, exposure, shake, loudness) in one row each, with
+   each take's watching note [S19]. Done when you hold one sheet.
 2. Rule 1, meaning: does the take show what the beat needs (the right
    product, the right gesture, no claim the plan does not make)? If
    not, reject it.

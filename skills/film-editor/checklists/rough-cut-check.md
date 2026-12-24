@@ -6,11 +6,12 @@ with its frames.
 
 ## Opening and structure
 1. Frame 0 shows the subject, not a logo, title card or black.
-   Evidence: still of frame 0.
-2. Motion begins by frame 6 of the film. Evidence: frames 0, 3 and 6.
+   Evidence: the watching note.
+2. Motion begins by frame 6 of the film. Evidence: code motion figures.
 3. The hook on screen is at most 6 words, landed by 2 s, and held for its
-   reading time. Evidence: the titles sheet row and its frames.
-4. The cover candidate reads at 120 pixels wide. Evidence: the shrunk still.
+   reading time. Evidence: the titles sheet row and its frame counts.
+4. The cover candidate reads at 120 pixels wide. Evidence: the cover
+   still we made, shrunk.
 5. One turn is named, at 60 to 75 per cent of the length (or the reason
    it is elsewhere is written). Evidence: the `structure` field.
 6. The end holds one call to action; an end card holds its reading time
@@ -25,7 +26,7 @@ with its frames.
 9. Every in is after the settle and every out is before the drift.
    Evidence: the fault-free window per asset in the intake note.
 10. No shot shows a fault from the catalogue at phone size and at speed.
-    Evidence: stills and the draft; faults handled are noted.
+    Evidence: the draft's watching note; faults handled are noted.
 11. Each join has its kind and what it hides in the row. Evidence: rows.
 12. No crop has a pixel ratio below 1.0. Evidence: the crop and the
     source size in the row.

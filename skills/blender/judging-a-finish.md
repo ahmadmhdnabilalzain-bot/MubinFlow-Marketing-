@@ -33,9 +33,8 @@ score is the Quality Reviewer's, never the maker's.
    what was seen in each: product treatment, light, texture,
    movement, people, pace, sound, lettering. Done when the sheet exists
    before any render is paid for.
-2. **After the render**, build a side-by-side of frames of the piece
-   and each reference at the same moments: first frame, product
-   moment, end card.
+2. **After the render**, send the piece to the watching step with each
+   reference, naming the moments: opening, product moment, end card.
 3. **Ask the five questions** of a viewer agent that did not make
    it: product reality; light and texture; movement; sound (answered
    by the listening tool and code, not by eye); finish.
@@ -100,8 +99,8 @@ fails either is fixed, not sent.
 
 ## The report line
 
-For each finding: area, evidence (the input measured or the frame
-pair), fix, and who must confirm (`viewer-or-check` or the agent
+For each finding: area, evidence (the input measured or the time in the
+watching note), fix, and who must confirm (`viewer-or-check` or the agent
 that re-measures). Notes are written for the film editor,
 compositor, colourist or sound designer that must act: one fix per
 note, with the frame number or time.
@@ -132,6 +131,6 @@ Deepened 2026-12-14.
   test frames, a draft); not the full render to find a wrong
   setting.
 - The agent's own judgment of taste: limited to the cheap tells and
-  the area table; the viewer (a Claude agent) decides the look.
+  the area table; the watching note decides the look.
 - Near alternative: a metric pass (the ffmpeg pack's quality
   metrics) for a rendering regression; not for a creative choice.

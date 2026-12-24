@@ -10,7 +10,8 @@ of anything used in the work itself belong to the
 
 ## 1. Analyse a reference in eight passes
 
-Take one reference at a time, a few frames or one still. For each pass,
+Take one reference at a time: a still, or a video's watching note. For
+each pass,
 write one sentence that says what it does and why it works for the
 audience; "I like it" is not an entry.
 
@@ -139,7 +140,7 @@ reach for commercial ads [S76]. So:
 - Competitor ads from the Ad Library: fits a category scan; not a
   proof of performance [S76].
 - A client's own past assets: these are rules, not references.
-- A moodboard that steers: fits a shoot or a design brief; limit it to
+- A moodboard that steers: fits a film or a design brief; limit it to
   one page and say what to take and what to avoid.
 
 ## More traps

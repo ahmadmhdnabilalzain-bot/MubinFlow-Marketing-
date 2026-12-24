@@ -93,8 +93,8 @@ Do it in this order; the sum is forced to land, never fudged.
 May: the animatic, previsualisation, and background extension where
 the real plate is too narrow. Must not: the hero watch shot, a dial,
 an engraving, a real person's likeness. Every use is logged (tool,
-version, date, prompt, seed, edits, signer), inspected at 200 per cent
-and read by the automated readers before the client sees it. See
+version, date, prompt, seed, edits, signer), checked by the watching
+note (a still by the automated readers) before the client sees it. See
 [smart assets](ai-asset-direction.md) for the fault gate: count markers,
 read the hand time, read the Arabic letter by letter.
 
@@ -166,12 +166,12 @@ Claim no award and no ranking before one is announced.
 ## Failure modes
 
 - A table that sums to 1,438 or 1,442. Detect: add it twice.
-- Hands that change time between shots. Detect: read each product
-  frame at 200 per cent.
+- Hands that change time between shots. Detect: ask the watching note
+  for the time shown in each product shot.
 - A discount line smuggled into the end card. Detect: search the
   card for "free", "gift", "offer", "%".
 - Generated dial text that looks right at thumbnail size. Detect:
-  render the dial at 200 per cent and read each letter.
+  ask the watching note to read the dial letter by letter.
 
 ## Choosing
 

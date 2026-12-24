@@ -120,5 +120,5 @@ One key rarely fits the inside and the rim of a subject. Split them.
   clean matte; generate a new plate or choose another one
   (`playbooks/when-not-to-composite.md`).
 - Does not fit: a screen that is crumpled or lit unevenly beyond 1
-  stop. Fix the lighting, or accept a model route.
+  stop. Generate a new plate, or accept a model route.
 - The guidance is the profession's practice, not a standard.

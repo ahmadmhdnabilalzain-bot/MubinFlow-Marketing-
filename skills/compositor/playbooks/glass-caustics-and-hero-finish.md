@@ -95,8 +95,8 @@ product to meet it:
   the plate's light is allowed. The cap stays within delta E 2000 of
   3 of the brand sheet (here a copper cap, CIELAB 58, 22, 40) after the light is
   divided out [S32].
-- The label is compared character for character at 100 per cent on the
-  first, middle and last frames; Arabic and Latin both.
+- The label is compared character for character by the watching note at
+  the start, middle and end; Arabic and Latin both.
 - A swirl in the liquid needs real footage of the real bottle. We book
   no shoot (4so): ask the client for their own footage; without it,
   decline and say so to the Creative Director.
@@ -138,6 +138,6 @@ job ([turntable and 3D jobs](turntable-and-3d-jobs.md)).
 
 8 to 14 hours for one hero shot [judgment]. Held for machine check:
 glass edges, reflections, the cap highlight, the caustic. Before and
-after of the same frames, first, middle, last and worst.
+after code figures at the first, middle, last and worst points.
 
 Worked example: [Nawras Cream jar](../examples/nawras-cream-hero.md).

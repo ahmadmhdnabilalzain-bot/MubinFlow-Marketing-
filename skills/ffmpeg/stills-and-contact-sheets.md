@@ -133,8 +133,9 @@ non-key frame and show grey blocks; seek on re-encoded files.
 
 ## Choosing
 
-- Reviewing a long film for faults: a scene-change sheet plus the
-  detectors; not scrubbing alone.
-- A cover image: hand-picked frame at full size; not `thumbnail`.
+- Reviewing a long film for faults: the detectors and the watching note;
+  no sheet for a Claude seat.
+- A cover image: a still made for the purpose, or the frame at the time
+  the watching note names; not `thumbnail`.
 - A proof for a client: sheet with time stamps at 1 frame per
   scene; not every second.

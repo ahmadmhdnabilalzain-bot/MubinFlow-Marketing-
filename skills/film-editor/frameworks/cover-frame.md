@@ -15,21 +15,21 @@ film is, who it is for and why to press, at about 120 pixels wide.
 
 ## Choose
 
-1. Pull candidate stills from the locked cut with the suite's `stills`
-   mode at 8 to 12 times: frame 0, the hook's peak, the turn, the end.
-   Done when you hold at least six candidates.
+1. Make at least six candidate stills for the purpose (step 4), for the
+   hook's peak, the turn and the end. No frame cut from the video is
+   given to a Claude seat (4ox).
 2. Reject any still with a fault from the catalogue (a hand, an eye
    mid-blink, a half-formed face, lettering) and any still that is
    blurred by motion.
 3. Choose the still with a clear subject, one focal point, eyes or the
    product's hero side, space for the cover words, and colour that
    stands out in a grid of its client's other covers.
-4. A cover may be a frame that is not in the film: a still made for the
-   purpose, passed through the generation plan and the quality reviewer
+4. A cover still made for the purpose is passed through the generation plan and
+   the quality reviewer
    like any asset. Say which in the `video-deliverable`.
 5. Test it small: shrink to 120 pixels wide and to the grid's crop
    (the centre of a 9:16 frame is seen as 3:4 or 4:5 in some grids), then
-   read it with the sound and the title off.
+   read it with the title off.
 
 ## Words on a cover
 

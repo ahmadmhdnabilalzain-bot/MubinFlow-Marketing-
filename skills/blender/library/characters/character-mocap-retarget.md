@@ -17,7 +17,7 @@ not executed. Steps marked [S755] were run with the bpy 5.3.1 module on
 FFmpeg 6.1.1.
 
 Read for: getting believable body motion onto an invented character:
-by hand, from a library, or from a plain video of a performer (open
+by hand, from a library, or from a plain video the client sends (open
 tools only); then cleaning, looping and stitching it. The rig is in
 [character-rigging-skinning.md](character-rigging-skinning.md).
 
@@ -66,8 +66,8 @@ human and long; loop what repeats.
 | Anything with fine hands or faces | Hand polish after capture | Always |
 
 Depart from capture when the character is not humanoid, or the
-performer cannot be filmed full length, in good light, with the
-whole body in frame.
+client has no video showing the whole body, full length and in good
+light.
 
 ## Markerless capture from video (open tools)
 
@@ -92,14 +92,14 @@ whole body in frame.
 - OpenPose is licensed for non-commercial research only [S744]: do
   not use it.
 
-Recording rules [judgment]:
+What the client's video needs; we record nothing [judgment]:
 - Static camera at hip height, full body inside the frame all the
   time, 1080p, 30 or 60 fps, even light, plain clothing that is not
   loose, a plain background, one person.
 - No real person's likeness appears in the film. The performer's
-  motion drives an invented character. Get the performer's written
-  consent to record and to keep or delete the video; keep video out
-  of the repository.
+  motion drives an invented character. Ask the client for the
+  performer's written consent to this use and to keeping or deleting the
+  video; keep video out of the repository.
 
 ## From landmarks to a clean action
 

@@ -27,7 +27,7 @@ or fails on evidence.
 9. `composite-pass`: each shot has before and after by reference, the same
    in, out and length as the lock list. Evidence: frame counts.
 10. `composite-pass`: edges, shadows and grain look like their neighbours
-    at full size. Evidence: stills.
+    at full size. Evidence: the watching note and code figures.
 11. No pass moved picture. Evidence: total frames equal the lock.
 
 ## After taking in

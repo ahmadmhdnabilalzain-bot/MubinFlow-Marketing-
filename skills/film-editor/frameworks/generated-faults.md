@@ -136,7 +136,7 @@ When a client or reviewer disputes a fault (a flicker, a melt, a drift),
 prove it with automated evidence only, in this order:
 
 1. The join or frame numbers, at the film's own rate.
-2. Stills at the frame before, on and after.
+2. What the watching note reports at that time.
 3. The measured number from the suite's probe (`edit_look`), with the
    file named.
 4. The video note for those frames, with the frame ids.

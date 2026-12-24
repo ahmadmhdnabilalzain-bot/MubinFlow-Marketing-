@@ -55,7 +55,8 @@ or route the shot elsewhere instead.
    serve the main subject; if the shot fails, key or mask in a
    separate pass outside the engine and bring the result in as a
    picture or film layer. Say so in the job note.
-2. **Shaky footage**: ask for a re-take or a locked shot; else
+2. **Shaky footage**: ask the client for a steadier file, or generate a
+   locked shot; else
    stabilise in a separate Blender job (tracking-and-stabilisation.md)
    and import the stabilised clip as the source.
 3. **Noisy footage**: denoise in a separate pass (compositor Denoise

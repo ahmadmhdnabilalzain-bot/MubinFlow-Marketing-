@@ -91,7 +91,7 @@ Deepened 2026-12-14.
   the Blender sequencer or FFmpeg; not a full 3D scene for a talking
   head.
 - A punch-in beyond 110% on a 1080p vertical: ask the client for a larger
-  re-take; not a bigger zoom, which softens.
+  file if they have one; not a bigger zoom, which softens.
 - A loop for replay: plan the end to match the first frame; not a
   fade, which breaks the loop.
 - Trend sound: client's licence first (compliance); not a track

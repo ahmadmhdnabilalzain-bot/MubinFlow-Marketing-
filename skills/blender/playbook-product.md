@@ -34,10 +34,10 @@ the client's own photographs, never built by script (`LEDGER.md` 5bd).
    artwork, brand colours. The product is shown as it is
    ([compliance](../compliance/SKILL.md)). Done when each material has
    a reference.
-2. **Choose the route per shot**: filmed (real product, real
-   steam, real pour), built (packshots, turns, impossible angles) or
-   both; a hero pack in 3D is faster to iterate, a pour is easier to
-   film. [judgment]
+2. **Choose the route per shot**: the client's own footage (real
+   product, real steam, real pour), built in 3D (packshots, turns,
+   impossible angles), generated from their photographs, or a mix; a
+   hero pack in 3D is faster to iterate. [judgment]
 3. **Build and render 3D shots** in a separate job; three test frames
    first (render-engines-and-cost.md); brand colour check on the
    label (colour-ocio-aces.md).
@@ -45,7 +45,7 @@ the client's own photographs, never built by script (`LEDGER.md` 5bd).
    each), 1 benefit or use shot, 1 end frame with pack and logo (2 to
    3 s). [judgment]
 5. **Retime**: ramp a pour or a splash from 100% to 40% and back
-   over 12 to 20 frames; film at 60 fps or more for a clean 50%
+   over 12 to 20 frames; use a source at 60 fps or more for a clean 50%
    ([vse-cutting.md](vse-cutting.md)); silent clips only.
 6. **Joins**: `light-leak` for warmth across a change of scene, `luma`
    for a reveal along a light edge, cuts on action elsewhere.
@@ -91,8 +91,8 @@ Master and ratio exports; the job note with route per shot.
 
 - Pack tilts and the label warps: wrong lens or texture mapping.
 - Fake gloss: the same specular highlight on every angle.
-- Steam or splash looks CG when it should be filmed: choose the
-  route again.
+- Steam or splash looks CG: choose the route again (the client's own
+  footage, or a generated shot).
 - Brand colour shifts between shots: two views or two grades.
 
 ## Effort

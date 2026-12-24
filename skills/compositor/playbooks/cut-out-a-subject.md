@@ -33,7 +33,8 @@ destination plate, the framework
 5. Remove the old background's colour from the edge (despill or
    decontaminate) and check skin has not gone grey. [S2]
 6. Put the cut-out on three flat backgrounds (black, mid grey, white)
-   and on the real plate. Done when no halo shows on any of them.
+   and on the real plate. Done when the edge measures show no halo on
+   any of them and the watching note (video) reports none.
 7. Measure with the matte-quality numbers at the first, middle, last
    and hardest frames. A moving shot also gets the flicker series.
 8. Mark what the watching note (video) or blind viewers (still) must
@@ -48,7 +49,7 @@ destination plate, the framework
   matte cannot hold the reflection of the old room; generate
   it on the final background, or on black for a screen blend.
 - The matte shimmers frame to frame: smooth over time, then lengthen
-  the edge feather by 0.5 px; if it persists, hand fix the worst frames.
+  the edge feather by 0.5 px; if it persists, change the plate or shot.
 - Subject near a frame edge: matte must reach the frame edge, not stop
   short of it.
 
@@ -61,14 +62,14 @@ destination plate, the framework
 - Model segmentation: fits a plate with edge contrast and no hair in
   motion; a draft until checked.
 - Hand roto: not a route here; change the shot.
-Near alternative: a new take or the client's own new footage on the
-final background; fits a shiny or
+Near alternative: a new generated take, or a file from the client on
+the final background; fits a shiny or
 transparent product whose old-room reflection no matte removes.
 
 ## Quality gate
 
 Edge numbers pass at the hardest frame; no coloured fringe; no old
-background pixels past the edge at 200 per cent zoom; the result sits
+background pixels past the edge by measure; the result sits
 on the real plate, not only on grey.
 
 ## Output

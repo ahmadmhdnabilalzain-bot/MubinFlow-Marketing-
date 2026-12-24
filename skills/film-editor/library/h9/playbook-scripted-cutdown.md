@@ -20,8 +20,9 @@ platform ([platform handoff](../../../ffmpeg/platform-handoff.md)).
    long one ([scripted editing](scripted-editing.md)); name the audio
    codec every time.
 4. Probe every output against its spec with the script of the FFmpeg pack.
-5. Contact-sheet the first and last frame of each cut-down.
-Hand-in: the CSV, the outputs, the probe report, the sheet.
+5. Send each cut-down to the watching step; ask about its first and last
+   second.
+Hand-in: the CSV, the outputs, the probe report, the watching notes.
 
 ## Quality gate
 

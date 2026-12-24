@@ -3,8 +3,8 @@
 Verified: 2026-12-14
 
 Use before a caption layer or a sidecar file is signed. Each item: pass,
-fail or not checked, with its input. A caption you did not look at in a
-render is `not checked`.
+fail or not checked, with its input. A caption with no watching note or
+cropped Arabic still from a render is `not checked`.
 
 ## Do these first (Arabic)
 

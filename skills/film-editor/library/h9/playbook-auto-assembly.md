@@ -27,7 +27,7 @@ detector and its threshold in the note.
 
 ## Quality gate
 
-- Every boundary in the list was seen on the sheet or the timeline.
+- Every boundary in the list was checked against the watching note.
 - No shot is shorter than the minimum; dissolves are ranges.
 - Total duration of the picks equals the target within one second.
 - The note names the detector, threshold and minimum scene length.
@@ -45,7 +45,8 @@ detector and its threshold in the note.
 Falcon Stone Interiors, a Sharjah fit-out firm, supplies a 20 minute
 walk-through of a villa with 60 clips on one file. The editor ran
 `ContentDetector` with a minimum of 2 s at 25 fps and got 71 scenes; the
-sheet showed 9 false cuts at light flicker, which the editor struck,
+watching note showed 9 false cuts at light flicker, which the editor
+struck,
 leaving 62. A script picked the 12 longest steady shots, 2 to 5 s each,
 for a 45 s film; the first draft ran 44 s. A dissolve between two rooms
 was logged as a range of 25 frames, not as a cut.
