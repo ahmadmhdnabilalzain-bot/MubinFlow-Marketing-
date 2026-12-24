@@ -20,7 +20,8 @@ accounts the Account Manager gives you; the cost of a cleared sound.
    5.5 ([sizing table](set-a-trend.md)): hours for n episodes are
    12 + 5.5 x (n - 1). Take the largest n that fits the hours, then
    cost it: hours times the hourly rate.
-3. **Fixed lines**: each cleared and labelled creator's fee; a sound
+3. **Fixed lines**: each cleared and labelled creator's fee (advice
+   only: we sell no influencer work until talent signs up); a sound
    (a commissioned original or a cleared library track; a borrowed
    viral sound is never a line, it dies with the trend and may not be
    cleared for paid use).
