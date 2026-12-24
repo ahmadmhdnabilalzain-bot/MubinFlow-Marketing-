@@ -203,6 +203,24 @@
     "file": "tools/no-fast-mode.test.mjs",
     "test": "no 4fn:"
    }
+  },
+  {
+   "id": "no-remotion",
+   "no": "5ap",
+   "words": [
+    "Remotion stays out"
+   ],
+   "instead": [
+    "our own title kit and renderer"
+   ],
+   "block": {
+    "file": "packages/site-workspace/src/allowlist.ts",
+    "fn": "checkPackage"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 5ap: Remotion"
+   }
   }
  ]
 }

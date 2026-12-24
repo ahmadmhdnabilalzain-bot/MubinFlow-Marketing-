@@ -19,11 +19,12 @@ import { designRich } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
 import { approvedModels, MODEL_PATH, safeScene, sceneTask }
   from './motion-scene.mjs';
+import { measureRate } from './frame-measure.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
 import { checkEdges, framesOf, packFrames, sceneFor, showsSomething,
-  SIZES }
+  SIZES, thinned }
   from './website-frames.mjs';
 
 const kit = () => import(new URL(
@@ -87,14 +88,26 @@ async function allSets(spec, deps, k) {
   await checkEdges(quick);
   const look = at(`${k.id}-quick-look.mp4`);
   fs.copyFileSync(joined(quick, at('quick'), 0.125), look);
+  const from = Date.now();
   const desk = await set('desk');
+  const deskRender = { frames: desk.length,
+    seconds: Math.round((Date.now() - from) / 1000) };
   const phone = await set('phone');
   await checkEdges([...desk, ...phone]);
   const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
-  return { renderedFrom, quickLook: path.relative(process.cwd(), look),
-    source: joined(desk, at('desk'), 1 / 24),
-    upright: joined(phone, at('phone'), 1 / 10),
-    frames: await packFrames({ desk, phone, source: renderedFrom,
+  const source = joined(desk, at('desk'), 1 / 24);
+  const upright = joined(phone, at('phone'), 1 / 24);
+  for (const film of [source, upright]) {
+    const v = await measureRate('cinematic', film);
+    if (!v.ok) {
+      return { message: `the made film is outside the frame rate: ${v.faults
+        .join('; ')}` };
+    }
+  }
+  return { renderedFrom, deskRender, source, upright,
+    quickLook: path.relative(process.cwd(), look),
+    frames: await packFrames({ desk, phone: thinned(phone, 60),
+      source: renderedFrom,
       out: at(`${k.id}-site.frames.tar`) }) };
 }
 
@@ -160,7 +173,8 @@ function record(ctx, made, started, files) {
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom,
-      quickLook: made.quickLook } : {}),
+      quickLook: made.quickLook,
+      deskRender: made.deskRender } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,

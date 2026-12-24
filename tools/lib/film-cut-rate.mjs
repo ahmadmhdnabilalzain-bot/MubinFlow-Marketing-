@@ -42,3 +42,20 @@ export async function rated({ film, made, files, out, d }) {
   }
   return { holds, frameRate };
 }
+
+/** A restyle is judged at the clip's own rate: it may not come back with
+ * fewer distinct frames than the client's source. */
+export async function keptFrames({ source, out, seconds, d }) {
+  if (!d.distinct) {
+    return { frameRate: { verdict: 'not run', reason: 'no frame count on '
+      + 'this host' } };
+  }
+  const sourceFrames = await d.distinct(source);
+  // the same stretch of both: extra length cannot make up for loss
+  const madeFrames = await d.distinct(out, seconds);
+  if (madeFrames < sourceFrames) {
+    throw new Error(`the restyled clip has ${madeFrames} distinct frames, `
+      + `the client's clip has ${sourceFrames}`);
+  }
+  return { frameRate: { sourceFrames, madeFrames } };
+}

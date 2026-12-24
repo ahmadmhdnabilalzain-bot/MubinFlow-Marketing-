@@ -143,6 +143,24 @@
     "file": "tools/film-cut-rate.test.mjs",
     "test": "a freeze the shot list does not name is refused"
    }
+  },
+  {
+   "id": "films-restyle-lost-frames",
+   "no": "5ai",
+   "words": [
+    "no restyled clip with fewer distinct frames than the source"
+   ],
+   "instead": [
+    "make it again"
+   ],
+   "block": {
+    "file": "tools/lib/film-cut-rate.mjs",
+    "fn": "keptFrames"
+   },
+   "attempt": {
+    "file": "tools/film-cut-rate.test.mjs",
+    "test": "the restyle road refuses a result that lost frames"
+   }
   }
  ]
 }
