@@ -22490,11 +22490,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/assisted-login.test.ts",
-    "packages/domain-connect/tests/assisted-run.test.ts",
-    "packages/domain-connect/tests/assisted-path.test.ts",
-    "packages/domain-connect/tests/assisted-mock.test.ts",
-    "apps/web/tests/help-assisted.test.ts"
+    "apps/web/tests/help-assisted.test.ts",
+    "tools/no-client-password.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29829,7 +29826,8 @@
     "tools/site-bar-check.test.mjs",
     "tools/rich-media-record.test.mjs",
     "tools/site-optimise.test.mjs",
-    "tools/order-wiring.test.mjs"
+    "tools/order-wiring.test.mjs",
+    "tools/sector-bar.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

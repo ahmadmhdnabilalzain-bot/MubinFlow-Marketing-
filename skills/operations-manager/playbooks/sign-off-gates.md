@@ -20,10 +20,8 @@ checks by number, required fixes, who fixes them, resubmission date.
   first, as the gate below.
 - Signing off is an agent's decision and needs no person. It is not a
   release. The client releases the page to the public (a live site
-  changes: release level, LEDGER 4a); a maintenance mandate, a standing
-  release the client signs once, covers the web developer's tier-one
-  fixes inside its limits. Anything outside the mandate goes to the
-  client's release.
+  changes: release level, LEDGER 4a). After delivery we hold no access
+  to a client's site, so its own people make every change to it.
 
 ## project-plan
 

@@ -1,19 +1,19 @@
-skills/elevenlabs/music-api.md	170	d7ee6b1ff502	-	0	Calls the music endpoint, plans chunks and reads limits
+skills/elevenlabs/music-api.md	170	d7ee6b1ff502	867401888488	1	Calls the music endpoint, plans chunks and reads limits
 skills/elevenlabs/music-craft.md	119	473acec92ccd	-	0	Briefs a track and judges it before use
 skills/elevenlabs/normalisation-and-pronunciation.md	147	7f6d523b8cf9	d45876e78781	1	Fixes numbers and names so speech reads them right
 skills/elevenlabs/pricing-and-quotas.md	111	88e74a7f1bed	9b69229647e2	1	Costs a voice or music job from list prices
 skills/elevenlabs/prompting-and-audio-tags.md	137	60f1d7d81763	4f68d19b65b8	2	Writes scripts and tags to direct the voice
 skills/elevenlabs/recipes.md	115	30916ac03300	7a30ddeb20f9	3	Picks the route and checks for each audio piece
 skills/elevenlabs/sound-effects.md	112	d71d331941b4	c4cb0302a41d	2	Prompts and checks effects and ambience loops
-skills/elevenlabs/sources.md	571	2eb80adfc908	-	0	Lists the dated vendor pages behind the pack
+skills/elevenlabs/sources.md	571	2eb80adfc908	d20c1bf5bb02	0	Lists the dated vendor pages behind the pack
 skills/elevenlabs/speech-request.md	130	a6b06452a166	b7f670a8e378	2	Builds a speech call and splits long scripts
 skills/elevenlabs/studio-and-agents.md	92	c26245f7a8a7	0c36fc5c31c8	2	Says when Studio or voice agents would be used
 skills/elevenlabs/terms-and-rights.md	150	937bd96a3c2b	-	0	Holds consent, rights and music plan limits
 skills/elevenlabs/transcription-and-alignment.md	112	0da886781279	ce364b11179d	1	Checks generated words and times captions
-skills/elevenlabs/voice-design.md	93	ba1b381a9711	b3edd26c1e89	1	Describes and saves a new designed voice
+skills/elevenlabs/voice-design.md	93	ba1b381a9711	8bdd9251d081	2	Describes and saves a new designed voice
 skills/elevenlabs/voice-job-router.md	96	c55efbd8297f	-	0	Chooses isolation, voice change or dubbing for a recording
 skills/elevenlabs/voice-settings.md	102	b55d6455600f	d144981443e8	2	Sets and corrects voice settings from a named cause
-skills/elevenlabs/voices.md	102	88b708335342	93d40f6d399e	2	Chooses a voice and keeps clone consent
+skills/elevenlabs/voices.md	102	88b708335342	4eb535b06a7d	3	Chooses a voice and keeps clone consent
 skills/elevenlabs/worked-examples.md	140	23b76634aab7	-	0	Shows three complete voice jobs with costs and checks
 skills/external/_blender-bridge/SKILL.md	117	17e0d978db1e	a6477e27a682	1	Fits the Blender skills to our jobs and rules
 skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	blender-animation: record source, licence and file hashes
@@ -115,7 +115,7 @@ skills/ffmpeg/judging-an-ffmpeg-output.md	130	3fb8660f3ac2	-	0	measure, hold jud
 skills/ffmpeg/overlays-and-logos.md	153	5c5b4b71793a	-	0	scale logo, place inside safe area, fade it
 skills/ffmpeg/pixel-formats-profiles-faststart.md	130	756a8df7ba84	-	0	deliver yuv420p with faststart; thicker red type
 skills/ffmpeg/platform-handoff.md	134	14bb6aac6ae8	-	0	one 2 s closed GOP file per destination
-skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	90881e405466	1	matrix per placement, encode from master, spec check
+skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	90881e405466	0	matrix per placement, encode from master, spec check
 skills/ffmpeg/playbook-archive-master.md	135	022b88567b31	-	0	FFV1 or ProRes archive, hashes, checksum, sidecars
 skills/ffmpeg/playbook-bilingual-captioned-master.md	133	67a477cb362f	-	0	soft tracks plus burned versions, Arabic gate
 skills/ffmpeg/playbook-generated-assembly.md	129	ea079c5e44f9	-	0	probe, detect, normalise, join generated clips
@@ -137,7 +137,7 @@ skills/ffmpeg/troubleshooting.md	118	a626778aef6a	a7b2275a8d09	1	read first erro
 skills/film-editor/checklists/rights-scope-check.md	59	6091df365679	aae9c373b12c	1	record what each rights row permits before cutting
 skills/film-editor/examples/daleel-rough-cut.md	88	7a5fe2b5bfd9	e255e865eb37	11	worked rough cut: shots, beats, length, rhythm, hand-offs
 skills/film-editor/SKILL.md	250	bea8d551e319	-	0	cut every film, lock at signature, deliver versions
-skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	fd26f0bb124f	1	check Arabic and English caption timing and shaping
+skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	fd26f0bb124f	0	check Arabic and English caption timing and shaping
 skills/film-editor/checklists/final-film-audit.md	59	2eb51314cc71	-	0	audit delivered files with evidence before review
 skills/film-editor/checklists/passes-and-lock-check.md	47	207b44bbba6f	-	0	take in passes against the locked frame list
 skills/film-editor/checklists/rough-cut-check.md	67	f8e527faf4b4	-	0	pass rough cut on evidence before Director

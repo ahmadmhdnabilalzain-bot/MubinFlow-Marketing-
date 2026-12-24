@@ -8,8 +8,8 @@ import { allowedModels, faults, loadPending, loadRecords }
 
 /** Why a paid make with this model is refused, or null. */
 export function guideRefusal(model, { today = new Date(),
-  records = loadRecords(), pending = loadPending() } = {}) {
-  const models = allowedModels();
+  records = loadRecords(), pending = loadPending(),
+  models = allowedModels() } = {}) {
   const asked = models.find((m) => m.id === model);
   if (!asked) return null;
   const why = (m) => faults({ today, models: [m], records, pending });
@@ -29,4 +29,5 @@ let standIn = false;
 export const standInRecords = (on) => { standIn = on; };
 
 /** The door's question. */
-export const paidRefusal = (model) => standIn ? null : guideRefusal(model);
+export const paidRefusal = (model, o) =>
+  standIn ? null : guideRefusal(model, o);

@@ -76,7 +76,9 @@
   {
    "why": "scripted answers for tests",
    "files": [
-    "tools/lib/concept-testkit.mjs"
+    "tools/lib/concept-testkit.mjs",
+    "tools/lib/sector-bar-live-make-testkit.mjs",
+    "tools/lib/sector-bar-seats-testkit.mjs"
    ]
   },
   {
@@ -187,8 +189,7 @@
   {
    "why": "typed fal operations: the loop's render port (a test guards)",
    "files": [
-    "packages/media-gen/src/dialogue-shot.ts",
-    "packages/media-gen/src/dub-relip.ts"
+    "packages/media-gen/src/dialogue-shot.ts"
    ]
   },
   {
@@ -199,6 +200,12 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "builds the symbol's picture request; sends nothing",
+   "files": [
+    "tools/lib/logo-symbol.mjs"
+   ]
+  },
   {
    "why": "reads a client's comments or files; a read",
    "files": [

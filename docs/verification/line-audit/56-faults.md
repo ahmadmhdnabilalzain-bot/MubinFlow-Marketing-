@@ -143,3 +143,7 @@
   line 120. Said: mean 2.0 for hand-off, 2.5 for a pitch.
   Now: mean 2.7 for every piece.
   Why: one pass mark, 90, everywhere (4uc).
+- evals/trend-analyst/questions-bar.md line 59: said: "ScrapeCreators feeds,
+  search and ad-library routes"; now: "public pages and search; ScrapeCreators
+  is held"; why: the exam answer taught a route that is on hold and the pack
+  forbids.

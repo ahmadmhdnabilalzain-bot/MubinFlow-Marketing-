@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // A live run's own budget (set by its caller, MF_RUN_BUDGET_USD or
 // `budgetUsd`) is kept by the gateway for the other vendors: a call that
 // would cross it is refused before it starts. It never refuses a Claude

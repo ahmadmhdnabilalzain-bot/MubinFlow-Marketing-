@@ -68,7 +68,7 @@
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"0380ef7263",
+   "hash":"83c26d81bd",
    "tags":[
    "copy","picture","proof","text","business","piece","scores","brand"
   ],"sections":[
@@ -187,12 +187,12 @@
   ]},
   {"file":
    "standards-ui-component.md",
-   "hash":"b6125d217d",
+   "hash":"b7b83ffd25",
    "tags":[
    "picture","text","business","reference","scores","against","ground",
    "piece"
   ],"sections":[
-   [1,1,"Standards for an ui-component"],
+   [1,1,"Standards for a ui-component"],
    [38,2,"Reference sites"]
   ]}
  ]}

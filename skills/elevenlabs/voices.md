@@ -1,10 +1,17 @@
 # Voices
 
-Verified: 2026-12-10
+Verified: 2026-12-24
 
 A voice is chosen by the automated listening check (`packages/audio-check`,
 captions read-back, reader panel), then recorded as an id. The product's adapter
 takes a voice id; it cannot list, audition or create voices today.
+
+## Default voices end on 2026-12-31
+
+The vendor's Default voices expire on 31 December 2026 and cannot be
+used after it [S17440]. Never name one for a new job: use a Voice
+Library voice (an Infinity voice has an unlimited notice period) or the
+client's own [S17440].
 
 ## Kinds of voice
 

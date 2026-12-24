@@ -25,6 +25,7 @@ import {
   mixForForm, piecesForPackage, readSocialForm, socialFormRecords,
   type SocialForm,
 } from "./social-form";
+import { socialDialect } from "./social-dialect";
 import { requestedLanguages }
   from "../../../tools/lib/social-languages.mjs";
 import { briefFacts, plain, socialRules, type FactsBody }
@@ -118,9 +119,12 @@ export function briefOfBook(h: ProdHost) {
       throw new Error(`order ${o}: the client has not said which `
         + "language they want; ask before any work starts");
     }
+    // a dialect asked for goes to the writer, which holds (5bf)
+    const dialect = await socialDialect(h.ports.store, forms, c, o);
     return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
-        ...(asked ? { languages: asked } : {}) }, o);
+        ...(asked ? { languages: asked } : {}),
+        ...(dialect ? { dialect } : {}) }, o);
   };
 }
 

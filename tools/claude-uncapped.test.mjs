@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4ui: Claude runs with no money cap and no cost ceiling, ever;
 // Google (Gemini) stays capped; spend is metered and a call over its
 // expected cost is flagged. These fail if a Claude call path takes a

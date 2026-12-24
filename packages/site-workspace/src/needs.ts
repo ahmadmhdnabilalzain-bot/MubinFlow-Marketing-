@@ -35,13 +35,18 @@ function slotFiles(root: string): string[] {
   return Object.values(slots).map((s) => `assets/generated/${s.file}`);
 }
 
-/** Every frame of each set in both formats the page may ask for (AVIF,
- * or WebP where AVIF is not supported), and the stills. */
+/** The count file the frame set writes, every frame of each set in both
+ * formats the page may ask for (AVIF, or WebP where AVIF is not
+ * supported), and the stills. */
 function sequenceFiles(root: string): string[] {
+  const counted = text(root, "public/seq/set.json");
+  const counts = (counted ? JSON.parse(counted) : {}) as
+    { desk?: number; phone?: number };
   const sets = text(root, "src/seq.js")
     .matchAll(/['"]?([\w-]+)['"]?:\s*\{\s*n:\s*(\d+)/g);
   const frames = [...sets].flatMap(([, set, n]) =>
-    Array.from({ length: Number(n) }, (_, i) =>
+    Array.from({ length: counts[set === "phone" ? "phone" : "desk"]
+      ?? Number(n) }, (_, i) =>
       `public/seq/${set}/f${String(i).padStart(3, "0")}`)
       .flatMap((f) => [`${f}.avif`, `${f}.webp`]));
   const stills = [...text(root, "src/stills.js")

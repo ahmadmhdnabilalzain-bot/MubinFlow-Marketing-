@@ -110,7 +110,8 @@ describe.each(LANGS)("seo-geo journey (%s)", (lang: Lang) => {
     const at = w.h.time.iso();
     const signed = await w.h.ports.store.replace(client, "intake-chat",
       { ...got.record, status: "handed-over", floor: { ...got.record.floor,
-        site: { value: site.url, at } } }, got.version);
+        site: { value: site.url, at },
+        language: { value: "English and Arabic", at } } }, got.version);
     expect(signed.ok).toBe(true);
     const records = pgRecords(w.db, w.h.time.iso);
     const started = await startSearchFromChat(chatPorts, records, client);
@@ -155,7 +156,8 @@ describe.each(LANGS)("seo-geo after sign-up (%s)", (lang: Lang) => {
     expect((await pay.verify(e.body, "t=1,v1=00", now)).ok).toBe(false);
     const v = await pay.verify(e.body, e.header, now);
     expect(v.ok).toBe(true);
-    const o = newOrder("S-1", "c1", "https://client.example/", true);
+    const o = newOrder("S-1", "c1", "https://client.example/", true, undefined,
+      ["en", "ar"]);
     expect(clientStep(o, "brief").ok).toBe(true);
     // no payment before the read-back is confirmed
     expect(clientStep(o, "payment", "evt").ok).toBe(false);
@@ -186,7 +188,8 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
   const at = (h: number) => new Date(Date.parse(T0) + h * 3_600_000)
     .toISOString();
   const start = async (said: Said[], zips: string[]) => {
-    const o = newOrder("S-2", "c1", "https://client.example/", false);
+    const o = newOrder("S-2", "c1", "https://client.example/", false,
+      undefined, ["en", "ar"]);
     for (const [s, p] of [["brief"], ["readback", "yes"],
       ["payment", "evt"]] as const) clientStep(o, s, p);
     await tick(o, portsOf(said, zips), T0, rules);
@@ -228,7 +231,8 @@ describe("seo-geo client steps (SEO-10 to SEO-13)", () => {
       const said: Said[] = [];
       const zips: string[] = [];
       const m = await mailed(said, zips);
-      const o = newOrder("S-2", m.client, "https://client.example/", false);
+      const o = newOrder("S-2", m.client, "https://client.example/", false,
+        undefined, ["en", "ar"]);
       for (const [s, p] of [["brief"], ["readback", "yes"],
         ["payment", "evt"]] as const) clientStep(o, s, p);
       await m.go(0, () => tick(o, m.ports, T0, rules));

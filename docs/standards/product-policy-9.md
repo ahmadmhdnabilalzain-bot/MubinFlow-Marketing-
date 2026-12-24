@@ -2,57 +2,6 @@
 
 Part 9 of 9.
 
-#### `cost-model`
-Service: agency-only. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: generation-plan, production-plan.
-
-#### `security-questionnaire-answers`
-Service: agency-only. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: not in the product.
-Needs: none.
-
-#### `resource-confirmation`
-Service: agency-only. Cadence: once.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: agency-recommendation, client-brief, access-checklist, onboarding-pack.
-
-#### `ops-review`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: task-log, status-report.
-
-#### `agency-scorecard`
-Service: agency-only. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, ops-review.
-
-#### `account-plan`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: client-report, agency-scorecard, engagement-log (agency-handles-replies).
-
-#### `effectiveness-case`
-Service: agency-only. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: not in the product.
-Needs: measurement-plan, client-report.
-
-#### `email-campaign`
-Service: agency-only. Cadence: per-campaign.
-Client approval: unless-standing, waived by approved-message-flow. Release: yes,
-by client.
-Screen: not in the product.
-Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
-copy-deliverable (email-carries-copy), design-deliverable
-(email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
-
 #### `logo-brief`
 Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by client.

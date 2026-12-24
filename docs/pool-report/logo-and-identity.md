@@ -6,9 +6,11 @@ measured.
 
 ## What was upgraded (from git)
 
-86 commits touched the pool's map, scope, cards or door in the last day:
+89 commits touched the pool's map, scope, cards or door in the last day:
+- Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
 - Refresh generated files
+- Keep the tested social rule; refresh generated files
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -16,21 +18,19 @@ measured.
 - Mend two links of the packs; a worker refreshes the row of what it edits
 - Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
-- Mend the red list: cards, product screens, limits, types, stand-ins
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
+- Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 508 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3599 sources, 19150 KB.
+3600 sources, 19158 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 918 | 6112 KB |
+| craft | 919 | 6120 KB |
 | taste | 141 | 393 KB |
 | studies | 2269 | 11081 KB |
 | review-bar | 208 | 1102 KB |
@@ -45,8 +45,8 @@ Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1794 sources (10644 KB) are common to every service and copied into this one;
-1475 (6945 KB) are shared with some services; 330 (1585 KB) are this service's
+1793 sources (10638 KB) are common to every service and copied into this one;
+1476 (6951 KB) are shared with some services; 331 (1592 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86859 |
-| review | 253 KB | 64674 |
-| plan | 212 KB | 54268 |
-| study | 504 KB | 129071 |
-| all | 208 KB | 53142 |
+| make | 340 KB | 86916 |
+| review | 253 KB | 64696 |
+| plan | 212 KB | 54289 |
+| study | 504 KB | 129092 |
+| all | 208 KB | 53163 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382400 | 95600 |
+| stable door prefix (cached) | 382456 | 95614 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

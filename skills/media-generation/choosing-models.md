@@ -42,11 +42,9 @@ Done when the sheet states route and reason in one line.
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
-- Multi-shot sequence: both film models take several shots in one
-  take (Happy Wan up to 45 s, shot by shot with time ranges). Use one
-  take when one cast and world must hold through it; make separate
-  calls and cut them in the edit when a face or product must be exact
-  in each shot, or a fault would cost the whole take
+- Multi-shot sequence: each shot is its own call, cut in the edit. One
+  call holds several shots only when the shot list plans quick cuts of
+  about 1.5 seconds and a kept result shows the model keeps their order
   (video-from-image.md, sequences).
 - Clip that must follow reference images, video or audio: Muse Video
   2.0 (up to 20 pictures, 5 videos, 5 audio files) or Happy Wan (up to

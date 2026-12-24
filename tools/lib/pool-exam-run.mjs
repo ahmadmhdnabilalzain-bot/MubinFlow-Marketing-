@@ -5,6 +5,7 @@
 // There is no path around the door here. `--dry-run` swaps only the
 // process start (`useSpawn`) and the judge's ask for stand-ins that
 // spend nothing; the door, the gateway and the marks stay real.
+import { standInBar } from "./sector-bar-standin.mjs";
 import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import os from "node:os";
@@ -55,7 +56,8 @@ function fakeClaude(textOf) {
     p.stdin = new Writable({ write(b, _e, cb) { got += b; cb(); },
       final(cb) {
         const msg = JSON.parse(got.trim().split("\n")[0]);
-        const text = textOf(msg.message.content);
+        const text = textOf(msg.message.content)
+          + standInBar(msg.message.content.map((b) => b.text).join('\n'));
         p.stdout.end(`${JSON.stringify({ type: "result", result: text,
           is_error: false, total_cost_usd: 0, session_id: "dry-run",
           usage: {}, modelUsage: { [model]: {} } })}\n`);

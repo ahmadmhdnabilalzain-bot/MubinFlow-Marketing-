@@ -42,23 +42,6 @@ def set_material(ob, mat):
     ob.data.materials.append(mat)
 
 
-def mesh_object(o):
-    me = bpy.data.meshes.new(o["id"])
-    me.from_pydata([tuple(v) for v in o["mesh"]["vertices"]], [],
-                   [tuple(f) for f in o["mesh"]["faces"]])
-    me.update()
-    ob = bpy.data.objects.new(o["id"], me)
-    bpy.context.scene.collection.objects.link(ob)
-    if o["mesh"].get("smooth"):
-        for p in me.polygons:
-            p.use_smooth = True
-    if o["bevelM"] > 0:
-        md = ob.modifiers.new("bevel", "BEVEL")
-        md.width, md.segments, md.limit_method = o["bevelM"], 3, "ANGLE"
-    set_material(ob, make_material(o["id"], o["material"]))
-    return [ob]
-
-
 def import_model(path):
     ext = os.path.splitext(path)[1].lower()
     before = set(bpy.data.objects)
@@ -98,7 +81,7 @@ def model_objects(o):
 def add_objects(job):
     groups = {}
     for o in job["objects"]:
-        obs = mesh_object(o) if o["kind"] == "mesh" else model_objects(o)
+        obs = model_objects(o)
         for ob in obs:
             ob.pass_index = o["index"]
         groups[o["id"]] = obs

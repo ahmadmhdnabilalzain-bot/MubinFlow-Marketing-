@@ -1,0 +1,14 @@
+org/sector-bar.json
+skills/taste/library/sector-bars/any-site.md
+skills/taste/library/sector-bars/automotive-mobility.md
+skills/taste/library/sector-bars/climate-sustainability-non-profit.md
+skills/taste/library/sector-bars/energy-industrial-engineering.md
+skills/taste/library/sector-bars/finance-commodities-web3.md
+skills/taste/library/sector-bars/food-beverage-culinary.md
+skills/taste/library/sector-bars/gaming-sports-entertainment.md
+skills/taste/library/sector-bars/healthcare-biotech-wellness.md
+skills/taste/library/sector-bars/index.md
+skills/taste/library/sector-bars/luxury-fashion-watchmaking.md
+skills/taste/library/sector-bars/museums-culture-education.md
+skills/taste/library/sector-bars/real-estate-architecture-hospitality.md
+skills/taste/library/sector-bars/tech-ai-saas.md

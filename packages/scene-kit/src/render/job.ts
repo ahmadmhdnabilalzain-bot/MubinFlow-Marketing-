@@ -1,6 +1,5 @@
 // Turns a scene spec into the job file the Blender script renders.
-import { bounds, type Bounds, type Mesh } from "./mesh";
-import { buildProduct } from "./product";
+import { bounds, type Bounds } from "./mesh";
 import { expandViews, type Subject } from "./cameras";
 import type { LightSpec, ObjectSpec, PassName, PoseSpec, SceneSpec,
   Transform } from "./spec";
@@ -8,8 +7,6 @@ import { validateScene } from "./validate";
 import { add, len, rad, rv, scale, r6, type V3 } from "./vec";
 
 export type JobObject =
-  | { id: string; index: number; kind: "mesh"; mesh: Mesh; bevelM: number;
-      material: JobMaterial }
   | { id: string; index: number; kind: "model"; path: string;
       scale: number; rotationZDeg: number; offset: V3;
       material: JobMaterial | null };
@@ -65,17 +62,10 @@ function place(vs: V3[], t: Transform | undefined, grounded: boolean):
 function compileObject(o: ObjectSpec, i: number, mb: ModelBounds):
   { job: JobObject; box: Bounds } {
   const grounded = o.grounded ?? true;
-  if (o.product) {
-    const p = buildProduct(o.product);
-    const { vertices } = place(p.mesh.vertices, o.transform, grounded);
-    return { job: { id: o.id, index: i + 1, kind: "mesh",
-      mesh: { ...p.mesh, vertices }, bevelM: p.bevelM,
-      material: material(o) }, box: bounds(vertices) };
-  }
-  const raw = mb[o.model!];
+  const raw = mb[o.model];
   if (!raw) throw new Error(`no bounds for model ${o.model}: inspect first`);
   const { vertices, shift } = place(boxCorners(raw), o.transform, grounded);
-  return { job: { id: o.id, index: i + 1, kind: "model", path: o.model!,
+  return { job: { id: o.id, index: i + 1, kind: "model", path: o.model,
     scale: o.transform?.scale ?? 1,
     rotationZDeg: o.transform?.rotationDeg?.[2] ?? 0, offset: shift,
     material: o.material ? material(o) : null }, box: bounds(vertices) };

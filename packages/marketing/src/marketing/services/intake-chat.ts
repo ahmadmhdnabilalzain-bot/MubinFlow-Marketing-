@@ -91,7 +91,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
     async upload(ref: string, files: { name: string;
-      bytes: Uint8Array }[], words = "") {
+      bytes: Uint8Array }[], words = "",
+    field?: MarketingIntakeUpload["field"]) {
       const card = marketingCardRefusal(words);
       if (card) return card;
       const { client } = marketingChatSplit(ref);
@@ -107,7 +108,8 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const ups: MarketingIntakeUpload[] = [];
       for (const f of files) {
-        const up = await keepFile(d, client, f, at, held.record);
+        const up = await keepFile(d, client, f, at, held.record,
+          field);
         if (!up.ok) return up;
         ups.push(up.upload);
       }
@@ -217,7 +219,7 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
 
 async function keepFile(d: MarketingIntakeChatDeps, client: string,
   f: { name: string; bytes: Uint8Array }, at: string,
-  st: MarketingIntakeChatState) {
+  st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
   const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
   const put = await d.ports.files.put(client, { purpose: "other",
@@ -225,13 +227,17 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
   if (!put.ok) return marketingRefuse("upload-refused", put.message);
   const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
     purpose: "other" }).catch(() => null) : null;
-  // the whole document becomes a fact sheet in the profile (4zq)
-  await d.profile?.file?.(client, { name, bytes: f.bytes, ref: put.ref,
-    text: r?.ok ? r.text : "", order: st.order, service: st.service,
-    product: st.product });
+  // the whole document becomes a fact sheet in the profile (4zq); a
+  // rival's logo is not a fact about the client
+  if (!field) {
+    await d.profile?.file?.(client, { name, bytes: f.bytes, ref: put.ref,
+      text: r?.ok ? r.text : "", order: st.order, service: st.service,
+      product: st.product });
+  }
   const upload: MarketingIntakeUpload = { name, ref: put.ref,
     read: r?.ok === true, at,
-    summary: r?.ok ? summaryOf(r.text) : "" };
+    summary: r?.ok ? summaryOf(r.text) : "",
+    ...(field ? { field } : {}) };
   return marketingOk({ upload });
 }
 

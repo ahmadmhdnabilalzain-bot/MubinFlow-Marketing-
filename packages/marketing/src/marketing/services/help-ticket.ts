@@ -1,8 +1,8 @@
 // The help widget's tickets (LEDGER 4np). "I'm stuck" and "Raise a
 // complaint" each open a ticket on the job with the page, the step
-// and the client's own words, and tell the operator's inbox. A stuck
-// ticket at the hosting step offers the assisted path; a complaint is
-// held for a person, never answered by an agent (LEDGER 4gj).
+// and the client's own words, and tell the operator's inbox. A
+// complaint is held for a person, never answered by an agent
+// (LEDGER 4gj).
 import { marketingCardRefusal } from "./card-words";
 import type {
   MarketingHelpTicket, MarketingTicketKind,
@@ -23,31 +23,12 @@ export type MarketingTicketInput = { kind: MarketingTicketKind;
 type A = Promise<MarketingAnswer<{ ticket: MarketingHelpTicket },
   string>>;
 
-/** The step a stuck ticket at which the assisted path is offered. */
-export const MARKETING_ASSISTED_STEP = "hosting";
 const JOB_PAGE = /^\/client\/job\/(C-\d{4,}-J\d{3,})(?:[/?#]|$)/i;
 
 /** The job a client page belongs to, from its path; none for a page
  * that is no job's. */
 export function marketingJobOfPage(page: string): string | undefined {
   return JOB_PAGE.exec(page)?.[1]?.toUpperCase();
-}
-
-/** Whether a ticket offers the assisted path: a stuck ticket, at the
- * hosting step. The only place that rule is written. */
-export function marketingOffersAssisted(
-  kind: MarketingTicketKind, step: string | undefined,
-): boolean {
-  return kind === "stuck" && step === MARKETING_ASSISTED_STEP;
-}
-
-/** Whether an open ticket of the job's has asked for the assisted
- * path (so the job page shows it as a choice). */
-export function marketingAssistedAsked(
-  tickets: readonly MarketingHelpTicket[],
-): boolean {
-  return tickets.some((t) => t.state === "open"
-    && t.offers === "assisted-path");
 }
 
 /** Opens a ticket on the job and tells the operator. The client's
@@ -67,9 +48,7 @@ export async function marketingRaiseTicket(
     const parsed = Ticket.safeParse({ id, client, kind: i.kind,
       ...(jobNumber ? { jobNumber } : {}), page: i.page,
       ...(step ? { step } : {}), words: i.words, lang: i.lang,
-      at: env.now(), state: "open", heldForPerson: i.kind === "complaint",
-      ...(marketingOffersAssisted(i.kind, step)
-        ? { offers: "assisted-path" as const } : {}) });
+      at: env.now(), state: "open", heldForPerson: i.kind === "complaint" });
     if (!parsed.success) return marketingRefuse("invalid-input",
       parsed.error.issues.map((x) => x.message).join("; "));
     const put = await env.store.create(client, "help-ticket", parsed.data);

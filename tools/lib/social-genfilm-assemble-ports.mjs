@@ -59,15 +59,15 @@ const lengthOf = (file) => Number(spawnSync('ffprobe', ['-v', 'error',
 export function assemblePorts(o = {}) {
   return {
     beats: (file) => readBeats(file),
-    /** The shot made exactly `secs` long: its end is dropped when it is
-     * long, sound padded or cut. A short shot is refused: a frame is
+    /** The shot made exactly `secs` long from `from`: its end is dropped
+     * when it is long, sound padded or cut. A short shot is refused: a frame is
      * never held to fill the time. */
-    async fitShot(file, out, secs) {
+    async fitShot(file, out, secs, from = 0) {
       const has = lengthOf(file);
-      if (!(has >= secs - 1 / FPS)) throw new Error(`the shot is ${has} s, `
-        + `shorter than the ${secs} s asked: its last frame is never held; `
-        + 'make it again at that length');
-      ffmpeg(['-i', file, '-vf', chain(END_709),
+      if (!(has - from >= secs - 1 / FPS)) throw new Error('the shot is '
+        + `${has} s, shorter than the ${from + secs} s asked: its last `
+        + 'frame is never held; make it again at that length');
+      ffmpeg(['-ss', String(from), '-i', file, '-vf', chain(END_709),
         '-af', 'apad=pad_dur=2', '-t', String(secs), '-c:v', 'libx264',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
     },

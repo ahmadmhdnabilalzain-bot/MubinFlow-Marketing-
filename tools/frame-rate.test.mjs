@@ -82,3 +82,35 @@ test('figures and dates', () => {
   assert.match(limitsAge('2027-01-23'), /31 days/);
   assert.equal(judge('film', [], []).ok, false, 'nothing read is a fault');
 });
+
+const frozen = (name) => make(name, src(30, 3), '-vf',
+  'loop=loop=20:size=1:start=45,setpts=N/(30*TB)', '-r', '30');
+
+test('a half-second freeze is not a hold unless one is named', async () => {
+  const file = frozen('freeze.mp4');
+  const v = await measureRate('film', file);
+  assert.match(v.faults.join(), /freeze from 1\.47 s to 2\.17 s/);
+  const named = await measureRate('film', file, [{ from: 1.5, to: 2.2 }]);
+  assert.deepEqual(named.faults, []);
+});
+
+test('a hold named elsewhere does not cover a freeze', async () => {
+  const v = await measureRate('film', frozen('other.mp4'),
+    [{ from: 0, to: 1 }]);
+  assert.match(v.faults.join(), /freeze/);
+});
+
+test('planted: a 30 frame take written at 60', async () => {
+  const file = make('twice.mp4', src(30), '-r', '60');
+  for (const cls of ['animation', 'film']) {
+    const v = await measureRate(cls, file);
+    assert.match(v.faults.join(), /needs 60; repeated/, cls);
+  }
+});
+
+test('movement under 4.5 changes a second is not measured', async () => {
+  const v = await measureRate('film', make('slow.mp4', src(3), '-r', '30'));
+  assert.equal(v.ok, false);
+  assert.match(v.faults.join(), /not measured: .*under 4\.5 changes/);
+  assert.equal(v.movingSpans, 0);
+});

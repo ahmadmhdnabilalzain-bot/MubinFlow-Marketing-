@@ -1,16 +1,18 @@
 // The search and AI-visibility order (LEDGER 4rw, 4re, 4rr, 4qp): brief
 // and read-back, payment first, the audit of the client's site (technical,
 // on-page, local search in the UAE, and visibility in AI answer engines),
-// a change set written by us in English and Arabic, the senior seat's
+// a change set written by us in the client's languages (5bf), the senior seat's
 // approval, a hand-over pack with a guide (we guide, we do not host:
 // 4rz), and a monthly report when it was sold. Every step is the
 // client's or an agent seat's; none waits on a person of ours. The
 // machine is pure over its ports, so a test plants every fault.
+import type { MarketingLang } from "@payroll/contract";
+import { languagesOf } from "../../../tools/lib/social-languages.mjs";
 import {
   deliveryZip, searchLine, searchPreviewLink, show, watchSilence,
 } from "./search-client";
 import {
-  ANSWER_CHECKS_PER_MONTH, figuresOf, noFacts, type ReportFacts,
+  ANSWER_CHECKS_PER_MONTH, figuresText, noFacts, type ReportFacts,
   type SearchPlan,
 } from "./search-report";
 import { themeFiles } from "./search-theme-files";
@@ -24,7 +26,7 @@ import {
 } from "./search-placements";
 import { geoFilesOf, type GeoRead } from "./search-geo";
 import {
-  changeSetOf, packFiles, setProblems, unwritten,
+  changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
 
@@ -65,6 +67,8 @@ export type SearchBrief = { sector: string; areas: string[];
 export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
   brief?: SearchBrief;
+  /** The client's language answer (5bf); absent: nothing is written. */
+  languages?: MarketingLang[];
   done: string[]; paid: boolean; findings: FindingIn[];
   /** Keyword themes and content briefs, made after the audits. */
   themes?: ThemeSet;
@@ -99,8 +103,9 @@ export type SearchOrder = {
 };
 
 export const newOrder = (id: string, client: string, site: string,
-  monthly: boolean, brief?: SearchBrief): SearchOrder => ({ id, client,
-  site, monthly, ...(brief ? { brief } : {}),
+  monthly: boolean, brief?: SearchBrief,
+  languages?: MarketingLang[]): SearchOrder => ({ id, client, site, monthly,
+  ...(brief ? { brief } : {}), ...(languages ? { languages } : {}),
   plan: { answerChecks: ANSWER_CHECKS_PER_MONTH }, done: [], paid: false,
   findings: [], returns: 0, attempts: {}, log: [], reminded: false,
   stage: "first", revised: 0 });
@@ -206,7 +211,8 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     // after a failed page read never adds its findings twice
     const got = await p.audit(s.id, o.site);
     const geo = s.id === "audit-geo" && p.geoRead
-      ? geoFilesOf(await p.geoRead(o.site), o.brief, at) : {};
+      ? geoFilesOf(await p.geoRead(o.site), o.brief, at,
+        o.languages) : {};
     o.findings.push(...got);
     if (Object.keys(geo).length > 0) o.geo = geo;
   } else if (s.id === "themes") {
@@ -221,7 +227,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     const asked = o.request && o.set ? o.set : null;
     o.set = asked && p.revise ? await p.revise(asked, [o.request!])
       : back && p.revise ? await p.revise(back, back.approval!.notes)
-        : changeSetOf(o.site, at, o.findings, o.brief);
+        : changeSetOf(o.site, at, o.findings, o.brief, o.languages);
     delete o.request;
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
@@ -233,10 +239,11 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "handover") {
     const places = await placementsStep(o, p, at);
     if (places) o.placements = places;
-    o.pack = { ...packFiles(o.set as ChangeSet, o.geo),
-      ...placementFiles(places), ...themeFiles(o.themes) };
+    const langs = languagesOf(o);
+    o.pack = inLanguages({ ...packFiles(o.set as ChangeSet, o.geo),
+      ...placementFiles(places), ...themeFiles(o.themes, langs) }, langs);
     await p.store(o, o.pack);
-    const z = deliveryZip(o.pack);
+    const z = deliveryZip(o.pack, langs);
     await p.storeZip?.(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths };
     startWeekly(o, at);
@@ -248,10 +255,11 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     // read once: a retried step never asks the model again (the cap)
     o.facts ??= p.facts ? await p.facts(o) : noFacts();
     const text = await p.report(o);
-    const bar = await p.barLine?.(o, at);
+    const langs = languagesOf(o);
+    // the bar line has English words only until its Arabic is gated
+    const bar = langs.includes("en") ? await p.barLine?.(o, at) : "";
     o.log.push(bar ? `${text}\n\n${bar}` : text);
-    const fig = figuresOf(o.facts);
-    o.log.push(`${fig.en}\n\n${fig.ar}`);
+    o.log.push(figuresText(o.facts, langs));
   }
   return true;
 }

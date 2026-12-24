@@ -3,7 +3,7 @@ name: motion-design
 description: >-
   Shared knowledge pack on motion graphics at senior-designer level,
   rebuilt around judgement: a few motion rules each with its reason,
-  what seventy-six studied campaign pages and websites teach about
+  what eighty-eight studied campaign pages and websites teach about
   movement, how to explore many ideas, build few and choose between
   two candidates, and when to use the product's HTML motion templates
   (logo reveal, kinetic type in English and Arabic, lower third,

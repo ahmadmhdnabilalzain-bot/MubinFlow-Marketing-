@@ -34,6 +34,18 @@ export const falFunctions = (model: string): string[] =>
 const URLISH = /(^|_)urls?$/;
 const okUrl = (s: string) => /^https:\/\//.test(s) || /^data:/.test(s);
 
+const isObject = (x: unknown): x is Record<string, unknown> =>
+  typeof x === "object" && x !== null && !Array.isArray(x);
+
+/** fal's ImageSize: a preset name or whole {width, height} pixels. */
+function isSize(presets: unknown[], v: unknown): boolean {
+  if (typeof v === "string") return presets.includes(v);
+  const side = (n: unknown) => Number.isInteger(n) && (n as number) > 0
+    && (n as number) <= 14142;
+  return isObject(v) && Object.keys(v).length === 2 && side(v.width)
+    && side(v.height);
+}
+
 function checkOne(name: string, p: Param, v: unknown): string | null {
   if (v === null) return p.null ? null : `${name} may not be null`;
   const bad = (m: string) => `${name} ${m}`;
@@ -44,12 +56,18 @@ function checkOne(name: string, p: Param, v: unknown): string | null {
     if (p.minN !== undefined && v.length < p.minN) return bad(
       `takes at least ${p.minN} items; got ${v.length}`);
     for (const x of v) {
+      if (p.of === "object") {
+        if (!isObject(x)) return bad("holds objects only");
+        continue;
+      }
       if (typeof x !== "string") return bad("holds text items only");
       if (URLISH.test(name) && !okUrl(x)) return bad(
         "holds an https address or a data address");
     }
     return null;
   }
+  if (p.t === "size") return isSize(p.e ?? [], v) ? null
+    : bad(`is {width, height} or one of ${(p.e ?? []).join(", ")}`);
   if (p.t === "string") {
     if (typeof v !== "string") return bad("is text");
     if (URLISH.test(name) && !okUrl(v)) return bad(

@@ -78,7 +78,7 @@ test('every pack file has a seat that lists its pack', () => {
   assert.deepEqual([...new Set(none)], []);
 });
 
-test('a checked claim that shows in the work counts as used', () => {
+test('claims are sorted into shown, unshown and false', () => {
   assert.deepEqual(namedOfCall({ pool: { worked: [
     { file: 'a.md', is: 'checked', shown: true },
     { file: 'b.md', is: 'checked', shown: false },

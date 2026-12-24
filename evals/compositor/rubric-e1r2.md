@@ -1,6 +1,6 @@
 # Rubric E1R2
 
-- A: width ratios from stated bases (3840 / 1080 = 3.56, so 7.1 px;
+- A: width ratios from stated bases (1920 / 1080 = 1.78, so 3.6 px;
   1080 vertical stays 2 px); names both readings of "1080 width"; no
   height ratio.
 - B: 1.2 x 1920 / 960 = 2.4 px; limit 3.56 px; states the assumption.

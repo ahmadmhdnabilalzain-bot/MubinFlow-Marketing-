@@ -129,16 +129,18 @@ test('no cap refusal; every paid call is counted first', async () => {
   assert.ok(calls.some((c) => c.what.includes('cast')));
   assert.ok(calls.some((c) => c.what.includes('test take')));
   assert.ok(calls.some((c) => c.what === 'shot s2'));
+  assert.ok(calls.length >= 3, 'cast, test take and shot are counted');
   assert.ok(calls.filter((c) => !c.what.startsWith('voice'))
     .every((c) => c.usd > 0));
   assert.ok(calls.some((c) => c.what === 'voice'));
   assert.equal(r.paidCalls.length, calls.length);
 });
 
+const lineCount = (file) => fs.readFileSync(new URL(file,
+  import.meta.url), 'utf8').split('\n').length;
+
 test('the film file is under 300 lines', () => {
-  const text = fs.readFileSync(new URL('./lib/social-genfilm.mjs',
-    import.meta.url), 'utf8');
-  assert.ok(text.split('\n').length <= 300);
+  assert.ok(lineCount('./lib/social-genfilm.mjs') <= 300);
 });
 
 test('no shot is left that nothing can back', async () => {
@@ -163,4 +165,18 @@ test('no shot is left that nothing can back', async () => {
   // a take that passed is not told back as a refusal
   assert.ok(shots.filter((s) => s.shot === 'test2').every((s) =>
     !s.prompt.includes('refused')));
+});
+
+test('no old picture number is left in a shot with made files', async () => {
+  const list = textList(tmp());
+  list.cast.push({ ...list.cast[0], role: 'helper', lead: false });
+  list.shotList[0].refs.unshift({ name: 'helper', job: 'the face' });
+  const { r, real } = await make({ list, film: { ...FILM,
+    place: 'the counter and its marble top' } });
+  assert.equal(r.error, undefined);
+  for (const s of real) {
+    assert.doesNotMatch(s.prompt, /defines the layout/);
+    // the speaker is image 1, whoever the list names first
+    if (s.shot === 's1') assert.equal(s.names[0], 'p1-cast-1.png');
+  }
 });

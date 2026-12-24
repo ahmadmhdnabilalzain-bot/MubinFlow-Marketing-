@@ -1818,16 +1818,6 @@
 - tier: P
 - supports: one variable, 50 conversions an arm, no budget tests
 
-## S827
-- title: Introducing new verification requirements for certain financial
-  services advertisers (June 2026)
-- publisher: Google Advertising Policies Help
-- url: https://support.google.com/adspolicy/answer/17127726
-- published: 2026-06-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: new G2 verification covers 24 European markets
-
 ## S828
 - title: About bulk import and export for Smart+ campaigns
 - publisher: TikTok Ads Manager

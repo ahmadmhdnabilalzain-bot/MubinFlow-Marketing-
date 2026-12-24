@@ -6,6 +6,7 @@ import {
 import {
   filedSearchForm, searchOrdersOf,
 } from "../../../server/data/search-form-write";
+import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
@@ -13,6 +14,11 @@ import { sendSearchForm } from "./actions";
 import { AREAS, GOALS, SECTORS, W, type Pair } from "./words";
 
 type L = "en" | "ar";
+/** The languages offered, in the words the content form already has. */
+const lines = (k: string): Pair => ({ en: appLine("app-start-social", k,
+  "en"), ar: appLine("app-start-social", k, "ar") });
+const LANGUAGES: [string, Pair][] = [["en", lines("english")],
+  ["ar", lines("arabic")], ["both", lines("english-and-arabic")]];
 type Q = Record<string, string | string[] | undefined>;
 const list = (v: string | string[] | undefined) =>
   v === undefined ? [] : Array.isArray(v) ? v : [v];
@@ -82,6 +88,10 @@ export default async function SeoStart({ searchParams }:
             {w("goals")}</legend>
             <Pick name="goal" items={GOALS} lang={lang} kind="checkbox"
               on={list(q["g"])} /></fieldset>
+          <fieldset className="grid gap-2" data-testid="languages">
+            <legend className="app-t-h3">{w("language")}</legend>
+            <Pick name="languages" items={LANGUAGES} lang={lang}
+              kind="radio" on={[one(q["languages"])]} /></fieldset>
           <Button type="submit" size="lg" block>{w("send")}</Button>
         </form></Card>}
   </main>;

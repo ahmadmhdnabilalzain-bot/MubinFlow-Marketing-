@@ -94,9 +94,8 @@ function docs(list) {
 function screenBlock(id, s) {
   const lines = [`#### ${code(id)}`, `Performed by: ${WHO[s.person]}.`];
   if (s.verb) lines.push(`Gesture: ${s.verb}.`);
-  if (s.gesture) {
-    lines.push(...wrap(`${s.period ? 'Once a period. ' : ''}${s.gesture}`));
-  }
+  const does = `${s.period ? 'Once a period. ' : ''}${s.gesture ?? ''}`;
+  if (does) lines.push(...wrap(does));
   const add = (label, v) => v && lines.push(...wrap(`${label}: ${v}.`));
   add('Documents', s.documents && docs(s.documents));
   add('Actions', s.actions?.join(', '));
