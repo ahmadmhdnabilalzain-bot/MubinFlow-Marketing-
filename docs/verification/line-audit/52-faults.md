@@ -234,8 +234,9 @@
   to open the entry kit; now opened before any entry.
 - `evals/creative-director/scenarios-bar.md` line 6: freelancers and a director
   as our hires; now booked by the client (4so).
-- `evals/creative-director/scenarios-cu.md` line 36, `scenarios-part-b.md`
-  line 3: creator work as ours; now the client's, advice (4so).
+- `evals/creative-director/scenarios-cu.md` line 36: creator work as ours;
+  now the client's, advice (4so).
+- `evals/creative-director/scenarios-part-b.md` line 3: the same; marked.
 - `evals/creative-director/scenarios-stretch.md` line 9: shoots and talent
   unmarked; now the client's to book.
 - `evals/creative-director/rubric-stretch.md` lines 52, 131, 183: contingency
