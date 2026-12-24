@@ -70,10 +70,12 @@ No 3D model and no canvas on the home page; photographs and film do the work.
 - Light: daylight photography; food lit warm; hen lit from one side.
 - Material: steel, smoke, crisp food; no glass or gloss effects.
 - Colour: orange-red #ff4320, near black #121212, cream #fbf5ea, white.
-- Type: Sharp Grotesk wide for claims, about 145 px on 150 px line; hero 70
-  px; phone 46 to 57 px; text in Haas Grotesk about 20 px.
+- Type: Sharp Grotesk wide for claims, about 145 px on 150 px line; hero about
+  75 px on 80; phone 46 to 57 px; Haas Grotesk lead about 36 px on 42,
+  card captions about 20 px (1920 wide).
 - Layout: one left column 285 px from the edge on a 1920 screen (15%), the
-  mark bottom left, one idea per screen.
+  mark bottom left on desktop, top left on the phone; one idea
+  per screen.
 ## 8. Pointer, sound, phone, load
 - Pointer: system pointer; menu words turn orange; a play disc follows it on
   films.

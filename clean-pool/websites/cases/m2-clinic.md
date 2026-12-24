@@ -16,7 +16,7 @@ number and the second of its recording.
 | No. | Recording, second | Look at |
 |-----|-------------------|---------|
 | 1-2 | walk, 4 and 40 | tooth cut open, then turning whole |
-| 3-4 | walk, 60 and 68 | jaw with implant; bite with braces |
+| 3-4 | walk, 60 and 68 | jaw (surgery tab); bite with braces |
 | 5-6 | walk, 84 and 92 | the line brightens words, then aligners |
 | 7 | walk, 104 | implant half filled by the line, price |
 | 8 | walk, 114 | veneers, crowns, root canal with prices |
