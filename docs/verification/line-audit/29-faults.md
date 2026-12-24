@@ -113,3 +113,14 @@ Each entry: file, line, what it said, what it says now, why.
   designer agent builds the final audio", against "not a service we sell".
 - skills/logo-designer/library/j7/trade-mark-search.md, lines 81-83: "ten
   minutes", "half a day" with no source. Now marked [judgment].
+- skills/logo-designer/library/m15/editable-masters-and-tools.md, lines 38,
+  48: trace for study only; "the pack's own kit refuses one". Now a trace may
+  start a generated symbol's master (5be); the kit refuses only a bitmap.
+- skills/logo-designer/library/m15/identity-history.md, line 22: "offer the
+  short guidelines", though the logo package includes them.
+- skills/logo-designer/library/m15/imagery-direction.md, lines 33, 71: "two
+  accent hues" against one accent elsewhere; an unsourced UAE claim.
+- skills/logo-designer/library/m15/playbook-voice-and-image-rules.md, line 22:
+  "make two Arabic-first" adds a language (5bf). Now the client's choice.
+- skills/logo-designer/library/m15/verbal-identity.md, lines 34, 51: Arabic
+  and English assumed. Now the languages the client chose (5bf).
