@@ -1,0 +1,16 @@
+{
+  "scores": {
+    "Insurance Brokers": 83,
+    "Marketing": 69,
+    "Projects": 86
+  },
+  "sentBack": [
+    "Marketing",
+    "Insurance Brokers",
+    "Projects"
+  ],
+  "refused": {
+    "Marketing": "still wrong after 2 repairs: says the approval line more than once"
+  },
+  "of": "bde3c9640653566d"
+}
