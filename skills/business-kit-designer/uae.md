@@ -23,7 +23,8 @@ the kit designer's craft.
 ## Arabic comes first for some readers
 
 - Tender offices and public clients often read the Arabic first
-  [judgment]. The Arabic edition is complete, not a summary.
+  [judgment]. An Arabic edition, where
+  chosen, is complete, not a summary.
 - Names, transliterations and sector terms come from the client's
   documents; every Arabic line goes through the Arabic gate (4me).
   Nothing tells the client a native speaker checked it.
