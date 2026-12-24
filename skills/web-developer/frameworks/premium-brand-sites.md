@@ -26,10 +26,10 @@ Verified: 2026-12-14
   luxury); the brief says premium, expensive, award, 3D, advanced,
   "wow"; the buyer compares on feel; the price point is high.
 - **Restraint is for** content-heavy sites (documentation, news,
-  catalogues), form-heavy flows (booking, checkout, portals), and
-  very-low-budget builds where the budget cannot pay for the scene.
+  catalogues) and form-heavy flows (booking, checkout, portals).
   Then the ladder starts low (CSS, Motion, loop). Write which of
-  the three reasons applies; "I prefer it" is not one.
+  the two reasons applies; "I prefer it" is not one. A brand page on a
+  small budget still has depth: film or 3D made in advance (5bb).
 
 ## Motion tools
 
@@ -103,8 +103,8 @@ sells, and proof closes. For Arabic and UAE decisions open the
 - **Top of the ladder**: brand or sales brief, any budget that pays
   for a lazy scene. Several candidate heroes are built and judged
   cold ([hero first](../playbooks/hero-first.md)); the best wins.
-- **No depth**: only for content-heavy, form-heavy or very-low-budget
-  work, with the reason written in the spec.
+- **No depth**: only for content-heavy or form-heavy pages, with the
+  reason written in the spec.
 - **Checklist**: [premium brand site](../checklists/premium-brand-site.md).
 - **Trap**: a still, templated page with a scene "added later". The
   scene is built with the hero, behind the fallback.

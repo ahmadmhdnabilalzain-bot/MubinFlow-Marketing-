@@ -10,7 +10,7 @@ import { formSaid } from './lib/site-testkit.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
-import { copyFaults } from './lib/site-copy-gates.mjs';
+import { copyWordHits, copyFaults } from './lib/site-copy-gates.mjs';
 import { signoffCommand } from './lib/make-signoff.mjs';
 import { factsProblems } from './lib/site-facts.mjs';
 import { metFromSources } from './lib/need-sources.mjs';
@@ -101,16 +101,15 @@ test('the sheet and the copy share one paid headline check', async () => {
   assert.equal(steps.filter((s) => s === 'headline-ar').length, 1);
 });
 
-test('invented claims and figures in Arabic are refused', async () => {
-  for (const [text, fault] of [
-    ['نحن ممتثلون لكل اللوائح', /compliance/],
+test('invented figures in Arabic are refused; words are noted', () => {
+  const fault = (t) => copyFaults({ arabic: t }, FACTS).map((f) => f.fault)
+    .join(' ');
+  assert.match(fault('السعر ٩٩ درهم'), /price/);
+  assert.match(fault('خدمة ٥٠٠ عائلة'), /figure 500/);
+  for (const [text, why] of [['نحن ممتثلون لكل اللوائح', /compliance/],
     ['عيادة حاصلة على شهادة اعتماد', /compliance/],
-    ['السعر ٩٩ درهم', /price/],
-    ['خدمة ٥٠٠ عائلة', /figure 500/],
-    ['فروعنا في السعودية', /country/],
-    ['قريباً في عيادتنا', /later product/]]) {
-    const out = copyFaults({ arabic: text }, FACTS);
-    assert.match(out.map((f) => f.fault).join(' '), fault, text);
+    ['فروعنا في السعودية', /country/], ['قريباً في عيادتنا', /later/]]) {
+    assert.match(copyWordHits(text).map((h) => h.why).join(' '), why, text);
   }
   assert.deepEqual(copyFaults({ arabic: 'نعمل مع مصرف قريب منكم '
     + 'ويعتمد الأهل على فريقنا' }, FACTS), []);

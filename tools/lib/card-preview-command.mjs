@@ -5,6 +5,7 @@
 // runs the whole path on stand-ins at USD 0 into a temporary folder
 // (the image request is planned for real). --paid is the one way this
 // path reaches the network.
+import { readCost } from './rule-price.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -102,6 +103,7 @@ function preflight(cards, i, model) {
     console.log(`  ${c.id}: ${r.reasons.join('; ') || `ready (screens: ${
       ids.join(', ')}; wordmark ${path.basename(r.wmFile)})`}`);
   }
+  console.log(`  ${readCost('website', cards.length).line}`);
   const e = cardEstimate(cards.length, model);
   console.log(`ESTIMATE cards-preview: ${cards.length} cards, USD ${
     e.base.toFixed(2)}; at worst (every card remade) USD ${

@@ -3,12 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { guardFaults } from './lib/site-guard.mjs';
-import { copyFaults } from './lib/site-copy-gates.mjs';
+import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { clientWords } from './lib/site-client-words.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = 'jobs/fixtures-own-site/order.json';
 const refused = (artifact, cut) => {
   const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(
@@ -41,9 +41,13 @@ hole('home footer rule removed', C, (b) => { const p = page(b, '/');
 hole('a product page without its action', C, (b) => {
   page(b, '/insurance-brokers').callsToAction = [{ destination: '/about',
     label: { en: 'x', ar: 'x' } }]; }, /action/);
-hole('a banned claim added after writing', C, (b) => {
-  page(b, '/about').text.en.body += '\n\nWe are ISO certified.'; },
-/compliance claim/);
+// LEDGER 5br: a claim word is a note to the rule read, not a refusal
+test('a claim word added after writing is a note, not a refusal', () => {
+  assert.equal(refused(C, (b) => { page(b, '/about').text.en.body
+    += '\n\nWe are ISO certified.'; }), '');
+  assert.ok(copyWordHits('We are ISO certified.')
+    .some((h) => h.why.includes('compliance claim')));
+});
 hole('a rival named after writing', C, (b) => {
   page(b, '/about').text.en.body
     += '\n\nUnlike Odoo, it is whole.'; }, /rival/);

@@ -123,15 +123,13 @@ test('a scene layer and an effect on a layer reach the page', async () => {
   assert.match(await said(with_({ id: 's', kind: 'scene',
     scene: 'sdf-solid', shape: 'gem', material: 'glass',
     effect: 'gaussian-blur' })), /never drawn in code/);
-  assert.equal(await said(with_({ id: 's', kind: 'scene',
-    scene: 'env-scene', family: 'dunes',
-    effect: 'gaussian-blur' })), undefined);
-  assert.equal(await said(with_({ id: 's', kind: 'scene',
-    scene: 'env-scene', family: 'sky', effect: 'bloom' })), undefined);
-  assert.match(await said(with_({ id: 's', kind: 'scene',
-    scene: 'env-scene', effect: 'no-such-effect' })), /no effect/);
-  assert.match(await said(with_({ id: 's', kind: 'scene',
-    scene: 'fireworks' })), /never drawn in code/);
+  for (const scene of ['env-scene', 'fireworks']) {
+    assert.match(await said(with_({ id: 's', kind: 'scene', scene })),
+      /never drawn in code/);
+  }
+  assert.match(await said(with_({ id: 's', kind: 'image',
+    effect: 'no-such-effect' }, '<img src="img/a.webp" alt="">'),
+  ['img/a.webp']), /no effect/);
 });
 
 test('a viewer with no model of the order is refused in words', async () => {

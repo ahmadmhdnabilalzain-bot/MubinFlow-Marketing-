@@ -65,6 +65,28 @@ async function route(r: MarketingMediaRequest,
   return marketingOk({ request: { ...r, model }, routed });
 }
 
+/** Why these words may not be sent, or nothing: the plan's before the
+ * sheet is priced, and the written ones before they are paid. */
+export async function refusedWords(o: GeneratingMediaOptions,
+  client: string, kind: string,
+  s: { sheet: import("./sheet").Sheet }) {
+  if (kind === "image" || kind === "video") {
+    const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
+    if (bad) return refuse(bad.message);
+    const young = refuseYoung([s.sheet.prompt],
+      (s.sheet.references?.length ?? 0) > 0);
+    if (young) return refuse(young.message);
+    const emirati = refuseEmirati([s.sheet.prompt]);
+    if (emirati) return refuse(emirati.message);
+  }
+  // a voice sheet's prompt is the words to be spoken
+  if (kind === "voice") {
+    const why = emiratiVoiceFault(s.sheet.prompt);
+    if (why) return refuse(`refused: ${why}`);
+  }
+  return undefined;
+}
+
 /** Checks a paid request in full before anything is spent. The model
  * the host set for this kind and purpose replaces the request's. */
 export async function prepare(o: GeneratingMediaOptions, client: string,
@@ -75,20 +97,8 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     + "is not set as in place; use licensed library music");
   const s = await readSheet(o.files, client, r0.requestSheet);
   if (!s.ok) return s;
-  if (r0.kind === "image" || r0.kind === "video") {
-    const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
-    if (bad) return refuse(bad.message);
-    const young = refuseYoung([s.sheet.prompt],
-      (s.sheet.references?.length ?? 0) > 0);
-    if (young) return refuse(young.message);
-    const emirati = refuseEmirati([s.sheet.prompt]);
-    if (emirati) return refuse(emirati.message);
-  }
-  // a voice sheet's prompt is the words to be spoken
-  if (r0.kind === "voice") {
-    const why = emiratiVoiceFault(s.sheet.prompt);
-    if (why) return refuse(`refused: ${why}`);
-  }
+  const bad = await refusedWords(o, client, r0.kind, s);
+  if (bad) return bad;
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
   const r1a = set ? { ...r0, provider: set.provider, model: set.model }

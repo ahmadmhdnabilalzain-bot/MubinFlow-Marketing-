@@ -130,3 +130,118 @@ yes is on record
 
 Not run live: the shot audit (it needs a paid watch) and the settled check
 against an agent writing a new line.
+
+## Round two (the lead's four rulings, 24 December 2026)
+
+These rows replace the 5ar, 5as, 5au and 5ax rows above.
+
+| Rule | Proposed grade | Proposed date |
+|---|---|---|
+| 5ar | partial | when the films are audited |
+| 5as | partial | first real film |
+| 5au | enforced | 2026-12-24 |
+| 5ax | partial | 2026-12-27 |
+
+Each line below names the test that fails when the rule is broken.
+
+- 5as: `tools/social-genfilm-takes.test.mjs` ("5as replaces ...", "5as:
+  ...") and `tools/review-film.test.mjs` ("5as replaces ..."). A shot that
+  shows one person is compared before the next shot is paid. It is taken
+  again once, then the film is held. "Approved cost" is read as the
+  film's shot lines made twice: the lead may set another figure. A silent
+  shot with two people is not compared (the measure takes one face). A
+  silent shot with no face in view is let through. Left: real footage.
+- 5ax: `tools/social-genfilm-shape.test.mjs` and
+  `tools/social-genfilm-title.test.mjs`. The shape comes from the platform
+  and kind; 4:5 is made at 3:4 and cropped. The hero title is checked
+  before any payment and laid over the last seconds. Left: the writer is
+  not yet told to ask for a title, the deep hit on landing is not laid,
+  and the kit's other pieces (mark, cards, closing) are not wired.
+- 5au: `tools/film-watch-hold.test.mjs` ("5au: ..."). `org/film-audits.json`
+  lists the studied films paid for; `filmWatch.firstShownBy` must name the
+  owner's word on the first before a second is paid. The list is a file in
+  the checkout: it holds only if it is committed after a study run.
+- 5ar: `tools/film-bar.test.mjs`. A film is delivered only with a passing
+  compare record for that file. `org/film-bar.json` holds the owner's own
+  lines only: no audit of the 21 films is in the repository. Tests use
+  stand-ins; the real watch and judge have never run.
+
+`npm run -s pool:chk` needs two `leftOut` entries in
+`org/knowledge-map.json`: `org/film-audits.json` ("the list of studied
+films paid for: data a gate reads") and `org/film-bar.json` ("the bar a
+finished film is compared with: data the film flow reads").
+
+## Live runs, round two (24 December 2026, nothing paid)
+
+- 5as, the real face measure (OpenCV SFace), the repository's portrait as
+  the cast sheet, a second face as the bad take:
+
+      measured fail 0.8973
+      measured pass 0.0937
+      retake right -> kept take 2
+      measured fail 0.8973
+      measured fail 0.8973
+      retake wrong -> film held: shot s2: the face does not match the cast
+      sheet on the second take too (LEDGER 5as)
+
+- 5ax, the real title order check, Blender 5.3.0, the real overlay on a
+  1920x1080 clip of 6 s:
+
+      {"file":"hero-16x9-en-01939228.mov","seconds":3.5,"at":2.5} 938 s
+      1920,1080  6.000000
+
+  The frame at 5 s shows the solid off-white title, wide-spaced, inside
+  the frame. The render took 938 s on 4 processor cores: a film with a
+  title needs a render machine, or about 16 minutes more.
+- 5au and 5ar: no live watch was made (held, and paid).
+
+## Round three: 5ax finished and two faces (24 December 2026)
+
+Proposed: 5ax **enforced**, for the lead to enter. Each line is held by a
+test that fails when it is broken.
+
+- A trailer or launch film with no title is refused at the writer's loop
+  and before payment; a brief that says "no title" gets none
+  (`tools/social-genfilm-title.test.mjs`). The brief's words are read from
+  `mustNotSay`: no intake question asks about titles.
+- The writer is told the field and which kind calls for it (same file).
+- Mark, cards, hero and closing card are placed without overlap; the hero
+  lands with a deep hit, and a hit that cannot be laid holds the film.
+- A render is a queued job, never waited on. Until every piece is made the
+  film holds before its first paid call; running it again takes it up.
+- Two or more people in a silent shot: each face found is paired with a
+  cast sheet, closest first (`tools/social-genfilm-takes.test.mjs`,
+  `packages/video-tools/tests/face-cast.test.ts`).
+
+### Live runs (nothing paid, no film watched)
+
+- Render cost, one frame of the hero at 1920x1080, same samples: whole
+  frame 9.9 to 11.2 s; the letters' box only 1.7 to 2.2 s. Alpha equal,
+  PSNR 57 to 58 dB. Top whole, bottom box:
+  `title-border-side-by-side.png`. Fewer samples were rejected (42 dB).
+- Queued job: the hero was killed at 46 s with 5 frames on disk, taken up
+  again by itself and finished at 353 s, with three other pieces and the
+  test suite running beside it (before: 938 s). Frames:
+  `title-set-frames.png`.
+- All four pieces laid on an 18 s 1920x1080 clip at 0, 6, 11.4 and 14.9 s;
+  the hit at 11.8 s reads -17 dB against silence before it.
+- Real face measure: two different people side by side pass; one person
+  twice in place of the two fails.
+
+### Limits and what was not checked
+
+- The measure needs a face the detector finds: near frontal, not tiny, not
+  covered. Seven stills a shot. Only the largest faces, as many as sheets,
+  are compared. A person never seen is not judged. It tells identity only:
+  not expression, hands or movement, and close lookalikes can pass. A
+  spoken shot still compares the speaker alone. No generated footage was
+  measured.
+- A whole film ran through the flow with the real title and sound steps and
+  only the paid makers faked (platform youtube): run 1 held with 0 shot
+  calls, run 9 delivered 1920x1080, 11 s, with 2 shot calls in all, hero at
+  4.5 s, closing card at 8 s, the hit laid at 5 s. The first try held after
+  payment and bought both shots twice (a kept shot is reused 4 times); that
+  is mended. The writer's use of the field was not tried with a real
+  model.
+- A card or closing card is not held for Blender; they need Chromium.
+- A render left by an older `hero.py` would reuse its frames.

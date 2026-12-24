@@ -56,9 +56,9 @@ export const looksRealDoor = ({ watch, ask, model }) => async (file) => {
 /** The real viewer and judge seat of an order. */
 export function filmJudges({ job, dir }) {
   const seat = meteredAsk(job);
-  return { watch: (file) => watchPeople(file, { job, dir,
+  return { watch: (file, prompt) => watchPeople(file, { job, dir,
     step: 'social-film-people', role: 'motion-notes',
-    service: 'social-content' }),
+    service: 'social-content' }, prompt),
   async ask(call) {
     const { loopConfig, loopModels } = await import(
       './gen-loop-config.mjs');

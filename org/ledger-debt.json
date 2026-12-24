@@ -1002,20 +1002,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5au",
-  "grade": "partial",
-  "unit": "w-film-audit",
-  "plan": [
-   "An audit of each shot, refused when a shot or an aspect is missing or",
-   "its times disagree with the cuts measured by code."
-  ],
-  "files": [
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5ax",
   "grade": "partial",
   "unit": "w-film-standard",
@@ -1394,6 +1380,62 @@
    "org/prices.json"
   ],
   "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cb",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "Every panel of an entered opening leads to a full product page;",
+   "a build whose opening ends elsewhere is refused by a test."
+  ],
+  "files": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cc",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The folio is modelled in Blender and put beside the picked picture;",
+   "a test refuses an opening shown without that comparison on file."
+  ],
+  "files": [
+   "tools/lib/build-match.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cd",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The concept and the build input carry the four moments of the",
+   "opening; a test refuses a concept or a build that lacks one."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ce",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The app's home is remade, examples of several trades filed; a test",
+   "refuses a screen set of our own whose examples are one trade."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-27",
   "added": "2026-12-24"
  }
 ]

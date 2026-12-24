@@ -8,7 +8,7 @@ import { contentOf } from './lib/site-client.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { byLanguage } from './lib/site-page-text.mjs';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = 'jobs/fixtures-own-site/order.json';
 const refused = (cut) => {
   const order = beforeProjects(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
   const doc = JSON.parse(fs.readFileSync(
@@ -35,8 +35,10 @@ hole('an action renamed', (s) => { s.actions[0].label.en = 'Buy'; },
 hole('a menu word dropped', (s) => { s.menu.pop(); }, /menu/);
 hole('the demo label changed', (s) => { s.demoLabel.en = 'Real data'; },
   /demoLabel: en/);
-hole('a readiness mark is refused', (s) => { s.lead.en += ' Live'
-  + ' mark.'; }, /5bk/);
+test('a readiness mark is left to the rule read, not refused', () => {
+  assert.equal(refused((s) => { s.lead.en += ' Live mark.'; })
+    .includes('5bk'), false);
+});
 hole('a product dropped', (s) => { s.products.pop(); }, /products/);
 hole('an Arabic line emptied', (s) => { s.lead.ar = 'none'; }, /lead: ar/);
 hole('an Arabic action loses the name', (s) => {

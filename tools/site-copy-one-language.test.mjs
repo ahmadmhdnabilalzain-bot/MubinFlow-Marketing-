@@ -46,7 +46,7 @@ test('5bf: English-only asks nothing about the Arabic legal text',
 
 test('5bf: the facts and the brief name the chosen language', async () => {
   const order = { ...JSON.parse(fs.readFileSync(
-    'jobs/mubinflow-ae-site/order.json', 'utf8')), languages: ['en'] };
+    'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['en'] };
   const facts = factsOf(order);
   assert.deepEqual(facts.languages, ['en']);
   const { document } = await websiteBrief(order, facts);

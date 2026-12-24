@@ -108,9 +108,15 @@ test('am-40: the gates of a document tell all their faults in one pass',
   });
 
 test('4xx: attempt 12 is repaired by a two-field patch', async () => {
-  // the recording predates 5af: its concepts state their scenes now
-  const amend = (body, order) => body.landingConcepts.forEach((c) =>
-    Object.assign(c, barLines(withSector(order))));
+  // the recording predates 5af and 5bb: its concepts state their scenes
+  // now, and name no family of scenes drawn in code
+  const shut = { lighting: 'cards', finish: 'buttons', world: 'timelines' };
+  const amend = (body, order) => body.landingConcepts.forEach((c) => {
+    Object.assign(c, barLines(withSector(order)));
+    // and no product is marked live (5bk)
+    c.suite = { ...c.suite, how: 'Both products, each with its action.' };
+    c.elementFamily = shut[c.elementFamily] ?? c.elementFamily;
+  });
   const r = await replayPatch(FIXTURE, { amend });
   assert.ok(r.before.length > 0, 'the whole check told its faults');
   assert.deepEqual(r.patched, ['landingConcepts.3.headline',

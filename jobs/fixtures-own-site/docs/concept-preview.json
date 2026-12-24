@@ -1,0 +1,74 @@
+{
+  "artifact": "concept-preview",
+  "body": {
+    "fingerprint": "6560bf9b30102",
+    "previews": [
+      {
+        "concept": "council-1",
+        "headline": "One platform. A system for every sector.",
+        "image": "docs/concept-preview/council-1/preview.png",
+        "prompt": "docs/concept-preview/council-1/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
+        ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.199
+      },
+      {
+        "concept": "council-2",
+        "headline": "Every part of your company, one system.",
+        "image": "docs/concept-preview/council-2/preview.png",
+        "prompt": "docs/concept-preview/council-2/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
+        ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.2005
+      },
+      {
+        "concept": "council-3",
+        "headline": "Your clients, your team, one platform.",
+        "image": "docs/concept-preview/council-3/preview.png",
+        "prompt": "docs/concept-preview/council-3/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
+        ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1928
+      },
+      {
+        "concept": "council-4",
+        "headline": "All-in-one systems where work arrives ready.",
+        "image": "docs/concept-preview/council-4/preview.png",
+        "prompt": "docs/concept-preview/council-4/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
+        ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1915
+      },
+      {
+        "concept": "council-5",
+        "headline": "Marketing you approve, piece by piece.",
+        "image": "docs/concept-preview/council-5/preview.png",
+        "prompt": "docs/concept-preview/council-5/prompt.txt",
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
+        ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
+        "rounds": 1,
+        "costUsd": 0.1922
+      }
+    ],
+    "costUsd": 0.7612
+  }
+}

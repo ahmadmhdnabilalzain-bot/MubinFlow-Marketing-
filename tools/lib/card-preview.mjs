@@ -47,10 +47,12 @@ export function cardFacts(order) {
     domains: t.facts.filter((x) => x.includes('.')) };
 }
 
-/** Every screen the order has on file: the known ids, those registered
- * on the order and the intake's pictures that are no brand mark. */
+/** Every screen the order has on file: ours (for our own order only,
+ * never a client's), those registered on the order and the intake's
+ * pictures that are no brand mark. */
 export function knownScreenIds(order) {
-  return [...new Set([...SCREEN_IDS, ...screenNames(order)])];
+  return [...new Set([...ownMarks(order) ? SCREEN_IDS : [],
+    ...screenNames(order)])];
 }
 
 /** The words that name a screen; the generic ones name none. */

@@ -32,7 +32,7 @@ that paints first
 ([premium brand sites](../frameworks/premium-brand-sites.md)). Build
 two or three candidate heroes, review them cold, keep the best. The
 poster, the scene and the Arabic hero are each reviewed. Restraint
-heroes are for content-heavy, form-heavy or very-low-budget work.
+heroes are for content-heavy or form-heavy pages only.
 
 ## Steps
 

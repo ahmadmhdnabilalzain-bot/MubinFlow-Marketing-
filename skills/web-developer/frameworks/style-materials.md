@@ -185,8 +185,8 @@ words become behaviour through
 [brand and art direction](brand-and-art-direction.md).
 
 Worked mini-example, Rimal Roastery (fictional fixture): idea "the
-roast is today's". Type: a wide display face with one Arabic
-calligraphic word per headline, mono for roast dates. Colour: roast
+roast is today's". Type: two families, a wide display face
+for headlines (with its Arabic partner) and mono for roast dates. Colour: roast
 brown ground, cream, one copper for the order button only. Texture:
 kraft tag labels with batch codes. Motion: the bag turns once to show
 its date stamp; still version is the stamped side. Image: the

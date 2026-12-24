@@ -1,0 +1,401 @@
+{
+  "ok": true,
+  "directions": [
+    {
+      "name": "The Movement",
+      "differsFrom": "A horological, mechanical world: the company as one precision mechanism, not a building, index, map or flow of light.",
+      "headline": "Your whole company, run as one.",
+      "lead": "MubinFlow builds an all-in-one business system for each sector, so sales, service, finance, people and reporting move together for UAE companies of every size.",
+      "idea": "A company works like a precision movement: when one part turns, every part turns with it, and MubinFlow is the movement inside each sector.",
+      "buttons": [
+        {
+          "label": "Book a MubinFlow - Insurance Brokers demo",
+          "goesTo": "Contact page, MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Start MubinFlow - Marketing",
+          "goesTo": "MubinFlow - Marketing client app, sign-in and start (address supplied by the client, open item marketing-app)"
+        }
+      ],
+      "proof": "Made by QuotesDone Technologies, Dubai · DET Dubai Trader Licence No. 1633275",
+      "heroVisual": "A rendered watch movement in brushed graphite and sapphire glass, lit from one window source with real depth of field. Eight complications sit around one central arbor. Two are engaged, with #F4F6F8 jewel bearings catching the light: MubinFlow - Insurance Brokers and MubinFlow - Marketing. Six are cut, finished and at rest. On scroll the arbor turns and each engaged gear drives the next. Under reduced motion it holds still. Three glass data cards float beside it, all from the live MubinFlow - Insurance Brokers demo with fictional data and marked as such. Card 1: 'Renewals flagged at 45, 30 and 15 days'. Card 2: 'Insurer statements reconciled line by line'. Card 3: 'Producer commission paid through payroll'.",
+      "layout": [
+        "Header: the official ink wordmark on the dark ground, then Products, Marketing, About, Contact and the EN / عربي switch.",
+        "Eyebrow at start: 'All-in-one business systems'.",
+        "Headline at display size, start-aligned, upper left.",
+        "Lead of 24 words under the headline, at most 60 characters a line.",
+        "Primary button 'Book a MubinFlow - Insurance Brokers demo' with an #F7C948 fill and #10151C text.",
+        "Secondary button 'Start MubinFlow - Marketing' as a hairline outline in #AEB7C4, text #F4F6F8 on #10151C.",
+        "Proof line in #AEB7C4 on #10151C at label size.",
+        "Movement centrepiece fills the right 55 per cent of the screen, with the three cards in its shade side. The poster still paints first and WebGL loads after the text.",
+        "Suite row of eight cards, each name with its own status badge: MubinFlow - Insurance Brokers (badge 'Live · MubinFlow - Insurance Brokers'), MubinFlow - Marketing (badge 'Live · MubinFlow - Marketing'), MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories (each badge 'Coming soon').",
+        "Footer, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', then links Privacy and Terms."
+      ],
+      "palette": "Ground #10151C; movement plate and card glass #232B36 with 0.5 px top-edge catch; hairlines #434C59 at about 6 per cent; text #F4F6F8 on #10151C at 95 per cent; card text #F4F6F8 on #232B36; labels and proof #AEB7C4 on #10151C; primary button text #10151C on #F7C948; secondary button text #F4F6F8 on #10151C; accent #F7C948 kept to the primary button only, under 10 per cent of the view.",
+      "type": {
+        "families": [
+          "Inter Display (Latin display)",
+          "Inter (Latin text)",
+          "IBM Plex Sans Arabic (Arabic)"
+        ],
+        "notes": "Inter Display 600 for the headline, about 88 px, tracked -0.03 em. Inter 400 and 500 for lead, buttons and cards, with tabular figures on 45, 30 and 15. IBM Plex Sans Arabic for the Arabic page: display line height 1.3, body line height 1.7, no letter-spacing or negative tracking."
+      },
+      "narrow": false,
+      "changes": [
+        {
+          "field": "buttons[0].label",
+          "was": "Book a demo",
+          "now": "Book a MubinFlow - Insurance Brokers demo",
+          "rule": "An action label names its product in the same sentence."
+        },
+        {
+          "field": "buttons[1].label",
+          "was": "Start Marketing",
+          "now": "Start MubinFlow - Marketing",
+          "rule": "An action label names its product, with the exact suite-record name."
+        },
+        {
+          "field": "heroVisual",
+          "was": "warm #F7C948 jewel bearings ... from the live Insurance Brokers demo",
+          "now": "#F4F6F8 jewel bearings ... from the live MubinFlow - Insurance Brokers demo",
+          "rule": "Yellow on the action only; exact product name from the suite record."
+        },
+        {
+          "field": "layout",
+          "was": "Button rows used 'Book a demo' and 'Start Marketing'; there was no suite row and no footer",
+          "now": "The button rows carry the new labels and text colours; a suite row with a badge for each product's own status is added; the footer is added word for word",
+          "rule": "Status badges for every product (Live / Coming soon); the footer holds the maker, the licence, the copyright, Privacy and Terms; every row down to the footer."
+        },
+        {
+          "field": "palette",
+          "was": "labels #5B6471 and #AEB7C4; accent kept to the jewels and the primary button",
+          "now": "labels #AEB7C4 on #10151C; each text colour named with its ground; accent on the primary button only",
+          "rule": "#5B6471 on #10151C is about 3:1 and fails AA 4.5:1; name each text colour as 'on' a ground; yellow on the action only."
+        },
+        {
+          "field": "type",
+          "was": "string with no families field",
+          "now": "type.families names Inter Display, Inter and IBM Plex Sans Arabic; Arabic display line height 1.3, no tracking",
+          "rule": "Name the Latin and Arabic families in type.families; Arabic display line height at least 1.2 and no negative tracking."
+        }
+      ]
+    },
+    {
+      "name": "The Thread",
+      "differsFrom": "Motion-led and light-grounded: one line of light tells the story of a single piece of work end to end, where the others show structure or scale.",
+      "headline": "From first enquiry to final report.",
+      "lead": "One line runs through your company's work in MubinFlow: the enquiry, the quote, the payment, the renewal, the payslip and the report, in one all-in-one system per sector.",
+      "idea": "A company is judged by what happens between the first enquiry and the last report, and MubinFlow keeps that whole line unbroken.",
+      "buttons": [
+        {
+          "label": "Book a MubinFlow - Insurance Brokers demo",
+          "goesTo": "Contact page, MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "See all eight",
+          "goesTo": "Products page"
+        }
+      ],
+      "proof": "MubinFlow - Insurance Brokers and MubinFlow - Marketing are live today.",
+      "heroVisual": "A rendered glass loom of eight vertical warp strands, one for each sector, in clear sapphire with caustic refraction on a paper-toned stage. One filament of light, drawn in #10151C ink, is woven through all eight. It runs bold through the two live strands and as a fine #AEB7C4 hairline through the six still to come. On scroll the filament carries on down the page as the path-scrub line that joins every section. Three glass data cards sit where the thread crosses strands, all from the MubinFlow - Insurance Brokers demo and marked fictional data. Card 1: 'Quote link sent by WhatsApp, SMS or email'. Card 2: 'Policy issued at once, app ready'. Card 3: 'Every figure ties, from statement to payslip'.",
+      "layout": [
+        "Header on the paper ground: the official ink wordmark, Products, Marketing, About, Contact and the EN / عربي switch.",
+        "Eyebrow: 'All-in-one business systems, one per sector'.",
+        "Headline at display size, centred over the loom at no more than two lines.",
+        "Lead of 28 words, start-aligned under the headline.",
+        "Primary button 'Book a MubinFlow - Insurance Brokers demo' in #10151C with #F4F6F8 text.",
+        "Secondary button 'See all eight' as a hairline outline in #434C59, text #10151C on #F4F6F8.",
+        "Proof line in #5B6471 on #F4F6F8.",
+        "Loom centrepiece across the lower half of the screen. Its thread leaves the bottom edge and becomes the page's scroll line. The text paints first and the scene loads after.",
+        "Suite row of eight cards, each name with its own status badge: MubinFlow - Insurance Brokers (badge 'Live · MubinFlow - Insurance Brokers'), MubinFlow - Marketing (badge 'Live · MubinFlow - Marketing'), MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories (each badge 'Coming soon').",
+        "Footer, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', then links Privacy and Terms."
+      ],
+      "palette": "Paper ground #F4F6F8, never pure white; text #10151C on #F4F6F8; secondary text #434C59 on #F4F6F8; proof #5B6471 on #F4F6F8; primary button text #F4F6F8 on #10151C; secondary button text #10151C on #F4F6F8; hairlines #10151C at 6 per cent; glass tint #AEB7C4; the thread in #10151C, with #AEB7C4 hairlines for coming strands; no yellow outside an action.",
+      "type": {
+        "families": [
+          "Inter Display (Latin display)",
+          "Inter (Latin text)",
+          "IBM Plex Sans Arabic (Arabic)"
+        ],
+        "notes": "Inter Display 500 for the headline, about 80 px, tracked -0.025 em. Inter 400 for lead and cards. IBM Plex Sans Arabic for Arabic: display line height 1.3 with no tracking, body at 16 px or more with line height 1.7; the thread reverses direction on the right-to-left page."
+      },
+      "narrow": false,
+      "changes": [
+        {
+          "field": "buttons[0].label",
+          "was": "Book a demo",
+          "now": "Book a MubinFlow - Insurance Brokers demo",
+          "rule": "An action label names its product in the same sentence."
+        },
+        {
+          "field": "heroVisual",
+          "was": "One filament of warm #F7C948 light ... runs bright ... fine #5B6471 hairline ... from the Insurance Brokers demo",
+          "now": "One filament of light, drawn in #10151C ink ... runs bold ... fine #AEB7C4 hairline ... from the MubinFlow - Insurance Brokers demo",
+          "rule": "Yellow on the action only; exact product name from the suite record."
+        },
+        {
+          "field": "layout",
+          "was": "'Book a demo' button; no suite row; no footer",
+          "now": "New label; a suite row with a badge for each product's own status; the footer word for word",
+          "rule": "Status badges for every product; the footer holds the maker, the licence, the copyright, Privacy and Terms."
+        },
+        {
+          "field": "palette",
+          "was": "accent #F7C948 kept to the light thread only; text colours without grounds",
+          "now": "thread in #10151C; each text colour named with its ground; no yellow outside an action",
+          "rule": "Yellow on the action only; name each text colour as 'on' a ground and meet AA."
+        },
+        {
+          "field": "type",
+          "was": "string with no families field",
+          "now": "type.families named; Arabic display line height 1.3, no tracking",
+          "rule": "type.families names the Latin and Arabic families; Arabic display line height at least 1.2 and no negative tracking."
+        }
+      ]
+    },
+    {
+      "name": "Eight Trades, One Ground",
+      "differsFrom": "A photoreal editorial still life of real working objects: it makes the eight industries something you can touch, where the others rely on abstract 3D form or the product screen.",
+      "headline": "Built for the work of eight industries.",
+      "lead": "Insurance broking, marketing, projects, legal, F&B, events, facilities and factories: MubinFlow builds a complete system for each, on one platform, for UAE companies of every size.",
+      "idea": "Eight trades with different tools stand on one shared ground, and that ground is MubinFlow.",
+      "buttons": [
+        {
+          "label": "Book a MubinFlow - Insurance Brokers demo",
+          "goesTo": "Contact page, MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Start MubinFlow - Marketing",
+          "goesTo": "MubinFlow - Marketing client app, sign-in and start (address supplied by the client, open item marketing-app)"
+        }
+      ],
+      "proof": "Two systems live today and six more on the way, all under one MubinFlow logo.",
+      "heroVisual": "A studio-lit photoreal render, made with Nano Banana 3, of eight objects resting on one thick slab of glass over honed basalt. The slab is lit from beneath so its light runs under all eight objects. The objects are a broker's policy folio, a proof print with crop marks, a surveyor's level, a bound legal folio with ribbon, a copper pan, a blank event pass on a lanyard, a brass master key and a machined gear blank. All carry no lettering, and the scene has one light direction and one grade. The folio and the proof print are lit warmer for the two live systems. The 3D parallax is driven by depth-relight under the pointer. Three glass data cards sit along the slab's edge. Card 1: 'Live · MubinFlow - Insurance Brokers'. Card 2: 'Live · MubinFlow - Marketing · Start MubinFlow - Marketing in the app'. Card 3: 'MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories · Coming soon'.",
+      "layout": [
+        "Header: the official paper wordmark on dark, then Products, Marketing, About, Contact and the EN / عربي switch.",
+        "Eyebrow: 'One platform, a system for each sector'.",
+        "Headline at display size over the dark top band of the picture, never on a plate.",
+        "Lead of 26 words under the headline.",
+        "Primary button 'Book a MubinFlow - Insurance Brokers demo' in #F7C948 with #10151C text.",
+        "Secondary button 'Start MubinFlow - Marketing' as a hairline outline in #AEB7C4, text #F4F6F8 on #10151C.",
+        "Proof line in #AEB7C4 on #10151C.",
+        "Still-life render full-bleed across the lower two thirds of the screen, with the three cards along the slab. The picture is the poster and depth loads after.",
+        "Suite row of eight cards, each name with its own status badge: MubinFlow - Insurance Brokers (badge 'Live · MubinFlow - Insurance Brokers'), MubinFlow - Marketing (badge 'Live · MubinFlow - Marketing'), MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories (each badge 'Coming soon').",
+        "Footer, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', then links Privacy and Terms."
+      ],
+      "palette": "Ground #10151C fading into basalt; slab light graded towards #AEB7C4; card glass #232B36; text #F4F6F8 on #10151C at 95 per cent; card text and Live badges #F4F6F8 on #232B36; labels and proof #AEB7C4 on #10151C; primary button text #10151C on #F7C948; secondary button text #F4F6F8 on #10151C; accent #F7C948 kept to the primary button only.",
+      "type": {
+        "families": [
+          "Inter Display (Latin display)",
+          "Inter (Latin text)",
+          "IBM Plex Sans Arabic (Arabic)"
+        ],
+        "notes": "Inter Display 600 for the headline, about 84 px, tracked -0.03 em. Inter 500 for card labels. IBM Plex Sans Arabic for Arabic: display line height 1.3, no tracking, with sector names written as their own Arabic text, not translated word for word."
+      },
+      "narrow": true,
+      "narrowWhy": "The idea and the lead rest mainly on listing the eight sectors; the shared-ground image carries some of it, but the concept says little of what MubinFlow is beyond the list.",
+      "changes": [
+        {
+          "field": "buttons[0].label",
+          "was": "Book a demo",
+          "now": "Book a MubinFlow - Insurance Brokers demo",
+          "rule": "An action label names its product in the same sentence."
+        },
+        {
+          "field": "buttons[1].label",
+          "was": "Start Marketing",
+          "now": "Start MubinFlow - Marketing",
+          "rule": "An action label names its product with the exact name."
+        },
+        {
+          "field": "heroVisual",
+          "was": "'MubinFlow - Insurance Brokers · Live'; 'MubinFlow - Marketing · Live · Start in the app'; 'Projects Management, Legal, F&B, Event Management, Facilities Management, Factories · Coming soon'",
+          "now": "'Live · MubinFlow - Insurance Brokers'; 'Live · MubinFlow - Marketing · Start MubinFlow - Marketing in the app'; the six exact names · Coming soon",
+          "rule": "A Live mark names its product; Start names its product; exact names from the suite record."
+        },
+        {
+          "field": "layout",
+          "was": "'Book a demo' and 'Start Marketing'; no suite row; no footer",
+          "now": "New labels and text colours; a suite row with status badges; the footer word for word",
+          "rule": "Status badges for every product; the footer holds the maker, the licence, the copyright, Privacy and Terms."
+        },
+        {
+          "field": "palette",
+          "was": "labels #5B6471; accent kept to the primary button and the 'Live' dots",
+          "now": "labels #AEB7C4 on #10151C; Live badges #F4F6F8 on #232B36; accent on the primary button only",
+          "rule": "#5B6471 on #10151C fails AA; yellow on the action only; name text colours with their grounds."
+        },
+        {
+          "field": "type",
+          "was": "string with no families field",
+          "now": "type.families named; Arabic display line height 1.3, no tracking",
+          "rule": "type.families; Arabic display line height at least 1.2 and no negative tracking."
+        }
+      ]
+    },
+    {
+      "name": "Three Views, One Record",
+      "differsFrom": "Product-first: it leads with the real, live software in use, where the others lead with a metaphor.",
+      "headline": "Your team and clients on one record.",
+      "lead": "MubinFlow gives a brokerage, its customers and its corporate clients their own view of the same live data. Each MubinFlow system is built this way for its sector.",
+      "idea": "Every party to the work sees one truth at once, and MubinFlow is the record they share.",
+      "buttons": [
+        {
+          "label": "Book a MubinFlow - Insurance Brokers demo",
+          "goesTo": "Contact page, MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "See all eight",
+          "goesTo": "Products page"
+        }
+      ],
+      "proof": "Shown with real screens from the MubinFlow - Insurance Brokers demo, with fictional data.",
+      "heroVisual": "A rendered centrepiece of three curved sapphire-glass panes stacked in depth around one softly lit core, with real refraction and a soft ambient shadow. Pane 1 carries the real broker-home screen, pane 2 the client-home app and pane 3 the company-overview portal. Each pane is labelled 'Demo, fictional data' and set by the renderer at full resolution. On scroll the panes part to show the same record running through all three. Three glass data cards float at the panes' edges. Card 1: 'Leads, pipeline and quotations from several insurers'. Card 2: 'Hospital and garage networks by emirate and specialty'. Card 3: 'Joiner, leaver and newborn requests'.",
+      "layout": [
+        "Header: the official paper wordmark, then Products, Marketing, About, Contact and the EN / عربي switch.",
+        "Eyebrow: 'All-in-one business systems'.",
+        "Headline start-aligned, upper left.",
+        "Lead of 29 words.",
+        "Primary button 'Book a MubinFlow - Insurance Brokers demo' in #F7C948 with #10151C text.",
+        "Secondary button 'See all eight' as a hairline outline, text #F4F6F8 on #10151C.",
+        "Proof line in #AEB7C4 on #10151C.",
+        "Pane centrepiece on the right 60 per cent of the screen, cropped so the broker-home screen reads on a 390 px phone. The screens paint as a still and the depth loads after.",
+        "Suite row of eight cards, each name with its own status badge: MubinFlow - Insurance Brokers (badge 'Live · MubinFlow - Insurance Brokers'), MubinFlow - Marketing (badge 'Live · MubinFlow - Marketing'), MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories (each badge 'Coming soon').",
+        "Footer, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', then links Privacy and Terms."
+      ],
+      "palette": "Ground #10151C; pane glass #232B36 at three elevations at most; hairlines #F4F6F8 at 6 per cent; text #F4F6F8 on #10151C at 95 per cent; card text #F4F6F8 on #232B36; labels #AEB7C4 on #10151C; primary button text #10151C on #F7C948; accent #F7C948 kept to the primary button.",
+      "type": {
+        "families": [
+          "Inter Display (Latin display)",
+          "Inter (Latin text)",
+          "IBM Plex Sans Arabic (Arabic)"
+        ],
+        "notes": "Inter Display 600 for the headline, about 76 px, tracked -0.03 em. Inter 400 for lead and cards, with tabular figures on any screen figure. IBM Plex Sans Arabic on the Arabic page: display line height 1.3, no tracking, using the product's own Arabic interface words for broker, claim and renewal."
+      },
+      "narrow": false,
+      "changes": [
+        {
+          "field": "buttons[0].label",
+          "was": "Book a demo",
+          "now": "Book a MubinFlow - Insurance Brokers demo",
+          "rule": "An action label names its product in the same sentence."
+        },
+        {
+          "field": "layout",
+          "was": "'Book a demo'; no suite row; no footer",
+          "now": "New label and text colours; a suite row with status badges; the footer word for word",
+          "rule": "Status badges for every product; the footer holds the maker, the licence, the copyright, Privacy and Terms."
+        },
+        {
+          "field": "palette",
+          "was": "labels #AEB7C4 at 70 per cent; text colours without grounds",
+          "now": "labels #AEB7C4 on #10151C at full strength; each text colour named with its ground",
+          "rule": "Name each text colour as 'on' a ground and keep AA contrast without lowered opacity."
+        },
+        {
+          "field": "type",
+          "was": "string with no families field",
+          "now": "type.families named; Arabic display line height 1.3, no tracking",
+          "rule": "type.families; Arabic display line height at least 1.2 and no negative tracking."
+        }
+      ]
+    },
+    {
+      "name": "Made in Dubai, Built for the UAE",
+      "differsFrom": "Cartographic and national in scale: it places MubinFlow on the map of the country it serves, where the others look inward at product or form.",
+      "headline": "Built in Dubai for UAE companies.",
+      "lead": "MubinFlow is a Dubai technology company building a complete all-in-one system for each sector of the UAE economy, for companies of every size across the seven emirates.",
+      "idea": "MubinFlow is a national platform, with one system leaving Dubai for each sector of the country's economy.",
+      "buttons": [
+        {
+          "label": "Book a MubinFlow - Insurance Brokers demo",
+          "goesTo": "Contact page, MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Start MubinFlow - Marketing",
+          "goesTo": "MubinFlow - Marketing client app, sign-in and start (address supplied by the client, open item marketing-app)"
+        }
+      ],
+      "proof": "MubinFlow is made by QuotesDone Technologies, Dubai · DET Dubai Trader Licence No. 1633275",
+      "heroVisual": "A slow rendered globe of the UAE in graphite relief under one raking light (the globe block), with no skyline and no dunes. The seven emirates are pinned with 4 px dots. Eight arcs leave Dubai, one for each sector. Two are fully drawn in #F4F6F8 (MubinFlow - Insurance Brokers, MubinFlow - Marketing) and six are fine hairlines in #5B6471. The globe pauses off screen and holds still under reduced motion. Three glass data cards sit at the ends of arcs. Card 1: 'MubinFlow - Insurance Brokers · hospital and garage networks by emirate'. Card 2: 'Live · MubinFlow - Marketing · Start MubinFlow - Marketing in the app'. Card 3: 'Six sector systems on the way'.",
+      "layout": [
+        "Header: the official paper wordmark, then Products, Marketing, About, Contact and the EN / عربي switch.",
+        "Eyebrow: 'A Dubai technology company'.",
+        "Headline at display size, start-aligned.",
+        "Lead of 29 words.",
+        "Primary button 'Book a MubinFlow - Insurance Brokers demo' in #F7C948 with #10151C text.",
+        "Secondary button 'Start MubinFlow - Marketing' as a hairline outline in #AEB7C4, text #F4F6F8 on #10151C.",
+        "Proof line with the licence in tabular figures, #AEB7C4 on #10151C.",
+        "Globe centrepiece on the right half of the screen, behind its caption, with the three cards at the arc ends. The text paints first and the globe loads after.",
+        "Suite row of eight cards, each name with its own status badge: MubinFlow - Insurance Brokers (badge 'Live · MubinFlow - Insurance Brokers'), MubinFlow - Marketing (badge 'Live · MubinFlow - Marketing'), MubinFlow - Projects Management, MubinFlow - Legal, MubinFlow - F&B, MubinFlow - Event Management, MubinFlow - Facilities Management, MubinFlow - Factories (each badge 'Coming soon').",
+        "Footer, word for word: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.', 'DET Dubai Trader Licence No. 1633275', '© 2026 QuotesDone Technologies', then links Privacy and Terms."
+      ],
+      "palette": "Ground #10151C; relief #232B36 to #434C59; arcs #F4F6F8 for live and #5B6471 for coming (no text); text #F4F6F8 on #10151C at 95 per cent; card text #F4F6F8 on #232B36; labels and proof #AEB7C4 on #10151C; primary button text #10151C on #F7C948; secondary button text #F4F6F8 on #10151C; accent #F7C948 on the primary button only, under 10 per cent of the view.",
+      "type": {
+        "families": [
+          "Inter Display (Latin display)",
+          "Inter (Latin text)",
+          "IBM Plex Sans Arabic (Arabic)"
+        ],
+        "notes": "Inter Display 600 for the headline, about 84 px, tracked -0.03 em. Inter 400 and 500 for lead and cards. IBM Plex Sans Arabic for Arabic: display line height 1.3, no tracking, with emirate names in their own Arabic forms and arcs flipping on the right-to-left page."
+      },
+      "narrow": false,
+      "changes": [
+        {
+          "field": "buttons[0].label",
+          "was": "Book a demo",
+          "now": "Book a MubinFlow - Insurance Brokers demo",
+          "rule": "An action label names its product in the same sentence."
+        },
+        {
+          "field": "buttons[1].label",
+          "was": "Start Marketing",
+          "now": "Start MubinFlow - Marketing",
+          "rule": "An action label names its product with the exact name."
+        },
+        {
+          "field": "heroVisual",
+          "was": "Two are fully drawn in #F7C948 (Insurance Brokers, Marketing) ... Card 2: 'MubinFlow - Marketing · live, start in the app'",
+          "now": "Two are fully drawn in #F4F6F8 (MubinFlow - Insurance Brokers, MubinFlow - Marketing) ... Card 2: 'Live · MubinFlow - Marketing · Start MubinFlow - Marketing in the app'",
+          "rule": "Yellow on the action only; exact names; a Live mark names its product; Start names its product."
+        },
+        {
+          "field": "layout",
+          "was": "'Book a demo' and 'Start Marketing'; no suite row; no footer",
+          "now": "New labels and text colours; a suite row with status badges; the footer word for word",
+          "rule": "Status badges for every product; the footer holds the maker, the licence, the copyright, Privacy and Terms."
+        },
+        {
+          "field": "palette",
+          "was": "arcs #F7C948 for live; text colours without grounds",
+          "now": "arcs #F4F6F8 for live; each text colour named with its ground; accent on the primary button only",
+          "rule": "Yellow on the action only; name text colours as 'on' a ground and meet AA."
+        },
+        {
+          "field": "type",
+          "was": "string with no families field",
+          "now": "type.families named; Arabic display line height 1.3, no tracking",
+          "rule": "type.families; Arabic display line height at least 1.2 and no negative tracking."
+        }
+      ]
+    }
+  ],
+  "narrow": [
+    3
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "oursWins": null,
+      "setOrder": [],
+      "reasons": [],
+      "narrow": [
+        3
+      ]
+    }
+  ],
+  "oursWins": null,
+  "retried": false,
+  "costUsd": 2.2905902,
+  "fingerprint": "1e8b9e785a4d0bc328945e8433350414032c2d4c15080db242370bc2952dd504"
+}

@@ -217,7 +217,8 @@ test('am-23: the maker is told the design rules for every client', () => {
   const t = conceptShared([], 0, {}, {}, 'none');
   for (const w of [/every layout row down to the footer/,
     /never asks the image model to draw an interface/,
-    /Live · <product>/, /WCAG AA/, /at least 1\.2/, /Latin and Arabic/]) {
+    /No product carries a readiness mark of any kind/, /WCAG AA/,
+    /at least 1\.2/, /Latin and Arabic/]) {
     assert.match(t, w);
   }
   assert.ok(DESIGN_NOTE.length > 100);

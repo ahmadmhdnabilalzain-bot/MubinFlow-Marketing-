@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { onRecord, secondReading, standInReading, writeForMaker }
+import { orderContext } from './lib/order-context.mjs';
+import { onRecord, seatAsk, secondReading, standInReading, writeForMaker }
   from './lib/prompt-write.mjs';
 import { recordFaults, requiredGuides, takeRecord }
   from './lib/prompt-record.mjs';
@@ -64,8 +65,33 @@ test('the card road\'s filed record pays for exactly its words', async () => {
     JSON.stringify({ ...got.record,
       promptSha: crypto.createHash('sha256').update(words).digest('hex') }));
   const call = (prompt) => takeRecord({ provider: 'fal',
-    path: `/${MAKER}`, json: { prompt } }, out);
+    path: `/${MAKER}`, json: { prompt } }, out,
+  ['draft-1', 'stand-in-review'].map((callId) => ({ callId,
+    outcome: 'ok' })));
   const image = onRecord(out, ({ prompt }) => call(prompt));
   assert.ok(image({ prompt: words }).promptSha);
   assert.match(image({ prompt: `${words} More.` }).why, /refused/);
+});
+
+test('4px: the writer is told the order its call carries', async () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'pw-')),
+    'order.json');
+  const order = { business: 'Corner Bakery', brief: 'Bread each morning.' };
+  fs.writeFileSync(file, JSON.stringify(order));
+  const heard = [];
+  const model = async (q) => {
+    heard.push(q.task);
+    return { text: 'words', costUsd: 0, callId: 'c1' };
+  };
+  const was = process.env.MF_ORDER_FILE;
+  process.env.MF_ORDER_FILE = file;
+  try {
+    await seatAsk({ system: 's', task: 'Write it.' }, model);
+  } finally {
+    if (was === undefined) delete process.env.MF_ORDER_FILE;
+    else process.env.MF_ORDER_FILE = was;
+  }
+  assert.equal(heard[0], `${orderContext(order)}\n\nWrite it.`);
+  await seatAsk({ system: 's', task: 'No order.' }, model);
+  assert.equal(heard[1], 'No order.');
 });

@@ -1,6 +1,7 @@
 // A runner that lends a job its lease can also renew it (first real
 // social post, 22 December): twenty stand-ins lacked the renewal, so any
 // run longer than a third of a lease crashed, and no short test saw it.
+import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

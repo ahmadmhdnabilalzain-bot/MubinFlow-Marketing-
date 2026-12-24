@@ -2,7 +2,7 @@
 
 Sama Travel is an invented tour operator in Abu Dhabi with desert and
 city packages. No real client. Services: paid ads with replies, and
-search and AI search, chosen under
+SEO and GEO, chosen under
 [package choice](package-and-kickoff-choice.md).
 
 ## Goal and ceiling

@@ -8,6 +8,9 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { compareBarDoor } from './film-bar-door.mjs';
+import { titlePorts } from './social-genfilm-title-ports.mjs';
+import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
@@ -70,7 +73,7 @@ const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
  * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
  * shot under 24 is refused: no frame is repeated to reach the rate. */
-export function joinShots(files, out) {
+export function joinShots(files, out, { width: w, height: h } = REEL) {
   for (const f of files) {
     const rate = rateOf(f);
     if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
@@ -78,8 +81,8 @@ export function joinShots(files, out) {
       + 'to reach the rate; make the shot again');
   }
   const inputs = files.flatMap((f) => ['-i', f]);
-  const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
-    + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`
+  const parts = files.map((_f, i) => `[${i}:v]scale=${w}:${h}:force_`
+    + `original_aspect_ratio=increase,crop=${w}:${h},fps=${FPS},setsar=1[v${i}]`
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;
@@ -117,7 +120,7 @@ const PLATE = 'Editorial photograph, natural light, no text, no letters, '
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   end, refs, audio, source, sourceSeconds, size = '720p',
-  model = 'happy_wan', video }) {
+  model = 'happy_wan', video, ratio = '9:16' }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -141,7 +144,7 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // no sound switch and calls an extension continue-video
   return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
     duration: secs, resolution: muse ? '720p' : size,
-    ...(ext ? {} : { aspect_ratio: '9:16' }),
+    ...(ext ? {} : { aspect_ratio: ratio }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
       ? { facts: { inputSeconds: secs } } : {}) });
@@ -194,16 +197,19 @@ export async function genFilmPorts(o) {
   };
   return {
     parts: partsPorts(o),
-    animatic: (shots, out) => vt.animatic(shots, out,
-      { width: 540, height: 960 }),
+    ...titlePorts(),
+    brief: o.brief,
+    animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
+      { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
     frameAt: async (f, at, out) => frameAt(f, at, out),
-    join: async (files, out) => joinShots(files.map(withSound), out),
+    join: async (files, out, s) => joinShots(files.map(withSound), out, s),
     probe: async (f) => probe(f),
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    compareBar: compareBarDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
@@ -220,8 +226,8 @@ export async function genFilmPorts(o) {
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
-    portrait: ({ look }) => metered('social-film-speaker', () =>
-      judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
+    portrait: ({ look, shape }) => metered('social-film-speaker', () =>
+      judgedPortrait({ look, shape, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
     /** The voice seat casts one voice from the live list (free reads),
      * for the character in the prepared list, and says why. */
@@ -342,5 +348,7 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
+    faceCast: (sheets, file) => vt.faceHoldCast(sheets, file,
+      { python: o.python }),
   };
 }

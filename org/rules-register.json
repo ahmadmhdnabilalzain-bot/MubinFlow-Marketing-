@@ -29582,6 +29582,9 @@
     "film making gaps are closed, and each finished film is ",
     "compared with the bar."
    ],
+   "also": [
+    "tools/film-bar.test.mjs"
+   ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
@@ -29604,6 +29607,10 @@
     "A cast held through every shot, directed acting, a person ",
     "check of each shot, and a film the owner takes for real ",
     "beside his examples."
+   ],
+   "also": [
+    "tools/social-genfilm-takes.test.mjs",
+    "tools/social-genfilm-people.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29641,13 +29648,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "An audit of each shot, refused when a shot or an aspect is ",
-    "missing or its times disagree with the cuts measured by ",
-    "code."
+   "check": "code",
+   "evidence": [
+    "tools/film-watch-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29715,7 +29718,9 @@
     "steps, each with a check."
    ],
    "also": [
-    "tools/social-genfilm-rules.test.mjs"
+    "tools/social-genfilm-rules.test.mjs",
+    "tools/social-genfilm-shape.test.mjs",
+    "tools/social-genfilm-title.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -30169,7 +30174,8 @@
     "by a test."
    ],
    "also": [
-    "tools/prompt-door.test.mjs"
+    "tools/prompt-door.test.mjs",
+    "packages/media-gen/tests/written-prompt.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -30446,6 +30452,55 @@
     "is shown."
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-5cb",
+   "source": {
+    "ledger": "5cb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea but the walk in leads where now? i am afraid it ",
+    "doesnt take to the product page where it explains about ",
+    "what is the app about.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every panel of an entered opening leads to a full product ",
+    "page; a build whose opening ends elsewhere is refused by a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cc",
+   "source": {
+    "ledger": "5cc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"but it looks extremely outaed. i saw it in the sub ",
+    "session and didnt like it all\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The folio is modelled in Blender and put beside the picked ",
+    "picture; a test refuses an opening shown without that ",
+    "comparison on file."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",
