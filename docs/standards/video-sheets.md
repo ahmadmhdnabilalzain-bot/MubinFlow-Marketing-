@@ -10,8 +10,8 @@ kind of video.
    palette), an optional end frame, and 1–3 style and texture
    references (lighting, material finish, mood).
 2. Canvas and delivery: aspect ratio (16:9, 9:16, 1:1); safe zones
-   that keep the critical action in the centre 70%; duration and
-   tempo.
+   of the platform (Meta 9:16: top 14%, bottom 35% and 6% each side
+   stay clear); duration and tempo.
 3. Locked art direction: background, surface and one accent colour
    (no more than 3); material and lighting physics; environment
    (studio void, infinite gradient, minimal architecture).

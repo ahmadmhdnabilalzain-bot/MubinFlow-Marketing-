@@ -1,0 +1,93 @@
+{
+ "topic": "line-audit unit 12",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "words-baked-in-video",
+   "question": [
+    "May a few words be drawn inside a generated film?"
+   ],
+   "status": "owner",
+   "answer": [
+    "Not settled. The answer for pictures is no; the owner's",
+    "video sheet allows 1 to 3. Proposed: none, code adds lettering (5bd).",
+    "Nothing was mended."
+   ],
+   "sides": [
+    {
+     "file": "docs/standards/video-sheets.md",
+     "says": [
+      "1–3 words at most baked into the picture."
+     ]
+    },
+    {
+     "file": "org/settled/RULINGS.md",
+     "says": [
+      "No: words, logos and prices are laid by the renderer."
+     ]
+    }
+   ],
+   "authority": [
+    "LEDGER 4oy (the sheet); settled design answer on pictures"
+   ],
+   "places": [
+    {
+     "dir": "docs/standards",
+     "file": "video-sheets.md",
+     "line": 23,
+     "says": [
+      "1–3 words at most baked into the picture"
+     ],
+     "becomes": [
+      "No words baked into a generated picture or film."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "umm-al-qura-in-uae",
+   "question": [
+    "May a UAE moving date be estimated from Umm al-Qura?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: keep it only as the code's estimate, marked so;",
+    "the official UAE announcement decides. Nothing was mended."
+   ],
+   "sides": [
+    {
+     "file": "CLAUDE.md",
+     "says": [
+      "UAE only: no other country's calendar."
+     ]
+    },
+    {
+     "file": "docs/standards/skill-matrix-trend-analyst.md",
+     "says": [
+      "official UAE announcements and the Umm al-Qura calendar, as read."
+     ]
+    }
+   ],
+   "authority": [
+    "LEDGER 4fq"
+   ],
+   "places": [
+    {
+     "dir": "packages/engine/src/marketing",
+     "file": "gulf-calendar-table.ts",
+     "line": 1,
+     "says": [
+      "Umm al-Qura month starts"
+     ],
+     "becomes": [
+      "For the lead: an estimate, marked so."
+     ]
+    }
+   ]
+  }
+ ]
+}
