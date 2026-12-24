@@ -236,5 +236,39 @@
     "stored": "20261224-204207-f-tracing-art-3-phone.webp"
    }
   ]
+ },
+ "zentry": {
+  "sheets": [
+   {
+    "file": "zentry-1-visit.webp",
+    "stills": [
+     1,
+     11
+    ],
+    "sha256": "8b982d26e4f76d1f506d9adb46a67df720f77be8fd298217945de089a9ff2488",
+    "bytes": 242204,
+    "stored": "20261224-204833-f-zentry-1-visit.webp"
+   },
+   {
+    "file": "zentry-2-motion.webp",
+    "stills": [
+     12,
+     29
+    ],
+    "sha256": "39597d92547555e18de5d2ad0e85f952c64a7cafb475ec2fc66e1377a006646f",
+    "bytes": 164296,
+    "stored": "20261224-204840-f-zentry-2-motion.webp"
+   },
+   {
+    "file": "zentry-3-phone.webp",
+    "stills": [
+     30,
+     35
+    ],
+    "sha256": "8bef67f56fc29dda3bb8cb65a200d96877a39df1d86451cfc21317a3d4cd0abc",
+    "bytes": 274480,
+    "stored": "20261224-204842-f-zentry-3-phone.webp"
+   }
+  ]
  }
 }
