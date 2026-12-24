@@ -91,6 +91,23 @@ export function cardPickRecord(orderFile, pick, by, at) {
 
 const CARD_PICK_STEP = 'concept-card-pick';
 
+/** The card picked says how it moves (`suits`), so the pick is the
+ * motion choice. What the client chose earlier by themselves stands;
+ * a later pick replaces what an earlier pick set. A card filed before
+ * `suits` chooses nothing and the design step chooses as before. */
+function motionOfPick(order, orderFile, ownerPick) {
+  const { id } = ownerPick.card;
+  const card = list(readJson(cardFiles(orderFile, id).cards)?.kept)
+    .find((k) => k.id === id)?.filled;
+  const own = order.motion && order.motion.from !== 'pick';
+  if (own) return order;
+  const { motion: _earlier, ...rest } = order;
+  return card?.suits
+    ? { ...rest, motion: { motion: card.suits, from: 'pick',
+      card: id, words: card.motion } }
+    : rest;
+}
+
 /** 4nz: the order with the pick on it and every card shown kept beside
  * it: ids in the order shown, each with its picture's fingerprint. */
 export function keepCardShown(order, orderFile, ownerPick, at) {
@@ -100,7 +117,8 @@ export function keepCardShown(order, orderFile, ownerPick, at) {
     const f = cardFiles(orderFile, id).picture;
     return { id, picture: fs.existsSync(f) ? pictureFingerprint(f) : null };
   });
-  return keepShown({ ...order, ownerPick: { ...ownerPick, shown } },
+  return keepShown({ ...motionOfPick(order, orderFile, ownerPick),
+    ownerPick: { ...ownerPick, shown } },
     CARD_PICK_STEP, ids, ownerPick.card.id, at);
 }
 

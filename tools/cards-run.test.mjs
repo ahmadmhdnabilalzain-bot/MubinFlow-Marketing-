@@ -39,6 +39,7 @@ test('fewer than five survive: drafting runs once more, then holds with '
       calls += 1;
       return { text: JSON.stringify({ cards: Array(4).fill({ idea: 'x',
         firstScreen: 'y', headline: 'z', lead: 'w', look: 'v', motion: 'u',
+        suits: 'film',
         sectorPattern: 't' }) }), costUsd: 0, model: q.model };
     }
     return standInAsk(o)(q);

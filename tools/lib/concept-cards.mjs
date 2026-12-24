@@ -16,7 +16,14 @@ export const STEP_CARDS = 'concept-cards';
 /** A draft call's input may not pass this many tokens (a test fails). */
 export const DRAFT_TOKENS_MAX = 20_000;
 export const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look',
-  'motion', 'sectorPattern'];
+  'motion', 'suits', 'sectorPattern'];
+/** How the page's movement is made: the client's pick chooses it. */
+export const SUITS = ['live-3d', 'film', 'made-3d'];
+const SUITS_ASK = '`motion` says in plain words how the page moves and '
+  + 'what the visitor sees or does. `suits` is exactly one of: live-3d '
+  + '(a 3D scene the visitor can act on), film (a filmed clip), made-3d '
+  + '(3D rendered in advance, where realism matters most). Picking the '
+  + 'card is the client choosing it, so never ask them again.';
 export const PER_WRITER = 4;
 
 /** The three seats: a lens each, a model each (`m.cd` the creative
@@ -42,7 +49,7 @@ export const writerSystem = (seat) => 'You are a senior art director '
 export const writerTask = (sheet, seat) => `${sheet}\n\n## Your lens: `
   + `${seat.lens}\n${seat.angle}\n\nAnswer JSON only: {"cards": [ ${
     PER_WRITER} objects, each with exactly the keys ${FIELDS.join(', ')}, `
-  + 'every value a string ]}';
+  + `every value a string ]}. ${SUITS_ASK}`;
 
 /** The four cards out of a writer's text, or a thrown reason. */
 export function parseCards(text) {
@@ -60,6 +67,9 @@ export function parseCards(text) {
     const bad = FIELDS.filter((f) => typeof c?.[f] !== 'string'
       || !c[f].trim());
     if (bad.length > 0) throw new Error(`a card lacks ${bad.join(', ')}`);
+    if (!SUITS.includes(c.suits.trim())) {
+      throw new Error(`a card suits none of ${SUITS.join(', ')}`);
+    }
     return Object.fromEntries(FIELDS.map((f) => [f, c[f].trim()]));
   });
 }

@@ -88,7 +88,7 @@ test('a writer that fails does not stop the others', async () => {
 test('a reply is four cards of seven string fields, or it is refused',
   () => {
     const c = { idea: 'a', firstScreen: 'b', headline: 'c', lead: 'd',
-      look: 'e', motion: 'f', sectorPattern: 'g' };
+      look: 'e', motion: 'f', suits: 'film', sectorPattern: 'g' };
     assert.equal(parseCards(JSON.stringify({ cards: [c, c, c, c] }))
       .length, 4);
     assert.throws(() => parseCards(JSON.stringify({ cards: [c] })),
