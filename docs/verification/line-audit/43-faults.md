@@ -158,3 +158,13 @@ One entry a fault. Line numbers are those before the mend.
   Example asked for Gulf speech; our Arabic is formal unless asked.
 - `skills/trend-analyst/playbooks/replay-a-query.md` step 7.
   A silent query was both refused as a trend and passed as `go`; now said.
+- `skills/video-editing/final-check.md` line 8.
+  Named statuses that differ from those inputs.md defines.
+- `skills/video-editing/final-check.md` line 189.
+  Left the mandatory element-timing item off drawn pieces.
+- `skills/video-editing/loudness-standards.md` line 28.
+  Pointed at a North America section that is not there.
+- `skills/video-editing/loudness-standards.md` line 43.
+  Cited a sound-designer source number that does not exist.
+- `skills/video-editing/media-management.md` line 58.
+  Numbered versions v01 while the naming pattern uses v1.

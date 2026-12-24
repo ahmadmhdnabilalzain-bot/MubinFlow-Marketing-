@@ -134,3 +134,13 @@ skills/video-editing/edit-bench-steps.md	73	d3499cfa6ba9	99d198e32eae	1	Runs fre
 skills/video-editing/export-and-delivery.md	220	b8a60e477f68	4362710aac6a	1	Exports one master, then each destination below ceiling.
 skills/video-editing/export-review.md	101	ca3d8cc2a57c	a98c06d60188	1	Checks a rendered file with the export review tool.
 skills/video-editing/feedback-notes.md	147	78c3ab7fb72e	-	0	Writes timecoded, evidenced, prioritised notes on a cut.
+skills/video-editing/final-check.md	281	62aae813e791	066f7183ec58	2	Runs thirty-four evidenced checks before any sign-off.
+skills/video-editing/inputs.md	194	fd78177726ff	-	0	Lists fourteen inputs and what to do without.
+skills/video-editing/library/h9/image-measures-oiio.md	62	021594db07a8	-	0	Compares frames by script with named thresholds.
+skills/video-editing/library/h9/index.md	42	b97c26f3e974	-	0	Indexes the script measures and check playbooks.
+skills/video-editing/library/h9/playbook-frame-check-by-image.md	49	4e5a99ea14a7	-	0	Checks a re-render against approved frames.
+skills/video-editing/library/h9/playbook-sound-check-by-script.md	50	b0276a6a0987	-	0	Checks many soundtracks against a loudness spec.
+skills/video-editing/library/h9/python-audio-measures.md	73	a9d99b33fb46	-	0	Measures loudness, tempo and silence in Python.
+skills/video-editing/long-form.md	95	75ba7e54fab9	-	0	Paces pieces of several minutes by ideas.
+skills/video-editing/loudness-standards.md	153	01b728da85e5	e139f1aa7e87	2	Sets loudness targets and mixes for several destinations.
+skills/video-editing/media-management.md	178	d9de366293fa	bd85f0264d65	1	Files, names, backs up and hands over projects.
