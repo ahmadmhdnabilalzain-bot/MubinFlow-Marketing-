@@ -5,6 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { bToC, EXAM, loadPieces, mark, masterAllow, namedIn, notOurs,
   runCode, totals } from './clean-pool-exam.mjs';
+import { runEye, viewsOf } from './clean-pool-exam-eye.mjs';
 
 const pieces = loadPieces();
 const piece = (id) => pieces.find((p) => p.id === id);
@@ -78,3 +79,22 @@ test('the block is given the pages and its words are read', async () => {
   assert.equal(marks.find((m) => m.id === 'h1').verdict, 'caught');
   assert.equal(marks.find((m) => m.id === 'g01').verdict, 'passed');
 });
+
+test('eye run: views from the path, answers kept and not asked twice',
+  async () => {
+    assert.deepEqual(viewsOf('a:x/home-ar-390.jpg'),
+      ['desktop', 'phone', 'arabic']);
+    assert.deepEqual(viewsOf('a:x/en-light-1440.webp'), ['desktop']);
+    const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'eye-')),
+      'named.json');
+    let asked = 0;
+    const review = async () => {
+      asked += 1;
+      return { lines: {}, broken: [{ id: 'C10' }], calls: 1, costUsd: 0 };
+    };
+    await runEye([{ id: 'x' }], review, out, async () => []);
+    await runEye([{ id: 'x' }], review, out, async () => []);
+    assert.equal(asked, 1);
+    assert.deepEqual(JSON.parse(fs.readFileSync(out, 'utf8')),
+      { x: ['C10'] });
+  });
