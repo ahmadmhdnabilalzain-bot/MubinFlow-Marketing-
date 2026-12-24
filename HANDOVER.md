@@ -35,11 +35,11 @@ his yes; he sees the opening first (5ad). No question is open with him.
    - Joined: all but the units below. Unit 42 lacks its 54 website rows
      until the studies are joined.
    - Running, unit and session (prefix session_013JoX):
-     43 2dYfRz27DB7733ZPuF (after joining `claude/w-second-platforms` by
+     4 then 43 2dYfRz27DB7733ZPuF (after joining `claude/w-second-platforms` by
      hand), 47 2fvXskcZi83fPzAoo3, 48 2fESNBNYMWT69qiY9d,
      49 and 50 2gieHL5TbYQrbf4KoQ (after it has reviewed and joined the
      film method, on purpose), 53 2ehE9P5gUqYncitHeH,
-     54 2fYekHvJ85akpxwXHs; unit 4 joins with 43's reader.
+     54 2fYekHvJ85akpxwXHs.
    - Last sweep of files edited after they were read ("changed", 167):
      part 1 2gCiiL2ioQsAX4TW98 (`claude/w-line-sweep-1`), part 2
      2e41HMfbWCR4FV6PbE (benchmarks, web-developer, motion-design;
