@@ -47,7 +47,8 @@ describe("the first day and the video split reach the job", () => {
   it("a paid package-2 order is made with 30 pieces, the chosen day "
     + "and the chosen split", async () => {
     const w = await world();
-    const day = later(10);
+    // 21 days: 5 working days fit even over a UAE holiday run
+    const day = later(21);
     const filed = await writeSocialForm(pgRecords(w.h.db, w.h.time.iso),
       CLIENT, w.order, { ...FORM, firstDay: day,
         videoSplit: { motion: 6, cinematic: 10 } });
