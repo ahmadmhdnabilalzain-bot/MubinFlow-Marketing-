@@ -84,22 +84,22 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"cbd25efd77",
+   "hash":"e70f9fce72",
    "tags":[
-   "generation","code","real","client's","footage","product","shot",
+   "generation","code","client's","real","footage","product","shot",
    "never"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
-   [22,2,"What is judged, and what makes a render cheap"],
-   [40,2,"The ladder, cheapest first"],
-   [64,2,"What code draws well"],
-   [75,2,"What code may not draw"],
-   [83,2,"What generation must never be asked for"],
-   [90,2,"Deciding a shot"],
-   [103,2,"After a shot is generated"],
-   [121,2,"Worked mini-example"],
-   [131,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [27,2,"What is judged, and what makes a render cheap"],
+   [45,2,"The ladder, cheapest first"],
+   [69,2,"What code draws well"],
+   [80,2,"What code may not draw"],
+   [88,2,"What generation must never be asked for"],
+   [95,2,"Deciding a shot"],
+   [108,2,"After a shot is generated"],
+   [126,2,"Worked mini-example"],
+   [136,2,"Failure modes"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",

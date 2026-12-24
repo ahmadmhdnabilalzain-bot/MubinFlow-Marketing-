@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1721,
-   "bytes": 11224905
+   "bytes": 11225164
   },
   "logo-and-identity/craft": {
    "files": 899,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10499708
+   "bytes": 10499967
   },
   "seo-geo/craft": {
    "files": 944,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11145522
+   "bytes": 11145781
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10143188
+   "bytes": 10143447
   },
   "website/order-steps": {
    "files": 61,
@@ -33241,9 +33241,9 @@
     "code-or-generation.md": [
      "Code or generation: how a shot is made",
      "Verified: 2026-12-14",
-     "bdd05cfb1bd5abe1",
+     "dd764b824b5fa69d",
      "craft",
-     8377
+     8636
     ],
     "compositing-basics.md": [
      "Compositing basics: alpha, mattes, blends, masks",
