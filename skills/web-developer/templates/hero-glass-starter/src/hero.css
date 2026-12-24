@@ -59,7 +59,7 @@ body {
   backdrop-filter: blur(14px) saturate(1.2);
 }
 .mark { font: 700 1.15rem/1 var(--f-latin); letter-spacing: .18em;
-  color: var(--ink); text-decoration: none; }
+  padding-block: 4px; color: var(--ink); text-decoration: none; }
 :root[lang='ar'] .mark { font-family: var(--f-arabic); letter-spacing: 0;
   font-size: 1.4rem; }
 .links { display: flex; gap: clamp(1rem, 3vw, 2.6rem); margin-inline: auto; }

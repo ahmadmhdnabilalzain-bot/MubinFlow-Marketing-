@@ -13,7 +13,7 @@ a { color: inherit; }
   color: var(--paper); font: 500 13px/1 var(--mono);
   letter-spacing: .08em; text-transform: uppercase; mix-blend-mode: normal; }
 .top nav { display: flex; gap: 28px; }
-.top a { text-decoration: none; }
+.top a { text-decoration: none; padding-block: 6px; }
 
 .slot { position: relative; overflow: hidden; background: var(--ink); }
 .slot canvas, .slot > img { position: absolute; inset: 0; width: 100%;

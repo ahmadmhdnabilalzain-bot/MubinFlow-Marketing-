@@ -29,7 +29,7 @@ a { color: inherit; }
   justify-content: space-between; gap: 12px; padding: 12px var(--gutter);
   background: var(--cream); color: var(--ink);
 }
-.bar a { text-decoration: none; }
+.bar a { text-decoration: none; padding-block: 6px; }
 .bar nav { display: flex; gap: 18px; }
 .sr {
   position: absolute; width: 1px; height: 1px; overflow: clip;
