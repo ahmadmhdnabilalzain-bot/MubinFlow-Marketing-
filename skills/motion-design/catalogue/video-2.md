@@ -11,11 +11,11 @@ HyperFrames.
 
 When you need one of these, read from its line:
 - price pop with spring: line 20
-- stat count card: line 49
-- ken burns push-in: line 80
-- slide transition between clips: line 104
-- seamless looping gradient: line 128
-- lottie pop-in on view: line 151
+- stat count card: line 50
+- ken burns push-in: line 82
+- slide transition between clips: line 108
+- seamless looping gradient: line 133
+- lottie pop-in on view: line 158
 
 ## 82. Price pop with spring
 

@@ -32,7 +32,7 @@ refuse beginner tells: [reference first](../taste/reference-first.md).
 The eye comes from real pieces studied as pictures and scroll video
 in the taste pack: [social index](../taste/library/social/index.md) (thirty-five
 campaign and product pages of brands active in the UAE) and
-[websites index](../taste/library/websites/index.md) (forty-one sites).
+[websites index](../taste/library/websites/index.md) (fifty-three sites).
 Open each group's `index.md` first. In this pack a file name in code,
 such as `websites/kvart-cafe.md`, means the study of that name there.
 [Studied motion](studied-motion.md) gathers what they teach about
@@ -108,13 +108,13 @@ cannot settle is marked `not checked`.
 - Alone: write ideas, build tests, run the templates, write
   specifications, measure renders, compare candidates, write
   feedback notes.
-- Prepared for the client's own approval: anything public or sent
-  to real people; any real person's likeness; any paid generation
-  call; any rebuilt screen that shows product data.
+- Client's own approval first: anything public or sent to real people,
+  any person's likeness, any rebuilt screen with product data. Paid
+  calls: [attempt budget](../media-generation/attempt-budget.md).
 - Never: put a secret or personal data on screen; redraw or distort
   a guarded logo; assert smoothness from stills; claim any standard
-  is met; present a drawn piece as a finished product film; send a
-  render to an outside service.
+  is met; present a drawn piece as a finished product film; send a render to a
+  service the agency has not set up.
 
 ## Router
 
