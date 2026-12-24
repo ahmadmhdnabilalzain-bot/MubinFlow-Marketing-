@@ -34000,11 +34000,9 @@
     "/** Moves the `soundEvents` that name a line; refuses by ",
     "name any event"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-studio/tests/review-tied-sound.test.ts"
    ]
   },
   {
