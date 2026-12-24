@@ -40,7 +40,8 @@ export function cardFacts(order) {
   return { brand: t.brand || order?.client,
     products: t.products.map((p) => p.name),
     marks: [...new Set(t.products.map((p) => p.mark).filter(Boolean))],
-    actions: [t.actions.primary, t.actions.secondary],
+    actions: [t.actions.primary, t.actions.secondary,
+      t.actions.third].filter(Boolean),
     footer: footerOf(intake), rivals: rivalNames(order), brand: t.brand,
     liveOnly: liveOnly(suiteRecordOf(order)),
     domains: t.facts.filter((x) => x.includes('.')) };
@@ -116,6 +117,8 @@ export function cardPrompt(card, facts, screenIds, fix = []) {
   return ['Design one finished first screen of a premium company '
     + 'website: a single desktop shot, 16:9, scene, layout and text '
     + 'designed together. No browser chrome, no footer.',
+  'Drawings, plans and papers carry no lettering, labels or figures: '
+    + 'lines only.',
   `The first screen: ${card.firstScreen}`,
   `Look: ${noArabic(card.look)}`,
   `Motion, shown as one still moment: ${noArabic(card.motion)}`,

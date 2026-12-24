@@ -143,3 +143,13 @@ test('a card may name any screen the order has on file', () => {
   assert.deepEqual(screenIdsOf(said, ownOrder()).sort(),
     ['broker-renewals', 'marketing-approvals']);
 });
+
+test('Projects has its own button to the contact form; no drawing is '
+  + 'lettered', () => {
+  const f = cardFacts(ownOrder());
+  assert.deepEqual(f.actions, ['Start Marketing', 'Book a demo',
+    'Book a walkthrough']);
+  const p = cardPrompt(card, f, ['client-home']);
+  assert.match(p, /"Book a walkthrough"/);
+  assert.match(p, /Drawings, plans and papers carry no lettering/);
+});

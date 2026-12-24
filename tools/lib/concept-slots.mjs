@@ -24,7 +24,10 @@ export function actionLabels(order) {
   const start = /MubinFlow - (\w[\w ]*?) Start opens/.exec(said);
   const demo = /\(book a demo\)/i.test(said) ? 'Book a demo' : null;
   const primary = start ? `Start ${start[1]}` : demo ?? 'Contact';
-  return { primary, secondary: demo ?? primary };
+  // a further product with its own way in (5bi: Projects' walkthrough)
+  const walk = /book a walkthrough/i.test(said);
+  return { primary, secondary: demo ?? primary,
+    ...(walk ? { third: 'Book a walkthrough' } : {}) };
 }
 
 /** The slot table of an order: products in the brief's order (the only
