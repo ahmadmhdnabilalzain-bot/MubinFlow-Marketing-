@@ -1574,9 +1574,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/card-preview.mjs"
+   "tools/lib/card-preview.mjs",
+   "tools/prompt-door.test.mjs",
+   "docs/verification/prompt-door.md"
   ],
-  "why": "the prompt step is being built; the five are made again after it"
+  "why": "no exact reviewed words, no payment; media_make and art scripts wait"
  },
  {
   "id": "5br",
