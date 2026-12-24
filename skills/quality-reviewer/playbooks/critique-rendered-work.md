@@ -8,8 +8,8 @@ Run this before any sheet or checklist of its kind. Attempts inside
 a signed `generation-plan` keep their own playbooks.
 
 ## Inputs
-- The rendered output: exported files, the staged address, or the
-  capture made with `node tools/capture.mjs <url> --out <dir>`.
+- The rendered output: exported files, the staged address, or a
+  `web_capture` of it.
 - Three facts from the brief: kind of piece, audience, where seen.
 - The studied library: group indexes in the
   [logos](../../taste/library/logos/index.md),

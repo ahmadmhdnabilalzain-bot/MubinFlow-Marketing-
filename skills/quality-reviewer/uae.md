@@ -43,8 +43,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
    offering or taking food or a gift is avoided where the shot allows
-   [unverified: no page read]; no pointing the sole of a foot [unverified:
-   no page read]. Contact between a man and a woman is more
+   [unverified: no page read]. Contact between a man and a woman is more
    conservative than between two men or two women; a male visitor should not
    take
    the initiative to shake an Emirati woman's hand, she makes it clear

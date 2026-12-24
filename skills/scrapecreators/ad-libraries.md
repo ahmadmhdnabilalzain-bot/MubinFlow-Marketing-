@@ -23,8 +23,10 @@ audience for commercial ads.
   publishes them. [S3]
 
 Consequence for the UAE: the only broad public source for a UAE
-rival's commercial ads is the Meta Ad Library website, read through a
-provider that scrapes it. Say so in every deliverable.
+rival's commercial ads is the Meta Ad Library website
+(the trend analyst's `read-ad-library` playbook).
+The provider endpoints below are not called while this pack is held
+(4ic, 4uo). Say what was not read in every deliverable.
 
 ## ScrapeCreators endpoints (direct API)
 
@@ -52,9 +54,9 @@ provider that scrapes it. Say so in every deliverable.
   and impressions where exposed. [S3]
 - Reddit: `reddit/ads/search`, `reddit/ad`. [S2]
 - Other providers (Adyntel, Upspring, Microsoft, SearchApi) are not
-  part of the product. A rival's paid ads are read through the vendor
-  endpoints above and the official libraries, or reported as not
-  read.
+  part of the product. A rival's paid ads are read from the official
+  libraries' public pages (the vendor endpoints above only once the
+  hold is lifted), or reported as not read.
 
 ## Method
 
@@ -91,7 +93,7 @@ provider that scrapes it. Say so in every deliverable.
 - A rival's current Meta ads, any country: the Ad Library website;
   the official API will not return a UAE commercial ad [S24].
 - A rival's Google ads: the Transparency Center with the region set to
-  anywhere before reporting an advertiser as absent [S24].
+  anywhere before reporting an advertiser as absent [S25].
 - Spend or results: neither library gives them for UAE commercial
   ads; say so and do not estimate from impressions.
 - Not suited: a library as proof an ad is not running; absence in one
