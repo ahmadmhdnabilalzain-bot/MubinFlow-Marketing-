@@ -274,9 +274,10 @@ scene; long waits with nothing moving on the introduction.
 - Put a real photograph beside any invented scene.
 - Always let the visitor skip reading and loading.
 - A small client: three scales, three pictures, one carrier, one button.
-- Recipe: particle field and a few hero meshes, a scroll-driven camera, bloom,
-  a glass shader, narration with word timings. A continuous flight through
-  seven scenes is beyond a small budget.
+- Recipe: a supplied or rendered star field and hero models, a scroll-driven
+  camera, bloom, a glass material on the models, narration with word timings;
+  particles only move over a picture (5bc). A continuous flight through seven
+  scenes is beyond a small budget.
 
 ## Return visit
 

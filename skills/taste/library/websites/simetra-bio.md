@@ -61,7 +61,8 @@ and a pipeline table nobody reads.
 - Open with one moving number when the story is about scale or time.
 - Always give an intro a skip control.
 - Follow emotion with evidence in the very next screen.
-- Point clouds are a light way to show changing forms.
+- Show changing forms with rendered pictures or film; particles only move over
+  them and never form the picture (5bc).
 - Change the ground colour to mark the move from story to facts.
 
 ## Suits and does not suit
