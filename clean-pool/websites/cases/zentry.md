@@ -46,11 +46,11 @@ Desktop recording, from the first frame:
 | Net folds and turns | by itself | without end | slow, smooth | timed |
 | Card turns to full screen | scroll | about 10 s of walk | follows | timed |
 | Page change | a link | about 4.5 s | the loader again | timed |
-| Statement, word by word | scroll | 0.1 s a word | tilt, settle | study |
-| List item hands over | scroll | about 0.35 s | swaps | study |
-| Ground turns black | scroll | 0.25 s | fade | study |
-The card's time depends on the hand on the wheel. "Study" means timed in our
-earlier study and not re-timed here. Exact easing curves were not measured.
+| Statement, word by word | scroll | 0.6 s, 9 words | tilt, settle | timed |
+| List item hands over | scroll | about 0.45 s | swaps | timed |
+| Ground turns black | scroll | 0.25 s | fade | timed |
+The card's time depends on the hand on the wheel. Exact easing curves were not
+measured.
 ## 6. Effects, and how each is made
 - **The living net.** A fine triangle net in violet, cyan and pink folds like
   cloth under water, bright where folds cross. A real mesh made in a 3D
@@ -74,7 +74,8 @@ Objects are real models or made pictures, never shapes drawn by code.
 - Colour: black #000000, pale #dedff1, violet #5729fe, card #090714, footer
   #5a41fd to #a382f3, list highlight #eafd69.
 - Type: a very heavy condensed sans for headings, a mono face for text. The
-  hero words are about 36% of the width; body 12 to 20 px.
+  hero words are about 36% of the width. At 1920 wide (measured): hero
+  capitals about 180 px, statement 90; body 12 to 20 px.
 - Layout: margins about 2.5%; words pinned to opposite corners; sections
   alternate black and pale.
 ## 8. Pointer, sound, phone, load

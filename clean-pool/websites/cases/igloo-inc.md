@@ -47,7 +47,7 @@ and links; "Close" brings the scene back.
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Loader characters | page load | 1.8 s; phone 5 s | steady | timed |
-| Dome, snow, words | page load | about 4 s | grows outwards | timed |
+| Dome, snow, words | page load | about 5 s | grows outwards | timed |
 | Igloo opens, shuts | by itself | 6.7 s a turn | soft both ends | timed |
 | Igloo to crystal | a push | 4.8 s, 2 s still | eases in | timed |
 | Crystal to crystal | a push | about 2 s | out top, in below | timed |
@@ -80,10 +80,10 @@ How they are built is read from the pictures; their code was not read.
 - **The dome rebuilt.** Blocks fly back together and the story loops. Keep
   the start position of every block and send each home with a rush that
   settles.
-- **The smear and the scrambled words.** A click smears the scene into dark
-  with colour fringes; labels settle out of random letters. A full-screen
-  filter over the finished picture, and a small script that swaps letters
-  for a moment before the true word.
+- **The smear and the scrambled words.** A push change splits the picture
+  into colour fringes; a click also smears it into dark; labels settle out
+  of random letters. A full-screen filter over the finished picture, and a
+  small script that swaps letters for a moment before the true word.
 Objects are real models or made pictures, never shapes drawn by code.
 ## 7. Light, material, colour, type, layout
 - Light: cold, soft, overcast, brightest top right; no hard shadows.
@@ -93,7 +93,8 @@ Objects are real models or made pictures, never shapes drawn by code.
   snow #6b707c, block face #484f5b, seam light #f1f7fc; the brand page
   runs #1b232c to #4b5461. White is the only accent.
 - Type: monospaced, with a rounded wordmark about 195 x 40 px at 1920;
-  text about 17 to 18 px (estimate). The grey "Copyright" line is faint.
+  text about 17 to 18 px (measured). No headline: the wordmark is the
+  largest type. The grey "Copyright" line is faint.
 - Layout: side margins about 128 px at 1920; logo top left, mission top
   right, hint and sound bottom left; the middle is left to the scene.
 ## 8. Pointer, sound, phone, load

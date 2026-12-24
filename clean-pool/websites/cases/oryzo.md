@@ -44,12 +44,12 @@ First walk for the arrival, then the steady walk:
 |------------|------------|----------|----------------|--------|
 | Ring, sweep, desk | page load | about 5 s | one after another | timed |
 | Desk fades to dark | scroll | about 2 s of walk | follows scroll | timed |
-| Coaster turning | scroll | holds when still | eases, no bounce | timed |
+| Coaster turning | scroll | holds when still | eases, no bounce | seen |
 | Packet tears away | scroll | about 2 s of walk | halves fly out | timed |
-| Film card wipe | scroll | about 0.8 s | sideways | study |
+| Film card wipe | scroll | about 1.1 s of walk | sideways | timed |
 | Screen glow | by itself | 2 s a cycle | steady | study |
 | Link hover, page dims | pointer | 0.17 s | lifts in 0.15 s | study |
-| Card grows full screen | scroll | about 1.5 s | smooth | study |
+| Card grows full screen | scroll | about 1 s of walk | smooth | timed |
 Scroll times come from a steady scroll of about 430 px a second. "Study"
 means timed in our earlier study and not re-timed here. Exact easing curves
 were not measured.
@@ -76,13 +76,16 @@ Objects are real models or made pictures, never shapes drawn by code.
 - Colour: dark #1c1613, black #000000, cream #ffebd7, green card #445232,
   one orange accent.
 - Type: a heavy wide sans for headlines, Literata for the magazine, DM Mono
-  for code. Name about 42% of the width; nav about 11 px; body 15 to 18 px.
+  for code. Name about 42% of the width. At 1440 wide (measured): name
+  capitals about 125 px, desk text about 27, paragraphs about 17; nav about
+  11.
 - Layout: object in the middle, words in side columns, margins about 40 px.
 ## 8. Pointer, sound, phone, load
 - Pointer: links roll their letters and the page dims; the hand glows.
 - Sound: none while browsing; the founder film has sound.
 - Phone (sheet 3): same order; the coaster fills the width; menu slides in.
-- Load: 16.2 MB desktop, 10.3 MB phone; ready about 7 s; 60 frames a second.
+- Load: 16.2 MB desktop, 10.3 MB phone; ready about 7 s on desktop, 3 to 4 s
+  on the phone; 60 frames a second.
 ## 9. Take this, go further, not ours
 Take this:
 - Carry one hero thing through the story: people remember it.

@@ -10,7 +10,8 @@ Seen live on 23 December 2026; written from our own recordings of it.
 One idea: the man speaks, and the documents of his life arrive beside him.
 - He is cut out on a plain plum ground, so nothing competes with his face.
 - Huge wide capitals on paper cards make each chapter feel like a record.
-- Every change of screen is a sheet, a slit or a card sliding, never a jump.
+- Every change of screen is a sheet, a slit, a card or a cross-fade, never a
+  jump.
 ## 3. The pictures
 In the store, listed in `pictures.json`: `bennos-light-1-visit.webp`,
 `bennos-light-2-motion.webp`, `bennos-light-3-phone.webp`. Each picture
@@ -31,7 +32,8 @@ shows its number and the second of its recording.
 | 31-36 | phone, 8 to 86 | gate, title, chapter, text page, index |
 ## 4. What happens, second by second
 Desktop, counted on the recording (the first visit waited at the gate):
-- 0 to 12.9 s: warning screen about noise and gunfire, one button.
+- 0 to 12.9 s: warning screen about noise and gunfire, one button, with a
+  cookie box bottom left.
 - 12.9 to 16.6 s: the text clips away, the button closes to a hairline,
   "The story of Benno Kern" rises from masks, then a paper card with eyes.
 - 16 to 42 s: title rests; the card stack trembles until "Enter" is pressed.
@@ -55,7 +57,7 @@ Desktop, counted on the recording (the first visit waited at the gate):
 | Chapter cards fly in | the index | about 1 s | rush, then rest | timed |
 | Loading step | a chapter | about 6 s | stalls part way | timed |
 | Button fill; card lift | pointer | 0.1 to 0.3 s | from below | timed |
-| Press and hold ring | the visitor | held 6 s | fills evenly | timed |
+| Press and hold ring | the visitor | until full | fills evenly | not timed |
 Exact easing curves were not measured.
 ## 6. Effects, and how each is made
 - **The man cut out on plum.** You see him with no room behind him. Film him
@@ -77,7 +79,7 @@ Exact easing curves were not measured.
   in three.js.
 - **Press and hold.** A ring fills while the finger is down; at full, the
   candle flares and the scene answers. A timer drives the ring and the light
-  in the 3D scene; release early and it drains.
+  in the 3D scene.
 Objects are real models or real pictures, never shapes drawn by code.
 ## 7. Light, material, colour, type, layout
 - Light: flat on the man; one warm candle glow in the 3D rooms.
@@ -85,8 +87,9 @@ Objects are real models or real pictures, never shapes drawn by code.
 - Colour: plum #4d273e and #482d3b, parchment #c9bfa7, cream #f2ead4,
   taupe #877768 to #938372, pale blue for hover.
 - Type: a very wide heavy sans for titles and a small spaced geometric sans
-  for text. At 1440 wide "KERN" is 464 px, "Benno" 362, "the story of" 180;
-  captions about 18 px at 2560.
+  for text. At 1920 wide (measured): title capitals about 210 px, the
+  background name's about 345, chapter page title 140; caption and text
+  capitals about 12 px.
 - Layout: a fixed top row (name, all chapters, running chapter title,
   chapter content), one large picture area, one caption line below.
 ## 8. Pointer, sound, phone, load
@@ -105,6 +108,7 @@ Take this:
 - Ask for one small act (hold the candle): people remember what they did.
 Go further: let the visitor read the words as large lines, sound off.
 Not ours:
+- A cookie box over the first screen (B32).
 - A gate that must be pressed before the story starts (B27).
 - Sound that begins without a sound control pressed (B30).
 - Tiny spaced capitals for body text (B11).
