@@ -25,8 +25,9 @@ Arabic today [S5908]:
 - Advertising or promoting a product related to a medical product needs
   prior licence from the Ministry of Health and Prevention, which can
   delegate a local health authority [S5908]. Which authority licenses a
-  clinic's own ad in each emirate was not read; ask the account manager
-  for the local guide before a clinic line is drafted [unverified].
+  clinic's own ad in each emirate was not read, so this is unverified
+  and our advice: ask the account manager for the local guide before a
+  clinic line is drafted.
 - The ad must hold only correct and balanced statements, must not
   touch the customs of Emirati society or Islamic values, and must not
   be aimed at minors [S5908].

@@ -36,8 +36,9 @@ verdict [judgment].
    letters; a synthesised slant distorts joins [judgment]. For emphasis use
    weight or a different colour sparingly, and keep to one emphasis style
    across the site.
-3. **Size and line height.** Body text at 16 pixels or larger, and a line
-   height of at least 1.5 for body paragraphs, because Arabic ascenders and
+3. **Size and line height.** Body text at 16 pixels or larger (17 to 18
+   for a face with a low x-height), and a line height of 1.6 to 1.8 for
+   Arabic body paragraphs on screens, because Arabic ascenders and
    descenders reach further than Latin ones [S40202] [S40208]. Headings may
    tighten the line height as the size grows, not below 1 [S40202].
 4. **Do not fix box heights.** A text box with a set height clips Arabic when
@@ -60,13 +61,12 @@ verdict [judgment].
 
 ## Line length on a phone
 
-The UAE guidance gives 60 to 100 characters with spaces per line as a
-comfortable reading width [S40202]. The accessibility standard, at its highest
-level, asks for 80 characters at most and no justification [S40203]. On a phone
-in portrait, a body column at 16 pixels holds far fewer characters than either
-figure, so the practical rule is: do not force a longer line (no desktop width
-squeezed down, no horizontal scroll), and keep paragraphs of two to four short
-lines on a phone [judgment]. On desktop, cap the column near 80 characters.
+Aim for 40 to 70 characters with spaces per line on screen, never above
+75; on a narrow phone 40 to 60. Keep paragraphs of two to four short
+lines on a phone, with no desktop width squeezed down and no sideways
+scroll [judgment]. Background: the UAE guidance gives a wider range,
+60 to 100 [S40202], and the accessibility standard at its highest level
+allows 80 and no justification [S40203]; ours is the tighter figure.
 
 A line of Arabic that wraps to a single leftover word (a widow) is cheaper to
 fix by rewording than by changing the layout; the editor offers a reworded line

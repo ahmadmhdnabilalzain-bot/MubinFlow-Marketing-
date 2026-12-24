@@ -6,7 +6,7 @@ An example for the fixture client Daleel Home Care. Fictional.
 - Author: `arabic-editor`
 - Reviewer: `gulf-reader` (reviewer of record: the editor wrote it)
 - Sheet: `arabic-brand-sheet` v1, signed off (register on reels:
-  white-dialect; Gulf word allowed: `الحين`)
+  white-dialect, asked for by the client; Gulf word allowed: `الحين`)
 - Reader: Abu Dhabi householder, 40, phone, midday
 - Market: the UAE
 - Verdict: unsure (a pun and a sound the text cannot settle)

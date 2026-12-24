@@ -30,11 +30,12 @@ it for a sector piece.
 
 1. **Name the sector and the kind of piece.** Done when both are
    written at the top of the review.
-2. **Run the scan.** `node scripts/sector-claims-scan.mjs piece.txt`;
-   add `--islamic` for a sharia product and `--takaful` for a
-   takaful one. Done when the output is pasted and each hit is a
-   finding or a reason it stands. The scan finds words; it does not
-   know the product.
+2. **The scan.** The check runs on your text
+   (`scripts/sector-claims-scan.mjs`, with its sharia and takaful
+   lists); you run nothing. Where no output is in front of you, read
+   for the sector words yourself and write "scan not seen". Done when
+   each hit is a finding or a reason it stands. The scan finds words;
+   it does not know the product.
 3. **Source every sector word.** For each term of the trade, the
    source rank in the finance file applies: sheet, product document,
    regulator's Arabic, glossary, dictionary. Done when each term has

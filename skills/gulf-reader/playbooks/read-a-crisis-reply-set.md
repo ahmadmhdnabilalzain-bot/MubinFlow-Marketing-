@@ -46,13 +46,14 @@ the legal position is not yet settled.
    `الله يهديكم`, `الله يسامحك`, `حسبي الله` and `ربي يهديك` aimed at an
    angry customer are pious retorts: level 1, offence first, even when
    meant kindly. A blessing offered to a person in grief is not a
-   retort; hold it for a person to judge.
+   retort; hold it for the client's authorised user to release.
 4. **Test the tone** after the claims: apology first, no blame, no
    sarcasm, no "you should have", no public data (order number, phone,
    address). Done when each reply reads as an apology or a plain fact.
-5. **Test the voice.** One white-dialect voice for the thread; the
-   reply does not copy the commenter's accent (below). An Emirati
-   marker against a white-dialect sheet is a level 4 finding.
+5. **Test the voice.** One voice for the thread, formal but warm
+   Modern Standard unless the client asked for a dialect; the reply
+   does not copy the commenter's accent (below). An Emirati marker
+   against the sheet is a level 4 finding.
 6. **Write a holding line for each held reply**: no figure, no day, no
    cause, no safety word, nothing the client has not signed. Glossed
    examples, [judgment], never sent without the client's authorised
@@ -90,8 +91,8 @@ Rank each fault on the editor's scale; the first match decides.
   hold the reply.
 - Sarcasm or a shrinking word (`الإزعاج`, "bother"): level 4; small
   fix.
-- An Emirati marker against a white-dialect sheet: level 4; white
-  dialect.
+- An Emirati marker against the sheet: level 4; use the sheet's
+  register.
 - A smoother phrase: level 5; never blocks.
 
 Method: a reply with two faults takes the higher level and lists both.
@@ -110,7 +111,7 @@ heard". Decline, with reasons:
 - One voice for a mixed thread is `ما رأيك` not `وش رايك`: neutral
   words every reader knows. Echo the reader's own noun (the product,
   the day) and not their accent.
-Say it in one line: "One steady white-dialect voice; the reader hears
+Say it in one line: "One steady plain voice; the reader hears
 a company, and an accent that is wrong is mockery."
 
 ## Decision points
@@ -158,7 +159,7 @@ the claim pass is the first fifteen. [judgment]
   costs nothing and calms the thread. Not when the comment is about
   a child's illness, which a person at the client handles.
 - Manager asks to mirror each commenter's accent: decline; one steady
-  white-dialect voice, echoing the reader's own noun.
+  voice in the sheet's register, echoing the reader's own noun.
 - Pious retort aimed at an angry reader: level 1 even when meant
   kindly; replace with a plain apology.
 - Many comments, few themes: read templates plus outliers; say what

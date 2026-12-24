@@ -27,8 +27,8 @@ rules only: it holds no copy of any piece.
   standing release <name>
 
 ## Register
-One block per channel the client uses (site, social, paid, email,
-WhatsApp, voice-over, print), each with:
+One block per channel the client uses (site, social, paid, comment
+and direct-message replies, voice-over, print), each with:
 - Channel.
 - Register: msa by default; gulf or emirati only if the client asked (4rh).
 - Where and why: who reads or hears it there, and why this register.
