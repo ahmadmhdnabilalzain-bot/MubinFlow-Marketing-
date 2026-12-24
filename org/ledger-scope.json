@@ -2389,6 +2389,49 @@
   ]
  },
  "more": {
+  "4nt": [
+   [
+    "The floor is the whole reference list, not three sites: every",
+    "rival and reference site the owner has named, grouped by the kind",
+    "of work."
+   ],
+   [
+    "Every visual piece (page, concept, logo, kit file, card page,",
+    "post, story, ad, report, deck, guide, email) is judged beside its",
+    "kind's references."
+   ],
+   [
+    "It must be at or above every one of them: every point at least the",
+    "best reference of its kind."
+   ],
+   [
+    "Every agent that makes or reviews visual work names its references",
+    "first, compares its draft to them and rejects beginner-level work."
+   ],
+   [
+    "Think and check as the senior practitioner the references show: no",
+    "plain lists, default type, stock layouts, no imagery, weak",
+    "hierarchy."
+   ]
+  ],
+  "4ty": [
+   [
+    "(2) Sonnet writes the draft, or for media the full plan and prompt",
+    "the media model renders from, then the render."
+   ],
+   [
+    "(3) Opus reviews the draft or render against the same segments and",
+    "returns a list of adjustments."
+   ],
+   [
+    "(4) Sonnet applies every adjustment; (5) the final version is made",
+    "from the adjusted draft or plan."
+   ],
+   [
+    "Media models stay as approved per kind (Nano Banana 3 for",
+    "pictures)."
+   ]
+  ],
   "4ul": [
    [
     "Share every piece, post or reel, also as a story, on every",
