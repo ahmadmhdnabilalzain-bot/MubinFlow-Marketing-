@@ -26,6 +26,7 @@ import {
   type OrderDeps,
 } from "./runner-orders";
 import { pgRecords } from "./kv";
+import { teamDecideStep, type TeamSeat } from "./team-decide-step";
 import { tellTeam } from "./team-notice";
 import { hostBackupStore } from "./sealed-backups";
 import { watchService } from "./service-watch";
@@ -55,6 +56,8 @@ export type RunnerWiring = {
   orders?: OrderWatch;
   /** Watches of the other machines' orders (LEDGER 4sy). */
   watches?: OrderWatch[];
+  /** The senior seats that decide the team's waiting matters. */
+  teamSeat?: TeamSeat;
   /** Writes each paid order's read-back page. */
   readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
@@ -271,6 +274,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
     jobsStep(h, w, owner), toolWaitStep(h, w, owner),
     ...(w.readBack ? [readBackStep(h, w.readBack)] : []),
+    ...(w.teamSeat ? [teamDecideStep(h, () => jobsEnv(h, w, owner),
+      w.teamSeat)] : []),
     lessonsExportStep(h), siteBarStep(h, w),
     deliveryStep(h, w),
     mailStep(h, w),
