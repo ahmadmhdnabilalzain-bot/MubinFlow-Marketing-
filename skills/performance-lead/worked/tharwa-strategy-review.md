@@ -2,12 +2,13 @@
 
 A review of the draft `marketing-strategy` under the
 [strategy review playbook](../playbooks/strategy-review.md). It is
-recorded on the strategy's `Reviews` line and in its Open items.
+sent to the marketing strategist; the performance lead is not a listed
+reviewer.
 
 - Client: Tharwa Advisory (fictional)
 - Reviewed: `marketing-strategy` v1, 2027-01-12
 - Author of the review: `performance-lead`
-- Reviews: `performance-lead`: change, 2027-01-13
+- Verdict: change, 2027-01-13
 - Status of the strategy: changes requested
 
 ## Verdict
