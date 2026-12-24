@@ -1,0 +1,26 @@
+skills/performance-lead/examples/daleel-optimisation-plan.md	183	415e0e94e247	-	0	Weekly plan: cut a capacity-bound channel, fix tracking, hand out actions
+skills/performance-lead/examples/layali-fashion-peak-day.md	65	97207d4a3525	-	0	Spot a doubled purchase event, refuse extra spend, cap hourly pace
+skills/performance-lead/examples/marjan-heights-funnel-read.md	73	4370a04a6b33	-	0	Cost per sale by line, visit capacity cap, tell client goal unreachable
+skills/performance-lead/examples/rimal-budget-allocation.md	185	99b8d2939392	62ac4f63eef6	1	Split a monthly envelope with floors, stop-losses, checkpoints and hand-offs
+skills/performance-lead/examples/sadaf-sweets-small-account.md	48	652a43a47b8e	-	0	Spend only what kitchen capacity can serve, with stop-loss reads
+skills/performance-lead/frameworks/allocation-and-pacing.md	117	8db259dae1b4	0e89fdb6b578	3	Choose a split method, pace spend daily, adjust mid-month
+skills/performance-lead/frameworks/automation-governance.md	263	b1ff178f7968	76523ece7e6c	1	Accept, constrain, audit and roll back platform bidding and automated campaigns
+skills/performance-lead/frameworks/blended-vs-platform.md	147	2ce5c4c07a66	-	0	Reconcile platform claims to business orders and pick what to trust
+skills/performance-lead/frameworks/channel-roles.md	128	e01015beea4d	22ae2f348e5b	1	Label each channel capture, creation or closing and check its ceiling
+skills/performance-lead/frameworks/creative-lever.md	173	9fa795e0e374	d56a9d0ef673	4	Ask for distinct angles and formats, prove claims, judge creative tests
+skills/performance-lead/frameworks/demand-creation-capture.md	146	0007c06eefcb	c8257823eac5	3	Separate capture from creation, test brand cannibalisation, read PMax
+skills/performance-lead/frameworks/forecasting-ranges.md	176	44635e0f93ae	469a64741ade	1	Build low, base and high forecasts from weekly history and score them
+skills/performance-lead/frameworks/geo-test-power.md	141	f2729610de61	ef922ccc03af	2	Size a geo test honestly with correlated weeks before spend
+skills/performance-lead/frameworks/guaranteed-buy-pacing.md	129	334d4e567ce0	9ac82585440f	1	Read spend and delivery ratios on fixed buys and claim make-goods
+skills/performance-lead/frameworks/incrementality-and-holdouts.md	181	c2117ec220c4	4d0e6377fad1	2	Demand a test design for every paid line and label results
+skills/performance-lead/frameworks/ltv-and-payback.md	180	20fb29eb0958	efc3c778fecb	1	Set the allowable CPA and payback from cohort value, not revenue
+skills/performance-lead/frameworks/marginal-returns.md	197	6aafdc21f74d	8be6e611b1ea	1	Move money by marginal return and test if a mix model is ready
+skills/performance-lead/frameworks/new-brand-split-and-tests.md	98	273b3175f547	-	0	Split a new brand budget by what each channel can learn
+skills/performance-lead/frameworks/our-fee.md	27	daa069da49ce	37dcf5e06472	1	Answer a fee-cut or bonus offer without moving the price
+skills/performance-lead/frameworks/platform-rep-advice.md	161	33b1e3d5e7de	a7d55b9e38ee	1	Treat rep and in-platform suggestions as claims to test
+skills/performance-lead/frameworks/rejected-practices.md	105	93cb80ae86e5	588ee12c2a85	2	Refuse fake signals, pressure and consent shortcuts; offer true ones
+skills/performance-lead/frameworks/risk-controls.md	174	7c958b47e61d	bd778d00eb46	2	Set spend caps, alerts, stop-loss and anomaly response per account
+skills/performance-lead/frameworks/seasonality-auction.md	200	a0d74929c83d	c8ca602c8809	1	Index the season, choose adjustment, budget or exclusion for peaks
+skills/performance-lead/frameworks/testing-roadmap.md	145	4a135fe1c099	-	0	Score and order tests, write read rules before launch
+skills/performance-lead/frameworks/unit-economics.md	156	33b7d97704e7	-	0	Turn contribution into allowable CPA and platform targets
+skills/performance-lead/frameworks/when-to-call-a-lift-test.md	136	cfc5b4ee287f	-	0	Call a lift test only when a big unclear decision can be read
