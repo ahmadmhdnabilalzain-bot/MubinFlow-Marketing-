@@ -182,3 +182,15 @@ entry. Right side: what replaced it, or what must be done.
   model named; now Muse Video 2 or Happy Wan only (4pa).
 - rv-s2-first-screen-craft.md l.23 and l.84: pure black banned (5bb
   allows it).
+
+## docs/research
+
+- ai-film-1.md l.9-12: said no film was viewed and asked the lead for
+  access; its own second addendum records ten views. Note added.
+- ai-film-1.md l.207: "our films, of 15 to 40 shots"; now up to 60 s.
+- ai-film-1.md l.226: told packs to use Higgsfield trained identity and
+  a LoRA (4pa, 4zk).
+- ai-film-1.md l.257: Seedance method taken with no word that we do not
+  use the model (4pa).
+- ai-film-2.md l.25 and l.103: "4K if the client asks in writing"
+  (4dc), replaced by 4vz, 5ay.
