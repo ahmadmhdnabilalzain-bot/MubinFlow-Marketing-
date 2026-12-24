@@ -201,8 +201,9 @@ rule above applies.
    - *A known form turned*: a greeting or saying the audience knows,
      twisted in the same beat; needs the Arabic gate (4me) to
      pass it and a source for the form.
-   - *The question as people ask it*: spoken, in the white register
-     ("بارد من جديد؟"), not a written-style question.
+   - *The question as people ask it*: short and plain
+     ("بارد من جديد؟"), in formal MSA unless the client asked for a
+     dialect.
    - *A ritual first*: the picture or line starts on the habit (the
      first cup, the gathering), then the claim.
    Say the line aloud: it must end inside the hook window, and the
@@ -214,8 +215,9 @@ rule above applies.
 ## Who does the in-person part
 
 Being on camera, delivering the line and shooting are done by a
-creator, the client's own face, a generated presenter or an agency
-person. The agent cannot perform or time the read. It writes the
+creator, the client's own face or a generated presenter (no shoot or
+creator can be ordered yet). The agent cannot perform or time the read. It
+writes the
 hook, the alternates and the muted version, briefs the creator, and
 judges the take against the three tests when the creator sends the
 cut or a transcript.
@@ -251,7 +253,8 @@ quote".
 [Ad script craft](ad-script-craft.md) holds the order of work; these are
 the points that change a hook.
 
-- A hook runs about 1.5 seconds and is three things that differ: the
+- A hook lands by 2 seconds (measured at 3) and is three things that
+  differ: the
   spoken line, the visual, and an on-screen line of 4 to 6 words [G].
 - **Call-outs** that name the person fast: place plus trade label, a
   yes-question, if-then, a true surprising result, or no words [G].

@@ -74,11 +74,13 @@ must return a real not-found status for the page; that is not copy.
 Write these for every page and hand them as a table.
 
 - **Title**: the page's subject and the firm, in the visitor's words. Search
-  shows what fits the device width; the title has no length limit, and the
-  engine may rewrite it [S17510][S4]. Put the key words first.
+  shows what fits the device width; Google sets no length limit and may
+  rewrite it [S17510][S4]. Our house limit is 55 to 60 characters. Put
+  the key words first.
 - **Description**: a short, accurate summary of the page, unique to the page.
-  It has no length limit and is cut to fit the device; it may be replaced by
-  text from the page [S5]. Include a fact a visitor decides on (hours, a price
+  Google sets no limit, cuts to fit the device and may replace it with page
+  text [S5]; our house limit is 150 to 155 characters. Include a fact a visitor
+  decides on (hours, a price
   basis, the area served); never a list of keywords [S5].
 - **First heading**: one, matching the page's job and its main term.
 - **URL words**: short, descriptive, in the audience's language; hyphens

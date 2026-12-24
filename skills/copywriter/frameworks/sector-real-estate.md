@@ -93,15 +93,17 @@ dated documents on screen carry more than any line of mood.
 ## Arabic and audience
 
 Buyers read English, Arabic, Russian, Hindi and Chinese; off-plan
-launches often run in several [S91]. Decide languages from the buyer
-mix in the brief, then write each as its own piece.
+launches often run in several [S91]. We write English and Arabic;
+another language only inside a website order that asks for it. Write
+each as its own piece.
 
 - **Which leads:** English leads international off-plan; Arabic leads
   where the buyer is Gulf national or Arab resident and for villa and
   family product. Take the call from the client's sales data, not the
   copywriter's taste.
-- **Register:** light MSA for brochures and legal lines; Gulf warmth
-  only in social and WhatsApp copy, per the `arabic-brand-sheet`
+- **Register:** formal MSA in brochures, legal lines, social and
+  WhatsApp; a dialect only when the client asks (see the
+  `arabic-brand-sheet`)
   ([Arabic craft](arabic-craft.md)).
 - **Transcreate, do not convert:** "Live by the water" becomes an
   Arabic line about the view and the family, not a word-for-word:
