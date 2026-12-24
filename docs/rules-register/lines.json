@@ -37505,21 +37505,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3376",
-   "file": "org/knowledge-map.json",
-   "line": 3376,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3380",
    "file": "org/knowledge-map.json",
    "line": 3380,
@@ -37565,6 +37550,21 @@
    ]
   },
   {
+   "id": "org/knowledge-map.json:3392",
+   "file": "org/knowledge-map.json",
+   "line": 3392,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:5502",
    "file": "org/knowledge-pool.json",
    "line": 5502,
@@ -37574,8 +37574,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37588,8 +37588,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37602,8 +37602,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37616,8 +37616,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37630,8 +37630,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37644,8 +37644,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37658,8 +37658,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37672,8 +37672,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37686,8 +37686,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37700,8 +37700,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37714,8 +37714,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37728,8 +37728,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37742,8 +37742,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37756,8 +37756,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37770,8 +37770,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37784,8 +37784,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37798,8 +37798,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37812,8 +37812,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37826,8 +37826,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37840,8 +37840,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37854,8 +37854,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37868,8 +37868,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37882,8 +37882,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37896,8 +37896,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37910,8 +37910,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37924,8 +37924,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37938,8 +37938,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37952,8 +37952,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37966,8 +37966,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37980,8 +37980,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37994,8 +37994,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38008,8 +38008,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38022,8 +38022,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38036,8 +38036,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38050,8 +38050,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38064,8 +38064,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38078,8 +38078,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38092,8 +38092,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38106,8 +38106,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38120,8 +38120,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38134,8 +38134,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38148,8 +38148,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38162,8 +38162,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38176,8 +38176,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38190,8 +38190,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38204,8 +38204,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38218,8 +38218,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38232,8 +38232,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38246,8 +38246,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38260,8 +38260,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38274,8 +38274,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38288,8 +38288,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38302,8 +38302,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38316,8 +38316,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38330,8 +38330,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38344,8 +38344,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38358,8 +38358,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38372,8 +38372,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38386,8 +38386,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38400,8 +38400,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38414,8 +38414,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38428,8 +38428,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38442,8 +38442,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38456,8 +38456,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38470,8 +38470,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38484,8 +38484,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38498,8 +38498,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38512,8 +38512,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38526,8 +38526,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38540,8 +38540,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38554,8 +38554,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38568,8 +38568,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38582,8 +38582,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38596,8 +38596,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38610,8 +38610,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38624,8 +38624,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38638,8 +38638,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38652,8 +38652,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38666,8 +38666,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38680,8 +38680,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38694,8 +38694,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38708,8 +38708,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38722,8 +38722,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38736,8 +38736,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38750,8 +38750,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38764,8 +38764,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38778,8 +38778,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38792,8 +38792,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38806,8 +38806,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38820,8 +38820,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38834,8 +38834,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38848,8 +38848,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38862,8 +38862,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38876,8 +38876,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38890,8 +38890,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38904,8 +38904,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38918,8 +38918,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38932,8 +38932,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38946,8 +38946,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38960,8 +38960,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38974,8 +38974,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38988,8 +38988,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39002,8 +39002,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39016,8 +39016,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39030,8 +39030,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39044,8 +39044,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39058,8 +39058,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39072,8 +39072,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39086,8 +39086,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39100,8 +39100,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39114,8 +39114,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39128,8 +39128,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39142,8 +39142,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39156,8 +39156,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39170,8 +39170,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
