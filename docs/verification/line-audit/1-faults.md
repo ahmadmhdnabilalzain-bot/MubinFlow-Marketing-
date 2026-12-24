@@ -203,3 +203,74 @@ Old entry, then the later entry, then what was replaced.
   model) and planned ElevenLabs music with no plan condition (README).
 - docs/benchmarks/apple.md line 88: planned a creator programme with no mention
   that none is ordered until talent is registered.
+- docs/benchmarks/best-tools.md line 10: had no note that later rulings replace
+  its model picks.
+- docs/benchmarks/best-tools.md line 37: allowed 4K or an upscale when a brief
+  asks; 5ay replaces that.
+- docs/benchmarks/best-tools.md line 71: picked GPT Image 2.6 through
+  Higgsfield, not an allowed picture model.
+- docs/benchmarks/best-tools.md line 77: priced and offered access to models
+  that may not be used.
+- docs/benchmarks/best-tools.md line 80: picked Soul 2.0 and GPT Image for
+  people; only the three models.
+- docs/benchmarks/best-tools.md line 82: spoke of a Soul ID and kept people as
+  AI characters only.
+- docs/benchmarks/best-tools.md line 87: picked GPT Image and Seedream 5.5 for
+  edits; neither is allowed.
+- docs/benchmarks/best-tools.md line 93: picked Recraft and GPT Image for
+  marks; only the three models.
+- docs/benchmarks/best-tools.md line 99: picked GPT Image and Nano Banana 2.1
+  for cartoons; not allowed.
+- docs/benchmarks/best-tools.md line 109: let a model attempt Arabic lettering
+  inside pictures and named GPT Image; lettering is made by code only.
+- docs/benchmarks/best-tools.md line 131: left every boarded video model open
+  for client shots (4pa).
+- docs/benchmarks/best-tools.md line 137: picked Seedance 2.5 and MAGI-2 for
+  product shots.
+- docs/benchmarks/best-tools.md line 141: priced a model that may not be used.
+- docs/benchmarks/best-tools.md line 144: picked Seedance 2.5 and Kling 4.0 for
+  character shots.
+- docs/benchmarks/best-tools.md line 149: picked Intone, Sync Lipsync 3,
+  Seedance and HeyGen for talking heads.
+- docs/benchmarks/best-tools.md line 155: picked Wan 3.0 and Seedance 2.5 for
+  crowds.
+- docs/benchmarks/best-tools.md line 160: picked Seedance 2.5 and Wan 3.0 for
+  aerials and asked a dated shoot.
+- docs/benchmarks/best-tools.md line 166: picked Seedance, GPT Image and Kling
+  for macro.
+- docs/benchmarks/best-tools.md line 173: fell back to Seedance 2.5.
+- docs/benchmarks/best-tools.md line 178: picked Cinema Studio and Seedance 2.5
+  for film looks.
+- docs/benchmarks/best-tools.md line 183: picked Seedance 2.5 and Kling 4.0 for
+  long film.
+- docs/benchmarks/best-tools.md line 189: picked Wan 3.0 and Seedance 2.5 from
+  words.
+- docs/benchmarks/best-tools-2.md line 7: had no note that later rulings
+  replace its picks.
+- docs/benchmarks/best-tools-2.md line 43: offered Gulf voices with no bar on a
+  generated Emirati voice in ads.
+- docs/benchmarks/best-tools-2.md line 49: picked Sync Lipsync 3 and Seed Audio
+  video translation, which make video outside the two allowed models.
+- docs/benchmarks/best-tools-2.md line 67: picked generated music for client
+  pieces with no plan condition.
+- docs/benchmarks/best-tools-2.md line 81: fell back to Seedance 2.5 audio.
+- docs/benchmarks/best-tools-2.md line 88: allowed a 4K upscale when a brief
+  asks in writing.
+- docs/benchmarks/best-tools-2.md line 94: picked image upscalers and GPT Image
+  2.6.
+- docs/benchmarks/best-tools-2.md line 102: picked SeedVR2 to upscale film.
+- docs/benchmarks/best-tools-2.md line 108: queued a proof of an upscaler that
+  may not be used.
+- docs/benchmarks/best-tools-2.md line 111: asked a proof run for an upscaler.
+- docs/benchmarks/best-tools-2.md line 156: asked the owner for access to film
+  and picture models that may not be used.
+- docs/benchmarks/best-tools-2.md line 158: said Higgsfield reaches OpenAI
+  models for our use.
+- docs/benchmarks/best-tools-2.md line 165: queued tests of models that may not
+  be used.
+- docs/benchmarks/best-tools-2.md line 182: said picks stand that are since
+  overruled.
+- docs/benchmarks/best-tools-2.md line 226: called GPT Image the pick over Nano
+  Banana.
+- docs/benchmarks/best-tools-2.md line 252: picked Sync, Intone and Seedance
+  for lip-sync.
