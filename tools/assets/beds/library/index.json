@@ -1,7 +1,6 @@
 {
  "sites": {
-  "ia": "https://archive.org/details/",
-  "oga": "https://opengameart.org/content/"
+  "ia": "https://archive.org/details/"
  },
  "tracks": [
   {
@@ -325,52 +324,6 @@
    ],
    "listened": "no person has listened",
    "sha256": "4c269d09a3e4ced106be8b7dca3f2e1fab8386f483caa60c7598b68311ed9c46"
-  },
-  {
-   "id": "joth-party-sector",
-   "mood": "retail",
-   "title": "Party Sector",
-   "author": "Joth",
-   "site": "oga",
-   "page": "party-sector",
-   "about": "A dancy space tune.",
-   "file": "joth-party-sector.mp3",
-   "licence": "CC0 1.0",
-   "read": "2026-12-24",
-   "seconds": 60,
-   "bpm": 120,
-   "lufs": -21.6,
-   "silentStart": 0,
-   "silentEnd": 0,
-   "energy": [
-    -21.9, -22.1, -21.7, -21.6, -21.8, 
-    -21.8, -21.6, -22.2, -21.5, -22
-   ],
-   "listened": "no person has listened",
-   "sha256": "dd05f91690574759ebb9c1f10f157000f566ae2322809ce5c0e562487046e639"
-  },
-  {
-   "id": "mrpoly-techno-geek",
-   "mood": "app",
-   "title": "Techno Geek",
-   "author": "mrpoly",
-   "site": "oga",
-   "page": "techno-geek",
-   "about": "Use this to give your games a more futuristic feel.",
-   "file": "mrpoly-techno-geek.mp3",
-   "licence": "CC0 1.0",
-   "read": "2026-12-24",
-   "seconds": 60,
-   "bpm": 80,
-   "lufs": -18.9,
-   "silentStart": 0,
-   "silentEnd": 0,
-   "energy": [
-    -18.9, -18.9, -18.9, -17.7, -16.5, 
-    -15.3, -16.1, -17.7, -21.9, -17.6
-   ],
-   "listened": "no person has listened",
-   "sha256": "414481197056bc18cd042e1975cf0781b194b7865e75695a7f757c0cc9f7a7bf"
   }
  ]
 }
