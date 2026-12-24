@@ -43,28 +43,29 @@ second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Slot opening | load | 0.7 s | from middle | timed |
-| Film camera | scroll | about 80 s of hand | with hand | timed |
+| Slot opening | load | about 0.8 s | from middle | timed |
+| Film camera | scroll | about 80 s of hand | with hand | study |
 | Typed words | scroll | letter by letter | with hand | seen |
-| Fast rewind | wheel | about 2 s | replays | timed |
-| Idle hint | waiting | after about 10 s | types in | timed |
-| Top view swap | itself | about every 5 s | circle opens | timed |
-| Menu panel | pointer | about 1 s | drops | timed |
-| Page change | link | about 4 s | logo and slot | timed |
+| Fast rewind | wheel | about 2 s | replays | study |
+| Idle hint | waiting | after about 10 s | types in | study |
+| Top view swap | itself | about every 5 s | circle opens | study |
+| Menu panel | pointer | about 1 s | drops | study |
+| Page change | link | about 4 s | logo and slot | study |
 | Section words | scroll | with the hand | grey to lime | seen |
-Easing curves were not measured.
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Scrubbed film: the hand runs the camera forward and back and the words
+- **Scrubbed film**: the hand runs the camera forward and back and the words
   follow. A prepared film from a real 3D yard, scrubbed by scroll.
-- Real into data: the same trucks gain points and lines, then lose their
+- **Real into data**: the same trucks gain points and lines, then lose their
   surfaces. Two matched renders of one model, cross-faded.
-- Truck fly-through: the camera passes through a wire trailer. Prepared
+- **Truck fly-through**: the camera passes through a wire trailer. Prepared
   film.
-- Living top view: trucks drive on a lime path and tags name their spot.
+- **Living top view**: trucks drive on a lime path and tags name their spot.
   Prepared film looped beside plain text.
-- Notched sheets: pages and cards share one corner notch, the brand's own
+- **Notched sheets**: pages and cards share one corner notch, the brand's own
   shape. Plain layout.
-- Words filling in: unread words pale, the newest lime. Real text coloured
+- **Words filling in**: unread words pale, the newest lime. Real text coloured
   by scroll.
 ## 7. Light, material, colour, type, layout
 - Light: one low warm sun, long soft shadows, dock lamps and headlights.

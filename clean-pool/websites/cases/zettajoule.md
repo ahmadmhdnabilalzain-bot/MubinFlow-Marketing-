@@ -42,30 +42,30 @@ its number and the second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Arrival sheet to hero | load | about 3.5 s | blinds open | timed |
+| Arrival sheet to hero | load | about 3.5 s | blinds open | study |
 | Film cuts | itself | about 2 s | hard cuts | timed |
 | Film grows | scroll | about 4 s of hand | with hand | timed |
 | Reactor apart and back | scroll | with hand | stops with hand | seen |
-| Heat bars redraw | tab | about 1.2 s | grow | timed |
-| Comparison bars | scroll | 0.2 s apart | left to right | timed |
+| Heat bars redraw | tab | about 1.2 s | grow | study |
+| Comparison bars | scroll | 0.2 s apart | left to right | study |
 | Page wipe | link | about 1.3 s | cover, slats | timed |
-| Link letters roll | pointer | about 0.15 s | up | timed |
+| Link letters roll | pointer | about 0.15 s | up | study |
 | Fuel ring turns | itself | not measured | steady | seen |
 | Footer dots drift | itself | not measured | steady | seen |
-Times come from our study; the film and wipe were also read off the
-recordings. Easing curves were not measured.
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Headline behind the machine: the reactor cut-out sits over the thin white
+- **Headline behind the machine**: the reactor cut-out sits over the thin white
   words so metal hides parts of letters. One render layered over text.
-- Exploded on scroll: dome and rods lift away and settle back as the scroll
+- **Exploded on scroll**: dome and rods lift away and settle back as the scroll
   moves. A pre-rendered sequence of the real model, stepped by scroll.
-- Line drawing: the same reactor in white lines on a dot grid, separating.
+- **Line drawing**: the same reactor in white lines on a dot grid, separating.
   A line render of the model.
-- Film to full width: a small box of film grows to the page edges with a
+- **Film to full width**: a small box of film grows to the page edges with a
   thin line drawn across. Real film and a CSS scale tied to scroll.
-- Blinds wipe: a pale blue sheet covers the page, thin vertical slats in
+- **Blinds wipe**: a pale blue sheet covers the page, thin vertical slats in
   four bands open. Plain clips on a flat colour.
-- White site model: small white buildings joined by lines settle into
+- **White site model**: small white buildings joined by lines settle into
   place. A rendered isometric model.
 ## 7. Light, material, colour, type, layout
 - Light: soft studio light on steel, flat daylight on the white models.

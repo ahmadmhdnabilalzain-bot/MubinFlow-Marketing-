@@ -42,28 +42,30 @@ shows its number and the second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Loader | page change | 2 to 15 s, once 46 | fade | timed |
-| Headline rise | load | about 0.4 s | from a mask | timed |
-| Film chip grows | scroll | about 8 s of hand | with hand | timed |
-| Ship tab change | pointer | about 1.5 s | eases | timed |
-| Tab underline | pointer | about 0.3 s | grows | timed |
-| Photo slideshow | scroll | 0.1 s a picture | hard cuts | timed |
-| Camera opening swing | itself | about 1.5 s | soft | timed |
+| Loader | page change | 2 to 15 s, once 46 | fade | study |
+| Headline rise | load | about 0.3 s | from a mask | timed |
+| Film chip grows | scroll | about 8 s of hand | with hand | study |
+| Ship tab change | pointer | about 1.5 s | eases | study |
+| Tab underline | pointer | about 0.3 s | grows | study |
+| Photo slideshow | scroll | 0.1 s a picture | hard cuts | study |
+| Camera opening swing | itself | about 1.5 s | soft | study |
 | Scroll camera | scroll | with the hand | eases | not measured |
 | Water and sky | itself | never stops | even | seen |
 | Showroom hint | load | 5 s countdown | cuts | seen |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Live ship on water: the ship is mirrored in moving water under a cloudy
+- **Live ship on water**: the ship is mirrored in moving water under a cloudy
   sky. A real 3D vessel with a water surface in three.js.
-- Scroll camera: the view changes with each claim and stops with the hand.
+- **Scroll camera**: the view changes with each claim and stops with the hand.
   Set camera positions on the real model, blended by scroll.
-- Hotspots: orange dots on the hull; the camera flies to one and a panel
+- **Hotspots**: orange dots on the hull; the camera flies to one and a panel
   shows its drawing. Real 3D points with plain layout over the scene.
-- Chip into full screen: a picture inside a headline swells to fill the
+- **Chip into full screen**: a picture inside a headline swells to fill the
   window. A prepared film scaled by scroll.
-- Catalogue renders: ships on pure white with a huge pale word behind.
+- **Catalogue renders**: ships on pure white with a huge pale word behind.
   Made pictures or renders of the same models.
-- Hero loop: cinematic shots under one steady headline. Prepared film.
+- **Hero loop**: cinematic shots under one steady headline. Prepared film.
 ## 7. Light, material, colour, type, layout
 - Light: flat soft daylight on the model; warm low sun and night in film.
 - Material: matte painted steel, red hull, green deck, yellow modules.

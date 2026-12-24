@@ -43,31 +43,31 @@ number and the second of its recording.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Headline wipe | load | about 0.6 s | blur to sharp | timed |
-| Film shot | itself | 8 to 10 s | hard cuts | timed |
-| Yellow sheet rises | scroll | about 2.4 s | with hand | timed |
+| Headline wipe | load | about 0.6 s | blur to sharp | study |
+| Film shot | itself | 8 to 10 s | hard cuts | study |
+| Yellow sheet rises | scroll | about 2.2 s | with hand | timed |
 | Statement darkens | scroll | about 1 s | line by line | timed |
-| Unit to yard | scroll | about 25 s of hand | eases to stop | timed |
-| Settling after stop | scroll | under 1 s | soft | timed |
-| Old room refilled | scroll | about 8 s of hand | with hand | timed |
-| Power line pulses | itself | about 1 s | steady | timed |
-| Menu items drop | pointer | about 0.4 s | fade | timed |
-| Page to black | link | 0.45 s, hold 1 s | fade | timed |
-| Side panel | tag | 0.2 s | slides | timed |
-Times come from our study; the yard and city were also seen in the
-recordings. Easing curves were not measured.
+| Unit to yard | scroll | about 25 s of hand | eases to stop | study |
+| Settling after stop | scroll | under 1 s | soft | study |
+| Old room refilled | scroll | about 8 s of hand | with hand | study |
+| Power line pulses | itself | about 1 s | steady | study |
+| Menu items drop | pointer | about 0.4 s | fade | study |
+| Page to black | link | 0.45 s, hold 1 s | fade | study |
+| Side panel | tag | 0.2 s | slides | study |
+'Timed' is from our recordings; 'study' is from our earlier study and
+not re-timed. Easing curves were not measured.
 ## 6. Effects, and how each is made
-- Pull-back to the yard: the camera moves only with the scroll over one
+- **Pull-back to the yard**: the camera moves only with the scroll over one
   studio scene of the units. A rendered film of the real model, scrubbed.
-- Isometric city: flat white, grey and black buildings with hard shadows,
+- **Isometric city**: flat white, grey and black buildings with hard shadows,
   one live model the camera flies over. A small real 3D model in three.js.
-- Harm and cure: wide bands on the ground run red for the problem and turn
+- **Harm and cure**: wide bands on the ground run red for the problem and turn
   yellow for the answer, with pulses. Bands laid on the model's roads.
-- Sheets sliding over: each chapter is a rounded sheet of one colour that
+- **Sheets sliding over**: each chapter is a rounded sheet of one colour that
   covers the last. Plain page layout.
-- Blurred wipe on headlines: letters sharpen left to right. Real text with
+- **Blurred wipe on headlines**: letters sharpen left to right. Real text with
   a moving soft mask.
-- Tagged hardware: yellow tags on film of the units open a side panel. Film
+- **Tagged hardware**: yellow tags on film of the units open a side panel. Film
   with plain layout pinned on it.
 ## 7. Light, material, colour, type, layout
 - Light: studio top light with a bright pool on a dark floor; dusk on film.
