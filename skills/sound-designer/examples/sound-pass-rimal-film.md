@@ -10,7 +10,8 @@
 
 ## Voice
 
-Piece c0142, the 22-second roast film; destination D1 speaks Arabic.
+Piece c0142, the 22-second roast ad (an ad keeps its own
+length); destination D1 speaks Arabic.
 Register from the brand sheet: formal Arabic (MSA), no Gulf line.
 
 - V1. Line L1: "من حبة خضراء إلى فنجانك" (min habba khadra' ila fenjanik;

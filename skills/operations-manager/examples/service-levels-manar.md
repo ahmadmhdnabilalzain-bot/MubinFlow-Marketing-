@@ -1,7 +1,8 @@
 # Example: service-level sheet for Manar Utilities Company
 
-Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
-(AED 26,400). Procurement asked for one hour, 24/7, 99.9 per cent, a
+Invented client. Fee F per period (no price is set yet, 5ca);
+delivery margin 48 per cent. Procurement asked for one hour, 24/7, 99.9 per
+cent, a
 10 per cent credit per miss with no cap, and Arabic prevailing.
 
 ## Sheet (to the Managing Director to sign; the account manager presents)
@@ -41,7 +42,7 @@ Invented client. Fee AED 55,000 per period; delivery margin 48 per cent
 ## What we refuse to offer, priced from the log
 
 15.3 tier-3 items a month x 15 per cent miss = about 2.3 misses; 2.3 x
-5,500 = about AED 12,800, 23 per cent of the fee and about half of the
+10 per cent of F = 23 per cent of the fee, about half of the
 margin: this is what the buyer's credit would cost, so it is declined.
 The remedy is a redo of our own miss, or a new order for a new direction; no
 credit, no discount (4ml, 4qr). Counsel

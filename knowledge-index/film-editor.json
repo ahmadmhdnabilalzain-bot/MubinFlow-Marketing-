@@ -335,23 +335,23 @@
   ]},
   {"file":
    "sahaab-video-deliverable.md",
-   "hash":"3b454ebc85",
+   "hash":"2ea030d476",
    "tags":[
    "item","evidence","input","claimed","pass","director","first",
    "medical"
   ],"sections":[
    [1,1,"Video deliverable (video-deliverable)"],
    [19,2,"Summary"],
-   [25,2,"Attention case"],
-   [35,2,"Files"],
-   [52,2,"Check report"],
-   [71,2,"Maker's scores"],
-   [87,2,"Rights and assets"],
-   [114,2,"Cost"],
-   [120,2,"Still to confirm"],
-   [127,2,"Changelog"],
-   [134,2,"Open items"],
-   [141,2,"Hand-off"]
+   [26,2,"Attention case"],
+   [36,2,"Files"],
+   [53,2,"Check report"],
+   [72,2,"Maker's scores"],
+   [88,2,"Rights and assets"],
+   [115,2,"Cost"],
+   [121,2,"Still to confirm"],
+   [128,2,"Changelog"],
+   [135,2,"Open items"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "sidr-recitation-cut.md",
@@ -1809,9 +1809,9 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"e4f51d21e7",
+   "hash":"33be9ec19f",
    "tags":[
-   "versions","name","cover","loop","shorts","done","film","destination"
+   "versions","loop","name","cover","shorts","done","film","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],

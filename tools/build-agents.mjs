@@ -244,7 +244,7 @@ function fileText(id, data, ctx, root) {
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
-    ...orderLines(), '',
+    ...orderLines(),
     ...wordRuleLines(), '',
     ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
   return withStartLine(lines).join('\n');

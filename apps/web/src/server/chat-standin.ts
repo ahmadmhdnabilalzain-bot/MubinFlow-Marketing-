@@ -40,11 +40,26 @@ const POSITIONING = {
   proof: [line("Regular weekly orders", "proof")], notYet: [] };
 
 /** The agent asks once, then reads the brief back with its list. */
-function agent(): MarketingIntakeAgent {
+function agent(seconds: number, hang: number): MarketingIntakeAgent {
+  let left = hang;
   return async (i) => {
     const service = i.state.service;
     const spoke = i.state.turns.some((t) => t.from === "client");
-    if (!spoke) return { say: "Tell me about your business." };
+    // or for calls that never come back, to see a hung turn stopped
+    if (spoke && left > 0) {
+      left -= 1;
+      await new Promise(() => undefined);
+    }
+    // a walk may ask for a slow answer, to see what a wait shows
+    if (spoke && seconds > 0) {
+      await new Promise((r) => setTimeout(r, seconds * 1000));
+    }
+    // a second order opens on what was said before (5bz)
+    if (!spoke) {
+      return { say: i.profile?.includes("Earlier talks")
+        ? "I have what you told us before. What is new this time?"
+        : "Tell me about your business." };
+    }
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service),
       needs: NEEDS, positioning: POSITIONING,
@@ -72,5 +87,7 @@ export function chatStandIn(env: Env = process.env):
   if (env["MARKETING_CHAT_STANDIN"] !== "1"
     || env["MARKETING_DEV_SIGNIN"] !== "1"
     || env["NODE_ENV"] === "production") return null;
-  return { agent: agent(), reviewer };
+  return { agent: agent(
+    Number(env["MARKETING_CHAT_STANDIN_SECONDS"] ?? 0),
+    Number(env["MARKETING_CHAT_STANDIN_HANG"] ?? 0)), reviewer };
 }

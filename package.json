@@ -96,8 +96,10 @@
     "check:rest": "npm run check:all && npm run skips && npm run check:size",
     "ui-bans": "node tools/check-ui-bans.mjs && npm run ui-bans:judge",
     "ui-bans:judge": "node tools/gen-ui-bans-judge.mjs --check",
-    "gen:review": "node tools/gen-review-bar.mjs",
-    "gen:chkr": "node tools/gen-review-bar.mjs --check",
+    "gen:review": "node tools/gen-review-bar.mjs && npm run gen:rubrics",
+    "gen:rubrics": "node tools/gen-deliverable-rubrics.mjs",
+    "gen:rchk": "node tools/gen-deliverable-rubrics.mjs --check",
+    "gen:chkr": "node tools/gen-review-bar.mjs --check && npm run gen:rchk",
     "gen:chkx": "npm run gen:chk2 && npm run gen:chkr"
   },
   "packageManager": "pnpm@10.28.0",

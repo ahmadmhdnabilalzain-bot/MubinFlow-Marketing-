@@ -139,8 +139,8 @@ Cost 3: the client's talent records, the agent briefs and edits.
   over the line, a shorter shot, or a re-shoot. Sharpening beyond
   about 30 per cent adds halos and noise. [judgment]
 - Soft focus on a background item only: crop or accept.
-- Checking focus uses sampled frames (input 2): the agent can see a
-  soft still; whether it reads as soft in motion is `viewer-or-check`.
+- Checking focus uses code measures and the watching note (input 2);
+  what neither settles is `viewer-or-check`.
 
 ## Restructuring sound to fix pace
 

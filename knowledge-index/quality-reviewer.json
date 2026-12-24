@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d11dec20ac",
+   "hash":"9d2c4d23b5",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -324,7 +324,7 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"a29f3227a4",
+   "hash":"02fe56ea7f",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
@@ -380,7 +380,7 @@
   ]},
   {"file":
    "social-post-sheet.md",
-   "hash":"277a971537",
+   "hash":"a7a1342996",
    "tags":[
    "line","post","first","size","check","evidence","film","labels"
   ],"sections":[
@@ -409,21 +409,21 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"35794a169e",
+   "hash":"b5634f6dfa",
    "tags":[
    "caption","pass","arabic","clean","findings","holds","opening","dbtp"
   ],"sections":[
    [1,1,"Film review"],
    [10,2,"Summary"],
-   [18,2,"The file"],
-   [22,2,"Delivery by destination"],
-   [32,2,"Viewer"],
-   [42,2,"Opening, pace, sound, words, end"],
-   [58,2,"Shots"],
-   [65,2,"Against the references"],
-   [70,2,"Findings"],
-   [80,2,"Held items"],
-   [86,2,"Hand-off"]
+   [19,2,"The file"],
+   [23,2,"Delivery by destination"],
+   [33,2,"Viewer"],
+   [43,2,"Opening, pace, sound, words, end"],
+   [59,2,"Shots"],
+   [66,2,"Against the references"],
+   [71,2,"Findings"],
+   [81,2,"Held items"],
+   [87,2,"Hand-off"]
   ]},
   {"file":
    "daleel-picture-attempt.md",
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"65d96f9769",
+   "hash":"42665d10dc",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"cca9c01b28",
+   "hash":"960b1cd50f",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -994,6 +994,29 @@
    [122,2,"Choosing"]
   ]},
   {"file":
+   "rubric-by-deliverable.md",
+   "hash":"69aff69109",
+   "tags":[
+   "client","colour","voice","answer","arabic","brand","brief","checked"
+  ],"sections":[
+   [1,1,"Rubric by deliverable"],
+   [7,2,"website"],
+   [15,2,"social-piece"],
+   [21,2,"film"],
+   [31,2,"logo"],
+   [40,2,"brand-deck"],
+   [49,2,"business-kit"],
+   [58,2,"pictures"],
+   [67,2,"copy"],
+   [76,2,"proposal"],
+   [86,2,"plan"],
+   [99,2,"audit"],
+   [111,2,"change-set"],
+   [119,2,"report"],
+   [131,2,"reply"],
+   [139,2,"brief"]
+  ]},
+  {"file":
    "sampling-power.md",
    "hash":"54b673ba04",
    "tags":[
@@ -1080,7 +1103,7 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"176ace6e8a",
+   "hash":"daf65c08ac",
    "tags":[
    "lines","page","score","fails","loaded","check","first","read"
   ],"sections":[
@@ -1090,12 +1113,12 @@
    [65,2,"The scale, 0 to 4, per line"],
    [73,2,"The ten lines"],
    [114,2,"The pass line"],
-   [123,2,"Stops, whatever the score"],
-   [131,2,"Who scores"],
-   [138,2,"Measuring line 7 and 8 without fooling yourself"],
-   [159,2,"Scoring so two reviewers agree"],
-   [171,2,"Traps"],
-   [182,2,"Choosing"]
+   [124,2,"Stops, whatever the score"],
+   [132,2,"Who scores"],
+   [139,2,"Measuring line 7 and 8 without fooling yourself"],
+   [160,2,"Scoring so two reviewers agree"],
+   [172,2,"Traps"],
+   [183,2,"Choosing"]
   ]},
   {"file":
    "words-on-screen-and-captions.md",

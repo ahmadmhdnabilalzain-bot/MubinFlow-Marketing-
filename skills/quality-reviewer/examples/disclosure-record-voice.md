@@ -1,6 +1,6 @@
 # Disclosure record: Sahaab, your first visit (`disclosure-record`)
 
-Sahaab Skin Clinic (fictional), a 20-second Reel with a synthetic
+Sahaab Skin Clinic (fictional), a 20-second Reels ad with a synthetic
 Arabic voice-over that explains how a consultation works. No claims
 about results. Footage is the clinic's real reception and a generated
 sign-in animation. TikTok and Instagram, paid.

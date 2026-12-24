@@ -12,6 +12,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { currentWords } from './site-current.mjs';
 import { needSentences, shortOf, sourceOf } from './site-source.mjs';
 import { legalOf } from './site-legal.mjs';
+import { usableUploads } from './client-pictures.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { proofOf } from './site-proof.mjs';
 import { hostOf } from './host-settings.mjs';
@@ -81,7 +82,7 @@ function sourced(order, intake, brief, live, concept) {
   const src = sourceOf({ brief, order, live,
     deliverables: list(intake?.deliverables?.list) });
   const products = src.products.map((p) => {
-    const screens = screensIn(src, p.name, list(intake?.uploads),
+    const screens = screensIn(src, p.name, usableUploads(intake?.uploads),
       order.screenAssets);
     return { ...p, screens, used: usedIn(concept, screens) };
   });

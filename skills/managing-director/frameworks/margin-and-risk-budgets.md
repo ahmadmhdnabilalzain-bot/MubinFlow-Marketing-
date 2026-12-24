@@ -30,11 +30,13 @@ the people and agents who worked on the account, over fees
 5. Change nothing in price or scope on one month. Act when the margin is
    red on the account two months running.
 
-Worked case (fictional): Al Rawda, fees AED 42,000; timesheet 140 h,
+Worked case (fictional): Al Rawda, fee F (no price set, 5ca); timesheet 140 h,
 project tool 105 h, AED 120 an hour, AI bill AED 3,100. Timesheet:
-16,800 + 3,100 = 19,900, margin 52.6%. Project tool: 12,600 + 3,100 =
-15,700, margin 62.6%. Report 52.6% provisional (35 hours, 25% of
-timesheet hours, unreconciled); best case 62.6%. Next step: Operations
+16,800 + 3,100 = 19,900, margin (F - 19,900) / F. Project tool: 12,600 + 3,100 =
+15,700, margin (F - 15,700) / F. Report the timesheet's margin provisional (35
+hours, 25% of
+timesheet hours, unreconciled); the tool's is the best case. Next step:
+Operations
 reconciles the 35 hours by Thursday, in the account's time export; any
 unscoped work goes to the Account Manager for a new order.
 

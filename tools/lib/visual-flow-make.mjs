@@ -34,6 +34,7 @@ import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
+import { secondRead } from './second-read.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
@@ -124,6 +125,7 @@ export async function makeDoc(w, artifact, first, base, deps) {
   let life = { ...first, artifact };
   let revised = false;
   let returns = 0;
+  let limit = MAX_RUNS;
   // the maker's `artifact_check` runs the gates applied below (am-40)
   w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
     order: base.order, body }));
@@ -152,8 +154,18 @@ export async function makeDoc(w, artifact, first, base, deps) {
           version: doc.record.envelope.version };
       }
     }
-    if (!next || runs.length >= MAX_RUNS) {
-      return stood(artifact, at, life, runs);
+    if (!next || runs.length >= limit) {
+      if (at !== 'changes-requested' || !deps.secondRead) {
+        return stood(artifact, at, life, runs);
+      }
+      const { back: why } = returnedOf(doc.record.envelope, life.signer);
+      const read = await secondRead({ artifact, life, doc, base, deps,
+        reasons: [...why.notes, ...why.blocking] });
+      if (read.why) return { runs, why: read.why };
+      // one remake and one reading by the same signer, at the same bar
+      next = read.next;
+      limit = runs.length + 2;
+      returns = 0;
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);

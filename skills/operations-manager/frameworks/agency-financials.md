@@ -158,18 +158,14 @@ the agency.
 Illustrative numbers invented for this example; the client is a fixture,
 and the fees are not prices we sell.
 
-- Package AED 30,000 for 120 hours sold. Standard rate AED 250.
+- Package fee F (no price is set yet, 5ca) for 120 hours sold.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
   AED 214, no supplier bill.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
-- Delivery margin = (30,000 - 19,874) / 30,000 = 33.8 per cent.
-  Had the work stayed at 120 hours: (30,000 - 16,234) / 30,000 =
-  45.9 per cent, just above the 45 test line.
-- Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent;
-  price realisation 100 per cent (120 x 250 = 30,000). Realisation
-  30,000 / (148 x 250) = 81.1 per cent. The 28 extra hours cost AED
-  3,640 and are 12.1 points of margin; at the standard rate that is AED
-  7,000 of work not billed.
+- Delivery margin = (F - 19,874) / F. Had the work stayed at 120
+  hours: (F - 16,234) / F.
+- Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent.
+  The 28 extra hours cost AED 3,640 of margin.
 - Read it: the price is right and the scope leaked. The fix is a new order for
   work outside the 120 hours, not a price rise. The account
   manager and Managing Director decide; operations brings the hours by
@@ -223,8 +219,8 @@ and each one is checked against the books before it is sent.
 ## Pricing a remedy clause from the service log
 
 Credits are cost. Expected misses a month x credit = monthly cost; set it
-against the fee and the margin. 2.3 misses x AED 5,500 = about AED
-12,800: 23 per cent of a AED 55,000 fee and about half of AED 26,400
+against the fee and the margin. 2.3 misses x 10 per cent of the fee
+= 23 per cent of it: about half of a 48 per cent
 margin. Operations brings this to the Managing Director to decline the
 clause; see [service levels](../playbooks/client-service-levels.md).
 

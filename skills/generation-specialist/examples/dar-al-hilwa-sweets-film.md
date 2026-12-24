@@ -1,6 +1,7 @@
 # Example: a 20 s film on a small reserve (invented client)
 
-Client Dar Al Hilwa, a one-shop sweets maker in Ajman. 9:16 Reel, 20 s.
+Client Dar Al Hilwa, a one-shop sweets maker in Ajman. A 9:16 Reels ad, 20 s:
+an ad keeps its own length, not a reel's 30 to 45 s.
 Reserve USD 16.00. Every figure is invented; the code gives the real
 estimate; two free 1080p Happy Wan generations. Method:
 [small budget film](../playbooks/small-budget-film.md).

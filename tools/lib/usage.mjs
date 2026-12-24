@@ -36,6 +36,7 @@ import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
+import { passedOf } from "./set-marks.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
 import { outsiderCall } from "./outsider-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
@@ -388,7 +389,7 @@ export function doorOf(c, dir) {
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, gate: c.gate, order, byStep,
+      query: c.query, queries: c.queries, gate: c.gate, order, byStep,
       stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
@@ -630,7 +631,8 @@ export async function gatedFetch(url, init = {}) {
   const render = isRender(r);
   if (render) {
     const lines = readUsage(dir);
-    const why = planProblem(c.planId, lines) ?? openingPlanProblem(c.step,
+    const why = planProblem(c.planId, lines, r.json?.prompt)
+      ?? openingPlanProblem(c.step,
       r.path, c.planId, lines);
     if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
   }
@@ -770,7 +772,7 @@ async function asked(run, k) {
  * has a reader (`withUsage({ reader })`): picked before, handed in. */
 async function handedDoor(c, dir) {
   const k = doorOf(c, dir);
-  if (!c.reader || !k.wants) return k;
+  if (!c.reader || !k.wants || c.queries) return k;
   const { pickedPages } = await import("./picked-pages.mjs");
   const picked = await pickedPages({ ...k.wants, query: c.query,
     reader: c.reader });
@@ -832,6 +834,7 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    queries: spec.queries,
     barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
@@ -879,6 +882,8 @@ export async function gatedCommand(spec, run) {
       door }));
     throw err;
   }
+  // which of the set's texts the reading passed (set-marks.mjs)
+  if (door.read) door.passed = passedOf(spec.ruleRead.task, a.text);
   // the guides the seat says it followed, off the answer and onto the
   // call's record (4zn)
   const said = stripAnswer(a) ?? a?.followed;
