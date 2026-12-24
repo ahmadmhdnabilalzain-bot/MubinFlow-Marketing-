@@ -31,7 +31,7 @@ skills/compositor/examples/wahat-trailer-effects.md	49	28da4059bf33	-	0	hit fram
 skills/compositor/examples/wasl-launch-clock.md	61	43692dfad5aa	-	0	backward clock and hour sum recomputed
 skills/compositor/frameworks/aces-gamut-compression-in-comp.md	73	d02df591ffc6	64eea999d713	1	worked case spoke of a shoot
 skills/compositor/frameworks/alpha-colour-and-bit-depth.md	100	17101d5b856d	-	0	alpha, range and banding rules read
-skills/compositor/frameworks/cinema-delivery-exr-acescg.md	104	1e2d32c4810a	-	0	advice-only cinema sizes and chain read
+skills/compositor/frameworks/cinema-delivery-exr-acescg.md	104	1e2d32c4810a	95f27a0243fb	1	advice-only cinema sizes and chain read
 skills/compositor/frameworks/content-credentials-handback.md	105	68dfc49b680d	-	0	four manifest states and replies read
 skills/compositor/frameworks/crop-arithmetic-phone-footage.md	102	f850a5e2525c	6224ed089a04	2	offered a paid enlargement, twice
 skills/compositor/frameworks/enlargement-and-added-frames.md	88	aa826f4b0268	-	0	no-upscaler rule and checks read
@@ -46,8 +46,8 @@ skills/compositor/frameworks/owner-reply-in-arabic.md	93	e61502bbd586	-	0	both A
 skills/compositor/frameworks/perspective-scale-and-lens.md	130	d1c2a5880aa6	-	0	blur-disc worked case recomputed
 skills/compositor/frameworks/phone-and-encode-test.md	75	91bb311a6465	07ee9483421b	1	phone step waited on a client's person
 skills/compositor/frameworks/product-truth-and-honest-edits.md	134	3d1d47803b21	2c6f10c71237	1	offered a later shoot
-skills/compositor/frameworks/safe-areas-and-bands.md	67	6b99816e9c99	-	0	safe-area pixel figures recomputed
-skills/compositor/frameworks/vendor-package-form.md	112	66746712c7f2	-	0	advice-only package form read
+skills/compositor/frameworks/safe-areas-and-bands.md	67	6b99816e9c99	1239625c5d1d	1	safe-area pixel figures recomputed
+skills/compositor/frameworks/vendor-package-form.md	112	66746712c7f2	b4d688a400b9	1	advice-only package form read
 skills/compositor/frameworks/who-does-the-work.md	111	233206b6d4d6	619d8b9e255d	1	allowed repeated frames without limit
 skills/compositor/library/h5/ai-matting.md	104	d24282c273a6	-	0	model licences and choosing read
 skills/compositor/library/h5/camera-match.md	132	572ceb911efd	-	0	defocus, shutter and haze figures recomputed

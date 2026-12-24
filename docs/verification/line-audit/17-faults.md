@@ -165,3 +165,7 @@
 - skills/community-manager/frameworks/patient-enquiries-and-privacy.md, step
   5: was 'by phone'; now app alert and email. Why: urgent matters in the
   comments: nobody phones (settled 2026-12-24).
+
+## 4K ruling (none anywhere)
+
+- skills/colourist/frameworks/cinema-and-hdr-finishing.md
