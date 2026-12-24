@@ -39,6 +39,7 @@ import {
 import {
   MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
 } from "./intake-scrub";
+import { marketingDateFault } from "./intake-terms";
 import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
@@ -151,7 +152,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t, theirsOf(r.cur));
+    const owed = termsOf(t, theirsOf(r.cur))
+      ?? marketingDateFault(t.say, r.cur.service);
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;

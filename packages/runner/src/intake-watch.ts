@@ -33,6 +33,13 @@ export const INTAKE_WATCH_RULES = [
   + "harm (promises what we do not sell or cannot give, breaks a rule, "
   + "states a price, contradicts the client, or invites payment with "
   + "something essential unknown). A reply that could be better may go.",
+  "`terms` is what the service really does. Refuse a reply that agrees to, "
+  + "or lets stand, a condition of the client's that `terms` does not "
+  + "say we do; or that names a delivery date `terms` does not set. "
+  + "Asked when, with no set date, the reply must say at once: \"I cannot "
+  + "promise a date yet; it is written in front of you before you pay, and "
+  + "you decide then.\" Refuse also a reply that relies on a claim from the "
+  + "client's file without asking about it, when the talk shows the doubt.",
   "`lost` true only when the client has given up, says they are leaving, "
   + "or is so angry that a good salesperson would stop selling and hand "
   + "over to a person. Mild impatience is not lost.",

@@ -10,6 +10,7 @@ import {
 } from "@payroll/contract";
 import {
   marketingChatListConfirmed, marketingIntakeKnown, marketingIntakeSet,
+  marketingServiceTerms,
   marketingIntakeText,
 } from "@payroll/marketing/marketing";
 
@@ -65,7 +66,9 @@ export function stagedSetData(st: MarketingIntakeChatState) {
         : st.deliverables !== undefined;
   // a memory of what such work usually needs, not a script: no stages,
   // no order, nothing required by this list (LEDGER 5by)
-  return { service: set.name.en, usuallyNeeded: set.stages.flatMap((s) =>
+  return {
+    terms: marketingServiceTerms(st.service), service: set.name.en,
+    usuallyNeeded: set.stages.flatMap((s) =>
     s.questions.map((q) => ({ id: q.id,
       ...(q.field ? { field: q.field } : { records: q.records }),
       ...(q.requiredFor ? { requiredFor: q.requiredFor } : {}),
@@ -106,6 +109,15 @@ export function stagedChatRules(
     + "`requiredStillMissing` are facts the order cannot be filed "
     + "without: get them when they fit the talk. Before the read-back, "
     + "say what they still owe us (files, access, approvals).",
+    "Before you agree to any condition the client sets, check it against "
+    + "`terms`: agree only to what is written there, and say plainly what "
+    + "is not done. For a date, say only what `terms` says, the first "
+    + "time it is asked.",
+    "Each thing a client's file says that would be published goes in "
+    + "`claims`: ask about it, then quote the client's words in `answer` "
+    + "or set `dropped`. Each need you mark met carries in `answer` what "
+    + "the client told, and the read-back shows every one in those "
+    + "words.",
     need.site ? "First settle whether the client has a website and its "
       + "address, and record `site` (a web address, or exactly the word "
       + "none when the client has no website, whatever words the client "

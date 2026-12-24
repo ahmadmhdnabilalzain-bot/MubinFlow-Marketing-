@@ -12,8 +12,11 @@ you answer anything you are not sure of.
 - Social packages: the first post goes out 5 UAE working days after
   payment at the earliest, and the client has 2 working days to approve
   the scripts.
-- Websites, logos, search work and films: no time is decided. Say that
-  the plan names the dates before the client pays. Never invent one.
+- Websites, logos, search work, films and ads: no time is decided. Asked
+  when, say at once: "I cannot promise a date yet; it is written in front
+  of you before you pay, and you decide then."
+- Agree to a condition the client sets only when the service's terms say
+  we do it. Otherwise say plainly what is not done.
 
 ## Claims and promises
 

@@ -8,6 +8,7 @@ import {
   type MarketingIntakeChatState, type MarketingIntakeService,
 } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
+import { marketingServiceTerms } from "./intake-terms";
 import { marketingWordTurns } from "./chat-words";
 
 export type MarketingWatchInput = { service: MarketingIntakeService;
@@ -21,7 +22,9 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** True when this reply was rewritten after a refusal. */
   again: boolean;
   /** The services we sell today, by name. */
-  sold: string[] };
+  sold: string[];
+  /** What this service really does with conditions and dates. */
+  terms: string[] };
 export type MarketingWatchVerdict = { ok: boolean;
   /** The client has given up, or is too angry to be sold to. */
   lost: boolean; reason: string };
@@ -50,7 +53,8 @@ export function marketingWatchInput(st: MarketingIntakeChatState,
   return { service: st.service, reply, again,
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
-    ready: st.ready, sold: marketingSoldServices() };
+    ready: st.ready, sold: marketingSoldServices(),
+    terms: marketingServiceTerms(st.service) };
 }
 
 /** The record of a conversation put on the safe road, and the line. */

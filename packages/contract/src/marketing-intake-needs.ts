@@ -29,10 +29,22 @@ export const MarketingNeed = z.strictObject({
   by: marketingData(60).optional(),
   /** How the work goes round it openly, when `way` is `cannot`. */
   around: marketingData(400).optional(),
+  /** What the client told, shown to them before they approve. */
+  answer: marketingData(300).optional(),
   /** A real file must be held for it, not only words. */
   file: z.boolean().optional(),
 });
 export type MarketingNeed = z.infer<typeof MarketingNeed>;
+
+/** One thing a client's file says that would be published: confirmed in
+ * the client's own words, or dropped. `none`: the file says nothing. */
+export const MarketingClaim = z.strictObject({
+  file: marketingData(120),
+  claim: marketingData(300),
+  answer: marketingData(400).optional(),
+  dropped: z.boolean().optional(),
+});
+export type MarketingClaim = z.infer<typeof MarketingClaim>;
 
 /** What an agent that looked at a file saw in it. */
 export const MarketingUploadLook = z.strictObject({

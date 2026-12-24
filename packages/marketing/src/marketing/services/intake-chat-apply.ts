@@ -12,6 +12,7 @@ import {
   MarketingSector,
   marketingSectorIsNew, type MarketingAssetsMissing,
   type MarketingIntakeChatState,
+  type MarketingNeed,
 } from "@payroll/contract";
 import {
   marketingChatAddress, marketingChatClean, marketingChatKeep,
@@ -30,6 +31,9 @@ import { marketingWords } from "./chat-words";
 import {
   marketingNeedsTaken, type MarketingMaterialClaim,
 } from "./intake-needs";
+import {
+  marketingClaimsTaken, marketingReadBackMissing,
+} from "./intake-shown";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
 const VALUE_HELD = 600;
@@ -80,6 +84,8 @@ export type MarketingIntakeAgentTurn = {
   materials?: MarketingMaterialClaim[] | undefined;
   /** The agent saw a password or other secret in the client's words. */
   secretSeen?: boolean | undefined;
+  /** What the client's files say, each with the client's answer. */
+  claims?: unknown;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -230,7 +236,10 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     t.positioning);
   const written = pos.value ?? st.positioning;
   const needs = marketingNeedsTaken(st, t, at);
-  const problems = [...(marketingWords(t.say) === ""
+  const claims = marketingClaimsTaken(st, t.claims);
+  const problems = [...claims.problems,
+  ...(t.ready === true ? notShown(t.say, needs.needs) : []),
+  ...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...marketingSectorListShown(t.say),
   ...f.problems,
@@ -266,12 +275,22 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(written ? { positioning: written } : {}),
     ...(needs.needs ? { needs: needs.needs } : {}),
     ...(needs.materials.length > 0 ? { materials: needs.materials } : {}),
+    ...(claims.claims ? { claims: claims.claims } : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed
-      || needs.changed || changedPositioning(st, pos.value) ? 1 : 0),
+      || needs.changed || claims.changed
+      || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);
   return { ok: true, state: kept, site: f.site,
     wantsReview: t.ready === true };
+}
+
+/** Every fact met is in the read-back, or the client is not asked. */
+function notShown(say: string, needs: MarketingNeed[] | undefined) {
+  const left = marketingReadBackMissing(say, needs ?? []);
+  return left.length === 0 ? [] : ["ready: show the client in `say`, in "
+    + `the same words, what they told (not shown: ${
+      left.join(" | ").slice(0, 600)})`];
 }
 
 /** The client approves what it reads: the difference is read back. */

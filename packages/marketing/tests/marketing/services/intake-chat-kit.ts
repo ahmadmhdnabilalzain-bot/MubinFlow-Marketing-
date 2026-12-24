@@ -8,7 +8,9 @@ import {
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
-import { NEEDS, withPositioning } from "./intake-positioning-fixture";
+import {
+  NEEDS, withNeeds, withPositioning,
+} from "./intake-positioning-fixture";
 export { NEEDS };
 import { ORIGIN, worldAnswers, worldPages } from "../site-world";
 
@@ -41,7 +43,7 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
     const n2 = t.ready && !i.state.needs && t.needs === undefined
-      ? { ...t, needs: NEEDS } : t;
+      ? withNeeds(t) : t;
     return first && spoke && i.state.sector === undefined
       && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
   };

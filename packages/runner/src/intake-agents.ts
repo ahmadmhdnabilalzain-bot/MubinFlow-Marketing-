@@ -88,6 +88,7 @@ const Turn = z.object({
   ready: z.boolean().optional(),
   positioning: z.unknown().optional(),
   needs: z.unknown().optional(),
+  claims: z.unknown().optional(),
   materials: z.array(z.object({ need: z.string(), name: z.string(),
     address: z.string().optional(), permission: z.string().optional() }))
     .optional(),
@@ -250,7 +251,7 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       draftBrief: s.brief,
       research: i.research, positioning: i.positioning,
       laterSteps: laterSteps(cfg.root, s.service),
-      needs: s.needs, materials: s.materials,
+      needs: s.needs, materials: s.materials, claims: s.claims,
       uploads: marketingDistinctFiles(s.uploads).map((u) => ({
         name: u.name, read: u.read, summary: u.summary })),
       filesOfThisTurn: { count: i.turnFiles.length, files: i.turnFiles },

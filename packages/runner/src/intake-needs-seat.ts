@@ -46,7 +46,13 @@ export const needsProps = {
       "status"], properties: { id: str, what: str, step: str, why: str,
       without: str, must: bool, way: { enum: ["known", "found", "ask",
         "agent", "cannot"] }, status: { enum: ["open", "met"] }, by: str,
-      around: str, file: bool } } },
+      around: str, file: bool, answer: { type: "string", description:
+        "For a need met: what the client told, to be shown back." } } } },
+  claims: { type: "array", description: "The whole list of what the "
+    + "client's files say that would be published (replaces the last); "
+    + "for a file that says nothing give claim \"none\".",
+    items: { type: "object", required: ["file", "claim"], properties: {
+      file: str, claim: str, answer: str, dropped: bool } } },
   materials: { type: "array", description: "Files that passed the look, "
     + "each against its need. For a page you captured give `address` and "
     + "the client's exact yes in `permission`.", items: { type: "object",

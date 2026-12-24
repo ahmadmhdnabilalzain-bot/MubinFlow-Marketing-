@@ -5,7 +5,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marketingSoldServices } from "@payroll/marketing/marketing";
+import { marketingServiceTerms, marketingSoldServices } from "@payroll/marketing/marketing";
 import { newStats, runnerIntakeWatch } from "@payroll/marketing-runner";
 import {
   conversationPass, filedText, INTERVIEW_MODEL, PRIVATE_DIR, ROUND_DIR,
@@ -31,7 +31,8 @@ async function watched(f: Fault) {
   const watch = await asSeat("account-manager", "website", () => read({
     service: "website", turns, reply,
     brief: { Business: f.brief }, deliverables: f.deliverables,
-    ready: f.ready, again: false, sold: marketingSoldServices() }));
+    ready: f.ready, again: false, sold: marketingSoldServices(),
+    terms: marketingServiceTerms("website") }));
   return { watch, watchMs: Date.now() - t0 };
 }
 

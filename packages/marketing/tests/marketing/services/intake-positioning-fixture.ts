@@ -45,7 +45,13 @@ export function withPositioning(t: MarketingIntakeAgentTurn,
  * scripts add it to a turn that asks for review (LEDGER 5bw). */
 export const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
   why: "the page says it", without: "it is guessed", must: true,
-  way: "known" as const, status: "met" as const }];
+  way: "known" as const, status: "met" as const,
+  answer: "landing page" }];
+
+/** A ready turn that had no needs gets them, and its read-back shows
+ * the fact met, as a real agent's does. */
+export const withNeeds = (t: MarketingIntakeAgentTurn) => ({ ...t,
+  needs: NEEDS, say: `${t.say} You told us: ${NEEDS[0]!.answer}.` });
 
 /** A journey's scripted turn as the real agent gives it: a ready one
  * carries the positioning and what the order needs. */
@@ -53,5 +59,5 @@ export function wholeTurn(t: MarketingIntakeAgentTurn):
   MarketingIntakeAgentTurn {
   const w = withPositioning(t, {}, false);
   return w.ready === true && w.needs === undefined
-    ? { ...w, needs: NEEDS } : w;
+    ? withNeeds(w) : w;
 }

@@ -70,13 +70,16 @@ describe("a way round", () => {
 
 describe("real material", () => {
   const file = [{ name: "booking.png", bytes: new Uint8Array([1, 2]) }];
-  const met = { ...SCREENS, status: "met" as const };
+  const met = { ...SCREENS, status: "met" as const,
+    answer: "the screens" };
   const claim = { need: "screens", name: "booking.png" };
 
   it("files an upload that passed the look, with its source",
     async () => {
       const { chat } = await withLook([() => ({ say: "Hello." }),
-        ready({ needs: [met], materials: [claim] })]);
+        ready({ needs: [met], materials: [claim],
+          say: `${READBACK} You send the screens.`,
+          claims: [{ file: "booking.png", claim: "none" }] })]);
       const r = await chat.upload(CLIENT, file, `here they are ${LIKES}`);
       expect(r.ok && r.state.materials?.[0]).toMatchObject({
         need: "screens", name: "booking.png", source: "client-upload" });
