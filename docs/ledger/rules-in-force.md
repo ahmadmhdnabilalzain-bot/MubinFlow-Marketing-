@@ -2159,3 +2159,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   every piece, page, ad and message of that order, and nothing of ours assumes,
   adds or drops a language. For ads the question also tells him what the law
   says. Replaces the defaults of 4rs and 4yz.
+- 5bg: every file of the pool (its own list, `org/knowledge-pool.json`: guides,
+  studies, standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file.

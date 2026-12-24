@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fee5331d5b",
+   "hash":"cb56eac51a",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -14,13 +14,13 @@
    [113,2,"Definition of done"],
    [121,2,"Acting alone"],
    [145,2,"Escalation"],
-   [155,2,"Router"],
-   [156,3,"Playbooks"],
-   [176,3,"Frameworks"],
-   [200,3,"Templates"],
-   [205,3,"Examples"],
-   [214,3,"Checklists"],
-   [226,3,"Reference"]
+   [156,2,"Router"],
+   [157,3,"Playbooks"],
+   [177,3,"Frameworks"],
+   [201,3,"Templates"],
+   [206,3,"Examples"],
+   [215,3,"Checklists"],
+   [227,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -218,9 +218,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"df665c20b8",
+   "hash":"006bfd5553",
    "tags":[
-   "dubai","licence","compliance","work","agency","client","confirm",
+   "dubai","licence","work","compliance","agency","client","confirm",
    "days"
   ],"sections":[
    [1,1,"UAE angle for the Managing Director"],
@@ -229,8 +229,8 @@
    [61,2,"Corporate tax"],
    [71,2,"Payment and contracting"],
    [84,2,"Government-linked clients"],
-   [106,2,"Calendar"],
-   [120,2,"Work outside the UAE"]
+   [107,2,"Calendar"],
+   [121,2,"Work outside the UAE"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -247,9 +247,9 @@
   ]},
   {"file":
    "msa-review.md",
-   "hash":"2de136c7a4",
+   "hash":"98cc458b45",
    "tags":[
-   "named","terms","work","rights","agency","data","fixed","held"
+   "named","terms","rights","work","agency","data","fixed","held"
   ],"sections":[
    [1,1,"MSA and SOW review checks"],
    [10,2,"Parties and authority"],
@@ -262,42 +262,42 @@
   ]},
   {"file":
    "plan-and-field-work-checks.md",
-   "hash":"31232086bc",
+   "hash":"aaad4f0d24",
    "tags":[
-   "line","client","costed","price","shoot","business","client's","date"
+   "lines","shoot","client","costed","price","business","client's","date"
   ],"sections":[
    [1,1,"Checks: the plan fits the business, and the field work …"],
-   [8,2,"Fit to the business"],
-   [19,2,"Media source"],
-   [27,2,"Field-work lines (the rules set)"]
+   [10,2,"Fit to the business"],
+   [21,2,"Media source"],
+   [29,2,"Field-work lines (the rules set)"]
   ]},
   {"file":
    "proposal-checks.md",
-   "hash":"8cb5f1caa6",
+   "hash":"4d3ba49b0c",
    "tags":[
-   "client","terms","checks","fixed","claim","date","payment","price"
+   "client","checks","fixed","price","terms","claim","compliance","date"
   ],"sections":[
    [1,1,"Proposal checks"],
    [6,2,"Qualification"],
    [13,2,"Economics"],
    [24,2,"Scope"],
-   [35,2,"Money and terms"],
-   [46,2,"SOW review (a draft contract or a clause to fix)"],
-   [64,2,"Claims and AI"],
-   [73,2,"Send"]
+   [36,2,"Money and terms"],
+   [47,2,"SOW review (a draft contract or a clause to fix)"],
+   [65,2,"Claims and AI"],
+   [74,2,"Send"]
   ]},
   {"file":
    "proposal-pre-release.md",
-   "hash":"e93f883b59",
+   "hash":"b1b8555aaa",
    "tags":[
-   "check","line","film","date","done","proposal","price","seconds"
+   "check","line","date","done","price","proposal","seconds","sheet"
   ],"sections":[
    [1,1,"Proposal pre-release check"],
    [16,2,"Check 1: kind, count and length on every line"],
    [34,2,"Check 2: a quote with no dated source is held"],
    [50,2,"Check 3: sanity figure for a shoot"],
-   [67,2,"Check 4: a dropped element is offered as a choice"],
-   [85,2,"Fail handling"]
+   [69,2,"Check 4: a dropped element is offered as a choice"],
+   [86,2,"Fail handling"]
   ]},
   {"file":
    "sign-off-checks.md",
@@ -358,10 +358,9 @@
  {"dir":"examples","files":[
   {"file":
    "decline-note-sahaab.md",
-   "hash":"93aa13565b",
+   "hash":"ca9be52c68",
    "tags":[
-   "budget","needs","diagnostic","gates","reem","strategy","claims",
-   "consultations"
+   "budget","claims","confirms","gates","needs","order","reem","strategy"
   ],"sections":[
    [1,1,"Example: reshape and decline note (fictional)"],
    [9,2,"Internal pitch note"],
@@ -369,19 +368,19 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"d6e5cbb59e",
+   "hash":"3f9f972841",
    "tags":[
-   "month","client","leads","linkedin","page","call","cost","emailed"
+   "month","client","leads","linkedin","page","cost","measure","call"
   ],"sections":[
    [1,1,"Proposal draft (proposal-draft)"],
    [9,2,"Situation"],
    [21,2,"Approach"],
    [32,2,"Scope of work"],
-   [48,2,"Assumptions"],
-   [55,2,"Exclusions"],
-   [60,2,"Timeline"],
-   [68,2,"Open items"],
-   [74,2,"Hand-off"]
+   [46,2,"Assumptions"],
+   [53,2,"Exclusions"],
+   [58,2,"Timeline"],
+   [66,2,"Open items"],
+   [72,2,"Hand-off"]
   ]},
   {"file":
    "field-work-signoff-case.md",
@@ -409,36 +408,37 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"2f708e1acc",
+   "hash":"ec60c3bbf3",
    "tags":[
-   "clients","brand","builds","line","catalogue","content","paid","four"
+   "brand","clients","line","catalogue","content","four","margin",
+   "social"
   ],"sections":[
    [1,1,"Worked case: positioning and service catalogue"],
    [10,2,"Inputs (twelve months, 14 clients served)"],
    [30,2,"Reading"],
    [41,2,"Position chosen"],
    [49,2,"Catalogue"],
-   [80,2,"What the record says"]
+   [62,2,"What the record says"]
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"80285d232a",
+   "hash":"b921e7aaba",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","days","hessa"
+   "month","client","leads","linkedin","work","emailed","page","report"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
    [12,2,"Situation"],
-   [30,2,"Approach"],
-   [41,2,"Scope of work"],
-   [59,2,"Assumptions"],
-   [66,2,"Exclusions"],
-   [71,2,"Timeline"],
-   [79,2,"Fees and billing"],
-   [91,2,"Change control"],
-   [96,2,"Governance and smart-tool use"],
-   [108,2,"Terms"],
-   [121,2,"Open items"],
-   [128,2,"Hand-off"]
+   [31,2,"Approach"],
+   [43,2,"Scope of work"],
+   [60,2,"Assumptions"],
+   [67,2,"Exclusions"],
+   [72,2,"Timeline"],
+   [80,2,"Fees and billing"],
+   [90,2,"Change control"],
+   [95,2,"Governance and smart-tool use"],
+   [107,2,"Terms"],
+   [120,2,"Open items"],
+   [127,2,"Hand-off"]
   ]},
   {"file":
    "scorecard-example.md",
@@ -495,20 +495,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"b3cc772680",
+   "hash":"d0c2289e91",
    "tags":[
    "price","cost","sheet","client","never","package","pricing","period"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
    [35,2,"2. The price rule and the output packages"],
-   [83,2,"2b. When a brief gives other costs"],
-   [122,2,"3. Actual spend against the sheet"],
+   [82,2,"2b. When a brief gives other costs"],
+   [121,2,"3. Actual spend against the sheet"],
    [140,2,"3b. Cost to serve against the rule price"],
-   [170,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [185,2,"5. Hybrid fee with a base"],
-   [212,2,"6. Context: the holding companies and outcome pricing"],
-   [231,2,"Failure modes"]
+   [171,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [186,2,"5. Hybrid fee with a base"],
+   [213,2,"6. Context: the holding companies and outcome pricing"],
+   [232,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",
@@ -561,7 +561,7 @@
   ]},
   {"file":
    "client-ai-policy-template.md",
-   "hash":"03c3a725eb",
+   "hash":"abb632c92a",
    "tags":[
    "tool","data","client","register","checked","claim","days","answered"
   ],"sections":[
@@ -570,12 +570,12 @@
    [18,2,"2. What AI never does alone"],
    [25,2,"3. Your data"],
    [35,2,"4. Quality and review"],
-   [42,2,"5. Rights in AI-made work"],
-   [48,2,"6. If something goes wrong"],
-   [54,2,"7. Questions"],
-   [60,2,"Fill-in notes for the managing director"],
-   [68,2,"Choosing"],
-   [84,2,"Traps"]
+   [43,2,"5. Rights in AI-made work"],
+   [49,2,"6. If something goes wrong"],
+   [55,2,"7. Questions"],
+   [61,2,"Fill-in notes for the managing director"],
+   [69,2,"Choosing"],
+   [85,2,"Traps"]
   ]},
   {"file":
    "client-honesty.md",
@@ -612,10 +612,10 @@
   ]},
   {"file":
    "consult-answer.md",
-   "hash":"1f94a8f19e",
+   "hash":"5d2c193aab",
    "tags":[
-   "answering","round","account","characters","client","decision","send",
-   "third"
+   "answering","account","client","decision","round","send","third",
+   "characters"
   ],"sections":[
    [1,1,"Answering a consult in 600 characters"],
    [8,2,"The method"],
@@ -623,16 +623,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"f8f53c101d",
+   "hash":"7608fd981c",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","change"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
-   [16,2,"What the 2026 civil law changes for drafting"],
-   [56,2,"Structure"],
-   [90,2,"Choosing a contract structure for a brief"],
-   [118,2,"New orders"],
-   [150,2,"Termination and handover"]
+   [17,2,"What the 2026 civil law changes for drafting"],
+   [57,2,"Structure"],
+   [92,2,"Choosing a contract structure for a brief"],
+   [120,2,"New orders"],
+   [152,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -649,7 +649,7 @@
   ]},
   {"file":
    "decision-rights.md",
-   "hash":"3d33e4a5d4",
+   "hash":"b2632d23f8",
    "tags":[
    "limits","client","decision","decide","delegate","account","judgment",
    "price"
@@ -742,23 +742,23 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"58f3a4647e",
+   "hash":"a8f15d1b5f",
    "tags":[
    "price","sheet","terms","fixed","package","agency","client","fits"
   ],"sections":[
    [1,1,"Negotiation craft for an agency with a fixed price rule"],
-   [17,2,"Prepare"],
-   [39,2,"Open"],
-   [57,2,"Trade"],
-   [79,2,"Close"],
-   [90,2,"Gulf buyers"],
-   [106,2,"Choosing the move"]
+   [18,2,"Prepare"],
+   [40,2,"Open"],
+   [58,2,"Trade"],
+   [80,2,"Close"],
+   [91,2,"Gulf buyers"],
+   [107,2,"Choosing the move"]
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"163e2f80f3",
+   "hash":"6c06c63108",
    "tags":[
-   "months","cash","client","date","days","forecasting","weight","agency"
+   "client","months","cash","date","days","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -774,7 +774,7 @@
   ]},
   {"file":
    "pitch-qualification.md",
-   "hash":"4e2051527c",
+   "hash":"59e02cb7e2",
    "tags":[
    "pitch","hours","chance","clients","fail","capacity","decline","loss"
   ],"sections":[
@@ -792,23 +792,23 @@
   ]},
   {"file":
    "presenting-and-pitching.md",
-   "hash":"dbae419a95",
+   "hash":"029ab8f962",
    "tags":[
-   "price","room","signer","first","minute","questions","meeting",
+   "price","room","signer","first","meetings","minute","questions",
    "minutes"
   ],"sections":[
    [1,1,"Presenting and pitching in person"],
-   [7,2,"Before"],
-   [17,2,"Structure (20 minutes plus discussion)"],
-   [25,2,"Reading the room: signer or gatekeeper"],
-   [36,2,"Price script"],
-   [43,2,"Objections tied to the pack's numbers"],
-   [56,2,"In the room"],
-   [71,2,"After"],
-   [76,2,"Public speaking and representation"],
-   [82,2,"Failure modes"],
-   [89,2,"Choosing"],
-   [106,2,"Traps"]
+   [9,2,"Before"],
+   [19,2,"Structure (20 minutes plus discussion)"],
+   [27,2,"Reading the room: signer or gatekeeper"],
+   [38,2,"Price script"],
+   [45,2,"Objections tied to the pack's numbers"],
+   [58,2,"In the room"],
+   [73,2,"After"],
+   [78,2,"Public speaking and representation"],
+   [84,2,"Failure modes"],
+   [91,2,"Choosing"],
+   [108,2,"Traps"]
   ]},
   {"file":
    "pricing-models.md",
@@ -844,10 +844,10 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"30a069278b",
+   "hash":"ed99acaa7f",
    "tags":[
-   "buyer","certificate","paid","supplier","decline","pitch","working",
-   "agency"
+   "buyer","certificate","decline","free","supplier","first","paid",
+   "pitch"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
    [13,2,"Supplier pack"],
@@ -858,26 +858,25 @@
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
-   "hash":"945fe0eeed",
+   "hash":"8835c61229",
    "tags":[
-   "work","client","terms","month","price","agency","position",
-   "fall-backs"
+   "work","terms","client","paid","agency","price","month","position"
   ],"sections":[
    [1,1,"Proposal and scope-of-work anatomy"],
    [12,2,"Purpose"],
    [18,2,"The ten parts, in order"],
    [45,2,"Rules that decide margin"],
-   [58,2,"Ownership and termination"],
-   [72,3,"Reading every exit clause"],
+   [59,2,"Ownership and termination"],
+   [73,3,"Reading every exit clause"],
    [109,2,"Payment terms"],
-   [117,2,"Contract term fall-backs"],
-   [143,3,"Fee at risk, worked"],
-   [155,3,"Key-person rule"],
-   [163,3,"Exclusivity rule"],
-   [172,3,"Liability cap rule"],
-   [180,2,"Worked mini-example"],
-   [188,2,"Failure modes"],
-   [202,2,"Choosing"]
+   [116,2,"Contract term fall-backs"],
+   [142,3,"Fee at risk, worked"],
+   [154,3,"Key-person rule"],
+   [162,3,"Exclusivity rule"],
+   [171,3,"Liability cap rule"],
+   [179,2,"Worked mini-example"],
+   [187,2,"Failure modes"],
+   [201,2,"Choosing"]
   ]},
   {"file":
    "quality-governance.md",
@@ -919,7 +918,7 @@
   ]},
   {"file":
    "sector-choice-and-advice.md",
-   "hash":"25f8e3dd53",
+   "hash":"3f36256815",
    "tags":[
    "compliance","client","sectors","luxury","checks","enters","pack",
    "rules"
@@ -963,7 +962,7 @@
   ]},
   {"file":
    "value-pricing-and-rises.md",
-   "hash":"f461c0daae",
+   "hash":"1a9912cf94",
    "tags":[
    "price","package","client","rises","fixed","sheets","value","ratio"
   ],"sections":[
@@ -1094,17 +1093,17 @@
  {"dir":"library/l5","files":[
   {"file":
    "agency-brand.md",
-   "hash":"3ffbd515ed",
+   "hash":"bc58c1c1f0",
    "tags":[
-   "method","case","client","award","review","work","niche","pages"
+   "method","case","client","award","reviews","work","niche","pages"
   ],"sections":[
    [1,1,"The agency's own brand, proof and case studies"],
    [10,2,"Rule"],
    [17,2,"What the agency's own site needs"],
-   [33,2,"Case-study method"],
-   [53,2,"Inbound authority"],
-   [68,2,"Traps"],
-   [78,2,"Choosing"]
+   [34,2,"Case-study method"],
+   [54,2,"Inbound authority"],
+   [69,2,"Traps"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "annual-plan.md",
@@ -1303,7 +1302,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-package-pricing.md",
-   "hash":"3aa0401fd1",
+   "hash":"05583c3524",
    "tags":[
    "price","sheet","package","costing","done","check","client","pricing"
   ],"sections":[
@@ -1319,7 +1318,7 @@
   ]},
   {"file":
    "client-report-review.md",
-   "hash":"fc42036857",
+   "hash":"8ed64865f1",
    "tags":[
    "accounts","reports","review","client","line","check","claim","done"
   ],"sections":[
@@ -1364,9 +1363,9 @@
   ]},
   {"file":
    "escalation-handling.md",
-   "hash":"7a017a9a62",
+   "hash":"eafcd9681d",
    "tags":[
-   "client","hours","rule","account","same","client's","post","done"
+   "client","hours","account","rule","client's","post","same","done"
   ],"sections":[
    [1,1,"Playbook: handle an escalation"],
    [17,2,"When to step in, and when not"],
@@ -1405,7 +1404,7 @@
   ]},
   {"file":
    "lead-senior-team.md",
-   "hash":"c30624e35f",
+   "hash":"9b8b8598ae",
    "tags":[
    "manager","goals","monthly","review","days","change","decision",
    "limits"
@@ -1413,14 +1412,14 @@
    [1,1,"Playbook: lead the senior team"],
    [14,2,"Steps"],
    [38,2,"Delegation limits per role"],
-   [53,2,"Worked cases: underperformance"],
-   [69,2,"Decision points"],
-   [75,2,"Quality gate"],
-   [80,2,"Output"],
-   [85,2,"Failure modes"],
-   [92,2,"Effort"],
-   [96,2,"Choosing"],
-   [111,2,"Traps"]
+   [54,2,"Worked cases: underperformance"],
+   [70,2,"Decision points"],
+   [76,2,"Quality gate"],
+   [81,2,"Output"],
+   [86,2,"Failure modes"],
+   [93,2,"Effort"],
+   [97,2,"Choosing"],
+   [112,2,"Traps"]
   ]},
   {"file":
    "monthly-agency-review.md",
@@ -1442,9 +1441,9 @@
   ]},
   {"file":
    "new-services.md",
-   "hash":"77e87fe49a",
+   "hash":"02e2fe874f",
    "tags":[
-   "clients","pilot","costed","date","below","demand","line","once"
+   "clients","pilot","costed","date","service","below","demand","line"
   ],"sections":[
    [1,1,"Playbook: test a new service line"],
    [11,2,"What a senior does and refuses"],
@@ -1489,7 +1488,7 @@
   ]},
   {"file":
    "portfolio-management.md",
-   "hash":"73025a22a9",
+   "hash":"7c687e1f14",
    "tags":[
    "accounts","client","revenue","sector","concentration","done","days",
    "review"
@@ -1507,7 +1506,7 @@
   ]},
   {"file":
    "positioning-and-catalogue.md",
-   "hash":"e8ae26be18",
+   "hash":"0f3be66c27",
    "tags":[
    "client","catalogue","service","positioning","sector","done","margin",
    "item"
@@ -1524,26 +1523,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"2527429887",
+   "hash":"09d6579596",
    "tags":[
-   "price","sheet","package","costing","periods","pricing","client",
-   "fixed"
+   "price","sheet","costing","client","owner's","package","periods",
+   "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
-   [69,2,"Decision points"],
-   [86,2,"Services and the two all-in-one packages (4gq, 4gr)"],
-   [118,2,"Internal sheet"],
-   [125,2,"Sign off a request-routing"],
-   [136,2,"The small-client ladder"],
-   [168,3,"Equity for fees"],
-   [176,3,"Food and health claims at small scale"],
-   [187,3,"The reply"],
-   [193,2,"Quality gate"],
-   [200,2,"Output"],
-   [205,2,"Failure modes"],
-   [214,2,"Effort"],
-   [218,2,"Choosing"]
+   [67,2,"Decision points"],
+   [84,2,"Services sold"],
+   [95,2,"Internal sheet"],
+   [102,2,"Sign off a request-routing"],
+   [113,2,"The small-client ladder"],
+   [143,3,"Equity for fees"],
+   [151,3,"Food and health claims at small scale"],
+   [162,3,"The reply"],
+   [168,2,"Quality gate"],
+   [175,2,"Output"],
+   [180,2,"Failure modes"],
+   [189,2,"Effort"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",
@@ -1579,23 +1578,23 @@
   ]},
   {"file":
    "rooms-and-representation.md",
-   "hash":"81735a15b8",
+   "hash":"4371774a4b",
    "tags":[
-   "price","account","agent","manager","room","award","clients",
+   "price","account","agent","manager","room","clients","award",
    "decision"
   ],"sections":[
    [1,1,"Playbook: prepare the person who attends the room"],
-   [15,2,"Who attends"],
-   [36,2,"What the agent prepares (in this order)"],
-   [61,2,"After the room (agent drafts, person sends)"],
-   [71,2,"Executive relationship plan (per key client)"],
-   [84,2,"Partnerships, speaking and awards"],
-   [97,2,"Failure modes"],
-   [106,2,"Worked example"]
+   [17,2,"Who attends"],
+   [38,2,"What the agent prepares (in this order)"],
+   [63,2,"After the room (agent drafts, person sends)"],
+   [73,2,"Executive relationship plan (per key client)"],
+   [86,2,"Partnerships, speaking and awards"],
+   [99,2,"Failure modes"],
+   [108,2,"Worked example"]
   ]},
   {"file":
    "strategy-approval.md",
-   "hash":"5de8ff59a6",
+   "hash":"0d9f633412",
    "tags":[
    "client","checks","approval","strategy","account","manager","sign-off",
    "approve"
@@ -1612,7 +1611,7 @@
   ]},
   {"file":
    "tender-response.md",
-   "hash":"e002128562",
+   "hash":"59d6319491",
    "tags":[
    "price","scoring","done","work","paid","terms","media","procurement"
   ],"sections":[
@@ -1629,9 +1628,9 @@
   ]},
   {"file":
    "win-new-business.md",
-   "hash":"df5373c86c",
+   "hash":"ee88b2fb7e",
    "tags":[
-   "proposal","pitch","done","price","date","decision","enquiry","first"
+   "proposal","pitch","done","first","price","date","decision","enquiry"
   ],"sections":[
    [1,1,"Playbook: win new business"],
    [11,2,"Steps"],
@@ -1664,9 +1663,10 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"f1ebbf0562",
+   "hash":"de2973f7e7",
    "tags":[
-   "client","date","yyyy-mm-dd","costed","never","work","days","proposal"
+   "client","date","yyyy-mm-dd","costed","never","work","proposal",
+   "client's"
   ],"sections":[
    [1,1,"Template: proposal"]
   ]}

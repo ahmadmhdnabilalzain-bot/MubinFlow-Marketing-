@@ -29938,6 +29938,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bg",
+   "source": {
+    "ledger": "5bg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so you didnt audit the pool basically\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every pool file and exam read whole by a second reader, a ",
+    "row each; tools/line-audit.mjs fails while a file has no ",
+    "row."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
