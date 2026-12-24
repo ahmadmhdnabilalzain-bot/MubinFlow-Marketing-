@@ -27,3 +27,22 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/w3/weight-ledger-from-teardowns.md:87:
   asked to test on a real phone; we have none, so the emulated one,
   labelled.
+
+## Playbooks, A to D
+
+- skills/web-developer/playbooks/bilingual-rtl-pages.md:111:
+  asked for Safari and Chrome checks; we have the WebKit and Chromium
+  engines.
+- skills/web-developer/playbooks/bilingual-rtl-pages.md:162-171, 177-178:
+  listed a lent iPad and a cloud device service, neither of which we have,
+  and Khaleeji on the brief's word; now engines only, and dialect only when
+  the client asks.
+- skills/web-developer/playbooks/brief-to-build.md:214-216:
+  said the pick is locked, against 4yc and the owner terms: the client may
+  pick again within the day.
+- skills/web-developer/playbooks/core-web-vitals.md:103-104:
+  asked to measure from a UAE phone; we have none, so field data.
+- skills/web-developer/playbooks/domains-dns-hosting.md:76-77, 83-85:
+  asked to measure from a UAE mobile, check from two networks and send a
+  test mail; we cannot, so field data and the client's own check and
+  message.

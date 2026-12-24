@@ -10,3 +10,11 @@ skills/web-developer/library/w3/recurring-stacks-by-site-kind.md	179	84f771eada4
 skills/web-developer/library/w3/repos-w3.md	297	364fff283b0a	d4ea648dc006	1	Records licence verdicts for creative web libraries
 skills/web-developer/library/w3/showroom-and-configurator-choices.md	154	4408f1c9159f	d46e1582e9cd	1	Chooses image set, live scene or hybrid for configurators
 skills/web-developer/library/w3/weight-ledger-from-teardowns.md	133	2dd1f53115ac	cf9d1c4abe1a	1	Budgets staged page weight and measures bytes by kind
+skills/web-developer/owner-terms.md	37	1cc82ceec72c	-	0	Answers refund, revision and discount pushes with owner terms
+skills/web-developer/playbooks/assess-client-site.md	181	646b5a526021	-	0	Judges a new client's site from outside with graded findings
+skills/web-developer/playbooks/automated-ux-checks.md	128	418ca1b566c4	-	0	Runs five read-only checks and reports regressions
+skills/web-developer/playbooks/bilingual-rtl-pages.md	204	1fa551b9d13b	43a0eb23c99e	2	Builds mirrored Arabic and English pages with joined type
+skills/web-developer/playbooks/brief-to-build.md	270	9742167e68a1	982956538c0c	1	Takes a short brief through directions, hero and filter
+skills/web-developer/playbooks/core-web-vitals.md	254	0dbad5c02ada	91bab4205b3d	1	Fixes the weakest vital by its largest share
+skills/web-developer/playbooks/design-to-dev-handoff.md	105	bb1ddb621e32	-	0	Writes a testable handoff pack and reviews the build
+skills/web-developer/playbooks/domains-dns-hosting.md	129	83b183266515	cef6be14d4e7	1	Guides DNS, mail records, certificates and hosting changes
