@@ -41,7 +41,8 @@ export function pageHtml(s: WalkInSpec): string {
 document.currentScript.parentElement.classList.add("wi-3d")</script>
 <section class="wi-opening"><div class="wi-pin">
 <canvas class="wi-canvas" aria-hidden="true"></canvas>
-<header class="wi-head"><p class="wi-brand">${brand(s)}${s.thread ? THREAD : ""}</p>
+<header class="wi-head"><p class="wi-brand">${brand(s)}${
+  s.thread ? THREAD : ""}</p>
 <div class="wi-intro"><h1>${esc(s.headline)}</h1>
 <div><p class="wi-lead">${esc(s.lead)}</p>
 <nav class="wi-links" aria-label="Actions">${links(s)}</nav></div></div>
