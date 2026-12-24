@@ -1,5 +1,6 @@
 // A client's change to one route (LEDGER 4rq, 4rl): the agent adjusts
 // that route only, from their words, under the same checks as a made one.
+import { ROUNDS } from './logo-rounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { FONTS, LAYOUTS, one as routeOne } from './logo-routes.mjs';
@@ -37,7 +38,7 @@ export async function adjustRoute(st, ask, file, said, symbols) {
   const redesign = redesigner({ symbols, sector, routes: all.map((r) =>
     ({ ...r, ...(o[r.id] ?? {}) })), base: base.id });
   let notes = [];
-  for (let n = 0; n < 3; n++) {
+  for (let n = 0; n < ROUNDS.words; n++) {
     const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
       : '';
     const route = routeIn(await ask(task + more));
@@ -53,7 +54,8 @@ export async function adjustRoute(st, ask, file, said, symbols) {
       if (idea) {
         const made = await redesign(idea);
         notes = made.ok ? [] : made.faults;
-        if (!made.ok) continue;
+        // a symbol is redesigned once a change: a failure ends it
+        if (!made.ok) break;
         next.symbol = made.symbol;
       }
       // a new face needs the name drawn again (5bd)

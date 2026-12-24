@@ -30,34 +30,36 @@ Nothing here has been run or paid. It waits for the lead's word.
 
 ## One whole order, both languages
 
-| case | calls | warm cache | all cold |
-|---|---|---|---|
-| expected | 100 | USD 17.77 | USD 89.76 |
-| most | 1,216 | USD 103.67 | USD 1,091.98 |
+| case | calls | warm cache | all cold | of it pictures |
+|---|---|---|---|---|
+| expected | 75 | USD 16.02 | USD 67.64 | USD 0.86 |
+| most | 368 | USD 39.51 | USD 332.62 | USD 2.06 |
 
+Pictures are money paid to the picture vendor. The rest is the counted
+worth of the Claude seat: the gateway's estimate at list price, not an
+invoice.
+
+- The most is held by code (`tools/lib/logo-rounds.mjs`): 368 calls and
+  36 pictures, written to the order's `rounds.json` before its first
+  call; the next one is refused, whatever retried it.
 - Expected: one set of five concepts, three pictures each, one try,
   half the drafts adjusted, one approval.
-- Most: two sets; three writer tries each with every symbol made again;
-  every draft adjusted; three lettering tries; two revision rounds with
-  a new symbol; approval passed up four seats.
+- Most: two sets; three tries at a set's words; every draft adjusted;
+  two lettering tries; two paid changes, each with a new symbol.
 - "Warm cache": the first call of each kind cold, the rest read the
   cache, as a single run within the hour would. This is the figure to
   plan with.
-- Not counted: repairs of an unreadable answer, and replies longer than
-  the 600 tokens the estimate assumes (a route set is longer).
-
-The earlier figure of USD 0.83 was wrong: it priced one symbol, not
-five concepts in up to two sets, and not the knowledge each call
-carries.
+- Not counted in the dollars: replies longer than the 600 tokens the
+  estimate assumes. Repairs of an unreadable answer count as calls.
 
 ## Proposed first paid test: one symbol only
 
 One invented cafe, one written idea, three pictures, no order around
-it: the idea judge, then for each candidate the prompt through the loop,
-the picture, and the letter reader. 10 to 13 calls.
+it: the idea judge, the prompt through the loop once, then each
+candidate's picture and letter reader. About 7 calls.
 
-- expected about USD 4.35 (warm cache)
-- most about USD 8.90 (every call cold)
+- expected about USD 4.05 (warm cache), USD 0.17 of it pictures
+- most about USD 5.80 (every call cold), USD 0.17 of it pictures
 
 Pass: at least one candidate becomes a clean master that passes every
 code check, with each call's logged cost set beside this table.
