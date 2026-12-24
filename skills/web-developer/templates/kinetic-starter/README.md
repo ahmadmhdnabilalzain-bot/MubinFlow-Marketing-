@@ -6,6 +6,9 @@ rows, a lead-and-side work layout and a large closing link. Read the
 recipe `library/craft/cap-kinetic.md` first; this folder is the code it
 describes.
 
+This starter is a ground, not the depth of a brand website (`LEDGER.md`
+5bb): such a site also carries live 3D, film or 3D made in advance.
+
 ## Use it
 
 Copy the folder into the client's workspace with `site_workspace`, then

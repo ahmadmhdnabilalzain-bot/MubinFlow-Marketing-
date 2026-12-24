@@ -4,6 +4,7 @@
 // too big to carry.
 import fs from "node:fs";
 import path from "node:path";
+import { RULE_ORDER } from "./rule-order.mjs";
 
 export const DIGEST_FILE = "docs/ledger/rules-in-force.md";
 export const LEDGER_MAX = 120 * 1024;
@@ -147,7 +148,8 @@ export function digestOf(text, inputs = {}) {
     "Generated from LEDGER.md by tools/build-pool.mjs; never edited by",
     "hand. Each entry: id, title, then the whole rule. What a later entry",
     "replaced is left out. The full entry is in LEDGER.md",
-    "(`node tools/pool.mjs read LEDGER.md`).", ""];
+    "(`node tools/pool.mjs read LEDGER.md`).", "",
+    ...RULE_ORDER.flatMap((t) => wrap(t)), ""];
   for (const r of ledgerRows(text)) {
     const line = inForce(r, inputs);
     if (line) out.push(...wrap(`- ${r.id}: ${line}`));

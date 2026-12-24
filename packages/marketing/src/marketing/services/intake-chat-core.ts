@@ -35,6 +35,9 @@ import { marketingStudyOf } from "./intake-chat-study";
 import {
   asError, inputOf, reviewInput, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
+import {
+  MARKETING_SECRET_SAID, marketingLastBlanked, marketingScrubbed,
+} from "./intake-scrub";
 import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
@@ -196,14 +199,20 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** The turn passed every gate: kept, with the social answers. */
   async function close(r: Run, t: Turn, at: string,
-    before: MarketingSocialAnswers | undefined, base: State | null) {
+    before: MarketingSocialAnswers | undefined, base: State | null,
+    secret: boolean) {
     // what was recorded of a testimonial is read back, and what was not
     const told = r.cur.floor["testimonials"]?.value;
     const fresh = told !== undefined
       && told !== r.was.floor["testimonials"]?.value;
     const back = fresh ? marketingTestimonialsSaid(told) : "";
-    const next = { ...r.cur, turns: [...r.cur.turns,
-      ...marketingWordTurns("agent" as const, t.say, at),
+    // a secret is never kept, whether a pattern or the agent saw it
+    const kept = t.secretSeen ? marketingLastBlanked(r.cur.turns)
+      : r.cur.turns;
+    const told2 = secret || t.secretSeen
+      ? `${MARKETING_SECRET_SAID} ${t.say}` : t.say;
+    const next = { ...r.cur, turns: [...kept,
+      ...marketingWordTurns("agent" as const, told2, at),
       ...marketingWordTurns("agent" as const, back, at)] };
     delete (next as { notice?: string }).notice;
     if (r.sa && r.sa !== before) {
@@ -211,7 +220,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (!w.ok) return marketingRefuse("store-failed", w.message);
     }
     const product = await marketingProfileKeep(d.profile, next, r.was);
-    await marketingProfileRemember(d.profile, next, t.remember);
+    await marketingProfileRemember(d.profile, next,
+      t.remember?.map((x) => marketingScrubbed(x).words));
     return keep(product ? { ...next, product } : next, base);
   }
 
@@ -256,7 +266,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   }
 
   /** Runs the agent until a turn passes the gates, then keeps it. */
-  async function advance(st0: State, base: State | null) {
+  async function advance(st0: State, base: State | null,
+    secret = false) {
     const sw = await socialOf(st0);
     // the product may only now be named: what is known of it goes in
     const now = await stamp(d.ports);
@@ -282,7 +293,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       if (go === "safe") return safely(r, at, base);
       if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;
-      if (go === "on") return close(r, t, at, sw, base);
+      if (go === "on") return close(r, t, at, sw, base, secret);
     }
     return hold(r, base);
   }

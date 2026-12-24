@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f0f77ad9ab",
+   "hash":"feb8884b37",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -607,10 +607,24 @@
    [47,2,"Traps"]
   ]},
   {"file":
-   "plain-word-intake.md",
-   "hash":"696304561b",
+   "needs-method.md",
+   "hash":"ddd200e886",
    "tags":[
-   "clients","know","line","never","price","questions","don't","answer"
+   "needs","work","never","file","show","openly","real","answers"
+  ],"sections":[
+   [1,1,"What this order needs: the method"],
+   [8,2,"1. Work backwards to the needs"],
+   [35,2,"2. Look before you ask"],
+   [41,2,"3. Ask the fewest, most telling questions"],
+   [52,2,"4. React"],
+   [77,2,"5. Real material"],
+   [98,2,"6. When you may stop"]
+  ]},
+  {"file":
+   "plain-word-intake.md",
+   "hash":"2f0054c5b5",
+   "tags":[
+   "clients","know","never","line","price","questions","don't","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],

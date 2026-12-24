@@ -16964,12 +16964,12 @@
   },
   {
    "id": "org/owner-noes/words.json",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"how many agents and the cost should ",
-    "never reach the client\""
+    "yet and must\", ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17115,7 +17115,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 29,
+   "rules": 30,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17395,12 +17395,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
-    "advertisements and contracts must\","
+    "asks English?\" ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22887,6 +22887,21 @@
    "words": [
     "* logo is never read as the client's material. */ ⏎ /** ",
     "Nice to have, never blocking. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-intake-needs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Concepts do not start while a must-have is open. */ ⏎ ",
+    "/** A real file must be held for it, not only words. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30948,7 +30963,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
@@ -31248,12 +31263,43 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-needs.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// agent works the list out; the code holds only what must ",
+    "never pass: ⏎ // an open must-have, a \"met\" that no file ",
+    "stands behind, a capture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-parts.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-scrub.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A password, key or bank number typed into the chat is ",
+    "never kept: it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36866,6 +36912,21 @@
    "words": [
     "// packs and must submit its answer with one tool. Nothing ",
     "is scripted"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-needs-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// org/services.json and the lifecycle, never a list kept ",
+    "here; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52077,13 +52138,28 @@
    ]
   },
   {
-   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 20,
+   "id": "skills/client-onboarding/frameworks/needs-method.md",
+   "rules": 25,
    "kinds": "all",
    "words": [
-    "LEDGER 4fy). Do not use to skip a number the work cannot ",
-    "start ⏎ Read \"The questions\" to ask. Read \"I don't know\" ",
-    "for a vague or wrong"
+    "floor, never the whole interview. ⏎ what a stranger must ",
+    "see or believe before they act. Then picture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
+   "rules": 21,
+   "kinds": "all",
+   "words": [
+    "> Prices (5ca): no price is set yet. State no figure, no 0 ",
+    "and never ⏎ LEDGER 4fy). Do not use to skip a number the ",
+    "work cannot start"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60210,7 +60286,7 @@
   },
   {
    "id": "skills/costing-analyst/SKILL.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "never sets a price (4ml). A ⏎ post types, never an average ",
@@ -60579,8 +60655,8 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "are 1080p or 720p only, never 4K. A still may be larger ",
-    "when print or ⏎ - Coverage ratios do not apply: an ",
+    "are 1080p or 720p only, never 4K. A still is 2K at most ",
+    "for screens and ⏎ - Coverage ratios do not apply: an ",
     "outpaint is a pass on a made"
    ],
    "check": "review",
@@ -63543,7 +63619,7 @@
   },
   {
    "id": "skills/creative-director/templates/website-concept.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "director signs it off; the client never sees or approves ",
@@ -76765,7 +76841,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/paid-ads.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "(conversions never above clicks, clicks never above ",
@@ -76938,7 +77014,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
@@ -77096,12 +77172,12 @@
   },
   {
    "id": "skills/graphic-designer/tools.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (above 2K only when print needs it, ",
-    "upscaled from an"
+    "that could not be measured says so, and is never filled ",
+    "in."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94283,11 +94359,12 @@
   },
   {
    "id": "skills/project-manager/templates/website-launch.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Rows are the client's own checks (we keep no watch); at ",
-    "least three"
+    "and the set-up guide. We never host: the client puts the ",
+    "site live on ⏎ - Rows are the client's own checks (we keep ",
+    "no watch); at least three"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111296,10 +111373,11 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "applicable:\" and why; never an empty field."
+    "why for this business, and the pages that carry it. Never ",
+    "none. ⏎ applicable:\" and why; never an empty field."
    ],
    "check": "review",
    "reasonKey": "guidance",
