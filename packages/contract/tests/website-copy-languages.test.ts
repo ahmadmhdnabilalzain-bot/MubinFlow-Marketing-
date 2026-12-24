@@ -21,6 +21,7 @@ describe("an old two-language website copy", () => {
   it("keeps every page's words under its language code", () => {
     const was = own();
     const now = marketingCopyByLanguage(was) as Converted;
+    expect(now.pages).toHaveLength(was.pages.length);
     now.pages.forEach((p, i) => {
       const o = was.pages[i];
       expect(p.text.en).toEqual({ body: o.english,

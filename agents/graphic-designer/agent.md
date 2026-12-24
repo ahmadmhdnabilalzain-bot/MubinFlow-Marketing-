@@ -371,19 +371,19 @@ tools:
   - type: custom
     name: media_render
     description: Send a scene, a studio composition or a 3D shot of your piece
-      to the renderer for stills, a draft or the final; you get the measures and
-      the frames, not the film.
+      to the renderer for stills, a draft, the final, a model or a scroll frame
+      set; you get the measures and frames.
     input_schema: {type: object,properties:{piece: &s45 {type: string,pattern:
       "^[A-Za-z0-9][A-Za-z0-9-]{0,79}$"},route:{type: string,enum:[scene,
       composition,shot]},source:{type: string,minLength: 1,maxLength: 60000},
       files:{type: array,items:{type: object,properties:{path: *s26,text:{type:
       string,maxLength: 60000}},required:[path,text],additionalProperties:
-      false}},mode:{type: string,enum:[stills,draft,final,model]},times:{type:
-      array,items: &s46 {type: number,minimum: 0,maximum: 600}},size:{type:
-      object,properties:{width: &s47 {type: integer,minimum: 1,maximum: 8192},
-      height: *s47,frameRate:{type: number,exclusiveMinimum: 0,maximum: 240}},
-      required:[width,height],additionalProperties: false}},required:[piece,
-      route,source,mode],additionalProperties: false}
+      false}},mode:{type: string,enum:[stills,draft,final,model,frames]},times:
+      {type: array,items: &s46 {type: number,minimum: 0,maximum: 600}},size:
+      {type: object,properties:{width: &s47 {type: integer,minimum: 1,maximum:
+      8192},height: *s47,frameRate:{type: number,exclusiveMinimum: 0,maximum:
+      240}},required:[width,height],additionalProperties: false}},required:
+      [piece,route,source,mode],additionalProperties: false}
   - type: custom
     name: media_make
     description: Make the media an asset of your signed generation plan names

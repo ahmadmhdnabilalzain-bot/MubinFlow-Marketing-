@@ -47,7 +47,8 @@ function rig(over: Partial<Seams> = {}) {
 }
 const slot: Slot = { id: "s1", date: "2027-01-05", time: "19:30" };
 const one = async () => {
-  const [spec] = await planPackage("four-a-week", writer);
+  const [spec] = await planPackage("four-a-week", writer, {}, ["x"],
+      ["en"]);
   return pieceOf(spec!, "instagram");
 };
 
@@ -111,7 +112,8 @@ describe("one piece", () => {
   });
 
   it("refuses a missing cover on a film", async () => {
-    const specs = await planPackage("four-a-week", writer);
+    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+      ["en"]);
     const reel = pieceOf(specs.find((s) => s.kind === "reel")!, "tiktok");
     const bare = { ...reel, cover: null };
     const r = await postPiece(bare, approve(reel), slot, rig().seams);
@@ -143,7 +145,8 @@ describe("one piece", () => {
   });
 
   it("keeps YouTube for films", async () => {
-    const specs = await planPackage("four-a-week", writer);
+    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+      ["en"]);
     const pic = specs.find((s) => s.kind === "picture")!;
     const p = pieceOf(pic, "youtube");
     const r = await postPiece(p, approve(p), slot, rig().seams);
@@ -160,7 +163,8 @@ describe("one piece", () => {
 
 describe("a period of 16 posts from a package plan", () => {
   it("schedules all sixteen, each on its own day", async () => {
-    const specs = await planPackage("four-a-week", writer);
+    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+      ["en"]);
     expect(specs).toHaveLength(16);
     const nets: Network[] = ["instagram", "tiktok", "youtube"];
     let f = 0;
@@ -181,7 +185,8 @@ describe("a period of 16 posts from a package plan", () => {
   });
 
   it("one refusal leaves the other fifteen scheduled", async () => {
-    const specs = await planPackage("four-a-week", writer);
+    const specs = await planPackage("four-a-week", writer, {}, ["x"],
+      ["en"]);
     const pieces = specs.map((s) => pieceOf(s, "instagram"));
     const approvals = new Map(pieces.map((p) => [p.spec.id, approve(p)]));
     pieces[3] = { ...pieces[3]!, file: bytes("tampered") };

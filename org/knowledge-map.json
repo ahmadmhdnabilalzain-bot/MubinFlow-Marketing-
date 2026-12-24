@@ -1463,38 +1463,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ag:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ah:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4aj:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4an:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4az:",
    "services": [
     "lead"
@@ -2096,22 +2064,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ob:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oc:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4oe:",
    "services": [
     "lead"
    ],
@@ -7453,7 +7405,13 @@
     "skills/design-foundations/interface/navigation-car",
     "ds-tables.md"
    ],
-   "services": "all",
+   "services": [
+    "website",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
    "byName": true
   },
   {

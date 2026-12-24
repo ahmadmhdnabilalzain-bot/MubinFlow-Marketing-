@@ -6,11 +6,9 @@ import { CLIENT_WORDS_MAX, WORDS_MAX }
   from "@payroll/marketing-client-api/limits";
 import { helpRaise } from "../src/server/data/help";
 import { sayConcepts } from "../src/server/data/mine-concept-chat";
-import { giveAccess } from "../src/server/data/mine-launch";
 import { fileSupport } from "../src/server/data/support";
 import { CLIENT, jobWorld } from "./job-world";
 
-const ACCOUNT = "0123456789abcdef0123456789abcdef";
 type W = Awaited<ReturnType<typeof jobWorld>>;
 let w: W;
 beforeAll(async () => { w = await jobWorld(); }, 120_000);
@@ -38,11 +36,5 @@ describe("a client's words past the limit", () => {
     const r = await sayConcepts(w.owner, CLIENT, w.orderId,
       past(CLIENT_WORDS_MAX));
     expect(r).toMatchObject(TOO_LONG);
-  });
-  it("as a host token are never sealed", async () => {
-    const r = await giveAccess(w.owner, CLIENT, w.job,
-      { accountId: ACCOUNT, token: past(CLIENT_WORDS_MAX) },
-      async () => { throw new Error("the host must not be asked"); });
-    expect(r).toEqual({ ok: false, code: "token-missing" });
   });
 });

@@ -48,7 +48,8 @@ test('the door records the checked claims, never the words', async () => {
   const got = { text: 'An answer.\n<guides>G1: x\nworked: '
     + 'skills/nope/x.md :: a rule of four words</guides>', costUsd: 0.01 };
   await withUsage({ job: 'INT-test', step: 'gate-1', role: 'arabic-seat',
-    service: 'website', root }, () => gatedCommand(spec, async () => got));
+    service: 'social-content', root },
+  () => gatedCommand(spec, async () => got));
   assert.equal(got.text, 'An answer.');
   const line = readUsage(dir).at(-1);
   assert.deepEqual(line.pool.worked, [{ file: 'skills/nope/x.md',

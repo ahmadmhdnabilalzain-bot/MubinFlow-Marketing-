@@ -1,7 +1,8 @@
 // The model of a website's "3D made in advance" (LEDGER 5bb, 4tl, 5ad):
 // filed by the one road (photo-model.mjs: the picture, then image-to-3D),
 // cleaned in Blender and checked, with a record beside the file. A model
-// with no such record, or changed since, is refused.
+// with no such record, changed since, or not tied to a paid mesh call on
+// the job's usage record, is refused.
 import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -28,8 +29,19 @@ const readJson = (f) => {
   }
 };
 
+/** The record must name the mesh call the job paid for. */
+function usageProblems(name, r, root) {
+  if (!root) return [`${name}: no jobs root to read the usage record `
+    + '(set MF_JOBS_ROOT)'];
+  const dir = r.job ? jobDir(root, r.job) : null;
+  const line = dir && readUsage(dir).find((l) => l.callId === r.call
+    && l.model === MESH && l.job === r.job && l.outcome === 'ok');
+  return line ? [] : [`${name}: its record names no mesh call on the job's `
+    + 'usage record: hand-written, refused'];
+}
+
 /** Why a model file is not one the road filed; [] when it is. */
-export function modelProblems(file) {
+export function modelProblems(file, root = process.env.MF_JOBS_ROOT) {
   const name = path.basename(file);
   if (!fs.existsSync(file)) return [`${name} is not there`];
   const r = readJson(recordFile(file));
@@ -44,7 +56,7 @@ export function modelProblems(file) {
   for (const k of ['source', 'model', 'prompt', 'licence']) {
     if (!r[k]) out.push(`${name}: its record names no ${k}`);
   }
-  return out;
+  return [...out, ...usageProblems(name, r, root)];
 }
 
 /** The Blender clean (blender-clean.py): real size, on the ground. */
@@ -57,9 +69,9 @@ export function blenderClean(python) {
 async function raw(o, at) {
   const kept = readJson(at.meta);
   if (kept && fs.existsSync(at.raw)) return kept;
-  const usage = () => (o.root
-    ? spentUsd(readUsage(jobDir(o.root, o.job))) : 0);
-  const before = usage();
+  if (!o.root) throw new Error('no jobs root: set MF_JOBS_ROOT');
+  const lines = () => readUsage(jobDir(o.root, o.job));
+  const had = new Set(lines().map((l) => l.callId));
   // the two paid calls are this job's: metered, capped and on its record
   const got = await withUsage({ job: o.job, step: 'website-motion',
     role: 'media-generation', service: 'website', root: o.root,
@@ -68,9 +80,11 @@ async function raw(o, at) {
     get: o.deps.modelGet, config: o.deps.loopConfig,
     premake: o.deps.premake }));
   if (got.held) return { held: true };
+  // the job's usage lines price every call, the writer's among them
+  const paid = lines().filter((l) => !had.has(l.callId));
   const meta = { prompt: got.prompt, loop: got.record.job,
-    // the job's usage lines price every call, the writer's among them
-    costUsd: o.root ? usage() - before : got.costUsd };
+    call: paid.findLast((l) => l.model === MESH && l.outcome === 'ok')
+      ?.callId, costUsd: spentUsd(paid) };
   fs.writeFileSync(at.raw, got.content);
   fs.writeFileSync(at.meta, JSON.stringify(meta, null, 1));
   return meta;
@@ -81,7 +95,7 @@ async function raw(o, at) {
 export async function fileModel({ clean, ...o }) {
   fs.mkdirSync(o.dir, { recursive: true });
   const file = path.join(o.dir, 'model.glb');
-  if (!modelProblems(file).length) return { file, costUsd: 0 };
+  if (!modelProblems(file, o.root).length) return { file, costUsd: 0 };
   const at = { raw: path.join(o.dir, 'raw.glb'),
     meta: path.join(o.dir, 'raw.json') };
   const made = await raw(o, at);
@@ -94,6 +108,7 @@ export async function fileModel({ clean, ...o }) {
   fs.writeFileSync(recordFile(file), JSON.stringify({ version: 1,
     madeBy: MODEL_PATH, source: `a picture by ${PICTURE}, made 3D`,
     model: MESH, prompt: made.prompt, loop: made.loop, sha256: sha(glb),
+    job: o.job, call: made.call,
     licence: { route: 'fal', ...rights }, costUsd: made.costUsd,
     at: new Date().toISOString() }, null, 1));
   return { file, costUsd: made.costUsd };

@@ -1,6 +1,6 @@
 // 5bb: the design records one of live 3D, film or 3D made in advance; the
 // build's plan comes from that record and the order's own make records.
-import { createHash } from 'node:crypto';
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -75,10 +75,15 @@ test('made-3d needs a record that names what it was rendered from', () => {
     JSON.stringify({ objects: [{ id: 'a', model: glb }] }));
   assert.match(planFromRecords({ records }, site).problems[0],
     /unfiled, refused/);
-  put(dir, 'model.record.json', JSON.stringify({ source: 's', model: 'm',
-    prompt: 'p', licence: { route: 'fal' },
-    madeBy: 'gateway-picture+image-to-3d+blender-clean',
-    sha256: createHash('sha256').update('mesh').digest('hex') }));
+  // a record typed by hand, right checksum and all, is refused: it
+  // names no paid mesh call on a usage record
+  fileTestModel(glb);
+  const good = JSON.parse(fs.readFileSync(path.join(dir,
+    'model.record.json'), 'utf8'));
+  put(dir, 'model.record.json', JSON.stringify({ ...good, call: 'typed' }));
+  assert.match(planFromRecords({ records }, site).problems[0],
+    /hand-written, refused/);
+  put(dir, 'model.record.json', JSON.stringify(good));
   assert.deepEqual(planFromRecords({ records }, site).problems, []);
 });
 

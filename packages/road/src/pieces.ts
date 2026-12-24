@@ -13,14 +13,17 @@ const uid = (n: number) =>
 export type PieceInput = { n: number; platform: "x" | "tiktok"
   | "instagram";
   kind: string; media: string[]; words: string; dueAt: string;
-  fields?: Record<string, unknown>; slot: string };
+  fields?: Record<string, unknown>; slot: string;
+  /** A film names its frame-rate class, or it is not delivered. */
+  rateClass?: "animation" | "cinematic" | "film" };
 
 /** Enters one piece: its post, and the action that asks the client. */
 export async function enterPiece(w: World, client: string, p: PieceInput) {
   const post = { id: uid(p.n), client, platform: p.platform, kind: p.kind,
     builtFrom: [{ artifact: "content-calendar", version: 1 }],
     media: p.media, words: p.words, dueAt: p.dueAt, state: "ready",
-    platformFields: p.fields ?? {} };
+    platformFields: p.fields ?? {},
+    ...(p.rateClass ? { rateClass: p.rateClass } : {}) };
   const made = await w.ports.store.create(client, "post", post as never);
   if (!made.ok) throw new Error(`post: ${made.message}`);
   const { state: _s, ...body } = post;

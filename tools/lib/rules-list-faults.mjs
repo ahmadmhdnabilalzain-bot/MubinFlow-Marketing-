@@ -8,6 +8,18 @@ import { loadSupersedes } from "./ledger-supersedes.mjs";
 
 const BARE = /(\.\.\.|:)$|^The owner's words are in `[^`]*`\.?$/;
 
+const APPROVAL = /^(approve|yes|ok|skip)\b[\w ]{0,8}$|recharged$|like this$/i;
+
+/** A line that asks nothing: only the owner's approvals or asides, or one
+ * sentence that opens on a pronoun whose referent is not printed. */
+export function emptyOfInstruction(text) {
+  const t = text.replace(/ \(Replaced [^)]*\)\.?$/, "");
+  if (/^(it|they) /.test(t) && !/[.;] +[A-Z]/.test(t)) return true;
+  const quotes = [...t.matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  const rest = t.replace(/"[^"]*"|\bthen\b|[\s.,;]/g, "");
+  return quotes.length > 0 && !rest && quotes.every((q) => APPROVAL.test(q));
+}
+
 /** [{id, text}] the lines of the list, continuation lines joined. */
 export function listLines(list) {
   const joined = list.replace(/\n {2}(?=\S)/g, " ");
@@ -34,6 +46,8 @@ export function listFaults(root) {
   return listLines(fs.readFileSync(f, "utf8")).flatMap((line) => {
     const bare = BARE.test(line.text) || line.text === titles.get(line.id);
     return [replacedFault(line, rows[line.id]),
-      bare ? `${line.id}: no rule text` : null].filter(Boolean);
+      bare ? `${line.id}: no rule text` : null,
+      emptyOfInstruction(line.text) ? `${line.id}: asks nothing` : null]
+      .filter(Boolean);
   });
 }

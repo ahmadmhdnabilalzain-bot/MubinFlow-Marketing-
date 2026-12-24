@@ -101,3 +101,22 @@ Props (JSON):
 - `poster` (string, default `/media/screen.png`): The still for the screen
 - `sway` (number, default `0`): Radians the device turns either way.
   values: 0 to 1
+
+## scroll-film
+
+A product that turns as the page scrolls, from the order's own
+rendered frame set: a phone set and two desktop sets.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountSequence`
+(mount)
+**Needs:** picture
+**Budget:** 3000 bytes gzip
+**Reduced motion:** One still; no frame follows the scroll.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** <img> of the folder's still/desk-0.webp in the
+host.
+
+Props (JSON):
+
+- `folder` (string, default `assets/seq`): The order's frame set folder
+- `alt` (string, default `Product`): Spoken description of the product

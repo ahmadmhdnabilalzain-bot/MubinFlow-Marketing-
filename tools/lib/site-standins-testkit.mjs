@@ -32,7 +32,7 @@ export function standInSeat(log, dieAt = null) {
     if (step.startsWith('restate-')) return json({ text: restated(task) });
     if (step.startsWith('legal-fix-')) return json(cutSaid(task));
     if (step.startsWith('legal-language-')) return json({ changes: [] });
-    if (/^(first-screen|contact-form)-ar$/.test(step)) {
+    if (/^(first-screen|contact-form)(-first)?-ar$/.test(step)) {
       return json(screenAr(task));
     }
     if (step.startsWith('turns-')) return json(turnsSaid(step, task));
@@ -106,10 +106,12 @@ function restated(task) {
 
 /** Filler Arabic for each first-screen line, product names kept. */
 const screenAr = (task) => ({ lines: JSON.parse(task.slice(
-  task.lastIndexOf('[{'))).map(({ id, en }) => ({ id, ar: [AR.split('،')[0],
+  task.lastIndexOf('[{'))).map(({ id, en: said, what = '', names = [] }) => {
+  const en = said ?? [what, ...names].join(' | ');
+  return { id, ar: [AR.split('،')[0],
   ...(/UAE/.test(en) ? ['الإمارات'] : []),
   ...(en.match(/\b[A-Z]\w+ - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
-  .join(' ') })) });
+  .join(' ') }; }) });
 
 /** Filler lines for each screen of the tour. */
 const turnsSaid = (step, task) => ({ lines: JSON.parse(task.slice(

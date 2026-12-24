@@ -282,13 +282,13 @@ const walk = (lang: Lang) => async () => {
   const win = await s.supportWindow();
   say(`WL-14 fixed: support window: order rules at day 2 ${JSON.stringify(
     win.d1)}, day 8 ${JSON.stringify(win.d7)}, day 32 ${JSON.stringify(
-    win.d31)}; the order is open: ${win.open}`);
-  // the reminder fires by the job number, and the 30-day close fires;
-  // the 7-day question asks only of an order with both rounds used and
-  // no approval, so this walk (approved, one round) rightly owes none
-  expect(JSON.stringify(win.d1)).toMatch(/reminded/);
-  expect(JSON.stringify(win.d31)).toMatch(/closed/);
-  expect(win.open).toBe(false);
+    win.d31)}`);
+  // the zip handed over, a client's order is done: nothing waits on
+  // them, so no reminder, no 7-day question and no close for silence
+  expect([win.d1, win.d7, win.d31]).toEqual([[], [], []]);
+  expect(facts[0]).toMatchObject({ approved: true });
+  const after = await allOrderWatch(w.h, w.wiring)!.facts(client);
+  expect(after[0]).toMatchObject({ waiting: false });
   t.did("support-window");
   // the rivals study is a job of the clock; the production door has no
   // maps source or profile for it here (WL-3), so it says why

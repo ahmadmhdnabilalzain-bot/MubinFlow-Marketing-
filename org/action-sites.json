@@ -122,6 +122,9 @@
   ]
  },
  "none": {
+  "a dry run with stand-in seats: it makes nothing for an order": [
+   "tools/lib/motion-model-kit.mjs"
+  ],
   "it checks a guide, and makes nothing for an order": [
     "tools/lib/guide-audit.mjs"
   ],
@@ -130,10 +133,10 @@
    "packages/runner/src/sorter.ts",
    "tools/lib/document-read.mjs"
   ],
-  "a dry run, paid services stood in: makes nothing for an order": [
-   "tools/lib/motion-model-kit.mjs"
-  ],
-  "it asks through the seam social-pictures declares": [
+  "a test kit: its seat is a stand-in the test gives": [
+      "tools/lib/motion-model-kit.mjs"
+    ],
+    "it asks through the seam social-pictures declares": [
    "tools/lib/social-people.mjs"
   ]
  }

@@ -96,7 +96,8 @@ export async function main() {
   // paid: the real picture, judge and reader ports, which refuse while a
   // hold stands or the model has no guide record (5aw)
   const symbols = DRY ? standInSymbols(standInGuide(out))
-    : symbolPorts({ job: JOB, dir: jobDir, maxUsd: CAP });
+    : symbolPorts({ job: JOB, dir: jobDir, maxUsd: CAP,
+      order: orderFile });
   const m = makers({ st, ask, seatAsk, readBack, symbols });
 
   const WP = '../packages/worker-service/src';

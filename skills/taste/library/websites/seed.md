@@ -309,10 +309,10 @@ walls of claims.
 ## Second look
 
 Walk sheets opened, at ten pictures a second: desktop 126 of 126 sheets and
-phone 14 of 14 sheets (tools/sheets-seen.mjs, sound picture too).
+phone 14 of 14 sheets (the sheet counter, sound picture too).
 
 Every kept recording was also cut at one picture a second (standing pictures
-dropped) and every sheet opened (tools/sheets-seen.mjs):
+dropped) and every sheet opened (the sheet counter):
 
 - desktop walk: 13 of 13 sheets
 - phone walk: 2 of 2 sheets

@@ -4,17 +4,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { measureRate } from './lib/frame-measure.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
-import { recordFile } from './lib/motion-model.mjs';
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'true-rate-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
+
+// the stand-in renderer's frames are a fifth of the real size
+const SHAPE = { desk: { min: 120, max: 150, width: 384, height: 216,
+  maxBytes: 8_000_000, small: { width: 144, height: 81 } },
+phone: { min: 60, max: 60, width: 90, height: 180, maxBytes: 2_500_000 } };
 
 /** A box that moves (or, with `still`, stands) in each frame asked. */
 const render = (still) => async (s, out) => {
@@ -36,12 +40,7 @@ const render = (still) => async (s, out) => {
 function make(still) {
   const glb = path.join(temp(), 'm.glb');
   fs.writeFileSync(glb, 'glb');
-  // filed as the one road files it
-  fs.writeFileSync(recordFile(glb), JSON.stringify({
-    madeBy: 'gateway-picture+image-to-3d+blender-clean', source: 's',
-    model: 'm', prompt: 'p', licence: { route: 'fal' },
-    sha256: createHash('sha256').update(fs.readFileSync(glb))
-      .digest('hex') }));
+  fileTestModel(glb);
   const order = { motion: { motion: 'made-3d' }, records: [
     { artifact: 'website-design', kind: 'make', richMedia: {
       routes: [{ kind: 'made-3d', why: 'w' }] } },
@@ -51,6 +50,7 @@ function make(still) {
   fs.writeFileSync(file, JSON.stringify(order));
   const scene = { objects: [{ id: 'a', model: 'm1' }], camera: {} };
   return motionMaker({ loop: config(false), motionRender: render(still),
+    blenderClean: () => {}, frameShape: SHAPE,
     ask: stepAsk(async () => ({ text: JSON.stringify(scene) })) })(
     { order, file, jobNumber: 'INT-rate' });
 }

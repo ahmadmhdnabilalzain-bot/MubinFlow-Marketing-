@@ -304,7 +304,7 @@ scene; long waits with nothing moving on the introduction.
 
 2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
 second, at most eight pictures at a time, and counted with
-`tools/sheets-seen.mjs` (each count includes the sound picture).
+the sheet counter (each count includes the sound picture).
 
 - Desktop walk: 171 of 171 sheets.
 - Phone walk: 18 of 18 sheets.

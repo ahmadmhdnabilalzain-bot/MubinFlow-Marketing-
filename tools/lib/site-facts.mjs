@@ -22,7 +22,7 @@ import { withoutGone } from './client-dossier-gone.mjs';
 import {
   marketingDossierFor,
 } from '../../packages/contract/src/marketing-dossier-read.ts';
-import { answeredLanguages } from './scope-languages.mjs';
+import { answeredLanguages, wants } from './scope-languages.mjs';
 
 const PROFILE_ROOM = 12_000;
 
@@ -196,6 +196,11 @@ function signedFacts(order) {
       lookAndFeel: concept.lookAndFeel } : null };
 }
 
+/** An Arabic-only site publishes no notice: the client sends the text. */
+const arabicAsks = (f) => (wants(f, 'en') ? [] : f.pages
+  .filter((p) => LEGAL.test(p) && !f.legal?.[slugOf(p).slice(1)]?.ar)
+  .map((p) => `site-facts: send the Arabic text of the ${p} page`));
+
 /** Why the facts cannot carry the documents; [] when they can. */
 export function factsProblems(f) {
   const out = [];
@@ -206,6 +211,7 @@ export function factsProblems(f) {
   if (!f.concept) out.push('site-facts: no picked concept');
   if (f.stocked && f.live.length === 0) out.push('site-facts: no live product');
   if (!f.action) out.push('site-facts: the brief holds no action');
+  out.push(...arabicAsks(f));
   // the client's legal text has its own, higher bound
   // the profile is chosen to its own room, and says what it left out
   const { legal: _own, clientProfile: _held, ...said } = f;

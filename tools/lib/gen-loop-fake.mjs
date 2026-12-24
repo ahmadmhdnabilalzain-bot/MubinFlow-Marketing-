@@ -18,12 +18,18 @@ export function stepOf(system) {
   return "draft";
 }
 
+const passed = (t) => JSON.stringify({ adjustments: [], checked:
+  [...t.matchAll(/## segment ([\w/.-]+)/g)].map((m) => ({ segment: m[1],
+    reason: "read" })) });
+
 const ANSWER = {
   draft: (t) => `DRAFT v1 for: ${t.slice(-60).replace(/\s+/g, " ")}`,
-  review: () => JSON.stringify({ adjustments: [{ what: "shorten the "
+  // a made thing passes its judge; a written sheet gets two changes
+  review: (t) => (t.includes("--- the made thing ---")
+    ? passed(t) : JSON.stringify({ adjustments: [{ what: "shorten the "
     + "opening line", where: "line 1", rule: "quality-bar" }, { what:
     "name the brand once", where: "line 2", rule: "quality-bar" }],
-  checked: [] }),
+  checked: [] })),
   adjust: () => JSON.stringify({ outcomes: [{ index: 0, status:
     "applied" }, { index: 1, status: "refused", reason: "the brand is "
     + "already named in the brief (quality-bar)" }],
