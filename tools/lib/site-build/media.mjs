@@ -41,6 +41,14 @@ async function groundOf(file) {
   return { ground: `rgb(${r},${g},${b})`, ink: light ? '#000' : '#fff' };
 }
 
+const sizeOf = async (file) => {
+  const { width: w, height: h } = await sharp(file).metadata();
+  return { w, h };
+};
+// an image says its size, so the page does not jump as it arrives
+const picture = (src, size, alt) => `<img loading="lazy" src="/${src}" `
+  + `width="${size.w}" height="${size.h}" alt="${esc(alt)}">`;
+
 /** Copies the media into out/assets; { pages, items, files }. */
 export async function prepareMedia(out, media) {
   if (!media) return null;
@@ -66,6 +74,7 @@ export async function prepareMedia(out, media) {
     }
     items.push({ kind: 'frames', folder,
       still: take(path.join(frames, 'still/desk-0.webp'), STILL_NAME),
+      ...await sizeOf(path.join(frames, 'still/desk-0.webp')),
       ...await groundOf(path.join(frames, 'still/desk-0.webp')) });
   }
   if (scene) items.push({ kind: 'scene', url: take(scene) });
@@ -82,11 +91,10 @@ const film = (m, alt) => mount('site-film', { desk: m.desk, phone: m.phone,
 const HOSTS = {
   film,
   frames: (m, alt) => mount('scroll-film', { folder: m.folder, alt },
-    `<img loading="lazy" src="/${m.still}" alt="${esc(alt)}">`,
-    'mf-media-host'),
+    picture(m.still, m, alt), 'mf-media-host'),
   // the still stands until the model has loaded, and for less motion
   scene: (m, alt, poster) => mount('ktx2-model', { url: m.url },
-    `<img loading="lazy" src="/${poster}" alt="${esc(alt)}">`,
+    picture(poster.src, poster, alt),
     'mf-media-host').replace('"ktx2-model"', '"ktx2-model" data-mf-near'),
 };
 
@@ -117,8 +125,9 @@ export function withMedia(body, page, ctx) {
   const rank = (a, b) => weight(body.slice(...a)) - weight(body.slice(...b));
   const open = [...all.slice(1).filter(free).sort(rank),
     ...all.slice(0, 1).filter(free)];
-  const poster = media.items.find((m) => m.still)?.still
-    ?? Object.values(ctx.screens)[0]?.src;
+  const own = media.items.find((m) => m.still);
+  const poster = own ? { src: own.still, w: own.w, h: own.h }
+    : Object.values(ctx.screens)[0];
   const placed = media.items.slice(0, open.length).map((m, i) => ({
     at: open[i], m })).sort((a, b) => b.at[0] - a.at[0]);
   return placed.reduce((text, { at: [a, b], m }) => `${text.slice(0, a)}<div `

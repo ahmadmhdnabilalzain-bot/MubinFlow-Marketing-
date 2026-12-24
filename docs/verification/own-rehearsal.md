@@ -1,51 +1,73 @@
-# Own site order: rehearsal, 24 December 2026
+# Own site order: rehearsal, 24 December 2026 (second run)
 
-Run on a scratch copy of the order's folder, with stand-in seats and
-pictures, the real builder and page checks, and reviews open in a test
-configuration only. No paid call, nothing live. Driver:
-`lab/w-own-rehearsal/rehearse.mjs`.
+Run on a scratch copy of the order's folder, with a stand-in pick
+(card-b-1), stand-in seats, pictures and owner verdicts, the real builder
+and page checks, and reviews open in the test configuration only. No paid
+call, nothing live. Network to any paid host was cut. Driver:
+`lab/w-own-rehearsal/tests/rehearse.mjs` (run it only in a scratch copy).
 
-It did **not** reach the end. It stops at `website-build`, on the page
-checks, because the stand-in text repeats itself and mixes scripts.
-Not rehearsed: a new concept round, film choice and script approval,
-build-match, bar-compare, the opening shown to the owner, screenshots
-at 390 and 1440 of the finished site.
+RESULT-LINE
 
 ## Steps
 
-Cost is what the same step was logged at on this order's earlier
-two-product run (US dollars, retries included). A new run may differ.
+Cost is what the same step was logged at on this order's earlier runs
+(US dollars, retries included). A new run may differ.
 
-| Step | Result | Earlier cost |
+| Step | Result | Estimate |
 |---|---|---|
-| client-brief signed | ran (scratch) | 2 |
-| website-visuals | ran, one picture, Nano Banana 3 | 3 |
+| concept cards, preview, pick | filed earlier; stand-in pick | 0 |
+| website-concept (review at 90) | ran | 4 |
+| website-concept-pictures | ran | 0 |
+| website-visuals (Nano Banana 3) | ran | 3 |
 | measurement-plan | ran | 3 |
 | website-brief | ran | 10 |
 | arabic-brand-sheet | ran | 14 |
 | website-copy | ran | 46 |
-| website documents | stops once for one client approval | 0 |
+| one client approval of the three | stops, as meant | 0 |
 | website-design | ran | 5 |
-| website-build | stopped on stand-in text | 15 |
-| build-match onwards | not reached | not known |
+BUILD-ROWS
+
+Total about 100. The Arabic headline check and a 3D opening are not in
+any logged figure, so neither is estimated.
 
 ## Faults of ours found and mended, each with a test
 
 | Stop | Test |
 |---|---|
-| A newer brief left the old documents and build | `brief-reopen` |
-| A later product got no screens or turn lines | `stage-screens` |
-| Screenshots found missing still counted | `stage-screens` |
-| Footer links touched on a narrow phone | `site-footer-gap` |
-| A linked heading was too short to tap | `site-footer-gap` |
-| A lone app screen covered the button | `site-footer-gap` |
-| About lost all pictures if one product had none | `site-build-pages-about` |
-| Home dropped a product with no filed story | `site-story-home` |
+| Sign-off refused: the judging hold saw no order | `website-port-job` |
+| A pick from a set-aside card round blocked the order | `new-concepts` |
+| A product with no line was marked "is live" | `site-brief-faults` |
+| The third product's screens had no proof rows | `screen-records` |
+| A product page's first picture was told to wait | `site-qa-pictures` |
+| English-marked warning failed the Arabic contact page | `seo-geo-mixed` |
 
-## Needed before the real run
+The stand-in text now has real length and varies line to line; no check
+was loosened for it.
 
-- **Screens of the third product.** The order holds none. The rehearsal
-  used grey stand-ins; the real build stops without real ones.
-- A local clone of the product repository, named by
-  `MF_MATERIALS_ROOT`, or the run stops at its materials.
-- The owner's own yes to the review lifts of the real order.
+## What waits for the owner
+
+1. **One of three.** "Which should mubinflow.ae carry: live 3D, or 3D
+   made in advance (no film for this order)?" The card path never asks
+   this, and the design step may name any of the three. A name the order
+   cannot make stops `website-build`, after the earlier steps are paid:
+   - `film` or `made-3d` need the choice filed first (`motion <order>
+     <file>`), and the motion maker is not switched on.
+   - `live-3d` needs a `.glb` model on the order, which it has none of.
+2. **The built site against the picked picture** (`build-match`) and
+   **against the bar** (`bar-compare`): no model judges our own site.
+3. **Approval** of the delivered site, then hosting.
+
+## What the real run still needs
+
+- The choice above, before `website-design`.
+- A local clone of the product repository named by `MF_MATERIALS_ROOT`
+  at the commit the order names, or it stops at its materials (the
+  rehearsal emptied them on the scratch copy).
+- The one typed client approval of brief, brand sheet and copy.
+- The directed 3D opening (`docs/briefs/w-site-3d.md`) is not wired into
+  the order: the pick's opening is built with the builder's own layouts.
+
+## Not proven
+
+Real seats and real pictures; a real film or 3D made in advance; the
+live scene with the product's own model; hosting and launch.
