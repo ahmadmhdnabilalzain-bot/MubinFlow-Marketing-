@@ -24,7 +24,10 @@ export function C22(p) {
   return h && h.size < least ? [`h1 ${h.size} px`] : [];
 }
 
-export const C23 = (p) => heads(p).filter((h) => h.lines.length >= 3
+/** A huge word or motto set as one piece (C23, C28, C92). */
+const huge = (h) => h.size >= 90;
+export const C23 = (p) => heads(p).filter((h) => !huge(h)
+  && h.lines.length >= 3
   && h.lines.filter((n) => n === 1).length >= h.lines.length - 1)
   .map((h) => `"${h.text.slice(0, 40)}"`);
 
@@ -75,18 +78,24 @@ export function C27(p) {
   }));
 }
 
-export const C28 = (p) => heads(p).filter((h) => h.lines.length >= 2
+export const C28 = (p) => heads(p).filter((h) => !huge(h)
+  && h.lines.length >= 2
   && h.lines.at(-1) === 1 && h.lines.some((n) => n > 1))
   .map((h) => `"${h.text.slice(0, 40)}"`);
 
-export const C30 = (p) => p.texts.filter((t) => t.clip
-  || /rgba\(.*, 0\)/.test(t.fill) && t.stroke !== '0px'
-  || parseFloat(t.stroke) > 0 || t.shadow !== 'none'
-  && !/rgba\([^)]*, 0\)/.test(t.shadow)).map((t) => `${t.el} "${t.text
-  .slice(0, 30)}"`);
+const outlined = (t) => parseFloat(t.stroke) > 0;
+export function C30(p) {
+  // one outlined mark set as an object in a scene is free
+  const marks = p.texts.filter(outlined);
+  const free = marks.length === 1 && marks[0].size >= 90 ? marks[0] : null;
+  return p.texts.filter((t) => t !== free && (t.clip || outlined(t)
+    || t.shadow !== 'none' && !/rgba\([^)]*, 0\)/.test(t.shadow)))
+    .map((t) => `${t.el} "${t.text.slice(0, 30)}"`);
+}
 
 export function C92(p) {
-  return heads(p).concat(p.texts.map((t) => ({ text: t.text })))
+  // the brand's own motto, set huge, is free
+  return heads(p).concat(p.texts).filter((x) => !huge(x))
     .filter((x) => /^(\p{Lu}\p{Ll}+[.!] ){2}\p{Lu}\p{Ll}+[.!]?$/u
       .test(x.text)).map((x) => `"${x.text}"`);
 }
@@ -134,7 +143,7 @@ export const C102 = (p) => arabic(p).filter((t) => t.spacing !== 0)
 const MARKS = /[\u064B-\u0652]/;
 export const C103 = (p) => arabic(p).filter((t) => {
   if (t.size >= 32) {
-    return t.lineHeight < t.size * (MARKS.test(t.full) ? 1.65 : 1.35) - 0.5;
+    return t.lineHeight < t.size * (MARKS.test(t.full) ? 1.75 : 1.4) - 0.5;
   }
   return t.full.length > 40 && t.lineHeight < t.size * 1.58;
 }).map((t) => t.el);

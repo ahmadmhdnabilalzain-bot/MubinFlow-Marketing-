@@ -14,7 +14,9 @@ export function C31(p) {
     .map(Math.round).join(', ')})`] : [];
 }
 
-export const C32 = (p) => p.styles.flatMap((s) => shadows(s.shadow)
+// light sampled from a picture the element shows is free
+export const C32 = (p) => p.styles.filter((s) => !s.pictured)
+  .flatMap((s) => shadows(s.shadow)
   .filter((w) => w.blur >= 16 && w.colour.a > 0.2 && hsl(w.colour).s > 0.6
     && coolHue(hsl(w.colour).h)).map(() => `${s.el} glows`));
 
@@ -37,7 +39,7 @@ export function C34(p) {
 
 export function C38(p) {
   const n = p.styles.filter((s) => /blur\(/.test(s.backdrop ?? '')
-    && s.rect.w > 100 && s.rect.h > 40);
+    && !s.alive && s.rect.w > 100 && s.rect.h > 40);
   return n.length >= 3 ? [`${n.length} frosted panes`] : [];
 }
 
@@ -95,7 +97,7 @@ export function C58(p) {
     const round = parseFloat(s.radius) >= s.rect.w / 2 - 1
       || /50%/.test(s.radius);
     const blurred = /blur\((\d+)/.exec(s.filter)?.[1] >= 20;
-    return s.rect.w >= 150 && near(s.rect.w, s.rect.h, 40) && round
+    return !s.live && s.rect.w >= 150 && near(s.rect.w, s.rect.h, 40) && round
       && (blurred || /radial-gradient/.test(s.image) && !s.ctl);
   }).map((s) => s.el);
 }
@@ -127,15 +129,24 @@ const fadeUp = (a) => !a.loop && a.frames.length >= 2
 
 export function C72(p) {
   const n = p.animations.filter(fadeUp);
+  // a short cascade, one part after another, is free
+  if (n.length < 8 && new Set(n.map((a) => a.delay)).size === n.length) {
+    return [];
+  }
   const kinds = uniq(n.map((a) => JSON.stringify(a.frames)));
   return n.length >= 5 && kinds.length === 1 && n.length >= p.animations
     .length * 0.8 ? [`${n.length} parts fade up alike`] : [];
 }
 
-export const C73 = (p) => uniq(p.animations.filter((a) => a.loop && moved(a)
-  && a.duration <= 4000 && (/bounce|pulse|spin|wobble|shake|float/i.test(a.name)
-    || a.frames.some((f) => /rotate\(360|scale\(1\.[0-9]/.test(f.t)
-      || f.r))).map((a) => `${a.el} ${a.name}`));
+const idle = (a) => a.loop && moved(a) && a.duration <= 4000
+  && (/bounce|pulse|spin|wobble|shake|float/i.test(a.name)
+    || a.frames.some((f) => /rotate\(360|scale\(1\.[0-9]/.test(f.t) || f.r));
+export function C73(p) {
+  const found = p.animations.filter(idle);
+  // one slow lead loop is free
+  if (found.length === 1 && found[0].duration >= 3000) return [];
+  return uniq(found.map((a) => `${a.el} ${a.name}`));
+}
 
 export function C75(p) {
   const loop = p.animations.filter((a) => a.loop && a.frames.some((f) =>

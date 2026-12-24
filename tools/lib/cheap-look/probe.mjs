@@ -121,6 +121,19 @@ export function readPage() {
     return { el: name(e), rect: rect(e), radius: s.borderTopLeftRadius,
       shadow: s.boxShadow, depth, border: parseFloat(s.borderTopWidth) };
   });
+  const lively = shown.filter((e) => e.matches('img,video,canvas'));
+  // something lives behind a pane: a picture, film or painted ground
+  const behind = (e) => {
+    const r = e.getBoundingClientRect();
+    for (let n = e.parentElement; n; n = n.parentElement) {
+      if (css(n).backgroundImage !== 'none') return true;
+    }
+    return lively.some((i) => {
+      const q = i.getBoundingClientRect();
+      return !e.contains(i) && q.left < r.right && q.right > r.left
+        && q.top < r.bottom && q.bottom > r.top;
+    });
+  };
   const styles = shown.map((e) => {
     const s = css(e);
     return { el: name(e), tag: e.tagName, bg: s.backgroundColor,
@@ -130,7 +143,11 @@ export function readPage() {
       borderBottom: parseFloat(s.borderBottomWidth),
       borderColor: s.borderBottomColor, snap: s.scrollSnapType,
       rect: rect(e), position: s.position, radius: s.borderTopLeftRadius,
-      ctl: e.matches('button,[role=button],a') };
+      ctl: e.matches('button,[role=button],a'),
+      choice: !!e.closest('[role=group],fieldset,[data-filter],label'),
+      live: !!e.closest('[data-live]'),
+      pictured: !!e.querySelector('img,video,canvas'),
+      alive: /blur\(/.test(s.backdropFilter || '') && behind(e) };
   });
   const rows = [...document.body.querySelectorAll('*')].filter((e) =>
     /grid|flex/.test(css(e).display) && css(e).flexDirection !== 'column')

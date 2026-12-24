@@ -4,11 +4,11 @@
 /** Runs in the page. Returns plain data only. */
 export function readMore() {
   const css = (e) => getComputedStyle(e);
+  // a layer hidden by itself or by a parent is not on the page
   const seen = (e) => {
     const r = e.getBoundingClientRect();
-    const s = css(e);
-    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'
-      && Number(s.opacity) > 0.02;
+    return r.width > 0 && r.height > 0 && e.checkVisibility({
+      opacityProperty: true, visibilityProperty: true });
   };
   const name = (e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}`;
   const all = [...document.body.querySelectorAll('*')].filter(seen);

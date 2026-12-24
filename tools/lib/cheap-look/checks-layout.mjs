@@ -45,8 +45,8 @@ export function C5(p) {
 }
 
 export function C6(p) {
-  const word = first(p).find((t) => /^\s*(scroll( down| to \w+)?|↓)\s*$/i
-    .test(t.text));
+  const word = first(p).find((t) => t.size > 16
+    && /^\s*(scroll( down| to \w+)?|↓)\s*$/i.test(t.text));
   const mouse = p.styles.find((s) => s.rect.y < p.vh && s.rect.y
     > p.vh * 0.6 && s.rect.w >= 14 && s.rect.w <= 36 && s.rect.h >= 28
     && s.rect.h <= 60 && s.border > 0 && parseFloat(s.radius) >= 10);
@@ -76,7 +76,8 @@ const sameRow = (kids) => kids.filter((a) => kids.filter((b) => near(a.y,
 
 export function C10(p) {
   if (p.vw < 900) return [];
-  return p.rows.filter((r) => !r.priced && r.boxed >= 3
+  return p.rows.filter((r) => !r.priced && !/^ol/.test(r.el)
+    && r.boxed >= 3
     && sameRow(r.kids).length >= 3)
     .map((r) => r.el);
 }
@@ -109,7 +110,8 @@ export function C19(p) {
 export function C84(p) {
   const pills = p.styles.filter((s) => s.rect.h <= 40 && s.rect.h >= 18
     && s.rect.w < 240 && parseFloat(s.radius) >= s.rect.h / 2 - 1
-    && !s.ctl && (s.border > 0 || !/rgba\(.*, 0\)|transparent/.test(s.bg)));
+    && !s.ctl && !s.choice
+    && (s.border > 0 || !/rgba\(.*, 0\)|transparent/.test(s.bg)));
   return pills.length >= 6 ? [`${pills.length} pills`] : [];
 }
 
