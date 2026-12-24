@@ -59,6 +59,8 @@ test('a pair verdict must name one of the two models', async () => {
   const list = textList(tmp());
   list.shotList[0].person = true;
   list.shotList[0].placement = 'left of the frame';
+  // no kept result backs this model at this framing: a pair is taken (5av)
+  list.shotList[0].model = 'happy_wan';
   const first = await make({ doors: { list, verdict: () => (
     { pass: true, judged: 'holds', moreReal: 'the second one' }) } });
   assert.match(first.r.error, /names no model/);

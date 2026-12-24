@@ -160,7 +160,7 @@ function finish(order, rec, ch, cards) {
   return { ...rec, status: held ? 'held' : 'ready',
     reasons: held ? [`${kept.length} of ${cards.length} cards survived; `
       + `${SHOW} are needed; no set is shown; after two remakes this is a `
-      + 'matter for the team', ...why].map((x) => x.slice(0, 2000)) : [],
+      + 'matter for the team', ...why] : [],
     kept: kept.slice(0, KEEP),
     shown: held ? [] : kept.slice(0, SHOW).map((k) => k.id),
     spare: kept[SHOW]?.id ?? null, costUsd: Math.round(rec.costUsd * 1e4)

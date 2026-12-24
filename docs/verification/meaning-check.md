@@ -51,6 +51,7 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 
 ## word check still refusing
 
+- [W] readiness-mark: a live or coming-soon mark by a product (5bk)
 - [all] make-meta: tool and session words
 - [all] ambition-gate: small, simple, modest... (read, concept, copy)
 - [W L SC U] pre-make: prompt words (neon, stock, emoji, Arabic letters)
@@ -127,6 +128,8 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 - [SC U] people-age: adults only
 - [U] genfilm-record: banned strings in the run record
 - [all] arabic-gate: figures and brand name kept
+- [W] opening-guides, screen-choice: which file or picture name is meant
+- [all] settled-lines: the exact old words of a settled answer
 - [CA SC] toolhost-recommend: price or percent not held
 - [all] toolhost-prices: model and maker names to a client
 
