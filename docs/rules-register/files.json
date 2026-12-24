@@ -44250,11 +44250,12 @@
     "skills/account-manager/examples/field-work-and-reshoot-m",
     "ina-grill.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "missing from the set or must be shot again on another day, ",
-    "it is a"
+    "Advice only: not a service we sell. Do not send either ",
+    "message now: no shoot ⏎ missing from the set or must be ",
+    "shot again on another day, it is a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44300,8 +44301,8 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "Options, each a trade in scope, never a discount or a fee ",
-    "review: ⏎ a dispute route. Never a bare discount."
+    "One option, a trade in scope, never a discount, bonus or ",
+    "fee review: ⏎ Never a bare discount."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44344,7 +44345,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/approvals-trail.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "regulated sector are never approved by silence; after 7 ",
@@ -44410,8 +44411,8 @@
    "kinds": "all",
    "words": [
     "when you build a renewal. You do not set prices or sign ",
-    "contracts; the Managing ⏎ wins), the cap, the period and ",
-    "the dispute route before work starts. Never"
+    "contracts; the Managing ⏎ others are background to answer ",
+    "a client; never offered (no bonus, no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44422,11 +44423,11 @@
   },
   {
    "id": "skills/account-manager/frameworks/communication-cadence.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "6. Do not give personal numbers to every specialist; the ",
-    "Account Manager is the ⏎ - Never commit to 24/7."
+    "- Never commit to 24/7. ⏎ answer inside the window, do not ",
+    "reward after-hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44501,7 +44502,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/negotiation-scope.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "guarantee, or an extension of payment terms. Do not ",
@@ -44517,7 +44518,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/platform-change-history.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "conversions for leads builds must use the Data Manager API ",
@@ -44580,7 +44581,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/working-with-pm.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "1. Never promise a date the Project Manager has not ",
@@ -44629,9 +44630,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "Offer a payment plan for part-payment now; do not stop ",
-    "work yet. ⏎ 7. Throughout: log every contact ([CRM ",
-    "log](crm-log.md)); never"
+    "7. Throughout: log every contact ([CRM log](crm-log.md)); ",
+    "never ⏎ threaten what you will not do; never post or ",
+    "message the debt to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44692,8 +44693,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "two priced options. Do not do the work first \"to be nice\". ",
-    "⏎ content. Do not argue facts while the person is angry."
+    "placed and paid first. Do not do the work first \"to be ",
+    "nice\". ⏎ content. Do not argue facts while the person is ",
+    "angry."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44782,12 +44784,12 @@
   },
   {
    "id": "skills/account-manager/library/g8/gulf-meeting-protocol.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "Treat both as starting hypotheses about a person, never a ",
-    "verdict. ⏎ 2. Arrival: be ten minutes early; expect a ",
-    "wait. Do not open a laptop"
+    "Read this only to understand the client's culture; never ",
+    "arrange or run a ⏎ Treat both as starting hypotheses about ",
+    "a person, never a verdict."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44844,11 +44846,10 @@
   },
   {
    "id": "skills/account-manager/library/g8/learning-loop.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "manager, two specialists; the client is invited only if ",
-    "the ⏎ Causes named, not people; at least one change to a ",
+    "Causes named, not people; at least one change to a ",
     "checklist, template"
    ],
    "check": "review",
@@ -44878,8 +44879,8 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "the call. Never move it in the room. ⏎ and a range around ",
-    "it, never a bare figure. Research on first offers"
+    "the call. Never move it in the room. ⏎ - Anchor: the first ",
+    "number frames the range. Never for our price,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44922,12 +44923,12 @@
   },
   {
    "id": "skills/account-manager/library/g8/price-rise-talk.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Read when fees must rise at renewal, after scope growth, ",
-    "or because of ⏎ [S6327][S8806]; do not threaten it, and ",
-    "let counsel advise."
+    "Never sent by an agent: the owner sets and announces any ",
+    "price change. ⏎ Read when fees must rise at renewal, after ",
+    "scope growth, or because of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44942,7 +44943,7 @@
    "kinds": "all",
    "words": [
     "Not legal advice; do not share client data beyond the ",
-    "room."
+    "named readers."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44956,8 +44957,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "moves to email in the same hour. Do not record a WhatsApp ",
-    "call without"
+    "Never used with clients. A client who wants one is sent to ",
+    "the app."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45062,7 +45063,7 @@
   },
   {
    "id": "skills/account-manager/library/m11/choosing-scope-option.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Use when a client asks for more than the scope and the ",
@@ -45097,12 +45098,11 @@
     "skills/account-manager/library/m11/playbook-run-a-client",
     "-crisis-desk.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "the next update time; the fuller statement only when the ",
-    "facts are ⏎ and let the managing-director agent settle; do ",
-    "not offer in the"
+    "facts are"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45117,8 +45117,8 @@
    "kinds": "all",
    "words": [
     "what changes next quarter), none left out. The shape ",
-    "refuses a plan whose ⏎ renewal conversation has happened ",
-    "and an outcome is logged at least 60 days"
+    "refuses a plan whose ⏎ renewal note has been answered and ",
+    "an outcome is logged at least 60 days"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45226,7 +45226,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/offboarding.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "delete themselves [S40]. The lesson for a close: the ",
@@ -45261,7 +45261,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/pitch-support.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "follow-up. You do not write the SOW, set a price or sign. ",
@@ -45276,12 +45276,12 @@
   },
   {
    "id": "skills/account-manager/playbooks/present-strategy.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "for their top worry; do not show slides. Done when you ",
-    "know each person's ⏎ at most half the slot, then discuss. ",
-    "Done when each attendee has spoken at"
+    "calls; a strategy is never approved by silence; after 7 ",
+    "days ask what is ⏎ - Client asks for a lower price at this ",
+    "point: do not discount; offer a smaller"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45343,12 +45343,12 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 31,
+   "rules": 30,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ The calendar was planned once, for the ",
-    "30-piece month. You do not"
+    "The calendar was planned once, for the 30-piece month. You ",
+    "do not ⏎ 2. **Refuse a gap.** If `cost-model` is not ",
+    "signed, wait: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45391,12 +45391,11 @@
   },
   {
    "id": "skills/account-manager/playbooks/roster-review.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "One page. A price conversation follows the ledger, never ",
-    "precedes it. ⏎ - Options, each a trade, never a discount ",
-    "or a fee review: fewer pieces with"
+    "precedes it. ⏎ owner only; it never reaches the client."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45410,9 +45409,9 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "- Pricing is parked (4qq): never quote or hint at a price. ",
-    "⏎ role's manager, never as a consult: the operations ",
-    "manager for the Project"
+    "- Never quote or hint at a price (4qq), except the two ",
+    "content packages' ⏎ role's manager, never as a consult: ",
+    "the operations manager for the Project"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45439,12 +45438,12 @@
   },
   {
    "id": "skills/account-manager/playbooks/team-leadership.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "hand-over and shares the client call, never learns in the ",
-    "call. ⏎ Khalid sends a vague late-reply message to a ",
-    "client. You do not send a"
+    "Khalid sends a vague late-reply message to a client. You ",
+    "do not send a ⏎ step in only if the client would be harmed ",
+    "before he can act."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45613,7 +45612,7 @@
   },
   {
    "id": "skills/account-manager/uae.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "message. Ask who needs to see it and allow time; do not ",
@@ -59261,9 +59260,9 @@
    "rules": 2,
    "kinds": "website social-content seo-geo",
    "words": [
-    "- Language and address: English | Arabic (MSA; dialect ",
-    "only if asked) | both; ⏎ - Client must hold: what must ",
-    "exist before release, such as an"
+    "Arabic, MSA (dialect only if asked) and the form of ",
+    "address from the ⏎ - Client must hold: what must exist ",
+    "before release, such as an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59277,9 +59276,9 @@
    "rules": 2,
    "kinds": "website social-content seo-geo",
    "words": [
-    "dialect only if the client asked for it, recorded. ⏎ - ",
-    "Arabic: register msa (dialect only if asked); digits ",
-    "western |"
+    "dialect only if the client asked for it, recorded. Fill ",
+    "every field; write ⏎ - Arabic: register msa (dialect only ",
+    "if asked); digits western |"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59343,7 +59342,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "the shooter's 820: ask what it includes, do not force it."
+    "is far from the shooter's 820: ask what it includes, do ",
+    "not force it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59358,8 +59358,8 @@
    "kinds": "all",
    "words": [
     "mix; a cheaper shape lowers the cost and never the amount. ",
-    "⏎ Method: a third-party fee is a quote, not an estimate, ",
-    "and never"
+    "⏎ fee is a quote, not an estimate, and never sits in a ",
+    "service line."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59672,12 +59672,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/rate-card.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
-    "size; films 1080p or 720p only, never 4K (5ay). ⏎ ",
-    "superseded: no agent runs it after LEDGER 4hg, never ",
-    "priced."
+    "size; films 1080p or 720p only, never 4K (5ay). ⏎ an older ",
+    "model; never used."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59736,12 +59735,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "(LEDGER 4hn): never in the cost or the price. The ",
-    "reporting APIs of Meta, ⏎ English and Arabic; at least ",
-    "three client rounds; configuration; security;"
+    "reporting APIs of Meta, ⏎ (never a line)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59767,12 +59765,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-route-lines.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "all",
    "words": [
-    "the included rounds never a line ⏎ ",
-    "([method](method-and-formula.md)). Provider fees are never ",
-    "a line"
+    "The price is the owner's fixed price, never worked from ⏎ ",
+    "these lines; the included rounds are never a line"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59852,9 +59849,8 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "the three prompt writers ([token ",
-    "counts](token-budgets.md)). Do not ⏎ figures, never a new ",
-    "plan ([spreading rule]("
+    "token-budgets.md)). Do not recount playbook characters. ⏎ ",
+    "figures, never a new plan ([spreading rule]("
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60125,12 +60121,12 @@
   },
   {
    "id": "skills/costing-analyst/library/m5/ai-model-pricing-rules.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "minutes (or within the hour at the 2x write) at least ",
-    "twice. Take ⏎ the sheet; never both without the run log ",
-    "showing the pattern."
+    "in the run log, not planned, and a saving is margin, never ",
+    "a lower ⏎ 4. Never average old and new; an old reading is ",
+    "superseded."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60176,11 +60172,12 @@
     "skills/costing-analyst/library/m5/build-an-estimate-with",
     "-range.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Do not use for a signed price on a fully counted, fully ",
-    "quoted sheet:"
+    "quoted sheet: ⏎ at step 3 and the reply is a cost range, ",
+    "never a price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60191,7 +60188,7 @@
   },
   {
    "id": "skills/costing-analyst/library/m5/contingency-sizing.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Contingency is money held for risks inside the scope, ",
@@ -60229,6 +60226,21 @@
     "party lines are quoted. Never print Class 5 or 4 as the ",
     "single ⏎ - Trap: quoting the low end to win a client; a ",
     "range is never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/costing-analyst/library/m5/example-clinic-range.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "multiple, no figure. The languages are asked of the ",
+    "client, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60442,7 +60454,7 @@
    "kinds": "all",
    "words": [
     "4. Never round a line, never round the three periods ",
-    "again. ⏎ the period price, never the cost or a sheet."
+    "again. ⏎ told package price, never a cost or a sheet."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60577,7 +60589,7 @@
   },
   {
    "id": "skills/costing-analyst/templates/cost-model.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "`operations-manager`. Sign-off: `managing-director`. Never ",
@@ -60818,7 +60830,7 @@
   },
   {
    "id": "skills/creative-director/frameworks/ai-asset-direction.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "never reach a deliverable. ⏎ You do not run a generator; ",
@@ -103893,7 +103905,7 @@
   },
   {
    "id": "skills/video-editing/motion-and-titles.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "a long name or a bilingual card. Re-show only if the ",
@@ -104081,7 +104093,7 @@
   },
   {
    "id": "skills/video-editing/rhythm-by-format.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "brand is on screen by second 1. One line of words at most, ",
@@ -104270,7 +104282,7 @@
   },
   {
    "id": "skills/video-production/accessibility.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Three flashes (Level A):** pages do not contain ",
@@ -104320,8 +104332,8 @@
    "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "person does. The agent never says it watched a clip. ⏎ ",
-    "attention to itself must be the point. [judgment]"
+    "measured check does. The agent never says it watched a ",
+    "clip. ⏎ attention to itself must be the point. [judgment]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104332,12 +104344,12 @@
   },
   {
    "id": "skills/video-production/captions.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "3. Time the lines: no more than 2 lines. Take the limit ",
-    "from the ⏎ guideline suggests 160 to 180 words a minute ",
-    "and at least about 0.3"
+    "from the ⏎ [judgment]. An upright subtitle stays up 5 s at ",
+    "most, a wide one"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104665,12 +104677,12 @@
   },
   {
    "id": "skills/video-production/preproduction.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "meal and water, weather fallback. Done when someone who ",
-    "has never ⏎ - Shoot more than the edit needs, but never ",
-    "fewer than one cover"
+    "English and about 2 in Arabic: 25 seconds holds at most 62 ",
+    "English ⏎ meal and water, weather fallback. Done when ",
+    "someone who has never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104729,11 +104741,11 @@
   },
   {
    "id": "skills/video-production/repurposing.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "Do not change the meaning (see ⏎ - Do not post the same ",
-    "clip across platforms with a visible other"
+    "Do not change the meaning (see ⏎ 7. **Package** one clip ",
+    "per post with its own title and cover; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104763,9 +104775,9 @@
    "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
-    "accuracy is the rule: a demonstration must not depict a ",
-    "function, ⏎ records, and reruns a take; the agent never ",
-    "says it saw the screen"
+    "demonstration must not depict a function, workflow, ",
+    "integration or ⏎ records, and reruns a take; the agent ",
+    "never says it saw the screen"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105307,7 +105319,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/ai-assisted-design.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "## What a senior does with AI, and what they refuse ⏎ - ",
@@ -105355,7 +105367,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/award-teardown-b.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "- Idea: futuristic visuals that never hide the message: ",
