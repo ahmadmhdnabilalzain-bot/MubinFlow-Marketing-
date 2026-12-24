@@ -781,3 +781,6 @@ He asked. The causes, so the next lead does not repeat them:
   small batches and let each run end. Until green, only its mends go in.
 - A join that adds a field to a shared input breaks the other package's
   tests in types only: push.sh finds it, vitest does not.
+
+- Never `git fetch --depth=N` into the lead checkout: it cuts the shared
+  history and the audit count jumps. Mend: `git fetch --deepen=4000`.
