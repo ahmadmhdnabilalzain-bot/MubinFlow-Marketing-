@@ -25,3 +25,12 @@ newframes not-connected | Nothing: we use no service for this. | Slow motion
   needs footage shot or generated at the higher rate the slow-down asks for.
 removal not-connected | Nothing: we use no service for this. | Reframe or crop
   it out, or cut to another take.
+
+POINT 4 (node --import tsx <script>: real makeGif, makeAudiogram, limits)
+GIF: 30 fps asked, file reads 100/3, 823146 bytes
+audiogram: 30 fps default, file reads 30/1
+captions: characters a second at most 17
+finish denoise: grain must fall to 0.7
+  GIF timing checked by ffmpeg/ffprobe on a 2 s 30 fps source: 60 frames,
+  duration 2.000000 s, delays 3 3 4 centiseconds (100/3 is only the
+  commonest delay).
