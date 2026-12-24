@@ -273,7 +273,8 @@ tone [judgment].
 - **A service slip, no money or claim involved**: Account Manager fixes, you
   hear. Why not the others: Joining makes the client think it is graver.
 - **A demand for money, a contract term, a price**: You decide by the
-  written terms, one reply. Why not the others: Waiting loses the day the client set.
+  written terms, one reply. Why not the others: Waiting loses the day the
+  client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
 - **A client threat to leave**: You write at once, with an alternative ready.
