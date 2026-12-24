@@ -18,6 +18,7 @@ import { barData, barRoot, rowFor } from './sector-bar.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { withoutHousekeeping } from './sector-bar-studies.mjs';
 import { withUsage } from './usage.mjs';
+import { holds } from './study-lines.mjs';
 import { MOMENTS, momentFaults, MOMENTS_TASK, NAMES }
   from './opening-moments.mjs';
 
@@ -66,8 +67,6 @@ export function openFaults(said, list, own) {
 
 const flat = (s) => String(s).replace(/\s+/g, ' ').toLowerCase();
 const NUMBERS = /\d+(?:[.,]\d+)*/g;
-export const holds = (text, figure) => new RegExp(`(?<![\\d.,])${flat(figure)
-  .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\d]|[.,]\\d)`).test(text);
 const COPY_WORDS = 10;
 
 /** True when the move repeats a run of the study's own words. */
@@ -197,6 +196,7 @@ export async function lookFor(ctx, deps, seat, plan) {
   if (studied.refusal || !studied.note) return studied;
   const moments = await momentsFor(ctx, deps, seat, plan);
   return moments.refusal ? moments : { note: studied.note + moments.note,
+    moments: moments.moments,
     costUsd: studied.costUsd + moments.costUsd };
 }
 
@@ -270,6 +270,7 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
       message: `website-moments (${seat}): ${e.message}` } };
   }
   return { costUsd: calls.reduce((n, c) => n + c.costUsd, 0),
-    note: `\n\n${data('the four moments of the opening: build every one, '
+    moments: kept, note: `\n\n${data('the four moments of the opening: '
+      + 'build every one, '
       + 'with its phone and reduced-motion answers', JSON.stringify(kept))}` };
 }

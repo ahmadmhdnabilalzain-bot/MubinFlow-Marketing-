@@ -12,7 +12,8 @@ import { preflight, runCards } from './lib/cards-run.mjs';
 import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
 import { warnOver } from './lib/size-warn.mjs';
 
-const MOVES = 'Arrival: a. Pointer: b. Hover: c. Press: d.';
+const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
+  + 'Hover: nothing, phone same. Press: nothing, phone same.';
 
 const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
   job: 'J1' });
@@ -41,7 +42,7 @@ test('fewer than five survive: drafting runs once more, then holds with '
       calls += 1;
       return { text: JSON.stringify({ cards: Array(4).fill({ idea: 'x',
         firstScreen: 'y', headline: 'z', lead: 'w', look: 'v', motion: MOVES,
-        suits: 'film',
+        suits: 'film', from: 'kpr: a',
         sectorPattern: 't' }) }), costUsd: 0, model: q.model };
     }
     return standInAsk(o)(q);

@@ -176,3 +176,62 @@ Taken:
   reduced: No dip or slide: the button brightens and the panel appears with a
   fade of 150 ms or less.
   figure: about 0.3 s (seed)
+
+## Card writers (same order, three writers, USD 3.01)
+
+6 of 12 cards passed the gates; the rest were dropped (their reasons were not
+  printed by that run). The product-led writer is the Opus one (USD 2.09).
+  Over the USD 1.50 set for this run.
+
+- card-p-1 from terminal-industries: show one real scene, then turn that same
+  scene into labelled information in one scrubbed move
+  Arrival: a dark slot opens from the middle to the full table in 0.7 s, words
+  already in place; phone, the same slot on a portrait cut. Pointer: nothing,
+  because scroll drives the film from side view to overhead and back; phone, a
+  flick does the same. Hover: the button fills dark and a menu panel drops in
+  about 1 s; phone, the panel slides from the right. Press: the slot opens
+  onto the contact page in 0.7 s; phone, the same.
+- card-p-2 from kriss-ai: make each part of the offer a room in one building,
+  with a way back to the whole
+  Arrival: the house rises into the lower half 2 to 3 s after the words, which
+  are usable at once; phone, a taller house rises the same way. Pointer:
+  nothing, the camera keeps still so rooms are easy to choose; phone, a
+  sideways swipe changes room. Hover: a window frame closes round the room
+  marker in 0.4 s; phone, the frame is always drawn. Press: the camera dives
+  into the room in about 2 s and its card changes in 0.2 to 0.3 s; phone, tap
+  a marker.
+- card-s-1 from pebble: film, header and headline arrive together, and the
+  button answers with a filling pill
+  Scrolling carries the same sill from bright noon glass to deep evening
+  glass, ending on {action:secondary}. Arrival: header and headline paint with
+  the film at about 1.5 s; phone the same, with an upright cut. Pointer:
+  nothing, the film stays whole so the glass reads true; phone nothing. Hover:
+  a pill fills the button in 0.2 s; phone it fills on touch. Press: nothing
+  further moves, the contact route opens at once; phone the same. A pause
+  control is shown, and reduced motion holds a still frame.
+- card-s-2 from cartier-watches-and-wonders: one room per story, one material
+  and one light, the object floating at centre
+  Scrolling passes from room to room; each form turns into place as its ground
+  changes, and the last room holds the pair above {action:secondary}. Arrival:
+  the header fades in from 2.3 to 2.6 s while the words already stand; phone
+  the same. Pointer: nothing, scroll alone turns the forms; phone a swipe
+  scrolls them. Hover: black fill crosses the button in 0.25 s; phone it fills
+  on touch. Press: nothing further moves, the contact route opens; phone the
+  same. Reduced motion shows each room as a still.
+- card-b-1 from kriss-ai: show each part as a place in one building, with a
+  way back to the whole
+  Arrival: headline and buttons stand at once, and the shop rises into the
+  lower half 2 to 3 s later; phone the same, built upright. Pointer: nothing
+  follows it, because the camera moves by scroll and choice; phone swipes
+  sideways between window, shelves and counter. Hover: a marked spot frames
+  itself and shows its name in 0.4 s; phone shows names always. Press: the
+  camera pulls out and dives to the spot in about 2 s, its words changing in
+  0.2 to 0.3 s; phone taps the same.
+- card-b-2 from oryzo: carry one hero thing through the story and change the
+  ground, not the subject
+  Arrival: words and buttons stand at once, and the bag fades up in 0.4 s;
+  phone shows it nearly full width. Pointer: nothing turns with it, so the bag
+  holds still until scroll turns it, opens it and fills it; phone swipes the
+  same. Hover: a ring fades round the button over 0.2 s; phone rings on touch.
+  Press: {action:primary} wipes the lead out and the enquiry in, 0.4 s; phone
+  the same. Each chapter changes the floor colour in about 1 s.

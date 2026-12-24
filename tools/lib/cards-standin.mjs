@@ -11,8 +11,10 @@ import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
   idea, firstScreen, headline, lead, look, suits: 'live-3d',
-  motion: `Arrival: ${motion} Pointer: ${motion} Hover: ${motion} `
-    + `Press: ${motion}`,
+  from: 'kpr: one shape carried through',
+  motion: `Arrival: nothing, ${motion} phone same. Pointer: nothing, `
+    + `${motion} phone same. Hover: nothing, ${motion} phone same. `
+    + `Press: nothing, ${motion} phone same.`,
   sectorPattern: pattern });
 const INK = (k) => `Ink ground #${k.ink}; headline #${k.paper} on #${k.ink}`
   + `; lead #${k.mist} on #${k.ink}; action #${onGold(k)} on #${k.gold}`;

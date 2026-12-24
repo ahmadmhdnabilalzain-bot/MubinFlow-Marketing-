@@ -10,14 +10,16 @@ import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
 import { warnOver } from './size-warn.mjs';
-import { CARD_ASK, cardMomentFaults } from './opening-moments.mjs';
+import { CARD_ASK, cardMomentFaults, cardStudyFaults }
+  from './opening-moments.mjs';
+import { holds, studyLines } from './study-lines.mjs';
 
 /** The spend step of the writers (its own line on the job's usage). */
 export const STEP_CARDS = 'concept-cards';
 /** A draft call's input may not pass this many tokens (a test fails). */
 export const DRAFT_TOKENS_MAX = 20_000;
 export const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look',
-  'motion', 'suits', 'sectorPattern'];
+  'motion', 'suits', 'from', 'sectorPattern'];
 /** How the page's movement is made: the client's pick chooses it. */
 export const SUITS = ['live-3d', 'film', 'made-3d'];
 const SUITS_ASK = '`motion` says in plain words how the page moves and '
@@ -53,7 +55,7 @@ export const writerTask = (sheet, seat) => `${sheet}\n\n## Your lens: `
   + `every value a string ]}. ${SUITS_ASK}${CARD_ASK}`;
 
 /** The four cards out of a writer's text, or a thrown reason. */
-export function parseCards(text) {
+export function parseCards(text, studies) {
   const m = /\{[\s\S]*\}/.exec(String(text));
   let o;
   try { o = JSON.parse(m ? m[0] : text); } catch {
@@ -64,24 +66,32 @@ export function parseCards(text) {
     throw new Error(`the writer gave ${cards.length} cards, not ${
       PER_WRITER}`);
   }
-  return cards.map((c) => {
+  const dropped = [];
+  const kept = cards.map((c) => {
     const bad = FIELDS.filter((f) => typeof c?.[f] !== 'string'
       || !c[f].trim());
     if (bad.length > 0) throw new Error(`a card lacks ${bad.join(', ')}`);
     if (!SUITS.includes(c.suits.trim())) {
       throw new Error(`a card suits none of ${SUITS.join(', ')}`);
     }
-    const unnamed = cardMomentFaults(c.motion);
-    if (unnamed.length) throw new Error(unnamed.join('; '));
+    const faults = [...cardMomentFaults(c.motion),
+      ...(studies ? cardStudyFaults(c, studies, holds) : [])];
+    if (faults.length) {
+      dropped.push(...faults);
+      console.warn(`card dropped: ${faults.join('; ')}`);
+      return null;
+    }
     return Object.fromEntries(FIELDS.map((f) => [f, c[f].trim()]));
-  });
+  }).filter(Boolean);
+  if (!kept.length) throw new Error(dropped.join('; '));
+  return kept;
 }
 
 /** The input tokens one draft call carries (the command's own too). */
 export const draftTokens = (sheet, seat) => estimateSeatTokens(
   writerSystem(seat), writerTask(sheet, seat));
 
-async function writeOne(seat, sheet, round, d) {
+async function writeOne(seat, sheet, round, d, studies) {
   const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
     task: writerTask(sheet, seat) });
   let costUsd = 0;
@@ -89,7 +99,7 @@ async function writeOne(seat, sheet, round, d) {
     const r = await withUsage({ job: d.job, step: STEP_CARDS,
       role: seat.role, service: 'website', root: d.jobsRoot }, call);
     costUsd = r.costUsd ?? 0;
-    const cards = parseCards(r.text).map((c, i) => ({
+    const cards = parseCards(r.text, studies).map((c, i) => ({
       id: `card-${seat.tag}${round > 1 ? round : ''}-${i + 1}`,
       lens: seat.lens, planCallId: r.callId, ...c }));
     return { lens: seat.lens, model: r.model ?? seat.model, cards,
@@ -106,8 +116,10 @@ async function writeOne(seat, sheet, round, d) {
 export async function draftCards(order, d, round = 1) {
   const sheet = conceptSheet(order);
   warnOver('the concept sheet', sheet.bytes, SHEET_MAX_BYTES);
+  // the studies' one-line index goes with the sheet (LEDGER 4yg)
+  const index = studyLines(order);
   const seats = await Promise.all(seatsOf(d.models).map((s) => writeOne(
-    s, sheet.text, round, d)));
+    s, `${sheet.text}\n\n${index.text}`, round, d, index.studies)));
   return { sheet, seats, cards: seats.flatMap((s) => s.cards) };
 }
 

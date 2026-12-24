@@ -52,6 +52,7 @@ import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
 import { lookFor } from './studies-choice.mjs';
+import { momentsCheck } from './moments-check.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -240,6 +241,7 @@ export function buildMaker(deps = {}) {
     // the studied moves reach the builder and, with it, its review
     const studied = await lookFor(ctx, deps, 'build', opening.note);
     if (studied.refusal) return studied.refusal;
+    const tried = withMoments(opening.check, studied.moments, deps);
     const { actions } = opening;
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
@@ -253,7 +255,7 @@ export function buildMaker(deps = {}) {
         message: `website-build: ${unapproved.join('; ')}` };
       const costUsd = (opening.costUsd ?? 0) + studied.costUsd;
       return withPlanCost({ ...opening, costUsd }, await siteStep(ctx, c, {
-        ...deps, actions, interaction: opening.check }, { check: pageGates(
+        ...deps, actions, interaction: tried }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
         differences: differenceNote(ctx.differences) + opening.note
@@ -354,7 +356,7 @@ export function buildMaker(deps = {}) {
           ...(await qa(file)).filter((f) => deps.harden !== undefined
             || !PICTURE_FAULT.test(f))];
         // every planned behaviour is tried as a visitor would
-        if (!bad.length) bad = await opening.check(file, out);
+        if (!bad.length) bad = await tried(file, out);
       }
       if (bad.length === 0 || round === ROUNDS - 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad
@@ -429,6 +431,17 @@ export function buildMaker(deps = {}) {
   // the whole-site build keeps its own seat answers (site-work)
   return (ctx) => paidOnce(ctx.file, 'website-build',
     (paid) => make(ctx, paid));
+}
+
+/** The planned behaviours' check, then the four moments of the build's
+ * own record on the same page. */
+function withMoments(check, moments, deps) {
+  if (!moments) return check;
+  return async (file, root) => {
+    const first = await check(file, root);
+    return first.length ? first : (deps.momentsCheck ?? momentsCheck)(file,
+      moments, { root });
+  };
 }
 
 /** The build as the document the change chat and the client's review
