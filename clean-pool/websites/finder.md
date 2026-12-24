@@ -113,7 +113,7 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Swap the object in the scene | gucci-dive | about 0.4 s | 13-18 |
 | Guide leaps, drawn frames | navigate | about 2 s | 17-22 |
 | Card widens, others pale | pebble | 0.75 s | 19-24 |
-| Scene forms from dust | pendereckis-garden | 1 to 2 s | 13-20 |
+| Scene forms from dust | pendereckis-garden | about 2 s | 13-20 |
 | Blur sharpens into title | star-atlas | 1.5 s | 13-18 |
 | White shape becomes the card | umami-land | 0.4 to 1.4 s | 29-36 |
 | One word changes on the wipe | good-meat | with the edge | 11-16 |

@@ -202,8 +202,7 @@
            "pendereckis-garden": {
                                   "theme": "d", "product": 0, "made": "3",
                                   "phone": "tall", "load": "28.3 MB",
-                                  "first": "1.2 s", "head": "62 px",
-                                  "body": "20 px"
+                                  "first": "", "head": "62 px", "body": "20 px"
                                  },
            "polestar": {
                         "theme": "m", "product": 1, "made": "fp",
@@ -238,7 +237,7 @@
                    },
            "siena-film": {
                           "theme": "m", "product": 0, "made": "fp",
-                          "phone": "tall", "load": "7.4 MB", "first": "3 s",
+                          "phone": "tall", "load": "7.4 MB", "first": "",
                           "head": "", "body": "", "one": "one film per screen"
                          },
            "springs": {

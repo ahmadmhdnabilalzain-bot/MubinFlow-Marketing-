@@ -144,9 +144,8 @@
  "oryzo": {"scene": ["Film card wipe"], "hover": ["Link hover"]},
  "pebble": {"hover": ["Header pill", "Card widens"], "text": ["Words fade"]},
  "pendereckis-garden": {
-                        "scene": ["Room change", "Phone room"],
-                        "text": ["Story text"],
-                        "menu": ["Menu slides", "Menu row"]
+                        "scene": ["Scene forms", "Salon builds"],
+                        "text": ["Story text"], "menu": ["Menu to Park"]
                        },
  "polestar": {
               "hover": ["Large row words"],
@@ -167,9 +166,8 @@
                                 },
  "seed": {"menu": ["Menu panel"]},
  "siena-film": {
-                "loader": ["Enter to reel"], "page": ["Page change"],
-                "scene": ["Reel to next"], "hover": ["Button fill"],
-                "menu": ["Menu panel", "Menu close"]
+                "loader": ["Shutter bars"], "page": ["Page change"],
+                "scene": ["Enter to reel"], "text": ["Title slices"]
                },
  "springs": {
              "scene": ["Water change"],

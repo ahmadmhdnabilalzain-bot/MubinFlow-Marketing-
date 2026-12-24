@@ -8,18 +8,18 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 <!-- computed: node tools/clean-pool-finder.mjs write -->
 | What, figure | Cases | Low | Middle | High |
 |---|---|---|---|---|
-| Loader, timed* | 12 | 1.8 igloo-inc | 5 | 31 kpr |
-| Loader, study* | 6 | 2 cartier-watches-and-wonders | 3.35 | 14 artis-milky-way |
-| Page change, timed* | 10 | 0.45 on-energy | 1.4 | 4.5 zentry |
-| Page change, study* | 4 | 0.6 floema | 2.4 | 4.5 autopilot |
-| Scene change, timed | 34 | 0.2 lightship | 1.8 | 5.5 igloo-inc |
-| Scene change, study* | 5 | 0.5 vibrant-wellness | 1.8 | 4 pendereckis-garden |
+| Loader, timed* | 13 | 1.8 igloo-inc | 5 | 31 kpr |
+| Loader, study* | 5 | 2 cartier-watches-and-wonders | 3.7 | 14 artis-milky-way |
+| Page change, timed* | 11 | 0.45 on-energy | 1.35 | 4.5 zentry |
+| Page change, study* | 3 | 0.6 floema | 2.6 | 4.5 autopilot |
+| Scene change, timed | 36 | 0.2 lightship | 1.85 | 5.5 igloo-inc |
+| Scene change, study* | 3 | 0.5 vibrant-wellness | 1.3 | 1.9 monet-100 |
 | Hover, timed* | 7 | 0.07 lightship | 0.3 | 0.75 pebble |
-| Hover, study* | 13 | 0.1 floema | 0.35 | 1.5 landonorris |
-| Text in, timed | 28 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
-| Text in, study* | 8 | 0.1 zentry | 0.4 | 1.4 star-atlas |
-| Menu, timed* | 12 | 0.2 rivian | 0.4 | 1.1 chartogne-taillet |
-| Menu, study* | 11 | 0.2 pendereckis-garden | 0.5 | 1.1 montfort |
+| Hover, study* | 12 | 0.1 floema | 0.35 | 1.5 landonorris |
+| Text in, timed | 30 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
+| Text in, study* | 7 | 0.1 zentry | 0.4 | 1.4 star-atlas |
+| Menu, timed* | 13 | 0.2 rivian | 0.43 | 1.8 pendereckis-garden |
+| Menu, study* | 9 | 0.25 seed | 0.5 | 1.1 montfort |
 
 - 53 cases. Product or subject on the first screen: 32.
 - Ground: dark 15, light 18, both 20.
@@ -28,7 +28,7 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 - One idea to a screen, said outright: 12 (the rest do not say).
 - Desktop load, MB, 44 cases: 0.7 (forge-automotive), 8.2, 59
   (cartier-watches-and-wonders).
-- First picture, seconds, 26 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- First picture, seconds, 24 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
 - Largest type named, px, 22 cases: 30 (montfort), 80, 464 (bennos-light).
 - Body or small text named, px, 11 cases: 13 (hubtown), 18, 24 (on-energy).
 - In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
