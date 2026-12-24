@@ -8,7 +8,9 @@
   "carries what was replaced. A row whose old entry has left the ledger",
   "is dropped. The lead reviews every row.",
   "A row replaced in part may give `stands` (lines joined by",
-  "a space): the rules-in-force list prints it in place of the old text."
+  "a space): the rules-in-force list prints it in place of the old text.",
+  "`noRule` (id: why) names entries that state no rule; the list",
+  "leaves them out."
  ],
  "supersedes": {
   "4dc": {
@@ -1273,11 +1275,11 @@
    "gone": [
     "websites[^.;]*in the city"
    ],
-   "why": "website rivals are worldwide",
+   "why": "website and visual-bar rivals are worldwide",
    "stands": [
-    "For websites the rivals are the biggest companies worldwide in",
-    "the client's kind of service; for other services study the five",
-    "leaders of the client's field in the city."
+    "For websites, and for the visual bar of every service, the rivals are",
+    "the biggest companies worldwide in the client's kind of service; for",
+    "social and ads study the five leaders of the client's field in its city."
    ]
   },
   "4l": {
@@ -1431,5 +1433,12 @@
     "owner has the final word."
    ]
   }
+ },
+ "noRule": {
+  "3m": "a quoted aside or an opening is no rule (ruled 24 December)",
+  "4ah": "a quoted aside or an opening is no rule (ruled 24 December)",
+  "4aj": "a quoted aside or an opening is no rule (ruled 24 December)",
+  "4an": "a quoted aside or an opening is no rule (ruled 24 December)",
+  "4bd": "a quoted aside or an opening is no rule (ruled 24 December)"
  }
 }

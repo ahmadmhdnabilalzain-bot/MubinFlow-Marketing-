@@ -24,8 +24,6 @@ replaced is left out. The full entry is in LEDGER.md
   without it.
 - 3h: Agents act within limits a person sets (2026-12-06) | Act only within the
   limits a person sets: access, budget and scope given, nothing beyond.
-- 3m: One agency, not 25 packs: rules after the cross-pack check (2026-12-06) |
-  - **Owner, also**: "signs off major strategies"
 - 4e: Editing skills for the content agents (owner, 2026-12-06) | : nine skills
   of a video editor that the content agents must hold.
 - 4i: The right output for each platform (owner, 2026-12-06) | A piece is made
@@ -85,16 +83,8 @@ replaced is left out. The full entry is in LEDGER.md
   its brand, the pieces made for it) is kept outside the repository.
 - 4ag: A new lead, and the standing rules restated (owner, 2026-12-06) | A lead
   on another account takes over on the integration branch.
-- 4ah: The lead's calls on taking over (lead, 2026-12-06) | - **Owner, also**:
-  "open the pull request"
 - 4ai: Text over a picture: the floating plate is withdrawn (lead, 2026-12-06) |
   Do not put a floating plate behind text over a picture.
-- 4aj: The agents hold the skills; the module proves it (owner, 2026-12-06) | He
-  gave the client's address again (kept outside the repository), said he had
-  seen no generated piece, sent six public links to skills and tools for motion
-  graphics, and asked two things.
-- 4an: The first run: expert decides, one week, the why (owner, 2026-12-06) | -
-  **Owner, also**: "let the expert decide"
 - 4ao: Speed, and content that earns attention (owner, 2026-12-06) | Make
   content fast, and make it earn attention. Make content people would watch and
   share: every piece needs its reason to be watched, not just a picture of the
@@ -108,9 +98,10 @@ replaced is left out. The full entry is in LEDGER.md
 - 4aw: A client's papers; a study of rivals (owner and lead, 2026-12-06) |
   Before planning, read the client's company profile, trade licence and website,
   and study competitors' content to lead the way.
-- 4ax: For websites the rivals are the biggest companies worldwide in the
-  client's kind of service; for other services study the five leaders of the
-  client's field in the city. (Replaced in part by 4yj.)
+- 4ax: For websites, and for the visual bar of every service, the rivals are the
+  biggest companies worldwide in the client's kind of service; for social and
+  ads study the five leaders of the client's field in its city. (Replaced in
+  part by 4yj.)
 - 4az: The client's part is the set-up only; full control (owner, 2026-12-06) |
   Set up Meta campaigns fully, as a senior Meta expert would, with audience and
   settings chosen wisely, never just a daily budget.
@@ -120,8 +111,6 @@ replaced is left out. The full entry is in LEDGER.md
 - 4bc: A field is a speciality and a grade, never a sector (owner, 2026-12-06) |
   Compare like with like: rivals share the client's speciality and grade (pizza
   with pizza, new cars not used), never just the sector.
-- 4bd: Six phases, a proof at each, the best tools (owner, 2026-12-06) | -
-  **Owner, also**: "It is not possible"
 - 4bh: The price, what a client sees, direct interfaces (owner, 2026-12-07) |
   Show the client what they get as totals by type (say 3 UGC videos of 30 s),
   never model or tool names.
