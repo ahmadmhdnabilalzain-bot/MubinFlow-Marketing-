@@ -10,3 +10,6 @@ Our artisan loaf, always the cheapest at AED 19!
 
 Dry run: message_send through the tool host after the removal.
       Tests  10 passed | 8 skipped (18)
+
+Dry run: judge standards regenerated; the ad file now opens:
+# Standards for an ad
