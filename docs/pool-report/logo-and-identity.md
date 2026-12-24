@@ -20,7 +20,7 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 394 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -32,7 +32,7 @@ Ingest journal: 394 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 29 | 235 KB |
 | craft | 919 | 6111 KB |
 | taste | 141 | 393 KB |
-| studies | 2261 | 11043 KB |
+| studies | 2261 | 11042 KB |
 | review-bar | 208 | 1182 KB |
 | order-steps | 34 | 226 KB |
 

@@ -20,21 +20,21 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 628 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 638 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25175 KB.
+4539 sources, 25178 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
-| craft | 1614 | 10370 KB |
+| craft | 1614 | 10371 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12667 KB |
+| studies | 2528 | 12668 KB |
 | review-bar | 237 | 1283 KB |
-| order-steps | 50 | 367 KB |
+| order-steps | 50 | 369 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,7 +46,7 @@ Ingest journal: 628 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1795 sources (10722 KB) are common to every service and copied into this one;
-2426 (12786 KB) are shared with some services; 318 (1678 KB) are this
+2426 (12787 KB) are shared with some services; 318 (1679 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
