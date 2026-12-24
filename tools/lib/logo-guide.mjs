@@ -87,33 +87,42 @@ const T = {
 };
 
 /** One page of the guide, in one language. */
-export function guidePage(lang, name) {
-  const t = T[lang];
-  const lists = [t.inside, t.print, t.sig, t.stamp, t.dos, t.donts];
+export function guidePage(lang, name, langs = ['en', 'ar']) {
+  const t = T[lang], one = langs.length === 1;
+  // a one-language kit holds no file of the other (5bf)
+  const inside = one && lang === 'en' ? t.inside.map((x) => x.replace(
+    'in English, Arabic, bilingual, stacked and mark-only',
+    'in English, stacked and mark-only')) : t.inside;
+  const lists = [inside, t.print, t.sig, t.stamp, t.dos, t.donts];
   const sections = lists.map((items, i) => ({
     heading: t.h[i], items: items.map(H.esc), ordered: i === 2 }));
   return H.renderPage({ lang, dir: lang === 'ar' ? 'rtl' : 'ltr',
     title: t.title(name), intro: t.intro, sections,
     after: [`<p lang="en" dir="ltr">Pantone references in `
       + `logo/print-colours.txt are ${SUGGESTED}.</p>`, `<p>${t.made}</p>`],
-    nav: [{ href: lang === 'en' ? 'ar/index.html' : '../index.html',
-      text: t.nav, lang: lang === 'en' ? 'ar' : 'en' }] });
+    nav: one ? [] : [{ href: lang === 'en' ? 'ar/index.html'
+      : '../index.html', text: t.nav, lang: lang === 'en' ? 'ar' : 'en' }] });
 }
 
-export const guideFiles = (name) => ['en', 'ar'].map((l) => ({
-  path: l === 'en' ? 'guide/index.html' : 'guide/ar/index.html',
-  bytes: Buffer.from(guidePage(l, name)) }));
+const pathOf = (l) => l === 'en' ? 'guide/index.html' : 'guide/ar/index.html';
 
-/** README.txt of the logo zip, in both languages (the Arabic part
- * only once it is gated, so no English is printed twice). */
-export function readme(name, paths) {
+export const guideFiles = (name, langs) => langs.map((l) => ({
+  path: pathOf(l), bytes: Buffer.from(guidePage(l, name, langs)) }));
+
+/** README.txt of the logo zip, in the chosen languages (the Arabic
+ * part only once it is gated, so no English is printed twice). */
+export function readme(name, paths, langs) {
   const L = (k) => groupLine('logo-guide', k, { name });
-  const ar = L('readme_title').ar === L('readme_title').en ? [] : [
-    '', L('readme_title').ar, L('readme_pointer').ar, '',
-    L('readme_made').ar];
-  return [`${name}: your logo and business kit`, '',
+  const gated = L('readme_title').ar !== L('readme_title').en;
+  const ar = !langs.includes('ar') || !gated ? [] : [
+    L('readme_title').ar, L('readme_pointer').ar, '', L('readme_made').ar];
+  const en = !langs.includes('en') ? [] : [
+    `${name}: your logo and business kit`, '',
     'Open guide/index.html first: it explains printing, your e-mail',
-    'signature and your stamp. The Arabic guide is guide/ar/index.html.',
-    '', 'Made for you by MubinFlow - Marketing.', ...ar, '', 'Files:',
+    `signature and your stamp.${langs.includes('ar')
+      ? ' The Arabic guide is guide/ar/index.html.' : ''}`,
+    '', 'Made for you by MubinFlow - Marketing.'];
+  return [...en, ...(en.length && ar.length ? [''] : []), ...ar, '',
+    ...(en.length ? ['Files:'] : []),
     ...paths.map((p) => `  ${p}`), ''].join('\n');
 }

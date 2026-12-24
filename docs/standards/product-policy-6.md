@@ -2,11 +2,6 @@
 
 Part 6 of 9.
 
-#### `assessment-conversion-sold`
-Row: agency-recommendation needs assessment-conversion (signed-off).
-When: the client bought conversion.
-Holds when in scope: conversion.
-
 #### `assessment-lifecycle-sold`
 Row: agency-recommendation needs assessment-lifecycle (signed-off).
 When: the client bought email-and-messaging.

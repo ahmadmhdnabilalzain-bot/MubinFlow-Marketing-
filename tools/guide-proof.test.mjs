@@ -74,10 +74,31 @@ for (const m of MODELS) {
 
 const PICTURES = [
   { model: 'muse_image_2', title: '# Muse Image 2 (Meta)',
-    file: 'guide-calls-muse-image-2.txt' },
+    file: 'guide-calls-muse-image-2.txt', family: 'muse-image',
+    fields: { aspect_ratio: '4:5' } },
   { model: 'flux_3_1', title: '# Flux 3.1 Image (Black Forest Labs)',
-    file: 'guide-calls-flux-3-1.txt' },
+    file: 'guide-calls-flux-3-1.txt', family: 'flux',
+    fields: { aspect_ratio: '4:5', enable_prompt_expansion: false } },
+  { model: 'nano_banana_3', title: '# Nano Banana 3 (Google)',
+    file: 'guide-calls-nano-banana-3.txt', family: 'nano-banana',
+    fields: { aspect_ratio: '4:5' } },
 ];
+
+/** The request builder writes each model's own dialect and fields. */
+function pictureRequest(m, out) {
+  const built = buildPrompt({ family: m.family, kind: 'product',
+    aspect: '4:5', use: 'a product photograph for a feed advertisement',
+    scene: 'it stands on a pale stone counter in a small bakery',
+    subject: 'a plain tin, centred in the lower half',
+    light: 'soft window light from the left' });
+  out.push(`== builder prompt: ${built.prompt}`,
+    `== builder fields ${JSON.stringify(built.fields)}`);
+  assert.deepEqual(built.fields, m.fields);
+  const op = planFalOp(m.model, 'generate',
+    { prompt: built.prompt, ...built.fields },
+    { check: { notes: [], sections: [] }, uploads: [] });
+  assert.equal(op.model, m.model, op.message);
+}
 
 for (const m of PICTURES) {
   test(`5aw: the whole guide reaches every call of ${m.model}`, async () => {
@@ -89,6 +110,7 @@ for (const m of PICTURES) {
     assert.equal(edit.length, 3);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
     assert.ok(edit[0].task.includes(m.title));
+    pictureRequest(m, out);
     for (const [fn, extra] of [['generate', {}],
       ['edit', { image_urls: ['https://example.com/a.png'] }]]) {
       const op = planFalOp(m.model, fn, { prompt: 'A baker in a white apron',

@@ -6,7 +6,7 @@ import {
 } from "../src/search-form";
 
 const ok = { site: "demo-bakery.ae", sector: "food",
-  areas: ["dubai"], goals: ["calls"] };
+  areas: ["dubai"], goals: ["calls"], languages: ["en", "ar"] };
 
 describe("search form", () => {
   it("makes the address whole and refuses private ones", () => {
@@ -51,5 +51,17 @@ describe("search form", () => {
     expect(o?.monthly).toBe(true);
     expect(o?.brief).toEqual({ sector: "food", areas: ["dubai"],
       goals: ["calls"] });
+  });
+});
+
+describe("search form: the language answer (5bf)", () => {
+  it("needs an answer, and never defaults one", () => {
+    expect(checkSearchForm({ ...ok, languages: [] }))
+      .toMatchObject({ ok: false, code: "no-language" });
+  });
+  it("refuses Arabic only before payment while findings lack Arabic", () => {
+    expect(checkSearchForm({ ...ok, languages: ["ar"] }))
+      .toMatchObject({ ok: false, code: "arabic-not-ready" });
+    expect(checkSearchForm({ ...ok, languages: ["en", "ar"] }).ok).toBe(true);
   });
 });

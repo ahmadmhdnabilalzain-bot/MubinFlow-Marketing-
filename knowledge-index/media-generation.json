@@ -138,7 +138,7 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"3a670c432e",
+   "hash":"3b7d7a86f8",
    "tags":[
    "model","shot","video","take","happy","still","muse","film"
   ],"sections":[
@@ -517,10 +517,10 @@
   ]},
   {"file":
    "still-requests.md",
-   "hash":"21990d56a7",
+   "hash":"ea30e1ef9a",
    "tags":[
-   "official","light","s17630","reported","colour","product","requests",
-   "s17631"
+   "official","light","s17630","reported","colour","product","image",
+   "requests"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
@@ -537,14 +537,14 @@
    [137,3,"Order and shape of the request"],
    [153,3,"Words in pictures, and Arabic"],
    [170,3,"Reference images"],
-   [185,3,"Editing and inpainting"],
-   [209,3,"Aspect, size and resolution"],
-   [223,3,"Camera, lens and light"],
-   [235,3,"Photoreal skin and materials"],
-   [248,3,"Brand colour"],
-   [256,3,"Transparent backgrounds"],
-   [264,2,"Seeds"],
-   [269,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [186,3,"Editing and inpainting"],
+   [210,3,"Aspect, size and resolution"],
+   [224,3,"Camera, lens and light"],
+   [236,3,"Photoreal skin and materials"],
+   [249,3,"Brand colour"],
+   [257,3,"Transparent backgrounds"],
+   [265,2,"Seeds"],
+   [270,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",

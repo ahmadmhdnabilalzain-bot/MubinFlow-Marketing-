@@ -1,0 +1,30 @@
+W-LANGUAGE-SITES: dry runs, no paid call (2026-12-24)
+
+1. HOW
+The stand-in five-page order, brief set to one language, built through the
+website-build maker (buildMaker, live: true, every seat answered by a free
+stand-in: the fixture's designs, every review passes). Pages opened in
+Chromium at 390 and 1440. Pictures: w-language-sites-ar.jpg and -en.jpg
+(left 1440, right 390; top home, bottom 404).
+
+2. WHAT WAS SEEN
+Arabic only: ar/ pages only, lang="ar" dir="rtl", no language switch, menu,
+forms and footer Arabic, no sideways scroll at 390 or 1440.
+English only: en/ pages only, lang="en" dir="ltr", no switch, no scroll.
+
+3. THE BROWSER GATES REFUSED ALL THREE BUILDS (kept as build-refused)
+Arabic only:  1 control covered, 5 picture, 50 targets too close
+English only: 1 control covered, 5 picture, 50 targets too close
+Two languages (control): 2 control covered, 10 picture, 100 targets too close
+Same kinds, per language, so they come from the stand-in design and copy,
+not from the language choice.
+
+4. FRENCH WITH ENGLISH: REFUSED BEFORE PAYMENT (askProblems output)
+pay-ask: the client named French, which is not built: a site is built in
+English or Arabic, so the client is told before paying and chooses among those
+(LEDGER 5bf) pay-ask: the brief has not been read back to the client
+
+5. OPEN
+The Arabic-only 404 shows "404" and two links, no heading or message: no
+approved Arabic line exists for notFoundTitle and notFoundText, and the
+builder writes no Arabic.

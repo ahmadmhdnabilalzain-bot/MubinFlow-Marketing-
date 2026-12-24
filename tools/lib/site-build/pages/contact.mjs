@@ -60,7 +60,7 @@ export function consentWords(w, lang, ctx) {
   if (!page) return words;
   const name = lang === 'en' ? page.name : navLabel(page, lang);
   const link = (text) => `<a href="${urlOf(page.files[lang]
-    ?? page.files.en)}">${text}</a>`;
+    ?? Object.values(page.files)[0])}">${text}</a>`;
   return PHRASE(esc(name)).test(words)
     ? words.replace(PHRASE(esc(name)), link)
     : `${words} ${link(esc(name))}`;

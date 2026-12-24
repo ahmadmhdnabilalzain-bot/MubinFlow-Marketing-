@@ -54,6 +54,12 @@
               "maxLength": 100000,
               "aim": 400
             },
+            "rulesMet": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100000,
+              "aim": 80
+            },
             "firstSeen": {"$ref": "#/$defs/__schema2"},
             "fit": {
               "type": "string",
@@ -73,6 +79,7 @@
             "kind",
             "whereSeen",
             "figures",
+            "rulesMet",
             "firstSeen",
             "fit",
             "risk"

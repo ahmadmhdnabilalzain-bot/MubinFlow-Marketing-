@@ -2,6 +2,7 @@
 // intake, and sending a film to the renderer. Their limits and their
 // callers are data here; the host reads them and the tests prove them.
 import { z } from "zod";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { Money } from "./primitives";
 import { MarketingFileRef, marketingData } from "./marketing-product-ids";
 import { MARKETING_PATH_CHARS } from "./marketing-bounds";
@@ -116,7 +117,8 @@ const fail = (ctx: Ctx, path: (string | number)[], message: string) =>
 
 type Draw = { route: string; source: string; mode: string;
   files?: { path: string; text: string }[] | undefined;
-  times?: number[] | undefined };
+  times?: number[] | undefined;
+  size?: { width: number; height: number } | undefined };
 
 function checkFiles(v: Draw, ctx: Ctx) {
   const files = v.files ?? [];
@@ -141,6 +143,14 @@ function checkModel(v: Draw, ctx: Ctx) {
   if (v.mode === "model" && v.route !== "shot") {
     fail(ctx, ["mode"], "a model is made from a shot (route shot) only");
   }
+}
+
+/** A moving render is a film: 1080p or 720p only (5ay). */
+function checkFilmSize(v: Draw, ctx: Ctx) {
+  const moving = v.mode === "draft" || v.mode === "final";
+  const why = moving && v.size
+    ? filmSizeProblem(v.size.width, v.size.height) : null;
+  if (why) ctx.addIssue({ code: "custom", path: ["size"], message: why });
 }
 
 function checkTimes(v: Draw, ctx: Ctx) {
@@ -174,6 +184,7 @@ export const MarketingMediaRenderInput = z.strictObject({
 }).superRefine((v, ctx) => {
   checkFiles(v, ctx);
   checkModel(v, ctx);
+  checkFilmSize(v, ctx);
   checkTimes(v, ctx);
 });
 export type MarketingMediaRenderInput =

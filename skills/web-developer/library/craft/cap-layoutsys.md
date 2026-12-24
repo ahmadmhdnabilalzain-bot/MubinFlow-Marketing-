@@ -6,8 +6,8 @@ Recipe for a first screen where one canvas is the page. It has no
 starter: seed `spatial-starter` with `site_workspace`, bring the letter
 as a supplied or generated model, check with `site_check` at every
 width of the list, make extra pictures with `media_make`. Technique
-only; the two references below are never copied. [S39524][S39525] No solid
-is built from shapes or hulls in code (5ad).
+only; the two references below are never copied. [S39524][S39525] No
+solid is built from shapes or hulls in code (5ad).
 
 ## What it is
 

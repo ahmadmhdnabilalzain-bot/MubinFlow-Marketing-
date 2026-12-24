@@ -35,6 +35,11 @@ export const posted = (id: string, when: string): Words =>
 export const held = (id: string, why: string): Words =>
   say("held", { id, why });
 
+export const postYourself = (id: string): Words =>
+  say("postYourself", { id });
+export const slotMoved = (id: string, when: string): Words =>
+  say("slotMoved", { id, when });
+
 export const tiktokChoices = (account: string): Words =>
   marketingClientLine("tiktok-choices.ask", { account });
 

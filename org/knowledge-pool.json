@@ -823,48 +823,48 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2773,
-   "bytes": 14779076
+   "files": 2774,
+   "bytes": 14783525
   },
   "logo-and-identity/studies": {
-   "files": 2268,
-   "bytes": 11342463
+   "files": 2269,
+   "bytes": 11346912
   },
   "social-content/studies": {
-   "files": 2535,
-   "bytes": 13008972
+   "files": 2536,
+   "bytes": 13012981
   },
   "social-campaigns/studies": {
-   "files": 2704,
-   "bytes": 13953211
+   "files": 2705,
+   "bytes": 13958000
   },
   "website/craft": {
-   "files": 1743,
-   "bytes": 11386901
+   "files": 1742,
+   "bytes": 11380981
   },
   "logo-and-identity/craft": {
-   "files": 919,
-   "bytes": 6264851
+   "files": 918,
+   "bytes": 6258897
   },
   "social-content/craft": {
-   "files": 1614,
-   "bytes": 10631064
+   "files": 1613,
+   "bytes": 10625132
   },
   "seo-geo/craft": {
-   "files": 964,
-   "bytes": 6705141
+   "files": 963,
+   "bytes": 6699187
   },
   "social-campaigns/craft": {
-   "files": 1700,
-   "bytes": 11226507
+   "files": 1699,
+   "bytes": 11220759
   },
   "ugc-photo-video/craft": {
-   "files": 1514,
-   "bytes": 10286691
+   "files": 1513,
+   "bytes": 10280759
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 428899
+   "bytes": 428879
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -888,27 +888,27 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288325
+   "bytes": 288089
   },
   "ugc-photo-video/studies": {
-   "files": 988,
-   "bytes": 5559492
+   "files": 987,
+   "bytes": 5554028
   },
   "seo-geo/studies": {
-   "files": 836,
-   "bytes": 4623837
+   "files": 835,
+   "bytes": 4618713
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262951
+   "bytes": 262715
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211513
+   "bytes": 211277
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227775
+   "bytes": 227539
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240644
+   "bytes": 240408
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204521
+   "bytes": 204285
   },
   "website/taste": {
    "files": 95,
@@ -2503,16 +2503,16 @@
      "picture-flux-3-1-road.md": [
       "Flux 3.1 Image on fal: fields and limits",
       "Read 2026-12-24 (5aw). Sources: fal's two endpo...",
-      "d39c59bd09c90966",
+      "18479d5c2c05d751",
       "studies",
-      1243
+      2179
      ],
      "picture-flux-3-1.md": [
       "Flux 3.1 Image (Black Forest Labs): the maker's...",
       "Read 2026-12-24 for pictures (5aw). Own words o...",
-      "9754c703f9f889e9",
+      "fbec3a9ac041f6a1",
       "craft",
-      4114
+      5995
      ],
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
@@ -2531,23 +2531,30 @@
      "picture-muse-image-2-road.md": [
       "Muse Image 2: fields and limits",
       "fal's two endpoint pages and Meta's API pages,...",
-      "57020fe2eb5734ff",
+      "dc0efec8e794c5f5",
       "studies",
-      907
+      1204
      ],
      "picture-muse-image-2.md": [
       "Muse Image 2 (Meta): how to write",
       "Meta's image skill, guide and recipes, read 202...",
-      "5ecae9448d1f11dd",
+      "1522291c1fa8d4f1",
       "craft",
-      3774
+      5137
+     ],
+     "picture-nano-banana-3-road.md": [
+      "Nano Banana 3 on fal: fields, outputs and prices",
+      "Read 2026-12-24 (5aw). Sources: fal's eight end...",
+      "829a746922d32023",
+      "studies",
+      3771
      ],
      "picture-nano-banana-3.md": [
-      "Nano Banana 3 (Google): the maker's own facts",
-      "Read on 2026-12-11 from Google's Gemini API pag...",
-      "3cc4c7101ad327a3",
+      "Nano Banana 3 (Google): the maker's guide, pict...",
+      "Read 2026-12-24 (5aw). Own words only. Sources:...",
+      "a0001be64ba069a5",
       "studies",
-      4880
+      5275
      ],
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
@@ -2618,6 +2625,13 @@
       "989d15b4e7a84521",
       "studies",
       5206
+     ],
+     "sound-elevenlabs.md": [
+      "ElevenLabs: speech, sound effects and music, th...",
+      "Read 2026-12-24 (5aw). Own words only. Sources:...",
+      "71cc19fa9fc76eef",
+      "studies",
+      4514
      ],
      "video-alibaba.md": [
       "Maker facts: Alibaba video (Wan 3.0, Wan 3.0 Pr...",
@@ -11809,37 +11823,37 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "7e20e70d26290322",
+     "92ef20cde88c50cf",
      "rules",
-     5873
+     5638
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Run A/B tests inside the test reserve",
-     "1a86156be5926326",
+     "Launch or unpause a campaign",
+     "acf6f98b1f0ddbc1",
      "rules",
-     4307
+     4445
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "A standing release with no base document is cre...",
-     "83156d24d3a9194d",
+     "Released content calendar.",
+     "0bb738cf02e54d34",
      "rules",
-     6821
+     6832
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the client.",
-     "0064e236b3a9f728",
+     "0ab30768b934093e",
      "rules",
-     9358
+     9381
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: agency-recommendation needs assessment-con...",
-     "01f585e797549f36",
+     "Row: agency-recommendation needs assessment-lif...",
+     "e5abdc0feb00ebce",
      "rules",
-     9912
+     9739
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
@@ -26539,9 +26553,9 @@
      "makers-picture-nano-banana.md": [
       "Nano Banana 3: facts for the plan",
       "Verified: 2026-12-20",
-      "c06fbe83cdc3917d",
+      "05d37d5f440d72ce",
       "craft",
-      6715
+      6672
      ],
      "makers-picture.md": [
       "Picture maker: Nano Banana 3",
@@ -29655,9 +29669,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "386c84273559f7d5",
+     "57f48b24ad9fef94",
      "order-steps",
-     14772
+     14752
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29770,9 +29784,9 @@
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
       "agents, with the fixture clients as accounts)",
-      "889d879cf365f84a",
+      "cb3c81432b4b0423",
       "studies",
-      4545
+      4534
      ],
      "tender-response-bahar.md": [
       "Example: a tender answered (fictional)",
@@ -32894,9 +32908,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-23",
-     "0f384beeeb71feee",
+     "c005b43e89ff4cd8",
      "craft",
-     7157
+     7189
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -33041,9 +33055,9 @@
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "72eb4bf20b94d951",
+     "a6692d3e4f42d833",
      "craft",
-     14133
+     14166
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
@@ -33709,9 +33723,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "e06c732dbf74bf99",
+     "93c5c78a5eee23e3",
      "craft",
-     14418
+     14277
     ],
     "checklists": {
      "access-review.md": [
@@ -33952,9 +33966,9 @@
      "corporate-admin-calendar.md": [
       "UAE corporate administration calendar",
       "Verified: 2026-12-10",
-      "b8112f9e0fb7e405",
+      "b5982e8cde402f7d",
       "craft",
-      7751
+      7157
      ],
      "flow-metrics.md": [
       "Flow metrics",
@@ -34002,9 +34016,9 @@
     "g12-index.md": [
      "Security, AI operations and administration (uni...",
      "Verified: 2026-12-14",
-     "06cb6031dcd824d7",
+     "380995bf18139742",
      "craft",
-     1170
+     1112
     ],
     "library": {
      "g12": {
@@ -34025,9 +34039,9 @@
       "index.md": [
        "Security, AI operations and administration: fil...",
        "The files of unit G12 for the operations manage...",
-       "14651c3596f86fcd",
+       "24f69fa9154cc829",
        "studies",
-       797
+       742
       ],
       "month-end-close.md": [
        "Month-end close and reporting",
@@ -34070,13 +34084,6 @@
        "8bcf5a8fb4afb76a",
        "studies",
        5777
-      ],
-      "uae-hr-admin.md": [
-       "UAE HR and company administration",
-       "Verified: 2026-12-14",
-       "59cd225be73534a6",
-       "studies",
-       2963
       ],
       "vendor-risk-register.md": [
        "Vendor and sub-processor risk register",
@@ -34239,13 +34246,6 @@
       "craft",
       3382
      ],
-     "hiring-onboarding.md": [
-      "Hiring and onboarding support",
-      "above 80 per cent for six weeks [judgment]); a...",
-      "743bd7bdf06673ef",
-      "craft",
-      7993
-     ],
      "incident-response.md": [
       "Incident response",
       "suspended; a suspected data incident (wrong rec...",
@@ -34319,9 +34319,9 @@
      "team-leadership.md": [
       "Team leadership and performance management",
       "Verified: 2026-12-10",
-      "0aab8daf7e830707",
+      "7d5f0381b91c46ed",
       "craft",
-      9544
+      9462
      ],
      "tool-governance.md": [
       "Tool stack governance",
@@ -34362,9 +34362,9 @@
     "sources.md": [
      "Sources",
      "Re-read 2026-12-14, verbatim: \"all work perfor...",
-     "5a61c5396413671f",
+     "210a72c7f6536911",
      "studies",
-     48368
+     45933
     ],
     "templates": {
      "ops-review.md": [
@@ -34377,9 +34377,9 @@
      "resource-confirmation.md": [
       "Template: resource-confirmation",
       "Producer: `operations-manager`. No sign-off and...",
-      "764708f571d27d70",
+      "e4ac41ec639e88a4",
       "craft",
-      2793
+      2785
      ],
      "security-questionnaire-answers.md": [
       "Template: security-questionnaire-answers",
@@ -34413,9 +34413,9 @@
     "uae.md": [
      "The UAE and the operations role",
      "Verified: 2026-12-06; dates in S32, S36, S37, S...",
-     "dacf4bca0ffd85dd",
+     "f0dc05fa0c0d792c",
      "craft",
-     5121
+     4811
     ]
    },
    "out-of-home": {
@@ -36469,9 +36469,9 @@
      "google-policy-and-verification-uae.md": [
       "Playbook: Google Ads verification and restricte...",
       "Verified: 2026-12-10",
-      "c268c7097ea3baaa",
+      "dfaa21794c878a72",
       "craft",
-      4143
+      4327
      ],
      "google-search.md": [
       "Playbook: build Google Search",
@@ -36666,9 +36666,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "291e83dc0f2a369c",
+     "bb17f5f24082be1b",
      "studies",
-     120511
+     120851
     ],
     "templates": {
      "assessment-paid.md": [
@@ -43179,16 +43179,16 @@
      "trend-watch-rimal.md": [
       "Weekly trend watch (`trend-watch`)",
       "First weekly note after the baseline week, so r...",
-      "18159c8a0bc7a565",
+      "6459f4a88ba52925",
       "studies",
-      6781
+      6578
      ],
      "trend-watch-sahaab.md": [
       "Weekly trend watch (`trend-watch`)",
       "Four weeks before Ramadan, for a regulated clin...",
-      "ea7b229b40315d33",
+      "2f6952ef8f21a768",
       "studies",
-      5973
+      5653
      ]
     },
     "frameworks": {
@@ -43667,9 +43667,9 @@
      "trend-watch.md": [
       "Template: trend-watch",
       "Produced by the Trend and Culture Analyst, ever...",
-      "aba2004a005c0e0a",
+      "acf37e1b95e9da01",
       "studies",
-      3405
+      3488
      ]
     },
     "tools.md": [
@@ -45542,7 +45542,7 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "c2f74db910b24ab5",
+       "a00a852344b2b455",
        "studies",
        7971
       ],
