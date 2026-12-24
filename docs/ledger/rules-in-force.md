@@ -2781,3 +2781,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   measured by and what would make it ordinary, the prompt's writer is handed
   that and those studies, and the takes are judged beside them. Technically
   clean but ordinary is a refusal.
+- 5cl: one order of work: the audit, its fixes, the look of the apps, the
+  website with the new screens; work outside it is paused (this replaces the
+  "later" of 5cf and the order of 5bh).
+- 5cm: nothing is generated until the audit is finished (5bj waits with it).
+  After that no piece is made without its reason on file: whom it is for, what
+  it must change in them, the strategy line, scenario and script it comes from,
+  why this picture and not the others weighed. A piece whose reason would fit
+  any business of the trade is refused.
