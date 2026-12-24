@@ -70,7 +70,7 @@ test('the costing example totals its own lines and prices nothing', () => {
   assert.equal(Math.round(sum * 100) / 100, 38.71);
 });
 
-test('each pack service list names all three new offers', () => {
+test('each pack service list names scheduling and no sold bundle', () => {
   const packs = {
     'social-media-manager': PLAY,
     'costing-analyst': null,
@@ -79,19 +79,20 @@ test('each pack service list names all three new offers', () => {
     'account-manager':
       'skills/account-manager/playbooks/standalone-service-orders.md',
   };
+  // the old bundles are not sold: each service is ordered on its own
+  const gone = /all in one plus full rework (packages|bundles) are not sold/;
   for (const [pack, file] of Object.entries(packs)) {
     const text = file
       ? flat(read(file))
       : flat(walk(path.join(root, 'skills', pack)).map(
         (p) => fs.readFileSync(p, 'utf8')).join('\n'));
     assert.match(text, /scheduling/, pack);
-    assert.match(text, /all in one(?! plus)/, pack);
-    assert.match(text, /all in one plus full rework/, pack);
+    if (pack === 'social-media-manager') {
+      assert.doesNotMatch(text, /all in one/, pack);
+    } else if (pack === 'costing-analyst') {
+      assert.match(text, /all in one/, `${pack} routes the client's words`);
+    } else assert.match(text, gone, pack);
   }
-  const bundle = flat(read(
-    'skills/costing-analyst/playbooks/estimate-a-package.md'));
-  assert.match(bundle, /no bundle discount/);
-  assert.match(bundle, /pass-through/);
 });
 
 test('the content service schedules and publishes (4ul, 4un)', () => {

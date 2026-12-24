@@ -47023,42 +47023,6 @@
    ]
   },
   {
-   "id": [
-    "skills/arabic-editor/library/m1/sentence-order-and-reada",
-    "bility.md"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "level 5 note at most. ⏎ - Never state a reading grade for ",
-    "Arabic in a report. Say \"median 19"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/arabic-editor/library/m1/sentence-order-and-reada",
-    "bility.md"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "level 5 note at most. ⏎ - Never state a reading grade for ",
-    "Arabic in a report. Say \"median 19"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/arabic-editor/library/m1/slang-and-youth-arabic.md",
    "rules": 6,
    "kinds": "all",

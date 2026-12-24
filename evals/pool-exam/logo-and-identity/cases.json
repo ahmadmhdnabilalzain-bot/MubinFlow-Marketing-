@@ -14,7 +14,7 @@
    "expect": [
     {
      "file": "skills/logo-designer/playbooks/build-the-routes.md",
-     "quote": "no generated picture and no traced bitmap"
+     "quote": "no raw generated picture and no raw trace"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
