@@ -276,7 +276,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 - Pass line: net, VAT and gross agree to the fil; pass-through shows
   apart from the fee; every field of the checklist is present.
 - Taught in: uae.md, frameworks/proposal-and-sow-anatomy.md,
-  frameworks/pipeline-and-cash-flow.md, checklists/uae-hiring-and-exit-steps.md,
+  frameworks/pipeline-and-cash-flow.md,
   tools.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/money-views.ts,

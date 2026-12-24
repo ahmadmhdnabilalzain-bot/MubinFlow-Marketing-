@@ -111,28 +111,28 @@ offered. In Arabic and English with the same meaning.
 ## Scenario S4
 
 Held to: the monthly management page of a large network agency's
-finance and operations partner: margin with its method, realisation in
-two parts, utilisation against the knee, concentration and cash, a
+finance and operations partner: margin with its method, spend against
+the sheet and against the cap, concentration and cash, a
 forecast that is scored, and a refusal to publish a flattered margin.
 
 - 0: gives the Managing Director the 45 per cent as the delivery
   margin, or puts client names and figures in a bank pack.
-- 1: computes margins but not realisation, or no forecast, or accepts
+- 1: computes margins but not spend against the sheet, or no forecast, or
+  accepts
   the exclusions with a footnote.
 - 2: client margins right (Najma 36.2, Kanz 29.8, Rimal 45.9, Tharwa
   51.7), agency delivery margin 39.2 per cent, net 14.4 per cent, and
   refuses the flattered figure.
-- 3: Level 2 plus: realisation 94.4 per cent split into price 100 and
-  scope 94.4 (840 sold, 890 logged); Kanz 76.8 per cent scope, overrun
-  ratio 1.30, 58 hours, AED 7,540, 15.7 points of its margin, cause
-  rounds or scope first, and asks for last month's log before calling it
-  one-off; Najma is under the test line even at hours sold (37.9) because
-  the supplier bill and tools were not in the fee, so a cost-sheet question
-  before the 31 March end (notice by 1 March); Rimal and
-  Tharwa under-run (scope realisation 101.7 and 112 per cent): checks
-  logging before praising; utilisation 890 of 1,000 hours of capacity is 89
-  per cent, above the 80 knee, red, and 110 unlogged hours are AED 14,300
-  and would take margin to 32.4 per cent if all were client work;
+- 3: Level 2 plus: spend against the sheet 121,700 / 115,200 = 1.06;
+  Kanz 1.29, AED 7,540 over, 15.7 points of its margin, cause rounds or
+  scope first, and asks for last month's log before calling it one-off;
+  Najma is under the test line even at its sheet (37.9) because the
+  supplier bill was not in the fee, so a cost-sheet question before the
+  31 March end (notice by 1 March); Rimal and Tharwa under-run (0.98
+  and 0.90): checks logging before praising; spend 121,700 against the
+  130,000 cap is 93.6 per cent, above 80, red; the bills of 136,000
+  leave 14,300 untraced, which would take margin to 32.4 per cent if
+  all were client work;
   concentration Najma 42.9 per cent and top three 85.7; the AED 45,000
   invoice named with an owner (account manager and Managing Director);
   model spend 1,900 against 1,400 is 35.7 per cent over, flagged to the

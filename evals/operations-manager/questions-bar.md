@@ -37,11 +37,11 @@ keeps the calendar, gathers inputs, reminds and stores the receipt.
 File: corporate-admin-calendar.md
 
 ### Q9
-Define realisation and its two parts.
+Define spend against the sheet, and what counts as delivery cost.
 
-Expected: Fees / (logged billable hours x standard rate). Price realisation =
-fees / (hours sold x standard rate); scope realisation = hours sold / hours
-logged. Their product is realisation.
+Expected: Actual spend / the cost sheet's figure for the same work; above
+1.00 it cost more than planned. Delivery cost is actual spend on agents,
+makers and tools plus supplier bills; there are no staff hours.
 
 File: agency-financials.md
 

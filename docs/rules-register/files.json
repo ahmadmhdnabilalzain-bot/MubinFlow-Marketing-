@@ -56432,11 +56432,11 @@
   },
   {
    "id": "skills/compliance/labour-and-admin-dates.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "pack check, so these are paths. Do not copy them here. ⏎ ",
-    "Never from memory."
+    "maintained text so two packs do not drift apart. ⏎ pack ",
+    "check, so this is a path. Do not copy them here."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79853,12 +79853,11 @@
   },
   {
    "id": "skills/managing-director/frameworks/agency-economics.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "a model of the agency, or when deciding hires. Do not copy ",
-    "a benchmark ⏎ - A test line is a test of the sheet, never ",
-    "a price input. It is measured,"
+    "bills, counted from real spend. Do not copy a benchmark ",
+    "without its ⏎ UAE. They are a reference, never our target."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80520,22 +80519,6 @@
    ]
   },
   {
-   "id": "skills/managing-director/library/l5/pay-and-incentives.md",
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "2. Gather market points for each: at least 3 sources (a ",
-    "salary ⏎ example, a pool only when margin is above 25 ",
-    "percent"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/managing-director/library/l5/rival-watch.md",
    "rules": 4,
    "kinds": "all",
@@ -80779,24 +80762,6 @@
    "words": [
     "## What a senior does and refuses ⏎ named owner; never as ",
     "a promise on the website."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/managing-director/playbooks/org-design-and-succes",
-    "sion.md"
-   ],
-   "rules": 5,
-   "kinds": "all",
-   "words": [
-    "## What a senior does and refuses ⏎ and then names people; ",
-    "never the other way round."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87858,11 +87823,11 @@
   },
   {
    "id": "skills/operations-manager/frameworks/agency-financials.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "measured only; never sets or changes a price (4ch); target ",
-    "55; net ⏎ measure only; they never set or discount a ",
+    "55; net ⏎ measure only; it never sets or discounts a ",
     "price), and Operations"
    ],
    "check": "review",

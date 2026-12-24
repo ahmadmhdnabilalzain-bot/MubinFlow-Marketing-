@@ -43,6 +43,14 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
 - AI agents: add capacity only where automated readers can
   check the output within the turnaround promised to the client.
 
+## When one seat is the only reader
+
+A single agent that checks every piece for two clients, and whose pass
+rate falls, is the risk. Name the cover (the `arabic-check` package and
+a second model as reader), document the client's term base, run both for
+two cycles and have the reader panel sample 20 per cent. Model runs go
+on the cost sheet; record your decision. No person is hired.
+
 ## Capacity facts to keep
 
 - Ramadan 2026 cut private-sector working hours by two hours a day;

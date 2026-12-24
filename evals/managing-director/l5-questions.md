@@ -55,17 +55,6 @@ Q: What must be in place before a client case study is drafted?
 Key: Written consent: scope of use, what may be named, figures shown, review
 step, end date, withdrawal. File: library/l5/agency-brand.md.
 
-### QL510 [core]
-Q: A client's sales team: how is a commission paid in the pack's design?
-Key: On collected cash, not signed work, with a written clawback rule and a cap
-set before the year. File: library/l5/pay-and-incentives.md.
-
-### QL511 [core]
-Q: How is a pay band shaped and sourced?
-Key: From three or more recorded market sources; mid at the median, min about 80
-and max about 120 percent of mid [judgment]. File:
-library/l5/pay-and-incentives.md.
-
 ### QL512 [core]
 Q: Name three norms the culture file sets for remote staff.
 Key: Core hours, how written updates are signed off, equal access to
@@ -111,17 +100,6 @@ cheaper for the same scope is a signal. File: library/l5/rival-watch.md.
 Q: How are rival badges treated?
 Key: Checked on the platform's partner directory; if unchecked, written as
 unchecked, not believed. File: library/l5/rival-watch.md.
-
-### QL520 [expert]
-Q: A bonus pool pays on revenue with no margin guard. What is the flaw?
-Key: It rewards deals that dilute margin; pay a share of profit above a floor
-margin with a quality guard. File: library/l5/pay-and-incentives.md.
-
-### QL521 [expert]
-Q: Where do market pay figures come from in the pack, and why none inside?
-Key: From current UAE surveys and offers seen on the day with source and date
-recorded; the pack gives method, not figures, because they date. File:
-library/l5/pay-and-incentives.md.
 
 ### QL522 [expert]
 Q: Why must the strategy kernel be marked [judgment] in the pack?
@@ -176,17 +154,6 @@ Key: Authority content plus two or three consented cases and referral asks; not
 a client-logo wall or award entries as main proof. File:
 library/l5/agency-brand.md.
 
-### QL531 [selection]
-Q: Brief: a client's team of 12 hires its fifth designer; offers vary. Which
-pay design?
-Key: Bands by level with evidence-based placement; not case-by-case negotiation
-or a flat bonus. File: library/l5/pay-and-incentives.md.
-
-### QL532 [selection]
-Q: Brief: a client with two founders and one freelancer. Pay bands?
-Key: No: use a profit share agreed with the adviser and a rate card; bands need
-repeatable roles. File: library/l5/pay-and-incentives.md.
-
 ### QL533 [selection]
 Q: Brief: a start-up month with two clients. Annual plan?
 Key: A 90-day plan: two objectives, no gates; the annual plan fits 3 to 30
@@ -197,3 +164,17 @@ Q: Brief: a team in crisis after a lost client. Culture work or escalation
 first?
 Key: Escalation and the scenarios first, then repair culture; the rhythm and
 values come after stability. File: library/l5/culture.md.
+
+### QL540 [selection]
+Q: Brief: a model the agency relies on may be withdrawn. Stress test or
+strategy test?
+Key: The stress test: a case with a trigger (the provider's own notice), a size
+and a start month, and a dated response if cash falls under the floor; the
+strategy test chooses a niche. File: library/l5/scenarios.md.
+
+### QL541 [expert]
+Q: Three breach cases each answer by drawing on the same overdraft. Is the
+stress test finished?
+Key: No: responses that rely on the same cash fail together; give each breach a
+response that still works if the others happen, with a date. File:
+library/l5/scenarios.md.

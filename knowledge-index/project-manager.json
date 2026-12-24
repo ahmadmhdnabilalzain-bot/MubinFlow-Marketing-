@@ -917,16 +917,16 @@
   ]},
   {"file":
    "time-tracking-kimai.md",
-   "hash":"638f4fc0f5",
+   "hash":"6344501b23",
    "tags":[
-   "hours","project","rates","time","invoice","price","tools","customer"
+   "hours","project","time","rates","invoice","price","tools","customer"
   ],"sections":[
    [1,1,"Time tracking with Kimai, and timesheet reconciliation"],
    [11,2,"Kimai"],
    [37,2,"Settings that matter"],
    [63,2,"Reconciling a timesheet"],
-   [82,2,"Trap"],
-   [89,2,"Choosing"]
+   [81,2,"Trap"],
+   [88,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/worked-examples","files":[

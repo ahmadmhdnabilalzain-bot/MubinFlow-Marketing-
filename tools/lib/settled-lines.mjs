@@ -124,6 +124,10 @@ export const HELD = [
       + '\\bAED ?[58],000\\b|\\bAED ?5,000\\b[^.;|]{0,20}\\b(16 pieces|'
       + 'and\\s+(AED ?)?8,000)\\b|\\btwo (content |social )?package prices',
       'i') },
+  { id: 'staff-cost', says: 'we have no staff: cost is agents, makers and '
+    + 'tools, from real spend', bad: new RegExp('\\b(billable hours?|loaded '
+    + '(staff |hourly )?(cost|rate)|revenue per head|our (salaries|payroll|'
+    + 'staff hours))\\b', 'i') },
 ];
 
 /** Sentences of a page, each with the line it starts on. */

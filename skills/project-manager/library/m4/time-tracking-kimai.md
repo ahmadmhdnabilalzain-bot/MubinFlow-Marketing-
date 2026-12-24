@@ -63,9 +63,8 @@ is adopted; any hosting cost needs the owner.
 ## Reconciling a timesheet
 
 Rule: compare three numbers per project each week: hours logged,
-hours planned, hours invoiced. Utilisation is billable hours over
-available hours for the period; for agents, available hours are the
-scheduled run hours.
+hours planned, hours invoiced. Run use is run time on client work over
+scheduled run time for the period; agents log run time, not staff time.
 
 1. Export the week as CSV from the tool (do not retype).
 2. Sum by project and activity; compare to the plan's estimate.

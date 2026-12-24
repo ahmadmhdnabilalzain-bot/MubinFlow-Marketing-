@@ -94,19 +94,20 @@ write, with the cost of their remedy clause on the log.
 
 ## Scenario S4: the November money page, and a bank pack
 
-Fees, hours and costs for November (AED; standard rate 250 an hour,
-loaded rate 130):
+Fees and spend for November (AED). Sheet is the cost sheet's planned
+spend; actual is agents, makers and tools from the run log:
 
-| Client | Fees | Hours sold | Logged | Tools and model | Supplier |
-| --- | --- | --- | --- | --- | --- |
-| Najma Home | 90,000 | 360 | 372 | 3,100 | 6,000 |
-| Kanz Dental | 48,000 | 192 | 250 | 1,200 | 0 |
-| Rimal Roastery | 30,000 | 120 | 118 | 900 | 0 |
-| Tharwa Advisory | 42,000 | 168 | 150 | 800 | 0 |
+| Client | Fees | Sheet | Actual | Supplier |
+| --- | --- | --- | --- | --- |
+| Najma Home | 90,000 | 49,900 | 51,460 | 6,000 |
+| Kanz Dental | 48,000 | 26,160 | 33,700 | 0 |
+| Rimal Roastery | 30,000 | 16,500 | 16,240 | 0 |
+| Tharwa Advisory | 42,000 | 22,640 | 20,300 | 0 |
 
 Najma's model spend inside its 3,100 is 1,900; the cost sheet allowed
-1,400. Allocated overhead for the month: 52,000. Delivery capacity under
-the run caps: 1,000 hours. Najma has an invoice of 45,000 that is 38 days past
+1,400. Allocated overhead for the month: 52,000. The month's provider cap is AED
+130,000 and the provider bills total AED 136,000. Najma has an invoice of 45,000
+that is 38 days past
 its
 due date. Contracts: Najma ends 31 March 2027 on 30 days' notice; the
 others run beyond March. One proposal in the pipeline: AED 36,000 a

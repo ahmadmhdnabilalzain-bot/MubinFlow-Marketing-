@@ -823,48 +823,48 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2826,
-   "bytes": 15673926
+   "files": 2825,
+   "bytes": 15668179
   },
   "logo-and-identity/studies": {
-   "files": 2247,
-   "bytes": 11199132
+   "files": 2246,
+   "bytes": 11193385
   },
   "social-content/studies": {
-   "files": 2516,
-   "bytes": 12885392
+   "files": 2515,
+   "bytes": 12879645
   },
   "social-campaigns/studies": {
-   "files": 2685,
-   "bytes": 13847751
+   "files": 2684,
+   "bytes": 13842004
   },
   "website/craft": {
-   "files": 1722,
-   "bytes": 11247063
+   "files": 1721,
+   "bytes": 11239902
   },
   "logo-and-identity/craft": {
-   "files": 900,
-   "bytes": 6128711
+   "files": 899,
+   "bytes": 6121278
   },
   "social-content/craft": {
-   "files": 1597,
-   "bytes": 10521736
+   "files": 1596,
+   "bytes": 10514303
   },
   "seo-geo/craft": {
-   "files": 945,
-   "bytes": 6570087
+   "files": 944,
+   "bytes": 6562654
   },
   "social-campaigns/craft": {
-   "files": 1693,
-   "bytes": 11165607
+   "files": 1692,
+   "bytes": 11158174
   },
   "ugc-photo-video/craft": {
-   "files": 1495,
-   "bytes": 10171884
+   "files": 1494,
+   "bytes": 10164451
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431115
+   "bytes": 430843
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -891,12 +891,12 @@
    "bytes": 285749
   },
   "ugc-photo-video/studies": {
-   "files": 966,
-   "bytes": 5433390
+   "files": 965,
+   "bytes": 5427643
   },
   "seo-geo/studies": {
-   "files": 814,
-   "bytes": 4491311
+   "files": 813,
+   "bytes": 4485564
   },
   "social-content/rules": {
    "files": 34,
@@ -911,28 +911,28 @@
    "bytes": 227503
   },
   "website/review-bar": {
-   "files": 284,
-   "bytes": 1527516
+   "files": 283,
+   "bytes": 1523649
   },
   "logo-and-identity/review-bar": {
-   "files": 250,
-   "bytes": 1410350
+   "files": 249,
+   "bytes": 1406483
   },
   "social-content/review-bar": {
-   "files": 279,
-   "bytes": 1514752
+   "files": 278,
+   "bytes": 1510885
   },
   "seo-geo/review-bar": {
-   "files": 257,
-   "bytes": 1457132
+   "files": 256,
+   "bytes": 1453265
   },
   "social-campaigns/review-bar": {
-   "files": 293,
-   "bytes": 1561854
+   "files": 292,
+   "bytes": 1557987
   },
   "ugc-photo-video/review-bar": {
-   "files": 268,
-   "bytes": 1487553
+   "files": 267,
+   "bytes": 1483686
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -12068,9 +12068,9 @@
     "skill-matrix-managing-director.md": [
      "Skill matrix: the managing director",
      "Version 2, 2026-12-11 (round 58: a Taught in fi...",
-     "2cf49214cefd98be",
+     "dbd270be57e846b6",
      "craft",
-     14335
+     14294
     ],
     "skill-matrix-marketing-analyst.md": [
      "Skill matrix: the marketing analyst",
@@ -17945,11 +17945,11 @@
      14274
     ],
     "labour-and-admin-dates.md": [
-     "Labour law and corporate-administration dates:...",
+     "Corporate-administration dates: where they live",
      "Verified: 2026-12-14",
-     "23f1a9f409715a26",
+     "dc94785d06622bd6",
      "craft",
-     4152
+     3875
     ],
     "licence-record.md": [
      "The licence record: what to log for every asset",
@@ -29669,9 +29669,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "6ddbb6f9f9905fee",
+     "25c25d0d3d0b5415",
      "order-steps",
-     14766
+     14494
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29729,13 +29729,6 @@
       "b402a1e391684879",
       "review-bar",
       3635
-     ],
-     "uae-hiring-and-exit-steps.md": [
-      "Checklist: UAE hiring and exit steps for the pe...",
-      "Verified: 2026-12-10",
-      "b55815893cdfd3af",
-      "review-bar",
-      3867
      ]
     },
     "examples": {
@@ -29800,9 +29793,9 @@
      "agency-economics.md": [
       "Agency economics",
       "Verified: 2026-12-06",
-      "ecb1a1fbeb31dc83",
+      "6908f816324b4a4f",
       "craft",
-      9627
+      8710
      ],
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
@@ -29814,9 +29807,9 @@
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
       "Verified: 2026-12-06",
-      "0f11cc82199a1326",
+      "bdeae871169234ff",
       "craft",
-      4985
+      5259
      ],
      "anti-bribery-and-intermediaries.md": [
       "Anti-bribery and intermediaries",
@@ -29828,9 +29821,9 @@
      "arabic-and-uae-leadership.md": [
       "Leading in Arabic in the UAE",
       "Verified: 2026-12-10",
-      "bf0407215738ca95",
+      "9c262d4f36351c3a",
       "craft",
-      5678
+      5629
      ],
      "client-ai-policy-template.md": [
       "Client-facing AI policy (template)",
@@ -29982,9 +29975,9 @@
      "risk-register.md": [
       "Risk register",
       "Use at the monthly review, before taking a new...",
-      "fdea7becf20cac31",
+      "278e4b6f32963507",
       "craft",
-      5543
+      5547
      ],
      "sector-choice-and-advice.md": [
       "Choosing sectors and advising in regulated and...",
@@ -30120,9 +30113,9 @@
       "index.md": [
        "Agency strategy, people and culture: files (uni...",
        "Files of unit L5 for the managing director. Eac...",
-       "2e370572fbd9e23a",
+       "6ff9e6a790ede230",
        "studies",
-       694
+       636
       ],
       "l5-example-scenarios.md": [
        "Example: scenario stress for Al Reem Creative",
@@ -30130,13 +30123,6 @@
        "9027511e69a8d001",
        "studies",
        1968
-      ],
-      "pay-and-incentives.md": [
-       "Pay bands, bonus design and the review cycle",
-       "Verified: 2026-12-14",
-       "f7953954d15eeefb",
-       "studies",
-       4160
       ],
       "rival-watch.md": [
        "Rival-agency watch",
@@ -30148,9 +30134,9 @@
       "scenarios.md": [
        "Scenario planning and stress tests for the agency",
        "Verified: 2026-12-14",
-       "07f869800edcd9ff",
+       "27fc4bc963133004",
        "studies",
-       3783
+       3724
       ],
       "strategy-test.md": [
        "Testing the agency's own strategy, and build, p...",
@@ -30276,13 +30262,6 @@
       "craft",
       3289
      ],
-     "org-design-and-succession.md": [
-      "Playbook: design the organisation, bands and su...",
-      "Verified: 2026-12-10",
-      "79189823cef37340",
-      "craft",
-      6018
-     ],
      "partnerships-and-representation.md": [
       "Playbook: build partnerships and represent the...",
       "Verified: 2026-12-06",
@@ -30321,9 +30300,9 @@
      "resources-and-capacity.md": [
       "Playbook: decide resources and capacity with op...",
       "Trigger: a proposal that needs capacity, utilis...",
-      "6699c58ba1a2a3d6",
+      "9bb3e59179052eb4",
       "craft",
-      3215
+      3601
      ],
      "rooms-and-representation.md": [
       "Playbook: prepare the person who attends the room",
@@ -30357,9 +30336,9 @@
     "sources.md": [
      "Sources",
      "media are consolidated; incentive pricing not new",
-     "d0a5d1d4382fafbc",
+     "7177304f24094db2",
      "studies",
-     48284
+     46808
     ],
     "templates": {
      "agency-scorecard.md": [
@@ -33723,9 +33702,9 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "39d06cc645bce8f8",
+     "6842b3705debee6e",
      "craft",
-     14262
+     14270
     ],
     "checklists": {
      "access-review.md": [
@@ -33815,11 +33794,11 @@
       2303
      ],
      "change-price-sharjah.md": [
-      "Worked example: the price of the out-of-scope h...",
+      "Worked example: the cost of the out-of-scope ru...",
       "Parked under 4qq and 4qy (no price is set here;...",
-      "0fb745431e642c6c",
+      "624780fcf2f68754",
       "studies",
-      2170
+      2188
      ],
      "incident-wrong-post-sahaab.md": [
       "Example: a wrong broadcast at 17:40 on a Thursday",
@@ -33915,11 +33894,11 @@
       4595
      ],
      "agency-financials.md": [
-      "Agency financials: P&L, margin, realisation, fo...",
+      "Agency financials: P&L, margin, spend, forecast",
       "Verified: 2026-12-10",
-      "d6286317e9641ef6",
+      "e79a0027aeed288c",
       "craft",
-      14469
+      13935
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -34235,9 +34214,9 @@
      "cost-control.md": [
       "Cost control",
       "or model provider; per-client margin below targ...",
-      "1192fa2c965132d2",
+      "c91c3c1a0febce37",
       "craft",
-      3276
+      3284
      ],
      "cost-per-piece-and-messages.md": [
       "Cost per approved piece, and WhatsApp message cost",
@@ -34263,9 +34242,9 @@
      "ops-review.md": [
       "Operations review",
       "renewal; when the Managing Director asks.",
-      "85d7233e67b714d7",
+      "84fd73f2e9d7d9c1",
       "craft",
-      4787
+      4782
      ],
      "quality-system.md": [
       "Quality system",
@@ -37121,9 +37100,9 @@
       "time-tracking-kimai.md": [
        "Time tracking with Kimai, and timesheet reconci...",
        "Verified: 2026-12-14",
-       "4e930d15497dc1a3",
+       "54bb68f359ccbd56",
        "studies",
-       5017
+       5005
       ]
      },
      "worked-examples": {

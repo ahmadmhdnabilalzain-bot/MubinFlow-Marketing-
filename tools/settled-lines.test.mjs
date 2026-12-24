@@ -42,6 +42,7 @@ const WRONG = {
   'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
   'own-account': 'Ask for a demo account to film in.',
   'our-price': 'Package 1 costs AED 5,000 a month.',
+  'staff-cost': 'Delivery cost is billable hours at the loaded rate.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

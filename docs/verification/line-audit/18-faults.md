@@ -852,3 +852,9 @@ joined across line breaks and cut short where long.
 - skills/community-manager/owner-terms.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/compliance/labour-and-admin-dates.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

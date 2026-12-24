@@ -1,4 +1,4 @@
-# Agency financials: P&L, margin, realisation, forecast
+# Agency financials: P&L, margin, spend, forecast
 
 Verified: 2026-12-10
 
@@ -6,41 +6,41 @@ Use for the monthly money view that the Managing Director and the
 board act on. Definitions and test lines come from the managing-director
 pack's agency-economics file (delivery margin test line 45 per cent,
 measured only; never sets or changes a price (4ch); target 55; net
-margin target 15, red below 8; utilisation 70 to 75).
+margin target 15, red below 8).
 Operations does not set prices or test lines: a price is the
-owner's fixed price (hours are a delivery plan and a burn
-measure only; they never set or discount a price), and Operations
+owner's fixed price (run spend is a delivery plan and a burn
+measure only; it never sets or discounts a price), and Operations
 measures against it, says early when a client or the agency crosses
 one, and prepares the decision. The Managing Director (the owner's
 seat) signs the numbers that leave the agency.
 
 ## What a senior owns
 
+We have no staff. The cost of work is agents, makers (picture, film,
+voice) and tools, plus supplier bills, counted from real spend.
+
 1. One monthly page that ties three things: money (fees, cost, margin),
-   hours (sold, logged, billed) and risk (concentration, cash,
-   renewals). Numbers first, then the decision needed.
+   runs (planned on the cost sheet, run, redone) and risk
+   (concentration, cash, renewals). Numbers first, then the decision.
 2. Margin per client, per service line and for the agency, with the
    method printed under every number.
-3. Realisation: how much of the work done was paid for.
+3. Spend against the sheet: what the work cost beside what was planned.
 4. A three-month forecast that is rebuilt every month and scored
    against what happened.
 5. The refusal to publish a margin that leaves out run costs,
-   supplier bills, or unbilled overrun.
+   supplier bills, or work run outside an order.
 
 ## Sources of numbers, and who gets them
 
 - Fees invoiced: accountant's books or invoice list; a person exports
   a CSV and the agent reads it.
-- Logged hours: Toggl or Harvest; API read ([tools](../tools.md)) or CSV.
-- Hours sold: signed `proposal` and `resource-confirmation`, read with
-  `artifact_read`. A delivery plan and a burn measure; price is the
-  owner's fixed price (4ml).
-- Estimate to check against: the Costing Analyst's cost sheet for
-  each package sold (see "Actual spend against the cost sheet").
-- Model spend: the run log (see
-  [cost control](../playbooks/cost-control.md)).
-- Payroll, rent, bank: accountant or owner supplies a monthly figure;
-  the agent never reads the bank.
+- Actual spend: the run log (see
+  [cost control](../playbooks/cost-control.md)) and the provider and
+  tool bills.
+- Planned spend: the Costing Analyst's cost sheet for each package
+  sold (see "Actual spend against the cost sheet").
+- Supplier bills and overhead bills: the accountant or owner supplies
+  them; the agent never reads the bank.
 - Unpaid invoices: accountant's ledger as a CSV from a person.
 
 The agent has no connector to accounting software in this product.
@@ -73,45 +73,41 @@ Operations never re-prices; it reports the gap with the method.
 
 - **Fees**: invoiced fees (no VAT is charged), excluding media paid
   through to platforms; show pass-through on its own line.
-- **Delivery cost**: the model, picture, film, voice and hosting use
-  logged to the client, plus its supplier bills. We have no staff.
+- **Delivery cost**: the actual spend on agents, makers and tools
+  logged to the client, plus its supplier bills.
 - **Delivery margin** = (fees - delivery cost) / fees. Gross margin per
   client uses the same formula [S81].
 - **Net margin** = (fees - delivery cost - allocated overhead) / fees
   [S81]. Overhead is allocated by share of fees, said so.
-- **Realisation** = fees / (logged billable hours x standard rate)
-  [S85]. It falls when work is done and not billed. Split it:
-  - *price realisation* = fees / (hours sold x standard rate): a
-    measure of price against hours (we give no discount, 4ch);
-  - *scope realisation* = hours sold / hours logged: the overrun.
-  Their product is realisation.
-- **Cost to serve**: delivery cost plus the share of account
-  management, operations and tool admin that the client uses. Name the
-  share rule (by hours or by fees).
-- **Loaded rate** per role: annual loaded cost / paid hours, set once a
-  year and when pay changes. Paid hours follow the UAE week and leave
-  [S32]; do not use 2,080 hours from a foreign template.
+- **Spend against the sheet** = actual spend on agents, makers and
+  tools / the cost sheet's figure for the same work [S85]. Above 1.00
+  the work cost more than planned; name the cause (retries, a rate, a
+  changed brief, work outside the order). We give no discount (4ch).
+- **Cost to serve**: delivery cost plus the share of shared tools and
+  hosting that the client uses. Name the share rule (by spend or by
+  fees).
+- **Rate card**: the unit price of each model, maker and tool, with the
+  date read; update it when a provider changes a price.
 
 ## Method, step by step
 
-1. **Close the month's inputs.** Fees, hours, model spend, supplier
-   invoices, tool bills, overhead. Done when each has a date and an
-   owner, and each gap is listed.
-2. **Compute per client.** Fees, delivery cost, delivery margin,
-   realisation split in two, overrun ratio (hours logged / hours sold).
-   Done when each client has one line and the method is printed.
+1. **Close the month's inputs.** Fees, run log, provider and tool
+   bills, supplier invoices, overhead. Done when each has a date and a
+   source, each bill agrees with the run log, and each gap is listed.
+2. **Compute per client.** Fees, delivery cost, delivery margin and
+   spend against the sheet. Done when each client has one line and the
+   method is printed.
 3. **Rank clients by margin** [S81]. Work both ends: the bottom (price,
-   scope, who delivers, or exit) and the top (what makes it work).
+   scope, maker choice, or exit) and the top (what makes it work).
    Done when each client under the test line has a cause: scope creep
    first (see
    [scope and new orders](../playbooks/scope-and-new-orders.md)),
-   then workflow waste, then a note to the owner that the price does not
+   then wasted runs, then a note to the owner that the price does not
    cover the work (only the owner sets prices, 4qy).
 4. **Roll up to the agency.** Fees, delivery margin, overhead, net
-   margin, revenue per head (humans only, AI agents counted apart),
-   utilisation by role against the 80 per cent knee in
-   [utilisation](utilisation-queues.md). Done when the agency lines
-   equal the sum of the client lines plus overhead.
+   margin, and spend against each provider's monthly cap, with the 80
+   per cent warning line. Done when the agency lines equal the sum of
+   the client lines plus overhead.
 5. **Concentration and cash.** Share of fees from the largest client
    and the largest three; invoices older than the payment term; days
    to collect. Done when any client above one fifth of fees, or any
@@ -132,12 +128,12 @@ Rebuild monthly; never edit last month's forecast, so the error shows.
   agency's own win rate by stage from the pipeline log, never a hoped
   rate. Show three lines: signed, signed plus likely, and signed with
   the largest client lost [judgment].
-- **Cost**: payroll as supplied; tool renewals in the next 90 days (see
-  [tool governance](../playbooks/tool-governance.md)); model spend at
-  its three-month trend; VAT and tax payments from the
-  [calendar](corporate-admin-calendar.md).
-- **Hours**: planned load by role against capacity, so a forecast
-  margin and a forecast overload are read together.
+- **Cost**: agent, maker and tool spend at its three-month trend;
+  supplier bills due; tool renewals in the next 90 days (see
+  [tool governance](../playbooks/tool-governance.md)); VAT and tax
+  payments from the [calendar](corporate-admin-calendar.md).
+- **Load**: planned runs against provider caps and the review queue, so
+  a forecast margin and a forecast overload are read together.
 - **Score**: forecast error = |actual - forecast| / actual, by line,
   each month. Two months above 15 per cent means the method is wrong
   and is fixed before the next forecast [judgment].
@@ -145,10 +141,10 @@ Rebuild monthly; never edit last month's forecast, so the error shows.
 ## The board page: six numbers
 
 Fees; delivery margin against test line; net margin against target;
-realisation (price and scope); utilisation by role; cash (aged
-receivables over term). Each shows this month, last month, three-month
-trend and a colour against the test line. Under it: the clients under the
-floor with cause and owner, the forecast with its scored error, and one
+spend against the sheet; spend against the cap; cash (aged receivables
+over term). Each shows this month, last month, three-month trend and a
+colour against the test line. Under it: the clients under the floor
+with cause and owner, the forecast with its scored error, and one
 decision with a recommendation. Never publish client figures outside
 the agency.
 
@@ -157,17 +153,15 @@ the agency.
 Illustrative numbers invented for this example; the client is a fixture,
 and the fees are not prices we sell.
 
-- Package fee F (no price is set yet, 5ca) for 120 hours sold.
-- Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
-  AED 214, no supplier bill.
-- Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
-- Delivery margin = (F - 19,874) / F. Had the work stayed at 120
-  hours: (F - 16,234) / F.
-- Overrun ratio 148 / 120 = 1.23. Scope realisation 81.1 per cent.
-  The 28 extra hours cost AED 3,640 of margin.
-- Read it: the price is right and the scope leaked. The fix is a new order for
-  work outside the 120 hours, not a price rise. The account
-  manager and Managing Director decide; operations brings the hours by
+- Package fee F (no price is set yet, 5ca). Cost sheet: AED 16,234 of
+  agent, maker and tool spend. No supplier bill.
+- Actual from the run log and bills: AED 19,874.
+- Delivery margin = (F - 19,874) / F. At the sheet: (F - 16,234) / F.
+- Spend against the sheet 19,874 / 16,234 = 1.22. The overrun cost AED
+  3,640 of margin.
+- Read it: the sheet was right and the scope leaked. The fix is a new
+  order for work outside the package, not a price rise. The account
+  manager and Managing Director decide; operations brings the runs by
   task from the log.
 
 ## Reconcile a requested margin, and answer for the bank
@@ -179,7 +173,7 @@ bridge is a reconciliation for the Managing Director, never the margin.
 | Step | AED | Points |
 |---|---|---|
 | Delivery margin as measured | 74,900 | 38.2 |
-| Add back an overrun (62 h x 130) | 8,060 | +4.1 |
+| Add back an overrun on one client | 8,060 | +4.1 |
 | Treat a supplier bill as pass-through | 7,000 | +3.6 |
 | Requested view (not a margin) | 89,960 | 45.9 |
 
@@ -198,15 +192,15 @@ and each one is checked against the books before it is sent.
 
 ## Checks before praise or alarm
 
-- **Under-run.** A client logged below hours sold (scope realisation
-  above 100 per cent: 102.9 and 112 in the example) is first a logging
-  question. Compare logged hours with tasks closed and output counts for
-  that client before calling it efficiency.
-- **Utilisation.** Logged hours over paid hours: 840 of 960 is 87.5 per
-  cent. Above the 80 per cent knee it is red, even with margin on target.
-  The gap to paid hours (120) is unlogged time: at the loaded rate 130
-  that is AED 15,600, and if all of it was client work the delivery
-  margin would be (74,900 - 15,600) / 196,000 = 30.3 per cent.
+- **Under-run.** A client whose spend is well under the sheet is first
+  a logging question. Compare the run log with the provider bills and
+  the outputs delivered before calling it efficiency.
+- **Cap.** AED 114,100 spent against a cap of AED 130,000 is 87.8 per
+  cent: red above 80, even with margin on target.
+- **Untraced spend.** Provider bills of AED 129,700 against 114,100 in
+  the run log leave AED 15,600 untraced; if all of it was client work
+  the delivery margin would be (74,900 - 15,600) / 196,000 = 30.3 per
+  cent.
 - **Concentration.** Largest client share of fees (80,000 / 196,000 =
   40.8 per cent) and top three (85.7). An invoice 33 days past term gets
   an owner: the account manager, with the Managing Director.
@@ -225,32 +219,31 @@ clause; see [service levels](../playbooks/client-service-levels.md).
 
 ## Worked month: four clients, forecast and error
 
-Standard rate 250, loaded rate 130, overhead 48,000. Delivery margin =
-(fees - logged x 130 - tools - supplier bills) / fees.
+Overhead 48,000. Delivery margin = (fees - actual spend - supplier
+bills) / fees. Actual is agents, makers and tools.
 
-| Client | Fees | Sold | Logged | Margin % | Scope real. % |
+| Client | Fees | Sheet | Actual | Supplier | Margin % |
 |---|---|---|---|---|---|
-| A | 80,000 | 320 | 330 | 34.4 | 97.0 |
-| B | 52,000 | 208 | 270 | 30.6 | 77.0 |
-| C | 36,000 | 144 | 140 | 47.5 | 102.9 |
-| D | 28,000 | 112 | 100 | 51.4 | 112.0 |
+| A | 80,000 | 44,200 | 45,500 | 7,000 | 34.4 |
+| B | 52,000 | 28,040 | 36,100 | 0 | 30.6 |
+| C | 36,000 | 19,420 | 18,900 | 0 | 47.5 |
+| D | 28,000 | 15,160 | 13,600 | 0 | 51.4 |
 
 Agency: fees 196,000, delivery cost 121,100, delivery margin 38.2 per
-cent, net 13.7 per cent after 48,000. Realisation 93.3 per cent: price
-100 (fees = 784 x 250) and scope 93.3 (784 sold / 840 logged). B is the
-leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
-cause is rounds or scope first; ask for last month's log before
-calling it one-off. A is under the test line even at hours sold (36.0 per
-cent): the supplier bills and tools were not in the fee, so a cost-sheet
+cent, net 13.7 per cent after 48,000. Spend against the sheet 114,100 /
+106,820 = 1.07. B is the leak: ratio 1.29, AED 8,060 over, 15.5 points
+of its margin; cause is rounds or scope first; ask for last month's log
+before calling it one-off. A is under the test line even at its sheet
+(36.0 per cent): the supplier bill was not in the fee, so a cost-sheet
 question to the Costing Analyst before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 
 Board page, six numbers each with last month, three-month trend and
 colour: fees 196,000; delivery margin 38.2 (red, test line 45, measured
 only; never sets or changes a price, 4ch); net 13.7 (amber, target 15,
-red below 8); realisation 93.3; utilisation 87.5 (red, above 80); cash,
-AED 40,000 invoice 33 days past due (owner: account manager and
-Managing Director). Where a number has no earlier
+red below 8); spend against the sheet 1.07; cap used 87.8 per cent
+(red, above 80); cash, AED 40,000 invoice 33 days past due (owner:
+account manager and Managing Director). Where a number has no earlier
 month (a first month, a new line), write "no history" in the last-month
 and trend cells: not a dash, not a zero, not the current figure.
 
@@ -273,7 +266,7 @@ cost-sheet review of A.
   is flattered [judgment].
 - Averaging hides a loser: always show the client list, not only the
   agency total.
-- Realisation read as billing rate: say which of the two splits moved.
+- A ratio read without its cause: say what moved it.
 - A forecast that only goes up: score it.
 - Fees in one currency and costs in another: model prices are in US
   dollars; convert at the month's rate and note it (see

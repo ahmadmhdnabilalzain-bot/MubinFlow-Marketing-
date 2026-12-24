@@ -988,3 +988,6 @@ also carry a mend above.
   cast voice, the social exam and the thin rubrics are mended. Each social
   case passed a right answer and caught a wrong one in the exam's scorer.
   A fresh reader found both planted faults.
+- Last mend: the pay, organisation and hiring pages are removed, the two
+  agency finance guides rewritten on agent, maker and tool spend, and a
+  settled-lines case guards against staff costing.

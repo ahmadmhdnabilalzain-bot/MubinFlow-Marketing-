@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e3ec38f1d",
+   "hash":"d8a30f8c43",
    "tags":[
-   "frameworks","playbook","agency","read","client","proposals",
-   "checklist","price"
+   "frameworks","playbook","agency","read","proposals","client","price",
+   "pricing"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
@@ -14,13 +14,13 @@
    [112,2,"Definition of done"],
    [120,2,"Acting alone"],
    [144,2,"Escalation"],
-   [155,2,"Router"],
-   [156,3,"Playbooks"],
-   [176,3,"Frameworks"],
-   [200,3,"Templates"],
-   [205,3,"Examples"],
-   [214,3,"Checklists"],
-   [226,3,"Reference"]
+   [154,2,"Router"],
+   [155,3,"Playbooks"],
+   [174,3,"Frameworks"],
+   [198,3,"Templates"],
+   [203,3,"Examples"],
+   [212,3,"Checklists"],
+   [222,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -47,9 +47,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"9316372833",
+   "hash":"157b57b8d9",
    "tags":[
-   "supports","tier","publisher","title","https","published","retrieved",
+   "supports","tier","https","published","publisher","retrieved","title",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -111,95 +111,92 @@
    [444,2,"S61"],
    [452,2,"S62"],
    [460,2,"S63"],
-   [469,2,"S64"],
-   [480,2,"S65"],
-   [489,2,"S67"],
-   [498,2,"S68"],
-   [507,2,"S70"],
-   [518,2,"S71"],
-   [527,2,"S72"],
-   [536,2,"S5800"],
-   [546,2,"S5801"],
-   [558,2,"S5802"],
-   [569,2,"S5803"],
-   [578,2,"S5804"],
-   [592,2,"S5805"],
-   [602,2,"S5806"],
-   [610,2,"S5807"],
-   [619,2,"S5808"],
-   [628,2,"S5809"],
-   [638,2,"S5810"],
-   [647,2,"S5811"],
-   [658,2,"S5812"],
-   [668,2,"S5813"],
-   [677,2,"S5814"],
-   [686,2,"S5815"],
-   [695,2,"S5816"],
-   [704,2,"S5817"],
-   [713,2,"S5818"],
-   [722,2,"S5819"],
-   [731,2,"S5820"],
-   [740,2,"S5822"],
-   [750,2,"S5823"],
-   [759,2,"S6700"],
-   [769,2,"S6701"],
-   [780,2,"S6702"],
-   [790,2,"S6703"],
-   [799,2,"S6712"],
-   [807,2,"S6713"],
-   [815,2,"S6714"],
-   [825,2,"S8805"],
-   [835,2,"S9412"],
-   [844,2,"S9414"],
-   [853,2,"S9415"],
-   [863,2,"S9416"],
-   [872,2,"S10300"],
-   [880,2,"S10301"],
-   [888,2,"S10302"],
-   [897,2,"S10303"],
-   [905,2,"S10304"],
-   [914,2,"S10305"],
-   [922,2,"S10306"],
-   [931,2,"S10307"],
-   [939,2,"S10308"],
-   [948,2,"S10309"],
-   [957,2,"S10310"],
-   [966,2,"S10311"],
-   [974,2,"S10312"],
-   [982,2,"S10313"],
-   [990,2,"S10314"],
-   [998,2,"S10315"],
-   [1006,2,"S10316"],
-   [1015,2,"S10317"],
-   [1023,2,"S10320"],
-   [1031,2,"S10321"],
-   [1039,2,"S10322"],
-   [1047,2,"S10340"],
-   [1055,2,"S10343"],
-   [1063,2,"S10346"],
-   [1071,2,"S10349"],
-   [1079,2,"S10360"],
-   [1087,2,"S10362"],
-   [1095,2,"S10364"],
-   [1103,2,"S10367"],
-   [1111,2,"S10369"],
-   [1119,2,"S10372"],
-   [1127,2,"S13600"],
-   [1135,2,"S13601"],
-   [1143,2,"S13611"],
-   [1152,2,"S15500"],
-   [1161,2,"S15501"],
-   [1170,2,"S15502"],
-   [1179,2,"S15503"],
-   [1188,2,"S15504"],
-   [1196,2,"S30600"],
-   [1208,2,"S30601"],
-   [1220,2,"S30603"],
-   [1229,2,"S30605"],
-   [1238,2,"S30606"],
-   [1250,2,"S30608"],
-   [1260,2,"S30609"],
-   [1269,2,"S30607"]
+   [469,2,"S68"],
+   [478,2,"S70"],
+   [489,2,"S71"],
+   [498,2,"S72"],
+   [507,2,"S5800"],
+   [517,2,"S5801"],
+   [529,2,"S5802"],
+   [540,2,"S5803"],
+   [549,2,"S5804"],
+   [563,2,"S5805"],
+   [573,2,"S5806"],
+   [581,2,"S5807"],
+   [590,2,"S5808"],
+   [599,2,"S5809"],
+   [609,2,"S5810"],
+   [618,2,"S5811"],
+   [629,2,"S5812"],
+   [639,2,"S5813"],
+   [648,2,"S5814"],
+   [657,2,"S5815"],
+   [666,2,"S5816"],
+   [675,2,"S5817"],
+   [684,2,"S5818"],
+   [693,2,"S5819"],
+   [702,2,"S5820"],
+   [711,2,"S5822"],
+   [721,2,"S5823"],
+   [730,2,"S6700"],
+   [740,2,"S6701"],
+   [751,2,"S6702"],
+   [761,2,"S6703"],
+   [770,2,"S6712"],
+   [778,2,"S6713"],
+   [786,2,"S6714"],
+   [796,2,"S8805"],
+   [806,2,"S9412"],
+   [815,2,"S9414"],
+   [824,2,"S9415"],
+   [834,2,"S9416"],
+   [843,2,"S10300"],
+   [851,2,"S10301"],
+   [859,2,"S10302"],
+   [868,2,"S10303"],
+   [876,2,"S10304"],
+   [885,2,"S10305"],
+   [893,2,"S10306"],
+   [902,2,"S10307"],
+   [910,2,"S10308"],
+   [919,2,"S10309"],
+   [928,2,"S10310"],
+   [937,2,"S10311"],
+   [945,2,"S10312"],
+   [953,2,"S10313"],
+   [961,2,"S10314"],
+   [969,2,"S10315"],
+   [977,2,"S10316"],
+   [986,2,"S10317"],
+   [994,2,"S10320"],
+   [1002,2,"S10321"],
+   [1010,2,"S10322"],
+   [1018,2,"S10340"],
+   [1026,2,"S10343"],
+   [1034,2,"S10346"],
+   [1042,2,"S10349"],
+   [1050,2,"S10360"],
+   [1058,2,"S10362"],
+   [1066,2,"S10364"],
+   [1074,2,"S10367"],
+   [1082,2,"S10369"],
+   [1090,2,"S10372"],
+   [1098,2,"S13600"],
+   [1106,2,"S13601"],
+   [1114,2,"S13611"],
+   [1123,2,"S15500"],
+   [1132,2,"S15501"],
+   [1141,2,"S15502"],
+   [1150,2,"S15503"],
+   [1159,2,"S15504"],
+   [1167,2,"S30600"],
+   [1179,2,"S30601"],
+   [1191,2,"S30603"],
+   [1200,2,"S30605"],
+   [1209,2,"S30606"],
+   [1221,2,"S30608"],
+   [1231,2,"S30609"],
+   [1240,2,"S30607"]
   ]},
   {"file":
    "tools.md",
@@ -341,18 +338,6 @@
    [71,2,"Risk"],
    [79,2,"Client"],
    [85,2,"Record"]
-  ]},
-  {"file":
-   "uae-hiring-and-exit-steps.md",
-   "hash":"7414d71357",
-   "tags":[
-   "notice","contract","working","wage","years","days","permit","person"
-  ],"sections":[
-   [1,1,"Checklist: UAE hiring and exit steps for the person who…"],
-   [13,2,"Before the offer"],
-   [33,2,"Visa, permit and onboarding (person does each)"],
-   [54,2,"Exit"],
-   [74,2,"Check before you send it on"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -473,24 +458,23 @@
  {"dir":"frameworks","files":[
   {"file":
    "agency-economics.md",
-   "hash":"d96fdbd3bf",
+   "hash":"70e130e902",
    "tags":[
-   "margin","cost","agency","revenue","targets","price","profit",
-   "delivery"
+   "cost","margin","agency","delivery","profit","price","target","work"
   ],"sections":[
    [1,1,"Agency economics"],
-   [10,2,"Definitions the agency uses"],
-   [22,2,"What the sources say, and for whom"],
-   [44,2,"Test lines and targets for this agency"],
-   [62,2,"Client concentration"],
-   [77,2,"Concentration after a win"],
-   [101,2,"Raw basis, corrected basis"],
-   [115,2,"Targets, savings and a lost source"],
-   [156,2,"Cash cost of longer terms"],
-   [170,2,"When terms or data change a memo"],
-   [176,2,"Worked mini-example"],
-   [183,2,"Test the sheet, not the price"],
-   [189,2,"Failure modes"]
+   [11,2,"Definitions the agency uses"],
+   [23,2,"What the sources say, and for whom"],
+   [36,2,"Test lines and targets for this agency"],
+   [49,2,"Client concentration"],
+   [64,2,"Concentration after a win"],
+   [88,2,"Raw basis, corrected basis"],
+   [102,2,"Targets, savings and a lost source"],
+   [144,2,"Cash cost of longer terms"],
+   [158,2,"When terms or data change a memo"],
+   [164,2,"Worked mini-example"],
+   [171,2,"Test the sheet, not the price"],
+   [177,2,"Failure modes"]
   ]},
   {"file":
    "ai-agency-pricing.md",
@@ -511,20 +495,21 @@
   ]},
   {"file":
    "ai-operated-agency.md",
-   "hash":"0067228c87",
+   "hash":"1060772c54",
    "tags":[
-   "clients","levels","data","release","approval","accountability",
-   "agents","check"
+   "clients","levels","data","release","approval","checks",
+   "accountability","agents"
   ],"sections":[
    [1,1,"Running an agency of AI agents"],
    [10,2,"Principles"],
-   [22,2,"When the client wants a person to read every item"],
-   [34,2,"Release levels"],
-   [58,2,"What to tell the client"],
-   [67,2,"Labelling AI content"],
-   [78,2,"Personal data"],
-   [89,2,"Accountability for errors"],
-   [98,2,"Failure modes"]
+   [22,2,"Seats"],
+   [29,2,"When the client wants a person to read every item"],
+   [41,2,"Release levels"],
+   [65,2,"What to tell the client"],
+   [74,2,"Labelling AI content"],
+   [85,2,"Personal data"],
+   [96,2,"Accountability for errors"],
+   [105,2,"Failure modes"]
   ]},
   {"file":
    "anti-bribery-and-intermediaries.md",
@@ -545,7 +530,7 @@
   ]},
   {"file":
    "arabic-and-uae-leadership.md",
-   "hash":"7910e637b3",
+   "hash":"20c9d3e9f9",
    "tags":[
    "arabic","attested-usage","check","work","english","meetings","client",
    "client's"
@@ -553,10 +538,10 @@
    [1,1,"Leading in Arabic in the UAE"],
    [13,2,"What a senior does and refuses"],
    [26,2,"Steps"],
-   [61,2,"A formal Arabic letter to a senior executive"],
-   [89,2,"Review of tone for Arabic-speaking audiences"],
-   [98,2,"Failure modes"],
-   [105,2,"Worked example"]
+   [60,2,"A formal Arabic letter to a senior executive"],
+   [88,2,"Review of tone for Arabic-speaking audiences"],
+   [97,2,"Failure modes"],
+   [104,2,"Worked example"]
   ]},
   {"file":
    "client-ai-policy-template.md",
@@ -898,7 +883,7 @@
   ]},
   {"file":
    "risk-register.md",
-   "hash":"dca20cc220",
+   "hash":"f0c124ce4a",
    "tags":[
    "indicator","client","response","monthly","account","above","class",
    "review"
@@ -906,14 +891,14 @@
    [1,1,"Risk register"],
    [7,2,"How to run it"],
    [16,2,"Class 1: legal and compliance"],
-   [36,2,"Class 2: platform account risk"],
-   [47,2,"Class 3: client dependency"],
-   [57,2,"Class 4: data incidents"],
-   [66,2,"Class 5: AI and operations"],
-   [76,2,"Worked mini-example"],
-   [84,2,"Failure modes"],
-   [94,2,"Choosing"],
-   [112,2,"Traps"]
+   [37,2,"Class 2: platform account risk"],
+   [48,2,"Class 3: client dependency"],
+   [58,2,"Class 4: data incidents"],
+   [67,2,"Class 5: AI and operations"],
+   [77,2,"Worked mini-example"],
+   [85,2,"Failure modes"],
+   [95,2,"Choosing"],
+   [113,2,"Traps"]
   ]},
   {"file":
    "sector-choice-and-advice.md",
@@ -1138,7 +1123,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e8c8592adb",
+   "hash":"7bb2370d78",
    "tags":[
    "culture","scenario","testing","agency","files","planning","script",
    "strategy"
@@ -1152,21 +1137,6 @@
    "month","cost","model","clients","fixed","floor","never","percent"
   ],"sections":[
    [1,1,"Example: scenario stress for Al Reem Creative"]
-  ]},
-  {"file":
-   "pay-and-incentives.md",
-   "hash":"2b8de5ba23",
-   "tags":[
-   "bands","bonus","role","person","cost","level","market","offer"
-  ],"sections":[
-   [1,1,"Pay bands, bonus design and the review cycle"],
-   [14,2,"Rule"],
-   [23,2,"Building a band"],
-   [41,2,"Placing a person"],
-   [49,2,"Bonus design"],
-   [65,2,"Review cycle"],
-   [75,2,"Traps"],
-   [83,2,"Choosing"]
   ]},
   {"file":
    "rival-watch.md",
@@ -1185,17 +1155,17 @@
   ]},
   {"file":
    "scenarios.md",
-   "hash":"4cb1beb3ef",
+   "hash":"153c47b451",
    "tags":[
    "cases","model","months","agency","cash","cost","trigger","client"
   ],"sections":[
    [1,1,"Scenario planning and stress tests for the agency"],
    [12,2,"Rule"],
    [20,2,"The standard cases"],
-   [36,2,"Method (a half day)"],
-   [57,2,"Reading results"],
-   [68,2,"Traps"],
-   [77,2,"Choosing"]
+   [35,2,"Method (a half day)"],
+   [56,2,"Reading results"],
+   [67,2,"Traps"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "strategy-test.md",
@@ -1453,23 +1423,6 @@
    [71,2,"Output"]
   ]},
   {"file":
-   "org-design-and-succession.md",
-   "hash":"34f71309ea",
-   "tags":[
-   "role","covers","client","bands","work","done","manager","senior"
-  ],"sections":[
-   [1,1,"Playbook: design the organisation, bands and succession"],
-   [13,2,"What a senior does and refuses"],
-   [23,2,"Steps: structure"],
-   [49,2,"Steps: salary bands"],
-   [66,2,"Steps: hiring decision"],
-   [83,2,"Steps: succession and key-person cover"],
-   [98,2,"Exits"],
-   [106,2,"Failure modes"],
-   [113,2,"Worked example: Sahaab and the Arabic-check risk"],
-   [122,2,"Output"]
-  ]},
-  {"file":
    "partnerships-and-representation.md",
    "hash":"f6c84fc273",
    "tags":[
@@ -1560,19 +1513,20 @@
   ]},
   {"file":
    "resources-and-capacity.md",
-   "hash":"740bf93000",
+   "hash":"965dfd4acd",
    "tags":[
-   "capacity","hours","months","role","freelancer","plan","proposal",
-   "check"
+   "capacity","hours","months","role","check","freelancer","plan",
+   "proposal"
   ],"sections":[
    [1,1,"Playbook: decide resources and capacity with operations"],
    [11,2,"Steps"],
    [35,2,"Decision points"],
-   [46,2,"Capacity facts to keep"],
-   [54,2,"Quality gate"],
-   [59,2,"Output"],
-   [65,2,"Failure modes"],
-   [73,2,"Effort"]
+   [46,2,"When one seat is the only reader"],
+   [54,2,"Capacity facts to keep"],
+   [62,2,"Quality gate"],
+   [67,2,"Output"],
+   [73,2,"Failure modes"],
+   [81,2,"Effort"]
   ]},
   {"file":
    "rooms-and-representation.md",

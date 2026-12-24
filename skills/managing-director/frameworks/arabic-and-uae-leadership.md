@@ -33,9 +33,8 @@ is outside its scope and goes to the Account Manager.
    (`../../gulf-reader/frameworks/attested-usage.md`) on every Arabic piece; no
    step waits for a native reader: use the `arabic-check` package (OCR
    read-back, shaping check) and the three-reader panel (4er). The
-   client releases. [judgment] Keep
-   a cover (a freelancer) ([org
-   design](../playbooks/org-design-and-succession.md)).
+   client releases. [judgment] Keep a
+   second automated reader as cover.
 3. **Write leadership messages in both languages** when a client
    executive or partner expects Arabic: a greeting, thanks, the ask,
    the date. Run the gulf-reader's attested-usage check

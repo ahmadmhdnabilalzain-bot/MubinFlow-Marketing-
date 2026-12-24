@@ -22,8 +22,9 @@ owner, an indicator, a trigger and a response.
   hours. Rules are in [compliance](../../compliance/SKILL.md).
 - Licensing: the agency's trade licence and any media-related permit
   match the activity; confirm in [UAE angle](../uae.md).
-- Contract gaps: work without a signed contract. Trigger: any billable
-  hour before signature on a new client. Response: hold the start until signed.
+- Contract gaps: work without a signed contract. Trigger: any run on
+  the work before signature on a new client. Response: hold the start until
+  signed.
 - Bribery and related-party payments: a request to pay a fee, commission
   or gift to a person or company linked to a buyer. Indicator: any such
   request. Trigger: one. Response: refuse, write the four-line record the

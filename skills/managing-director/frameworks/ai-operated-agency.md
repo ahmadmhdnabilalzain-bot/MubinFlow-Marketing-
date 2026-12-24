@@ -19,6 +19,13 @@ responsibility.
 4. Log every approval; an item without an approval record does not
    count as approved.
 
+## Seats
+
+Each seat has a card that fits one page: purpose in one sentence, three
+to five outcomes with numbers, decision limits, the automated reader
+that checks the work and who covers it. No output reaches a client
+without a named accountable owner and a release level.
+
 ## When the client wants a person to read every item
 
 Asked for "a person on your team to check it" and we have none: do not

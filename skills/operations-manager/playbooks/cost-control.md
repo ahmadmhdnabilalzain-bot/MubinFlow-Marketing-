@@ -42,7 +42,7 @@ the agency.
 6. Report: total, per client, per category, trend, three actions
    with expected saving and risk.
 
-Agency-level margin, realisation and the forecast:
+Agency-level margin, spend against sheet and the forecast:
 [agency financials](../frameworks/agency-financials.md). Scope leaks:
 [scope and new orders](scope-and-new-orders.md). Cost per
 approved piece and WhatsApp message cost:

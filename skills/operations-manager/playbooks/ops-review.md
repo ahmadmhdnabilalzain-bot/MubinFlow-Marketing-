@@ -30,7 +30,7 @@ signed off by the Managing Director.
    declines. Done when the top two causes are named.
 6. Read cost: model, tool and supplier spend per client against the
    package. Done when each client has a margin line, or the gap in
-   data is named. Add realisation, the hours-sold ratio, service-level
+   data is named. Add spend against the cost sheet, service-level
    attainment and the forecast score (see
    [agency financials](../frameworks/agency-financials.md) and
    [client service levels](client-service-levels.md)).

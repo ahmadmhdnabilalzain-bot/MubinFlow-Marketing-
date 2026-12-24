@@ -1,23 +1,19 @@
-# Labour law and corporate-administration dates: where they live
+# Corporate-administration dates: where they live
 
 Verified: 2026-12-14
 
-Use when any agent is asked about probation, notice, end-of-service
-gratuity, wages protection, unemployment insurance, Emiratisation, visa
-and licence renewals, or the agency's own VAT, corporate tax and
-licence dates. These are the agency's own obligations, not a client's
-marketing rules, and they belong to one maintained text so two packs do
-not drift apart.
+Use when an agent is asked about the agency's own VAT, corporate tax,
+licence or renewal dates. We have no staff and hire nobody, so no
+hiring, pay or exit rules are held here. These dates are the agency's
+own obligations, not a client's marketing rules, and they belong to one
+maintained text so two packs do not drift apart.
 
 ## Where the text is
 
-- The people rules are in the managing director's checklist,
-  `skills/managing-director/checklists/uae-hiring-and-exit-steps.md`
-  (advice for a client; we hire nobody): probation, notice, gratuity,
-  wages and visas. The agency's own dates are in the operations pack,
+- The agency's own dates are in the operations pack,
   `skills/operations-manager/uae.md`. A link out of this pack fails the
-  pack check, so these are paths. Do not copy them here.
-- The owner's licences, visas and corporate renewals use the same text.
+  pack check, so this is a path. Do not copy them here.
+- The owner's licences and corporate renewals use the same text.
 
 ## What a marketing agent may and may not do with it
 

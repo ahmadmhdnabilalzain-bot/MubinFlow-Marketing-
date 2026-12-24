@@ -174,7 +174,7 @@ read client assurance.
 - [Retention schedule](playbooks/retention-schedule.md): read to set how
   long client data and files are kept and who removes them.
 - [Agency financials](frameworks/agency-financials.md): read for margin,
-  realisation, forecast and the board page.
+  spend against sheet, forecast and the board page.
 - [Admin calendar](frameworks/corporate-admin-calendar.md): read for
   VAT, corporate tax and licence dates.
 - [Flow metrics](frameworks/flow-metrics.md): read to compute lead time, yield.

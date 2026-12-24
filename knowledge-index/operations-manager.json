@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4242cce88e",
+   "hash":"929693dea1",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -333,16 +333,16 @@
   ]},
   {"file":
    "change-price-sharjah.md",
-   "hash":"342c38aba0",
+   "hash":"16ca8a4ed5",
    "tags":[
-   "cost","price","hours","scope","orders","owner's","client","posts"
+   "cost","runs","price","scope","orders","owner's","client","posts"
   ],"sections":[
-   [1,1,"Worked example: the price of the out-of-scope hours (Sh…"],
-   [13,2,"Step 1. Label every hour against the signed scope"],
-   [24,2,"Step 2. Cost sheet and the owner's price"],
-   [31,2,"Step 3. Over-volume hours, costed the same way"],
-   [37,2,"The script's output"],
-   [49,2,"What goes to the account manager"]
+   [1,1,"Worked example: the cost of the out-of-scope runs (Shar…"],
+   [14,2,"Step 1. Label every run against the signed scope"],
+   [25,2,"Step 2. Cost sheet and the owner's price"],
+   [32,2,"Step 3. Over-volume runs, costed the same way"],
+   [38,2,"The script's output"],
+   [50,2,"What goes to the account manager"]
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
@@ -543,25 +543,25 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"3de1434b38",
+   "hash":"c66948c560",
    "tags":[
-   "margin","cost","client","fees","hours","monthly","delivery","cent"
+   "cost","margin","client","fees","spend","monthly","against","delivery"
   ],"sections":[
-   [1,1,"Agency financials: P&L, margin, realisation, forecast"],
+   [1,1,"Agency financials: P&L, margin, spend, forecast"],
    [17,2,"What a senior owns"],
-   [30,2,"Sources of numbers, and who gets them"],
+   [33,2,"Sources of numbers, and who gets them"],
    [54,2,"Actual spend against the cost sheet"],
    [72,2,"Definitions the page prints"],
-   [95,2,"Method, step by step"],
-   [126,2,"The forecast"],
-   [145,2,"The board page: six numbers"],
-   [155,2,"Worked example (Rimal Roastery content package, Novembe…"],
-   [173,2,"Reconcile a requested margin, and answer for the bank"],
-   [199,2,"Checks before praise or alarm"],
-   [218,2,"Pricing a remedy clause from the service log"],
-   [226,2,"Worked month: four clients, forecast and error"],
-   [269,2,"Failure modes and how to catch them"],
-   [282,2,"Related"]
+   [92,2,"Method, step by step"],
+   [122,2,"The forecast"],
+   [141,2,"The board page: six numbers"],
+   [151,2,"Worked example (Rimal Roastery content package, Novembe…"],
+   [167,2,"Reconcile a requested margin, and answer for the bank"],
+   [193,2,"Checks before praise or alarm"],
+   [212,2,"Pricing a remedy clause from the service log"],
+   [220,2,"Worked month: four clients, forecast and error"],
+   [262,2,"Failure modes and how to catch them"],
+   [275,2,"Related"]
   ]},
   {"file":
    "ai-agent-operations.md",
@@ -1170,7 +1170,7 @@
   ]},
   {"file":
    "cost-control.md",
-   "hash":"708a4fd20d",
+   "hash":"c27c44a9cb",
    "tags":[
    "client","cost","model","spend","monthly","tool","cent","margin"
   ],"sections":[
@@ -1238,7 +1238,7 @@
   ]},
   {"file":
    "ops-review.md",
-   "hash":"fce01866f9",
+   "hash":"632bd59031",
    "tags":[
    "metrics","done","line","client","review","changes","frameworks",
    "item"

@@ -696,3 +696,33 @@ Line numbers are those of the text as read.
 - skills/managing-director/library/g12/client-profitability.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/library/l5/index.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/library/l5/scenarios.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/arabic-and-uae-leadership.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/agency-economics.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/ai-operated-agency.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/risk-register.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/playbooks/resources-and-capacity.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/sources.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

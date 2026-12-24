@@ -4,7 +4,7 @@ skills/logo-designer/templates/logo-routes.md	53	e0972e9e5895	-	0	Present five t
 skills/logo-designer/templates/review-logo-test-sheet.md	48	24c58e6bab15	-	0	Record what each mark test sheet showed and the repair.
 skills/logo-designer/tools.md	107	34083597840b	-	0	Pick and use the kit, vector tools and readers correctly.
 skills/logo-designer/uae.md	98	679a24e4a1b5	00dbeced0960	1	Apply UAE scripts, signage, symbols and season rules to logos.
-skills/managing-director/SKILL.md	248	57f48b24ad9f	6ddbb6f9f990	2	route managing-director tasks, sign-offs, limits and escalations
+skills/managing-director/SKILL.md	248	57f48b24ad9f	25c25d0d3d0b	3	route managing-director tasks, sign-offs, limits and escalations
 skills/managing-director/checklists/monthly-review-checks.md	26	077295203d59	-	0	Check the monthly scorecard before it is issued.
 skills/managing-director/checklists/msa-review.md	74	0b2470a60264	-	0	Check an MSA or SOW item by item before signing.
 skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7c	77b31fc81989	1	Check a plan fits the business and field work is right.
@@ -22,11 +22,11 @@ skills/managing-director/examples/positioning-and-catalogue-case.md	69	a7ef34fbe
 skills/managing-director/examples/proposal-tharwa-advisory.md	131	880ad5c6794e	918a20a2c6fc	3	Show a finished fixed-fee proposal with terms and open items.
 skills/managing-director/examples/scorecard-example.md	106	cb3c81432b4b	7b9b638de6d0	1	produce the monthly agency scorecard with red lines and actions
 skills/managing-director/examples/tender-response-bahar.md	57	f2266f6acc71	0f1db94bb860	3	Show pricing, float and concentration tests deciding a tender bid.
-skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	ecb1a1fbeb31	0	Read margin, concentration, late payers and savings without moving price.
+skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	6908f816324b	1	Read margin, concentration, late payers and savings without moving price.
 skills/managing-director/frameworks/ai-agency-pricing.md	223	316d05fe9f3c	ec687d38ebe5	3	Treat agent-run packages at held prices and check cost to serve.
-skills/managing-director/frameworks/ai-operated-agency.md	109	bee9904bcbea	0f11cc82199a	2	Set release levels, disclosure and error accountability for agent work.
+skills/managing-director/frameworks/ai-operated-agency.md	109	bee9904bcbea	bdeae8711692	3	Set release levels, disclosure and error accountability for agent work.
 skills/managing-director/frameworks/anti-bribery-and-intermediaries.md	94	64f36c134c75	-	0	Refuse third-party payments around contracts and record the request.
-skills/managing-director/frameworks/arabic-and-uae-leadership.md	114	6c452bbbd1ab	bf0407215738	6	Lead bilingual UAE client work and formal Arabic letters.
+skills/managing-director/frameworks/arabic-and-uae-leadership.md	114	6c452bbbd1ab	9c262d4f3635	7	Lead bilingual UAE client work and formal Arabic letters.
 skills/managing-director/frameworks/client-ai-policy-template.md	93	eab3be9303f1	4687e8f309d8	1	Send a client a one-page annex on AI use.
 skills/managing-director/frameworks/client-honesty.md	134	01baa1509f3e	8effdbbdeb12	3	Report results and claims truthfully, request first, then advice.
 skills/managing-director/frameworks/collections-and-disputes.md	139	def0bc92ee64	47326478d1fc	1	Chase late invoices on a dated ladder and settle disputes.
@@ -48,7 +48,7 @@ skills/managing-director/frameworks/pricing-under-pressure.md	158	36e8487e173a	2
 skills/managing-director/frameworks/procurement-and-spec-work.md	134	d3992d5848e1	0a1c81f51825	4	Answer supplier packs, buyer terms and free-work requests.
 skills/managing-director/frameworks/proposal-and-sow-anatomy.md	209	0b781e5fb7f8	0775c144febe	4	Write proposals and SOWs with counted scope and fall-backs.
 skills/managing-director/frameworks/quality-governance.md	132	e0214153f2c1	-	0	Apply sign-off gates and decide approve, change or return.
-skills/managing-director/frameworks/risk-register.md	122	956bce558430	fdea7becf20c	4	Keep owned, scored risks with triggers and responses.
+skills/managing-director/frameworks/risk-register.md	122	956bce558430	278e4b6f3296	5	Keep owned, scored risks with triggers and responses.
 skills/managing-director/frameworks/sector-choice-and-advice.md	108	e49214c817eb	3af819e0fe1a	3	Choose sectors and advise regulated and luxury clients.
 skills/managing-director/frameworks/senior-method.md	101	eb70cdf84d6e	2d68bc16c398	4	End a deciding answer with owner, date and recovery steps.
 skills/managing-director/frameworks/synthetic-media-and-awards.md	83	7bfe0eed65b1	-	0	Gate cloned voices, AI customers, claims and award entries.
@@ -67,11 +67,11 @@ skills/managing-director/library/g12/valuation-and-exit.md	76	73f1512a04c5	-	0	J
 skills/managing-director/library/l5/agency-brand.md	90	813309b8a935	12da63907965	2	Build the agency's own site, cases and authority honestly.
 skills/managing-director/library/l5/annual-plan.md	82	a44be346e008	0829e563eb7e	2	Turn the year's strategy into numbers, gates and rhythm.
 skills/managing-director/library/l5/culture.md	101	759def7fe10b	1efd029aa16d	3	Set behaviours, review habits and internal communication rules.
-skills/managing-director/library/l5/index.md	16	2e370572fbd9	-	0	List the strategy, people and culture library files.
+skills/managing-director/library/l5/index.md	16	2e370572fbd9	6ff9e6a790ed	1	List the strategy, people and culture library files.
 skills/managing-director/library/l5/l5-example-scenarios.md	46	7f889c78295c	9027511e69a8	3	Show a cash stress test and its agreed actions.
 skills/managing-director/library/l5/pay-and-incentives.md	91	af62d3e6e0ce	f7953954d15e	1	Design salary bands, bonus pools and reviews.
 skills/managing-director/library/l5/rival-watch.md	92	43da66778e3b	-	0	Read rivals' public material each quarter and decide once.
-skills/managing-director/library/l5/scenarios.md	87	1949d656400f	07f869800edc	2	Stress test cash against downside cases with triggers.
+skills/managing-director/library/l5/scenarios.md	87	1949d656400f	27fc4bc96313	3	Stress test cash against downside cases with triggers.
 skills/managing-director/library/l5/strategy-test.md	90	735d27aa100b	aee7a95c8fb9	1	Score the agency strategy and choose build, partner or buy.
 skills/managing-director/library/m4/accounting-erp.md	89	785a5ac47d34	-	0	Weigh ERPNext and Odoo Community for agency books.
 skills/managing-director/library/m4/crm-open-source.md	77	c27a7f1fd4c3	-	0	Weigh three open-source CRMs for the agency.
@@ -95,12 +95,12 @@ skills/managing-director/playbooks/portfolio-management.md	114	57086a4bfb16	-	0	
 skills/managing-director/playbooks/positioning-and-catalogue.md	96	1e8620bec5b4	8189e7be81a0	2	Choose a position and prune the service catalogue.
 skills/managing-director/playbooks/pricing-and-packaging.md	210	e9e4e7951355	d4ffd77b0fb6	10	Present packages at told prices and hold the rest.
 skills/managing-director/playbooks/process-and-tooling.md	105	29c08039c3bd	a4c98fdcea33	1	Fix a slow workflow and adopt tools carefully.
-skills/managing-director/playbooks/resources-and-capacity.md	75	9a5b28a2eb84	6699c58ba1a2	1	Find the capacity limit and choose the cheapest fix.
+skills/managing-director/playbooks/resources-and-capacity.md	75	9a5b28a2eb84	9bb3e5917905	2	Find the capacity limit and choose the cheapest fix.
 skills/managing-director/playbooks/rooms-and-representation.md	106	95bca8f85dd9	a4d3a849ead6	10	Prepare a client's team for a room in writing.
 skills/managing-director/playbooks/strategy-approval.md	111	40d179df2721	-	0	Run gates and approve a major client strategy.
 skills/managing-director/playbooks/tender-response.md	143	e1623b1d93f4	c6da5ce5f5c0	7	Read tender rules, price once and answer in writing.
 skills/managing-director/playbooks/win-new-business.md	108	2a33f8134958	-	5	Qualify, intake, propose and close a new enquiry.
-skills/managing-director/sources.md	1278	d0a5d1d4382f	-	0	Look up the source behind any cited identifier.
+skills/managing-director/sources.md	1278	d0a5d1d4382f	7177304f2409	1	Look up the source behind any cited identifier.
 skills/managing-director/templates/agency-scorecard.md	83	0d2c2953a620	-	0	Fill the monthly agency scorecard artifact.
 skills/managing-director/templates/proposal-draft.md	56	2217ba1779ed	07714607d17c	1	Write a scope-only proposal draft without money.
 skills/managing-director/templates/proposal.md	118	b39034389adb	2eb128d97c41	3	Write the costed proposal the client signs.

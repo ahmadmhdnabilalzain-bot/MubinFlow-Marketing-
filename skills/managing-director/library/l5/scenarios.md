@@ -28,8 +28,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
 5. A platform change that cuts a service's value (a channel's
    reach drops, an ad format closes). Use the platform's own notice
    as the trigger.
-6. A key person leaves
-   ([org design](../../playbooks/org-design-and-succession.md)).
+6. A model or maker we rely on is withdrawn.
 7. A regulatory change that adds cost (read the official UAE
    source of the day; the agency's adviser confirms).
 
@@ -46,7 +45,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
    and costs, not tax, VAT or media pass-through: put those in the
    [13-week cash model](../g12/cash-model.md) when a case is serious.
 5. For each case below the floor: one response with a date. For
-   example: "if client A gives notice, freeze the two open hires the
+   example: "if client A gives notice, stop new tool spend the
    same day, ask three others for early renewal, draw on an
    overdraft the owner has opened" [judgment].
 6. Decide the early warning: a monthly line in the
@@ -76,7 +75,7 @@ See [the example](l5-example-scenarios.md).
 
 ## Choosing
 
-Fits: concentration risk, funding or hiring choices, bank or investor
+Fits: concentration risk, funding choices, bank or investor
 questions. Does not fit: choosing a niche (use the
 [strategy test](strategy-test.md)); a live crisis (use the
 [risk register](../../frameworks/risk-register.md) and continuity

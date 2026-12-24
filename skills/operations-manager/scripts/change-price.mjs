@@ -25,7 +25,7 @@ export function price(o) {
 
 export function report(p) {
   return [
-    `in scope: ${p.inScopeHours} h, not priced`,
+    `in scope: ${p.inScopeHours} runs, not priced`,
     `out of scope: cost AED ${p.outCost}`,
     `over volume: cost AED ${p.overCost}`,
     `total: cost AED ${p.totalCost}, owner's price AED ${p.totalPrice},`

@@ -320,3 +320,9 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
 - skills/project-manager/playbooks/supplier-booking.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/project-manager/library/m4/time-tracking-kimai.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
