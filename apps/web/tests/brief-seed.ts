@@ -29,7 +29,8 @@ const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 export const people = { reviewer: (async () => ({ enough: true,
   gaps: [] })) as MarketingIntakeReviewer,
 agent: (async () => ({ say: `Send this? ${READ}`, ready: true,
-  floor: FLOOR, needs: NEEDS, positioning: POSITIONING, brief: [{ heading: "Vision", text:
+  floor: FLOOR, needs: NEEDS,
+  positioning: POSITIONING, brief: [{ heading: "Vision", text:
   "The most loved "
     + "bakery in the Emirates, online and in every home." }],
   brandSource: { kind: "none" },
