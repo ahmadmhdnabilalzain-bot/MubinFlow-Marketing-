@@ -78,7 +78,7 @@ ask the strategist and name no listening figure that you were not given.
    for the talent. In Arabic, write numbers in words and fully vowel the
    names and any ambiguous word; the rest of the script stays plain
    ([Arabic craft](../frameworks/arabic-craft.md)).
-8. **Write the Arabic and the English separately** from the same beats.
+8. **Write each chosen language (5bf) separately** from the same beats.
    Same idea, same offer, same dates, same action; different scene
    lines. Run them as two spots on two stations, not as one bilingual
    spot, unless the brand itself speaks both languages and the station
@@ -262,7 +262,7 @@ for the station list and cut-off dates before promising a flight.
 
 One voice, one idea, one action. Brand at least twice in :30. The first
 two seconds carry no essential fact. The action can be done once heard.
-Both languages timed aloud with a second spare. Every claim logged and
+Each chosen language timed aloud with a second spare. Every claim logged and
 every date sayable. The :15 is its own cut. The legal line fits or the
 claim leaves radio.
 
@@ -290,8 +290,8 @@ and daypart but thin frequency is a plan problem, not a copy problem
 how a response is attributed to a radio flight). Then check the action:
 if listeners searched the brand name and the handle differs from the
 spoken one, the call to action was misheard. Then the first seconds:
-play the spot over a phone speaker to someone who has not seen the
-brief and ask what it was for. A pass is four listeners of five who name
+have a fresh reader agent with only the script say what it is for, and
+advise the client to play it to people who have not seen the brief. A pass is four listeners of five who name
 the brand and the action [judgment; to measure in the first real job].
 
 For a synthetic voice, see the elevenlabs pack.
