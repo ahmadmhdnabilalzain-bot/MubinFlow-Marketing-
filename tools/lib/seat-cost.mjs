@@ -10,7 +10,7 @@
  * (Haiku: 5.5), as tools/lib/usage-prices.json holds them (held equal
  * by tools/review-models-56.test.mjs): written to the one hour cache, read
  * from it, and output. The estimate is the cold one, the worst. */
-const PRICE = { sonnet: { write: 4, read: 0.1, out: 10 },
+export const PRICE = { sonnet: { write: 4, read: 0.1, out: 10 },
   haiku: { write: 0.2, read: 0.01, out: 0.5 },
   opus: { write: 8, read: 0.2, out: 20 } };
 /** What the command itself carries on a lean call (measured: 4,239
