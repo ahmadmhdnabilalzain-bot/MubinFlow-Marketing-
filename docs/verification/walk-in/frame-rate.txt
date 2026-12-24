@@ -10,9 +10,9 @@ What the page costs, counted on the trial folder (24 Dec 2026). Counts do
 not depend on the machine's drawing speed. Starting budget for one model
 (tools/lib/asset-3d/budgets.mjs): 40,000 triangles, 1.5 MB, 8 materials.
 
-triangles drawn a frame   laptop 41,674   phone 23,380  (over the 40,000 start)
-draw calls a frame        laptop 80       phone 42
-model file                1.55 MB, 2 materials (over the 1.5 MB start)
+triangles drawn a frame   laptop 34,246   phone 19,208
+draw calls a frame        laptop 83       phone 43
+model file                1.36 MB, 2 materials
 textures on the card      about 40 MB (model) and up to 83 MB (screens,
                           with mipmaps): high for an older phone
 page scripts run          about 0.4 s of main thread in the first load

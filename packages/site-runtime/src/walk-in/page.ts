@@ -34,7 +34,21 @@ const THREAD = '<svg class="wi-thread" viewBox="0 0 170 80" ' +
 const brand = (s: WalkInSpec): string => s.wordmark ?
   `<img src="${esc(s.wordmark)}" alt="${esc(s.brand)}">` : esc(s.brand);
 
-export function pageHtml(s: WalkInSpec): string {
+/** A product page's heading and first paragraph, as it wrote them. */
+export function firstWords(html: string): string {
+  const found = /<h1\b[^>]*>([\s\S]*?)<\/h1>\s*(?:<p>([\s\S]*?)<\/p>)?/
+    .exec(html);
+  if (!found) return "";
+  const [, head, para] = found;
+  return `<h1>${head}</h1>${para === undefined ? "" : `<p>${para}</p>`}`;
+}
+
+/** Shown under the arriving screen, so the walk never ends on a bare
+ * frame. */
+const arriving = (words: string, i: number): string => words === "" ? "" :
+  `<div class="wi-first" data-first="${i}" aria-hidden="true">${words}</div>`;
+
+export function pageHtml(s: WalkInSpec, first: string[] = []): string {
   // the 3D layout is set before first paint, so nothing jumps later
   return `<main class="wi${s.thread ? " wi-warm" : ""}" data-walk-in>
 <script>if(window.WebGL2RenderingContext)
@@ -50,6 +64,6 @@ document.currentScript.parentElement.classList.add("wi-3d")</script>
 <div class="wi-slot"></div>
 <ul class="wi-leaves" aria-label="Our systems">
 ${s.leaves.map(card).join("\n")}
-</ul>${note(s)}</div></section>
+</ul>${note(s)}${first.map(arriving).join("")}</div></section>
 </main>`;
 }

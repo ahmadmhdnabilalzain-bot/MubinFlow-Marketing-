@@ -5,7 +5,7 @@ import { build } from "esbuild";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { pageHtml } from "./page";
+import { firstWords, pageHtml } from "./page";
 import { pageFaults, stubLink, stubPage, wordsFor } from "./pages";
 import { parseWalkIn, type WalkInSpec } from "./spec";
 import { styleSheet } from "./style";
@@ -56,15 +56,17 @@ const read = async (file: string): Promise<string | null> => {
  * only full pages; a trial stands in pages that say they are not, or
  * that show the filed copy where it is given. */
 async function pages(spec: WalkInSpec, from: string, out: string,
-  trial: boolean, copy: unknown): Promise<void> {
+  trial: boolean, copy: unknown): Promise<string[]> {
   const faults: string[] = [];
+  const first: string[] = [];
   for (const l of spec.leaves) {
     const html = await read(path.resolve(from, l.page));
     const found = html === null ? ["there is no page"] : pageFaults(html);
     faults.push(...found.map((f) => `${l.page}: ${f}`));
-    await writeFile(path.join(out, l.page),
-      html ?? wrapLines(stubPage(spec, l,
-        copy === undefined ? undefined : wordsFor(copy, l.name))));
+    const page = html ?? wrapLines(stubPage(spec, l,
+      copy === undefined ? undefined : wordsFor(copy, l.name)));
+    first.push(firstWords(page));
+    await writeFile(path.join(out, l.page), page);
   }
   if (faults.length && !trial) {
     throw new Error("walk-in: the opening must lead to full product " +
@@ -80,6 +82,7 @@ async function pages(spec: WalkInSpec, from: string, out: string,
     await writeFile(path.join(out, l.href),
       html ?? wrapLines(stubLink(spec, l.label)));
   }
+  return first;
 }
 
 // the first picture is painted before any of the 3D is fetched
@@ -96,12 +99,12 @@ export const wrapLines = (text: string): string => text.split("\n")
   .map((line) => line.replace(/(.{1,79})(\s+|$)/g, "$1\n").trimEnd())
   .join("\n");
 
-const html = (spec: WalkInSpec): string => `<!doctype html>
+const html = (spec: WalkInSpec, first: string[]): string => `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${spec.brand.replace(/[<&]/g, "")}</title>
 <style>${styleSheet(spec)}</style></head><body>
-${pageHtml(spec)}
+${pageHtml(spec, first)}
 <script>${BOOT}</script>
 </body></html>
 `;
@@ -114,10 +117,10 @@ export async function buildWalkIn(dataFile: string, out: string,
   const { spec, pictures } = await gather(data, from, out);
   const copy: unknown = o.copy === undefined ? undefined
     : JSON.parse(await readFile(o.copy, "utf8"));
-  await pages(spec, from, out, o.trial ?? false, copy);
+  const first = await pages(spec, from, out, o.trial ?? false, copy);
   const model = (await readFile(path.resolve(from, data.model)))
     .toString("base64");
-  await writeFile(path.join(out, "index.html"), wrapLines(html(spec)));
+  await writeFile(path.join(out, "index.html"), wrapLines(html(spec, first)));
   // the site's plan for depth (rule 5bb)
   await writeFile(path.join(out, "rich-media.json"), `${JSON.stringify({
     routes: [{ kind: "live-3d",

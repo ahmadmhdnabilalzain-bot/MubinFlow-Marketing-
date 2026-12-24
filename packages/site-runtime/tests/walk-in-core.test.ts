@@ -4,7 +4,7 @@ import { arrivalPose, cropOf, mixCrop, projectPoint, targetRect }
   from "../src/walk-in/pose";
 import { createWalk } from "../src/walk-in/walk";
 import { spring } from "../src/walk-in/spring";
-import { pageHtml } from "../src/walk-in/page";
+import { firstWords, pageHtml } from "../src/walk-in/page";
 import { pageFaults, stubPage, UNWRITTEN,
   wordsFor } from "../src/walk-in/pages";
 
@@ -266,5 +266,21 @@ describe("the opening's panels", () => {
       expect(html).toMatch(new RegExp(`<a[^>]*data-mf-panel[^>]*href="${
         l.page}"[^>]*><img src="${l.screen.file}"`));
     }
+  });
+});
+
+describe("the page's first words on the way in", () => {
+  it("wait behind the screen for each product's walk", () => {
+    const html = pageHtml(parseWalkIn(spec()), ["<h1>One system</h1>"]);
+    expect(html).toContain('class="wi-first" data-first="0" ' +
+      'aria-hidden="true"><h1>One system</h1>');
+    expect(pageHtml(parseWalkIn(spec()))).not.toContain("wi-first");
+  });
+
+  it("are the product page's own heading and first paragraph", () => {
+    expect(firstWords('<img><article>\n<h1 id="a">Whole</h1>\n<p>One ' +
+      "system.</p>\n<p>More.</p></article>"))
+      .toBe("<h1>Whole</h1><p>One system.</p>");
+    expect(firstWords("<p>no heading</p>")).toBe("");
   });
 });

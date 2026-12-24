@@ -10,7 +10,7 @@ from mathutils import Euler, Matrix, Vector
 THICK, RIM = 0.34, 0.29
 
 
-def rounded(w, h, r, seg=10):
+def rounded(w, h, r, seg=8):
     out = []
     for n, (sx, sz) in enumerate(((1, -1), (1, 1), (-1, 1), (-1, -1))):
         for i in range(seg + 1):
@@ -141,16 +141,18 @@ def screen(name, w, h, mat, crop, img):
 
 
 def cylinder(name, radius, z0, z1, mat):
+    n = 20
+
     def ring(r):
         return [(r * math.cos(a), r * math.sin(a)) for a in
-                (2 * math.pi * i / 28 for i in range(28))]
+                (2 * math.pi * i / n for i in range(n))]
     b = radius * 0.25
     rows = [(radius - b, z0), (radius, z0 + b), (radius, z1 - b),
             (radius - b, z1)]
     verts = [(x, y, z) for r, z in rows for x, y in ring(r)]
-    faces = [(k * 28 + i, k * 28 + (i + 1) % 28, (k + 1) * 28 + (i + 1) % 28,
-              (k + 1) * 28 + i) for k in range(3) for i in range(28)]
-    faces += [tuple(range(27, -1, -1)), tuple(84 + i for i in range(28))]
+    faces = [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n,
+              (k + 1) * n + i) for k in range(3) for i in range(n)]
+    faces += [tuple(range(n - 1, -1, -1)), tuple(3 * n + i for i in range(n))]
     mesh = bpy.data.meshes.new(name)
     mesh.from_pydata(verts, [], faces)
     mesh.materials.append(mat)
@@ -163,11 +165,11 @@ def screw(name, mat, dark, turn):
     """A slotted screw head, facing the camera."""
     def circle(r):
         return [(r * math.cos(a), r * math.sin(a)) for a in
-                (2 * math.pi * i / 32 for i in range(32))]
+                (2 * math.pi * i / 16 for i in range(16))]
     profile = [(0.062, 0.0), (0.064, -0.01), (0.056, -0.021),
                (0.03, -0.027), (0.008, -0.028)]
-    head = loft(name, [(circle(r * 0.5), y * 0.4) for r, y in profile], mat)
-    slot = slab(name + "s", 0.05, 0.011, 0.003, -0.013, 0.004, 0.001, dark)
+    head = loft(name, [(circle(r * 0.72), y * 0.6) for r, y in profile], mat)
+    slot = slab(name + "s", 0.072, 0.016, 0.004, -0.02, 0.006, 0.001, dark)
     slot.rotation_euler = (0, turn, 0)
     return [head, slot]
 
@@ -177,23 +179,23 @@ def hinge(name, x, z, y, metal, dark):
     and a knuckled barrel."""
     parts = []
     for side in (-1, 1):
-        pocket = slab(f"{name}o{side}", 0.19, 0.7, 0.075, 0, 0.012, 0.003,
+        pocket = slab(f"{name}o{side}", 0.23, 0.82, 0.085, 0, 0.012, 0.003,
                       dark)
-        pocket.location = (x + side * 0.12, y + 0.012, z)
-        plate = slab(f"{name}p{side}", 0.16, 0.67, 0.065, 0, 0.012, 0.005,
+        pocket.location = (x + side * 0.135, y + 0.012, z)
+        plate = slab(f"{name}p{side}", 0.2, 0.79, 0.075, 0, 0.012, 0.005,
                      metal)
-        plate.location = (x + side * 0.12, y + 0.006, z)
+        plate.location = (x + side * 0.135, y + 0.006, z)
         parts += [pocket, plate]
-        for n, k in enumerate((-0.24, 0.24)):
+        for n, k in enumerate((-0.28, 0.28)):
             for piece in screw(f"{name}s{side}{n}", metal, dark,
                                0.5 + 0.7 * side + n):
-                piece.location.x += x + side * 0.13
+                piece.location.x += x + side * 0.15
                 piece.location.y += y + 0.005
                 piece.location.z += z + k
                 parts.append(piece)
     for k in range(5):
-        pin = cylinder(f"{name}k{k}", 0.048, -0.38 + k * 0.154,
-                       -0.38 + k * 0.154 + 0.142, metal)
+        pin = cylinder(f"{name}k{k}", 0.056, -0.42 + k * 0.17,
+                       -0.42 + k * 0.17 + 0.157, metal)
         pin.location = (x, y - 0.012, z)
         parts.append(pin)
     return parts

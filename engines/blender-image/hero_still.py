@@ -25,7 +25,11 @@ def detail(i, spec, plan, w, h, mats):
         slot = slab(f"slot{i}", 0.075, 1.3, 0.035, 0, 0.02, 0.006,
                     mats["dark"])
         side = -1 if i == plan["slots"][0] else 1
-        out.append((slot, (side * (w / 2 - RIM / 2 + 0.01), 0, 0)))
+        x = side * (w / 2 - RIM / 2 + 0.01)
+        out.append((slot, (x, 0, 0)))
+        lip = slab(f"slotlip{i}", 0.07, 0.022, 0.01, 0, 0.012, 0.004,
+                   mats["edge"])
+        out.append((lip, (x, -0.006, -0.665)))
     return [(o, (x, -THICK / 2 - 0.006 + y, z)) for o, (x, y, z) in out]
 
 
@@ -39,6 +43,10 @@ def notch(tray, q, h, mats):
     bpy.context.view_layer.objects.active = tray
     bpy.ops.object.modifier_apply(modifier=cut.name)
     bpy.data.objects.remove(cutter)
+    lip = slab("notchlip", 1.56, 0.022, 0.01, 0, 0.012, 0.004,
+               mats["edge"])
+    place(lip, q, (0, -THICK / 2 - 0.006, -h / 2 + 0.11))
+    return lip
 
 
 def leaf(i, plan, q, mats, shots):
@@ -49,7 +57,7 @@ def leaf(i, plan, q, mats, shots):
     parts = [tray]
     place(tray, q)
     if i == plan["notch"]:
-        notch(tray, q, h, mats)
+        parts.append(notch(tray, q, h, mats))
     for obj, at in detail(i, spec, plan, w, h, mats):
         place(obj, q, at)
         parts.append(obj)
@@ -95,7 +103,7 @@ def build(shots, samples, width):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
     mats = {"metal": material("metal", (0.13, 0.134, 0.14), 0.42),
             "edge": material("edge", (0.66, 0.66, 0.66), 0.2),
-            "hinge": material("hinge", (0.24, 0.25, 0.27), 0.36),
+            "hinge": material("hinge", (0.17, 0.125, 0.085), 0.34),
             "plate": material("plate", (0.085, 0.08, 0.076), 0.34),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []

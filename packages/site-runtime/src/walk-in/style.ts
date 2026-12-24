@@ -25,13 +25,13 @@ const WIDE = `@media (min-aspect-ratio:9/10){
 left:calc(50% + var(--u)*188);top:calc(var(--u)*14);
 width:calc(var(--u)*170);height:calc(var(--u)*80);
 mask-image:linear-gradient(135deg,#000 45%,rgba(0,0,0,.2))}
-.wi-3d.wi-warm .wi-pin{background:radial-gradient(calc(var(--u)*430)
-calc(var(--u)*330) at calc(50% + var(--u)*950) calc(50% - var(--u)*110),
-rgba(150,110,52,.42),transparent 70%),${room("var(--ink)")}}
+.wi-3d.wi-warm .wi-pin{background:radial-gradient(75% 95% at 104% -8%,
+rgba(150,112,58,.5),rgba(150,112,58,.16) 55%,transparent 100%),
+${room("var(--ink)")}}
 .wi-3d .wi-pin::before{content:"";position:absolute;pointer-events:none;
-left:calc(50% - var(--u)*1150);width:calc(var(--u)*2300);
-top:calc(50% + var(--u)*500);height:calc(var(--u)*200);
-background:radial-gradient(closest-side,rgba(132,154,190,.38),
+left:calc(50% - var(--u)*1500);width:calc(var(--u)*3000);
+top:calc(50% + var(--u)*450);height:calc(var(--u)*320);
+background:radial-gradient(closest-side,rgba(132,154,190,.22),
 transparent)}
 .wi-3d .wi-intro{display:block}
 .wi-3d h1{font-size:calc(var(--u)*80);font-weight:600;line-height:1.11;
@@ -112,6 +112,16 @@ font-weight:400;color:var(--slate);text-shadow:0 1px 3px var(--ink)}
 .wi-3d[data-armed] .wi-leaf.on .wi-name::after{content:"  open \\203A";
 color:var(--accent);white-space:pre}
 .wi-head,.wi-note,.wi-3d .wi-leaf{transition:opacity .25s}
+.wi-first{position:absolute;left:0;right:0;bottom:0;z-index:4;opacity:0;
+top:min(62vh,62.5vw);padding:6vh 7vw 0;overflow:hidden;line-height:1.6;
+background:var(--ink);pointer-events:none;
+font-family:system-ui,sans-serif;text-align:start}
+.wi-first>*{max-width:70ch}
+.wi-3d .wi-first h1{font-size:2em;font-weight:700;letter-spacing:0;
+line-height:1.6;margin:0 0 .8em;max-width:70ch}
+/* the walk takes 0.9 s: the words come in from 70 per cent of it */
+${s.leaves.map((_, i) => `.wi[data-inside="${i}"] [data-first="${i}"]`)
+  .join(",")}{opacity:1;transition:opacity .2s .63s}
 .wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,
 .wi[data-inside] .wi-note,.wi[data-leaving] .wi-note,
 .wi[data-leaving] .wi-head,.wi[data-leaving] .wi-leaf{opacity:0}
