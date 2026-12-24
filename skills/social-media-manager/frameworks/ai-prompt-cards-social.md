@@ -23,8 +23,9 @@ vendor report, not evidence-based targets. [S173]
    three topics with the highest reach per post and the three weakest,
    and give the median per format. Show your arithmetic."
 2. Caption variants: "Write five caption variants for this topic in
-   this tone, each starting with a different first line, in English
-   (formal Arabic too only if the brief asks), with the keyword in the
+   this tone, each starting
+   with a different first line, in the order's languages (Arabic formal
+   unless a dialect is asked), with the keyword in the
    first sentence."
 3. Reel ideas: "Give ten reel ideas tied to these three brand values;
    for each give the first three seconds, the on-screen text and who

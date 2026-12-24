@@ -61,7 +61,7 @@ off and client-approved.
 
 ## Decision rules
 
-- Goal CPA above allowable CPA: reject; the goal loses money.
+- Goal CPA above allowable CPA: object; the goal loses money.
 - Goal volume not buyable at allowable CPA with the budget: the
   strategy must name where the rest comes from (organic, referral,
   CRM email, retention) or lower the goal. Do not stretch CPA.

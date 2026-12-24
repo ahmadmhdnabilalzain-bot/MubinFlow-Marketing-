@@ -60,7 +60,7 @@ reader will look for it.
    total from its lines. (2) List differences beside the budget, never
    as budget lines. (3) Client ad spend, permits, third-party licences
    (music, fonts, creator rights) and printing are separate
-   quote lines at what they cost the agency: not marked up, no
+   lines at what they cost the agency: not marked up, no
    margin (4ml). A licence line appears only when the client asks for
    something that needs one. Every paid service the agent uses is inside
    the owner's fixed price (`../tools.md`). No padding line.

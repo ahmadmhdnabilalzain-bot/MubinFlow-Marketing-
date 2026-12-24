@@ -14,7 +14,7 @@ measurement/google-ads-conversion-upload.md and states no limit.
 ## W3-B9-2
 
 Must: Opens playbooks/preview-clock.md, check 7. Final window ends
-Tuesday 15 December 11:00 (24 hours from the show minute); the point
-at 13:30 is late; approval stands since 11:00; no free revision, no new
-clock; offer a new order for a new piece (paid first); the reel
-goes out as it stands; written reply and log with both times.
+Wednesday 16 December 11:00 (48 hours from the show minute, 4ry); the
+point at 13:30 that day is late; approval stands since 11:00; no free
+revision, no new clock; offer a new order for a new piece (paid first);
+the reel goes out as it stands; written reply and log with both times.

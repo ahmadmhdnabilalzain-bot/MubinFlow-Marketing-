@@ -206,7 +206,7 @@ Choose by reason:
    bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
    under 30 and Facebook for 30 or lower [S26][S79]. Use 60 for
    YouTube, TikTok or Instagram only [judgment].
-5. LinkedIn ad: render 30 and conform to 29.97 for the ad file, which
+5. LinkedIn ad: render the ad file natively at 29.97, which
    is under 30 [S26][judgment]; rendering 25 breaks the Instagram
    minimum.
 6. One render rate per file, never converted afterwards. Converting
@@ -236,6 +236,6 @@ against the page text by script, with every mismatch read by hand: [S14487]
 [S38] [S81] [S82] [S35] [S12] [S41] [S44] [S77] [S7] [S26] [S39] [S85].
 Not readable today (bot check, script-only page or empty): [S29] [S79]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

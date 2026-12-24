@@ -84,11 +84,12 @@ Safe zone:
    platform accepts 3 to 180 seconds and Sponsored Snaps advise under
    10 seconds [S37][S16607].
 4. **Sponsored Snap flow.** Plan the reply: a chat message, an
-   auto-response and a person to answer within the hour.
+   auto-response and someone at the client to answer within
+   the hour.
 
 ## Choosing
-- Brand film with creators: Spark Ads from the creator's post. Not a
-  Non-Spark upload that hides the creator.
+- A creator post the client already has: Spark Ads from that post. Not a
+  Non-Spark upload that hides the creator (we book no creators).
 - Direct offers to young audiences in the UAE: Snapchat single video or
   Sponsored Snap with a clear reply path. Not a 60-second TV cut.
 - Arabic audience: use the right-to-left safe-zone templates for

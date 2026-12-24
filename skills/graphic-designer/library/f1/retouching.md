@@ -68,8 +68,8 @@ are in `cutouts-and-masters.md`; what may be changed honestly is in
   colour temperature, light direction, grain or noise, perspective.
 - Start: set levels so shadows and highlights of both pictures sit at
   the same values, add the shared noise last over the whole.
-- Depart when: the pieces were shot apart under different lights; re-
-  shoot a plate (`video-production`) or choose another picture.
+- Depart when: the pieces were shot apart under different lights; ask
+  the client for a new plate or choose another picture.
 - Trap: a clean cut on a mismatched edge colour. Remove the old
   background's colour spill from edges (`cutouts-and-masters.md`).
 
@@ -88,7 +88,7 @@ are in `cutouts-and-masters.md`; what may be changed honestly is in
 - Start: clean the ground, then the product, then reflections; keep
   reflections that show shape, remove those that show the studio.
 - Trap: a changed product claim. A retouch that alters size, colour or
-  finish is a claim (`../compliance/SKILL.md`).
+  finish is a claim (`../../../compliance/SKILL.md`).
 
 ## Choosing
 

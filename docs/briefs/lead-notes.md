@@ -660,3 +660,6 @@ outfits; then film. Modest dress stays.
   waiting for, not only that it runs.
 - An audit reader may cut a line a `landed` test asserts. After a join:
   `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.
