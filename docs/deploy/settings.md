@@ -172,6 +172,11 @@ own (its value); the part that uses it is "not connected" without it.
   it: off.
 - `MARKETING_CHAT_MODEL`: model of the intake chat. Without it: the default.
 - `MARKETING_CHAT_STANDIN`: stand-in chat (development). Without it: off.
+- `MARKETING_CHAT_STANDIN_SECONDS`: stand-in turn length (development).
+  Without it: 0.
+- `MARKETING_CHAT_STANDIN_HANG`: stand-in turns that never end. Without it: 0.
+- `MARKETING_TEST_OPEN_RELEASE`: opens the release gate for browser proofs,
+  refused in production. Without it: off.
 - `MARKETING_SCENE_STANDIN`: stand-in scene (development). Without it: off.
 - `MARKETING_ADS_FIXTURE`: recorded ads door, refused in production. Without
   it: off.
