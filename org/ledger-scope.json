@@ -1287,11 +1287,21 @@
   "5ch": "lead",
   "5ci": "lead",
   "5cj": "lead",
+  "5ck": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "5cb": [
    "website"
   ]
  },
  "card": {
+  "5ck": [
+   "Before a picture's prompt: name the idea, the studied work it is",
+   "measured by and what would be ordinary. Clean but ordinary is refused."
+  ],
   "3g": [
    "Give every changeable fact (price, law, platform rule) its source;",
    "never state one without it."
