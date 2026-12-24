@@ -202,5 +202,39 @@
     "stored": "20261224-203948-e-kpr-3-phone.webp"
    }
   ]
+ },
+ "kriss-ai": {
+  "sheets": [
+   {
+    "file": "kriss-ai-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "0b1a259d6a7988d4e4727b11a8bb59d0140a4aff05f6a924936cce2079965138",
+    "bytes": 332096,
+    "stored": "20261224-204353-e-kriss-ai-1-visit.webp"
+   },
+   {
+    "file": "kriss-ai-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "554d4ce73cd5cec85fc738b66cac63b6b7b658a1506f075c1fe005a50bdace46",
+    "bytes": 295120,
+    "stored": "20261224-204404-e-kriss-ai-2-motion.webp"
+   },
+   {
+    "file": "kriss-ai-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "cb8ee65a8beb13c804815ed9bf2a99bb018d5ce4b204f9ce07aafc843fdef612",
+    "bytes": 192292,
+    "stored": "20261224-204406-e-kriss-ai-3-phone.webp"
+   }
+  ]
  }
 }
