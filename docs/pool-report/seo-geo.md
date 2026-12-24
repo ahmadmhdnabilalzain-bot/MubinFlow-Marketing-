@@ -5,9 +5,11 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-86 commits touched the pool's map, scope, cards or door in the last day:
+89 commits touched the pool's map, scope, cards or door in the last day:
+- Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
 - Refresh generated files
+- Keep the tested social rule; refresh generated files
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -15,11 +17,9 @@ token is counted as four characters unless a line says it was measured.
 - Mend two links of the packs; a worker refreshes the row of what it edits
 - Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
-- Mend the red list: cards, product screens, limits, types, stand-ins
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
+- Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 199 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 200 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes

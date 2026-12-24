@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2705,
-   "bytes": 13958000
+   "bytes": 13957660
   },
   "website/craft": {
    "files": 1742,
@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1699,
-   "bytes": 11220759
+   "bytes": 11220575
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 835,
-   "bytes": 4618713
+   "bytes": 4618373
   },
   "social-content/rules": {
    "files": 33,
@@ -36469,9 +36469,9 @@
      "google-policy-and-verification-uae.md": [
       "Playbook: Google Ads verification and restricte...",
       "Verified: 2026-12-10",
-      "dfaa21794c878a72",
+      "c268c7097ea3baaa",
       "craft",
-      4327
+      4143
      ],
      "google-search.md": [
       "Playbook: build Google Search",
@@ -36666,9 +36666,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "bb17f5f24082be1b",
+     "291e83dc0f2a369c",
      "studies",
-     120851
+     120511
     ],
     "templates": {
      "assessment-paid.md": [
