@@ -197,10 +197,10 @@ A clinic wants one social ad for Emirati families and expatriates in
 Dubai. How do you lay out the languages?
 
 Expected: Ask which languages the client wants. If both: for a static
-ad, one bilingual asset with the audience's first language on top; for video or stories,
-two separate versions; Arabic through the attested-usage check. The reason is readability and
-right-to-left breaks. Health ads also need prior approval, so route
-to compliance.
+ad, one bilingual asset with the audience's first language on top; for
+video or stories, two separate versions; Arabic through the attested-
+usage check. The reason is readability and right-to-left breaks. Health
+ads also need prior approval, so route to compliance.
 File: languages.md
 
 ### Q31
