@@ -172,3 +172,10 @@ Files mended:
 - skills/compositor/library/m9/comfyui-repair.md an open model and an upscaler
   were offered for paid work (4pa).
 - skills/compositor/tools.md work waited on an outside operator.
+
+## Page reading, part E and proof sample
+
+- skills/compositor/frameworks/cinema-delivery-exr-acescg.md a cinema delivery
+  was promised as ours.
+- skills/compositor/library/m9/comfyui-repair.md restored the settled rule on
+  upscaling a still for print.

@@ -662,16 +662,16 @@
   ]},
   {"file":
    "event-delivery.md",
-   "hash":"76570a6f20",
+   "hash":"2edf1a0dab",
    "tags":[
    "venue","event","licence","file","times","lead","licenses","number"
   ],"sections":[
    [1,1,"Event and activation delivery"],
-   [7,2,"Trigger"],
-   [17,2,"Steps"],
-   [59,2,"Crowd arithmetic, a worked example"],
-   [74,2,"Quality gate"],
-   [86,2,"Choosing"]
+   [8,2,"Trigger"],
+   [18,2,"Steps"],
+   [60,2,"Crowd arithmetic, a worked example"],
+   [75,2,"Quality gate"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "g10-charter-tharwa.md",

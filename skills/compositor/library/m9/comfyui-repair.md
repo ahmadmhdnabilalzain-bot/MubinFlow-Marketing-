@@ -46,8 +46,8 @@ edges, and as `tools.md` ("Measures from frames") for colour distance.
 Rule: an ESRGAN-type upscaler is a model file in `models/upscale_models`,
 loaded by the UpscaleModelLoader node and applied by the
 ImageUpscaleWithModel node [S10813].
-We use no upscaler (4pa): make the still at the size needed. The rest of this
-section is study only.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 This kind paints new texture: keep a result only where a 100 per cent check
 shows no detail added. See
 `playbooks/enlarge-and-add-frames.md` and

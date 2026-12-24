@@ -52,7 +52,7 @@ Deliverables:
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
-| Landing page update | 1 | monthly | zip and set-up guide |
+| Landing page | 1 | once | zip and set-up guide |
 | Report | 1 | monthly | PDF, 5 pages |
 Set-up in weeks 1 to 3, inside the service fee: tracking plan, lead
 definition, landing page.
@@ -75,7 +75,7 @@ translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 
 ## Timeline
-Start trigger: signature of the proposal, 2026-11-27.
+Start trigger: signature and full payment of the first period, 2026-11-27.
 First deliverable: tracking plan live, 2026-12-18.
 First report: 2027-01-07.
 Review point: day 90, 2027-02-25.
@@ -83,18 +83,16 @@ Decision at the review point: go or stop on the LinkedIn search test,
 on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
-Fee model: fixed fee.
-Fees: no price is set yet (5ca): the fee line stays empty; no VAT is charged, so
-there is no VAT line.
-Billing: the full fee for each period before its work starts; no
-deposit, no payment term.
-Media: AED 12,000 a month, paid by the client direct to LinkedIn.
-Price change: only by the owner, paid in advance.
+Fee model: fixed fee. Fees: no price is set yet (5ca): the fee line stays
+empty; no VAT is charged, so there is no VAT line. Billing: the full fee for
+each period before its work starts; no deposit, no payment term. Media: AED
+12,000 a month, paid by the client direct to LinkedIn. Price: from the
+catalogue only, paid in advance.
 Valid until: 2026-12-18.
 
 ## Change control
-Extra work is raised in writing by `account-manager`, quoted as a
-new order from a new sheet (the owner's price), approved by Arjun, business
+Extra work is raised in writing by `account-manager`, quoted as a new order
+from a new sheet (the catalogue's price), approved by Arjun, business
 development, and paid first, before it starts.
 
 ## Governance and smart-tool use
@@ -110,22 +108,18 @@ approves every tax statement. Release level 1.
 No person in the loop; the client may hold any item before release.
 
 ## Terms
-Term: six months, fixed, no auto-renewal; payment in advance is final
-and there is no cancellation; a renewal is a new agreement; exit
-handover within 10 working days.
-Ownership: accounts, audiences and content belong to the client; the
-agency keeps its templates.
-Confidentiality both ways; client names never published without written
-consent. Data protection: the agency processes the client's contacts
-only on its written instructions under a data-processing term. Liability
-limited to fees paid under this SOW in the prior 12 months.
-Governing law and forum: Not known: `managing-director` confirms with
-counsel by 2026-11-25.
+Term: six months, fixed, no auto-renewal; payment in advance is final and there
+is no cancellation; a renewal is a new agreement; exit handover within 10
+working days. Ownership: accounts, audiences and content belong to the client;
+the agency keeps its templates. Confidentiality both ways; client names never
+published without written consent. Data protection: the agency processes the
+client's contacts only on its written instructions under a data-processing
+term. Liability limited to fees paid under this SOW in the prior 12 months.
+Governing law: the law of the UAE.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Counsel confirms governing law and forum | `managing-director` | 2026-11-25 |
 | Case notes need written client consent | `account-manager` | 2027-01-30 |
 | Search test: decide on month-3 lead cost | `performance-lead` | 2027-03-18 |
 

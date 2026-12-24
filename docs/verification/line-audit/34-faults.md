@@ -537,3 +537,10 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+## Page reading, part E and proof sample
+
+- skills/out-of-home/approvals-and-permits.md outdoor work read as ours; nobody
+  of ours contacts media owners.
+- skills/out-of-home/worked-examples.md outdoor work read as ours; nobody of
+  ours contacts media owners.

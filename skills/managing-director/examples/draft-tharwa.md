@@ -40,7 +40,7 @@ Deliverables:
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
-| Landing page update | 1 | monthly | zip and set-up guide |
+| Landing page | 1 | once | zip and set-up guide |
 | Report | 1 | monthly | PDF, 5 pages |
 Set-up in weeks 1 to 3: tracking plan, lead definition, landing page.
 Languages: asked on the order; English chosen. Arabic is checked by the
@@ -60,7 +60,7 @@ translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 
 ## Timeline
-Start trigger: signature of the proposal, 2026-11-27.
+Start trigger: signature and full payment of the first period, 2026-11-27.
 First deliverable: tracking plan live, 2026-12-18.
 First report: 2027-01-07.
 Review point: day 90, 2027-02-25.

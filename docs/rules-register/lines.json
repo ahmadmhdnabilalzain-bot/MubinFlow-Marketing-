@@ -38196,9 +38196,9 @@
    ]
   },
   {
-   "id": "org/deliverable-rubrics.json:58",
+   "id": "org/deliverable-rubrics.json:59",
    "file": "org/deliverable-rubrics.json",
-   "line": 58,
+   "line": 59,
    "words": [
     "\"proposal\": { \"never\": \"a price of ours while none is set ",
     "(5ca)\","
@@ -38210,9 +38210,9 @@
    ]
   },
   {
-   "id": "org/deliverable-rubrics.json:99",
+   "id": "org/deliverable-rubrics.json:100",
    "file": "org/deliverable-rubrics.json",
-   "line": 99,
+   "line": 100,
    "words": [
     "\"never\": \"a price of ours (5ca), or a figure with no ",
     "source\","
@@ -38224,9 +38224,9 @@
    ]
   },
   {
-   "id": "org/deliverable-rubrics.json:105",
+   "id": "org/deliverable-rubrics.json:106",
    "file": "org/deliverable-rubrics.json",
-   "line": 105,
+   "line": 106,
    "words": [
     "\"reply\": { \"never\": \"a price of ours (5ca)\","
    ],
@@ -60018,7 +60018,7 @@
    "line": 59,
    "words": [
     "Their choice, not ours: a gate that must be passed before ",
-    "the page. Ours has no"
+    "the page. Ours keeps"
    ],
    "kinds": "website",
    "check": "review",

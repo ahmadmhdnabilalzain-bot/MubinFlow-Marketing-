@@ -14,20 +14,20 @@
   ]},
   {"file":
    "approvals-and-permits.md",
-   "hash":"767c43d955",
+   "hash":"ea483ecd5a",
    "tags":[
-   "owner","approvals","signed","authority","site","category","content",
+   "owners","approvals","signed","authority","site","category","content",
    "file"
   ],"sections":[
    [1,1,"Approvals and permits"],
-   [9,2,"Layer 1: the media owner"],
-   [23,2,"Layer 2: the site and emirate"],
-   [44,2,"Layer 3: the category"],
-   [51,2,"The approval path (use as the plan)"],
-   [69,2,"What an approval record holds"],
-   [75,2,"What the agent never does"],
-   [87,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
-   [101,2,"Choosing"]
+   [12,2,"Layer 1: the media owner"],
+   [26,2,"Layer 2: the site and emirate"],
+   [47,2,"Layer 3: the category"],
+   [54,2,"The approval path (use as the plan)"],
+   [72,2,"What an approval record holds"],
+   [78,2,"What the agent never does"],
+   [90,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "bilingual-lockups.md",
@@ -292,18 +292,18 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"b409cdbfac",
+   "hash":"422d7b7434",
    "tags":[
-   "owner","judgment","approval","board","frame","line","example",
-   "arabic"
+   "owners","judgment","approval","client","board","frame","line",
+   "example"
   ],"sections":[
    [1,1,"Worked examples"],
-   [8,2,"Example 1: Rimal Roastery, roadside and mall screens in…"],
-   [31,2,"Example 2: Daleel Home Care, weather-triggered Abu Dhab…"],
-   [52,2,"Example 3: Sahaab Skin Clinic, static board with approv…"],
-   [74,2,"Example 4: Tharwa Advisory, a rejected idea"],
-   [82,2,"Example 5: a rejected file"],
-   [88,2,"Choosing"]
+   [11,2,"Example 1: Rimal Roastery, roadside and mall screens in…"],
+   [34,2,"Example 2: Daleel Home Care, weather-triggered Abu Dhab…"],
+   [55,2,"Example 3: Sahaab Skin Clinic, static board with approv…"],
+   [77,2,"Example 4: Tharwa Advisory, a rejected idea"],
+   [85,2,"Example 5: a rejected file"],
+   [91,2,"Choosing"]
   ]}
  ]}
 ]}

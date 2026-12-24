@@ -294,3 +294,7 @@ Line numbers are those of the text as read.
   no strategy.
 - skills/logo-designer/playbooks/release-before-signature.md languages only as
   the client chose them (5bf).
+
+## Page reading, part E and proof sample
+
+- skills/logo-designer/library/m15/index.md an agent settled spending.

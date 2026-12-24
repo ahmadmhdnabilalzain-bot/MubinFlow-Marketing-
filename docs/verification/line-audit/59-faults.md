@@ -319,3 +319,8 @@
   line 312; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+## Page reading, part E and proof sample
+
+- skills/taste/library/websites/santioni-spirits.md an age gate was ruled out
+  for an alcohol brand.

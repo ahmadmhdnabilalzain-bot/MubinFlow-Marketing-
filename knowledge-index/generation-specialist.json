@@ -861,9 +861,9 @@
   ]},
   {"file":
    "provenance-text-in-post.md",
-   "hash":"9632a6e48d",
+   "hash":"b962446633",
    "tags":[
-   "c2pa","file","opens","text","digitalsourcetype","generated","picture",
+   "c2pa","file","text","opens","digitalsourcetype","generated","picture",
    "placed"
   ],"sections":[
    [1,1,"Provenance when text is placed over a generated picture"],
@@ -1395,7 +1395,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"577a0737d8",
+   "hash":"78f2d9bacb",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[

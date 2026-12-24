@@ -50,15 +50,15 @@ numbers, and "Your dream home awaits" in italics.
 ## Lessons for our agent
 
 - Look for the line hiding in the client's name before any symbol.
-- Put the foil on the idea (the words), not on decoration.
+- Put the foil on the name; our cards carry no slogan, tagline or mood line.
 - A pattern side and a calm side: let each do one job.
 - When using the category's usual colours, push them to full strength and add
   one unexpected element.
 
 ## Suits and does not suit
 
-- Suits: a studio or hospitality firm whose name hides a line, with foil
-  put on the words
+- Suits: a studio or hospitality firm whose name hides an idea, with foil
+  put on the name
 - Does not suit: a firm with a long name or no pun; foil on decoration, not
   on the idea, wastes the budget
 - Use it as an idea to adapt, not a standard to copy; the look came from one

@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676288
+   "bytes": 15676378
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200076
+   "bytes": 11199883
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885750
+   "bytes": 12885784
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848132
+   "bytes": 13848235
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249243
+   "bytes": 11249094
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130354
+   "bytes": 6130286
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523627
+   "bytes": 10523527
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571619
+   "bytes": 6571551
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167402
+   "bytes": 11167464
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173693
+   "bytes": 10173527
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431200
+   "bytes": 431211
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433699
+   "bytes": 5433740
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492055
+   "bytes": 4492041
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527871
+   "bytes": 1527913
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410681
+   "bytes": 1410723
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1515107
+   "bytes": 1515149
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457492
+   "bytes": 1457534
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562209
+   "bytes": 1562251
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487908
+   "bytes": 1487950
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -948,7 +948,7 @@
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 402931
+   "bytes": 402949
   },
   "social-content/taste": {
    "files": 77,
@@ -15335,9 +15335,9 @@
       "office-cloud-fonts.md": [
        "Office cloud fonts: policy, minimum builds, and...",
        "Verified: 2026-12-14 (Microsoft's \"Cloud fonts...",
-       "db73676d6c34da71",
+       "7af245be0be1dc45",
        "studies",
-       9295
+       9137
       ],
       "preflight-profiles.md": [
        "PDF preflight with Ghostscript and qpdf",
@@ -15588,9 +15588,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "d9a66be89c9dc1f8",
+     "b49ee1a67f03dc6f",
      "craft",
-     13588
+     13573
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -17092,9 +17092,9 @@
      "instagram-controls-and-spam-folder.md": [
       "Instagram controls: comments, Hidden Words and...",
       "Use when writing or reviewing the moderation ru...",
-      "0fd9b273bb80aba8",
+      "9430ee0734936dda",
       "studies",
-      3839
+      3843
      ],
      "intent-classes.md": [
       "Intent classes: what an item is before you answ...",
@@ -17989,9 +17989,9 @@
     "music-and-broadcast-rights.md": [
      "Music rights bodies, broadcast and platform mus...",
      "Verified: 2026-12-10",
-     "2994db68631254ed",
+     "3f6b5b3a0d306086",
      "craft",
-     7547
+     7474
     ],
     "national-symbols-and-sacred-text.md": [
      "Flag, emblem, leaders' likeness and sacred text...",
@@ -18248,9 +18248,9 @@
      "cinema-delivery-exr-acescg.md": [
       "Framework: cinema delivery, EXR and ACEScg",
       "Verified: 2026-12-11",
-      "95f27a0243fbbac6",
+      "39e060d3ac38e58a",
       "craft",
-      4607
+      4603
      ],
      "content-credentials-handback.md": [
       "Framework: Content Credentials on the hand-back",
@@ -18533,9 +18533,9 @@
       "comfyui-repair.md": [
        "ComfyUI for repair: inpaint, upscale and fill o...",
        "Verified: 2026-12-14",
-       "dd7e0eb5609037c0",
+       "6ef3bac2093e756b",
        "studies",
-       3852
+       3907
       ],
       "compositing-colour-viewing.md": [
        "Colour in the compositor: view, working space a...",
@@ -19590,10 +19590,10 @@
       ],
       "l8-store-listing-rasid.md": [
        "Example: store listing for Rasid (invented fint...",
-       "Verified: 2026-12-14",
-       "7a0c08f51d8591cd",
+       "Advice only: not a service we sell (app-store l...",
+       "09bae2bcffa3a7f1",
        "studies",
-       2357
+       2415
       ],
       "plain-language-access.md": [
        "Accessibility of language: plain, readable, und...",
@@ -19952,9 +19952,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "399228e64e6deaeb",
+      "4aefe1e94290c6ba",
       "studies",
-      3045
+      2999
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -20791,9 +20791,9 @@
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
       "Use it when a client has more than one offer, e...",
-      "f4bd30ddd9bf3ae3",
+      "4c778f44f978b9e1",
       "craft",
-      5366
+      5386
      ],
      "campaign-systems.md": [
       "Framework: campaign systems at scale",
@@ -22203,10 +22203,10 @@
       ],
       "transactional-and-newsletter.md": [
        "Transactional mail and newsletters: two streams...",
-       "Verified: 2026-12-13",
-       "910ea11e239a3116",
+       "Advice only: not a service we sell (no email ca...",
+       "f083491e9c54b23c",
        "studies",
-       3298
+       3356
       ],
       "whatsapp-template-api.md": [
        "WhatsApp template API: fields, limits, categori...",
@@ -26609,9 +26609,9 @@
      "provenance-text-in-post.md": [
       "Provenance when text is placed over a generated...",
       "Verified: 2026-12-14 [S38102] [S38103] [S40201]...",
-      "4c6fdced2187c914",
+      "6dbc64d674906641",
       "craft",
-      3172
+      3207
      ],
      "ramadan-back-schedule.md": [
       "Ramadan: counting back from the day",
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "7a3e84f48ac6d580",
+      "a7d0c7f0408310a7",
       "craft",
-      15177
+      15167
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -29486,9 +29486,9 @@
       "index.md": [
        "Index: unit M15, words, pictures, history, Gulf...",
        "Verified: 2026-12-14",
-       "a3439f0eeda97e7d",
+       "497f8faf27858756",
        "studies",
-       2060
+       2039
       ],
       "playbook-edit-ready-master.md": [
        "Playbook: hand over an edit-ready master",
@@ -29749,9 +29749,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8c1979973041a985",
+      "aa2d1b713dbe4691",
       "order-steps",
-      3414
+      3425
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "44ef776b3e97c7f1",
+      "6af709857edaeddc",
       "studies",
-      6049
+      5925
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -31455,9 +31455,9 @@
      "audience-knowledge.md": [
       "What the audience already knows, and what needs...",
       "Verified: 2026-12-06.",
-      "edae4a6d0aea2a05",
+      "ea8c2b21e2b31e93",
       "craft",
-      4217
+      4233
      ],
      "b2b-differences.md": [
       "B2B differences",
@@ -32115,9 +32115,9 @@
       "ai-use-in-strategy-outputs.md": [
        "The agency's AI-use rule for strategy outputs",
        "Verified: 2026-12-14. Read before any strategy,...",
-       "cbf07c8d9b808dd9",
+       "bfbc084b81269f1b",
        "studies",
-       3198
+       3240
       ],
       "choosing-channel-mix.md": [
        "Choosing the channel mix: fit, misfit and the w...",
@@ -34428,10 +34428,10 @@
     ],
     "approvals-and-permits.md": [
      "Approvals and permits",
-     "Verified: 2026-12-10",
-     "b6bf8eb4581b5596",
+     "Advice only: not a service we sell. The client...",
+     "e1cd43ca99eed463",
      "craft",
-     4975
+     5076
     ],
     "bilingual-lockups.md": [
      "Bilingual lockups at distance",
@@ -34540,10 +34540,10 @@
     ],
     "worked-examples.md": [
      "Worked examples",
-     "Verified: 2026-12-10",
-     "c92969ddebc20173",
+     "Advice only: not a service we sell. The client...",
+     "36eb0ee4fecae007",
      "craft",
-     4409
+     4510
     ]
    },
    "performance-lead": {
@@ -35822,9 +35822,9 @@
      "conversion-signals.md": [
       "Conversion signals: events, server-side, offlin...",
       "Verified: 2026-12-06",
-      "ce2ba3c7314b41be",
+      "39a8ed8b81bc5518",
       "craft",
-      5757
+      5765
      ],
      "delivery-pacing.md": [
       "Delivery pacing and under- or over-delivery",
@@ -36979,9 +36979,9 @@
       "event-delivery.md": [
        "Event and activation delivery",
        "Advice only: not a service we sell (shoots and...",
-       "18ab4111826239f0",
+       "ea7a8132ec2470fd",
        "studies",
-       5005
+       5050
       ],
       "g10-charter-tharwa.md": [
        "Example: charter for Tharwa Advisory",
@@ -37540,9 +37540,9 @@
      "disclosure-record-voice.md": [
       "Disclosure record: Sahaab, your first visit (`d...",
       "Sahaab Skin Clinic (fictional), a 30-second ree...",
-      "6a52aa045b24dacc",
+      "fd1323dec5cbc33d",
       "review-bar",
-      3582
+      3597
      ],
      "hayat-routes-review.md": [
       "Example: Hayat Bakeries, three logo routes",
@@ -37759,9 +37759,9 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "1d56933276645dc2",
+      "463a02b243a07b9b",
       "review-bar",
-      5415
+      5442
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -40017,9 +40017,9 @@
       "kpi-tree.md": [
        "KPI tree: from the business outcome down to a p...",
        "Verified: 2026-12-14",
-       "6649e47406776cc5",
+       "01cf7f6c88e67e19",
        "studies",
-       3462
+       3455
       ],
       "new-platform-test.md": [
        "New-platform test: should the client enter?",
@@ -40774,9 +40774,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "6f8f3176acadcc8f",
+      "4d06219309638e5d",
       "craft",
-      6858
+      6781
      ],
      "pace-and-breath.md": [
       "Pace and breath",
@@ -41603,9 +41603,9 @@
       "fox-real-estate.md": [
        "Fox Real Estate: \"The hunt is over.\"",
        "the audience is buyers tired of searching and s...",
-       "dbedccd3b4070f39",
+       "3b8c9ffec3575f3b",
        "taste",
-       2556
+       2574
       ],
       "fracas.md": [
        "Fracas Productions: a hologram and a typewriter",
@@ -43349,9 +43349,9 @@
       "santioni-spirits.md": [
        "Santioni Spirits, the Notturno experience",
        "Times are seconds on the desktop main walk (371...",
-       "1133080818a25089",
+       "255af0408637f598",
        "studies",
-       17190
+       17250
       ],
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
@@ -43722,9 +43722,9 @@
      "ramadan-time.md": [
       "Ramadan by days, not by weeks",
       "Read when a quarter, a baseline, a booking date...",
-      "417ea0850d46a5b1",
+      "1632fdc4e9e374a7",
       "craft",
-      6633
+      6662
      ],
      "reading-public-figures.md": [
       "Reading public figures",
@@ -44991,9 +44991,9 @@
     "performance-rights-and-screens.md": [
      "Authorisation, Arabic-first variants and screens",
      "Advice only: creator posts are not sold until t...",
-     "c3573133b54229b5",
+     "08dd322df4d67bdf",
      "craft",
-     8928
+     8921
     ],
     "permits-and-consent.md": [
      "Permits, consent and drones",
@@ -48397,10 +48397,10 @@
     ],
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
-     "Verified: 2026-12-13",
-     "617edd562b242cde",
+     "pieces a month, paid in full in advance, no dep...",
+     "2672be74bcb47707",
      "craft",
-     3919
+     3904
     ],
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",

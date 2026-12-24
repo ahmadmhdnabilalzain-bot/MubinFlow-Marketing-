@@ -305,3 +305,10 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+
+## Page reading, part E and proof sample
+
+- skills/quality-reviewer/examples/disclosure-record-voice.md a label sat on a
+  plate over the picture (4ai).
+- skills/project-manager/library/g10/event-delivery.md event steps read as ours
+  to run.

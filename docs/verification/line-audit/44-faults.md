@@ -254,3 +254,8 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+
+## Page reading, part E and proof sample
+
+- skills/video-production/performance-rights-and-screens.md a one-week test
+  verdict (14 days). a shoot we do not sell was the fallback.

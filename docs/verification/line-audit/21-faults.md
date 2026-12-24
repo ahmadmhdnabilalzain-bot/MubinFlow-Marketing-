@@ -672,3 +672,10 @@ Line numbers are those of the text as read.
 
 - skills/creative-director/frameworks/ai-asset-direction.md upscaling was a
   last step.
+
+## Page reading, part E and proof sample
+
+- skills/costing-analyst/examples/three-months-gym.md a person of ours was
+  asked and waited for. a crop reason allowed 4K (5ay).
+- skills/creative-director/frameworks/brand-architecture-naming.md customers
+  were to be tested by us.

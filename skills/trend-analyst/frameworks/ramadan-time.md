@@ -97,12 +97,12 @@ Treat each row as a window of seven days around the date shown.
 
 ## Two hours set from the window
 
-- Confirm-by for a press alert: the press hour minus the printer's
-  re-set time; ask the printer, and where none is given use 4 hours of
-  the team's own working time. Never later than the close of the day
-  before the press hour. Press Thu 12:00, team Mon to Thu 09:00 to
-  16:00: 3 hours on Thu and 1 hour back from Wed 16:00 is Wed 15:00.
-  Write it as "confirm by Wed 15:00 Gulf".
+- Confirm-by for a press alert: the press hour minus the printer's re-set time;
+  the client asks its printer, and where none is given use 4 hours of the
+  client's and printer's working time. Never later than the close of the day
+  before the press hour. Press Thu 12:00, they work Mon to Thu 09:00 to 16:00:
+  3 hours on Thu and 1 hour back from Wed 16:00 is Wed 15:00. Write it as
+  "confirm by Wed 15:00 Gulf".
 - End of a lane: Eid is 1 to 3 Shawwal, plus day 30 of Ramadan when the
   month has 30 days [S8 in the market pack]. Until the announcement
   take the late edge of the window: Eid day 1 on Fri 03-12, day 3 on

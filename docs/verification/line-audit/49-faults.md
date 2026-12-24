@@ -483,3 +483,10 @@ One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part E and proof sample
+
+- skills/generation-specialist/playbooks/make-a-full-film.md the film waited on
+  an unnamed person.
+- skills/generation-specialist/frameworks/provenance-text-in-post.md a person
+  of ours was recorded as typing the text.

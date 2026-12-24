@@ -87,7 +87,7 @@ Open the file the client's words point to, and read it to its end:
 6. Name the decision-maker and approver; no approver, no calendar.
 7. Collect only the personal data the work needs; customer lists wait
    for a stated purpose.
-8. Say "not yet" or "no" early; it costs less than a failed package.
+8. Say early what fits and what does not, with a way forward.
 9. Label claims stated, observed or assumed in notes and Evidence fields.
 10. Never guess what only the client knows: "Not known:", asked once.
 11. Ask about the business, never about formats; "I don't know" gets
@@ -175,7 +175,7 @@ Frameworks:
 - [Question design](frameworks/question-design.md): writing questions.
 - [Needs method](frameworks/needs-method.md): every intake chat.
 - [Question banks](frameworks/question-banks.md): by service, sector.
-- [Plain-word intake](frameworks/plain-word-intake.md): nine questions.
+- [Plain-word intake](frameworks/plain-word-intake.md): no script.
 - [Media source](frameworks/media-source-per-piece.md): photo/video source.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): restating a goal.
 - [The assumed path](frameworks/assumed-path.md): read when the client
@@ -244,6 +244,6 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
-- [Website discovery](library/discovery/index.md): the website meeting.
+- [Website discovery](library/discovery/index.md): the website chat.
 - [Intake risk and discovery](library/l4/index.md): due diligence,
   conflicts, data migration, workshops, brand audit, 90-day plan.

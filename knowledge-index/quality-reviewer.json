@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"24c535ed05",
+   "hash":"04d21fc4ad",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -995,9 +995,9 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"3c74a62f3c",
+   "hash":"af0a60d3c8",
    "tags":[
-   "checked","hold","client","once","colour","first","voice","arabic"
+   "checked","hold","client","once","colour","first","voice","brand"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],

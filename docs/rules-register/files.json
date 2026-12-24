@@ -57651,10 +57651,12 @@
   },
   {
    "id": "skills/compositor/library/m9/comfyui-repair.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "for you [S10813]; pad no more than needed."
+    "for you [S10813]; pad no more than needed. ⏎ the model's ",
+    "largest size, last, inventing no detail; never a face or a ",
+    "film."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91592,7 +91594,7 @@
   },
   {
    "id": "skills/ppc-specialist/frameworks/conversion-signals.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "match; the pixel `eventID` must equal the server ",
@@ -105778,7 +105780,7 @@
   },
   {
    "id": "skills/video-production/performance-rights-and-screens.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "[S52]. That is a vendor claim about averages; do not ",

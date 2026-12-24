@@ -43,8 +43,8 @@ description, no sub-brand until it has its own revenue and budget.
 5. **Check availability.** Domain, social handles, trade licence
    name, trademark (WIPO database [S26]; Nice class and UAE filing
    [S25]). Done when each finalist has a dated clearance note.
-6. **Test.** Five target customers: recall after a day, first
-   association, spoken spelling.
+6. **Test.** The client asks five of its own customers: recall after a
+   day, first association, spoken spelling.
 7. **Decide.** Present three, recommend one, show it in the logo and
    on a van or a bag.
 

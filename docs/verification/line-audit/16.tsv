@@ -40,7 +40,7 @@ skills/business-kit-designer/library/m7/ghostscript-pdfx-switches.md	176	a5c0d64
 skills/business-kit-designer/library/m7/guideline-to-kit.md	83	e95cc4e15b76	-	0	Maps each guideline rule to kit items with a test.
 skills/business-kit-designer/library/m7/guideline-to-proof.md	78	9c1310c75776	-	0	Takes a signed guideline to a preflighted, proofed item.
 skills/business-kit-designer/library/m7/index.md	60	486fe819e6b9	-	0	Routes kit, signature and preflight questions to the right file.
-skills/business-kit-designer/library/m7/office-cloud-fonts.md	177	db73676d6c34	-	0	Picks or embeds fonts so client templates render alike.
+skills/business-kit-designer/library/m7/office-cloud-fonts.md	177	db73676d6c34	7af245be0be1	1	Picks or embeds fonts so client templates render alike.
 skills/business-kit-designer/library/m7/preflight-profiles.md	94	4a507a9a29d5	-	0	Checks fonts, boxes and ink before a PDF goes out.
 skills/business-kit-designer/library/m7/vcard-property-registry.md	180	9c428df372fb	0ea18d0a5248	1	Writes correct vCard properties for names, addresses and languages.
 skills/business-kit-designer/library/m7/word-direction-elements.md	130	d8a32c21b350	57567fdc198e	1	Repairs right-to-left elements inside a Word file.
@@ -75,7 +75,7 @@ skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
 skills/business-kit-designer/tools.md	158	bc8f049707b1	99aef05672c6	3	Tells which packages and programs the kit can run.
 skills/business-kit-designer/uae.md	106	e1244cbaaf53	-	0	Adds UAE licence, Arabic, calendar and sector angles.
-skills/client-onboarding/SKILL.md	249	bd0ded2963fa	34b5bff4a19d	2	Routes intake into brief, access list and onboarding pack.
+skills/client-onboarding/SKILL.md	249	d9a66be89c9d	b49ee1a67f03	1	Routes intake into brief, access list and onboarding pack.
 skills/client-onboarding/checklists/onboarding-metrics.md	104	1973bb9bb1c3	-	0	Sets onboarding service levels, action log and day-30 review.
 skills/client-onboarding/checklists/pre-handoff.md	48	b83cdb704c0c	-	0	Gates the three onboarding artifacts before account manager sees them.
 skills/client-onboarding/checklists/signoff-review.md	49	7815e1e9b9ac	-	0	Tells account manager what to pass or return on sign-off.

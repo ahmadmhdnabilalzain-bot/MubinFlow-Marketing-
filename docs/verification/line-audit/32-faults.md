@@ -174,3 +174,8 @@
 - skills/marketing-strategist/playbooks/review-refresh.md
 - skills/marketing-strategist/playbooks/roadmap-90d.md
 - skills/marketing-strategist/playbooks/situation-analysis.md
+
+## Page reading, part E and proof sample
+
+- skills/marketing-strategist/library/m14/ai-use-in-strategy-outputs.md the
+  client was told how work was made. work by hand was promised with no people.

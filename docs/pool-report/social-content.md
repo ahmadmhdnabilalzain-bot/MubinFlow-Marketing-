@@ -22,7 +22,7 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 978 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 983 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 434 KB | 111086 |
+| make | 434 KB | 111094 |
 | review | 277 KB | 70979 |
 | plan | 237 KB | 60693 |
-| study | 558 KB | 142889 |
+| study | 558 KB | 142897 |
 | all | 231 KB | 59079 |
 
 - make opens: rules, craft, taste

@@ -20,7 +20,7 @@ skills/sound-designer/examples/cinema-trailer-sound-example.md	55	ab89402cd1dc	-
 skills/sound-designer/examples/live-failure-incident-example.md	58	7c9a3caffd50	-	0	See a broken live sound file handled step by step
 skills/sound-designer/examples/peak-ledger-showroom.md	78	faaeaec5bd19	9ce9fa414806	0	See true peaks tracked per cue on a showroom film
 skills/sound-designer/examples/sound-pass-daleel-arabic.md	116	df793ef15460	-	0	See a full Arabic sound pass for a care service
-skills/sound-designer/examples/sound-pass-rimal-film.md	128	2806cbbffed5	-	0	See a full property film sound pass with measures
+skills/sound-designer/examples/sound-pass-rimal-film.md	128	701eab7d84a1	-	0	See a full property film sound pass with measures
 skills/sound-designer/examples/worked-decisions.md	58	8f5f3d7c526b	5e56815bc814	1	Copy how hard sound calls were reasoned and settled
 skills/sound-designer/frameworks/ad-mix-recipes-and-ducking.md	118	dbc7c3f56fd5	25b4b992f7f1	1	Mix voice over music with set ducking and phone check
 skills/sound-designer/frameworks/beat-grid-and-sync.md	121	ec992c21b6c6	-	0	Lay cuts and hits on a frame accurate beat grid
@@ -34,7 +34,7 @@ skills/sound-designer/frameworks/gulf-voice-shortlist.md	129	7ff053ce9814	237fc3
 skills/sound-designer/frameworks/immersive-iamf-and-adm.md	127	ba57d6600817	-	0	Know immersive formats without promising deliveries we cannot make
 skills/sound-designer/frameworks/levels-ducking-and-bands.md	188	8857462aa05e	4e5cd2751c19	1	Set voice, music and effect levels and frequency room
 skills/sound-designer/frameworks/music-and-licensing.md	129	a94e9a4d7b64	-	0	Decide which music may be used and under what licence
-skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	139	a5e0ffdd9355	-	0	fit music beds to ads and cut scenes to the beat
+skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	141	6f8f3176acad	4d0621930963	1	fit music beds to ads and cut scenes to the beat
 skills/sound-designer/frameworks/pace-and-breath.md	85	8468c8860503	f2c36a4834bc	2	Fit script word counts and breaths to the duration
 skills/sound-designer/frameworks/phone-playback.md	67	03ac67838bd6	850eaf31dd32	1	Keep a mix readable on small mono phone speakers
 skills/sound-designer/frameworks/platform-loudness-and-sound-off.md	130	08261d13a0c5	03c0e89fb5a9	6	Hit each platform's level and survive muted viewing

@@ -60,8 +60,8 @@ here is not ready for a brief.
 - Review and comment text: the words people use for the problem.
 - Sales and front-desk questions: the first question reveals the
   gap. Five conversations are enough to start.
-- A five-question check with five customers or leads: "what is it,
-  what does it cost, how does it work" in their own words. [judgment]
+- A five-question check the client runs with five customers or leads: "what is
+  it, what does it cost, how does it work" in their own words. [judgment]
 
 ## Worked mini-example: Tharwa Advisory (fictional)
 

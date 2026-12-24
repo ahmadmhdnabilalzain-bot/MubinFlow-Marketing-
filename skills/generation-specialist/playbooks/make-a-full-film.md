@@ -52,9 +52,9 @@ own product pictures (their website or files: that is the real product,
    character made by a model is never a real person's likeness without the
    consent rows. Done when the identity references are on the sheet and a
    three-picture test shows the same person.
-5. Storyboard each scene as stills in one generation (4, 6 or 8
-   frames) so face, room and light are one set. Fix blocking here, not
-   in video. Done when the person who signs has approved the stills.
+5. Storyboard each scene as stills in one generation (4, 6 or 8 frames) so
+   face, room and light are one set. Fix blocking here, not in video. Done when
+   the stills pass the agents' review.
 6. Shoot each shot from an approved still: the still carries face,
    dress, place and framing; the prompt carries action and camera only.
    Generate the hardest shot of a scene first; if it holds, the rest

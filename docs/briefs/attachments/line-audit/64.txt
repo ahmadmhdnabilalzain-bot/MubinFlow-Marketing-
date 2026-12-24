@@ -4,3 +4,4 @@ docs/standards/app-look-owner.md
 docs/standards/app-look.md
 docs/standards/maker-refusals.md
 skills/client-onboarding/frameworks/needs-method.md
+skills/quality-reviewer/frameworks/rubric-by-deliverable.md

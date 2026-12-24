@@ -212,3 +212,8 @@ One entry a fault. Line numbers are those before the mend.
 
 - skills/uae-market/tone-imagery.md Ramadan greeting allowed before the month;
   now once the month is announced, never before.
+
+## Page reading, part E and proof sample
+
+- skills/trend-analyst/frameworks/ramadan-time.md our hours and a team of ours
+  set a deadline.

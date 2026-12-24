@@ -22,7 +22,7 @@ skills/project-manager/examples/bahar-recovery.md	22	565c56c531d2	-	0	Shows a re
 skills/project-manager/examples/daleel-project-plan.md	195	88df2269fad8	86dfbfcd0ebd	2	Shows a scheduled five-week plan with critical path.
 skills/project-manager/examples/daleel-task-log.md	55	de92db307c2a	-	0	Shows a week of task state moves with reasons.
 skills/project-manager/examples/maisan-incident.md	39	bccf622c2b1a	e461821ce73d	2	Shows containing a wrong live price within minutes.
-skills/project-manager/examples/maktab-website-launch.md	55	2ba1773e772c	-	2	Shows a go-live sign-off with checks and watch times.
+skills/project-manager/examples/maktab-website-launch.md	56	217806f78ecf	-	0	Shows a go-live sign-off with checks and watch times.
 skills/project-manager/examples/meeting-notes-rimal.md	60	185deaa1fcf5	-	0	Records a two-round ideas meeting with actions and dissent.
 skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows an amber status report with red item decisions.
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
@@ -47,7 +47,7 @@ skills/project-manager/frameworks/status-and-alerts.md	87	e5bf447c54a1	-	0	Sets 
 skills/project-manager/frameworks/task-state-machine.md	99	d2c3faebeae3	-	0	Defines task states and who may move them.
 skills/project-manager/frameworks/work-breakdown.md	97	80d0a033ff03	-	0	Splits outcomes into owned tasks with approvals.
 skills/project-manager/library/g10/agile-for-marketing.md	108	6eeb0f4c1a55	-	0	Plans stream work in sprints with sized items.
-skills/project-manager/library/g10/event-delivery.md	104	18ab41118262	-	0	Advice-only chain from event licence to wrap.
+skills/project-manager/library/g10/event-delivery.md	104	18ab41118262	ea7a8132ec24	1	Advice-only chain from event licence to wrap.
 skills/project-manager/library/g10/g10-charter-tharwa.md	42	957971864641	-	0	Shows a one-page charter and go or no-go.
 skills/project-manager/library/g10/g10-closure-noor.md	46	001ce7144925	28bba4ce2662	3	Shows a closure note with account and access.
 skills/project-manager/library/g10/g10-event-rimal.md	51	43cda7f5d3d2	-	0	Advice-only example of a tasting event back-plan.
@@ -104,7 +104,7 @@ skills/project-manager/templates/service-plan.md	58	a0f571c9341c	84d0a57d185e	1	
 skills/project-manager/templates/service-update.md	52	9531ac0d7ed3	-	0	Fixed shape of the service-update document.
 skills/project-manager/templates/status-report.md	79	0836ceab0346	-	0	Fixed shape of the status-report document.
 skills/project-manager/templates/task-log.md	46	834915a86d1c	-	0	Fixed shape of the task-log document.
-skills/project-manager/templates/website-launch.md	58	f444ca556b6a	8a0a8060fb4a	2	Fixed shape of the website-launch document.
+skills/project-manager/templates/website-launch.md	64	89bcfcf51d9e	-	0	Fixed shape of the website-launch document.
 skills/project-manager/tools.md	85	8956f2208955	-	0	States what a tracker tool must do.
 skills/project-manager/uae.md	171	f74aa466bc99	23a08f253723	1	Puts the UAE week, holidays and permits on plans.
 skills/quality-reviewer/SKILL.md	249	df0945d418a1	-	0	Judges rendered work fresh and names one move.
@@ -121,11 +121,11 @@ skills/quality-reviewer/checklists/regulator-rows.md	70	495866ab685b	-	0	Matches
 skills/quality-reviewer/checklists/set-consistency.md	19	07a7e5da72ea	-	0	Checks numbers and dates across a file set.
 skills/quality-reviewer/checklists/social-post-sheet.md	76	a8a0911331a9	-	0	Scores one post on a phone.
 skills/quality-reviewer/checklists/website-sheet.md	82	a81d4ccc54ea	-	0	gate and score a website before a verdict
-skills/quality-reviewer/examples/daleel-film-audit.md	91	d003a309ae75	-	0	Returns a film for caption, peak and end card.
+skills/quality-reviewer/examples/daleel-film-audit.md	91	1a90655a1b53	-	0	Returns a film for caption, peak and end card.
 skills/quality-reviewer/examples/daleel-picture-attempt.md	70	4fdb0982ab39	-	0	Refuses a picture with drawn badge text.
-skills/quality-reviewer/examples/disclosure-record-film.md	95	bc001a47db6c	-	0	Holds organic release until the toggle is set.
+skills/quality-reviewer/examples/disclosure-record-film.md	95	0c78f08a50c7	-	0	Holds organic release until the toggle is set.
 skills/quality-reviewer/examples/disclosure-record-picture.md	84	99a8fcf1d66e	-	0	Clears a generated still with a label.
-skills/quality-reviewer/examples/disclosure-record-voice.md	84	688b89a292ce	-	0	Holds a voice reel for a thin Arabic line.
+skills/quality-reviewer/examples/disclosure-record-voice.md	84	6a52aa045b24	fd1323dec5cb	1	Holds a voice reel for a thin Arabic line.
 skills/quality-reviewer/examples/hayat-routes-review.md	76	c8c0f8ed3f75	-	0	Stops a wrong Arabic letter and a copy risk.
 skills/quality-reviewer/examples/jazeel-plan-review.md	99	b0fb87c6bbc5	-	0	Returns a plan with likeness and claim stops.
 skills/quality-reviewer/examples/nakhla-reel-beats-field.md	60	98019f61260b	-	0	Returns a reel that only equals a rival.

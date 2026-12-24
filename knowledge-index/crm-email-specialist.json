@@ -1511,16 +1511,16 @@
   ]},
   {"file":
    "transactional-and-newsletter.md",
-   "hash":"49a9067366",
+   "hash":"592221ec81",
    "tags":[
    "message","receipt","streams","transactional","marketing",
    "newsletters","rules","start"
   ],"sections":[
    [1,1,"Transactional mail and newsletters: two streams, two ru…"],
-   [10,2,"When to use, and when not"],
-   [18,2,"Rules: rule, start, depart, trap"],
-   [48,2,"Choosing"],
-   [62,2,"Quality gate"]
+   [12,2,"When to use, and when not"],
+   [20,2,"Rules: rule, start, depart, trap"],
+   [50,2,"Choosing"],
+   [64,2,"Quality gate"]
   ]},
   {"file":
    "whatsapp-template-api.md",

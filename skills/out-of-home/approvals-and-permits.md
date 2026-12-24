@@ -1,5 +1,8 @@
 # Approvals and permits
 
+Advice only: not a service we sell. The client contacts media owners and
+submits.
+
 Verified: 2026-12-10
 
 Three layers can stand between a finished file and a screen: the media
@@ -52,12 +55,12 @@ the rules for each. See [Content flags](restricted-content-flags.md).
 
 1. Day 0: pick sites and categories. Done when each site has an owner,
    an authority and a list of letters.
-2. Day 0 to 3: request spec and content rules from every owner.
+2. Day 0 to 3: the client requests spec and content rules from every owner.
 3. Build to spec. Test file plays on the owner's tool if offered.
 4. Send claims and licence wording to the compliance gate, then to the
    client's own sign-off (Dr Reem for Sahaab; the owner of the brand
    for others).
-5. Submit to the owner; log date, version and the owner's reviewer.
+5. The client submits to the owner; log date, version and the owner's reviewer.
 6. If rejected: record the reason in writing, fix, resubmit; count
    rounds.
 7. Receive the owner's approval and the play-start confirmation. Done
@@ -74,7 +77,7 @@ expiry dates. File it with the job.
 
 ## What the agent never does
 
-Contact an authority or media owner without the client's release; state
+Contact an authority or media owner (the client does that); state
 that an ad is approved before the written reply exists; imply that an
 approval makes the ad compliant [judgment].
 

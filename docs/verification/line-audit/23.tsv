@@ -27,7 +27,7 @@ skills/crm-email-specialist/library/g6/rtl-email-build.md	74	b636e6ad0581	d43301
 skills/crm-email-specialist/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
 skills/crm-email-specialist/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
 skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	ae26d08f2a62	2	Diagnose delivery failures layer by layer from authentication down
-skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
+skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	f083491e9c54	1	Keep order mail apart from marketing mail and newsletters
 skills/crm-email-specialist/library/g6/whatsapp-template-api.md	141	1d9fee9159cb	-	1	Specify WhatsApp templates, categories and limits for a provider
 skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
 skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio

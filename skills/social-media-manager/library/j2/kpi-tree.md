@@ -52,7 +52,7 @@ prove the business result alone [S7802].
 
 Client: a Sharjah dental clinic. Outcome: 30 new-patient bookings a month.
 Behaviour: tap "book" or message. Social action: DMs started and booking-link
-taps. Content signal: saves per reach on the three-minute explainer series.
+taps. Content signal: saves per reach on the short explainer series.
 Guardrail: bookings that show up.
 
 ## Choosing

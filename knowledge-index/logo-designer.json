@@ -1327,7 +1327,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f7b8cd005f",
+   "hash":"a559d42f59",
    "tags":[
    "masters","pages","sources","checks","here","test","voice","beside"
   ],"sections":[
@@ -1336,7 +1336,7 @@
    [24,2,"Playbooks"],
    [29,2,"Script, evals, sources"],
    [35,2,"What was run here, 14 Dec 2026"],
-   [43,2,"What could not be read"]
+   [42,2,"What could not be read"]
   ]},
   {"file":
    "playbook-edit-ready-master.md",

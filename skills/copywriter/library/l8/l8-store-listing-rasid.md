@@ -1,5 +1,7 @@
 # Example: store listing for Rasid (invented fintech app)
 
+Advice only: not a service we sell (app-store listings).
+
 Verified: 2026-12-14
 
 Rasid is an invented UAE bill-splitting app. Every figure here is made

@@ -13,8 +13,8 @@ streaming piece is made at the best upload size of its network
 (`delivery-profiles`, [platform specs](../../platform-specs/SKILL.md))
 and never at these sizes; our films are made in 1080p or 720p only, so
 a 4K package is not made. A trailer that runs in cinema and
-online a week later has two deliveries: this one for the screen, the
-network's size for the online cut, each made from its own composition.
+online a week later has two deliveries: the screen one is the
+client's post house's work; we make the online cut at the network's size.
 
 **Advice only: not a service we sell.** Our films are 1920 wide at most
 (5ay), so we make no 2K (1998 or 2048 wide) or 4K container. The sizes

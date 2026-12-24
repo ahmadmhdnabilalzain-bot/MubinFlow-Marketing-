@@ -577,3 +577,8 @@ One line a fault: file, line after mending, said, now, why.
 
 - `skills/social-media-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part E and proof sample
+
+- skills/social-media-manager/library/j2/kpi-tree.md a three-minute film
+  against our 60 s at most.

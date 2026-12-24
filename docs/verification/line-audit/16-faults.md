@@ -213,3 +213,11 @@ Line numbers are those of the text as read.
   was a fixed batch of questions with ticks.
 - skills/client-onboarding/examples/sahaab-client-brief.md the price was held
   back and worked from cost.
+
+## Page reading, part E and proof sample
+
+- skills/client-onboarding/SKILL.md a client could be turned away with no way
+  offered. the interview read as a fixed list. a meeting was named.
+- skills/business-kit-designer/library/m7/office-cloud-fonts.md other default
+  faces were given to a client with no brand font. system faces were offered as
+  the design face.

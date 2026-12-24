@@ -2122,16 +2122,16 @@
   ]},
   {"file":
    "l8-store-listing-rasid.md",
-   "hash":"caa61a5a1c",
+   "hash":"b4ffcb1fc1",
    "tags":[
    "name","bill","rasid","characters","fields","keywords","bytes","split"
   ],"sections":[
    [1,1,"Example: store listing for Rasid (invented fintech app)"],
-   [8,2,"Brief"],
-   [15,2,"Fields (Apple)"],
-   [28,2,"What the script said"],
-   [41,2,"Fields (Google Play)"],
-   [55,2,"Why not the first draft"]
+   [10,2,"Brief"],
+   [17,2,"Fields (Apple)"],
+   [30,2,"What the script said"],
+   [43,2,"Fields (Google Play)"],
+   [57,2,"Why not the first draft"]
   ]},
   {"file":
    "plain-language-access.md",

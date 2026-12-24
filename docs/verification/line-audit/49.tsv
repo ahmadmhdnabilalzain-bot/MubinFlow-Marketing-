@@ -48,7 +48,7 @@ skills/generation-specialist/frameworks/picture-lessons.md	200	8b02c454ba8c	cc07
 skills/generation-specialist/frameworks/picture-prompt-anatomy.md	101	e0098d11c398	-	0	Shapes a picture prompt as a described scene with references.
 skills/generation-specialist/frameworks/prompt-method-2.md	202	3a3561608497	f4633b08e5c4	6	Turns a shot spec into grammar, dialect and lint.
 skills/generation-specialist/frameworks/prompt-method.md	228	a2e7ee4c8b86	360f0abd75e0	6	Builds intent, beats and shot spec before any prompt.
-skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	-	0	Records provenance actions when text is set over a picture.
+skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	6dbc64d67490	1	Records provenance actions when text is set over a picture.
 skills/generation-specialist/frameworks/ramadan-back-schedule.md	66	af7987f2861a	2c0dca1ceff3	2	Counts production days back from the estimated first day.
 skills/generation-specialist/frameworks/recipe-happy-wan.md	144	831ae7764d8d	1d4a293bd91c	1	build Happy Wan prompts and pick the route by length
 skills/generation-specialist/frameworks/recipes-cars-fashion.md	128	06d501950fd1	-	0	Keeps real cars and garments exact in generated scenes.
@@ -108,7 +108,7 @@ skills/generation-specialist/playbooks/design-a-shot.md	92	c964807de0ca	2ce77b52
 skills/generation-specialist/playbooks/film-from-a-still.md	102	30041911c545	81fe49bb0014	2	Turn one accepted still into a short moving shot
 skills/generation-specialist/playbooks/film-from-words.md	94	dfd68c8dbbb6	bbf2aa4133a4	2	Make a text-to-video shot inside a prepared film only
 skills/generation-specialist/playbooks/layered-poster.md	56	49828b6f26f2	-	0	Split a flat poster into layers, keeping words and logos exact
-skills/generation-specialist/playbooks/make-a-full-film.md	293	c929628e17c7	4daa0c5ce321	3	Plan and shoot a multi-shot film with held identity and place
+skills/generation-specialist/playbooks/make-a-full-film.md	300	7a3e84f48ac6	a7d0c7f04083	1	Plan and shoot a multi-shot film with held identity and place
 skills/generation-specialist/playbooks/mascot-held-across-clips.md	108	cc98e163f690	-	0	Hold a client mascot identical across clips and languages
 skills/generation-specialist/playbooks/match-generated-to-live.md	104	afc69ea78bd3	-	0	Match a generated shot to live footage in light and grain
 skills/generation-specialist/playbooks/match-reencoded-delivery.md	118	a17b2020fd65	-	0	Show a re-encoded live file matches the delivered master

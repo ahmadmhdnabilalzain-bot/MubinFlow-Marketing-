@@ -165,3 +165,8 @@
 - `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 82: said
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
+
+## Page reading, part E and proof sample
+
+- skills/marketing-strategist/frameworks/audience-knowledge.md the agent
+  contacted real people.

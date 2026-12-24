@@ -10,9 +10,9 @@ reads the current one on the day and states it by name and date.
 
 ## The rule (everyone, every output)
 
-1. **Provenance**: each output states what was drafted by a model,
-   what came from a source, and what was judged. Facts carry a
-   source id and date; judgments carry [judgment].
+1. **Provenance**: each output's internal record states what was drafted by a
+   model, what came from a source, and what was judged. Facts carry a source id
+   and date; judgments carry [judgment].
 2. **No invented evidence**: a model never supplies a statistic, a
    quote, a case, a law or a source. Every figure is traced to a
    page read, or removed. A claim that cannot be traced is labelled
@@ -49,8 +49,8 @@ interviews; reusing a client's output text for another client.
 
 ## Depart when
 
-The client bars AI use in its contract or data policy: follow the
-client's rule, do the work by hand, and record the exception.
+The client bars AI use in its contract or data policy: say before payment that
+our work is made with smart tools, let the client choose, and record it.
 
 ## Choosing
 

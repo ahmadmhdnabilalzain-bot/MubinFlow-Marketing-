@@ -48,10 +48,10 @@ sign-in animation. TikTok and Instagram, paid.
   specialist checks the Ads Manager screen for a setting.
 
 ## 5. Visible label
-Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "AI-generated
-voice". Two lines, lower third, 9:16 safe area, 0.0 to 30.0 s (the
-voice runs the whole piece), 3.2 per cent of the short side, white on
-a teal bar, 4.5:1 or better [S1].
+Arabic: "الصوت مُنشأ بالذكاء الاصطناعي"; English: "AI-generated voice". Two
+lines, lower third, 9:16 safe area, 0.0 to 30.0 s (the voice runs the whole
+piece), 3.2 per cent of the short side, white on a soft teal gradient foot,
+4.5:1 or better [S1].
 
 ## 6. Tests
 Crop: 9:16 and 4:5 pass. Re-encode at 360 px wide: the English line

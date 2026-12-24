@@ -31,7 +31,7 @@ skills/compositor/examples/wahat-trailer-effects.md	49	28da4059bf33	-	0	hit fram
 skills/compositor/examples/wasl-launch-clock.md	61	43692dfad5aa	-	0	backward clock and hour sum recomputed
 skills/compositor/frameworks/aces-gamut-compression-in-comp.md	73	d02df591ffc6	64eea999d713	1	worked case spoke of a shoot
 skills/compositor/frameworks/alpha-colour-and-bit-depth.md	100	17101d5b856d	-	0	alpha, range and banding rules read
-skills/compositor/frameworks/cinema-delivery-exr-acescg.md	104	1e2d32c4810a	95f27a0243fb	1	advice-only cinema sizes and chain read
+skills/compositor/frameworks/cinema-delivery-exr-acescg.md	105	95f27a0243fb	39e060d3ac38	1	advice-only cinema sizes and chain read
 skills/compositor/frameworks/content-credentials-handback.md	105	68dfc49b680d	-	0	four manifest states and replies read
 skills/compositor/frameworks/crop-arithmetic-phone-footage.md	102	f850a5e2525c	6224ed089a04	2	offered a paid enlargement, twice
 skills/compositor/frameworks/enlargement-and-added-frames.md	88	aa826f4b0268	-	0	no-upscaler rule and checks read
@@ -71,7 +71,7 @@ skills/compositor/library/h5/tools-nuke.md	85	1b9856b5628f	abd5a45dcc75	1	routed
 skills/compositor/library/h5/tools-open-code.md	83	26e9da22b890	0aae7c1d62c9	1	final composite given to a person
 skills/compositor/library/m9/alternatives-rejected.md	64	90d45c0f3367	b538458af536	1	reopened on a booked screen day
 skills/compositor/library/m9/capture-to-comp.md	86	14e0426f206c	-	0	capture licences and checks read
-skills/compositor/library/m9/comfyui-repair.md	84	6e6dc57e9812	dd7e0eb56090	1	advice-only repair bench read
+skills/compositor/library/m9/comfyui-repair.md	81	dd7e0eb56090	6ef3bac2093e	1	advice-only repair bench read
 skills/compositor/library/m9/compositing-colour-viewing.md	82	b77567a442e5	-	0	view numbers and roles read
 skills/compositor/library/m9/exr-aovs-cryptomatte.md	93	aa8acecef02c	-	0	channel request and id rules read
 skills/compositor/library/m9/film-defects-repair.md	99	8df3a90e63df	-	0	dust, banding and flicker order read

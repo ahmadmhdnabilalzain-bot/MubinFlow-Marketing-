@@ -36,7 +36,7 @@ For:  `logo-routes`.
 
 - Idea (35): one idea that belongs to this name and no other.
 - Survival (25): holds at 16 px, one colour, reversed, blurred.
-- Two scripts (20): Arabic and Latin drawn as one family.
+- Two scripts (20): chosen scripts as one family; one alone at full craft.
 - Distinction (20): found at once among its field's marks.
 
 Checked by code first: `tools/lib/logo-bans.mjs`.
@@ -48,7 +48,7 @@ For:  `brand-guidelines`, `arabic-brand-sheet`, `creative-direction`.
 - Usable (35): a maker can apply each rule without asking.
 - One system (25): type, colour, imagery and voice agree.
 - Complete (20): each use the client has is covered.
-- Two scripts (20): Arabic is specified as fully as English.
+- Two scripts (20): each chosen language is specified fully.
 
 ## business-kit
 
@@ -75,7 +75,7 @@ For:  `copy-deliverable`, `website-copy`.
 - Says one thing (35): the reader knows the offer at once.
 - Voice (30): short, concrete, in this brand's voice.
 - True (20): every claim is in the brief and sourced.
-- Arabic (15): written natively, not translated.
+- Arabic (15): where chosen, written natively; none added.
 
 ## proposal
 

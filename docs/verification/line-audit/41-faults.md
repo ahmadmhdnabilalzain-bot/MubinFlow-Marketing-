@@ -434,3 +434,8 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   in a client piece.
 - skills/sound-designer/templates/sound-pass.md no generated music in a client
   piece.
+
+## Page reading, part E and proof sample
+
+- skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md a generated
+  music bed was still offered.

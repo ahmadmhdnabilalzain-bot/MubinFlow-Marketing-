@@ -151,17 +151,15 @@ depends on a new face; its date above is the latest seen.
 
 ## Choose
 
-- A client on Microsoft 365 with the connected switch on and no brand
-  font: name a cloud font (Dubai for Arabic and Latin, Aptos or Calibri
-  for Latin) and ship no embedded font. Our own default, IBM Plex Sans
-  Arabic, is not on the list: embed it [judgment].
-  Misfit: an offline or locked-down site, or an Outlook-only item.
+- A client on Microsoft 365 with the connected switch on and no brand font: the
+  default is Inter and IBM Plex Sans Arabic, embedded; neither is assumed to be
+  a cloud font [judgment]. Misfit: an offline or locked-down site, or an
+  Outlook-only item.
 - A brand font not on the list: install it on the client's machines
   and embed in the files that travel; name a cloud font as the
   fallback in the style. Misfit: a licence that forbids embedding.
-- A client whose IT blocks connected experiences: choose a font that
-  ships with Windows (Tahoma, Segoe UI, Arial, Times New Roman, or the
-  Arabic faces on Windows) or embed. Misfit: relying on the download.
+- A client whose IT blocks connected experiences: embed the brand face,
+  or the default faces. Misfit: relying on the download.
 - A perpetual-licence Office: embed; do not rely on cloud fonts
   [judgment].
 

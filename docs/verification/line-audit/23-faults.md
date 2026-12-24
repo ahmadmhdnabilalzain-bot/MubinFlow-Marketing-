@@ -303,3 +303,8 @@ Line numbers are those of the text as read.
 
 - skills/cro-specialist/frameworks/page-speed-and-mobile.md a fix was priced in
   our developer days and dirhams.
+
+## Page reading, part E and proof sample
+
+- skills/crm-email-specialist/library/g6/transactional-and-newsletter.md a
+  newsletter method carried no advice line.

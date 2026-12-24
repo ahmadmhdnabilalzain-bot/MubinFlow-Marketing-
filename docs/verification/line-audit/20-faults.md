@@ -386,3 +386,8 @@ Each entry: file, line as read, what it said, what it says now, why.
 
 - `skills/copywriter/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part E and proof sample
+
+- skills/copywriter/library/l8/l8-store-listing-rasid.md a listing example
+  carried no advice line.

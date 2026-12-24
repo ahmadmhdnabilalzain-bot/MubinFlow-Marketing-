@@ -109,5 +109,5 @@ deepest event that still happens often enough for the volumes in
   platform conversions exceed client records by a wide margin.
 - Duplicate actions: a "purchase" in Google Analytics and a Google Ads
   tag both marked primary. Detect: two primary actions fire per sale.
-- Consent banner blocks tags on UAE visitors. Detect: tag fires only
-  after a click on the banner and loses half the traffic.
+- Reading the drop behind a consent banner as a broken tag. Tags wait for a yes
+  (basic mode): report the gap, never fire them early.

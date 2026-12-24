@@ -652,7 +652,7 @@
   ]},
   {"file":
    "audience-knowledge.md",
-   "hash":"3b35c335ab",
+   "hash":"4ba69a4a4a",
    "tags":[
    "knows","explaining","step","segment","words","assumed","brief","done"
   ],"sections":[
@@ -2032,9 +2032,9 @@
  {"dir":"library/m14","files":[
   {"file":
    "ai-use-in-strategy-outputs.md",
-   "hash":"15658c0935",
+   "hash":"75907cd4da",
    "tags":[
-   "model","read","outputs","checked","data","source","agent","drafted"
+   "model","read","checked","outputs","data","source","agent","client"
   ],"sections":[
    [1,1,"The agency's AI-use rule for strategy outputs"],
    [11,2,"The rule (everyone, every output)"],

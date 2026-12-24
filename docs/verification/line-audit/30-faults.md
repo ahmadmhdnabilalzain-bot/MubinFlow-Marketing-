@@ -676,3 +676,11 @@ Line numbers are those of the text as read.
 ## Fresh read of the mended pages
 
 - skills/logo-designer/uae.md languages only as the client chose them (5bf).
+
+## Page reading, part E and proof sample
+
+- skills/managing-director/examples/draft-tharwa.md work started before
+  payment. monthly upkeep of a client's page was in scope.
+- skills/managing-director/examples/proposal-tharwa-advisory.md work started
+  before payment. a price was changed by hand. a price was set by hand. our own
+  lawyer was waited for. monthly upkeep of a client's page was in scope.

@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 305 KB | 77971 |
 | review | 220 KB | 56321 |
 | plan | 183 KB | 46938 |
-| study | 289 KB | 73888 |
+| study | 289 KB | 73896 |
 | all | 181 KB | 46252 |
 
 - make opens: rules, craft, taste

@@ -846,3 +846,8 @@ joined across line breaks and cut short where long.
 
 - `skills/community-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part E and proof sample
+
+- skills/compliance/music-and-broadcast-rights.md generated music was still
+  cleared for client pieces.

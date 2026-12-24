@@ -255,7 +255,7 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"dfadf9224a",
+   "hash":"f7b7dc3f46",
    "tags":[
    "periods","films","costed","client","method","three","carousels",
    "count"
@@ -263,11 +263,11 @@
    [1,1,"Three periods: Sadaf Fitness, a new branch"],
    [11,2,"1. The mix by period"],
    [23,2,"2. The spec lines"],
-   [32,2,"3. Per piece (USD)"],
-   [41,2,"4. Sheets"],
-   [50,2,"5. The package cost"],
-   [55,2,"6. How each period's cost moves (USD)"],
-   [59,2,"7. Notes for the Managing Director"]
+   [31,2,"3. Per piece (USD)"],
+   [40,2,"4. Sheets"],
+   [49,2,"5. The package cost"],
+   [54,2,"6. How each period's cost moves (USD)"],
+   [58,2,"7. Notes for the Managing Director"]
   ]},
   {"file":
    "variance-part-month.md",

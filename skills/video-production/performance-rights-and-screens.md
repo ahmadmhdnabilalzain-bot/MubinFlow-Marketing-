@@ -109,9 +109,9 @@ languages).
   uae-market.
 - **Report apart**: log hook and hold rate for Arabic and English
   variants separately; a combined average hides which language wins.
-- **Test, do not assume**: one concept in both languages, same spend,
-  same audience, one week. Record the result in the creative log;
-  treat it as the account's evidence, not a rule for the market.
+- **Test, do not assume**: one concept in both languages, same spend, same
+  audience, at least 14 days. Record the result in the creative log; treat it
+  as the account's evidence, not a rule for the market.
 
 Worked example, Sahaab Skin Clinic (fictional): a concept on first
 visits for acne. Arabic version: a woman in her thirties talks to
@@ -128,7 +128,7 @@ A concept made for a feed phone often fails on a living-room screen.
 Production decisions only; buying and specifications sit elsewhere
 (see [platform-specs](../platform-specs/SKILL.md) for formats).
 
-- **Plan the master before the cut**: shoot with a wide, centred
+- **Plan the master before the cut**: frame with a wide, centred
   safe area so 9:16, 1:1 and 16:9 can be cut from the same take. Frame
   important action inside the middle third (see
   [framing-composition.md](framing-composition.md)).
@@ -172,5 +172,5 @@ Deepened 2026-12-14.
   English ad.
 - Connected TV and other screens: a cut-down made for the screen's
   safe areas and sound; not the vertical file.
-- Near alternative: a new shoot with the creator under a paid ads
-  licence, when the post cannot be authorised.
+- Near alternative: the client's own footage run as the ad, when the post
+  cannot be authorised.

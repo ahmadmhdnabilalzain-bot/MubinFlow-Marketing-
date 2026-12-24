@@ -1,6 +1,7 @@
 # Event and activation delivery
 
-Advice only: not a service we sell (shoots and events).
+Advice only: not a service we sell (shoots and events). The client's own
+team runs every step below.
 
 Verified: 2026-12-13
 

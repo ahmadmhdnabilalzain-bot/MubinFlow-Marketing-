@@ -133,11 +133,10 @@ Pick the music route by where the track will be heard [judgment].
 - Filmed shoot with music in the room: mute or replace in the edit.
 - DJ or live act in an ad: clearance from the act; a venue licence does
   not clear recording.
-- Generator-only music: no CMO can license it; use the generator's
-  terms and ask the client's lawyer before paid use [S157].
-- ElevenLabs music: our team (under 10 staff) needs the Scale plan; no
-  client piece carries it before. Film, TV and radio need enterprise
-  terms (agency rule) [judgment].
+- Generator-only music: no CMO can license it; not used in a client piece
+  [S157].
+- ElevenLabs music: not used in a client piece; under 10 staff the terms need
+  Scale, and film, TV and radio need enterprise terms [judgment].
 
 Traps
 - Telling a client an EMRA or Music Nation licence covers reels.

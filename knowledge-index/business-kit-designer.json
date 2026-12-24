@@ -1649,9 +1649,9 @@
   ]},
   {"file":
    "office-cloud-fonts.md",
-   "hash":"f873361a25",
+   "hash":"5b72b303bf",
    "tags":[
-   "fonts","arabic","cloud","builds","list","embed","embedding","office"
+   "fonts","cloud","arabic","builds","list","embed","embedding","office"
   ],"sections":[
    [1,1,"Office cloud fonts: policy, minimum builds, and what to…"],
    [19,2,"The admin switch"],
@@ -1660,7 +1660,7 @@
    [110,2,"In the list"],
    [128,2,"Embedding, when the font is not on the list"],
    [152,2,"Choose"],
-   [168,2,"Worked case (invented)"]
+   [166,2,"Worked case (invented)"]
   ]},
   {"file":
    "preflight-profiles.md",

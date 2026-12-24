@@ -1,5 +1,8 @@
 # Worked examples
 
+Advice only: not a service we sell. The client contacts media owners and
+submits.
+
 Verified: 2026-12-10
 
 Fictional clients from the fixture set. Owner replies are invented for
@@ -10,9 +13,9 @@ illustration; real owners differ.
 Brief: launch a summer cold-brew bundle; AED 35,000 media budget shared
 with other channels; buying is released by the client.
 
-1. Spec request sent to two owners (roadside 1920 x 1080, 10 seconds;
-   mall portrait 1080 x 1920, 10 seconds). Both silent, MP4, under
-   15 MB; roadside accepts subtle motion only.
+1. The client asked two owners for specs (roadside 1920 x 1080, 10 seconds;
+   mall portrait 1080 x 1920, 10 seconds). Both silent, MP4, under 15 MB;
+   roadside accepts subtle motion only.
 2. Glance design: idea "Cold. Slow. Yours." (4 words), bundle image
    filling the frame, brand lower right, price omitted from the
    roadside board (too many words) and shown on the mall frame.
@@ -23,8 +26,8 @@ with other channels; buying is released by the client.
    the copywriter, checked by the Arabic editor.
 5. Film: 0 to 2 s full frame still; 2 to 8 s hold; 8 to 10 s end card.
    Exported 4,000 kbps, about 5 MB; audio removed [S14][S15].
-6. Approval: submit 8 working days before the start (owner asked for 3;
-   the rest is slack) [S14][S21].
+6. Approval: the client submits 8 working days before the start (owner asked
+   for 3; the rest is slack) [S14][S21].
 Decision shown: drop the price and the web address on the board that
 people see at speed; keep them where people stand [judgment].
 

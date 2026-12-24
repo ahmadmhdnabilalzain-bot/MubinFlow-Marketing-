@@ -27,7 +27,8 @@
       "aspects": [
         [35, "Idea", "one idea that belongs to this name and no other"],
         [25, "Survival", "holds at 16 px, one colour, reversed, blurred"],
-        [20, "Two scripts", "Arabic and Latin drawn as one family"],
+        [20, "Two scripts",
+          "chosen scripts as one family; one alone at full craft"],
         [20, "Distinction", "found at once among its field's marks"]] },
     "brand-deck": { "artifacts": ["brand-guidelines",
         "arabic-brand-sheet", "creative-direction"],
@@ -35,7 +36,7 @@
         [35, "Usable", "a maker can apply each rule without asking"],
         [25, "One system", "type, colour, imagery and voice agree"],
         [20, "Complete", "each use the client has is covered"],
-        [20, "Two scripts", "Arabic is specified as fully as English"]] },
+        [20, "Two scripts", "each chosen language is specified fully"]] },
     "business-kit": { "artifacts": ["business-kit"],
       "aspects": [
         [35, "Correct", "names, numbers and details match the brief"],
@@ -54,7 +55,7 @@
         [35, "Says one thing", "the reader knows the offer at once"],
         [30, "Voice", "short, concrete, in this brand's voice"],
         [20, "True", "every claim is in the brief and sourced"],
-        [15, "Arabic", "written natively, not translated"]] },
+        [15, "Arabic", "where chosen, written natively; none added"]] },
     "proposal": { "never": "a price of ours while none is set (5ca)",
       "artifacts": ["proposal-draft", "proposal",
         "agency-recommendation", "security-questionnaire-answers"],

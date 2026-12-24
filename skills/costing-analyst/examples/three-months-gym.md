@@ -21,13 +21,12 @@ no pixel size, and a client count that falls in Period 3.
 Method: write counts first, per period, and the sum across periods.
 
 ## 2. The spec lines
-- Written, 2026-12-09, from the client: "4K for Instagram and the
-  gym's lobby screens". Instagram compresses an upload, so 4K there
-  is not priced: 1080p. The lobby screens have no pixel size: the
-  Account Manager asks the operator in writing; costed at 1080p.
-- A call note "make it look premium" is not a spec.
-Method: 4K needs a print or crop reason on the job; else price the
-default and say what was asked.
+- Written, 2026-12-09, from the client: "4K for Instagram and the gym's lobby
+  screens". Instagram compresses an upload, so 4K there is not priced: 1080p.
+  The lobby screens have no pixel size: the client is asked in the chat; costed
+  at 1080p.
+- A call note "make it look premium" is not a spec. Method: no 4K film; price
+  the 1080p default and say what was asked.
 
 ## 3. Per piece (USD)
 Picture 4.55; carousel 4.92; film of 30 s 26.12 (Happy Wan at 0.20 a

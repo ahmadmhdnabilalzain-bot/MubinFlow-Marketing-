@@ -1,5 +1,7 @@
 # Transactional mail and newsletters: two streams, two rulebooks
 
+Advice only: not a service we sell (no email campaigns).
+
 Verified: 2026-12-13
 
 A transactional message is triggered by something the person did and

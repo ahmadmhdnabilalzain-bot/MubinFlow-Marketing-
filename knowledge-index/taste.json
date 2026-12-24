@@ -442,9 +442,9 @@
   ]},
   {"file":
    "fox-real-estate.md",
-   "hash":"47cc0b94ae",
+   "hash":"d1ebcea429",
    "tags":[
-   "agent","foil","name","agency","hunt","idea","lines","side"
+   "name","agent","foil","agency","cards","hunt","idea","lines"
   ],"sections":[
    [1,1,"Fox Real Estate: \"The hunt is over.\""],
    [13,2,"What you see"],
@@ -4906,9 +4906,9 @@
   ]},
   {"file":
    "santioni-spirits.md",
-   "hash":"e53d1f81fd",
+   "hash":"5e28ac34f2",
    "tags":[
-   "screen","phone","desktop","bottle","holds","panel","sound","line"
+   "screen","phone","desktop","bottle","holds","panel","sound","gate"
   ],"sections":[
    [1,1,"Santioni Spirits, the Notturno experience"],
    [21,2,"1. Page list"],

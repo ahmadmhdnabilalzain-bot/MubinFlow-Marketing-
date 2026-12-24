@@ -197,3 +197,8 @@ row shows 0 faults although it has these (mended).
   line 391; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+## Page reading, part E and proof sample
+
+- skills/taste/library/cards/fox-real-estate.md a slogan on a business card was
+  taught.
