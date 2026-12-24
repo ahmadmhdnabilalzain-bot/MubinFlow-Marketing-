@@ -98,7 +98,7 @@ currencies to a client and say that the platform bills in dollars.
 - A short reel voice-over, a calm read: v4 at USD 0.08 per 1,000
   characters. v4 Turbo is half the price, but the adapter refuses it
   [S11].
-- A live or agent voice: v4 Turbo, Flash or v3 Conversational at USD
+- A live or agent voice (not a service we sell): v4 Turbo, Flash or v3 Conversational at USD
   0.04; the page quotes about 75 ms for Flash and 280 ms for v3
   Conversational [S11].
 - Long-form narration: v4, split at 10,000 characters a request; the
