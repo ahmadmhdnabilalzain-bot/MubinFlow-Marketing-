@@ -25,6 +25,7 @@ import { openSocialOrder, confirmSocialBrief, markSocialPaid,
   '../packages/worker-service/src/social-order-store.ts';
 import { socialOrderWiring } from './lib/social-order-wiring.mjs';
 import { testPayment } from './lib/social-order-pay.mjs';
+import { guidesFor } from './lib/social-guides.mjs';
 import { catalogueSummary } from './lib/social-motion.mjs';
 import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 import { standInPng } from './lib/social-pictures.mjs';
@@ -80,10 +81,16 @@ const model = 'sonnet';
 const real = runnerSocialAgents({ root: repo, model,
   session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
+// The loop writer's review is held (4ts), so the free run keeps the
+// runner's writer and hands it, as notes, the guides the loop writer
+// would send for the forms asked.
+const writing = !free ? real.write : (brief, days, platform, cat,
+  notes = [], forms) => real.write(brief, days, platform, cat,
+  [...notes, guidesFor(forms, brief)], forms);
 const agents = { ...real,
   // the scripted writer still makes the real writer's call (it is the
   // plan call every render names, 4tz) and then gives its own piece
-  write: async (...a) => { const got = await real.write(...a);
+  write: async (...a) => { const got = await writing(...a);
     const r = writer === 'scripted' ? [SCRIPT] : got;
     log.writes.push(r); return r; },
   repair: async (b, p, why, cat) => { log.repairs.push({ why });
@@ -129,8 +136,14 @@ const state = () => records.get('social-order', `${C}/${O}`);
 say(`soc-film live proof: one reel, writer ${writer}${dub ? `, dub ${dub}`
   : ''}`);
 say(`business ${brief.business}; start ${new Date(now).toISOString()}`);
+// the free run is a package order holding one film and a chosen first
+// day, so the first write is asked for a film and gets the film guide
 await openSocialOrder(records, { client: C, order: O,
-  business: brief.business, count: 1, regulated: false });
+  business: brief.business, count: 1, regulated: false,
+  ...(free ? { perPeriod: { static: 0, carousel: 0, motion: 0,
+    cinematic: 1 } } : {}) });
+if (free) await records.put('social-first-day', `${C}/${O}`,
+  { day: '2026-12-28' });
 await tick();
 now += HOUR;
 await confirmSocialBrief(records, C, O, brief);
@@ -147,10 +160,16 @@ now += HOUR;
 for (const p of await socialPieces(records, C, O)) {
   if (p.status === 'waiting') await recordSocialAct(records, C, O,
     { piece: p.id, kind: 'approve' }, new Date(now).toISOString());
+  // the client approves the script: a film is made only after it (4xa)
 }
 for (let i = 0; i < 10 && !(rec = await state()).done; i++) {
   await tick();
   now += 6 * HOUR;
+  // the client approves the script: a film is made only after it (4xa)
+  if (free) for (const p of (await state()).pieces) {
+    if (p.scripting?.status === 'open') await recordSocialAct(records, C, O,
+      { piece: p.id, kind: 'script-approve' }, new Date(now).toISOString());
+  }
 }
 rec = await state();
 say(`final: ${rec.pieces.map((p) => `${p.id}:${p.kind}:${p.status}`)
