@@ -4,6 +4,7 @@
 // the same words, so no word is added, dropped or swapped.
 import { seatRepaired } from './site-seat.mjs';
 import { all } from './site-all.mjs';
+import { wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const PLURAL = new Set(['و', 'ن', 'ا', 'م']);
@@ -59,7 +60,7 @@ async function pageChanges(ctx, f, page, text) {
 
 /** The proposed language edits of every filed Arabic legal text. */
 export const languageChanges = async (ctx, f) => (await all(Object
-  .entries(f.legal ?? {}).filter(([, text]) => text.ar)
+  .entries(f.legal ?? {}).filter(([, text]) => text.ar && wants(f, 'ar'))
   .map(([page, text]) => pageChanges(ctx, f, page, text.ar)))).flat();
 
 /** A word without the punctuation around it. */

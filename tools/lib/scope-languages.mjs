@@ -4,6 +4,22 @@ import fs from 'node:fs';
 
 const WORDS = [['en', /english/i], ['ar', /arabic/i]];
 
+/** Facts that name no language are a two-language site's. */
+export const wants = (f, code) => (f.languages ?? ['en', 'ar'])
+  .includes(code);
+
+/** A text by code, holding the chosen languages only. */
+export const byCode = (f, en, ar) => Object.fromEntries(
+  [['en', en], ['ar', ar]].filter(([code]) => wants(f, code)));
+
+/** A by-code text cut to the chosen languages, its order kept. */
+export const chosenOf = (f, map) => Object.fromEntries(Object.entries(map)
+  .filter(([code]) => wants(f, code)));
+
+/** The chosen languages, as a sentence names them. */
+export const tongues = (f) => Object.values(chosenOf(f,
+  { en: 'English', ar: 'Arabic' })).join(' and ');
+
 /** The languages the order or the brief names, once each. */
 export const inScope = (names = []) => [...new Set(
   Array.isArray(names) ? names : [])];
