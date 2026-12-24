@@ -340,8 +340,8 @@ on inner pages.
   easing; words that sharpen from blur; sound only from a press on its own
   switch; a film loop only after it is compressed. The client supplies models
   or clean pictures of the things, five short claims and proof.
-- A small client's site: a few drawn layers with parallax, a chapter rail,
-  one action always in reach.
+- A small client's site: a short film or rendered sequence (5bb), a chapter
+  rail, one action always in reach.
 - Use it as an idea to adapt, never a scene to copy.
 
 Scene captions seen, chapter by chapter: 1, "Depths of the universe",

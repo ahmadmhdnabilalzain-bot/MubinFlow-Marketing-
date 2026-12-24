@@ -193,7 +193,8 @@ Weak points: very small body text; scrambled headings delay reading.
 - Act out the subject once in the first seconds, without a press.
 - For events: countdown, date, place, safety, calendar.
 - A small client (a yearly fair): ring motif, three dates, map, calendar.
-- Recipe: CSS and SVG with one short film; no 3D needed.
+- Recipe: CSS and SVG plain shapes with one short film, which is the depth
+  (5bb); the eclipse itself comes from film or a render, not code (5bc).
 
 ## Second look
 

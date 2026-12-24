@@ -162,3 +162,20 @@ row shows 0 faults although it has these (mended).
 - skills/taste/library/websites/gulf-emirates-nbd.md (Lessons): said film or
   cast real people; now the client's own pictures, no shoots or talent. Why:
   4so.
+
+- skills/taste/library/websites/index.md
+  line 266; why: read as exempting service brand sites from depth.
+  Said: the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D
+  showpieces.
+  Now: the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D
+  showpieces; a brand website still carries one of the three depths (5bb).
+- skills/taste/library/websites/monet-100.md
+  line 378; why: water drawn by code.
+  Said: a mirror and ripple floor shader,
+  Now: a rendered mirror floor with ripples from a render or generated plate
+  (5bc),
+- skills/taste/library/websites/one-grain.md
+  line 56; why: grains forming scenes in code.
+  Said: - Build the scene from the subject's own material.
+  Now: - Build the scene from the subject's own material, taken from a model
+  or a render, never drawn by code (5bc).

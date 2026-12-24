@@ -353,11 +353,11 @@ a card grid.
   any, short and skippable).
 - Principle: walk a highlight down a list with the scroll instead of showing
   logos in a grid.
-- Recipe: a subdivided surface drawn as lines with added blending and noise
-  displacement, coloured by normal; a window card with its own 3D inside that
-  turns and widens with scroll; condensed display type with a tilt-in per word;
-  native scroll. The client supplies the mark, true figures, backer permissions
-  and short copy.
+- Recipe: a supplied or Blender-made mesh drawn as lines with added blending,
+  never a shape made in code (5bc); a window card with its own 3D inside that
+  turns and widens with scroll; condensed display type with a tilt-in per
+  word; native scroll. The client supplies the mark, true figures, backer
+  permissions and short copy.
 - A small business would keep: plain words on what it sells on the first
   screen, a visible contact button, readable body text (16 px or more,
   [judgment]), and a still picture when 3D cannot run.
