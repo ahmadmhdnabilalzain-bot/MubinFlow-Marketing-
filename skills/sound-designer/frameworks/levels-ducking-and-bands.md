@@ -17,8 +17,9 @@ are starting points. [judgment]
 
 ## Gaps against the voice (short-term loudness)
 
-- Music under speech after ducking: 12 to 18 dB below the voice; a
-  music-led spot with one line of speech 8 to 10 dB.
+- Music under speech after ducking: 12 to 18 dB below the voice, never
+  under 12, a music-led spot with one line included (a cinema trailer's
+  third act in a calibrated room is the one exception, below).
 - Music unducked, between lines: 6 to 8 dB below the voice; never above
   the voice.
 - Accent effects 6 to 10 dB below the voice; beds 20 to 30 dB below.

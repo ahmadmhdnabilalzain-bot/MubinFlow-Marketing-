@@ -138,7 +138,7 @@
 - checks:
   - the box matches the client's own box in shape and label
   - GLB under 1.5 MB and the poster under 120 KB
-- licence: modelled from the client's box; modelled from the client's box only
+- licence: the client's supplied box model; the client's own only
 
 ### Asset services-icons
 - id: services-icons

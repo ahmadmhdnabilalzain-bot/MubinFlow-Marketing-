@@ -20,7 +20,8 @@ claims record.
   rhythm that only this brand can do (a place, a person, a craft, a
   question). A stable format, 4 to 10 weeks of life
   ([trend life](../frameworks/trend-life.md)).
-- **Creator collaboration**: a creator, a brief and a format that the
+- **Creator collaboration** (advice only until talent signs up):
+  a creator, a brief and a format that the
   creator's audience can adopt and remake.
 - **Standing lane**: a format a person has released in advance with
   limits, an owner and an end date
@@ -64,7 +65,7 @@ client's maker. A 20-second reel:
 | Part | Episode 1 | Each later one |
 |---|---|---|
 | Frame, script, shot list | 3 hours | 0.5 hour |
-| Shoot | 3 hours | 2 hours |
+| Shoot (client's own maker) | 3 hours | 2 hours |
 | Edit and captions, two languages | 4 hours | 2 hours |
 | Language and rights check | 2 hours | 1 hour |
 | Total | 12 hours | 5.5 hours |

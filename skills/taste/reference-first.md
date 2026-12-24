@@ -1,7 +1,7 @@
 # Reference first: think and check as a senior
 
 LEDGER 4nt. Use on every visual piece: page, concept, logo, kit
-file, card page, post, story, ad, report, deck, guide, email. A
+file, card page, post, story, ad, report, deck, guide. A
 beginner starts from a blank page and ships the first layout that
 works. A senior starts from the best work of the kind, says why it
 is good, and does not hand off until the draft stands beside it.
@@ -122,9 +122,9 @@ returned.
 ## UAE scope
 
 References and examples are read for the UAE market: Dubai and
-Abu Dhabi audiences, English and Gulf Arabic, UAE phone and address
-forms. No other country's market, calendar or regulator is used as
-a benchmark.
+Abu Dhabi audiences, English and Arabic (formal Modern Standard; a
+dialect only when the client asks), UAE phone and address forms. No
+other country's market, calendar or regulator is used as a benchmark.
 
 ## Failure modes
 

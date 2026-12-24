@@ -11,9 +11,11 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write each language of the order as a separate piece (a website keeps
-   its own rule). Arabic is read by Emiratis, other Arabs and many
-   expatriates, English by everyone else. Pick the register per
+1. Write each language of the order as a separate piece. Every order
+   asks the client which language or languages; the answer rules every
+   piece and page, and none is assumed, added or dropped (LEDGER 5bf).
+   Arabic is read by Emiratis, other Arabs and many expatriates,
+   English by everyone else. Pick the register per
    [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
@@ -22,10 +24,12 @@ the copywriter's craft and points to the home for the rest.
    counsel.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
    Chinese). Ask the strategist whether the plan includes them. This
-   pack writes and checks English and Arabic only. Outside-language
-   rule: write no Urdu, Hindi or other language for publication;
-   say it is not offered and tell the account manager
-   ([micro budget](playbooks/micro-budget-business.md)).
+   pack checks English and Arabic only. Outside-language rule: write no
+   Urdu, Hindi or other language for publication in social or other
+   copy; say it is not offered and tell the account manager
+   ([micro budget](playbooks/micro-budget-business.md)). The one
+   exception: a website order that asks for another language gets it,
+   marked "not Arabic-checked".
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
@@ -56,9 +60,11 @@ date so either day can go live.
 Greetings (craft, not dates):
 
 - **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both used; in
-  Arabic رمضان كريم، رمضان مبارك [unverified]. Greet from the day the
-  month is announced. Evenings carry more buying and engagement, so
-  schedule with the Social Media Manager; keep daytime food imagery
+  Arabic رمضان كريم، رمضان مبارك [judgment]. Greet from the day the
+  month is announced. Release offers in social posts and email after
+  iftar; SMS and WhatsApp promotion stays 09:00 to 18:00. Evenings
+  carry more buying and engagement, so schedule with the Social Media
+  Manager; keep daytime food imagery
   out of creative and keep offers about generosity, family and gifting
   rather than pressure [judgment].
 - **Eid**: "Eid Mubarak" (عيد مبارك), also "كل عام وأنتم بخير"
@@ -84,8 +90,8 @@ The flag, emblem and portraits carry guidelines against commercial
 use; the sources and the permit position are in
 `media-content-standards.md` of the compliance pack. In copy and
 layout notes: no flag over or beside a logo, no ruler portrait as a
-sales hook, no flag on products, and send any exception to the
-client's counsel.
+sales hook, no flag on products or in an advertisement. An exception
+needs written permission for that use, sent to the account lead.
 
 The list of excluded content and sectors is in `media-content-standards.md`
 and `restricted-categories.md` of the [compliance](../compliance/SKILL.md)
@@ -108,7 +114,8 @@ pack; this file does not carry its own. Consequences for copy:
 
 ## Price and offer wording
 
-- Show prices in AED and say whether VAT is included.
+- Show the client's prices in AED and say whether their VAT is included.
+  Our own prices carry no VAT.
 - Price clarity, discounts, unit pricing and sale permits are in
   `consumer-protection.md` and `promotions-and-competitions.md` of the
   compliance pack. In copy: never publish "up to 70%" without the
@@ -132,8 +139,9 @@ pack; this file does not carry its own. Consequences for copy:
   covered there; read it before you write a template.
 - Confirm consent records before any send: for Rimal, 6,100 of the 9,400
   addresses have consent on record.
-- Send times: avoid prayer-time clashes for time-critical messages
-  [judgment]; follow the CRM Specialist for exact windows.
+- Send times: promotions 09:00 to 18:00 UAE time (wider only with the
+  client's written confirmation, never beyond 07:00 to 21:00); keep
+  Friday 12:30 to 14:00 clear.
 
 ## Healthcare, tax and other regulated copy
 

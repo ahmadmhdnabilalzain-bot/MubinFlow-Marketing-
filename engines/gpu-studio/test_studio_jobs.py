@@ -118,6 +118,17 @@ class Kinds(unittest.TestCase):
                 validate(bad)
 
 
+class FilmSizes(unittest.TestCase):
+    """Rule 5ay: films are made in 1080p and 720p only."""
+
+    def test_a_4k_film_is_refused_before_anything_runs(self):
+        for w, h in ((2560, 1440), (1600, 1600), (2200, 900)):
+            with self.assertRaisesRegex(JobError, "1080p or 720p"):
+                validate({"kind": "site-film", "url": "https://x.example",
+                          "width": w, "height": h, "seconds": 5,
+                          "frames": 5})
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -190,7 +201,7 @@ class SiteFilmJobs(unittest.TestCase):
             with self.assertRaises(JobError, msg=f"{k}={bad}"):
                 self.good(**{k: bad})
         self.good(width=320, height=480, seconds=4, frames=4)
-        self.good(width=2560, height=1600, seconds=20, frames=12)
+        self.good(width=1920, height=1080, seconds=20, frames=12)
 
     def test_missing_size_is_refused(self):
         with self.assertRaises(JobError):

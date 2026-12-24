@@ -10,6 +10,10 @@ render. Materials are in three-d-materials.md, light and camera in
 three-d-lighting-camera.md. The brand sheet and reference photo come
 first: see three-d-marketing.md.
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## Choose how to build the shape
 
 - **Round products (bottle, can, jar, cap, glass)**: lathe a profile.

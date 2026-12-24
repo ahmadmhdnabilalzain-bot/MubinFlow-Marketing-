@@ -18,8 +18,8 @@ verdict; otherwise ship "watch" or "skip" with the reason.
    ([platform-trend-lists](platform-trend-lists.md)); find the origin
    and the stage ([read-news-and-forums](read-news-and-forums.md)).
 2. Series (30 minutes). Build 28 or more days of daily counts for the
-   term group, Arabic and English; save as JSON; run
-   `node skills/trend-analyst/scripts/check-trend-signal.mjs file.json`.
+   term group, Arabic and English; save as JSON; the check runs on your
+   text (`scripts/check-trend-signal.mjs`).
    Done when the verdict, z, ratio and the parameters are written.
 3. Triangulate (20 minutes): a second source that sees other people
    ([trend-statistics](trend-statistics.md)); who is driving it.
@@ -31,7 +31,7 @@ verdict; otherwise ship "watch" or "skip" with the reason.
    and heritage lines to the gulf-reader.
 6. Insight and action (30 minutes): [trend-to-insight](trend-to-insight.md);
    format and sum ([trend-formats-and-paid](trend-formats-and-paid.md));
-   creator if needed
+   creator only as advice, not sold until talent signs up
    ([creator-trend-partnership](creator-trend-partnership.md)).
 7. Measure plan (10 minutes): baseline and effect rung
    ([trend-effect-and-category-map](trend-effect-and-category-map.md)).

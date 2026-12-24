@@ -128,7 +128,7 @@
   a day.
 - Largest single change: budget 20% and bid 15%, once per learning
   period each; no raise before 30 leads and a CRM check.
-- Above them the performance lead signs off and a person releases;
+- Above them the performance lead signs off and the client releases;
   stop and report if more than 40% of 50 leads are junk [judgment].
 
 ## Test plan

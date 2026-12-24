@@ -136,8 +136,8 @@ estimate for a city.
   on the A100 USD 23.51 (AED 87) at the same seconds per frame; the
   cards differ in speed too, so measure on the card chosen. [judgment]
 - At 4K (3840 by 2160) the cost scales with pixels: about four times,
-  so the dense case is about USD 49 (AED 181); render 4K only when the
-  brief asks in writing (render-engines-and-cost.md).
+  so the dense case would be about USD 49 (AED 181); no 4K film is
+  rendered (5ay, render-engines-and-cost.md).
 - Two reruns for notes triple the figure: the dense case is about AED
   138 for three renders. [judgment]
 - EEVEE at 3 s a frame for the same 375 frames costs about USD 0.41

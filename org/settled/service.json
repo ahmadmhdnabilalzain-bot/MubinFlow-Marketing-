@@ -100,8 +100,8 @@
    "id": "S02",
    "question": "Is there a change window after a website concept is picked?",
    "answer": [
-    "No window. The client may pick again within the day; the build",
-    "starts at once."
+    "No change window and no time limit. The concepts stay on the client's",
+    "page for the day and after; the build starts when one is picked."
    ],
    "condition": "Website orders (4yc replaces 4rn there).",
    "authority": "LEDGER.md 4yc",
@@ -641,8 +641,8 @@
   {
    "id": "S14",
    "question": "Which languages is a social piece made in?",
-   "answer": "English alone, unless the client's brief asks for Arabic.",
-   "condition": "Websites keep their own rule: English and Arabic (4rs).",
+   "answer": "The languages the client chose for the order (5bf).",
+   "condition": "The same for every service (5bf).",
    "authority": "LEDGER.md 4yz",
    "date": "2026-12-22",
    "places": [

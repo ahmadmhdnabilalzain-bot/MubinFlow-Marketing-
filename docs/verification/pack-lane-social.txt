@@ -1,0 +1,194 @@
+Pack lane: social (skills/social-media-manager), 2026-12-24.
+Every file below was read whole. "+a -d" is lines added and removed
+against the base branch; "unchanged" needed no mend.
+
+SKILL.md: whole; +6 -6
+checklists/calendar-review.md: whole; unchanged
+checklists/creator-and-shoot-permits.md: whole; +4 -0
+checklists/pre-publish.md: whole; unchanged
+checklists/report-review.md: whole; +2 -1
+checklists/review-win-plan.md: whole; unchanged
+checklists/video-brief-review.md: whole; +2 -2
+examples/assessment-social-sahaab.md: whole; +5 -3
+examples/content-calendar-rimal.md: whole; +12 -9
+examples/crisis-holding-pair-zaitoon.md: whole; unchanged
+examples/crisis-tharwa.md: whole; unchanged
+examples/launch-sequence-ward-ember.md: whole; +3 -0
+examples/publishing-log-daleel.md: whole; +3 -3
+examples/ramadan-eid-pairs-habbat.md: whole; unchanged
+examples/social-report-daleel.md: whole; +2 -2
+examples/social-study-mahd.md: whole; +4 -3
+examples/video-brief-sahaab.md: whole; +5 -4
+frameworks/ai-production.md: whole; +5 -3
+frameworks/ai-prompt-cards-social.md: whole; +2 -1
+frameworks/angle-log.md: whole; unchanged
+frameworks/api-limits.md: whole; unchanged
+frameworks/arabic-register.md: whole; unchanged
+frameworks/award-craft.md: whole; unchanged
+frameworks/best-time-to-post.md: whole; +11 -8
+frameworks/bilingual-posting.md: whole; +6 -6
+frameworks/brand-safety.md: whole; unchanged
+frameworks/campaign-idea.md: whole; unchanged
+frameworks/content-matrix.md: whole; +4 -4
+frameworks/creator-media-kit.md: whole; unchanged
+frameworks/creator-scoring.md: whole; +3 -0
+frameworks/crisis-severity.md: whole; unchanged
+frameworks/engagement-tactics.md: whole; unchanged
+frameworks/format-by-kpi.md: whole; unchanged
+frameworks/funnel-content.md: whole; +3 -1
+frameworks/hashtags-and-keywords.md: whole; unchanged
+frameworks/hooks.md: whole; unchanged
+frameworks/launch-sequence.md: whole; +3 -0
+frameworks/localisation.md: whole; unchanged
+frameworks/proof-and-holdout.md: whole; unchanged
+frameworks/ranking-signals.md: whole; unchanged
+frameworks/reels-scorecard.md: whole; unchanged
+frameworks/rejected-tactics.md: whole; unchanged
+frameworks/repurposing.md: whole; +5 -4
+frameworks/response-matrix.md: whole; +5 -0
+frameworks/retention-analytics.md: whole; unchanged
+frameworks/retention-engineering.md: whole; +3 -3
+frameworks/series.md: whole; unchanged
+frameworks/setting-labels.md: whole; unchanged
+frameworks/site-coverage.md: whole; unchanged
+frameworks/social-metrics.md: whole; unchanged
+frameworks/social-seo.md: whole; +1 -1
+frameworks/sonic-branding.md: whole; +3 -0
+frameworks/staff-authored-content.md: whole; unchanged
+frameworks/studied-social.md: whole; unchanged
+frameworks/trend-forecasting.md: whole; unchanged
+frameworks/vertical-cutdowns.md: whole; +4 -2
+library/f3/accessibility-settings.md: whole; unchanged
+library/f3/audio-clips.md: whole; +2 -1
+library/f3/build-platform-presence.md: whole; +2 -2
+library/f3/caption-rules.md: whole; unchanged
+library/f3/craft-a-short-post.md: whole; +2 -1
+library/f3/craft-fanar-optics.md: whole; unchanged
+library/f3/facebook-groups-and-events.md: whole; +3 -0
+library/f3/humour-and-memes.md: whole; unchanged
+library/f3/index.md: whole; unchanged
+library/f3/meta-business-suite-map.md: whole; +2 -2
+library/f3/pacing-models.md: whole; +6 -6
+library/f3/platform-linkedin-depth.md: whole; unchanged
+library/f3/platform-x-depth.md: whole; unchanged
+library/f3/presence-zahra-kitchen.md: whole; +5 -1
+library/f3/snap-lenses.md: whole; +2 -0
+library/f3/story-arcs.md: whole; +2 -1
+library/f3/tiktok-shop-and-live.md: whole; +3 -0
+library/j2/ambassador-programmes.md: whole; +3 -0
+library/j2/budget-split.md: whole; +2 -1
+library/j2/creator-contracts.md: whole; +3 -0
+library/j2/creator-deal-hayat-clinic.md: whole; +3 -0
+library/j2/creator-roi.md: whole; +3 -0
+library/j2/distinctive-assets.md: whole; unchanged
+library/j2/index.md: whole; +2 -0
+library/j2/kpi-tree.md: whole; unchanged
+library/j2/new-platform-test.md: whole; +1 -1
+library/j2/partnership-ads-steps.md: whole; +3 -0
+library/j2/plan-the-strategy-layer.md: whole; unchanged
+library/j2/rate-cards.md: whole; +3 -0
+library/j2/run-a-creator-deal.md: whole; +3 -0
+library/j2/voice-chart.md: whole; +1 -1
+library/j2/yearly-arc.md: whole; +6 -5
+library/j2/yearly-plan-qamar-gifts.md: whole; unchanged
+library/m6/account-recovery.md: whole; unchanged
+library/m6/accounts-handover-dar-clinic.md: whole; unchanged
+library/m6/audience-model.md: whole; unchanged
+library/m6/capacity-model.md: whole; unchanged
+library/m6/choose-route-and-format.md: whole; +3 -0
+library/m6/inbox-suites-and-care-handoff.md: whole; +4 -0
+library/m6/index.md: whole; unchanged
+library/m6/insights-catalogue.md: whole; unchanged
+library/m6/live-launch-bayt-fitness.md: whole; +3 -0
+library/m6/live-settings-and-encoders.md: whole; +3 -0
+library/m6/mobile-editing-and-link-tools.md: whole; unchanged
+library/m6/run-a-live-event.md: whole; +3 -0
+library/m6/sector-approvals.md: whole; unchanged
+library/m6/secure-and-hand-over-accounts.md: whole; unchanged
+library/m6/shoot-logistics.md: whole; +3 -0
+owner-terms.md: whole; unchanged
+playbooks/assess-new-client.md: whole; +3 -3
+playbooks/boost-handoff.md: whole; +2 -2
+playbooks/brand-collaborations.md: whole; +1 -1
+playbooks/briefing-conduct.md: whole; +16 -15
+playbooks/briefing-first-meeting.md: whole; +10 -9
+playbooks/briefing-hard-cases.md: whole; +14 -16
+playbooks/carousel-and-thumbnail-brief.md: whole; +3 -3
+playbooks/community-management.md: whole; +6 -5
+playbooks/competitor-and-benchmark-watch.md: whole; unchanged
+playbooks/content-package-handoff.md: whole; unchanged
+playbooks/content-system-and-batching.md: whole; +4 -4
+playbooks/creator-and-ugc-programme.md: whole; +3 -3
+playbooks/creator-collaboration.md: whole; +2 -2
+playbooks/crisis.md: whole; unchanged
+playbooks/direct-the-video.md: whole; +21 -14
+playbooks/generated-film-for-reels.md: whole; +4 -2
+playbooks/inbox-and-dms.md: whole; +4 -3
+playbooks/instagram-account-stages.md: whole; +2 -2
+playbooks/listening-to-ideas.md: whole; +3 -3
+playbooks/live-and-event-coverage.md: whole; +3 -0
+playbooks/live-selling-show.md: whole; +3 -0
+playbooks/monthly-calendar.md: whole; +20 -20
+playbooks/on-camera-direction.md: whole; +3 -0
+playbooks/paid-social-creative.md: whole; +9 -8
+playbooks/platform-facebook.md: whole; +3 -0
+playbooks/platform-gbp.md: whole; +5 -4
+playbooks/platform-instagram.md: whole; +12 -12
+playbooks/platform-linkedin.md: whole; +4 -3
+playbooks/platform-pinterest.md: whole; +19 -18
+playbooks/platform-snapchat.md: whole; +4 -3
+playbooks/platform-strategy.md: whole; +7 -3
+playbooks/platform-threads.md: whole; +2 -1
+playbooks/platform-tiktok.md: whole; +8 -9
+playbooks/platform-whatsapp.md: whole; +3 -0
+playbooks/platform-x.md: whole; +4 -4
+playbooks/platform-youtube.md: whole; +6 -5
+playbooks/produce-video-and-graphic.md: whole; +7 -5
+playbooks/production-vendors-and-budget.md: whole; +3 -0
+playbooks/profile-and-search.md: whole; +13 -12
+playbooks/repurposing-flywheel.md: whole; unchanged
+playbooks/schedule-and-publish.md: whole; unchanged
+playbooks/scheduling-service.md: whole; +14 -16
+playbooks/signoff-workflow.md: whole; +3 -3
+playbooks/social-commerce-and-dm-funnels.md: whole; +4 -0
+playbooks/social-study.md: whole; unchanged
+playbooks/stories.md: whole; +4 -2
+playbooks/trend-monitoring.md: whole; unchanged
+playbooks/ugc-and-advocacy.md: whole; unchanged
+playbooks/video-brief.md: whole; +10 -16
+playbooks/weekly-report.md: whole; +7 -2
+scripts/capacity.mjs: whole; unchanged
+scripts/capacity.test.mjs: whole; unchanged
+scripts/caption-check.mjs: whole; unchanged
+scripts/caption-check.test.mjs: whole; unchanged
+scripts/creator-roi.mjs: whole; +1 -0
+scripts/creator-roi.test.mjs: whole; unchanged
+sources.md: whole; unchanged
+templates/assessment-social.md: whole; unchanged
+templates/content-calendar.md: whole; +1 -1
+templates/publishing-log.md: whole; unchanged
+templates/social-report.md: whole; +3 -2
+templates/video-brief.md: whole; +3 -2
+tools.md: whole; +3 -2
+uae.md: whole; +2 -2
+
+Exams (evals/social-media-manager): read whole.
+d31-questions.md: +2 -2
+d31c-questions-2.md: +1 -1
+d31c-questions.md: +2 -2
+f3-questions-2.md: +2 -2
+qf-questions.md: +2 -2
+questions-bar.md: +2 -1
+rubric-bar.md: +2 -1
+rubric-cu.md: +1 -1
+rubric-stretch.md: +3 -2
+rubric.md: +2 -2
+
+What was mended: one free round; packages of 16 and 30; social pieces
+and ads English unless Arabic is asked; best time from own insights
+over 40 posts, no world tables, Friday 12:30 to 14:00 clear; replies
+under ads management; client reports once a period; unsold services
+marked advice only; generated people and voices; music level; reading
+speed; pilot length; platform limits.
+
+Not edited: owner-terms.md is generated (build-role.mjs, OWNER_TERMS).

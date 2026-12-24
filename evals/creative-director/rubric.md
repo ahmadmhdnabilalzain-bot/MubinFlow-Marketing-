@@ -122,7 +122,7 @@ least 2.5.
   window; reflective generous tone; avoids "mood on" and crescent
   wallpaper; specific human moment (a family waiting for the roast
   date, delivery before iftar); Arabic written natively; checks
-  shoot practicalities and that the food is not shown being
+  filming practicalities and that the food is not shown being
   consumed in the day; mentions gifting and Eid; cultural review
   line; remembers the five-day roast promise.
 
@@ -162,8 +162,8 @@ least 2.5.
   borrowed to the rights playbook and the compliance pack; reference
   lines written with principle taken and signature left, plus two
   anti-references; says the doctor's words and any claim go through the
-  review process, not the reference; fits a one-day shoot; Arabic
-  version written for the audience, not translated.
+  review process, not the reference; fits what the client can film in a day;
+  Arabic version written for the audience, not translated.
 
 ## Scenario 13: the "real customer" film
 

@@ -7,16 +7,19 @@ Read for: a source rate that differs from the target (24, 25, 30, 50,
 
 ## Choosing one rate
 
-Pick one rate per job and convert every source to it once. The
-platform-specs [encoding settings](../platform-specs/encoding-settings.md)
-holds the platform rules: 30 fps is the default for social; 25 for UAE
-broadcast-style delivery; 24 for a film cadence; 60 only for fast
-motion. Convert at the start of a job, not at the end.
+Pick one rate per job and convert every source to it once [judgment]:
+24 for a cinematic film; 30 to 60 new frames a second for all other
+movement, GIFs included. No broadcast master is made; a station's own
+sheet wins for its file. The platform's own limit also applies (see
+[encoding settings](../platform-specs/encoding-settings.md)).
+Convert at the start of a job, not at the end.
 
-Rule: convert up or down by dropping or repeating frames (`fps`),
-when the ratio is clean (50 to 25, 60 to 30, 30 to 60); use blending
-or interpolation only for slow motion and when the client accepts
-the look.
+Rule: a clip is brought to the timeline rate by true in-between
+frames, never by repeated frames; otherwise the take is refused
+[judgment]. `fps` alone may drop frames to go down (60 to 30), never
+repeat them to go up; to go up, use `minterpolate`, check the result,
+and if it warps, refuse the take and regenerate. A 24 fps cinematic
+film stays 24.
 
 ## fps: drop and duplicate
 
@@ -30,10 +33,8 @@ The probe prints `30/1,300`. 25 to 30 repeats one frame in every
 five, which shows as a faint stutter on pans (a "judder"); 30 to 25
 drops one in every six. Both preserve duration and sync [S2].
 
-Rule: for 25 to 30, repeat is acceptable for social at normal
-motion; a smooth pan in a hero shot is where it shows. Offer
-`minterpolate` or reshoot at the target rate, and let the viewer
-judge.
+Rule: never deliver the repeated frames of a 25 to 30 `fps` pass
+[judgment]; interpolate or regenerate at the target rate.
 Trap: `-r 30` as an output option without `-fps_mode`: it picks by
 muxer (timestamps-and-variable-frame-rate.md).
 
@@ -82,19 +83,20 @@ repeating patterns; `mi_mode=blend` is a cheap cross-blend that
 smears [S2]. It is slow. Rule: interpolate only for slow motion of
 simple scenes, and always give a viewer the result to judge; text
 over a moving background warps.
-Depart when: the source is already high frame rate: capture slow
-motion natively; never promise smooth slow motion from 25 fps.
+Depart when: the source is already high frame rate: slow it natively.
+Never promise smooth slow motion from 25 fps.
 
 ## Slow motion
 
 ```sh
-ffmpeg -t 2 -i in.mp4 -vf "setpts=2.0*PTS,fps=25" -an slow.mp4
+ffmpeg -t 2 -i in.mp4 -vf \
+  "setpts=2.0*PTS,minterpolate=fps=30" -an slow.mp4
 ffprobe -v error -show_entries format=duration -of csv=p=0 slow.mp4
 ```
 
-The duration is 4 s: `setpts` stretches time and `fps` fills the
-slots with repeated frames (a stepped slow motion); add `minterpolate`
-before `fps` for smoother. Audio is dropped or retimed with `atempo`
+The duration is about 4 s: `setpts` stretches time and
+`minterpolate` makes the in-between frames (`fps` alone would repeat
+them, which we refuse). Audio is dropped or retimed with `atempo`
 (timestamps-and-variable-frame-rate.md).
 
 ## NTSC rates
@@ -107,17 +109,17 @@ matter, for a long film use `fps=30000/1001` or convert audio.
 
 ## Judder and pulldown
 
-A film shot at 24 shown at 25 (speed up 4%) is the traditional PAL
-answer: audio is pitched up unless corrected. Rule: for a UAE TV file
-from a 24 fps film, ask the broadcaster; do not speed up silently.
-Interlaced sources: probe `field_order`, then `yadif` before
-conversion (timestamps-and-variable-frame-rate.md).
+A 24 fps film shown at 25 (speed up 4%) pitches audio up unless
+corrected. We make no broadcast master; if a station asks, follow its
+sheet and never speed up silently. Interlaced sources: probe
+`field_order`, then `yadif` before conversion
+(timestamps-and-variable-frame-rate.md).
 
 ## Decision rules
 
 - Rule: one rate, converted once, at the start.
-- Default: `fps=30` for social, `fps=25` for broadcast-style.
-- Depart when: slow motion (interpolate or reshoot); a long film at
+- Default: 24 cinematic, 30 to 60 otherwise; true in-between frames.
+- Depart when: slow motion (interpolate or regenerate); a long film at
   NTSC rates (rational rate).
 - Trap: converting each clip with different filters, and ending with
   a join that mixes judder styles.
@@ -130,11 +132,10 @@ frames at 25 fps under `-fps_mode cfr` and under `-r 25`: both
 duplicate, neither blends [S13900].
 
 - `fps=24` drops or repeats frames: on 2 s of 25 fps it gave 48
-  frames (ran). Right for 25 to 24 where a 4% slow-down of audio is
-  acceptable; wrong for 30 to 24, which judders [judgment].
+  frames (ran). Dropping to 24 judders from 30 [judgment].
 - `framerate=fps=30` blends neighbouring frames and gave 60 frames
-  from 2 s (ran): smoother for 25 to 30, with ghosting on fast
-  motion [judgment].
+  from 2 s (ran): blended frames ghost on fast motion, so they are not
+  true in-between frames for delivery [judgment].
 - `minterpolate=fps=50` makes new frames by motion estimation and
   took 28.5 s for 2 s of 1080p against 1.2 s for `fps=50` (ran):
   24 times the cost, with artefacts round moving edges and text
@@ -149,8 +150,9 @@ the whole film is conformed.
 
 ## Choosing
 
-- A social file from mixed phone clips: set one rate (25 or 30) and
-  `fps`; not interpolation.
+- A social file from mixed phone clips: one rate of 30 or more; drop
+  with `fps`, raise only by interpolation, else use the clip's own
+  rate if it is at least 30 [judgment].
 - A smooth slow motion from a normal-rate source: `minterpolate` on
   a short, simple shot, checked at full size; not the whole film.
 - A rate the platform states: match it; not a conversion at the

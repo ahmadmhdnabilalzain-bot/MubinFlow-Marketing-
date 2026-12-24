@@ -11,6 +11,8 @@ Destination: instant form (client reception replies; the agency does not)
 Figures are invented for teaching, not benchmarks. Method:
 [build playbook](../../playbooks/tiktok-campaign-build.md).
 
+The brief for this case asks for Arabic as well as English (4yz).
+
 ## Every setting chosen
 
 - Objective: Lead generation, instant form [S4220].

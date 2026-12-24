@@ -24,8 +24,8 @@ exploration.
   decides. Do not claim the smaller language "also won" unless its own
   interval supports it. [judgment]
 - **Run in one language only**: when the smaller language cannot reach
-  the sample size. Decide the smaller language by research (reading
-  test, native reviewer, usability session) and ship the same idea only
+  the sample size. Decide the smaller language by research (the Arabic
+  gate, the arabic-editor, task-visitor runs) and ship the same idea only
   if the research agrees. [judgment]
 - Never decide by waiting for the number to turn significant in the
   smaller language.
@@ -78,7 +78,7 @@ exploration.
 ## Step 5: equivalence and honesty
 
 - The two variants must carry the same idea. The Arabic writer adapts
-  the variant; the native reviewer reads both arms for meaning, not
+  the variant; the arabic-editor reads both arms for meaning, not
   word for word. A weaker Arabic variant is a translation test, not a
   result. [judgment]
 - Report that the Arabic arm and the English arm are different people

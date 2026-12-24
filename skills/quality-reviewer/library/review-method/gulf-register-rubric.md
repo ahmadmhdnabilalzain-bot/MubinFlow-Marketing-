@@ -98,8 +98,8 @@ Dar Al Noor Dental, an Instagram caption for a Saturday clinic day:
 - Register for placement: 1 (formal "سوف" in a caption). Steadiness: 0
   (سوف with وايد). Words: 1. Address: 2 (plural, one form). Tone: 1.
   Cultural fit: 2. Natural phrasing: 1. Sound: 2. Total 10 of 16.
-- Fails the pass line and has a 0 on criterion 2. One change: choose white
-  dialect throughout ("عرض خاص يوم السبت، كلمونا"), keeping the sheet's
+- Fails the pass line and has a 0 on criterion 2. One change: choose formal
+  Arabic throughout ("عرض خاص يوم السبت، تواصلوا معنا"), keeping the sheet's
   address form. Re-score after the change: 14 of 16, passes.
 - The first scorer gave 11 and the second 9: the gap is under 2 on each
   criterion, so the mean stands.
@@ -109,7 +109,7 @@ Dar Al Noor Dental, an Instagram caption for a Saturday clinic day:
 - **A short caption or reply:** the rubric on the one line with a quick
   second read; the score of 8 criteria is the record.
 - **A voice script or video line:** the full rubric with criterion 8 read
-  aloud by a person, not only by a voice model.
+  back by the speech check, not only by the voice model.
 - **A legal, health or finance line:** Modern Standard, criteria 3 and 7
   scored most strictly; dialect there is a return.
 - **A brand voice for a year of posts:** build the sheet once from three

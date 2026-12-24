@@ -20,7 +20,8 @@ File: ads/meta-ads.md
 ### Q39 (expert)
 Reels ad text and size.
 
-Expected: Primary text 44; 1440 x 2560; up to 15 minutes; 4 GB; minimum width
+Expected: Primary text 44; page names 1440 x 2560, we make 1080 x 1920; up to
+  15 minutes; 4 GB; minimum width
   250 px under 30 seconds and 500 px from 30.
 
 File: ads/meta-ads.md

@@ -27,4 +27,5 @@ must beat. Not ideal, per the owner, but better than our first sets.
    security or approvals.
 
 Note: product names here are Gemini's guesses. Our live and coming
-products are those in site-v2/src/content/source.js.
+products are those in site-v2/src/content/source.js. Coming products are
+no longer shown (4ya): leave them out of any concept built from these.

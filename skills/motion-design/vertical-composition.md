@@ -8,6 +8,9 @@ use the whole frame once they are known. The case behind it: a drawn
 15-second advert kept everything inside the zone, so the lower third to
 half of every frame was empty and the hero was small.
 
+**Code draws lettering only**: floors, shadows and shapes named here
+come from a photograph, footage, generation or a supplied file.
+
 ## Two kinds of content
 
 - **Reading content**: text, logo, price, call to action, the identifying

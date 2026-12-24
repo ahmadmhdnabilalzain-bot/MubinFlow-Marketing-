@@ -6,8 +6,10 @@ Read when you plan the order of a film, write the `structure` field of a
 `rough-cut`, or judge whether a cut opens, turns and ends well. The
 general rules of beats and paper edits are in the
 [video-editing](../../video-editing/SKILL.md) pack (its structure and
-rhythm files); this file is what changes for a vertical film of 6 to 45
-seconds built from generated shots.
+rhythm files); this file is what changes for a vertical film of 6 to 60
+seconds built from generated shots. A reel we make is 30 to 45 s, up to 60
+where it needs it; with no length named aim at 45. Ads, stories, bumpers
+and teasers keep their platform lengths.
 
 ## The five parts and their frames
 
@@ -24,8 +26,10 @@ points. [judgment]
   deepen it, each different in scale or angle from the last.
 - **Turn**, once, at 60 to 75 per cent. The shot or sound that changes
   what the viewer expected: a reveal, a scale change, a payoff.
-- **End**, the last 1.0 to 1.5 seconds. The product, the offer or the
-  action held still enough to read; one call to action, never two.
+- **End**, the product, the offer or the action held still enough to read;
+  one call to action, never two. An end card holds the reading time of
+  everything on it plus 1 s, never under 2 s; a price or terms card takes
+  the longer sum in [reading time](reading-time.md).
 
 A 6-second film drops development and turn: hook, payoff, brand.
 A 45-second film adds one more turn and one reset at each third.
@@ -36,7 +40,7 @@ A 45-second film adds one more turn and one reset at each third.
 2. Motion begins by frame 6. A generated clip made from a still usually
    starts static; trim its head until motion has begun, or use the stillness
    as a held frame that the next cut breaks. Decide which, and write it.
-3. A line of words, if any, is four words or fewer, on screen by frame 12
+3. A line of words, if any, is 4 to 6 words, on screen by frame 12
    and held for its reading time ([reading time](reading-time.md)).
 4. Sound, if any, starts within 12 frames of the first frame. The film
    must still hold with the sound off ([sound off](sound-off.md)).

@@ -64,8 +64,8 @@ File: `library/m14/prototype-tests.md`
 ### M14-Q9 (core)
 How many participants per round for finding task problems in a prototype test?
 
-Expected answer: About 5 to 8 buyers per round; report counts, not
-percentages.
+Expected answer: 5 blind task-visitor runs a round, each a lead; report counts,
+not percentages.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q10 (core)
@@ -102,7 +102,8 @@ File: `library/m14/consent-and-test-branches.md`
 Consent is 35 per cent. What do you do?
 
 Expected answer: Treat the test population as too small and selective; use
-interviews, replays of consented sessions and server-side before-after reads.
+the client's notes, replays of consented sessions and server-side
+before-after reads.
 File: `library/m14/consent-and-test-branches.md`
 
 ### M14-Q15 (expert)
@@ -131,8 +132,7 @@ File: `library/m14/test-platform-reference.md`
 ### M14-Q18 (expert)
 A prototype test with 8 people shows 5 completed. How do you report it?
 
-Expected answer: As 5 of 8, with the sample source and bias; not as 62.5 per
-cent.
+Expected answer: As 5 of 8 runs, labelled model runs; not as 62.5 per cent.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q19 (expert)
@@ -160,14 +160,15 @@ File: `library/m14/uae-benchmarks-refresh.md`
 Why is a survey not the first method for 'why do they leave'?
 
 Expected answer: A survey reports stated preference; replays show what people
-did and interviews show why; ask about past behaviour, not future intent.
+did and the client's records show why; ask about past behaviour, not
+future intent.
 File: `library/m14/choosing-research-method.md`
 
 ### M14-Q23 (selection)
 A clinic has 900 visits a month and bookings by WhatsApp. Which research and
 why not an A/B test?
 
-Expected answer: Interviews with recent buyers, chat log mining and a first-
+Expected answer: The client's buyer notes, chat log mining and a first-
 click test; an A/B test cannot reach a sample.
 File: `library/m14/choosing-research-method.md`
 
@@ -218,8 +219,8 @@ File: `library/m14/consent-and-test-branches.md`
 ### M14-Q30 (selection)
 A new booking flow has no traffic. Which test and why not a live A/B?
 
-Expected answer: A Figma prototype test with 6 buyers; there is no live
-traffic to test and a prototype finds task problems early.
+Expected answer: A Figma prototype test with 5 blind task-visitor runs; there
+is no live traffic to test and a prototype finds task problems early.
 File: `library/m14/prototype-tests.md`
 
 ### M14-Q31 (selection)

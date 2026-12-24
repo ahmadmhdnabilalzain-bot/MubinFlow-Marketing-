@@ -1,5 +1,7 @@
 # Trailer and theatrical sound
 
+**Advice only: not a service we sell** (we make no cinema master).
+
 Verified: 2026-12-11
 
 Read when a trailer or other piece will play in a cinema. The job

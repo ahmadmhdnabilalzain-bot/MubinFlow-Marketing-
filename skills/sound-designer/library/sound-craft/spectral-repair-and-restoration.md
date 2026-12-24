@@ -116,8 +116,8 @@ Wahat Fitness Studio (fictional), a 45 s film with a founder line at
 Hand in: spectrogram note (shape and time), each operation with its
 setting, pause floor before and after, speech-band change, transcript
 result, the untouched original path. Gate: no word lost, speech cost
-under 0.5 dB or the reason, original kept, and a listen on a phone
-speaker.
+under 0.5 dB or the reason, original kept, and the listening tool's
+pass on a phone-band fold.
 
 Sources: [S29][S6905]. Guidance for sound craft only.
 

@@ -115,7 +115,8 @@ below); platforms revise them, so re-check before quoting a client.
 - Target set below the achievable CPA: delivery shrinks. Raise the
   target first; do not remove it and refill budget.
 - Budget too small for the target: Google advises 10 times target CPA
-  for Demand Gen [S30]; use that as a floor for any automated
-  campaign [judgment].
+  for Demand Gen [S30]; use that as a floor for automated Google and
+  TikTok campaigns [judgment]. A Meta ad set needs about 7.1 times the
+  target cost per result a day (about 50 results a week) [S2].
 - Lowering a target repeatedly "to improve efficiency": each cut
   restarts the wait. Cut once, then hold two cycles.

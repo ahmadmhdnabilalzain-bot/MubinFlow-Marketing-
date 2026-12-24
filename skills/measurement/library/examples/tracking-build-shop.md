@@ -42,6 +42,8 @@ support. Average order AED 320. Ads run on Meta and Google.
   as the wait that lets a slow banner call update before tags fire
   [S19520]. `updateOnReturn` is our own test, not a vendor setting
   [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+  "advanced" below assumes the client's lawyer accepted cookieless pings
+  in writing; until then the plan says "basic".
 - Enhanced conversions hash email and other first-party fields with
   SHA256 before they leave the page [S19519]; consent still governs
   whether they are sent ([consent](../../consent-and-privacy.md)).
@@ -57,7 +59,7 @@ support. Average order AED 320. Ads run on Meta and Google.
 
 ## Plan and checker
 
-Run `node skills/measurement/scripts/check-tracking-plan.mjs plan.json`.
+The check runs on your text (`scripts/check-tracking-plan.mjs`).
 Expected: `PASS: no flags`.
 
 ```json

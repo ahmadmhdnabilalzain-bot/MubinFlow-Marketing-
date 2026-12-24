@@ -85,8 +85,8 @@ Each flag names a line, a cause and an owner:
 - one-off: the Operations Manager (chase the credit).
 
 ## What the variance never does
-- Tops up a client's invoice to cover a miss: a price changes only
-  by a new sheet and the Managing Director's quote.
+- Tops up a client's invoice to cover a miss: only the owner changes
+  a price; the agency sends no quote.
 - Sets 70% or any other pass rate on every sheet: the owner's 90% is
   the plan (LEDGER 4de); a measured rate is account-specific.
 - Blames Claude when Claude's usage part is small.

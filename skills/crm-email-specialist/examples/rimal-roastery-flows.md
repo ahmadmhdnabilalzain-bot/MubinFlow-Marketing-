@@ -1,5 +1,7 @@
 # Lifecycle map (`lifecycle-map`)
 
+**Advice only: not a service we sell.**
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-14
 - Author: `crm-email-specialist`
@@ -78,7 +80,7 @@
 - Frequency cap: 3 emails a week per contact, flows included; no
   WhatsApp marketing at launch.
 - Calendar: Ramadan is forecast to begin about 8 Feb 2027 (an estimate
-  until announced): move email sends to 21:00 to 23:00. Gifting peaks
+  until announced): move email sends to 20:30 to 22:30. Gifting peaks
   before Eid and in December, so F2 and F6 run at the tighter cap two
   weeks before Eid. The 14 per cent COD refusals are read weekly.
 

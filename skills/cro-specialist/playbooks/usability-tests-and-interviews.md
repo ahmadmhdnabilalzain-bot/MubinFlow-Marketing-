@@ -146,15 +146,15 @@ round of 12, and no rate is quoted from 12.
 
 ## Choosing
 
-- A flow with an unknown drop step: moderated test with five people of the
-  target segment, think-aloud, one task each.
-- Quick check of a prototype: unmoderated with a task and a success
-  measure; do not read it as a rate.
-- Motives and objections: interviews about the last purchase, not future
-  intent.
-- Arabic flow: sessions in Arabic by a native moderator; a translated
-  script from English misses wording problems.
-- Under five people available: run what you have, label it a pilot.
+- A flow with an unknown drop step: five to six blind `task-visitor`
+  runs on the step, one task each.
+- Quick check of a prototype: task-visitor runs with a task and a
+  success measure; do not read it as a rate.
+- Motives and objections: the client's existing call notes and chat
+  logs about past purchases.
+- Arabic flow: Arabic task-visitor runs and the attested-usage check;
+  a task line translated from English misses wording problems.
+- Under five runs: label it a pilot.
 
 ## More traps
 

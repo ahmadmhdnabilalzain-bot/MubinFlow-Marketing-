@@ -53,11 +53,30 @@ export const on = (method: string, part: string,
   (r) => r.method === method && r.url.includes(part)
     ? (typeof answer === "function" ? answer(r) : answer) : undefined;
 
+/** Vercel's project as it moves: a production deploy and a promote
+ * each change what it serves. */
+export function vercelHost(first = "dpl_old"): Route[] {
+  let live = first;
+  return [on("POST", "/v13/deployments", (r) => {
+    if (String(r.body).includes("production")) live = "dpl_new";
+    return reply(200, { id: "dpl_new", url: "demo.vercel.example" });
+  }), on("POST", "/v2/files", reply(200, {})),
+  on("GET", "/v13/deployments/", reply(200, { readyState: "READY" })),
+  on("GET", "/v7/deployments", reply(200, { deployments: [] })),
+  on("GET", "/v9/projects/", () => reply(200, { id: "prj",
+    targets: live ? { production: { id: live } } : {} })),
+  on("POST", "/rollback/", (r) => {
+    live = new URL(r.url).pathname.split("/").pop()!;
+    return reply(201, {});
+  })];
+}
+
 export function opts(http: Http, over: Partial<DeployOptions> = {}):
   DeployOptions & { forgotten: string[] } {
   const v = vault();
   return { secrets: v.secrets, adapter: cap, http, forgotten: v.forgotten,
-    review: { user: "reviewer", pass: "review-pass-demo" }, ...over };
+    review: { user: "reviewer", pass: "review-pass-demo" },
+    sleep: async () => {}, ...over };
 }
 
 const FACTS: Record<HostType, Record<string, string>> = {

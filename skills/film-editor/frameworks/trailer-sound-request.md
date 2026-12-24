@@ -11,7 +11,10 @@ for the picture. Fill each field; write "none" rather than leave blank.
 - Film, version, rate (24 fps), length in frames, picture lock status.
 - Track: title, BPM, time signature, frames in a bar, licence row
   (medium, territory, term). Whole bars only: say which bars to cut to.
-- Mix target by route: social at the platform's own loudness spec; cinema
+- Mix target by route: social at -14 LUFS integrated, true peak -1 dBTP,
+  within 2 LU (our choice; a platform sheet that states one wins); no
+  generated music in a client piece until the plan covering it is in place;
+  cinema
   at the sales house's figure, measured as Leq(m) in the room (82 dB
   in the UAE rate card read [S31]); never one number for both.
 

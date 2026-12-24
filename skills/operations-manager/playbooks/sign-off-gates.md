@@ -35,9 +35,9 @@ Use the [project-plan checklist](../checklists/signoff-project-plan.md).
    [capacity planning](capacity-planning.md)). Any person above 80
    per cent without a stated decision: decline.
 3. Check dependencies and the critical path, UAE calendar (Ramadan,
-   Eid, weekends of the client), client approval time (two working
-   days default) and float of at least 15 per cent on the critical
-   path [judgment].
+   Eid, weekends of the client), the client's approval rule
+   (see [service levels](client-service-levels.md)) and float of at
+   least 15 per cent on the critical path [judgment].
 4. Check gates: reviews and sign-offs appear as tasks with owners.
 5. Decide. Done when the note names every failed check.
 

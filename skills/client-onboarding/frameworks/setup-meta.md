@@ -116,6 +116,9 @@ messaging features lean on it.
 
 ## 6. WhatsApp: app and platform
 
+We run no WhatsApp campaigns and answer no WhatsApp chats: set this up only
+where the client's ads open WhatsApp.
+
 Two different products: the free WhatsApp Business app on a phone, and
 the WhatsApp Business Platform (Cloud API) for a system or a vendor.
 - App: a phone number that can receive the code, a profile, catalogue,

@@ -85,8 +85,8 @@ its limits and its pitfalls.
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- The audit runs outside your tools; you read its `audit.md` and
+  `audit.json`, or write "audit not seen".
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in

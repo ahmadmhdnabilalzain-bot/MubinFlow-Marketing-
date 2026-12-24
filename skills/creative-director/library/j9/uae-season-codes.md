@@ -18,8 +18,10 @@ client's brand wins over any season.
 ## National Day (2 and 3 December)
 
 - Tone: pride, unity, gratitude; dignity before sale.
-- Image: the flag, the founders' era, landmarks, heritage dress worn
-  correctly; follow the rules for the flag and national symbols in
+- Image: landmarks, heritage objects, a colours-only design that
+  copies neither the flag's order nor proportions; no flag or emblem
+  in a client ad or product without written permission, and no
+  generated person in Emirati national dress. Follow
   [compliance](../../../compliance/national-symbols-and-sacred-text.md).
 - Trap: using the flag as a pattern; distorting colours or order.
 
@@ -56,7 +58,7 @@ client's brand wins over any season.
 
 | Brief | Fit | Not this, because |
 |-------|-----|-------------------|
-| Retail on National Day | Pride plus real offer | Offer first, flag second |
+| Retail on National Day | Pride plus real offer | Offer first, pride last |
 | Bank on Eid Al Adha | Giving and family | Hard sell |
 | Brand in summer | Indoor, value | Beach cliché |
 | Government comms | Heritage, unity | Pop gimmick |
@@ -65,7 +67,7 @@ client's brand wins over any season.
 
 Dinar Mart (invented) National Day: 30 s film of a family table with
 dates and heritage food; end card with a real three-day offer and no
-flag distortion; one image reviewed against the symbols rule.
+flag; one image reviewed against the symbols rule.
 
 ## What the sources add, read 14 Dec 2026
 
@@ -73,7 +75,7 @@ flag distortion; one image reviewed against the symbols rule.
   date as an estimate until then [S34]. Plan Ramadan with vendors'
   advice to start early [S51][S55].
 - The flag's specification and use, and the emblem's limits, are set by
-  law and Cabinet resolution [S27][S28]; National Day work follows them.
+  law and Cabinet resolution [S27][S28]; client ads keep both out.
 - Promotions run inside permitted windows (see the compliance file);
   paid social posts need the advertiser permit [S50][S56].
 

@@ -6,7 +6,7 @@ Artifact id `landing-page-spec`. Producer: `cro-specialist`. Sign-off:
 approval line is for claims, prices and legal wording on the page; the
 page goes live only when the client releases it (release level,
 LEDGER 4a), after the automated gates pass (`site-judge`, the
-accessibility walk, the machine Arabic check and reader panel). The
+accessibility walk, the Arabic gate). The
 header `Release` line records who released. A field with
 nothing to say reads "Not known:" and how it will be found, or "Not
 applicable:" and why.

@@ -96,8 +96,11 @@ export function unfit(declared, kind, map) {
 export function resolve({ declared = [], text = "", kind, review,
   only, map = actionMap() }) {
   const known = declared.filter((id) => map.actions[bare(id)]);
+  // `follows`: a page of a work (a named style) is opened by the call's
+  // words whenever that work is among its actions, step row or not
   const asked = detect(text, map).filter((id) => !only
-    || only.includes(id));
+    || only.includes(id) || map.actions[id].follows?.some((p) =>
+    known.map(bare).includes(p)));
   const all = [...new Set([...known, ...asked])];
   // a judge asked for by name is not also handed the making guides
   const judged = new Set(all.filter((x) => x.startsWith("judge:"))

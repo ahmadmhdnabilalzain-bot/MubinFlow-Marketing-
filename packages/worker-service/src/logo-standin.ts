@@ -38,7 +38,7 @@ export type RealKit = {
     bytes: Uint8Array }[] }>;
 };
 /** The folders the real kit must hold before its gates pass. */
-export const REAL_KIT_FOLDERS = ["logo/mockups/", "logo/signage/"];
+export const REAL_KIT_FOLDERS = ["logo/signage/"];
 
 export type Delivery = { name: string; sha256: string; bytes: number;
   base64: string; paths: string[] };

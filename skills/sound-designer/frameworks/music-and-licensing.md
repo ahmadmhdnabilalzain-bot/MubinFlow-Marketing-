@@ -42,6 +42,10 @@ routes and what the vendor's own terms allow.
 
 ## Generated music: what the terms allow
 
+**Rule today (read 2026-12-24):** no generated music in a client piece.
+Free to Pro are for individual use; an organisation under 10 staff needs
+Scale, which we do not hold. Film, TV and radio need the enterprise terms.
+
 The terms were last updated 2026-10-09. [S10] Read the plan row, not
 the page's headline.
 
@@ -108,9 +112,8 @@ with the spot. Steps and an example:
 By brief:
 
 - Organic or paid social, website, in-store screen, under a minute:
-  a generated track fits. It gives exact length and mood; the plan
-  must still allow client work (rule above). Near alternative, a
-  library track: slower to fit, clearer paper trail.
+  a licensed library track today; a generated track (exact length and
+  mood) only once the plan allows client work (rule above).
 - TV, radio or cinema spot: a licensed library track with the tier
   "all media" in writing, or a commission. A generated track does not
   fit: the plan's media rights exclude these media.

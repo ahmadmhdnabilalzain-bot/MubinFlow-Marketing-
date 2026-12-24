@@ -42,7 +42,7 @@ the animatic rule in [previs and storyboard](previs-and-storyboard.md).
      re-approved.
 4. Give the client sight without a vote. A read-only folder updated as
    shots are accepted, comments collected for the next gate. A comment
-   that departs from the approved storyboard is a change request,
+   that departs from the approved storyboard is a new order, paid first,
    priced in attempts, never a veto of a shot already made.
 5. Classify the risky shots at Gate 1 and take them out of the "surprise"
    pile: speech and close faces, crowds, readable text, contact (see the

@@ -177,7 +177,7 @@ and a menu card with cocktails.
 
 1. Strip the shot. The pipe is a related good (Art. 5) and the menu
    card is alcohol promotion (Art. 33(9)) [S72][S73]. Both fail.
-2. Reshoot or crop to the cup, the bag and the lounge's logo only.
+2. Crop or regenerate, or use the client's new photo: cup, bag, logo.
 3. The partner lounge's handle is tagged. Its feed carries alcohol.
    Keep the tag only if an automated read of the lounge's feed (web-read)
    shows no alcohol promotion. Otherwise drop the tag [judgment].

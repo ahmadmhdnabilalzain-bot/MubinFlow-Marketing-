@@ -830,8 +830,8 @@ The owner's words are in
 
 ### 4du. Product name and home (owner, 2026-12-11)
 
-- **Owner's words**: "Btw the app will be \"mubinflow - marketing\" And it will
-  on the same website of \"www.mubinflow.ae\" as an app extension"
+- **Owner's words**: "Btw the app will be "mubinflow - marketing" And it will
+  on the same website of "www.mubinflow.ae" as an app extension"
 
 - **Owner, same day**: "MubinFlow - Marketing This way": the name is confirmed
   with these capitals.
@@ -4080,7 +4080,7 @@ The owner's words are in
   the staging run. Reads against the live account are allowed; no post,
   connect, move or disconnect without the owner's word.
 - **4xd** (2026-12-21) Owner: "once you finish the current running
-  tasks. we should finish website upgrade first. \"mubinflow.ae\"".
+  tasks. we should finish website upgrade first. "mubinflow.ae"".
   Rule: the order of work changes: the running units finish and merge,
   the full suite goes green (4vx), then our own site (mubinflow.ae,
   order mubinflow-ae-site, 4wq) is made through the coded flow before
@@ -5008,3 +5008,63 @@ The owner's words are in
   list, each with its block and a real attempt that was refused; a no
   without both fails the checks. A no he takes back leaves the list and its
   block together (5bb).
+- **5bd** (2026-12-24) Owner: "when its a text like a logo for example i dont
+  mind doing it by code but it has to be extremely done well with advanced
+  code language. but objects or anything else is a no". Rule: code may make
+  lettering only (a logo made of letters, a monogram, a headline, moving or
+  3D type), and only at top craft: a name merely typed in a font fails.
+  Objects and every other picture are never drawn by code, a logo's symbol
+  included. His own 4sf keeps the small one-colour icons of a menu; bars and
+  lines of real figures are data, not pictures. Sharpens 5ad and 5bc.
+- **5be** (2026-12-24) Owner, asked how a logo symbol is made if not by code
+  (generate it and turn it into a clean file, or letter logos only):
+  "generate the symbol". Rule: a logo symbol is designed by one of our
+  picture models, from a written idea for this brand, one colour first and
+  without letters; it is then turned into a clean vector master, checked
+  against the picture, and set with the lettering code makes (5bd). This
+  replaces "no image model touches a logo" and "no trace is ever a master"
+  in our guides and tools.
+- **5bf** (2026-12-24) Owner, asked whether paid ads should carry an Arabic
+  line because UAE law asks for Arabic in adverts to consumers: "language is
+  always a question asked to the client. whatever he decides will apply".
+  Rule: every order of every service asks the client which language or
+  languages (and which dialect, where he wants one) before work starts; his
+  answer rules every piece, page, ad and message of that order, and nothing
+  of ours assumes, adds or drops a language. For ads the question also tells
+  him what the law says. Replaces the defaults of 4rs and 4yz.
+- **5bg** (2026-12-24) Owner, told that the first reading of the pool was not
+  finished and had been sampled only: "so you didnt audit the pool basically"
+  and "i want a full audit line by line for the pool". Rule: every file of
+  the pool (its own list, `org/knowledge-pool.json`: guides, studies,
+  standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file. Until then he is told what
+  share is read, never that the pool is audited.
+- **5bh** (2026-12-24) Owner, before sleeping: "Finish the full audit of the
+  pool, remove conflicts by picking the higher standards specially in
+  visuals. Then start injecting the study of websites we did, double check
+  conflicts again for websites after adding them. Confirm agents are having
+  full access and utilizing the pool perfectly, then start upgrading my
+  website "mubinflow.ae"". Rule: this is the order of work, each step
+  finished before the next is called done. Where two lines of the pool
+  clash and no word of his settles it, the higher standard holds, in
+  visuals above all; his own decisions stand, and no no of his is loosened
+  by it (5bc).
+- **5bi** (2026-12-24) Owner: "i am adding one more product to it. I have
+  attached a reference so the agents know everything about the product."
+  Rule: mubinflow.ae shows three live products: MubinFlow - Insurance
+  Brokers, MubinFlow - Marketing and MubinFlow - Projects (one live record
+  of a building project, for developers, consultants and main contractors
+  in the UAE). The agents read
+  `docs/briefs/site-v3-client/projects.md`, our own words from his ten-page
+  specification; the PDF is not committed, its example names and figures
+  are never shown as real, and no compliance claim is made. Its action is
+  "Book a walkthrough" (4xk, 4yb). Amends 4ya for this order: three
+  products, still nothing marked as coming.
+- **5bj** (2026-12-24) Owner: "I am granting you approval to generate
+  pictures with nano banana 3 for my website". Rule: pictures for
+  mubinflow.ae (order mubinflow-ae-site) may be paid for and made with Nano
+  Banana 3 without asking again, each call logged. It covers pictures for
+  this site only: no film, no other picture model, no other order. The site
+  still goes live only after his yes, its opening shown to him first (5ad).

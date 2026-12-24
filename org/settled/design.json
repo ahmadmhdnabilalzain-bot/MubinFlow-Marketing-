@@ -1557,13 +1557,13 @@
 "for a logo?"
 ],
 "answer": [
-"No. It is not traced, refined, fed to a model or kept as a",
-"mood picture. Ask the client in words what they like in it and",
-"draw from the idea."
+"Our own picture models design the symbol of a logo; it is then",
+"made a clean vector master. A generated picture a client sends is",
+"not copied: ask in words what they like in it."
 ],
 "condition": "A mock-up scene may hold the finished drawn vector.",
 "authority": [
-"Owner ruling that no image model touches a logo (4r, 4k, 4mn);",
+"Owner 5be, 24 Dec 2026, replaces the old ban;",
 "logo rights-and-fonts"
 ],
 "date": "2026-12-19",
@@ -1670,13 +1670,12 @@
 {
 "question": "May a bitmap or scan be auto-traced?",
 "answer": [
-"Only as a rough drawing to look at. No trace is ever a master,",
-"a delivered file or part of one; the mark is rebuilt as drawn",
-"shapes."
+"Our own generated symbol is turned into a clean vector master and",
+"checked against the picture (5be). Any other scan or bitmap is",
+"traced only to look at; the client's mark is redrawn."
 ],
 "condition": [
-"Applies to a client logo file, a sketch scan and any generated",
-"picture."
+"A raw trace, uncleaned, is never delivered."
 ],
 "authority": "Logo rights-and-fonts; the brand kit refuses a traced picture",
 "date": "2026-12-14",

@@ -8,7 +8,7 @@ judges from desktop and phone shots and video frames alone. Each
 item is pass or fail; "partly" is fail.
 
 The [never list](anti-patterns.md) and [part 2](anti-patterns-2.md)
-apply on top, read first: any of its 37 items on a page is a fail.
+apply on top, read first: any of its items on a page is a fail.
 This file holds no never items of its own.
 
 ## First screen
@@ -17,8 +17,10 @@ This file holds no never items of its own.
    a stock photo and a slogan. Sets: Endless Tools, Apple Siri.
 2. One headline, one supporting line, one primary action, all
    readable in the first frame. Sets: Unicorn Studio.
-3. Nothing covers the hero: no pop-up, banner or cookie wall hides
-   the headline or image. Sets: Apple Siri (MORAL fails this).
+3. Nothing covers the hero: no sales pop-up, chat window, banner or
+   cookie wall. A consent box may sit there only if it is small,
+   even-handed and clear of the headline and main action. Sets: Apple
+   Siri (MORAL fails this).
 
 ## Type
 
@@ -102,10 +104,15 @@ instruction.
 ## Gates in code
 
 `site_check` runs these in code, so a miss is a FAIL, not a view:
-`canvas` (a brand page needs a large WebGL canvas, 4in), `static
+`canvas` (4in; the code still asks for a large WebGL canvas, but a
+brand page carries one of three: live 3D, film or 3D made in advance,
+5bb), `static
 fallback` (reduced motion stops the scene and a still stays, 4gv),
-`pure black or white` (opaque CSS fills, text and WebGL clear
-colours, 4jg), `preloader` (nothing covers the page, 4jg, 4sh)
+`pure black or white` (opaque pure white in CSS fills, text and WebGL
+clear colours, 4jg; pure black is allowed, 5bb, though the gate keeps
+its old name), `preloader` (nothing covers the page, 4jg, 4sh; a
+short opening that can be skipped and holds nothing back is allowed, a
+loading screen that makes the visitor wait is not)
 and `cursor` (the native pointer stays on touch and under reduced
 motion, 4jg).
 

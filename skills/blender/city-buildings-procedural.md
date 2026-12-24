@@ -12,6 +12,10 @@ city-streets-blocks-terrain.md; scattering whole buildings in
 city-scatter-and-instancing.md. The runnable example is
 `scripts/build-tower-block.py`.
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## 1. Build the tower from modules, not from a mesh
 
 - **Decision rule**: a tower is a podium, a shaft of repeated floors

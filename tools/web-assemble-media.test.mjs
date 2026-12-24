@@ -196,10 +196,11 @@ test('no web-b block is held out of a page now; the three that '
   }
 });
 
-test('a strands block mounts and needs no file', async () => {
+test('a strands block is refused: it draws a furry dome', async () => {
   const o = await dirWith();
   const r = await run(page(mount('strands-hair', {})), o);
-  assert.equal(r.ok, true, JSON.stringify(r.faults));
+  assert.equal(r.ok, false);
+  assert.match(String(r.faults), /objects are never drawn in code/);
 });
 
 test('a folder of an order is listed once, not file by file', () => {

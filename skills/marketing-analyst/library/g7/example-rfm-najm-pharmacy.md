@@ -11,7 +11,8 @@ away?
    mobile matched ([Arabic name matching](arabic-name-matching.md)).
 2. Consent: 14,900 members agreed to WhatsApp and email; only those are
    listed. The client's adviser confirmed the lawful basis for refill
-   reminders.
+   reminders. The
+   pharmacy sends them; we only build the list.
 3. RFM over 12 months, quintiles ranked first: seven groups. Champions
    12 percent of members, 41 percent of revenue; At risk 9 percent, 14
    percent of revenue; Bought once 31 percent.

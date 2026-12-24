@@ -15,7 +15,7 @@ Verified: 2026-12-13. Method files:
 **Trigger**: a restaurant, café, caterer or food brand asks for a 3D or
 interactive menu, or a competitor's site is the bar.
 **Inputs**: dish list with prices in AED, allergen and dietary text
-signed by the venue, photographs or a shoot slot, opening hours,
+signed by the venue, the venue's own photographs, opening hours,
 booking or order channel, Arabic and English copy, brand files.
 **Output**: a bilingual site in the `landing-page-build`, the staged
 ledger, the QA report with the gate below.
@@ -41,8 +41,8 @@ ledger, the QA report with the gate below.
    `show`, the poster behind it, the pause when off-screen, the pixel
    ratio governor. Done when 30 swaps leave one geometry alive.
 6. **Mirror it.** Arabic first or equal: the dish rail, the stage side,
-   the labels as HTML. Done when the Arabic menu is checked by the Arabic
-   editor, not by machine.
+   the labels as HTML. Done when the Arabic menu is rendered, read back
+   and passes the Arabic gate.
 7. **Gate.** Every line below passes on the phone profile, or the
    failing dish drops to the next option.
 

@@ -63,9 +63,10 @@ Speed, Phone and Arabic lines are advice for our build.
 - Techniques: mask-reveal, smooth-scroll, minimal
 - Key code idea: clip-path polygon from a zero-width strip on the left
   to the full box, with pointer events off while it is animating
-- Built with: Lenis, CSS clip-path, Motion
-- Speed: Lenis and one timeline per curtain
-- Phone: shorter curtain, no Lenis on touch
+- Built with: CSS clip-path, Motion (native scroll; the source's Lenis
+  is studied only)
+- Speed: one timeline per curtain
+- Phone: shorter curtain
 - Arabic: the curtain starts at the right
 - Use for: architecture and design studios
 

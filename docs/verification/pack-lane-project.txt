@@ -1,0 +1,514 @@
+Pack lane "project": every file of project-manager and costing-analyst
+and their evals. "whole" = read first line to last.
+
+skills/project-manager/SKILL.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -3)
+skills/project-manager/uae.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+10 -9)
+skills/project-manager/tools.md
+  whole; no change
+skills/project-manager/checklists/brief-coverage.md
+  whole; no change
+skills/project-manager/checklists/cross-document-gate.md
+  whole; no change
+skills/project-manager/checklists/go-live.md
+  whole; no change
+skills/project-manager/checklists/plan-review.md
+  whole; no change
+skills/project-manager/checklists/pre-delivery-gate.md
+  whole; no change
+skills/project-manager/checklists/review-recommendation.md
+  whole; no change
+skills/project-manager/playbooks/assign-and-brief.md
+  whole; no change
+skills/project-manager/playbooks/change-control.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+5 -5)
+skills/project-manager/playbooks/client-input-chasing.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+19 -29)
+skills/project-manager/playbooks/consolidate-feedback.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+16 -15)
+skills/project-manager/playbooks/creator-waves.md
+  whole; marked advice only; pointers fixed (+2 -0)
+skills/project-manager/playbooks/estimate-and-schedule.md
+  whole; no change
+skills/project-manager/playbooks/incident-response.md
+  whole; no change
+skills/project-manager/playbooks/launch-runbook.md
+  whole; no change
+skills/project-manager/playbooks/meeting-kickoff.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+5 -4)
+skills/project-manager/playbooks/meeting-wip.md
+  whole; no change
+skills/project-manager/playbooks/monitor-and-unblock.md
+  whole; no change
+skills/project-manager/playbooks/multi-market-adaptation.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -4)
+skills/project-manager/playbooks/pre-delivery-gate.md
+  whole; no change
+skills/project-manager/playbooks/project-dashboard.md
+  whole; no change
+skills/project-manager/playbooks/project-plan.md
+  whole; no change
+skills/project-manager/playbooks/recovery-plan.md
+  whole; no change
+skills/project-manager/playbooks/retrospective.md
+  whole; no change
+skills/project-manager/playbooks/run-cadence.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -4)
+skills/project-manager/playbooks/scope-and-acceptance.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+9 -6)
+skills/project-manager/playbooks/stakeholder-map-and-contact-report.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -0)
+skills/project-manager/playbooks/supplier-booking.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+3 -0)
+skills/project-manager/playbooks/tender-costing.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+7 -7)
+skills/project-manager/frameworks/budget-and-commercials.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+8 -11)
+skills/project-manager/frameworks/capacity-and-flow.md
+  whole; no change
+skills/project-manager/frameworks/critical-path-and-buffers.md
+  whole; no change
+skills/project-manager/frameworks/delivery-metrics.md
+  whole; no change
+skills/project-manager/frameworks/documentation-standards.md
+  whole; no change
+skills/project-manager/frameworks/estimate-at-completion.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -8)
+skills/project-manager/frameworks/estimation-norms.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+7 -8)
+skills/project-manager/frameworks/marketing-dependency-chains.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -0)
+skills/project-manager/frameworks/methodology-choice.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+3 -3)
+skills/project-manager/frameworks/person-in-the-room-routes.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -0)
+skills/project-manager/frameworks/pmo-and-standards.md
+  whole; no change
+skills/project-manager/frameworks/progress-and-earned-value.md
+  whole; final preview silence 48 h (4ry) (+1 -1)
+skills/project-manager/frameworks/reporting-culture.md
+  whole; no change
+skills/project-manager/frameworks/risk-register.md
+  whole; no change
+skills/project-manager/frameworks/run-sheet-and-venue-file.md
+  whole; marked advice only; pointers fixed (+2 -0)
+skills/project-manager/frameworks/status-and-alerts.md
+  whole; no change
+skills/project-manager/frameworks/task-state-machine.md
+  whole; no change
+skills/project-manager/frameworks/work-breakdown.md
+  whole; no change
+skills/project-manager/library/g10/agile-for-marketing.md
+  whole; no change
+skills/project-manager/library/g10/event-delivery.md
+  whole; marked advice only; pointers fixed (+2 -0)
+skills/project-manager/library/g10/g10-charter-tharwa.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+7 -7)
+skills/project-manager/library/g10/g10-closure-noor.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -4)
+skills/project-manager/library/g10/g10-event-rimal.md
+  whole; marked advice only; pointers fixed (+2 -0)
+skills/project-manager/library/g10/g10-schedule-sim-rimal.md
+  whole; no change
+skills/project-manager/library/g10/g10-website-sahaab.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -4)
+skills/project-manager/library/g10/index.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+5 -5)
+skills/project-manager/library/g10/lead-times-uae.md
+  whole; no change
+skills/project-manager/library/g10/lessons-register.md
+  whole; no change
+skills/project-manager/library/g10/procurement.md
+  whole; no change
+skills/project-manager/library/g10/production-coordination.md
+  whole; marked advice only; pointers fixed (+2 -0)
+skills/project-manager/library/g10/project-charter.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+2 -2)
+skills/project-manager/library/g10/project-closure.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+1 -1)
+skills/project-manager/library/g10/quality-plan.md
+  whole; no change
+skills/project-manager/library/g10/resource-levelling.md
+  whole; no change
+skills/project-manager/library/g10/schedule-risk-simulation.md
+  whole; no change
+skills/project-manager/library/g10/website-delivery.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+11 -10)
+skills/project-manager/library/m4/index.md
+  whole; no change
+skills/project-manager/library/m4/m4-example-tool-choice.md
+  whole; no change
+skills/project-manager/library/m4/task-tools-open-source.md
+  whole; no change
+skills/project-manager/library/m4/time-tracking-kimai.md
+  whole; no change
+skills/project-manager/library/worked-examples/alain-launch-independence.md
+  whole; no change
+skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md
+  whole; no change
+skills/project-manager/library/worked-examples/fujairah-change-batch.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+7 -8)
+skills/project-manager/library/worked-examples/index.md
+  whole; no change
+skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+2 -2)
+skills/project-manager/library/worked-examples/retainer-turnaround-clause.md
+  whole; no change
+skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
+  whole; final preview silence 48 h (4ry) (+1 -1)
+skills/project-manager/templates/meeting-notes.md
+  whole; no change
+skills/project-manager/templates/project-plan.md
+  whole; no change
+skills/project-manager/templates/service-plan.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+3 -2)
+skills/project-manager/templates/service-update.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+2 -1)
+skills/project-manager/templates/status-report.md
+  whole; no change
+skills/project-manager/templates/task-log.md
+  whole; no change
+skills/project-manager/templates/website-launch.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+3 -3)
+skills/project-manager/examples/bahar-recovery.md
+  whole; no change
+skills/project-manager/examples/daleel-project-plan.md
+  whole; no change
+skills/project-manager/examples/daleel-task-log.md
+  whole; no change
+skills/project-manager/examples/maisan-incident.md
+  whole; no change
+skills/project-manager/examples/maktab-website-launch.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+1 -1)
+skills/project-manager/examples/meeting-notes-rimal.md
+  whole; no change
+skills/project-manager/examples/rimal-status-report.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+5 -5)
+skills/project-manager/examples/sahaab-permit-chain.md
+  whole; no change
+skills/project-manager/examples/tamar-service-plan.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+7 -6)
+skills/project-manager/examples/tamar-service-update.md
+  whole; rounds, silence, chasing, payment, no hosting/quote/meetings (+4 -4)
+skills/project-manager/scripts/back-plan.mjs
+  whole; no change
+skills/project-manager/scripts/back-plan.test.mjs
+  whole; no change
+skills/project-manager/scripts/earned-value.mjs
+  whole; final preview silence 48 h (4ry) (+2 -2)
+skills/project-manager/scripts/earned-value.test.mjs
+  whole; final preview silence 48 h (4ry) (+5 -3)
+skills/project-manager/scripts/joint-chance.mjs
+  whole; no change
+skills/project-manager/scripts/joint-chance.test.mjs
+  whole; no change
+skills/project-manager/scripts/schedule-sim.mjs
+  whole; no change
+skills/project-manager/scripts/schedule-sim.test.mjs
+  whole; no change
+skills/project-manager/sources.md
+  whole; no change
+evals/project-manager/d17-questions.md
+  whole; exam answers brought to settled ones (+4 -3)
+evals/project-manager/d36-questions.md
+  whole; exam answers brought to settled ones (+3 -3)
+evals/project-manager/g10-questions.md
+  whole; no change
+evals/project-manager/m4-questions.md
+  whole; no change
+evals/project-manager/questions-bar.md
+  whole; exam answers brought to settled ones (+5 -5)
+evals/project-manager/rubric-bar.md
+  whole; exam answers brought to settled ones (+5 -5)
+evals/project-manager/rubric-stretch.md
+  whole; no change
+evals/project-manager/rubric-u09.md
+  whole; no change
+evals/project-manager/rubric-w3.md
+  whole; no change
+evals/project-manager/rubric.md
+  whole; exam answers brought to settled ones (+2 -2)
+evals/project-manager/scenarios-bar.md
+  whole; exam answers brought to settled ones (+3 -3)
+evals/project-manager/scenarios-e1r2.md
+  whole; exam answers brought to settled ones (+2 -2)
+evals/project-manager/scenarios-stretch.md
+  whole; no change
+evals/project-manager/scenarios-u09.md
+  whole; no change
+evals/project-manager/scenarios-w3.md
+  whole; no change
+evals/project-manager/scenarios.md
+  whole; exam answers brought to settled ones (+8 -9)
+skills/costing-analyst/SKILL.md
+  whole; held prices, included rounds, five routes, reel length (+13 -11)
+skills/costing-analyst/uae.md
+  whole; no change
+skills/costing-analyst/tools.md
+  whole; no change
+skills/costing-analyst/checklists/cost-sheet-checks.md
+  whole; held prices, included rounds, five routes, reel length (+12 -9)
+skills/costing-analyst/playbooks/cost-a-hybrid-shoot.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/playbooks/cost-a-multi-month-package.md
+  whole; held prices, included rounds, five routes, reel length (+1 -1)
+skills/costing-analyst/playbooks/cost-field-work.md
+  whole; marked advice only; shoot price rule stated (+5 -0)
+skills/costing-analyst/playbooks/cost-the-post-mix.md
+  whole; no change
+skills/costing-analyst/playbooks/estimate-a-package.md
+  whole; held prices, included rounds, five routes, reel length (+12 -11)
+skills/costing-analyst/playbooks/estimate-from-an-inquiry.md
+  whole; held prices, included rounds, five routes, reel length (+21 -21)
+skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md
+  whole; held prices, included rounds, five routes, reel length (+8 -8)
+skills/costing-analyst/playbooks/monthly-variance-check.md
+  whole; no change
+skills/costing-analyst/playbooks/refresh-rate-card.md
+  whole; no change
+skills/costing-analyst/playbooks/run-a-price-study.md
+  whole; held prices, included rounds, five routes, reel length (+2 -2)
+skills/costing-analyst/frameworks/arabic-client-line.md
+  whole; no change
+skills/costing-analyst/frameworks/average-agent-work.md
+  whole; no change
+skills/costing-analyst/frameworks/client-price-and-vat.md
+  whole; no change
+skills/costing-analyst/frameworks/cost-to-serve.md
+  whole; held prices, included rounds, five routes, reel length (+1 -1)
+skills/costing-analyst/frameworks/coverage-and-film-seconds.md
+  whole; no change
+skills/costing-analyst/frameworks/currency-and-rounding.md
+  whole; no change
+skills/costing-analyst/frameworks/deliverable-to-service-map.md
+  whole; held prices, included rounds, five routes, reel length (+2 -1)
+skills/costing-analyst/frameworks/discount-ladder.md
+  whole; held prices, included rounds, five routes, reel length (+2 -1)
+skills/costing-analyst/frameworks/field-work-card.md
+  whole; marked advice only; shoot price rule stated (+5 -0)
+skills/costing-analyst/frameworks/gpu-render-lines.md
+  whole; held prices, included rounds, five routes, reel length (+4 -4)
+skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/frameworks/media-rates.md
+  whole; no change
+skills/costing-analyst/frameworks/method-and-formula.md
+  whole; no change
+skills/costing-analyst/frameworks/pass-through-lines.md
+  whole; no change
+skills/costing-analyst/frameworks/price-ladder-and-cuts.md
+  whole; no change
+skills/costing-analyst/frameworks/price-research.md
+  whole; no change
+skills/costing-analyst/frameworks/price-rises.md
+  whole; no change
+skills/costing-analyst/frameworks/price-rule.md
+  whole; held prices, included rounds, five routes, reel length (+9 -0)
+skills/costing-analyst/frameworks/rate-card.md
+  whole; USD labelled, Resend unused (+4 -2)
+skills/costing-analyst/frameworks/resolution-and-resizes.md
+  whole; no change
+skills/costing-analyst/frameworks/retries-and-rejects.md
+  whole; held prices, included rounds, five routes, reel length (+9 -12)
+skills/costing-analyst/frameworks/reverse-costing-and-vat.md
+  whole; no change
+skills/costing-analyst/frameworks/service-costs-2.md
+  whole; no change
+skills/costing-analyst/frameworks/service-costs.md
+  whole; USD labelled, Resend unused (+2 -2)
+skills/costing-analyst/frameworks/service-route-lines.md
+  whole; held prices, included rounds, five routes, reel length (+5 -6)
+skills/costing-analyst/frameworks/service-run-counts.md
+  whole; held prices, included rounds, five routes, reel length (+2 -3)
+skills/costing-analyst/frameworks/shared-and-fixed-costs.md
+  whole; no change
+skills/costing-analyst/frameworks/terms-and-over-budget-offers.md
+  whole; held prices, included rounds, five routes, reel length (+6 -5)
+skills/costing-analyst/frameworks/token-budgets.md
+  whole; no change
+skills/costing-analyst/frameworks/two-part-costing.md
+  whole; no change
+skills/costing-analyst/frameworks/uae-benchmarks.md
+  whole; no change
+skills/costing-analyst/frameworks/variance-split.md
+  whole; held prices, included rounds, five routes, reel length (+2 -2)
+skills/costing-analyst/frameworks/vendor-benchmarking.md
+  whole; no change
+skills/costing-analyst/library/g5/ad-spend-rules.md
+  whole; no change
+skills/costing-analyst/library/g5/check-a-supplier-quote.md
+  whole; no change
+skills/costing-analyst/library/g5/cost-a-shoot-with-licences.md
+  whole; marked advice only; shoot price rule stated (+4 -1)
+skills/costing-analyst/library/g5/example-bakehouse-creator.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/library/g5/example-surf-club-film.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/library/g5/index.md
+  whole; no change
+skills/costing-analyst/library/g5/influencer-and-creator-fees.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/library/g5/licence-chain-costing.md
+  whole; no change
+skills/costing-analyst/library/g5/music-licence-costing.md
+  whole; no change
+skills/costing-analyst/library/g5/ooh-press-net-from-card.md
+  whole; no change
+skills/costing-analyst/library/g5/print-runs-and-wastage.md
+  whole; no change
+skills/costing-analyst/library/g5/production-budget-structure.md
+  whole; no change
+skills/costing-analyst/library/g5/stock-and-font-licence-costing.md
+  whole; no change
+skills/costing-analyst/library/g5/talent-usage-and-buyouts.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/library/g5/uae-crew-and-permit-rates.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/library/m5/agency-cost-per-role.md
+  whole; no change
+skills/costing-analyst/library/m5/ai-model-pricing-rules.md
+  whole; no change
+skills/costing-analyst/library/m5/analogy-and-parametric.md
+  whole; no change
+skills/costing-analyst/library/m5/audit-trail-and-sign-off.md
+  whole; no change
+skills/costing-analyst/library/m5/build-an-estimate-with-range.md
+  whole; no change
+skills/costing-analyst/library/m5/contingency-sizing.md
+  whole; no change
+skills/costing-analyst/library/m5/cost-simulation.md
+  whole; no change
+skills/costing-analyst/library/m5/estimate-calibration.md
+  whole; no change
+skills/costing-analyst/library/m5/estimate-classes.md
+  whole; no change
+skills/costing-analyst/library/m5/example-clinic-range.md
+  whole; no change
+skills/costing-analyst/library/m5/example-month-forecast.md
+  whole; no change
+skills/costing-analyst/library/m5/forecast-and-anomalies.md
+  whole; no change
+skills/costing-analyst/library/m5/fx-and-foreign-vendor-vat.md
+  whole; no change
+skills/costing-analyst/library/m5/generation-pricing-per-vendor.md
+  whole; no change
+skills/costing-analyst/library/m5/hosting-and-shared-allocation.md
+  whole; no change
+skills/costing-analyst/library/m5/index.md
+  whole; no change
+skills/costing-analyst/library/m5/learning-curves.md
+  whole; no change
+skills/costing-analyst/library/m5/margin-bridge-and-dashboards.md
+  whole; no change
+skills/costing-analyst/library/m5/model-craft-and-documents.md
+  whole; no change
+skills/costing-analyst/library/m5/month-forecast-and-margin-report.md
+  whole; no change
+skills/costing-analyst/library/m5/pricing-strategy-methods.md
+  whole; no change
+skills/costing-analyst/library/m5/quote-validity-and-new-orders.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/library/m5/saas-seats-and-quotas.md
+  whole; no change
+skills/costing-analyst/library/m5/savings-ranking.md
+  whole; no change
+skills/costing-analyst/library/m5/standard-costing-and-mix.md
+  whole; no change
+skills/costing-analyst/templates/cost-model.md
+  whole; no change
+skills/costing-analyst/templates/review-cost-sheet.md
+  whole; held prices, included rounds, five routes, reel length (+1 -1)
+skills/costing-analyst/examples/field-work-restaurant-jewellery.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/examples/fit-to-budget-bakehouse.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/examples/hybrid-shoot-surf.md
+  whole; marked advice only; shoot price rule stated (+3 -0)
+skills/costing-analyst/examples/package-daily.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/examples/package-four-times-a-week.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/examples/package-twice-a-week.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/examples/price-study-gulf-clinic.md
+  whole; no change
+skills/costing-analyst/examples/scheduling-four-times-a-week.md
+  whole; no change
+skills/costing-analyst/examples/tamar-cost-model.md
+  whole; held prices, included rounds, five routes, reel length (+2 -2)
+skills/costing-analyst/examples/three-months-gym.md
+  whole; held prices, included rounds, five routes, reel length (+3 -0)
+skills/costing-analyst/examples/variance-part-month.md
+  whole; no change
+skills/costing-analyst/examples/variance-split-no-coverage.md
+  whole; no change
+skills/costing-analyst/scripts/budget-check.mjs
+  whole; no change
+skills/costing-analyst/scripts/budget-check.test.mjs
+  whole; no change
+skills/costing-analyst/scripts/check-rate-card-rows.mjs
+  whole; no change
+skills/costing-analyst/scripts/check-rate-card-rows.test.mjs
+  whole; no change
+skills/costing-analyst/scripts/cost-simulate.mjs
+  whole; no change
+skills/costing-analyst/scripts/cost-simulate.test.mjs
+  whole; no change
+skills/costing-analyst/scripts/field-work-quote.mjs
+  whole; no change
+skills/costing-analyst/scripts/field-work-quote.test.mjs
+  whole; no change
+skills/costing-analyst/scripts/price-research.mjs
+  whole; no change
+skills/costing-analyst/scripts/price-research.test.mjs
+  whole; no change
+skills/costing-analyst/g3-index.md
+  whole; no change
+skills/costing-analyst/sources.md
+  whole; no change
+evals/costing-analyst/d7-questions-2.md
+  whole; prices, rounds, stale x5 figures (+2 -2)
+evals/costing-analyst/d7-questions-3.md
+  whole; no change
+evals/costing-analyst/d7-questions-4.md
+  whole; no change
+evals/costing-analyst/d7-questions.md
+  whole; prices, rounds, stale x5 figures (+1 -1)
+evals/costing-analyst/g3-questions.md
+  whole; prices, rounds, stale x5 figures (+1 -1)
+evals/costing-analyst/g5-questions.md
+  whole; no change
+evals/costing-analyst/m5-questions-2.md
+  whole; no change
+evals/costing-analyst/m5-questions.md
+  whole; no change
+evals/costing-analyst/questions.md
+  whole; prices, rounds, stale x5 figures (+6 -6)
+evals/costing-analyst/rubric-4fy.md
+  whole; no change
+evals/costing-analyst/rubric-a18.md
+  whole; no change
+evals/costing-analyst/rubric-stretch.md
+  whole; no change
+evals/costing-analyst/rubric-u08.md
+  whole; no change
+evals/costing-analyst/rubric.md
+  whole; prices, rounds, stale x5 figures (+1 -1)
+evals/costing-analyst/scenarios-4fy.md
+  whole; no change
+evals/costing-analyst/scenarios-a18.md
+  whole; no change
+evals/costing-analyst/scenarios-stretch.md
+  whole; no change
+evals/costing-analyst/scenarios-u08.md
+  whole; no change
+evals/costing-analyst/scenarios.md
+  whole; no change
+
+Read whole: 252 of 252.
+Changed files: 95.
+
+Not reached: no official page was re-read; lines already tagged
+[unverified] stay tagged. Example sheets keep their old 20 s films and
+9/17/30 post shapes, marked as method illustrations.

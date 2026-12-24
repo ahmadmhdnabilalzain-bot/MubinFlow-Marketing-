@@ -97,8 +97,8 @@ a second language pass; IDs-only discovery.
   gives no title, so titles are marked "not read" [S23].
 - Planning: `estimateYoutube` counts the shared units, the
   `search.list` calls (100 a day) and the batch calls (10,000 a day)
-  in separate buckets; over 1,000 units or 20 searches is shown to a
-  person first [S12][S23].
+  in separate buckets; over 1,000 units or 20 searches is held for
+  the client's release (release level, LEDGER 4a) [S12][S23].
 - Keep: a YouTube read may be kept 30 calendar days at most;
   `youtubeKeepUntil` gives the last day [S24].
 - Gate: refuses until `headerRead.youtube` is set and a key opens.

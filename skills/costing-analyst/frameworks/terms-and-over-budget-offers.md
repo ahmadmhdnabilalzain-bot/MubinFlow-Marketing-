@@ -20,7 +20,8 @@ use.
   a vague point before the round starts.
 - A full rework, a new direction or a change to the brief is not a
   revision: after the pick it is refused (4rk).
-- A route count is a scope: logo routes are three built and two shown
+- A route count is a scope: a logo order shows five routes,
+  the recommended first
   ([route lines](service-route-lines.md)). More is a change of scope
   for the Managing Director, not a line the desk adds.
 - Delivery is guaranteed: nothing here is a reason a paid job is
@@ -31,7 +32,7 @@ use.
   padding up to an offer. A budget is a ceiling for the package
   ([reverse costing](reverse-costing-and-vat.md)). The desk never
   accepts an offer because it was offered.
-- **"Five options"**: the route lines sell three built and two shown.
+- **"Five options"**: a logo order shows five routes.
   Send the ask to the Managing Director with what each added route
   would cost to make; never add a fourth route line to the sheet.
 - **"Unlimited changes"**: two revision rounds on clear feedback; a
@@ -50,8 +51,8 @@ use.
 
 A one-image job can have a sheet of a few cents, and what drives its
 cost is reviewer time and rounds, not tokens. Unlimited rounds are the
-real cost: two rounds on clear feedback are included; a third is a new
-order (4qr), sent to the Operations Manager. The Managing Director
+real cost: two rounds on a website or logo and one on a social piece
+are included; there is no further round (4rk). The Managing Director
 hears the effect in one line.
 
 ## Order of the reply
@@ -62,7 +63,7 @@ hears the effect in one line.
    the client) and to the owner (any new rule).
 
 ## What the client sees
-Counts only: "a logo with three explored routes and two shown, two
+Counts only: "a logo with five routes, the recommended first, two
 revision rounds, paid in advance". Never the cost, the sheet or a
 provider's name.
 

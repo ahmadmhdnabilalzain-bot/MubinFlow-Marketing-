@@ -119,7 +119,7 @@ with motion blur.
 - **Plate too bright**: seen as: the 4.5 to 1 ground fails; line: MG-P5; fix:
   gain 0.6 or a scrim.
 - **Flickering sparks or dust**: seen as: speckle in Happy Wan; line: MG-P6;
-  fix: few particles, 5 s or less, or studio particles.
+  fix: few particles, 5 s or less.
 - **Face drifts after a cut**: seen as: a different face in a later shot;
   line: MG-P6; fix: repeat the face line in each shot.
 - **Loop jumps**: seen as: a pop at the seam; line: MG-P3; fix: `loop-seam`

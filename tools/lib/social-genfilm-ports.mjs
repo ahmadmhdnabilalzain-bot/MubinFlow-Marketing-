@@ -96,7 +96,8 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio, source, sourceSeconds, model = 'happy_wan' }) {
+  end, refs, audio, source, sourceSeconds, size = '720p',
+  model = 'happy_wan' }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -113,10 +114,10 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
-  // films are made at 720p or 1080p only (5ay); Muse has no sound switch
-  // and calls an extension continue-video
+  // Muse makes 720p only (a 1080p film enlarges it by a plain resize), has
+  // no sound switch and calls an extension continue-video
   return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
-    duration: secs, resolution: '720p',
+    duration: secs, resolution: muse ? '720p' : size,
     ...(ext ? {} : { aspect_ratio: '9:16' }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });

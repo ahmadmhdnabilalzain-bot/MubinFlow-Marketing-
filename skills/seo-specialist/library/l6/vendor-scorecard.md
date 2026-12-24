@@ -48,7 +48,7 @@ Score 0, 1 or 2 per line; 2 only with evidence seen.
 | Method | vague "optimisation" | named steps, dated |
 | Evidence | screenshots, no source | Search Console exports |
 | Access | vendor-owned accounts | client-owned, shared |
-| Arabic and English | one language | both, with a native editor |
+| Arabic and English | one language | both, Arabic written natively |
 | Reporting | rank only | clicks, leads, revenue link |
 | Links and content | volume | earned, reviewed |
 | Contract | long lock-in | short term, exit plan |
@@ -77,7 +77,7 @@ Trap: choosing by price or by a smooth pitch; ask for the evidence line.
 
 ## Advanced methods
 
-1. Reference call script: three questions to a past client (what changed,
+1. Reference questions: three written ones to a past client (what changed,
    what was reported, what happened when results dipped).
 2. Sample audit test: give every candidate the same 20-page sample and
    score the findings against ground truth you already know.

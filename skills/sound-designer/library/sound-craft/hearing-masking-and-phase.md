@@ -86,7 +86,7 @@ every move of one track.
   flipped pair read -1.0 for most frames (silent frames read +1, so
   read the median or the lowest 5%, not the mean).
 - Mono collapse is a delivery risk: phones, some venue systems and
-  smart speakers sum to mono. Fold the mix, listen, and measure the
+  smart speakers sum to mono. Fold the mix, run the listening tool, measure the
   loudness change with the fold of the peak ledger
   ([make the sound-pass](../../playbooks/make-the-sound-pass.md)).
 - Start: stereo width tools never push correlation below 0 for long.
@@ -100,7 +100,7 @@ every move of one track.
   rooms or a late ADR line: do not align, match room instead
   ([dialogue premix](dialogue-premix.md)).
 - Music hides voice: carve first, duck second, lower third. A
-  music-led spot with one line may skip the carve and duck 8 to 10 dB.
+  music-led spot with one line may skip the carve and duck 12 dB or more.
 - Hollow voice and one mic only: not a phase fault; check proximity
   and room, [spectral repair](spectral-repair-and-restoration.md).
 - Mono-critical delivery (venue speaker, phone ad): fold-test and keep

@@ -100,20 +100,3 @@ A missing reel or tape ID breaks relink and conform downstream.
 
 ### D24 (selection) Client has no Frame.io account. Review route?
 A watermarked file and a comment sheet. [S16714] [judgment].
-
-### D25 Remotion: who is free, who pays?
-Free to 3 people and non-profits; Company licence from 4, USD 25 a month
-a creator or USD 0.01 a render from USD 100 a month.
-`frameworks/code-rendered-video.md` [S16700].
-
-### D26 (expert) Agency delivers only MP4s: whose headcount counts?
-The agency's only. If the client owns or runs the project, both add.
-[S16701].
-
-### D27 (selection) Client wants the Remotion repo. Consequence?
-The licence duty moves to the project owner; agency delivers files
-instead. [S16701].
-
-### D28 What changes from Remotion 5.0?
-Contractors and founders count toward headcount; Automators must report
-usage; staying on 4.0 is allowed. [S16702].

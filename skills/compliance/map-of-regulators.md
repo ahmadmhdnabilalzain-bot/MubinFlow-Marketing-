@@ -212,9 +212,10 @@ relying on them [unverified]:
   the industry-playbooks pack, events and entertainment file.
 - Hotel licensing and classification: see the industry-playbooks pack,
   hospitality and tourism file.
-- A press report that national dress is reserved for citizens in
-  promotional content: see the creative-director pack, cultural
-  sensitivity framework.
+- National dress in ads is for Emirati citizens only (Dubai
+  Municipality outdoor manual 1.08, 2.2.6.1; NMA statement quoted by
+  Khaleej Times, 18 May 2026). No generated person wears it (agency
+  rule). See the creative-director cultural sensitivity framework.
 - Unlicensed internet calling: see the uae-market pack, media and
   platforms file.
 

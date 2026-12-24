@@ -1,5 +1,7 @@
 # Playbook: build a PR and comms plan
 
+Advice only: not a service we sell.
+
 Trigger: a client wants coverage for a launch, a statement or a year
 of comms. Hand-in: a PR plan, the press kit, a spokesperson sheet and
 an AMEC-style measurement page. Time: three days plus approvals.

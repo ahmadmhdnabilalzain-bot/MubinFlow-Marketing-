@@ -125,9 +125,10 @@ ranked list with the reason for each, handed to the `keyword-map` and
 - Rival tool data is a model: traffic and keyword estimates are
   directional. State the tool and date; never quote a rival's traffic
   as fact.
-- Never name a rival's weakness in a public client document without
-  checking the comparative-advertising rules in compliance
-  (`comparative-and-endorsements.md`).
+- Client copy never names a rival: name the category of alternative.
+  Rival names stay in the internal gap sheet; a client who asks for a
+  named comparison is an owner question
+  (`comparative-and-endorsements.md` in compliance).
 
 ## Tools and how this agent gets the result
 

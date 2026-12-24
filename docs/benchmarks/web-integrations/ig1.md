@@ -48,10 +48,10 @@ the provider's own, charged to the client's own account.
   Checkout with signed call-backs [S2].
 - Playbook `forms-crm-whatsapp.md` covers the form-to-CRM handler,
   UAE phone rules and the click-to-chat link.
-- Missing for a client site: a Shopify connector, any UAE gateway
-  other than Stripe, Tabby, Tamara, booking, a consent-aware tag
-  manager recipe, CMS, search, reviews. Each is listed below with its
-  size.
+- Since built: `connect-shopify` (Storefront API reads, cart and
+  checkout). Still missing for a client site: any UAE gateway other
+  than Stripe, Tabby, Tamara, booking, a consent-aware tag manager
+  recipe, CMS, search, reviews. Each is listed below with its size.
 
 ---
 
@@ -90,9 +90,10 @@ the provider's own, charged to the client's own account.
 
 ### 1.2 Storefront API: access and limits
 
-- Endpoint shape `https://{shop}.myshopify.com/api/{version}/graphql
-  .json`. On 2026-12-11 the docs list 2026-10 as latest, 2026-07, 2026-
-  04 and 2026-01 older, and 2027-01 as a release candidate [S3]. Pin a
+- Endpoint shape:
+  `https://{shop}.myshopify.com/api/{version}/graphql.json`.
+  On 2026-12-11 the docs list 2026-10 as latest, 2026-07, 2026-04 and
+  2026-01 older, and 2027-01 as a release candidate [S3]. Pin a
   version and move it each quarter. [judgment]
 - **Tokenless access** reaches products, collections, selling plans,
   search, pages, blogs, articles and cart (read and write), with a
@@ -127,14 +128,17 @@ the provider's own, charged to the client's own account.
   The client creates it in their admin, or gives us a staff account
   whose role allows "Develop apps". [judgment]
 - **Scopes to ask for** (the narrowest that works, from the access
-  scope list [S8]): `unauthenticated_read_product_listings`, `unauth
-  enticated_read_product_inventory`, `unauthenticated_read_product_
-  tags`, `unauthenticated_write_checkouts` and `unauthenticated_write
-  _customers` only if accounts are used. For product sync into our own
-  catalogue add Admin `read_products`; never `write_products`,
-  `read_customers` or order scopes unless the client asks for that
-  feature. Exact scope names change by version; confirm in the live
-  scope list at build time. [unverified for the unauthenticated names]
+  scope list [S8]):
+  `unauthenticated_read_product_listings`,
+  `unauthenticated_read_product_inventory` and
+  `unauthenticated_read_product_tags`;
+  `unauthenticated_write_checkouts` and
+  `unauthenticated_write_customers` only if accounts are used. For
+  product sync into our own catalogue add Admin `read_products`; never
+  `write_products`, `read_customers` or order scopes unless the client
+  asks for that feature. Exact scope names change by version; confirm
+  in the live scope list at build time. [unverified for the
+  unauthenticated names]
 - **Product and collection sync.** Two ways: read live through the
   Storefront API at build time and at request time with a cache, or
   copy to our catalogue with Admin `read_products` and a webhook.
@@ -420,8 +424,8 @@ add third-party script weight, so measure LCP with and without.
 
 ### 5.2 Cloud API (automation)
 
-- **Does**: confirmations, reminders, lead replies, templates, COD
-  confirmation, order status.
+- **Does**: order confirmations, reminders, COD confirmation and order
+  status from the client's own system. We answer no client chats.
 - **Setup**: Meta developer app, a WhatsApp Business account, a phone
   number, a long-lived token, a webhook; Meta's get-started page walks
   through registering, sending a first message and a test webhook
@@ -443,9 +447,9 @@ add third-party script weight, so measure LCP with and without.
   free tier of service messages and free entry-point windows exist.
   The UAE is on the market list [S34]; the rate card is a download
   and its figure for the UAE was not shown on the page. [unverified]
-- **Rules we keep**: consented contacts only; approved templates; no
-  marketing outside 09:00 to 18:00 Gulf time (our rule, in the
-  connector README).
+- **Rules we keep**: consented contacts only; approved templates;
+  service messages only. No WhatsApp marketing or campaign send for
+  anyone (owner).
 - **Our cost**: M (Cloud API with templates and a reply flow).
 
 ---

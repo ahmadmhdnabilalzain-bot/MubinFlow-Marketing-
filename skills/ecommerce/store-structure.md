@@ -59,9 +59,10 @@ filters and the home page. Thresholds here are judgment unless tagged.
 1. **Search log audit.** Rank the last 90 days of on-site queries by
    volume and by zero-result rate; the top 20 zero-result queries
    become synonyms, products or pages.
-2. **Tree test.** Before changing the menu, ask 15 people to find five
-   products from the menu labels alone; a success rate under 80 per
-   cent means rename.
+2. **Tree test.** Before changing the menu, render the labels and read
+   them back by machine against five target products. A test with real
+   people is the client's own step; under 80 per cent success there
+   means rename. [judgment]
 3. **Collection scoring.** Rank collections by revenue per visit; merge
    or remove the bottom quartile after redirecting its URL.
 4. **Faceted URL policy.** Index only filter pages with search demand

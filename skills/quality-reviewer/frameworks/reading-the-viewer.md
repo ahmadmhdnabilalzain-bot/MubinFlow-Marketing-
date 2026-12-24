@@ -115,4 +115,4 @@ Film of a latte pour. Frames viewer: `motion` clean 0.8; sound items
 "cannot hear". Watch-and-hear viewer: `motion` problem found 0.65 at
 00:04 to 00:05 ("milk stops mid-air"), `music-mood-and-tempo` clean.
 Merged answer: motion problem found at 0.65. Verdict: hold; refuse
-the shot if the person confirms; cite the question and times.
+the shot if the automated re-run confirms it; cite the question and times.

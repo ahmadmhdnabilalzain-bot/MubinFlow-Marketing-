@@ -59,7 +59,7 @@ body {
   backdrop-filter: blur(14px) saturate(1.2);
 }
 .mark { font: 700 1.15rem/1 var(--f-latin); letter-spacing: .18em;
-  color: var(--ink); text-decoration: none; }
+  padding-block: 4px; color: var(--ink); text-decoration: none; }
 :root[lang='ar'] .mark { font-family: var(--f-arabic); letter-spacing: 0;
   font-size: 1.4rem; }
 .links { display: flex; gap: clamp(1rem, 3vw, 2.6rem); margin-inline: auto; }
@@ -77,7 +77,7 @@ body {
 .link:hover .label::after, .link:focus-visible .label::after {
   transform: scaleX(1);
 }
-.link:focus-visible { outline: 1px solid var(--ink); outline-offset: 6px; }
+.link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .cta { padding-inline: .1rem; }
 .cta .label::after { transform: scaleX(1); opacity: .45; }
 .cta:hover .label::after { opacity: 1; }
@@ -120,4 +120,9 @@ body {
   .line-in { animation: none; transform: none; }
   .appear { animation: none; opacity: 1; }
   .veil { display: none; }
+}
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .mark { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
 }

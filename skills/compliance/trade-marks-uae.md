@@ -132,8 +132,8 @@ covers the belief that it is registered [S30805].
 
 ## 6. Agency rules [judgment]
 
-1. Never name a rival's mark in a headline or hashtag without the
-   [comparative advertising](comparative-and-endorsements.md) check.
+1. Never name a rival or its mark in a headline, copy or hashtag: name
+   the category ([comparative](comparative-and-endorsements.md)).
 2. Before a new product name goes into paid media, run the register
    search and file the same week; filing date fixes the right.
 3. A client's logo made by AI is not safe to file without the lawyer

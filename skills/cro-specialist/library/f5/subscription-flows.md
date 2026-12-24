@@ -52,8 +52,10 @@ from "Tests"; choice from "Choosing".
 ## Managing it
 
 Account page: skip a delivery, change date, change item, pause, cancel,
-update card, each in one or two taps. Remind before each charge (message
-in the buyer's language) with a one-tap skip. Every extra step adds
+update card, each in one or two taps. The client's system reminds before each
+charge (message
+in the buyer's language; we send none) with a one-tap skip. Every extra step
+adds
 cancellations that turn into complaints.
 
 ## Cancel flow

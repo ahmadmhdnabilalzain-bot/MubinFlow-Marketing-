@@ -1,0 +1,354 @@
+[
+ [
+  "4to",
+  "2026-12-20",
+  "for the integration (4tm):",
+  "W",
+  6,
+  "skills/copywriter/library/ambition/before-after-first-screens.md",
+  "test"
+ ],
+ [
+  "4tp",
+  "2026-12-20",
+  "but the agent shouldnt even generate them be..",
+  "all",
+  10,
+  "packages/media-gen/src/fal-run.ts",
+  "test"
+ ],
+ [
+  "4tq",
+  "2026-12-20",
+  "the whole point of the quality review part w..",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4tr",
+  "2026-12-20",
+  "but none of the stuff generated so far befor..",
+  "-",
+  17,
+  "packages/fx-blur-lens/live/run.ts",
+  "text"
+ ],
+ [
+  "4ts",
+  "2026-12-20",
+  "i dont want the judgement now. our code is c..",
+  "-",
+  21,
+  "packages/e2e-agency/src/run.ts",
+  "test"
+ ],
+ [
+  "4tt",
+  "2026-12-20",
+  "what if you combine all the knowledge we hav..",
+  "-",
+  1,
+  "tools/lib/rules-kinds.mjs",
+  "test"
+ ],
+ [
+  "4tu",
+  "2026-12-20",
+  "that pool has to be splitted into segments d..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4tv",
+  "2026-12-20",
+  "from now one anything that is related to the..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4tw",
+  "2026-12-20",
+  "no i dont want this way. split the pool as p..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4tx",
+  "2026-12-20",
+  "and if the same thing applies on multiples s..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ty",
+  "2026-12-20",
+  "1- prior any generation, the agent will go t..",
+  "-",
+  30,
+  "skills/quality-reviewer/frameworks/judge-calibration.md",
+  "test"
+ ],
+ [
+  "4tz",
+  "2026-12-20",
+  "so every agent has to refer to the pool prio..",
+  "-",
+  31,
+  "apps/web/src/app/checkout/[client]/actions.ts",
+  "test"
+ ],
+ [
+  "4ua",
+  "2026-12-20",
+  "yea the review step remains on hold till we ..",
+  "-",
+  17,
+  "apps/web/scripts/w-briefs-run.ts",
+  "test"
+ ],
+ ["4ub","2026-12-20","use more sub sessions","-",0,"","n/a"],
+ [
+  "4uc",
+  "2026-12-20",
+  "pass mark 90",
+  "all",
+  3,
+  "skills/motion-design/scoring-sheet.md",
+  "test"
+ ],
+ [
+  "4ud",
+  "2026-12-20",
+  "for pictures its nano banana 3 for generatio..",
+  "-",
+  15,
+  "skills/creative-director/frameworks/ai-asset-direction.md",
+  "test"
+ ],
+ [
+  "4ue",
+  "2026-12-20",
+  "yea these are exceptions",
+  "-",
+  1,
+  "tools/lib/rival-gaps.mjs",
+  "test"
+ ],
+ [
+  "4uf",
+  "2026-12-20",
+  "We don't do marketing campaigns for emails ...",
+  "SC",
+  2,
+  "skills/social-media-manager/playbooks/scheduling-service.md",
+  "test"
+ ],
+ [
+  "4ug",
+  "2026-12-20",
+  "It's a Microsoft email ... I can link it to ..",
+  "-",
+  1,
+  "packages/host-prod/src/mail-transport.ts",
+  "test"
+ ],
+ [
+  "4uh",
+  "2026-12-20",
+  "if there are contradicting stuff that we upd..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ui",
+  "2026-12-20",
+  "Don't put any cap on anything now. Anything ..",
+  "-",
+  16,
+  "apps/web/scripts/w-briefs-run.ts",
+  "test"
+ ],
+ [
+  "4uj",
+  "2026-12-20",
+  "our app is purely chat ... what I want peopl..",
+  "all",
+  0,
+  "",
+  "none"
+ ],
+ [
+  "4uk",
+  "2026-12-20",
+  "social media is different. So there should b..",
+  "S",
+  12,
+  "skills/social-media-manager/playbooks/briefing-conduct.md",
+  "none"
+ ],
+ [
+  "4ul",
+  "2026-12-20",
+  "the package will include scheduling as well,..",
+  "S",
+  19,
+  "skills/client-onboarding/frameworks/platform-access-models.md",
+  "part"
+ ],
+ [
+  "4um",
+  "2026-12-20",
+  "it's not just Egyptian. You will just ask hi..",
+  "S",
+  13,
+  "skills/social-media-manager/playbooks/briefing-conduct.md",
+  "test"
+ ],
+ [
+  "4un",
+  "2026-12-20",
+  "since the scheduling is now part of this pac..",
+  "SC",
+  34,
+  "skills/client-onboarding/frameworks/question-banks.md",
+  "test"
+ ],
+ [
+  "4uo",
+  "2026-12-20",
+  "replying to comments and DMs, no, that will ..",
+  "SC",
+  121,
+  "skills/client-onboarding/frameworks/platform-access-models.md",
+  "test"
+ ],
+ [
+  "4up",
+  "2026-12-20",
+  "I dont know why suddenly the limit was burne..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4uq",
+  "2026-12-20",
+  "Try to find a way to optimize the tokens usa..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ur",
+  "2026-12-20",
+  "I want the pool perfect / I want maximum opt..",
+  "-",
+  0,
+  "",
+  "part"
+ ],
+ [
+  "4us",
+  "2026-12-20",
+  "For now i dont wanna use the api. Only once ..",
+  "-",
+  1,
+  "packages/host-prod/src/model-ask.ts",
+  "test"
+ ],
+ [
+  "4ut",
+  "2026-12-20",
+  "perfect",
+  "-",
+  3,
+  "packages/runner/src/council-member.ts",
+  "test"
+ ],
+ [
+  "4uv",
+  "2026-12-20",
+  "once we finish with the pool, we will go bac..",
+  "-",
+  1,
+  "tools/lib/regen-record.mjs",
+  "test"
+ ],
+ [
+  "4uw",
+  "2026-12-20",
+  "Update the handover in the repo every 30 min..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ux",
+  "2026-12-20",
+  "And if the machine is loaded, add more tasks..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4uy",
+  "2026-12-20",
+  "I'm hoping it's solved once and for all, so ..",
+  "-",
+  0,
+  "",
+  "none"
+ ],
+ [
+  "4uz",
+  "2026-12-20",
+  "if there is an extra work you can do in para..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4va",
+  "2026-12-20",
+  "Fine, activate it. I need, at least if you'r..",
+  "-",
+  1,
+  "tools/lib/judging-hold.mjs",
+  "test"
+ ],
+ [
+  "4vb",
+  "2026-12-20",
+  "and do more sub-sessions, and make sure that..",
+  "-",
+  2,
+  "tools/lib/cache-check-live.mjs",
+  "test"
+ ],
+ [
+  "4vc",
+  "2026-12-20",
+  "And make sure the judge review is having the..",
+  "-",
+  12,
+  "skills/creative-director/checklists/script-review.md",
+  "test"
+ ]
+]

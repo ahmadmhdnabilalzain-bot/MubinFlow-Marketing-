@@ -22,8 +22,8 @@ the store itself. Page variants are in
   must not run longer than 31 days. [S6]
 - Media: card in landscape 16:9 (1920 x 1080 or 3840 x 2160); detail
   in portrait 9:16 (1080 x 1920 or 2160 x 3840); up to 500 MB. [S7]
-  Make 1920 x 1080 and 1080 x 1920; the larger pair only when the
-  client's brief asks for 4K in writing.
+  Make 1920 x 1080 and 1080 x 1920; films are never made larger
+  (1080p or 720p only).
 - Events are submitted for review separately from a new app version.
   [S11]
 
@@ -59,10 +59,11 @@ Read 2026-12-14 [S16621][S16622]:
 
 ## Calendar rules for the UAE
 
-- Plan around Ramadan, Eid, the National Day period, Dubai Shopping
-  Festival and the White Friday sales ([uae-market](../uae-market/SKILL.md)
-  calendar files). The 31-day cap means a month-long Ramadan event
-  fits only if it starts on day one of the window. [S6][judgment]
+- Plan around Ramadan, Eid, the National Day period, Dubai Shopping Festival
+  and the November sales, named as the retailer names its own event
+  ([uae-market](../uae-market/SKILL.md) calendar files). The 31-day cap
+  means a month-long Ramadan event fits only if it starts on day one of the
+  window. [S6][judgment]
 - Submit 7 to 10 days before the publish date to leave room for
   review. [judgment]
 - Arabic card copy is separate localised text; write it as copy, not

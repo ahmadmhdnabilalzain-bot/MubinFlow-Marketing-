@@ -1,5 +1,7 @@
 # UAE shoot windows by month: heat, humidity, light, rain
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T40. Climate figures: Dubai Meteorological
 Office and NOAA data as tabulated in [S7300]; light times computed
 with `scripts/sun-times.mjs` (NOAA solar method [S7303]). Abu Dhabi

@@ -1,5 +1,8 @@
 # Content pillars (`content-pillars`)
 
+Note: email and WhatsApp sends are the client's own task (not sold);
+creator work is not sold until talent signs up.
+
 - Client: Tharwa Advisory (fictional)
 - Version: v1, 2026-12-06
 - Author: `marketing-strategist`

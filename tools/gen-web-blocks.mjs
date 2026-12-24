@@ -14,6 +14,7 @@ import { segmentText } from './lib/web-pool-summary.mjs';
 import { blockLine, placeable } from './lib/web-assemble.mjs';
 import { measureBlockList } from './lib/web-measure.mjs';
 import { enumsText } from './lib/web-enums.mjs';
+import { DRAWN_BLOCKS, WHY } from './lib/drawn-objects.mjs';
 
 const DIR = 'skills/web-blocks';
 const JSON_FILE = 'org/web-blocks.json';
@@ -54,6 +55,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href && bare) {
 /** Why the bans (docs/standards/ui-bans-*.md) keep a block off client
  * pages, from the same scan the assembler's list uses; or null. */
 export function banOf(d) {
+  if (DRAWN_BLOCKS[d.id]) return `${DRAWN_BLOCKS[d.id]}; ${WHY}`;
   const hit = scanText('index.html', `<div data-mf-block="${d.id}" `
     + `data-x='${JSON.stringify(d.props)}'>`)[0];
   return hit ? `${hit.why} (${hit.rule}, docs/standards/ui-bans-2.md)` : null;
@@ -62,7 +64,8 @@ export function banOf(d) {
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const blocks = await collect();
   const files = { [JSON_FILE]: buildJson(blocks) };
-  for (const [name, text] of Object.entries(buildPages(blocks, banOf))) {
+  for (const [name, text] of Object.entries(buildPages(blocks, banOf,
+    (d) => Object.hasOwn(DRAWN_BLOCKS, d.id)))) {
     files[path.join(DIR, name)] = text;
   }
   // the website pool's block segment, from the catalogue just built

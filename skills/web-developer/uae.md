@@ -26,7 +26,8 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Language and direction
 
-- Most clients need English and Arabic; Hindi and Urdu appear on
+- Ask which languages (5bf); English and Arabic are the usual answer,
+  and Hindi and Urdu appear on
   service trades (Daleel Home Care customers). Arabic is a separate URL
   and a separate test pass: [bilingual RTL](playbooks/bilingual-rtl-pages.md).
 - Use `lang="ar" dir="rtl"`. `lang` does not set direction. [S13]
@@ -132,7 +133,7 @@ pay later (Tabby, Tamara), cash on delivery, couriers.
   White Friday and December gifting; see Rimal Roastery's pattern.
 - Friday is the half working day in many UAE businesses; do not leave a
   release unattended into the weekend; weekend alerts need a named
-  person.
+  owner (an agent or a client contact).
 
 ## Privacy and consent
 
@@ -158,7 +159,7 @@ date read before acting.
 ## Design, research and trust in the UAE (added 2026-12-10)
 
 - Arabic type: pick a family with real Arabic glyphs and test weight
-  and line height (1.7 to 1.9) against the Latin; mixed numbers and
+  and line height (1.6 to 1.8 on screens) against the Latin; mixed numbers and
   brand names need `dir` care. See
   [brand and art direction](frameworks/brand-and-art-direction.md).
 - Digits and currency: one numeral set per page; AED shown plainly.
@@ -171,9 +172,10 @@ date read before acting.
 - Accessibility: build to WCAG 2.2 AA; UAE policy and design system
   [S47][S12] set the direction. See
   [accessible design](frameworks/accessible-design.md).
-- Research: moderate in the visitor's language; test on mid-range
-  Android and iPhone; WhatsApp is an expected contact route; test
-  people imagery with the real audience.
+- Research: run blind model visitors in the visitor's language on
+  mid-range Android and iPhone profiles; we recruit no real people (a
+  client may test people imagery with its own audience and send the
+  result). WhatsApp is an expected contact route.
 - Calendar: plan content freezes and launches around Ramadan, Eid and
   the summer peak; approvals slow down in those weeks. [judgment]
   See [scope and estimate](playbooks/scope-and-estimate.md).

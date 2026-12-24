@@ -126,8 +126,8 @@ paid ad pushed traffic from the wrong audience.
   without consent that can be proven (written or logged). Event
   crowds: signage at entry plus a photographer's note, and keep close-ups
   to people who agreed [judgment].
-- Rival comparisons: factual, dated, sourced; no adjectives about
-  people. Hold and ask the client in writing if a rival is named.
+- Comparisons: factual, dated, sourced; no adjectives about people.
+  Name no rival; name the category.
 - News and statistics: link to an official source. If the official line
   differs, drop the post (Art. 52) [S37][S83].
 - Memes, jokes and satire touching state, religion, rulers or

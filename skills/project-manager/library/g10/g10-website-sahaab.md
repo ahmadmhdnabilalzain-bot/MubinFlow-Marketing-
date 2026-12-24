@@ -41,9 +41,9 @@ still blocked. Speed read after 28 days of real visits against the
 
 ## Rollback
 
-Numbered steps, the web builder executes 1 to 3, the PM confirms 4:
-point the domain back to the old server (time-to-live was lowered 48
-hours earlier); confirm old site loads; announce internally; log in
-the issue log.
+Numbered steps in the hand-over guide, run by the client's
+administrator: point the domain back to the old server (time-to-live
+was lowered 48 hours earlier). The PM confirms the old site loads,
+announces internally and logs it in the issue log.
 
 Guidance for planning, not legal advice.

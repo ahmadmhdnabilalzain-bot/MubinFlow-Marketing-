@@ -46,8 +46,8 @@ period first, then the decision date.
 - **Organic social**: no learning period, but audience growth is slow. Judge a
   content series on at least 12 posts over six weeks before changing the pillar
   [judgment].
-- **Email and CRM**: first flows pay back in 4 to 8 weeks; list building is
-  slower [judgment].
+- **Email and CRM**: not a service we sell; if asked, the client's own task
+  [judgment].
 - **Website and landing pages**: build time depends on client assets and
   approvals; the median delay is the client's feedback time [judgment].
 

@@ -21,8 +21,8 @@
   is the pain.
 - Single action: send the WhatsApp booking message.
 - Language and address: English voice-over with Arabic captions, and an
-  Arabic voice-over; masculine singular imperative, as for all Daleel
-  copy, chosen once for a mixed household audience.
+  Arabic voice-over, because the brief asks; masculine singular imperative,
+  which the client chose and recorded in the voice guide.
 - UTM: utm_source=instagram, utm_medium=paid-video,
   utm_campaign=dal_auh_sal_meta_ac-service_202701, utm_content=c0422_vid.
 - Names: campaign `dal_auh_sal_meta_ac-service_202701`; files
@@ -59,7 +59,7 @@
   - 22 to 25: end card, WhatsApp logo. VO: "Book on WhatsApp. It takes a
     minute." Text: "Book on WhatsApp"
   The voice-over runs about 45 words, about 18 seconds at 2.5 words a
-  second with pauses for the picture [judgment]; the talent's read
+  second with pauses for the picture [judgment]; the generated read
   times the final cut.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: "Book on WhatsApp", spoken once and on the end card.
@@ -153,13 +153,13 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Claims log
 | Claim | Type | Proof held | Status | Approver |
 |---|---|---|---|---|
-| Cold again | fact | shoot of a real job | supported | Khalid, owner |
+| Cold again | fact | client's footage | supported | Khalid, owner |
 | Call first | fact | Not known: Open items | needs document | Khalid, owner |
 | Window | fact | Not known: Open items | needs document | Mariam, dispatcher |
 | Price agreed first | fact | quote form | supported | Khalid, owner |
 
 ### Claim checks
-- Cold again: shoot of a real job, seen on camera; 2026-12-06;
+- Cold again: the client's own footage of a real job; 2026-12-06;
   confirmed; use.
 - Call first: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask
   for approval.
@@ -168,7 +168,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - Price agreed first: quote form, step 3; 2026-12-06; confirmed; use.
 
 ## Policy and compliance
-- Platform rules: the shoot shows a real completed job; no timing
+- Platform rules: the client's footage shows a real completed job; no timing
   promise beyond the arrival window, so no outcome claim is made.
 - Sector rules: Not applicable: AC repair has no sector advertising
   rule.

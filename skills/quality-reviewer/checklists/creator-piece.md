@@ -1,5 +1,8 @@
 # Checklist: a creator-led piece
 
+Advice only: not a service we sell. We sell no creator or UGC work
+until talent has signed up; nothing here offers it to a client.
+
 Use when a creator, not the agency, made the piece and it comes to you
 before release. The creative director owns the creator brief, the
 copywriter the script, the film editor the cut; you own this check.
@@ -59,7 +62,8 @@ Price
   `node skills/quality-reviewer/scripts/creator-price.mjs
   <price>`. Worked (invented): a Sharjah tea-shop creator at AED 1,200
   gives margin 240 and client price 1,440.
-- [ ] A shoot is the shooter's price lines + 20 per cent (4gc);
+- [ ] No shoot can be ordered until a shooter is registered. When one
+  is, its price is the shooter's lines + 20 per cent (4gc);
   `creator-price.mjs --shoot <lines...>`.
 - [ ] The payout column says whether it shows the amount due on
   success or as it stands; payouts are pass-throughs, paid after

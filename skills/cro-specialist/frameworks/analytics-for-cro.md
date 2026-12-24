@@ -78,9 +78,9 @@ Name events consistently; do not rename live events mid-test.
   and GA fills the gap with behavioural and conversion modelling
   [S15711]. Basic implementation blocks Google tags until consent and
   gets no modelled data for refusals; advanced loads the tags always and
-  adjusts to the consent state [S15711]. Whether advanced is allowed for a
-  UAE client is the compliance pack's call, not the CRO's: ask before
-  recommending it.
+  adjusts to the consent state [S15711]. For a UAE client use Basic until
+  the client's lawyer accepts cookieless pings in writing; then advanced
+  is allowed, with written approval.
 - Retention: event-level data and explorations keep 2 or 14 months, set in
   Admin; a date range longer than the setting shows only what is kept
   [S15712]. Set 14 months for any client who compares year on year, and

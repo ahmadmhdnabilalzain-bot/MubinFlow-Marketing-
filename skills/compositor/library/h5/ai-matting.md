@@ -58,8 +58,8 @@ the first; the second needs a matting model or a refine step.
 - BiRefNet gives a high-resolution cut-out of a still, MIT licence
   [S7206]. For a product shot it often beats a manual path on fur,
   mesh and chains; for glass and liquid it fails (opaque result).
-- Rule: a still cut-out for a client pack always gets a human edge
-  check at 200% on white, black and the final background.
+- Rule: a still cut-out for a client pack always gets a blind-viewer
+  edge check at 200% on white, black and the final background.
 
 ## Licences
 
@@ -85,8 +85,8 @@ day. Findings read today:
 No GPU and no weights are installed, so no model was run; weights are
 binaries and the brief forbids downloading them. What ran: the flicker
 and edge measures on synthetic mattes (see `matte-craft-2.md`). A
-hand-held run of a model is done by the owner's chosen service or a
-person, and the result is held for machine check.
+run of a model is done only through a connected service, and the
+result is held for machine check.
 
 ## Choosing
 
@@ -94,11 +94,11 @@ person, and the result is held for machine check.
   first (licence: check GPL use), then a hand fix on the rim.
 - Fits any object or moving product with a first-frame prompt: SAM 2
   with a trimap step. Not RVM; it is for people.
-- Fits a still product pack: BiRefNet then a human check. Not for
-  glass or liquid.
+- Fits a still product pack: BiRefNet then a blind-viewer check. Not
+  for glass or liquid.
 - Fits a paid job: only a licence read as permitting it. Not
   MatAnyone or ProPainter without permission.
 - Does not fit: hair against a similar colour, crossing hands, fast
-  motion with a long shutter. Choose roto by hand or reshoot.
+  motion with a long shutter. Change the shot (new take).
 - The profession's practice and the models' own pages are ideas, not
   standards.

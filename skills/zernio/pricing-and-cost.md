@@ -1,10 +1,10 @@
 # Pricing and the cost of a client's month
 
 > The content creation and scheduling service has two prices set by the
-> owner, AED 5,000 (4 a week) and AED 8,000 (7 a week) a month, paid in
-> full in advance, no deposit, no VAT (4uk, 4uo, 4qs, 4ru). The ads
-> management service has no price set: it is quoted. Nobody sets or
-> adjusts a price by hand.
+> owner, AED 5,000 (16 pieces) and AED 8,000 (30 pieces) a month, paid
+> in full in advance, no deposit, no VAT (4uk, 4uo, 4qs, 4ru). No
+> other price is told to anyone, the ads management service included
+> (4ro, 4vf). Nobody sets or adjusts a price by hand.
 
 Verified: 2026-12-13
 

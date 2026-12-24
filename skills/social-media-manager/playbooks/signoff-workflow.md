@@ -67,9 +67,9 @@ A live item outside the listed classes waits for the approver. See
   verbal "fine" is not a record; ask for text.
 - Client approval covers the version shown. A change in claim, price,
   language or image voids it; a typo fix does not.
-- Social pieces: the preview link is emailed at once, the client has two
-  revision rounds per piece (4qr), and 48 hours of silence approves the
-  piece (4ry), never for a regulated client. A correction of the
+- Social pieces: the preview link is emailed at once, the client has one
+  free round of changes on each piece (5ba), and 48 hours of silence
+  approves it (4ry), never for a regulated client. A correction of the
   client's own facts is free and never a round (4rl).
 - Reply templates go through the chain once, as rules; individual
   replies do not.

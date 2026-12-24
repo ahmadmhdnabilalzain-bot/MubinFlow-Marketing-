@@ -22,16 +22,15 @@ if the maker draws the electrics.
 ## Distance, speed and letters
 
 Method: km/h / 3.6 = m/s; read distance = the viewing point; height in
-mm = distance x 2.78, x 2.08 or x 8.33.
+mm = distance x 8.33 (25 mm per 3 m), x 12.5 for a moving viewer.
 Vans at 60 km/h = 16.7 m/s, read for about two seconds: one message,
-three words and the number. Side read from the next lane at 10 m:
-28 mm to 83 mm. Rear read from a car two seconds behind: 16.7 x 2 =
-33 m: 69 mm to 275 mm; the rear takes 275 mm, the larger, as the name
-and number only. Facade: viewing point 60 m, road at 80 km/h (22 m/s,
-about 2.7 seconds): 167 mm, 125 mm or 500 mm. The band is 450 mm, so
-the conservative 500 mm does not fit: we use 450 mm, which reads to
-about 54 m by that rule, and say that the last 6 m fall to the 40 ft
-rule; ask the landlord if the band can grow. Judgment, written down.
+three words and the number. Side read from the next lane at 10 m: 83 to
+125 mm. Rear read from a car two seconds behind: 16.7 x 2 = 33 m: 275 to
+412 mm; the rear takes what the panel holds, name and number only.
+Facade: viewing point 60 m: 500 mm, or 750 mm moving. The band is 450 mm,
+so neither fits: we use 450 mm, which reads to about 54 m by the 8.33
+rule, and say that the last 6 m are short of it; ask the landlord if the
+band can grow. Judgment, written down.
 
 ## Language placement
 

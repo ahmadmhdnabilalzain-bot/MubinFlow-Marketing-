@@ -23,7 +23,8 @@ Verified: 2026-12-11
   glb model, 3 MB of images, 7.7 MB in all on first load, Next.js.
   [S232]
 - Idea: the page is a world you move through, and the product is the
-  proof. Honest note: 7.7 MB breaks our 3 MB page budget. [judgment]
+  proof. Honest note: 7.7 MB breaks our 3 MB first-view budget (the
+  scene may load after, under its own budget). [judgment]
 - Open build: R3F scene, Draco or meshopt, KTX2 textures, lazy after a
   poster ([3D assets](3d-asset-rules.md)); the scene tells the story
   with the words kept in HTML.
@@ -47,7 +48,7 @@ Verified: 2026-12-11
   Spline and Lenis in the network list, one canvas. [S236]
 - Idea: one object, one line of type, one action. Nothing else.
 - Open build: three.js or R3F with a baked env map; type as DOM text
-  moved by Motion; Lenis only for the camera scroll. [S212]
+  moved by Motion; the camera reads native scroll. [S212]
 - Weight: a pattern to copy in method: under 0.5 MB with a live 3D
   object because the model is small and the scene is one.
 - Detail: the page states plainly that it is a fictional product.

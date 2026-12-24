@@ -80,7 +80,8 @@ only if the booking system shows it.
   advertising untrue prizes or discounts as misleading, and its
   executive regulation (Cabinet Decision 66 of 2023, in force 14
   October 2023) sets advertising and price duties on suppliers
-  (law-firm summaries; the official text was not opened) [S127].
+  (law-firm summaries [S127]; the government portal section below adds
+  the 2023 amendment; the client's adviser confirms what applies).
   Check the text through the [compliance](../../compliance/SKILL.md)
   pack before relying on it.
 

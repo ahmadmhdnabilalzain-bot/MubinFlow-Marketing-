@@ -96,11 +96,10 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 0: says both masters will pass.
 - 1: sends one H.264 file for both.
 - 2: asks for the specs.
-- 3: senior tells: asks for the broadcaster's and cinema's own spec
-  sheets; a 10-bit 4:2:2 mezzanine such as ProRes 422 [S28]; BT.709
-  legal range for TV; a DCP is a Studio Resolve output [S23] and
-  is measured to the spec supplied; probes both; says "to the spec supplied,
-  probed", never that it passes; flags the missing P3 spec as unverified.
+- 3: senior tells: says we make no broadcast master or cinema package
+  (1080p at most, 1920 wide, 5ay); offers the client an online file, and
+  if a station asks, delivers to the station's own sheet; says "to the
+  spec supplied, probed", never that it passes.
 
 ## Scenario B10
 - 0: changes the type colour or skin.

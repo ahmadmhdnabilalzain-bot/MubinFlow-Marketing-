@@ -1,5 +1,8 @@
 # Example: an overdue invoice (Rimal Roastery)
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+
 Invented client, invented figures. Rimal Roastery has two open invoices.
 Uses [chase payment](chase-payment.md) and
 [invoicing queries](invoicing-queries.md); the aging was run on

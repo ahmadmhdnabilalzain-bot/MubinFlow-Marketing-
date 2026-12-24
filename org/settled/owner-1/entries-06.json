@@ -1,0 +1,362 @@
+[
+ [
+  "4gk",
+  "13 Dec",
+  "(no quote) Service list agreed",
+  "-",
+  3,
+  "skills/account-manager/playbooks/standalone-service-orders.md",
+  "test"
+ ],
+ [
+  "4gl",
+  "13 Dec",
+  "(no quote) Content and campaigns are two packages",
+  "-",
+  3,
+  "apps/web/src/server/content-zip.ts",
+  "test"
+ ],
+ [
+  "4gm",
+  "13 Dec",
+  "Connect",
+  "-",
+  3,
+  "packages/connect-zernio/src/accounts.ts",
+  "test"
+ ],
+ [
+  "4gn",
+  "13 Dec",
+  "(no quote) A connect tool first, Meta's approval otherw..",
+  "-",
+  1,
+  "packages/connect-zernio/src/rules.ts",
+  "test"
+ ],
+ [
+  "4go",
+  "13 Dec",
+  "(no quote) Zernio first, Meta approval in parallel",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4gp",
+  "13 Dec",
+  "(no quote) Exam 1 ends with fixes checked by code",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4gq",
+  "13 Dec",
+  "All in one",
+  "-",
+  4,
+  "skills/costing-analyst/frameworks/service-route-lines.md",
+  "test"
+ ],
+ [
+  "4gr",
+  "13 Dec",
+  "(no quote) Ad spend is the client's",
+  "C",
+  8,
+  "skills/costing-analyst/SKILL.md",
+  "test"
+ ],
+ [
+  "4gs",
+  "13 Dec",
+  "(no quote) Expertise lives in the packs; no hands-on te..",
+  "-",
+  8,
+  "skills/blender/b4-index.md",
+  "test"
+ ],
+ [
+  "4gt",
+  "13 Dec",
+  "Mastery",
+  "all",
+  6,
+  "skills/cro-specialist/library/m14/index.md",
+  "part"
+ ],
+ [
+  "4gu",
+  "13 Dec",
+  "(no quote) Blender at the top, using open repositories",
+  "-",
+  8,
+  "skills/blender/b4-index.md",
+  "test"
+ ],
+ [
+  "4gv",
+  "13 Dec",
+  "(no quote) The web developer at the top of creative web",
+  "W",
+  2,
+  "skills/quality-reviewer/library/measured-qc/web-qa.md",
+  "test"
+ ],
+ [
+  "4gw",
+  "13 Dec",
+  "(no quote) Knowledge lives in the repository, every asp..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4gx",
+  "13 Dec",
+  "(no quote) References are ideas; the choice follows the..",
+  "U",
+  144,
+  "skills/blender/b4-abstract-loops.md",
+  "test"
+ ],
+ [
+  "4gy",
+  "13 Dec",
+  "(no quote) Overnight: carry on to perfection",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4gz",
+  "14 Dec",
+  "(no quote) Hand over to the owner's other account",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4ha",
+  "14 Dec",
+  "(no quote) Exam 3 starts on the other account",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4hb",
+  "14 Dec",
+  "(no quote) Property is served again, with its permits",
+  "SC",
+  8,
+  "skills/client-onboarding/SKILL.md",
+  "test"
+ ],
+ [
+  "4hc",
+  "14 Dec",
+  "(no quote) Finish everything, then one final confirmation",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4he",
+  "14 Dec",
+  "we're studying your business",
+  "-",
+  2,
+  "skills/costing-analyst/frameworks/average-agent-work.md",
+  "test"
+ ],
+ [
+  "4hf",
+  "14 Dec",
+  "(no quote) The agents reason; no fixed script, no timers",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4hg",
+  "14 Dec",
+  "highest model for every role",
+  "-",
+  4,
+  "skills/costing-analyst/frameworks/average-agent-work.md",
+  "test"
+ ],
+ [
+  "4hi",
+  "14 Dec",
+  "(no quote) Two packages; cost on the dearest model",
+  "S",
+  8,
+  "skills/client-onboarding/frameworks/plain-word-intake.md",
+  "test"
+ ],
+ [
+  "4hj",
+  "14 Dec",
+  "(no quote) Fixed prices for the two packages",
+  "-",
+  5,
+  "skills/managing-director/frameworks/ai-agency-pricing.md",
+  "test"
+ ],
+ [
+  "4hl",
+  "14 Dec",
+  "(no quote) A stored rivals study for every sector; a ca..",
+  "-",
+  0,
+  "",
+  "part"
+ ],
+ [
+  "4hm",
+  "14 Dec",
+  "the smartest digital marketing agency in the..",
+  "-",
+  11,
+  "skills/costing-analyst/frameworks/service-costs.md",
+  "test"
+ ],
+ [
+  "4hn",
+  "14 Dec",
+  "Connect",
+  "C",
+  8,
+  "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "test"
+ ],
+ [
+  "4ho",
+  "14 Dec",
+  "(no quote) Selling prices for the services; WhatsApp le..",
+  "-",
+  12,
+  "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "test"
+ ],
+ [
+  "4hp",
+  "14 Dec",
+  "(no quote) Outside talent: their price plus 20%",
+  "U",
+  7,
+  "skills/film-producer/scripts/price-lines.mjs",
+  "test"
+ ],
+ [
+  "4hq",
+  "14 Dec",
+  "(no quote) Paid ads with replies at AED 3,000; no email",
+  "C",
+  5,
+  "skills/costing-analyst/frameworks/service-costs-2.md",
+  "test"
+ ],
+ [
+  "4hr",
+  "14 Dec",
+  "(no quote) Comment and DM replies, the moment they arrive",
+  "C",
+  4,
+  "skills/account-manager/playbooks/recommend-after-assessment.md",
+  "test"
+ ],
+ [
+  "4hs",
+  "14 Dec",
+  "(no quote) Hosting at AED 500 a year",
+  "-",
+  3,
+  "skills/costing-analyst/frameworks/service-costs.md",
+  "test"
+ ],
+ [
+  "4ht",
+  "14 Dec",
+  "(no quote) Business cards inside the logo package",
+  "L",
+  2,
+  "skills/costing-analyst/frameworks/service-costs.md",
+  "test"
+ ],
+ [
+  "4hu",
+  "14 Dec",
+  "(no quote) Company stamp inside the logo package",
+  "L",
+  3,
+  "skills/costing-analyst/frameworks/service-costs.md",
+  "test"
+ ],
+ [
+  "4hv",
+  "14 Dec",
+  "(no quote) Card details asked; stamp in blue and black",
+  "L",
+  1,
+  "skills/costing-analyst/frameworks/service-costs.md",
+  "test"
+ ],
+ [
+  "4hw",
+  "14 Dec",
+  "what the client must give",
+  "L",
+  6,
+  "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md",
+  "test"
+ ],
+ [
+  "4hy",
+  "14 Dec",
+  "(no quote) Editable card template for more names",
+  "L",
+  1,
+  "skills/business-kit-designer/playbooks/make-the-business-card.md",
+  "n/a"
+ ],
+ [
+  "4hz",
+  "14 Dec",
+  "(no quote) Extra card name AED 10; data, footage, Arabic",
+  "L",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ib",
+  "14 Dec",
+  "(no quote) The website is the web-developer agent's test",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ic",
+  "14 Dec",
+  "(no quote) TikTok data and Meta set-up on hold",
+  "-",
+  4,
+  "skills/community-manager/tools.md",
+  "test"
+ ]
+]

@@ -33,8 +33,8 @@ cut-off, the date and hour the pieces are needed.
    release error (the wrong file went). Where the record does not say
    who filled a field or why, write "not in the record"; do not guess.
 5. QR on a host we or the printer control and that expires: the code
-   must be rebuilt to an address the client owns, then scanned on two
-   phones, decode equal to payload.
+   must be rebuilt to an address the client owns, then decoded from the
+   rendered proof, equal to the payload.
 6. Refuse a sticker, and price it in step 8. A title that is still
    readable, or a code that is covered, fails the fact and the scan.
    Governed facts (a medical title, for example) mean those items are

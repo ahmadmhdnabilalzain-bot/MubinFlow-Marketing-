@@ -22,8 +22,7 @@ export function fxPieceFaults(d, props, inner, files) {
   const out = [];
   if (props.name === 'orb') {
     return [`${d.id}: "orb" is refused by the UI bans (ui-bans-2, part C): `
-      + 'orbs used to mean "smart"; name tunnel, helix, tilt, blob, glass, '
-      + 'sculpt, star or beams'];
+      + 'orbs used to mean "smart"; name tunnel, helix, tilt or beams'];
   }
   const cols = props.colours ?? [];
   if (cols.length < 2 || cols.length > 6) {

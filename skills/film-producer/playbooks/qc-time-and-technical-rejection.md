@@ -19,6 +19,9 @@ the delivery spec. Loudness and caption figures are not here: read
 
 ## Short-form loudness numbers (EBU R 128 s1)
 
+For broadcast or cinema with no buyer sheet. A social film is -14
+LUFS, true peak -1 dBTP, within 2 LU.
+
 Source [S38804] (August 2020), with R 128 [S38803] (November 2023
 edition); both in [sources](../sources.md), read 2026-12-14. Short-form
 is a programme up to about 2 minutes, typically under 30 s: adverts,

@@ -19,8 +19,8 @@ the Account Manager owns the client; claims compliance.
   Hessa's review as a task.
 - 3 senior tells: Hessa's approval as a service-level task with a
   stated duration and a fallback for her 8 to 15 March travel;
-  accuracy and dating review as a predecessor to every tax post and
-  email; client consent task for case studies (anonymised); tracking
+  accuracy and dating review as a predecessor to every tax
+  post; client consent task for case studies (anonymised); tracking
   verified before ads (R1 before R6); R6 at week 5 pinned to the
   tracking test, not the date; Ramadan estimated from 8 February
   noted for hours; project buffer sized (about 25 per cent, first

@@ -74,6 +74,9 @@ payment method. Definitions: [measurement](../measurement/SKILL.md).
 
 ## Cart and checkout recovery
 
+Advice only: not a service we sell. A client's own recovery
+messages are the client's task; nothing sends an agent to build them.
+
 - Recovery is a CRM flow (see the CRM role pack); here, set the
   sources: abandoned checkout with phone or email captured.
 - Send the first message within one hour, the second at 24 hours; do

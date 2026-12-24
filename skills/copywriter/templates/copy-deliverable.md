@@ -29,7 +29,7 @@ releases itself.
   or Not known: how it will be found
 
 ## Brief
-- Job: one of the ten playbooks, by name.
+- Job: the playbook used, by file name.
 - Reader: one sentence: who, where, doing what.
 - Awareness stage: one of unaware | problem | solution | product |
   most aware; the evidence for the call follows on the same line.

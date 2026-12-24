@@ -120,8 +120,8 @@ more.
   points right) and that a progress bar fills from the right.
 - Test contrast on the Arabic font actually used; thin Arabic weights
   fail at small sizes.
-- A screen reader needs the right voice for each language; test the
-  Arabic page with an Arabic voice.
+- A screen reader needs the right voice for each language; the
+  accessibility walk reads the tree; this is not a screen reader run.
 
 ## UAE note
 
@@ -180,7 +180,7 @@ their own rules: ask at intake.
 ## Worked example (fictional)
 
 Sahaab Skin Clinic's booking page, phone, English and Arabic. Pass 1
-(Lighthouse via the web-developer): 82. Pass 2 by Faisal: the grey
+(Lighthouse via the web-developer): 82. Pass 2, the accessibility walk: the grey
 "Book now" label on a pale rose button measures 2.9:1; the focus ring
 is hidden under the sticky bar; the phone error says only "invalid"
 in red. Findings, ranked: button contrast (blocker, 10 minutes,

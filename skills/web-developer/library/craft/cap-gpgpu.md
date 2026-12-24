@@ -72,7 +72,8 @@ gl_FragColor = vec4(vel, mix(a.w, b.w, m));   // w = tone for colour
 
 `curl()` is forward differences of three offset simplex potentials: 12
 noise calls per particle per frame (`src/shaders/noise.glsl`; simplex by
-McEwan, Ashima Arts, MIT [unverified]). Render pass: `aRef` attribute
+McEwan, Ashima Arts, MIT: LICENSE of stegu/webgl-noise, read
+2026-12-24; keep its notice). Render pass: `aRef` attribute
 holds each particle's texel; the vertex shader does
 `texture2D(tPos, aRef)` and sets `gl_PointSize = uSize * uPx / -mv.z`
 with `uPx = canvasPx / (2 * tan(fov / 2))`.

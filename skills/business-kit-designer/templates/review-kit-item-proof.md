@@ -15,10 +15,10 @@ passes or fails on evidence.
 ## Facts
 - Contact lines match the sheet: <pass | fail> | checked by: <who>
 - Governed lines present only if confirmed: <pass | fail>
-- Names in both languages as the licence shows: <pass | fail>
+- Names in each chosen language as the licence shows: <pass | fail>
 
 ## Language
-- Both editions exist where text shows: <pass | fail>
+- An edition exists for every chosen language: <pass | fail>
 - Arabic joined, right to left, dots kept: <pass | fail>
 - Attested-usage sheet attached: <pass | pending>
 
@@ -31,9 +31,9 @@ passes or fails on evidence.
 
 ## Editable source and checks
 - Source opens in the target app and keeps styles: <pass | fail>
-- QR decoded and scanned on two phones: <pass | not checked | not used>
-- vCard opens on both phone families: <pass | not checked | not used>
-- Email signature tested in three mail apps: <pass | not checked | not used>
+- QR decoded in code from the rendered proof: <pass | fail | not used>
+- vCard passes a strict reader: <pass | fail | not used>
+- Phone and mail-app checks by the client: <seen | not checked | not used>
 
 ## Open items
 - <what still stands between this item and the Creative Director>
@@ -47,5 +47,6 @@ passes or fails on evidence.
 - A "pass" without a name or a file beside it is a fail.
 - Any governed line missing a confirmation is a fail, even if it is
   right.
-- A QR that was decoded in code and not scanned on a phone is pending.
-- Check the printed proof at actual size, not only on a screen.
+- A QR nobody decoded from the rendered proof is pending; a phone scan
+  nobody did is written "not checked".
+- Check the rendered proof at actual size, not only the source.

@@ -75,6 +75,9 @@ Where a rule below differs from the brought-in text, follow this list.
   A brand colour on a product takes Khronos PBR Neutral. `vse_edit` sets
   Standard on its own scene so footage passes through; that is for a cut,
   not for a finished grade.
+- **Frame rate and size.** `vse_edit` defaults to 30 fps and the skills
+  show other rates. Use 24 for a cinematic film and 30 to 60 for all
+  other motion. Export 1080p or 720p, never past 1080p.
 - **Judging.** An agent reports measures and says what it could not see. It
   never calls a picture good. The "inspect the render" steps mean: read the
   numbers and the frames the report returns, and write "not checked" for

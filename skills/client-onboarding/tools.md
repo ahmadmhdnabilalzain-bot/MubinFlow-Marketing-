@@ -62,7 +62,9 @@ sharing screens see
 
 ## Messaging (WhatsApp, email)
 
-- Use: welcome and reminders.
+- Use: none. Welcome and reminders go to the client's inbox in the product
+  and the sign-up email; we send no WhatsApp message. The rule below is for a
+  client's own messaging.
 - Rules: business messages outside a 24-hour customer window must use
   approved templates, and users must have opted in [S44].
 - Pitfall: sending the access list as a chat screenshot containing IDs
@@ -85,5 +87,6 @@ for what each call returns, its limits and its cost.
 
 - Tool sprawl. One tool per job.
 - Automation sending a message outside the signed flow before the
-  client's release. The scope check runs after the terms are
-  accepted, and work starts when the plan is approved.
+  client's release. The scope check runs after payment and accepted
+  terms; nothing in a client's account changes before the plan is
+  approved.

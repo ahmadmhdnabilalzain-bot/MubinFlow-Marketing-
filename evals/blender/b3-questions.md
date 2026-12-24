@@ -226,7 +226,8 @@ File: `library/characters/character-mocap-retarget.md`
 
 ### Q-B3-34
 Depth: expert
-How do you simulate a long kandura or abaya without exposing the body?
+How do you simulate a long flowing hem without exposing the body? (No
+Emirati dress on a generated person.)
 Expected answer: Pin the upper half through a vertex group, simulate the lower
 half, keep a body-fitted inner layer weighted to the rig, pre-roll 20 to 40
 frames and bake.

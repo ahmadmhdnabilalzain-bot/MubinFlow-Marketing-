@@ -27,8 +27,8 @@ person's time or money. [judgment]
 3. Cost 1: cover with text, a graphic or a still from the client's
    brand folder.
 4. Cost 2: add stock footage (licensed; check the licence).
-5. Cost 3: a short pick-up shoot of the missing shots; list them with
-   the shot sizes needed.
+5. Cost 3: ask the client to film the missing shots (we sell no
+   shoots); list them with the shot sizes needed.
 6. Never loop one clip to fill time; viewers notice at 3 repeats.
 
 ## Flawed audio
@@ -167,9 +167,9 @@ Say `re-shoot` in the check report when any of these hold:
   that cannot be substantiated;
 - two or more fixes failed on the same beat and the beat is the hook
   or the call to action.
-Include the exact lines or shots needed, the cost estimate (in AED
-from the client's rate card), and the date by which the re-shoot saves
-the schedule. The client decides and books it (their money, their call).
+Include the exact lines or shots needed and the date by which the
+re-shoot saves the schedule. We quote no shoot: the client films it,
+decides and pays (their money, their call).
 
 ## Retime covers, measured here (2026-12-14)
 

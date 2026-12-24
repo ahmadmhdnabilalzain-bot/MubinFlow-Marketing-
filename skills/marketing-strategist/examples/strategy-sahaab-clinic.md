@@ -1,5 +1,8 @@
 # Marketing strategy (`marketing-strategy`)
 
+Note: email and WhatsApp sends are the client's own task (not sold);
+creator work is not sold until talent signs up.
+
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-06
 - Author: `marketing-strategist`
@@ -143,7 +146,7 @@ replaced by day-60 data.
 | Search | Capture | Women | Reason 1-2 | CPL | 12,500 | `ppc-specialist` |
 |Meta lead ads|Convert|Women|Reason 2-3|CPL|5,500|`ppc-specialist`|
 |Educational reach|Reach|Women|Promise|Reach|3,500|`social-media-manager`|
-|WhatsApp recall|Retain|Patients|CTA|Rebook|1,500|`crm-email-specialist`|
+|WhatsApp recall|Retain|Patients|CTA|Rebook|1,500|`client`|
 | Tests | Learn | Mixed | Varies | Lift | 2,000 | `performance-lead` |
 |Business Profile|Trust|Local|Reason 3|Reviews|0|Faisal, operations manager|
 
@@ -240,8 +243,8 @@ replaced by day-60 data.
 | Men for laser | Small segment converts | CPL | 2027-04-15 |
 
 ## Reporting rhythm
-- Weekly check on Mondays; client update every second Thursday with
-  Faisal; day-45 review 2027-02-15 and day-90 review 2027-04-30, decided
+- Weekly check on Mondays; written report to Faisal once per period;
+  day-45 review 2027-02-15 and day-90 review 2027-04-30, decided
   by `account-manager` with Faisal and Dr Reem.
 
 ## Open items
@@ -264,6 +267,6 @@ replaced by day-60 data.
 | `seo-specialist` | Arabic and English treatment pages | 2026-12-21 |
 | `ppc-specialist` | Search structure from the channel table | 2026-12-21 |
 | `cro-specialist` | Booking page and form review | 2026-12-21 |
-| `crm-email-specialist` | WhatsApp recall flow | 2026-12-21 |
+| `crm-email-specialist` | Advice only: recall is client's | 2026-12-21 |
 | `community-manager` | Voice and boundaries for replies | 2026-12-21 |
 | `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

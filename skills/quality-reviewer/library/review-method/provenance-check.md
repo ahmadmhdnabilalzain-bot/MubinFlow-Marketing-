@@ -82,7 +82,7 @@ Rule: find, validate, record, and never over-read.
    validator: `held: manifest present, not validated`.
    The clauses, the status codes as spelled and the run-time check list
    are in [C2PA validation](c2pa-validation.md).
-5. **Check a watermark** only through its owner's route, by a person, and
+5. **Check a watermark** only through its owner's route, and
    write the date, the file hash and what came back. Not checkable by
    machine here.
 6. **Reconcile** with what the claim says. A claim of "not AI" needs more

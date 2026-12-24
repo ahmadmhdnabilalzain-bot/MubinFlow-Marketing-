@@ -33,7 +33,7 @@ a repaired tag under a runaway budget still burns cash.
    Starting again is a release.
 3. Minute 15 to 25, prepared: write the corrected daily budget back to
    the plan figure for the paused campaign, ready for release. Do not
-   edit it live: the restart is the person's release.
+   edit it live: the restart is the client's release.
 4. Minute 25 to 40, alone: decline both auto-apply recommendations
    ("fix conversion tracking" and "raise budgets"). Read each first: the
    first edits goals you have not checked; the second spends more on a

@@ -1,5 +1,7 @@
 # Template: lifecycle-map
 
+**Advice only: not a service we sell.**
+
 Artifact `lifecycle-map`, produced by this role and signed off by the
 performance lead; the client approves it. One map per client,
 versioned, reviewed every quarter or after any change of offer,
@@ -60,7 +62,7 @@ marketing analyst reads data and tracking.
 - Send hours: a table of channel by day of the week in UAE time
   (rows Monday to Sunday, columns email, WhatsApp, SMS), with the
   hours when nothing promotional goes (prayer time, iftar approach).
-  In Ramadan, email moves to after iftar.
+  In Ramadan, email moves to 20:30 to 22:30 (after iftar).
 - Language rule: how a contact with no stored language is handled (the
   language of the sign-up, then the last reply, then one tap stored
   with its date), and who writes each language; Arabic text drafted by

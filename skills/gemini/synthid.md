@@ -63,7 +63,7 @@ A marked file may have been edited; the mark stays [S43].
 2. A film that mixes real footage and generated shots: the mark may sit
    only in the generated shots. Log which shots were generated.
 3. A client asking "prove it is generated" gets the interaction record plus a
-   a note that the portal check is the client's to run, with the caveat
+   note that the portal check is the client's to run, with the caveat
    above.
 4. A client asking "prove it is not generated" gets the shoot records. A
    detector cannot say that.

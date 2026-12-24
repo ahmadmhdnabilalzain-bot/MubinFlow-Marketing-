@@ -124,7 +124,7 @@ Accepted rates, read 2026-12-14 (ranges are inclusive):
   re-timed or look less smooth: test one clip before a campaign.
 - Facebook Reels by API: 24 to 60 FPS, fixed frame rate; error 1363129
   outside it [S37233].
-- TikTok: 23 to 60 FPS [S39]. X: 60 or less; 30 or 60 recommended
+- TikTok: 23 to 60 FPS [S39]. X: 40 or less [S29]; 30 recommended
   [S16601]. Threads video: 23 to 60 [S36].
 - LinkedIn organic video: 10 to 60 FPS [S21]. LinkedIn video ads: less
   than 30 FPS [S37235]; a 30 fps source needs a 29.97 or lower export
@@ -146,17 +146,18 @@ screen recording, a screen capture, a game clip).
 
 1. Read the rate: `ffprobe -show_streams` gives `r_frame_rate` and
    `avg_frame_rate`; they differ in a variable file.
-2. Conform to a constant rate once, at the final export. FFmpeg's `fps`
-   filter will "Convert the video to specified constant frame rate by
-   duplicating or dropping" frames [S39418]. With `-fps_mode cfr`
-   "Frames will be duplicated and dropped to achieve exactly the
-   requested constant frame rate" [S39419]. Example for a 15 fps
-   source that must be 30: `ffmpeg -i in.mp4 -vf fps=30 -c:v libx264
-   -c:a copy out.mp4`.
+2. Conform to a constant rate once, at the final export. Never repeat
+   frames to reach a rate (settled): a source under the target gets true
+   in-between frames, or the take is refused. FFmpeg's `fps` filter will
+   "Convert the video to specified constant frame rate by duplicating or
+   dropping" frames [S39418], and `-fps_mode cfr` says "Frames will be
+   duplicated and dropped to achieve exactly the requested constant frame
+   rate" [S39419], so use them only to drop. Example for a 15 fps source
+   that must be 30: `ffmpeg -i in.mp4 -vf minterpolate=fps=30 -c:v
+   libx264 -c:a copy out.mp4`, then check the joins by eye tool.
 3. Choose the target: the nearest accepted rate that divides cleanly
-   (15 to 30 repeats each frame; 120 to 60 drops every second frame).
-   Do not interpolate unless the editor asks; repeating frames keeps
-   the motion honest, dropping frames loses it.
+   (120 to 60 drops every second frame). A draft preview for review only
+   is outside this rule.
 4. A file already inside the range and constant needs no conforming;
    a re-mux (`-c copy`) changes the container only, never the rate.
    Remove edit lists in the same pass (see the Reel container rules in
@@ -179,13 +180,14 @@ Published rules:
   Reels API [S41].
 - YouTube: keep the recorded rate; 24, 25, 30, 48, 50 and 60 are
   common [S44].
-- X: 30 or 60 recommended; 60 maximum [S81].
+- X: 40 maximum [S29]; 30 recommended [S81].
 - LinkedIn: 10 to 60 for posts [S82]; under 30 for ads [S26].
 - TikTok: 23 to 60 on the API [S39].
 - Meta Reels ads: a fixed frame rate [S12].
 
 Choose by reason:
-1. 30 fps is the default for social. It meets Instagram's 30 minimum,
+1. 30 fps is the default for social motion, 24 for a cinematic film;
+   30 to 60 other motion. 30 meets Instagram's 30 minimum,
    Facebook's 30 or lower, and X's recommendation [S7][S79][S81].
    Done when each file's rate is stated; for footage keep the recorded
    rate (section 2b).
@@ -203,7 +205,7 @@ Choose by reason:
    pans, smooth UI. It doubles rendered frames and, on YouTube, the
    bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
    under 30 and Facebook for 30 or lower [S26][S79]. Use 60 for
-   YouTube, X, TikTok or Instagram only [judgment].
+   YouTube, TikTok or Instagram only [judgment].
 5. LinkedIn ad: render 30 and conform to 29.97 for the ad file, which
    is under 30 [S26][judgment]; rendering 25 breaks the Instagram
    minimum.
@@ -223,7 +225,7 @@ Done when each destination file has a stated rate and the reason.
 - LinkedIn ad: under 30 fps; encode a separate file.
 
 ## Traps
-- A single 8 Mbps file for 4K.
+- Exporting a film above 1080p.
 - Converting 30 to 25 afterwards.
 - Variable GOP from a default exporter; set it closed.
 - Letting audio sample rate float above 48 kHz.

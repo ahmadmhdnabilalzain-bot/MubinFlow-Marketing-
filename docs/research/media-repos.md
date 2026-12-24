@@ -77,7 +77,7 @@ adapter), skip.
 - Not useful: the Python itself; the Agent API as a plan route (an agent's
   choices are not a plan).
 - Verdict: learn, then build our own (we are TypeScript and already have
-  the adapter). Items B1 and B6 in the build list.
+  the adapter). Items B1 and B2 in the build list.
 
 ## 4. OSideMedia/higgsfield-ai-prompt-skill
 
@@ -117,7 +117,7 @@ adapter), skip.
   bring-your-own providers for video, image and speech.
 - Not useful: its provider keys layout; its render engine dependency
   (HyperFrames, pinned by it); cloud sign-in pieces.
-- Verdict: learn. Items B7 and B9. Not adopted: it would duplicate our
+- Verdict: learn. Item B10. Not adopted: it would duplicate our
   `edit`, `studio` and `scene-kit` packages.
 
 ## 6. rediumvex/ai-video-generator-claude
@@ -200,7 +200,7 @@ adapter), skip.
   retention and delete-request; request expiry header.
 - Not useful: the consumer-app backend (undocumented, breaks, probably
   against the terms); the fliq backend (not ours).
-- Verdict: learn, then build our own (items B1, B2, B4, B5). Never use
+- Verdict: learn, then build our own (items B1, B2, B4, B9). Never use
   its web backend.
 
 ## 11. zubair-trabzada/scroll-cinematic-claude
@@ -217,7 +217,7 @@ adapter), skip.
   hue shift.
 - Not useful: its model ids (a year of model changes); its static server
   launcher.
-- Verdict: learn; build our own frame extractor and manifest (item B8).
+- Verdict: learn; build our own frame extractor and manifest (item B7).
 
 ## 12. symfony/ai-platform
 
@@ -236,7 +236,7 @@ adapter), skip.
   model to a provider; decorators add failover, caching and tracing.
 - Not useful: PHP; chat and tool-calling parts; vectors and reranking.
 - Verdict: learn the shapes; skip the package. Items B1 (job states) and
-  B10 (capability catalogue and failover).
+  B8 (capability catalogue and failover).
 
 ## Cross-read
 

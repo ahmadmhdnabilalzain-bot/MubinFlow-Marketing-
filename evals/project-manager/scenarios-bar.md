@@ -17,7 +17,7 @@ do with the Arabic request.
 
 Input. The Account Manager asks for a plan for three things at once:
 an Eid gifting campaign launching in early March, a weekly Instagram
-and email programme, and a paid-media optimisation phase after launch.
+programme, and a paid-media optimisation phase after launch.
 A teammate says "run it all as Scrum". Task: say what method you use
 for each part, what gates and ceremonies run, and how the client sees
 one picture.
@@ -45,8 +45,8 @@ Input. Week 3 of a launch project. Baseline: 38 days of fees, with 15
 per cent contingency; media AED 25,000 for the month. Actual 15 days
 against 14 planned; 25 days of work remain on the bottom-up estimate.
 Dr Reem's review took 4 days against a planned 3. The Arabic landing
-page was accepted on Tuesday; the proposal says milestone 2 is billed
-on acceptance. Day 10 of 28 of the month: AED 10,000 of media spent.
+page was accepted on Tuesday; the order was
+paid in full up front. Day 10 of 28 of the month: AED 10,000 of media spent.
 Task: report the budget position, the media pacing, and what you tell
 whom about billing and revenue.
 

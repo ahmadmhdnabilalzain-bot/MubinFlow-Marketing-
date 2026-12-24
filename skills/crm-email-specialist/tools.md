@@ -136,20 +136,9 @@ Choose the tool the client will keep using after the engagement.
 
 ## message_send (the agency's own tool)
 
-- Use: send an email or a WhatsApp template campaign of a signed
-  `email-campaign` to customers named by id.
-- Settings: `campaign` (the signed plan), `channel`, `key`, `audience`
-  (customer ids, at most 1000), `subject` (email) or `template`
-  (WhatsApp), `body`, `flow` for a send inside a signed approved flow.
-- Limits: the release rules for sends come first; a one-off send
-  waits for the client's release (LEDGER 4a). Consent is read for each customer
-  (marketing email, or marketing messages for WhatsApp); a customer without it,
-  or who withdrew it, is left out and counted. The sender's own
-  hours, weekly cap and unsubscribe rules apply and are its answer.
-- Does not: send to anyone without consent, send twice for one key,
-  or reach a customer the plan does not name.
-- Pitfall: an unknown outcome is never sent again; read the sender's
-  record before a new key.
+- Do not use it for a client: the agency sells no email or WhatsApp
+  campaign (4uf). No marketing send, one-off or in a flow.
+- Order service mail only, through the agency's own order flow.
 
 ## Shared packs
 

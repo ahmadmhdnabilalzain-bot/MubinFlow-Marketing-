@@ -1,5 +1,8 @@
 # Upsell, cross-sell and expansion
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-13
 
 Read when you plan growth inside an existing account. Expansion is

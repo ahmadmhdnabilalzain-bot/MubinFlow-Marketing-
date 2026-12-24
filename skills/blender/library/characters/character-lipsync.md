@@ -35,7 +35,7 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   Arabic line. Trap: the English recogniser on Arabic [S728].
 - **Alignment cues.** Decision rule: pick them for hero Arabic lines. Starting
   point: `alignment-cues.mjs`, then edit. Depart when: English, where Rhubarb
-  is better. Trap: trusting the table without a native reader [judgment].
+  is better. Trap: trusting the table without checking frames [judgment].
 - **Shape-key keys.** Decision rule: pick them for any 3D mouth. Starting
   point: `viseme-keys.mjs` with an 80 ms lead. Depart when: a 2D mouth. Trap:
   a scene rate that differs from the key rate.
@@ -112,8 +112,8 @@ every line [judgment]. Decision rule:
   - Latin letters get a rough English table; prefer Rhubarb for English.
   The script `scripts/alignment-cues.mjs` turns the alignment json
   into the cues json; a gap over 0.12 s between letters becomes a rest.
-- Never judge Arabic sync by ear alone; a native speaker watches the
-  clip once, muted and unmuted.
+- Never judge Arabic sync by ear alone: check closed-lip and vowel
+  frames against the cue times; no person or native reader is used.
 
 ## Shape keys for the face
 
@@ -194,4 +194,4 @@ separately.
 
 Audio approved first; cues file saved; shapes checked on closing
 sounds; lead set and recorded; frame rate matches the scene; Arabic
-line checked by a native reader; rights of the voice noted.
+line checked by the Arabic gate and frame checks; rights of the voice noted.

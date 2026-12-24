@@ -6,7 +6,7 @@
 // without that login, the part says which secret is missing, and the
 // tools that need a host say "not connected" (no dead end, 4ea).
 import {
-  fetchHttp, HOST_PURPOSE, type DeployOptions,
+  fetchHttp, HOST_PURPOSE, withTimeout, type DeployOptions,
 } from "@payroll/marketing-site-deploy";
 import type { MarketingAdapterCapability, MarketingPorts }
   from "@payroll/marketing/marketing";
@@ -61,6 +61,7 @@ export async function siteOf(d: SiteDeps): Promise<SiteWiring> {
   d.parts.on("site-integration", "sealed by the client's secure form, "
     + `purpose ${INTEGRATION_PURPOSE}, opened for one call`);
   return { purposes, deploy: { secrets: d.ports.secrets,
-    adapter: d.adapter, http: d.http ?? fetchHttp,
+    // no call to a client's host is left to hang
+    adapter: d.adapter, http: d.http ?? withTimeout(fetchHttp, 120_000),
     review: { user, pass }, ...(d.sftp ? { sftp: d.sftp } : {}) } };
 }

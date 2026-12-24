@@ -51,8 +51,8 @@ container alone. [judgment]
 3. Open each `inspect` entry at its frame: a flat frame run, a
    one-frame flash, a long still run. Done when each is explained
    (a title card, a fade, a held mark) or fixed.
-4. Listen to the strongest transition with the music, then alone.
-   Done when the effect still lands with the music back. [S17818]
+4. Run `audio-check` on the strongest transition with the music,
+   then alone. Done when the effect still lands with the music back. [S17818]
 5. Record the report. Done when the check report names the file, the
    tool command and the result.
 
@@ -87,8 +87,8 @@ container alone. [judgment]
   says `Partial`. Treat the colour check as not done.
 - Two video tracks: the header read is skipped; the file is not a web
   master. Export one track.
-- A short film has too few samples for the still-run cue; read it with
-  the eye.
+- A short film has too few samples for the still-run cue; read its
+  sampled frames.
 
 Check first when results are bad: that the file is the export, not the
 source, and that the frame rate and length asked for are the brief's.

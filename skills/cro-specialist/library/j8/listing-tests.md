@@ -1,5 +1,7 @@
 # App store listing tests
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14 (settings re-read from both vendors' pages that
 day; two lines corrected). Read when a client wants more installs from the
 store page itself. Listing craft and keywords belong to

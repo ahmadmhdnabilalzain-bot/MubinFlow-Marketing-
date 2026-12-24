@@ -26,7 +26,7 @@ Verified: 2026-12-10. Pages: [S2][S3][S8][S9].
 - Google's guidance: Hydrogen for fast, cheap multimodal pipelines;
   Neon for deeper work with fewer tokens than Carbon; Carbon for
   long deep verification, and as the step up when Neon at high gets
-  stuck; for yes, no or score answers consider `gemini-decision-1`.
+  stuck. Gemini judges nothing here (4nb).
 - All three: 1,048,576-token window shared by input, thinking and
   output; default output cap 65,536 per foreground call; long decode to
   1,048,576 needs background or client continuation [S20][S21][S27].

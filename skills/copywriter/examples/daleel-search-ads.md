@@ -21,9 +21,10 @@
 - Awareness stage: product; the query holds a service and a city, and
   reviews show they compare firms on waiting time.
 - Single action: send the WhatsApp booking message.
-- Language and address: English and Arabic, one ad each; Arabic uses
-  the masculine singular imperative ("احجز") chosen once for Daleel's
-  mixed household audience, with no gendered wording about the reader.
+- Language and address: English and Arabic, one ad each, because the brief
+  asks; Arabic uses the masculine singular imperative ("احجز"), which the
+  client chose and recorded in the voice guide, with no gendered wording
+  about the reader.
 - UTM: utm_source=google, utm_medium=cpc,
   utm_campaign=dal_auh_sal_goog_ac-repair, utm_content=c0412_rsa.
 - Names: campaign `dal_auh_sal_goog_ac-repair_always`; ad groups

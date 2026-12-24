@@ -1,5 +1,7 @@
 # Playbook: set safety, risk assessment and data offload
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T44, T46, T22. No UAE occupational-safety rule
 was read for this file; the rules of law belong to the `compliance`
 pack and the permit holder. What follows is the producer's method,

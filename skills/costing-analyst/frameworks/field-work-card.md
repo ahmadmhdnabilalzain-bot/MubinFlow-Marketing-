@@ -1,5 +1,10 @@
 # Field-work card: shoots and other real-world services
 
+> Advice only for shoots, drone, talent, UGC and creators: not a
+> service we sell until enough talent is registered (4wc). The client
+> price of a shoot will then be the shooter's price plus 20% (4gc);
+> this file records cost only. Permits, printing and licences apply.
+
 Use when a piece needs real footage, real photos or any service done
 by a person or an authority in the real world (LEDGER 4fz, 4gc). Do
 not use for the agency's own API calls. Pricing is parked (4qq, 4qy):

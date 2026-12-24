@@ -65,8 +65,8 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
   tax intent terms; cap non-intent terms.
 - **Content and SEO (AED 2,000):** accept as a slow-return line; no
   qualified leads counted before month 3.
-- **CRM email (AED 1,000):** reduce to AED 600 plus the specialist's
-  time; consent to be confirmed for a list never emailed
+- **CRM email (AED 1,000):** not a service we sell. Take it out of our
+  plan; it is the client's own send, with consent confirmed first
   (compliance pack).
 
 ## Risks
@@ -90,7 +90,7 @@ organic assumptions hold.
 | Re-cut the goal into sources (change 1) | `marketing-strategist` | 15 Jan |
 | Fund paid AED 10,800 plus test 1,200 | `marketing-strategist` | 15 Jan |
 | Ask Hessa to approve AED 1,800 ceiling | `account-manager` | 20 Jan |
-| Confirm consent for the CRM list | `crm-email-specialist` | 20 Jan |
+| Client confirms consent for its own list | `account-manager` | 20 Jan |
 
 ## Hand-off
 

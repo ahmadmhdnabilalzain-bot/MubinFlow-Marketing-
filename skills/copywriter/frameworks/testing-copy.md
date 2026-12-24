@@ -89,6 +89,7 @@ media), traffic is limited: test big differences, not small ones.
 
 ## Worked mini-example
 
+(We send no campaigns; this is advice for the client's own send.)
 Rimal Roastery: 9,400 addresses, 6,100 with consent on record, so a
 random 50/50 split gives 3,050 per arm. Control subject: "Your March
 roast is here". Challenger: "Roasted Monday, at your door by Thursday".
@@ -160,7 +161,7 @@ numbers.
   advice predicted [S122][S123]. Treat a rule as a hypothesis, which
   is the case for one variable at a time.
 - Key every ad (a code, a link, a number) and judge by cost per
-  customer, not praise [unverified]. The unit of a test is the angle,
+  customer, not praise [judgment]. The unit of a test is the angle,
   not the word.
 - Brand copy is not judged by last-click, and activation copy is not
   asked to build brand (Creative Director's `single-minded-proposition.md`).

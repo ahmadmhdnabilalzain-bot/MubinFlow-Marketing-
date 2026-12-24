@@ -1,0 +1,200 @@
+Pack lane: sound. One row a file: read whole or not, lines mended.
+Mended = lines added or rewritten against the lane base branch.
+"not whole" = only searched or read in part; hits seen were mended.
+
+## skills/sound-designer
+SKILL.md | whole | 10
+checklists/pre-handoff.md | whole | 2
+checklists/review-check.md | whole | 0
+checklists/sound-craft-review-bar.md | whole | 7
+checklists/voice-session-brief.md | whole | 1
+examples/cinema-trailer-sound-example.md | whole | 2
+examples/live-failure-incident-example.md | whole | 3
+examples/peak-ledger-showroom.md | whole | 0
+examples/sound-pass-daleel-arabic.md | whole | 13
+examples/sound-pass-rimal-film.md | whole | 9
+examples/worked-decisions.md | whole | 0
+frameworks/ad-mix-recipes-and-ducking.md | whole | 1
+frameworks/beat-grid-and-sync.md | whole | 1
+frameworks/broadcast-loudness-documents.md | whole | 0
+frameworks/daw-and-tool-map.md | whole | 4
+frameworks/effects-vocabulary.md | whole | 5
+frameworks/foley-and-spot-kits-uae.md | whole | 0
+frameworks/generated-audio-faults.md | whole | 4
+frameworks/gulf-and-standard-arabic.md | whole | 6
+frameworks/gulf-voice-shortlist.md | whole | 13
+frameworks/immersive-iamf-and-adm.md | whole | 0
+frameworks/levels-ducking-and-bands.md | whole | 3
+frameworks/music-and-licensing.md | whole | 6
+frameworks/music-bed-and-cut-to-beat.md | whole | 6
+frameworks/pace-and-breath.md | whole | 0
+frameworks/phone-playback.md | whole | 0
+frameworks/platform-loudness-and-sound-off.md | whole | 2
+frameworks/sfx-whooshes-risers-impacts.md | whole | 0
+frameworks/sound-prompt-patterns-by-model.md | whole | 3
+frameworks/sound-rights-and-consent.md | whole | 0
+frameworks/spatial-and-delivery-formats.md | whole | 0
+frameworks/speech-models-and-settings.md | whole | 10
+frameworks/trailer-and-theatrical-sound.md | whole | 2
+frameworks/voice-led-timing.md | whole | 0
+library/hearing-accessibility/accessibility-of-generated-media.md | whole | 0
+library/hearing-accessibility/audio-description.md | whole | 15
+library/hearing-accessibility/deaf-and-hard-of-hearing-access.md | whole | 2
+library/hearing-accessibility/index.md | whole | 0
+library/hearing-accessibility/photosensitivity-and-contrast.md | whole | 0
+library/hearing-accessibility/playbook-described-video.md | whole | 1
+library/sound-craft/adr-session.md | whole | 7
+library/sound-craft/atmos-binaural-and-downmix.md | whole | 2
+library/sound-craft/audio-open-tools.md | whole | 0
+library/sound-craft/chant-and-singing.md | whole | 6
+library/sound-craft/cinema-calibration.md | whole | 0
+library/sound-craft/daw-handover-reference.md | whole | 2
+library/sound-craft/dialogue-premix.md | whole | 3
+library/sound-craft/field-recording.md | whole | 3
+library/sound-craft/file-metadata.md | whole | 2
+library/sound-craft/hearing-masking-and-phase.md | whole | 2
+library/sound-craft/index.md | whole | 0
+library/sound-craft/mastering-chain.md | whole | 3
+library/sound-craft/mix-space-and-buses.md | whole | 1
+library/sound-craft/music-sources.md | whole | 6
+library/sound-craft/plugin-chains.md | whole | 0
+library/sound-craft/podcast-and-audiobook-chain.md | whole | 2
+library/sound-craft/spectral-repair-and-restoration.md | whole | 2
+library/sound-craft/stem-separation-and-alignment.md | whole | 7
+library/sound-craft/synthesis-and-sample-sources.md | whole | 6
+library/sound-craft/uae-rights-tariffs.md | whole | 3
+owner-terms.md | whole | 0
+playbooks/brand-sound-system.md | whole | 8
+playbooks/broadcaster-spec-intake.md | whole | 17
+playbooks/cast-a-brand-voice.md | whole | 3
+playbooks/cinema-trailer-sound.md | whole | 2
+playbooks/client-feedback-repair.md | whole | 11
+playbooks/direct-a-voice-take.md | whole | 0
+playbooks/dub-an-arabic-film.md | whole | 5
+playbooks/effects-to-picture.md | whole | 3
+playbooks/final-listen.md | whole | 0
+playbooks/fix-a-bad-sound.md | whole | 0
+playbooks/foley-and-adr-request.md | whole | 0
+playbooks/live-failure-incident.md | whole | 0
+playbooks/make-the-sound-pass.md | whole | 10
+playbooks/mix-the-piece.md | whole | 2
+playbooks/music-clearance-request.md | whole | 0
+playbooks/music-for-the-piece.md | whole | 10
+playbooks/native-listener-test.md | whole | 3
+playbooks/prompts-before-quote.md | whole | 14
+playbooks/radio-and-audio-spot.md | whole | 7
+playbooks/repair-dialogue.md | whole | 0
+playbooks/sound-off-and-silence.md | whole | 5
+playbooks/spoken-arabic.md | whole | 19
+playbooks/stems-and-hand-off.md | whole | 0
+playbooks/trending-sound-request.md | whole | 5
+playbooks/work-to-the-beat-grid.md | whole | 0
+scripts/ad-fit.mjs | whole | 0
+scripts/ad-fit.test.mjs | whole | 0
+scripts/mix-space.mjs | whole | 0
+scripts/mix-space.test.mjs | whole | 0
+scripts/peak-ledger.mjs | whole | 0
+scripts/refresh-cadence.mjs | whole | 0
+scripts/sync-window.mjs | whole | 0
+sources.md | whole | 0
+templates/sound-pass.md | whole | 0
+tools.md | whole | 5
+uae.md | whole | 2
+## skills/video-editing
+SKILL.md | whole | 0
+arabic-titles.md | whole | 10
+artifacts-look-and-titles.md | whole | 3
+artifacts-picture.md | whole | 1
+artifacts-sound-and-delivery.md | whole | 4
+broll-and-archive.md | whole | 0
+choosing-takes.md | whole | 2
+colour-correction.md | whole | 0
+colour-grading.md | whole | 0
+colour-scopes-and-transforms.md | whole | 0
+colour-theory.md | whole | 0
+conform-and-interchange.md | whole | 7
+cut-stages.md | whole | 0
+cutting-craft.md | whole | 0
+daw-control-names.md | whole | 3
+diagnosis-picture.md | whole | 4
+diagnosis-sound.md | whole | 0
+dialogue-cleanup.md | whole | 5
+edit-bench-steps.md | whole | 0
+export-and-delivery.md | whole | 14
+export-review.md | whole | 4
+feedback-notes.md | whole | 2
+final-check.md | whole | 5
+inputs.md | whole | 0
+library/h9/image-measures-oiio.md | whole | 0
+library/h9/index.md | whole | 0
+library/h9/playbook-frame-check-by-image.md | whole | 7
+library/h9/playbook-sound-check-by-script.md | whole | 5
+library/h9/python-audio-measures.md | whole | 1
+long-form.md | whole | 3
+loudness-standards.md | whole | 7
+media-management.md | whole | 0
+mixing-and-loudness.md | whole | 2
+motion-and-titles.md | whole | 3
+motion-numbers.md | whole | 2
+music-direction.md | whole | 3
+music-editing.md | whole | 1
+music-led-and-synthesised-sound.md | whole | 2
+pace-review.md | whole | 5
+performance-action.md | whole | 0
+performance-faces.md | whole | 4
+performance-failures.md | whole | 2
+performance-prompts.md | whole | 5
+problem-solving.md | whole | 5
+reframe-and-beat-cuts.md | whole | 1
+rhythm-by-format.md | whole | 16
+scoring-sheet.md | whole | 0
+sound-design.md | whole | 1
+sound-finishing.md | whole | 2
+sources.md | whole | 0
+storytelling.md | whole | 0
+structure.md | whole | 3
+sync-and-multicam.md | whole | 2
+tool-map.md | whole | 2
+variants-and-sound-off.md | whole | 0
+worked-decisions-2.md | whole | 5
+worked-decisions.md | whole | 0
+## evals/sound-designer
+d9-questions.md | not whole | 8
+hearing-accessibility-questions.md | not whole | 0
+qf-questions.md | whole | 4
+questions-b15.md | not whole | 0
+questions-bar.md | not whole | 0
+questions-voice-timing.md | not whole | 0
+rubric-bar.md | whole | 11
+rubric-stretch.md | not whole | 4
+rubric-u13.md | whole | 0
+rubric-w3.md | not whole | 0
+rubric.md | whole | 3
+scenarios-bar.md | whole | 4
+scenarios-e1r2.md | whole | 1
+scenarios-stretch.md | not whole | 1
+scenarios-u13.md | not whole | 0
+scenarios-w3.md | not whole | 0
+scenarios.md | whole | 5
+sound-craft-questions-2.md | not whole | 0
+sound-craft-questions.md | not whole | 1
+## evals/video-editing
+d26-questions-2.md | not whole | 1
+d26-questions-3.md | not whole | 0
+d26-questions.md | not whole | 1
+d57-questions.md | not whole | 0
+questions-2.md | whole | 1
+questions-3.md | not whole | 4
+questions-4.md | whole | 0
+questions-gaps.md | not whole | 0
+questions-review-tools.md | not whole | 0
+questions.md | whole | 7
+rubric-2.md | whole | 1
+rubric-4k.md | whole | 4
+rubric.md | whole | 8
+scenarios-2.md | whole | 0
+scenarios-3.md | whole | 0
+scenarios-4.md | whole | 0
+scenarios-4k.md | whole | 0
+scenarios-5.md | whole | 0
+scenarios.md | whole | 0

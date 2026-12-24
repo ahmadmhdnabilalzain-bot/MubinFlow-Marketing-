@@ -1,5 +1,8 @@
 # Example: a renewal with a price rise (Tharwa Advisory)
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+
 Invented client, invented figures. Tharwa Advisory pays a package of
 AED 18,000 per period, term ending 31 March. Uses [renewal](renewal.md),
 [price rise](price-rise-talk.md) and [QBR](qbr.md).

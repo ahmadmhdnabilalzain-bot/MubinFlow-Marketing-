@@ -162,27 +162,28 @@ which dates are estimates until announced. Role-specific rules:
 
 ## Money and invoicing details to capture
 
-- Currency AED unless stated. Ask whether budgets and fees are VAT
-  inclusive or exclusive and record the basis.
+- Currency AED unless stated. Ask whether the client's budgets and consumer
+  prices are VAT inclusive or exclusive and record the basis. Our own price
+  carries no VAT and no tax line.
 - VAT, tax invoices and e-invoicing rules are held by the
   managing-director pack (its uae.md file); do not restate them here.
   Onboarding asks only for: the client's tax registration number if
   registered, the registered name and address as they appear on its
   licence, whether it expects to receive e-invoices, and the VAT basis
-  of every figure. The agency's finance team issues invoices.
-- Payment terms: ask the client's usual supplier payment cycle; a
-  60-day cycle is common in some sectors and conflicts with a
-  charge-first model (the card is charged for a period before
-  spend), so raise it early with the account manager [judgment].
+  of every figure of theirs.
+- Payment: the full price is paid once the intake is complete, before any
+  concept. There are no credit terms and no deposit; ad spend stays on the
+  client's own card.
 - Budgets and caps: confirmed before work (see
   [terms and scope check](playbooks/contract-scope-handoff.md)).
 
 ## Messaging norms
 
-WhatsApp is the main business channel for many UAE contacts. Business
-messages outside the 24-hour customer window must be approved
-templates, and only opted-in users may be messaged [S44]. Agree on a
-channel in the welcome and keep decisions in writing by email too.
+WhatsApp is the main business channel for many UAE contacts, but we write to
+the client only in the product inbox and by the sign-up email. Keep decisions
+in writing there. For a client's own messaging: business messages outside the
+24-hour customer window must be approved templates, and only opted-in users may
+be messaged [S44].
 
 ## Platforms and data
 

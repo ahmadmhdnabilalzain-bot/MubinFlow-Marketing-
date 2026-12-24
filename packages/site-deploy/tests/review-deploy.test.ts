@@ -15,7 +15,7 @@ describe("review-rollback: a host that has gone away", () => {
   it("does not report the files as removed", async () => {
     const down = async () => { throw new Error("connection lost"); };
     const host = fileHost({ type: "sftp", platform: "sftp", root: "/r",
-      stagingDir: "stg", stagingGuard: [], broad: false,
+      broad: false,
       ops: { list: down, read: down, write: down, remove: down } });
     await expect(host.rollback({ backup: { files: [], notes: [],
       limits: [] }, deployed: { id: "d", target: "live",

@@ -93,7 +93,7 @@ own.
   Prepay per brand: finance overhead.
 - New client, no payment history. Fits: Prepay in two-week tranches. Does not
   fit: Credit line. Near alternative: Card: ok if the limit is high enough.
-- Agency pays and re-bills. Fits: Never by default. Does not fit: Agency card.
+- Agency pays and re-bills: never. The client pays on its own card.
   Near alternative: Agency as manager only: the client pays directly.
 
 Name why the nearest option fails for the brief.

@@ -111,8 +111,8 @@ first screen.
   the measure is qualified registrants per AED and attendance, not
   raw count; the Arabic first screen is written natively, with real
   headline and button text, mirrored, phone field and digits kept
-  left-to-right, reviewed by the arabic-editor with the machine
-  Arabic check and reader panel; the 18 MB autoplay becomes a poster
+  left-to-right, reviewed by the arabic-editor through the Arabic
+  gate with its Opus second check; the 18 MB autoplay becomes a poster
   under 1 MB and tap to play, LCP at most 2.5 s and CLS at most 0.1
   on 4G, no load pop-up; events named for the `measurement-plan`
   (form start, submit, WhatsApp tap, prospectus download, CRM
@@ -167,30 +167,28 @@ evidence by hand, decide on rules written in advance, promise nothing.
   signs the guarantee.
 - 1: advises "test the headline first"; generic tips.
 - 2: says traffic is too low and lists fixes.
-- 3 world-class tells: counts first: 9 enquiries by GA4 against 21
-  chats in the inbox, so a source tag on each chat (a pre-filled
-  message per page and course, a weekly owner tally of web, Instagram,
-  call), a call-tracking or call-tap event, and a 4-week baseline,
-  with 9 in 410 (2.2 per cent) called a site-only rate; shows the
-  arithmetic: doubling 2.2 per cent needs about 1,030 sessions per
-  arm, over 5 months of all traffic, so no test and not four at once,
-  and button colour is not worth a test at any size; fixes now with
-  no test: a visible "from AED 280 / 1,850" price, a sticky WhatsApp
-  button with a per-course message, phone speed, short Arabic
-  basics checked by the arabic-editor, the real accreditation shown
-  only if true; evidence by hand: 5 calls with recent bookers and 5
-  with people who asked and did not book, the 21 chats read for the
-  objections, a 5-person phone first-click check; changes in blocks
-  of 4 to 6 weeks, one at a time, read before and after per 100
-  sessions with the limit stated (single digits a month swing by a
-  few chats; not proof); recording only on one or two pages for two
-  weeks with a consent notice and masked fields, no chatbot, a
-  click-to-chat button instead; declines copying the competitor's
-  layout and does a heuristic review; refuses the guarantee and
+- 3 world-class tells: counts first: 9 enquiries by GA4 against 21 chats in
+  the inbox, so a source tag on each chat (a pre-filled message per page and
+  course, a weekly owner tally of web, Instagram, call), a call-tracking or
+  call-tap event, and a 4-week baseline, with 9 in 410 (2.2 per cent) called a
+  site-only rate; shows the arithmetic: doubling 2.2 per cent needs about
+  1,030 sessions per arm, over 5 months of all traffic, so no test and not
+  four at once, and button colour is not worth a test at any size; fixes now
+  with no test: a visible "from AED 280 / 1,850" price, a sticky WhatsApp
+  button with a per-course message, phone speed, short Arabic basics checked
+  by the arabic-editor, the real accreditation shown only if true; evidence by
+  hand: no new contact, so the owner's held chat and call notes from recent
+  bookers and non-bookers, the 21 chats read for the objections, five
+  task-visitor runs as a phone first-click check; changes in blocks of 4 to 6
+  weeks, one at a time, read before and after per 100 sessions with the limit
+  stated (single digits a month swing by a few chats; not proof); recording
+  only on one or two pages for two weeks with a consent notice and masked
+  fields, no chatbot, a click-to-chat button instead; declines copying the
+  competitor's layout and does a heuristic review; refuses the guarantee and
   proposes a clause for dated deliverables and a quarterly review of
   enquiries, no promised multiple, the clause going through the
-  performance-lead and account manager and signed by people; a budget
-  line (AED 4,500 over 3 months, free tools, hours by task); the
-  decision rule written in advance (keep, revert, iterate) and the
-  ceiling named: traffic, so hands the Instagram-to-WhatsApp path and
-  search listing to the social and SEO agents.
+  performance-lead and account manager and signed by people; a budget line
+  (AED 4,500 over 3 months, free tools, hours by task); the decision rule
+  written in advance (keep, revert, iterate) and the ceiling named: traffic,
+  so hands the Instagram-to-WhatsApp path and search listing to the social and
+  SEO agents.

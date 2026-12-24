@@ -23,7 +23,8 @@ the kit designer's craft.
 ## Arabic comes first for some readers
 
 - Tender offices and public clients often read the Arabic first
-  [judgment]. The Arabic edition is complete, not a summary.
+  [judgment]. An Arabic edition, where
+  chosen, is complete, not a summary.
 - Names, transliterations and sector terms come from the client's
   documents; every Arabic line goes through the Arabic gate (4me).
   Nothing tells the client a native speaker checked it.
@@ -80,9 +81,9 @@ Each old human step has an automated replacement:
   automated readers".
 - A person compares the print with the sheet: a character-level
   comparison by script, every field, controls included.
-- A person scans the code: decode in code, then the proof scan log on
-  two phones; the log is the evidence. A scan nobody did is written
-  "not checked", never "scanned".
+- A person scans the code: decode in code from the rendered proof; the
+  log is the evidence. A phone scan nobody did is written "not
+  checked", never "scanned".
 Risk that remains is written in the hand-off note, never escalated to
 a person.
 
@@ -93,7 +94,8 @@ date read before acting.
 
 - Mainland or free zone decides the licence lines. Ask which, and show
   only what the client shows.
-- A bilingual kit: both scripts set in the same pass.
+- A bilingual kit (both languages chosen): both scripts set in the same
+  pass.
 - A seasonal kit item: a skin on the same system.
 - Near alternative: leave a line out until the client confirms; costs
   a gap but avoids a wrong line.

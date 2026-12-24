@@ -52,7 +52,7 @@ counsel decides (the client's own approval).
 - AI-generated or altered media: label per `ai-generated-content.md`
   in the compliance pack; draw it as a small fixed tag; do not strip
   Content Credentials (`licensing.md`).
-- Footnotes: not under 12 px at 1080 wide in a static; for a price or
+- Footnotes: not under 24 px at 1080 wide in a static; for a price or
   claim, the condition sits within one line of the claim, not in a
   distant footer.
 - Licence, permit and approval numbers: a fixed place in the layout

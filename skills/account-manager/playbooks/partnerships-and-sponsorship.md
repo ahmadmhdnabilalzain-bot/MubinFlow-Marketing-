@@ -1,5 +1,8 @@
 # Playbook: sponsorship and government programmes
 
+Advice only: not a service we sell (PR, creators, outdoor, events and
+sponsorship).
+
 Verified: 2026-12-13. Laws and contracts: guidance for marketers, not
 legal advice; counsel reads every contract.
 

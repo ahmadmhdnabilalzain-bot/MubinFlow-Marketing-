@@ -79,11 +79,10 @@ WordPress, `daleelhome.example`
 Domain `daleelhome.example`
 - Platform and asset: the domain at its registrar.
 - Owner of record: a former web freelancer's account today.
-- Method: delegated owner.
-- Level: DNS records only; no payment or password access.
-- Agency identifier: the agency web mailbox.
+- Method: none; we never edit DNS. The client's administrator adds the
+  records from our type, host and value table.
 - Status: blocked.
-- Verified by: not yet; will list DNS records without editing.
+- Verified by: not yet; will check the records once added.
 
 ## Assets
 - Logo vector: status missing; format AI or SVG; quality note raster
@@ -116,7 +115,7 @@ removed by the client admin or by us on request [S4].
 | Customer ID for the Google Ads link | Mariam, dispatcher | 2026-12-08 |
 | Check for another Google Ads agency | `ppc-specialist` | 2026-12-09 |
 | Business portfolio created; blocks Meta | Khalid, owner | 2026-12-10 |
-| Registrar moved; blocks domain access | Khalid, owner | 2026-12-12 |
+| Registrar moved; blocks DNS records | Khalid, owner | 2026-12-12 |
 | Two-step sign-in on owner logins | Khalid, owner | 2026-12-08 |
 | Business Profile full use after 7 days | `social-media-manager` | 2026-12-13 |
 | Set GA4 retention to 14 months | `marketing-analyst` | 2026-12-15 |

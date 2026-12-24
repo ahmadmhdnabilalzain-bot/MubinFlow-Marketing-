@@ -26,13 +26,17 @@ one line and passed to the account manager:
 
 ## Registers and rules
 
-- The Emirati dialect for non-Emirati personas may be restricted for
-  social content by creators and advertisers; the press reported a
-  plan in 2025 [S17]. A 2026 report quotes the National Media Authority
-  head saying Emirati dress in adverts is now for Emiratis only [S29];
-  the dialect rule's exact scope is not on a regulator page read.
-  [unverified] Ask the account manager to check the current rule before
-  a client's plan uses it. See the registers framework.
+- Emirati national dress in advertising is for Emirati citizens only:
+  kandura, ghutra and agal for men, abaya and shayla for women, so an
+  abaya counts. Written rule: Dubai Municipality content manual 1.08,
+  section 2.2.6.1, outdoor and public advertising [S41001]. Nationally
+  it is the National Media Authority Secretary-General's statement as
+  the press reported it (18 May 2026) [S29]. We apply it in every
+  emirate and channel. No generated person wears it or is presented as
+  Emirati, and no generated or non-Emirati voice speaks Emirati dialect
+  in an advertisement (our rule: no official text covers generated
+  people). A client may supply its own Emirati people. See the
+  registers framework.
 - Emirati spoken Arabic is far enough from the written standard to be a barrier
   for young readers. [S20] A voice meant to sound local passes the Arabic gate
   (4me), and the editor cannot hear it.
@@ -78,8 +82,8 @@ date read before acting.
 Verified: 2026-12-14.
 - Treating a Gulf-dialect line as safe for every reader: the UAE reads
   Arabic in many varieties, and the sheet's register decides.
-- Using an Emirati dialect or dress cue for a non-Emirati persona
-  without the account manager's check of the current rule. [S17][S29]
+- An Emirati dialect or dress cue for a non-Emirati or generated
+  persona: not used (see Registers and rules). [S29][S41001]
 - Writing a religious date or an Eid day from memory.
 - Writing an address with no PO Box word or with an invented postcode;
   see the [address framework](frameworks/uae-address-format.md).
@@ -90,8 +94,8 @@ Verified: 2026-12-14.
 
 - Piece for the public under a brand: the sheet's register, with msa
   as the fallback. Why not dialect by default: it narrows the reader.
-- Piece with an Emirati persona: check the current rule first. Why
-  not rely on the 2025 report: its scope is not on a regulator page.
+- Piece with an Emirati persona: only with the client's own Emirati
+  people. Why not a generated one: the dress and voice rule above.
 - Dates and holidays: the UAE market pack, dated. Why not memory:
   announcements move the day.
 - Address or place line: the address framework and the client's

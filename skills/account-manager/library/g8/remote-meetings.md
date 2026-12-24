@@ -1,5 +1,8 @@
 # Online and hybrid client meetings
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Verified: 2026-12-13
 
 Read before a video or WhatsApp call with a client. Tools in use are

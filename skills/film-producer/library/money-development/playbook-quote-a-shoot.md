@@ -1,5 +1,7 @@
 # Playbook: quote a shoot, brief to signed estimate
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. Covers T16, T17, T20, T21, T25, T64. No UAE
 price is held here; every amount comes from a dated quote. For the
 licence and usage lines, use the `costing-analyst` pack, library/g5,
@@ -27,7 +29,8 @@ fully generated film (attempt budget) or a phone tier job.
 6. **Build the cost report** (`budget-lines.md`), with the
    reserve and insurance lines (`contingency-and-insurance.md`).
 7. **Price** with `scripts/price-lines.mjs`; no tax line (4ru).
-8. **Terms.** Deposit, payment dates, kill-fee steps, overage rate,
+8. **Terms.** Full payment before work (no client deposit), kill-fee steps,
+   overage rate,
    what the reserve covers, what a change costs, validity of the
    quote.
 9. **Plan check.** Run `../../checklists/plan-check.md`.
@@ -39,7 +42,7 @@ fully generated film (attempt budget) or a phone tier job.
 - Every line has a quote reference and a date.
 - The top sheet adds up to the lines; the base of the reserve is
   right.
-- Each person in the film has a usage term and a deposit.
+- Each person in the film has a usage term; name any supplier deposit.
 - The permits have owners, dates and fallbacks.
 - The kill fee is in the estimate.
 - No figure is from memory; no foreign market figure is used.

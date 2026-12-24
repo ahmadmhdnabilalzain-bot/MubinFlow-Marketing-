@@ -29,10 +29,10 @@ platform files; this file links to them and does not repeat them.
 5. Never upscale to reach a ceiling. A source smaller than the
    ceiling stays at its own size: the platform enlarges it or shows
    it small, and a larger file adds weight, not detail [S74].
-6. Never generate, render or upscale to 4K unless the client's brief
-   asks for it in writing. The default is the delivery size: 1080 x 1920
-   for Reels and Stories, 1080 x 1350 for feed portrait, 1080 x 1080
-   square, 1920 x 1080 landscape.
+6. Never request, generate, enlarge or export a film above 1080p, even
+   on request (nor 1440). The delivery size: 1080 x 1920 (720 x 1280
+   where asked) for Reels and Stories, 1080 x 1350 feed portrait,
+   1080 x 1080 square, 1920 x 1080 landscape.
 6. When two destinations need different shapes, reframe each from the
    master with a crop or a new layout; do not enlarge the master to
    hold both shapes. Done when each shape has its own cut.
@@ -47,8 +47,7 @@ platform files; this file links to them and does not repeat them.
   the 1:2.4 ratio floor on LinkedIn is not a problem for 9:16.
 - Print or cinema as well: separate masters; the digital rule does not
   apply.
-- Client asks for 4K: get it in writing; the default is the delivery
-  size.
+- Client asks for a 4K film: we make 1080p and say so.
 
 ## What going above a ceiling costs
 
@@ -125,8 +124,8 @@ tags come from the ceilings files; sources are cited there.
   at 30 fps, AAC-LC stereo 48 kHz [S44][S82]. GOP: YouTube closed at half the
   frame rate (15 at 30 fps) [S30005]; LinkedIn closed 2 s
   [judgment], no figure published for uploads [unverified].
-- YouTube file: the master. Use 3840 x 2160 only when the client's
-  brief asks for 4K in writing and the source was shot in 4K [S75].
+- YouTube file: the master. No 4K export, even from a 4K source [S75]
+  [judgment].
 - LinkedIn file: the master; its limits sit above this [S82].
 
 ### 4. Carousel: Instagram and LinkedIn
@@ -150,8 +149,7 @@ tags come from the ceilings files; sources are cited there.
   the screen, not the feed; size to that use.
 - A destination re-uses the asset in an ad: paid ceilings apply; read
   the paid file before you cut down.
-- A source shot in 4K: keep it as the source; deliver at the destination
-  size, and at 4K only when the client's brief asks in writing.
+- A source shot in 4K: keep it as the source; deliver at 1080p.
 
 ## Traps
 - Upscaling a source to meet a ceiling.

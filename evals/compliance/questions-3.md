@@ -26,13 +26,13 @@ File: platform-ad-policies-meta-google.md
 
 ### Q92: A client wants to run Meta ads for an online casino to UAE residents.
   What does the agent do?
-Expected: Stop and ask a person. Gambling needs Meta authorisation and local
-  licence proof [S92]; UAE law is a legal matter.
+Expected: Hold the item and ask the client in writing. Gambling needs Meta
+  authorisation and local licence proof [S92]; UAE law is a legal matter.
 File: platform-ad-policies-meta-google.md
 
 ### Q93: On Google Ads, what does the UAE gambling entry require?
 Expected: Operator must be a GCGRA licensed entity; certification applied for
-  per country [S99]. Escalate to a person.
+  per country [S99]. Hold the item and ask the client in writing.
 File: platform-ad-policies-meta-google-more.md
 
 ### Q94: Can a UAE-only Google Ads campaign promote alcohol?
@@ -80,9 +80,9 @@ Expected: 24 hours, else the video loses For You feed eligibility.
 File: platform-ad-policies-other.md
 
 ### Q103: A client wants an AI image of a national leader. What now?
-Expected: Stop and ask a person. The UAE authority reported (not verified on a
-  primary page) that AI depictions of national symbols or public figures need
-  prior official approval. Do not produce it.
+Expected: Hold the item and ask the client in writing. The UAE authority
+  reported (not verified on a primary page) that AI depictions of national
+  symbols or public figures need prior official approval. Do not produce it.
 File: ai-generated-content.md
 
 ### Q104: Does the UAE have a confirmed federal AI-label rule for ads?
@@ -102,8 +102,9 @@ Expected: A trade licence permitting financial virtual business, 18+ audience,
 File: platform-ad-policies-other.md
 
 ### Q107: Can an ad clone a celebrity's voice on a verbal agreement?
-Expected: Stop and ask a person. Written consent and UAE permit checks are
-  needed; TikTok prohibits public figure likeness without permission.
+Expected: Hold the item and ask the client in writing. Written consent and UAE
+  permit checks are needed; TikTok prohibits public figure likeness without
+  permission.
 File: ai-generated-content.md
 
 ### Q108: May an advertiser text customers to ask for their marketing

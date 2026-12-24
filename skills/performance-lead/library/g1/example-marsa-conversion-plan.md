@@ -36,8 +36,10 @@ beside it. View-through is excluded from decisions.
 
 ## Consent
 
-Advanced consent mode with defaults set before tags; the banner updates
-the tags on choice; checked by denying and watching network calls.
+Basic consent mode (advanced only once the clinic's lawyer accepts
+cookieless pings in writing) [judgment], defaults set before tags; the
+banner updates the tags on choice; checked by denying and watching network
+calls.
 
 ## Choosing, written down
 

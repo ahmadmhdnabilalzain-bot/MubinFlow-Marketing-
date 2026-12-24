@@ -31,7 +31,8 @@ judged for fit and logged before it enters a cut or a file.
   release problem.
 - Long to short repurposing: the clip's meaning stands alone; claims keep
   their qualifiers.
-- Clean-up, denoise, upscale: artefacts such as waxy skin, smeared
+- Clean-up, denoise, plain resize (720p to 1080p only; no generation
+  upscaler, nothing past 1080p): artefacts such as waxy skin, smeared
   lettering, ringing, doubled edges.
 - Reframe: the subject stays in the safe zone on every frame, not only
   the first.
@@ -109,7 +110,7 @@ Thirty minutes a film plus the viewer's report.
 - **Rough cut from a transcript** fits an interview or a talk; it does not
   fit a film whose meaning sits in the picture, where a cut by words
   changes the meaning.
-- **A denoise or upscale** fits a source with real detail; it does not
+- **A denoise or plain resize** fits a source with real detail; it does not
   fit a face (waxy skin) or lettering (smear): check at 100 per cent.
 - **Long to short by AI** fits a clip whose meaning stands alone; claims
   keep their qualifiers or the clip is not used.

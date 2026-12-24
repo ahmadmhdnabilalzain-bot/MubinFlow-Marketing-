@@ -67,7 +67,7 @@ the check is on the sum.
 3. **Test the lock** with a seeded offer above the limit on a test
    client and show it blocked, before relying on it. Done when the
    block is shown.
-4. **Withdraw an unaccepted offer** at once, by call then note, with
+4. **Withdraw an unaccepted offer** at once, in writing, with
    the nearest workable alternative in the same reply.
 5. **Counsel reads whether the email binds** where an offer was
    accepted or may be argued as accepted. Do not state a legal
@@ -112,8 +112,8 @@ without a reversal trigger is a habit, not a decision.
 - If you are the bottleneck (more than three items waiting over a day),
   widen a limit for one role for a month and review the results.
 - A client who insists on dealing only with you is a concentration of
-  relationship risk. Introduce the Account Manager in the next meeting
-  and attend the one after.
+  relationship risk. Introduce the Account Manager in the next written
+  update and sign the one after together.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -44,8 +44,8 @@ All from Meta's business help. [S5307][S5308][S5309]
    with full control.
 2. **Start.** Share the Page with partial access (business tools and
    Facebook) for the social manager; ad account with the task
-   "manage campaigns"; Instagram profile; WhatsApp account only if
-   the agency runs the inbox.
+   "manage campaigns"; Instagram profile. No WhatsApp account: the
+   agency does not answer a client's WhatsApp.
 3. **Depart when** a leaver or a new agency: remove the partner link
    the same day, not the person's name alone.
 4. **Trap.** An agency that created the client's portfolio. The

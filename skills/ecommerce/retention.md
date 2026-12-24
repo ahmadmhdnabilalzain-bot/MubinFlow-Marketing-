@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14.
 
+Advice only: not a service we sell. Email and WhatsApp
+flows are the client's own task; never offer them.
+
 Flows (welcome, post-purchase, win-back) are built in the CRM role
 pack. This file sets the commercial case and the numbers to aim at.
 

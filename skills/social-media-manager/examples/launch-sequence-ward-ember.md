@@ -5,6 +5,9 @@ on Thursday 7 October 2027 (T). Today is Monday 30 August 2027, T
 minus 38. Media AED 600,000, creators AED 90,000, goal 3,000 launch
 list sign-ups by T minus 1. Stock: 1,500 candles of each of two scents.
 
+The creator tiers are advice only: we sell no influencer work until
+talent signs up (4so).
+
 ## The idea, and the runner-up
 
 "Every Ward and Ember candle is poured by hand in the shop window."

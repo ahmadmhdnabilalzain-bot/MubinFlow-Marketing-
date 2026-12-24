@@ -10,7 +10,7 @@ own order.
 
 ## The order [judgment]
 
-1. Cover: name in Arabic and English, the mark, one line, the year. No
+1. Cover: name in the order's languages, the mark, one line, the year. No
    photograph unless it is the client's own work.
 2. Contents, for 12 pages or more.
 3. Who we are, one page: founded, where, what we do in one sentence,
@@ -36,7 +36,8 @@ about the founder answers none of them in the first spread.
 
 ## Length bands [judgment]
 
-- Short, 6 to 8 pages: a small firm with a short list of services.
+- Short, 8 to 12 pages saddle stitched (6 only for a folded leaflet or
+  a PDF): a small firm with a short list of services.
 - Standard, 12 to 20: most companies with proof to show.
 - Tender or contracting, 24 to 40, with appendices for project sheets.
 - Cut a one-page capability sheet and a 10-slide deck from the same
@@ -80,7 +81,7 @@ shorter band and say so; adjectives are not proof.
 
 - The ten-block order: a standard company profile. Misfit: a campaign
   brochure or a guest piece, which have their own order.
-- Short, 6 to 8 pages: a small firm. Misfit: a firm with proof to
+- Short, 8 to 12 pages: a small firm. Misfit: a firm with proof to
   show, which takes 12 to 20.
 - Tender, 24 to 40 pages with appendices: contracting. Misfit: a firm
   without that many projects; do not pad.

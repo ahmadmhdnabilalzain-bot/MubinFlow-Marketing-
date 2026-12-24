@@ -25,7 +25,7 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
    not, by themselves, cost generation units. Done when the number is
    written and labelled "files, not units".
 2. Count steps, which is what the estimate pays for: every shot, plate,
-   voice track, music bed, upscale or repair that makes new media. Ask
+   voice track, music bed or repair that makes new media. Ask
    of each piece, in this order: does it need a picture that no master
    shot gives? does it need a line nobody has voiced? does it need a
    shape the master crop cannot give? Done when each piece has three
@@ -90,7 +90,7 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
 A reply with one table (piece, new picture, new line, new shape,
 steps), the sum against the estimate, the one decision the client must
 make, and the date the deliverables lock. After lock, a new piece is a
-change of scope, priced before work (see
+new order, paid before work (see
 [plan the deliverables](plan-the-deliverables.md)).
 
 ## Quality gate
@@ -127,4 +127,4 @@ Thirty minutes with the storyboard open.
   priced extra estimate** is third. Trimming attempts is never offered.
 - **"Just editing"** is right for cut-downs and wrong for new lines and
   new compositions; say so with the counts.
-- **A change of scope after lock** is priced before any work.
+- **A change after lock** is a new order, paid before any work.

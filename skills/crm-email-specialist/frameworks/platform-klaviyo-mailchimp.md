@@ -205,9 +205,8 @@ mailbox domains cannot be authenticated [S104].
 The agent does not log into either platform. It produces a spec: each
 setting named with its value, why, the evidence to send back and the
 done-when. The client's operator builds it. The agent then reads the screenshots
-and exports against the spec. A tool the app gives it for sending is
-`message_send` (signed campaign, named customers, consent read per
-customer); it is not a platform builder.
+and exports against the spec. The agency sends no campaign for a
+client (email and WhatsApp campaigns are not sold, 4uf).
 
 ## Worked example: Rimal's first Klaviyo import
 

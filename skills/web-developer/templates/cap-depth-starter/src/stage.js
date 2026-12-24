@@ -17,7 +17,7 @@ function addPlate(scene, cam, plate, map, aspect) {
   const viewH = 2 * dist * Math.tan(MathUtils.degToRad(cam.fov / 2));
   const h = Math.max(viewH * 1.22, viewH * aspect * 1.22 / ART_RATIO);
   const mat = new MeshBasicMaterial({
-    map, toneMapped: false,
+    map: map, toneMapped: false,
     alphaTest: plate.solid ? 0 : 0.5, // cut-outs write depth for focus
   });
   const mesh = new Mesh(new PlaneGeometry(h * ART_RATIO, h), mat);

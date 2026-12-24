@@ -31,8 +31,9 @@ Signed `brand-guidelines` and logo, the kit list, the client's tools
    arabic-in-office-tools.md)). Done when it passes in the client's
    tool.
 6. If it is a signature: check with `../../scripts/signature-check.mjs`
-   and test in each client ([email signatures](
-   email-signature-clients.md)). Done when screenshots are filed.
+   and render it in code at both widths ([email signatures](
+   email-signature-clients.md)). Done when screenshots are filed. We
+   send no test mail; the client checks its own mail apps.
 7. Export the PDF and preflight it ([preflight](preflight-profiles.md)).
    Done when fonts, boxes and ink pass and the report is saved.
 8. Run the confirm gate and hand off per the pack's playbooks (see

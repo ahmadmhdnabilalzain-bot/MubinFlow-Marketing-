@@ -10,8 +10,9 @@ Re-read 2026-12-14: image and video Pin figures match [S33][S14409].
 - Safe zone: keep text and logos inside, leaving 270 px at the top,
   65 px left, 195 px right and 790 px at the bottom (the
   1080 x 1920 full-bleed layout) [S33].
-- Title: 100 characters; on small screens only the first 40 may show,
-  and only 30 for Arabic and other double-byte scripts [S34].
+- Title: 100 characters; plan that only the first 20 to 25 may show,
+  30 for Arabic and other double-byte scripts [S34][judgment].
+- Schedule up to 2 weeks ahead [judgment].
 - Textbox 250 characters; description 800 characters, not shown in
   the home or search feed but used for relevance [S33].
 - Pinterest tints white or black backgrounds in the feed (4 percent
@@ -56,7 +57,7 @@ Re-read 2026-12-14: 500 characters, UTF-8 byte counting for emojis,
 ## Traps
 - Pinterest tints a white Pin 4 percent black in light mode; a
   brand-white background looks grey beside the feed [S33].
-- Titles show 40 characters on small screens (30 for Arabic): put the
+- Titles may show only 20 to 25 characters (30 for Arabic): put the
   keyword first [S34][judgment].
 - Threads counts emojis as their UTF-8 bytes, so an emoji-heavy post
   hits 500 early; Arabic letter counting is not stated on the page,

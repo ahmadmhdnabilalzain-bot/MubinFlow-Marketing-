@@ -364,8 +364,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   our agents should develop with time. So mistakes are not repeated and
   knowledge is growing. A loop is needed for sure"
 - 4du: Product name and home (owner, 2026-12-11) | - **Owner's words**: "Btw the
-  app will be \"mubinflow - marketing\" And it will on the same website of
-  \"www.mubinflow.ae\" as an app extension" - **Owner, same day**: "MubinFlow -
+  app will be "mubinflow - marketing" And it will on the same website of
+  "www.mubinflow.ae" as an app extension" - **Owner, same day**: "MubinFlow -
   Marketing This...
 - 4dv: Standalone services and two new agents (owner, 2026-12-11) | - **Owner's
   words**: "And in terms of the web developer we have, he need also to master
@@ -2144,3 +2144,35 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   his noes stand in one list, each with its block and a real attempt that was
   refused; a no without both fails the checks. A no he takes back leaves the
   list and its block together (5bb).
+- 5bd: code may make lettering only (a logo made of letters, a monogram, a
+  headline, moving or 3D type), and only at top craft: a name merely typed in a
+  font fails. Objects and every other picture are never drawn by code, a logo's
+  symbol included. His own 4sf keeps the small one-colour icons of a menu; bars
+  and lines of real figures are data, not pictures.
+- 5be: a logo symbol is designed by one of our picture models, from a written
+  idea for this brand, one colour first and without letters; it is then turned
+  into a clean vector master, checked against the picture, and set with the
+  lettering code makes (5bd). This replaces "no image model touches a logo" and
+  "no trace is ever a master" in our guides and tools.
+- 5bf: every order of every service asks the client which language or languages
+  (and which dialect, where he wants one) before work starts; his answer rules
+  every piece, page, ad and message of that order, and nothing of ours assumes,
+  adds or drops a language. For ads the question also tells him what the law
+  says. Replaces the defaults of 4rs and 4yz.
+- 5bg: every file of the pool (its own list, `org/knowledge-pool.json`: guides,
+  studies, standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file.
+- 5bh: this is the order of work, each step finished before the next is called
+  done. Where two lines of the pool clash and no word of his settles it, the
+  higher standard holds, in visuals above all; his own decisions stand, and no
+  no of his is loosened by it (5bc).
+- 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
+  MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
+  project, for developers, consultants and main contractors in the UAE).
+- 5bj: pictures for mubinflow.ae (order mubinflow-ae-site) may be paid for and
+  made with Nano Banana 3 without asking again, each call logged. It covers
+  pictures for this site only: no film, no other picture model, no other order.
+  The site still goes live only after his yes, its opening shown to him first
+  (5ad).

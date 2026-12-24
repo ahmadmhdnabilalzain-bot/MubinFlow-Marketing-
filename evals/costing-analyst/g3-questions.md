@@ -86,7 +86,7 @@ Level: expert
 How is a free addition measured as a discount?
 
 Expected answer: Its added sheet cost X over the sheet S: a free round adding
-20% of the sheet is a 20% discount (price moves by 5X on 5S).
+20% of the sheet is a 20% discount of the cost of the sheet.
 File: `frameworks/discount-ladder.md`
 
 ### Q11

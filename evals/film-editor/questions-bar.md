@@ -75,7 +75,8 @@ the `quality-reviewer` judges, specialists own passes, the
 Can a same-day event film be made without a person on site?
 
 Expected: no; a person films and ingests; you brief them, cut, caption and
-prepare the release for a person. File: `playbooks/same-day-event-edit.md`.
+prepare the release for the client's approver. File:
+`playbooks/same-day-event-edit.md`.
 
 ### Q11
 What is shipped from an AI tool raw?
@@ -117,8 +118,8 @@ route line says so. File: `playbooks/auto-captions.md`.
 Who checks the Arabic caption lines?
 
 Expected: the OCR read-back and shaping check (`packages/arabic-check`)
-and the reader panel (`packages/reader-panel`); the client sees "checked by
-automated readers". File: `playbooks/auto-captions.md`.
+and the Arabic gate with an Opus second check (4me, 4mn); a reader panel
+alone passes nothing. File: `playbooks/auto-captions.md`.
 
 How is a finished archive checked?
 

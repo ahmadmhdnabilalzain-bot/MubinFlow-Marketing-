@@ -1,5 +1,7 @@
 # Email: widths, weights, client quirks, dark mode
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
 ## Re-read 2026-12-14 [S14485]

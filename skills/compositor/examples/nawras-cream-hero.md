@@ -15,9 +15,9 @@ and a moving cream is a shoot.
 
 - View: the plate's camera is 12 degrees above the bench. The 10
   degree photograph is 2 degrees off, inside the 10 degree limit:
-  passes. A reshoot with the sun at the left is asked for the glass.
+  passes. A new client photograph, sun at the left, is asked for.
 Method: choose the photograph nearest the plate's camera height,
-state the difference, and pass or ask for a shoot.
+state the difference, and pass or ask for a new photograph.
 - Track: 4 seconds at 24 fps is 96 frames; one planar track for
   jar, shadow and reflection, 3 hours; contact within 1 px at frames
   1, 48, 96 and the worst frame.
@@ -35,8 +35,8 @@ state the difference, and pass or ask for a shoot.
   light is divided out.
 - Label: compared character for character at 100 per cent on frames 1,
   48, 96, Arabic and Latin.
-- Cream moving: declined; it needs a shoot of the real jar; cost
-  class told to the Creative Director (a shoot, no asset).
+- Cream moving: declined; only the client's own footage of the real
+  jar gives it; we book no shoot (4so).
 Method: each wish is answered as allowed, changed to what is true of
 the glass, or declined with the cost class.
 

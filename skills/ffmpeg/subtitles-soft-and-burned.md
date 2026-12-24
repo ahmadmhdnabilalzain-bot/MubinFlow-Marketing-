@@ -117,10 +117,10 @@ container lacks: the job stops with an error naming the codec
 
 ## Making the caption readable
 
-Numbers judgment: no more than two lines of about 38 characters in
-Latin script, 32 for Arabic at the same font size; 17 characters a
-second as the reading ceiling; a line stays at least one second
-[judgment]. White or pale text with a 2 px dark outline reads on any
+Vertical films: two lines at most, 24 to 28 Arabic and 28 to 32
+English characters a line; aim at 14 characters a second, never over
+17 on a phone; a subtitle stays at least 5/6 s and at most 7 s wide,
+5 s upright [judgment]. White or pale text with a 2 px dark outline reads on any
 picture; a translucent box (`BorderStyle=3`) reads on busy pictures at
 the cost of covering more. Keep captions inside the safe area for the
 platform (overlays-and-logos.md).

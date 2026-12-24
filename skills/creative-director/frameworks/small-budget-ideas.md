@@ -8,7 +8,8 @@ Use it when the client's whole budget is small (production and media
 together; pricing is parked, 4qq), for a shop, kitchen or clinic with a few
 staff and a real ledger. Skip it for a campaign with a hero film;
 use [campaign systems](campaign-systems.md) and
-[production budgets](production-budgets.md).
+[production budgets](production-budgets.md). Shoot and creator lines are
+advice only: we sell neither.
 
 ## The method
 
@@ -20,8 +21,8 @@ use [campaign systems](campaign-systems.md) and
    product and the occasion. Not a mood and not a tearful film;
    [never copy a big brand's film smaller](reference-analysis.md):
    take the principle (warmth from real people), leave the staging.
-3. **Shoot once, cut many.** One half-day, one camera, six to ten
-   pieces. Arabic first in every piece.
+3. **Make once, cut many.** The client films one half-day; six to ten
+   pieces. Arabic first where the brief asks for Arabic.
 4. **Cap production at about a fifth of the budget** and keep a 10
    per cent reserve. Spend the rest where a buyer is, with a code that
    counts orders.
@@ -62,9 +63,9 @@ Idea: "This Eid every tray leaves with a tag: the minute it came out
 of Sara's oven." Real oven, real minute; a rival cannot copy it
 without Sara's kitchen.
 
-1. Reel, 20 s, Arabic first: the tray leaving the oven, the clock on
-   the wall. "Out of the oven at 14:20."
-2. Reel, 12 s: the tag written and tied on. "The minute, in her hand."
+1. Reel, 30 s, Arabic first (brief asks for Arabic): the tray leaving the oven,
+   the clock on the wall. "Out of the oven at 14:20."
+2. Reel, 30 s: the tag written and tied on. "The minute, in her hand."
 3. Carousel, 5 slides: a tray cooled, cut, packed. "Packed by Sara."
 4. Story set, 6 frames: the order deadline, true date only. "Orders
    close on [date] for Eid."
@@ -73,7 +74,7 @@ without Sara's kitchen.
 6. Voice note and image for WhatsApp, 30 s: Sara's own voice reading
    the minute. "Hear it from her."
 
-## The half-day shoot
+## The half-day shoot (advice: the client films)
 
 Method: one camera, natural light, in the kitchen; consent first;
 shots ordered by the day's real work, so nothing is staged.
@@ -92,8 +93,8 @@ where buyers are; add the shares and say the sum.
 
 - Production, one half-day, one camera operator, editing: 30 per cent.
 - Paid media, Instagram and WhatsApp click-to-chat: 40 per cent.
-- One micro creator with the platform's paid-partnership label on and
-  the gift named: 10 per cent.
+- One micro creator (advice only: the client's own arrangement) with
+  the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
 - Reserve: 10 per cent. Sum: 30+40+10+10+10 = 100.
 

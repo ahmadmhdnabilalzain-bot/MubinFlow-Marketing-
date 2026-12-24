@@ -69,6 +69,7 @@ One run for a kind of piece.
 ## Choosing
 
 - Generate: a background, texture or concept the client cannot supply.
-- Composite or shoot: any real product, person or place.
+- Composite from the client's own photograph: any real product,
+  person or place.
 Near alternative: leave the prompts to the generation day; not
 allowed, since the quote is priced from them.

@@ -21,7 +21,7 @@ playbook changes size.
   Nano Banana 3 at USD 0.133, / 0.9: 6 x 0.148 = 0.888. Files: exports
   none paid.
 - Sheet USD 7.17. Pricing is parked (4qq); the sheet shows cost only.
-- Round (two revision rounds, shown apart): Logo Designer revision run
+- Round cost (information only, never a line): Logo Designer revision run
   0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
   The round is on the agency.
 - A logo with no Arabic drops the Arabic Editor and Reader runs
@@ -41,8 +41,7 @@ USD 29.70. A page type repeated (ten
 product pages from one template) is one page build plus a copy run
 and a still each; say the count on the sheet. The client's domain,
 host, gateway and shop are never a line.
-Round: the delivered pages, one pass of the QA run at half, costed
-apart.
+Round cost (information only): one QA pass at half; never a line.
 
 ## Business kit and profile: runs, USD
 Fixed to the job: open the kit job 0.567; find the direction 0.969;

@@ -11,8 +11,8 @@
 ## The package
 
 Twelve posts a period for three periods: eight pictures and four short
-films, English and Arabic, two platforms, one monthly report. No
-client revision rounds are sold. Change the mix here only.
+films, English and Arabic, two platforms, one monthly report. One
+free round on each social piece costs no line. Change the mix here only.
 
 ## Cost lines
 

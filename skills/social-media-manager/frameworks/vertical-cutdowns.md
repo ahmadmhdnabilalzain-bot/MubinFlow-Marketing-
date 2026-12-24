@@ -75,8 +75,10 @@ published story as a caption from your app user's account." Applies
 to all versions [S40400]. Rule: set `caption` on the Story container
 when a caption is wanted; do not treat it as a fault. The `/media`
 reference gives `caption` a maximum of 2200 characters, 30 hashtags
-and 20 @ tags [S39600]. Words that belong to the design are still
-burned into the frame inside the safe box. Shared API detail: the
+and 20 @ tags [S39600]; an Instagram post takes 5 hashtags at most
+[S156]. Words that belong to the design are still
+burned into the frame inside the safe box. Our publishing route sends
+no Story caption, so do not promise one. Shared API detail: the
 [Instagram specs](../../platform-specs/organic/instagram.md) Story
 caption entry.
 
@@ -99,9 +101,9 @@ upload. Keep the recorded rate inside the range (see
    +faststart`; no pixel is touched [S39602]. If the file has
    B-frames this shifts the start by one gap (0.08 s on a 25 fps
    bench); re-encode once with `-bf 0` first, then re-mux.
-4. Rate under 23 or over 60: re-encode with `fps`. Repeat frames up
-   (15 to 30 repeats each frame) and drop frames down (120 to 60
-   drops every second); pick the nearest whole ratio inside 23 to 60.
+4. Rate under 23: true in-between frames (`minterpolate`) or refuse the
+   take; never repeated frames. Over 60: `fps` drops frames down (120 to
+   60 drops every second). Pick the nearest rate inside 23 to 60.
 5. Count frames after: 10 s at 30 fps is 300.
 
 Worked case: a 15 fps, 2 s clip. Step 4: `-vf fps=30`: bench read

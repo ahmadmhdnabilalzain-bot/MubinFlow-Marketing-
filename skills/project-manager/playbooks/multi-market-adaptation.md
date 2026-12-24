@@ -39,8 +39,8 @@ are the copywriter's (named in plain text).
 - Start the language with the longest review chain first: Arabic
   review and the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`).
-- Gates before the Arabic version goes out: Arabic reviewed by a
-  speaker the client's audience would accept; calendar checked; permit
+- Gates before the Arabic version goes out: the Arabic gate and editor
+  passed (agents own Arabic); calendar checked; permit
   or licence verified before spend.
 
 ## 3. Calendar
@@ -124,7 +124,7 @@ master.
 
 Eid gifting for the UAE. Master: offer, claims, gift-box imagery,
 locked by 22 January. Rows: English and Arabic. Calendar: UAE Eid
-blocks (estimates). Review: English read by a person; the Arabic passes
+blocks (estimates). Review: English by the editor; the Arabic passes
 the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
 
@@ -152,5 +152,5 @@ scope. Any other country is out of scope (LEDGER 4fq).
 - Starting versions before the claims are locked.
 - Counting transcreation as translation time.
 - Two glossaries; the versions drift in a month.
-- Arabic reviewed by a speaker the client's audience would not accept.
+- Arabic released without the Arabic gate and editor pass.
 - A date table with holidays shown as fixed; mark estimates.

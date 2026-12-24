@@ -17,7 +17,7 @@ first, then adjust. Splits are starting points. [judgment]
 ## 2. E-commerce (Rimal Roastery)
 
 - Mix: 40 to 50% prospecting on Meta and TikTok, 15 to 20% search and
-  shopping, 10 to 15% retention (email, WhatsApp), 10% creators,
+  shopping, 10 to 15% retention (client's email), 10% creators (unsold),
   5 to 10% tests. Retention is cheapest.
 - KPIs: new customer cost, average order value, repeat rate,
   contribution margin, marketing efficiency (revenue over total

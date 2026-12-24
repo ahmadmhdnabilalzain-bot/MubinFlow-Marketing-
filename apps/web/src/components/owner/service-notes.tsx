@@ -9,12 +9,13 @@ import { dateTime } from "../../lib/format";
 import type { Notes } from "../../server/data/owner-notes";
 import { Card } from "../app";
 
-function Section({ title, rows, lang, id }: { title: L; lang: Lang;
+function Section({ title, rows, lang, id, empty = W.none }: {
+  title: L; lang: Lang; empty?: L;
   id: string; rows: { key: string; line: string;
     act?: React.ReactNode }[] }) {
   return <section className="grid gap-2" data-testid={`notes-${id}`}>
     <h2 className="app-t-h2">{say(title, lang)}</h2>
-    {rows.length === 0 ? <p className="app-t-body">{say(W.none, lang)}</p>
+    {rows.length === 0 ? <p className="app-t-body">{say(empty, lang)}</p>
       : rows.map((r) => <Card key={r.key} className={
         "flex flex-wrap items-center justify-between gap-3"}>
         <p className="app-t-body m-0 break-words" dir="auto">{r.line}</p>
@@ -26,7 +27,7 @@ export async function ServiceNotes({ notes }: { notes: Notes }) {
   const lang: Lang = (await getLocale()) === "ar" ? "ar" : "en";
   const at = (s: string) => dateTime(lang, s);
   return <div className="mt-10 grid gap-8">
-    <Section id="process" title={W.processes} lang={lang}
+    <Section id="process" title={W.processes} lang={lang} empty={W.never}
       rows={notes.processes.map((p) => ({ key: p.owner,
         line: `${p.owner} · ${p.lost ? say(W.lost, lang) : p.state} · `
           + at(p.at) }))} />

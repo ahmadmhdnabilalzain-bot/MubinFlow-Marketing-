@@ -1,5 +1,8 @@
 # One client context: the file every agent reads first
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-11.
 
 ## When to use
