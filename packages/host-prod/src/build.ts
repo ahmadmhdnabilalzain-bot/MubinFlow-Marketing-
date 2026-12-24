@@ -18,10 +18,14 @@ import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { chooseSession, pgBatchKeep } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,
+  newStats, runnerMailReader,
 } from "@payroll/marketing-runner";
 import {
   kvBook, webhookNotifier, scriptedNotifier, type AlertBook, type Notifier,
 } from "@payroll/marketing-watch";
+import {
+  marketingUseMailReader, type MarketingMailReader,
+} from "@payroll/marketing-worker-service";
 import { buildConnectors, type Built } from "./connectors";
 import { wireGoogleAds } from "./google-ads-doors";
 import { profileCheck } from "./check";
@@ -73,6 +77,9 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** For a test only: stands in for the model that reads a mail which
+   * states a sum (5ca). The real host gives none. */
+  mailReader?: MarketingMailReader;
   /** What the knowledge search has on this machine (search-part.ts). */
   search?: import("./search-part").SearchState;
   /** Set by the real commands: a making or reviewing step stops when
@@ -303,6 +310,11 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   const so: { fn?: (c: string, o: string) =>
     Promise<{ ok: boolean; message?: string }> } = {};
   const model = await modelOf(config, d, vendors, parts, db);
+  // a mail that states a sum is read before it is queued (5ca)
+  marketingUseMailReader(d.mailReader ?? runnerMailReader({
+    root: d.root ?? "", session: model.session, model: "claude-sonnet-5-6",
+    limits: { maxTurns: 4, maxSeconds: 120, maxCostMicros: 150_000 } },
+  newStats()));
   const finishing = buildEngines(config, parts, d.finishing);
   parts.on("brand-kit", "built by code from a signed identity");
   const alerts = { book: kvBook(pgKeyValue(db, "alerts", d.time.iso)),
