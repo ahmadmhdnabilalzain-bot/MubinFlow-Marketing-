@@ -55,3 +55,7 @@ test('writing one page keeps the other filed pages', async () => {
   assert.deepEqual(JSON.parse(fs.readFileSync(file, 'utf8')).pages,
     [{ name: 'A', n: 1 }, { name: 'B', n: 2 }]);
 });
+
+test('the task stays one line, as the gateway takes it', () => {
+  assert.doesNotMatch(productTask(f, 'A'), /[\n\r]/);
+});

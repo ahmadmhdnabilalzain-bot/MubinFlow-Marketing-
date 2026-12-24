@@ -2002,6 +2002,39 @@
       "specification"
     ]
   },
+  "productFacts": {
+    "MubinFlow - Marketing": {
+      "say": [
+        {
+          "fact": "You talk to an account manager agent, in the app, in English or Arabic.",
+          "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
+        },
+        {
+          "fact": "The month's posts and films are made, shown to you and approved in the app, one touch to approve or a comment to say no.",
+          "file": "apps/web/src/messages/en.json:390"
+        },
+        {
+          "fact": "Nothing is posted that you have not approved.",
+          "file": "apps/web/src/messages/en.json:671; packages/piece-post/src/post.ts:14"
+        },
+        {
+          "fact": "Each version you were shown and each approval stays on your record.",
+          "file": "apps/web/src/messages/en.json (me.waiting.version, me.job.approve.done)"
+        },
+        {
+          "fact": "It does social posts, ads, the website, search (SEO and GEO), and logo and identity.",
+          "file": "apps/web/src/messages/en.json (services); signed brief v11"
+        }
+      ],
+      "never": [
+        "cost",
+        "costs",
+        "price",
+        "prices",
+        "AED"
+      ]
+    }
+  },
   "conceptNotes": [
     {
       "by": "lead",

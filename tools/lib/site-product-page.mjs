@@ -70,9 +70,9 @@ function trueTask(f, name) {
   if (!own) return '';
   const never = list(own.never);
   return ` True of this product today, and what sets it apart; say it `
-    + `plainly, each point once:\n${list(own.say)
-      .map((x) => `- ${x.fact}`).join('\n')}${never.length
-      ? `\nNever write: ${never.join(', ')}.` : ''}`;
+    + `plainly, each point once: ${list(own.say).map((x) => x.fact)
+      .join(' ')}${never.length
+      ? ` Never write: ${never.join(', ')}.` : ''}`;
 }
 
 /** What a stranger must learn from a product's own page. */
