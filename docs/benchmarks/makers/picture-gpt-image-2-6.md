@@ -6,6 +6,10 @@ guide (/guides/image-prompting.md), the two model pages
 (/models/gpt-image-2.6-sunburst and -flare) and the pricing page. A fact
 the pages do not state is marked "not found". Nothing was generated.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+GPT Image is not one of ours.
+
 ## Models and endpoints
 
 - Two models: `gpt-image-2.6-sunburst` (detailed work, edit accuracy)

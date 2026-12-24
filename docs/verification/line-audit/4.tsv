@@ -25,3 +25,16 @@ docs/benchmarks/logo-identity/05-format-capability.md	105	34cd3f0a4a4c	0ca6c9a2f
 docs/benchmarks/logo-identity/06-uae-trade-mark.md	74	e1babd54dd57	-	0	Hand the client a before-you-register note, never claim registrability
 docs/benchmarks/logo-identity/README.md	104	6a5fe8947668	d4895c562114	3	Navigate the logo study and its top ten build needs
 docs/benchmarks/logo-identity/sources.md	36	a1de7d8db72c	-	0	Trace the logo study source ids to their pages
+docs/benchmarks/makers/fal-gaps.md	568	7134ba6a42c9	adc9ab0e2ee4	2	Compare fal and direct prices per maker for gaps
+docs/benchmarks/makers/finish-background.md	79	76eed22bea08	-	0	Choose a cut-out route after testing hair, glass and jewellery
+docs/benchmarks/makers/finish-eleven.md	122	39b42243a943	51b2fe2b1e3a	1	Price and limit ElevenLabs dubbing, voice change and isolation
+docs/benchmarks/makers/finish-sync.md	163	ee57999e551b	c986805a6e09	2	Read Sync lip-sync fields, never run on finished clips
+docs/benchmarks/makers/finish-upscale.md	94	2c387608ad37	6ee4b463b421	1	Record upscaler and frame-rate fields; no generation upscale
+docs/benchmarks/makers/google-current-gaps.md	66	7cd47c8bd929	461ae2808d81	1	See what Google adapters lacked and that Veo closed
+docs/benchmarks/makers/picture-flux-3-1.md	32	0577bd0684b7	-	0	Write Flux 3.1 briefs and pick size and price
+docs/benchmarks/makers/picture-gpt-image-2-6.md	113	0c190aff8302	13033b9c17ea	1	Record GPT Image request fields, not a model we use
+docs/benchmarks/makers/picture-index.md	45	2050368b872c	b9abfebd3291	3	Compare picture makers; lay lettering by code, not models
+docs/benchmarks/makers/picture-muse-image-2.md	31	6cb52f4433e4	-	0	Write Muse Image 2 briefs in physical, photographic terms
+docs/benchmarks/makers/picture-nano-banana-3.md	97	aa95f858281e	de0a0c50a2f2	1	Read Nano Banana 3 call fields, references, masks, prices
+docs/benchmarks/makers/picture-seedream-5-5.md	94	3376875e65a1	9905761db7f1	1	Record Seedream fields; a maker we do not use
+docs/benchmarks/makers/picture-soul.md	50	458631327a0b	f600a01ff450	1	Record Soul catalogue fields; never used for our work

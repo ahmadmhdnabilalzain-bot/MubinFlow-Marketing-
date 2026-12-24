@@ -5,6 +5,9 @@ Read on 2026-12-11 from Google's Gemini API pages: the model page
 generation guide (/docs/image-generation) and the pricing page. A fact
 the pages do not state is marked "not found". Nothing was generated.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+
 ## Model and call
 
 - Model code `gemini-nano-banana-3`, stable, latest update December

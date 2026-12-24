@@ -7,6 +7,10 @@ pages do not state is "not found". The full list of options inside
 `options` and `dubParams.targetLang` sits behind collapsed parts of the
 reference page and was not read; the rows below say so.
 
+Record only. We run no lip-sync tool on a finished clip: speech is made in
+the shot by Muse Video 2 or Happy Wan with a recorded voice, or stays off
+screen.
+
 ## What it does
 
 - Takes a video (or, on sync-3 only, one still face) plus audio or
@@ -40,7 +44,6 @@ reference page and was not read; the rows below say so.
   of letters, digits and `. _ ~ -`): a retry with the same key and
   payload returns the first job; kept 7 days; a retry after FAILED or
   REJECTED starts a new job. This is the safe-retry tool.
-  REJECTED starts a new job.
 - `input` (required, at most 102): one video or image plus one audio
   or text input; each by `url` or `assetId`. Image is sync-3 only (JPEG,
   PNG, WebP). Text input means built-in speech (a voice and `script`).

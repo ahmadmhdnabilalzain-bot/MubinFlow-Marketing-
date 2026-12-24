@@ -64,3 +64,24 @@ Files: `docs/benchmarks/higgsfield/samples-pictures.md`, `-5`, `-6`, `-7`,
   open. Now: marked as studied; Illustrator dropped from owner decisions.
 - `README.md`. Was: two routes, AI note, missing formats read as current. Now:
   "superseded in part" note, five routes, no AI file.
+
+## `docs/benchmarks/makers/` (first part)
+
+- `fal-gaps.md`, top. Was: route verdicts read as our routes. Now: a
+  "record only" note with the allowed models.
+- `fal-gaps.md`, "What to know". Was: add hidden names, then add the Happy
+  Wan rows. Now: both are done; the two unadded rows are named.
+- `finish-sync.md`. Was: lip-sync job design with no word that we do not run
+  it. Now: "record only" note. Also a repeated sentence removed.
+- `finish-upscale.md`. Was: upscaler choice "which route, for what". Now:
+  "record only" note.
+- `finish-eleven.md`, "For our system". Was: lip-sync after a dub as a Sync
+  job. Now: no lip-sync on the finished film.
+- `google-current-gaps.md`. Was: names adapters that are not in the package;
+  Veo and upscale read as open. Now: "record only" note.
+- `picture-index.md`. Was: render Arabic in layout "until our tests pass";
+  cheapest pack shot is Seedream; take the cheaper maker route. Now: no words
+  generated in a picture; Nano Banana 3 for the pack shot; route line gone.
+- `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`,
+  `picture-seedream-5-5.md`, `picture-soul.md`. Was: nothing said which
+  models and steps are ours. Now: "record only" note.
