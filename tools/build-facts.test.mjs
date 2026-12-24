@@ -32,7 +32,7 @@ test('only a spending class carries the amount line', () => {
 test('review lines name maker, signer and the signer\'s manager', () => {
   const arts = [{ id: 'doc', producer: 'a', reviewers: ['b'], signOff: 'b' }];
   assert.match(text(reviewLines('b', arts, ORG)),
-    /`doc` \(you sign\): maker `a`; signer `b`; signer's manager `boss`/);
+    /you are the signer, under `boss`\. +- `doc` \(you sign\): maker `a`/);
   assert.match(text(reviewLines('a', arts, ORG)), /You review or sign none/);
 });
 

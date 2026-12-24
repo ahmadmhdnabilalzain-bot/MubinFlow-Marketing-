@@ -970,28 +970,20 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `assessment-website` (you sign): maker `web-developer`; signer
-  `operations-manager`; signer's manager `managing-director`
+Where you sign, you are the signer, under `managing-director`.
+
+- `assessment-website` (you sign): maker `web-developer`
 - `cost-model` (you review): maker `costing-analyst`; signer
   `managing-director`; signer's manager none
-- `project-plan` (you sign): maker `project-manager`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `landing-page-build` (you sign): maker `web-developer`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `qa-report` (you sign): maker `web-developer`; signer `operations-manager`;
-  signer's manager `managing-director`
-- `website-brief` (you sign): maker `account-manager`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `concept-preview` (you sign): maker `generation-specialist`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `council-record` (you sign): maker `creative-director`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `website-motion-choice` (you sign): maker `account-manager`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `website-build` (you sign): maker `web-developer`; signer
-  `operations-manager`; signer's manager `managing-director`
-- `website-launch` (you sign): maker `project-manager`; signer
-  `operations-manager`; signer's manager `managing-director`
+- `project-plan` (you sign): maker `project-manager`
+- `landing-page-build` (you sign): maker `web-developer`
+- `qa-report` (you sign): maker `web-developer`
+- `website-brief` (you sign): maker `account-manager`
+- `concept-preview` (you sign): maker `generation-specialist`
+- `council-record` (you sign): maker `creative-director`
+- `website-motion-choice` (you sign): maker `account-manager`
+- `website-build` (you sign): maker `web-developer`
+- `website-launch` (you sign): maker `project-manager`
 - `service-plan` (you review): maker `project-manager`; signer
   `account-manager`; signer's manager `managing-director`
 
