@@ -1,40 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { add, faults, readRows, servedFiles, status }
   from './lib/clean-pool-entry.mjs';
-
-const PAGE = 'clean-pool/websites/light.md';
-const CASE = 'clean-pool/websites/cases/zentry.md';
-const W = 'session_writer';
-const R = 'session_reader';
-const quiet = () => [];
-
-function put(root, rel, text) {
-  const file = path.join(root, rel);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, text);
-}
-
-function pool() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'entry-'));
-  put(root, PAGE, '# Light\nSoft light.\n');
-  put(root, 'docs/run.md', 'the run of light\n');
-  put(root, 'docs/out.md', 'the job used light and zentry\n');
-  return root;
-}
-
-const full = { writer: W, tried: 'docs/run.md', used: 'docs/out.md',
-  looker: 'lead', read: R, mended: 'nothing' };
-const enter = (root, rel = PAGE, more = {}) =>
-  add(root, [rel], { ...full, ...more });
-const check = (root, more = {}) =>
-  faults(root, { finder: quiet, ...more }).join('\n');
-const rows = (root) => readRows(root);
-const save = (root, list) => put(root, 'clean-pool/entries.json',
-  JSON.stringify({ rows: list }));
+import { CASE, check, enter, file, PAGE, pool, put, R, rows, save, W }
+  from './lib/clean-pool-testkit.mjs';
 
 test('a full row passes and the file is served', () => {
   const root = pool();
@@ -76,10 +47,10 @@ test('a proof that is missing, empty or in the pool fails', () => {
   fs.rmSync(path.join(root, 'docs/out.md'));
   assert.match(check(root), /used proof cannot be opened/);
   const list = rows(root);
-  list[0].tried = PAGE;
+  list[0].tried.out = PAGE;
   save(root, list);
   assert.match(check(root), /tried proof is inside the pool/);
-  list[0].tried = '../x.md';
+  list[0].tried.out = '../x.md';
   save(root, list);
   assert.match(check(root), /tried proof is outside the repository/);
 });
@@ -109,7 +80,7 @@ test('the reader may not be a writer', () => {
 });
 test('a used proof must name the file, and say who looked', () => {
   const root = pool();
-  put(root, 'docs/other.md', 'made something else\n');
+  file(root, 'docs/other.md', 'made something else\n');
   assert.throws(() => enter(root, PAGE, { used: 'docs/other.md' }),
     /does not name light/);
   assert.throws(() => enter(root, PAGE, { looker: '' }), /who looked/);
@@ -129,11 +100,11 @@ test('a changed file is not renewed with the old proof', () => {
   put(root, PAGE, '# Light\nHard light.\n');
   assert.throws(() => add(root, [PAGE], {}), /writer/);
   assert.throws(() => enter(root), /tried proof is for older/);
-  put(root, 'docs/run.md', 'a new run of light\n');
+  file(root, 'docs/run.md', 'a new run of light\n');
   assert.throws(() => enter(root), /used proof is for older/);
   add(root, [PAGE], { writer: W });
-  assert.equal(rows(root)[0].tried, '');
-  put(root, 'docs/run.md', 'the run of light\n');
+  assert.equal(rows(root)[0].tried, null);
+  file(root, 'docs/run.md', 'the run of light\n');
   assert.throws(() => enter(root), /tried proof is for older/);
 });
 test('add carries a row to a new path when content is unchanged', () => {
@@ -205,5 +176,6 @@ test('status counts tried, used, read and served', () => {
   add(root, [CASE], { writer: W, read: R });
   enter(root);
   assert.deepEqual(status(root),
-    { files: 2, rows: 2, tried: 1, used: 1, read: 2, served: 1 });
+    { files: 2, rows: 2, tried: 1, used: 1, read: 2, served: 1,
+      servedDraft: 2 });
 });

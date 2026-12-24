@@ -47,7 +47,21 @@ a second reader) on the copy: `servedFiles()` returned that one path.
 
 `check --draft`: 0.06 s.
 
+## The lead's rulings, same day
+
+- A proof now carries its session and commit, read from git by `add` and
+  asked of git again by every check. On the real pool all 7 tried proofs
+  hold. Refused in tests: another session, an unknown commit, a commit the
+  file does not stand in, a proof rewritten since, an uncommitted proof.
+- `loadSheets` passes the same gate. Live on the real pool: rivian (lane b,
+  not read) was refused as not admitted; zentry passed the gate and stopped
+  at the next step, no sheet store being configured here.
+- Draft mode serves tried files and read cases: `status` gives served 0,
+  servedDraft 43.
+
 ## Tests
 
-`node --test tools/clean-pool-entry.test.mjs`: 19 pass. Each refusal was
-removed from the code in turn (19 removals); a test failed every time.
+`node --import tsx --test tools/clean-pool*.test.mjs
+tools/review-clean-pool-tools.test.mjs tools/video-paths.test.mjs`: 96
+pass. Of the first build's refusals, each was removed from the code in turn
+(19 removals) and a test failed every time.

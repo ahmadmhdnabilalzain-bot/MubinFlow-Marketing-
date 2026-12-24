@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { add, servedFiles } from './lib/clean-pool-entry.mjs';
+import { CASE, check, enter, git, PAGE, pool, put, R, rows, save, W }
+  from './lib/clean-pool-testkit.mjs';
+
+test('draft serves a tried file or a read case, nothing less', () => {
+  const root = pool();
+  put(root, CASE, '# Zentry\n');
+  put(root, 'clean-pool/websites/bare.md', '# Bare\n');
+  put(root, 'clean-pool/websites/seen.md', '# Seen\n');
+  add(root, [PAGE], { writer: W, tried: 'docs/run.md' });
+  add(root, [CASE, 'clean-pool/websites/seen.md'], { writer: W, read: R });
+  add(root, ['clean-pool/websites/bare.md'], { writer: W });
+  assert.deepEqual([...servedFiles(root, { draft: true })], [CASE, PAGE]);
+  assert.equal(servedFiles(root).size, 0);
+});
+test('add names the session and the commit of each proof', () => {
+  const root = pool();
+  enter(root);
+  const [{ tried, used }] = rows(root);
+  assert.equal(tried.session, 'session_runner');
+  assert.match(used.commit, /^[0-9a-f]{40}$/);
+});
+test('a proof must be committed, by a session git can name', () => {
+  const root = pool();
+  put(root, 'docs/new.md', 'a run nobody committed\n');
+  assert.throws(() => enter(root, PAGE, { tried: 'docs/new.md' }),
+    /tried proof names no commit/);
+  git(root, 'add', 'docs/new.md');
+  git(root, 'commit', '-qm', 'no trailer');
+  assert.throws(() => enter(root, PAGE, { tried: 'docs/new.md' }),
+    /tried proof names no session/);
+});
+test('a made-up session or commit is refused', () => {
+  const root = pool();
+  enter(root);
+  const [row] = rows(root);
+  const forged = (more) => {
+    save(root, [{ ...row, tried: { ...row.tried, ...more } }]);
+    assert.equal(servedFiles(root).size, 0);
+    return check(root);
+  };
+  assert.match(forged({ session: 'session_other' }), /was not made by/);
+  assert.match(forged({ commit: '0'.repeat(40) }), /not in this history/);
+  assert.match(forged({ commit: git(root, 'rev-parse', 'HEAD~1'),
+    out: 'docs/out.md' }), /does not stand in/);
+});
+test('a proof rewritten since its commit is refused', () => {
+  const root = pool();
+  enter(root);
+  put(root, 'docs/run.md', 'the run of light, improved\n');
+  assert.match(check(root), /does not stand in the commit/);
+});
+test('outside a repository the check stops loudly', () => {
+  const root = pool();
+  enter(root);
+  fs.rmSync(path.join(root, '.git'), { recursive: true });
+  assert.throws(() => servedFiles(root), /git/);
+});
