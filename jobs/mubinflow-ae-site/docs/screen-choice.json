@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-24T12:06:27.479Z",
+  "at": "2026-12-24T12:10:41.101Z",
   "products": [
     {
       "product": "MubinFlow - Insurance Brokers",
@@ -51,24 +51,45 @@
     },
     {
       "product": "MubinFlow - Marketing",
-      "views": [],
+      "views": [
+        "marketing-month",
+        "marketing-ideas",
+        "marketing-results"
+      ],
       "rounds": [
         {
-          "views": [],
-          "why": "Shown in this order, the three views tell a stranger what the system does: it plans and makes a month of posts, designs the website, and tracks the results. marketing-month leads because it says the most alone: a filled four-week calendar above finished Instagram and Facebook posts, each with a picture, English and Arabic captions, a date and time, and an Approved mark. marketing-ideas shows all five website directions for the same tea house, whole and uncropped, under 'Choose your direction', so the client's choice is clear. marketing-results shows two complete target cards, reach and profile visits, each with a figure, a chart and the line 'A target, not a promise'. Its figures are sample data: keep that line in frame and never lift a figure out as a client result. Left out: marketing-concepts is a cropped version of marketing-ideas, with only three of the five ideas whole. marketing-approvals and marketing-content-calendar show two posts each, mostly empty comment boxes, and repeat what the month view shows better. marketing-dashboard is mainly navigation, with counts of 0 and 0 / 6, and could belong to any software. marketing-order-timeline is cut off at the site preview, and its 'Live' step could be read as a readiness mark. Crop marketing-month at the end of a row of posts so no card is cut, and on a phone show one view at a time, large enough to read.",
-          "verdict": "wrong",
-          "says": "",
-          "reason": "no screen on file was chosen"
-        },
-        {
-          "views": [],
-          "why": "Shown in this order, the three views tell a stranger what the system does: it plans and makes a company's marketing, the client chooses and approves it, and the results are tracked. 1) marketing-month.webp leads because it explains the most alone: a four-week calendar marked by channel, then finished Instagram and Facebook posts with real pictures, English and Arabic captions, dates, times and an Approved mark. 2) marketing-ideas.webp shows all five website designs for the same tea house under 'Choose your direction', so the system is seen to make websites as well as posts, and the client is seen to choose. It is whole, while marketing-concepts.png cuts off the second row. 3) marketing-results.png shows reach and profile visits against the targets the client chose, with both charts whole and the line 'A target, not a promise' in view. Keep that line readable and never lift the figures out as a claim, because they are sample data. Not chosen: marketing-dashboard.png and marketing-order-timeline.png show menus and order steps with no marketing work, and both are cut at the foot. marketing-approvals.png and marketing-content-calendar.png show only two posts each, with large empty comment boxes, and repeat what the month view says better. Placement: marketing-month.webp is a tall portrait, so show it whole in a tall frame or let it travel from the calendar down to the posts. Do not crop it to a landscape strip.",
-          "verdict": "wrong",
-          "says": "",
-          "reason": "no screen on file was chosen"
+          "views": [
+            "marketing-month",
+            "marketing-ideas",
+            "marketing-results"
+          ],
+          "answer": "{\"views\":[\"marketing-month.webp\",\"marketing-ideas.webp\",\"marketing-results.png\"],\"why\":\"Shown in this order, the three views let a stranger say: it plans and makes my marketing, designs my website, and shows me how it is doing. marketing-month leads because it explains the system on its own: a full four-week calendar with Instagram and Facebook days marked, then four finished posts, each with its picture, English and Arabic captions, date, time and an Approved mark. marketing-ideas is whole and shows a second kind of work: five website directions for the same tea house under 'Choose your direction', so the product reads as more than a post scheduler. marketing-results is whole and closes the story: reach and profile visits charted against the targets the client chose, with 'A target, not a promise' on screen. Keep that line legible and present the figures as example data, never as a client result. Not chosen: marketing-approvals and marketing-content-calendar show the same post cards as the month view without the calendar, and the content calendar is cut at top and bottom; marketing-concepts is a cropped version of marketing-ideas; marketing-dashboard is mostly menu tiles, with a zero count and 0 / 6 set-up steps, and is cut at the foot; marketing-order-timeline shows order progress, not marketing work, and its site preview is cut off.\"}",
+          "why": "Shown in this order, the three views let a stranger say: it plans and makes my marketing, designs my website, and shows me how it is doing. marketing-month leads because it explains the system on its own: a full four-week calendar with Instagram and Facebook days marked, then four finished posts, each with its picture, English and Arabic captions, date, time and an Approved mark. marketing-ideas is whole and shows a second kind of work: five website directions for the same tea house under 'Choose your direction', so the product reads as more than a post scheduler. marketing-results is whole and closes the story: reach and profile visits charted against the targets the client chose, with 'A target, not a promise' on screen. Keep that line legible and present the figures as example data, never as a client result. Not chosen: marketing-approvals and marketing-content-calendar show the same post cards as the month view without the calendar, and the content calendar is cut at top and bottom; marketing-concepts is a cropped version of marketing-ideas; marketing-dashboard is mostly menu tiles, with a zero count and 0 / 6 set-up steps, and is cut at the foot; marketing-order-timeline shows order progress, not marketing work, and its site preview is cut off.",
+          "says": "It is a marketing service that a business uses to see, choose and follow the work done to promote it; the example here is a tea house in Dubai. It lays out a calendar of Instagram and Facebook posts with pictures, English and Arabic captions, dates and times, each marked Approved and also shared as a story. It offers five website design directions to choose from. It tracks chosen targets, such as Instagram reach and profile visits, against an expected path, and says these are targets, not promises. It is for business owners who want their social media and website handled and want to see what is going out and how it is doing, without needing to be marketers themselves.",
+          "verdict": "right",
+          "reason": "The stranger got the core: a marketing service where a business sees, chooses and approves the work done to promote it, and follows how it is doing. That matches the brief: the client approves every piece of work and starts in the client app. The details given (post calendar, English and Arabic captions, approval marks, website design directions, targets that are not promises) are concrete, not vague. The one gap is scope. The reading stops at social media and website, while the brief says MubinFlow - Marketing covers everything a company's marketing needs. Nothing about logo and brand, search or paid ads came through. The screens shown should carry that breadth if the page is meant to say it. The stranger's 'tea house in Dubai' is an example on the screens and must not be read as a real client."
         }
       ],
-      "files": []
+      "files": [
+        {
+          "id": "marketing-month",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+          "sha256": "5de804c8979c96bf4ddc756dca8957a99d0af51bdfe9e9c1d2215bedd88b6fe2"
+        },
+        {
+          "id": "marketing-ideas",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+          "sha256": "d5b735c54b7ec1befb6e11affcfcc94efa362e59470377279655abfd378eb6f0"
+        },
+        {
+          "id": "marketing-results",
+          "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png",
+          "narrow": "docs/briefs/site-v3-client/screens/marketing/marketing-results-phone.png",
+          "sha256": "99f9ce9cacf8ffaaf945f098769574f9d18eb9f6bab686b7f87d3eebe550df92"
+        }
+      ]
     },
     {
       "product": "MubinFlow - Projects",

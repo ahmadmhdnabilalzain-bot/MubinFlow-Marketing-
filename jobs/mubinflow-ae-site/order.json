@@ -1359,6 +1359,24 @@
       "product": "MubinFlow - Projects",
       "file": "docs/briefs/site-v3-client/screens/projects/projects-signature.png",
       "demo": true
+    },
+    {
+      "id": "view-claim-broker",
+      "product": "MubinFlow - Insurance Brokers",
+      "file": "docs/briefs/site-v3-client/screens/insurance-brokers/view-claim-broker.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-month",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-month.webp",
+      "demo": true
+    },
+    {
+      "id": "marketing-ideas",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-ideas.webp",
+      "demo": true
     }
   ],
   "legalTexts": {
@@ -1839,5 +1857,23 @@
         "picture": "sha256:5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695"
       }
     ]
-  }
+  },
+  "conceptNotes": [
+    {
+      "by": "lead",
+      "ledger": [
+        "5bs",
+        "5bt"
+      ],
+      "screenIds": [
+        "broker-home",
+        "broker-quotes",
+        "marketing-month",
+        "marketing-ideas",
+        "projects-project-home",
+        "projects-review"
+      ],
+      "text": "Screens: those chosen on record, from which a stranger says what each product does; a panel may show two views in turn, each whole or nearly whole. Motion: say what the visitor can do and what moves at rest, on hover, on press, on scroll, on a phone, with reduced motion and by keyboard. Pressing a panel walks in through its screen to that product's page, with a way back; the card's scroll that turns the leaves stays as the second way in. Depth: live 3D with the light baked in advance, and a lighter version for weak phones."
+    }
+  ]
 }

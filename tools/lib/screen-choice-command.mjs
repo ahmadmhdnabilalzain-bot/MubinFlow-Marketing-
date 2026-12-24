@@ -88,12 +88,14 @@ export async function screenChoiceCommand(orderFile, opts, io) {
       + `worst ${products.length * 6}`);
     return undefined;
   }
-  const ask = askOn(order, opts['job-number']);
+  const ask = io.ask ?? askOn(order, opts['job-number']);
   // a choice that stands, on unchanged files, is not bought again
   const had = (choiceOf(orderFile)?.products ?? []).filter((r) => r.files
     ?.length && r.files.every((f) => fs.existsSync(f.file)
     && sha(f.file) === f.sha256));
   const out = { at: new Date().toISOString(), products: [] };
+  const save = (rows) => fs.writeFileSync(recordFile(orderFile),
+    `${JSON.stringify({ ...out, products: rows }, null, 2)}\n`);
   // one product at a time: the next reads what the first cached
   for (const p of products) {
     const kept = had.find((r) => r.product === p.name);
@@ -105,9 +107,10 @@ export async function screenChoiceCommand(orderFile, opts, io) {
       .map((s) => ({ id: s.id, file: rel(s.file), narrow: rel(s.narrow),
         sha256: sha(s.file) }));
     out.products.push({ ...got, files });
-    fs.writeFileSync(recordFile(orderFile),
-      `${JSON.stringify(out, null, 2)}\n`);
+    save([...out.products, ...had.filter((r) => !out.products
+      .some((o) => o.product === r.product))]);
     console.log(`  ${p.name}: ${got.views.join(', ') || 'HELD'}`);
   }
+  save(out.products);
   if (out.products.some((r) => !r.views.length)) process.exitCode = 1;
 }

@@ -129,7 +129,8 @@ export function cardRefs(card, order, opts = {}) {
     opts));
   const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
   // the screens chosen on record come first (screen-choice)
-  const chosen = opts.choice?.products.flatMap((r) => r.files);
+  // one view a product in a still picture: the first chosen
+  const chosen = opts.choice?.products.map((r) => r.files[0]);
   const ids = chosen ? chosen.map((f) => f.id)
     : ownMarks(order) && named.length > 0
       ? withFamily(named, order, opts) : named;

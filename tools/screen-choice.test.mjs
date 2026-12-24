@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
-import { gateProblems, screensOfProduct }
+import { gateProblems, screenChoiceCommand, screensOfProduct }
   from './lib/screen-choice-command.mjs';
 
 const product = { name: 'MubinFlow - Projects', does: 'runs building work',
@@ -82,4 +82,31 @@ test('a screen named by its file is that screen, answer kept', async () => {
       : JSON.stringify({ says: 's', verdict: 'right' }) }) });
   assert.deepEqual(got.views, ['home']);
   assert.equal(got.rounds[0].answer, text);
+});
+
+test('a rerun keeps every standing choice in the filed record', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'choice-'));
+  const put = (f, v) => fs.writeFileSync(path.join(dir, f),
+    typeof v === 'string' ? v : JSON.stringify(v));
+  for (const d of ['docs', 'a', 'b']) fs.mkdirSync(path.join(dir, d));
+  put('a/x.png', 'x');
+  put('b/y.png', 'y');
+  put('brief.json', { body: { offerAndSalesProcess: { heroStock: [
+    { product: 'M - A', inStock: true }, { product: 'M - B',
+      inStock: true }] } } });
+  const order = { records: [{ artifact: 'client-brief',
+    files: [path.join(dir, 'brief.json')] }] };
+  const run = () => screenChoiceCommand(path.join(dir, 'order.json'),
+    { 'screens-dir': dir, paid: true, 'job-number': 'J' },
+    { read: () => order, ask: async (q) => ({ text: JSON.stringify({
+      views: [q.files[0]?.name], says: 's', verdict: 'right' }) }) });
+  await run();
+  const file = path.join(dir, 'docs', 'screen-choice.json');
+  const first = JSON.parse(fs.readFileSync(file, 'utf8'));
+  // the first product is asked again, the last one stands
+  put('a/x.png', 'changed');
+  await run();
+  const names = JSON.parse(fs.readFileSync(file, 'utf8')).products
+    .map((p) => p.product);
+  assert.deepEqual(names, first.products.map((p) => p.product));
 });
