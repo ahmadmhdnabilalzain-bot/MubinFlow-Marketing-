@@ -8,6 +8,8 @@ import { Knowledge, KnowledgeRefusal } from "./knowledge";
 import { PackAccess, PackRefusal } from "./packs";
 import { compactSchema } from "./schema-compact";
 import { asData } from "./prompt";
+import { CleanRefusal, refuseOld }
+  from "../../../tools/lib/clean-door.mjs";
 import { scrub, scrubText } from "./scrub";
 import type { RunEvent, SessionTool, ToolReply } from "./types";
 
@@ -111,6 +113,10 @@ async function local(d: Deps, name: string, input: unknown):
     : undefined;
   const n = (k: string) => typeof i[k] === "number" ? i[k] as number
     : undefined;
+  // a clean step reads its own role file and no page of the old pool
+  if (!(name === "read" && s("path")?.startsWith("my-role/"))) {
+    refuseOld(`${name} ${s("path") ?? s("query") ?? s("pattern") ?? ""}`);
+  }
   if (name === "read") {
     const p = s("path");
     if (!p) throw new PackRefusal("read needs a path");
@@ -163,7 +169,7 @@ export function makeDispatch(d: Deps) {
       return { text: asData(name, text), images: [] };
     } catch (e) {
       const msg = e instanceof PackRefusal || e instanceof KnowledgeRefusal
-        ? e.message : "the read failed";
+        || e instanceof CleanRefusal ? e.message : "the read failed";
       done(msg, false, { refusal: msg });
       return { text: asData(name, msg), images: [] };
     }

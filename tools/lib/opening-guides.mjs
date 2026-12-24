@@ -25,7 +25,8 @@ const short = (need, guides) => {
 /** Why a site call may not be paid for, or null. `guides`: the pool
  * record's guide list of the call. */
 export function openingProblem(step, guides) {
-  if (!onSite(step)) return null;
+  // a clean step opens the clean pool instead (clean-door.mjs)
+  if (!onSite(step) || guides?.clean) return null;
   const lack = short(SITE_GUIDE, guides);
   return lack.length ? `${step}: the call carries no guide list with `
     + lack.join(', ') : null;
@@ -35,7 +36,8 @@ export function openingProblem(step, guides) {
 export function openingPlanProblem(step, model, planId, lines) {
   if (!onSite(step)) return null;
   const plan = lines.find((l) => l.callId === planId && l.outcome === 'ok');
-  const need = [...SITE_GUIDE, ...(/nano.?banana/i.test(model) ? [NANO]
+  const need = [...(plan?.pool?.guides?.clean ? [] : SITE_GUIDE),
+    ...(/nano.?banana/i.test(model) ? [NANO]
     : [])];
   const lack = short(need, plan?.pool?.guides);
   return lack.length ? `${step}: its plan call ${planId} did not open `

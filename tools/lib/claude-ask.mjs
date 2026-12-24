@@ -140,10 +140,14 @@ export async function claudeAsk({ model, system = "", task, files = [],
     : undefined;
   const own = ruleRead ?? makerWrite;
   const systemOf = (k) => {
+    // a clean step: what the caller pasted from old pages is cut
+    if (k.cut) return k.cut(withKnowledge(system, k,
+      guidesText(guides, k)));
     if (!own) return withKnowledge(system, k, guidesText(guides, k));
     return k.prefix ? `${k.prefix}\n${system}` : system;
   };
-  const passages = (k) => (own ? task : withPassages(task, k));
+  const passages = (k) => (k.cut ? k.cut(task)
+    : own ? task : withPassages(task, k));
   // a run of several pages reads one text for its actions, so each of
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
@@ -155,14 +159,15 @@ ${acted}`,
     askStep: step, ruleRead, makerWrite,
     estimateUsd: (k) => { const full = systemOf(k);
       return estimateSeatUsd(alias, full, passages(k),
-        files.length, warmth(k, full, model)); },
+        files.length + (k.images?.length ?? 0), warmth(k, full, model)); },
     expectTokensIn: (k) => estimateSeatTokens(systemOf(k),
-      passages(k), files.length) }, async (k) => {
+      passages(k), files.length + (k.images?.length ?? 0)) },
+  async (k) => {
     const full = systemOf(k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged
-    const content = contentOf(passages(k), files,
-      notesRoot);
+    const content = contentOf(passages(k),
+      [...files, ...(k.images ?? [])], notesRoot);
     const j = await leadCache([k.prefix, full], model, (started) =>
       run(model, full, content, started));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);

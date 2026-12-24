@@ -1,0 +1,43 @@
+// A planted clean pool for the tests: four short pages, three cases and
+// their sheets as small files with the right sha256. Nothing is paid.
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+export const SITES = ["alpha", "bravo", "charlie"];
+
+const put = (root, f, text) => {
+  const p = path.join(root, f);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, text);
+};
+
+export function plantPool() {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "clean-pool-"));
+  const base = "clean-pool/websites";
+  for (const d of ["rules", "blacklist", "standard", "finder"]) {
+    put(root, `${base}/${d}.md`, `# ${d}\nPlanted ${d} page.\n`);
+  }
+  const index = {};
+  for (const site of SITES) {
+    put(root, `${base}/cases/${site}.md`, `# ${site}\n## 1. What it is\n`);
+    index[site] = { sheets: ["1-visit", "2-motion", "3-phone"].map((n) => {
+      const file = `${site}-${n}.webp`;
+      const bytes = `sheet ${file}`;
+      put(root, `${base}/pictures/${site}/${file}`, bytes);
+      return { file, stored: file, bytes: bytes.length,
+        sha256: createHash("sha256").update(bytes).digest("hex") };
+    }) };
+  }
+  put(root, `${base}/pictures.json`, JSON.stringify(index));
+  return root;
+}
+
+export const choice = {
+  cases: SITES.map((site) => ({ site, why: `${site} fits this need` })),
+  otherTrade: "bravo",
+};
+
+export const TAKEN = "<taken>\nalpha | part 4 | the order of the arrival\n"
+  + "</taken>";

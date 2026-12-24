@@ -25,6 +25,8 @@ import { baseOf } from "./action-steps.mjs";
 import { forCall, judging, actionContext } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, messageOf, stableOf, systemWith }
   from "./prompt-cache.mjs";
+import { CleanRefusal, cleanPrefix, cutOld, familyOf, POOL }
+  from "./clean-door.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const REPO = path.join(HERE, "..", "..");
@@ -257,6 +259,9 @@ export function assemble(role, root = REPO, opts = {}) {
     sha256: packHash(root, id).slice(0, 16) }));
   const services = servicesOf(opts.service ?? opts.services, root);
   const set = serviceModules(wholeSet(reg), services, root);
+  const family = familyOf(opts.step, services);
+  if (family) return cleanCall({ reg, role, agent, services, set, family,
+    opts, root });
   let files;
   try { files = ruleFiles(services, root); } catch (e) {
     if (e instanceof PoolRefusal) throw new DoorRefusal(e.message);
@@ -343,6 +348,36 @@ export function assemble(role, root = REPO, opts = {}) {
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
+
+/** A clean website step (LEDGER 5cn): the clean pool's pages and the
+ * signed brief, and nothing from the old pool: no rule or ban page, no
+ * pack, guide or passage, no pool map. The output gates stay. */
+function cleanCall({ reg, role, agent, services, set, family, opts, root }) {
+  let pages;
+  try { pages = cleanPrefix(family, undefined, root); } catch (e) {
+    if (e instanceof CleanRefusal) throw new DoorRefusal(e.message);
+    throw e;
+  }
+  const brief = opts.order ? briefFor(opts, root) : null;
+  const order = brief?.text ?? "";
+  const version = sha(pages.text).slice(0, 12);
+  const prefix = `${pages.text}\n`;
+  return { agent, packs: [], clean: family,
+    rules: { version, services, modules: [] },
+    pool: { services, segments: [{ id: POOL, sha: version }],
+      guides: { clean: true, family, opened: pages.files.map((file) =>
+        ({ file })) },
+      carried: { whole: pages.files, part: {} } },
+    prefix, tail: "", order, passages: [], passageBlock: "", guides: "",
+    gaps: [], gate: opts.gate, cut: (t) => cutOld(t, root).text,
+    text: `${prefix}${order ? `\n${order}` : ""}`,
+    ...(brief ? { brief: brief.pending ? { pending: true }
+      : { sha256: brief.sha256, version: brief.version,
+        amendments: brief.amendments } } : {}),
+    checks: (reg.uncheckedSeats ?? []).includes(role) ? []
+      : set.filter((m) => m.check && (!m.checkRoles
+        || m.checkRoles.includes(agent))).map((m) => m.check) };
+}
 
 /** The step whose row bounds a call: the flow's, else the call's own. */
 const ruleStepOf = (opts) => actionContext().ruleStep

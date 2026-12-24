@@ -93,7 +93,11 @@ export type DoorKnowledge = { agent: string; text: string;
    * system text (the system must stay byte-identical for the cache). */
   passageBlock: string;
   packs: { id: string; sha256: string }[];
-  rules: { version: string; modules: { id: string; sha256: string }[] } };
+  rules: { version: string; modules: { id: string; sha256: string }[] };
+  /** A clean website step (clean-door.mjs): its family, the cut of old
+   * pages from a caller's text, and the sheets of its opened cases. */
+  clean?: string; cut?: (text: string) => string;
+  images?: { name: string; path: string; mediaType: string }[] };
 export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;
 export function bookEnd(requestId: string, end: { ok: boolean;
   costUsd?: number; reason?: string }): boolean;

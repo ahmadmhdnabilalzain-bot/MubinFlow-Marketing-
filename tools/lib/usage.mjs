@@ -42,6 +42,8 @@ import { outsiderCall } from "./outsider-door.mjs";
 import { cardKnowledge, cardWriteCall } from "./card-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
+import { familyOf, inCleanStep } from "./clean-door.mjs";
+import { casesFor } from "./clean-cases.mjs";
 import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
@@ -646,6 +648,10 @@ export async function gatedFetch(url, init = {}) {
     ? await withGapsFilled(doorOf({ ...c,
       actionText: c.actionText ?? words }, dir), c) : null;
   refuseShort(c, k);
+  // a clean step opens cases and records what it took: that needs the
+  // command seat's gateway (gatedCommand), never a bare request
+  if (k?.clean) fail(`job ${c.job ?? "none"}: ${c.step} is a clean-pool `
+    + "step; its call goes through gatedCommand");
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
   // a call that cannot carry the pool is refused, never sent; a picture
@@ -821,6 +827,27 @@ export async function gatedReader(spec, send) {
   return JSON.stringify(readerList(a.text));
 }
 
+const JUDGE_STEP =
+  /(^|-)(judge|review|compare|select|pick|match|choice)(-|$)/;
+
+/** The cases of a clean step (clean-cases.mjs): chosen by one metered
+ * call of the same seat, then opened with their sheets. */
+async function cleanCases(spec, c, k, dir) {
+  if (!k.clean) return null;
+  const services = k.rules.services;
+  const step = c.step;
+  return casesFor({ family: k.clean, step, dir,
+    task: k.cut(spec.query ?? ""),
+    judging: c.stepKind === "review" || c.askStep === "review"
+      || JUDGE_STEP.test(step),
+    ask: async (task) => {
+      const { claudeAsk } = await import("./claude-ask.mjs");
+      return (await withUsage({ job: c.job, step: `${step}-case-choice`,
+        role: c.role, services, root: c.root, spend: c.spend },
+      () => claudeAsk({ model: spec.model, task, step: "draft" }))).text;
+    } });
+}
+
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
@@ -855,11 +882,18 @@ export async function gatedCommand(spec, run) {
   const card = spec.cardWrite ? cardWriteCall(spec) : null;
   if (spec.cardWrite && !card) fail(`job ${c.job ?? "none"}: only a card `
     + "writer's call may carry the card writer's words");
+  // a clean website step carries the clean pool: no sector bar, no card
+  // rules and no writer's own old pages (clean-door.mjs)
+  const clean = !rule && !out && Boolean(familyOf(c.step,
+    c.services ?? c.service ?? readService(dir)));
   // the sector bar (5af): refused before any spend when it is not there
-  const bar = rule || out ? null : barDoor(c);
-  const own = write && bar ? bar.into(write.k) : (rule ?? write ?? out)?.k;
+  const bar = rule || out || clean ? null : barDoor(c);
+  const own = clean ? undefined : write && bar ? bar.into(write.k)
+    : (rule ?? write ?? out)?.k;
   const packed = own ?? await doorWords(c, dir, bar);
-  const k = card ? cardKnowledge(packed) : packed;
+  const cases = await cleanCases(spec, c, packed, dir);
+  const k = cases ? cases.into(packed)
+    : card && !clean ? cardKnowledge(packed) : packed;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -873,14 +907,16 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
-  const door = card ?? (rule ?? write ?? out)?.door
+  const door = clean ? { ...recordOf(k), delivered: true }
+    : card ?? (rule ?? write ?? out)?.door
     ?? { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
   let met;
   try {
-    a = await asked(run, k);
+    a = await (k.clean ? inCleanStep(() => asked(run, k)) : asked(run, k));
+    if (cases) a = cases.take(a);
     if (bar) ({ answer: a, met } = await bar.take(a,
       () => asked(run, k), path.join(dir, "order-file")));
   } catch (err) {
@@ -894,7 +930,7 @@ export async function gatedCommand(spec, run) {
   // call's record (4zn)
   const said = stripAnswer(a) ?? a?.followed;
   const followed = shaped(said);
-  if (followed && !write && !card) door.pool = { ...door.pool,
+  if (followed && (clean || (!write && !card))) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
@@ -904,7 +940,9 @@ export async function gatedCommand(spec, run) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
   // findings are not client work, so no output rules judge them
-  if (!rule && !write && !out) await judged(dir, c, r, e, k, a, callId, order);
+  if (clean || (!rule && !write && !out)) {
+    await judged(dir, c, r, e, k, a, callId, order);
+  }
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),
     units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));

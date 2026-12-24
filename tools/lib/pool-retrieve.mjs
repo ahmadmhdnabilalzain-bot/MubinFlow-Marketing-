@@ -8,6 +8,7 @@ import path from "node:path";
 import { open, loadPool, noteFor, REPO, sha16, PoolRefusal }
   from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
+import { refuseOld } from "./clean-door.mjs";
 
 const STOP = new Set(("about above after again also been being could "
   + "does done each from have here into just make more most must need "
@@ -216,6 +217,7 @@ export function wanted(file, kind, opened, mine) {
 /** The pool's files a task of this role and step kind may be given
  * passages from, by path. { services, role, kind, opened, root }. */
 export function allowedFiles(o) {
+  refuseOld("a search of the service's pool");
   const root = o.root ?? REPO, kind = o.kind ?? "make";
   const segs = loadMap(root)?.retrieve?.[kind];
   if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);

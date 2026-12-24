@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { randomUUID } from 'node:crypto';
 import { withKnowledge, withPassages } from './model-door.mjs';
+import { cleanRequest, takenless } from './clean-cases.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { runUnits } from './prompt-cache.mjs';
 import { intakeRecordOf } from './make-text.mjs';
@@ -194,13 +195,15 @@ export function metered(inner, spec, deps, lc) {
       barJudge: barJudged(spec) },
     async (k) => {
       const said = [];
-      const end = await barless(guideless(inner), said).run({ ...r, model,
-        ...sentOf(spec, r, k) });
+      const seat = k.clean ? takenless(guideless(inner))
+        : barless(guideless(inner), said);
+      const end = await seat.run({ ...r, model, ...sentOf(spec, r, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
         requestId: randomUUID(), answer: end,
-        barSaid: said.join('\n') };
+        barSaid: said.join('\n'),
+        ...seat.marks?.() };
     });
     return got.answer;
   }) };
@@ -210,6 +213,12 @@ export function metered(inner, spec, deps, lc) {
  * nothing twice, and the sizes are printed: the system text is the part
  * that stays the same between its calls, so the cache can serve it. */
 function sentOf(spec, r, k) {
+  // a clean step: what was pasted from old pages is cut, and the sheets
+  // of the opened cases ride with the first message
+  if (k.cut) {
+    return cleanRequest(r, k, withKnowledge(r.system, k),
+      withPassages(r.first, k));
+  }
   const system = withKnowledge(r.system, k);
   const all = withPassages(r.first, k);
   if (spec.artifact !== 'website-concept' || barJudged(spec)) {
