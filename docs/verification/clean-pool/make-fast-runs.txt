@@ -17,3 +17,11 @@ Runs, 24 December, this container. Branch claude/w-make-fast.
    fast.html after scrolling: film playing, canvas drawn, +682 KB
    Screens looked at: first screen, film, 3D view all present.
 5. node --test tools/site-speed.test.mjs: 3 fail before, 3 pass after.
+6. Fresh reader (Sonnet sub-agent, only speed/, invented Dubai flower
+   shop "Bloom Creek", own nginx): made config, home page with picture and
+   film, 404 page; 200/206/404 and cache values as written, without asking.
+   Found: manifest served text/plain and uncached; no gzip behind a proxy;
+   sample paths outside img/; small files uncompressed unexplained;
+   HTTP/2, faststart, naming and 404 links not said. All mended.
+7. nginx block as printed now: nginx -t ok; manifest
+   application/manifest+json, gzip with a Via header, max-age=3600.

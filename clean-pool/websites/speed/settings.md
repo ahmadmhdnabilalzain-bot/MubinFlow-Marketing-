@@ -16,7 +16,9 @@ refuses the site without it (`tools/lib/site-optimise.mjs`,
 | Byte ranges | on | a film can start and seek | host; `curl -r` |
 | HTTP/2 | on | many files, one line | host; `curl -sI` |
 
-Never give a year to a file whose name stays when its contents change.
+Never give a year to a file whose name stays when its contents change. In
+`img/` and `fonts/` put a short hash in each name (`hero-3f9a1c.webp`); the
+build does. A file you cannot rename that way goes in `assets/`.
 
 ## What the page sends
 
@@ -41,12 +43,13 @@ Largest paint 2.5 s; first paint 1.8 s; layout shift 0.1; blocking 200 ms
 
 ## Missing page, offline, health
 
-- A missing address answers 404, not 200, with a way home.
+- A missing address answers 404, not 200, with a way home. That page is
+  shown at any depth: start its links and files with `/`.
 - No offline worker: an old copy can keep a fixed site from being seen.
 - A site of plain files needs no health page. After going live, open the
   home page and one inner page and see 200.
 
 ## Search and share data
 
-On every page: `title`, description, canonical, `og:image`, viewport. All
-five are cheap; the sites that lack one lose it in shares and results.
+On every page: `title`, description, canonical, `og:image`, viewport. The missing page needs only title
+and viewport. All five are cheap; the sites that lack one lose it in shares and results.
