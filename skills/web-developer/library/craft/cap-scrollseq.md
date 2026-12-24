@@ -33,21 +33,23 @@ own loop.
 1. Pose function: one pure `pose(t)` for t in 0..1 (lid, rise,
    explode, camera) with eased, overlapping phases. It feeds the
    renderer and the beat timings.
-2. Frames: ask `media_render` (Blender Cycles, denoised) for 150
-   frames at 1440x900 and 60 phone frames at 450x900, or `media_make`
-   for a simpler film. Soft shadow on a shadow-catcher floor; flat
-   background equal to the page ground so frame edges vanish. A
-   headless three.js render with an HDRI works as a fast fallback but
-   looks synthetic.
+2. Frames: ask `media_render` (Blender Cycles, denoised) for 120 to
+   150 frames at 1920x1080 and, from a second upright camera, 60 phone
+   frames at 450x900, or `media_make` for a simpler film. A set is made
+   once per order, so a long render is no reason for fewer frames. 24
+   frames at 1280 are a quick look only. Soft shadow on a
+   shadow-catcher floor; flat background equal to the page ground so
+   frame edges vanish. A headless three.js render with an HDRI works as
+   a fast fallback but looks synthetic.
 3. Encode the frames as AVIF (aom, crf 28, still picture) and pack
    one frame set, as the starter's README shows. The import makes the
    WebP copies, the 720 wide set and the stills; nothing else is
    encoded by hand. A video source instead is VP9 and H.264, each with
    every frame a keyframe (and, only for comparison, a GOP of 60).
-4. Two framings, not one cropped: the desk frames at 1440x900 (the
-   import resizes them to 720x450 for small desks) and 60 phone frames
-   at 450x900 with a tighter, taller composition (product high, copy
-   below).
+4. Two framings, not one cropped: the desk frames at 1920x1080 (the
+   import makes a 720 wide copy) and the phone frames from their own
+   upright camera, with a tighter, taller composition (product high,
+   copy below).
 5. In the site: `site_workspace` seed the starter, `import` the frame
    set into `public/seq`, set `BEATS`, build, preview, then
    `site_check` at eight widths and `site_look` at progress 0, 0.4
@@ -75,9 +77,9 @@ await seq.fetchAll();                      // keyframes first
   the first honest paint. Never paint a frame more than one keyframe
   step from the playhead; the cold test showed a 146 frame jump (the
   last frame, loaded second) before this guard, now at most 6.
-- Memory: decoded size is the trap. 150 bitmaps at 1440x900 are
-  about 780 MB. `maxPixels` 40e6 caps decoded frames at 30 for
-  `desk-l`, 123 for `desk-s`, all 60 for `phone`. Keep blobs, decode
+- Memory: decoded size is the trap. 150 bitmaps at 1920x1080 are
+  about 1.2 GB. `maxPixels` 40e6 caps decoded frames at 19 for
+  `desk-l`, 137 for `desk-s`, all 60 for `phone`. Keep blobs, decode
   on demand with `createImageBitmap` (off the main thread).
 - Draw only when the bitmap changes; cover-fit; `alpha: false`; DPR
   capped at 2.

@@ -1,9 +1,19 @@
 // Frame-sequence loader: keyframes first, bounded decoded memory.
 export const SETS = {
-  'desk-l': { n: 150, w: 1440, h: 900 },
-  'desk-s': { n: 150, w: 720, h: 450 },
+  'desk-l': { n: 150, w: 1920, h: 1080 },
+  'desk-s': { n: 150, w: 720, h: 405 },
   phone: { n: 60, w: 450, h: 900 },
 };
+
+// The frame set says how many frames each set has (120 to 150 desk).
+export async function readCounts(base = `${import.meta.env.BASE_URL}seq`) {
+  const at = `${base}/set.json`;
+  const res = await fetch(at);
+  if (!res.ok) throw new Error(`${at}: ${res.status}`);
+  const { desk, phone } = await res.json();
+  SETS['desk-l'].n = SETS['desk-s'].n = desk;
+  SETS.phone.n = phone;
+}
 // A 16x16 AVIF made by ffmpeg: decodes only where AVIF is supported.
 const AVIF_PROBE = 'data:image/avif;base64,' + [
   'AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAD5bWV0YQAAAAAA',

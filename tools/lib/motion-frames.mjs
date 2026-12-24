@@ -27,8 +27,10 @@ function framesOf(file) {
 }
 
 /** What the judge is sent for `files`: [{ name, bytes }]. */
-export const seenFiles = (files) => files.flatMap((f) => {
-  const file = path.resolve(f);
-  return FILM.test(file) ? framesOf(file)
-    : [{ name: path.basename(file), bytes: fs.readFileSync(file) }];
-});
+/** A frame set (.tar) is not a picture: its films stand for it. */
+export const seenFiles = (files) => files.filter((f) => !/\.tar$/i.test(f))
+  .flatMap((f) => {
+    const file = path.resolve(f);
+    return FILM.test(file) ? framesOf(file)
+      : [{ name: path.basename(file), bytes: fs.readFileSync(file) }];
+  });

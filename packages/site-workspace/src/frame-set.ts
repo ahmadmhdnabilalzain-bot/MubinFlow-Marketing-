@@ -8,16 +8,18 @@ import { WorkspaceRefusal } from "./confine";
 import { untarOf } from "./tar";
 
 type Size = { width: number; height: number };
-type Part = Size & { count: number; maxBytes: number };
+type Part = Size & { min: number; max: number; maxBytes: number };
 export type FrameShape = { desk: Part & { small: Size }; phone: Part };
 
-/** What the scroll starter reads (`SETS` in its `src/seq.js`). The
- * weights are what one visitor may download of AVIF, low enough that a
- * set with its copies fits the workspace's 40 MB [judgment]. */
+/** A frame set: a desk set at 1920 wide and a phone set drawn by its own
+ * upright camera. The weights are what one visitor may download of
+ * AVIF, low enough that a set with its copies fits the workspace's
+ * 40 MB [judgment]. */
 export const FRAME_SHAPE: FrameShape = {
-  desk: { count: 150, width: 1440, height: 900, maxBytes: 8_000_000,
-    small: { width: 720, height: 450 } },
-  phone: { count: 60, width: 450, height: 900, maxBytes: 2_500_000 },
+  desk: { min: 120, max: 150, width: 1920, height: 1080,
+    maxBytes: 8_000_000, small: { width: 720, height: 405 } },
+  phone: { min: 60, max: 60, width: 450, height: 900,
+    maxBytes: 2_500_000 },
 };
 
 /** The stills of the starter, as frames of a 150 frame film. */
@@ -31,26 +33,41 @@ const no = (message: string) =>
   new WorkspaceRefusal("bad-input", `the frame set is refused: ${message}`);
 const nameOf = (i: number) => `f${String(i).padStart(3, "0")}`;
 
-function sourceOf(json: Buffer | undefined): string {
+type Counts = { desk: number; phone: number };
+
+function declared(json: Buffer | undefined, shape: FrameShape):
+  { source: string; counts: Counts } {
   if (!json) throw no("it has no set.json");
-  let at: unknown;
-  try {
-    at = (JSON.parse(json.toString("utf8")) as { source?: unknown }).source;
-  } catch { throw no("set.json is not JSON"); }
-  if (typeof at !== "string") throw no("set.json names no source file");
-  return at;
+  let at: { source?: unknown; quick?: unknown;
+    counts?: Record<string, unknown> };
+  try { at = JSON.parse(json.toString("utf8")) as typeof at; }
+  catch { throw no("set.json is not JSON"); }
+  if (at.quick) throw no("it is a quick look, not the full render");
+  if (typeof at.source !== "string") {
+    throw no("set.json names no source file");
+  }
+  const counts = { desk: 0, phone: 0 };
+  for (const set of ["desk", "phone"] as const) {
+    const n = at.counts?.[set], { min, max } = shape[set];
+    if (typeof n !== "number" || !Number.isInteger(n) || n < min
+      || n > max) {
+      throw no(`${set} declares ${String(n)} frames, not ${min} to ${max}`);
+    }
+    counts[set] = n;
+  }
+  return { source: at.source, counts };
 }
 
 /** The frames of one set in order, each an AVIF of the set's size. */
 async function framesOf(files: Map<string, Buffer>, set: string,
-  want: Part): Promise<Buffer[]> {
+  want: Part, count: number): Promise<Buffer[]> {
   const held = [...files.keys()].filter((k) => k.startsWith(`${set}/`));
-  if (held.length !== want.count) {
-    throw no(`${set} holds ${held.length} frames of ${want.count}`);
+  if (held.length !== count) {
+    throw no(`${set} holds ${held.length} frames of ${count}`);
   }
   const frames: Buffer[] = [];
   let bytes = 0;
-  for (let i = 0; i < want.count; i++) {
+  for (let i = 0; i < count; i++) {
     const name = `${set}/${nameOf(i)}.avif`;
     const data = files.get(name);
     if (!data) throw no(`${held.find((k) => k > name) ?? set} is there `
@@ -109,14 +126,16 @@ export async function frameFiles(tar: Buffer, shape: FrameShape):
   const read = untarOf(tar);
   if (!read.ok) throw no(read.why);
   const held = new Map(read.files.map((f) => [f.path, Buffer.from(f.data)]));
-  const source = sourceOf(held.get("set.json"));
+  const { source, counts } = declared(held.get("set.json"), shape);
   const odd = [...held.keys()].find((k) => k !== "set.json"
     && !/^(desk|phone)\/f\d{3}\.avif$/.test(k));
   if (odd !== undefined) throw no(`${odd} is not a frame of a set`);
-  const desk = await framesOf(held, "desk", shape.desk);
-  const phone = await framesOf(held, "phone", shape.phone);
+  const desk = await framesOf(held, "desk", shape.desk, counts.desk);
+  const phone = await framesOf(held, "phone", shape.phone, counts.phone);
   try {
     const files = [
+      // the page reads how many frames each set has
+      { path: "set.json", data: Buffer.from(JSON.stringify(counts)) },
       ...await setFiles("desk-l", desk),
       ...await setFiles("desk-s", desk, shape.desk.small),
       ...await setFiles("phone", phone),
@@ -130,7 +149,7 @@ export async function frameFiles(tar: Buffer, shape: FrameShape):
 /** The bytes of each set and format: what a visitor would download. */
 export function weightsOf(files: FrameFile[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const f of files) {
+  for (const f of files.filter((x) => x.path.includes("/"))) {
     const [set, name] = f.path.split("/") as [string, string];
     const key = `${set} ${name.slice(name.lastIndexOf(".") + 1)}`;
     out[key] = (out[key] ?? 0) + f.data.length;

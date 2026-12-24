@@ -68,16 +68,22 @@ const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
     depthMm: 80, heightMm: 120 }, grounded: true }],
   camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
 const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
+const asked = [];
 const fakeRender = async (s, out) => {
+  asked.push(s);
   fs.mkdirSync(out, { recursive: true });
-  ff(['-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=1:duration=3',
+  const { width, height } = s.canvas;
+  const size = `${width / 10}x${height / 10}`;
+  const n = s.camera.views[0].count;
+  ff(['-f', 'lavfi', '-i', `testsrc=size=${size}:rate=1:duration=${n}`,
     path.join(out, 'f%d.png')]);
-  return { manifest: { frames: [1, 2, 3].map((n) => ({
-    files: { beauty: `f${n}.png` } })) } };
+  return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
+    files: { beauty: `f${i + 1}.png` } })) } };
 };
 
 test('made-3d: the scene is rendered and named as the source', async () => {
   const order = orderOf('made-3d');
+  asked.length = 0;
   const r = await motionMaker({ ask: writer, motionRender: fakeRender })(
     ctxOf(order));
   const [rec] = r.records ?? [];
@@ -85,8 +91,38 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   const used = JSON.parse(fs.readFileSync(path.resolve(rec.renderedFrom),
     'utf8'));
   assert.deepEqual(used.objects, spec.objects);
-  assert.equal(used.camera.views[0].count, 24);
   checkMade(order, rec);
+  // a quick look first, then the desk set and the phone's own camera
+  assert.deepEqual(asked.map((x) => [x.canvas.width, x.canvas.height,
+    x.camera.views[0].count]), [[1280, 720, 24], [1920, 1080, 150],
+    [450, 900, 60]]);
+  assert.ok(asked[2].camera.fit > (asked[1].camera.fit ?? 1.25));
+  assert.match(rec.quickLook, /quick-look\.mp4$/);
+  assert.ok(!rec.files.includes(rec.quickLook));
+  // the frame set the workspace door takes, counts declared
+  const tar = rec.files.find((f) => f.endsWith('.frames.tar'));
+  const names = execFileSync('tar', ['-tf', tar]).toString().trim()
+    .split('\n');
+  assert.equal(names.length, 1 + 150 + 60);
+  assert.deepEqual(JSON.parse(execFileSync('tar', ['-xOf', tar,
+    'set.json']).toString()), { source: rec.renderedFrom,
+    counts: { desk: 150, phone: 60 } });
+});
+
+test('a quick look that shows nothing stops the full render', async () => {
+  const flat = async (s, out) => {
+    const got = await fakeRender(s, out);
+    for (const f of got.manifest.frames) {
+      ff(['-f', 'lavfi', '-i', 'color=c=gray:size=64x36', '-frames:v', '1',
+        path.join(out, f.files.beauty)]);
+    }
+    return got;
+  };
+  asked.length = 0;
+  const r = await motionMaker({ ask: writer, motionRender: flat })(
+    ctxOf(orderOf('made-3d')));
+  assert.match(r.message, /quick look shows nothing/);
+  assert.equal(asked.length, 1);
 });
 
 const bpy = [process.env.MUBINFLOW_BPY_PYTHON, path.join(os.homedir(),
@@ -95,7 +131,11 @@ const bpy = [process.env.MUBINFLOW_BPY_PYTHON, path.join(os.homedir(),
 test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
   async () => {
     const order = orderOf('made-3d');
-    const r = await motionMaker({ ask: writer })(ctxOf(order));
+    // small sizes: the real sizes take about an hour of CPU
+    const small = (width, height, count) => ({ width, height, count });
+    const r = await motionMaker({ ask: writer, motionSizes: {
+      quick: small(160, 90, 2), desk: small(160, 90, 3),
+      phone: small(90, 180, 2) } })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });
@@ -125,6 +165,7 @@ test('the judge is shown frames of a film, not the film', async () => {
   const { file } = await film({ dir: temp() });
   const seen = seenFiles([file]);
   assert.equal(seen.length, 3);
+  assert.equal(seenFiles([file, '/x/a.frames.tar']).length, 3);
   assert.ok(seen.every((f) => /\.jpg$/.test(f.name) && f.bytes.length));
 });
 

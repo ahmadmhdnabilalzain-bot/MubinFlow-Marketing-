@@ -1,6 +1,6 @@
 // One import for a frame sequence: the set is checked as a whole (count,
 // size, format, weight, source) and either all of it is written or none.
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
@@ -13,9 +13,9 @@ import { SiteWorkspace } from "../src/service";
 import { tarOf, type TarFile } from "../src/tar";
 
 const SHAPE: FrameShape = {
-  desk: { count: 6, width: 32, height: 20, maxBytes: 20_000,
+  desk: { min: 4, max: 6, width: 32, height: 20, maxBytes: 20_000,
     small: { width: 16, height: 10 } },
-  phone: { count: 3, width: 10, height: 20, maxBytes: 10_000 },
+  phone: { min: 3, max: 3, width: 10, height: 20, maxBytes: 10_000 },
 };
 const SOURCE = "c1/media/film.mp4";
 const ctx = { client: "c1", task: "t1" };
@@ -31,9 +31,10 @@ beforeAll(async () => {
 });
 
 function set(change: (files: TarFile[]) => TarFile[] = (f) => f,
-  source = SOURCE): Buffer {
-  const files: TarFile[] = [{ path: "set.json",
-    data: Buffer.from(JSON.stringify({ source })) },
+  json: object = {}): Buffer {
+  const files: TarFile[] = [{ path: "set.json", data: Buffer.from(
+    JSON.stringify({ source: SOURCE, counts: { desk: 6, phone: 3 },
+      ...json })) },
   ...Array.from({ length: 6 }, (_, i) => (
     { path: `desk/${id(i)}`, data: desk })),
   ...Array.from({ length: 3 }, (_, i) => (
@@ -66,7 +67,9 @@ describe("putFrames", () => {
     async () => {
       const r = await put(set());
       expect(r).toMatchObject({ ok: true, n: 1,
-        data: { imported: "public/seq", source: SOURCE, files: 36 } });
+        data: { imported: "public/seq", source: SOURCE, files: 37 } });
+      expect(JSON.parse(readFileSync(path.join(root(), "set.json"), "utf8")))
+        .toEqual({ desk: 6, phone: 3 });
       for (const f of ["desk-l/f005.avif", "desk-l/f005.webp",
         "desk-s/f000.avif", "desk-s/f005.webp", "phone/f002.avif",
         "phone/f002.webp", "still/desk-0.webp", "still/phone-149.webp"]) {
@@ -96,6 +99,25 @@ describe("putFrames", () => {
   it.each(bad)("refuses %s and writes nothing", async (_n, change, why) => {
     const r = await put(set(change));
     expect(r).toMatchObject({ ok: false });
+    expect((r as { message: string }).message).toMatch(why);
+    expect(existsSync(root())).toBe(false);
+  });
+  it("takes fewer desk frames, as declared, within the limits",
+    async () => {
+      const less = (f: TarFile[]) => f.filter((x) =>
+        !/desk\/f00[45]/.test(x.path));
+      expect(await put(set(less, { counts: { desk: 4, phone: 3 } })))
+        .toMatchObject({ ok: true, data: { files: 29 } });
+    });
+  it.each([
+    ["too few declared", { counts: { desk: 3, phone: 3 } },
+      /desk declares 3 frames, not 4 to 6/],
+    ["no counts", { counts: undefined }, /desk declares/],
+    ["another count than held", { counts: { desk: 5, phone: 3 } },
+      /desk holds 6 frames of 5/],
+    ["a quick look", { quick: true }, /quick look/],
+  ])("refuses %s", async (_n, json, why) => {
+    const r = await put(set((f) => f, json));
     expect((r as { message: string }).message).toMatch(why);
     expect(existsSync(root())).toBe(false);
   });

@@ -12,7 +12,7 @@ export function mountStills(root) {
       <picture>
         <source media="(max-width: 699px)"
           srcset="${SEQ}/phone-${id}.webp">
-        <img src="${SEQ}/desk-${id}.webp" width="1440" height="900"
+        <img src="${SEQ}/desk-${id}.webp" width="1920" height="1080"
           alt="${BEATS[b].h}" loading="${id ? 'lazy' : 'eager'}">
       </picture>
       <figcaption><h2>${BEATS[b].h}</h2><p>${BEATS[b].p}</p></figcaption>
