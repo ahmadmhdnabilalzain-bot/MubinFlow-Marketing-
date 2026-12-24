@@ -108,3 +108,21 @@ skills/compositor/templates/composite-pass.md	76	c608c7f07b5a	f20f5d674eb3	1	rou
 skills/compositor/tools.md	174	f5b3d75ece86	-	0	bench, filters and tool choice read
 skills/compositor/uae.md	153	0fca0d05baba	-	0	light, dress, marks and season read
 skills/compositor/vendor-read-2026-12.md	21	54aaf14f3d15	-	0	vendor versions and dates read
+skills/copywriter/SKILL.md	250	25989e211904	-	0	router, principles and authority read
+skills/copywriter/ambition-index.md	23	db2283f9fe28	-	0	ambition file list and choosing read
+skills/copywriter/checklists/arabic-calques-and-surfaces.md	55	55d01d898e3b	-	0	calques, hooks and address rules read
+skills/copywriter/checklists/arabic-review.md	57	143cfc0ff5eb	-	0	gate, address and direction checks read
+skills/copywriter/checklists/arabic-text-hygiene.md	96	d8c15cb0f774	-	0	NFC facts and zero-hit order read
+skills/copywriter/checklists/claims-and-policy.md	112	43f548d32f61	-	0	claim, price and sector checks read
+skills/copywriter/checklists/close-and-escalate.md	50	2f16ff7a84ad	-	0	escalation routes and task note read
+skills/copywriter/checklists/pre-handoff.md	92	7288556914ec	-	0	case, claims and form checks read
+skills/copywriter/checklists/sms-send-test.md	61	33750322d984	-	0	advice-only handset and stop tests read
+skills/copywriter/examples/assessment-copy-daleel.md	178	0ddb6d32286e	-	0	findings and word counts read
+skills/copywriter/examples/bayan-website-copy.md	125	0cd041d59682	-	0	three pages and claims list read
+skills/copywriter/examples/car-hire-price-condition.md	48	3926386c3102	03369a32e610	1	Arabic description left out the km limit
+skills/copywriter/examples/car-wash-radio.md	44	e7b449afc569	-	0	radio-check rerun, counts match
+skills/copywriter/examples/daleel-search-ads.md	185	ea77055f3631	d7a48b34d67c	3	Arabic changed the offer; typical for mean
+skills/copywriter/examples/daleel-video-script.md	202	73fccbe2220e	91a81a56712c	3	Arabic changed the offer; beats not identical
+skills/copywriter/examples/fragrance-test-rule.md	56	1bec37b9914c	ff348ad29261	1	cost compared with the wrong figure
+skills/copywriter/examples/furniture-offer-vat.md	33	483fbddd8a45	-	0	price-base rerun, figures match
+skills/copywriter/examples/gym-promise-check.md	38	8b56b940bc20	-	0	promise check and new first screen read

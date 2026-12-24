@@ -23,6 +23,21 @@
 - vat-filing-and-reverse-charge.md: spoke of our shoot deposits; now the
   client's supplier payments.
 
+Files mended:
+
+- skills/compliance/outdoor-and-site-permits.md
+- skills/compliance/people-consent-in-media.md
+- skills/compliance/platform-ad-policies-meta-google.md
+- skills/compliance/platform-ad-policies-other.md
+- skills/compliance/preflight-check.md
+- skills/compliance/promotions-and-competitions.md
+- skills/compliance/restricted-categories.md
+- skills/compliance/sms-sender-ids-and-opt-out.md
+- skills/compliance/sources.md
+- skills/compliance/third-party-services-and-ai-tools.md
+- skills/compliance/trade-marks-uae.md
+- skills/compliance/vat-filing-and-reverse-charge.md
+
 ## compositor
 
 - examples/daleel-composite-pass.md: "Held: 1" with two shots held; now
@@ -54,3 +69,58 @@
   fusion-and-natron notes: left Studio open, a restorer model, a vendor
   or a Nuke artist as routes; closed.
 - library/h5/tools-nuke.md: routed a hero shot to a Nuke artist.
+
+Files mended:
+
+- skills/compositor/examples/daleel-composite-pass.md
+- skills/compositor/examples/rimal-composite-pass.md
+- skills/compositor/frameworks/aces-gamut-compression-in-comp.md
+- skills/compositor/frameworks/crop-arithmetic-phone-footage.md
+- skills/compositor/frameworks/licensed-element-log.md
+- skills/compositor/frameworks/merge-filters-and-app-limits.md
+- skills/compositor/frameworks/phone-and-encode-test.md
+- skills/compositor/frameworks/product-truth-and-honest-edits.md
+- skills/compositor/frameworks/who-does-the-work.md
+- skills/compositor/library/h5/clean-and-screen-job.md
+- skills/compositor/library/h5/clean-plates-and-beauty.md
+- skills/compositor/library/h5/element-library.md
+- skills/compositor/library/h5/marsa-sky-and-extension.md
+- skills/compositor/library/h5/qamar-matte-and-clean.md
+- skills/compositor/library/h5/tools-fusion.md
+- skills/compositor/library/h5/tools-nuke.md
+- skills/compositor/library/h5/tools-open-code.md
+- skills/compositor/library/m9/alternatives-rejected.md
+- skills/compositor/library/m9/playbook-finish-pass.md
+- skills/compositor/library/m9/tools-fusion-and-natron-notes.md
+- skills/compositor/playbooks/accept-returned-work.md
+- skills/compositor/playbooks/action-effects-and-the-hit-frame.md
+- skills/compositor/playbooks/cut-out-a-subject.md
+- skills/compositor/playbooks/put-a-product-in-a-scene.md
+- skills/compositor/playbooks/relight-a-shot.md
+- skills/compositor/playbooks/run-many-vendors.md
+- skills/compositor/playbooks/when-not-to-composite.md
+- skills/compositor/playbooks/where-a-cut-out-runs.md
+- skills/compositor/templates/composite-pass.md
+
+## copywriter
+
+- examples/daleel-search-ads.md and daleel-video-script.md: the Arabic
+  said the technician arrives "within two hours"; the English offers a
+  two-hour arrival window. Arabic now says the window.
+- examples/daleel-search-ads.md: "Typical Job" for a mean; the pack's
+  claims rule wants "average".
+- both Daleel examples: claims ("in one minute", contract servicing) had
+  no claims-log row; added as needs document.
+- examples/daleel-video-script.md: beats "3 to 25 identical" while beat 2
+  differs; now from 9 seconds.
+- examples/car-hire-price-condition.md: the Arabic description left out
+  the daily km limit and read as insurance rather than deposit wording.
+- examples/fragrance-test-rule.md: the running cost was compared with the
+  budget, not the AED 1,200 of the rule.
+
+Files mended:
+
+- skills/copywriter/examples/car-hire-price-condition.md
+- skills/copywriter/examples/daleel-search-ads.md
+- skills/copywriter/examples/daleel-video-script.md
+- skills/copywriter/examples/fragrance-test-rule.md
