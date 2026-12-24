@@ -36,3 +36,5 @@
   after paid excerpts.
 - skills/elevenlabs/pricing-and-quotas.md line 101: listed a live agent voice
   with no word that we do not sell it.
+- skills/external/_blender-bridge/SKILL.md line 84: did not answer the
+  brought-in "listen for drift and clipping" step.

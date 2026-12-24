@@ -15,3 +15,36 @@ skills/elevenlabs/voice-job-router.md	96	c55efbd8297f	-	0	Chooses isolation, voi
 skills/elevenlabs/voice-settings.md	102	b55d6455600f	d144981443e8	2	Sets and corrects voice settings from a named cause
 skills/elevenlabs/voices.md	102	88b708335342	93d40f6d399e	2	Chooses a voice and keeps clone consent
 skills/elevenlabs/worked-examples.md	140	23b76634aab7	-	0	Shows three complete voice jobs with costs and checks
+skills/external/_blender-bridge/SKILL.md	117	17e0d978db1e	a6477e27a682	1	Fits the Blender skills to our jobs and rules
+skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-animation/SKILL.md	60	1db9d286127e	-	0	Keys, retargets and checks animation clips
+skills/external/blender-asset-qa/PROVENANCE.md	53	3c7470381dbf	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-asset-qa/SKILL.md	54	9cb0a903481c	-	0	Measures mesh defects and renders review sheets
+skills/external/blender-camera-framing/PROVENANCE.md	50	d20d8b6f55cf	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-camera-framing/SKILL.md	54	67525faafe6c	-	0	Checks a camera crop across frames
+skills/external/blender-compositing/PROVENANCE.md	50	d91e95b10ef4	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-compositing/SKILL.md	45	442b7fc0cf51	-	0	Grades a render and composites a plate
+skills/external/blender-core/PROVENANCE.md	64	6abd2da852a2	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-core/SKILL.md	95	e4e0b1a2f5a6	-	0	Runs Blender tools and routes to specialists
+skills/external/blender-core/references/api-changes-5x.md	132	c66bb03897a4	-	0	Looks up renamed bpy calls in Blender 5.x
+skills/external/blender-core/references/bpy-patterns.md	187	db076119575c	-	0	Copies working bpy snippets for job scripts
+skills/external/blender-core/references/workflows.md	46	a710ca48cfdd	-	0	Orders checks across multi-stage Blender work
+skills/external/blender-core/scripts/skill_aliases.txt	4	8eb684272aed	-	0	Maps old skill names for the runner
+skills/external/blender-export/PROVENANCE.md	61	27c47d2e5b59	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-export/SKILL.md	57	a751f2aaba78	-	0	Exports a model and re-imports to verify
+skills/external/blender-export/references/godot-web.md	22	c9efd058d902	-	0	Sets glTF export budgets for web delivery
+skills/external/blender-export/references/roblox.md	44	6f0f207c484d	-	0	Lists Roblox limits, unused by the product
+skills/external/blender-export/references/unity.md	27	6ed7fbaa57f6	-	0	Lists Unity export settings, unused by the product
+skills/external/blender-export/references/unreal.md	32	426ee74fd6ea	-	0	Lists Unreal export settings, unused by the product
+skills/external/blender-export/references/verify-delivery.md	53	a7ce665d311b	-	0	Compares a delivered model with its source
+skills/external/blender-geometry-nodes/PROVENANCE.md	51	d154cff2c265	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-geometry-nodes/SKILL.md	57	c49a76ba0cb1	-	0	Builds and debugs procedural node trees
+skills/external/blender-geometry-nodes/references/recipes.md	66	9c2438db79ca	-	0	Gives tested node tree specifications
+skills/external/blender-lighting-lookdev/PROVENANCE.md	51	cb2997ffcaf1	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-lighting-lookdev/SKILL.md	48	a02c94462ffa	-	0	Lights a product and orbits a turntable
+skills/external/blender-rendering/PROVENANCE.md	51	bfd792dfea2c	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-rendering/SKILL.md	66	799bf39d443c	-	0	Renders stills, frames and previews, reads results
+skills/external/blender-simulation/PROVENANCE.md	52	667fb3067d33	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-simulation/SKILL.md	49	17b9ec2b1a44	-	0	Sets up physics and bakes motion to keys
+skills/external/blender-video-editing/PROVENANCE.md	53	d7cb15dbe972	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-video-editing/SKILL.md	55	a1eb8ac9db06	-	0	Assembles a cut and tracks a camera
