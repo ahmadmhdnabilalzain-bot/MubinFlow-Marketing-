@@ -108,5 +108,5 @@ Record<string, string> {
   const gone = (st.needs ?? []).filter((n) => n.way === "cannot");
   if (gone.length === 0) return {};
   return { "Not available: never invent": gone.map((n) =>
-    `${n.what}: ${n.around}`).join(" | ").slice(0, 2000) };
+    `${n.what}: ${n.around}`).join(" | ") };
 }
