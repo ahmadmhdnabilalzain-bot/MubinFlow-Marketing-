@@ -1335,6 +1335,30 @@
       "id": "marketing-approvals-phone",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals-phone.png"
+    },
+    {
+      "id": "projects-project-home",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-project-home.png",
+      "demo": true
+    },
+    {
+      "id": "projects-drawing-sheet",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-drawing-sheet.png",
+      "demo": true
+    },
+    {
+      "id": "projects-review",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-review.png",
+      "demo": true
+    },
+    {
+      "id": "projects-signature",
+      "product": "MubinFlow - Projects",
+      "file": "docs/briefs/site-v3-client/screens/projects/projects-signature.png",
+      "demo": true
     }
   ],
   "legalTexts": {
