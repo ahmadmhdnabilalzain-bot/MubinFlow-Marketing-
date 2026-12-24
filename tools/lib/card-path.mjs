@@ -4,7 +4,7 @@
 // council and the five-wide concept preview. The concept pictures step
 // stays and code fills it with the card's own picture. An order without
 // the mark or a card keeps the old path untouched.
-import { cardPickOf, pickedIdOf } from './concept-set.mjs';
+import { cardPickOf, livePicks, pickedIdOf } from './concept-set.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 
 export const CARD_MARK = 'cards';
@@ -51,7 +51,7 @@ export function cardNext(order) {
   if (!pickedIdOf(order)) {
     const open = CARD_STEPS.find((s) => !signed.includes(s));
     if (open) return step(open);
-    if (list(order.picks).length === 0) return step('pick');
+    if (livePicks(order).length === 0) return step('pick');
   }
   if (!signed.includes('website-concept')) return step('website-concept');
   return step(AFTER.find((s) => !signed.includes(s)

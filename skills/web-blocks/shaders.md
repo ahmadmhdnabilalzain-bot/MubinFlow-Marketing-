@@ -75,8 +75,8 @@ Props (JSON):
 
 ## shader-extra
 
-Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits, a
-pulsing border and faceted smoke.
+Full-frame WebGL2 shaders: colour panels, dot orbits and a pulsing
+border.
 
 **Package:** `@payroll/marketing-shader-extra`, `extraMountShader`
 (mount)
@@ -89,9 +89,8 @@ palette in the box.
 
 Props (JSON):
 
-- `shader` (string, default `melt-metaballs`): Which extra shader. values:
-  melt-metaballs, slide-colour-panels, grid-dot-orbit, frame-pulsing-border,
-  facet-gem-smoke
+- `shader` (string, default `slide-colour-panels`): Which extra shader.
+  values: slide-colour-panels, grid-dot-orbit, frame-pulsing-border
 - `speed` (number, default `1`): Animation speed. values: 0 to 4
 - `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
 - `intensity` (number, default `1`): Brightness of the effect. values: 0
@@ -149,7 +148,7 @@ palette in the box.
 Props (JSON):
 
 - `shader` (string, default `searchlight-sweep`): Which light shader.
-  values: searchlight-sweep, louver-laser, solar-flare, ember-plume
+  values: searchlight-sweep, louver-laser, solar-flare
 - `speed` (number, default `1`): Animation speed. values: 0 to 4
 - `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
 - `intensity` (number, default `1`): Brightness of the effect. values: 0
@@ -302,65 +301,17 @@ Props (JSON):
 
 ## shader-sky
 
-A full-frame WebGL2 sky shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `dawn-sky`): Which sky shader. values:
-  dawn-sky, stellar-sky, mist-horizon, arc-horizon
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** it draws a sky and a horizon in a shader;
+objects are never drawn in code: ask the picture seat for a generated
+picture or film, or use the client's own picture or a supplied 3D
+model. Withdrawn.
 
 ## shader-solid
 
-A full-frame WebGL2 solid shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `crystal-hopper`): Which solid shader. values:
-  crystal-hopper, origami-fold, fresnel-lens, frost-glaze
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** it draws solid things in a shader; objects
+are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## shader-vortex
 
@@ -395,35 +346,9 @@ Props (JSON):
 
 ## shader-water
 
-A full-frame WebGL2 water shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `caustic-lagoon`): Which water shader. values:
-  caustic-lagoon, depth-lagoon, wave-tank, ribbon-wave, mercury-pool,
-  oil-film, lava-lamp, ink-marble
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** it draws water in a shader; objects are never
+drawn in code: ask the picture seat for a generated picture or film,
+or use the client's own picture or a supplied 3D model. Withdrawn.
 
 ## shader-waves
 
@@ -441,8 +366,8 @@ palette in the box.
 
 Props (JSON):
 
-- `shader` (string, default `swell-layers`): Which waves shader. values:
-  swell-layers, dune-bands, cymatic-plate
+- `shader` (string, default `cymatic-plate`): Which waves shader. values:
+  cymatic-plate
 - `speed` (number, default `1`): Animation speed. values: 0 to 4
 - `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
 - `intensity` (number, default `1`): Brightness of the effect. values: 0
@@ -456,7 +381,5 @@ Props (JSON):
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 - `look` (string, default ``): A named look of the shader (its palette and
-  slider); it wins over colours. values: , swell-layers-rose,
-  swell-layers-lagoon, swell-layers-dune, dune-bands-dune, dune-bands-rose,
-  dune-bands-night, cymatic-plate-cool, cymatic-plate-lagoon,
-  cymatic-plate-dune
+  slider); it wins over colours. values: , cymatic-plate-cool,
+  cymatic-plate-lagoon, cymatic-plate-dune

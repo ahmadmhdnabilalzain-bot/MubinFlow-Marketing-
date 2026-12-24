@@ -66,7 +66,7 @@ test('headers: a missing header is named', () => {
 test('headers: the policy is the page\'s own, plus frame-ancestors',
   async () => {
     const d = tmp();
-    const r = await assemble(SHELL('<div data-mf-block="fluid-ink" '
+    const r = await assemble(SHELL('<div data-mf-block="shader-vortex" '
       + 'data-mf-props=\'{}\'><p>Ink, readable without script.</p></div>'),
     { dir: d, files: [] });
     fs.writeFileSync(path.join(d, 'index.html'), r.html);

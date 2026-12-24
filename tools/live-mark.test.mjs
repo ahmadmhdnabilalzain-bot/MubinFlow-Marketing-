@@ -8,6 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { suiteProblems } from './lib/concept-facts.mjs';
+import { DESIGN_NOTE } from './lib/make-concept.mjs';
+import { productName } from './lib/site-build/stage.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { family } from './lib/family.mjs';
 
@@ -18,6 +20,9 @@ fs.writeFileSync(file, JSON.stringify({ body: {
     { product: 'MubinFlow for Insurance Brokers', inStock: true },
     { product: 'MubinFlow Marketing', inStock: false }] },
   snapshot: { serviceLines: ['Legal (coming soon)'] } } }));
+const wholePagePrompts = () => ['tools/lib/concept-expand.mjs',
+  'tools/lib/concept-card-lines.mjs'].map((f) => fs.readFileSync(f,
+  'utf8'));
 const order = (amendments = []) => ({ job: 'agency-only', amendments,
   records: [{ artifact: 'client-brief', files: [file] }] });
 const INS = 'MubinFlow for Insurance Brokers';

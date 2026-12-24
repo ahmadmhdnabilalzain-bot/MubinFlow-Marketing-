@@ -133,7 +133,7 @@ export function placed(p, sections) {
 export function closing(p, lang, acts) {
   const id = acts.includes(`href="${APP_PENDING}"`)
     ? ` id="${APP_PENDING.slice(1)}"` : '';
-  return `<section class="pp-end"${id}>\n${name(p, lang)}\n`
+  return `<section class="pp-end"${id}>\n${name(p)}\n`
     + `<div class="acts">${acts}</div>\n</section>`;
 }
 

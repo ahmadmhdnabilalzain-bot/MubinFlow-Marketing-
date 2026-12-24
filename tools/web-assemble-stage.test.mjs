@@ -12,7 +12,7 @@ import { ADAPTERS, PICTURE_HOST } from './lib/web-runtime/registry.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 
 const STAGE = ['cloth-layer', 'depth-relight',
-  'blur-lens-effects', 'distort-effects', 'distort-feedback', 'env-scene',
+  'blur-lens-effects', 'distort-effects', 'distort-feedback',
   'scene-events', 'scene-variables'];
 const FILES = ['media/shop.png'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ws-'));
@@ -34,11 +34,10 @@ test('every stage block has an adapter and is placed from its mount',
     assert.equal(a.ok, true, JSON.stringify(a.faults));
     assert.equal(a.blocks.length, 5);
     assert.match(a.html, /data-mf-block="cloth-layer"[^>]*\s+data-mf-at/);
-    const b = await run(page(mount('env-scene', '{"family":"coast"}',
+    const b = await run(page(mount('shader-vortex', null,
       '<p>Text</p>'), mount('scene-events', null, '<p>Text</p>'),
     mount('scene-variables', null, '<p>Text</p>')));
     assert.equal(b.ok, true, JSON.stringify(b.faults));
-    assert.match(b.html, /"family":"coast"/);
     assert.ok(b.runtime.gzip < 450000, `runtime ${b.runtime.gzip}`);
   });
 
@@ -61,8 +60,8 @@ test('a bad prop is refused in words', async () => {
     /colour/);
   assert.match(await say(mount('sdf-solid', '{"shape":"cube"}')),
     /sdf-solid: refused.*objects are never drawn in code/);
-  assert.match(await say(mount('env-scene', '{"family":"moon"}')),
-    /not one of the listed values/);
+  assert.match(await say(mount('env-scene', '{"family":"coast"}')),
+    /env-scene: refused, it draws a whole world in code/);
   assert.match(await say(mount('depth-relight', '{"bump":9}')), /bump/);
 });
 
@@ -110,5 +109,6 @@ test('the maker is told which blocks need a picture of the order', () => {
   const s = summaryOf(catalogue());
   for (const id of STAGE) assert.match(s, new RegExp(`- ${id}:`));
   assert.doesNotMatch(s, /- sdf-solid:/);
+  assert.doesNotMatch(s, /- env-scene:/);
   assert.match(s, /- cloth-layer: .*<img src=\(a file of the order\)/);
 });

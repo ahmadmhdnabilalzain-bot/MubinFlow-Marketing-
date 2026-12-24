@@ -11,30 +11,50 @@ order steps, file by file, in batches of up to 400,000 characters.
 It runs when the review runs: under the 4ts hold nothing is reviewed
 and nothing becomes final.
 
-Not wired yet: roads that check outside the loop (card concepts, the
-site, seo-geo and ad-word gates).
+Card concepts call it too (`card-meaning.mjs`). Not wired yet: the
+site, seo-geo and ad-word gates outside the loop.
 
 ## Counts (rows by service)
 
 | service | moved | to move | mixed | fact | card |
 | --- | --- | --- | --- | --- | --- |
-| website | 1 | 24 | 15 | 7 | 3 |
-| logo-and-identity | 1 | 9 | 3 | 3 | 0 |
-| social-content | 2 | 13 | 15 | 6 | 0 |
-| social-campaigns | 1 | 8 | 15 | 4 | 0 |
-| seo-geo | 0 | 8 | 4 | 3 | 0 |
-| ugc-photo-video | 1 | 11 | 6 | 5 | 0 |
+| website | 2 | 23 | 15 | 7 | 3 |
+| logo-and-identity | 2 | 8 | 3 | 3 | 0 |
+| social-content | 4 | 12 | 14 | 6 | 0 |
+| social-campaigns | 3 | 7 | 14 | 4 | 0 |
+| seo-geo | 1 | 7 | 4 | 3 | 0 |
+| ugc-photo-video | 2 | 10 | 6 | 5 | 0 |
 
 Rows in all: 79. W website, L logo, SC social content,
 CA campaigns, SG seo-geo, U ugc, photo and video.
 
-`word-notes.mjs` also notes a later product and the word "live".
+`word-notes.mjs` notes: a later product, "live", size words,
+guardrail lines, claims of rank, social stand-ins and logo cliches.
 
-## Open: a rule that fights the owner's words
+## One read a round (cost)
 
-`concept-facts.mjs` still asks a Live mark on every live product (4qa);
-5bk says no product carries a readiness mark. Not changed here: the
-lead decides, with its tests (`tools/live-mark.test.mjs`).
+`mendRound` reads all drafts of a round in one call a batch; the sections
+are cached system text, never in the task; a mend rereads only changed
+drafts against batches that held a finding, then one whole final read.
+Priced by `rule-price.mjs` `priceRound` (estimates; before is a call a
+draft and batch with the sections in the message).
+
+| round | before (calls) | after | later |
+| --- | --- | --- | --- |
+| website: 12 cards | 72: 10.3M $83 | 6: 0.9M $7 | $0.58 |
+| website: 8 site pages | 48: 6.9M $56 | 6: 0.9M $8 | $1.04 |
+| social: 30 captions | 180: 24.7M $200 | 6: 0.9M $7 | $0.95 |
+| logo: 12 concepts | 60: 8.4M $68 | 5: 0.7M $6 | $0.48 |
+| social: 30 posts | 180: 23.9M $194 | 6: 0.9M $7 | $0.94 |
+| seo: 8 pages | 40: 5.4M $44 | 5: 0.7M $6 | $0.86 |
+| ugc: 10 scripts | 50: 7.3M $59 | 5: 0.8M $6 | $0.61 |
+
+## No live mark
+
+5bk: the concept check, the writers' prompts, first-screen words and
+built pages carry none (`tools/live-mark.test.mjs`). Open: coming
+products are still listed by name with a "+N coming soon" line in
+`make-concept.mjs` (4ir, 4xr).
 
 ## moved: a note to the reader
 
@@ -42,6 +62,8 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 - [SC U] social-genfilm-look: filler, booster, screen and label words
 - [SC CA] social-piece-faults: stand-in objects and meaning words
 - [L] logo-symbol: cliche subject words
+- [all] ambition-gate: small, simple, modest... (read, concept)
+- [SC CA] social-claims, social-safe: superlatives remove lines
 
 ## card road: the other worker's files
 
@@ -53,7 +75,6 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 
 - [W] readiness-mark: a live or coming-soon mark by a product (5bk)
 - [all] make-meta: tool and session words
-- [all] ambition-gate: small, simple, modest... (read, concept, copy)
 - [W L SC U] pre-make: prompt words (neon, stock, emoji, Arabic letters)
 - [W] preview-prompt: AI, neon, stock, claim words, Arabic letters
 - [U SC] people-brief: praise words stripped from a prompt
@@ -94,7 +115,7 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 - [SC CA] comment-reading: the owner terms
 - [all] gen-loop-chat: the owner terms in a chat reply
 - [SC CA U] scene-drink: alcohol words
-- [W] concept-facts: coming, live mark, countries, claim words
+- [W] concept-facts: coming, countries, claim words
 - [W] concept-signed: language-switch and header words
 - [W] brief-coverage: "+N more", coming soon, product names
 - [W] change-list: removed item names anywhere in the text
@@ -107,7 +128,6 @@ lead decides, with its tests (`tools/live-mark.test.mjs`).
 - [L] card-ban-text: prefixes, free mail, placeholders, hijri
 - [SG] seo-plan-rules: claim words, non-AED
 - [SG W] seo-geo-g-extra uaeCurrency
-- [SC CA] social-claims, social-safe: superlatives remove lines
 - [SC CA] social-positioning, social-refused: brand and refused things
 - [SC CA U] social-film-script: claim words, drink, figures
 - [SC CA U] social-people: real persons, modesty, child words

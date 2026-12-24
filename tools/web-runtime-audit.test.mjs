@@ -65,7 +65,7 @@ async function open(body) {
 
 test('a moving block put away for reduced motion stops drawing',
   { skip }, async () => {
-    for (const id of ['fluid-ink', 'shader-sky', 'particle-form']) {
+    for (const id of ['shader-vortex', 'shader-lines', 'particle-form']) {
       const pg = await open(`<div data-mf-block="${id}" style="min-height:`
         + '240px"><p>Marsa</p></div>');
       await pg.waitForTimeout(500);
