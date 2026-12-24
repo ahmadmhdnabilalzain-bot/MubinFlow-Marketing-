@@ -2056,16 +2056,39 @@
   ],
   "textEdits": [
     {
+      "applied": "2026-12-24",
       "page": "Projects",
       "from": "Samples and method statements wait",
       "to": "Samples wait",
       "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
     },
     {
+      "applied": "2026-12-24",
       "page": "Projects",
       "from": "drawings, samples and method statements in one queue",
       "to": "drawings and samples in one queue",
       "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Set that against this. Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "to": "MubinFlow - Insurance Brokers keeps client records, renewal reminders, quotations from several insurers, premiums, commissions and claims in one system for UAE insurance brokers.",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": " With us, you approve every piece of work and see what was done and its cost.",
+      "to": "",
+      "why": "lead's order after reading the rewrite, 2026-12-24: that line belongs to our own services, not to a brokerage demo"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "leaving them to sit apart",
+      "to": "leaving them in separate places",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
     }
   ]
 }
