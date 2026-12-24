@@ -25,11 +25,22 @@ Cost is what the same step was logged at on this order's earlier runs
 | one client approval of the three | stops, as meant | 0 |
 | website-design | ran | 5 |
 | website-interaction (live-3D plan) | ran | not logged |
-| website-build | BUILD_RESULT | 15 |
-| build-match, bar-compare (owner) | LATER_RESULT | 0 |
-| approve | the client's typed word, as meant | 0 |
-| hosting | recorded as none yet | 0 |
+| website-build | **stops**: the planned opening is not on the page | 15 |
+| website-build, live-3D check stepped over | ran, every page check | 0 |
+| build-match, bar-compare (stand-in owner) | ran | 0 |
+| approve (stand-in word, scratch only) | recorded | 0 |
+| hosting | waits for where the client hosts | 0 |
 | launch | lists what is open (below) | 0 |
+
+The steps after the build were reached only with
+`MF_REHEARSE_NO_OPENING=1`, which steps over the live-3D browser check.
+Without it the build stops: the site is composed by code, and nothing
+places the planned opening (a ready part, or the hook a written one mounts
+into). The home page also weighed 1.3 MB on desktop and 1.0 MB on a phone
+before any scene, against the stand-in plan's 900 KB.
+
+`launch` leaves open: hosting record, live check on the domain, site bar
+check, and frame rate on a graphics card.
 
 Total about 100, without the live-3D planning, the Arabic headline check
 or the 3D opening, none of which is in a logged figure.
@@ -54,6 +65,10 @@ or the 3D opening, none of which is in a logged figure.
 | Approval asked for a verdict nobody could file | `page-review` |
 | The brief carried the brand name alone | `site-rows-brand` |
 | Phone versions of screens never reached the build | `phone-twins` |
+| A skip link was counted as words at the edge | `site-qa-gutter` |
+| The demo label printed the design notes after it | `demo-label` |
+| A redirect on load crashed the live-3D check | `interaction-weight` |
+| `launch` did not tell the hold which order it was | `hold-job` |
 
 For every client as well: a reviewer now judges the built page before
 approval and no typed page verdict is taken; what a client changes after
@@ -63,19 +78,20 @@ panel must reach that thing's own full page (`opening-panels`).
 
 ## What waits for the owner
 
-1. **The concept's home heading "What is MubinFlow?"** Your rule writes
-   the brand only as "MubinFlow - <Product>". May this one heading stand,
-   or should it change?
-2. **The built site against the picked picture and against the bar**: no
+1. **The built site against the picked picture and against the bar**: no
    model judges our own site.
-3. **Approval** of the delivered site, then hosting.
+2. **Approval** of the delivered site, then where it is hosted.
+
+The lead ruled that the heading "What is MubinFlow?" stands: the naming
+rule is about products. The text gate does not yet know that; the brief's
+rows say "the company" meanwhile.
 
 ## What the real run still needs
 
 - The opening's still (`order.openingStill`): no step writes it yet; the
   walk-in work has been asked to.
-- The directed walk-in opening: not joined to the builder, so its part is
-  not yet in the build.
+- The directed walk-in opening joined to the site builder: the build stops
+  there until it is.
 - A machine with a graphics card for the frame-rate check, or delivery is
   held. Renting one costs money; not estimated.
 - Lighthouse on the building machine (`LIGHTHOUSE_BIN`) and Chromium
