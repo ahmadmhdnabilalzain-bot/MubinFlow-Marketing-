@@ -4,7 +4,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { JOBS } from "../src/jobs-table";
 import { AUTO_STEPS, HELD_STEPS } from "../src/order-steps";
-import { recordStops } from "../src/stops";
+import { recordStop, recordStops } from "../src/stops";
 import { queuedMessages } from "../src/client-messages";
 import { orderJobs } from "../src/website-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
@@ -51,7 +51,7 @@ function rig(state: () => OrderState, run: () => boolean,
     (e as unknown as { ports: JobPorts }).ports.clientAnswered =
       async () => what;
   };
-  return { ticks, notified, mailed, records, said, answers };
+  return { e, ticks, notified, mailed, records, said, answers };
 }
 
 describe("a step that gives up", () => {
@@ -167,5 +167,27 @@ describe("a paid step still failing after a week", () => {
     const r = counted("floor-guidelines");
     await r.ticks(40);
     expect(r.ran()).toBeGreaterThan(8);
+  });
+});
+
+describe("after the senior seat's second read (4er)", () => {
+  const stop = async (why: string) => {
+    const r = rig(() => ({}) as OrderState, () => false);
+    await recordStop(r.e, "demo", "k", { order: "o1", step: "website-copy",
+      why, at: "2026-12-07T04:00:00Z" });
+    return r;
+  };
+  it("a second stop is an alarm to the owner", async () => {
+    const r = await stop("make-second-stop: managing-director returned it");
+    expect(r.mailed.map((m) => (m as { subject?: string }).subject))
+      .toEqual(["ALARM, second stop: o1 website-copy"]);
+    expect(r.mailed[0]!.text).toContain("Nothing has been sent");
+  });
+  it("a question only the client can answer reaches them", async () => {
+    const q = { en: "Which day are you closed?", ar: "في أي يوم تغلقون؟" };
+    const r = await stop(`make-asks-client: ${JSON.stringify(q)}`);
+    expect((await queuedMessages(r.e.records)).filter((m) =>
+      m.kind === "question").map((m) => [m.en, m.ar]))
+      .toEqual([[q.en, q.ar]]);
   });
 });

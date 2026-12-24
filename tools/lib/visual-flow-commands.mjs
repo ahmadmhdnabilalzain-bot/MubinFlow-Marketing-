@@ -43,6 +43,7 @@ const newConceptsCommand = from('./visual-flow-new-concepts.mjs',
 const floorReady = from('./visual-flow-council.mjs', 'floorReady');
 const legalCommand = from('./visual-flow-legal.mjs', 'legalCommand');
 const makeDispatch = from('./visual-flow-make.mjs', 'makeDispatch');
+const askSenior = from('./second-read.mjs', 'askSenior');
 const signoffCommand = from('./make-signoff.mjs', 'signoffCommand');
 const materialCommand = from('./visual-flow-material.mjs',
   'materialCommand');
@@ -57,7 +58,8 @@ const io = ({ read, write }) => ({ read, write });
 /** `make` and `signoff`: the agents make or a seat signs a document. */
 const make = (c) => {
   const { read, write, needsOf, agents, root, refusals } = c.flow;
-  const deps = { read, write, needsOf, agents, root, refusals };
+  const deps = { read, write, needsOf, agents, root, refusals,
+    secondRead: (ask) => askSenior(ask) };
   return c.cmd === 'signoff'
     ? signoffCommand(c.file, c.rec, c.opts, deps)
     : makeDispatch(c.cmd, c.file, c.rec, c.opts, deps);
