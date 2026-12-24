@@ -3,7 +3,8 @@
 Verified: 2026-12-13. Read when drafting or reviewing a master services
 agreement (MSA), a statement of work (SOW), a new order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
-advance is final, two revision rounds, fixed term and no auto-renewal
+advance is final, one free round per social piece and two on a website
+or logo, fixed term and no auto-renewal
 (4qr); price is the owner's fixed price and no discount (4ml); nothing goes
 to the owner (4gi). Where a rule below would breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
@@ -82,7 +83,8 @@ does. Starting point, in this order:
 
 When to depart: a single-service order under about AED 5,000 uses the
 one-page variant in the proposal template, with the same six
-non-negotiables: scope count, payment in advance, two revision rounds, IP
+non-negotiables: scope count, payment in advance, free rounds (1 social,
+2 website or logo), IP
 position, liability limit, forum. Trap: a long MSA signed with a small
 client who cannot read it. Under the standard-form rule a court may
 read it against the agency [S5801]; the short plain page protects more.
@@ -125,7 +127,7 @@ Starting point, six steps:
 
 1. Name the trigger in the client's words and quote it back: "A new
    direction for the hero film".
-2. Classify: revision inside the two rounds (clear, workable,
+2. Classify: revision inside the free rounds (clear, workable,
    inside the brief), or change (rework, new direction, new deliverable,
    new language, new platform, a deadline cut).
 3. Re-cost: the costing analyst issues a new sheet for the change only.

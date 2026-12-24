@@ -43,18 +43,17 @@ assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
-Real-world work is not on the sheet. A shoot is the shooter's price +
-20% (LEDGER 4gc), never cost times a number; every other real-world
+Real-world work is not on the sheet. A shoot (not sold until talent
+signs up) is the shooter's price + 20% (LEDGER 4gc), never cost times a
+number; every other real-world
 service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
-- Scheduling is its own service (posting-only Connect, UAE peak
-  times, AED 800 for the period). Campaign work (audit, build, launch, optimise,
-  report) is paid ads management at AED 3,000 (4hq); ad spend is the client's
-  own, on its own ad account, never on our invoice. Two packages sit on top: all
-  in one (SEO, website, scheduling, content, campaigns) and all in one
-  plus full rework (adds the logo and brand identity). Each is the
-  sum of its services at their own fixed prices, no bundle discount (4ml).
+- Scheduling is inside the social content package, with no price of
+  its own (4ul). Ads management is separate and quoted nowhere yet
+  (4un); ad spend is the client's own, never on our invoice. Only the
+  two content packages have a told price; all other prices are held
+  until real cost is measured (4vf).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
   a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
@@ -74,8 +73,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 - There is no minimum package price (4cl). No discount, margin
   test, fee review or retention offer changes the price (4ml, 4bh).
 - Define "approved": passed the automated reader check and was
-  released at the client's release level, with two rounds
-  of clear, workable feedback (4qr).
+  released at the client's release level, with one free
+  round on a social piece (5ba), two on a website or logo (4qr).
   A changed brief after approval is a new sheet.
 - Unused pieces lapse at period end; a carry-over of one period is the
   most to offer. [judgment]
@@ -131,8 +130,9 @@ means review is being skipped. Check first when spend rises: approval
 rate and retries, then brief quality, then rate changes.
 
 Fictional illustration, Rimal Roastery, 17 pieces in the period: if the
-sheet totals AED 1,310 in API cost, the price is AED 6,550 (1,310 x
-5), shown to the client as 17 pieces and a monthly report. If actual
+sheet totals AED 1,310 in API cost and the package carries the owner's
+fixed price, never cost times a number (4ml), shown to the client as 17 pieces
+and a monthly report. If actual
 spend reaches AED 1,600, that is 22% over: the Operations Manager
 flags it, the sheet is re-estimated, and the price changes only by
 that new sheet.
@@ -143,7 +143,8 @@ A package priced by the rule can still sit below what it costs to
 serve (review-heavy packages, many rounds, Arabic checks).
 
 1. **Cost to serve** = the sheet's API cost plus the automated review
-   and re-run cost the package really triggers: re-runs after the two rounds (on
+   and re-run cost the package really triggers: re-runs after the free rounds
+   (on
    the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
    rest from the Costing Analyst's sheet, or mark the missing line as
@@ -169,9 +170,9 @@ checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"
 
-1. Agree on what fell: drafting time. Show the sheet: the price is
-   five times what the work costs to make. Done when the client sees
-   how the price is built.
+1. Agree on what fell: drafting time. Say the price is the owner's
+   fixed price, never cost times a number (4ml); the sheet stays
+   internal. Done when the reply shows counts of pieces, not costs.
 2. Show what did not fall: senior judgement, review, brand and legal
    checks, platform fees, and the agency's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,
