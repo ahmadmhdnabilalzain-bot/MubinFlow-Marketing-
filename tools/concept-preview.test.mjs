@@ -361,7 +361,8 @@ test('4qf: the cost line prices the writer, the image and the judge '
     'claude-opus-5-5', n: 5 });
   assert.ok(e.writer > 0 && e.image > 0 && e.judge > 0);
   assert.equal(e.worst, 5 * e.perConcept);
-  assert.equal(e.perConcept, 2 * (2 * e.writer + e.image + e.judge));
+  assert.equal(e.perConcept, 2 * (2 * (e.writer + e.reading) + e.image
+    + e.judge));
   assert.ok(conceptText(concept()).includes('#C9A227'));
 });
 
@@ -425,7 +426,8 @@ test('am-34: the estimate prices the writer on the real task, its '
   assert.equal(small.writer, (r['anthropic/claude-opus-5-5:in'].micros
     * 1000 + r['anthropic/claude-opus-5-5:out'].micros * 1500) / 1e6);
   assert.ok(big.writer > small.writer);
-  assert.equal(big.worst, 5 * 2 * (2 * big.writer + big.image + big.judge));
+  assert.equal(big.worst, 5 * 2 * (2 * (big.writer + big.reading)
+    + big.image + big.judge));
 });
 
 test('am-37: the writer is asked for 90% of the limit, the gate keeps '
