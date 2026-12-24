@@ -91,7 +91,7 @@ material or a supplied 3D model, or a plain ground. Withdrawn.
 The order's pictures on moving cards.
 
 **Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
-**Needs:** none
+**Needs:** picture
 **Budget:** 20000 bytes gzip, 24 ms a frame
 **Reduced motion:** A flat ground in the first colour; the content
 stays.

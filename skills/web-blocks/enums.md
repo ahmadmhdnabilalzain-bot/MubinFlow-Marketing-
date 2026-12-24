@@ -263,8 +263,7 @@ takes. A value outside a list is refused.
 
 ## ui-motion-piece
 
-- id:loader-dots | loader-bar | loader-ring | thinking | assistant-pill | orb
-  | glow-card | chart-bars="loader-dots"
+- id:glow-card|chart-bars="glow-card"
 - lang:en|ar="en"
 - label:string=""
 - accent:string="#2b6cb0"

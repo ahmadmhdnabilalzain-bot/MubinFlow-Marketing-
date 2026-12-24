@@ -18,13 +18,19 @@ const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
   ({ type: "object", properties, additionalProperties: false });
 const HEX = "^#[0-9a-fA-F]{6}$";
 
+/** The pieces a client page may place (the rest the owner's bans
+ * refuse: page waits, orbs, "thinking" dots and an idle pill). */
+export const PAGE_PIECES: readonly string[] = ["glow-card", "chart-bars"];
+
 export const uiMotionBlocks = (ids: readonly string[]):
 WebBlockDescriptor[] => [
   { id: "ui-motion-piece", package: "@payroll/marketing-ui-motion",
     family: "ui", kind: "markup", mount: "uiMotionPiece",
-    what: "Small motion pieces (the id prop) as plain HTML and CSS.",
+    what: "Small motion pieces (the id prop) as plain HTML and CSS. " +
+      "Not on client pages: the loaders, orb, thinking, assistant-pill.",
     props: obj({
-      id: pick(ids[0] ?? "", ids, "Which piece"),
+      id: pick("glow-card", ids.filter((i) => PAGE_PIECES.includes(i)),
+        "Which piece"),
       lang: pick("en", ["en", "ar"], "Language and direction"),
       label: str("", "Replaces the default words"),
       accent: str("#2b6cb0", "Accent colour as a plain CSS colour"),

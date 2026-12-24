@@ -47,7 +47,8 @@ const shaped = (files) => files.filter((f) =>
 
 test('no block an agent can pick builds a thing from shapes', async () => {
   // 79 are left once the drawn blocks are refused (not an empty loop)
-  assert.ok(placeable().length >= 79);
+  // live-cursors is refused since: no relay on a built site
+  assert.ok(placeable().length >= 78);
   for (const d of placeable()) {
     const files = await bundleInputs(runtimeSource([d.id]));
     assert.deepEqual(shaped(files), [], d.id);

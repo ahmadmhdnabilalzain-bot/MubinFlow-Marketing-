@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b2b59187c7",
+   "hash":"41111e99b0",
    "tags":[
    "page","client","block","props","budget","every","json","kind"
   ],"sections":[
@@ -44,7 +44,7 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"a3fc105153",
+   "hash":"57a88302ff",
    "tags":[
    "string","number","integer","product","boolean","media","mode",
    "colour"
@@ -91,10 +91,9 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"70471d8765",
+   "hash":"1150e5f211",
    "tags":[
-   "default","values","string","bytes","motion","package","budget",
-   "fallback"
+   "default","values","string","bytes","page","motion","needs","package"
   ],"sections":[
    [1,1,"Web blocks: interact"],
    [5,2,"audio-bed"],
@@ -102,10 +101,10 @@
    [52,2,"glow-surfaces"],
    [60,2,"lanyard"],
    [67,2,"live-cursors"],
-   [93,2,"loader-intro"],
-   [114,2,"micro-tactile"],
-   [136,2,"paper-fx"],
-   [162,2,"scene-events"]
+   [97,2,"loader-intro"],
+   [121,2,"micro-tactile"],
+   [143,2,"paper-fx"],
+   [169,2,"scene-events"]
   ]},
   {"file":
    "layers.md",
@@ -136,9 +135,9 @@
   ]},
   {"file":
    "navigation.md",
-   "hash":"d60e3fdec2",
+   "hash":"7718a9c057",
    "tags":[
-   "default","dock","flow","values","gooey","number","swells","blur"
+   "default","dock","flow","values","number","swells","blur","links"
   ],"sections":[
    [1,1,"Web blocks: navigation"],
    [5,2,"nav-fx"]
@@ -166,7 +165,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"62d2a6fb1b",
+   "hash":"992298d588",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -177,7 +176,7 @@
   ]},
   {"file":
    "scene.md",
-   "hash":"c6e5a8070c",
+   "hash":"911ae13049",
    "tags":[
    "default","model","string","values","picture","needs","frame","page"
   ],"sections":[
@@ -236,25 +235,25 @@
   ]},
   {"file":
    "shaders.md",
-   "hash":"31d9213731",
+   "hash":"bd2a161343",
    "tags":[
-   "picture","client's","code","film","model","shaders","default","pages"
+   "picture","client's","code","film","model","shaders","default","page"
   ],"sections":[
    [1,1,"Web blocks: shaders"],
    [5,2,"scene-variables"],
-   [41,2,"shader-aurora"],
-   [49,2,"shader-extra"],
-   [57,2,"shader-fabric"],
-   [65,2,"shader-light"],
-   [73,2,"shader-lines"],
-   [81,2,"shader-particles"],
-   [89,2,"shader-pattern"],
-   [97,2,"shader-ripples"],
-   [132,2,"shader-sky"],
-   [140,2,"shader-solid"],
-   [148,2,"shader-vortex"],
-   [156,2,"shader-water"],
-   [164,2,"shader-waves"]
+   [37,2,"shader-aurora"],
+   [45,2,"shader-extra"],
+   [53,2,"shader-fabric"],
+   [61,2,"shader-light"],
+   [69,2,"shader-lines"],
+   [77,2,"shader-particles"],
+   [85,2,"shader-pattern"],
+   [93,2,"shader-ripples"],
+   [128,2,"shader-sky"],
+   [136,2,"shader-solid"],
+   [144,2,"shader-vortex"],
+   [152,2,"shader-water"],
+   [160,2,"shader-waves"]
   ]},
   {"file":
    "style.md",
@@ -292,7 +291,7 @@
   ]},
   {"file":
    "ui.md",
-   "hash":"6e35774289",
+   "hash":"b399f0981f",
    "tags":[
    "default","values","direction","control","string","plain","html",
    "motion"

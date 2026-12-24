@@ -64,6 +64,8 @@ export const DRAWN_VALUES = {
     glow: 'it draws arches in a shader',
     beams: shader('beams of light'), mesh: shader('a colour mesh'),
     noise: shader('a noise field'), grain: shader('a grain field') } },
+  'nav-fx': { prop: 'mode', values: {
+    gooey: 'it draws liquid blobs behind the menu' } },
   'text-gl': { prop: 'mode', values: {
     assemble: 'it draws the words out of points' } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(

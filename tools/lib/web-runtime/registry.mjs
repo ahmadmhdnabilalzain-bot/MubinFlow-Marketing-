@@ -248,6 +248,8 @@ export const HINTS = {
 // loader block is held back (the site QA gate also refuses any cover).
 export const UNPLACEABLE = {
   'loader-intro': 'a built site has no preloader or loading screen',
+  'live-cursors': 'it needs a relay on the site\'s own host, which a '
+    + 'built site does not have',
 };
 
 /** Blocks that never move by themselves (the page's own words laid out,

@@ -66,6 +66,10 @@ material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## live-cursors
 
+**Not on client pages:** it needs a relay on the site's own host,
+which a built site does not have. The assembler refuses this block; do
+not place it.
+
 Visitors on the same page see each other's pointers as small rings
 that glide; no storage, off until the order turns it on.
 
@@ -91,6 +95,9 @@ Props (JSON):
   en
 
 ## loader-intro
+
+**Not on client pages:** a built site has no preloader or loading
+screen. The assembler refuses this block; do not place it.
 
 An intro wait with real byte progress, a six second cap, a skip button
 and nothing on a repeat visit.

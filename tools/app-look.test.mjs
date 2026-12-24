@@ -88,7 +88,8 @@ test('the later steps are offered every block of our library, none cut',
     const offered = await pieceLines();
     for (const b of blocks) assert.ok(offered.includes(`\n${b.id} (`)
       || offered.startsWith(`${b.id} (`), b.id);
-    assert.match(offered, /loader-dots/);
+    assert.doesNotMatch(offered, /loader-dots/);
+    assert.match(offered, /chart-bars/);
     assert.match(offered, /dawn-sky/);
   });
 

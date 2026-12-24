@@ -61,7 +61,8 @@ const propsOf = (html, id) => JSON.parse(new RegExp(`data-mf-block="${id}"`
 test('the three blocks have an adapter, none is held back, and the maker '
   + 'is offered them', () => {
   // only the loader is held (the owner's rule: no preloader on a site)
-  assert.deepEqual(Object.keys(UNPLACEABLE), ['loader-intro']);
+  assert.deepEqual(Object.keys(UNPLACEABLE),
+    ['loader-intro', 'live-cursors']);
   for (const id of ['msdf-text', 'ar-viewer', 'audio-bed']) {
     assert.ok(ADAPTERS[id], `${id} has no adapter`);
     assert.match(summaryOf(), new RegExp(`- ${id}:`));

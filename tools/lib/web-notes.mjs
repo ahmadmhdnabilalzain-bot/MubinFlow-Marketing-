@@ -26,7 +26,7 @@ export const NOTES = {
     + '<p>client text</p><button>client confirm</button>',
   'ui-motion-piece': '<p>client words</p>; glow-card: two lines; '
     + 'chart-bars: <ul><li data-value="0-100">client name</li></ul>; '
-    + 'orb, thinking, loader-dots and assistant-pill are refused (bans)',
+    + 'the loaders, orb, thinking and assistant-pill are refused (bans)',
   'text-preset': 'the same headline as the "text" prop, which you must '
     + 'write yourself',
   'layer-stack': 'one <img src="an order file" alt="..."> per image '

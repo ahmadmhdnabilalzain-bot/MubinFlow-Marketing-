@@ -65,7 +65,7 @@ export const SETS = {
       + 'steps are the block scene-variables with one range input '
       + 'inside it that drives a variable called tension and a line of '
       + 'text styled by it. The ride status is the block ui-motion-piece '
-      + '(id loader-ring) with the label Preparing the Friday ride. The '
+      + '(id chart-bars) with the riders booked on each Friday. The '
       + 'Friday ride card is the block webcam-grid, with a line saying '
       + 'the camera is only used when the visitor presses the button.',
       ['1B2225', 'EEE9DF', 'D9822B']),

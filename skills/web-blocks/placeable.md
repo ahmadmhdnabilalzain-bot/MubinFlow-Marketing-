@@ -244,12 +244,6 @@ alt="..."> per image layer, one <video src="an order clip"> per video layer, one
 is never drawn in code; a layer may name an effect id (gaussian-blur, bloom...);
 a layer has only id, kind, colour, blend, opacity and effect: no src, its
 picture is the next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
-- live-cursors: Visitors on the same page see each other's pointers as small
-rings that glide; no storage, off until the order turns it on. props:
-on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
-the main content; props.on must be true and a relay must answer at props.relay
-on the site's own host (none is placed for you); only rings, no names. Budget:
-3.0 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
 and shows it turning on a light rig. props: <4 props in
 skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
@@ -268,9 +262,9 @@ the mount's words as real HTML are drawn from a font atlas made from the brand
 font; props.text must equal them; props.font is an optional .ttf or .otf of the
 order; give the mount a height. Budget: 5.0 KB gzip. RTL: yes.
 - nav-fx: A menu effect on the mount's own <nav>: a dock that swells under the
-pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
-max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
-the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
+pointer, or rows that flow. props: mode:dock|flowing="dock", max:number=1.7,
+radius:number=140, repeat:integer=4, blur:number=9 the mount is the <nav>; its
+<a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
 - open-hours: Says whether the business is open now, by the clock in Dubai, and
 marks today in the client's own table of hours. props: none one element a day
 with data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed),
@@ -428,11 +422,12 @@ FALLBACK: <label><input type="checkbox" checked> client label</label>. Budget:
 - ui-micro-tooltip: A small tooltip control, English and Arabic. props: +micro
 FALLBACK: <button>client words</button><span>client tip</span>. Budget: 3.5 KB
 gzip. RTL: yes.
-- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS.
-props: <5 props in skills/web-blocks/enums.md#ui-motion-piece> FALLBACK:
-<p>client words</p>; glow-card: two lines; chart-bars: <ul><li
-data-value="0-100">client name</li></ul>; orb, thinking, loader-dots and
-assistant-pill are refused (bans). Budget: 1.0 KB gzip. RTL: yes.
+- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS. Not
+on client pages: the loaders, orb, thinking, assistant-pill. props: <5 props in
+skills/web-blocks/enums.md#ui-motion-piece> FALLBACK: <p>client words</p>;
+glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
+name</li></ul>; the loaders, orb, thinking and assistant-pill are refused
+(bans). Budget: 1.0 KB gzip. RTL: yes.
 - video-fx-clip: Bakes a clip with a film move (the preset prop) into an H.264
 MP4 the page plays. props: preset:slit-scan|trace|vhs|motion-blur|crt="vhs",
 maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in the

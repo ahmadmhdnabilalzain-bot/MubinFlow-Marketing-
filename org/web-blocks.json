@@ -1766,7 +1766,7 @@
         "The mount's own words and pictures on a flat ground."
       ],
       "needs": [
-        "none"
+        "picture"
       ]
     },
     {
@@ -3070,8 +3070,7 @@
       "mount": "mountDock",
       "what": [
         "A menu effect on the mount's own <nav>: a dock that",
-        "swells under the pointer, rows that flow, or a gooey",
-        "pill."
+        "swells under the pointer, or rows that flow."
       ],
       "props": {
         "type": "object",
@@ -3081,8 +3080,7 @@
             "default": "dock",
             "enum": [
               "dock",
-              "flowing",
-              "gooey"
+              "flowing"
             ]
           },
           "max": {
@@ -5197,7 +5195,7 @@
         "box."
       ],
       "needs": [
-        "none"
+        "picture"
       ]
     },
     {
@@ -7049,21 +7047,17 @@
       "kind": "markup",
       "mount": "uiMotionPiece",
       "what": [
-        "Small motion pieces (the id prop) as plain HTML and CSS."
+        "Small motion pieces (the id prop) as plain HTML and CSS.",
+        "Not on client pages: the loaders, orb, thinking,",
+        "assistant-pill."
       ],
       "props": {
         "type": "object",
         "properties": {
           "id": {
             "type": "string",
-            "default": "loader-dots",
+            "default": "glow-card",
             "enum": [
-              "loader-dots",
-              "loader-bar",
-              "loader-ring",
-              "thinking",
-              "assistant-pill",
-              "orb",
               "glow-card",
               "chart-bars"
             ]

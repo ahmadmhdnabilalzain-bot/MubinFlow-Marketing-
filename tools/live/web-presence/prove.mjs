@@ -1,6 +1,7 @@
 // The free two-browser proof of live-cursors (W-GAP-CURSORS, 4kg):
-// the order's own build (the assembler places the block) is served
-// with the relay beside it on one address, and real Chromium visitors
+// the block is not on client pages (a built site has no relay), so the
+// assembler refuses it and the proof bundles the runtime itself, served
+// with the relay beside it on one address. Real Chromium visitors
 // move, leave, hide, and arrive with reduced motion, a touch screen, a
 // privacy signal and no script. Every step is a number; no look is
 // judged (4tr). No paid call, no network beyond 127.0.0.1.
@@ -9,7 +10,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { keep, launch } from '../../lib/web-browser-keep.mjs';
-import { assemble } from '../../lib/web-assemble.mjs';
+import { createHash } from 'node:crypto';
+import { assemble, cspOf } from '../../lib/web-assemble.mjs';
+import { bundle, runtimeSource } from '../../lib/web-bundle.mjs';
+import { pauseWords } from '../../lib/web-words.mjs';
 import { serve } from
   '../../../packages/site-runtime/relay/node-server.mjs';
 
@@ -48,23 +52,35 @@ const RING_AT = () => {
     y: (r.top + r.height / 2 - h.top) / h.height };
 };
 
+/** The proof's own page: the runtime of the one block, no assembler. */
+async function runtimeOnly(dir, props) {
+  const code = await bundle(runtimeSource(['live-cursors'], {},
+    await pauseWords()));
+  const hash = `sha384-${createHash('sha384').update(code).digest('base64')}`;
+  const tag = `<meta http-equiv="Content-Security-Policy"\n content="${
+    cspOf(hash)}">\n<script src="mf-runtime.js" defer\n integrity="${
+    hash}"></script>`;
+  const page = PAGE(props).replace('data-mf-props=',
+    'data-mf-at="0" data-mf-props=').replace('</head>', `${tag}</head>`);
+  fs.writeFileSync(path.join(dir, 'mf-runtime.js'), code);
+  fs.writeFileSync(path.join(dir, 'index.html'), page);
+  return page;
+}
+
 export async function prove(chromiumPath) {
   const log = [], ok = (name, pass, detail = '') => {
     log.push({ name, pass: !!pass, detail });
   };
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cursors-'));
-  const built = await assemble(PAGE({ on: true }), { dir, files: [] });
-  ok('the assembler places the block', built.ok,
-    built.ok ? `runtime ${built.runtime.gzip} gzip bytes` : built.faults);
-  if (!built.ok) return log;
-  fs.writeFileSync(path.join(dir, 'index.html'), built.html);
+  const refused = await assemble(PAGE({ on: true }), { dir, files: [] });
+  ok('the assembler refuses the block on a client page', !refused.ok
+    && /cannot be placed/.test(refused.faults.join(' ')),
+  refused.faults?.[0] ?? '');
+  const html = await runtimeOnly(dir, { on: true, lang: 'en', max: 8,
+    relay: '/mf-presence' });
   ok('the page policy gains no host', /connect-src 'self' blob: data:;/
-    .test(built.html) && !/https?:\/\//.test(
-    built.html.match(/Content-Security-Policy[\s\S]*?">/)[0]));
-  const off = await assemble(PAGE({}), { dir: path.join(dir, 'x'),
-    files: [] });
-  ok('a page that leaves it off is refused in words', !off.ok
-    && /off by default/.test(off.faults.join(' ')), off.faults?.[0] ?? '');
+    .test(html) && !/https?:\/\//.test(
+    html.match(/Content-Security-Policy[\s\S]*?">/)[0]));
   const s = keep(await serve({ port: 0, site: dir }));
   const url = `http://127.0.0.1:${s.port}/`;
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));

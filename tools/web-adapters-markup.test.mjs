@@ -60,7 +60,7 @@ test('the headline, the pieces and the stack are the client\'s own',
     assert.match(await t({ text: 'Marsa' }, 'Other words'), /must read/);
     assert.equal(await t({ text: 'Marsa' }, 'Marsa'), undefined);
     const p = (props, inner) => said(mount('ui-motion-piece', props, inner));
-    assert.match(await p({ id: 'loader-bar' }, '<i></i>'), /own words/);
+    assert.match(await p({ id: 'glow-card' }, '<i></i>'), /own words/);
     assert.match(await p({ id: 'glow-card' }, '<p>One line</p>'),
       /two lines/);
     assert.match(await p({ id: 'chart-bars' }, '<p>x</p><ul><li>a</li></ul>'),
@@ -69,13 +69,12 @@ test('the headline, the pieces and the stack are the client\'s own',
       + 'value="40">Sat</li><li data-value="80">Sun</li></ul>'), undefined);
   });
 
-test('the owner\'s UI bans keep four pieces off a page', async () => {
-  for (const id of ['orb', 'thinking', 'loader-dots', 'assistant-pill']) {
+test('the owner\'s UI bans keep six pieces off a page', async () => {
+  for (const id of ['orb', 'thinking', 'loader-dots', 'assistant-pill',
+    'loader-bar', 'loader-ring']) {
     assert.match(await said(mount('ui-motion-piece', { id },
       '<p>Words</p>')), /UI bans/, id);
   }
-  assert.equal(await said(mount('ui-motion-piece', { id: 'loader-ring' },
-    '<p>Words</p>')), undefined);
 });
 
 test('a bad prop is refused in words', async () => {
