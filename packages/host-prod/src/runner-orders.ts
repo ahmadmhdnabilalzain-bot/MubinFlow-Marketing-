@@ -4,6 +4,7 @@
 // that moves the order within one tick; the zip, with its set-up guides,
 // when a site reaches delivery. The flow's functions are the repository's
 // own (tools/lib), loaded when the runner starts.
+import { clientWords } from "./client-words";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -25,7 +26,7 @@ import { toolsHold } from "./outside-tools";
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
   dry: boolean, makers: object, picks: unknown) => WebsiteOrderPorts;
-  picks: (store: unknown, now: () => string) => unknown;
+  picks: (store: unknown, now: () => string) => object;
   jobNumberOf: (file: string, id: string) => string;
   flow: unknown };
 
@@ -77,9 +78,10 @@ type Ran = { ok: boolean; message?: string; told?: boolean;
  * with the client's own pick joined at its lock. */
 export function websiteOrders(h: ProdHost, d: OrderDeps):
 WebsiteOrderPorts {
+  const picks = () => ({ ...d.tools.picks(h.ports.store, h.time.iso),
+    words: clientWords(h) });
   const of = (c: string) => d.tools.port(c, d.files(c),
-    d.flow ?? d.tools.flow, d.dry ?? false, d.makers ?? {},
-    d.tools.picks(h.ports.store, h.time.iso));
+    d.flow ?? d.tools.flow, d.dry ?? false, d.makers ?? {}, picks());
   /** The card records the order has finished reach the store; a
    * restart between a step and its filing is made good here. */
   const fileCards = async (c: string, id: string) => {

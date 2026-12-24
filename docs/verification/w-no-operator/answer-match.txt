@@ -1,0 +1,6 @@
+# An answer matched to its question by meaning, 2026-12-24
+# cd packages/host-prod && npx vitest run tests/client-words
+# Stand-in reader: no real model, no paid call.
+ ✓ tests/client-words.test.ts > an answer is matched to its question > by meaning, not to the first
+ ✓ tests/client-words.test.ts > an answer is matched to its question > asks which when unclear, once
+      Tests  2 passed (2)

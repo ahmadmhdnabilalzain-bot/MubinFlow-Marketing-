@@ -121,7 +121,9 @@ export function takeAnswer(order, said, by, at) {
 export function answerFrom(order, entries) {
   const asked = (order.approvals ?? []).find((a) => a.kind === 'second-read'
     && a.road === 'ask-client' && !a.answer);
-  const said = asked && entries.filter((e) => e.at > asked.at)
+  // with two questions open an entry says which it answers (`about`)
+  const said = asked && entries.filter((e) => e.at > asked.at
+    && (e.about === undefined || e.about === asked.words))
     .sort((a, b) => a.at.localeCompare(b.at))[0];
   return said ? takeAnswer(order, said.message, said.email, said.at)
     : false;
