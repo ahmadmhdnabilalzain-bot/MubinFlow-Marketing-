@@ -236,5 +236,39 @@
     "stored": "20261224-205338-b-zettajoule-3-phone.webp"
    }
   ]
+ },
+ "on-energy": {
+  "sheets": [
+   {
+    "file": "on-energy-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "afbb975aedd430ba71f6d47fb4c8b9f61da18fc3f2fc26b06b5d257ae9b4a6c9",
+    "bytes": 643808,
+    "stored": "20261224-210004-b-on-energy-1-visit.webp"
+   },
+   {
+    "file": "on-energy-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "e3243f42f835cf0fc978324f9e9b8f345d66e8ba2bdd23fb0781e24c7fcd2069",
+    "bytes": 661756,
+    "stored": "20261224-210014-b-on-energy-2-motion.webp"
+   },
+   {
+    "file": "on-energy-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "a40caadeac6266142eb4136e115ec999261df9486e2f39926e83be9d15e4c690",
+    "bytes": 207892,
+    "stored": "20261224-210016-b-on-energy-3-phone.webp"
+   }
+  ]
  }
 }
