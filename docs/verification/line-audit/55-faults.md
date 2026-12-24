@@ -727,3 +727,8 @@ One line a fault: file, line after mending, said, now, why.
   said: real iPhone held for the owner.
   says: real iPhone stated `not run`.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+
+- evals/operations-manager/rubric-stretch.md
+  - mended after the fresh read (reading-6, closing)
+- evals/operations-manager/scenarios-stretch.md
+  - mended after the fresh read (reading-6, closing)

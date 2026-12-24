@@ -706,3 +706,24 @@ Nothing changed:
 - skills/website-guide/concept-lessons.md
 - skills/website-guide/master-guide-3.md
 - skills/website-guide/owner-guide-2.md
+
+## Closing pages (lead's order after part C)
+
+Read whole by one fresh reader with one planted fault, found. Mended:
+film-frame lines in product-fidelity and the media exam, on-call and
+reply-tier lines in the operations exam and its example. The mends made
+after that reading were not read again. Neither claude/w-hunt-visuals nor
+the lead branch had changed these pages.
+
+Named, not mended (outside what was named):
+
+- skills/operations-manager/playbooks/client-service-levels.md
+  - still sets reply tiers and an on-call rota
+- skills/operations-manager/playbooks/service-levels-arabic.md
+  - still carries tier reply targets
+- skills/media-generation/video-from-image.md
+  - still checks frames
+- evals/operations-manager scenario and rubric S5
+  - our system re-sends a WhatsApp broadcast; needs the lead's ruling
+- the counsel reading step before a sheet goes out, across the
+  operations pack; needs the lead's ruling

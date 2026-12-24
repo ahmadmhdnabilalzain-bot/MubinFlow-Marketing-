@@ -341,3 +341,6 @@
     the booking page and the story page both keep it (pinned chapters keep the
     visitor speed).
   why: settled: native scroll is read, never taken over
+
+- evals/media-generation/questions.md
+  - mended after the fresh read (reading-6, closing)
