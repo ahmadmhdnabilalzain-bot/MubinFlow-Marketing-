@@ -335,6 +335,8 @@
    "actions": ["picture-person", "picture-place", "picture-product"]},
   "direction": {"does": "make", "artefact": "direction",
     "actions": ["picture-person", "picture-place", "picture-product"]},
+  "reason": {"does": "make", "artefact": "direction",
+    "actions": ["campaign-direction"]},
   "takes-judge": {"does": "judge",
     "actions": ["picture-person", "picture-place", "picture-product"]},
   "social-people-read": {"does": "judge", "actions": ["picture-person"]},

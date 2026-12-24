@@ -6,6 +6,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { reasonFaults } from './picture-reason-check.mjs';
 import { barRoot } from './sector-bar.mjs';
 
 export const ASPECTS = ['light', 'lens', 'distance', 'moment', 'colour',
@@ -92,7 +93,8 @@ export function directionFaults(direction, lines) {
   const answered = (id) => lines.some((l) => l.callId === id
     && l.outcome === 'ok');
   const calls = Array.isArray(direction.calls) ? direction.calls : [];
-  return [...directionShapeFaults(direction),
+  return [...reasonFaults(direction.reason, lines),
+    ...directionShapeFaults(direction),
     ...(calls.length >= 2 && calls.every(answered) ? []
       : ['the direction was not written by answered calls of this job'])];
 }

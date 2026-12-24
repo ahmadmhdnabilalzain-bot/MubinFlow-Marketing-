@@ -1736,9 +1736,10 @@
   "grade": "partial",
   "evidence": [
    "tools/audit-hold.test.mjs",
+   "tools/picture-reason.test.mjs",
    "docs/verification/w-audit-hold/door-scenario.md"
   ],
-  "why": "the hold is in the gateway; no filed reason is asked for yet"
+  "why": "hold and filed reason built; no strategy is filed on an order"
  },
  {
   "id": "5ck",

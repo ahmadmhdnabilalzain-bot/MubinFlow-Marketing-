@@ -135,6 +135,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     // loaded here: the director's imports reach back to the gate rules
     const { directPicture } = await import('./picture-direction.mjs');
     const { judgedTakes } = await import('./social-takes.mjs');
+    const { reasonFor } = await import('./picture-reason.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { generateWith } = await import('./gen-loop-ports.mjs');
@@ -168,9 +169,12 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
     // 5ck: a leading picture is directed, made in two takes of two ideas
     // and judged beside the studies; a test's stand-in seat asks neither
+    // 5cm: its reason first, from the filed documents `d.docs` names
+    const seatAsk = (step) => (c) => ask({ ...c, step, files: [] });
     const direction = d.direction ?? (directs(d) ? await directPicture({
-      brief: prompt, ask: (c) => ask({ ...c, step: 'direction', files: [] })
-    }) : undefined);
+      brief: prompt, ask: seatAsk('direction'),
+      reason: d.reason ?? await reasonFor({ piece: prompt, docs: d.docs,
+        ask: seatAsk('reason') }) }) : undefined);
     const got = direction ? await judgedTakes({ loop, direction,
       ask: (c) => ask({ ...c, step: 'takes-judge' }) })
       : { r: await loop(undefined, 0) };
