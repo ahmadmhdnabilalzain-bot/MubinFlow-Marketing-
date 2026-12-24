@@ -3303,7 +3303,7 @@ The owner's words are in
   "live" and its linked to the app you are building now". Rule: on mubinflow.ae,
   MubinFlow - Marketing shows as Live, and its Start links to the MubinFlow -
   Marketing client app built in this repo (sign-in and start), not to Contact.
-  (The "Live" mark is replaced by 5bk.)
+  (The Live mark is replaced by 5bk.)
 - **4sy** (2026-12-20) Owner: "make sure the workflow has no gaps cause i am
   expecting 0 bugs".
 - **4sz** (2026-12-20) Owner, after the C2 sphere: "so again the agents skip the
@@ -5153,3 +5153,11 @@ The owner's words are in
   sign-off of order mubinflow-ae-site, at every version from today, one
   recorded use a review. Every other order stays held. He still picks the
   concept, sees the opening first, and nothing goes live before his yes.
+- **5bm** (2026-12-24) Owner: "make sure its sonnet 5.6 and opus 5.6. no
+  one should be used any old versions". Rule: every new call to a model
+  of Anthropic, by an agent, the app or a tool, is Sonnet 5.6 or Opus
+  5.6; any other is refused before it is paid. Past records keep the name
+  of the model that made them.
+- **5bn** (2026-12-24) Owner: "account manager should be sonnet 5.6".
+  Rule: the account manager runs on Sonnet 5.6. This replaces 4lf for the
+  account manager; client onboarding stays on Opus.

@@ -293,8 +293,8 @@
     "Cost in two parts: the agents' own runs as a fixed average per",
     "package, and generation per piece by the footage generated, plus",
     "GPU, voice, sound and effects. Agents run Sonnet; the managing",
-    "director, the writers of final generation prompts and the",
-    "client-facing agents run Opus."
+    "director, the writers of final generation prompts and client",
+    "onboarding run Opus; the account manager runs Sonnet (5bn)."
    ]
   },
   "4ho": {
@@ -878,6 +878,18 @@
     "For the mubinflow.ae upgrade the lead answers the order chat as",
     "the client from the owner's known decisions; it is a rework of",
     "scope, not a refresh."
+   ]
+  },
+  "4lf": {
+   "by": [
+    "5bn"
+   ],
+   "gone": [
+    "account manager runs? on (Claude )?Opus"
+   ],
+   "why": "The owner moved the account manager to Sonnet 5.6.",
+   "stands": [
+    "Client onboarding, which talks to clients, runs Opus."
    ]
   },
   "4sx": {

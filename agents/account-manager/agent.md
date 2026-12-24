@@ -10,7 +10,7 @@ description: "Account Manager. Knowledge pack for the Account Manager of a UAE \
   retention and growth, escalations and difficult conversations, plus UAE \
   client culture, payment customs and Ramadan timing. Load when handling any \
   client communication, expectation, approval, scope or commercial question."
-model: claude-opus-5-6
+model: claude-sonnet-5-6
 skills:
   - "../../skills/account-manager"
   - "../../skills/compliance"
