@@ -18,3 +18,14 @@ was never posted; the vendor key did not name the order; a day that does
 not exist was rolled over; 408 and 409 were read as "not made"; any truthy
 value counted as a second trend source; a post with no try left did not
 link the client to its files and caption.
+
+The four open ones, 2026-12-24T04:57:34Z, fake Zernio only, nothing sent:
+posted is said only once read back; a failed publish is retried once, then
+the client is asked to post it (files and caption linked); a new time is
+announced; a rising row needs two kinds of source, as trendCall does.
+Proof: tests review-post-open (journey) and engine review-trend-watch.
+
+Changed older expectations: audit-schedule and the review link test
+expected three tries; it is now one retry.
+Not ours, failing before this work: contract marketing-limits (4za,
+marketing-floor-guidelines.ts) and engine piece-triggers.
