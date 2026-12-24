@@ -132,10 +132,11 @@ async function askedLanguages(h: ProdHost, c: string, o: string,
     marketingChatKey(c, "organic-social"));
   const chat = r.ok && r.record.order === o ? r.record : undefined;
   const fromSite = chat?.prefilled?.["language"] === "site-study";
+  // 5bf: "English" on the form is an answer too, when nothing else says
   return requestedLanguages({ form: form?.languages,
     voice: form?.voiceover?.language,
     ...(fromSite ? {} : { chat: chat?.floor["language"]?.value,
-      brief: (body as Floor).floor?.language?.value }) });
+      brief: (body as Floor).floor?.language?.value }) }) ?? form?.languages;
 }
 
 /** The runner's wiring: the seams, and (an older wiring) its own reader
