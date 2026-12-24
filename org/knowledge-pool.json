@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14742414
+   "bytes": 14742527
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11307744
+   "bytes": 11307857
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12971197
+   "bytes": 12971310
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13916315
+   "bytes": 13916428
   },
   "website/craft": {
    "files": 1745,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5558233
+   "bytes": 5558346
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624465
+   "bytes": 4624578
   },
   "social-content/rules": {
    "files": 33,
@@ -36902,9 +36902,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "e41931e7ca8ff748",
+       "7aeb399b8dfd87ea",
        "studies",
-       1757
+       1870
       ]
      }
     },

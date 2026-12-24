@@ -164446,6 +164446,47 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": {
+    "join": [
+     "skills/project-manager/library/worked-examples/sharjah-furni",
+     "ture-earned-value.md"
+    ]
+   },
+   "sha": "7aeb399b8dfd87ea",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 126,
+    "4": 24,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 8,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }
