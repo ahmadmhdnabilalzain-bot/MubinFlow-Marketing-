@@ -566,7 +566,7 @@
   ]},
   {"file":
    "emirates-dress-settings.md",
-   "hash":"a8e9ab5ef7",
+   "hash":"80757e7d22",
    "tags":[
    "judgment","hand","dress","person","brief","never","scene","settings"
   ],"sections":[
@@ -687,18 +687,18 @@
   ]},
   {"file":
    "gulf-method-voice-calendar.md",
-   "hash":"a8bcec29a8",
+   "hash":"93ed19ff6b",
    "tags":[
    "arabic","voice","dates","words","piece","line","model","names"
   ],"sections":[
    [1,1,"Arabic voice, the calendar and the Gulf frame"],
    [14,2,"Arabic voice: the method"],
-   [58,2,"Ramadan, Eid and National Day: how the beats change"],
-   [97,2,"Settings, people and faces: what the method adds"],
-   [122,2,"What models get wrong here (and what to do)"],
-   [141,2,"Done when"],
-   [154,2,"Choosing"],
-   [170,2,"Decision rule"]
+   [59,2,"Ramadan, Eid and National Day: how the beats change"],
+   [98,2,"Settings, people and faces: what the method adds"],
+   [123,2,"What models get wrong here (and what to do)"],
+   [142,2,"Done when"],
+   [155,2,"Choosing"],
+   [171,2,"Decision rule"]
   ]},
   {"file":
    "gulf-method.md",
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "prompt-method-2.md",
-   "hash":"4b88a367b0",
+   "hash":"0432a2cb6d",
    "tags":[
    "layer","words","rules","field","prompt","shot","model","part"
   ],"sections":[
@@ -839,8 +839,8 @@
    [114,2,"Layer 6: check"],
    [157,2,"Borrowing a look from a reference film"],
    [173,2,"Where the method and a short prompt disagree"],
-   [184,2,"Choosing"],
-   [199,2,"Decision rule"]
+   [185,2,"Choosing"],
+   [200,2,"Decision rule"]
   ]},
   {"file":
    "prompt-method.md",

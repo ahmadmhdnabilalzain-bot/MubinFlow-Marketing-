@@ -22,7 +22,7 @@ measured.
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 
-Ingest journal: 719 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 721 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -32,7 +32,7 @@ Ingest journal: 719 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 256 KB |
-| craft | 1614 | 10372 KB |
+| craft | 1614 | 10373 KB |
 | taste | 77 | 230 KB |
 | studies | 2528 | 12677 KB |
 | review-bar | 237 | 1202 KB |
@@ -48,7 +48,7 @@ Ingest journal: 719 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1795 sources (10637 KB) are common to every service and copied into this one;
-2426 (12799 KB) are shared with some services; 318 (1682 KB) are this
+2426 (12800 KB) are shared with some services; 318 (1682 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

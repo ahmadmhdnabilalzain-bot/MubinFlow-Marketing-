@@ -1195,7 +1195,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"dd8116b015",
+   "hash":"53b71c9323",
    "tags":[
    "tools","page","events","site","read","agent","library","data"
   ],"sections":[
@@ -1204,25 +1204,25 @@
    [30,2,"Google Analytics 4"],
    [59,2,"Ad platform helpers"],
    [76,2,"Page speed and accessibility testers"],
-   [90,2,"WordPress"],
-   [100,2,"Shopify"],
-   [109,2,"WooCommerce"],
-   [114,2,"CRMs"],
-   [121,2,"Consent and spam tools"],
-   [127,2,"DNS and certificates"],
-   [133,2,"The agency's own tools"],
-   [160,2,"sitelook (the agency's own tool)"],
-   [179,2,"Design and research tools (added 2026-12-10)"],
-   [186,3,"Figma, FigJam and Dev Mode"],
-   [195,3,"Webflow, Framer, WordPress, Shopify"],
-   [203,3,"Lottie, dotLottie, Rive, CSS and View Transitions"],
-   [209,3,"Heatmaps and session recordings (Microsoft Clarity and …"],
-   [216,3,"Usability testing and card sorting tools"],
-   [223,3,"Accessibility tools"],
-   [229,3,"Performance labs: Lighthouse, WebPageTest, PageSpeed In…"],
-   [237,3,"Not available to the agent"],
-   [243,2,"site-audit (the agency's own tool)"],
-   [265,2,"Choosing"]
+   [91,2,"WordPress"],
+   [101,2,"Shopify"],
+   [110,2,"WooCommerce"],
+   [115,2,"CRMs"],
+   [122,2,"Consent and spam tools"],
+   [128,2,"DNS and certificates"],
+   [134,2,"The agency's own tools"],
+   [161,2,"sitelook (the agency's own tool)"],
+   [180,2,"Design and research tools (added 2026-12-10)"],
+   [187,3,"Figma, FigJam and Dev Mode"],
+   [196,3,"Webflow, Framer, WordPress, Shopify"],
+   [204,3,"Lottie, dotLottie, Rive, CSS and View Transitions"],
+   [210,3,"Heatmaps and session recordings (Microsoft Clarity and …"],
+   [217,3,"Usability testing and card sorting tools"],
+   [224,3,"Accessibility tools"],
+   [230,3,"Performance labs: Lighthouse, WebPageTest, PageSpeed In…"],
+   [238,3,"Not available to the agent"],
+   [244,2,"site-audit (the agency's own tool)"],
+   [266,2,"Choosing"]
   ]},
   {"file":
    "uae.md",
@@ -5626,7 +5626,7 @@
   ]},
   {"file":
    "repos-w3.md",
-   "hash":"76569083fa",
+   "hash":"80f2c8f0c7",
    "tags":[
    "licence","seen","verdicts","gives","latest","released","allowed",
    "commercial"

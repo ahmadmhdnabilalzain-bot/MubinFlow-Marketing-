@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750685
+   "bytes": 14750673
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11375623
+   "bytes": 11376133
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254505
+   "bytes": 6254786
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10620800
+   "bytes": 10621488
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6694795
+   "bytes": 6695076
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216619
+   "bytes": 11217307
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10271801
+   "bytes": 10272240
   },
   "website/order-steps": {
    "files": 61,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 377277
+   "bytes": 377267
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -11844,9 +11844,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "280098cc987f1fac",
+     "1a9ec022a561f3de",
      "craft",
-     14760
+     14818
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
@@ -12019,9 +12019,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "d9138ef57e9e0724",
+     "0b01621098c0c271",
      "craft",
-     13514
+     13555
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -26420,9 +26420,9 @@
      "emirates-dress-settings.md": [
       "Dress, settings and gestures right for the Emir...",
       "Verified: 2026-12-06",
-      "82163e4fe1ef9df7",
+      "5a066030c846cff5",
       "craft",
-      6712
+      6702
      ],
      "fault-catalogue.md": [
       "Fault catalogue: what goes wrong, how to preven...",
@@ -26462,9 +26462,9 @@
      "gulf-method-voice-calendar.md": [
       "Arabic voice, the calendar and the Gulf frame",
       "Verified: 2026-12-11",
-      "5d5e56818d0eb9b5",
+      "4c97eef4f2eec4d7",
       "craft",
-      8554
+      8652
      ],
      "gulf-method.md": [
       "The Gulf method: how the shared method changes...",
@@ -26532,9 +26532,9 @@
      "prompt-method-2.md": [
       "Prompt method (2 of 2): grammar, dialect, check",
       "Verified: 2026-12-10",
-      "3a3561608497672c",
+      "f4633b08e5c4f2c8",
       "craft",
-      9524
+      9594
      ],
      "prompt-method.md": [
       "Prompt method (1 of 2): intent, beats, shot spec",
@@ -29863,9 +29863,9 @@
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
       "Verified: 2026-12-06",
-      "c68d105b29d2c11f",
+      "cd5abed8625de0aa",
       "craft",
-      7738
+      7920
      ],
      "pitch-qualification.md": [
       "Pitch qualification",
@@ -40239,9 +40239,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "f95ce9e4154aa31d",
+      "8aba8e614ce7fbf7",
       "order-steps",
-      8037
+      8027
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -46815,9 +46815,9 @@
       "repos-w3.md": [
        "Open-source libraries for creative web (W3)",
        "Verified: 2026-12-13. Nothing is vendored. Lice...",
-       "ff0e12eb74fe795b",
+       "9c8a35ab0981c386",
        "studies",
-       9945
+       9933
       ],
       "showroom-and-configurator-choices.md": [
        "Showroom and configurator: choose the render ro...",
@@ -47433,9 +47433,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "e590a0d81bd24c98",
+     "95b1ed6ca654ae46",
      "craft",
-     13360
+     13397
     ],
     "uae.md": [
      "UAE specifics for the web developer",
@@ -47738,9 +47738,9 @@
     "owner-guide-2.md": [
      "The owner's website guide: all that is in force...",
      "Verified: 2026-12-24. Continues [part 1](owner-...",
-     "662bfc729299b778",
+     "2fec2b59647c5a1f",
      "craft",
-     4944
+     4978
     ],
     "owner-guide.md": [
      "The owner's website guide: all that is in force...",
@@ -47803,9 +47803,9 @@
     "comments-api.md": [
      "Comments: reading, replying, and the comment-re...",
      "Verified: 2026-12-14",
-     "2beb31f55ca1cc59",
+     "860214a86b9a7f9c",
      "craft",
-     10188
+     10437
     ],
     "connect-flow.md": [
      "Connect: the one-click flow, step by step",

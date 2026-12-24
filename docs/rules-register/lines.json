@@ -31703,12 +31703,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-account-manager.md:246",
+   "id": "docs/standards/skill-matrix-account-manager.md:247",
    "file": "docs/standards/skill-matrix-account-manager.md",
-   "line": 246,
+   "line": 247,
    "words": [
-    "- Pass line: net plus tax equals gross to the fil; a paid ",
-    "charge never"
+    "paid charge never changes state; an invoice at day 15 ",
+    "opens an"
    ],
    "kinds": "all",
    "check": "review",

@@ -89,22 +89,22 @@
   ]},
   {"file":
    "comments-api.md",
-   "hash":"497d849184",
+   "hash":"1665c9a033",
    "tags":[
    "comments","replying","message","reading","s14600","event","post",
-   "client"
+   "answers"
   ],"sections":[
    [1,1,"Comments: reading, replying, and the comment-received e…"],
    [5,2,"When to read"],
    [14,2,"Map"],
    [20,2,"Owner rule first"],
-   [33,2,"Read"],
-   [55,2,"Reply"],
-   [91,2,"The event"],
-   [120,2,"Direct messages"],
-   [163,2,"Rate limits"],
-   [182,2,"Traps"],
-   [196,2,"Choosing"]
+   [37,2,"Read"],
+   [59,2,"Reply"],
+   [95,2,"The event"],
+   [124,2,"Direct messages"],
+   [167,2,"Rate limits"],
+   [186,2,"Traps"],
+   [200,2,"Choosing"]
   ]},
   {"file":
    "connect-flow.md",
