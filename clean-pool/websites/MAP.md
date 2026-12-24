@@ -38,6 +38,21 @@ names has no page yet.
 - the client's PDF and the hand-over:
   `hosting/`
 
+Ready materials (start at the first):
+
+- `kit/materials/index.md`
+- `kit/materials/library.md`
+- `kit/materials/scene.md`
+- `kit/materials/light.md`
+- `kit/materials/textures.md`
+- `kit/materials/models.md`
+- `kit/materials/devices.md`
+- `kit/materials/type.md`
+- `kit/materials/icons.md`
+- `kit/materials/cursors.md`
+- `kit/materials/sounds.md`
+- `kit/materials/missing.md`
+
 ## Filing what you tried (your own pages)
 
 Merge the branch `claude/w-clean-pool-entry` first. Write what you ran and

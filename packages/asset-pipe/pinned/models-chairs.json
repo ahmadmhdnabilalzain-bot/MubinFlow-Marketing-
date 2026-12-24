@@ -1,0 +1,216 @@
+[
+ {
+  "id": "model:ArmChair_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/ArmChair_01/ArmChair_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/A",
+     "rmChair_01/ArmChair_01_1k.gltf"
+    ],
+    "sha": "91e39d5b35f36c8074b7b6432f6fd77f5f1a257c4d6af3924c0b263eb674286b"
+   },
+   {
+    "to": [
+     "models/ArmChair_01/textures/Armchair_01_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ar",
+     "mChair_01/Armchair_01_diff_1k.jpg"
+    ],
+    "sha": "db30fc9ab61ac50c91ab7573583d2855a2910df1ecade02b89e3e8ab8d4e4c2d"
+   },
+   {
+    "to": [
+     "models/ArmChair_01/ArmChair_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/A",
+     "rmChair_01/ArmChair_01.bin"
+    ],
+    "sha": "42a4206ea8bb3f7c3c1500ca3e408e084e8687cd3cc9cbf095b3344e215e0db6"
+   },
+   {
+    "to": [
+     "models/ArmChair_01/textures/Armchair_01_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ar",
+     "mChair_01/Armchair_01_nor_gl_1k.jpg"
+    ],
+    "sha": "f5e4a43a12e79537e53e27c2bd4c5296b3e191cd6b301afce9fafd9d38238dde"
+   },
+   {
+    "to": [
+     "models/ArmChair_01/textures/Armchair_01_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ar",
+     "mChair_01/Armchair_01_arm_1k.jpg"
+    ],
+    "sha": "d272c68e8180f2a381314ac0cef5a9165d15d951a0558cb40a17af71cf6a51c6"
+   }
+  ]
+ },
+ {
+  "id": "model:modern_arm_chair_01",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/modern_arm_chair_01/modern_arm_chair_01.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/m",
+     "odern_arm_chair_01/modern_arm_chair_01_1k.gltf"
+    ],
+    "sha": "d31be520add2603447b43acedbdacf9516866f7c89e9ea9230c9edbac9cc6e6a"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "pillow_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_pillow_nor_gl_1k.j",
+     "pg"
+    ],
+    "sha": "2717b9d22e1d3533e3c7436a0230b00b1d25bf396246679825c8db08edaba0a8"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "legs_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_legs_nor_gl_1k.jpg"
+    ],
+    "sha": "af328e8530884907cf0d38a675338bb4e2b03c56ed2d21eb5abf505bb67c11de"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "pillow_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_pillow_arm_1k.jpg"
+    ],
+    "sha": "fec333290ddfd70e78428251874d30d5410d6d0a956dd84922b0d3f3596e4b7a"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "legs_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_legs_diff_1k.jpg"
+    ],
+    "sha": "6291421a8db6cd9bbbc8c141aa087465d698427249f813d24c6e5ccdbf0bf536"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "legs_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_legs_arm_1k.jpg"
+    ],
+    "sha": "c76b65200a52cf649a865baf7f879dc34277b923edaac7ec8164eaf7c51c935d"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/modern_arm_chair_01.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/m",
+     "odern_arm_chair_01/modern_arm_chair_01.bin"
+    ],
+    "sha": "8755f2f498c0bb165660379d1b045465751c16bbeaf553c8dd76bb14c16d1ff6"
+   },
+   {
+    "to": [
+     "models/modern_arm_chair_01/textures/modern_arm_chair_01_",
+     "pillow_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mo",
+     "dern_arm_chair_01/modern_arm_chair_01_pillow_diff_1k.jpg"
+    ],
+    "sha": "f1935436b460ad5c03ac7ff9d1e1b4aaedcdc9a503d79c257beb8cdac2e9e1f7"
+   }
+  ]
+ },
+ {
+  "id": "model:sofa_02",
+  "kind": "model",
+  "source": "polyhaven",
+  "licence": "CC0-1.0",
+  "licenceUrl": "https://polyhaven.com/license",
+  "files": [
+   {
+    "to": [
+     "models/sofa_02/sofa_02.gltf"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/s",
+     "ofa_02/sofa_02_1k.gltf"
+    ],
+    "sha": "5df114209f9b956ccd4831eaeef469a81339ab371d0056eb6d5d29eee08eb431"
+   },
+   {
+    "to": [
+     "models/sofa_02/textures/sofa_02_diff_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/so",
+     "fa_02/sofa_02_diff_1k.jpg"
+    ],
+    "sha": "4ff65c782578b52eee89cb96cc4e258ce1b6848e1a7655019af1f7207c749840"
+   },
+   {
+    "to": [
+     "models/sofa_02/textures/sofa_02_arm_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/so",
+     "fa_02/sofa_02_arm_1k.jpg"
+    ],
+    "sha": "f2813f32cd9ec42a9080590d0953ac9e272d9baa0b22fdb5910bf325157393c6"
+   },
+   {
+    "to": [
+     "models/sofa_02/textures/sofa_02_nor_gl_1k.jpg"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/so",
+     "fa_02/sofa_02_nor_gl_1k.jpg"
+    ],
+    "sha": "c97a359703a8ce1cee62cbd9dc4013b611d821afb7769810983b464ebc5d0cfe"
+   },
+   {
+    "to": [
+     "models/sofa_02/sofa_02.bin"
+    ],
+    "url": [
+     "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/s",
+     "ofa_02/sofa_02.bin"
+    ],
+    "sha": "cb337e03211be0309afa1ded2b6cbb2d402c0f794aaf8828fba559d27a42d3f5"
+   }
+  ]
+ }
+]
