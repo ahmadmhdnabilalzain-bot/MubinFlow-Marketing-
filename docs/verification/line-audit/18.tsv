@@ -79,3 +79,27 @@ skills/community-manager/templates/community-rules.md	103	c4fc889ea80d	1832c237a
 skills/community-manager/templates/engagement-log.md	87	c3166f4790eb	aaf6f8beb68a	1	Gives the fill-in shape of the weekly engagement log.
 skills/community-manager/tools.md	117	86d043d97d7a	74108c378e60	1	Lists the connector, platform tools and their limits.
 skills/community-manager/uae.md	108	51e5e634a796	137a7568d587	1	Holds UAE language, manners, calendar and legal referral notes.
+skills/compliance/SKILL.md	247	f80420b2c75b	-	0	Routes a compliance task and states the stop-first principles.
+skills/compliance/ads-in-ai-answers.md	177	5d2c3616ab57	-	0	Says which AI-answer ad buys are open to UAE clients.
+skills/compliance/advertiser-and-creator-permits.md	300	5aaa9b82af69	-	0	Checks a creator permit before any brief or contract.
+skills/compliance/ai-generated-content.md	300	95b86050f073	b1acc23c55c5	1	Labels AI-made work and stops likeness uses without consent.
+skills/compliance/c2pa-labels-and-clauses.md	181	15b3c6fb6fa0	-	0	Looks up exact C2PA labels, clauses and IPTC terms.
+skills/compliance/central-bank-exact-clauses.md	135	b41644169c77	-	0	Cites Central Bank review, change and no-objection clauses.
+skills/compliance/central-bank-outsourcing-and-op-risk.md	179	ffa90389d122	5843b5ff48d1	1	Asks a bank client the outsourcing and data questions first.
+skills/compliance/change-watch.md	150	0ce39d61913e	-	0	Tracks dated rule changes and when to re-read them.
+skills/compliance/child-product-claims.md	78	69ab3bcbfd77	-	0	Holds safety words on child products until evidence is filed.
+skills/compliance/children-data.md	102	36f84b81c040	-	0	Stops data collection and targeting of under-18s without consent.
+skills/compliance/comparative-and-endorsements.md	209	bfa313c99adf	cbcc114112f7	2	Holds superlatives, testimonials and reviews to evidence; names no rival.
+skills/compliance/consumer-protection.md	300	087b084a1836	01701fd5b332	4	Checks price, discount, guarantee and e-commerce claims before release.
+skills/compliance/content-provenance-c2pa-iptc.md	173	15e4b5aa1b1c	-	0	Keeps content credentials and IPTC source types through editing.
+skills/compliance/content-types-and-disclosure.md	223	53ea4adcd754	-	0	Sorts sponsored, opinion, demonstration and factual pieces and labels.
+skills/compliance/cookies-and-tracking.md	299	3b4a9f97aa99	-	0	Sets consent banner and tag rules before pixels fire.
+skills/compliance/copyright-performers-and-recordings.md	159	0d0607d6db5f	-	0	Lists what a music or voice licence must name.
+skills/compliance/data-breach-communications.md	131	5075656a49e3	900f0ebf59b7	1	Drafts the breach statement for the client; never sends it.
+skills/compliance/data-protection-choosing.md	53	857fa745005b	-	0	Picks regime, lawful basis and action for a list.
+skills/compliance/data-protection.md	300	1d5113c2a8b1	-	0	Holds consent, rights, transfer and breach rules by regime.
+skills/compliance/digital-accessibility.md	136	185b84bd9ab1	9da24092176a	1	Sets the WCAG level to build and bans compliance claims.
+skills/compliance/e-invoicing-agency-invoices.md	218	a9df56b34450	-	0	Tracks e-invoicing dates, credit notes and late penalties.
+skills/compliance/education-advertising.md	229	35ee9809b891	-	0	Holds school adverts for regulator approval and sourced claims.
+skills/compliance/electronic-marketing-choosing.md	56	4e22fd457b0e	-	0	Picks channel, message type and send window by consent.
+skills/compliance/electronic-marketing.md	300	014d885152bd	925e46c31f86	1	Stops texts, calls and emails without proven consent and windows.

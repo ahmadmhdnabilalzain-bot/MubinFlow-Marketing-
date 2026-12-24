@@ -592,3 +592,72 @@ joined across line breaks and cut short where long.
 - skills/community-manager/uae.md line 28: an agent cannot take a call. Said:
   "Reply in text asking for a short message or a call, and" Now: "Reply in text
   asking for a short written message, and"
+
+## skills/compliance/ai-generated-content.md
+
+- skills/compliance/ai-generated-content.md line 252: the artifact now exists
+  in org/artifacts.json. Said: "client's approval (LEDGER 4a). An artifact id
+  `disclosure-record` is planned." Now: "client's approval (LEDGER 4a). This is
+  the `disclosure-record` artifact."
+
+## skills/compliance/central-bank-outsourcing-and-op-risk.md
+
+- skills/compliance/central-bank-outsourcing-and-op-risk.md line 141: nobody of
+  ours phones. Said: "who at the agency calls whom within what hours." Now:
+  "who at the agency alerts whom (app and e-mail) within what hours."
+
+## skills/compliance/comparative-and-endorsements.md
+
+- skills/compliance/comparative-and-endorsements.md line 71: 4ze settles it; no
+  owner question left. Said: "- Name no rival in client copy (LEDGER 4ze): name
+  the category. A client asking for a named comparison is an owner question."
+  Now: "- Name no rival in client copy (LEDGER 4ze): name the category, and
+  tell a client who asks for a named comparison that we name none."
+- skills/compliance/comparative-and-endorsements.md line 176: 4ze settles it;
+  the old note was garbled. Said: "- A client asks for a named comparison
+  (never write it; owner asks)." Now: "- A client asks for a named comparison
+  (never write it; say so)."
+
+## skills/compliance/consumer-protection.md
+
+- skills/compliance/consumer-protection.md line 185: 5bf replaced the 4yz
+  English default. Said: "- Read this literally. An English-only consumer ad is
+  exposed. Our ads are English unless the brief asks Arabic (4yz): tell the
+  client in writing t..." Now: "- Read this literally. An English-only consumer
+  ad is exposed. Every order asks the client which language (5bf), with no
+  default: in an ads order s..."
+- skills/compliance/consumer-protection.md line 192: there is no default
+  language to drop (5bf). Said: "confirm the audience is not consumers before
+  dropping Arabic." Now: "confirm the audience is not consumers before saying
+  Art 26 does not apply."
+- skills/compliance/consumer-protection.md line 261: language is asked on every
+  order (5bf). Said: "3. Arabic: tell Layla Art 26 asks Arabic; add the line if
+  asked. [S11]" Now: "3. Language: ask Layla (5bf), saying Art 26 asks Arabic.
+  [S11]"
+- skills/compliance/consumer-protection.md line 285: language is asked on every
+  order (5bf). Said: "- The client has not answered on Arabic in consumer
+  material." Now: "- The client has not answered which language consumer
+  material takes."
+
+## skills/compliance/data-breach-communications.md
+
+- skills/compliance/data-breach-communications.md line 90: nobody of ours
+  phones. Said: "as the shortest deadline known and call the client's lawyer
+  first." Now: "as the shortest deadline known and ask the client to bring in
+  their lawyer first."
+
+## skills/compliance/digital-accessibility.md
+
+- skills/compliance/digital-accessibility.md line 95: the Arabic gate decides
+  Arabic, not a reader check. Said: "4. Attested-usage check (the gulf-reader's
+  attested-usage check (`../gulf-reader/frameworks/attested-usage.md`)) of alt
+  text, captions and error me..." Now: "4. Arabic alt text, captions and error
+  messages go through the Arabic gate (4me), with the attested-usage check
+  (`../gulf-reader/frameworks/atteste..."
+
+## skills/compliance/electronic-marketing.md
+
+- skills/compliance/electronic-marketing.md line 247: there is no person of
+  ours to ask. Said: "general chat assistant behind a client's WhatsApp number;
+  ask a person." Now: "general chat assistant behind a client's WhatsApp
+  number; ask the client in writing."
