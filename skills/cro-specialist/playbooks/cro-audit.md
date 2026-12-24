@@ -1,7 +1,7 @@
 # Playbook: audit a page or funnel for conversion
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: a new client, a fall in conversion, a page before a
 campaign, or the Performance Marketing Lead asks for an audit.

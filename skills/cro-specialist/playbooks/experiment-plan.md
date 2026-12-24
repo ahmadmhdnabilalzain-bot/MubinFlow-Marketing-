@@ -1,7 +1,7 @@
 # Playbook: design and analyse an A/B test
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: a Test-lane hypothesis. Output: `experiment-plan`
 ([template](../templates/experiment-plan.md)), later the read-out.

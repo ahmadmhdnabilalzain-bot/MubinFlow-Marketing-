@@ -1,7 +1,7 @@
 # Playbook: usability tests, interviews and exit surveys
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: the funnel shows where people leave and the cause is unknown;
 a new page or prototype needs checking before launch; or a hypothesis

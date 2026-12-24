@@ -26,7 +26,7 @@ the shipped page, `optimisation-plan` for what is next.
    - Any guardrail breach: do not ship; investigate.
 3. Hand to the web-developer a clean implementation of the winner
    (not the test code). Done when the production page matches the
-   winning variant in both languages and on mobile.
+   winning variant in every language of the site and on mobile.
 4. Monitor for two weeks after launch: the metric should hold near
    the tested level; a test effect that vanishes is often novelty or
    regression to the mean [judgment]. A large measured lift will

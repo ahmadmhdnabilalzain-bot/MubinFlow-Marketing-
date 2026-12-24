@@ -10,7 +10,7 @@ sound, and what could not be read. All paid tools are "needs the owner".
 
 ## What was read, and what was not
 
-Read today, by rendering the vendor's own help pages in a browser:
+Read that day, by rendering the vendor's own help pages in a browser:
 Optimizely Web Experimentation (snippet, non-blocking, performance,
 traffic allocation, cookies, Stats Engine overview) [S13500] to
 [S13505]; VWO, now documented as Wingify (SmartStats configuration,
@@ -24,7 +24,7 @@ help-centre topic list [S11311] and the Wingify knowledge-base home
 
 Not read or only the front door:
 - Unbounce: its help and documentation hosts (help, documentation,
-  www) returned 403 behind a bot check on every try today. Nothing here
+  www) returned 403 behind a bot check on every try that day. Nothing here
   is claimed for Unbounce settings; open its page on the day.
 - Webflow help centre: 403 behind a bot check. Only the product page
   was read, so no Webflow statistics or targeting setting is given.

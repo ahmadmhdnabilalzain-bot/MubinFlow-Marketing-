@@ -780,3 +780,88 @@ Line numbers are those of the text as read.
   transliterations and misspellings ("qahwa", "kahwa", "قهوة"). Test 20 real
   queries in each language before launch.
   Why: language is asked of every client, none assumed (5bf)
+- skills/elevenlabs/adapter-and-gaps.md, line 53.
+  Said: of this file. Read today, it holds
+  Now: of this file. Read that day, it holds
+  Why: "today" is false on any later day
+- skills/elevenlabs/arabic-and-gulf.md, line 35.
+  Said: Social posts and ads are in English unless the brief asks for Arabic.
+  Now: Social posts, ads and audio are in the language or languages the client
+  chose.
+  Why: language is asked of every client, no default (5bf)
+- skills/elevenlabs/dubbing.md, line 52.
+  Said: No Gulf dialect tag exists: Arabic dubbing is `ar` or `ar-EG`, and
+  Now: No Gulf dialect tag exists: Arabic dubbing is `ar` (`ar-EG` only if the
+  client asks for Egyptian), and
+  Why: no dialect unless the client asks
+- skills/elevenlabs/errors-and-recovery.md, line 78.
+  Said: Report to the person who released the job, with:
+  Now: Record in the job's report for whoever releases it:
+  Why: the agency has no person step; the report is what is read
+- skills/elevenlabs/audio-isolation-and-effects.md, line 119.
+  Said: mode with clean vocals and several takes; the listening tool picks.
+  Now: mode with clean vocals; a second take only for a named cause (the vendor
+  suggests several).
+  Why: one take, a second only for a named cause (voice settings)
+- skills/elevenlabs/judging-output.md, line 42.
+  Said: 3. Breaths and mouth noise: breath and click counts and levels from the
+  file, under the limits in Layer 1.
+  Now: 3. Breaths and mouth noise: breath and click counts and levels from the
+  file, noted in the report.
+  Why: Layer 1 states no breath or click limit
+- skills/elevenlabs/judging-output.md, line 94.
+  Said: 1. The script: read it aloud; if you stumble, so will the voice.
+  Now: 1. The script: read it through; a line hard to parse is hard to say.
+  Why: the agent cannot read aloud or hear
+- skills/cro-specialist/playbooks/cro-audit.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/experiment-plan.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/hypotheses-and-backlog.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/landing-page-spec.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/low-traffic-pages.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/usability-tests-and-interviews.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/user-research.md, line 4.
+  Said: sections added today
+  Now: sections added that day
+  Why: "today" is false on any later day
+- skills/cro-specialist/playbooks/rollout-and-learning.md, line 29.
+  Said: winning variant in both languages and on mobile.
+  Now: winning variant in every language of the site and on mobile.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/cro-specialist/library/m14/test-platform-reference.md, line 13.
+  Said: Read today, by rendering
+  Now: Read that day, by rendering
+  Why: "today" is false on any later day
+- skills/cro-specialist/library/m14/test-platform-reference.md, line 27.
+  Said: 403 behind a bot check on every try today.
+  Now: 403 behind a bot check on every try that day.
+  Why: "today" is false on any later day
+- skills/cro-specialist/library/m14/uae-benchmarks-refresh.md, line 5.
+  Said: found in the sources read today,
+  Now: found in the sources read that day,
+  Why: "today" is false on any later day
+- skills/design-foundations/fonts/google-fonts-read.md, line 29.
+  Said: made today:
+  Now: made that day:
+  Why: "today" is false on any later day
+- skills/ecommerce/pricing-promotions.md, line 26.
+  Said: the figures were confirmed today [S14455].
+  Now: the figures were confirmed that day [S14455].
+  Why: "today" is false on any later day
