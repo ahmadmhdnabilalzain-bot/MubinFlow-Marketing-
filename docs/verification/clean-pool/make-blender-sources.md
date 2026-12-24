@@ -74,7 +74,8 @@ colour, ground colour, stand-in shapes) are mended.
 
 Judges were Sonnet sub-agents given only the pair and five questions. The
 "photograph" was our own render: no camera photograph was traced.
-Untried items are listed in `blender/photo-test.md` and `not-yet.md`, NOT IN THE POOL YET.
+Untried items are listed in `blender/photo-test.md` and `not-yet.md`, NOT IN
+THE POOL YET.
 
 ## The older pack
 
