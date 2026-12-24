@@ -5,10 +5,12 @@ Review of the settled-answers code (24 December): fixed findings
    fixed.
 3. A WhatsApp promotion with no send time passed the consent gate
    (preflight-consent.ts); now held like an SMS.
+4. "An Emirati young woman" passed the dress rule (national-dress.mjs);
+   a describing word between is now caught.
 
 Tests: packages/media-gen/tests/review-emirati-voice.test.ts and
 packages/engine/tests/marketing/review-whatsapp-window.test.ts, seen
-failing before the fixes (3 and 1 failures), passing after.
+failing before the fixes (4 and 1 failures), passing after.
 
 Live run of the real functions after the fixes (sends nothing):
 long speech: refused: no generated voice speaks Emirati dialect | requests sent: 0

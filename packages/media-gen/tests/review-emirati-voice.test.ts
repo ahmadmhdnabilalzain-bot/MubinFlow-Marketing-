@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { speakLong, speakPart } from "../src";
 import type { CallContext } from "../src";
 import { planDialogueShot } from "../src/dialogue-shot";
+import { nationalDressFault }
+  from "../../../tools/lib/national-dress.mjs";
 import { audio, MP3, PNG, scripted } from "./kit";
 
 const DIALECT = "شلونك الحين";
@@ -37,5 +39,15 @@ describe("Emirati dialect by every voice road", () => {
       line: DIALECT, voice: MP3, speaker: { id: "noor", pictures: [PNG],
         registry: [] as any }, check: { notes: [], sections: [] } }))
       .toMatchObject(no);
+  });
+});
+
+describe("a person presented as Emirati", () => {
+  it("is refused with a word between", () => {
+    for (const t of ["An Emirati young woman at a counter",
+      "an Emirati elderly man", "two Emirati local families"]) {
+      expect(nationalDressFault(t)).toContain("Emirati");
+    }
+    expect(nationalDressFault("Emirati coffee for guests")).toBe("");
   });
 });
