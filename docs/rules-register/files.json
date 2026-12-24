@@ -18798,6 +18798,19 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/print-scan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A page that cannot be drawn is a failed check, never a ",
+    "pass."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/qr-print.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/print.ts",
    "rules": 1,
    "kinds": "all",
@@ -18822,7 +18835,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/outputs.test.ts",
-    "packages/business-kit/tests/qr.test.ts"
+    "packages/business-kit/tests/qr-print.test.ts"
    ]
   },
   {
@@ -28252,19 +28265,6 @@
    ]
   },
   {
-   "id": "packages/host-prod/src/messages-part.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The senders, by channel. A campaign never leaves this ",
-    "door: a"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/parts.test.ts"
-   ]
-  },
-  {
    "id": "packages/host-prod/src/migrate.ts",
    "rules": 1,
    "kinds": "all",
@@ -28672,7 +28672,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
@@ -32793,43 +32793,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/toolhost-messa",
-    "ge-held.ts"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// sends it: the action worker never carries a message. ⏎ ",
-    "/** Records that a kept send went, so it is never sent ",
-    "again. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/toolhost-message.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// send act once. A send a person must release, or one the ",
-    "flagger ⏎ * not withdrawn. A people port that is off ",
-    "refuses the whole send. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json",
-    [
-     "packages/marketing/tests/marketing/services/failed-read.",
-     "test.ts"
-    ]
    ]
   },
   {
@@ -43398,7 +43361,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-words-gate.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// nothing the client said never to say. A reader of ",
@@ -44210,6 +44173,20 @@
    "evidence": [
     "packages/worker-service/tests/review-calcap.test.ts",
     "packages/worker-service/tests/social-calendar.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-caption-gate.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// hashtags, absolute promises, Arabic), the claims and ",
+    "banned phrases ⏎ /** Phrases the client said never to say. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-caption-gate.test.ts"
    ]
   },
   {
