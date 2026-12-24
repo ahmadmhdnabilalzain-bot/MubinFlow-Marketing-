@@ -95,4 +95,3 @@ Not ours:
 - Very small specification text (B11).
 - An eased scroll that takes over the wheel (B26).
 - Sound with no switch (B30).
-- A first load of about 19 MB (B31).

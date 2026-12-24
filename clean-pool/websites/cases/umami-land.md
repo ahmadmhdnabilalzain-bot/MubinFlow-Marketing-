@@ -38,11 +38,11 @@ with a sky of bowls, the logo and one START button. Then, on the films:
 - A 5.5 to 7 s: the sheet drops; a leaf tunnel with a yellow road flies
   past; a round window at its end opens into the new land.
 - A 16.3 to 18.6 s: the night street of giant glowing dumplings.
-Sweet Kingdom challenge (film B): the guide states the hunt; a tap on a
-glowing spot types the dish name into a search bar (2.5 to 3.7 s); "You've
-found it" with confetti (4.1 to 6 s); the dish card with "learn more" and
-"near me" (7 s); a note asking you to come back (9.5 to 10.5 s); the view
-then turns round the land (11 to 14 s).
+Sweet Kingdom challenge (film B): the guide states the hunt; a tap on a glowing
+spot types the dish name into a search bar (2.5 to 3.7 s); "You've found it"
+(4.1 to 6 s); confetti from about 6 s; the dish card with "learn more" and
+"near me" (7 s); a note asking you to come back (9.5 to 10.5 s); the view then
+turns round the land (11 to 14 s).
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
@@ -76,8 +76,8 @@ Frame rate, load time and finger-to-screen delay: unknown, the site is gone.
 - Material: paper grain on painted food; glossy glow only at night.
 - Colour, by eye: rice street cream and pale blue; sweets candy pink under
   blue; night wine red with yellow lamps; controls one bright blue on white.
-- Type: plain geometric sans, small: card titles about 2% of screen height,
-  body about 1.3%. Thick cut-letter logo with a white edge.
+- Type: plain geometric sans, small: card titles about 2.6% of screen
+  height, body about 1.9%. Thick cut-letter logo with a white edge.
 - Layout: full window; brand and land top left, counter and chevron top
   right, sound bottom left, two round buttons bottom right.
 ## 8. Pointer, sound, phone, load
@@ -98,5 +98,5 @@ Go further: show the hunt's clue on screen all the time, so a visitor who
 pauses does not forget what to look for, with card text large enough to read.
 Not ours:
 - A START gate that must be pressed before the world appears (B27).
-- Small card text, about 1.3% of screen height (B11).
+- Faint grey body text on the small cards (B11).
 - A speech bubble that must be closed on arrival in each land (B32).
