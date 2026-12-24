@@ -828,7 +828,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199425
+   "bytes": 11199445
   },
   "social-content/studies": {
    "files": 2516,
@@ -868,7 +868,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233722
+   "bytes": 233646
   },
   "social-content/order-steps": {
    "files": 50,
@@ -14728,9 +14728,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "e2eef438e14444cc",
+     "bde49149ef747c1c",
      "order-steps",
-     15497
+     15421
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -15193,9 +15193,9 @@
       "office-templates.md": [
        "Framework: Word, Google Docs and slide template...",
        "Verified: 2026-12-14",
-       "e26bfee548b8c9c9",
+       "fbbd87e0dae5358c",
        "studies",
-       4199
+       4219
       ],
       "sector-events.md": [
        "Framework: events and weddings printed set",

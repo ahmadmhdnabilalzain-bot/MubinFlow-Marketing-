@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9e34d3c501",
+   "hash":"b758591da7",
    "tags":[
    "playbook","frameworks","library","arabic","files","print","cards",
    "read"
@@ -15,7 +15,7 @@
    [105,2,"Definition of done"],
    [117,2,"Acting alone"],
    [137,2,"Escalate"],
-   [151,2,"Router"]
+   [150,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -1334,7 +1334,7 @@
   ]},
   {"file":
    "office-templates.md",
-   "hash":"1d279624d1",
+   "hash":"74f84fc591",
    "tags":[
    "template","fonts","main","theme","word","application","files",
    "styles"
