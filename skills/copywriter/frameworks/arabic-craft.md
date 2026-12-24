@@ -19,7 +19,7 @@ Arabic text in this pack is written for natural Gulf reading; items marked
 1. **MSA** (الفصحى المبسطة, plain standard Arabic) is the default on
    every channel, voice-overs included (4rh): websites, legal and
    medical copy, articles, email, press, social.
-2. **A dialect** (Gulf or Emirati) is written only when the client
+2. **A dialect** (never Emirati in an ad) is written only when the client
    asked for it. The client's `arabic-brand-sheet` records the ask per
    channel, and every dialect line goes through the Arabic gate (4me)
    with the Claude Opus second check (4mn).
@@ -33,9 +33,10 @@ Arabic text in this pack is written for natural Gulf reading; items marked
    MSA or the local Emirati dialect, which the 2018 media guide I read
    does not repeat, so treat it as unverified [unverified]. A 2025
    report described a planned policy restricting Emirati dialect and
-   national dress in social ads to Emirati citizens; its status was not
- confirmed [S70]. Do not write in Emirati dialect for a non-Emirati
-   persona without checking current rules with the Account Manager.
+   national dress in social ads to Emirati citizens [S70]. Our rule, in
+   every emirate and channel: write or voice no Emirati dialect in an ad;
+   no generated person wears Emirati national dress or is shown as
+   Emirati; a client may supply their own Emirati people.
 5. Take the register from the `arabic-brand-sheet`, by channel; the
    voice guide points to it and does not decide it again.
 

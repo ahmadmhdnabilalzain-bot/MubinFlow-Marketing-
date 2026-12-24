@@ -1,5 +1,7 @@
 # Playbook: press releases and announcements
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -9,8 +11,6 @@ partnership, a result. Inputs: `creative-brief`, the facts with their
 dates and sources, the claims log, the quotes the client has said
 they stand behind, the media list from the strategist. Placement,
 journalists and sending are not yours.
-
-Press releases are not one of the services sold; this is advice.
 
 ## Studied work
 

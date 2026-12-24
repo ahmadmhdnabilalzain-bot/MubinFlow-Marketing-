@@ -93,7 +93,9 @@ order.
   working and one proof [H][F].
 
 **Pacing to music.** Put the cuts on the beat; a cut off the music reads
-as careless even when each shot is good [B]. Give the music's `bpm`
+as careless even when each shot is good [B]. No client piece carries
+generated music until the agency's music plan allows organisation use. Give the
+music's `bpm`
 (60 to 200); every line starts within 0.2 s of a beat. At 120 bpm a
 beat is half a second, so whole and half seconds are safe.
 

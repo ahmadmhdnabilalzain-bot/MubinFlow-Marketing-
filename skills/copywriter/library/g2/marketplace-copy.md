@@ -1,5 +1,7 @@
 # Playbook: marketplace titles, bullets and descriptions
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-13
 
 ## Trigger

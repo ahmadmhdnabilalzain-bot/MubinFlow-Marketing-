@@ -1,5 +1,7 @@
 # Playbook: long-form video and podcast scripts
 
+Advice only: not a service we sell.
+
 ## Trigger
 
 A brief asks for a video of 60 seconds or more that teaches, explains
@@ -10,8 +12,6 @@ a want) is the Creative Director's shape; take its structure from
 sponsor placement and clips. Inputs: `creative-brief`, the video
 brief, the voice guide, claims, the host or speaker's last ten
 episodes or posts.
-
-A podcast or long video is not one of the services sold; this is advice.
 
 ## The principle
 

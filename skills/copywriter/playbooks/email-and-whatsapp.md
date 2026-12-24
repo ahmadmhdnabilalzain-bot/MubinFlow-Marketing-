@@ -1,5 +1,7 @@
 # Playbook: email and WhatsApp copy
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-06
 
 ## Trigger

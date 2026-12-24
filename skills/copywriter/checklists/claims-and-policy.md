@@ -18,7 +18,7 @@ open the live policy for each placement.
 - [ ] Each number states what it counts and when.
 - [ ] No "best", "first", "No.1", "leading", "only" without proof and
       its source in the claims log [S18][S67]; otherwise state the fact.
-      Ad words are refused even with proof (the ad words gate).
+      With that proof the word may stand.
 - [ ] No claim of compliance, certification or regulator approval,
       proven or not; a licence number stated as a fact is not one.
 - [ ] No comparison without a dated like-for-like check.

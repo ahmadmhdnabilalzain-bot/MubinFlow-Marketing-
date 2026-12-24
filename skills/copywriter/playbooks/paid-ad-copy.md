@@ -128,8 +128,9 @@ shows no results or spend for commercial ads [S110].
 - **Price in the ad**: include it when price is the objection and the
   client will honour it; add dates and conditions
   ([UAE](../uae.md) for permits).
-- **Superlatives**: state the fact instead; the ad words gate refuses
-  them even with proof. Google's misrepresentation policy bars
+- **Superlatives**: "best" or "first" may stand only with proof in the
+  claims log and its source; otherwise state the fact. Google's
+  misrepresentation policy bars
   inaccurate claims and improbable outcomes [S8]; TikTok restricts
   absolutes and before-and-after effect claims [S18]; LinkedIn
   requires factual support for claims [S20].

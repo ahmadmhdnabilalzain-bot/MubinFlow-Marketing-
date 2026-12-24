@@ -116,8 +116,8 @@ working week and tone-and-imagery page
 - **A client wants a verse or a sacred phrase as decoration**: decline
   and offer a plain greeting; no religious text as a hook.
 - **A non-Muslim or non-Emirati client voice** (a global brand): write
-  in the brand's voice with the right greeting; do not borrow
-  Emirati dialect or national dress (see
+  in the brand's voice with the right greeting; write no Emirati
+  dialect; no generated person in Emirati national dress (see
   [Arabic craft](../frameworks/arabic-craft.md) on dialect rules).
 - **December** (Rimal): "Happy holidays" or the specific occasion;
   not a religious phrase as a sales hook.

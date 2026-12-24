@@ -1,5 +1,7 @@
 # Playbook: creator-led hooks and scripts
 
+Advice only: not a service we sell.
+
 ## Trigger
 
 A creator brief from the creative director (the programme, tier and fee

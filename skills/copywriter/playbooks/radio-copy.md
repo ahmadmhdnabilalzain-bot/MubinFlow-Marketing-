@@ -9,7 +9,7 @@ daypart, length and flight; the creative director's idea and the brief
 say what the spot is for. Inputs: `creative-brief`, `creative-direction`,
 the plan, the claims the client approved, the voice guide.
 
-Radio is not one of the services sold; this is advice. Radio is heard
+Advice only: not a service we sell. Radio is heard
 once, in passing, often in a car, never re-read. Write
 for the ear. Buying, rate cards and audience measurement are not yours;
 ask the strategist and name no listening figure that you were not given.

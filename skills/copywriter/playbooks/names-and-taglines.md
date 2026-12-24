@@ -1,5 +1,7 @@
 # Playbook: names and taglines
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -10,7 +12,7 @@ needs a line to sit under its mark. Inputs: `creative-brief`,
 existing names. The legal view on a mark is not yours: you screen,
 you never clear (see [compliance](../../compliance/SKILL.md)).
 
-Naming is not one of the services sold: this is advice, and no name or
+No name or
 tagline is promised as part of an order.
 
 ## Studied work
