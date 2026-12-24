@@ -19,7 +19,8 @@ licence rules from the client, platform labelling rules.
 ## Steps
 
 1. Decide if AI is right. Do not use AI for: the logo or core brand
-   asset (copyrightability is uncertain [S37]); photoreal people
+   asset (ownership of a raw generated mark is uncertain; `compliance`
+   says for the UAE); photoreal people
    shown as real customers, doctors or staff; evidence images
    (results, before and after); news-like scenes. Done when the use is
    recorded as background, texture, concept or edit.
@@ -33,7 +34,7 @@ licence rules from the client, platform labelling rules.
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
 4. Keep consistency: reuse the same prompt skeleton, reference images
-   and, where supported, seeds [S51]. The model accepts up to 14
+   and, where supported, seeds. The model accepts up to 14
    reference images [S59]. Save every prompt, settings and output ID.
 5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
    the image, brand marks, distorted objects, culturally wrong details

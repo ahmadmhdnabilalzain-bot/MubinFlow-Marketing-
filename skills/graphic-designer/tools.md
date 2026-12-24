@@ -41,7 +41,8 @@ limits change; read the live page before relying on a limit.
 - Photoshop: raster, retouching, composites, PSD templates. Export As
   for web: JPEG quality 80 to 90 per cent, convert to sRGB on, metadata
   none [judgment]. Photoshop API v2 takes files to 5 GB, UXP scripting,
-  Generative Fill and Expand, remove background and autocrop [S50].
+  remove background and autocrop [S50]; its generative tools are not
+  used, because pictures come through fal only.
 - Illustrator: logos and icons; SVG with outlined text, PDF for print;
   scripts or actions batch artboard exports. API scripting model is not
   stated on its page [unverified].

@@ -79,3 +79,8 @@
   by an untrained person we do not have. Now a blind model reader.
 - skills/graphic-designer/playbooks/web-visuals.md, "Inputs": message and email
   flows as ours. Now ones the client runs (4uf).
+- skills/graphic-designer/tools.md, "Adobe Creative Cloud": offered Photoshop
+  Generative Fill and Expand, a picture maker outside the three. Now not used.
+- skills/graphic-designer/playbooks/ai-images.md, steps 1 and 4: rested a UAE
+  rule on a US copyright report and seeds on another maker's API. Both cites
+  removed; the ownership question goes to compliance.
