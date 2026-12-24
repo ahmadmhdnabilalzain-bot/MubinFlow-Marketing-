@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666991
+   "bytes": 15666608
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11195454
+   "bytes": 11195071
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873972
+   "bytes": 12873589
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837721
+   "bytes": 13837338
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11250904
+   "bytes": 11250521
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128325
+   "bytes": 6127942
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512225
+   "bytes": 10511842
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568702
+   "bytes": 6568319
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154665
+   "bytes": 11154282
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152399
+   "bytes": 10152016
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430347
+   "bytes": 430312
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233691
+   "bytes": 233656
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378646
+   "bytes": 378611
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148350
+   "bytes": 148315
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308357
+   "bytes": 308322
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259789
+   "bytes": 259754
   },
   "website/rules": {
    "files": 32,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425115
+   "bytes": 5424732
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488169
+   "bytes": 4487786
   },
   "social-content/rules": {
    "files": 33,
@@ -12343,9 +12343,9 @@
      "account-plan-daleel.md": [
       "Account health and growth plan (`account-plan`)",
       "Home maintenance in Abu Dhabi and Al Ain. Servi...",
-      "d3f423e07936ae45",
+      "c15da1be110a822d",
       "studies",
-      5113
+      5090
      ],
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
@@ -12406,9 +12406,9 @@
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
       "Invented client. Today is Tuesday 2027-09-14. A...",
-      "2f78748093daa8a1",
+      "502032d4f22bb7d2",
       "studies",
-      2549
+      2559
      ],
      "work-request-rimal.md": [
       "Client request turned into an internal brief (`...",
@@ -12422,9 +12422,9 @@
      "account-financials.md": [
       "Framework: account financials",
       "Verified: 2026-12-10.",
-      "13e948edaf3c6b1d",
+      "5e4002b1c7e5a47b",
       "craft",
-      7689
+      7698
      ],
      "account-health-metrics.md": [
       "Framework: account health, churn signals and gr...",
@@ -12565,9 +12565,9 @@
       "chase-payment.md": [
        "Chasing payment and overdue conversations",
        "Advice only: clients pay in full before work, a...",
-       "12f4189abe65ab84",
+       "4990f735cd8858fe",
        "studies",
-       3124
+       3122
       ],
       "clause-reading.md": [
        "Reading the clauses clients push back on",
@@ -12642,9 +12642,9 @@
       "g8-renewal-price-rise-tharwa.md": [
        "Example: a renewal with a price rise (Tharwa Ad...",
        "Advice only: clients pay in full before work, a...",
-       "aa3460cf0a3036a7",
+       "6849113cb3d2d6e6",
        "studies",
-       1843
+       1786
       ],
       "gifts-and-hospitality.md": [
        "Gifts and hospitality",
@@ -12733,9 +12733,9 @@
       "price-rise-talk.md": [
        "The price-rise conversation",
        "Advice only: clients pay in full before work, a...",
-       "a6360435181bb0bd",
+       "13d1836f5f4e73bd",
        "studies",
-       2420
+       2421
       ],
       "qbr-template.md": [
        "QBR template",
@@ -29756,9 +29756,9 @@
      "msa-negotiation-case.md": [
       "Example: an enterprise paper answered (fictional)",
       "Context: Al Noor Medical Group (fictional, thre...",
-      "51e5712df7aa3851",
+      "50ba585fd7988cfb",
       "studies",
-      4127
+      4110
      ],
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
@@ -29770,9 +29770,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "45a781edcfd37e0e",
+      "90a1689bf815539c",
       "studies",
-      5860
+      5876
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -29784,9 +29784,9 @@
      "tender-response-bahar.md": [
       "Example: a tender answered (fictional)",
       "Context: Bahar Marinas, a private owner of five...",
-      "0f1db94bb860260b",
+      "f1cbb3d7241ce2aa",
       "studies",
-      2797
+      2774
      ]
     },
     "frameworks": {
@@ -29898,30 +29898,30 @@
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
       "Verified: 2026-12-13",
-      "7e6df76a8369b392",
+      "b9ace86199d97412",
       "craft",
-      5641
+      5702
      ],
      "media-money-and-transparency.md": [
       "Media money and transparency",
       "Verified: 2026-12-06",
-      "c9c8da204bc8e0f1",
+      "a48a9cdbe1c9849f",
       "craft",
-      6140
+      6136
      ],
      "negotiation.md": [
       "Negotiation craft for an agency with a fixed pr...",
       "Verified: 2026-12-13. Read before any written t...",
-      "ade48cb2a66737f6",
+      "8f08106449a4d4fe",
       "craft",
-      7225
+      7224
      ],
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
       "Verified: 2026-12-06",
-      "ea89fd4cab0d4320",
+      "f84a6af807c87e52",
       "craft",
-      7959
+      7970
      ],
      "pitch-qualification.md": [
       "Pitch qualification",
@@ -29961,9 +29961,9 @@
      "proposal-and-sow-anatomy.md": [
       "Proposal and scope-of-work anatomy",
       "Verified: 2026-12-14. Stating counts, rounds an...",
-      "0775c144febe1e11",
+      "a2e28dd3c7aad6b2",
       "craft",
-      9718
+      9654
      ],
      "quality-governance.md": [
       "Quality governance",
@@ -30237,9 +30237,9 @@
      "escalation-handling.md": [
       "Playbook: handle an escalation",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "3eb7c9f006472158",
+      "be5b23303f3f31c5",
       "craft",
-      13687
+      13609
      ],
      "inherited-account-and-billing.md": [
       "Playbook: take over an account, and move its ad...",
@@ -30321,9 +30321,9 @@
      "rooms-and-representation.md": [
       "Playbook: prepare the person who attends the room",
       "Verified: 2026-12-10",
-      "a4d3a849ead675ad",
+      "63768e4d09ab91e6",
       "craft",
-      5259
+      5261
      ],
      "strategy-approval.md": [
       "Playbook: approve a major strategy",
@@ -33810,9 +33810,9 @@
      "change-price-sharjah.md": [
       "Worked example: the price of the out-of-scope h...",
       "Parked under 4qq and 4qy (no price is set here;...",
-      "870ef1ddc84d9889",
+      "0fb745431e642c6c",
       "studies",
-      2308
+      2170
      ],
      "incident-wrong-post-sahaab.md": [
       "Example: a wrong broadcast at 17:40 on a Thursday",
@@ -33831,9 +33831,9 @@
      "margin-memo-ajman.md": [
       "Worked example: a margin memo with a check row...",
       "Advice only: not a service we sell (we shoot no...",
-      "2809746e06d29555",
+      "2464e23aa4d6ffdc",
       "studies",
-      2642
+      2519
      ],
      "ops-review-rimal.md": [
       "Operations review (`ops-review`)",
@@ -33859,16 +33859,16 @@
      "resource-confirmation-sahaab.md": [
       "Resources confirmed for a client (`resource-con...",
       "Average of weeks 1 to 4. A dash in an agent's a...",
-      "a4326923410411f2",
+      "89fc6d333eb17d8e",
       "studies",
-      4079
+      4057
      ],
      "service-levels-manar.md": [
       "Example: service-level sheet for Manar Utilitie...",
-      "Invented client. Fee AED 55,000 per period; del...",
-      "0703e5737902ad99",
+      "Invented client. Fee F per period (no price is...",
+      "e7bb1954447b7865",
       "studies",
-      2630
+      2625
      ],
      "signoff-draw-video.md": [
       "Worked example: the sign-off draw (a video line...",
@@ -33910,9 +33910,9 @@
      "agency-financials.md": [
       "Agency financials: P&L, margin, realisation, fo...",
       "Verified: 2026-12-10",
-      "57a54f1808edcf06",
+      "9877d5e25585a7a5",
       "craft",
-      14817
+      14526
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -34214,9 +34214,9 @@
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
       "Verified: 2026-12-10",
-      "a7310041789bc2bd",
+      "98b38e515ebbd78c",
       "craft",
-      10234
+      10206
      ],
      "confirm-resources.md": [
       "Confirm resources for a new client",
@@ -34284,9 +34284,9 @@
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "c34049fab00ccbba",
+      "ddb87c7c4061b7f3",
       "order-steps",
-      11255
+      11220
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",

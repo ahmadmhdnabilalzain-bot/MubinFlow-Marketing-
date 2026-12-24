@@ -301,15 +301,8 @@ const OWNER_RULES = [
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
 ];
 
-// Standing rules printed after the role section, which has to start high.
-const WORD_RULES = [
-  'Languages: asked of every client on every order, before work; none is'
-    + ' assumed, added or dropped. A page that says "both languages" or'
-    + ' "English and Arabic" means the ones this client chose (5bf).',
-  'We run no email or WhatsApp campaign and keep or send to no client list:'
-    + ' our words are advice the client sends itself. Never say such a'
-    + ' service is coming (4uf, 4ho).',
-];
+// One line after the role and order sections: the role has to start
+// within 100 lines and no body may pass 600.
 
 // The owner terms of a client push (money, rounds, threats; 4tx): one
 // source, copied into each pack's owner-terms.md by tools/gen-owner-terms.mjs.
@@ -366,8 +359,8 @@ export function ownerLines() {
 }
 
 export function wordRuleLines() {
-  return ['## Owner rules on language and sending', '',
-    ...WORD_RULES.flatMap((t) => wrap(t, '- '))];
+  return ['- Chosen languages only (5bf). No email '
+    + 'or WhatsApp campaign (4uf, 4ho).'];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.

@@ -155,10 +155,10 @@ buyer proposes.
 - Expected misses a month = volume a month x (1 - attainment). Tier 3:
   46 over three months is 15.3 a month; at 85 per cent about 2.3
   misses (7 of 46 over three months).
-- Cost = misses x credit. At 10 per cent of a AED 55,000 fee, a credit
-  is AED 5,500; 2.3 x 5,500 is about AED 12,800 a month: 23 per cent
-  of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
-  the credit takes about half of it.
+- Cost = misses x credit. At 10 per cent of a fee F (none set, 5ca), a credit
+  is 0.1F; 2.3 x 0.1F = 0.23F a month: 23 per cent
+  of the fee. At a 48 per cent delivery margin, the credit takes about
+  half of the margin.
 - Do not propose a cap or a credit. A clause a buyer insists on, and any
   wording that the Arabic text prevails, goes to counsel [S83].
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
