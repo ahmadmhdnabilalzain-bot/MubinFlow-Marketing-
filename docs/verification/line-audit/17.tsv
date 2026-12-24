@@ -39,11 +39,9 @@ skills/colourist/frameworks/two-engines.md	95	394819453a22	5fa16deab4fb	1	Maps t
 skills/colourist/library/h3/aces-2-output-ids-and-gamut.md	180	5061a1ae10b0	-	0	Names ACES 2.0 output IDs and when gamut compression applies.
 skills/colourist/library/h3/aces-transforms.md	106	a8ecea2b0db1	-	0	Explains ACES encodings and when to use the ACES route.
 skills/colourist/library/h3/camera-curves.md	126	abd7dfee1dde	-	0	Gives log curve codes to check exposure and decode.
-skills/colourist/library/h3/chroma-and-illuminants.md	94	64041bed5f60	-	0	Explains chroma subsampling and light temperature for grading.
 skills/colourist/library/h3/colour-scripts.md	100	9b82e3427ae0	-	0	Plans and measures a colour arc across a film.
 skills/colourist/library/h3/container-tags.md	123	8c4a409c24ef	-	0	Sets colour tags on files and how to prove them.
 skills/colourist/library/h3/daleel-night-call-film.md	103	b59e85080b93	-	0	Shows day for night on a fictional home care film.
-skills/colourist/library/h3/day-for-night.md	117	5accba43d063	0d9fc9c01364	1	Gives a day to night recipe and its traps.
 skills/colourist/library/h3/delivery-limits.md	124	75e2a48d80b0	-	0	Sets broadcast, screen, print and text contrast limits.
 skills/colourist/library/h3/dolby-vision-and-hdr-trims.md	123	6e67bd925641	-	0	Explains HDR formats, trims and what the owner must buy.
 skills/colourist/library/h3/hdr-master-and-sdr-trim.md	99	b54d08d58475	-	0	Runs an HDR master and a second graded SDR version.
@@ -86,13 +84,11 @@ skills/colourist/playbooks/grade-to-the-real-place.md	95	6dccf186a998	-	0	Grades
 skills/colourist/playbooks/hook-and-cover-frame.md	104	f0d94fa93ede	-	0	Makes first seconds and cover read on phones.
 skills/colourist/playbooks/keep-the-product-true.md	169	13c67018cba2	-	0	Holds product colour and refuses claim-creating grades.
 skills/colourist/playbooks/match-shots.md	164	776ece2d2076	-	0	Matches shots to a hero by measure.
-skills/colourist/playbooks/prove-consistency.md	133	0df5d0281770	-	0	Proves shots belong together with sheets and tables.
 skills/colourist/playbooks/resolve-node-finishing.md	158	c96afba2bdec	-	0	Specifies the Resolve node tree when a host passes it.
 skills/colourist/playbooks/rework-after-refusal.md	77	b0f1b06b1487	-	0	Answers each refusal point with a measure or reason.
 skills/colourist/playbooks/secondary-grading.md	173	e00d31903566	-	0	Isolates one area with windows, keys and tracking.
 skills/colourist/playbooks/skin-and-dress.md	190	86da681e626a	-	0	Keeps skin and dress true within bands.
 skills/colourist/playbooks/variants-and-same-day.md	210	4b6fe33bd1be	fb449337876f	1	Carries one grade across ratios and fast jobs.
-skills/colourist/playbooks/version-and-hand-off.md	87	a8b7f0208e8a	-	0	Versions grade files and hands them on.
 skills/colourist/sources.md	993	147226bf7021	f91a7da9a4c3	1	Lists the sources behind the colourist figures.
 skills/colourist/templates/grade-pass.md	84	59dbefa4cea0	a80037e76556	1	Gives the grade-pass form every film fills.
 skills/colourist/tools.md	110	e953fa740a51	a7267519b2a0	2	Says which grading engines and probes exist here.
@@ -139,3 +135,7 @@ skills/community-manager/frameworks/messaging-outside-the-window.md	71	96263bf10
 skills/community-manager/frameworks/moderation-ladder.md	122	e3e052b42b2f	-	0	Orders hide, delete, block and report.
 skills/community-manager/frameworks/out-of-hours-and-night-cover.md	147	b3bad0e463a7	caa0ab1a8c14	1	Routes night matters to the client's people.
 skills/community-manager/frameworks/patient-enquiries-and-privacy.md	110	29c3ab7c409a	5717291273b7	1	Refuses to confirm anyone is a patient.
+skills/colourist/library/h3/chroma-and-illuminants.md	94	e3a2143508e0	-	0	Chroma subsampling, colour temperature, mired gaps and light quality scores.
+skills/colourist/library/h3/day-for-night.md	117	651c035b5c69	6b776f120b05	1	Day-for-night recipe and time-of-day grade shifts.
+skills/colourist/playbooks/prove-consistency.md	134	b6d37d516a4d	-	0	Proving grade consistency with sheet, readings and preference tests.
+skills/colourist/playbooks/version-and-hand-off.md	87	ecc326796b2f	-	0	Naming, versioning and handing off grade files, and what to re-review.

@@ -342,3 +342,12 @@ One line a fault: file, line after mending, said, now, why.
 ## gates-reach single-line mends
 
 - skills/blender/SKILL.md
+
+## Read whole again after the picture and film rules
+
+- skills/blender/b4-daily-production-line.md
+  lines 92 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/blender/compositor-keying-masks.md
+  lines 28 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

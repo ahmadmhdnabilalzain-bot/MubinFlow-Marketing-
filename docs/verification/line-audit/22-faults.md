@@ -563,3 +563,12 @@ Line numbers are those of the text as read.
   export design..."; now "([rights](playbooks/rights-clearance.md)). Canva's
   image generator". Why: contradicts L14 "The agents hold none of these
   programs"; no design-program connection.
+
+## Read whole again after the picture and film rules
+
+- skills/creative-director/frameworks/reference-analysis.md
+  lines 110, 118 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/creative-director/library/j1/sonic-direction.md
+  lines 71 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

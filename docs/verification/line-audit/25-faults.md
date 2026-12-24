@@ -104,3 +104,30 @@
   Now says so, with its source. (maker pages re-read 2026-12-24).
 - skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+
+## Read whole again after the picture and film rules
+
+- skills/elevenlabs/music-craft.md
+  lines 38, 49, 53, 94, 101, 112 as read: brought to the rules on frames,
+  real voices and likenesses, filming and music, or a plain error put right.
+- skills/elevenlabs/voice-job-router.md
+  lines 20, 39, 42, 65, 72 as read: brought to the rules on frames, real
+  voices and likenesses, filming and music, or a plain error put right.
+- skills/elevenlabs/worked-examples.md
+  lines 30, 33, 107 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/ffmpeg/cutting-and-stream-copy.md
+  lines 213 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/ffmpeg/overlays-and-logos.md
+  lines 28 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/ffmpeg/playbook-bilingual-captioned-master.md
+  lines 101 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/ffmpeg/prores-data-rates.md
+  lines 4, 22, 66 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/checklists/caption-check.md
+  lines 19 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

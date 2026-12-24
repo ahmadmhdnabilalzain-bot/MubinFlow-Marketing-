@@ -164,3 +164,45 @@ Files mended:
   only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording
   everywhere (lead, sweep 7 ruling 1).
+
+## Read whole again after the picture and film rules
+
+- skills/compositor/frameworks/landmarks-and-the-dead.md
+  lines 68, 86 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/library/h5/camera-solve-and-screens.md
+  lines 65 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/library/h5/matte-job.md
+  lines 26 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/library/h5/set-and-elements-job.md
+  lines 31 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/accept-returned-work.md
+  lines 86 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/brief-enlarge-and-repair.md
+  lines 47 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/cut-out-a-subject.md
+  lines 92 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/deadline-clock.md
+  lines 69 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/glass-caustics-and-hero-finish.md
+  lines 134 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/open-the-job.md
+  lines 60 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/put-a-product-in-a-scene.md
+  lines 88 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/repair-generated-faults.md
+  lines 75 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/compositor/playbooks/track-and-attach.md
+  lines 14, 31, 113 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

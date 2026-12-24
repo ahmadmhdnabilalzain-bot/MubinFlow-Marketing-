@@ -218,3 +218,9 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+
+## Read whole again after the picture and film rules
+
+- skills/colourist/library/h3/day-for-night.md
+  lines 111 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

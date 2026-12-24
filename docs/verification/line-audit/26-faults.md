@@ -387,3 +387,36 @@
 
 - `skills/film-editor/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the picture and film rules
+
+- skills/film-editor/frameworks/cuts-and-joins.md
+  lines 53 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/frameworks/voice-handover-elevenlabs.md
+  lines 65 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/library/h9/scene-and-shot-detection.md
+  lines 31 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/library/m10/photosensitivity-check.md
+  lines 4, 33 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/library/m10/upscale-and-interpolate.md
+  lines 3 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/playbooks/ai-assisted-post.md
+  lines 85 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-editor/tools.md
+  lines 37 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-producer/checklists/plan-check.md
+  lines 36, 47 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-producer/frameworks/camera-specs-and-flicker.md
+  lines 16, 19, 73, 166, 169, 176 as read: brought to the rules on frames,
+  real voices and likenesses, filming and music, or a plain error put right.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md
+  lines 73, 95, 115, 171, 174 as read: brought to the rules on frames, real
+  voices and likenesses, filming and music, or a plain error put right.

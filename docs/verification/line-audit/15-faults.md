@@ -549,3 +549,21 @@ Line numbers are those of the text as read.
   own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
   own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
   [S521...". Why: contradicts another page.
+
+## Read whole again after the picture and film rules
+
+- skills/blender/library/characters/character-lipsync.md
+  lines 154, 157 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/blender/library/characters/playbook-char-crowd-mocap.md
+  lines 7 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/blender/playbook-creator.md
+  lines 60 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/blender/playbook-live-action.md
+  lines 42 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/blender/playbook-product.md
+  lines 12 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

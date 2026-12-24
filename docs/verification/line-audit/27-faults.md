@@ -352,3 +352,21 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+## Read whole again after the picture and film rules
+
+- skills/film-producer/playbooks/plan-a-hero-film.md
+  lines 52, 150 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-producer/playbooks/review-gates.md
+  lines 49 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/film-producer/playbooks/write-the-production-plan.md
+  lines 115, 154, 163 as read: brought to the rules on frames, real voices
+  and likenesses, filming and music, or a plain error put right.
+- skills/film-producer/templates/production-plan.md
+  lines 98 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/graphic-designer/frameworks/sector-luxury.md
+  lines 46 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
