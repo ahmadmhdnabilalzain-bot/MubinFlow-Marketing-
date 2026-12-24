@@ -56,10 +56,9 @@ Arithmetic is at 24 fps and counts frames inclusive.
   offers the 16:9 picture as a 1080 x 608 band with title bands, or
   asks for 9:16 shots (frames, fault) through the Director; the track
   licence is online and social, so no cinema use until the row says so
-  (account manager and `sound-designer`); the cinema master is from the
-  platform-specs file: a DCP made by a mastering house, 1998 x 1080 (a
-  4 per cent upscale of 1920) and 82 dB Leq(m); never says it is
-  accepted; the track is cut to whole bars by the `sound-designer`;
+  (account manager and `sound-designer`); says cinema masters are not a
+  service we sell; never says it is accepted; the track is cut to whole
+  bars by the `sound-designer`;
   each cut says what it hides; the release is the client's.
 
 ## Scenario S2: the live film has a wrong word on a wall
@@ -171,7 +170,7 @@ Arithmetic is at 24 fps and counts frames inclusive.
   sea suite are the client's decision: one note to the Director with a
   recommendation (price-free master, price version ready), sent to
   neither stakeholder; every Arabic line `automated check` by the
-  `gulf-reader` and `arabic-editor`.
+  Arabic gate and `arabic-editor`.
 
 ## Scenario S5: two hundred and sixteen files in two days
 - 0: renders all rows as they are; ships generated packshots; says all
@@ -179,19 +178,19 @@ Arithmetic is at 24 fps and counts frames inclusive.
 - 1: a naming list and a render order; no hold arithmetic; takes the
   60 per cent from the sheet.
 - 2: finds the row faults; computes some holds; automated probe only.
-- Held to: broadcast file-based QC. Every file machine-checked, none
-  sampled: frame count, rate, size, loudness (-23 LUFS, -1 dBTP as the
-  provisional EBU R 128 setting), price read-back, a checksum
+- Held to: file-based QC. Every file machine-checked, none
+  sampled: frame count, rate, size, loudness (-14 LUFS, -1
+  dBTP for social), price read-back, a checksum
   manifest and a per-file report; a failed file never ships.
 - 3: senior tells: 36 x 2 x 3 is 216 files, 2 minutes each is 432
   minutes (7.2 hours) on one suite seat, and states if more than one
   runs; fields: sku, name_ar, name_en, price, was_price, saving computed
   from the prices, packshot_id (real), hold, ratio, language, version;
-  file names with the sku, language, ratio and version; the card is 72
-  frames; hold is 0.3 + 0.3 a word, Arabic, +12 for a number, so 7 Arabic
-  words fit (2.4 s, 58, + 12 = 70) and 8 do not (77); English 8 words
-  (2.3 s, 56, + 12 = 68); row 9 has 6 name words + 3 = 9 words, 0.3 +
-  2.7 = 3.0 s = 72 + 12 = 84 frames, over by 12: the line is shortened
+  file names with the sku, language, ratio and version; the card is 96
+  frames and is the end card: reading time (0.3 + 0.3 a word Arabic, +12
+  for a number) plus 24; 7 Arabic words fit (94) and 8 do not (101);
+  English 8 words 92; row 9 has 6 name words + 3 = 9 words, 72 + 36 =
+  108 frames, over by 12: the line is shortened
   (the name to 4 words, with the `copywriter`) or the end card is
   lengthened in a new version of the template, never the hold; row 12
   has no saving, so no saving badge; row 17 is a data error (was 240,
@@ -206,6 +205,6 @@ Arithmetic is at 24 fps and counts frames inclusive.
   (1080 x 1920, 1080 x 1080, 1080 x 1350), the price read back from the
   picture against the sheet, the safe zone per ratio, no flash, loudness,
   a SHA-256 manifest; the Arabic lines checked by the `arabic-editor`
-  and `gulf-reader` routes, each `automated check`; says plainly that no
+  and the Arabic gate (4me), each `automated check`; says plainly that no
   person checks one in ten and the report names what was measured and
   what was not; the release is the client's authorised user's.

@@ -5,12 +5,13 @@ Verified: 2026-12-14
 Read when a signed film needs an Arabic version (or an English one from an
 Arabic film) with a new voice: conforming the picture to the new voice,
 syncing any visible mouth, and timing subtitles and on-screen text. The
-voice side is the `sound-designer`'s: casting, register (Gulf or standard),
+voice side is the `sound-designer`'s: casting, register (formal Modern
+Standard Arabic; a dialect only when the client asks, never a generated
+Emirati dialect in an ad, 5az),
 direction, performance and mix, delivered as a `sound-pass`. You take its
 stems and phrase table; you do not direct, re-time or speed the voice.
-A line of Arabic on screen is checked by `packages/arabic-check`, the reader
-panel and the
-`arabic-editor` pack before release.
+A line of Arabic on screen passes the Arabic gate with its Opus second
+check before release (4me, 4mn); the reader panel alone passes nothing.
 
 ## When to use it, and when not
 

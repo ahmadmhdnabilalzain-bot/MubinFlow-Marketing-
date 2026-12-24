@@ -39,10 +39,11 @@ in; Adobe says changing settings arbitrarily often loses quality.
   quality; it can cut halos round text, and fades look smoother with
   it off.
 Starting point: a sequence for a UAE vertical film: 1080 x 1920,
-25 fps, progressive, square pixels, ProRes 422 LT previews. [judgment]
+24 fps for cinematic or 30 to 60 for other movement, progressive, square
+pixels, ProRes 422 LT previews. [judgment]
 When to depart: a 24 fps cinema job, or a client file at 30 fps, sets
 the timebase to the file, never the other way.
-Trap: dropping a 29.97 clip into a 25 fps sequence conforms it to 25;
+Trap: dropping a 29.97 clip into a 24 fps sequence conforms it to 24;
 state the frame rate on every request. `edit-checks.mjs tc` converts
 frame counts to timecode in both modes.
 

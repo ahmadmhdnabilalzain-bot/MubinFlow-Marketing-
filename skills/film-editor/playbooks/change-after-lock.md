@@ -48,13 +48,13 @@ The editor never sets or quotes a price (pricing is parked, 4qq; no new
 orders and no price adjustment, 4qy). State the class, name the lines the
 change touches and hand them to the Creative Director, who takes them to
 the `account-manager`; say "prepared, stopped". [judgment] A social piece
-has two revision rounds (4qr): the preview link is emailed at once and
-48 hours of silence approves it (never for a regulated client). Vague
-feedback goes back for clarification first and does not use a round. A
-third change, a different
-direction, or a reorder of locked shots is a new order from the client,
-paid in full in advance with no deposit (4qs), no cancellation. Correcting
-the client's own facts is free and never the change (4rl). Do this:
+has one free round of changes (5ba): the preview link is emailed at once
+and 48 hours of silence approves it (never for a regulated client). Vague
+feedback goes back for clarification first and does not use the round.
+There is no further round: a new piece comes only from what is left in the
+package or from a new order, paid in full in advance with no deposit (4qs),
+no cancellation. Correcting the client's own facts is free and never a
+round (4rl). Do this:
 
 1. List every call the change makes: one generation line per kept shot;
    voice and music lines; still and animation lines for new cards;
@@ -64,8 +64,8 @@ the client's own facts is free and never the change (4rl). Do this:
 2. A re-run of a failed check is the agency's own and is never listed as
    an attempt. Two attempts per shot, at most twice the estimate (4k).
 3. Say which of three the request is:
-   - A round: clear feedback, inside the brief, one of the two rounds of
-     the piece; no line.
+   - A round: clear feedback, inside the brief, the piece's one free
+     round; no line.
    - Reinstating an earlier version: no generation if its source files
      were kept ([keep generated sources](keep-generated-sources.md));
      only the edit and the passes that re-run are listed.

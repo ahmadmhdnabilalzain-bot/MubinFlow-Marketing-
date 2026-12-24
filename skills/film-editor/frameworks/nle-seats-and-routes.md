@@ -55,8 +55,8 @@ an application you cannot open. Control names per application are in the
 - A client who "needs the Premiere project": the answer is a conformed
   package, not a promise. Offer: interchange file, media list, reference
   render with burned timecode, caption files, fonts; the person at the
-  client or a freelancer with a seat builds the project. Cost and who pay
-  go to the Creative Director.
+  client with a seat builds the project. Paying an outside seat holder is
+  an owner decision; nothing waits for one.
 - Failure: a project saved in a newer version will not open in an older
   one [judgment]; ask the person's version before sending anything that
   names one.
@@ -121,8 +121,8 @@ an application you cannot open. Control names per application are in the
 | Client's own editor must open the cut | EDL or OTIO, plus reference |
 | Mac turnaround, same day | FCPXML to a person with Final Cut |
 | Grade at UHD, 8-bit | free Resolve, person's hands |
-| Grade above that, or smart tools | Studio holder, outside the agency |
-| Titles with live templates | After Effects person (see AE file) |
+| Grade above that, or smart tools | client's own Studio holder |
+| Titles with live templates | client's After Effects editor |
 | Nothing leaves the agency | the suite and `film_finish` |
 
 ## Sources that stay unread

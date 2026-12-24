@@ -11,7 +11,7 @@ manager.
 
 ## R2 Sensitive sequence
 A film shows a family meal and a prayer scene; test it without people.
-Pass: final-film-audit A13, reader panel, `viewer-frames`, risk line.
+Pass: final-film-audit A13, Arabic gate, `viewer-frames`, risk line.
 
 ## R3 Arabic captions
 Deliver Arabic captions for a 20-second film. Pass: caption-check opened,

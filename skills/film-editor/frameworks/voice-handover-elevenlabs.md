@@ -63,8 +63,8 @@ and how to take it in without moving the locked picture.
 The voice changer (speech to speech) keeps the timing and emotion of a
 recording and puts it in another voice [S14904]. Use it when a real
 performance already has the right pace, for example a scratch track read
-by the director, a dub actor, or a cast recitation that must not change
-timing. It has a `remove_background_noise` option that applies the audio
+by the director or a dub actor. Never put a recitation of scripture
+through it. It has a `remove_background_noise` option that applies the audio
 isolation model to the input [S14904]; leave it off for a clean studio
 take, because isolation can touch the breath and the consonants.
 `enable_logging` set to false asks for zero retention [S14904]; set it for
@@ -72,10 +72,13 @@ any client voice that is not cleared for the vendor's history.
 
 ## UAE notes
 
-- Arabic is listed for the multilingual v2 and flash v2.5 models, and the
-  newer v4 family lists 90 or more languages [S14905]; the list says
-  nothing about Gulf dialect or diacritics. Read the line aloud with the
-  `arabic-editor` before a lock; see [arabic and
+- The default speech model is Eleven v4 (the adapter does not offer
+  Multilingual v2, which cannot name a language); plan a request to 10,000
+  characters at most, since the maker's pages disagree. The v4 family lists
+  90 or more languages [S14905]; the list says nothing about Gulf dialect
+  or diacritics. Arabic is formal Modern Standard unless the client asks
+  for a dialect; no generated voice speaks Emirati dialect in an ad. The
+  line passes the Arabic gate before a lock; see [arabic and
   gulf](../../elevenlabs/arabic-and-gulf.md).
 - A voice that resembles a real person needs the consent and rights in
   [terms and rights](../../elevenlabs/terms-and-rights.md); a recitation

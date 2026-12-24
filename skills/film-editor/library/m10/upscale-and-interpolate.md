@@ -1,18 +1,18 @@
-# Upscaling and frame interpolation
+# Resizing and frame interpolation
 
 Verified: 2026-12-14. Topic T51. Generated footage and supplied clips
 often arrive below the delivery size or at the wrong rate. This file
 gives the classic filters, a measured comparison and the rule for when
-to refuse the shot. The generation models that upscale are in
-`media-generation/transformations.md`; they are not repeated here.
+to refuse the shot. In a film the only enlargement is a plain resize of
+720p to 1080p: no generation upscaler and nothing past 1080p or 1920
+wide (5ay). Still pictures may be larger.
 
 ## Rules
 
-1. Upscale once, at the end of the chain, from the best source. Two
+1. Resize once, at the end of the chain, from the best source. Two
    scalings blur twice.
-2. A plain scale is honest; a model adds invented detail. Invented
-   detail on a face, a product or lettering is a claim problem: log it
-   (see `playbooks/review-claims-and-samples.md`).
+2. A plain resize is the only film route; a model upscaler adds invented
+   detail and is not used on a film (5ay).
 3. Never interpolate frames on a shot with lettering, a logo or a fast
    whip: the result smears the letters.
 
@@ -55,30 +55,23 @@ footage it can tear around fast edges, so look at the result [S10900].
 
 - Slow motion is the aim: shoot or generate at the high rate; use
   interpolation only to rescue.
-- Frame rates 24, 25 and 30 to 50 or 60 for platform rules: see
-  `video-editing/export-and-delivery.md`; cadence is not a fix.
+- 24 fps is for cinematic film; other movement is 30 to 60 new frames
+  (5ai). A clip is conformed by true in-between frames, never repeated
+  frames, else the take is refused; cadence is not a fix.
 
 ## Trap
 
-Calling a generated clip "4K" after scaling. State the native size in
-the cut note; the delivery file is scaled, not captured.
-
-## Not run
-
-Model upscalers (Real-ESRGAN and similar): the project page did not
-open here, and no weights were downloaded. Judge a model result by eye
-at full size and on a phone, and name the model and its licence.
+Calling a resized clip larger than it is. State the native size in the
+cut note; the delivery file is resized, not captured.
 
 ## Choosing
 
 - **lanczos or bicubic** fit a modest step (1.5x or less) on clean
   photographic footage; do not fit heavy compression artefacts, which
   the filter magnifies.
-- **minterpolate blend** fits a slight smoothing on slow shots; does
-  not fit hard motion, where it ghosts.
+- **minterpolate blend** mixes two frames and does not make a new in-between
+  frame; it does not stand in for a conform.
 - **minterpolate mci** fits a slow pan or a product turn; does not fit
   crowds, hands or lettering.
-- **A model upscaler** fits a rescue of a hero frame; does not fit
-  faces under a claim or a real person's likeness without a check.
 - **Regenerate or reshoot** fits anything where the fault is in the
   source; the cheapest repair is sometimes a new attempt.
