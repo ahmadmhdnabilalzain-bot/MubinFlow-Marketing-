@@ -57,10 +57,11 @@ framework). Check register against positioning before showing routes.
 
 Apply the framework's decision rule: lowest route that passes the 24
 px test; move up only when a render-and-read check confuses the mark
-with another brand (no people are recruited for a design test). Custom calligraphy is a commission to a
-calligrapher; we have none, and we cannot claim one reviewed it
-(4cx). So our custom route means drawn letterforms checked by
-the attested-usage steps, not a calligrapher's approval. Say so in
+with another brand (no people are recruited for a design test). Custom
+calligraphy is a commission to a calligrapher; we have none, and we
+cannot claim one reviewed it (4cx). So our custom route means drawn
+letterforms checked by the attested-usage steps, not a calligrapher's
+approval. Say so in
 the proposal. [judgment: offer typeset and customised first.]
 
 ## The attested-usage check as a stage (4cx)
