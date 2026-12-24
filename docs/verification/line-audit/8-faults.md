@@ -1,0 +1,1 @@
+- docs/benchmarks/raw/sony/pending.md:3 | said "Retry when Gemini calls succeed again" for pieces not viewed | now "None. Every pulled piece was viewed." | all 24 pieces in data.json have a gemini file, so the list was empty and the retry stale
