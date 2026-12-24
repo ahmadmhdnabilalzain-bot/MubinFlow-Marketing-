@@ -248,3 +248,9 @@ Their faults are in the sections above, under the short names.
   camera; now: native scroll drives it; why: No scroll capture.
 - docs/ledger/rules-in-force.md line 1377 (old): said: 4oj, 4ok, 4om hold
   judging; now: left out; why: 4vx lifted the hold.
+
+## Sweep 9
+
+- docs/ledger/rules-in-force.md line 1702: said: 4sx: Marketing shows as Live;
+  now: not mended (generated file); why: 5bk: no readiness mark; 4sx is not
+  marked as replaced in part.
