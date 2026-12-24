@@ -46,6 +46,9 @@ mention, copyright.
 - Nav pill at 6.8 s. Ready about 7 s. No gate, no sound question.
 - On the phone the same, with "scroll to explore" under a lime tick.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The film is scroll-scrubbed (four video elements and one canvas; no model

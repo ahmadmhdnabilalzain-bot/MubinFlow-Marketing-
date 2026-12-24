@@ -44,6 +44,9 @@ policy is no longer active.
   11.2-13.5 s).
 One can act from 7.1 s.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The camera is the page: flat layers that move at their own speeds. Shares

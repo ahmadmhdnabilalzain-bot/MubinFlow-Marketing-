@@ -33,6 +33,9 @@ magenta frames before it are the recorder's own blank page):
 - 5.5 s: blocks lift and part. 6 to 7 s: words decode from random
   characters. No gate or start button.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Scroll does not move the page: a push with enough speed starts a timed
@@ -99,6 +102,9 @@ Shares (estimate, equal pushes): igloo 1/6, crystals 2/6, ring and dive
 shows the igloo rising and springs back; 2500 goes round to it. A push up
 on the first screen returns to the room; one of 2000 in the room rewinds to
 the bright core seen from above, then returns.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -209,6 +215,9 @@ silent until on, then continuous, mostly under 2 kHz, one 120 s loop with a
 "Sound: Off" and was silent until the label was clicked; on a 1024 x 1366
 tablet the first scroll turned it on.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 Cool, short, third person. No headlines. A mission of one sentence; four
@@ -281,14 +290,14 @@ brands as a logo grid.
   water, sand).
 - Principle: give a still screen one slow loop of its own, and every
   control one short answer to the pointer, in the same visual language.
-- Recipe: a terrain with four depth layers and haze; a hero built of
-  separate pieces that can part and reassemble; an inner light; refractive
-  crystals round product models; a particle cloud that takes mesh shapes;
-  a camera on a fixed path per chapter, started by a push and eased; fog and
-  edge colour fringes as the change effect; a pointer-driven mesh on the
-  product; text that decodes from random letters; wind loop plus effects.
-  The client supplies product models or clean photographs, the mission in
-  one sentence, a short story per product and contact links.
+- Recipe: a terrain with four depth layers and haze; a hero built of separate
+  pieces that can part and reassemble; an inner light; refractive crystals
+  round product models; a particle cloud that takes mesh shapes; a camera on a
+  fixed path per chapter, driven by native scroll; fog and edge colour fringes
+  as the change effect; a pointer-driven mesh on the product; text that decodes
+  from random letters; wind loop plus effects, played only when a sound control
+  is pressed. The client supplies product models or clean photographs, the
+  mission in one sentence, a short story per product and contact links.
 - A small client's site would keep a visible menu, contact in one tap, text
   of 16 px or more, and a readable page without WebGL.
 - Use it as an idea to adapt, never a scene to copy.

@@ -48,3 +48,14 @@ gate, unasked sound or taken-over scroll; no private name or contact.
 | sea-shepherd-no-fishing-net | added gate, loader, sound |
 | seed | ok |
 | siena-film | added gate, loader, sound, scroll; section 21 mended |
+| springs | ok (studio films only, and says so) |
+| star-atlas | added gate, loader, sound; recipe mended |
+| terminal-industries | added loader |
+| tracing-art | added loader |
+| vibrant-wellness | added gate, loader, sound |
+| zentry | added loader, scroll; section 21 mended |
+| zettajoule | added loader |
+| landonorris | added loader |
+| umami-land | added gate (films only, and says so) |
+| igloo-inc | added loader, sound, scroll; recipe mended |
+| monet-100 | added gate, loader, sound; recipe mended |

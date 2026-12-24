@@ -37,6 +37,9 @@ bar). Entering a land, a rice-ball guide greets the visitor in one or two
 speech bubbles over an "OK, GOT IT" button (A 0.0, B 0.0 to 0.5). A return
 is greeted with a short welcome back (A 0.0, 8.9, 18.5).
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
 ## 3. Shot list
 
 - A 0.0 to 1.0: the guide close up before a tower built of sushi; bubble and

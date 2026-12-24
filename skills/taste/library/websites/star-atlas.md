@@ -50,6 +50,12 @@ Experience:
   pointer with a slight lag.
 About 4 s to the enter prompt, 6 s from click to reading.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Experience: the camera flies straight forward; scroll drives it both ways
@@ -250,6 +256,9 @@ left of the trailer link: on 002 a press left the track silent from 30.9
 s and a second press brought it back at 43.7 s. After the trailer was
 closed the track stayed silent through the menu and the Roadmap.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 Promises in short lines: a world vast beyond imagining; depths of the
@@ -326,12 +335,11 @@ on inner pages.
 - End a journey on the action, with the offer restated in one sentence.
 - Never open with a form over the offer; never publish test posts or broken
   pictures; give the not-found address a real page.
-- Recipe: point clouds sampled from simple models with a two-colour ramp;
-  size and blur by depth; rings as dotted circles; scroll to camera
-  distance with easing; words that sharpen from blur; a click gate that
-  also starts sound; a film loop only after it is compressed. The client
-  supplies models or clean pictures of the things, five short claims and
-  proof.
+- Recipe: point clouds sampled from simple models with a two-colour ramp; size
+  and blur by depth; rings as dotted circles; scroll to camera distance with
+  easing; words that sharpen from blur; sound only from a press on its own
+  switch; a film loop only after it is compressed. The client supplies models
+  or clean pictures of the things, five short claims and proof.
 - A small client's site: a few drawn layers with parallax, a chapter rail,
   one action always in reach.
 - Use it as an idea to adapt, never a scene to copy.

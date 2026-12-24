@@ -29,6 +29,9 @@ onto the hero while the headline fades up. Sheet to finished hero is about
 reload was clean. A black cookie panel sits bottom right (Preferences,
 Reject, Accept); a button greys on hover and the panel fades in about 0.5 s.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Home, desktop, native scroll, top to bottom (times are of the walk):

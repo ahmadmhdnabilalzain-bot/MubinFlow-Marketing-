@@ -39,6 +39,9 @@ store's raw XML "access denied" page: no design, no way back.
 One can read about 4 s after the title appears. On the phone the ribbon
 stands upright between the two words and the same steps follow.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The camera looks straight ahead at layers at different depths; scroll moves

@@ -45,6 +45,12 @@ One scrolling page with views inside it:
   (16.7 to 17.4); the first drawing comes into focus 17.5 to 18.0.
   About 2.7 s from press to a clear picture.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Film, about 16.7 to 52 s of the recording (36 s), plays by itself:
@@ -250,6 +256,9 @@ One dark theme; no light version and no switch seen.
 - Kinds are told from the spectrograms of the four recordings; nothing
   was heard, so the words spoken and the instrument are not claimed.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 - A biography told in short plain sentences in the past tense, one small
@@ -366,11 +375,11 @@ particle shaders."
 - A small client's site: one corridor, six framed products, a mirror
   floor, one slow push at the start; or plain full-width plates with the
   same three-column detail view.
-- Recipe: a box corridor, image planes with frame meshes and lamp glows,
-  a mirror and ripple floor shader, a camera on the scroll; statements as
-  text meshes with a noise dissolve; film scenes as layered paintings
-  with depth; word-by-word reveal over them; one ambient loop with a
-  switch.
+- Recipe: a box corridor, image planes with frame meshes and lamp glows, a
+  mirror and ripple floor shader, a camera on the scroll; statements as text
+  meshes with a noise dissolve; film scenes as layered paintings with depth;
+  word-by-word reveal over them; one ambient loop that plays only when its
+  switch is pressed.
 - The client supplies: the works at high resolution with their facts, the
   story in short paragraphs, rights to every image and to the sound.
 - Never copy the house, the corridor or the lily arch as they stand.

@@ -45,6 +45,9 @@ temporarily unavailable", with no header and no way back.
 - About 9 s from blank to ready. No gate, no button.
 - Phone: the same pieces, window open by 2.9 s, words settled by 3.3 s.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Plain page scroll, about 18 screens; each push of the wheel glides on for
@@ -112,6 +115,9 @@ Ch 9, call and foot (3:17 to 3:28)
   constant. "Contact us" pill under it, then a violet gradient footer.
 
 Return (4:49 to 4:59): the whole page runs back up in under 10 s.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -343,14 +349,15 @@ a card grid.
 
 - Principle: put one living object behind two or three enormous words, and
   keep the words at full contrast. Fits a tech or launch brand.
-- Principle: reuse the logo's shape as loader, window and page change.
+- Principle: reuse the logo's shape as window and page change (an opening, if
+  any, short and skippable).
 - Principle: walk a highlight down a list with the scroll instead of showing
   logos in a grid.
 - Recipe: a subdivided surface drawn as lines with added blending and noise
-  displacement, coloured by normal; a window card with its own 3D inside
-  that turns and widens with scroll; condensed display type with a tilt-in
-  per word; eased scroll. The client supplies the mark, true figures, backer
-  permissions and short copy.
+  displacement, coloured by normal; a window card with its own 3D inside that
+  turns and widens with scroll; condensed display type with a tilt-in per word;
+  native scroll. The client supplies the mark, true figures, backer permissions
+  and short copy.
 - A small business would keep: plain words on what it sells on the first
   screen, a visible contact button, readable body text (16 px or more,
   [judgment]), and a still picture when 3D cannot run.

@@ -50,6 +50,12 @@ Not on this site: home/list/item pages, about, contact, buying, legal.
   another; the toggle drops in and the start button rises.
 - A start button gates the content. Pressing it also turns sound on.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Nothing is driven by scrolling; every change is a click. Scroll only moves
@@ -223,6 +229,9 @@ to 13 s that reach up to about 16 kHz; no click or hover sound stands out
 from it. It stops at the reload (224.8 s) and starts again on the second
 Start (242.6 s).
 Unseen: what the track sounds like (no one on this work can listen).
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 
