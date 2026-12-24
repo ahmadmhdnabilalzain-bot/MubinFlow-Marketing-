@@ -50,7 +50,7 @@ test('live in a harmless sense stands in every service', async () => {
     assert.equal(out.draft, HARMLESS);
     assert.equal(out.record.answers[0].breaks, false);
     assert.deepEqual(out.record.sections.map((s) => s.id),
-      ['rules', 'review-bar', 'order-steps'].map((x) => `${service}/${x}`));
+      ['rules', 'order-steps'].map((x) => `${service}/${x}`));
     assert.ok(out.record.sections.every((s) => s.files.length > 0));
   }
 });
