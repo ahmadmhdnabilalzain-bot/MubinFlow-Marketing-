@@ -152,3 +152,4 @@ jobs/*/internal/**/page-review.*
 # Clean pool picture sheets show other sites: kept in the private store,
 # listed by sha256 in clean-pool/websites/pictures.json, never committed.
 clean-pool/websites/pictures/
+lab/w-make-hosting/pdf/
