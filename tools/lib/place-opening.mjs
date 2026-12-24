@@ -66,7 +66,8 @@ const PANELS = new RegExp('data-mf-panel\\s+href="([^"]+)"[^>]*>'
 const HERO = /<section class="hero st[ "][\s\S]*?<\/section>/;
 
 // a panel's picture carries its product's name, so its link has words
-const LEAF = /(data-mf-panel[^>]*><img\s+src="[^"]*"\s+alt=")("[\s\S]*?class="wi-name"[^>]*>)([\s\S]*?)<\/a>/g;
+const LEAF = new RegExp('(data-mf-panel[^>]*><img\\s+src="[^"]*"\\s+alt=")'
+  + '("[\\s\\S]*?class="wi-name"[^>]*>)([\\s\\S]*?)</a>', 'g');
 const named = (html) => html.replace(LEAF, (_, open, rest, name) =>
   `${open}${name.replace(/<[^>]*>|\n/g, ' ').replace(/\s+/g, ' ').trim()
   }${rest}${name}</a>`);
