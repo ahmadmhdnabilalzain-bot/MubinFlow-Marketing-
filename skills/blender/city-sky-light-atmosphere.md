@@ -108,7 +108,7 @@ beside a studied example. Only web code draws no sky.
 - Sun elevation below the horizon (the script uses minus 8 degrees)
   and the sky strength lowered to about 0.6 gives a blue-hour sky
   [S40]. Stars are not part of the sky node; use a procedural noise
-  threshold [S417]. [judgment]
+  threshold. [judgment]
 - **Windows**: emissive materials, with Emission Strength above zero,
   on a share of windows chosen by hash of the floor and column
   (building file) [S40]. Colour mix: warm (about 3000 K) in 80 per

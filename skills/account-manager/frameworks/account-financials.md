@@ -79,7 +79,7 @@ extras above 10 per cent of fee; any order placed and still unpaid
 ## An over-serviced account
 
 Three months of flags: show the client the extra items (no hours, no
-margin), and move the extras to new order, paid
+margin), and move the extras to a new order, paid
 first. The price of the base scope stays the owner's fixed price; no
 discount, fee review or retention offer is made. Go through the
 Managing Director; present with the data, in writing.

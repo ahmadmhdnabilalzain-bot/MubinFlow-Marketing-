@@ -25,7 +25,7 @@ this file is how to talk about it.
 2. When asked, say the review rule: every AI-assisted deliverable is checked by
    a checking agent against facts, brand, law and language ([creative
    review](../../checklists/creative-review.md)).
-3. State the rights position: the client receives the final work; the
+3. When asked about rights, say: the client receives the final work; the
    agency does not promise copyright protection for AI-made parts.
 4. Offer no human-only option and no price for one.
 

@@ -31,6 +31,7 @@ proposal, Scope of work.
 - Schedule: the article moves from 2026-11-05 to 2026-11-12.
 - Resources: nothing more needed from you.
 - Results or budget: none.
+- Account margin: Not known: held internally.
 
 ## Options
 

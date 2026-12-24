@@ -66,7 +66,7 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   cash: payment is in advance, so hold new work until paid; keep the work
   that drives the client's results running to the paid end [judgment].
 - Over-serviced account (hours above the sheet for three months): move the
-  extras to new order, with the data.
+  extras to a new order, with the data.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by adding the next level to the written review.
 - Champion leaves: write to the successor within 10 working days, restate the
