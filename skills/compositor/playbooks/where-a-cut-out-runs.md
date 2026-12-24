@@ -86,8 +86,8 @@ Pick the place by the job, not by speed:
   the held frames only, or a shorter range, as the alternative.
 - A film over budget with no measured seconds-a-frame: refuse as
   "not found"; run a three-frame test first to measure.
-- Near alternative: hand roto of the held frames. Right when the
-  count is under about 40 frames and the edge is hard.
+- Near alternative: change the shot (a locked plain background or a
+  new take). Hand roto is not a route here.
 
 ## Traps
 

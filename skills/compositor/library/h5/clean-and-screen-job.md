@@ -10,8 +10,8 @@ or an element must sit in 3D. Read `clean-plates-and-beauty.md` and
 
 ## Steps
 
-1. Ask the shoot for a clean plate and the lens notes now; a request
-   after the wrap costs the shot.
+1. Ask the client now for a clean plate of the same framing and the
+   lens notes; we book no shoot (4so).
 2. Phone plate: rolling-shutter fix, then stabilise, then track.
 3. Choose: plane track for a flat screen; 3D solve for a travelling
    camera; tripod solve for a pan; temporal fill for a moving object;
@@ -31,8 +31,8 @@ or an element must sit in 3D. Read `clean-plates-and-beauty.md` and
   with parallax. Tripod solve: a pan from a fixed point.
 - Temporal fill: a moving object that leaves the area; a mean leaves a
   ghost. Inpaint: a small spot only; on a brick wall it turns to mush.
-- Near alternative: ask the shoot for a clean plate; always cheaper if
-  asked before the wrap.
+- Near alternative: ask the client for a clean plate; cheaper than any
+  fill if they can still film it.
 
 ## Quality gate
 

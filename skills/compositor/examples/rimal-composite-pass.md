@@ -58,7 +58,7 @@
 
 Outcomes:
 - Shots in the rough cut: 9.
-- Done: 3; Held: 0; Changed shot: 0; Declined: 0; No work: 6. The five
+- Done: 2; Held: 1; Changed shot: 0; Declined: 0; No work: 6. The five
   add up to the shots in the cut.
 - Paid tasks: None.
 
@@ -74,8 +74,8 @@ Labels and records:
 
 ## Alternatives rejected
 
-- S2: Chosen: bench patch of the bag fold, because the fibres are
-  read at 200 per cent and a patch holds them.
+- S2: Chosen: the supplied cut-out placed on the bench, because its
+  label reads the same as the supplied artwork.
   - Rejected 1: regenerate the bag. Why: the model changed the label
     text on every run. Tried: yes (3 runs).
   - Rejected 2: AI matte and relight. Why: the fold edge is thin paper

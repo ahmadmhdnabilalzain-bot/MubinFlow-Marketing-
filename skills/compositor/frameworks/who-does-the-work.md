@@ -30,8 +30,8 @@ Each answer is `not-connected`, with what would do the work:
 - **Removal**: filling a hole across frames. Today: reframe, crop or
   cut to another take.
 - **Enlargement** with new detail. Today: a plain scale.
-- **New frames**: smooth slow motion. Today: frame repeat for a short
-  ramp.
+- **New frames**: smooth slow motion. Today: frame repeat in a draft
+  preview only, never in a delivered film (5ai).
 
 ## Three routes, and no person
 
