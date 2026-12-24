@@ -16,23 +16,40 @@ export const PANEL_NOTE = ' Where the visitor can go into a thing (a '
 
 const attr = (tag, name) => new RegExp(`\\s${name}="([^"]*)"`)
   .exec(tag)?.[1];
-const firstPicture = (html) => attr(/<img\b[^>]*>/.exec(html)?.[0] ?? '',
-  'src');
+// the header's logo is not the page's picture; a resized copy of a picture
+// is that picture
+const stem = (src) => src && path.basename(src)
+  .replace(/(\.[0-9a-f]{8})?(-\d+)?\.\w+$/, '');
+const firstPicture = (html) => stem(attr(/<img\b[^>]*>/.exec(
+  /<main\b[\s\S]*/.exec(html)?.[0] ?? html)?.[0] ?? '', 'src'));
 const LOCAL = /^(?![a-z]+:|\/\/|#)[^?#]+\.html$/i;
+
+/** The file a link on the page `from` reaches; a root-relative one is
+ * looked for up the folders, as the site is served from its root. */
+function reached(from, link) {
+  const whole = /(^|\/)\.?$/.test(link) ? `${link}index.html` : link;
+  if (!whole.startsWith('/')) return path.resolve(path.dirname(from), whole);
+  let dir = path.dirname(path.resolve(from));
+  while (dir !== path.dirname(dir)) {
+    if (fs.existsSync(path.join(dir, whole))) return path.join(dir, whole);
+    dir = path.dirname(dir);
+  }
+  return path.resolve(whole);
+}
 
 /** Why one panel leads to no full page of its own; [] when it does. */
 function panelFaults(file, open, body) {
   const href = attr(open, 'href') ?? '';
   const said = `opening panel "${href || 'with no address'}"`;
   if (!LOCAL.test(href)) return [`${said}: leads to no page of this site`];
-  const at = path.resolve(path.dirname(file), href);
+  const at = reached(file, href);
   if (at === path.resolve(file)) return [`${said}: leads to the opening`];
   if (!fs.existsSync(at)) return [`${said}: that page is not built`];
   const page = fs.readFileSync(at, 'utf8');
   const seen = firstPicture(body);
   const first = firstPicture(page);
   const out = [];
-  if (!seen || !first || path.basename(seen) !== path.basename(first)) {
+  if (!seen || seen !== first) {
     out.push(`${said}: the page does not open on the picture the panel `
       + `shows (${seen ?? 'none'} against ${first ?? 'none'})`);
   }
@@ -40,7 +57,7 @@ function panelFaults(file, open, body) {
     out.push(`${said}: the page has no heading and sections of its own`);
   }
   const back = [...page.matchAll(/<a\b[^>]*\shref="([^"#?]*)/g)]
-    .some((m) => path.resolve(path.dirname(at), m[1]) === path.resolve(file));
+    .some((m) => m[1] && reached(at, m[1]) === path.resolve(file));
   if (!back) out.push(`${said}: the page has no way back to the opening`);
   return out;
 }

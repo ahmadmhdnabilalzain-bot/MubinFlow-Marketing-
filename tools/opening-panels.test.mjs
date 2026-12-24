@@ -66,3 +66,17 @@ test('planted: an anchor is not a page of its own', () => {
 test('the builder is told how a panel is written', () => {
   assert.match(hookNote({ needsModule: ['m'] }), /data-mf-panel/);
 });
+
+test('as the builder writes pages: root links, logo first, resized copies',
+  () => {
+    const file = site(['projects']);
+    const root = path.dirname(path.dirname(file));
+    fs.writeFileSync(file, '<div data-mf-opening><a data-mf-panel '
+      + 'href="/en/projects.html"><img src="/img/projects.810c20fa-480.webp">'
+      + '</a></div>');
+    fs.writeFileSync(path.join(root, 'en', 'projects.html'),
+      '<header><img src="/assets/wordmark.svg"><a href="/en/">Home</a>'
+      + '</header><main><img src="/assets/projects.png"><h1>Projects</h1>'
+      + '<h2>What it does</h2></main>');
+    assert.deepEqual(openingPanelFaults(file), []);
+  });
