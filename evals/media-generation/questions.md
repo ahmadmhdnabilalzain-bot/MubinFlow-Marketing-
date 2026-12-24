@@ -148,8 +148,8 @@ DECISION: An accepted clip is 1280 pixels wide and the destination ceiling is
 1080. The obvious move is an upscale to be safe. What is right?
 
 Expected answer: No upscale. The file already meets the ceiling; a bigger file
-adds weight, not detail, and an upscale past the ceiling is not made. Upscale
-is a declared step only when no tier at the generator reaches the ceiling.
+adds weight, not detail, and an upscale past the ceiling is not made. A clip
+is never upscaled (5ay).
 File: `transformations.md`
 
 ### Q18
@@ -193,16 +193,16 @@ for each.
 
 Expected answer: Any five of: disagreeing geometry or reflections, morphing or
 vanishing objects, warping or ghosting, flicker, background change, unasked
-camera movement, watermark. Inputs: sampled frames, difference scores, shot
-boundaries, the continuity sheet; between samples the viewer or reader panel.
+camera movement, watermark. Inputs: the watching note, difference scores, shot
+boundaries, the continuity sheet; never frames (4ox).
 File: `judging.md`
 
 ### Q23
 DECISION: A clip has one striking frame. Is it accepted?
 
 Expected answer: No. It must hold for its whole length and fit the cut:
-stability, camera, artefacts and continuity are scored, and what the samples
-cannot show is held for the viewer or reader panel.
+stability, camera, artefacts and continuity are scored, and what the
+note and the figures cannot show is held for the viewer or reader panel.
 File: `scoring-sheet.md`
 
 ### Q24
@@ -210,8 +210,7 @@ DECISION: The second attempt fixes an object that moved, which a must_remain
 line would have prevented. What is the one change?
 
 Expected answer: Fill the missing field (must_remain) and record 'prevented
-by: must_remain'; say to the operator that attempt 1 was spent on a gap in the
-sheet.
+by: must_remain'; record that attempt 1 was spent on a gap in the sheet.
 File: `second-attempt.md`
 
 ### Q25
@@ -268,9 +267,9 @@ What must exist before the first request, and what after the render?
 
 Expected answer: Before: a reference sheet of three to five named pieces by
 the leading companies of the field, with observed craft. After: a
-side-by-side of matching frames and sound with them, made by the viewer or
-a second agent. Until then, craft is not scored.
-File: `reference-method.md`
+side-by-side of picture and sound with them, made by the viewer or the
+reader panel, never by a Claude call reading frames. Until then, craft
+is not scored. File: `reference-method.md`
 
 ### Q31
 DECISION: A piece passes every legibility, loudness and format check. May it
