@@ -32619,6 +32619,19 @@
    ]
   },
   {
+   "id": "docs/standards/maker-refusals.md:4",
+   "file": "docs/standards/maker-refusals.md",
+   "line": 4,
+   "words": [
+    "Judged by meaning: a word alone is never a fault."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/prompt-set.test.mjs"
+   ]
+  },
+  {
    "id": "docs/standards/product-policy-3.md:43",
    "file": "docs/standards/product-policy-3.md",
    "line": 43,

@@ -326,8 +326,11 @@ test('4ma: the system prompt is byte-stable and holds the shared '
 // by 4ul, 4un and 4uo (scheduling is inside the content packages, the ads
 // service is quoted); no remaining price changed.
 // 2026-12-24: hosting left the table (we never sell or host, org/settled);
-// no remaining price changed. New print below.
-const PRICE_PRINT = '77237bd03f74b88c';
+// no remaining price changed.
+// 2026-12-24: the owner put every price at 0, not set yet, until the
+// builds give real costs (5ca). The print holds that 0 until he names
+// prices. New print below.
+const PRICE_PRINT = '10b9236f8733b91f';
 
 /** The fingerprint of the prices (id, price, period) and the talent
  * multiplier. */
