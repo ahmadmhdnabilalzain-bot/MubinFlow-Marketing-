@@ -8,10 +8,13 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf } from './visual-flow.mjs';
-import { choiceOf } from './lib/second-read.mjs';
 import {
-  briefInput, inOrder, openOrder, read, readText, says, signs, submits,
-  workdir, write, writesRead,
+  answerDue, answerFrom, choiceOf,
+} from './lib/second-read.mjs';
+import { amendmentsText } from './lib/visual-flow-amend.mjs';
+import {
+  briefInput, inOrder, openOrder, read, readText, says, session, signs,
+  submits, workdir, write, writesRead,
 } from './lib/make-testkit.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -36,7 +39,7 @@ async function run(file, artifact, opts, session, secondRead) {
 
 /** An order whose brief is returned three times, the last by the final
  * seat; then `more` sessions, with `choose` as the senior's answer. */
-async function lastReturn(name, choose, more) {
+async function lastReturn(name, choose, more, seen = () => {}) {
   const w = workdir(name);
   process.env.MF_JOBS_ROOT = w.jobs;
   const file = openOrder(w.dir);
@@ -45,6 +48,7 @@ async function lastReturn(name, choose, more) {
     writesRead(readText()), says('VERDICT: approved\nGrounded.')));
   assert.equal(r.code, 0, r.out);
   const order = read(file);
+  seen(order);
   // the returns leave s1-1, s2-1 ...; each is answered once
   const fixed = (v) => [v > 1 ? v - 1 : 0, v > 3 ? v - 2 : 0]
     .filter((n) => n > 0)
@@ -103,4 +107,40 @@ test('an answer that names no road is refused, never guessed', () => {
     /chose no road/);
   assert.throws(() => choiceOf('{"road":"ask-client","words":"x"}'),
     /gave no "ar"/);
+});
+
+test('a maker that would repeat itself follows the road', async () => {
+  let order;
+  let followed = false;
+  // it changes its document only when its task carries the road
+  const maker = (v) => session(async (r) => {
+    const input = briefInput(order, 'for-review', v, v > 1
+      ? [1, 2, 3].filter((n) => n < v && n >= v - 2).map((n) =>
+        ({ point: `s${n}-1`, done: 'Put the open item right.' })) : []);
+    followed = JSON.stringify(r).includes(ROAD.words);
+    await submits(input).run(r);
+  });
+  // it passes only what followed
+  const signer = (v) => session(async (r) => signs('demo-bakery', BRIEF,
+    followed ? 'pass' : 'return', v, followed ? ['s2-1', 's3-1'] : [])
+    .run(r));
+  const b = await lastReturn('follow', ROAD,
+    () => [maker(4), signer(4)], (o) => { order = o; });
+  assert.equal(b.code, 0, b.out);
+  assert.equal(followed, true);
+});
+
+test('the client\'s answer is taken once, into the amendments', () => {
+  const order = { approvals: [{ kind: 'second-read', artifact: BRIEF,
+    road: 'ask-client', words: 'Which day are you closed?',
+    at: '2026-12-24T10:00:00.000Z' }] };
+  const wrote = (at, message) => ({ at, message, email: 'a@b.example' });
+  assert.equal(answerFrom(order, [wrote('2026-12-23T10:00:00.000Z',
+    'an older message')]), false);
+  assert.equal(answerFrom(order, [wrote('2026-12-24T11:00:00.000Z',
+    'Sunday')]), true);
+  assert.match(amendmentsText(order), /closed\? Answer: Sunday/);
+  assert.equal(answerDue(order, BRIEF).answer, 'Sunday');
+  assert.equal(answerFrom(order, [wrote('2026-12-24T12:00:00.000Z',
+    'Friday')]), false);
 });
