@@ -19,11 +19,13 @@ edit it.
 3. **Cannon, adhan and call to prayer.** Do not use the adhan or a
    recitation as a sound effect or music bed.
 4. **Iftar cannon** may be used as a sound motif only as a sunset
-   cue, without religious recitation; confirm with a cultural
-   adviser [judgment].
+   cue, without religious recitation; it passes the cultural
+   review first [judgment].
 5. **Licence.** Every track needs a cleared licence on file
    ([rights](../playbooks/rights-clearance.md)); trending platform
-   sounds must be checked for commercial use.
+   sounds must be checked for commercial use. No ElevenLabs generated
+   music in a client piece before the Scale plan. Keep music 12 to 18
+   dB under speech.
 6. **Silence is a tool.** The first second of a reflective film can
    be room tone; check that it still passes the muted-autoplay test
    ([platform-native](platform-native-creative.md)).
@@ -33,8 +35,8 @@ edit it.
 For a luxury or craft product, build the sound from four layers and
 nothing else, each with a job:
 
-1. **Room tone.** The air of the real room, recorded on the day for
-   at least 30 s per set-up. It is the floor under every shot and the
+1. **Room tone.** The air of the real room, from the client's own
+   recording (we do not shoot), at least 30 s per set-up. It is the floor under every shot and the
    first sound of the film.
 2. **Foley.** Cloth, ceramic, a chair, a breath: the sounds of the
    human scene, recorded or made to picture, never from a library
@@ -47,14 +49,15 @@ nothing else, each with a job:
    (21,600 an hour) every 4 frames. Ask the client for the beat rate
    and use it; never invent it.
 4. **Voice or none.** A hero that holds a product for eight seconds
-   needs no voice-over; if there is a line, it is spoken, short and
-   recorded in the dialect of the audience.
+   needs no voice-over; if there is a line, it is spoken, short, in
+   formal Arabic or the dialect the client asks for (never a generated
+   Emirati-dialect voice in an ad).
 
 Music is the layer you earn. Avoid it in the reflective phases and in
 the last ten nights; allow a light acoustic or oud motif in the Eid
 cut only, after the announcement, under a licence on file. No adhan,
 no recitation, no call to prayer as texture. An iftar cannon cue only
-as a sunset cue, after a cultural adviser's check, with no
+as a sunset cue, after the cultural review, with no
 recitation.
 
 ## The silence plan
@@ -76,7 +79,7 @@ over. For the 60 s worked table:
   room tone to the last frame.
 
 A silence is a cut in sound: plan its in and out frames like a shot's.
-Listen to the mix on phone speakers and cinema-style monitoring; a
+Check the mix on phone speakers and cinema-style monitoring; a
 silence that vanishes on a phone needs the room tone raised.
 
 ## Worked mini-example
@@ -121,8 +124,8 @@ date read before acting.
   the audience research says so.
 - Warm rhythm or oud motif at Eid: fits a celebration cut released
   after the announcement, under a licence on file.
-- Iftar cannon as a sunset cue: fits a food or gathering brand, after a
-  cultural adviser's check; not as texture.
+- Iftar cannon as a sunset cue: fits a food or gathering brand, after
+  the cultural review; not as texture.
 - Platform-library music: fits organic posts on the platform that
   licensed it; not paid ads unless the licence says so [S20][S46].
 - Silence plan: fits a reflective hero; confirm it still reads muted.

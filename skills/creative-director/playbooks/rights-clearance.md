@@ -19,8 +19,9 @@ asset's source log; client contracts.
 1. **List every element.** Image, type, music, voice, icon, template,
    footage, smart generation. Done when each has a source and a licence
    line in the asset's source log.
-2. **Stock.** Check the licence tier against the use. One major
-   licence caps reproduction at 500,000 copies on the standard tier,
+2. **Stock.** We add no stock or free-library picture to our work.
+   For a client-supplied stock file, check the licence tier against
+   the use. One major licence caps reproduction at 500,000 copies on the standard tier,
    bars resale products where the asset is the main value, and limits
    editorial-only files to editorial uses [S17]. Done when tier and
    use match, or the extended licence is bought.
@@ -76,16 +77,16 @@ the kitchen, the three staff. Each needs consent of their own.
    none, and the withdrawal route and what withdrawal does: new
    posts stop at once; paid media stops within a stated number of
    days; existing organic posts are removed from the accounts, and
-   copies in third-party hands cannot be recalled. Say so before the
-   shoot, not after.
+   copies in third-party hands cannot be recalled. Say so before
+   filming, not after.
 4. **The person may see the cut** and say no to a version; seeing is
    not approving the final media plan.
 5. **Voice and likeness are personal data** (see step 5): store the
    form with the file, keep a register, and delete on request where
    the law requires.
-6. **No synthetic double** of the founder or anyone else without a
-   signed licence for that exact use; a family member's likeness is
-   never generated.
+6. **No synthetic double** of the founder or anyone else. A named or
+   real person is shown only in their own photograph, with consent; a
+   family member's likeness is never generated.
 7. **Minors and customers.** A guardian signs for a minor; any customer
    who may be recognised signs a form or is cropped out.
 
@@ -96,7 +97,7 @@ and the person do. Guidance for marketers, not legal advice.
 
 - Unknown source: reject the asset; do not "probably fine" it.
 - Licence mismatch cheaper to fix than to defend: buy the right
-  licence or re-shoot.
+  licence or replace the element.
 - Client-supplied material: get a written warranty from the client
   that they hold the rights, and flag risk in the decision note.
 
@@ -124,7 +125,8 @@ wait on a person of its own.
 
 ## Effort
 
-Thirty minutes for a standard social set; half a day for a shoot.
+Thirty minutes for a standard social set; half a day for a client's
+own filmed set.
 
 ## Choosing
 

@@ -3,7 +3,8 @@
 ## When to use it
 
 Use it when defining a brand's photographic, illustration and motion
-language, or briefing a shoot, an edit or an animation. Skip it for
+language, or briefing an edit or an animation. Shoots are advice only:
+we sell none; we generate or use the client's own photographs. Skip it for
 pure text assets.
 
 ## Imagery direction: five decisions
@@ -16,8 +17,8 @@ pure text assets.
    One signature framing becomes a distinctive asset
    ([distinctive assets](distinctive-assets.md)).
 4. **Authenticity.** Real customers, real places, real product, or
-   styled? State the rule: a clinic shows real staff and rooms, not
-   stock models.
+   styled? State the rule: a clinic shows its own photographs of real
+   staff and rooms; we use no stock or free-library pictures.
 5. **Crop safety.** Every image must survive 1:1, 4:5, 9:16 and 16:9
    crops. Keep the subject in the centre third with safe margin.
 
@@ -49,8 +50,8 @@ guidelines, with a sentence on why each is in or out.
 1. **Principle.** One sentence: for example "quick, confident, no
    bounce".
 2. **Timing.** Durations: UI and logo reveals 200 to 500 ms; text
-   in 300 to 600 ms; hold key text at least 2 seconds for a short
-   caption plus 0.3 seconds per extra word [judgment].
+   in 300 to 600 ms; hold a title or end card at least 1.5 seconds plus
+   0.3 seconds a word, an end card one second more and never under 2.
 3. **Easing.** Choose one ease-out curve; avoid decorative bounce.
 4. **Logo animation.** 1 to 2 seconds; always end on a static frame
    of the full logo for at least 1 second.
@@ -63,7 +64,7 @@ guidelines, with a sentence on why each is in or out.
 8. **Accessibility.** No flashing more than three times in any
    second; captions on all video; offer reduced-motion in web.
 
-## Briefing a shoot or edit
+## Briefing an edit (or a client's own shoot)
 
 Give: the idea, the shot list tied to the story beats, reference
 frames, the colour grade, framing rules, wardrobe and set notes,
@@ -72,8 +73,8 @@ formats ([production direction](../playbooks/production-direction.md)).
 
 ## Worked mini-example (Sahaab Skin Clinic)
 
-Imagery: natural window light, 3200 K to 4500 K, real doctors in
-clinic uniform, no before-and-after frames, hands and skin close-ups
+Imagery: natural window light, 3200 K to 4500 K, the clinic's own
+photographs of its doctors in uniform, no before-and-after frames, hands and skin close-ups
 only with signed consent and captions the doctor has approved. Motion: slow
 push-ins of 3 seconds, soft ease-out, no fast cuts; logo reveal 1.2
 seconds; subtitles on every video in the order's languages.

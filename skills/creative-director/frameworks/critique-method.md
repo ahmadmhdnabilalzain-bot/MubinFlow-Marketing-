@@ -42,8 +42,9 @@ decision. A beautiful asset that fails step 1 is declined.
   to a grid, with optical correction only for round shapes.
 - Balance: visual weight within a third of the frame on each side of
   the centre line unless asymmetry is the idea.
-- Type: at most two families per asset; body copy at least 16 px
-  equivalent on a 1080 px-wide canvas [judgment].
+- Type: at most two families per asset; on a 1080 px-wide social
+  canvas no text under 24 px (running text in stories 40 px); on a
+  screen body text at least 16 px.
 - Imagery: faces sharp, eyes lit, no stock handshake or generic
   skyline when the brief asks for local.
 

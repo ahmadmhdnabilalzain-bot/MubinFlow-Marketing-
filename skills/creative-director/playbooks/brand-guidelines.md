@@ -25,10 +25,11 @@ assets, competitor set, languages and markets.
    each adjective has a "this, not that" pair.
 3. **Choose the distinctive assets** to keep, build or drop
    ([distinctive assets](../frameworks/distinctive-assets.md)).
-4. **Decide the architecture and name** if needed
+4. **Decide the architecture** if needed (naming is not sold)
    ([architecture](../frameworks/brand-architecture-naming.md)).
 5. **Design the logo system** ([logo](../frameworks/logo-identity.md)),
-   Arabic, Latin and bilingual lockups. A calligraphic logotype is
+   Latin lockups, and Arabic and bilingual ones only for an existing
+   Arabic name; two colours at most for a new logo. A calligraphic logotype is
    drawn by a named maker on one construction rule of the script;
    rights are assigned in writing by the people concerned.
 6. **Build colour** with contrast ratios computed
@@ -44,8 +45,8 @@ assets, competitor set, languages and markets.
 10. **Write the rules:** one rule and one misuse example per element.
     Done when a freelancer can check an asset with the page alone.
 11. **Build templates** for the five most-used assets (social post,
-    story, ad, document, email). Done when each exists in Arabic and
-    English.
+    story, ad, document, slide). Done when each exists in the languages
+    the brand uses.
 12. **Test:** hand the guidelines to a maker who has not seen the
     brand and ask for three assets. Done when at least two of three
     pass the sign-off checklist.
@@ -90,6 +91,7 @@ catalogue (full lockup, Arabic first), merchandise (one colour).
 
 ## What a small business needs, and what is theatre
 
+Logo package: 4 to 8 pages. A longer brand guidelines is a new order.
 Needs (12 to 25 pages): purpose and personality, logo versions and
 misuse, palette with values and ratios, two typefaces and sizes,
 imagery rules, voice and sample lines, templates, contact for
@@ -133,8 +135,8 @@ Three to ten working days; a minimum viable version in two.
   or a client with inconsistent assets. Near alternative, short
   guidelines for a logo-only sale: why not, they carry no voice, type
   or imagery rules; the logo designer's short set is its seed.
-- Four to eight pages: fits a small business that needs what it will
-  use (logo, colour, type, voice, three do-and-don'ts); the rest is
+- Four to eight pages: the logo package's guidelines; fits a small
+  business that needs what it will use (logo, colour, type, voice, three do-and-don'ts); the rest is
   theatre, as the section above says.
 - Arabic brand sheet: fits any brand that writes Arabic; made and
   signed before the first brief.
