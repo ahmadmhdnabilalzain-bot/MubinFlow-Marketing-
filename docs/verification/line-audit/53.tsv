@@ -1,4 +1,4 @@
-evals/crm-email-specialist/rubric.md	278	feed98150e7c	efdb2d82b7d3	3	Mark twenty-five lifecycle, sending, pricing and reporting cases
+evals/crm-email-specialist/rubric.md	278	feed98150e7c	7ff4300dc128	4	Mark twenty-five lifecycle, sending, pricing and reporting cases
 evals/crm-email-specialist/scenarios-bar.md	68	0325028d3acd	5728b1ec318d	1	Pose funnel, import, incident, training and platform briefs
 evals/crm-email-specialist/scenarios-cu.md	43	04fc84e1e37b	-	0	Pose segment, profiling, discount and service template questions
 evals/crm-email-specialist/scenarios-dl.md	54	edbce4a949f2	-	0	Choose the safer of two sending plans and act
@@ -25,13 +25,13 @@ evals/cro-specialist/questions-growthbook-f6.md	90	e7baea13ce9c	-	0	Run GrowthBo
 evals/cro-specialist/questions-tools-2.md	155	1d9237425cb4	2569ff2b9ed3	1	Apply split test reading and Clarity recording judgments
 evals/cro-specialist/questions-tools.md	150	6e90debb1fed	-	0	Recall Clarity settings and GrowthBook statistics defaults
 evals/cro-specialist/rubric-bar.md	116	9f158893184b	348b2c03c29a	2	Mark wording, SEO, accessibility, wireframe and Arabic review answers
-evals/cro-specialist/rubric-cu.md	53	83cec20b9c66	-	0	Mark gating, consent, fake proof and synthetic user judgments
-evals/cro-specialist/rubric-mks.md	35	8b95325d8a07	-	0	Mark overlay, exit prompt and age gate build decisions
-evals/cro-specialist/rubric-stretch.md	194	2bfcb780682a	4d2214aeb932	1	Mark five hardest experiment design cases by concrete numbers
-evals/cro-specialist/rubric-u05.md	51	d2097f1dd02d	-	0	Check the right CRO file and line are used
-evals/cro-specialist/rubric-w3.md	28	ca3d92457111	-	0	Check form rules, decision wording and default split threshold
-evals/cro-specialist/rubric-w4.md	16	bcd340bb708a	-	0	Check pre-exposure threshold and void result decision wording
-evals/cro-specialist/rubric.md	282	3e656e3f8a9f	-	0	Mark twenty-four audit, sizing, consent and research cases
+evals/cro-specialist/rubric-cu.md	53	83cec20b9c66	81132a915ee8	1	Mark gating, consent, fake proof and synthetic user judgments
+evals/cro-specialist/rubric-mks.md	35	8b95325d8a07	66ec4119bce7	1	Mark overlay, exit prompt and age gate build decisions
+evals/cro-specialist/rubric-stretch.md	194	2bfcb780682a	fe2a9adcad36	2	Mark five hardest experiment design cases by concrete numbers
+evals/cro-specialist/rubric-u05.md	51	d2097f1dd02d	cf06c5599f10	1	Check the right CRO file and line are used
+evals/cro-specialist/rubric-w3.md	28	ca3d92457111	c8390a949239	1	Check form rules, decision wording and default split threshold
+evals/cro-specialist/rubric-w4.md	16	bcd340bb708a	9f9adbf65697	1	Check pre-exposure threshold and void result decision wording
+evals/cro-specialist/rubric.md	282	3e656e3f8a9f	23d58161e2b2	1	Mark twenty-four audit, sizing, consent and research cases
 evals/cro-specialist/scenarios-bar.md	72	a0cb3a4930ce	-	0	Pose checkout wording, title test, overlay and research briefs
 evals/cro-specialist/scenarios-cu.md	34	af28ee0710fa	-	0	Pose gating, fake proof, renewal and synthetic panel questions
 evals/cro-specialist/scenarios-mks.md	24	0c8b928bf299	-	0	Pose pop-up, exit prompt, sign-up lift and age gate
@@ -48,7 +48,7 @@ evals/design-foundations/d6b-questions.md	133	f703a0fed4a2	-	0	Recall widths, bo
 evals/design-foundations/d73-questions.md	75	b906e23f881f	-	0	Quote vendor figures for targets, spacing and feedback limits
 evals/design-foundations/d88-questions.md	36	7e2b15e85a0a	-	0	Check catalogue font licences and reserved name handling
 evals/design-foundations/questions.md	287	70a654f4345f	-	0	Recall type, leading, loading, mirroring and picking faces
-evals/design-foundations/rubric-w4.md	15	aa8704d071c7	-	0	Mark federal gold fill refusal and Roboto weights
+evals/design-foundations/rubric-w4.md	15	aa8704d071c7	a6da1f08b1a1	1	Mark federal gold fill refusal and Roboto weights
 evals/design-foundations/scenarios-w4.md	11	c1de57151ac5	-	0	Pose gold button fill and background pattern questions
 evals/ecommerce/d25-questions-2.md	203	689d33b9ad18	39a01fbb64a2	1	Answer retail media, reviews, delivery, service and seasons
 evals/ecommerce/d25-questions.md	274	86e5842e88c5	-	0	Answer platform, payment, checkout, feed and ads arithmetic
@@ -70,13 +70,13 @@ evals/film-editor/m10-questions.md	177	43e272bf876e	-	0	Answer premix, music fit
 evals/film-editor/questions-bar.md	128	1f07537f4051	5ea9463fbf97	1	Recall seat rulings, hand-over packages and caption routes
 evals/film-editor/questions.md	53	8ba6f153ab39	-	0	Answer creator cut and dubbing frame rules
 evals/film-editor/rubric-a18.md	22	66d8351424d9	-	0	Mark subtitle timing and split render merge answers
-evals/film-editor/rubric-bar.md	129	3f54c30763ac	0ea05fa11b7a	3	Mark hand-over, archive, supervision and launch day judgments
+evals/film-editor/rubric-bar.md	129	3f54c30763ac	1916428c88d6	4	Mark hand-over, archive, supervision and launch day judgments
 evals/film-editor/rubric-fm.md	94	930c0db8a562	-	0	Mark full film continuity checks by entity and scale
 evals/film-editor/rubric-fx4.md	33	0702a3021640	-	0	Mark brief return and voice frame arithmetic
-evals/film-editor/rubric-stretch.md	213	5093c431878d	-	0	Mark trailer, errata, poem, bilingual and batch challenges
+evals/film-editor/rubric-stretch.md	213	5093c431878d	ef540bcad856	1	Mark trailer, errata, poem, bilingual and batch challenges
 evals/film-editor/rubric-u04.md	15	2fd68d32a716	-	0	Check subtitle limit answers and dating
-evals/film-editor/rubric-u10.md	63	5aea051092df	-	0	Mark cut rules, source retention and claim answers
-evals/film-editor/rubric.md	300	4587f4531481	-	0	Mark twenty editing cases with exact frame arithmetic
+evals/film-editor/rubric-u10.md	63	5aea051092df	afadc95af6c4	1	Mark cut rules, source retention and claim answers
+evals/film-editor/rubric.md	300	4587f4531481	5c58e265a882	1	Mark twenty editing cases with exact frame arithmetic
 evals/film-editor/scenarios-2.md	93	d3d15ae081aa	-	0	Pose lock change, Ramadan, draft and dissolve cases
 evals/film-editor/scenarios-3.md	19	44521811e415	-	0	Pose founder cut and Arabic dub conforming cases
 evals/film-editor/scenarios-a18.md	19	75af231edce1	-	0	Pose subtitle timing and render noise facts
@@ -89,7 +89,7 @@ evals/film-editor/scenarios-u04.md	15	0cf15a2bbb72	-	0	Ask subtitle limits for s
 evals/film-editor/scenarios-u10.md	53	87fd6d8d5dba	-	0	Pose cut consistency, source deletion and claim questions
 evals/film-editor/scenarios.md	72	87447a6498c1	-	0	Pose short footage, pass returns and clip cropping
 evals/film-producer/a12-questions.md	35	5d3325849437	-	0	Recall camera drives, flicker, storage and partnership labels
-evals/film-producer/b16-questions.md	113	fcc5fd36991c	-	0	Compute flicker safety, camera limits, loudness and checksums
+evals/film-producer/b16-questions.md	113	fcc5fd36991c	5f20a3de8a59	1	Compute flicker safety, camera limits, loudness and checksums
 evals/film-producer/d30-questions.md	89	4b9f13a9d32e	-	0	Scope estimates, songs, trailers and producer route choices
 evals/film-producer/d8-questions.md	88	13f922dd34c4	-	0	Recall sensor, sun angle, shutter and attempt budgets
 evals/film-producer/m10-questions.md	176	a1d30603a6c1	-	0	Answer cinema package advice, clearance and chain records
@@ -100,12 +100,12 @@ evals/film-producer/questions-p2.md	78	346e26dacbc1	-	0	Plan generated coverage,
 evals/film-producer/questions-p3.md	62	347e984aa8fb	-	0	Plan cut-downs, versions and estimate overruns
 evals/film-producer/questions-p4.md	79	b051655b4314	-	0	Answer trailer, cinema size and UAE launch questions
 evals/film-producer/questions.md	67	e519656c8b46	9d2a4e2af248	1	Recall producer hand-offs, sign-off and release limits
-evals/film-producer/rubric-p1.md	23	bad7c4acf1f1	-	0	Mark camera and light answers numerically
-evals/film-producer/rubric-p2.md	27	61a9932a291d	-	0	Mark coverage and attempt ceiling answers
-evals/film-producer/rubric-p3.md	23	352ccd17417d	-	0	Mark deliverable nesting and plan cap answers
-evals/film-producer/rubric-p4.md	26	0685b77c2368	-	0	Mark trailer, hero film and permit answers
-evals/film-producer/rubric-u10.md	78	624bcf3ce562	325d924478be	2	Mark scoping, QC timing, permits and song clearance
-evals/film-producer/rubric.md	17	ce2eb848313d	1230a19b0d99	1	Mark missing estimate, consent and release scenarios
+evals/film-producer/rubric-p1.md	23	bad7c4acf1f1	b8003417edb8	1	Mark camera and light answers numerically
+evals/film-producer/rubric-p2.md	27	61a9932a291d	bfcdddfd8473	1	Mark coverage and attempt ceiling answers
+evals/film-producer/rubric-p3.md	23	352ccd17417d	e49e966d5e12	1	Mark deliverable nesting and plan cap answers
+evals/film-producer/rubric-p4.md	26	0685b77c2368	17a88e167f8b	1	Mark trailer, hero film and permit answers
+evals/film-producer/rubric-u10.md	78	624bcf3ce562	0af808ddea86	3	Mark scoping, QC timing, permits and song clearance
+evals/film-producer/rubric.md	17	ce2eb848313d	e2d1547d4d39	2	Mark missing estimate, consent and release scenarios
 evals/film-producer/scenarios-r2.md	23	12002c45d37d	0d4ac7d644d2	1	Pose re-sit retrieval cases in client words
 evals/film-producer/scenarios-u10.md	66	e529447a04fc	-	0	Pose over-scope, permit, song and data cases
 evals/film-producer/scenarios.md	34	c6eb67981ab4	-	0	Pose eight role and hand-off situations
@@ -116,7 +116,7 @@ evals/gemini/questions-2.md	79	40a1346e6794	-	0	Recall caching, batch, priority 
 evals/gemini/questions-3.md	185	48117428b566	-	0	Recall Live, speech, music and SynthID facts
 evals/gemini/questions.md	280	45df2026ef9b	-	0	Recall note recipe, code figures and model facts
 evals/gemini/rubric-4k.md	12	fcdae6a4ab88	-	0	Mark refusal of four K film requests
-evals/gemini/rubric.md	103	b16de21af019	-	0	Mark film refusal, notes, keys and quota handling
+evals/gemini/rubric.md	103	b16de21af019	a4110a385ead	1	Mark film refusal, notes, keys and quota handling
 evals/gemini/scenarios-4k.md	9	304a2a64bca4	-	0	Pose a silent resolution film and still request
 evals/gemini/scenarios.md	63	691ba2313df7	-	0	Pose ten Gemini misuse and configuration cases
 evals/generation-specialist/blender-route-questions.md	47	65e8c2c1cc02	-	0	Choose Blender scene routes for camera held pictures
@@ -128,7 +128,7 @@ evals/generation-specialist/qf-questions.md	14	0809c2d445e1	1d8b64c990dc	1	Answe
 evals/generation-specialist/questions-bar.md	91	b1ec9cff37dc	f30d533daa80	1	Recall chain owners, variants, webhooks and audit lines
 evals/generation-specialist/questions-website.md	52	46e46cb0c92a	-	0	Plan website hero concepts, edits and layers
 evals/generation-specialist/questions.md	121	c20d0808ac2a	-	0	Recall film from stills, queues and Arabic tests
-evals/generation-specialist/rubric-a7.md	34	d2117091e5ce	-	0	Mark refusal codes, list price and joins
+evals/generation-specialist/rubric-a7.md	34	d2117091e5ce	24d1918d9c9e	1	Mark refusal codes, list price and joins
 evals/generation-specialist/rubric-bar.md	90	7887363464de	-	0	Mark chain, variant, automation and audit answers
 evals/generation-specialist/rubric-bg3.md	12	256cf49ae29f	-	0	Mark talking head takes, figures and consent
 evals/generation-specialist/rubric-bg4.md	14	0c0be0b36f16	-	0	Mark places, mascots, aerials and crowd handling
@@ -139,13 +139,13 @@ evals/generation-specialist/rubric-film.md	142	71d3368c6cfe	6e2ad3e9692f	2	Mark 
 evals/generation-specialist/rubric-fm.md	228	45f3140d5e48	-	0	Mark full film continuity and reference planning
 evals/generation-specialist/rubric-fx4.md	34	19c200d63374	-	0	Mark one person and real box fidelity
 evals/generation-specialist/rubric-media-repos.md	77	90168162ee18	-	0	Mark avatar testimonials, walking shots and pins
-evals/generation-specialist/rubric-method.md	96	8a44e1f22828	-	0	Mark derived prompts across six layers
+evals/generation-specialist/rubric-method.md	96	8a44e1f22828	eb50bf91107b	1	Mark derived prompts across six layers
 evals/generation-specialist/rubric-nb3.md	132	cc4d928f5736	36689bad1750	1	Mark Nano Banana picture hand-overs and refusals
 evals/generation-specialist/rubric-plan.md	55	36010e47fcec	e4d3d801ce00	2	Mark month plans, refusals and drifting series
-evals/generation-specialist/rubric-stretch.md	108	d7c8c8e434fe	f19c09eaeb4d	1	Mark bottle, showroom and tower stretch cases
-evals/generation-specialist/rubric-u10.md	54	e3f6e9d38fec	-	0	Mark drift, voice and delivery matching answers
+evals/generation-specialist/rubric-stretch.md	108	d7c8c8e434fe	04e67567a48f	2	Mark bottle, showroom and tower stretch cases
+evals/generation-specialist/rubric-u10.md	54	e3f6e9d38fec	87d76665ba55	1	Mark drift, voice and delivery matching answers
 evals/generation-specialist/rubric-watch.md	38	a7d3744d2884	-	0	Mark Gemini note handling and verdict discards
-evals/generation-specialist/rubric.md	183	280f56c6f141	ce609be56f47	2	Mark three shot plans, refusals and audits
+evals/generation-specialist/rubric.md	183	280f56c6f141	4dece1659384	3	Mark three shot plans, refusals and audits
 evals/generation-specialist/scenarios-a7.md	26	75c9fd6f05b7	-	0	Pose tool failures, list price and join cases
 evals/generation-specialist/scenarios-bar.md	62	8bc4bb6ec1a3	-	0	Pose launch chain, variants and automation cases
 evals/generation-specialist/scenarios-bg3.md	40	eb1d2d0d6fdf	-	0	Pose talking head length, figure and consent cases
@@ -192,7 +192,7 @@ evals/graphic-designer/questions-bar.md	276	a406261e8350	ca2dbe52c9fe	2	Recall i
 evals/graphic-designer/questions-website.md	49	7e06ca2d6d0b	-	0	Recall favicons, maskable icons and share images
 evals/graphic-designer/questions.md	234	d8094754624a	033e99924d74	2	Recall visual language, kits, motion and print questions
 evals/graphic-designer/rubric-4k.md	12	da698f52ed9a	-	0	Mark refusal of unasked 4K output
-evals/graphic-designer/rubric-assessment.md	43	b658f2fc2969	-	0	Mark outside assessment honesty and graded findings
+evals/graphic-designer/rubric-assessment.md	43	b658f2fc2969	1fc7ea9fab2d	1	Mark outside assessment honesty and graded findings
 evals/graphic-designer/rubric-bar.md	175	4a52300b99b5	-	0	Mark sixteen senior interface and process scenarios
 evals/graphic-designer/rubric-brand-kit.md	26	79cdd76455eb	-	0	Mark logo source files and kit refusals
 evals/graphic-designer/rubric-fx4.md	30	230eb8cd52e8	-	0	Mark picture specs and stock look fixes

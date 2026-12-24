@@ -6,6 +6,10 @@ the Seedream 4.0 to 4.5 prompt guide and the pricing page
 (/modelark/model-pricing). A fact the pages do not state is marked "not
 found". Nothing was generated; no account was opened.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+Seedream is not one of ours.
+
 ## Model and call
 
 - `POST https://ark.ap-southeast.bytepluses.com/api/v3/images/generations`

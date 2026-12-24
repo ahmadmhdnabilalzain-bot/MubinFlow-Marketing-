@@ -541,3 +541,5 @@ One line a fault: file, line after mending, said, now, why.
 - skills/social-media-manager/playbooks/briefing-first-meeting.md line 13.
   Said: the client is talking to a person. Now: talking to someone. Why: an
   agent must not claim to be a person.
+- skills/social-media-manager/playbooks/live-and-event-coverage.md: offered a
+  freelance crew as ours; now a crew the client hires.

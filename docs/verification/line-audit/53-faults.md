@@ -76,3 +76,84 @@
 - `evals/graphic-designer/questions.md` Q2 and Q20: tests on a person
   ("someone outside the project", "five people"); the agency runs model
   viewers and recruits no real people.
+- evals/crm-email-specialist/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-cu.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-mks.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-stretch.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-u05.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-w3.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric-w4.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/cro-specialist/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/design-foundations/rubric-w4.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-editor/rubric-bar.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-editor/rubric-stretch.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-editor/rubric-u10.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-editor/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/b16-questions.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric-p1.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric-p2.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric-p3.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric-p4.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric-u10.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/film-producer/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/gemini/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/generation-specialist/rubric-a7.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/generation-specialist/rubric-method.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/generation-specialist/rubric-stretch.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/generation-specialist/rubric-u10.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/generation-specialist/rubric.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- evals/graphic-designer/rubric-assessment.md
+  Line: pass mark. Said: mean of at least 2.5.
+  Now: 2.7. Why: 4uc, 90 of 100 everywhere.

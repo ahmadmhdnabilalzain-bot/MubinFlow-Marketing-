@@ -63,6 +63,9 @@ export function planFalOp(model: string, fn: string,
   if ("ok" in put) return put as Failure;
   const v = validateFal(endpoint, put);
   if (!v.ok) return refuse(v.message);
+  const { resolution } = v.body as { resolution?: unknown };
+  if (/^(4k|8k)$/i.test(String(resolution ?? ""))) return refuse(
+    `4K is not made until the owner says so (4vz): ${id} ${fn}`);
   const cost = falCost(endpoint, v.body, facts);
   return typeof cost === "number" ? { endpoint, model: id, fn,
     body: v.body, cost, uploads: uploadRecords(uploads) } : refuse(cost);

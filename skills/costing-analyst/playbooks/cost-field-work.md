@@ -7,7 +7,7 @@
 
 ## Trigger
 The plan has a piece whose media is a shoot, or a real-world service
-(models, voice-over, stylist, drone, permit, travel, printing).
+(models, stylist, drone, permit, travel, printing).
 
 ## Inputs
 The intake's media source per piece; the field-work answers (venue,
@@ -22,7 +22,7 @@ items, hours, 360, location); the [field-work card](
 3. Compare with the earlier sources where the shape matches. Done
    when a far quote carries a note, and is not forced.
 4. Add each other service as its own line at the higher end of three
-   dated sources; outside talent (models, voice-over, stylist) + 20%
+   dated sources; outside talent (models, stylist) + 20%
    (4hp), permits, licences, travel and printing with nothing added.
    Done when each shows its sources.
 5. Items beyond the set, extra 360 videos, extra hours or a second

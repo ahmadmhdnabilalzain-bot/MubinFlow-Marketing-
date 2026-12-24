@@ -448,3 +448,53 @@ Each entry: file, line as read, what it said, what it says now, why.
   (RULINGS).
 - skills/costing-analyst/SKILL.md line 81. Said: owner decides on any proposal.
   Now: MD signs it off. Why: no person of ours releases.
+- skills/creative-director/frameworks/coaching-makers.md: said a maker may be
+  a freelancer; now an agent role only. We have no freelancers.
+
+## Final sweep, part two
+
+- skills/costing-analyst/SKILL.md line 203. Said: voice-over artist as field
+  work. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/SKILL.md line 225. Said: voice artist apart. Now:
+  voice asked for. Why: no voice actor is hired.
+- skills/costing-analyst/SKILL.md line 115. Said: voice-over routed to field
+  work. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/SKILL.md line 229. Said: voice-over in example. Now:
+  removed. Why: no voice actor is hired.
+- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 11.
+  Said: voice-over in heading. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 13.
+  Said: voice-over artist needed. Now: generated or client's file. Why: no
+  voice actor is hired.
+- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 18.
+  Said: voice-over artist row. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/examples/field-work-restaurant-jewellery.md line 33.
+  Said: voice-over in counts. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 9. Said:
+  artist wanted and costed. Now: asked for; not hired. Why: no voice actor is
+  hired.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 15. Said: one
+  named voice. Now: a voice asked for. Why: no voice actor is hired.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 52. Said:
+  artist's fee quoted plus 20%. Now: generated or client's file. Why: no voice
+  actor is hired.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 61. Said:
+  Arabic: artist fee plus 20%. Now: Arabic: generated or your file. Why: no
+  voice actor is hired.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md line 66. Said:
+  artist fee paid apart. Now: generated or client's file. Why: no voice actor
+  is hired.
+- skills/costing-analyst/frameworks/arabic-client-line.md line 57. Said:
+  Arabic: artist fee plus 20%. Now: Arabic: generated or your file. Why: no
+  voice actor is hired.
+- skills/costing-analyst/frameworks/arabic-client-line.md line 61. Said: artist
+  fee paid apart. Now: generated or client's file. Why: no voice actor is
+  hired.
+- skills/costing-analyst/frameworks/field-work-card.md line 31. Said:
+  voice-over artists bought in. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/frameworks/field-work-card.md line 69. Said:
+  voice-over line in example. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/playbooks/cost-field-work.md line 10. Said: voice-over
+  bought in. Now: removed. Why: no voice actor is hired.
+- skills/costing-analyst/playbooks/cost-field-work.md line 25. Said: voice-over
+  talent +20%. Now: removed. Why: no voice actor is hired.

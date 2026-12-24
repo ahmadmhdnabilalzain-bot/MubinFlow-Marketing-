@@ -403,7 +403,7 @@
   ]},
   {"file":
    "rights-in-trends.md",
-   "hash":"d434de51e1",
+   "hash":"1fce9e77a9",
    "tags":[
    "sound","permit","read","library","person","post","business","cleared"
   ],"sections":[
@@ -421,23 +421,23 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"f023b3c4c2",
+   "hash":"eb285f1aca",
    "tags":[
-   "read","stop","post","reader","clears","hour","person","screen"
+   "read","stop","post","reader","clears","compliance","hour","screen"
   ],"sections":[
    [1,1,"The sensitivity screen"],
    [7,2,"The screen: seven questions"],
-   [35,2,"The reader panel"],
-   [54,2,"Pause after a stop that is not a tragedy"],
-   [62,2,"Mourning and crisis rule"],
-   [93,2,"Ramadan, Eid and National Day"],
-   [103,2,"Language and dialect"],
-   [110,2,"The second screen: licensed fields"],
-   [132,2,"Decision rules"],
-   [140,2,"Failure modes"],
-   [151,2,"Dates the screen depends on, read 2026-12-14 [S12905]"],
-   [165,2,"Traps"],
-   [171,2,"Choosing"]
+   [36,2,"The reader panel"],
+   [55,2,"Pause after a stop that is not a tragedy"],
+   [64,2,"Mourning and crisis rule"],
+   [95,2,"Ramadan, Eid and National Day"],
+   [105,2,"Language and dialect"],
+   [112,2,"The second screen: licensed fields"],
+   [134,2,"Decision rules"],
+   [143,2,"Failure modes"],
+   [154,2,"Dates the screen depends on, read 2026-12-14 [S12905]"],
+   [169,2,"Traps"],
+   [175,2,"Choosing"]
   ]},
   {"file":
    "series-join-and-post-mortem.md",

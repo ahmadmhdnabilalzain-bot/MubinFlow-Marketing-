@@ -35,10 +35,9 @@ detail closes at embroidery and favicon size. `mark-types.md`.
 Volume of ideas means volume of meanings; labels show whether the spread is
 real or one idea drawn 40 times. `sketching-method.md`.
 
-### J9 Why is a raw auto-trace never delivered as a final mark?
-Our generated symbol becomes a clean vector master checked against the picture
-(5be); any other scan is traced only to look at, and the letters are redrawn
-by hand. `sketching-method.md`.
+### J9 Why is a raw auto-trace never the final mark?
+It keeps the errors of its pixels. A generated symbol is made a clean
+vector master and checked against the picture (5be). `sketching-method.md`.
 
 ### J10 What is a mascot's minimum set?
 Master, construction sheet, about eight drawings (four expressions, four

@@ -162,8 +162,8 @@ How you check, with your own tools only:
 
 ### G18. Extreme scale contrast
 - Do: display headlines edge to edge, `clamp(3.5rem, 9vw, 10rem)` (a
-  range 3rem to 9rem to 10rem is fine); metadata 12 to 13 px, uppercase,
-  `letter-spacing` 0.08 to 0.15em. The display clamp is the one
+  floor of 3rem and a top of 9 to 10rem are fine); metadata 12 to 13 px,
+  uppercase, `letter-spacing` 0.08 to 0.15em. The display clamp is the one
   exception to the 2.5 times rule of fluid type
   (`skills/web-developer/library/m13/fluid-type-and-fonts.md`). Arabic: no
   uppercase, no

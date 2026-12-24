@@ -282,6 +282,7 @@ export const RULES = [
   M(['packages/contract/src/marketing-dossier-words.ts',
     'packages/marketing/src/marketing/services/lesson-match.ts',
     'tools/lib/client-wording.mjs', 'tools/lib/picture-again.mjs',
+    'tools/lib/removed-words.mjs',
     'tools/lib/site-build/blocks/figures.mjs',
     'tools/lib/site-build/blocks/story.mjs',
     'tools/lib/site-build/pages/about.mjs',
