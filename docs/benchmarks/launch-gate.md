@@ -6,6 +6,13 @@ This page orders the proof tests from `capability-gaps.md` and
 `capability-gaps-2.md`, prices them, and says what "confirmed" means.
 Nothing is generated in the unit that wrote this page (BM6).
 
+Superseded in part. The order, the pass bars and "what confirmed means"
+hold. The models, prices and budget below are the record of the day:
+films are made with Muse Video 2 or Happy Wan only, speech is made in the
+shot or stays off screen (no lip-sync step), nothing is upscaled (720p may
+be resized to 1080p), no 4K, and no Emirati dialect voice in an ad.
+Re-price on these before asking the owner for any budget.
+
 ## Rules of the run
 
 - People are AI characters (4cq). Inputs are stand-ins we own: our own
@@ -18,7 +25,7 @@ Nothing is generated in the unit that wrote this page (BM6).
 - Each test keeps its prompt, request, output link, cost from the
   `usage` field and reviewer notes in `docs/benchmarks/gate/`. Estimate
   before each call (`/estimate` on Higgsfield); stop a test at twice its
-  estimate (`skills/gemini/prices-and-quotas.md`, "Budgeting a piece").
+  estimate.
 - A failed test is repeated once with the fix named in its gap entry.
   Two fails mark the gap as Gap and the claim is not made at launch.
 
@@ -204,28 +211,15 @@ owner in plain words, with what closes it.
 - Estimate USD 1.00 (USD 1.00 at the API floor rate); running total USD
   297.11.
 
-### PT20. fal Wan 3.0 proof clip (future, not run now)
+### PT20 and PT21. Dropped
 
-- Make: One 5 s 1080p clip on Wan 3.0 through fal, the same brief as
-  one Higgsfield Wan 3.0 Prime clip, to compare price and result.
-- Confirmed when: fal's price for the clip is logged against the dated
-  list price; the clip is read by a reviewer; region and "preview"
-  status noted.
-- Not run now: no paid generation (`LEDGER.md` 4cy). It waits for the
-  owner's go. Cost: not estimated here; the fal price is read first.
-
-### PT21. SeedVR2 against FLUX 3 upscale (future, not run now)
-
-- Make: One of our 720p generated clips upscaled to 1080p with SeedVR2
-  and with FLUX 3 at its faithful setting. No 4K without the client's
-  written ask (4dc).
-- Confirmed when: Before and after at 100 per cent, hands, faces and
-  type checked; one is named, or both fail.
-- Not run now: no paid generation (4cy). Cost: not estimated here.
+- They were proofs of a Wan 3.0 clip and of two generation upscalers.
+  Neither is a route: video is Muse Video 2 or Happy Wan only and nothing
+  is upscaled.
 
 ## Total
 
-- PT20 and PT21 are future proofs, not in the totals below.
+- PT20 and PT21 are dropped and were never in the totals below.
 - Tests PT01 to PT19 at the planning price (Seedance 2.5 at USD
   0.343 a second): USD 297.11.
 - The same at the API floor rate (USD 0.1177 a second): USD 119.57.
@@ -241,8 +235,7 @@ owner in plain words, with what closes it.
 - Omni 1.2 Flash is not in the plan: it is USD 0.07 a second at 720p but
   its Tier 1 limit is 8 requests a minute and 40 a day. If a test fails
   on Seedance, one retry may use Omni at the same length.
-- 1080p is not generated: tests are 720p, upscaled in the edit, as
-  `skills/gemini/prices-and-quotas.md` advises.
+- 1080p is not generated: tests are 720p, resized to 1080p in the edit.
 - The cost of the 827-piece study itself is not part of this.
 
 ## After the run

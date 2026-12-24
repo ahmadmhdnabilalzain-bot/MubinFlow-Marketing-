@@ -10,6 +10,12 @@ maker's showcase. The Hailuo clips are the home page's agent templates
 (a user picture is animated by a fixed recipe), not free prompting, and
 carry a MiniMax and Hailuo watermark. H3 Max was not shown.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 ### MH01 H3 launch film, 41.5 s, 2560x1440, sound track
 - Link: page hero "h3 feature" clip
 - Prompt: not shown; it is a cut trailer, so it is not one generation
