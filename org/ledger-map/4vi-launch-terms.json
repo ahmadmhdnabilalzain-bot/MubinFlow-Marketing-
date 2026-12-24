@@ -1495,5 +1495,14 @@
    "docs/briefs/site-v3-client/projects.md"
   ],
   "why": "the product is written down; the signed brief is not amended yet"
+ },
+ {
+  "id": "5bj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "the brief carries the limits; the order's go is not recorded yet"
  }
 ]

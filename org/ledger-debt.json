@@ -1210,5 +1210,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bj",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Record the go on the order through its own path, for pictures by",
+   "Nano Banana 3 only; a film or another model stays refused."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

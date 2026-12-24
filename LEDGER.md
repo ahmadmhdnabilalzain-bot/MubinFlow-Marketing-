@@ -5062,3 +5062,9 @@ The owner's words are in
   are never shown as real, and no compliance claim is made. Its action is
   "Book a walkthrough" (4xk, 4yb). Amends 4ya for this order: three
   products, still nothing marked as coming.
+- **5bj** (2026-12-24) Owner: "I am granting you approval to generate
+  pictures with nano banana 3 for my website". Rule: pictures for
+  mubinflow.ae (order mubinflow-ae-site) may be paid for and made with Nano
+  Banana 3 without asking again, each call logged. It covers pictures for
+  this site only: no film, no other picture model, no other order. The site
+  still goes live only after his yes, its opening shown to him first (5ad).
