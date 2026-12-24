@@ -33,7 +33,7 @@ import { marketingTestimonialsSaid } from "./testimonial-form";
 import { marketingWordTurns } from "./chat-words";
 import { marketingStudyOf } from "./intake-chat-study";
 import {
-  asError, inputOf, reviewInput, stamp, termsOf,
+  asError, inputOf, reviewInput, stamp, termsOf, theirsOf,
 } from "./intake-chat-turn";
 import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
@@ -136,7 +136,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         marketingFactsText(files)}`;
       return "again";
     }
-    const owed = termsOf(t);
+    const owed = termsOf(t, theirsOf(r.cur));
     if (!owed) return "on";
     r.notice = `owner terms refused this reply; say it again without `
       + `what they refuse: ${owed}`;
