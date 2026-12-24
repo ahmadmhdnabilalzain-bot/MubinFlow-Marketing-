@@ -17,6 +17,7 @@ import { gatedCommand } from "./usage.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
 import { guidesText } from "./stable-guides.mjs";
+import { unstable } from "./stable-mark.mjs";
 import { claudeUnits } from "./prompt-cache.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
@@ -117,13 +118,16 @@ function warmth(k, system, model) {
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it.
  * `guides`: repository files every call of this step reads whole; they
- * go in the cached system text, once. */
+ * go in the cached system text, once. Stable text given in `system`
+ * after stable-mark.mjs's mark is cached the same way, and is not read
+ * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
   step, actions, actionText, notesRoot, guides = [] }) {
   const alias = aliasOf(model);
   const systemOf = (k) => withKnowledge(system, k, guidesText(guides, k));
   return gatedCommand({ provider: "anthropic", model, query: task,
-    actions, actionText: actionText ?? `${system}\n${task}`,
+    actions, actionText: actionText ?? `${unstable(system)}
+${task}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step,
     estimateUsd: (k) => { const full = systemOf(k);

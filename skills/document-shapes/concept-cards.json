@@ -41,6 +41,54 @@
       "drafted": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
       "gateDropped": {"$ref": "#/$defs/__schema17"},
       "readerDropped": {"$ref": "#/$defs/__schema17"},
+      "judgeDropped": {"$ref": "#/$defs/__schema17"},
+      "adjusted": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": {}
+        }
+      },
+      "replaced": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "out": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["out"],
+          "additionalProperties": {}
+        }
+      },
+      "ruleReads": {
+        "type": "object",
+        "propertyNames": {"type": "string"},
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["clear", "blocked", "set-aside"]
+            }
+          },
+          "required": ["status"],
+          "additionalProperties": {}
+        }
+      },
       "costUsd": {"type": "number", "minimum": 0},
       "sheetBytes": {
         "type": "integer",
@@ -693,7 +741,18 @@
               "lead": {"$ref": "#/$defs/__schema20"},
               "look": {"$ref": "#/$defs/__schema20"},
               "motion": {"$ref": "#/$defs/__schema20"},
-              "sectorPattern": {"$ref": "#/$defs/__schema20"}
+              "sectorPattern": {"$ref": "#/$defs/__schema20"},
+              "reaches": {"$ref": "#/$defs/__schema20"},
+              "studyLines": {"$ref": "#/$defs/__schema20"},
+              "phone": {"$ref": "#/$defs/__schema20"},
+              "carries": {"$ref": "#/$defs/__schema20"},
+              "headlineAr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100000,
+                "aim": 200
+              },
+              "leadAr": {"$ref": "#/$defs/__schema20"}
             },
             "required": [
               "id",

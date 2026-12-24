@@ -212,7 +212,7 @@ async function ideaSetProblems(drafts, sector, names) {
     return [`a set is exactly ${SET_SIZE} routes, not ${drafts.length}`];
   }
   const each = await Promise.all(drafts.map(async (r, i) => [
-    ...ideaFaults(r?.symbol, { sector }),
+    ...ideaFaults(r?.symbol),
     ...one({ ...r, symbol: undefined, mark: OFFERED[0].id }, i),
     ...FONTS.includes(r?.font) ? await faceFaults(r.font, names) : []]
     .map((f) => (f.startsWith('route') ? f : `route ${i + 1}: ${f}`))));
