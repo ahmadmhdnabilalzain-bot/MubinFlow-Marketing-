@@ -41,6 +41,7 @@ const CRAFT = [
   [/^client-talk/, ['client-message']],
   [/^(cards-preview|card-preview)/, [/picture|page-layout/]],
   [/^(bar-|build-match)/, [/page-layout/]],
+  [/^screen-choice/, [/app-screen/]],
   [/^social-(write|repair|revise|seat)/, ['caption']],
   [/^social-ideas/, ['campaign-ideas']],
   [/^social-buyer/, [/buyer-reading/]],
