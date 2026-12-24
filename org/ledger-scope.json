@@ -836,7 +836,7 @@
   ],
   "4sf": "all",
   "4sg": "lead",
-  "4sh": "all",
+  "4sh": "lead",
   "4si": "lead",
   "4sj": "lead",
   "4sk": "lead",
@@ -1693,8 +1693,8 @@
    "customer experience smoother."
   ],
   "4qr": [
-   "A website or a logo carries two revision rounds and no more; a social",
-   "piece carries one (5ba). Tell the client up front and count them."
+   "A website or a logo carries two revision rounds and no more. Tell the",
+   "client up front and count them."
   ],
   "4qt": [
    "Never host client sites; deliver a zip and help with the link-up",
@@ -1768,10 +1768,6 @@
   "4sf": [
    "Follow the zero-tolerance artwork rules: no hand-coded SVG art, no",
    "flat geometric art, no wireframe previews, no flat template cards."
-  ],
-  "4sh": [
-   "Add the 200 banned patterns (layout, type, colour, artwork, icons,",
-   "motion, forms, copy, performance, brand polish) to the guidelines."
   ],
   "4sn": [
    "Match every capability a filed rival offers; there is nothing they",
@@ -2363,7 +2359,7 @@
   ],
   "5ba": [
    "Each social piece carries one free round of changes, told to the",
-   "client up front. After 48 hours of silence it is approved (4ry)."
+   "client up front."
   ],
   "5bb": [
    "Pure black is free to use in any piece. A brand website carries",
@@ -2440,9 +2436,6 @@
     "Publish a piece only once approved: by the client, or by 48",
     "hours of silence after its preview email; plan slots to allow",
     "that."
-   ],
-   [
-    "Give one free round of changes on each piece."
    ]
   ],
   "4bq": [
@@ -3984,6 +3977,7 @@
   "4rs": "replaced by 5bf, whose card carries the language rule",
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
-  "4hm": "the same bar stands in the card of 4qo, for every agent"
+  "4hm": "the same bar stands in the card of 4qo, for every agent",
+  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them"
  }
 }

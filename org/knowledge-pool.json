@@ -657,27 +657,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 423843
+   "bytes": 423809
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 229336
+   "bytes": 229302
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 372043
+   "bytes": 371908
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 145050
+   "bytes": 145016
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 304857
+   "bytes": 304722
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 255359
+   "bytes": 255272
   },
   "website/rules": {
    "files": 32,
@@ -10807,7 +10807,7 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "146573dada7e5665",
      "order-steps",
-     27660
+     27626
     ]
    },
    "references": {
