@@ -175,6 +175,57 @@ parts. No page is signed off: detection is measured on one plant only.
 
 ## Not read
 
-Parts 1, 2, 4, 5, 7, 9, 10, 11 and 12: the rest of seo-specialist and
-cro-specialist, and all of ai-search, app-marketing, ecommerce,
-web-library, web-blocks and website-guide.
+Parts 1, 2, 4, 5, 7, 9, 10 and 12 (being read again since the usage
+limit lifted).
+
+## Part 11 (web-library), answered in full; planted fault found
+
+- skills/web-library/open-motion-grid.md
+  - said: speed: doubles as a preloader
+  - says: the page is never held
+  - rule: no waiting screen
+- skills/web-library/open-motion-scroll.md
+  - said: preloader before first scroll
+  - says: the page scrolls at once
+  - rule: no waiting screen
+- skills/web-library/peachweb-agency.md
+  - said: percentage preloader hides loads
+  - says: theirs; ours shows the list at once
+  - rule: no waiting screen
+- skills/web-library/peachweb-tech.md
+  - said: load the neon stage; stage as gradient
+  - says: still render or plain ground
+  - rule: 4sd, 5bc
+- skills/web-library/webflow-effects.md
+  - said: falling canvas shapes, loading pages
+  - says: bodies supplied, no loading use
+  - rule: 5bc
+
+Reader found no fault:
+
+- skills/web-library/SKILL.md
+- skills/web-library/design-md.md
+- skills/web-library/open-3d-drei-2.md
+- skills/web-library/open-3d-drei-3.md
+- skills/web-library/open-3d-drei.md
+- skills/web-library/open-3d-libs.md
+- skills/web-library/open-3d-sites.md
+- skills/web-library/open-3d-threejs-2.md
+- skills/web-library/open-3d-threejs-3.md
+- skills/web-library/open-3d-threejs-4.md
+- skills/web-library/open-3d-threejs.md
+- skills/web-library/open-3d-transitions-2.md
+- skills/web-library/open-3d-transitions.md
+- skills/web-library/open-motion-libraries.md
+- skills/web-library/open-motion-more.md
+- skills/web-library/open-motion-pages.md
+- skills/web-library/open-motion-platform.md
+- skills/web-library/open-motion-reveal.md
+- skills/web-library/open-motion-type.md
+- skills/web-library/peachweb-product.md
+- skills/web-library/peachweb-story.md
+- skills/web-library/sources.md
+- skills/web-library/webflow-product.md
+- skills/web-library/webflow-story.md
+- skills/web-library/webflow-studio.md
+- skills/web-library/open-motion-hover.md (only the planted fault)
