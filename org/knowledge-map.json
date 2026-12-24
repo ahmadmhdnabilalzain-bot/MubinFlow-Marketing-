@@ -13952,17 +13952,6 @@
    }
   },
   {
-   "match": "skills/taste/library/sector-bars/any-site-table.md",
-   "services": [
-    "website"
-   ],
-   "in": {
-    "website": {
-     "segment": "studies"
-    }
-   }
-  },
-  {
    "match": "skills/taste/library/sector-bars/any-site.md",
    "services": [
     "website"

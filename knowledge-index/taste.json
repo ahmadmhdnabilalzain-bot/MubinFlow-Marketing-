@@ -2276,17 +2276,6 @@
  ]},
  {"dir":"library/sector-bars","files":[
   {"file":
-   "any-site-table.md",
-   "hash":"a294d05f69",
-   "tags":[
-   "websites","ppppppp","points","sites","anduril","autopilot",
-   "chartogne-taillet","everswap"
-  ],"sections":[
-   [1,1,"The any-site points over the owner's 53 reference sites"],
-   [10,2,"Totals"],
-   [26,2,"Per site"]
-  ]},
-  {"file":
    "any-site.md",
    "hash":"f1a3e41bce",
    "tags":[
@@ -2412,10 +2401,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e81a7a1180",
+   "hash":"6124fac79e",
    "tags":[
-   "website","any-site","floor","sector","site","any-site-table",
-   "automotive","automotive-mobility"
+   "website","floor","sector","any-site","automotive",
+   "automotive-mobility","bars","beverage"
   ],"sections":[
    [1,1,"Sector bars: what a website must reach"]
   ]},

@@ -15,4 +15,3 @@ guide of the order's sector (org/sector-bar.json names it).
 - [Museums, culture and education](museums-culture-education.md)
 - [Real estate and hospitality](real-estate-architecture-hospitality.md)
 - [Tech, AI and SaaS](tech-ai-saas.md)
-- [Any-site points over the 53 sites](any-site-table.md)

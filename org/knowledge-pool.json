@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2836,
-   "bytes": 15729597
+   "files": 2835,
+   "bytes": 15724130
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -42169,13 +42169,6 @@
       ]
      },
      "sector-bars": {
-      "any-site-table.md": [
-       "The any-site points over the owner's 53 referen...",
-       "The seven yes-or-no points of [any-site.md](any...",
-       "eed390c4517b4f34",
-       "studies",
-       5410
-      ],
       "any-site.md": [
        "Any website: the minimum we make",
        "The floor for every website we make, whatever t...",
@@ -42235,9 +42228,9 @@
       "index.md": [
        "Sector bars: what a website must reach",
        "Use when making or judging a website: the floor...",
-       "8df682fa6a076b74",
+       "2e1df238e41c5fb8",
        "studies",
-       932
+       875
       ],
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
