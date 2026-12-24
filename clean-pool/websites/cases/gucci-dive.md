@@ -80,8 +80,9 @@ counter. The films are edits of the house's maker; load was not seen.
 - Colour: navy to pale cyan; orange the one warm accent; white ribbons; a
   pink-to-cyan frame round the chooser and title.
 - Type: a gold serif logo on a rock plate; a round hand-drawn capitals face
-  for buttons and figures; tiny spaced sans for gauge labels. Capitals on a
-  1068 x 646 still: button 16 px (2.5% of the height), labels 8 px (1.2%).
+  for buttons and figures; tiny spaced sans for gauge labels. Sizes are page
+  pixels at 1920 wide, scaled from a 1068 px still: button capitals 29 px
+  (2.5% of the height), labels 14 px (1.2%).
 - Layout: score ribbon top centre; one main button bottom centre; a square
   button in each bottom corner; arrows at the sides in the chooser.
 

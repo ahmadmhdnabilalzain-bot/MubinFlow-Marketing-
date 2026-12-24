@@ -74,9 +74,9 @@ and frame rate were not seen.
 - Material: glossy inflated letters, mirror water, flat shaded buildings.
 - Colour: one ruling colour per world; acid yellow for links and buttons.
 - Type: a new display face for each city; tiny spaced mono for ticker and
-  labels; a tall condensed yellow call to action. Capitals on 1920 x 1080
-  frames: call to action 155 px (14% of the height), ticker 23 px (2.1%),
-  labels 13 px (1.2%).
+  labels; a tall condensed yellow call to action. Sizes are page pixels at
+  1920 wide: call to action capitals 155 px (14% of the height), ticker
+  23 px (2.1%), labels 13 px (1.2%).
 - Layout: name dead centre; drag control and small square at the foot;
   ticker along the bottom; top left a destination code (JFK, ICN, PVG).
 

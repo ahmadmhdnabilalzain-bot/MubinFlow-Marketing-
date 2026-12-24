@@ -88,9 +88,9 @@ grey block models, camera paths drawn as curves).
 - Colour: sky blue, sand, saturated orange against white and toile blue; an
   evening sea in pink on the phone.
 - Type: a tall condensed white sans for the name (about half of the width)
-  and product titles; tiny light sans for links; serif house logo. Capitals
-  on 1920 x 1080 frames: name 188 px (17% of the height), product title
-  33 px (3.1%), small lines 12 px (1.1%).
+  and product titles; tiny light sans for links; serif house logo. Sizes are
+  page pixels at 1920 wide: name capitals 188 px (17% of the height),
+  product title 33 px (3.1%), small lines 12 px (1.1%).
 - Layout: full bleed scene; product name, line, size, colour dots and link
   bottom left; logo top left or centre; two links top right.
 

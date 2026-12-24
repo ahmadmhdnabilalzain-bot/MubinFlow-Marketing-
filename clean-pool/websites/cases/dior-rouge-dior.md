@@ -84,8 +84,9 @@ Read from the films; the maker calls it real-time 3D.
 - Colour: near-white #f8f8f8 for the product; deep red #990118 for the
   gallery; black for the shade headline. Two grounds only.
 - Type: high-contrast serif in spaced capitals; spaced sans for "68 shades";
-  product notes tiny. In the film's 1166 x 753 page window the name's
-  capitals are 49 px (6.5% of its height, 44% of its width), small text 9 px.
+  product notes tiny. Sizes are page
+  pixels at 1920 wide, scaled from the film's 1166 px window: name capitals
+  81 px (6.5% of the height, 44% of the width), small text 15 px.
 - Layout: product dead centre, three quarters of the window high or more and
   running off its foot; headline above; one white pill "shop now" fixed
   bottom centre.

@@ -77,9 +77,9 @@ passes from Enter to a usable village.
 - Material: ink on cream paper; photographs only for soil, barrels, bottles.
 - Colour: cream #f6ead2, ink near #1e1e1e, brick red #c65a5a for pointer and
   chapter titles; full colour only in the painted plot and photos.
-- Type: one classical serif (Sabon) in wide-spaced capitals. Capitals on
-  2560 x 1440 frames: plot and page titles 72 px (5.0% of the height), menu
-  words 74 px (5.1%), body about 22 px (1.5%).
+- Type: one classical serif (Sabon) in wide-spaced capitals. Sizes are page
+  pixels at 1920 wide: plot and page title capitals 54 px (5.0% of the
+  height), menu words 56 px (5.1%), body about 17 px (1.5%).
 - Layout: centred, very wide margins; "Menu" top left, "Map" top right; the
   plot names in one thin row at the foot.
 

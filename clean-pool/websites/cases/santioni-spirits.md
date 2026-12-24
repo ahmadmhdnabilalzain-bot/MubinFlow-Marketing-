@@ -76,8 +76,9 @@ times are those of our walk, not the site's own.
 - Colour: charcoal #1a1a1a, paper #fafafa, comic red #b4241a; tan robe;
   pastel blue, green and yellow for the drinks.
 - Type: a display serif with joined round letters; a small grotesque for
-  captions. Capitals on 2560 x 1440 frames: gate words 190 px (13% of the
-  height), captions 16 px (1.1%).
+  captions. Sizes are page pixels at 1920
+  wide: gate word capitals 143 px (13% of the height), captions 12 px
+  (1.1%).
 - Layout: one ruled panel with wide margins, insets over its edges; brand top
   left, two-word menu top right, sound bars bottom right.
 

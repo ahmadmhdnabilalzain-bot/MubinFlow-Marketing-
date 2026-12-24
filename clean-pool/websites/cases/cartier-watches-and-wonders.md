@@ -91,8 +91,9 @@ How they are built is read from the pictures and file names, not the code.
 - Colour: hall walls #492f21 with #dad4cd glow; dark room #030303 with a
   #e6e6e3 screen; watch page #f4f4f4 with black text; words on rooms white.
 - Type: tall serif capitals for room names, two centred lines; wide thin
-  sans for "Explore"; light serif for text. Capitals on 2560 x 1440 frames:
-  room name 60 px (4.2% of the height), "Explore" 15 px (1.0%).
+  sans for "Explore"; light serif for text. Sizes are page pixels at
+  1920 wide: room name capitals 45 px (4.2% of the height), "Explore" 11 px
+  (1.0%).
 - Layout: name top, watch middle, one link foot, six dots right, "Sound"
   top left. The sides hold only scene.
 

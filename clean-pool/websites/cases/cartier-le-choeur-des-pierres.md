@@ -86,8 +86,9 @@ How they are built is read from the pictures; the code was not read.
 - Colour: paper #ededed with #dadada shade; green #163920 to #88b294; ruby
   deep red; sapphire mid to navy blue; white words on colour.
 - Type: tall condensed high-contrast serif, "Le" and "des" italic, a wide
-  spaced sans in capitals for names and buttons. Capitals on 2560 x 1440
-  frames: title 122 px (8.5% of the height), buttons 14 px (1.0%).
+  spaced sans in capitals for names and buttons. Sizes are page
+  pixels at 1920 wide: title capitals 92 px (8.5% of the height), buttons
+  11 px (1.0%).
   Sentences sharpen word by word as scrolled, about 2 s at a quick scroll.
 - Layout: stones on the upper middle line, title at the foot, chapter
   buttons right, "Menu" top left, logo top centre; wide empty paper.

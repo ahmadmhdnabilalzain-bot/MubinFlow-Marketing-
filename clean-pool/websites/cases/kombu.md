@@ -73,10 +73,11 @@ All timed from our recordings of the two walks.
 - Colour: ground #f0f0f0 and white; bands #fe5759, #a0d780, #f8eb3c,
   #dc9dc7; a flavour page is wholly its band colour.
 - Type: a brush script for flavour names, a light sans for text, very large
-  thin figures. On 2560 x 1440 frames: the name's tall letters about 150 px
-  (10% of the height), text capitals 17 px (1.2%).
+  thin figures. Sizes are page pixels at
+  1920 wide: the name's tall letters about 113 px (10% of the height), text
+  capitals 13 px (1.2%).
 - Layout: can at the centre, words to its left, fruit on a white wedge to its
-  right; margins about 60 px; logo top left, cart top right.
+  right; margins about 45 px; logo top left, cart top right.
 
 ## 8. Pointer, sound, phone, load
 - Pointer: the system pointer, a hand on controls.
