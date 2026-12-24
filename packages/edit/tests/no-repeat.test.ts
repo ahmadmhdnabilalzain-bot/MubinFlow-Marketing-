@@ -27,7 +27,8 @@ describe("the conform repeats no frame", () => {
     expect(why(30, 60, { speed: 50 })).toBe("");
   });
   it("lets a planned freeze through", () => {
-    expect(why(30, 30, { hold: 2 })).toBe("");
+    expect(why(30, 30, { hold: 2, effect: "freeze on the logo" }))
+      .toBe("");
   });
 });
 

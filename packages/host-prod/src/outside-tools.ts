@@ -12,7 +12,7 @@ export type HoldHost = { time: Pick<ProdHost["time"], "iso">;
 
 /** Whose orders are held now, so the step of every minute asks again;
  * each service's hold is its own. */
-async function noteHeld(h: HoldHost, client: string, service: string,
+export async function noteHeld(h: HoldHost, client: string, service: string,
   waits: boolean) {
   if (!h.db) return;
   const r = pgRecords(h.db, h.time.iso), key = `${client}/${service}`;

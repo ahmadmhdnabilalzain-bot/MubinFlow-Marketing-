@@ -64,7 +64,9 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
               "feel", "names", "usages", "language", "approver",
               "files", "launch"],
     optional: [...MARKETING_CHAT_ASKED, "avoid", "oldmark",
-              "licence"] },
+              "rivalLogos", "legalName", "publicAddress",
+              "publicPhone", "publicEmail", "website", "about",
+              "services", "licenceNumber", "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",

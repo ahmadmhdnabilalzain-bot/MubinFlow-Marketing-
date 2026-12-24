@@ -110,6 +110,21 @@ export function ownSiteProductFaults(order, file) {
       ? [...projectFaults(pages), ...walkthroughFaults(pages)] : [])];
 }
 
+const NOT_FOUND = ['site-frame.notFoundTitle', 'site-frame.notFoundText'];
+
+/** Why an Arabic-only site cannot go live yet, or null: its "page not
+ * found" would be a bare number while those words wait for the Arabic
+ * gate (5bf, 4wa). A two-language site shows them in English. */
+export function arabicOnlyWordless(order) {
+  const rec = (order.records ?? []).findLast((r) =>
+    r.artifact === 'website-build' && r.buildDir);
+  const arabicOnly = rec?.pages?.every((p) => !p.startsWith('en/'));
+  const held = NOT_FOUND.filter((id) => rec?.englishOnArabic?.includes(id));
+  return arabicOnly && held.length ? 'the site is in Arabic only and its '
+    + `"page not found" words have not passed the Arabic gate (${
+      held.join(', ')})` : null;
+}
+
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
@@ -119,6 +134,8 @@ function blocked(ctx) {
   // 5bi: our own site never goes live without one of its products
   const left = ownSiteProductFaults(order, file);
   if (left.length) return left.join('; ');
+  const wordless = arabicOnlyWordless(order);
+  if (wordless) return wordless;
   if (!order.hosting?.domain) return 'the client has named no domain';
   if (!order.hostAccess?.ref || !deps.options) {
     return 'the client has not given access to their host '

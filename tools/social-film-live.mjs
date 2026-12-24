@@ -5,10 +5,9 @@
 // the session (no API key). The plate, the speaker, the voice and the
 // shots are made on fal through the proxy; the plan call of every
 // render is the order's own writer call (4tz). `--writer scripted`
-// replaces only the writer (a given film ask, with `--dub ar` a spoken
-// reel dubbed to Arabic); the seat stays the real one.
+// replaces only the writer (a given film ask); the seat stays the real one.
 //   node --import tsx tools/social-film-live.mjs [--writer real|scripted]
-//     [--dub ar] [--out dir] [--free]
+//     [--out dir] [--free]
 // `--free` (5at): no paid picture or film. The plate is a stand-in, every
 // paid door throws, and the run ends where the prepared-film gate stops it.
 // `--free --requests`: stand-ins carry it to the first real shot, whose
@@ -37,7 +36,7 @@ const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
   return i < 0 ? d : process.argv[i + 1]; };
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(arg('out', `${repo}/lab/reach/soc-film`));
-const writer = arg('writer', 'real'), dub = arg('dub');
+const writer = arg('writer', 'real');
 const free = process.argv.includes('--free');
 const requests = process.argv.includes('--requests'), asked = [];
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'socfilm-'));
@@ -53,7 +52,7 @@ if (!free && (!python || !faceModel)) {
     + 'without them the mouth and face measures cannot run');
   process.exit(2);
 }
-const C = 'dune-bakery', O = `o-film-${writer}${dub ? `-${dub}` : ''}`;
+const C = 'dune-bakery', O = `o-film-${writer}`;
 const HOUR = 3_600_000;
 const brief = { business: 'Dune Bakery', sector: 'bakery, Al Quoz, Dubai',
   goals: 'One Instagram reel (video) over the next week: the baker '
@@ -72,7 +71,7 @@ const SCRIPT = { kind: 'reel', platform: 'instagram', day: '2026-12-23',
     + 'greets the camera', seconds: 4,
   line: 'Fresh from the oven at seven. Come by.' },
   { scene: 'A tray of golden loaves slides onto the wooden counter',
-    seconds: 3 }], ...(dub ? { dub } : {}) } };
+    seconds: 3 }] } };
 
 let now = Date.parse('2026-12-21T08:00:00Z');
 const log = { writes: [], repairs: [], verdicts: [] };
@@ -108,7 +107,7 @@ const jobOf = (o) => `INT-social-${String(o).toLowerCase()
 // the free run: a paid door reached is a failure, recorded and thrown
 const reached = [];
 const shut = (ports) => ({ ...ports, ...Object.fromEntries(['picture',
-  'portrait', 'speech', 'shot', 'restyle', 'music', 'dubRelip'].map((n) => [n,
+  'portrait', 'speech', 'shot', 'restyle', 'music'].map((n) => [n,
   async () => { reached.push(n); throw new Error(`paid door ${n}`); }])),
   parts: { ...ports.parts, picture: async (a) => {
     reached.push(`parts.picture ${a.kind}`);
@@ -142,8 +141,7 @@ const tick = () => socialOrderJobs(env, row, C,
   new Date(now).toISOString(), 'Asia/Dubai');
 const state = () => records.get('social-order', `${C}/${O}`);
 
-say(`soc-film live proof: one reel, writer ${writer}${dub ? `, dub ${dub}`
-  : ''}`);
+say(`soc-film live proof: one reel, writer ${writer}`);
 say(`business ${brief.business}; start ${new Date(now).toISOString()}`);
 // the free run is a package order holding one film and a chosen first
 // day, so the first write is asked for a film and gets the film guide
@@ -193,7 +191,7 @@ say(`final: ${rec.pieces.map((p) => `${p.id}:${p.kind}:${p.status}`)
   .join(' ')} done=${rec.done}`);
 
 fs.mkdirSync(out, { recursive: true });
-const tag = `${writer}${dub ? `-${dub}` : ''}`;
+const tag = writer;
 const dest = path.join(out, tag);
 fs.mkdirSync(dest, { recursive: true });
 const pieces = path.join(work, 'base', 'pieces', C, O);

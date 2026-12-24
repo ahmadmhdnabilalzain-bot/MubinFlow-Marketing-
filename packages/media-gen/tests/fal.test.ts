@@ -63,7 +63,8 @@ describe("the functions each model has on fal", () => {
     expect(c("meta/muse-video-2/continue-video")).toBe(7);
     expect(c("alibaba/happy-wan/reference-to-video")).toBe(9);
     expect(c("google/nano-banana-3")).toBe(14);
-    expect(c("google/nano-banana-3/edit")).toBe(18);
+    // 19 since fal added image_size (snapshot of 2026-12-24).
+    expect(c("google/nano-banana-3/edit")).toBe(19);
   });
   it("records Happy Wan Prime's parameters and does not allow it", () => {
     const rec = Object.keys(FAL_ENDPOINTS).filter((e) =>

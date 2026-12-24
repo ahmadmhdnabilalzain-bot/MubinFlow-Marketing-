@@ -406,6 +406,37 @@
    ]
   },
   "intake-logo-identity": {
+   "q.legalName": [
+    "What is the exact name on your trade licence, in the ",
+    "languages you chose? Skip it if it is the same."
+   ],
+   "q.publicAddress": [
+    "What address should your cards and documents show?"
+   ],
+   "q.publicPhone": [
+    "Which phone and WhatsApp numbers should customers see?"
+   ],
+   "q.publicEmail": [
+    "Which email address should customers use?"
+   ],
+   "q.website": [
+    "Do you have a website? Send the link, or skip."
+   ],
+   "q.about": [
+    "In one or two sentences, how should we describe your ",
+    "business on your cards page and profile?"
+   ],
+   "q.services": [
+    "List your services, separated by commas."
+   ],
+   "q.licenceNumber": [
+    "If your cards or stamp should show your licence: what ",
+    "is its number and which authority issued it?"
+   ],
+   "q.rivalLogos": [
+    "Are there logos of rivals we must not look like? If so, ",
+    "upload them here."
+   ],
    "q.oldmark": [
     "Are you changing from an old name or mark? If so, tell ",
     "me what it is and what you want to keep."

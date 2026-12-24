@@ -232,3 +232,6 @@ Line numbers are those of the text as read.
 
 - evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
   for a rep meeting; now written questions and a log. Why: as above.
+- skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
+  line 58: said: a June 2026 verification "covers European markets, not the
+  UAE"; now: paragraph removed; why: 4fq, no other market's rule in a pack.

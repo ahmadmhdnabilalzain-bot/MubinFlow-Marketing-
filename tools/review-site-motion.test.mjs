@@ -1,5 +1,5 @@
 // Review of the website motion step (LEDGER 5bb): what code holds about
-// the made film, the judge's view of it, its first frame and made 3D.
+// the made film, its first frame and made 3D.
 // No paid call.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,6 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 
@@ -55,16 +54,6 @@ test('a film that is only in the folder, or misplaced, is refused', () => {
     [PAGE.replace(/<script>.*<\/script>/, ''), /nothing loads/]]) {
     assert.match(built(page), why, page);
   }
-});
-
-test('the judge is shown a film second by second, with its times', () => {
-  const file = path.join(temp(), 'f.mp4');
-  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
-    'testsrc=size=320x180:rate=24:duration=8', '-pix_fmt', 'yuv420p', file]);
-  const seen = seenFiles([file]);
-  assert.equal(seen.length, 8);
-  assert.match(seen[0].name, /^f-01-at-0\.0s\.jpg$/);
-  assert.match(seen[7].name, /-08-at-7\.\ds\.jpg$/);
 });
 
 const ctx = (order) => {

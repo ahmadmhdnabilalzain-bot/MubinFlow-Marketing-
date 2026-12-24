@@ -20,3 +20,19 @@ Tests (pool, worked-from, usage, door, answer, seen):
 # fail 1
 The one failure is a clash between tests run side by side: its file
 (pool-audit-door) passes 5 of 5 on its own.
+
+Second round, on the lead's rulings:
+- A claim is listed, and never makes an agent proved.
+- A claim on a part-sent file is checked against what the call carried.
+- "Served" counts only files with a road to the door, a guide included.
+
+The four files a seat held and the measure called unreachable:
+- design-foundations/interface/navigation-cards-tables.md: the map gave
+  it no service; it now has every service, as its pack does.
+- social-media-manager/playbooks/platform-instagram.md: the map gave it no
+  service; it now has social content.
+- zernio/scheduling-and-queues.md: the map gave it no service; it now has
+  social content.
+- social-media-manager/playbooks/social-commerce-and-dm-funnels.md: a
+  document step already opens it as a guide; the measure ignored guides.
+Proved after these mends: 3 agents (w-pool-proof.md).

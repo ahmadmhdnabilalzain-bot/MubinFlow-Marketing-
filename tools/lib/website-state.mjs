@@ -7,6 +7,7 @@ import { nextStep } from './brand-source.mjs';
 import { motionOf, orderIsPaid } from './order-wiring.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
+import { barDue } from './sector-bar-compare.mjs';
 import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
@@ -19,7 +20,7 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
   'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'website-build',
-  'build-match', 'approve', 'hosting', 'launch'];
+  'build-match', 'bar-compare', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -66,7 +67,8 @@ export function stateOf(order, floorReady = true) {
     // the built site is compared with the approved picture first (4qh)
     // only our own site has a launch; a client's ends at the hand-over
     step = order.approved ? (order.hosting && order.ownSite ? 'launch'
-      : 'hosting') : matchDue(order) ? 'build-match' : 'approve';
+      : 'hosting') : matchDue(order) ? 'build-match'
+      : barDue(order) ? 'bar-compare' : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
   const round = list(order.records).filter((r) => r.artifact === step
@@ -76,7 +78,8 @@ export function stateOf(order, floorReady = true) {
       ahead: aheadOf(order, step) };
   }
   // each build record is compared afresh: its number names the run
-  const build = step === 'build-match' ? buildRecordOf(order) : null;
+  const build = ['build-match', 'bar-compare'].includes(step)
+    ? buildRecordOf(order) : null;
   return { step, ahead: aheadOf(order, step),
     ...(build ? { round: build.n } : {}) };
 }

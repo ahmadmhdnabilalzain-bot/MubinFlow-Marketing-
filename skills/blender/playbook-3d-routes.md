@@ -121,8 +121,8 @@ are not committed.
 
 Turntable of a model: 2 to 4 GPU minutes for 8 s at delivery size. A
 macro still at 128 samples took about 1 minute on 4 CPU cores. A tower
-reveal still took about 25 s at 24 samples (CPU). Quote from the proof
-run before promising a price.
+reveal still took about 25 s at 24 samples (CPU). Time the job from the
+proof run; the price is the catalogue's, never set here (4qq).
 
 ## Choosing
 

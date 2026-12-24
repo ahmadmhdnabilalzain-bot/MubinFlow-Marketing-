@@ -1,10 +1,10 @@
 skills/logo-designer/sources.md	1612	bf9ae0ac4845	-	0	Check a cited source behind any logo designer fact.
-skills/logo-designer/templates/logo-brief.md	63	9c5ac87e387f	-	0	Fill the logo brief from discovery answers before drawing.
+skills/logo-designer/templates/logo-brief.md	63	9c5ac87e387f	13cbf61e2ae3	1	Fill the logo brief from discovery answers before drawing.
 skills/logo-designer/templates/logo-routes.md	53	e0972e9e5895	-	0	Present five tested logo routes for the client to choose.
 skills/logo-designer/templates/review-logo-test-sheet.md	48	24c58e6bab15	-	0	Record what each mark test sheet showed and the repair.
 skills/logo-designer/tools.md	107	34083597840b	-	0	Pick and use the kit, vector tools and readers correctly.
 skills/logo-designer/uae.md	98	679a24e4a1b5	-	0	Apply UAE scripts, signage, symbols and season rules to logos.
-skills/managing-director/SKILL.md	248	a786a0bc0616	386c84273559	2	Run agency direction, pricing, sign-off and escalations as managing director.
+skills/managing-director/SKILL.md	248	57f48b24ad9f	6ddbb6f9f990	2	route managing-director tasks, sign-offs, limits and escalations
 skills/managing-director/checklists/monthly-review-checks.md	26	077295203d59	-	0	Check the monthly scorecard before it is issued.
 skills/managing-director/checklists/msa-review.md	74	0b2470a60264	-	0	Check an MSA or SOW item by item before signing.
 skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7c	77b31fc81989	1	Check a plan fits the business and field work is right.
@@ -18,9 +18,9 @@ skills/managing-director/examples/decline-note-sahaab.md	42	e5d5c54cc4e4	-	0	Sho
 skills/managing-director/examples/draft-tharwa.md	76	b83b29fc0c8e	8d5fe645b318	1	Show a finished proposal draft with scope and exclusions.
 skills/managing-director/examples/field-work-signoff-case.md	30	545879c346bf	10584dd176d3	1	Show returning and signing plans with field work evidence.
 skills/managing-director/examples/msa-negotiation-case.md	82	7f26ae98936a	51e5712df7aa	2	Show how to answer an enterprise supplier agreement clause by clause.
-skills/managing-director/examples/positioning-and-catalogue-case.md	68	195e758d7f86	-	0	Show a position and five-service catalogue decided from records.
+skills/managing-director/examples/positioning-and-catalogue-case.md	69	a7ef34fbe979	9bfb77ea5bae	1	choose a position and catalogue from twelve months of margins
 skills/managing-director/examples/proposal-tharwa-advisory.md	131	880ad5c6794e	918a20a2c6fc	3	Show a finished fixed-fee proposal with terms and open items.
-skills/managing-director/examples/scorecard-example.md	106	690daeeb99d4	889d879cf365	2	Show a filled monthly scorecard with red lines and actions.
+skills/managing-director/examples/scorecard-example.md	106	cb3c81432b4b	7b9b638de6d0	1	produce the monthly agency scorecard with red lines and actions
 skills/managing-director/examples/tender-response-bahar.md	57	f2266f6acc71	0f1db94bb860	3	Show pricing, float and concentration tests deciding a tender bid.
 skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	ecb1a1fbeb31	0	Read margin, concentration, late payers and savings without moving price.
 skills/managing-director/frameworks/ai-agency-pricing.md	223	316d05fe9f3c	ec687d38ebe5	3	Treat agent-run packages at held prices and check cost to serve.
@@ -49,7 +49,7 @@ skills/managing-director/frameworks/procurement-and-spec-work.md	134	d3992d5848e
 skills/managing-director/frameworks/proposal-and-sow-anatomy.md	209	0b781e5fb7f8	0775c144febe	4	Write proposals and SOWs with counted scope and fall-backs.
 skills/managing-director/frameworks/quality-governance.md	132	e0214153f2c1	-	0	Apply sign-off gates and decide approve, change or return.
 skills/managing-director/frameworks/risk-register.md	122	956bce558430	fdea7becf20c	4	Keep owned, scored risks with triggers and responses.
-skills/managing-director/frameworks/sector-choice-and-advice.md	108	e49214c817eb	464370e60659	3	Choose sectors and advise regulated and luxury clients.
+skills/managing-director/frameworks/sector-choice-and-advice.md	108	e49214c817eb	3af819e0fe1a	3	Choose sectors and advise regulated and luxury clients.
 skills/managing-director/frameworks/senior-method.md	101	eb70cdf84d6e	2d68bc16c398	4	End a deciding answer with owner, date and recovery steps.
 skills/managing-director/frameworks/synthetic-media-and-awards.md	83	7bfe0eed65b1	-	0	Gate cloned voices, AI customers, claims and award entries.
 skills/managing-director/frameworks/value-pricing-and-rises.md	104	e58be506533a	faf52edfe3e8	4	Test package value and tell a price change honestly.

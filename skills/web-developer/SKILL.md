@@ -105,8 +105,7 @@ data`, quoting.
   estimates; build and test on staging. On our own site, take down a broken page
   or form, or roll back: no release; `release_request`, then two urgent
   `stop-rule` escalations (operations-manager, account-manager).
-- A client's site after delivery: no access, no watch, no fixes by us; the
-  `maintenance-mandate` is not offered
+- A client's site after delivery: no access, no watch, no fixes by us
   ([limits](frameworks/auto-fix-limits.md)).
 - Prepared for the client's release: landing pages, tracking containers and
   pixels, consent text, forms, redirects, schema, Tier 2.

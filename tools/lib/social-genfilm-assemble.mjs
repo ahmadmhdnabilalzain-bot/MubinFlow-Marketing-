@@ -51,24 +51,32 @@ const nearest = (beats, t, ok) => beats.filter(ok).reduce((b, x) => (b
  * The last shot ends the film: it is not a cut. */
 export function planCuts({ shots, beats, within = BEAT.within }) {
   let start = 0;
+  let head = 0; // how far into its own file this shot begins
   return shots.map((s, i) => {
     const asked = r3(start + s.seconds);
     if (i === shots.length - 1) return { id: s.id, seconds: s.seconds,
-      from: asked, to: asked, moved: 0, on: 'end', action: 'none' };
-    // the next shot was started from the frame at the planned cut: a
-    // later cut would play that motion twice
-    const chained = shots[i + 1]?.start === 'last-frame';
+      in: head, from: asked, to: asked, moved: 0, on: 'end',
+      action: 'none' };
+    // the next shot was started from the frame at the planned cut: it
+    // begins as much later as this one has run on, or that motion plays
+    // twice, and its handle gives the length back
+    const next = shots[i + 1];
+    const chained = next.start === 'last-frame';
+    const room = Math.min(s.handle ?? 0,
+      chained ? next.handle ?? 0 : Infinity) - head;
     // earlier by trimming (never a spoken word), later into the handle
     const ok = (b) => b - start >= BEAT.minShot && (b <= asked
       ? asked - b <= within && !(s.spoken && b < asked)
-      : b - asked <= (chained ? 0 : s.handle ?? 0));
+      : b - asked <= room);
     const beat = nearest(beats, asked, ok);
     const to = beat === undefined ? asked : frame(beat);
     const moved = r3(to - asked);
-    const row = { id: s.id, seconds: r3(to - start), from: asked, to,
+    const row = { id: s.id, seconds: r3(to - start), in: head,
+      from: asked, to,
       moved, on: beat === undefined ? 'none' : 'beat',
       action: Math.abs(moved) < 0.001 ? 'none' : 'trim' };
     start = to;
+    head = chained ? Math.max(0, r3(head + moved)) : 0;
     return row;
   });
 }
@@ -106,8 +114,8 @@ export async function beatCut({ made, bed, id, dir, d }) {
   for (const [i, m] of joined.entries()) {
     const row = rows[i];
     if (row.action === 'none' && !m.handle) { files.push(m.file); continue; }
-    const got = await fitted({ m, seconds: row.seconds, id, dir, d,
-      name: 'beat' });
+    const got = await fitted({ m, seconds: row.seconds, from: row.in, id,
+      dir, d, name: 'beat' });
     if (got.reason) { row.action = 'failed'; row.reason = got.reason; }
     files.push(got.file);
   }
@@ -115,12 +123,12 @@ export async function beatCut({ made, bed, id, dir, d }) {
 }
 
 /** `m`'s file cut to `seconds`, or the file as made with the reason. */
-async function fitted({ m, seconds, id, dir, d, name }) {
+async function fitted({ m, seconds, from = 0, id, dir, d, name }) {
   if (!d.fitShot) return { file: m.file };
   // named after its source, so a dubbed shot stays told apart
   const out = path.join(dir, path.basename(m.file).replace(/\.mp4$/,
     `-${name}.mp4`));
-  const got = await tried(() => d.fitShot(m.file, out, seconds));
+  const got = await tried(() => d.fitShot(m.file, out, seconds, from));
   return got?.verdict ? { file: m.file, reason: got.reason } : { file: out };
 }
 
@@ -175,14 +183,14 @@ export async function beatRecord({ cut, bed, out, d }) {
 }
 
 /** Where the spoken shot starts on the film's clock once the cuts are
- * fitted, and the words' language (the dub's when the shot is dubbed). */
+ * fitted, and the words' language. */
 export function spokenAt({ film, made, cut }) {
   const joined = made.filter((m) => !m.absorbed);
   const at = joined.findIndex((m) => m.spoken);
   const start = joined.slice(0, at).reduce((a, m, i) => a
     + (cut?.rows[i]?.seconds ?? m.seconds), 0);
   return { shot: joined[at], start: r3(start),
-    lang: film.dub ?? film.speaker.voice.language };
+    lang: film.speaker.voice.language };
 }
 
 /** The captions burned onto the joined film `out` (the film as joined

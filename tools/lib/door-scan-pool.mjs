@@ -82,6 +82,8 @@ export const SERVICE_BY_PATH = {
 /** Files whose default picks a stored record to open, and sends no
  * model call: file -> why. */
 export const ROUTING_DEFAULT = {
+  "tools/lib/pool-proof.mjs": [/c\.service \?\? "none"/,
+    "a report's name for a logged call without one"],
   "apps/web/src/server/chat-run.ts": [/\ba\.service\b|\bservice \?\?/,
     "which stored chat key a page opens"],
   "tools/lib/make-host.mjs": [/signed\?\.service/,

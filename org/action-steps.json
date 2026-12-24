@@ -147,6 +147,14 @@
    "artefact": "picture",
    "add": true,
    "actions": ["picture-place", "picture-product"]},
+  "film-prepare": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["film-prepare"]},
+  "scene": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["motion-script"]},
   "website-motion": {
    "does": "call",
    "artefact": "motion",
@@ -331,6 +339,7 @@
    "byPiece": true,
    "actions": ["caption", "headline-hook"]},
   "build-match": {"does": "judge", "actions": ["page-layout"]},
+  "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
   "card-preview": {

@@ -1,0 +1,10 @@
+docs/benchmarks/makers/picture-flux-3-1-road.md
+docs/benchmarks/makers/picture-muse-image-2-road.md
+docs/benchmarks/makers/picture-nano-banana-3-road.md
+docs/benchmarks/makers/sound-elevenlabs.md
+docs/benchmarks/makers/video-happy-wan-owner.md
+docs/benchmarks/makers/video-happy-wan-road.md
+docs/benchmarks/makers/video-happy-wan.md
+docs/benchmarks/makers/video-muse-owner.md
+docs/benchmarks/makers/video-muse-road.md
+skills/motion-design/film-titles.md

@@ -1,9 +1,9 @@
 # Playbook: from a short brief to a finished site
 
 Map: read the brief and discovery sheet, 24; the field and rival
-matrix, 63; default and directions, 99 to 131; material sheet and
-moodboard, 132; hero, 148; spec format, 156; render and filter, 184
-to 199; show and hand over, 200; failure modes, 257.
+matrix, 64; default and directions, 100 to 132; material sheet and
+moodboard, 133; hero, 149; spec format, 157; render and filter, 186
+to 201; show and hand over, 202; failure modes, 259.
 
 **Trigger**: a client buys "Website Design & Build" on its own, or an
 approved estimate arrives for a site. The client picks colours and

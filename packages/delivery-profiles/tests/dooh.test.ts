@@ -87,7 +87,7 @@ describe("the spec checker on files", { timeout: 60_000 }, () => {
   });
   it("advises on sound but does not refuse for it", async () => {
     const f = make("mp4", [...video("1920x1080", 30, 10),
-      ...tone(10), ...H264, "-c:a", "aac"]);
+      ...tone(10), ...H264, "-b:v", "3000k", "-c:a", "aac"]);
     const r = await checkDoohFile(f, prof("dooh.video.1920x1080"), "animation");
     expect(r.ok).toBe(true);
     expect(r.advice.join()).toMatch(/silent by default/);
