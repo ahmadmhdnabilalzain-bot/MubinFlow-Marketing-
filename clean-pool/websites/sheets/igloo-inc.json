@@ -1,0 +1,45 @@
+{
+ "site": "igloo-inc",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "rec-slow-scroll-desktop.mp4", "t": 2.6},
+   {"video": "rec-slow-scroll-desktop.mp4", "t": 4.8},
+   {"video": "rec-slow-scroll-desktop.mp4", "t": 6.0},
+   {"video": "rec-slow-scroll-desktop.mp4", "t": 23.0},
+   {"video": "rec-walk-desktop.mp4", "t": 3.0},
+   {"video": "rec-walk-desktop.mp4", "t": 11.5},
+   {"video": "rec-walk-desktop.mp4", "t": 22.0},
+   {"video": "rec-walk-desktop.mp4", "t": 32.0},
+   {"video": "rec-walk-desktop.mp4", "t": 43.5},
+   {"video": "rec2-crystal-hover-open.mp4", "t": 14.0}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "rec-walk-desktop.mp4", "t": 4.5},
+   {"video": "rec-walk-desktop.mp4", "t": 5.2},
+   {"video": "rec-walk-desktop.mp4", "t": 5.6},
+   {"video": "rec-walk-desktop.mp4", "t": 6.3},
+   {"video": "rec-walk-desktop.mp4", "t": 8.8},
+   {"video": "rec-walk-desktop.mp4", "t": 9.6},
+   {"video": "rec-walk-desktop.mp4", "t": 34.2},
+   {"video": "rec-walk-desktop.mp4", "t": 35.2},
+   {"video": "rec-walk-desktop.mp4", "t": 35.8},
+   {"video": "rec-walk-desktop.mp4", "t": 37.2},
+   {"video": "rec-walk-desktop.mp4", "t": 38.5},
+   {"video": "rec-walk-desktop.mp4", "t": 40.4},
+   {"video": "rec-walk-desktop.mp4", "t": 52.1},
+   {"video": "rec-walk-desktop.mp4", "t": 52.6},
+   {"video": "rec-walk-desktop.mp4", "t": 53.4},
+   {"video": "rec-walk-desktop.mp4", "t": 55.0},
+   {"video": "rec-walk-desktop.mp4", "t": 56.4},
+   {"video": "rec-walk-desktop.mp4", "t": 57.6}
+  ]},
+  {"name": "phone", "cols": 3, "width": 520, "stills": [
+   {"video": "rec-072-phone.mp4", "t": 3.0},
+   {"video": "rec-072-phone.mp4", "t": 10.0},
+   {"video": "rec-072-phone.mp4", "t": 169.0},
+   {"video": "rec-072-phone.mp4", "t": 150.0},
+   {"video": "rec-072-phone.mp4", "t": 159.0},
+   {"video": "rec-072-phone.mp4", "t": 209.0}
+  ]}
+ ]
+}

@@ -1741,6 +1741,16 @@
   "why": "the website part is being written; no agent reads it yet"
  },
  {
+  "id": "5co",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-cheap.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "why": "the list, its block and the door are being built"
+ },
+ {
   "id": "5cm",
   "class": "rule",
   "grade": "partial",

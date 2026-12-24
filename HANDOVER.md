@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T19:40Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T21:15Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,27 +12,43 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Until PR 69 is green and merged only mends of the main check are joined;
 then the waiting branches a few at a time, each run whole first.
 
-## THE ORDER IN FORCE (5cn, 24 Dec 19:12Z)
+## THE ORDER IN FORCE (5cn 19:12Z, 5co 21:03Z)
 
-HE ORDERED A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject
-at a time, WEBSITES FIRST: his cases (53 on file, he says 52), each a short
-report with numbered pictures, motion speeds, effects and what happens;
-the few top rules; the blacklist. "once you're done and confirmed, let me
-know. We will do them one by one." NO NEW READING OF THE OLD POOL STARTS.
-- 2dS25kaZgzUkARcjmB `w-clean-pool-model`: Igloo as the model and the
-  picture tool; stops for the lead's look; then lanes a to f, 9 cases each
-  (docs/briefs/w-clean-pool-cases.md). No picture goes into git.
-- 2h6vEg2TPHVr8PMwfr `w-clean-pool-rules`: blacklist and top rules, ten
-  planted plans caught by a fresh reader (w-clean-pool-rules.md).
-- After both: website seats read only the clean pool, proved by a real
-  read; the lead checks every case against its study; then he is told.
+A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
+WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
+properly, "no way the agent will not use it", a blacklist with every
+cheap look that really stops work, and the merge. He was told: likely by
+his morning. He then picks the next subject. No new old-pool reading.
+- JOINED: blacklist.md (B1-B55), rules.md (R1-R31), Igloo, the picture tool.
+- CASES, 53 of 54 on six branches claude/w-clean-pool-<lane>; the last,
+  terminal-industries, by lane b (2e2dgHubPSyFPbgyET). SECOND READING of
+  each against its sheets: A by e (626 statements, 16 faults, a mends),
+  B by c, C by a, E by f, F by d; D IS STILL TO BE ASSIGNED (to b when its
+  nine are written). Reports: docs/verification/clean-pool/lane-*.md.
+- FINDER 2h6vEg2TPHVr8PMwfr, w-clean-pool-finder 16bb0c276: finder.md
+  (by business, need, movement; "when no case is near"), standard.md
+  (ranges), tool; 6 pickers and 10 broken plans passed. Read whole by the
+  lead: good. Merges the lanes again at the end.
+- DOOR 2gGuUdgGoSbJAAd6Tj, w-clean-pool-door: 17 website step groups read
+  only the clean pool; 5 side roads to close; a step without opened cases
+  is refused; it sends the list of working knowledge the clean pool lacks,
+  which the lead has written as how-to.md. Then a live proof on two
+  invented businesses (one no case is near), at most 10 Claude calls,
+  after the lead's word.
+- CHEAP LOOKS 2fXQKsK8mej718dWpP, w-clean-pool-cheap c119150f9: list C1 to
+  C113 read by the lead; sent back: lines too broad (must not forbid what
+  his own two lists ask, app-look-owner*.md) and missing kinds. Now the
+  block: code measures, a reviewer who sees the picture answers every
+  line, one broken line stops the piece. Proof on pictures he rejected.
+- THEN the lead reads what the seats made, joins all (pictures.json: keys
+  of both sides), settles a private place for the pictures, merges, tells him.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
 marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cn)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5co)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -59,25 +75,24 @@ marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
   the Brokers code still parks Arabic: told to him twice; settle before
   that page is public.
 
-NEXT FOR HIM: the clean website pool, done and checked. To ask with the
-prices: a social piece after its free round; working days promised for a
-website, a logo, search work and films (social decided: 4xa, 4xb).
+TO ASK HIM with the prices: a social piece after its free round; working
+days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
-   join after main: reading 1 681e2b076, 2 9401b2554, 3 75a72dbdf, 4
-   (costing at two takes, running), 5 d5d18fc1e, 6 10465851a, 7 3c1ab383b,
+   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4 1f69193414
+   (its open points: missed-kinds-part4.md, one code unit after main), 5
+   d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
    hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
    real faults a search had passed over: only whole reading counts.
 2. FIXES IN CODE
    - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
-     f7edc1bc8: strategy, plan, scenario, words, judge in social, ads,
-     logo, website, search, on stand-ins only; now merges
-     `w-picture-direction` baa20cdf7 (hold on all generation, no picture
-     without its chain). ONE branch to join, after main.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` 671f903ce can be joined; one
+     085cc15ab: strategy, plan, scenario, words, judge in social, ads,
+     logo, website, search, on stand-ins only; holds picture-direction
+     (no generation at all; no picture without its chain). RESTS.
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676 ACCEPTED; one
      reader by meaning for site pages, films, people being added; word
      lists refuse until it is proved.
    - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
@@ -106,10 +121,21 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 ## Code
 
-- PR 69 red. The candidate (79c33091e and 73dbec632f) is joined here with
-  LEDGER 5cn; push WITHOUT [skip ci], let GitHub run whole, merge when
-  green (4bb). Known red: the "road" test, posts stay "ready" (red-tools-2
-  has it); publish-gate payment by month (hunt-website).
+- PR 69: head bfacb8c8c5 ran whole on GitHub: 29 of 32 green. Mended
+  since: 5cf in the rules list, stale step table (now in regen.sh). LEFT:
+  journeys (2), website-launch.test.ts passes 480 s in both languages: slow,
+  not stuck. red-tools-2 2fcmHqKT2ComYMwMTz shortens it (32 s off by
+  21:06Z); no limit raised, no step dropped. Then push WITHOUT [skip ci],
+  merge when green (4bb).
+- WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
+  w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
+  (hunt-website, last hole of the payment gate open: an unpaid month's
+  post may go out on another month's payment), w-code-backgrounds
+  663b4eb520, w-rule-order 37633fc305, w-live-chat e8bdda9a5, w-no-operator
+  f6d005a07c, w-meaning-check bffb97676, hunt-visuals 76de35682,
+  hunt-service 96be34712, the readers below.
+- LATER UNIT: design families out (docs/briefs/w-families-out.md on
+  w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
@@ -200,7 +226,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5co. A push of notes alone: [skip ci].
+- Next ledger number: 5cp. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
