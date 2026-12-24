@@ -832,15 +832,15 @@
   },
   "social-content/studies": {
    "files": 2531,
-   "bytes": 13002662
+   "bytes": 13002664
   },
   "social-campaigns/studies": {
    "files": 2700,
-   "bytes": 13947126
+   "bytes": 13947218
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11375505
+   "bytes": 11375682
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621008
+   "bytes": 10621185
   },
   "seo-geo/craft": {
    "files": 964,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216668
+   "bytes": 11216845
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10273017
+   "bytes": 10273194
   },
   "website/order-steps": {
    "files": 61,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288643
+   "bytes": 288764
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262862
+   "bytes": 262983
   },
   "seo-geo/rules": {
-   "files": 26,
-   "bytes": 204560
+   "files": 27,
+   "bytes": 211544
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227686
+   "bytes": 227807
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240555
+   "bytes": 240676
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204432
+   "bytes": 204553
   },
   "website/taste": {
    "files": 95,
@@ -12141,9 +12141,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "2bcc648cb35ead2d",
+    "2a2ef75afb339051",
     "rules",
-    6863
+    6984
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -14425,9 +14425,9 @@
     "playbook-3d-routes.md": [
      "Playbook: 3D routes (turntable, jewellery macro...",
      "Verified: 2026-12-10 (Blender 5.3.1, bpy; stand...",
-     "af27909378423ac6",
+     "f8e6f99ce364d18f",
      "craft",
-     6481
+     6658
     ],
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
@@ -17536,9 +17536,9 @@
      "run-an-advocate-programme.md": [
       "Playbook: run an advocate programme",
       "The same people thank, answer other customers,...",
-      "f6a7b2ed6275a476",
+      "b943d7b7223c12f5",
       "studies",
-      5064
+      5156
      ],
      "run-dm-funnels-and-shop-questions.md": [
       "Playbook: DM funnels, keyword triggers and shop...",
@@ -43361,9 +43361,9 @@
       "creator-trend-partnership.md": [
        "Playbook: partner with a creator on a trend",
        "Advice only: not a service we sell until talent...",
-       "9dbdb27789d5f4a6",
+       "4769a2c068f006f6",
        "studies",
-       4058
+       4060
       ],
       "data-storytelling-and-sheets.md": [
        "Data storytelling and spreadsheet analysis for...",

@@ -47,8 +47,8 @@ Ingest journal: 403 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10639 KB) are common to every service and copied into this one;
-1470 (6936 KB) are shared with some services; 330 (1585 KB) are this service's
+1796 sources (10646 KB) are common to every service and copied into this one;
+1469 (6929 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -58,7 +58,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 43 rule and order-step files
+The door: every call of the service carries 44 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 212 cards of 133 owner rules (20270 characters) bind this service;
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 333 KB | 85246 |
-| review | 246 KB | 63018 |
-| plan | 206 KB | 52612 |
-| study | 497 KB | 127232 |
-| all | 201 KB | 51486 |
+| make | 340 KB | 86971 |
+| review | 253 KB | 64743 |
+| plan | 212 KB | 54337 |
+| study | 504 KB | 128957 |
+| all | 208 KB | 53211 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 375684 | 93921 |
+| stable door prefix (cached) | 382694 | 95674 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
