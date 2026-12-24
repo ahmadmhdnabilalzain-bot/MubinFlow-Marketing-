@@ -48,9 +48,11 @@ has not agreed.
    the far crowd.
 7. **Render layers:** hero, mid, far as separate EXR sequences with
    depth.
-8. **FFmpeg finish.** Proof: overlay far, mid, hero in order:
-   `ffmpeg -i far.mp4 -i mid.mp4 -i hero.mp4 -filter_complex
-   "[0][1]overlay[a];[a][2]overlay" proof.mp4` (run here); final
+8. **FFmpeg finish.** Proof: mid and hero carry alpha (ProRes 4444):
+   `ffmpeg -i far.mp4 -i mid.mov -i hero.mov -filter_complex
+   "[0][1]overlay[a];[a][2]overlay" -pix_fmt yuv420p proof.mp4` (run
+   2026-12-24 on three test layers, ffmpeg 6.1.1: exit 0, and all three
+   layers showed in the first frame); final
    comp from EXR as in
    [three-d-compositor-handoffs.md](../../three-d-compositor-handoffs.md);
    encode as in

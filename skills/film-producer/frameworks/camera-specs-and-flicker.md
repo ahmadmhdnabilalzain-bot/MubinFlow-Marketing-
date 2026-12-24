@@ -36,7 +36,9 @@ Common: shutter 5.0 to 356 degrees (ALEXA 35 and Xtreme also 1 s to
 - **ALEXA 35 Xtreme**: same sensor; 0.75 to 660 fps; operating -20 to
   +45 C, but -20 to +40 C above 120 fps, or above 90 fps in 4.6K and
   3.3K modes; adds ARRICORE; pre-record up to 5 min (licence).
-- **ALEXA Mini LF**: LF 4448 x 3096; 0.75 to 90 fps; operating -20 to
+- **ALEXA Mini LF**: LF 4448 x 3096; sensor 0.75 to 90 fps, and 100 fps in the
+  2.8K S35 16:9 format alone (both on the maker's page, read 2026-12-24);
+  operating -20 to
   +45 C; ARRIRAW, ProRes 4444 XQ, 4444, 422 HQ; no pre-record.
 - **Media** (both ALEXA 35 bodies): Codex Compact Drive 1 TB
   (CA08-1024), 2 TB (CB16-2048), Compact Drive Express 1 TB
