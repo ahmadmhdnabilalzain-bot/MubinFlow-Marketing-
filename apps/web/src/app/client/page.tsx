@@ -91,7 +91,7 @@ export default async function ClientHome() {
     stages[now.stage] = ps(now.code === "payment-failed"
       ? "payment-failed" : "awaiting-payment");
   }
-  const order = latest && now ? { tier: service, stage: now.stage,
+  const order = latest && now ? { stage: now.stage,
   job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: range(locale, latest.period.start, latest.period.end) } : null;

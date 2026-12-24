@@ -270,6 +270,25 @@ describe("the home's surfaces and motion", () => {
       expect(await style(".home-frame > .home-glass", "corner-shape"))
         .toBe("superellipse(1)"); // how "round" computes
     });
+  it("says on a phone's first view, under the picture, what waits",
+    async () => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await home();
+      const box = (sel: string) => page.locator(sel).first()
+        .evaluate((el: Element) => {
+          const r = el.getBoundingClientRect();
+          return { top: r.top, bottom: r.bottom };
+        });
+      const lead = await box("[data-testid=home-lead]");
+      const status = await box("[data-testid=home-status]");
+      expect(status.top).toBeGreaterThanOrEqual(lead.bottom);
+      expect(status.top).toBeLessThan((await box("h1")).top);
+      // the heading of what waits is above the bottom bar
+      expect((await box("[data-testid=home-status] h2")).bottom)
+        .toBeLessThan(844 - 60);
+      await page.setViewportSize({ width: 1440, height: 900 });
+    });
+
   it.each([[1440, 900], [1280, 800]])(
     "stands the header on the page's edges, captions on one line, the "
       + "column on the picture (%i)", async (width, height) => {
@@ -295,9 +314,13 @@ describe("the home's surfaces and motion", () => {
         expect(c.lines, JSON.stringify(captions)).toBe(1);
         expect(c.over, JSON.stringify(captions)).toBeLessThanOrEqual(0);
       }
-      const side = await box("[data-testid=home-status]");
-      const picture = await box("[data-testid=home-lead] a");
-      expect(Math.abs(side.bottom - picture.bottom)).toBeLessThan(3);
+      // what waits follows the steps, 40 px under them
+      const edge = (sel: string, side: "top" | "bottom") => page.locator(sel)
+        .first().evaluate((el: Element, k: "top" | "bottom") =>
+          el.getBoundingClientRect()[k], side);
+      expect(Math.abs(await edge("[data-testid=home-status]", "top")
+        - await edge("[data-testid=home-hero]", "bottom") - 40))
+        .toBeLessThan(2);
       // a long action wraps inside its column
       const right = (sel: string) => page.locator(sel).first()
         .evaluate((el: Element) => el.getBoundingClientRect().right);

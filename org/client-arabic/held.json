@@ -209,6 +209,12 @@
    ],
    "kind-post-one": [
     "1 post"
+   ],
+   "reach-title": [
+    "People reached, {from} to {to}"
+   ],
+   "figure-title": [
+    "{name}, {from} to {to}"
    ]
   },
   "signup-change": {

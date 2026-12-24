@@ -113,16 +113,17 @@ a.home-frame:hover img { transform: scale(1.02); }
     max-width: calc(2 * var(--home-half)); padding-inline: 0; }
   .home-top { display: grid; gap: 1.25rem 2.5rem;
     grid-template-columns: minmax(0, 1fr) 22rem; }
-  /* spread on the picture's height: the last line ends with it (the
-     margin is the caption under the picture) */
-  .home-side { grid-column: 2; grid-row: 1; justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 1.625rem; }
+  /* what waits follows the steps, 40 px under them */
+  .home-side { grid-column: 2; grid-row: 1; gap: 2.5rem; }
   .home-under { grid-column: 1; grid-row: 2; }
   /* the reach runs to the row's bottom edge */
   .home-beside { grid-column: 2; grid-row: 2; display: flex; }
   .home-beside > a { display: flex; flex: 1; flex-direction: column; }
   .home-beside svg { flex: 1 1 4rem; height: auto; min-height: 4rem; }
+}
+/* on a phone what waits stands right under the leading picture */
+@media (max-width: 1023px) {
+  .home-side > [data-testid="home-status"] { order: -1; }
 }
 .home-bone { display: block; width: 100%; min-width: 0;
   border-radius: 14px; background: var(--app-sunken); }

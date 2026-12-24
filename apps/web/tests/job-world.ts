@@ -82,7 +82,7 @@ export const TEST_PRICE = "2500.00";
  * `brief: false` the brief is unconfirmed; with `price: false` no price
  * is set (LEDGER 4re, 4qq). */
 export async function jobWorld(o: { brief?: boolean;
-  price?: boolean; business?: string } = {}) {
+  price?: boolean; business?: string; owner?: string } = {}) {
   process.env["MARKETING_SIGNUP_DEMO_TIERS"] = "1";
   const folder = mkdtempSync(path.join(tmpdir(), "web-delivery-"));
   mkdirSync(folder, { recursive: true });
@@ -98,7 +98,7 @@ export async function jobWorld(o: { brief?: boolean;
   delete (globalThis as { __signup?: unknown }).__signup;
   writeFileSync(path.join(folder, "decisions.json"), JSON.stringify({
     client: CLIENT, people: {
-      owner: person("u-owner-9", "Noor Owner", "client-owner"),
+      owner: person("u-owner-9", o.owner ?? "Noor Owner", "client-owner"),
       member: person("u-member-3", "Sami Member", "client-member") } }));
   process.env["MARKETING_RUN_FOLDER"] = folder;
   const kit = await hostKit();

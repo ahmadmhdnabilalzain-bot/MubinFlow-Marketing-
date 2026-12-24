@@ -106,7 +106,7 @@ export function monthOfWorks(lang: "en" | "ar", works: Work[]): string {
 export type Trend = { measure: string;
   /** The same standing the figures below show for this measure. */
   actual: number;
-  series: { actual: number | null }[] };
+  series: { day: string; actual: number | null }[] };
 
 /** The first figure of the last 30 days that has two days to join. */
 export async function homeTrend(seat: Seat, client: string):

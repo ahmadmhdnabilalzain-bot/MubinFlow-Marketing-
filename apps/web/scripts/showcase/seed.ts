@@ -31,7 +31,7 @@ const WORLD: World = { business: "Sample Client", month: [
   { art: "two", kind: "post", platform: "facebook", day: 9,
     time: "12:00" },
   { art: "reel", kind: "reel", platform: "instagram", day: 12,
-    time: "20:00", waits: true },
+    time: "20:00" },
   { art: "three", kind: "post", platform: "instagram", day: 16,
     time: "18:00", waits: true },
 ] };
@@ -109,7 +109,10 @@ async function social(folder: string, w: World, start: number) {
       shownAt: at, stage: "final", reminded: false, revised: 0,
       ...(x.waits ? {} : { approvedBy: "client", approvedAt: at }) };
   }));
-  await fileRecords(path.join(folder, "service")).put("social-order",
+  const records = fileRecords(path.join(folder, "service"));
+  // the month is paid for: what the client approved shows clean
+  await records.put("social-facts", `${CLIENT}/social`, { paid: true });
+  await records.put("social-order",
     `${CLIENT}/social`, { step: "review", since: at, pieces: rows });
 }
 
@@ -138,7 +141,7 @@ async function figures(g: Ground) {
 }
 
 const w = WORLD;
-const g = await jobWorld({ business: w.business });
+const g = await jobWorld({ business: w.business, owner: "Noor Saeed" });
 const folder = process.env["MARKETING_RUN_FOLDER"] as string;
 const now = new Date();
 const start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0);

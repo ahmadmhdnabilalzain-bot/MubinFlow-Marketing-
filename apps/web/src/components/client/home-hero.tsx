@@ -4,7 +4,7 @@ import { Button } from "../app";
 import { cn } from "../../lib/cn";
 
 const STAGES = ["received", "in-progress", "delivered", "closed"] as const;
-export type HeroOrder = { tier: string; period: string; stage: string;
+export type HeroOrder = { period: string; stage: string;
   job: string | null;
   /** The step the client must take now, with its own action. */
   action?: { href: string; label: string } | null };
@@ -18,7 +18,7 @@ export type HeroWords = { hello: string; title: string; lead: string;
 export function HomeHero({ w, order, heading = null }: { w: HeroWords;
   order: HeroOrder | null; heading?: React.ReactNode }) {
   const at = order ? STAGES.indexOf(order.stage as never) : -1;
-  return <section data-testid="home-hero" className="flex flex-col gap-4">
+  return <section data-testid="home-hero" className="flex flex-col gap-6">
     <div className="min-w-0">
       <p className="m-0 text-[1rem] text-app-text-3">{w.hello}</p>
       <h1 className={"m-0 mt-1 text-[2.25rem] font-semibold "
@@ -26,9 +26,9 @@ export function HomeHero({ w, order, heading = null }: { w: HeroWords;
     </div>
     {order ? <div>
       <h2 className="sr-only">{w.orderTitle}</h2>
-      <p className={"m-0 flex flex-wrap items-center gap-x-3 "
+      <p className={"m-0 flex items-center justify-between gap-3 "
         + "text-[0.9375rem] text-app-text-2"} dir="auto">
-        <span>{order.tier}<bdi className="block">{order.period}</bdi></span>
+        <bdi className="whitespace-nowrap">{order.period}</bdi>
         {order.action || order.job ? <Link className={"app-focus "
           + "inline-flex min-h-11 items-center gap-1 font-medium "
           + "text-app-ink underline underline-offset-4"}
