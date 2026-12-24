@@ -9,7 +9,7 @@ skills/managing-director/checklists/monthly-review-checks.md	26	077295203d59	-	0
 skills/managing-director/checklists/msa-review.md	74	0b2470a60264	-	0	Check an MSA or SOW item by item before signing.
 skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7c	77b31fc81989	1	Check a plan fits the business and field work is right.
 skills/managing-director/checklists/proposal-checks.md	78	2ddd9496025d	1dd74ca225f1	2	Block a proposal unless economics, scope, terms and claims pass.
-skills/managing-director/checklists/proposal-pre-release.md	90	cd552ce92d8e	19a55d5584e9	2	Run last checks on rows, quotes and dropped items before sending.
+skills/managing-director/checklists/proposal-pre-release.md	91	19a55d5584e9	6f42953e3b95	3	Run last checks on rows, quotes and dropped items before sending.
 skills/managing-director/checklists/sign-off-checks.md	60	8ca968266da3	-	0	Check budget, procedure, ops review and contract drafts before signing.
 skills/managing-director/checklists/signoff-recommendation.md	89	77621e529549	-	0	Sign off an agency recommendation or win plan on evidence.
 skills/managing-director/checklists/strategy-approval-checks.md	88	b402a1e39168	-	0	Test a strategy against stock, arithmetic, economics and risk.
@@ -66,7 +66,7 @@ skills/managing-director/library/g12/uae-agency-tax.md	103	eb7d7b81a624	0823876e
 skills/managing-director/library/g12/valuation-and-exit.md	76	73f1512a04c5	-	0	Judge agency value and prepare for a sale.
 skills/managing-director/library/l5/agency-brand.md	90	813309b8a935	12da63907965	2	Build the agency's own site, cases and authority honestly.
 skills/managing-director/library/l5/annual-plan.md	82	a44be346e008	0829e563eb7e	2	Turn the year's strategy into numbers, gates and rhythm.
-skills/managing-director/library/l5/culture.md	102	465f2fafb010	759def7fe10b	2	Set behaviours, review habits and internal communication rules.
+skills/managing-director/library/l5/culture.md	101	759def7fe10b	1efd029aa16d	3	Set behaviours, review habits and internal communication rules.
 skills/managing-director/library/l5/index.md	16	2e370572fbd9	-	0	List the strategy, people and culture library files.
 skills/managing-director/library/l5/l5-example-scenarios.md	46	7f889c78295c	6b3af585460d	3	Show a cash stress test and its agreed actions.
 skills/managing-director/library/l5/pay-and-incentives.md	91	af62d3e6e0ce	f7953954d15e	1	Design salary bands, bonus pools and reviews.
@@ -96,14 +96,14 @@ skills/managing-director/playbooks/positioning-and-catalogue.md	96	1e8620bec5b4	
 skills/managing-director/playbooks/pricing-and-packaging.md	210	989d984ce3aa	952cc203b500	9	Present packages at told prices and hold the rest.
 skills/managing-director/playbooks/process-and-tooling.md	105	29c08039c3bd	a4c98fdcea33	1	Fix a slow workflow and adopt tools carefully.
 skills/managing-director/playbooks/resources-and-capacity.md	75	9a5b28a2eb84	6699c58ba1a2	1	Find the capacity limit and choose the cheapest fix.
-skills/managing-director/playbooks/rooms-and-representation.md	117	4d64fd2a8db9	95bca8f85dd9	8	Prepare a client's team for a room in writing.
+skills/managing-director/playbooks/rooms-and-representation.md	106	95bca8f85dd9	a4d3a849ead6	10	Prepare a client's team for a room in writing.
 skills/managing-director/playbooks/strategy-approval.md	111	40d179df2721	-	0	Run gates and approve a major client strategy.
 skills/managing-director/playbooks/tender-response.md	143	e1623b1d93f4	c6da5ce5f5c0	7	Read tender rules, price once and answer in writing.
 skills/managing-director/playbooks/win-new-business.md	108	2a33f8134958	-	5	Qualify, intake, propose and close a new enquiry.
 skills/managing-director/sources.md	1278	d0a5d1d4382f	-	0	Look up the source behind any cited identifier.
 skills/managing-director/templates/agency-scorecard.md	83	0d2c2953a620	-	0	Fill the monthly agency scorecard artifact.
 skills/managing-director/templates/proposal-draft.md	56	2217ba1779ed	07714607d17c	1	Write a scope-only proposal draft without money.
-skills/managing-director/templates/proposal.md	119	20d07730a24f	b39034389adb	2	Write the costed proposal the client signs.
+skills/managing-director/templates/proposal.md	118	b39034389adb	2eb128d97c41	3	Write the costed proposal the client signs.
 skills/managing-director/tools.md	69	8f33e493e0f2	ad0543cad382	1	Set up finance, time, pipeline and dashboard tools.
 skills/managing-director/uae.md	125	1287180c6b69	0ceaa71f72b6	1	Check UAE licence, tax, payment and registration facts.
 skills/marketing-analyst/SKILL.md	249	89ce2dfd3265	-	0	Own measurement, dashboards and monthly client reports.

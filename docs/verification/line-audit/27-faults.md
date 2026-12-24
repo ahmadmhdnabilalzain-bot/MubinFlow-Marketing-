@@ -171,3 +171,14 @@
   order. Why: 4qy: no change orders.
 - skills/graphic-designer/SKILL.md line 15. Said: title and Role heading run
   into one line. Now: two headings. Why: broken headings.
+
+## Final sweep, part two
+
+- skills/graphic-designer/frameworks/print-review.md line 23. Said: 240 only
+  for thin paper. Now: 240 also for unknown paper. Why: RULINGS ink limit.
+- skills/graphic-designer/frameworks/visual-language.md line 88. Said: a person
+  outside is shown it. Now: a fresh model reader. Why: no step waits for a
+  person.
+- skills/graphic-designer/library/d13/print-inks-and-pdfx.md line 57. Said: 240
+  on normal paper. Now: 300 coated, 280 uncoated, 240 unknown. Why: RULINGS ink
+  limit.

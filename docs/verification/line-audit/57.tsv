@@ -24,7 +24,7 @@ evals/video-editing/questions-review-tools.md	46	4ef8479b7d61	-	0	Tests pace rev
 evals/video-editing/questions.md	254	d4070dfab5dc	3cd011371f3b	2	Tests core loudness, Arabic title and ingest facts.
 evals/video-editing/rubric-2.md	131	d7cb01407bb0	-	0	Scores cut sign-off, colour shift and archive handling.
 evals/video-editing/rubric-4k.md	14	6a1257f8bca9	-	0	Scores refusing 4K renders even when asked in writing.
-evals/video-editing/rubric.md	180	1aafd34c03cc	-	0	Scores take choice, loudness, claims and flawed audio judgement.
+evals/video-editing/rubric.md	180	2e636e1bd58e	-	0	Scores take choice, loudness, claims and flawed audio judgement.
 evals/video-editing/scenarios-2.md	38	6c7b4e9204c6	-	0	Sets results grading, reframing and missing-input report tasks.
 evals/video-editing/scenarios-3.md	50	982be72cbfa9	-	0	Sets ducking, shot matching, hand-over and title timing tasks.
 evals/video-editing/scenarios-4.md	46	1e0e66c43194	-	0	Sets cut scoring, mono collapse and missing-input scoring tasks.
@@ -38,8 +38,8 @@ evals/video-production/questions-capture.md	120	c704d3e06745	-	0	Tests exposure,
 evals/video-production/questions-craft.md	173	bbda1eb82f27	-	0	Tests frame rates, trends, plan gate and framing.
 evals/video-production/questions-performance.md	94	77a5d7a280a7	-	0	Tests creative batches, fatigue and creator ad authorisation.
 evals/video-production/questions.md	209	00e0de3c6366	-	0	Tests music rights, AI disclosure, permits and consent.
-evals/video-production/rubric-u10.md	14	22978b213bb3	-	0	Scores advising per platform despite pooled totals.
-evals/video-production/rubric.md	273	dd04d4002120	b5d0e2918afe	1	Scores production plans, refusals and honest cut judgement.
+evals/video-production/rubric-u10.md	14	bd9c491e2bec	-	0	Scores advising per platform despite pooled totals.
+evals/video-production/rubric.md	273	0c3e3a434fbb	73377c23f802	3	Scores production plans, refusals and honest cut judgement.
 evals/video-production/scenarios-u10.md	8	e50f5de290c4	-	0	Sets one split-platform length question for planning.
 evals/video-production/scenarios.md	162	4d0a065f01e9	-	0	Sets twenty production scenarios, refusals included, for fictional clients.
 evals/web-developer/a11-questions.md	66	48132d3deff5	-	0	Tests platform limits, compression formats and width rules.

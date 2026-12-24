@@ -222,3 +222,8 @@ One line a fault: file, line after mending, said, now, why.
 - skills/project-manager/templates/service-plan.md line 24. Said: languages
   limited to ar, en or both. Now: the languages the client chose. Why: 5bf,
   4rk.
+
+## Final sweep, part two
+
+- skills/project-manager/playbooks/supplier-booking.md line 7. Said: books a
+  voice artist. Now: removed. Why: no voice actor is hired.

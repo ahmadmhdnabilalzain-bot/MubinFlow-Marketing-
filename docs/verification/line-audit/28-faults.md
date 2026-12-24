@@ -159,3 +159,9 @@
   Commemoration Day date was unconfirmed; uae-market holds it (30 November).
 - skills/graphic-designer/sources.md: kept S37 (US copyright) and S51
   (Firefly), cited nowhere once those lines were mended. Entries removed.
+
+## Final sweep, part two
+
+- skills/gulf-reader/playbooks/read-a-business-website.md line 164. Said:
+  dialect only if asked; voice unstated. Now: written only, no generated
+  Emirati voice. Why: RULINGS Emirati dialect.
