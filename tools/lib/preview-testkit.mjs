@@ -45,7 +45,7 @@ export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
       const { task } = q;
       calls.tasks.push(task);
       return { text: prompts[Math.min(calls.ask++, prompts.length - 1)],
-        costUsd: 0.05 };
+        costUsd: 0.05, callId: `writer-${calls.ask}` };
     },
     image: async (a) => {
       calls.image += 1;

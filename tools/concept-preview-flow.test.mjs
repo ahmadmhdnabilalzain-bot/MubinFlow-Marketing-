@@ -71,7 +71,8 @@ function fakes(ids, table = {}) {
     seen.ask += 1;
     const hex = /Palette hex values to name: (.*)/.exec(task)[1];
     return { text: `A 16:9 desktop shot, header and hero, with `
-      + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05 };
+      + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05,
+      callId: `writer-${seen.ask}` };
   }, image: async () => {
     seen.image += 1;
     return { png: PNG, costUsd: 0.07 };
@@ -294,11 +295,12 @@ test('am-34: RECORDED and the record count every usage line of the '
   };
   const pv = await realMake(f, { ...k, ask });
   assert.equal(pv.code, 0, pv.out);
-  assert.match(pv.out, /RECORDED concept-preview .*\(USD 2\.2000\)/);
+  // ten prompt calls: each of five concepts is written and read again
+  assert.match(pv.out, /RECORDED concept-preview .*\(USD 4\.4000\)/);
   const rec = read(f.w.file).records.findLast((r) => r.artifact
     === 'concept-preview');
-  assert.equal(rec.costUsd, 2.2);
-  assert.equal(read(rec.files[0]).body.costUsd, 2.2);
+  assert.equal(rec.costUsd, 4.4);
+  assert.equal(read(rec.files[0]).body.costUsd, 4.4);
 });
 
 /** Runs `fn` with MF_JUDGING_HOLD_FILE a held file; `allow` the order. */
