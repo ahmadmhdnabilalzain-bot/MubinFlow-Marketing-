@@ -209,9 +209,8 @@ allowed only when the browser shapes it (joined, right to left) and the
 same words stand as real text on the page; body text is never drawn.
 Arabic labels are HTML over the canvas, or a
 canvas texture drawn with the browser's text engine (which shapes and
-joins letters), or an MSDF atlas generated from a font that contains
-the shaped forms; troika-three-text: check its Arabic output by eye before use.
-[judgment] Mirror a horizontal
+joins letters). The browser shapes neither an MSDF atlas nor
+troika-three-text: do not use them for Arabic. [judgment] Mirror a horizontal
 wipe in RTL: reveal from the right edge by flipping the sign of the
 progress direction, driven by `document.dir`.
 
