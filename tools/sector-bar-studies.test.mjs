@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { storeOf } from './lib/sector-bar-studies.mjs';
+import { storeOf, withoutHousekeeping }
+  from './lib/sector-bar-studies.mjs';
 
 const FORMS = [
   ['- Store: kept monet-100', 'monet-100'],
@@ -36,4 +37,25 @@ test('every filed study of a reference names its store folder', () => {
     .filter((r) => !storeOf(fs.readFileSync(path.join(root, r.study),
       'utf8'))).map((r) => r.study);
   assert.deepEqual(bare, []);
+});
+
+const STUDY = ['# A', '', '## 5. Light', '', '- panes: 3 of 4 sheets',
+  '', '## Second look', '', 'Sheets: desktop 7 of 7. The menu stays.', '',
+  '| Walk | Sheets opened |', '|---|---|', '| Desktop | 23 |', '',
+  '| Point | Now |', '|---|---|', '| 9 | the phone sheet stays |', '',
+  '- return visit, phone: 14 of 14 sheets.',
+  '- the sheet of glass tilts.', '',
+  '## Where this stands', '', '- Unseen: sound, because muted.', ''
+].join('\n');
+
+test('only the bare sheet counts are left out of a study', () => {
+  const got = withoutHousekeeping(STUDY);
+  for (const gone of ['| Desktop | 23 |', '14 of 14 sheets']) {
+    assert.ok(!got.includes(gone), gone);
+  }
+  for (const kept of ['panes: 3 of 4 sheets', 'The menu stays',
+    'the phone sheet stays', 'glass tilts', 'Unseen: sound',
+    '## Second look']) {
+    assert.ok(got.includes(kept), kept);
+  }
 });

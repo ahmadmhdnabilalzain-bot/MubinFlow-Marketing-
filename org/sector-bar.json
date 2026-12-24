@@ -13,7 +13,7 @@
     {
      "name": "Lando Norris",
      "url": "https://landonorris.com/",
-     "studied": null,
+     "studied": "2026-12-24",
      "madeBy": [
       "Built by OFF+BRAND — Awwwards Site of the Year"
      ],
@@ -21,7 +21,8 @@
       "Combines high-speed scroll choreography with a photorealistic 3D",
       "helmet showcase, post-processing shaders, and spatial transitions",
       "across 15+ screens."
-     ]
+     ],
+     "study": "skills/taste/library/websites/landonorris.md"
     },
     {
      "name": "Messenger by Abeto",
@@ -605,14 +606,16 @@
     {
      "name": "Umami Land",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-24",
      "madeBy": [
       "Built by Media.Monks — Awwwards Site of the Month"
      ],
      "ownerSees": [
       "A vibrant, playable 3D WebGL culinary theme park packed with",
       "custom toon shaders, mini-games, and spatial sound."
-     ]
+     ],
+     "study": "skills/taste/library/websites/umami-land.md",
+     "studiedFrom": "public films only"
     },
     {
      "name": "GOOD Meat",
