@@ -10,7 +10,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 463
+- reachable: 475
 - works: 7
 - cannot-reach: 7
 
@@ -104,6 +104,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - performance-dashboard sign-off: verdict
   signoff_decide: reachable
+- performance-report sign-off: read-docs
+  artifact_read: reachable
+- performance-report sign-off: verdict
+  signoff_decide: reachable
 - client-report sign-off: read-docs
   artifact_read: reachable
 - client-report sign-off: verdict
@@ -124,9 +128,17 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - trend-watch sign-off: verdict
   signoff_decide: reachable
+- social-report sign-off: read-docs
+  artifact_read: reachable
+- social-report sign-off: verdict
+  signoff_decide: reachable
 - community-rules sign-off: read-docs
   artifact_read: reachable
 - community-rules sign-off: verdict
+  signoff_decide: reachable
+- engagement-log sign-off: read-docs
+  artifact_read: reachable
+- engagement-log sign-off: verdict
   signoff_decide: reachable
 - website-brief start: read-docs
   artifact_read: reachable
@@ -136,6 +148,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - website-motion-choice start: write-doc
   artifact_submit: reachable
+- proposal sign-off: read-docs
+  artifact_read: reachable
+- proposal sign-off: verdict
+  signoff_decide: reachable
+- proposal-draft sign-off: read-docs
+  artifact_read: reachable
+- proposal-draft sign-off: verdict
+  signoff_decide: reachable
 - account-plan start: read-docs
   artifact_read: reachable
 - account-plan start: write-doc
@@ -143,6 +163,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - service-plan sign-off: read-docs
   artifact_read: reachable
 - service-plan sign-off: verdict
+  signoff_decide: reachable
+- service-update sign-off: read-docs
+  artifact_read: reachable
+- service-update sign-off: verdict
   signoff_decide: reachable
 
 ## arabic-editor

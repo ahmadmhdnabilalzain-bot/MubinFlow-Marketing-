@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249878
+   "bytes": 11249953
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -30307,7 +30307,7 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "d294d85a5490dc81",
+      "112d63769f2b0ba9",
       "craft",
       9976
      ],
@@ -37387,9 +37387,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "59881012c62b3fb6",
+      "770d026ef007d51e",
       "craft",
-      2518
+      2593
      ]
     },
     "tools.md": [
