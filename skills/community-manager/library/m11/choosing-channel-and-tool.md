@@ -29,8 +29,9 @@ script from "Run it".
   one questions that start on a post; does not fit an order or a health
   matter that needs a record (use ticketing, see
   [ticketing and routing](../j5/ticketing-routing.md)).
-- WhatsApp Business: fits one to one service in Arabic and English
-  where customers already write; does not fit broadcast without opt-in
+- WhatsApp Business (the client answers it, not us): fits one to one
+  service in Arabic and English where customers already write; does not fit
+  broadcast without opt-in
   (see [set-up](../j5/whatsapp-business-setup.md) and
   [WhatsApp policy](../../frameworks/whatsapp-economics-and-policy.md)).
 - Telegram channel or group: fits news and a large active chat; does

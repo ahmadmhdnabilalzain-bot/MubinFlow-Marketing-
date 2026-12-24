@@ -34,9 +34,9 @@ contacts and phone numbers, last quarter's `engagement-log`.
 5. Write moderation rules and keyword lists in Arabic, English and
    transliterated forms; set the platform filters; give the review
    date. Done when filters are on and each rule has a number.
-6. Write escalation levels with a named person, a phone route and a
-   deadline each; call the number once. Done when a scripted test message
-   was answered.
+6. Write escalation levels with a named person, an alert route (app and
+   e-mail) and a deadline each; send one test alert. Done when it was
+   answered.
 7. Write the machine boundaries: each reply class it may send alone with
    limits, owner and end date; what it never does; how an automated
    reply says a person follows; who may stop it and how that is logged.
@@ -44,7 +44,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
 7a. Cover. Which hours count: count the hours of the contact list (who
    can be reached to decide a case), not the reception's or another
    team's, against 168 (`node scripts/rates.mjs cover`). A regulated
-   or fraud event never waits for a duty start: phone alert to the
+   or fraud event never waits for a duty start: app alert and e-mail to the
    named person inside 15 minutes, a holding line in the window, the
    case to the next duty start. For a part-time budget design the
    staffed band, an on-call route and a weekend check, and write one
@@ -93,7 +93,7 @@ C (client decides); method and a ten-comment table in
 
 Did the hour count use the contact list, not another team's hours? Is
 the off-hours figure a whole number of events? Does a regulated or fraud
-event have a phone route inside 15 minutes at any hour? Is the gap
+event have an alert route inside 15 minutes at any hour? Is the gap
 stated in hours, and the headline one figure? Is nothing in the rules
 promising cover that has not been priced?
 

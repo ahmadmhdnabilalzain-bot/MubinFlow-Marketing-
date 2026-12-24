@@ -390,3 +390,158 @@ joined across line breaks and cut short where long.
   client runs its own number. Said: "- Rule: block after the Account Manager's
   yes (checklist), save the" Now: "- Rule: block only after the client's yes
   (checklist), save the"
+
+## skills/community-manager/library/m11/choosing-channel-and-tool.md
+
+- skills/community-manager/library/m11/choosing-channel-and-tool.md line 32: we
+  do not answer WhatsApp chats. Said: "- WhatsApp Business: fits one to one
+  service in Arabic and English where customers already write;" Now: "-
+  WhatsApp Business (the client answers it, not us): fits one to one service in
+  Arabic and English where customers already write;"
+
+## skills/community-manager/library/m11/comment-section-tactics.md
+
+- skills/community-manager/library/m11/comment-section-tactics.md line 44: the
+  agency has no desk or person. Said: "a price or a sensitive subject gets a
+  person at the desk for the first hour and a named escalation contact." Now:
+  "a price or a sensitive subject is watched through the first hour, with the
+  client's named person as the escalation contact."
+
+## skills/community-manager/library/m11/playbook-run-a-member-content-month.md
+
+- skills/community-manager/library/m11/playbook-run-a-member-content-month.md
+  line 7: no person of ours releases. Said: "Manager signs off. Posting waits
+  for a person's release." Now: "Manager signs off. Posting waits for the
+  client's release."
+- skills/community-manager/library/m11/playbook-run-a-member-content-month.md
+  line 52: creators are not sold yet. Said: "creator content; it costs money
+  and needs the owner, and it does not build a space." Now: "creator content;
+  it is not sold until talent is registered, and it does not build a space."
+
+## skills/community-manager/playbooks/answer-questions.md
+
+- skills/community-manager/playbooks/answer-questions.md line 45: an agent
+  cannot offer a call. Said: "English line, offer a call, mark for the
+  automated check." Now: "English line, give the client's phone number, mark
+  for the automated check."
+
+## skills/community-manager/playbooks/handle-complaints.md
+
+- skills/community-manager/playbooks/handle-complaints.md line 60: nobody of
+  ours calls. Said: "- The same person complains twice in a week: level 2 and a
+  call." Now: "- The same person complains twice in a week: level 2, handed to
+  the client contact."
+- skills/community-manager/playbooks/handle-complaints.md line 123: nobody of
+  ours calls. Said: "- A repeat complainant: level 2 and a call. Not a fifth
+  reply." Now: "- A repeat complainant: level 2 to the client contact. Not a
+  fifth reply."
+
+## skills/community-manager/playbooks/pass-a-matter-up.md
+
+- skills/community-manager/playbooks/pass-a-matter-up.md line 38: the urgent
+  route of the settled rule was missing. Said: "6. Wait for an acknowledgement
+  inside the clock: 2 hours at level 2, 30 minutes at level 3, 15 at level 4.
+  If none, go to the next named person and..." Now: "6. Wait for an
+  acknowledgement inside the clock: 2 hours at level 2, 30 minutes at level 3,
+  15 at level 4. At levels 3 and 4 the client's named per..."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 50: urgent
+  matters are never phoned. Said: "at level 3 and 4, the phone." Now: "at level
+  3 and 4, the app alert and e-mail, never a phone call."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 55: urgent
+  matters are never phoned. Said: "the official UAE source; the number is never
+  typed from memory), and call the Account Manager while you send it." Now:
+  "the official UAE source; the number is never typed from memory), and alert
+  the Account Manager while you send it."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 61: nobody of
+  ours calls. Said: "the client contact calls." Now: "the client contact
+  follows up."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 99: nobody
+  phones. Said: "- Phoning without sending the five lines: nothing to refer
+  to." Now: "- An alert that does not carry the five lines: nothing to refer
+  to."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 107: nobody
+  phones. Said: "then the phone. Not the client contact first." Now: "then the
+  urgent alert. Not the client contact first."
+- skills/community-manager/playbooks/pass-a-matter-up.md line 111: nobody
+  phones. Said: "next duty period. Not a phone call." Now: "next duty period.
+  Not an urgent alert."
+
+## skills/community-manager/playbooks/reply-to-reviews.md
+
+- skills/community-manager/playbooks/reply-to-reviews.md line 102: garbled line
+  that read as acting on the reviewer's account. Said: "3a. A clinic or health
+  review: Strike the reviewer's own account ([clinic review
+  replies](../frameworks/clinic-review-replies.md)). No "your visit"," Now:
+  "3a. A clinic or health review: do not repeat the reviewer's own story
+  ([clinic review replies](../frameworks/clinic-review-replies.md)). No "your
+  v..."
+
+## skills/community-manager/playbooks/run-a-comment-crisis.md
+
+- skills/community-manager/playbooks/run-a-comment-crisis.md line 26: urgent
+  matters are never phoned. Said: "3. Tell the Account Manager and the client
+  contact (levels 3 and 4 by phone). Done when one has said "mine"." Now: "3.
+  Tell the Account Manager and the client contact (levels 3 and 4: app alert
+  and e-mail at once, again every 15 minutes until answered; the next p..."
+
+## skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md
+
+- skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md line
+  9: we do not run WhatsApp flows or have a builder person. Said: "comment or
+  message, or the client asks for a funnel on Instagram, Facebook or WhatsApp.
+  Tools such as ManyChat or a WhatsApp platform run the flow;..." Now: "comment
+  or message, or the client asks for a funnel on Instagram or Facebook (a
+  WhatsApp flow is the client's own). Tools such as ManyChat run the ..."
+- skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md line
+  108: no person of ours tests. Said: "Reply HELP for a person." Layla
+  approves; the CRM and Email Specialist builds it; a person tests four
+  spellings and "stop"." Now: "Reply HELP for a person." Layla approves; the
+  CRM and Email Specialist builds it; a test run checks four spellings and
+  "stop"."
+
+## skills/community-manager/playbooks/source-and-brief-ugc-creators.md
+
+- skills/community-manager/playbooks/source-and-brief-ugc-creators.md line 58:
+  no person of ours signs. Said: "A person on the agency or client side signs;
+  the signature is theirs, and you never promise money or rights." Now: "The
+  client signs; the signature is theirs, and you never promise money or
+  rights."
+
+## skills/community-manager/playbooks/turn-messages-into-leads.md
+
+- skills/community-manager/playbooks/turn-messages-into-leads.md line 29: the
+  funnel playbook and the reply window say 15 minutes, any hour. Said: "5. Hand
+  to the booking route inside 60 minutes in duty hours: phone," Now: "5. Hand
+  to the booking route inside 15 minutes, any hour: phone,"
+- skills/community-manager/playbooks/turn-messages-into-leads.md line 48: the
+  shop's discounts are the client's, not our owner's. Said: "- Price haggling:
+  give the public price and the next step; discounts are the owner's." Now: "-
+  Price haggling: give the public price and the next step; discounts are the
+  client's."
+
+## skills/community-manager/playbooks/warm-up-and-follow-through.md
+
+- skills/community-manager/playbooks/warm-up-and-follow-through.md line 19: no
+  person of ours sends. Said: "Every action is by a person or a drafted line a
+  person sends, one at a time," Now: "Every action is by the client or a
+  drafted line the client sends, one at a time,"
+- skills/community-manager/playbooks/warm-up-and-follow-through.md line 25: no
+  person of ours sends. Said: "At level 1 the agent drafts and a person sends;
+  it never" Now: "At level 1 the agent drafts and the client sends; it never"
+
+## skills/community-manager/playbooks/write-community-rules.md
+
+- skills/community-manager/playbooks/write-community-rules.md line 37: urgent
+  matters are never phoned. Said: "6. Write escalation levels with a named
+  person, a phone route and a deadline each; call the number once. Done when a
+  scripted test message was answ..." Now: "6. Write escalation levels with a
+  named person, an alert route (app and e-mail) and a deadline each; send one
+  test alert. Done when it was answered."
+- skills/community-manager/playbooks/write-community-rules.md line 47: urgent
+  matters are never phoned. Said: "or fraud event never waits for a duty start:
+  phone alert to the named person inside 15 minutes," Now: "or fraud event
+  never waits for a duty start: app alert and e-mail to the named person inside
+  15 minutes,"
+- skills/community-manager/playbooks/write-community-rules.md line 96: urgent
+  matters are never phoned. Said: "event have a phone route inside 15 minutes
+  at any hour?" Now: "event have an alert route inside 15 minutes at any hour?"
