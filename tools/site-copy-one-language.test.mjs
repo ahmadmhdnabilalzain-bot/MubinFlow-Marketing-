@@ -56,3 +56,32 @@ test('5bf: the facts and the brief name the chosen language', async () => {
     .filter((p) => /^(Privacy|Terms)$/.test(p.name)).map((p) => p.purpose)];
   assert.doesNotMatch(JSON.stringify(written), /both languages|Arabic/);
 });
+
+test('5bf: an Arabic-only copy is written in Arabic from the brief',
+  async () => {
+    const ctx = ctxOf(tmp());
+    const tasks = [];
+    const inner = ctx.seat;
+    ctx.seat = async (s) => { tasks.push(s.task); return inner(s); };
+    const gated = [];
+    ctx.pageGate = async (lines) => { gated.push(...lines);
+      return { approved: true, lines }; };
+    const facts = { ...FACTS, languages: ['ar'] };
+    const { document } = await websiteCopy(ORDER, facts, ctx);
+    assert.deepEqual(ctx.calls.filter((c) => /-en\b|gloss-/.test(c)), []);
+    assert.ok(!tasks.some((t) => t.includes('[ENGLISH]')));
+    assert.ok(gated.length > 0, 'the Arabic goes to its second check');
+    assert.deepEqual(gated.filter((l) => l.en && !/^contact|^first/
+      .test(l.id) && l.id.startsWith('arabic-')), []);
+    for (const p of document.body.pages) {
+      assert.deepEqual(Object.keys(p.text), ['ar']);
+      assert.ok(p.gloss);
+    }
+    assert.deepEqual(Object.keys(document.body.languageSwitch), ['ar']);
+    // the stand-in's Arabic speaks to one reader; nothing else is wrong
+    assert.deepEqual(copyDocFaults(facts, document.body)
+      .filter((x) => !/singular address/.test(x)), []);
+    assert.equal(document.envelope.handOff[0].next.includes('in Arabic'),
+      true);
+    valid('website-copy', document);
+  });

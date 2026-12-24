@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
@@ -196,6 +197,7 @@ export async function genFilmPorts(o) {
     frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
+    rate: (f, holds) => measureRate('cinematic', f, holds),
     looksReal: looksRealDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */

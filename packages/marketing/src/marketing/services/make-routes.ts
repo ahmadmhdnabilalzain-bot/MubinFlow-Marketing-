@@ -4,6 +4,7 @@
 // direct picture adapters; film, voice, music and effects as
 // `LEDGER.md` 4bg decides. Operator-only: no client sees a row.
 import type { MarketingMediaKind } from "@payroll/contract";
+import list from "../../../../../org/gen-models.json";
 
 /** One row: what it makes, with which adapter and model, and why. */
 export type MakeRoute = {
@@ -20,7 +21,8 @@ export type MakeRoute = {
 
 const D = "2026-12-07";
 const N = "2026-12-18";
-const PIC = "LEDGER 4pc: every picture is Nano Banana 3";
+const PIC = "LEDGER 4zm: the plan names one of the three picture "
+  + "models and why; layered site pictures stay Nano Banana 3 (4pc)";
 const FILM = "LEDGER 4pa: film is Muse Video 2.0 or Happy Wan";
 
 /** The table as set; the host may give its own in the options. Only
@@ -58,4 +60,20 @@ export function marketingMakeRoute(table: readonly MakeRoute[],
   const of = table.filter((r) => r.kind === kind);
   return of.find((r) => r.need === need)
     ?? of.find((r) => r.need === "any") ?? null;
+}
+
+/** A picture's row with the model its plan names, for the plan's own
+ * reason (4zm), or why not. A layered site picture is lifted apart,
+ * which only Nano Banana 3 does (4pc). */
+export function marketingPictureRoute(row: MakeRoute, model: string,
+  need: string, why: string): MakeRoute | string {
+  const allowed = list.picture.map((m) => m.id);
+  if (!allowed.includes(model)) {
+    return `"${model}" is not an allowed picture model: `
+      + allowed.join(", ");
+  }
+  if (need === "site-imagery" && model !== row.model) {
+    return "a site picture is made in layers, with Nano Banana 3 only";
+  }
+  return { ...row, model, reason: why };
 }

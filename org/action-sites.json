@@ -23,6 +23,7 @@
   ],
   "tools/lib/website-makers.mjs": ["picture-place", "picture-product"],
   "tools/lib/motion-write.mjs": ["motion-script"],
+  "tools/lib/logo-symbol-ports.mjs": ["logo-mark"],
   "tools/lib/website-build-maker.mjs": [
    "page-layout",
    "web-copy",
@@ -76,6 +77,7 @@
   "tools/lib/study-claude.mjs": ["strategy"],
   "tools/lib/asset-3d/photo-model.mjs": ["picture-product"],
   "tools/logo-live-run.mjs": ["logo-mark", "colour-type"],
+  "tools/lib/logo-symbol-ports.mjs": ["logo-mark"],
   "tools/profile-pictures.mjs": ["picture-person", "picture-product"],
   "tools/social-briefing-ask.mjs": ["client-question"],
   "tools/cd-judge.mjs": ["judge:page-layout"],

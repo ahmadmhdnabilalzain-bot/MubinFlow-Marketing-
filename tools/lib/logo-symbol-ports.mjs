@@ -23,9 +23,9 @@ const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const HELD = 'judging is held (4ts): no seat answers';
 
 /** The call under the job's meter. */
-async function metered(job, step, role, fn) {
+async function metered({ job, dir }, step, role, fn) {
   const { withUsage } = await import('./usage.mjs');
-  return withUsage({ actions: ACTIONS, job, step, role,
+  return withUsage({ actions: ACTIONS, job, dir, step, role,
     service: 'logo-and-identity' }, fn);
 }
 
@@ -36,7 +36,7 @@ async function seat({ job, d, dir }, step, role, call) {
   if (dir) roundMeter(dir)('calls');
   if (d.ask) return d.ask(call);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return metered(job, step, role, () => claudeAsk({ ...call,
+  return metered({ job, dir }, step, role, () => claudeAsk({ ...call,
     actions: ACTIONS }));
 }
 
@@ -160,8 +160,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     checklist: files, jobs: paidJobsDir(), references: [], planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
-  const got = await metered(job, 'logo-symbol-picture', 'media-generation',
-    () => m.runFalOp(c, op));
+  const got = await metered({ job, dir }, 'logo-symbol-picture',
+    'media-generation', () => m.runFalOp(c, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   keptThenLetGo(dir, got);

@@ -12,6 +12,7 @@ import path from 'node:path';
 import { plantBrief } from './brief-fixture.mjs';
 import { CONCEPT_GATES } from './gate-rules-concept.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
+import { refuseHosts } from './usage.mjs';
 import { makeDispatch } from './visual-flow-make.mjs';
 import { makeDeps } from '../visual-flow.mjs';
 
@@ -26,12 +27,7 @@ if (mode === 'none') {
     CONCEPT_GATES.findIndex((g) => g.id === 'sector-bar'), 1);
 }
 const PAID = /fal\.run|fal\.ai|higgsfield|elevenlabs|runpod/i;
-const real = globalThis.fetch;
-globalThis.fetch = (url, init) => {
-  const to = String(url?.url ?? url);
-  if (PAID.test(to)) throw new Error(`paid host refused in this proof: ${to}`);
-  return real(url, init);
-};
+refuseHosts(PAID);
 
 /** The order as it stood after the brief, before the concept (the same
  * rows cards-test-kit keeps; not imported: it loads stand-in guides). */

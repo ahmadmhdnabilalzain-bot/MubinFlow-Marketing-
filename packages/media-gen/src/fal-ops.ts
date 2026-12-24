@@ -26,6 +26,13 @@ export function falEndpoint(model: string, fn: string): string | undefined {
     .find((f) => f.fn === fn)?.endpoint;
 }
 
+/** The values fal's schema lists for a field; a missing list throws. */
+export function falChoices(endpoint: string, field: string): string[] {
+  const list = FAL_ENDPOINTS[endpoint]?.params[field]?.e;
+  if (!list) throw new Error(`no listed values: ${endpoint} ${field}`);
+  return list as string[];
+}
+
 /** The functions an allowed model has on fal. */
 export const falFunctions = (model: string): string[] =>
   [...list.picture, ...list.video].find((m) => m.id === model)

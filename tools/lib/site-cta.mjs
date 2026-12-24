@@ -61,7 +61,7 @@ export const secondAr = (name, f) => actionsOn(name, f).slice(1)
 export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();
   const acts = actionsOn(name, f);
-  const label = (i) => byCode(f, t(en[ctaKey(i)]),
+  const label = (i) => byCode(f, t(en?.[ctaKey(i)]),
     t(ar?.[`${ctaKey(i)}Ar`]));
   const first = { label: label(0),
     destination: acts[0] ? destinationOf(acts[0], f.host)

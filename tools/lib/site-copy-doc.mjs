@@ -20,7 +20,8 @@ import { withFixed } from './site-copy-fixed.mjs';
 import { lineParts } from './site-copy-parts.mjs';
 import { actionsOn } from './site-cta.mjs';
 import {
-  HOME_STEP, ROLE, RULES, arabicFaults, arabicTask, englishFaults,
+  HOME_STEP, ROLE, RULES, arabicFaults, arabicFirstTask,
+  arabicTask, englishFaults,
   englishTask, isHome, keyFor, pageGroup, pageRow, stepOf,
 } from './site-copy-page.mjs';
 import { wants } from './scope-languages.mjs';
@@ -28,6 +29,7 @@ import { wants } from './scope-languages.mjs';
 async function writePage(ctx, f, name) {
   const step = stepOf(name);
   const spec = { role: ROLE, system: RULES, facts: f };
+  if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
   const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
     task: englishTask(name, f) }, englishFaults(name, f));
   if (!wants(f, 'ar')) return { name, en };
@@ -36,6 +38,16 @@ async function writePage(ctx, f, name) {
     { ...en, arabicHeadline: f.concept.headline.ar }));
   return { name, en, written: ar.arabic, group: { key: keyFor(name),
     step, ...pageGroup(f, step, en, ar) } };
+}
+
+/** A page written in Arabic from the brief: no English is made. */
+async function arabicPage(ctx, f, name, spec) {
+  const step = stepOf(name);
+  const seed = { arabicHeadline: f.concept.headline.ar };
+  const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
+    task: arabicFirstTask(name, f) }, arabicFaults(f, name, seed));
+  return { name, written: ar.arabic, group: { key: keyFor(name), step,
+    ...pageGroup(f, step, seed, ar) } };
 }
 
 /** Which field of the page each legal label becomes. */
