@@ -221,7 +221,7 @@
   ]},
   {"file":
    "qahwa-pictures.md",
-   "hash":"e3c0c91b92",
+   "hash":"4d959c3200",
    "tags":[
    "concept","words","picture","drum-glow","file","bean-path","preview",
    "cup-layers"
@@ -297,15 +297,15 @@
   ]},
   {"file":
    "sidra-court-programme.md",
-   "hash":"7cdd4b4b1d",
+   "hash":"55ee4ad64e",
    "tags":[
-   "stills","aerial","cost","count","every","films","list","reads"
+   "reserve","stills","aerial","client","count","every","films","list"
   ],"sections":[
    [1,1,"Example: a bulk programme (invented client)"],
    [12,2,"Count (method: count the list, not the number said)"],
-   [27,2,"Review time"],
-   [35,2,"Waves"],
-   [49,2,"Stakeholders"]
+   [27,2,"Unused reserve"],
+   [32,2,"Waves"],
+   [46,2,"Stakeholders"]
   ]},
   {"file":
    "sweets-attempts.md",
@@ -886,7 +886,7 @@
   ]},
   {"file":
    "recipe-happy-wan.md",
-   "hash":"d28171de87",
+   "hash":"5e372717ca",
    "tags":[
    "shot","clip","first","reference","frame","judgment","ratio","last"
   ],"sections":[
@@ -894,18 +894,17 @@
    [21,2,"Settings"],
    [38,2,"Prompt structure (the anchor's, and the 45 s mockumenta…"],
    [61,2,"The method at work: a 30 s roastery film, six shots (fi…"],
-   [97,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
-   [107,2,"Faults seen and fixes"],
-   [121,2,"Joining clips: extend-video"],
-   [134,2,"Choosing"],
-   [148,2,"Decision rule"]
+   [98,2,"Reference route for a stitched 45 s (read 2026-12-11)"],
+   [108,2,"Faults seen and fixes"],
+   [122,2,"Joining clips: extend-video"],
+   [135,2,"Choosing"],
+   [149,2,"Decision rule"]
   ]},
   {"file":
    "recipes-cars-fashion.md",
-   "hash":"d80369a0ba",
+   "hash":"4334994eba",
    "tags":[
-   "garment","photograph","layer","real","model","colour","judgment",
-   "never"
+   "garment","photograph","layer","real","model","colour","never","shot"
   ],"sections":[
    [1,1,"Recipes: cars and fashion"],
    [18,2,"The method for these subjects"],
@@ -1124,9 +1123,9 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"4653c281cd",
+   "hash":"2f498b5065",
    "tags":[
-   "shot","attempt","change","failing","fault","model","refusal","cause"
+   "shot","attempt","change","failing","fault","refusal","stop","cause"
   ],"sections":[
    [1,1,"Playbook: after a refused attempt"],
    [9,2,"Trigger"],
@@ -1143,7 +1142,7 @@
   ]},
   {"file":
    "ai-characters-across-shots.md",
-   "hash":"1cd161d8a3",
+   "hash":"9fce33aec0",
    "tags":[
    "shots","characters","face","anchor","sheet","every","never","film"
   ],"sections":[
@@ -1151,12 +1150,12 @@
    [9,2,"Trigger"],
    [16,2,"Inputs"],
    [23,2,"Choosing"],
-   [35,2,"Steps"],
-   [89,2,"Film-length practice (a character in many shots)"],
-   [120,2,"Decision points"],
-   [132,2,"Output"],
-   [137,2,"Failure modes"],
-   [145,2,"Effort"]
+   [34,2,"Steps"],
+   [88,2,"Film-length practice (a character in many shots)"],
+   [119,2,"Decision points"],
+   [131,2,"Output"],
+   [136,2,"Failure modes"],
+   [144,2,"Effort"]
   ]},
   {"file":
    "audit-first-attempt.md",
@@ -1395,7 +1394,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"577a0737d8",
+   "hash":"8de74f74aa",
    "tags":[
    "shots","still","film","take","scene","characters","first","model"
   ],"sections":[
@@ -1608,28 +1607,28 @@
   ]},
   {"file":
    "references-and-consistency.md",
-   "hash":"7b1c6981b6",
+   "hash":"e346365962",
    "tags":[
-   "shots","reference","anchor","assets","accepted","judgment","light",
-   "still"
+   "shots","anchor","reference","assets","accepted","light","still",
+   "frame"
   ],"sections":[
    [1,1,"Playbook: references and consistency"],
    [9,2,"Trigger"],
    [14,2,"Inputs"],
    [22,2,"Steps"],
    [53,2,"Decision points"],
-   [77,2,"Choosing"],
-   [91,2,"Across a whole film"],
-   [96,3,"The continuity sheet"],
-   [119,3,"Held identity"],
-   [127,3,"First and last frame chaining"],
-   [145,3,"Canonical references and accepted continuity"],
-   [155,3,"Light, lens and grade"],
-   [166,3,"Limits"],
-   [173,2,"Quality gate"],
-   [178,2,"Output"],
-   [182,2,"Failure modes"],
-   [191,2,"Effort"]
+   [76,2,"Choosing"],
+   [90,2,"Across a whole film"],
+   [95,3,"The continuity sheet"],
+   [118,3,"Held identity"],
+   [126,3,"First and last frame chaining"],
+   [144,3,"Canonical references and accepted continuity"],
+   [154,3,"Light, lens and grade"],
+   [165,3,"Limits"],
+   [172,2,"Quality gate"],
+   [177,2,"Output"],
+   [181,2,"Failure modes"],
+   [190,2,"Effort"]
   ]},
   {"file":
    "series-identity-drift.md",

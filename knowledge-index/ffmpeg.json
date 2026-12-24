@@ -51,25 +51,25 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"6655f7729c",
+   "hash":"6faa64aad0",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
    [1,1,"Detectors: black, silence, freezes, scenes and levels"],
    [13,2,"blackdetect"],
-   [37,2,"freezedetect"],
-   [52,2,"silencedetect"],
-   [64,2,"Scene changes"],
-   [81,2,"Levels: signalstats and astats"],
-   [99,2,"cropdetect and idet"],
-   [112,2,"A detector pass over every delivery"],
-   [128,2,"Decision rules"],
-   [136,2,"Advanced: thresholds that hold up"],
-   [160,2,"Choosing"]
+   [38,2,"freezedetect"],
+   [53,2,"silencedetect"],
+   [65,2,"Scene changes"],
+   [82,2,"Levels: signalstats and astats"],
+   [100,2,"cropdetect and idet"],
+   [113,2,"A detector pass over every delivery"],
+   [129,2,"Decision rules"],
+   [137,2,"Advanced: thresholds that hold up"],
+   [161,2,"Choosing"]
   ]},
   {"file":
    "analysis-quality-metrics.md",
-   "hash":"b719f7297b",
+   "hash":"befaff9428",
    "tags":[
    "ssim","psnr","vmaf","encode","ffmpeg","frame","libvmaf","mean"
   ],"sections":[
@@ -430,18 +430,18 @@
   ]},
   {"file":
    "platform-handoff.md",
-   "hash":"74d0149119",
+   "hash":"87882b7957",
    "tags":[
-   "file","master","platform","platform-specs","rates","faststart",
-   "probe","yuv420p"
+   "file","master","platform","platform-specs","faststart","probe",
+   "rates","yuv420p"
   ],"sections":[
    [1,1,"Platform hand-off"],
    [17,2,"What every platform does"],
    [54,2,"Per-platform notes (how, not how much)"],
-   [80,2,"One master, many files"],
-   [99,2,"Checking before hand-off"],
-   [111,2,"Decision rules"],
-   [120,2,"Choosing"]
+   [79,2,"One master, many files"],
+   [98,2,"Checking before hand-off"],
+   [110,2,"Decision rules"],
+   [119,2,"Choosing"]
   ]},
   {"file":
    "playbook-ad-versions.md",
@@ -582,7 +582,7 @@
   ]},
   {"file":
    "reframing-social-ratios.md",
-   "hash":"63a4537245",
+   "hash":"db1f201b9b",
    "tags":[
    "crop","frame","subject","blurred","scale","shot","ffmpeg","rule"
   ],"sections":[

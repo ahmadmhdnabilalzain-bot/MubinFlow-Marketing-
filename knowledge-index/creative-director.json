@@ -1224,7 +1224,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"85c945a6fd",
+   "hash":"d7b4958d46",
    "tags":[
    "reference","principle","work","brief","frame","line","assets","board"
   ],"sections":[
@@ -1234,11 +1234,11 @@
    [39,2,"2. Separate the principle from the work"],
    [72,2,"3. Build the moodboard so it steers"],
    [86,2,"Worked example (Sahaab Skin Clinic)"],
-   [102,2,"Using the Meta Ad Library as a reference source"],
-   [115,2,"Failure modes"],
-   [125,2,"What the sources add, read 14 Dec 2026"],
-   [135,2,"Choosing"],
-   [148,2,"More traps"]
+   [103,2,"Using the Meta Ad Library as a reference source"],
+   [116,2,"Failure modes"],
+   [126,2,"What the sources add, read 14 Dec 2026"],
+   [136,2,"Choosing"],
+   [149,2,"More traps"]
   ]},
   {"file":
    "render-plan-review.md",
@@ -1737,7 +1737,7 @@
   ]},
   {"file":
    "set-and-suite-practice.md",
-   "hash":"b110db39d8",
+   "hash":"90f9c51c85",
    "tags":[
    "note","reviewing","films","list","lock","edit","grade","shot"
   ],"sections":[
@@ -1747,7 +1747,7 @@
    [22,2,"Starting points"],
    [32,2,"Trap"],
    [37,2,"When to depart"],
-   [43,2,"Choosing"]
+   [42,2,"Choosing"]
   ]},
   {"file":
    "sonic-direction.md",
@@ -2516,7 +2516,7 @@
   ]},
   {"file":
    "review-decision.md",
-   "hash":"f72a66aea5",
+   "hash":"0b073b87e6",
    "tags":[
    "notes","sign","changes","fail","files","brief","decline","order"
   ],"sections":[

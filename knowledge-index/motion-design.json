@@ -362,7 +362,7 @@
   ]},
   {"file":
    "interface-animation.md",
-   "hash":"5eca0cd9a9",
+   "hash":"81b7735927",
    "tags":[
    "frames","screens","zooms","product","capture","cursor","reads","real"
   ],"sections":[
@@ -750,30 +750,30 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"869ff9eead",
+   "hash":"9c5919c451",
    "tags":[
    "lines","frames","frame","inputs","scoring","reads","motion","area"
   ],"sections":[
    [1,1,"Scoring sheet for a motion specification or a render"],
    [25,2,"Rules (as in video-editing scoring-sheet.md)"],
-   [46,2,"Feeds the quality bar"],
-   [57,2,"Hard gates (a fail returns the work whatever the total)"],
-   [69,2,"1. Specification completeness"],
-   [79,2,"2. Hierarchy and choreography"],
-   [87,2,"3. Timing and curves"],
-   [96,2,"4. Legibility and reading time"],
-   [105,2,"5. Brand and guardrails"],
-   [113,2,"6. Composite and edge craft"],
-   [122,2,"7. Truth: data, screens, product"],
-   [130,2,"8. Technical delivery"],
-   [139,2,"9. Restraint and level"],
-   [147,2,"10. Platform and accessibility"],
-   [155,2,"11. Composition and richness"],
-   [169,2,"12. First frame, product and end card"],
-   [184,2,"Reading the contact sheet"],
-   [204,2,"Not scored: feel"],
-   [212,2,"Totals"],
-   [219,2,"Choosing"]
+   [47,2,"Feeds the quality bar"],
+   [58,2,"Hard gates (a fail returns the work whatever the total)"],
+   [70,2,"1. Specification completeness"],
+   [80,2,"2. Hierarchy and choreography"],
+   [88,2,"3. Timing and curves"],
+   [97,2,"4. Legibility and reading time"],
+   [106,2,"5. Brand and guardrails"],
+   [114,2,"6. Composite and edge craft"],
+   [123,2,"7. Truth: data, screens, product"],
+   [131,2,"8. Technical delivery"],
+   [140,2,"9. Restraint and level"],
+   [148,2,"10. Platform and accessibility"],
+   [156,2,"11. Composition and richness"],
+   [170,2,"12. First frame, product and end card"],
+   [185,2,"Reading the contact sheet"],
+   [205,2,"Not scored: feel"],
+   [213,2,"Totals"],
+   [220,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -1600,9 +1600,9 @@
   ]},
   {"file":
    "flat-and-line.md",
-   "hash":"57187b719a",
+   "hash":"53086a4f5e",
    "tags":[
-   "judgment","s50001","arabic","line","reads","shape","colour","draws"
+   "judgment","s50001","line","arabic","reads","shape","draws","colour"
   ],"sections":[
    [1,1,"Styles: flat, line and geometry"],
    [15,2,"Flat vector"],

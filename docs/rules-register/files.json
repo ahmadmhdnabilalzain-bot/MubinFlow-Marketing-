@@ -57077,7 +57077,7 @@
   },
   {
    "id": "skills/compositor/frameworks/enlargement-and-added-frames.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "When a shot must be bigger or smoother than it was made. ",
@@ -57479,7 +57479,7 @@
    "words": [
     "customer must come out of the cafe plate. It is for nearby ",
     "office staff who ⏎ - No screen: the matte must come from a ",
-    "model or hand roto."
+    "model."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57851,7 +57851,7 @@
   },
   {
    "id": "skills/compositor/playbooks/deadline-clock.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "| 32 to 36 | spare: 4 hours, never planned into | ⏎ ",
@@ -58508,7 +58508,7 @@
   },
   {
    "id": "skills/copywriter/frameworks/ad-script-fields.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website social-content seo-geo",
    "words": [
     "`not-yet` or `never`; an empty list if there is no claim. ",
@@ -71054,8 +71054,8 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "- FFmpeg only: fits the biggest batches; why not when a ",
-    "person must"
+    "- FFmpeg only: fits the biggest batches; why not when the ",
+    "cut must be reopened:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74144,7 +74144,7 @@
     "skills/generation-specialist/playbooks/ai-characters-acr",
     "oss-shots.md"
    ],
-   "rules": 17,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
@@ -74382,7 +74382,7 @@
    "words": [
     "the code figures. Gemini never reads Arabic (a cropped ",
     "caption excepted). ⏎ character made by a model is never a ",
-    "real person's likeness without the"
+    "real person's likeness. Done when the"
    ],
    "check": "review",
    "reasonKey": "guidance",

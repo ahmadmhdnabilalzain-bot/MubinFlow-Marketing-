@@ -1360,7 +1360,7 @@
   ]},
   {"file":
    "version-and-hand-off.md",
-   "hash":"b7791add2a",
+   "hash":"acba54a225",
    "tags":[
    "shot","changed","files","version","pass","edit","film","grade"
   ],"sections":[
@@ -1369,11 +1369,11 @@
    [8,2,"Inputs"],
    [12,2,"Steps"],
    [29,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [58,2,"Output"],
-   [62,2,"Failure modes"],
-   [68,2,"Effort"],
-   [72,2,"Choosing"]
+   [54,2,"Quality gate"],
+   [59,2,"Output"],
+   [63,2,"Failure modes"],
+   [69,2,"Effort"],
+   [73,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

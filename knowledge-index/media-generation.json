@@ -71,21 +71,21 @@
   ]},
   {"file":
    "cgi-simulation-looks.md",
-   "hash":"cfc84271c1",
+   "hash":"c577448597",
    "tags":[
-   "slow","cloth","thin","liquids","lights","particles","look","read"
+   "slowed","cloth","thin","liquids","lights","particles","look","read"
   ],"sections":[
    [1,1,"Liquids, fabric, smoke and particles: how they read as …"],
    [15,2,"The shared truth of simulations"],
-   [40,2,"Liquids"],
-   [62,2,"Smoke, steam and mist"],
-   [79,2,"Fabric and cloth"],
-   [99,2,"Particles and sparkle"],
-   [119,2,"Routes that fit"],
-   [133,2,"Prompt patterns"],
-   [160,2,"Common faults and the fix"],
-   [179,2,"Checks a reviewer applies"],
-   [194,2,"Sources"]
+   [39,2,"Liquids"],
+   [61,2,"Smoke, steam and mist"],
+   [78,2,"Fabric and cloth"],
+   [98,2,"Particles and sparkle"],
+   [118,2,"Routes that fit"],
+   [132,2,"Prompt patterns"],
+   [159,2,"Common faults and the fix"],
+   [178,2,"Checks a reviewer applies"],
+   [193,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-method.md",
@@ -333,7 +333,7 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"7d37e88e2b",
+   "hash":"ea57c2b440",
    "tags":[
    "attempt","sheet","step","call","never","fields","piece","plate"
   ],"sections":[
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"7b1164148e",
+   "hash":"26593bab56",
    "tags":[
    "scoring","input","line","frames","sampled","viewer","clipping",
    "length"
@@ -374,8 +374,8 @@
    [26,2,"2. The product's truth"],
    [39,2,"3. Composition and clean space"],
    [49,2,"4. Light and style"],
-   [58,2,"5. Motion (viewer or person)"],
-   [68,2,"6. Sound or voice (viewer or person)"],
+   [58,2,"5. Motion (viewer)"],
+   [68,2,"6. Sound or voice (viewer)"],
    [80,2,"7. Fitness for the renderer's overlay"],
    [89,2,"8. Technical quality"],
    [98,2,"9. Stability across the whole length"],
@@ -402,9 +402,9 @@
   ]},
   {"file":
    "shot-library-places.md",
-   "hash":"4ab0911092",
+   "hash":"5d4c9cfea0",
    "tags":[
-   "photographs","real","light","shots","generated","goes","hands",
+   "photographs","real","light","generated","shots","goes","hands",
    "wrong"
   ],"sections":[
    [1,1,"The shots a top-five film is built from: property, serv…"],
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "shot-library-products.md",
-   "hash":"61bf6d3ed9",
+   "hash":"4b79dd0b46",
    "tags":[
    "goes","light","shots","wrong","judge","hands","macro","slow"
   ],"sections":[
@@ -635,7 +635,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"0171be6dae",
+   "hash":"ca987f25b7",
    "tags":[
    "senior","junior","options","situation","words","attempt","generate",
    "calls"

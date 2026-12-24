@@ -825,15 +825,15 @@
   ]},
   {"file":
    "ad-script-fields.md",
-   "hash":"6b4ce81473",
+   "hash":"7a190b2c6c",
    "tags":[
    "lines","seconds","proof","every","place","shape","launch","lead"
   ],"sections":[
    [1,1,"Ad and video script fields"],
    [10,2,"Fields"],
-   [42,2,"The check list"],
-   [79,2,"Skeleton"],
-   [101,2,"Before it leaves the writer"]
+   [43,2,"The check list"],
+   [80,2,"Skeleton"],
+   [102,2,"Before it leaves the writer"]
   ]},
   {"file":
    "arabic-address-gender.md",

@@ -368,7 +368,7 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"93c4594a99",
+   "hash":"3a2454d427",
    "tags":[
    "month","client","leads","linkedin","cost","measure","page","call"
   ],"sections":[
@@ -421,9 +421,9 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"6871cbeee4",
+   "hash":"2bbb477cbf",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","report",
+   "month","client","leads","work","linkedin","emailed","report",
    "account-manager"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
@@ -1653,18 +1653,18 @@
   ]},
   {"file":
    "proposal-draft.md",
-   "hash":"6b05262fd4",
+   "hash":"8b06d96a6f",
    "tags":[
-   "client","scope","date","proposal","yyyy-mm-dd","deliverable","draft",
+   "client","date","scope","proposal","yyyy-mm-dd","deliverable","draft",
    "items"
   ],"sections":[
    [1,1,"Template: proposal draft"]
   ]},
   {"file":
    "proposal.md",
-   "hash":"dfe278c873",
+   "hash":"74b5770284",
    "tags":[
-   "client","date","yyyy-mm-dd","never","work","proposal","client's",
+   "client","date","yyyy-mm-dd","never","work","client's","proposal",
    "costed"
   ],"sections":[
    [1,1,"Template: proposal"]

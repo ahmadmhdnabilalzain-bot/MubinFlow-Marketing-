@@ -402,7 +402,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "action-cut-rules.md",
-   "hash":"ee095e6603",
+   "hash":"e60dc1d319",
    "tags":[
    "shot","frame","reference","action","rules","film","dust","fits"
   ],"sections":[
@@ -566,7 +566,7 @@
   ]},
   {"file":
    "generated-faults.md",
-   "hash":"8267e3bf71",
+   "hash":"4319424b88",
    "tags":[
    "shot","faults","edit","shows","clips","banding","clean","generated"
   ],"sections":[
@@ -1077,7 +1077,7 @@
   ]},
   {"file":
    "playbook-scripted-cutdown.md",
-   "hash":"7346411343",
+   "hash":"935fc9019e",
    "tags":[
    "output","script","list","cut-downs","audio","cards","codec","ffmpeg"
   ],"sections":[
@@ -1334,7 +1334,7 @@
   ]},
   {"file":
    "build-the-rough-cut.md",
-   "hash":"6f164bec6f",
+   "hash":"902ba430a7",
    "tags":[
    "shot","done","frames","joins","note","every","film","fits"
   ],"sections":[
@@ -1419,20 +1419,20 @@
   ]},
   {"file":
    "close-out-and-archive.md",
-   "hash":"04d2037c61",
+   "hash":"193593f659",
    "tags":[
    "file","version","film","checks","archive","dates","hashes","done"
   ],"sections":[
    [1,1,"Playbook: close out a film and archive it"],
    [5,2,"Trigger"],
-   [14,2,"What a senior archives, and why"],
-   [23,2,"Steps"],
-   [73,2,"Version matrix and hand-over table"],
-   [89,2,"The hand-over note (one page, at the root)"],
-   [102,2,"Fixture example"],
-   [113,2,"Failure modes"],
-   [121,2,"Effort"],
-   [124,2,"Choosing"]
+   [15,2,"What a senior archives, and why"],
+   [24,2,"Steps"],
+   [74,2,"Version matrix and hand-over table"],
+   [90,2,"The hand-over note (one page, at the root)"],
+   [103,2,"Fixture example"],
+   [114,2,"Failure modes"],
+   [122,2,"Effort"],
+   [125,2,"Choosing"]
   ]},
   {"file":
    "cut-a-recitation.md",
@@ -1484,7 +1484,7 @@
   ]},
   {"file":
    "cut-creator-style.md",
-   "hash":"02ffe7dfe6",
+   "hash":"84183cc119",
    "tags":[
    "first","word","frames","caption","film","reads","files","checked"
   ],"sections":[
@@ -1700,7 +1700,7 @@
   ]},
   {"file":
    "review-claims-and-samples.md",
-   "hash":"123f65e5ec",
+   "hash":"e2424e112c",
    "tags":[
    "generated","real","clips","faults","film","shot","limits","every"
   ],"sections":[
@@ -1715,7 +1715,7 @@
   ]},
   {"file":
    "sacred-script-in-frame.md",
-   "hash":"1757cb994c",
+   "hash":"48dfd84d90",
    "tags":[
    "shot","reads","script","lettering","never","approves","blur","look"
   ],"sections":[
@@ -1723,9 +1723,9 @@
    [9,2,"Trigger"],
    [15,2,"The rule"],
    [21,2,"Steps"],
-   [49,2,"Failure modes"],
-   [56,2,"Effort"],
-   [60,2,"Choosing"]
+   [50,2,"Failure modes"],
+   [57,2,"Effort"],
+   [61,2,"Choosing"]
   ]},
   {"file":
    "same-day-event-edit.md",
@@ -1759,7 +1759,7 @@
   ]},
   {"file":
    "take-in-from-generation.md",
-   "hash":"a0e2b458ab",
+   "hash":"828d177ccf",
    "tags":[
    "clip","frame","generation","attempt","return","director","fault",
    "accept"
@@ -1768,9 +1768,9 @@
    [15,2,"What you receive per clip"],
    [35,2,"What you check before cutting"],
    [55,2,"How a fault goes back"],
-   [72,2,"Quality gate"],
-   [77,2,"Failure modes"],
-   [84,2,"Choosing"]
+   [73,2,"Quality gate"],
+   [78,2,"Failure modes"],
+   [85,2,"Choosing"]
   ]},
   {"file":
    "take-in-the-assets.md",
@@ -1791,9 +1791,9 @@
   ]},
   {"file":
    "take-in-the-passes.md",
-   "hash":"6e6081a257",
+   "hash":"dc3978b933",
    "tags":[
-   "pass","shot","lock","frame","done","frames","look","picture"
+   "pass","shot","lock","frame","frames","look","picture","change"
   ],"sections":[
    [1,1,"Playbook: take in the passes"],
    [9,2,"Trigger"],

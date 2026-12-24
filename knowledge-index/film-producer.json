@@ -911,7 +911,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"b1c10a25b3",
+   "hash":"44f8c3b9b8",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
@@ -925,9 +925,9 @@
    [130,2,"Output"],
    [135,2,"Failure modes"],
    [146,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
-   [158,2,"Effort"],
-   [162,2,"Traps"],
-   [170,2,"Choosing"]
+   [159,2,"Effort"],
+   [163,2,"Traps"],
+   [171,2,"Choosing"]
   ]},
   {"file":
    "plan-a-cinema-trailer.md",

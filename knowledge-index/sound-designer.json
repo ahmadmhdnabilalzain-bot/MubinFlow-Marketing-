@@ -290,7 +290,7 @@
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"2bb2336c14",
+   "hash":"f8c7230596",
    "tags":[
    "voice","frame","frames","right","assets","lufs","music","c0142"
   ],"sections":[
@@ -503,9 +503,9 @@
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"aa87fe76d4",
+   "hash":"cec5ffeee3",
    "tags":[
-   "beat","tempo","frame","frames","last","first","music","whole"
+   "beat","track","frame","frames","last","tempo","first","music"
   ],"sections":[
    [1,1,"Music beds and cutting to the beat"],
    [12,2,"Pick the tempo before the track"],
@@ -513,9 +513,9 @@
    [51,2,"Cutting to the beat"],
    [70,2,"Fitting a bed to a new length"],
    [89,2,"UAE taste and timing [judgment]"],
-   [106,2,"Checks a reviewer can apply"],
-   [117,2,"Choosing"],
-   [127,2,"Failure modes"]
+   [107,2,"Checks a reviewer can apply"],
+   [118,2,"Choosing"],
+   [128,2,"Failure modes"]
   ]},
   {"file":
    "pace-and-breath.md",

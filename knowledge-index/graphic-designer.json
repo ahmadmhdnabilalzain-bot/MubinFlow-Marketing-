@@ -659,9 +659,9 @@
   ]},
   {"file":
    "covers-thumbnails.md",
-   "hash":"91e47bcd8f",
+   "hash":"defea063a9",
    "tags":[
-   "covers","title","thumbnails","video","text","frame","sizes","face"
+   "covers","title","thumbnails","video","text","frame","sizes","reads"
   ],"sections":[
    [1,1,"Covers and thumbnails as design"],
    [11,2,"When to use"],

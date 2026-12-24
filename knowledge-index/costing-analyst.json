@@ -140,7 +140,7 @@
   ]},
   {"file":
    "fit-to-budget-bakehouse.md",
-   "hash":"11c9338a5b",
+   "hash":"3c6ea7ba83",
    "tags":[
    "film","method","costed","voice","brief","budget","carousels","client"
   ],"sections":[
@@ -148,67 +148,67 @@
    [11,2,"1. The brief as written"],
    [22,2,"2. Ceiling"],
    [30,2,"3. The brief costed"],
-   [39,2,"4. Options"],
-   [47,2,"5. Recommendation"],
-   [52,2,"6. The voice asked for"],
-   [57,2,"7. The line for the Account Manager"]
+   [40,2,"4. Options"],
+   [48,2,"5. Recommendation"],
+   [53,2,"6. The voice asked for"],
+   [58,2,"7. The line for the Account Manager"]
   ]},
   {"file":
    "hybrid-shoot-surf.md",
-   "hash":"ee07c33d86",
+   "hash":"9607488aa7",
    "tags":[
-   "films","months","hero","line","shoot","client","costed","talent"
+   "films","months","line","hero","shoot","talent","client","costed"
   ],"sections":[
    [1,1,"Hybrid shoot: Sahil Surf School, two months"],
    [13,2,"The mix"],
    [23,2,"The hero film, USD"],
    [32,2,"Months"],
    [43,2,"Apart from the sheet, at cost"],
-   [57,2,"No contingency, no handling fee"],
-   [65,2,"One figure?"],
-   [69,2,"The note"]
+   [58,2,"No contingency, no handling fee"],
+   [66,2,"One figure?"],
+   [70,2,"The note"]
   ]},
   {"file":
    "package-daily.md",
-   "hash":"73d8a2f2d4",
+   "hash":"6bdbb874a6",
    "tags":[
-   "films","client","cost","counted","rate","claude","licensed","month"
+   "films","client","cost","counted","music","rate","claude","known"
   ],"sections":[
    [1,1,"Cost sheet: Package C, daily, 30 posts in the period (3…"],
    [8,2,"Assumed mix (change here only)"],
    [17,2,"Lines (USD, one period)"],
    [37,2,"How the cost moves"],
    [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [56,2,"Re-estimate when"]
+   [46,2,"Unverified and assumptions"],
+   [57,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"17871d9221",
+   "hash":"38e850da23",
    "tags":[
-   "films","client","cost","counted","rate","claude","licensed","month"
+   "films","client","cost","counted","music","rate","claude","known"
   ],"sections":[
    [1,1,"Cost sheet: Package B, four times a week, 17 posts in t…"],
    [8,2,"Assumed mix (change here only)"],
    [17,2,"Lines (USD, one period)"],
    [37,2,"How the cost moves"],
    [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [56,2,"Re-estimate when"]
+   [46,2,"Unverified and assumptions"],
+   [57,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"9a31bc40ea",
+   "hash":"a07e08b325",
    "tags":[
-   "films","client","cost","counted","rate","claude","licensed","month"
+   "films","client","cost","counted","music","rate","claude","known"
   ],"sections":[
    [1,1,"Cost sheet: Package A, twice a week, 9 posts in the per…"],
    [8,2,"Assumed mix (change here only)"],
    [17,2,"Lines (USD, one period)"],
    [37,2,"How the cost moves"],
    [42,2,"Apart, at cost, not multiplied"],
-   [45,2,"Unverified and assumptions"],
-   [56,2,"Re-estimate when"]
+   [46,2,"Unverified and assumptions"],
+   [57,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",
@@ -255,19 +255,19 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"dfadf9224a",
+   "hash":"5cec937335",
    "tags":[
-   "periods","films","costed","client","method","three","carousels",
+   "periods","films","client","costed","method","three","carousels",
    "count"
   ],"sections":[
    [1,1,"Three periods: Sadaf Fitness, a new branch"],
    [11,2,"1. The mix by period"],
    [23,2,"2. The spec lines"],
    [32,2,"3. Per piece (USD)"],
-   [41,2,"4. Sheets"],
-   [50,2,"5. The package cost"],
-   [55,2,"6. How each period's cost moves (USD)"],
-   [59,2,"7. Notes for the Managing Director"]
+   [42,2,"4. Sheets"],
+   [48,2,"5. The package cost"],
+   [53,2,"6. How each period's cost moves (USD)"],
+   [57,2,"7. Notes for the Managing Director"]
   ]},
   {"file":
    "variance-part-month.md",
@@ -596,7 +596,7 @@
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"79d7bfdca8",
+   "hash":"eaea4d754a",
    "tags":[
    "films","landscape","line","priced","second","size","still","estimate"
   ],"sections":[

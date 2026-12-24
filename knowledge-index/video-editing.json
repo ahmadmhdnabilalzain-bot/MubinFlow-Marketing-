@@ -132,7 +132,7 @@
   ]},
   {"file":
    "colour-scopes-and-transforms.md",
-   "hash":"f65de05af4",
+   "hash":"1ef50b889b",
    "tags":[
    "read","cent","clip","colour","keep","range","brightness","skin"
   ],"sections":[
@@ -197,7 +197,7 @@
   ]},
   {"file":
    "cutting-craft.md",
-   "hash":"15ab9bc1a7",
+   "hash":"4c5932cf8f",
    "tags":[
    "frames","shot","reads","sound","inputs","joining","never","answers"
   ],"sections":[
@@ -342,7 +342,7 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"028904ca06",
+   "hash":"d149079771",
    "tags":[
    "input","item","check","frames","frame","reads","viewer-or-check",
    "every"
@@ -356,11 +356,11 @@
    [118,2,"Text and legal"],
    [146,2,"Delivery"],
    [153,2,"Release safeguards"],
-   [180,2,"Which items apply to which kind of piece"],
-   [220,2,"The final review"],
-   [255,2,"Evidence rules"],
-   [273,2,"Failure modes"],
-   [280,2,"Choosing"]
+   [181,2,"Which items apply to which kind of piece"],
+   [221,2,"The final review"],
+   [256,2,"Evidence rules"],
+   [274,2,"Failure modes"],
+   [281,2,"Choosing"]
   ]},
   {"file":
    "inputs.md",
@@ -590,7 +590,7 @@
   ]},
   {"file":
    "performance-failures.md",
-   "hash":"d046cb01c0",
+   "hash":"dc724b86c2",
    "tags":[
    "checks","frame","frames","shot","faces","names","person","signs"
   ],"sections":[
@@ -642,9 +642,9 @@
   ]},
   {"file":
    "reframe-and-beat-cuts.md",
-   "hash":"4d7673b9ed",
+   "hash":"87cad8c225",
    "tags":[
-   "cropped","beat","subject","reads","frame","order","cutting","file"
+   "cropped","beat","subject","reads","frame","order","cutting","editor"
   ],"sections":[
    [1,1,"Reframing a master edit and cutting on the beat"],
    [16,2,"Reframe: the subject decides the crop"],
@@ -829,7 +829,7 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"f09a2df84d",
+   "hash":"f0ad9f0105",
    "tags":[
    "order","line","claim","judgment","script","selects","sentence",
    "words"
@@ -890,7 +890,7 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"d85cec00b8",
+   "hash":"6681462003",
    "tags":[
    "variants","reads","hook","caption","never","test","text","times"
   ],"sections":[

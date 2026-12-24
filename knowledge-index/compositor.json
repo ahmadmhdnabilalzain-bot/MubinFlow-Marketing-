@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9d1e0b606e",
+   "hash":"7fde467d8b",
    "tags":[
-   "reads","playbooks","framework","shot","work","checked","product",
-   "pass"
+   "reads","playbooks","framework","shot","work","checked","pass",
+   "product"
   ],"sections":[
    [14,1,"Compositor"],
    [16,2,"Role in brief"],
@@ -225,16 +225,16 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-composite-pass.md",
-   "hash":"202a4847b8",
+   "hash":"f9cca71164",
    "tags":[
    "frames","generated","panel","rejected","shots","tracked","patch",
    "tried"
   ],"sections":[
    [1,1,"Composite pass (composite-pass)"],
    [11,2,"Shots"],
-   [65,2,"Alternatives rejected"],
-   [89,2,"Open items"],
-   [94,2,"Hand-off"]
+   [63,2,"Alternatives rejected"],
+   [87,2,"Open items"],
+   [92,2,"Hand-off"]
   ]},
   {"file":
    "mawj-vendor-package.md",
@@ -261,16 +261,16 @@
   ]},
   {"file":
    "rimal-composite-pass.md",
-   "hash":"4b98d64896",
+   "hash":"66a21073de",
    "tags":[
-   "frames","cent","label","rejected","generated","limit","supplied",
+   "cent","frames","label","rejected","generated","limit","supplied",
    "tried"
   ],"sections":[
    [1,1,"Composite pass (composite-pass)"],
    [11,2,"Shots"],
-   [75,2,"Alternatives rejected"],
-   [98,2,"Open items"],
-   [105,2,"Hand-off"]
+   [72,2,"Alternatives rejected"],
+   [95,2,"Open items"],
+   [102,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-declined-composite.md",
@@ -391,7 +391,7 @@
   ]},
   {"file":
    "enlargement-and-added-frames.md",
-   "hash":"f1547b436b",
+   "hash":"aaf04c20c7",
    "tags":[
    "frames","face","enlargement","added","source","film","inserts",
    "judgment"
@@ -400,11 +400,10 @@
    [5,2,"When to use"],
    [11,2,"What each does"],
    [28,2,"What is connected today"],
-   [37,2,"Reading what a service costs"],
-   [44,2,"Decision rules"],
-   [62,2,"Numbers for a check"],
-   [77,2,"When the standard move is wrong"],
-   [84,2,"Failure modes"]
+   [37,2,"Decision rules"],
+   [55,2,"Numbers for a check"],
+   [70,2,"When the standard move is wrong"],
+   [77,2,"Failure modes"]
   ]},
   {"file":
    "grain-sharpness-and-colour-match.md",
@@ -804,9 +803,9 @@
   ]},
   {"file":
    "qamar-matte-and-clean.md",
-   "hash":"e649819254",
+   "hash":"15899a59b1",
    "tags":[
-   "edge","model","hand","wall","matte","patch","plate","reading"
+   "edge","model","wall","matte","patch","plate","reading","camera"
   ],"sections":[
    [1,1,"Example: Qamar Cafe, model matte and a clean plate"],
    [8,2,"Brief"],
@@ -1183,9 +1182,9 @@
   ]},
   {"file":
    "deadline-clock.md",
-   "hash":"f22dc1d6e7",
+   "hash":"27a2d1ef15",
    "tags":[
-   "hour","shots","step","plate","repair","reserve","returns","rungs"
+   "hour","shots","step","clock","plate","repair","reserve","returns"
   ],"sections":[
    [1,1,"Playbook: the deadline clock"],
    [5,2,"When to use"],
@@ -1193,11 +1192,11 @@
    [36,2,"Step 2: triage by rung, with hours"],
    [48,3,"The usual shots"],
    [67,2,"Step 3: the hours table and the reserve"],
-   [76,2,"Step 4: wording, marks and anything that waits"],
-   [88,2,"Choosing"],
-   [98,2,"Step 5: the two cuts"],
-   [109,2,"Step 6: the reply"],
-   [116,2,"Failure modes"]
+   [77,2,"Step 4: wording, marks and anything that waits"],
+   [89,2,"Choosing"],
+   [99,2,"Step 5: the two cuts"],
+   [110,2,"Step 6: the reply"],
+   [117,2,"Failure modes"]
   ]},
   {"file":
    "enlarge-and-add-frames.md",
@@ -1274,9 +1273,9 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"c2b2eea6a8",
+   "hash":"e2fc21a134",
    "tags":[
-   "shots","work","task","needs","product","inserts","plate","signed"
+   "shots","work","task","needs","product","generation","inserts","plate"
   ],"sections":[
    [1,1,"Playbook: open the job"],
    [5,2,"Trigger"],

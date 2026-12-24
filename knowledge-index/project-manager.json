@@ -256,9 +256,9 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"e4c2a6f70c",
+   "hash":"7a6c69662d",
    "tags":[
-   "client","guide","maktab","live","pages","approval","events","owner"
+   "client","guide","maktab","approval","events","live","owner","pages"
   ],"sections":[
    [1,1,"Website hand-over: release zip, guide and client approv…"],
    [10,2,"Go-live"],
@@ -327,7 +327,7 @@
   ]},
   {"file":
    "tamar-service-update.md",
-   "hash":"127758db7a",
+   "hash":"a6152fb66e",
    "tags":[
    "routes","client","five","account-manager","items","logo","next",
    "open"
@@ -1444,7 +1444,7 @@
   ]},
   {"file":
    "service-update.md",
-   "hash":"92f4213b25",
+   "hash":"f4dbf32590",
    "tags":[
    "yyyy-mm-dd","client","item","date","next","open","service-update",
    "account-manager"
@@ -1470,10 +1470,10 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"26c9a72616",
+   "hash":"b76992dfaa",
    "tags":[
-   "client","yyyy-mm-dd","approval","check","guide","live","name",
-   "releases"
+   "client","yyyy-mm-dd","approval","check","guide","name","releases",
+   "times"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

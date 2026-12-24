@@ -480,7 +480,7 @@
   ]},
   {"file":
    "rimal-change-set.md",
-   "hash":"6b549597ab",
+   "hash":"07b34e15dd",
    "tags":[
    "coffee","rimal","roasted","product","title","cr-01","page","answers"
   ],"sections":[
@@ -492,10 +492,10 @@
    [61,2,"Template rules"],
    [73,2,"Redirects"],
    [78,2,"Do not touch"],
-   [81,2,"Checks and rollback"],
-   [88,2,"Measurement"],
-   [99,2,"Open items"],
-   [106,2,"Hand-off"]
+   [82,2,"Checks and rollback"],
+   [89,2,"Measurement"],
+   [100,2,"Open items"],
+   [107,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-keyword-map.md",
