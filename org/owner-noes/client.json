@@ -275,6 +275,24 @@
     "file": "tools/debt-w1.test.mjs",
     "test": "planted 4vl: a leaked contact"
    }
+  },
+  {
+   "id": "4rz",
+   "no": "4rz",
+   "words": [
+    "we dont sell domains. we just guide how to host"
+   ],
+   "instead": [
+    "the picture guide, or access given at the provider"
+   ],
+   "block": {
+    "file": "apps/web/src/server/data/mine-job.ts",
+    "fn": "loginRefused"
+   },
+   "attempt": {
+    "file": "apps/web/tests/help-assisted.test.ts",
+    "test": "no 4rz:"
+   }
   }
  ]
 }

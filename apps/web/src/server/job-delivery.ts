@@ -189,7 +189,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   delivery: await zipOf(s, client, job),
   next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
     offers: t.offers })),
-  paths: marketingHostingPaths(next, { asked: false, tickets }) };
+  // LEDGER 4rz: the path that used the client's login is not offered
+  paths: marketingHostingPaths(next, { asked: false, tickets })
+    .filter((p) => p.id !== "assisted") };
 }
 
 /** The zip handed over for this job, if any (LEDGER 4qt). */
