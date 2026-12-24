@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T08:10Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T09:35Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -37,12 +37,12 @@ Nobody signs, types his words or adds a lift for him.
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. `node tools/line-audit.mjs status` tells the true share. At
-   08:05Z: 7,852 files, 7,831 read whole as they stand; none unread, none
-   outside a unit; 21 edited after their reading. 2fYekHvJ85akpxwXHs
-   (`claude/w-line-sweep-7`) reads until the tool exits 0. Never say the
-   pool is audited before that.
-   `node tools/pool.mjs audit --full` checks 3, 4, 5 fail:
-   2dRPNkMGN2ZGjRrjYe mends them on `claude/w-line-big`.
+   09:20Z: 7,851 files, 7,850 read whole as they stand; none unread, none
+   outside a unit; 1 edited after its reading (skill-matrix-web.md).
+   2fYekHvJ85akpxwXHs (`claude/w-line-sweep-9`) reads the rest and makes
+   the audit steady for generated pages. Never say the pool is audited
+   before the tool exits 0 on this branch.
+   `node tools/pool.mjs audit --full`: all twelve checks pass (08:50Z).
 2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
    rulings, above all; RULINGS.md generated. New clashes come in
    `org/settled/more-*.json`: rule in README.md.
@@ -57,63 +57,73 @@ Nobody signs, types his words or adds a lift for him.
    picture judge had no maker's guide; in the built app every hand-in
    would have failed. Plan and price of real calls:
    docs/verification/pool-proof-plan.md; the site order gives the first
-   full proof. 2fBo7YJHWbfmeCbJSr stands by for it.
+   full proof. 2fBo7YJHWbfmeCbJSr stands by for it. Before it, with no
+   spend: 2dRPNkMGN2ZGjRrjYe (`claude/w-pool-reach`) proves for all 31
+   agents and every step what each call truly carries.
 5. OWN SITE. Order `mubinflow-ae-site`; concept "The Working Proof" and
    the headline "Complete business systems built for the work you do."
-   stay. All is ready up to his two words above. The client's approval of
-   a website film's script: 2cdbKbznsfPMquDmZo
-   (`claude/w-site-film-script`). Then `docs/briefs/w-site-3d.md`.
+   stay. All is ready up to his two words above. The client reads and
+   approves a website film's script before it is shot: joined.
+   2cdbKbznsfPMquDmZo rehearses the whole order with stand-ins
+   (`claude/w-own-rehearsal`). Then `docs/briefs/w-site-3d.md`.
    To ask him then: which of the three depths; screens of Projects with
    demo data; whether all of today's home page is replaced.
 
 ## Code units
 
-- Pull request 69 is red, much less than before: `quick`, studio, site,
-  packs, pool, devices and every Python suite pass. Of the run on
-  6529435954, about 15 tool tests failed (most mended since), the logo
-  journeys, the website journey (mended since) and about five package
-  tests. Holders: 2edPDUG662hAScL7bq `claude/w-red-list-4` and
-  2fESNBNYMWT69qiY9d `claude/w-red-tools-1` tools; 2hMbY9hBqMzr5tA7gg
-  `claude/w-settled-code` packages; 2g5VszfLxJ3EUazuuA logo journeys;
-  2gWMrZ4U9uKVL2jKeq the other journeys. Merge to `main` when green (4bb).
-  A push stops the running check: [skip ci] while waiting for one.
+- Pull request 69 is red, by little. Run 51549706973 on 0a88eca7a5:
+  every journey, types, studio, site and Python green; about ten tool
+  tests, one marketing and one road test red, most mended since. A run
+  on b9ca4e72c0 is under way. Left: the CRM matrix row (2epE5), three
+  library lists (composer branch), marketing no-silent-cut and road step
+  12 (2hMbY). Merge to `main` when green (4bb). A push stops the running
+  check: [skip ci] while waiting for one.
+- The owner woke at about 09:30Z.
 - Joined since 06:00Z: studies and bar; six model guides on their calls;
   title and name lettering; logo symbol, its most cost down from about
   104 to 39.51 dollars counted worth; frame sets placed on a site; motion
   scenes through the loop; every made thing paid once, twice at most;
   a website in English only, Arabic only or both; no fixed voice, a
-  voice cast per film; no client password or host key held; no campaigns;
-  sound effects really in the film; a model made for an order is cleaned
-  in Blender and recorded; named holds measured; the audit's checks 3-5.
+  voice cast per film; speech straight to ElevenLabs; free licensed music
+  beds (the first eight are being taken out: their site refuses robots); captions from the approved script; no client password or
+  host key held; the road that sent to a client's customers deleted;
+  sound effects really in the film; rendered 3D at 24 true frames;
+  Lenis and Remotion out; the site film's script approved by the client;
+  each service's order walked through the real host by a weekly test.
 - Running, each on its branch, all from the newest head:
-  - 2fYekHvJ85akpxwXHs `claude/w-line-sweep-7`: reads what the audit tool
-    names until it exits 0; one focal composition a screen, in code.
-  - 2dRPNkMGN2ZGjRrjYe `claude/w-line-big`: `pool.mjs audit --full` to 0.
+  - 2fYekHvJ85akpxwXHs `claude/w-line-sweep-8`: the audit to 0, steady.
+  - 2dRPNkMGN2ZGjRrjYe `claude/w-pool-reach`: see step 4.
+  - 2cdbKbznsfPMquDmZo `claude/w-own-rehearsal`: see step 5.
+  - 2eiYn5duMU53whJxVg `claude/w-order-starts`: every paid order starts
+    by itself and the client is told; nothing is called ready before the
+    made file is on record.
+  - 2gieHL5TbYQrbf4KoQ `claude/w-composer-media`: a site shows the film,
+    frames and 3D its order made.
+  - 2gXYHnn3mc7C8qMwsb `claude/w-host-ports`: every scheduled job joined.
   - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: scenes drawn by
     code leave the site builder.
   - 2dUAKMA4RAjPpv5SgB `claude/w-one-paid-make`: a re-run never buys
     again what is on file.
-  - 2ebnEMMv5Am42eDeuc `claude/w-every-no`: 24 true frames a second for
-    rendered 3D; Remotion out.
+  - 2ebnEMMv5Am42eDeuc `claude/w-every-no`: the eight noes still open.
   - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: the logo brief by its real
     agents and the client's typed yes. NO spend before the lead says so.
-  - 2gXYHnn3mc7C8qMwsb `claude/w-film-music-guide`: speech straight to
-    ElevenLabs. 2h9zmnfdz25z4Zvc5n `claude/w-film-bed`: a free licensed
-    music bed, cuts on its beats, captions from the approved script.
+  - 2h9zmnfdz25z4Zvc5n `claude/w-film-bed-2`: more moods, ducking.
   - 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`: test takes capped; films by
     one road.
-  - 2epE5YNCzt3FJdsaDp `claude/w-code-service`: the road that sends to a
-    client's customers is deleted.
-  - 2eiYn5duMU53whJxVg `claude/w-app-submit`: one order of each service
-    through the real host with stand-ins.
+  - 2epE5YNCzt3FJdsaDp `claude/w-code-service`: what is left of sending.
+  - 2dexSmEwVwXGW8Ee7D `claude/w-no-client-password`: dead grant code out,
+    two screens in Arabic.
+  - 2fWXkXg29aMe7hKANq `claude/w-host-sites`: a leaner concept call.
   - 2f5rwAjX4aSJX9bUFR `claude/w-small-code-2`.
-  - 2cdbKbznsfPMquDmZo `claude/w-site-film-script`: own site, Projects.
+  - 2dX9eqQcKC34qcnBsw `claude/w-named-people`: private people's names
+    and lists of lacks out of pushed files.
+  - 2hMbY9hBqMzr5tA7gg `claude/w-settled-code`: package tests.
   - Standing by: 2fBo7YJHWbfmeCbJSr (proof per agent, once the owner's
     site order has run).
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the
   repository is public).
 - TRUE COST of a prepared 30-second film: a little over 13 US dollars,
-  about 8 to 9 with no movement guide. He was told 1.64: correct it.
+  about 8 to 9 with no movement guide. He has been told.
 - Each code unit gets an independent review (docs/briefs/w-review.md).
 
 ## Rules that are easy to break
@@ -136,8 +146,10 @@ True audit numbers; how many studies were invented and what they fed;
 the full list of his website asks; who reads the "rules in force" list;
 his site tested on an ordinary laptop and phone; the seven missed items;
 free design resources; the headroom trial at launch; the competitor's
-gaps used on mubinflow.ae; each film model's guide when complete; the
-final upgrade list with sound; the guide checks nobody runs.
+gaps used on mubinflow.ae; the final upgrade list with sound; the guide
+checks nobody runs; our measured costs, told to him directly; that the
+ElevenLabs plan cannot be read with today's key, so every spoken film
+stops before anything is paid.
 
 ## A new lead starts here
 

@@ -34,14 +34,15 @@ const AGENTS = org.agents.map((a) => a.id);
 /** The client's confirmed brief as the knowledge door reads it (LEDGER
  * 4sk): a signed-off envelope with the client's typed approval, under
  * the jobs root, by order. Called when the client confirms the brief. */
-export function writeSignedBrief(root, order, brief, name, date) {
+export function writeSignedBrief(root, order, brief, name, date,
+  { by = 'account-manager', said = 'Confirmed' } = {}) {
   const dir = path.join(root, order);
   fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
   const env = { artifact: 'client-brief', client: order, version: 1, date,
     author: 'client-onboarding', status: 'signed-off',
-    signOff: { by: 'account-manager', date },
+    signOff: { by, date },
     clientApproval: { name, role: 'client', date,
-      proof: 'typed Confirmed' } };
+      proof: `typed ${said}` } };
   fs.writeFileSync(path.join(dir, 'docs', 'client-brief.json'),
     JSON.stringify({ envelope: env, body: brief }));
   fs.writeFileSync(path.join(dir, 'order.json'),

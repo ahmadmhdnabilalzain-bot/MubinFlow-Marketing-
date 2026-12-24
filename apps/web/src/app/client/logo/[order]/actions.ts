@@ -18,6 +18,7 @@ function actOf(f: FormData): Act | null {
   }
   if (kind === "more" || kind === "accept") return { kind };
   const text = field(f, "text").trim();
+  if (kind === "confirm-brief") return { kind, text };
   if (kind === "feedback") {
     const concept = field(f, "concept");
     return { kind, text, ...(concept ? { concept } : {}) };
