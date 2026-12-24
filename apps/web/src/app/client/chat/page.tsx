@@ -148,6 +148,13 @@ export default async function Messages({ searchParams }: {
             ? t("sendIntake") : t("sendAdjust", { job: th.reply.job })}
           </Button>
         </form>
+        {th.reply.chat === "readback" ? <form action={sendThread}>
+          {svcField}
+          <input type="hidden" name="chat" value="readback" />
+          <input type="hidden" name="job" value={th.reply.job} />
+          <input type="hidden" name="text" value="Confirmed" />
+          <Button type="submit">{t("confirmPage")}</Button>
+        </form> : null}
         {th.reply.chat === "intake" ? <details
           className="border-t border-app-line pt-3">
           <summary className={"flex min-h-11 cursor-pointer items-center "

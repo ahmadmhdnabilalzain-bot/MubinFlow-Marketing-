@@ -1031,6 +1031,7 @@
       "downloadMeta": "{name}، {size}",
       "say": "رسالتك",
       "send": "إرسال",
+      "confirmPage": "تأكيد",
       "sendIntake": "الرد في المحادثة",
       "sendAdjust": "اطلب تعديلاً على {job}",
       "noReply": "لا شيء يقبل ردًا الآن. نكتب إليك عند الحاجة.",

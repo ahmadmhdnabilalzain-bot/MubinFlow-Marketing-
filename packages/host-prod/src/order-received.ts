@@ -1,6 +1,6 @@
-// What a paid order of any service is told at once: the payment is here,
-// work has started, nothing is due. Once per order, on the client's
-// thread; it says nothing is ready, so it holds while a maker is paused.
+// What a paid order of any service is told at once, in fixed words: we
+// have it, and the page of what we understood comes next for their word.
+// Once per order, on the client's thread.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";

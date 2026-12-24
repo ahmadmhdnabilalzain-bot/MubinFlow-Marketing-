@@ -912,15 +912,14 @@
   },
   "order": {
    "read-back": [
-    "We have your order. Here is what we understo",
-    "od: {page} Reply confirm if this is right, o",
-    "r tell us what is wrong."
+    "Here is what we understood: {page} Tap conf",
+    "irm if this is right, or tell us what is wro",
+    "ng."
    ],
    "received": [
-    "We have your payment and work on your order ",
-    "has started. Nothing is due from you now. We",
-    " will write to you here when there is someth",
-    "ing to see, or if we need anything."
+    "We have your order. Next we send you what we",
+    " understood, for you to confirm. Nothing is ",
+    "due from you now."
    ],
    "fact.about-the-business": [
     "a short description of your business"

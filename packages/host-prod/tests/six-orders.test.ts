@@ -24,8 +24,8 @@ import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 
 const HOUR = 3_600_000;
-const RECEIVED = "We have your payment";
-const READ_BACK = "We have your order. Here is what we understood";
+const RECEIVED = "We have your order. Next we send you";
+const READ_BACK = "Here is what we understood";
 /** A claim that made work is there to be seen. */
 const MADE_READY = new RegExp("ready (to look|to see|for you)|"
   + "(month|concept|video|post)s? (is|are) ready", "i");

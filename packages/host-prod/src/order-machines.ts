@@ -193,6 +193,8 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
       if (!await m.owns(client, order, service)) continue;
       if (events.length === 0) return { ok: true, message: "no verified "
         + "payment event is on record for this order: nothing is paid" };
+      // said at payment, whatever the work or the read-back does next
+      await tellReceived(h, client, order);
       let first: string | undefined, again = false;
       const said: string[] = [];
       for (const ev of events) {
@@ -203,7 +205,6 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         if (r.message) said.push(r.message);
         again ||= r.retry === true;
       }
-      await tellReceived(h, client, order);
       if (again) said.push(await openLater(h, client, order, said[0]!));
       return { ok: true, ...(first ? { first } : {}),
         ...(said.length ? { message: said.join("; ") } : {}) };

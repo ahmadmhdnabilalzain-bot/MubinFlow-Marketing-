@@ -1031,6 +1031,7 @@
       "downloadMeta": "{name}, {size}",
       "say": "Your message",
       "send": "Send",
+      "confirmPage": "Confirm",
       "sendIntake": "Reply in the chat",
       "sendAdjust": "Ask for a change to {job}",
       "noReply": "Nothing takes a reply now. We write when you are needed.",

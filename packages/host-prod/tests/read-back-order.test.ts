@@ -7,6 +7,8 @@ import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { answerReadBack, queuedMessages }
   from "@payroll/marketing-worker-service";
+import { marketingIntakeSet, marketingIsConfirmWord }
+  from "@payroll/marketing/marketing";
 import { pgRecords } from "../src/kv";
 import { readBackStep, type ReadBackMaker } from "../src/read-back-order";
 import { CLIENT } from "./kit";
@@ -68,11 +70,25 @@ describe("the read-back of a paid order", () => {
     await w.h.close();
   }, 60_000);
 
+  it("takes only a plain word for a confirmation", async () => {
+    const w = await paidLogo(PAGE);
+    await w.step.run();
+    const isWord = marketingIsConfirmWord.bind(null,
+      marketingIntakeSet("website"));
+    for (const [text, is] of [["Confirm, but not blue", "corrected"],
+      ["Confirmed", "confirmed"]] as const) {
+      await w.step.run();
+      expect(await answerReadBack(w.records, CLIENT, w.order,
+        { text, by: "u1", at: w.h.time.iso(), isWord })).toBe(is);
+    }
+    await w.h.close();
+  }, 60_000);
+
   it("with no page to be had, tells the team, not the client", async () => {
     const w = await paidLogo(async () => null);
     await w.step.run();
     expect(await w.matter()).toBe("open");
-    expect((await w.told()).filter((t) => !t.startsWith("We have your")))
+    expect((await w.told()).filter((t) => !t.startsWith("We have your order.")))
       .toEqual([]);
     expect(w.paid).toEqual([]);
     await w.h.close();
