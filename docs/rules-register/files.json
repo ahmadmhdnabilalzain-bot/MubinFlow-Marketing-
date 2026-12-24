@@ -37309,7 +37309,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-editor/tests/editor.test.ts"
+    "packages/site-editor/tests/editor.test.ts",
+    "packages/site-editor/tests/review-offered.test.ts"
    ]
   },
   {
@@ -39102,6 +39103,21 @@
    "evidence": [
     "packages/site-shaders/tests/shaders.test.ts",
     "packages/site-shaders/tests/still-contrast.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-shaders/src/fx-art.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// (or one that failed to load) it is a flat brand colour, ",
+    "never a drawn"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
