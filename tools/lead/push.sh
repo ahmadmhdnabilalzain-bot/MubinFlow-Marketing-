@@ -13,6 +13,7 @@ run gentext npm run -s gen:text:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
+run entry npm run -s clean:entry &
 # the two tests on HANDOVER.md: too long, or a unit called done unproved
 run handover node --import tsx --test tools/done-gate.test.mjs \
   tools/rules-4up.test.mjs &

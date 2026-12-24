@@ -19,7 +19,7 @@ import {
 } from './lib/concept-flow-kit.mjs';
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
-import { PNG, verdict } from './lib/preview-testkit.mjs';
+import { PNG, verdict, clearEye } from './lib/preview-testkit.mjs';
 import {
   jobDir, nowUae, usageContext, writeOrderId,
 } from './lib/usage.mjs';
@@ -90,7 +90,7 @@ function fakes(ids, table = {}) {
 const realMake = (f, k, extra = {}) => run('make', f.w.file,
   'concept-preview', { ...f.w.o, model: 'claude-sonnet-5-5',
     'screens-dir': f.shots }, { ask: k.ask, image: k.image, floor: k.floor,
-  wordmark: f.wordmark, ...extra });
+  eye: clearEye, wordmark: f.wordmark, ...extra });
 
 test('4qf: five concepts give five PNGs, five prompts and five '
   + 'verdicts through the real make command', async () => {
