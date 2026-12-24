@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T11:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T11:24Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -79,6 +79,26 @@ for every client, for good (5br).
 Next to show him: old against new, prompts and pictures. Told to him at
 11:04Z: who made each step of the old round, and that nobody adjusted the
 ideas after the review and no agent wrote the prompt.
+
+11:24Z: old against new was sent to him (one page: pictures, prompts in
+full, guide lines, what the second reading changed). Round 3: b-1 and
+b-2 passed; s-2 held (logo spacing), s-3 held (garbled words on a drawn
+prop); p-4 has no picture yet: its writer was not told the crop limits,
+2cdbK mends and pays that one alone. Real money 0.61 dollars. ASKED: does
+concept 1 stand? Nothing is built before his answer.
+
+He asked "Are there any other stuff that you want to do in parallel and
+subsessions?" Six more started 11:22Z, none pays anything:
+- 2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`: tools and packages reds.
+- 2gb67PSMaNxLzhuc7Z `claude/w-call-cost`: guides sent uncached, about
+  330,000 tokens a call; mended for every service.
+- 2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (from own-site-go): free
+  run from the pick to the built site, on a scratch copy.
+- 2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`: the pool's meaning search.
+- 2eJZt1YUgm3EHYGJ8D `claude/w-film-debts`: the eight rules due 25 Dec;
+  the lead enters its proposed grades.
+- 2cidvc2yT79PdCtRuQ `claude/w-review-today`: independent review of
+  today's money and refusal joins.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
