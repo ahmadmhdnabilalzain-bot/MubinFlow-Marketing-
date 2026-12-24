@@ -5425,6 +5425,28 @@ The owner's words are in
   definitely need to include with the guide how to use them properly." And:
   "the prompt guide, the full guide from Nano Banana need to be included. Of
   course, Nano Banana 3".
+  Later the same evening: "It's not only just 3.js. Whatever is needed for
+  3D and you think the agent will actually use, then let's get it." And:
+  "make sure their tools, kit, and whatever necessary library that doesn't
+  look cheap and it will help, you can add as well. So whatever that will be
+  needed for the websites, just make sure that it's there, so that ... when
+  you give me the confirmation, you're sure."
   Rule: the clean website pool holds a full working guide for live 3D
-  (three.js, shaders), for Blender and for Nano Banana 3, and the seats that
-  make 3D, films and pictures are given theirs before they start.
+  (three.js, shaders), for Blender and for Nano Banana 3, and one kit of
+  every tool, library and ready material a website needs, each tried here,
+  free for commercial use, not cheap to look at, with how to use it; the
+  seats that make 3D, films and pictures are given theirs before they start.
+  A library that helps may be added (GSAP stays out, 4ep).
+- **5cq** (2026-12-24) Owner: "I don't mind if you open one sub-session,
+  that is Fable 5.2, and you ask it to actually upgrade the existing pool
+  with some stuff to maintain the top quality standards. And once you're done
+  with those, then you're gonna make also another guide that is related to
+  security standards that we need in any website, and the content copywriting
+  skills that make sure that it's humanizer and no AI slope ... let the Fable
+  session look at the knowledge pool and add stuff that would lead into a
+  better output. So maybe he will add more stuff to the blacklist. Maybe he
+  will add more stuff as must be done."
+  Rule: ONE session on Fable 5.2 may raise the clean pool, that job only;
+  every other seat stays on Sonnet 5.6 and Opus 5.6 (5bm). The clean website
+  pool also holds a security guide and a copywriting guide (words that read
+  as a person wrote them), served to the seats that build and that write.

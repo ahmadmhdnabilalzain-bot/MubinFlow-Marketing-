@@ -1741,6 +1741,15 @@
   "why": "the website part is being written; no agent reads it yet"
  },
  {
+  "id": "5cq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the two guides and the raising are being written; the door will serve them"
+ },
+ {
   "id": "5cp",
   "class": "rule",
   "grade": "partial",

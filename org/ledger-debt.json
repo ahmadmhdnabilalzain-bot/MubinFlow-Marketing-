@@ -1523,6 +1523,21 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cq",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "Security and copywriting guides, and the pool raised by one session,",
+   "served by the door to the seats that build and that write."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cp",
   "grade": "partial",
   "unit": "w-clean-pool-making",

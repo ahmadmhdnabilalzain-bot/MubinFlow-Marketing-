@@ -46,6 +46,62 @@ nothing twice, contradict nothing, point to them.
    makers-picture-nano-banana.md. Open Google's own pages again and
    check each point still stands; older versions' advice stays out.
 
+4. `make-toolkit.md`, branch claude/w-make-toolkit. THE KIT, code side.
+   Go through what our 54 cases needed (each case names its techniques)
+   and what a website of ours may need: 3D scene helpers, post effects,
+   physics, soft bodies and cloth, particles, fluid and water, glass,
+   captured real places (splats), 3D words with Arabic, turning by hand,
+   scroll and page movement, moving between pages, smooth scroll, drag,
+   sound on a page, video tied to scroll, picture effects, maps, charts,
+   model preparation. For each need name ONE road: our own package first
+   (packages/scene-kit, env-scenes, shader-library, shader-extra,
+   sdf-solids, particle-form, scroll-kit, site-shaders, depth-relight,
+   scene-events, scene-sequence, asset-pipe; some are used by nobody: say
+   whether each is worth using by LOOKING at it), else plain three.js or
+   the browser, else an open library. A library comes in only when our
+   own road is worse: licence free for commercial use read at its source,
+   alive, no known hole, exact version, weight measured, seen running in
+   a scene that meets the cases. The owner allows adding (5cp). GSAP and
+   Remotion stay out. Install in the package that uses it, locked, with a
+   test that it loads; then a recipe on the page. Say what was tried and
+   refused, and why. A thing that looks cheap is not in the kit.
+5. `make-materials.md`, branch claude/w-make-materials. THE KIT, ready
+   materials: light environments, surface textures, 3D models, device
+   frames, typefaces for English and Arabic with their pairings, icons,
+   cursors, sounds. What we hold (org/element-library/, asset-pipe), what
+   is missing against the 54 cases, and the best open source for each,
+   the licence read at its source (CC0, OFL or as free). What is good is
+   filed in our library with a checksum and fetched at build time, never
+   other people's site pictures. Each kind: how to choose, how to use it,
+   what makes it look cheap. Look at each piece you keep; drop poor ones
+   from the kit (list them; delete nothing).
+
+6. `make-secure.md`, branch claude/w-make-secure (5cq). The security every
+   website of ours must have, for the seat that builds: headers and the
+   content policy, forms (abuse, spam, checks on both sides), uploads,
+   personal data asked and kept as little as possible, keys never in the
+   page, sign-in and payment pages, third-party scripts, cookies and
+   consent, dependencies, error pages, backups, domain and mail records,
+   what differs by where the CLIENT hosts (we host nobody, 4qt). Each
+   point: what to do, the code, how it is checked. Read what our site
+   checks already refuse and close the gap: a rule code can tell becomes
+   a check with a test that fails. No claim of compliance anywhere.
+7. `make-words.md`, branch claude/w-make-words (5cq). Copywriting for
+   websites, English and Arabic (Gulf): finding the one thing to say,
+   headline, first screen, sections, proof, buttons, forms, errors, small
+   print, product pages; the words beside a picture; length; a brand's own
+   voice from its own words; and words that read as a PERSON wrote them:
+   every known mark of machine writing with a weak line and its mend.
+   Sources: our copy packs, the 54 cases' own words (short quotes),
+   skills/ on human writing. Judged by meaning (5br), never by a word
+   list alone. Nothing invented about a client: no made-up figure,
+   review, award or promise. Ten worked before-and-after pieces for ten
+   unlike UAE businesses.
+
+The page an agent reads names no tool it cannot run: a test checks that
+every package and library named on a make- page is installed and loads.
+Worker 4 writes that test.
+
 Rules: UAE only; British spelling; plain words; lines of 80 characters,
 at most 300 lines a file (a second file `-2.md` when needed, never a
 point dropped to fit). Every figure comes from a source you opened or a
@@ -54,7 +110,7 @@ Every code recipe is run here and seen by you (1440 and 390 wide; Blender
 renders small). Look at what you made: if it looks cheap, the recipe is
 wrong. No picture or film model is called: nothing is generated now (5cm);
 say on the page which advice is from the maker and which we have tried.
-No GSAP, Remotion, Lenis, OGL. No new package. No client names.
+No GSAP, Remotion, Lenis, OGL. No new package except by page 4. No client names.
 
 Done when a fresh reader (a sub-agent given only your page and one invented
 UAE business) produces a working result without asking anything; file that
