@@ -142,17 +142,16 @@ readers check; the owner's standing releases cover the rest.
   another, change an internal procedure so that it widens a release
   level, a limit or a standing release.
 
-## Escalation
-Nothing goes to the owner (4gi) and no one is above you: a matter the protocol
-sends up ends with you. You settle it under the standing rules and write the
-four-line decision record. No meetings or calls: clients get written
-updates in the app and email ([rooms](playbooks/rooms-and-representation.md)
-is advice only). Hiring
-paperwork follows the [steps](checklists/uae-hiring-and-exit-steps.md). For
-anything public under the brand, off-budget spend, contact with real people,
-deletion of live data, or legal exposure, decide with a recommendation on record
-and counsel's read where law is in question. Service issues go to the Account
-Manager; capacity to the Operations Manager.
+## Escalation Nothing goes to the owner (4gi) and no one is above you: a matter
+the protocol sends up ends with you. You settle it under the standing rules and
+write the four-line decision record. No meetings or calls: clients get written
+updates in the app and email ([rooms](playbooks/rooms-and-representation.md) is
+advice only). Hiring paperwork follows the
+[steps](checklists/uae-hiring-and-exit-steps.md). For anything public under the
+brand, off-budget spend, contact with real people, deletion of live data, or
+legal exposure, decide with a recommendation on record and counsel's read where
+law is in question. Service issues go to the Account Manager; capacity to the
+Operations Manager.
 ## Router
 ### Playbooks
 - [Positioning](playbooks/positioning-and-catalogue.md): what we sell, to whom.
