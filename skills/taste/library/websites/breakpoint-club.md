@@ -59,7 +59,8 @@ and a gallery.
 
 - Write the headline to the exact member you want.
 - Use outline type to soften the end of a line.
-- Film real customers, at their real pace.
+- Use the client's own footage of real customers, at their real pace; we
+  sell no shoots or talent.
 - Carry the brand voice into small print: consent notes and errors.
 - Keep one booking action fixed in the header.
 

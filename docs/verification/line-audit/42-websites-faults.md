@@ -92,3 +92,17 @@ The place is the section of the text as read.
 - skills/taste/library/websites/wix-studio-agency.md (Motion): said observed
   loader or intro carried no their-choice line; now line added above "The
   idea". Why: owner: no visitor is made to wait (4jg; RULINGS websites).
+- skills/taste/library/websites/index.md (Gulf 4): said pickup or delivery;
+  now only what the cited studies show. Why: no cited study shows a pickup
+  choice.
+- skills/taste/library/websites/index.md (Ten patterns 8, Gulf): said nothing
+  on who films or casts; now the client's own pictures, no shoots or talent.
+  Why: 4so.
+- skills/taste/library/websites/breakpoint-club.md (Lessons): said film or
+  cast real people; now the client's own pictures, no shoots or talent. Why:
+  4so.
+- skills/taste/library/websites/gulf-ccad.md (Lessons): said film or cast real
+  people; now the client's own pictures, no shoots or talent. Why: 4so.
+- skills/taste/library/websites/gulf-emirates-nbd.md (Lessons): said film or
+  cast real people; now the client's own pictures, no shoots or talent. Why:
+  4so.

@@ -107,8 +107,9 @@ both language pages were seen; any scroll video is of the English page.
    path (a film, a timed tour).
    Seen in: cat-labs, lexis-world, wix-studio-agency, breakpoint-club,
    slx-management, weflash-studio, rasa-mantle.
-8. **Real and specific beats stock.** Real members, a gutted room, a gloved
-   hand, a chef's own objects; places, weeks and prices attached to cases.
+8. **Real and specific beats stock.** (The client's own pictures: we sell
+   no shoots or talent.) Real members, a gutted room, a gloved hand, a
+   chef's own objects; places, weeks and prices attached to cases.
    Seen in: breakpoint-club, made-good, chef-masa, atlas-motion, woodbase,
    ventra-marketing.
 9. **The hero lives inside a frame.** An arch, a train window, a gilt frame, a
@@ -143,8 +144,8 @@ What the strong ones share:
    carrying both names (ours only where the client already uses an Arabic
    name).
    Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
-4. **The first screen is a tool.** A search strip, a calculator, a planner,
-   four task cards, pickup or delivery.
+4. **The first screen is a tool.** A property search strip, a loan
+   calculator, four task cards, a "patient who needs" line with a search.
    Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
 5. **Price and proof in figures on the picture.** From-price, units left,
    rate beside the result.
@@ -156,6 +157,9 @@ What the strong ones share:
    as picture frames, a local face first. No lanterns, no stock skyline.
    National dress only in the client's own photograph of Emiratis.
    Seen in: gulf-bateel, gulf-jumeirah, gulf-ccad.
+
+Where a study films or casts real people, that is the client's own footage
+or photographs: we sell no shoots and no talent.
 
 Faults seen again and again, each a check for our own Arabic pages:
 

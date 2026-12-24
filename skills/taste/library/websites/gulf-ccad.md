@@ -72,7 +72,7 @@ robot covering the phone number and insurers listed in a PDF.
 - Keep WhatsApp, phone and booking in one fixed bar on phones.
 - Show accepted insurers as logos on the home page.
 - Cast the hero for the local patient; national dress only in the client's
-  own photograph of Emiratis.
+  own photograph of Emiratis; we sell no shoots or talent.
 - State where complaints go; it earns more trust than an award.
 
 ## Suits and does not suit

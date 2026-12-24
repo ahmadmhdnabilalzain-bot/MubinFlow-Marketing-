@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e4a785ceec",
+   "hash":"486aaee9c1",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -3224,7 +3224,7 @@
   ]},
   {"file":
    "bennos-light.md",
-   "hash":"e2f915f822",
+   "hash":"6005cfa9a9",
    "tags":[
    "chapters","page","card","film","title","content","sound","blue"
   ],"sections":[
@@ -3250,15 +3250,15 @@
    [235,2,"19. The owner's words"],
    [243,2,"20. Why it feels expensive"],
    [255,2,"21. For our agents"],
-   [267,2,"Return visit"],
-   [285,2,"Second look"],
-   [299,2,"Where this stands"]
+   [268,2,"Return visit"],
+   [286,2,"Second look"],
+   [300,2,"Where this stands"]
   ]},
   {"file":
    "breakpoint-club.md",
-   "hash":"f5033da09c",
+   "hash":"90a5097238",
    "tags":[
-   "club","type","courts","film","members","suits","book","real"
+   "club","type","courts","members","suits","book","film","real"
   ],"sections":[
    [1,1,"Break Point tennis club"],
    [11,2,"What you see"],
@@ -3267,7 +3267,7 @@
    [47,2,"Why it sells"],
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
-   [66,2,"Suits and does not suit"]
+   [67,2,"Suits and does not suit"]
   ]},
   {"file":
    "cartier-le-choeur-des-pierres.md",
@@ -3875,7 +3875,7 @@
   ]},
   {"file":
    "gulf-ccad.md",
-   "hash":"9394c703c0",
+   "hash":"d8f0c152d9",
    "tags":[
    "patients","four","phone","cards","hospital","arabic","first","clinic"
   ],"sections":[
@@ -3921,7 +3921,7 @@
   ]},
   {"file":
    "gulf-emirates-nbd.md",
-   "hash":"a1a3692e2b",
+   "hash":"619af1890f",
    "tags":[
    "arabic","bank","page","calculator","consent","rate","apply","button"
   ],"sections":[
@@ -3932,7 +3932,7 @@
    [51,2,"Why it sells"],
    [57,2,"What a weak version does instead"],
    [62,2,"Lessons for our agent"],
-   [71,2,"Suits and does not suit"]
+   [72,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-jumeirah.md",
@@ -4118,29 +4118,29 @@
   ]},
   {"file":
    "index.md",
-   "hash":"be0c6288ca",
+   "hash":"6116ecc77c",
    "tags":[
-   "seen","pages","sites","arabic","study","kind","rounds","tool"
+   "seen","pages","sites","study","arabic","kind","rounds","tool"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [17,2,"Pieces"],
    [73,2,"Ten patterns that separate the top from the average"],
-   [124,2,"Gulf and Arabic pieces"],
-   [179,2,"Gulf government services"],
-   [210,2,"Not studied"],
-   [259,2,"Choosing"],
-   [274,2,"The sector references (23 December 2026)"],
-   [279,3,"gaming-sports-entertainment"],
-   [289,3,"automotive-mobility"],
-   [299,3,"real-estate-architecture-hospitality"],
-   [309,3,"luxury-fashion-watchmaking"],
-   [320,3,"finance-commodities-web3"],
-   [330,3,"tech-ai-saas"],
-   [340,3,"healthcare-biotech-wellness"],
-   [350,3,"energy-industrial-engineering"],
-   [360,3,"food-beverage-culinary"],
-   [370,3,"museums-culture-education"],
-   [380,3,"climate-sustainability-non-profit"]
+   [125,2,"Gulf and Arabic pieces"],
+   [183,2,"Gulf government services"],
+   [214,2,"Not studied"],
+   [263,2,"Choosing"],
+   [278,2,"The sector references (23 December 2026)"],
+   [283,3,"gaming-sports-entertainment"],
+   [293,3,"automotive-mobility"],
+   [303,3,"real-estate-architecture-hospitality"],
+   [313,3,"luxury-fashion-watchmaking"],
+   [324,3,"finance-commodities-web3"],
+   [334,3,"tech-ai-saas"],
+   [344,3,"healthcare-biotech-wellness"],
+   [354,3,"energy-industrial-engineering"],
+   [364,3,"food-beverage-culinary"],
+   [374,3,"museums-culture-education"],
+   [384,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",
