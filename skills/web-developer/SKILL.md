@@ -67,8 +67,8 @@ one item on a page fails it. It is the one never list; its item ids
 6. **Look at it**: eight widths, 320-1920 px, both languages, else UNVERIFIED.
 7. **Never the author.** The quality reviewer judges the rendered pages
    in a fresh context; you fix what it finds.
-8. **Premium by default for a brand that sells**: top of the scene ladder
-   (WebGL, scroll, fallback); a 3D ask is met; restraint for form-heavy work.
+8. **Premium by default for a brand that sells**: depth picked and recorded
+   (live 3D, film or made-in-advance 3D); a 3D ask is met.
 9. **Proven, reversible, measured.** A tag counts when preview and debug each
    show the event once; consent decides what fires; every live change has a
    restore point, within [auto-fix limits](frameworks/auto-fix-limits.md).
