@@ -6,6 +6,7 @@
 // .mjs). This is the free part: what the ask must hold, the words it
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
+import { wordOf } from './social-genfilm-shape.mjs';
 import { holdFault } from './film-holds.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { sceneFaults } from './social-people.mjs';
@@ -181,9 +182,9 @@ export function priceOf(plan, { rate = RATES[plan.size], speech = 100,
 
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
-export function shotPrompt(shot, speakerLook) {
-  const tail = `${shot.said ? ` ${shot.said}` : ''} Vertical film, no `
-    + 'text on screen.';
+export function shotPrompt(shot, speakerLook, shape) {
+  const tail = `${shot.said ? ` ${shot.said}` : ''} ${wordOf(shape)} `
+    + 'film, no text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

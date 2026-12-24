@@ -14,6 +14,7 @@ import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { expandFilm, longRecord, shotsApproved, spendRefusal }
   from './social-genfilm-long.mjs';
+import { shapeOf, shapeOfFilm } from './social-genfilm-shape.mjs';
 import { faceGate, faceRef } from './social-genfilm-face.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
@@ -49,13 +50,16 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
   if (isRestyle(w.film)) {
     const ruled = emiratiFault(String(w.film.scene ?? ''));
     if (ruled) return { unprepared: true, error: ruled };
-    const r = await restyleFilm({ film: w.film, files, plate, id, dir, d });
+    const r = await restyleFilm({ film: w.film, files, plate, id, dir, d,
+      shape: shapeOf(w) });
     return r.error ? r : { ...r, prepared: 'not asked: a restyle of the '
       + 'client\'s own clip' };
   }
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
+    // the platform decides the shape, whatever the writer asked (5ax)
+    ex.film = { ...ex.film, shape: shapeOf(w) };
     const gate = await readied({ film: ex.film, id, dir, d, files,
       approved });
     if (gate.refused) return gate.refused;
@@ -78,12 +82,12 @@ const tried = async (fn) => {
 const usd = (...xs) => Math.round(1e6 * xs.reduce((a, x) =>
   a + (x ?? 0), 0)) / 1e6;
 
-async function previs({ plan, plate, id, dir, d }) {
+async function previs({ plan, plate, id, dir, d, shape }) {
   const still = at(dir, `${id}-plate.png`);
   fs.writeFileSync(still, plate);
   const out = at(dir, `${id}-animatic.mp4`);
   const r = await d.animatic(plan.shots.map((s) => ({ id: s.id,
-    seconds: s.seconds, frame: still })), out);
+    seconds: s.seconds, frame: still })), out, shape);
   return { file: path.basename(out), seconds: r.seconds };
 }
 
@@ -118,7 +122,7 @@ async function voiceOf({ film, list, id, dir, d }) {
  * checked against the writer's plan before the call is paid for. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
   prev, d }) {
-  const prompt = shotPrompt(s, personText(film.speaker));
+  const prompt = shotPrompt(s, personText(film.speaker), film.shape);
   let call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
     : callOf({ s, film, start, speaker, guest, plate, prompt });
   const t = promptTrace({ s, film, call, voiceText: voice?.text,
@@ -129,7 +133,8 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     prompt: s.extends ? call.prompt : prompt }, plate, speaker });
   const seconds = s.seconds + handleOf(s);
   const got = await d.shot({ fn: s.fn, seconds, shot: s.id,
-    ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
+    ...(s.model ? { model: s.model } : {}), size: film.size,
+    ratio: shapeOfFilm(film).made, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
   return { ...got, trace: { shot: t.shot, prompt: call.prompt } };
 }
@@ -253,7 +258,8 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
     .shots.map((s) => ({ ...s, ...models[s.id] })) } });
   const sound = soundPlan(film, planShots(film),
     { sector: film.sector });
-  const animatic = await previs({ plan, plate, id, dir, d });
+  const animatic = await previs({ plan, plate, id, dir, d,
+    shape: film.shape });
   // cast first: what stops the voice stops the film before anything paid
   if (film.shots.some((s) => s.line !== undefined)) {
     await castOf({ film, list, id, dir, d });
@@ -274,7 +280,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const out = at(dir, `${id}.mp4`);
   const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
     d });
-  await d.join(files, out);
+  await d.join(files, out, film.shape);
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
     : bed && film.score
       ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;

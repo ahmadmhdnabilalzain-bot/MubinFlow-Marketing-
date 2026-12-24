@@ -3,6 +3,7 @@
 // judged by people-judge), the test take's verdict by the film viewer and
 // judge seat, and Blender through packages/scene-kit. Every model call is
 // metered under the order's job, whose cap the usage gate holds.
+import { REEL } from './social-genfilm-shape.mjs';
 import { forCall } from './actions.mjs';
 import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
@@ -13,7 +14,6 @@ import { seatOf, takeOf } from './people-take.mjs';
 import { QUESTION } from './people-judge.mjs';
 import { renderBlocking } from './social-genfilm-block.mjs';
 
-const SIZE = { width: 1080, height: 1920 };
 const SHEET_QUESTION = 'This is one casting picture of one person on '
   + 'plain grey, the reference for later shots. ';
 const NONE = 'No national dress and no flag may be seen: answer no if one '
@@ -42,6 +42,9 @@ async function scene(seat, a) {
   return { file: got.file };
 }
 
+const inShape = ({ aspect, width, height }) => ({ ratio: aspect,
+  model: pictureModel('cast', { width, height }) });
+
 /** Every door files its calls under the order's job and jobs root, as
  * the film's other doors do: the usage record is where they are counted. */
 export function inOrderJob(o, ports) {
@@ -55,8 +58,8 @@ export function inOrderJob(o, ports) {
 /** The `parts` port of one order's film. `o`:
  * { job, jobsRoot, dir, ask? }. */
 export function partsPorts(o, judges = filmJudges(o)) {
-  const own = { job: o.job, dir: o.dir, ratio: '9:16', d: { ask: o.ask },
-    model: pictureModel('cast', SIZE) };
+  const own = { job: o.job, dir: o.dir, d: { ask: o.ask },
+    ...inShape(REEL) };
   const seat = seatOf(o.job, own.d);
   return inOrderJob(o, {
     price: PRICE.picture,
@@ -67,8 +70,9 @@ export function partsPorts(o, judges = filmJudges(o)) {
         + task });
       return r.text;
     },
-    async picture({ kind, prompt, refs = [] }) {
-      const got = await takeOf(own, { task: prompt, people: kind === 'cast',
+    async picture({ kind, prompt, refs = [], shape = REEL }) {
+      const got = await takeOf({ ...own, ...inShape(shape) }, {
+        task: prompt, people: kind === 'cast',
         role: 'The reference picture shows the same person or room. ',
         uploads: refs.map((bytes, i) => ({ label: `reference-${i + 1}`,
           bytes })) });

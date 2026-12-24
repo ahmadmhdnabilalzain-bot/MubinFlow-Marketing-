@@ -9,6 +9,7 @@
 // is made and recorded on the piece; no spend stops it (4ys). Nothing
 // here calls fal; the media-gen code is loaded on demand under tsx (as
 // the ports).
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
 import { sourceSeconds } from './social-genfilm-extend.mjs';
 import { filmCost } from './social-genfilm-cost.mjs';
@@ -168,6 +169,7 @@ export function spendRefusal(film, voiceSeconds) {
 export async function jobWaves(film, parallel = 4) {
   const { batchPlan, emptyContinuity } = await mg();
   const plan = planShots(film);
+  const ratio = shapeOfFilm(film).made;
   const takes = plan.shots.map((s) => ({ id: s.id, prompt: s.scene,
     seconds: s.seconds, chain: s.start === 'last-frame' }));
   const board = { doc: { title: 'film', outline: '', people: [],
@@ -175,8 +177,8 @@ export async function jobWaves(film, parallel = 4) {
   needs: [], gaps: [] };
   const guard = { registry: [], estimate: () => 1,
     request: (s) => ({ model: 'happy_wan', mode: s.chain ? 'i2v' : 't2v',
-      fields: { duration: s.seconds, ratio: '9:16' } }),
-    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio: '9:16',
+      fields: { duration: s.seconds, ratio } }),
+    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio,
       needs: [s.chain ? 'image-to-video' : 'text-to-video'] }) };
   const r = batchPlan(board, guard, { parallel });
   if (!r.ok) return { faults: [r.message] };
