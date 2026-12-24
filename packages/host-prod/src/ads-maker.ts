@@ -6,7 +6,7 @@
 // sees the preview. A paid order never receives canned text: with no
 // door, no signed brief, or no usable answer the maker throws, and the
 // machine holds the order under that reason and tries again.
-import { CAP } from "./ads-zernio-port";
+import { CAP } from "./ads-zernio-words";
 import {
   marketingAdLanguages, marketingPositioningBlock, type MarketingAdsForm,
   type MarketingLang,
@@ -52,11 +52,19 @@ const SYSTEM = "You write one paid social ad for each platform, for a "
   + "\"en\":\"...\",\"ar\":\"...\"}]} with exactly one entry for each "
   + "platform asked, English up to 125 characters and Arabic up to 125. "
   + "When two are asked, both together are at most 255 characters for "
-  + "x and 100 for tiktok. "
+  + "x; for tiktok each is its own ad, at most 100. "
   + "The google entry also has \"keywords\" (3 to 15 searches a buyer "
   + "types), \"headlines\" (3 to 8, 30 characters each at most) and "
   + "\"descriptions\" (2 to 4, 90 at most), written in the languages "
   + "asked, under the same rules.";
+
+/** With two languages: TikTok runs one ad each, the rest one text of
+ * both. */
+function tooLong(platform: string, en: string, ar: string) {
+  const cap = CAP[platform as keyof typeof CAP] ?? Infinity;
+  const texts = platform === "tiktok" ? [en, ar] : [`${en}\n${ar}`];
+  return texts.some((t) => [...t].length > cap);
+}
 
 /** The ads of an answer, one for each platform of the plan, or why the
  * answer is not usable. */
@@ -82,9 +90,8 @@ export function creativesFrom(text: string, plan: AdsPlan,
       list(a!.keywords), headlines: list(a!.headlines),
     descriptions: list(a!.descriptions) } : undefined;
     const bad = adWordsWhy({ en, ar, ...(search ? { search } : {}) },
-      never, chosen) ?? (en && ar && [...`${en}\n${ar}`].length
-      > (CAP[p.platform as keyof typeof CAP] ?? Infinity)
-      ? "too long with both languages together" : null);
+      never, chosen) ?? (en && ar && tooLong(p.platform, en, ar)
+      ? "too long for the two languages of this platform" : null);
     if (bad) return { ok: false, why: `the creative maker's `
       + `${p.platform} ad did not pass: ${bad}` };
     out.push({ id: `cr-${p.platform}`, platform: p.platform,
