@@ -21,8 +21,8 @@
 | u.ae data protection laws page | personal-data.md |
 
 ## Runs made here
-- Form checks, upload check, payment notice check: `node --test`, 7 pass,
-  run again on the code as copied out of the pages: 7 pass.
+- Form checks, upload check, payment notice check: `node --test`, 11 pass,
+  run again on the code as copied out of the pages: 11 pass.
 - Sample page and server, Chromium 1440 and 390: errors marked, sent state,
   404; injected inline and outside script refused; no sideways scroll.
   Screenshots looked at.
@@ -35,6 +35,8 @@
   with six headers; `/.env` 403; client's 404 page shown.
 - Pinned script: right file ran, changed file refused. Tracker: not asked
   for before the press, asked after.
+- http to https: Apache rewrite and nginx `return` answered 301.
+- Consent sample: reject, accept twice, withdraw, as the page says.
 - `scrypt` sign-in hashing: right phrase true, wrong false.
 - `tar` + `sha256sum` restore: same folder.
 - DNS over HTTPS reads of `example.com` TXT, `_dmarc`, MX, CAA.
@@ -44,3 +46,12 @@
 Netlify, Cloudflare Pages, Vercel and IIS header files; Turnstile; Stripe
 itself; the `__Host-` cookie over https; mail records; scanning and
 re-encoding uploads; database backups.
+
+## The fresh-reader trial
+A Sonnet sub-agent given only this folder and an invented Sharjah caterer
+built an enquiry page with a PDF upload, server, privacy and 404 pages and
+Apache headers, and ran them (Apache 2.4.58, Chromium 1440 and 390). The
+delivery check passed; its posts answered as the pages say; no outside
+request before consent. It also found the pages' gaps and two crashing
+inputs; these were mended and re-tested above. Its files stayed in the
+session's scratch folder. The trial was not run a second time.

@@ -18,20 +18,47 @@ them, then check the live address (`checking.md`).
   missing. Say so in the hand-over, in plain words. Do not hide it.
 - Other hosts and site builders: not in the pool yet.
 
+## Netlify and Cloudflare Pages: `_headers`
+```
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+```
+A path line, then each header indented by two spaces. All six from
+`headers.md`. Do not upload this file to Apache or nginx.
+
 ## Apache
-The builder writes the header block. Add under it:
+The builder writes the header block; by hand it is one line for each header:
+```
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+```
+Above it, to move http to https (seen: 301 keeping the path and query):
+```
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+```
+Behind a proxy that ends https this loops: use the host's own https switch.
+Under the headers:
 ```
 Options -Indexes
 ErrorDocument 404 /404.html
-<FilesMatch "^\.">
+<FilesMatch "^(\.|_headers$|_redirects$)">
   Require all denied
 </FilesMatch>
 ```
 Seen: page 200 with all six headers, missing address 404 showing our page,
-`/.env` 403. `.htaccess` works only where the server allows overrides.
+`/.env` and `/_headers` 403.
+`.htaccess` works only where the server allows overrides.
 `ServerTokens Prod` is in the server's own config, not in `.htaccess`.
 
 ## nginx
+http to https, in its own `server` on port 80 (seen: 301):
+```
+return 301 https://$host$request_uri;
+```
 Put the six `add_header ... always;` lines in one file and include it:
 ```
 server_tokens off; autoindex off;

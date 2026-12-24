@@ -12,7 +12,8 @@ Each one can read the page and what is typed in it.
   address with a changed file did not.
 - Payment and challenge scripts (`js.stripe.com`,
   `challenges.cloudflare.com`) change under one address and are loaded unpinned
-  from the maker only, on the pages that need them.
+  from the maker only, on the pages that need them. A measuring tag (Google's
+  and the like) also cannot be pinned: it loads only after a yes (`cookies.md`).
 - A tag manager lets whoever holds it add any script without the site
   changing (OWASP). Use one only if the client asks, on their account, and say
   who can publish in it.

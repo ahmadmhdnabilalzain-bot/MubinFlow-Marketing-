@@ -14,14 +14,26 @@ A site that sets none and measures nothing needs no banner. Prefer that.
 The rule in its smallest form, as run here:
 ```js
 const TAG = 'https://measure.example/tag.js';
+let loaded = false;
 function load() {
+  if (loaded) return;
+  loaded = true;
   const s = document.createElement('script'); s.src = TAG;
   document.head.append(s);
 }
+function answer(yes) {
+  localStorage.setItem('measure', yes ? 'yes' : 'no');
+  if (yes) load();
+  else if (loaded) location.reload(); // a loaded tag cannot be unloaded
+}
 if (localStorage.getItem('measure') === 'yes') load();
-document.getElementById('yes').onclick = () => {
-  localStorage.setItem('measure', 'yes'); load();
-};
+document.getElementById('yes').onclick = () => answer(true);
+document.getElementById('no').onclick = () => answer(false);
 ```
-Seen: no request for the tag before the press, one after. The policy must
+The two buttons are `yes` and `no`; put a link that shows them again on
+every page. Seen: nothing after reject, one request after two presses of
+accept, and no new one after withdrawing. Removing the tag's own cookies on
+withdrawal, their end dates, and the exact origins of Google Analytics: not
+in the pool yet; take them from the maker's help page and check the console.
+The policy must
 list the tag's origin in `script-src` and `connect-src`.

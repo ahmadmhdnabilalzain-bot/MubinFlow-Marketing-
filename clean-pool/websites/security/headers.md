@@ -36,9 +36,12 @@ form-action 'self'; base-uri 'none'; frame-ancestors 'none'
   source; never `'unsafe-inline'` or `'unsafe-eval'` for script.
 - A form that posts elsewhere: add that one origin to `form-action` and
   `connect-src`. Never `*`, never bare `https:`.
-- Put the same policy in a `<meta http-equiv="Content-Security-Policy">` on
-  the page, so it holds on a host that cannot send headers.
-  `frame-ancestors` does nothing in a meta tag (MDN): it needs the header.
+- Put the policy, without `frame-ancestors`, in a
+  `<meta http-equiv="Content-Security-Policy">` on the page too, so it holds
+  on a host that cannot send headers. `frame-ancestors` does nothing in a
+  meta tag (MDN) and the browser logs it: it goes in the header only.
+- One place sends each header. A Node app behind Apache or nginx that both
+  set them sends every header twice.
 - Check one value: `node skills/web-developer/scripts/csp-check.mjs "..."`.
 
 ## Seen running

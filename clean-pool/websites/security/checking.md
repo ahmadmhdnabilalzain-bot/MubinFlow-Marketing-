@@ -20,7 +20,8 @@ It reads markup as written: a script that adds a tag later is not seen.
 ## A person or a browser does this, on your own build or their address
 1. `curl -sI https://<address>/` and `/a-page-that-is-not-there`: six headers
    on both, 404 status on the second.
-2. `/.env` and `/.git/config` answer 403 or 404.
+2. `/.env`, `/.git/config` and, on Apache or nginx, `/_headers` answer 403 or
+   404.
 3. Open in a browser: the console is silent, at 1440 and 390.
 4. The form tests in `forms.md`; one real send seen arriving.
 5. `http://` moves to `https://`; the certificate is good.

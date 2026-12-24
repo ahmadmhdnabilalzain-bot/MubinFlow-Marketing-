@@ -15,10 +15,11 @@ The code is in `forms-code.md`. Where our own form part fits, use it:
 |---|---|
 | not `POST` / not the expected content type | 405 / 415 |
 | `Origin` is not this site | 403 |
-| body over 16 KB | cut the connection |
+| body over the limit | cut the connection |
 | more than 5 sends in 10 minutes from one address | 429 |
-| hidden field filled, or stamp forged, under 3 s, over a day | 200, drop |
-| a field missing, too long, wrong shape, no consent | 422, field names |
+| hidden field filled, or stamp forged | 200, drop |
+| stamped under 3 s or over a day ago | 409, say so |
+| no name, no email and no phone, wrong shape, no consent | 422, names |
 
 - Read only the listed fields. Ignore the rest.
 - Strip line breaks from anything that goes into a mail header.
@@ -26,7 +27,12 @@ The code is in `forms-code.md`. Where our own form part fits, use it:
 - The server stamps the time and signs it. A time sent by the browser can be
   typed by anyone.
 - Spam gets the same "ok" as a person, so a robot learns nothing.
+- Behind your own proxy every visitor has the proxy's address, and five
+  sends would block the whole site. There, and only there, count by the last
+  entry of `X-Forwarded-For` (the one your proxy added). Not tried here.
 - Log a reference and the reason, never the message or the person.
+- Where enquiries are stored, how they are mailed, deleting them when the
+  time is up, and the reply page without JavaScript: not in the pool yet.
 - The count here lives in one process. On serverless hosts use the host's
   own rate limit, or nginx: `limit_req_zone $binary_remote_addr
   zone=forms:1m rate=5r/m;` with `limit_req zone=forms burst=3 nodelay;` and
@@ -35,6 +41,7 @@ The code is in `forms-code.md`. Where our own form part fits, use it:
   the server, lasts 5 minutes and works once (maker). Not tried here.
 
 ## How it is checked
-Send, on your own build: a good post; a filled trap; a forged stamp; a
-foreign `Origin`; six posts; a line break in the name. Then one real test on
+Send, on your own build: a good post; a phone only; a filled trap; a forged
+stamp; a foreign `Origin`; six posts; a line break in the name.
+Then one real test on
 the client's address, and see it arrive (R27).
