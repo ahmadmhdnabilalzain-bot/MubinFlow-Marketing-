@@ -6,8 +6,10 @@
 // ranker that scores by letter. Facts are slots, so they fit any order.
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
+import { MEND } from './card-meaning.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
+import { ruleAnswer } from './rule-read-standin.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
@@ -175,7 +177,6 @@ const beside = (order, cards) => cards.map((c) => ({ ...c,
     leadAr: '\u0646\u0638\u0627\u0645 \u0644\u0643\u0644 '
       + '\u0642\u0637\u0627\u0639' } : {}) }));
 
-/** The stand-in `ask`: answers by the kind of call it is given. */
 /** A concept carries the whole brief (4xs): an order with a third
  * live product names it in every card. */
 const withThird = (order, cards) => (slotTable(order).products.length < 3
@@ -183,9 +184,28 @@ const withThird = (order, cards) => (slotTable(order).products.length < 3
     firstScreen: `${c.firstScreen} {product:3} beside them, {status:3}.`,
     lead: `${c.lead} Also {product:3}.` })));
 
+/** The shared reader's stand-in, plus one card it cannot correct: the
+ * skyline one. */
+function standInRead(task) {
+  const got = JSON.parse(ruleAnswer(task));
+  const parts = task.split(/^--- (?:draft (.+)|the draft) ---$/m).slice(1);
+  (got.drafts ?? [got]).forEach((row, i) => {
+    if (/skyline/i.test(parts[2 * i + 1])) row.setAside = {
+      reason: 'a stock look is the whole idea' };
+  });
+  return JSON.stringify(got);
+}
+
+/** The stand-in `ask`: answers by the kind of call it is given. */
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  // a correction: the stand-in writer hands the card back as it was
+  if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
+    card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(
+      '\n\n## What to correct'))) }) };
+  if (/^Rule read\./.test(q.system ?? '')) return { costUsd: 0, model,
+    text: standInRead(q.task) };
   if (lens && SETS[lens]) {
     return { text: JSON.stringify({ cards: unmarked(order, withThird(order,
       beside(order, SETS[lens](order)))) }), costUsd: 0, model };

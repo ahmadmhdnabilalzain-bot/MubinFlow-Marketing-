@@ -179,3 +179,10 @@ Line numbers are those of the text as read.
   the line map was off by one.
 - skills/web-developer/library/w2/type-and-arabic.md:18-19:
   the line map was stale for the type rules.
+
+## Sweep 15
+
+- skills/web-developer/library/w1/3d-shaders-glsl-tsl.md: said: Arabic only
+  when the browser shapes it, then offered an MSDF atlas and
+  troika-three-text for it. Now neither is used for Arabic. Why:
+  scene-craft-techniques.md holds troika for Latin only.

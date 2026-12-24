@@ -3,7 +3,9 @@
 // nothing else: no packs, no lessons, no rival libraries, no ban lists,
 // no earlier versions, no other writer's work. The model, the network
 // (`ask`) and the spend context are passed in; nothing here reaches a
-// network itself. A card that fails a gate is dropped, never repaired.
+// network itself. A card's word hits are notes to the rule reader
+// (card-meaning.mjs, 5br); only an exact fact is refused by code.
+import { NOTE_GATES } from './card-meaning.mjs';
 import { withUsage } from './usage.mjs';
 import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
@@ -120,25 +122,26 @@ export async function draftCards(order, d, round = 1, turned) {
 }
 
 /** The cards that stand the gates and the faults of those that do not:
- * { kept, dropped: [{ id, faults }] }. Each card meets every gate by
- * itself; then the later of two cards that say one thing is dropped. */
+ * { kept, dropped: [{ id, faults }], again }. Each card meets every gate
+ * by itself; `again` names the later of two that say one thing. */
 export function gateCards(order, cards) {
   const dropped = [];
   const stands = cards.filter((c) => {
     const faults = gateFindings(CARD_ART, { order, body: { cards: [c] } })
-      .filter((f) => f.gate !== 'card-distinct').map((f) => f.fault);
+      // a word found is a note for the rule reader, not a drop (5br)
+      .filter((f) => f.gate !== 'card-distinct' && !NOTE_GATES.has(f.gate))
+      .map((f) => f.fault);
     if (faults.length > 0) dropped.push({ id: c.id, faults });
     return faults.length === 0;
   });
-  const twins = new Set();
+  // the later of two that say one thing goes back to its writer: a note
+  const again = [];
   stands.forEach((b, j) => {
-    const a = stands.slice(0, j).find((x) => !twins.has(x.id)
-      && distinctCardFaults([x, b]).length > 0);
-    if (!a) return;
-    twins.add(b.id);
-    dropped.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+    const a = stands.slice(0, j).find((x) => distinctCardFaults([x, b])
+      .length > 0);
+    if (a) again.push({ id: b.id, faults: distinctCardFaults([a, b]) });
   });
-  return { kept: stands.filter((c) => !twins.has(c.id)), dropped };
+  return { kept: stands, dropped, again };
 }
 
 /** Gives the card gates to an agent's `artifact_check`, the way the

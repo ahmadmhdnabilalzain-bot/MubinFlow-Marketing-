@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { MEND } from './lib/card-meaning.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
@@ -13,6 +14,7 @@ const step = (file, deps) => runCardStep('concept-cards', { file, deps,
   jobNumber: 'job-1' });
 const partOf = (q) => (q.system === FRESH_SYSTEM ? 'reader'
   : q.system === rankSystem ? 'ranker'
+    : q.system.startsWith('Rule read.') || MEND.test(q.task) ? 'rules'
     : /Your lens: ([\w-]+)\./.exec(q.system)[1]);
 
 /** A run whose answers `spoil` may change; `asked` lists the parts. */
@@ -25,9 +27,11 @@ function scripted(spoil) {
   // a retry that carries the reasons is told apart from a first writing
   const first = [];
   deps.ask = async (q) => {
+    const r = await real(q);
+    // the rule reader is not a part these tests spoil or count
+    if (partOf(q) === 'rules') return r;
     asked.push(partOf(q));
     if (!/## Turned away/.test(q.task ?? '')) first.push(partOf(q));
-    const r = await real(q);
     return state.bad ? { ...r, text: await spoil(q, r.text, real) }
       : r;
   };
@@ -36,11 +40,12 @@ function scripted(spoil) {
 
 test('refused writers are asked again, the standing one is not',
   async () => {
-    const t = scripted(async (q, text, real) => (partOf(q) === 'reader'
-      || partOf(q) === 'ranker' ? text : (await real({ ...q,
+    const t = scripted(async (q, text, real) => (['reader', 'ranker',
+      'product-led'].includes(partOf(q)) ? text : (await real({ ...q,
         system: q.system.replace(/lens: [\w-]+\./, 'lens: product-led.'),
         task: q.task.replace(/lens: [\w-]+\n/, 'lens: product-led\n') }))
-        .text));
+        // a typed year: an exact fact, which code still refuses (5br)
+        .text.replaceAll('"motion":"', '"motion":"Since 2019. ')));
     assert.equal((await step(t.file, t.deps)).ok, false);
     t.state.bad = false;
     t.asked.length = 0;
@@ -67,8 +72,8 @@ test('a ranking that scored too few is asked again, alone', async () => {
   t.asked.length = 0;
   const r = await step(t.file, t.deps);
   assert.equal(r.ok, true, r.message);
-  // one ranking for each writing, and no writer again
-  assert.deepEqual(t.asked, ['ranker', 'ranker']);
+  // one ranking for each writing, one after the review; no writer again
+  assert.deepEqual(t.asked, ['ranker', 'ranker', 'ranker']);
 });
 
 test('a reader that left cards out is asked again, not the writers',

@@ -823,124 +823,124 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2844,
-   "bytes": 15775600
+   "files": 2822,
+   "bytes": 15637597
   },
   "logo-and-identity/studies": {
-   "files": 2269,
-   "bytes": 11332387
+   "files": 2247,
+   "bytes": 11194284
   },
   "social-content/studies": {
-   "files": 2538,
-   "bytes": 13011244
+   "files": 2516,
+   "bytes": 12873141
   },
   "social-campaigns/studies": {
-   "files": 2706,
-   "bytes": 13949307
+   "files": 2685,
+   "bytes": 13836727
   },
   "website/craft": {
-   "files": 1742,
-   "bytes": 11384900
+   "files": 1723,
+   "bytes": 11241371
   },
   "logo-and-identity/craft": {
-   "files": 918,
-   "bytes": 6258982
+   "files": 899,
+   "bytes": 6121904
   },
   "social-content/craft": {
-   "files": 1614,
-   "bytes": 10638831
+   "files": 1595,
+   "bytes": 10502097
   },
   "seo-geo/craft": {
-   "files": 963,
-   "bytes": 6699307
+   "files": 944,
+   "bytes": 6562229
   },
   "social-campaigns/craft": {
-   "files": 1693,
-   "bytes": 11178609
+   "files": 1692,
+   "bytes": 11147919
   },
   "ugc-photo-video/craft": {
-   "files": 1513,
-   "bytes": 10282655
+   "files": 1494,
+   "bytes": 10145737
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 428988
+   "bytes": 431858
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233024
+   "bytes": 235760
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378885
+   "bytes": 381491
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 147375
+   "bytes": 150111
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308811
+   "bytes": 311547
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259711
+   "bytes": 262447
   },
   "website/rules": {
    "files": 31,
-   "bytes": 287268
+   "bytes": 286027
   },
   "ugc-photo-video/studies": {
-   "files": 988,
-   "bytes": 5562380
+   "files": 966,
+   "bytes": 5424277
   },
   "seo-geo/studies": {
-   "files": 836,
-   "bytes": 4625637
+   "files": 814,
+   "bytes": 4487534
   },
   "social-content/rules": {
    "files": 32,
-   "bytes": 261818
+   "bytes": 261798
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 210380
+   "bytes": 210360
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 225041
+   "bytes": 225021
   },
   "website/review-bar": {
-   "files": 242,
-   "bytes": 1244708
+   "files": 283,
+   "bytes": 1519960
   },
   "logo-and-identity/review-bar": {
-   "files": 208,
-   "bytes": 1128720
+   "files": 249,
+   "bytes": 1403972
   },
   "social-content/review-bar": {
-   "files": 237,
-   "bytes": 1232083
+   "files": 278,
+   "bytes": 1507335
   },
   "seo-geo/review-bar": {
-   "files": 215,
-   "bytes": 1175280
+   "files": 256,
+   "bytes": 1450532
   },
   "social-campaigns/review-bar": {
-   "files": 251,
-   "bytes": 1279030
+   "files": 292,
+   "bytes": 1554282
   },
   "ugc-photo-video/review-bar": {
-   "files": 226,
-   "bytes": 1204922
+   "files": 267,
+   "bytes": 1480174
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 239511
+   "bytes": 239491
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 203388
+   "bytes": 203368
   },
   "website/taste": {
    "files": 91,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "f5630227e5c5c06a",
+   "c30dcd16df558d1a",
    "rules",
-   291151
+   299528
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "214ecfda224c3b17",
+     "9c825eb6eacf5268",
      "order-steps",
-     30554
+     33424
     ]
    },
    "references": {
@@ -11844,30 +11844,30 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the person the held item names.",
-     "617058f4cb1b5299",
+     "1d4be137c313951b",
      "rules",
-     9703
+     9498
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-copy needs arabic-brand-sheet (sig...",
-     "207f561a57d47f7b",
+     "Row: website-concept-pictures needs brand-guide...",
+     "05438c7e92f249dc",
      "rules",
-     9211
+     9416
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: quarterly.",
-     "70dc93d86d4660c1",
+     "67100f9b7d4d2b92",
      "rules",
-     8534
+     8537
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: paid. Cadence: weekly.",
-     "054b3bc97a7a5598",
+     "671d38756b64479a",
      "rules",
-     8035
+     8012
     ],
     "product-policy.md": [
      "The product policy map",
@@ -16994,9 +16994,9 @@
      "escalation-speed.md": [
       "Escalation: who is told, in what time, by what...",
       "Use the moment an item is not yours to answer a...",
-      "405ba4ca2dd2ec01",
+      "d8d2df4fb956c72d",
       "studies",
-      6488
+      6247
      ],
      "holding-lines.md": [
       "Holding lines: pre-approved, per platform",
@@ -19807,9 +19807,9 @@
     "tools.md": [
      "Tools the copywriter operates",
      "Verified: 2026-12-14",
-     "4568462e4ced1892",
+     "acf95636107c61ab",
      "craft",
-     9672
+     9743
     ],
     "uae.md": [
      "The UAE: what changes for the copywriter",
@@ -21547,9 +21547,9 @@
      "council-record.md": [
       "Template: council-record",
       "The record of the concept council of a website...",
-      "bf762bd18e4f8042",
+      "493531f6ffae5f80",
       "craft",
-      2176
+      2217
      ],
      "creative-brief.md": [
       "Template: creative-brief",
@@ -22705,9 +22705,9 @@
       "feature-flags.md": [
        "Feature flags as the test engine",
        "Verified: 2026-12-14. Read from GrowthBook's fl...",
-       "bc0f990deea259d3",
+       "3de70bd1a0258631",
        "studies",
-       5087
+       5043
       ],
       "first-click-and-five-second.md": [
        "First-click and five-second tests",
@@ -28268,7 +28268,7 @@
      "Gulf Arabic Reader",
      "Emirati\", \"add a spelling change\": [Emirati...",
      "eea137a9679f01a5",
-     "craft",
+     "review-bar",
      12088
     ],
     "checklists": {
@@ -28292,7 +28292,7 @@
       "Gulf read: Anbar anniversary entry",
       "An example for the fixture client Anbar Perfume...",
       "79b104eda9b591e7",
-      "studies",
+      "review-bar",
       3416
      ],
      "daleel-reel-read.md": [
@@ -28306,7 +28306,7 @@
       "Gulf read: Hayyak double-charge replies",
       "An example for the fixture client Hayyak Fitnes...",
       "355ce4b053262743",
-      "studies",
+      "review-bar",
       4370
      ],
      "rimal-caption-read.md": [
@@ -28322,63 +28322,63 @@
       "Address and honorifics: who is spoken to, and how",
       "Verified: 2026-12-11",
       "910471f2e008a52e",
-      "craft",
+      "review-bar",
       8648
      ],
      "attested-usage.md": [
       "The attested-usage check",
       "Verified: 2026-12-10",
       "410ebd491ac23a16",
-      "craft",
+      "review-bar",
       6266
      ],
      "dialect-markers-by-country.md": [
       "Dialect markers (moved)",
       "Moved to [Emirati markers](emirati-markers.md)....",
       "e5a389962fcd2cef",
-      "craft",
+      "review-bar",
       630
      ],
      "emirati-markers.md": [
       "Emirati markers: what reads Emirati, and a word...",
       "Verified: 2026-12-13",
       "1ca1748903003d3f",
-      "craft",
+      "review-bar",
       9348
      ],
      "humour-and-wordplay.md": [
       "Humour and wordplay: will it land?",
       "Verified: 2026-12-11",
       "e3fba953dd48ae7f",
-      "craft",
+      "review-bar",
       9213
      ],
      "locale-data-and-nlp-releases.md": [
       "Locale data and Arabic NLP releases",
       "Verified: 2026-12-14",
       "de4ce31c73eaf054",
-      "craft",
+      "review-bar",
       4587
      ],
      "names-and-transliteration.md": [
       "Names and transliteration: how a name reads to...",
       "Verified: 2026-12-10",
       "096ee15a5685f532",
-      "craft",
+      "review-bar",
       6068
      ],
      "numerals-and-dates.md": [
       "Numerals and dates: how a figure reads to a Gul...",
       "Verified: 2026-12-10",
       "1ba10bae06ec61d9",
-      "craft",
+      "review-bar",
       7832
      ],
      "ramadan-and-eid-tone.md": [
       "Ramadan, Eid and national days: tone",
       "Verified: 2026-12-13",
       "764cf9bbca173fea",
-      "craft",
+      "review-bar",
       9191
      ],
      "register-by-audience-and-channel.md": [
@@ -28392,14 +28392,14 @@
       "Sector readings: a word that is safe in general...",
       "Verified: 2026-12-13",
       "6ed84a9eef8da8bc",
-      "craft",
+      "review-bar",
       6684
      ],
      "sensitivities.md": [
       "Sensitivities: religion, royalty, the nation, c...",
       "Verified: 2026-12-14",
       "a96a79c295e80339",
-      "craft",
+      "review-bar",
       11255
      ],
      "website-culture-and-trust-cues.md": [
@@ -28413,7 +28413,7 @@
       "Words with a second reading for an Emirati reader",
       "Verified: 2026-12-11",
       "4c3aabe74669896a",
-      "craft",
+      "review-bar",
       8692
      ]
     },
@@ -28423,21 +28423,21 @@
        "Example: reading Nakhla Bakehouse's Eid al-Adha...",
        "Verified: 2026-12-13",
        "f3b052337781d40c",
-       "studies",
+       "review-bar",
        1815
       ],
       "index.md": [
        "Culture and values: index (unit G11, gulf-reader)",
        "Read this file to find the right culture readin...",
        "5a56c0e2ce1543f8",
-       "studies",
+       "review-bar",
        1069
       ],
       "playbook-read-a-culture-line.md": [
        "Playbook: read a culture line (heritage, values...",
        "Verified: 2026-12-13",
        "2b58877467fb32eb",
-       "studies",
+       "review-bar",
        2212
       ]
      },
@@ -28446,56 +28446,56 @@
        "Heritage, history, identity, sport, cars and th...",
        "Verified: 2026-12-13",
        "e938953ee1a60b74",
-       "studies",
+       "review-bar",
        10044
       ],
       "index.md": [
        "Sector readings and culture index (unit G4)",
        "Verified: 2026-12-13",
        "3a7f0da53197d778",
-       "studies",
+       "review-bar",
        1629
       ],
       "islamic-calendar-tone.md": [
        "Islamic calendar tone: Hajj, Arafah, Hijri New...",
        "Verified: 2026-12-13",
        "a45af65636cc9849",
-       "studies",
+       "review-bar",
        8994
       ],
       "read-a-sector-line.md": [
        "Read a sector line",
        "Verified: 2026-12-13",
        "75c706ac3f7223ee",
-       "studies",
+       "review-bar",
        4203
       ],
       "sector-and-culture-reads.md": [
        "Sector and culture reads: four invented clients",
        "Verified: 2026-12-13",
        "e47c588e917fa22b",
-       "studies",
+       "review-bar",
        4832
       ],
       "sector-word-lists-1.md": [
        "Sector word lists 1: property, finance, health,...",
        "Verified: 2026-12-13",
        "85adce23c51ade8f",
-       "studies",
+       "review-bar",
        8627
       ],
       "sector-word-lists-2.md": [
        "Sector word lists 2: retail, tourism, cars and...",
        "Verified: 2026-12-13",
        "263355c3baa8d414",
-       "studies",
+       "review-bar",
        8433
       ],
       "values-and-imagery.md": [
        "Values and imagery: family, children, dress, dr...",
        "Verified: 2026-12-13",
        "c70fa6d69215ae66",
-       "studies",
+       "review-bar",
        9660
       ]
      },
@@ -28504,56 +28504,56 @@
        "Media reads, slang and evidence: index (unit L10)",
        "Verified: 2026-12-14",
        "9649ae6f8a21a744",
-       "studies",
+       "review-bar",
        1468
       ],
       "panel-and-split-verdicts.md": [
        "Panels, split verdicts, over-correction and the...",
        "Verified: 2026-12-14",
        "a2d988b3dc23f957",
-       "studies",
+       "review-bar",
        4427
       ],
       "read-a-voice-over.md": [
        "Read a voice-over, a video script and its subti...",
        "Verified: 2026-12-14",
        "d2b59df30355d129",
-       "studies",
+       "review-bar",
        4795
       ],
       "read-hashtags-and-handles.md": [
        "Read hashtags and handles",
        "Verified: 2026-12-14",
        "c231b46fd2db74d2",
-       "studies",
+       "review-bar",
        3381
       ],
       "slang-table.md": [
        "Slang, Arabizi, generations and the expiry rule",
        "Verified: 2026-12-14",
        "fff519c446c8946b",
-       "studies",
+       "review-bar",
        4132
       ],
       "translated-and-light-fixes.md": [
        "Translated-sounding Arabic, and fixes that keep...",
        "Verified: 2026-12-14",
        "46e51359cf35eab9",
-       "studies",
+       "review-bar",
        3407
       ],
       "usage-check-recipes.md": [
        "Usage check recipes: search, corpora, listening...",
        "Verified: 2026-12-14",
        "069bf54cb172aa0e",
-       "studies",
+       "review-bar",
        6238
       ],
       "worked-reads.md": [
        "Worked reads: three invented UAE clients",
        "Verified: 2026-12-14",
        "8118e7cd35b38e96",
-       "studies",
+       "review-bar",
        4326
       ]
      }
@@ -28563,7 +28563,7 @@
       "Mark findings and say unsure",
       "You are writing a finding, deciding a level, or...",
       "9af5c998a9a64b1e",
-      "craft",
+      "review-bar",
       5848
      ],
      "read-a-business-website.md": [
@@ -28577,14 +28577,14 @@
       "Read a crisis reply set",
       "A recall, a fault, an outage or a public compla...",
       "7e0ccbf476854fc4",
-      "craft",
+      "review-bar",
       8195
      ],
      "read-a-piece.md": [
       "Read a piece",
       "Finished Arabic arrives for a read: a caption,...",
       "99600f2d6c58e908",
-      "craft",
+      "review-bar",
       7840
      ],
      "read-what-a-gulf-audience-says.md": [
@@ -28598,7 +28598,7 @@
       "Work with the editor",
       "A read is ready to return, or an author or the...",
       "dc71603795754489",
-      "craft",
+      "review-bar",
       6999
      ]
     },
@@ -28606,7 +28606,7 @@
      "Sources",
      "Every volatile fact in this pack cites one of t...",
      "59e363bb3548eec8",
-     "studies",
+     "review-bar",
      36625
     ],
     "templates": {
@@ -28629,14 +28629,14 @@
      "Tools of the Gulf reader",
      "Verified: 2026-12-10",
      "8d6777a325bc74f7",
-     "craft",
+     "review-bar",
      4706
     ],
     "uae.md": [
      "The UAE and the Gulf reader's craft",
      "Verified: 2026-12-10",
      "d7475fadad5ab778",
-     "craft",
+     "review-bar",
      3059
     ]
    },
@@ -32894,9 +32894,9 @@
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-24",
-     "a7e552e2b7e7b6f7",
+     "7ff9b9e1bee39c34",
      "craft",
-     6188
+     6268
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
@@ -33048,9 +33048,9 @@
     "worked-decisions.md": [
      "Worked decisions",
      "Ten decisions in the form a senior media direct...",
-     "25e7e421c7873a1a",
+     "108386d978cd75e9",
      "craft",
-     5704
+     5784
     ]
    },
    "motion-design": {
@@ -40543,9 +40543,9 @@
     "uae.md": [
      "The UAE: what changes in this craft",
      "Verified: 2026-12-06",
-     "4fc75554e03dc429",
+     "c52834c45fad9bc1",
      "craft",
-     15726
+     15910
     ]
    },
    "sound-designer": {
@@ -45070,16 +45070,16 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "e7857c9e1f8cb740",
+     "70d9be89a674562c",
      "craft",
-     3646
+     3784
     ],
     "background.md": [
      "Web blocks: background",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "0915ab7f3e013eb6",
+     "76274e70c371f970",
      "craft",
-     2390
+     1896
     ],
     "camera.md": [
      "Web blocks: camera",
@@ -45098,9 +45098,9 @@
     "enums.md": [
      "Web block props and enums",
      "Generated by `npm run gen`. Do not edit by hand...",
-     "e090a623fbc238b4",
+     "6d3f847d12b43c91",
      "craft",
-     11739
+     10402
     ],
     "form.md": [
      "Web blocks: form",
@@ -45112,16 +45112,16 @@
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "b1f43c843c300524",
+     "724fdb3f3792ee32",
      "craft",
-     6909
+     6883
     ],
     "layers.md": [
      "Web blocks: layers",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "135ed5b2424aeefb",
+     "a73220fb8d1b5293",
      "craft",
-     3132
+     3121
     ],
     "media.md": [
      "Web blocks: media",
@@ -45147,16 +45147,16 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "f87818847964f16b",
+     "11b7bdb5ec578304",
      "rules",
-     33110
+     31889
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "1b79856cf6bacc7b",
+     "6bc37f6e3ccaf399",
      "craft",
-     9774
+     8439
     ],
     "scroll.md": [
      "Web blocks: scroll",
@@ -45175,9 +45175,9 @@
     "shaders.md": [
      "Web blocks: shaders",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "d35a88ee2c44e878",
+     "fff0e5420f6cabd7",
      "craft",
-     19477
+     16059
     ],
     "style.md": [
      "Web blocks: style",
@@ -45196,9 +45196,9 @@
     "type.md": [
      "Web blocks: type",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "62d4c56099698d9c",
+     "41b80f410c7eb214",
      "craft",
-     2138
+     1969
     ],
     "ui.md": [
      "Web blocks: ui",
@@ -47037,9 +47037,9 @@
       "3d-shaders-glsl-tsl.md": [
        "Shaders for site effects: GLSL patch, ShaderMat...",
        "Use when a material needs an effect the standar...",
-       "75a57f5e3b37a8e9",
+       "c5c2e55e5172979e",
        "studies",
-       11342
+       11486
       ],
       "3d-three-core.md": [
        "three.js core: loaders, light, shadows, tiers,...",

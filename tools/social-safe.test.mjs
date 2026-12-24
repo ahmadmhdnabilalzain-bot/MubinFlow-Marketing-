@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { memoryRecords }
   from '../packages/worker-service/src/records.ts';
-import { textClaims, withoutClaims } from './lib/social-claims.mjs';
+import { rankHits, textClaims, withoutClaims }
+  from './lib/social-claims.mjs';
 import { positionedBrief, shaped } from './lib/social-buyer-profile.mjs';
 import { OURS } from './lib/client-dossier-positioning.mjs';
 import { listFaults } from './lib/social-piece-faults.mjs';
@@ -24,22 +25,27 @@ const drafted = () => positionedBrief({ records: memoryRecords(),
 test('a line we drafted is no proof of a figure or a rank', async () => {
   const b = await drafted();
   assert.equal(b.positioning.difference[0].source, OURS);
-  const got = textClaims('The best in town. Done in 2 hours.',
-    b.positioning, b).join();
-  assert.match(got, /"2"[\s\S]*the best/i);
+  const text = 'The best in town. Done in 2 hours.';
+  assert.match(textClaims(text, b.positioning, b).join(), /"2"/);
+  assert.match(rankHits(text).join(), /the best/i); // a note, 5br
 });
 
 test('the figures and ranks of the brief, in both languages', () => {
   const p = { difference: [{ say: 'One workshop', source: 'brief' }] };
   for (const t of ['Trusted by 500 families.', 'Saves you 10 hours.',
-    'The best in town.', 'النظام الوحيد والأفضل', 'أكثر من ٣٠٠ عميل']) {
+    'أكثر من ٣٠٠ عميل']) {
     assert.ok(textClaims(t, p, brief).length, t);
+  }
+  // a rank is a matter of meaning: noted to the reader, not cut (5br)
+  for (const t of ['The best in town.', 'النظام الوحيد والأفضل']) {
+    assert.ok(rankHits(t).length, t);
+    assert.deepEqual(textClaims(t, p, brief), []);
   }
   assert.deepEqual(textClaims('Bring the car in today.', p, brief), []);
 });
 
 test('a text that is only a claim is left empty, never put back', () => {
-  const out = withoutClaims({ caption: { en: 'The best in town.' },
+  const out = withoutClaims({ caption: { en: 'Done in 2 hours.' },
     design: { copy: { en: { headline: 'Saves you 10 hours' } } } }, {},
   brief);
   assert.equal(out.caption.en, '');
@@ -52,8 +58,8 @@ const piece = (headline, caption, more = {}) => ({ kind: 'post',
   ...more });
 
 test('the offending sentence goes; the rest stands', () => {
-  const got = safe(piece('Brakes that bite', 'Bring it in. The best in '
-    + 'town.'), brief, { langs: ['en'] });
+  const got = safe(piece('Brakes that bite', 'Bring it in. Done in 2 '
+    + 'hours.'), brief, { langs: ['en'] });
   assert.equal(got.way, 'sentences removed');
   assert.equal(got.w.caption.en, 'Bring it in.');
 });

@@ -72,7 +72,7 @@ test('the lift\'s words must be inside the owner\'s quotation', () => {
   assert.ok(lift('not now'));
 });
 
-test('a twin of two cards is dropped once', async () => {
+test('a twin of two cards is named once, and stays', async () => {
   const order = ownOrder();
   const got = await standInAsk(order)({ task: '## Your lens: product-led' });
   const base = JSON.parse(got.text).cards[0];
@@ -81,8 +81,9 @@ test('a twin of two cards is dropped once', async () => {
   const card = (id, words) => ({ ...base, id, idea: words,
     headline: words,
     firstScreen: '{product:1} {product:2} {product:3}' });
-  const { kept, dropped } = gateCards(order, [card('a', one),
+  const { kept, again } = gateCards(order, [card('a', one),
     card('b', two), card('c', `${one} ${two}`)]);
-  assert.deepEqual(kept.map((c) => c.id), ['a', 'b']);
-  assert.deepEqual(dropped.map((d) => d.id), ['c']);
+  // the lead's ruling under 5br: a twin goes back, it is not refused
+  assert.deepEqual(kept.map((c) => c.id), ['a', 'b', 'c']);
+  assert.deepEqual(again.map((d) => d.id), ['c']);
 });

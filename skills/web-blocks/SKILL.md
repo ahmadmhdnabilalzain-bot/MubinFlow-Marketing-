@@ -35,7 +35,8 @@ says.
 
 ## Families
 
-- [background](background.md): `bg-liquid`, `bg-retro`, `electric`
+- [background](background.md): `bg-liquid` (not on client pages),
+  `bg-retro`, `electric`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
 - [form](form.md): `site-form`
@@ -51,10 +52,11 @@ says.
   `gallery-fx`, `image-look`, `mark-3d`, `mockup-screen-clip` (not on client
   pages), `mockup-still` (not on client pages), `scene-sequence`,
   `shader-author-loop`, `stylise-picture`, `video-fx-clip`
-- [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
-  `explode-product`, `fluid-ink`, `fx-piece`, `globe` (not on client pages),
-  `ktx2-model`, `msdf-text`, `portal-scene`, `post-grade`, `sdf-solid` (not
-  on client pages), `shatter-shards`, `strands-hair` (not on client pages)
+- [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene` (not on
+  client pages), `explode-product`, `fluid-ink` (not on client pages),
+  `fx-piece`, `globe` (not on client pages), `ktx2-model`, `msdf-text`,
+  `portal-scene`, `post-grade`, `sdf-solid` (not on client pages),
+  `shatter-shards`, `strands-hair` (not on client pages)
 - [scroll](scroll.md): `clip-reveal`, `feature-story`, `keys-scroll`,
   `marquee`, `path-scrub`, `scroll-hscroll`, `scroll-pin`
 - [section](section.md): `bento-grid`, `card-rail`, `compare-slider`,
@@ -64,8 +66,9 @@ says.
 - [shaders](shaders.md): `scene-variables` (not on client pages),
   `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
   `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,
-  `shader-ripples`, `shader-sky`, `shader-solid`, `shader-vortex`,
-  `shader-water`, `shader-waves`
+  `shader-ripples`, `shader-sky` (not on client pages), `shader-solid` (not
+  on client pages), `shader-vortex`, `shader-water` (not on client pages),
+  `shader-waves`
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`

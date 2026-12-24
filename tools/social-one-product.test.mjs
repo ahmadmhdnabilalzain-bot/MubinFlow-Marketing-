@@ -1,5 +1,6 @@
 // 4yy: each product has its own social set. The seats are told of one
 // product, and a piece that names two goes back to its writer.
+import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { productsIn } from './lib/one-product.mjs';

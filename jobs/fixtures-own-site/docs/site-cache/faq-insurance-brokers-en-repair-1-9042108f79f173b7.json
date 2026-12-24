@@ -1,0 +1,20 @@
+{
+  "faq": [
+    {
+      "question": "What does MubinFlow - Insurance Brokers cover for a UAE insurance brokerage?",
+      "answer": "MubinFlow - Insurance Brokers is a complete system for UAE insurance brokers. The brokerage team works with leads, quotations from several insurers, client records, renewals, claims, premiums, commissions, finance and payroll in one place. A client app, a company portal and online quotes are built in."
+    },
+    {
+      "question": "How does MubinFlow - Insurance Brokers handle renewals and claims?",
+      "answer": "MubinFlow - Insurance Brokers flags upcoming renewals early and prepares quotations for them. The claims desk sends claims to insurers, tracks them with service timers and shows their live status. Individual customers can start and follow a claim in their own insurance app, using the same live data as the brokerage team."
+    },
+    {
+      "question": "What can a broker's clients do for themselves?",
+      "answer": "Individual customers use a personal insurance app to pay premiums or instalments, start and follow claims, accept quotes and download documents. Corporate clients use a portal for HR and fleet, covering group medical members and e-cards, joiner, leaver and newborn requests, fleet changes, invoices and statements."
+    },
+    {
+      "question": "How can a prospect buy a policy online through a broker?",
+      "answer": "A salesperson sends each prospect a personal quote link by WhatsApp, SMS or email. The prospect compares quotations from several insurers, chooses one, pays by card or payment link and receives the policy online. Companies start from a vehicle list, census or site schedule, with surveys."
+    }
+  ]
+}

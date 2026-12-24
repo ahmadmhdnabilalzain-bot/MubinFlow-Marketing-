@@ -1,0 +1,182 @@
+{
+  "edits": [
+    {
+      "point": "ar3-concepts-term",
+      "at": "pages/0/arabic",
+      "from": "تقويم المحتوى والأفكار الإبداعية والموافقات",
+      "to": "تقويم المحتوى والتصورات الإبداعية والموافقات"
+    },
+    {
+      "point": "ar3-send-label",
+      "at": "contactForm/send/ar",
+      "from": "أرسلوا الطلب",
+      "to": "أرسلوا طلبكم"
+    },
+    {
+      "point": "s3-7",
+      "at": "contactForm/send/en",
+      "from": "Send request",
+      "to": "Send your request"
+    },
+    {
+      "point": "s3-2",
+      "at": "home/about/text/en",
+      "from": "Where most business software is sold as separate modules, each of our products is one complete system: MubinFlow - Insurance Brokers for insurance brokerages, and MubinFlow - Marketing for a company's marketing needs.",
+      "to": "MubinFlow - Insurance Brokers runs a brokerage's sales, service, claims, finance and payroll, and MubinFlow - Marketing covers everything a company's marketing needs, in Arabic and English."
+    },
+    {
+      "point": "s3-3",
+      "at": "home/about/text/ar",
+      "from": "وبينما تُباع معظم برمجيات الأعمال في صورة وحدات منفصلة، فإن كل منتج من منتجاتنا نظام واحد متكامل: لشركات وساطة التأمين نظام MubinFlow - Insurance Brokers، ولاحتياجات التسويق في الشركة نظام MubinFlow - Marketing.",
+      "to": "يدير نظام MubinFlow - Insurance Brokers مبيعات شركة الوساطة وخدمة عملائها ومطالباتها وماليتها ورواتبها، ويغطي نظام MubinFlow - Marketing كل ما يحتاج إليه تسويق الشركة، بالعربية والإنجليزية."
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/3/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/8/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/9/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/10/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/11/evidence",
+      "from": "The features filed for MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/16/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/19/evidence",
+      "from": "The signed record of live products: MubinFlow - Insurance Brokers",
+      "to": "ib-brochure"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/6/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/17/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/21/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "The client's signed answer on MubinFlow - Marketing being live and Start opening the client app"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/2/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/12/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/14/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/22/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "The client's signed answer on what MubinFlow - Marketing covers, and the Marketing line in the client's site source file"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/4/evidence",
+      "from": "The signed record of live products: MubinFlow - Marketing",
+      "to": "screens marketing-content-calendar and marketing-concepts"
+    },
+    {
+      "point": "s3-5",
+      "at": "claimsList/13/evidence",
+      "from": "The features filed for MubinFlow - Marketing",
+      "to": "screens marketing-content-calendar and marketing-concepts"
+    },
+    {
+      "point": "s3-6",
+      "at": "pages/4/english",
+      "from": "button on the Marketing page",
+      "to": "button on this page or on the Marketing page"
+    },
+    {
+      "point": "s3-6",
+      "at": "pages/4/arabic",
+      "from": "في صفحة التسويق",
+      "to": "في هذه الصفحة أو في صفحة التسويق"
+    },
+    {
+      "point": "s3-6",
+      "at": "claimsList/21/claim",
+      "from": "button on the Marketing page",
+      "to": "button on this page or on the Marketing page"
+    }
+  ],
+  "proposals": [
+    {
+      "point": "s3-1",
+      "page": "privacy",
+      "language": "arabic",
+      "from": "حقوقك",
+      "to": "حقوقكم"
+    }
+  ],
+  "write": [],
+  "ask": [
+    {
+      "point": "s3-8",
+      "why": "Only the client can say, in one message, whether a phone number, address or hours should show on Contact, and whether they offer the wage protection, end-of-service pay and e-invoicing that their Terms name."
+    }
+  ],
+  "keep": [
+    {
+      "point": "ar3-rights-heading",
+      "why": "The heading change it asks for is the single privacy row proposed under s3-1, so no second identical row is filed."
+    },
+    {
+      "point": "ar3-footer-latin",
+      "why": "This is the client's own footer line, which by our rule stays word for word, so its Arabic is not reworded."
+    },
+    {
+      "point": "s3-4",
+      "why": "All four proposed titles write 'MubinFlow' on its own, which our rule refuses (the brand is written 'MubinFlow - <Product>' except in the client's own footer line), so the current titles stay."
+    },
+    {
+      "point": "s3-5",
+      "why": "Our rule refuses amendment numbers in this document, so the sources the reviewer cites that way are named in words in the edits instead."
+    }
+  ]
+}

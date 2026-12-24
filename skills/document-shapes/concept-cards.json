@@ -42,6 +42,53 @@
       "gateDropped": {"$ref": "#/$defs/__schema17"},
       "readerDropped": {"$ref": "#/$defs/__schema17"},
       "judgeDropped": {"$ref": "#/$defs/__schema17"},
+      "adjusted": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": {}
+        }
+      },
+      "replaced": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "out": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["out"],
+          "additionalProperties": {}
+        }
+      },
+      "ruleReads": {
+        "type": "object",
+        "propertyNames": {"type": "string"},
+        "additionalProperties": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": ["clear", "blocked", "set-aside"]
+            }
+          },
+          "required": ["status"],
+          "additionalProperties": {}
+        }
+      },
       "costUsd": {"type": "number", "minimum": 0},
       "sheetBytes": {
         "type": "integer",

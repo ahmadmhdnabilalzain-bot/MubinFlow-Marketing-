@@ -1335,50 +1335,53 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/lead-notes.md"
+   "tools/film-bar.test.mjs",
+   "docs/verification/film-debts.md"
   ],
-  "why": "the bar is noted; the film upgrade and its test follow"
+  "why": "no film leaves uncompared; no real film compared yet"
  },
  {
   "id": "5as",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm-people.mjs"
+   "tools/social-genfilm-takes.test.mjs",
+   "tools/social-genfilm-people.test.mjs"
   ],
-  "why": "shots with people are judged; the film upgrade raises the bar"
+  "why": "a wrong face is retaken once, then held; no real film yet"
  },
  {
   "id": "5at",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/social-genfilm-prepared.test.mjs"
+   "tools/social-genfilm-prepared.test.mjs",
+   "packages/marketing/tests/marketing/services/mk-make.test.ts"
   ],
-  "why": "a film is refused until its parts are filed; part makers not built"
+  "why": "each missing part refuses the film before anything is paid"
  },
  {
   "id": "5au",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/motion-notes.mjs"
+   "tools/film-watch-hold.test.mjs"
   ],
-  "why": "a note must fill its fields; the audit of each shot is not built"
+  "why": "every shot and cut is audited; the first is shown before more"
  },
  {
   "id": "5av",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "model chosen per shot from kept results; no step files verdicts"
+  "why": "no shot is paid without a kept result or a test of both makers"
  },
  {
   "id": "5aw",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/lib/guide-coverage.mjs",
    "tools/guide-coverage.test.mjs",
@@ -1386,16 +1389,18 @@
    "tools/review-guide-gate.test.mjs",
    "packages/media-gen/tests/review-guide-door.test.ts"
   ],
-  "why": "paid makes refused without a full record; some models not read"
+  "why": "a paid make is refused without a full, fresh guide record"
  },
  {
   "id": "5ax",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/social-genfilm-rules.test.mjs"
+   "tools/social-genfilm-rules.test.mjs",
+   "tools/social-genfilm-shape.test.mjs",
+   "tools/social-genfilm-title.test.mjs"
   ],
-  "why": "in the agents' calls; seen points refused; Blender not built"
+  "why": "shape and title built; writer asks for no title, kit part wired"
  },
  {
   "id": "5ay",
@@ -1578,6 +1583,105 @@
    "packages/media-gen/tests/written-prompt.test.ts",
    "docs/verification/prompt-door.md"
   ],
-  "why": "no record, no payment; some roads still lack the write step"
+  "why": "no exact reviewed words, no payment; media_make and art scripts wait"
+ },
+ {
+  "id": "5br",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "code still drops a card by a word; the reader is not built"
+ },
+ {
+  "id": "5bs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "the screen choice and the walk-in are being built"
+ },
+ {
+  "id": "5bt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "why": "the opening is being built on its own branch"
+ },
+ {
+  "id": "5bu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/card-path.mjs"
+  ],
+  "why": "the planning step and the unaided run are being built"
+ },
+ {
+  "id": "5bv",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-screens.mjs"
+  ],
+  "why": "screens can be filed on an order; the asking is being built"
+ },
+ {
+  "id": "5bw",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "why": "the method and the missing tools are being built"
+ },
+ {
+  "id": "5bx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "a reviewer reads the brief; practice clients are being built"
+ },
+ {
+  "id": "5by",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "an agent leads the talk; the stages in code are coming out"
+ },
+ {
+  "id": "5bz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "why": "the chat is kept; the live signs are being built"
+ },
+ {
+  "id": "5ca",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/prices.json"
+  ],
+  "why": "one price file; setting it to 0 and its blocks are being built"
+ },
+ {
+  "id": "5cb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "why": "the walk still ends on a summary; full pages are being joined"
  }
 ]

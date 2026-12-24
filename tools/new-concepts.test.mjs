@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pickedIdOf, repickFaults } from './lib/concept-set.mjs';
+import { pickedIdOf, repickFaults, withCardPick }
+  from './lib/concept-set.mjs';
+import { cardNext } from './lib/card-path.mjs';
 import { newConceptsCommand } from './lib/visual-flow-new-concepts.mjs';
 import { existsProblems } from './lib/make-rules.mjs';
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
@@ -68,4 +70,23 @@ test('the old round\'s app pick no longer counts once set aside', () => {
   const again = { ...order, picks: [...order.picks,
     { pick: 'card-b-1', at: '2026-12-24T11:00:00.000Z' }] };
   assert.equal(pickedIdOf(again), 'card-b-1');
+});
+
+test('a new round\'s pick replaces the set-aside pick in `picks`', () => {
+  const at = '2026-12-21T20:45:25.032Z';
+  const now = '2026-12-24T11:00:00.000Z';
+  const order = { conceptPath: 'cards', picks: [{ pick: 'card-s-3', at }],
+    pastPicks: [{ at, card: { id: 'card-s-3' } }],
+    ownerPick: { card: { id: 'card-b-1' }, by: 'owner', words: 'yes',
+      at: now } };
+  assert.deepEqual(withCardPick(order).picks.map((p) => p.pick),
+    ['card-b-1']);
+});
+
+test('with only a set-aside pick, the client\'s pick is still due', () => {
+  const at = '2026-12-21T20:45:25.032Z';
+  const order = { conceptPath: 'cards', picks: [{ pick: 'card-s-3', at }],
+    pastPicks: [{ at, card: { id: 'card-s-3' } }],
+    signed: ['concept-cards', 'card-preview'] };
+  assert.equal(cardNext(order).step, 'pick');
 });

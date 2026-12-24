@@ -2,6 +2,7 @@
 // agency is the client, named pieces of one product, one at a time, for
 // brand awareness, with no payment and no publisher account. The waiting
 // for each approval: packages/worker-service/tests/social-one-by-one.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';

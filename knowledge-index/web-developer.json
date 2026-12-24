@@ -5103,7 +5103,7 @@
   ]},
   {"file":
    "3d-shaders-glsl-tsl.md",
-   "hash":"8180517e4c",
+   "hash":"4dbd47f689",
    "tags":[
    "three","const","renderer","scene","reveal","effects","material",
    "patch"
@@ -5113,9 +5113,9 @@
    [34,2,"Patch a standard material, and one halo (ran)"],
    [132,2,"TSL with a WebGPU or WebGL backend (ran)"],
    [205,2,"Arabic and right-to-left"],
-   [215,2,"Quality gate"],
-   [224,2,"Choosing"],
-   [239,2,"Fits and does not fit"]
+   [217,2,"Quality gate"],
+   [226,2,"Choosing"],
+   [241,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-three-core.md",

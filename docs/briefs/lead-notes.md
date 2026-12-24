@@ -701,3 +701,28 @@ outfits; then film. Modest dress stays.
 - Archive a finished session in the same turn its branch is joined: a
   finished one shows to the owner as waiting for input.
 - A worker closes on the tests of its own files; GitHub runs the whole.
+
+## 24 December, 11:15Z
+
+- When the owner stops a call, check with `list_sessions` whether any of it
+  went through before saying what runs; then wait for a yes, do not resend.
+- Before telling the owner a mend is permanent, name the roads it covers,
+  the ones it does not, and the test that fails if the gap returns.
+
+## 24 December, 12:00Z
+
+- Tests that load TypeScript run as `node --import tsx --test`; without
+  it whole files fail on a missing module and look like a bad join.
+- Before adding a row to a JSON table, look whether the id is there:
+  writing 4pj anew in org/ledger-supersedes.json lost its text once.
+- `card` holds one rule card, `more` the further ones; the card fidelity
+  test names every clause that no card carries.
+
+## 24 December, 13:05Z
+
+- Reading every page is not an audit. A reader wrote down what a page
+  offered and still passed it. An audit starts from each rule, looks for
+  what breaks it by meaning, and is proved with planted breaks.
+- The pool as one file for the owner: walk `pool/`, each page once with
+  the services that use it, rules first; about 41 MB, sent with a zip.
+- j.sh prints "NOT IN HEAD" when an earlier join is still uncommitted.

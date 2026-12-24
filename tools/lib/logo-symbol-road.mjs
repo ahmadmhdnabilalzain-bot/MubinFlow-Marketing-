@@ -41,9 +41,9 @@ export async function makeSymbol(idea, { sector, ports, taken = [] }) {
   if (!ports?.picture || !ports.read) {
     return no(['no picture maker or letter reader is wired (5be)']);
   }
-  const bad = ideaFaults(idea, { sector });
+  const bad = ideaFaults(idea);
   if (bad.length) return no(bad);
-  const judged = await judgeIdea(idea, ports.judge);
+  const judged = await judgeIdea(idea, ports.judge, sector);
   if (!judged.ok) return no([`idea refused: ${judged.reasons.join('; ')}`]);
   const built = buildSymbolRequest(idea, ports.model, ports.root);
   if (!built.ok) return no(built.faults);

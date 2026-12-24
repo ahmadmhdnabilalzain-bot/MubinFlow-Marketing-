@@ -5,13 +5,18 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
-import { draftCards, gateCards, seatsOf, writerSystem, writerTask,
+import { meaningRead } from './card-meaning.mjs';
+import { reviewRanked, seatOf, sendTwinsBack } from './cards-review.mjs';
+import { reviewCalls } from './cards-review-cost.mjs';
+import { draftCards, seatsOf, STEP_CARDS, writerSystem, writerTask,
 } from './concept-cards.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
+  STEP_SELECT,
 } from './concept-select.mjs';
 import { fillCard, slotTable } from './concept-slots.mjs';
-import { EXPECTED_OUT_TOKENS, estimateSeatUsd } from './seat-cost.mjs';
+import { EXPECTED_OUT_TOKENS, estimateSeatCalls } from './seat-cost.mjs';
+import { sentText } from './call-size.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 
 /** The price class of a model name (the table of seat-cost.mjs). */
@@ -29,23 +34,36 @@ const MAX_ROUNDS = 3;
 export function preflight(order, models) {
   const sheet = conceptSheet(order);
   const t = slotTable(order);
-  const writers = seatsOf(models).map((s) => ({ call: `writer ${s.lens}`,
-    model: s.model, usd: estimateSeatUsd(aliasOf(s.model),
-      writerSystem(s), writerTask(sheet.text, s))
-      + (CARDS_OUT_TOKENS - EXPECTED_OUT_TOKENS) / 1e6
-      * OUT_USD_PER_M[aliasOf(s.model)] }));
+  // each call is sized as it will be sent: the door's rules and guides
+  // with the caller's words, the first call and a cached one apart
+  const sized = (call, model, role, step, system, task) => {
+    const sent = sentText({ role, service: 'website', step, order, system,
+      task });
+    const got = estimateSeatCalls(aliasOf(model), sent.system, sent.message);
+    return { call, model, tokens: got.tokens, usd: got.firstUsd,
+      cachedUsd: got.cachedUsd };
+  };
+  const writers = seatsOf(models).map((s) => {
+    const c = sized(`writer ${s.lens}`, s.model, s.role, STEP_CARDS,
+      writerSystem(s), writerTask(sheet.text, s));
+    const extra = (CARDS_OUT_TOKENS - EXPECTED_OUT_TOKENS) / 1e6
+      * OUT_USD_PER_M[aliasOf(s.model)];
+    return { ...c, usd: c.usd + extra, cachedUsd: c.cachedUsd + extra };
+  });
   const stub = Array.from({ length: 9 }, (_, i) => ({ id: `card-${i}`,
     idea: 'x'.repeat(100), firstScreen: 'x'.repeat(300),
     headline: 'x'.repeat(60), lead: 'x'.repeat(150),
     look: 'x'.repeat(200), motion: 'x'.repeat(100),
     sectorPattern: 'x'.repeat(100) }));
-  const fresh = estimateSeatUsd(aliasOf(models.sonnet), FRESH_SYSTEM,
-    freshTask(stub.map((c) => ({ id: c.id, headline: c.headline,
-      message: c.lead, heroTreatment: c.firstScreen, layout: [] }))));
-  const rank = estimateSeatUsd(aliasOf(models.cd), rankSystem, rankTask(
-    stub.slice(0, 8), t, sheet.text));
-  const calls = [...writers, { call: 'reader (text)', model: models.sonnet,
-    usd: fresh }, { call: 'blind ranking', model: models.cd, usd: rank }];
+  const fresh = sized('reader (text)', models.sonnet, 'creative-director',
+    STEP_SELECT, FRESH_SYSTEM, freshTask(stub.map((c) => ({ id: c.id,
+      headline: c.headline, message: c.lead,
+      heroTreatment: c.firstScreen, layout: [] }))));
+  const rank = sized('blind ranking', models.cd, 'creative-director',
+    STEP_SELECT,
+    rankSystem, rankTask(stub.slice(0, 8), t, sheet.text));
+  const calls = [...writers, fresh, rank,
+    ...reviewCalls(order, models, writers, rank)];
   const one = calls.reduce((n, c) => n + c.usd, 0);
   return { sheetBytes: sheet.bytes, calls, oneRoundUsd: round(one),
     worstCaseUsd: round(round(one) * MAX_ROUNDS) };
@@ -84,9 +102,11 @@ function turnedOf(rec, round) {
  * filled }], shown, spare, costUsd }. */
 export async function runCards(order, d) {
   const rec = { rounds: 0, seats: [], drafted: 0, gateDropped: [],
-    readerDropped: [], judgeDropped: [], costUsd: 0 };
+    readerDropped: [], judgeDropped: [], ruleReads: {}, costUsd: 0 };
   let cards = [];
+  let stood = [];
   let ch = { ranked: [] };
+  let sheet;
   let turned;
   // every seat that lost a card writes once more; a third writing only
   // while the set is short
@@ -94,22 +114,33 @@ export async function runCards(order, d) {
     && (rec.rounds < 2 || ch.ranked.length < SHOW))) {
     rec.rounds += 1;
     const r = await draftCards(order, d, rec.rounds, turned);
+    sheet = r.sheet;
     rec.sheetBytes ??= r.sheet.bytes;
     rec.seats.push(...r.seats.map(({ cards: c, ...s }) => ({ ...s,
       round: rec.rounds, cards: c.length })));
     rec.drafted += r.cards.length;
     cards = [...cards, ...cardsForOrder(order, r.cards)];
     const out = new Set(rec.judgeDropped.map((x) => x.id));
-    const g = gateCards(order, cards.filter((c) => !out.has(c.id)));
-    rec.gateDropped = whole(g.dropped, cards);
+    // each card is read once; a card read before keeps its verdict
+    const g = await meaningRead(order, cards.slice(cards.length
+      - r.cards.length), d, seatOf(d.models));
+    rec.costUsd += g.costUsd;
+    Object.assign(rec.ruleReads, g.records);
+    stood = [...stood, ...g.kept].filter((c) => !out.has(c.id));
+    rec.gateDropped.push(...whole(g.dropped, cards));
+    // the same headline sends the later card back; it is not refused
+    stood = await sendTwinsBack(order, stood, d, rec);
     const prior = new Map(ch.ranked.map((x) => [x.card.id,
       { total: x.total, scores: x.scores }]));
-    ch = await choose(order, g.kept, r.sheet, d, prior);
+    ch = await choose(order, stood, r.sheet, d, prior);
     rec.readerDropped = whole(ch.dropped, cards);
     rec.judgeDropped.push(...whole(ch.below, cards));
     rec.costUsd += ch.costUsd;
     turned = turnedOf(rec, r);
   }
+  // draft, review, adjust, score again: only that reaches a picture
+  ch = { ...ch, ranked: await reviewRanked(order, ch.ranked, sheet, d,
+    rec) };
   rec.costUsd += rec.seats.reduce((n, s) => n + s.costUsd, 0);
   return finish(order, rec, ch, cards);
 }

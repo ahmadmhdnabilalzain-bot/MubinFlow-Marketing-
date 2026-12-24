@@ -20,6 +20,7 @@ import { isWeb, jobCraft } from "./craft-handover.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
+import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
 import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
@@ -27,7 +28,7 @@ import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
 import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
   STEPS } from "./gen-loop-record.mjs";
 
-export { assertDeliverable, assetRecordOf, LoopRefusal };
+export { assertDeliverable, assetRecordOf, LoopRefusal, PieceBlocked };
 export const HELD_NOTE = "review held (4ts)";
 
 const carried = (segs) => segs.map((s) => `## segment ${s.id}\n${s.text}`)
@@ -216,7 +217,10 @@ export async function generate(job, ports) {
     return { content: null, draft: draft.text, record };
   }
   const review = await reviewStep(ctx, draft, media);
-  const adjusted = await adjustStep(ctx, draft, review);
+  let adjusted = await adjustStep(ctx, draft, review);
+  if (readsRules(cfg, ports)) {
+    adjusted = await ruleStep(ctx, adjusted, applied);
+  }
   const content = await finalStep(ctx, adjusted, media);
   return assertDeliverable({ content, record });
 }

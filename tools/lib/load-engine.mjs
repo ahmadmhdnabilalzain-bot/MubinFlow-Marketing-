@@ -21,12 +21,12 @@ export async function openDb() {
   return db;
 }
 
-const VENDOR = (res) => res === "model" ? "anthropic:claude-fable-5-2"
+const VENDOR = (res) => res === "model" ? "anthropic:claude-sonnet-5-6"
   : `fal:${res}`;
 
 /** Limit rows: the model's tier row and each vendor's calls a minute. */
 export function limitRows(inp) {
-  const rows = q.limitRowsFor("claude-fable-5-2", inp.tier);
+  const rows = q.limitRowsFor("claude-sonnet-5-6", inp.tier);
   for (const [res, v] of Object.entries(inp.vendors)) {
     if (res === "model" || !v.perMin) continue;
     rows.push({ vendor: VENDOR(res), keyId: "default", dim: "requests",

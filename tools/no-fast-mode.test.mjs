@@ -14,6 +14,7 @@ test('no 4fn: a session asked in fast mode is not started', () => {
 });
 
 test('words about fasting in a prompt are not the mode', () => {
-  assert.throws(() => spawnClaude(['-p', 'plan our fast lunch menu'], {},
+  assert.throws(() => spawnClaude(['-p', '--model', 'claude-sonnet-5-6',
+    'plan our fast lunch menu'], {},
     never), /started/);
 });

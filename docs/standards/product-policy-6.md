@@ -2,6 +2,11 @@
 
 Part 6 of 8.
 
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: website-copy needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.

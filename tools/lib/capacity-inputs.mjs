@@ -9,7 +9,7 @@ const limits = JSON.parse(readFileSync(new URL(
 "utf8"));
 
 /** Anthropic's per-minute row of a tier, as the queue stores it. */
-export function modelRow(tier = "build", model = "claude-fable-5-2") {
+export function modelRow(tier = "build", model = "claude-sonnet-5-6") {
   const r = limits.rows.find((x) => x.model === model && x.tier === tier);
   if (!r) throw new Error(`no limit row for ${model} at ${tier}`);
   return { requests: r.requests, "input-tokens": r["input-tokens"],
