@@ -4,7 +4,9 @@ Read on 2026-12-11. Detail in `picture-gpt-image-2-6.md`,
 `picture-nano-banana-3.md`, `picture-seedream-5-5.md`, `picture-soul.md`.
 
 Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
-lay lettering by code and use no generation upscaler.
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 GPT Image, Seedream and Soul are compared as records only.
 
 | Point | GPT Image 2.6 | Nano Banana 3 | Seedream 5.5 | Soul 2.0 |

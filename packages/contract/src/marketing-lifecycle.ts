@@ -992,9 +992,15 @@ export const MARKETING_LIFECYCLE = {
   },
   "website-copy": {
     stage: "production",
-    needs: [
-      { artifact: "website-concept", status: "signed-off" },
-      { artifact: "arabic-brand-sheet", status: "signed-off" },
+    needs: [{ artifact: "website-concept", status: "signed-off" }],
+    needsWhen: [
+      {
+        artifact: "arabic-brand-sheet",
+        status: "signed-off",
+        when: "the piece carries Arabic",
+        whenId: "piece-carries-arabic",
+        holdsWhen: "plan",
+      },
     ],
     cadence: "once",
     clientApproval: "always",

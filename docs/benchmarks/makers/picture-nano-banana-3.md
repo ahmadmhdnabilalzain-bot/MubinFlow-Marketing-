@@ -8,12 +8,15 @@ listed in org/guide-coverage/nano-banana-3.
 
 Where the maker differs or is silent, these lines hold.
 
-- Owner: 5bd: letters are code. Do not ask Nano Banana for words in a
-  piece we make: leave a clean zone and lay the words on, though the
-  maker renders text and editable SVG.
+- Lead: letters inside a design concept preview are allowed (4yh): the preview
+  is one designed first screen. A logo's final letters and all copy on a
+  delivered piece are code (5bd): for those, leave a clean zone and lay the
+  words on, though the maker renders text and editable SVG.
 - Owner: 5ay: no 4K or 8K for a screen piece, though the maker offers
   them; larger only where print needs it.
-- Owner: upscaling: we use no generation upscaler.
+- Lead: Make a still at the size needed. Upscale only a finished still, for
+  print past the model's largest size, last, inventing no detail; never a face
+  or a film.
 - Owner: 5be: a logo symbol is made from a written idea with no letters,
   then made a clean vector master.
 - Owner: dress: no generated person wears the Emirati national dress or

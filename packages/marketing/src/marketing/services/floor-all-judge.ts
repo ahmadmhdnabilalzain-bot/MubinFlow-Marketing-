@@ -44,6 +44,8 @@ export type MarketingVisualJudgeInput = {
   /** The creative director's rubric of this piece (LEDGER 4oh), judged
    * by the tool beforehand; a pass of a kind it covers needs it. */
   cd?: MarketingCdVerdict;
+  /** The order holds Arabic; without it that aspect is not scored. */
+  arabic?: boolean;
 };
 
 const LABELS = ["A", "B", "C", "D"] as const;
@@ -51,8 +53,9 @@ const LABELS = ["A", "B", "C", "D"] as const;
 const POINTS = [...MARKETING_FLOOR_PICTURE_POINTS, "navigation"] as const;
 const BATCH = LABELS.length - 1;
 /** The aspects of a kind scored beside the points (LEDGER 4nu). */
-const extrasOf = (kind: string) => marketingAspectsOf(kind).filter((a) =>
-  (MARKETING_EXTRA_ASPECTS as readonly string[]).includes(a));
+const extrasOf = (kind: string, arabic: boolean) =>
+  marketingAspectsOf(kind).filter((a) => (arabic || a !== "arabic")
+    && (MARKETING_EXTRA_ASPECTS as readonly string[]).includes(a));
 
 type Row = Record<string, number | null>;
 const num = (v: unknown) => typeof v === "number" && v >= 0 && v <= 10;
@@ -87,8 +90,8 @@ const scoresOf = (r: Row): MarketingFloorScores => Object.fromEntries(
 
 /** The task: the candidates, blind, and the form of the answer. */
 export function marketingVisualTask(kind: string, n: number,
-  names: string[], standards = ""): string {
-  const more = extrasOf(kind);
+  names: string[], standards = "", arabic = false): string {
+  const more = extrasOf(kind, arabic);
   const form = [...POINTS.map((c) => `"${c}": n${c === "navigation"
     ? " or null" : ""}`), ...more.map((c) => `"${c}": n or null`)]
     .join(", ");
@@ -103,8 +106,9 @@ export function marketingVisualTask(kind: string, n: number,
     + (more.length === 0 ? "" : `; also ${more.join(", ")} (copy: the `
       + "words and their voice; icons: the set, weight and consistency; "
       + "texture: surface, grain and depth; templates: repeated formats; "
-      + "forms: fields and their states; arabic: right-to-left set "
-      + "well; null only where that reference shows none). Score ours "
+      + "forms: fields and their states"
+      + (arabic ? "; arabic: right-to-left set well" : "")
+      + "; null only where that reference shows none). Score ours "
       + "low, not null, where it lacks one") + ". Judge only what you "
     + "see, as a senior practitioner "
     + "of this kind of work would, never as a beginner. "
@@ -153,7 +157,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
   if (ids.length === 0) throw new Error("floor judge: no reference of "
     + `${i.kind} has pictures (org/visual-evidence.json): capture them, `
     + "or the lead marks them unreachable; nothing is judged");
-  const extras = extrasOf(i.kind);
+  const extras = extrasOf(i.kind, i.arabic === true);
   const refs = new Map<string, { scores: MarketingFloorScores;
     originality: number | null; extra: Row }>();
   let ours: Row = {}; let oursOr: number | null = null;
@@ -169,7 +173,7 @@ export async function marketingVisualJudge(d: MarketingVisualJudgeDeps,
     const task = marketingVisualTask(i.kind, order.length, order.map(
       (_, k) => `${LABELS[k]}: ${files.filter((f) => f.name.startsWith(
         `${LABELS[k]}-`)).map((f) => f.name).join(", ")}`),
-    marketingStandardsFor(i.kind, undefined, true));
+    marketingStandardsFor(i.kind, undefined, true), i.arabic === true);
     const r = await ask(d, task, files, letters, extras);
     cost += r.cost; model = r.model;
     order.forEach((e, k) => {
@@ -213,7 +217,8 @@ function finish(d: MarketingVisualJudgeDeps, i: MarketingVisualJudgeInput,
   return MarketingVisualVerdict.parse({ kind: i.kind, subject: i.subject,
     version: i.version, judge: r.model, costUsd: r.cost, references,
     notSeen: r.notSeen, ours: mine, oursOriginality: r.oursOr, ...c,
-    aspects, aspectFalls, liveAbsent: r.live.absent,
+    aspects, aspectFalls, arabic: i.arabic === true,
+    liveAbsent: r.live.absent,
     liveGaps: r.live.gaps, liveExcused: r.live.excused,
     ...(i.cd ? { cd: i.cd } : {}),
     notes: r.live.notes.slice(0, 12).map((n) => n.slice(0, 300)),

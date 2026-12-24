@@ -194,7 +194,7 @@ test it on the first request. The review checks are in judging.md,
   marked-up image where each mark's meaning is stated and the marks
   removed; a mask where surrounding pixels must stay [S17630] (official). Mask
   the old object with its shadow and reflection, and
-  keep mask edits at 2K or under, upscaling afterwards [S17630] (official).
+  keep mask edits at 2K or under [S17630] (official).
   Mask format is in `makers-picture-nano-banana.md`.
 - One change a turn; branch from one approved master in one or two
   hops; upscale last [S17630] (official).
@@ -210,7 +210,10 @@ test it on the first request. The review checks are in judging.md,
 ### Aspect, size and resolution
 
 - Native sizes are 1K and 2K; 4K and 8K come from upscaling an
-  approved master [S17630] (official). fal exposes `resolution` up to
+  approved master [S17630] (official): these are the model's own sizes.
+  Make a still at the size needed. Upscale only a finished still, for print past
+  the model's largest size, last, inventing no detail; never a face or a film.
+  fal exposes `resolution` up to
   8K and advises drafting at 1K [S17631] (official).
 - Ratios: 14 presets (1:1, 4:5, 16:9, 9:16, 21:9, wide and tall
   banners) and custom ones such as 2:1 [S17630] (official); fal lists
