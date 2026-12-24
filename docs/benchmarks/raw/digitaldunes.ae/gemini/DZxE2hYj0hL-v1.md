@@ -1,5 +1,8 @@
 # DZxE2hYj0hL (v1)
 
+**Do not use this answer:** the answer describes 5 slides; data.json lists 7,
+so the rest were likely never seen.
+
 Model gemini-4-hydrogen via the Interactions API. Status completed.
 Tokens in 6104, out 289, thought 1026. Cost USD 0.0190.
 

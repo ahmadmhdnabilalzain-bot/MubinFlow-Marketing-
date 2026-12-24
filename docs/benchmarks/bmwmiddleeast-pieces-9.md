@@ -36,7 +36,7 @@ as seen; judged as AI characters in the account file. Newest first.
   ball felt, clay court dust, smooth metallic car paint.
 - People: Carlos Alcaraz in white tennis polo and shorts; face, eyes, hands,
   and full body visible playing tennis; no lip-sync; continuous outfit.
-- Product: Grey BMW 3 Series sedan (license plate M PH 3537) and BMW-branded
+- Product: Grey BMW 3 Series sedan (license plate [plate]) and BMW-branded
   yellow tennis balls.
 - Set, place: Outdoor clay tennis court with green backdrop, and a paved
   two-lane desert/mountain road.

@@ -1,6 +1,6 @@
 # Line audit unit 6: faults
 
-317 files, 19,995 lines read. 63 faults in 57 files of the unit. Mended
+317 files, 19,995 lines read. 88 faults in 70 files of the unit. Mended
 faults are listed second; the pass-to-pass differences listed first are left
 as they were seen. 5 more files outside the unit, under docs/benchmarks, had
 a contact detail and are mended too.
@@ -250,3 +250,82 @@ raw record with a line saying it is no brief.
   line 100: added "(their answer; we never generate Emirati dress)"; the note
   asks a model to make Emirati dress; the dress is for Emirati citizens and
   never generated.
+
+## Third pass: names, plates, answers against data.json
+
+Every record's format, subject and opening lines were set beside its account's
+data.json and caption. None describes a different product or subject; ten
+differ in kind, length or slide count. The pictures are not in the repository,
+so no answer was checked against them. bmwmiddleeast DfrhwZLk_Pd and
+DfIZCT9pif1: token counts are in line with other records of the same kind and
+length; answers kept. data.json still carries first names in captions (not
+edited: raw data).
+
+- docs/benchmarks/bmwmiddleeast-pieces-2.md (copy, outside the unit)
+  vehicle plates replaced by [plate]
+- docs/benchmarks/bmwmiddleeast-pieces-4.md (copy, outside the unit)
+  vehicle plates replaced by [plate]
+- docs/benchmarks/bmwmiddleeast-pieces-6.md (copy, outside the unit)
+  private names replaced by roles
+  vehicle plates replaced by [plate]
+- docs/benchmarks/bmwmiddleeast-pieces-7.md (copy, outside the unit)
+  private names replaced by roles
+- docs/benchmarks/bmwmiddleeast-pieces-8.md (copy, outside the unit)
+  private names replaced by roles
+  vehicle plates replaced by [plate]
+- docs/benchmarks/bmwmiddleeast-pieces-9.md (copy, outside the unit)
+  vehicle plates replaced by [plate]
+- docs/benchmarks/costacoffeeuae-pieces-2.md (copy, outside the unit)
+  private names replaced by roles
+- docs/benchmarks/costacoffeeuae-pieces-3.md (copy, outside the unit)
+  private names replaced by roles
+- docs/benchmarks/costacoffeeuae-pieces-5.md (copy, outside the unit)
+  private names replaced by roles
+- docs/benchmarks/raw/bmwmiddleeast/gemini/Dd_mF2ogJFd.md
+  private names replaced by roles
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DdoXlrjFGNI.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/bmwmiddleeast/gemini/Ddyxi-Hjqyy.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/bmwmiddleeast/gemini/De9VvGvCHUG.md
+  vehicle plates replaced by [plate]
+  marked do not use: kind or length differs from data.json
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DejqXlQiohK.md
+  private names replaced by roles
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DerXmaVD-Pf.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DfABekLj-_W.md
+  private names replaced by roles
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DfpEZxshqzM.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DfryrahDTcb.md
+  vehicle plates replaced by [plate]
+  marked do not use: kind or length differs from data.json
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DgH9WvqFu1R.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/bmwmiddleeast/gemini/DgKpBYDBd2_.md
+  vehicle plates replaced by [plate]
+- docs/benchmarks/raw/costacoffeeuae/gemini/Df7dhFPIJPf.md
+  private names replaced by roles
+- docs/benchmarks/raw/costacoffeeuae/gemini/Dfmwkimowby.md
+  private names replaced by roles
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgNUrAdTmFT.md
+  private names replaced by roles
+- docs/benchmarks/raw/costacoffeeuae/gemini/DgP_mj6IMcG.md
+  private names replaced by roles
+- docs/benchmarks/raw/damasjewellery/gemini/Df9u--bDSgm.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/damianiofficial/gemini/DghfeqJCNvO.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/damianiofficial/gemini/Dgkw2jbCOqr.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/damianiofficial/gemini/DgmpodYiOOg.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DVtYGBvD0_l-v1.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DZcGECzDwMD-v1.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/digitaldunes.ae/gemini/DZxE2hYj0hL-v1.md
+  marked do not use: slide count differs from data.json
+- docs/benchmarks/raw/digitaldunes.ae/gemini/Dere0e0D6Y4-v1.md
+  marked do not use: slide count differs from data.json

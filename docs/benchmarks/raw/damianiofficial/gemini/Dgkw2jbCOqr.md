@@ -1,5 +1,8 @@
 # Dgkw2jbCOqr (second pass, full record)
 
+**Do not use this answer:** the answer describes 8 slides; data.json lists 12,
+so the rest were likely never seen.
+
 Gemini answer, unedited, field by field.
 Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
