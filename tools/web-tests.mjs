@@ -19,10 +19,34 @@ export function partsOf(files, size = 20) {
   return [...parts, ...slow.map((f) => [f])];
 }
 
+/** The development servers running from `dir` (Linux). */
+export function servers(dir, proc = '/proc') {
+  const at = fs.realpathSync(dir);
+  return fs.readdirSync(proc).filter((p) => /^\d+$/.test(p)).filter((p) => {
+    try {
+      return /next[ -](dev|server)|next\/dist\/bin\/next/.test(fs.readFileSync(
+        path.join(proc, p, 'cmdline'), 'utf8').replaceAll('\0', ' '))
+        && fs.readlinkSync(path.join(proc, p, 'cwd')) === at;
+    } catch {
+      return false; // the process ended while being read
+    }
+  }).map(Number);
+}
+
 function run(dir, files) {
+  const before = servers(dir);
   const r = spawnSync('timeout', ['-k', '10', String(LIMIT_MS / 1000),
     'npx', 'vitest', 'run', ...files], { cwd: dir, encoding: 'utf8',
     maxBuffer: 1 << 27 });
+  // a part cut off leaves its server up, and every later browser file
+  // then fails to start the application: end what this part started
+  for (const pid of servers(dir).filter((x) => !before.includes(x))) {
+    try {
+      process.kill(pid, 'SIGKILL');
+    } catch (e) {
+      if (e.code !== 'ESRCH') throw e;
+    }
+  }
   const lines = `${r.stdout}${r.stderr}`.split('\n');
   const said = lines.filter((l) => /Test Files|^ +Tests|^ FAIL /.test(l));
   if (r.status === 124 || r.status === 137) {
