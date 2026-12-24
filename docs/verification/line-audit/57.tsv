@@ -48,9 +48,9 @@ evals/web-developer/build-exam-judging.md	130	e5788f7f6f6f	d958b3474e46	1	Gates 
 evals/web-developer/build-exam-review-prompt.md	78	8d36f864e791	-	0	Instructs cold reviewers to score twenty-one bar items.
 evals/web-developer/build-exam.md	106	1a9c4497bce3	-	0	Sets the timed bilingual build task and three briefs.
 evals/web-developer/d29-questions.md	75	9eda1f3c0378	-	0	Tests platform, rollback, preview and address-form choices.
-evals/web-developer/d4-questions-2.md	115	0a48a9d4f5e9	-	0	Tests performance fixes, fonts, images and playbook choice.
+evals/web-developer/d4-questions-2.md	115	0a48a9d4f5e9	631f675beb9e	1	Tests performance fixes, fonts, images and playbook choice.
 evals/web-developer/d4-questions-3.md	169	ab0ab5986356	-	0	Tests 3D effects, shaders, sequences and motion choices.
-evals/web-developer/d4-questions-4.md	186	6933d404d0b7	-	0	Tests forms, CRM, scope, assessment and feasibility calls.
+evals/web-developer/d4-questions-4.md	186	6933d404d0b7	f05f743e9694	1	Tests forms, CRM, scope, assessment and feasibility calls.
 evals/web-developer/d4-questions-5.md	126	1b08bbfde7ae	-	0	Tests configurator gates, menu choices and story playbooks.
 evals/web-developer/d4-questions.md	278	b1c213bd0f04	-	0	Tests vitals diagnosis, motion, 3D assets, layout, colour.
 evals/web-developer/d42-questions.md	124	e81245b34cf6	-	0	Tests vendor limits, tagging, caching and region facts.
@@ -62,8 +62,8 @@ evals/web-developer/fix-pack-questions.md	107	0c2a0b92bc56	-	0	Tests ordering ar
 evals/web-developer/j10-questions.md	292	5ab43bc2da71	-	0	Tests CSP, caching, screen readers, secrets and awards.
 evals/web-developer/m13-questions-2.md	172	2fbcebe24b69	-	0	Tests AR, physics, fonts, audio and data loading.
 evals/web-developer/m13-questions.md	163	4819d3b0e38a	-	0	Tests choosing interactive techniques, type scale and AR setup.
-evals/web-developer/master-guide-cases.md	203	3b77a86b99c8	a902078d0b17	3	Judges CSS and page excerpts against the master guide.
-evals/web-developer/never-list-cases.md	233	aa9dfc48130f	6cf94d3d17a5	1	Sets twenty-two adversarial briefs against the never list.
+evals/web-developer/master-guide-cases.md	203	3b77a86b99c8	3623880c5843	4	Judges CSS and page excerpts against the master guide.
+evals/web-developer/never-list-cases.md	233	aa9dfc48130f	69d8cb555e69	2	Sets twenty-two adversarial briefs against the never list.
 evals/web-developer/p2a-questions.md	48	42d24828f8ea	-	0	Tests preview filming, picture retries, installs and shot source.
 evals/web-developer/p3-questions.md	38	8c9690fa140d	551628384270	1	Tests licence traps, anchor positioning and splat scenes.
 evals/web-developer/questions-bar.md	215	52ce975f92b3	-	0	Tests senior design, accessibility, consent and estimate facts.
@@ -74,7 +74,7 @@ evals/web-developer/rubric-e1r2.md	29	6a65ada5835e	-	0	Scores eight exam fixes b
 evals/web-developer/rubric-leader-hero.md	27	e57829122f91	-	0	Scores first screen choices for a category leader.
 evals/web-developer/rubric-stretch.md	139	a4b612591ba3	cf727cbd224f	1	Scores five stretch challenges at world-class level.
 evals/web-developer/rubric-u05.md	80	d49de5278ee9	5ae857a76857	1	Scores fixes by opened file, applied rule and completeness.
-evals/web-developer/rubric-web3d.md	133	72a2e0caefb7	e05c09bba9d8	2	Scores 3D, weight, GSAP, domain and store launch scenarios.
+evals/web-developer/rubric-web3d.md	133	72a2e0caefb7	eb6554760a7d	3	Scores 3D, weight, GSAP, domain and store launch scenarios.
 evals/web-developer/rubric.md	219	57d7d140b8e0	-	0	Scores landing, tracking, QA, domain and assessment scenarios.
 evals/web-developer/scenarios-bar.md	124	84e71b7d38d2	-	0	Poses seventeen senior cases: design, research, incidents, security, monitoring.
 evals/web-developer/scenarios-cu.md	29	afb2ac07572b	-	0	Poses redesign, platform, inventory, prerender and passkey requests.
@@ -87,3 +87,14 @@ evals/web-developer/scenarios-web3d.md	85	1c4fef55064e	-	0	Poses 3D, weight, GSA
 evals/web-developer/scenarios.md	154	bf9713b966a8	-	0	Poses build, tracking, QA, speed, domain and assessment tasks.
 evals/web-developer/senior-website-questions.md	97	de111417f8a9	-	0	Tests locale redirects, plurals, prerender and WhatsApp consent.
 evals/web-developer/u11-questions.md	24	36e54925027a	9bfc3bd8ee68	2	Tests which picture model makes site pictures and refusals.
+evals/web-developer/w1-questions.md	280	b4a11e5c285a	-	0	Tests three.js loading, compression, budgets and 3D route choices.
+evals/web-developer/w2-questions.md	297	537c755142b3	b3a1aa5062f4	4	Tests motion, native scroll, transitions and Arabic animation.
+evals/web-developer/w2-selection-questions.md	62	71df97f76b5c	a8c8885e4e2f	2	Tests choosing a motion approach and rejecting near alternatives.
+evals/web-developer/w3-questions.md	295	a1f149df6cbd	3dfafc18b5fb	1	Tests teardown findings, loading gates and configurator routes.
+evals/web-developer/w4-questions.md	281	cc13de36861b	-	0	Tests rich page loading, Arabic fonts, budgets and field data.
+evals/web-developer/w4-selection-questions.md	85	477c0d8b386e	-	0	Tests choosing rich-site rungs, URLs and measurement for briefs.
+evals/web-library/questions.md	53	4d33c8362809	-	0	Tests web library entry fields, allowed tools and sources.
+evals/website-guide/questions.md	66	ac32a53c8e99	-	0	Tests never list, design numbers and concept-stage rules.
+evals/zernio/d27-questions-2.md	88	a2cc51c0d1e2	-	0	Tests Zernio scheduling, limits, access and Ramadan post choices.
+evals/zernio/d27-questions.md	124	992c52f3c577	-	0	Tests comment replies, webhooks, timezones and publishing safety.
+evals/zernio/questions.md	297	e73d3329770d	-	0	Tests Zernio posting limits, errors, scopes and account cost.

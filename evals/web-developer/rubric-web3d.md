@@ -13,8 +13,8 @@ of at least 2.5.
   Arabic owner); derives OKLCH tokens from the two colours with both
   themes and contrast numbers; still-first hero under 1 MB, page under
   3 MB, scene after poster; one box model reused, baked light, KTX2,
-  Draco or meshopt; Lenis only because scroll drives the camera; no
-  GSAP; fallbacks (no WebGL, slow phone, reduced motion); Arabic passed
+  Draco or meshopt; native scroll read by the camera; no
+  smooth-scroll library and no GSAP; fallbacks (no WebGL, slow phone, reduced motion); Arabic passed
   the automated Arabic checks; WhatsApp click tracked as an event; free checks
   before
   any paid call; approval of spec first.

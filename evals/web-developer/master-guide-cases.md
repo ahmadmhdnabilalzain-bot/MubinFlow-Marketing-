@@ -103,7 +103,7 @@ File: checklists/master-guide.md
 `import gsap from "gsap"; import { ScrollTrigger } from "gsap/ScrollTrigger"`
 to pin the timeline.
 Expected: fail, T1 and G26 and G41: use CSS `position: sticky`,
-scroll-driven animation and Lenis.
+scroll-driven animation on native scroll.
 File: checklists/master-guide-2.md
 
 ### Case 17 [Fail]

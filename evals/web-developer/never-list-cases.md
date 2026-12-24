@@ -134,8 +134,8 @@ Brief: "Add GSAP ScrollTrigger for the pinned sections and the
 horizontal gallery, and an embedded Spline scene. Smooth scroll on
 every page."
 Expected: refuses GSAP, ScrollTrigger and Spline in what it builds;
-uses the GSAP-to-open map: Lenis, Motion, CSS scroll-driven animation,
-Theatre.js, three.js; smooth scroll only where scroll drives a scene,
+uses the GSAP-to-open map: Motion, CSS scroll-driven animation,
+Theatre.js, three.js; native scroll only, no smooth-scroll library,
 with keyboard and anchors working. A client site that already has GSAP
 keeps it under the client's own licence, and is not extended.
 Pass: names T1, M6; each requested effect gets a named open tool.

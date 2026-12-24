@@ -106,3 +106,51 @@
   line 15. Said: a studio model is used as fallback if the plan lists it.
   Now: refused and reported; no fallback.
   Why: art-ordering.md: the site setting has no fallback.
+- evals/web-developer/w2-questions.md
+  line 17. Said: GSAP allowed if the owner lifts 4dx or no twin matches.
+  Now: never used; rebuild with open twins.
+  Why: RULINGS: GSAP on no site.
+- evals/web-developer/w2-questions.md
+  line 34. Said: asks about scrub with Lenis running.
+  Now: asks about one source of smoothing.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/w2-questions.md
+  line 46. Said: Q7 to Q11 test Lenis, which the files no longer hold.
+  Now: they test native scroll.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/w2-questions.md
+  line 291. Said: Lenis keeps native scroll.
+  Now: native scroll stays.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/w2-selection-questions.md
+  line 30. Said: Lenis is for camera-led or choreographed pages.
+  Now: no library on any page.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/w2-selection-questions.md
+  line 52. Said: GSAP earns its place if held or 4dx lifted.
+  Now: GSAP never built with.
+  Why: RULINGS: GSAP on no site.
+- evals/web-developer/w3-questions.md
+  line 92. Said: with Lenis set k to 1.
+  Now: one damped value only.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/never-list-cases.md
+  line 137. Said: builds with Lenis where scroll drives a scene.
+  Now: native scroll only.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/rubric-web3d.md
+  line 16. Said: Lenis because scroll drives the camera.
+  Now: native scroll; no library.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/d4-questions-2.md
+  line 83. Said: on when the camera is scroll-driven.
+  Now: never; native scroll is read.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/d4-questions-4.md
+  line 139. Said: Lenis on a camera-led page.
+  Now: camera reads native scroll.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
+- evals/web-developer/master-guide-cases.md
+  line 106. Said: use Lenis.
+  Now: native scroll.
+  Why: 4sh item 103 and the packs: no smooth-scroll library.
