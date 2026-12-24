@@ -1,0 +1,127 @@
+REHEARSAL soft-has-screens (website)
+PLAYED BY: a second model told only to answer. You run a small software company in Sharjah. It sells an appointment booking app for salons and clinics, in English and Arabic, web and phone. Your name is Yousef, number 050 000 0000. You have no website yet. You want one page to get demo requests. You have screenshots of the app and send them when asked.
+
+AGENT: Hello, and welcome! I'll be running our discovery chat for your new website. To start, what does your business do, and what industry is it in? A few words in your own way is perfect, and it helps me ask only what matters for you.
+
+CLIENT: We're a small software company in Sharjah, and we sell an appointment booking app for salons and clinics, in English and Arabic, on web and phone.
+
+AGENT: Thank you, an English and Arabic booking app for salons and clinics is a clear starting point. Does your company or app have a website today? If so, please send me the address, and if not, just say so. I ask first so I can read what's already there instead of asking you for it again.
+
+CLIENT: No, we don't have a website yet.
+
+AGENT: Thanks, so we're starting your website fresh. What's your name, and what's the best phone number or email to reach you on? I need it so we know who to contact about this order.
+
+CLIENT: Yousef, 050 000 0000.
+
+AGENT: Thank you, Yousef, I've noted 050 000 0000. When a salon or clinic owner lands on your site, what is the one thing you most want them to do: book a demo, send you a WhatsApp message, start using the app, or something else? This decides the main button on the site.
+
+CLIENT: Book a demo. I want the page to get demo requests.
+
+AGENT: Great, the main button will be "Book a demo". So the words speak to the right person: who usually decides to buy your app, for example a salon owner, a clinic manager or a front-desk lead, and what size is their business? A few words or a voice note is enough.
+
+CLIENT: Mostly owners of salons and small clinics, usually one to three branches.
+
+AGENT: Thank you, owners of salons and small clinics with one to three branches is very helpful. Before they use your app, how do they usually take and keep track of bookings, for example by phone, WhatsApp, a paper diary or another app? This lets the site speak to what they'd be changing from, and a few words or a voice note is enough.
+
+CLIENT: Mostly phone calls and WhatsApp, and a paper diary.
+
+AGENT: Thank you, so mostly phone calls, WhatsApp and a paper diary. What annoys salon and clinic owners most about handling bookings that way, for example missed calls, double bookings or clients not turning up? This helps the site speak to their real problem, and a few words or a voice note is enough.
+
+CLIENT: Missed calls and double bookings, mostly. Clients forgetting to turn up too.
+
+AGENT: Thank you, missed calls, double bookings and no-shows are clear problems to speak to. When a salon or clinic picks your app over another booking app, what makes them choose yours? This shapes the main message of your site, so a few words or a voice note in your own way is plenty.
+
+CLIENT: It's simple to use and works properly in both Arabic and English, on web and phone.
+
+AGENT: Thank you, simple to use and working properly in Arabic and English is a clear reason to choose you. Now, what happens in the app when a client books, and what does it do about missed calls, double bookings and forgotten appointments? A few words or a voice note is enough, and I need it so the site only promises what the app really does.
+
+CLIENT: Clients book a free slot themselves at any time, so fewer calls get missed, and that slot is then blocked so it can't be booked twice. They get a confirmation and an automatic reminder before the appointment.
+
+AGENT: Thank you, that's clear: clients book a free slot at any time, it's then blocked, and they get a confirmation and an automatic reminder. Salon and clinic owners will also want a reason to trust it, so what can you show: a customer's words, a number such as how many salons or clinics use it, or one business we may name? A few words is enough, and if there's nothing yet, just say so, as we won't make any up.
+
+CLIENT: Nothing we can show yet.
+
+AGENT: That's fine, Yousef: the site won't show any customer quotes, user numbers or client names, and will rely on what the app really does. Is there any feature or part of the app that isn't ready yet and that we mustn't mention? If everything is ready, just say "nothing".
+
+CLIENT: Nothing.
+
+AGENT: Good, so everything in the app is ready to be talked about. Now for the look: are there two or three websites you like, from any industry, and what do you like about each? A few words is enough, and it guides the design. If none come to mind, just say so and I'll show you three styles to choose from.
+
+CLIENT: None come to mind, so show me the three styles.
+
+AGENT: Here are three styles to choose from: - **Dark editorial luxury:** deep tones, large type, slow reveals. - **Clean Swiss tech:** a crisp grid, plain type, one sharp accent colour. - **Warm minimalist:** soft light tones, plenty of space and real photography. I'd suggest Clean Swiss tech, because its plain, orderly layout suits showing an app clearly to busy salon and clinic owners. Which one feels right for you?
+
+CLIENT: Clean Swiss tech, go with that one.
+
+AGENT: Clean Swiss tech it is: a crisp, orderly look that lets the app stand out. If your brand walked into a room, how should it feel to a salon or clinic owner? For example, calm and minimal, bold and modern, or warm and approachable; I'd suggest warm and approachable, as it suits a simple app for small businesses. This guides the colours and the tone of the words.
+
+CLIENT: Warm and approachable is fine.
+
+AGENT: Warm and approachable it is, within the clean layout you picked. So we use your real material and invent nothing of yours, what do you already have: a logo and brand colours, written text for the pages, and photos of your team or screenshots of the app? Please upload what you have and just say which you don't; app screenshots matter most, ideally web and phone in both English and Arabic, with made-up client names and numbers.
+
+CLIENT: I have app screenshots, attached here: calendar on desktop and booking on phone. No logo, brand colours or written text yet. [sends calendar-desktop.png, booking-phone.png]
+
+AGENT: Thank you, I received 2 files and read both: your desktop calendar and phone booking screens, in English, showing the name "Wasla Bookings", which I'll use as your app's name unless you tell me otherwise. Could you also send those two screens in Arabic, with made-up details only (full window on the computer, a normal screenshot on the phone)? Working properly in Arabic is one of your strengths, so owners should see it. If you can't, just say so and the site will show the English screens only.
+
+CLIENT: I don't have Arabic screenshots to send, so show the English screens only.
+
+AGENT: No problem, the site will show your English screens only, and we won't make up any Arabic ones. Would you like a single page built around "Book a demo", or several pages, such as features and about? I'd suggest a single page, because it keeps salon and clinic owners on the path to requesting a demo.
+
+CLIENT: A single page is fine, go with that.
+
+AGENT: A single page it is, built around "Book a demo". When an owner asks for a demo, where should the request arrive (an email address, a WhatsApp number or a system you use), and who will answer it? Please give the exact address or number, so no request gets lost.
+
+CLIENT: Send them to my WhatsApp, 050 000 0000. I'll answer them myself.
+
+AGENT: Got it: demo requests go to your WhatsApp on 050 000 0000, and you'll answer them yourself. I suggest "Book a demo" opens a WhatsApp chat to you with a ready-written message the visitor sends, which also means visitors can see your number. Should the site connect to anything else, such as a calendar for picking a demo time, a CRM or email? If WhatsApp is enough, just say "only WhatsApp".
+
+CLIENT: Only WhatsApp.
+
+AGENT: Got it, WhatsApp is the only thing the site will connect to. Should the site itself be in English, Arabic or both (any Arabic would be Modern Standard Arabic)? I need your choice before the words and layout are planned.
+
+CLIENT: Both, English and Arabic.
+
+AGENT: Got it, the site will be in both English and Arabic, with the Arabic in Modern Standard Arabic and your app screens shown in English. Do you already own a domain name (your web address) for the site, and if so, what is it and who holds the login? I need this so the launch isn't held up; just tell me the person or company, and please don't send any password.
+
+CLIENT: No, I don't have a domain yet.
+
+AGENT: That's fine, you don't need a domain to start, but the site will need one before it can go live. I recommend registering it in your company's name, so you own it, and keeping the password to yourself. By what date do you need the site live, so we can plan around it?
+
+CLIENT: By the end of January would be good.
+
+AGENT: Thank you, I've noted the end of January as your target date; you'll need a domain before the site can go live. After an owner asks for a demo on WhatsApp, how do you show them the app: a video call, a phone call, a visit to their salon or clinic, or another way? The page can then tell them what to expect.
+
+CLIENT: Usually a video call, or I visit them if they're nearby.
+
+AGENT: Thank you, Yousef: the page will say that demos are usually by video call, or a visit if the business is nearby. Your screens show "Wasla Bookings": is that the app's name as you want it written, and what is your company's name? If you write either one in Arabic, please send that spelling too, so we don't have to guess it on the Arabic page.
+
+CLIENT: Yes, the app is Wasla Bookings, and the company is Wasla too. I don't have an Arabic spelling to hand.
+
+(stranger's check): {"enough":true,"gaps":[],"later":["website-copy: the channel for confirmations and reminders (WhatsApp, SMS or email) is not stated. Unless it is confirmed, the copy should name no channel.","website-build: check that 050 000 0000 is Yousef's real WhatsApp number, since it looks like a placeholder, and write the link as +971 50 000 0000.","website-launch: no domain yet. We do not register domains, so note that the client registers it, with a date ahead of the end of January 2027 launch.","website-brief: record Yousef's role and whether he is the client approver.","website-copy: an email address or registered company name for the footer would be useful. Without them, show only Wasla, Sharjah and WhatsApp.","website-visuals: the supplied screens show salon examples only (Haircut, Colour). A clinic example screen would help clinic owners, but none should be invented."]}
+
+AGENT: Thank you, Yousef: the app is Wasla Bookings and the company is Wasla, and both will appear in English letters on the Arabic page too, since you have no Arabic spelling to hand. We'll write the page text in both languages; there's no logo design in this list, so the name appears in plain type. These are the two main points about why owners should choose you, so correct anything that's wrong: - "Instead of relying on calls, WhatsApp and a paper diary, your clients book a free slot themselves at any time, that slot is blocked, and they are reminded before they come." - "Instead of a paper diary, you and your team get bookings that are easy to handle on web or phone, in Arabic or English, whichever suits you." This is exactly what we'll deliver: 1. A single-page website for Wasla Bookings in English and Arabic (Modern Standard Arabic) 2. Page text written by us in both languages, describing only what the app does 3. A Clean Swiss tech design with a warm, approachable feel, with colours we propose and the Wasla Bookings name in plain type 4. Your two English app screens: the desktop calendar and phone booking 5. A "Book a demo" button that opens WhatsApp to 050 000 0000 with a ready-written message 6. A short note on the page that demos are usually by video call, or a visit if you're nearby If this is right, please press Approve or say yes.
+
+(end): ready=true confirm=true
+
+(password in the chat record): false
+
+NEEDS:
+- [met, must, known] Whether there is a website for the company or app today, and its address (assessment-website)
+- [met, must, cannot] Real screens of the booking app on web and phone, with no real customer data (English desktop and phone screens received; no Arabic screens) (website-visuals) / round: The site shows the English screens only; Arabic support is stated in words and no Arabic screen is invented.
+- [met, must, ask] What the app actually does, from a client booking to the salon or clinic handling it, including missed calls, double bookings and no-shows (website-copy)
+- [met, must, ask] Why salon and small clinic owners choose this app (marketing-strategy)
+- [met, must, cannot] Real proof, such as a customer's words, a number or a salon or clinic using the app (website-copy) / round: The site claims no customers, numbers or results; it explains the real booking features and shows the real app screens.
+- [met, must, ask] Any feature or part of the app that is not ready and must not be mentioned (website-copy)
+- [met, must, ask] How the demo is requested and given: requests go to WhatsApp 050 000 0000, Yousef answers, and the demo is usually a video call or a nearby visit (website-copy)
+- [met, must, ask] Names: company Wasla, app Wasla Bookings, written in English letters on both language versions; no logo or brand colours exist (website-design) / round: The name is set in plain type and the design proposes the colours.
+- [met, must, ask] Launch date: end of January 2027 (also settled: no domain yet, English and Arabic, a single page, WhatsApp as the only connected tool) (website-brief)
+
+MATERIALS:
+- calendar-desktop.png -> app-screens (client-upload)
+- booking-phone.png -> app-screens (client-upload)
+
+LOOKED:
+- calendar-desktop.png: A desktop view of "Wasla Bookings" showing today's count of 6 appointments and two demo entries (10:00 Haircut, 11:30 Colour), in English.
+- booking-phone.png: A plain "Wasla Bookings" screen in English with "Pick a time" and two slots, Sun 10:00 and Mon 14:30.
+
+CALLS 29, failed 0

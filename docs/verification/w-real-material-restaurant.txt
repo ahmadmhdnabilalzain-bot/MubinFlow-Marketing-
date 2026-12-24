@@ -1,0 +1,138 @@
+REHEARSAL restaurant (website)
+PLAYED BY: a second model told only to answer. You own a small Levantine restaurant in Abu Dhabi, Bait Al Zaatar (invented). Name Huda, number 050 000 0001. You want people to book a table on WhatsApp. No website. You have one dark blurry photo of a dish and a sharp one of the dining room; send them when asked.
+
+AGENT: Hello, and welcome. I'll be taking you through a short discovery chat so we build your website around your business, not a template. To start, what does your business do? A sentence or two in your own words is plenty.
+
+CLIENT: We're a small Levantine restaurant in Abu Dhabi called Bait Al Zaatar, and I want people to book a table with us on WhatsApp.
+
+AGENT: Lovely, so the site's main job is to get people booking a table at Bait Al Zaatar on WhatsApp. Do you have a website today? If so, please send me the address, and if not, just say "none", because it decides whether we build on what you have or start fresh.
+
+CLIENT: None.
+
+AGENT: Thanks, so we'll be building Bait Al Zaatar's website from scratch. What's your name, and what's the best number or email to reach you on? If it's a number, please tell me if it's also the WhatsApp where guests should book, so the booking button opens the right chat.
+
+CLIENT: Huda, 050 000 0001. Yes, that's the WhatsApp for bookings.
+
+AGENT: Thank you, Huda. I've noted +971 50 000 0001 as your contact number and as the WhatsApp for table bookings. Who mostly comes to eat with you (for example families, office workers at lunch, or couples), and who usually picks the place? A few words or a voice note is enough, and it helps us write the site for the right people.
+
+CLIENT: Mostly families in the evenings and weekends, plus some office workers at lunch. Usually the mum picks for family dinners.
+
+AGENT: Thank you, Huda, that helps: mostly families in the evenings and at weekends, with mum usually choosing, plus some office workers at lunch. When a family isn't eating with you, what do they usually do instead: cook at home, order delivery, or go to another kind of restaurant? This helps the site show why a table at Bait Al Zaatar is worth booking.
+
+CLIENT: Usually they order delivery, or go to one of the bigger restaurants in the mall.
+
+AGENT: That's useful, so your table is competing with delivery at home and the bigger mall restaurants. What do you hear families find annoying about those two, for example food arriving cold, noise, queues or the price? A few words is enough, and it helps the site speak to what they're missing.
+
+CLIENT: Delivery often arrives cold, and the mall places are noisy with a wait for a table.
+
+AGENT: Thank you, Huda: cold food at home, and noise and a wait at the mall, are useful things for the site to speak to. When families choose Bait Al Zaatar instead, what do they tell you they love about it? It could be a certain dish, the quiet, the welcome or anything else, and it becomes the main message of your site, so a few words or a voice note is plenty.
+
+CLIENT: They love the homemade taste, like eating at their own family's table, and that it's calm and we welcome the children.
+
+AGENT: A homemade taste, a calm table and a real welcome for children make a strong main message, Huda. What can you show for it, such as a guest's review or kind message, a photo of a family-style dish, or how long you've been open? One is enough and lets the site show it rather than just say it; if you send a screenshot, please cover the guest's name and number.
+
+CLIENT: Here's a photo of one of our dishes and one of the dining room. [sends dish-dark.png, dining-room.png]
+
+AGENT: Thank you, Huda: I received 2 files and both opened, dish-dark.png and dining-room.png. I can't use either yet, because the first looks like a blurred, mostly blank page with no dish showing, and the second is a graphic with text rather than your real room. Could you send the original phone photos of one signature dish and of your family seating (in daylight, held level, no guests in shot), so visitors see your real food and tables? If you don't have any yet, just tell me and we'll use clearly marked placeholder pictures for now.
+
+CLIENT: Those are the only photos I have at the moment, so go ahead with placeholders for now.
+
+AGENT: That's fine, Huda: we'll use pictures clearly marked as placeholders, so for now the site won't show your real dishes or dining room. You can send real photos later if you take some. Is there anything else we can show for your homemade food and family welcome, such as how long you've been open or a kind message from a guest? It gives visitors a reason to believe it, and if there's nothing, just say "none".
+
+CLIENT: None.
+
+AGENT: That's no problem, Huda: the site won't show guest reviews or claims we can't back up, and we can still describe your homemade taste, calm tables and welcome for children in your own words. Is there anything not ready yet that we shouldn't mention on the site, such as a new dish, an outdoor area or a service you're still setting up? It stops us promising guests something they can't get, and if everything is ready, just say "nothing".
+
+CLIENT: Nothing, everything is ready.
+
+AGENT: Good, I've noted that everything is ready. Now for the look: are there one or two websites or Instagram accounts you like, from any kind of business, and what do you like about each? It helps us match your taste, and if none come to mind, just say so and I'll show you three styles to choose from.
+
+CLIENT: None come to mind, so please show me the three styles.
+
+AGENT: Of course, Huda, here are the three styles: - **Dark editorial luxury:** deep tones, large type, slow reveals. - **Clean Swiss tech:** crisp grid, plain type, one sharp accent. - **Warm minimalist:** soft light tones, space and real photography. I'd suggest warm minimalist, because its soft, calm look suits homemade food and a family table; the pictures would be marked placeholders until you have real photos. Which one feels most like Bait Al Zaatar?
+
+CLIENT: The warm minimalist one, please.
+
+AGENT: Warm minimalist it is, Huda: soft light tones and plenty of space. Should the site feel warm, trustworthy and approachable, like a family table? I'd recommend that, and it guides the wording and colours, but tell me if another feeling fits better.
+
+CLIENT: Yes, warm, trustworthy and approachable, like a family table, sounds right.
+
+AGENT: Lovely, Huda: warm, trustworthy and approachable, like a family table, it is. Do you already have a logo or set colours for Bait Al Zaatar, and any written text for the website, such as an "about us" or your story? If you have a logo, please upload the original file (a vector or large picture) so we keep your look; if you have none of these, just say so and the text will be written as a marked placeholder for you to check.
+
+CLIENT: No logo, set colours or written text, sorry.
+
+AGENT: No need to apologise, Huda: we'll design the look in the warm minimalist style and write placeholder text for you to check. Would you like everything on one page (your food, the room, where to find you and a WhatsApp booking button), or separate pages such as Menu and About? I'd suggest one page, so families can see what they need and book quickly on their phones.
+
+CLIENT: One page is good, please.
+
+AGENT: One page it is, Huda, with a WhatsApp button for booking a table. Should the page connect to anything besides WhatsApp, such as an online booking system, payment or email? I'd suggest WhatsApp only, to keep booking simple for families, but tell me if you already use something else that the site should link to.
+
+CLIENT: WhatsApp only is fine, thank you.
+
+AGENT: Thank you, Huda, I've noted WhatsApp only. Should the website be in English, Arabic or both (the Arabic would be Modern Standard Arabic)? We need to know so the text is written for the guests you want to reach.
+
+CLIENT: Both, please, English and Arabic.
+
+AGENT: English and Arabic it is, Huda. Could you send your current menu, as a file, a clear photo or just the dish names typed here (Arabic names too, if you have them)? It lets the page show your real food rather than invented dishes. Please also tell me if you want prices in AED shown on the page; I'd suggest showing them, so families know what to expect.
+
+CLIENT: Our main dishes are hummus, fattoush, zaatar manakish, mixed grill and knafeh. Yes, show prices in AED, but I don't have them to hand, so use placeholders for now.
+
+AGENT: Thank you, Huda: I've noted hummus, fattoush, zaatar manakish, mixed grill and knafeh, with AED prices shown as clearly marked placeholders until you send the real ones. When a guest messages +971 50 000 0001 to book, who reads and answers it: you, or someone else on your team? We need to know so no booking is left waiting.
+
+CLIENT: I do, I read and answer the booking messages myself.
+
+AGENT: Thank you, Huda, I've noted that you answer the booking messages yourself. Where in Abu Dhabi are you (street address or area), and what are your opening days and hours? Families need this to plan their visit, and a few words is enough.
+
+CLIENT: We're in Al Khalidiyah, Abu Dhabi. Open every day, 12 noon to 11 pm.
+
+AGENT: Thank you, Huda: I've noted Al Khalidiyah, Abu Dhabi, open every day from 12 noon to 11 pm. For the Arabic page, is your restaurant's name written **بيت الزعتر**? If your sign or menu spells it differently, please type it as you write it, so we show your name correctly.
+
+CLIENT: Yes, بيت الزعتر is correct.
+
+AGENT: Thank you, Huda, I've noted the name as **بيت الزعتر**. Do you already own a domain name (a web address ending in .ae or .com, for example), and if so, who holds its login? We need to know so your site has an address when it goes live. Please don't send any password, and if you don't have a domain or aren't sure, just say so.
+
+CLIENT: No, I don't have a domain.
+
+AGENT: Thank you, Huda, I've noted that you don't have a domain yet. One will need to be registered before the site can go live, ideally in your restaurant's or your own name so it stays yours. By what date would you like the site live, so we can plan around it?
+
+CLIENT: As soon as possible, ideally by the end of January.
+
+AGENT: Thank you, Huda, I've noted that you'd like the site live as soon as possible, ideally by the end of January 2027. Should the bottom of the page show a trade licence number, TRN (tax number) or food permit number? If so, please type the numbers, as we only show what you give us; if not, just say "none".
+
+CLIENT: None.
+
+(stranger's check): {"enough":true,"gaps":[],"later":["website-launch: record who registers the domain, who pays for it, in whose name, and by when, ahead of the end of January 2027 target.","website-launch: say whether the site may go live with marked price and picture placeholders, or must wait for Huda's real prices. Also give a date for those prices.","website-build: the street or building address, or a map pin, would help guests find the restaurant. Only the area, Al Khalidiyah, is given.","website-copy: record who checks the Arabic and English placeholder text and by when.","website-design: with no logo, state that the name is set in type in both scripts and that this is not a new logo.","website-visuals: the style line mentions real photography. Make clear that placeholders stand in until real photos arrive."]}
+
+AGENT: Thank you, Huda, the bottom of the page will show no licence, TRN or permit number. Here is the exact list of what we will deliver: 1. A one-page website for Bait Al Zaatar, in English and Modern Standard Arabic. 2. A warm minimalist design with a warm, welcoming family-table feel. 3. Placeholder text in both languages for you to check. 4. A menu with hummus, fattoush, zaatar manakish, mixed grill and knafeh, with marked placeholders for AED prices. 5. Pictures clearly marked as placeholders. 6. Your area (Al Khalidiyah, Abu Dhabi) and hours (every day, 12 noon to 11 pm). 7. A WhatsApp booking button to +971 50 000 0001, with a ready message asking for date, time and number of guests. This is the main message we'll build on: "Instead of cold delivery or a noisy mall restaurant, families get a homemade taste, like their own family's table, somewhere calm that welcomes their children." You'll also need a domain name registered before the site can go live. If the list and message are right, please press Approve or say yes, or tell me what to change.
+
+(end): ready=true confirm=true
+
+(password in the chat record): false
+
+NEEDS:
+- [met, must, known] Whether Bait Al Zaatar has a website today, and its address (assessment-website)
+- [met, must, known] The public WhatsApp number that takes table bookings (website-build)
+- [met, must, known] Why diners choose Bait Al Zaatar over delivery and mall restaurants (website-concept)
+- [met, cannot] Something real that shows the homemade taste and family welcome (website-copy) / round: The client has nothing to show. Describe the experience plainly, with no reviews, numbers or proof claims.
+- [met, must, known] Anything not ready yet that the site must not mention (website-copy)
+- [met, must, known] The languages of the site (website-copy)
+- [met, must, known] The exact Arabic spelling of the restaurant's name (website-copy)
+- [met, must, known] Who answers the WhatsApp booking messages (website-launch)
+- [met, agent] What a guest should send to book, and any limits on bookings (website-copy) / round: The ready message asks for date, time and number of guests, shown to the client in the list for approval. No limits or rules are stated.
+- [met, must, known] The main dishes by name (website-copy)
+- [met, cannot] The real AED price of each dish (website-build) / round: The client does not have the prices to hand and asked for placeholders. They are clearly marked and no figure is presented as real.
+- [met, must, cannot] Real photos of the signature dishes (website-visuals) / round: The client has no usable photos now and agreed to placeholders. Use pictures clearly marked as placeholders, never shown as the restaurant's own food.
+- [met, must, cannot] Real photos of the dining room or seating, including where families sit (website-visuals) / round: The client has no usable photos now and agreed to placeholders. Any picture is clearly marked as a placeholder and never shown as the restaurant's real room.
+- [met, must, known] Area in Abu Dhabi and opening hours (website-build)
+- [met, must, known] Existing logo, colours and lettering, or confirmation there is none (website-design)
+- [met, known] Whether a domain name is owned and who holds its login (website-launch)
+- [met, known] The date the site is needed live (website-launch)
+- [met, known] Any trade licence, TRN or food permit number the footer must show (website-build)
+
+MATERIALS:
+
+LOOKED:
+- dish-dark.png: A blurred, mostly blank white page with one empty-looking bordered box holding a few unreadable characters; no dish is visible.; NOT the client's; NOT sharp or large enough
+- dining-room.png: A mock-up graphic: a plain tan gradient with the heading "Bait Al Zaatar dining room" and a text box reading "tables, warm light"; no real room, tables or seating shown.; NOT the client's
+
+CALLS 29, failed 0

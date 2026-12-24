@@ -25,12 +25,12 @@ Ingest journal: 852 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-4801 sources, 26544 KB.
+4801 sources, 26545 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 220 KB |
-| craft | 1694 | 10921 KB |
+| craft | 1694 | 10922 KB |
 | taste | 77 | 230 KB |
 | studies | 2706 | 13622 KB |
 | review-bar | 251 | 1249 KB |
