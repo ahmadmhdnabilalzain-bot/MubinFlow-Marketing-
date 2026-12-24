@@ -1809,9 +1809,9 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"e4f51d21e7",
+   "hash":"33be9ec19f",
    "tags":[
-   "versions","name","cover","loop","shorts","done","film","destination"
+   "versions","loop","name","cover","shorts","done","film","destination"
   ],"sections":[
    [1,1,"Playbook: versions and cover"],
    [5,2,"Trigger"],

@@ -13,53 +13,47 @@ A viewer may have the sound off, so the piece must carry its message
 without it. Captions alone do not do that: the picture, the titles and the
 order of beats must carry it. Procedure; done when every step has its
 evidence.
-Who "the muted viewer" is: an automated read of sampled frames
-(`viewer-frames`), never a person. No one is asked to watch the piece. Its
-report names frame ids and the item it covers (inputs.md).
-1. **List what the sound carries.** From the transcript, list every claim,
-   number, name, price, offer and call to action. Done when the list is
-   complete.
-2. **Give each a visible carrier.** Each item on the list appears as text
-   on screen, in a caption or a title, or is shown unambiguously in the
-   picture. Done when the title sheet and caption file hold 100 per cent
-   of the list (a string comparison: input 1 against the title sheet and
-   captions). Missing items are `fail`.
-3. **First value in picture.** The first 2 seconds hold the subject and a
-   readable hook as text or action (frames 0, 1 and 2 s, input 2). A hook
-   that exists only as speech fails the muted viewer. Timing figures for
-   hooks are in `structure.md` of video-production.
-4. **No beat that depends on sound alone.** A joke, a sting, an effect or
-   a music mood that carries the beat has a visual equivalent (a reaction,
-   a graphic, a text beat) or is cut. Judge each beat from frames and the
-   transcript; whether the muted result reads is `viewer-or-check`.
-5. **Reading time.** Every text holds for its reading time
-   (rhythm-by-format.md) and never sits under the platform interface
-   (platform-specs).
-6. **Order of text and picture.** The caption or title for a spoken claim
-   appears on the word or just before it, so a viewer who reads and a
-   viewer who listens meet the claim together (motion-and-titles.md).
-7. **Pace for reading.** Allow the pace of rhythm-by-format.md plus the
-   reading time of the longest text; a text that cannot be read in its
-   shot lengthens the shot, not shrinks the font.
-8. **Mute test.** Write the piece's message as the muted viewer would
-   take it: from text and frames alone, read by `viewer-frames` on frames
-   sampled at the hook, each title change and the end. If it differs from
-   the story sentence, return the cut with notes (feedback-notes.md).
-9. **Element timing (mandatory).** The legal line, the price, the name and
-   the call to action each stay on screen for their full reading time
-   while muted. Compute each element's reading time first
-   (rhythm-by-format.md), then write the sum element by element against
-   the piece length, with the in and out timecodes of each. Elements share
-   a frame range only if read one after another or in separate zones, each
-   still with its full time. If the sum does not fit, shorten the element
-   (never the claim's meaning) or lengthen the piece, and log the change.
-   Never carry a mandatory element by voice alone. Done when every
-   element has a measured on-screen time at or above its reading time,
-   from the title sheet timings and the sampled frames; a missing timing is
-   `not checked`, never `pass`.
-Failure modes: captions only (no hook in text); numbers spoken but not
-shown; effects that explain a joke; a mandatory element on screen for less
-than its reading time; asking a person to watch the muted piece.
+Who "the muted viewer" is: the written watching note where a
+watch was allowed, never a person and never frames read by a Claude agent. No
+one is asked to watch the piece. The note names the times and the item it
+covers (inputs.md). 1. **List what the sound carries.** From the transcript,
+list every claim, number, name, price, offer and call to action. Done when the
+list is complete. 2. **Give each a visible carrier.** Each item on the list
+appears as text on screen, in a caption or a title, or is shown unambiguously
+in the picture. Done when the title sheet and caption file hold 100 per cent
+of the list (a string comparison: input 1 against the title sheet and
+captions). Missing items are `fail`. 3. **First value in picture.** The first
+2 seconds hold the subject and a readable hook as text or action (frames 0, 1
+and 2 s, input 2). A hook that exists only as speech fails the muted viewer.
+Timing figures for hooks are in `structure.md` of video-production. 4. **No
+beat that depends on sound alone.** A joke, a sting, an effect or a music mood
+that carries the beat has a visual equivalent (a reaction, a graphic, a text
+beat) or is cut. Judge each beat from frames and the transcript; whether the
+muted result reads is `viewer-or-check`. 5. **Reading time.** Every text holds
+for its reading time (rhythm-by-format.md) and never sits under the platform
+interface (platform-specs). 6. **Order of text and picture.** The caption or
+title for a spoken claim appears on the word or just before it, so a viewer
+who reads and a viewer who listens meet the claim together
+(motion-and-titles.md). 7. **Pace for reading.** Allow the pace of
+rhythm-by-format.md plus the reading time of the longest text; a text that
+cannot be read in its shot lengthens the shot, not shrinks the font. 8. **Mute
+test.** Write the piece's message as the muted viewer would take it: from text
+and frames alone, read by `viewer-frames` on frames sampled at the hook, each
+title change and the end. If it differs from the story sentence, return the
+cut with notes (feedback-notes.md). 9. **Element timing (mandatory).** The
+legal line, the price, the name and the call to action each stay on screen for
+their full reading time while muted. Compute each element's reading time first
+(rhythm-by-format.md), then write the sum element by element against the piece
+length, with the in and out timecodes of each. Elements share a frame range
+only if read one after another or in separate zones, each still with its full
+time. If the sum does not fit, shorten the element (never the claim's meaning)
+or lengthen the piece, and log the change. Never carry a mandatory element by
+voice alone. Done when every element has a measured on-screen time at or above
+its reading time, from the title sheet timings and the sampled frames; a
+missing timing is `not checked`, never `pass`. Failure modes: captions only
+(no hook in text); numbers spoken but not shown; effects that explain a joke;
+a mandatory element on screen for less than its reading time; asking a person
+to watch the muted piece.
 
 ## Hook and opening variants for a test
 

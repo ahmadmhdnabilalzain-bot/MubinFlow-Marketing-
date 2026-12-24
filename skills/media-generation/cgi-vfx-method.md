@@ -136,8 +136,9 @@ for the hero, M3 for one flourish, and M5 for the opening mood.
 
 ## Evidence the agent cites
 
-An agent cannot watch a clip. It judges from sampled frames, frame
-difference scores, and the viewer's report where one is given
+An agent cannot watch a clip. It judges from code measures (frame
+difference scores among them) and the watching note where one is given,
+never from frames of a video (4ox)
 (judging.md). Each rule in cgi-vfx-review-bar.md names which of
 those it reads. Where none is available the answer is "cannot
 judge", never "looks fine".

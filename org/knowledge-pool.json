@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666991
+   "bytes": 15666982
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11195454
+   "bytes": 11195445
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873972
+   "bytes": 12873971
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837721
+   "bytes": 13837712
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11250904
+   "bytes": 11250957
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128325
+   "bytes": 6128451
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512225
+   "bytes": 10512280
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568702
+   "bytes": 6568828
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154665
+   "bytes": 11154720
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152399
+   "bytes": 10152554
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425115
+   "bytes": 5425106
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488169
+   "bytes": 4488160
   },
   "social-content/rules": {
    "files": 33,
@@ -18592,9 +18592,9 @@
      "accept-returned-work.md": [
       "Playbook: accept returned work",
       "Verified: 2026-12-10",
-      "d346250d2c413f29",
+      "649ce495c6d55616",
       "craft",
-      4279
+      4329
      ],
      "action-effects-and-the-hit-frame.md": [
       "Playbook: action effects and the hit frame",
@@ -18770,9 +18770,9 @@
     "tools.md": [
      "Tools of the compositor",
      "Verified: 2026-12-06",
-     "f5b3d75ece86d27f",
+     "361e748265bdcfd6",
      "craft",
-     8154
+     8209
     ],
     "uae.md": [
      "The UAE angle for the compositor",
@@ -19865,9 +19865,9 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "50bbc43b7ed2a59f",
+     "581ad1f1bc6b9185",
      "craft",
-     13702
+     13711
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19945,9 +19945,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "d8990328f8dd69f4",
+      "6fe7c837b571b1a3",
       "studies",
-      3049
+      3040
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -20052,9 +20052,9 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Pricing is parked (LEDGER...",
-      "bd377b231a49f099",
+      "7f67854f3f22a21d",
       "craft",
-      5195
+      5188
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
@@ -20101,9 +20101,9 @@
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
       "Use when a sheet has a size line the card does...",
-      "0ad83e0f4022fbdb",
+      "0757d3bbf4bd16b2",
       "craft",
-      3560
+      3605
      ],
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
@@ -25606,9 +25606,9 @@
      "versions-and-cover.md": [
       "Playbook: versions and cover",
       "Verified: 2026-12-14",
-      "ecc6fda8bcd43bc0",
+      "cbe7b3026c20778c",
       "craft",
-      6689
+      6655
      ],
      "words-and-captions.md": [
       "Playbook: words and captions",
@@ -26392,9 +26392,9 @@
      "ai-production-chain.md": [
       "The smart production chain: who owns each step",
       "Verified: 2026-12-10",
-      "de436ea6d88dd26a",
+      "05900e342a8ab7aa",
       "craft",
-      5498
+      5531
      ],
      "arabic-in-images.md": [
       "Arabic in images: the one rule",
@@ -26953,9 +26953,9 @@
      "speech-to-camera.md": [
       "Playbook: speech to camera",
       "Verified: 2026-12-06",
-      "5dc5545a6fa11d0c",
+      "3f75883338749869",
       "craft",
-      6912
+      6314
      ],
      "stall-plan-no-photographs.md": [
       "Playbook: stall plan when no client photographs...",
@@ -27033,9 +27033,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-20",
-     "21886ce1c900e12b",
+     "4eac44df4e584b6b",
      "craft",
-     3229
+     3213
     ],
     "uae.md": [
      "The UAE angle for generation",
@@ -28150,9 +28150,9 @@
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
       "Verified: 2026-12-14 (Instagram photo size read...",
-      "61b356cbb331099b",
+      "3d1152895c47f609",
       "craft",
-      7639
+      7651
      ],
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
@@ -28227,9 +28227,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "84537557f2b136a2",
+      "d71fcfb50be59b34",
       "craft",
-      7746
+      7758
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -28293,9 +28293,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "c032f78193b56336",
+     "3f6bf6d0288f4f63",
      "craft",
-     14569
+     14614
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -32845,9 +32845,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "8426a8df7679a3b8",
+     "30d086bcb94ac9ea",
      "craft",
-     9163
+     9197
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32880,9 +32880,9 @@
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
      "Verified: 2026-12-21",
-     "c652658eba5114af",
+     "f260270036e291b9",
      "craft",
-     7399
+     7443
     ],
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
@@ -32922,9 +32922,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "4664967938cc74a2",
+     "ae5f1e42a2a67500",
      "craft",
-     12993
+     13071
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -33113,9 +33113,9 @@
     "callouts-and-highlights.md": [
      "Callouts and product feature highlights",
      "Verified: 2026-12-14",
-     "1ae834f450da5946",
+     "cde14fde61829c2a",
      "craft",
-     6751
+     6772
     ],
     "catalogue": {
      "canvas-and-3d-1.md": [
@@ -33234,9 +33234,9 @@
     "character-and-rigs.md": [
      "Two-dimensional character and object animation,...",
      "Verified: 2026-12-14",
-     "c2ae98ebc859cec3",
+     "0573d6eb211f203f",
      "craft",
-     7575
+     7720
     ],
     "choreography.md": [
      "Choreography and the hierarchy of a frame",
@@ -33255,9 +33255,9 @@
     "compositing-basics.md": [
      "Compositing basics: alpha, mattes, blends, masks",
      "Verified: 2026-12-14",
-     "b54f277a8d2612f3",
+     "35b10d471774b874",
      "craft",
-     6784
+     6805
     ],
     "craft-faults-and-fixes.md": [
      "Motion graphics: faults, fixes and review checks",
@@ -33297,9 +33297,9 @@
     "device-frames.md": [
      "Device frames, screen replacement and perspective",
      "Read when a screen sits inside a phone, tablet,...",
-     "d9fb2c100824b5da",
+     "4c7fe167991cbb16",
      "craft",
-     6667
+     6688
     ],
     "easing-and-springs.md": [
      "Easing curves and springs",
@@ -33360,16 +33360,16 @@
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Read when animating a walkthrough of an app, a...",
-     "1c32b67cdf744fbf",
+     "8d276097a5820459",
      "craft",
-     8555
+     8576
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
      "Verified: 2026-12-14",
-     "d09c6c57f6da9109",
+     "ff86a6ceee983099",
      "craft",
-     7986
+     8007
     ],
     "kinetic-type.md": [
      "Kinetic typography",
@@ -33588,9 +33588,9 @@
     "three-d-literacy.md": [
      "Three-dimensional literacy: camera, light, mate...",
      "Verified: 2026-12-14",
-     "453270043f4daf94",
+     "4ed92a30a543a2f5",
      "craft",
-     6316
+     6337
     ],
     "tool-canvas-frameworks.md": [
      "Revideo and Motion Canvas: generator-style canv...",
@@ -44579,16 +44579,16 @@
     "final-check.md": [
      "The final check",
      "Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R...",
-     "066f7183ec5806a9",
+     "902e9b75f02ea7d8",
      "craft",
-     14919
+     15010
     ],
     "inputs.md": [
      "Inputs the agent needs",
      "Read first. An agent cannot hear a file or watc...",
-     "fd78177726ff4300",
+     "bb7fdced855700d7",
      "craft",
-     10155
+     10274
     ],
     "library": {
      "h9": {
@@ -44695,9 +44695,9 @@
     "pace-review.md": [
      "Pace review of a rough cut",
      "Verified: 2026-12-21 (tool run on rendered test...",
-     "0b134f397e002e3f",
+     "649fe0ed49ca27e6",
      "craft",
-     6123
+     6131
     ],
     "performance-action.md": [
      "Action beats and body physics for generated mov...",
@@ -44730,9 +44730,9 @@
     "problem-solving.md": [
      "Problem-solving",
      "Read when footage is limited, audio is flawed,...",
-     "e39ba930e72abf7a",
+     "5bcd85d7039ff4fc",
      "craft",
-     8772
+     8747
     ],
     "reframe-and-beat-cuts.md": [
      "Reframing a master edit and cutting on the beat",
@@ -44807,9 +44807,9 @@
     "variants-and-sound-off.md": [
      "Sound-off editing and test variants",
      "Read when editing a piece that must work with t...",
-     "8505d588ee109ef6",
+     "7e5bfe562cb2e73c",
      "craft",
-     6659
+     6599
     ],
     "worked-decisions-2.md": [
      "Worked decisions (6 to 10)",
@@ -45054,9 +45054,9 @@
     "software-demos.md": [
      "Filming software and product demonstrations",
      "Read when a video shows a website, an app, a da...",
-     "9b41e5f6c74537ea",
+     "7ff01500136c665f",
      "craft",
-     10201
+     10214
     ],
     "sources.md": [
      "Sources",
@@ -45595,9 +45595,9 @@
      "motion-design.md": [
       "Motion and micro-interaction design",
       "Use when a design asks for animation, page tran...",
-      "20278aedc776ad91",
+      "aa7571b2a00042bd",
       "craft",
-      12909
+      12919
      ],
      "navigation-speed-and-field-data.md": [
       "Navigation speed and field data for a 3D hero site",

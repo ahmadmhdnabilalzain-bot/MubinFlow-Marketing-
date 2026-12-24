@@ -70,8 +70,9 @@ named, the step is not in the plan [judgment].
 
 ## What the agent cannot do in the chain
 
-It cannot watch motion or listen: it reads sampled frames, a transcript
-and loudness, and a viewer report (`tools.md`). It does not cut, grade,
+It cannot watch motion or listen: it reads code measures, a transcript,
+loudness and the watching note where one was allowed, never frames
+(`tools.md`). It does not cut, grade,
 mix or caption finally. It does not speak to a client.
 
 ## Worked example: Rimal Roastery, 15-second Reel

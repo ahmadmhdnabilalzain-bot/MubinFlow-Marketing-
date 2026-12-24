@@ -35,7 +35,7 @@ The same gateway, the same estimate rule, the same attempt cap
 
 ## The host's analysis
 
-The product gives the reviewer sampled frames, shot boundaries, technical
+The product gives the reviewer shot boundaries, technical
 data, a timed transcript of speech and measured loudness, and a Gemini
 Flash note on the finished file (`LEDGER.md` 4or). Your accept rows ask
 only for what these can show. You never state that you watched or heard a
