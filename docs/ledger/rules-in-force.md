@@ -2816,3 +2816,12 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5cs: nothing enters the clean pool unless it was tried for real, used by an
   agent on a job with the result looked at, and read by a second reader; a file
   without that record, or changed since, fails the check.
+- 5ct: the clean pool is one folder a subject, small files of one matter each,
+  with one map at the front; nothing stands in two places; a file that is not on
+  the map, too long or in the wrong folder fails the check.
+- 5cu: for a client with no font of their own the agent picks the faces that
+  suit that client best, English and Arabic together, files the reason, and uses
+  only faces tried in a real headline whose licence allows it; Inter and IBM
+  Plex Sans Arabic are a choice, never the default (replaces that part of 4sd).
+  A client's own font is kept; two families at most; Arial, Roboto and bare
+  system type stay out.
