@@ -150,3 +150,14 @@ One line a fault: file, line after mending, said, now, why.
   a human or designer, add a freelancer; now: swap agents; why: same.
 - skills/project-manager/library/g10/website-delivery.md line 56: said: read
   in Arabic and English; now: each chosen language; why: 5bf.
+- skills/project-manager/library/m4/time-tracking-kimai.md line 5: said: a
+  client contract bills by time; now: a supplier; why: fixed prices.
+- skills/project-manager/library/m4/time-tracking-kimai.md line 78: said:
+  change request before invoicing hours; now: log and re-estimate; why: same.
+- skills/project-manager/library/m4/time-tracking-kimai.md line 91: said:
+  agency bills by time; now: checks time bills; why: same.
+- skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md
+  line 18: said: test two email hours; now: email not offered; why: 4uf.
+- skills/project-manager/library/worked-examples/
+  rak-launch-date-cannot-hold.md line 7: said: the creative lead on leave;
+  now: the client's approver away; why: agents take no leave.

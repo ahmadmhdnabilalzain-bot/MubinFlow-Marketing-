@@ -64,3 +64,14 @@ skills/project-manager/library/g10/quality-plan.md	110	a512cccbc3c8	29bfc3a617c6
 skills/project-manager/library/g10/resource-levelling.md	107	04d4d89c34e0	9bc9df23ee98	2	Levels shared capacity and draws schedules.
 skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	-	0	Sizes time and money reserves from simulations.
 skills/project-manager/library/g10/website-delivery.md	117	9c1a9b80079e	a5a5d798b24d	1	Runs site build phases through test and switch.
+skills/project-manager/library/m4/index.md	14	ea15987b840b	-	0	Lists the free task and time tool files.
+skills/project-manager/library/m4/m4-example-tool-choice.md	37	a2237b80aa61	-	0	Shows choosing a task tool against listed needs.
+skills/project-manager/library/m4/task-tools-open-source.md	106	6aea7cf5c139	-	0	Compares open task tools and how to set up.
+skills/project-manager/library/m4/time-tracking-kimai.md	101	96e22f22be8f	4e930d15497d	3	Sets up time tracking and reconciles hours.
+skills/project-manager/library/worked-examples/alain-launch-independence.md	37	66cccae65872	-	0	Shows the joint chance with one shared approver.
+skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md	40	34561bde987e	e3622833039c	1	Times a push from the client's own order hours.
+skills/project-manager/library/worked-examples/fujairah-change-batch.md	24	3a0ec8d2f74d	-	0	Splits four change requests item by item.
+skills/project-manager/library/worked-examples/index.md	16	c572e9fb5d76	-	0	Lists the worked examples of the methods.
+skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md	44	9b4acea15dfa	551f6e568ef2	1	Shows a date that cannot hold with options.
+skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	-	0	Commits a turnaround at the 85th percentile.
+skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	41	e41931e7ca8f	-	0	Shows the full earned-value set with silence rule.
