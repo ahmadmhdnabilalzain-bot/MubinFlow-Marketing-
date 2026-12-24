@@ -796,7 +796,7 @@ He asked. The causes, so the next lead does not repeat them:
   brief: briefs by hand, no director, no study, one take, no judge. That
   broke 4lc and 4nt. An example picture is an order like any other.
 
-## 24 December, 17:58Z
+## 24 December, 17:48Z
 
 - The spending stop ordered at 17:20Z for our own tests was wrong: 4ui and
   4ys let no money limit stand before launch. Withdrawn. In its place the
@@ -810,3 +810,15 @@ He asked. The causes, so the next lead does not repeat them:
   after the join. Stamps are measured again after every join.
 - The plate picture of the walk-in: its writer must see the picked
   picture and the judge's reasons; the task no longer asks for hairlines.
+
+## 24 December, 18:16Z
+
+- A planted fault shows that a reader is awake, not that they know every
+  rule: 20 of 60 approved pages, drawn by lot, had a real fault. From now
+  a reading is accepted by a fresh sample drawn by lot, not by plants.
+- 4gc and 4hp stand (shooter's price plus 20 per cent once talent is
+  registered); 5ca unsets only our own packages and services.
+- We have no staff: pages on hiring, pay and team culture leave the pool.
+- The interview seat did too much in one call; it is split into a talker
+  and a silent recorder. Patching single replies did not converge.
+- Local rivals: real Google places read for 0.044 dollars a study.
