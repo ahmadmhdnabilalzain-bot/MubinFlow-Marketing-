@@ -193,10 +193,9 @@ describe("the walk to release", () => {
       moves.push({ kind: "sign-off", by: e.signOff, date: D,
           scores: marks(e.id) });
     }
-    const scorer = marketingDraftJudge(e.id, e.producer);
-    if (scorer !== null) {
-      moves.push({ kind: "review", by: scorer, verdict: "agree", date: D,
-        scores: marks(e.id) });
+    for (const r of judged(e.id, e.producer)) {
+      moves.push({ kind: "review", by: r.by, verdict: "agree", date: D,
+        scores: r.scores });
     }
     if (e.approval !== null && major) {
       moves.push({ kind: "approve", by: e.approval.by, date: D });

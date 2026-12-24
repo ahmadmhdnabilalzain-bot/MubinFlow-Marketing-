@@ -175,14 +175,19 @@ export function marketingMovesOf(d: D, f: F): MarketingStep[] {
   }
 }
 
-/** The judge's scored review comes before anything else a signer-less
- * client document takes; after a verdict it waits for a new version. */
+/** The judge's scored review and the row's own reviewers come before
+ * anything else a signer-less client document takes; after the judge's
+ * verdict without a pass it waits for a new version. */
 function scoreSteps(d: D, e: Entry): Out | null {
   const judge = marketingDraftJudge(d.artifact, e.producer);
   const open = d.status === "draft" || d.status === "in-review";
-  if (judge === null || !open || d.passed === true) return null;
-  return (d.reviewedBy ?? []).includes(judge) ? []
-    : [step(d, "review", judge)];
+  if (judge === null || !open) return null;
+  const done = d.reviewedBy ?? [];
+  const row = e.reviewers.filter((r) => r !== e.producer
+    && !(r === ED && d.carriesArabic !== true));
+  const left = [...new Set([judge, ...row])].filter((r) => !done.includes(r));
+  if (left.length > 0) return left.map((r) => step(d, "review", r));
+  return d.passed === true ? null : [];
 }
 
 function movesOf(d: D, f: F): MarketingStep[] {

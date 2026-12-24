@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { build, OUT } from './lib/deliverable-rubrics.mjs';
+import { marketingMovesOf } from
+  '../packages/engine/src/marketing/lifecycle-moves.ts';
 
 const json = (f) => JSON.parse(fs.readFileSync(
   new URL(`../${f}`, import.meta.url), 'utf8'));
@@ -51,6 +53,23 @@ test('every client-facing artifact has a reviewer and a rubric', () => {
       || !Object.values(kinds).some((k) => k.artifacts.includes(id));
   });
   assert.deepEqual(bad, []);
+});
+
+test('a draft with reviewers and no signer asks them before it goes', () => {
+  const { clientFacing } = json('org/deliverable-rubrics.json');
+  const unsigned = artifacts.filter((a) => clientFacing.includes(a.id)
+    && !a.signOff && a.reviewers?.length);
+  assert.ok(unsigned.length >= 3, `${unsigned.length}`);
+  for (const a of unsigned) {
+    const doc = { artifact: a.id, status: 'draft', version: 1,
+      carriesArabic: true, reviewedBy: [] };
+    const asked = marketingMovesOf(doc, { today: '2026-12-24',
+      client: 'c', level: 1, major: false });
+    assert.deepEqual(asked.filter((s) => s.kind !== 'review'), [], a.id);
+    for (const by of a.reviewers.filter((r) => r !== a.producer)) {
+      assert.ok(asked.some((s) => s.by === by), `${a.id}: ${by}`);
+    }
+  }
 });
 
 // A signer on a proposal or a client update would change how it is sent,

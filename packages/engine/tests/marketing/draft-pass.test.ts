@@ -34,7 +34,11 @@ describe.each(FIVE)("%s leaves draft only on a scored pass", (id, judge) => {
   it("is asked of that seat before anything else", () => {
     const steps = marketingMovesOf({ artifact: e.id, version: 1,
       status: "draft", clientApproved: false }, moveFacts);
-    expect(steps.map((s) => [s.kind, s.by])).toEqual([["review", judge]]);
+    // With no Arabic in it, the Arabic editor is not asked.
+    const others = e.reviewers.filter((r) => r !== judge && r !== maker
+      && r !== "arabic-editor");
+    expect(steps.map((s) => [s.kind, s.by])).toEqual(
+      [judge, ...others].map((by) => ["review", by]));
   });
   it("takes no pass without scores, and one with them", () => {
     const bare = marketingApplyMove(env, pass, facts(e));
@@ -46,6 +50,17 @@ describe.each(FIVE)("%s leaves draft only on a scored pass", (id, judge) => {
       facts(e));
     expect(scored.ok && scored.envelope.status).toBe("draft");
     expect(scored.ok && scored.envelope.reviews).toHaveLength(1);
+  });
+  it("waits for every reviewer its row lists", () => {
+    const listed = e.reviewers.filter((r) => r !== judge && r !== maker);
+    if (listed.length === 0) return;
+    const scored = envelope(e, { status: "draft", author: maker,
+      reviews: [{ by: pass.by, verdict: "agree", date: TODAY,
+        scores: marks(id) }] });
+    const r = marketingApplyMove(scored, { kind: "release", level: 1,
+      date: TODAY, by: "person" } as never,
+    { ...facts(e), carriesArabic: true });
+    expect(r.ok).toBe(false);
   });
   it("is neither released nor shown unscored", () => {
     for (const kind of ["release", "show"] as const) {

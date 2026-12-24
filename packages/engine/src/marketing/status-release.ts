@@ -161,9 +161,15 @@ function releaser(c: Ctx, m: Release): Out | null {
 /** A signer-less client document leaves draft only on a scored pass. */
 function unpassed(c: Ctx): Out | null {
   const judge = marketingDraftJudge(c.env.artifact, c.env.author);
-  return judge === null || marketingScoredPass(c.env) ? null
-    : no("rubric-scores", `${c.env.artifact} waits for a scored pass by `
+  if (judge === null) return null;
+  if (!marketingScoredPass(c.env)) {
+    return no("rubric-scores", `${c.env.artifact} waits for a scored pass by `
       + `${judge}.`);
+  }
+  const left = c.required.filter((r) => r !== c.env.author
+    && !c.env.reviews.some((v) => v.by === r && v.verdict === "agree"));
+  return left.length === 0 ? null : no("reviews-missing",
+    `${c.env.artifact} waits for a review by ${left.join(" and ")}.`);
 }
 
 function gate(c: Ctx, m: Release): Out | null {

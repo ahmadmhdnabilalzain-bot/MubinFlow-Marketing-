@@ -12,6 +12,7 @@ import {
 } from "../../src/marketing/common";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { recordOf } from "./outward-kit";
+import { judged } from "./marks";
 import { CLIENT, docOf, entries, facts, FULL, PERIOD, stepsOf, TODAY }
   from "./e4-kit";
 
@@ -122,7 +123,8 @@ describe("a report shown to the client is released by being shown", () => {
     "%s: its shower shows it once signed off", (id, producer) => {
       const e = entryOf(id as MarketingArtifactId)!;
       const have = e.signOff === null
-        ? { ...docOf(id!), passed: true } : signed(id!);
+        ? { ...docOf(id!), passed: true, reviewedBy: judged(id!, "")
+            .map((r) => r.by) } : signed(id!);
       const s = stepsOf([have]).filter((x) => x.artifact === id);
       expect(s).toEqual([{ kind: "show", artifact: id, version: 1,
         period: PERIOD, by: producer }]);
