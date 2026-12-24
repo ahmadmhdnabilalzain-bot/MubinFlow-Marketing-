@@ -12,11 +12,13 @@ import { documentMark, standing, trailOf }
 import { writeAtomic } from './atomic-write.mjs';
 import { reviewFile, systemText } from '../media-review.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
+import { filmWatchHeld, FilmWatchHeld } from './film-watch-hold.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { isFilmName } from './motion-crops.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
+import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
 import { currentScope, judgingHeld } from './judging-hold.mjs';
@@ -102,19 +104,26 @@ const taskOf = (order, step, version) => [
   `starting with "- ". Order: ${order.client}.`,
 ].join('\n');
 
+/** Writes a film's note if it has none; refused while the owner holds
+ * it (frames are never the other way). */
+async function noted(at, order, notesRoot, ctx) {
+  const note = readNote(hashOf(fs.readFileSync(at)), notesRoot);
+  if (note && noteProblems(note).length === 0) return;
+  const held = filmWatchHeld(ctx.deps.loop, ctx.deps.ledgerRoot);
+  if (held) throw new FilmWatchHeld(held);
+  await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
+    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+      service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
+}
+
 /** The made files as sent: [{ name, bytes }]. A film is never cut into
  * frames (4ox): its note is written here if it has none, and the ask
  * door shows the judge that note and the measured figures. */
-async function sentFiles(order, step, made, notesRoot, ctx) {
-  const describe = ctx.deps.describe ?? describeFilm;
+async function sentFiles(order, made, notesRoot, ctx) {
   const sent = [];
   for (const f of made.files) {
     const at = path.resolve(f);
-    if (isFilmName(at)) {
-      await describe(at, { root: notesRoot, usage: {
-        job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
-        service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
-    }
+    if (isFilmName(at)) await noted(at, order, notesRoot, ctx);
     sent.push({ name: path.basename(at), bytes: fs.readFileSync(at) });
   }
   return sent;
@@ -132,7 +141,7 @@ export async function reviewOf(order, step, made, file, ctx) {
     return { out, text: had, version };
   }
   const notesRoot = docsDir(file);
-  const files = await sentFiles(order, step, made, notesRoot, ctx);
+  const files = await sentFiles(order, made, notesRoot, ctx);
   const moving = made.files.some(isFilmName) ? `\n\n${MOVING}` : '';
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
@@ -175,7 +184,13 @@ export async function judgeStep({ file, step, flow, jobNumber, deps }) {
     const done = await sign(made);
     return done.ok ? { ok: true, composed: true } : done;
   }
-  const r = await reviewOf(order, step, made, file, { jobNumber, deps });
+  let r;
+  try {
+    r = await reviewOf(order, step, made, file, { jobNumber, deps });
+  } catch (e) {
+    if (e instanceof FilmWatchHeld) return wait(step, e.message);
+    throw e;
+  }
   if (!approvedFor(r.text, r.version)) {
     return afterChanges({ file, step, order, made, review: r.text, flow,
       jobNumber, deps, sign });
