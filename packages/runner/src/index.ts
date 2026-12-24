@@ -5,7 +5,7 @@ export { buildSystemPrompt, buildTaskMessage, asData } from "./prompt";
 export { PackAccess } from "./packs";
 export { sdkSession } from "./sdk-session";
 export {
-  doorSession, knowledgeSystem, knowledgeMessage,
+  doorSession, knowledgeSystem, knowledgeMessage, outsiderSession,
   type DoorSessionSpec,
 } from "./door-session";
 export type * from "./types";
@@ -43,6 +43,7 @@ export {
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export { runnerIntakeLooker } from "./intake-looker";
 export { INTAKE_WATCH_RULES, runnerIntakeWatch } from "./intake-watch";
 export { runnerPositioningResearch } from "./positioning-seat";
 export {

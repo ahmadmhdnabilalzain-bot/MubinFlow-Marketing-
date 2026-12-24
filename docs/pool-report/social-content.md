@@ -20,17 +20,17 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 908 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 918 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4551 sources, 25167 KB.
+4552 sources, 25173 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 256 KB |
-| craft | 1596 | 10261 KB |
+| craft | 1597 | 10266 KB |
 | taste | 77 | 230 KB |
 | studies | 2516 | 12573 KB |
 | review-bar | 279 | 1477 KB |
@@ -45,7 +45,7 @@ Ingest journal: 908 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1794 sources (10646 KB) are common to every service and copied into this one;
+1795 sources (10652 KB) are common to every service and copied into this one;
 2436 (12832 KB) are shared with some services; 321 (1701 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 432 KB | 110621 |
-| review | 276 KB | 70556 |
-| plan | 235 KB | 60270 |
-| study | 557 KB | 142467 |
-| all | 229 KB | 58656 |
+| make | 432 KB | 110622 |
+| review | 275 KB | 70523 |
+| plan | 235 KB | 60237 |
+| study | 556 KB | 142434 |
+| all | 229 KB | 58623 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 447316 | 111829 |
+| stable door prefix (cached) | 447262 | 111816 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

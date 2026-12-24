@@ -7,8 +7,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { sdkSession, type IntakeAgentsConfig }
-  from "@payroll/marketing-runner";
+import type { IntakeAgentsConfig } from "@payroll/marketing-runner";
 import {
   conversationPass, filedText, INTERVIEW_MODEL, interviewFingerprint,
   PRIVATE_DIR, readFiled, ROUND_DIR, ROUND_SIZE, SERVICES,
@@ -19,6 +18,7 @@ import {
 } from "./client";
 import { converse } from "./converse";
 import { judge } from "./judge";
+import { insiderSession, outsiders } from "./sessions";
 import { todaysInterview } from "./today";
 import { writeUp } from "./write-up";
 
@@ -38,9 +38,8 @@ const CLIENTS = path.join(OUT, "clients");
 mkdirSync(DIR, { recursive: true });
 mkdirSync(CLIENTS, { recursive: true });
 
-const session = sdkSession();
-const ask = modelAsk(session);
-const cfg: IntakeAgentsConfig = { root: ROOT, session,
+const ask = modelAsk(outsiders());
+const cfg: IntakeAgentsConfig = { root: ROOT, session: insiderSession(),
   model: INTERVIEW_MODEL,
   limits: { maxTurns: 14, maxSeconds: 420, maxCostMicros: 5_000_000 } };
 const save = (file: string, v: unknown) =>

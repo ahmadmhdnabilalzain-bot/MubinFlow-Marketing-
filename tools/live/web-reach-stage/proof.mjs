@@ -43,9 +43,9 @@ const PAGES = { 'stage-a': [pic('cloth-layer'), pic('depth-relight'),
   pic('blur-lens-effects', '{"effect":"bloom"}'),
   pic('distort-effects', '{"effect":"distort-swirl"}'),
   pic('distort-feedback')],
-'stage-b': [text('env-scene', '{"family":"coast","time":"dusk"}',
-  '<h2>Dubai coast</h2><p>A coast at dusk behind this text.</p>'),
-text('scene-events', EV, '<div class="vis"><h2>Appears on scroll</h2>'
+// no env-scene: a world drawn in code is refused
+'stage-b': [text('scene-events', EV,
+  '<div class="vis"><h2>Appears on scroll</h2>'
   + '<p>This block fades in as it enters the screen.</p></div>'),
 text('scene-variables', VARS, '<div class="knob"></div><input '
   + 'type="range" data-mf-set="glow" min="0" max="1" step="0.1" '

@@ -96,7 +96,7 @@
   ]},
   {"file":
    "quick-reference.md",
-   "hash":"2ebf7bcdea",
+   "hash":"0f1142afb8",
    "tags":[
    "video","files","page","headline","first","image","instagram",
    "judgment"
@@ -104,14 +104,14 @@
    [1,1,"Quick reference: the sizes that cover most work"],
    [8,2,"Re-read 2026-12-14"],
    [14,2,"Master exports"],
-   [27,2,"Choosing the output"],
-   [32,2,"Safe margins on 9:16"],
-   [39,2,"Copy that must not be cut"],
-   [53,2,"Weights and lengths"],
-   [68,2,"Display banners that cover most buys"],
-   [71,2,"Decision rules"],
-   [75,2,"Traps"],
-   [81,2,"Read log 2026-12-14"]
+   [28,2,"Choosing the output"],
+   [33,2,"Safe margins on 9:16"],
+   [40,2,"Copy that must not be cut"],
+   [54,2,"Weights and lengths"],
+   [69,2,"Display banners that cover most buys"],
+   [72,2,"Decision rules"],
+   [76,2,"Traps"],
+   [82,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "refresh-procedure.md",
@@ -558,7 +558,7 @@
   ]},
   {"file":
    "display-banners.md",
-   "hash":"9c5f002cd7",
+   "hash":"5c5e198696",
    "tags":[
    "sizes","html5","files","judgment","weights","account","display",
    "google"
@@ -566,13 +566,13 @@
    [1,1,"Display banners and HTML5"],
    [8,2,"Re-read 2026-12-14 [S14475]"],
    [16,2,"Image and GIF ads [S20]"],
-   [28,2,"HTML5 ads [S20]"],
-   [46,2,"Industry initial-load weights [S55]"],
-   [62,2,"Choosing between them"],
-   [72,2,"Weight budget [judgment]"],
-   [77,2,"Advanced methods"],
-   [89,2,"Traps"],
-   [95,2,"Read log 2026-12-14"]
+   [29,2,"HTML5 ads [S20]"],
+   [47,2,"Industry initial-load weights [S55]"],
+   [63,2,"Choosing between them"],
+   [73,2,"Weight budget [judgment]"],
+   [78,2,"Advanced methods"],
+   [90,2,"Traps"],
+   [96,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "dooh.md",
@@ -1077,7 +1077,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"674b3ba15d",
+   "hash":"1c34dcd877",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"

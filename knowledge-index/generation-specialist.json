@@ -1179,9 +1179,9 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"8d0100c9fb",
+   "hash":"063dc2a50d",
    "tags":[
-   "variants","arabic","anchor","accepted","ratio","assets","crop",
+   "variants","anchor","arabic","accepted","ratio","assets","crop",
    "first"
   ],"sections":[
    [1,1,"Playbook: variants, resizes and Arabic and English vers…"],
@@ -1197,9 +1197,10 @@
   ]},
   {"file":
    "blender-scene-then-render.md",
-   "hash":"795269b179",
+   "hash":"2b8224b552",
    "tags":[
-   "model","layers","picture","mask","camera","object","reference","view"
+   "model","layers","picture","mask","camera","object","reference",
+   "still"
   ],"sections":[
    [1,1,"Playbook: Blender builds the scene, the picture model r…"],
    [5,2,"Trigger"],

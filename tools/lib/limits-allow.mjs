@@ -124,6 +124,8 @@ export const ALLOW = [
     + 'passage of a researched page is carried into a prompt', [
     ['web-guide.mjs', 'MAX.text'],
   ]),
+  ...stays('the contract maximum of heroTreatment: over it the text goes '
+    + 'back to the writer, never cut', [['concept-expand.mjs', 'HERO_MAX']]),
   ...stays('the contract schema maximum for a concept\'s screens', [
     ['concept-expand.mjs', 'SCREENS_MAX'],
   ]),

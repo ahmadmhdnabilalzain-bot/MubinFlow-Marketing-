@@ -190,7 +190,8 @@ consent first; cut nothing until the answer.
 `film-editor/frameworks/picture-side-of-a-dub.md`
 
 ### D33 (selection) A visible mouth in a dubbed cut: what order of fixes?
-Hide the mouth, match key mouth shapes, then ask for a lip-sync pass.
+Hide the mouth, match key mouth shapes, then ask for the shot to be made
+again with the speech in it. No lip-sync tool moves a mouth on a clip.
 `film-editor/frameworks/picture-side-of-a-dub.md`
 
 ### D34 (selection) Who builds a custom logo reveal, and what comes back?

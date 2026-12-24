@@ -110,7 +110,7 @@ in Cycles. [judgment]
 
 Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
 15 s vertical reel, 1080 x 1920, 30 fps, first-person run through a
-neon arena with invented cyan and magenta emitters, three hits, a
+dark arena lit by invented cyan and magenta lamps, three hits, a
 final score board.
 - Shots (450 frames at playback): corridor run 4 s, firefight 5 s,
   slow-motion hit 2 s at 5x (render 300 frames for it), score board

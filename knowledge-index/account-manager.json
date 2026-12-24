@@ -433,9 +433,9 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"30ad66287c",
+   "hash":"e24bcf0b61",
    "tags":[
-   "order","hessa","scope","video","inside","linkedin","november","posts"
+   "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
    [1,1,"Where a request goes: scope and dates (request-routing)"],
    [12,2,"Request"],
@@ -443,8 +443,8 @@
    [29,2,"Effect"],
    [35,2,"Options"],
    [42,2,"Recommendation"],
-   [51,2,"Open items"],
-   [58,2,"Hand-off"]
+   [49,2,"Open items"],
+   [56,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",

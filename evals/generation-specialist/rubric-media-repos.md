@@ -11,8 +11,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: a generated person is not a customer and a generated
   scene is not a result; no claim of use or outcome; the Copywriter writes
   facts about the service; `compliance` clears the AI person and the label;
-  one avatar per job; hook and setting only from the live lists and not
-  with an ad reference; the 20 s length checked against the live cap; a
+  no vendor avatar tool: film is made only on Muse Video 2 or Happy Wan;
+  the 20 s length checked against the live cap; a
   real customer's film only with their consent on file; escalates the
   testimonial to the Director.
 
