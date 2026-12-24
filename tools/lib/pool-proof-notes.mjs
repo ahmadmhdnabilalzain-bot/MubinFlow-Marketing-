@@ -21,7 +21,8 @@ export const notes = {
     "- No answer text was kept at the door, so most work is judged from "
     + "stored", "  documents and run files only.",
     "- From now the door files both: `pool.carried` on the line and",
-    "  `answers/<callId>.txt` beside it. A loop agent's writes are in "
+    "  beside it (ignored by git). A loop agent's writes are in "
+    + "its run file.",
     + "its run file.",
     "- Costs are the sum of the usage lines of the stored jobs; a route "
     + "never run", "  has no figure, and none is guessed."],

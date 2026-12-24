@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { ANSWERS } from "./answer-keep.mjs";
 import { carriedOf } from "./door-carried.mjs";
 
 export function walk(dir, out = []) {
@@ -29,7 +30,7 @@ export function usageCalls(files, root) {
     for (const l of jsonLines(f)) {
       if (!l.delivered || !l.agent || l.outcome === "pending"
         || l.outcome === "error") continue;
-      const answer = path.join(path.dirname(f), "answers",
+      const answer = path.join(path.dirname(f), ANSWERS,
         `${l.callId}.txt`);
       calls.set(l.callId, { ...l, job: jobOf(f, root),
         answer: fs.existsSync(answer)
