@@ -101,7 +101,8 @@ File: `catalogue/canvas-and-3d-1.md`
 ### Q41
 What does the particle field cost on a phone and when does it fit?
 
-Expected answer: cap about 50 dots, skip the link lines, devicePixelRatio 1;
+Expected answer: not used in client work (code draws no pictures). The
+entry: cap about 50 dots, skip the link lines, devicePixelRatio 1;
 the demo uses 80 dots with links under 60 px. It suits quiet tech or data
 brands, not food or luxury. Under reduced motion draw one still frame.
 File: `catalogue/canvas-and-3d-1.md`
