@@ -1,0 +1,47 @@
+{
+ "topic": "line audit unit 22",
+ "note": [
+  "One clash met in the CRM email pack; no settled answer yet."
+ ],
+ "questions": [
+  {
+   "id": "email-to-ask-for-consent",
+   "question": [
+    "May a client's team send an email that only asks people with no",
+    "recorded consent to opt in (a re-permission series)?"
+   ],
+   "answer": [
+    "Open. Until answered, an agent should say the client's lawyer",
+    "confirms before such a mail; ask at checkout or on the form instead."
+   ],
+   "condition": [
+    "Advice only: the agency sends nothing (4uf). SMS is already",
+    "barred (compliance, sms-sender-ids-and-opt-out).",
+    "Also in the Klaviyo and Mailchimp framework file, line 54."
+   ],
+   "authority": "none yet",
+   "date": "2026-12-24",
+   "needsOwner": true,
+   "places": [
+    {
+     "file": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
+     "line": 30,
+     "says": "run a re-permission series: 2 messages, only clickers stay",
+     "becomes": "open"
+    },
+    {
+     "file": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+     "line": 43,
+     "says": "T1 re-permission, 2 emails to 1,900 with no consent",
+     "becomes": "open"
+    },
+    {
+     "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
+     "line": 36,
+     "says": "a send once to ask is a marketing message; ask at checkout",
+     "becomes": "open"
+    }
+   ]
+  }
+ ]
+}

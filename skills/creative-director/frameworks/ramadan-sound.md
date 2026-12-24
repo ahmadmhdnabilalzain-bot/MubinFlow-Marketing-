@@ -79,8 +79,8 @@ over. For the 60 s worked table:
   room tone to the last frame.
 
 A silence is a cut in sound: plan its in and out frames like a shot's.
-Check the mix on phone speakers and cinema-style monitoring; a
-silence that vanishes on a phone needs the room tone raised.
+Our agents measure the mix by code and hear it with the listening tool; a
+silence lost under a phone-like copy of the mix needs the room tone raised.
 
 ## Worked mini-example
 

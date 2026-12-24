@@ -175,8 +175,8 @@ recorded. No new catalogued artifact.
 - Five routes. Detect: the client picks the safest.
 - Defending by seniority. Detect: "in my experience" appears in your
   reply.
-- Pricing silently including production. Detect: the margin is
-  invisible to the client.
+- A price or production cost slipping into a proposal. Detect: any
+  figure of ours (4qq, 4qy).
 
 ## Effort
 
@@ -216,5 +216,5 @@ and what it costs") is untouched.
 ## More traps
 
 - Defending an idea by authority.
-- A pitch with no cost.
+- A pitch that never shows the cost of the wrong idea.
 - Showing five routes.

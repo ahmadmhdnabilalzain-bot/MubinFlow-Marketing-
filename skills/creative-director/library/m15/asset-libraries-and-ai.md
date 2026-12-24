@@ -25,8 +25,8 @@ Rule: no asset enters a job without a five-field record.
    frame, whatever the source says.
 4. For a generated asset, record the tool, version, prompt and edits
    ([smart assets](../../frameworks/ai-asset-direction.md)). No image
-   model draws a logo, letters or Arabic (4r, 4qg); the renderer lays
-   them.
+   model draws letters or Arabic (4r, 4qg); a logo's symbol is generated
+   without letters (5be) and the renderer lays the letters.
 5. Boards: a board is a working note. Five references and two
    anti-references with source and date
    ([references](../../frameworks/reference-analysis.md)); nothing from
