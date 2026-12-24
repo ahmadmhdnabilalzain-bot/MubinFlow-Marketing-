@@ -7785,16 +7785,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: Volumes mount at /runpod-volume in workers; 0.07 USD per GB per
   month under 1 TB; data kept when workers scale to zero
-## S39655
-- title: Z-Image-Turbo model card
-- publisher: Tongyi-MAI on Hugging Face
-- url: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: apache-2.0 licence, not gated; diffusers ZImagePipeline; 9 steps
-  (8 forwards), guidance 0, bf16; fits 16 GB VRAM; photoreal and bilingual
-  text strengths
 ## S39656
 - title: Blender 5.3.1 Linux x64 release and checksum
 - publisher: Blender Foundation
@@ -7804,15 +7794,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: Archive blender-5.3.1-linux-x64.tar.xz (405,880,728 bytes) and its
   SHA-256
-## S39657
-- title: diffusers 0.43.0 on PyPI
-- publisher: Python Package Index
-- url: https://pypi.org/project/diffusers/0.43.0/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Release 0.43.0 exists; the minimum version the studio worker
-  installs
 ## S39340
 - title: Observed live: apple.com/siri hero device images
 - publisher: Apple (observed, not copied)

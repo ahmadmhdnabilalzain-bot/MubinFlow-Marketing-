@@ -2,9 +2,11 @@
 
 Kinds of job that reach the worker:
 
-  image      {kind, prompt, width, height, seed, steps}
   blender    {kind, script, args, files, put_urls, collect}
   site-film  {kind, site_b64 | url, width, height, seconds, frames}
+
+No job makes a picture (LEDGER 4zm): pictures come only from the three
+picture models, never from a model installed on the volume.
 
 `validate` returns a clean copy or raises JobError with one sentence.
 """
@@ -15,19 +17,12 @@ import re
 import socket
 import urllib.parse
 
-MODEL = "Tongyi-MAI/Z-Image-Turbo"
-# The Hugging Face snapshot the weights are pinned to (setup.sh too).
-REVISION = "f332072aa78be7aecdf3ee76d5c247082da564a6"
-LICENCE = "apache-2.0"
-SIZE_MIN, SIZE_MAX, STEPS_MAX = 256, 2048, 20
-DEFAULT_SIZE, DEFAULT_STEPS = 1024, 9
-MAX_PROMPT, MAX_ARGS, MAX_ARG = 4000, 64, 500
+MAX_ARGS, MAX_ARG = 64, 500
 MAX_FILES, MAX_FILE, MAX_TOTAL = 8, 2_000_000, 6_000_000
 SCRIPT_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_./-]*\.py$")
 NAME_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}$")
 DIR_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_-]{0,39}$")
 URL_RE = re.compile(r"^https://[^\s]{1,2000}$")
-IMAGE_KEYS = {"kind", "prompt", "width", "height", "seed", "steps"}
 BLENDER_KEYS = {"kind", "script", "args", "files", "put_urls", "collect"}
 FILM_KEYS = {"kind", "site_b64", "url", "width", "height", "seconds",
              "frames"}
@@ -50,30 +45,10 @@ def _int(raw, name, lo, hi, default=None):
     return v
 
 
-def round16(n):
-    """Nearest multiple of 16 inside the model's size range."""
-    return max(SIZE_MIN, min(SIZE_MAX, (n + 8) // 16 * 16))
-
-
 def _unknown(raw, allowed):
     extra = sorted(set(raw) - allowed)
     if extra:
         raise JobError(f"unknown field: {extra[0]}")
-
-
-def validate_image(raw):
-    _unknown(raw, IMAGE_KEYS)
-    prompt = raw.get("prompt")
-    if not isinstance(prompt, str) or not prompt.strip():
-        raise JobError("prompt must be a non-empty string")
-    if len(prompt) > MAX_PROMPT:
-        raise JobError(f"prompt is over {MAX_PROMPT} characters")
-    w = _int(raw, "width", SIZE_MIN, SIZE_MAX, DEFAULT_SIZE)
-    h = _int(raw, "height", SIZE_MIN, SIZE_MAX, DEFAULT_SIZE)
-    return {"kind": "image", "prompt": prompt.strip(),
-            "width": round16(w), "height": round16(h),
-            "seed": _int(raw, "seed", 0, 2**32 - 1, 0),
-            "steps": _int(raw, "steps", 1, STEPS_MAX, DEFAULT_STEPS)}
 
 
 def _script(raw):
@@ -225,8 +200,6 @@ def validate(raw, resolve=socket.getaddrinfo):
     if not isinstance(raw, dict):
         raise JobError("the job input must be an object")
     kind = raw.get("kind")
-    if kind == "image":
-        return validate_image(raw)
     if kind == "blender":
         return validate_blender(raw)
     if kind == "site-film":
@@ -234,4 +207,4 @@ def validate(raw, resolve=socket.getaddrinfo):
     if kind == "setup":
         _unknown(raw, {"kind"})
         return {"kind": "setup"}
-    raise JobError("kind must be image, blender, site-film or setup")
+    raise JobError("kind must be blender, site-film or setup")

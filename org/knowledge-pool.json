@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15670115
+   "bytes": 15669369
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -46083,9 +46083,9 @@
       "gpu-studio.md": [
        "GPU studio: generated photography and Blender r...",
        "Verified: 2026-12-15",
-       "cfede2c1b4ada4f4",
+       "d72b2ebdf538da1f",
        "studies",
-       7383
+       7261
       ],
       "index.md": [
        "Craft: layout, type and motion recipes",
@@ -47640,9 +47640,9 @@
     "sources.md": [
      "Sources",
      "Pages opened and read on the retrieval date; n....",
-     "3f1f6c7fe4cd1339",
+     "c2a448e489692983",
      "studies",
-     325513
+     324889
     ],
     "templates": {
      "assessment-website.md": [

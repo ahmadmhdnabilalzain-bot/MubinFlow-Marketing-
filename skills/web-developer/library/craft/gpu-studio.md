@@ -9,8 +9,8 @@ to Nano Banana 3, as [Art ordering](art-ordering.md) says.
 When you need a real photograph-grade picture or a real 3D render for
 a page, read "Choose the tool", then the section of the tool you
 chose. You never see a key, an endpoint or a GPU: you ask for assets
-and shots with your own tools, and the host runs them on our GPU
-worker.
+and shots with your own tools. Pictures come from the three picture
+models; only Blender shots run on our GPU worker.
 
 ## Technique
 
@@ -43,8 +43,8 @@ something to fill it.
 
 The real path, step by step:
 
-1. The operator has configured the GPU studio for this platform. If it
-   is not configured, `media_make` for a site picture is refused in
+1. The operator has connected the picture models for this platform. If
+   they are not connected, `media_make` for a site picture is refused in
    words and nothing is spent: say so in your report and ask for the
    picture to be supplied, never draw a stand-in.
 2. A signed generation plan exists for your piece. The generation
@@ -117,14 +117,12 @@ recipes say.
   and attempt limits are the host's: when a call is refused for money,
   stop and report it; do not split a picture into smaller asks to get
   round the limit.
-- A picture costs the seconds the worker ran, at a per-second GPU
-  rate. Cold start is billed too and a model download during cold
-  start is billed [S39652]. So: plan all pictures of a page in one
-  pass, make them back to back, and do not leave a half-finished
-  plan open overnight.
+- A Blender render costs the seconds the worker ran, at a per-second
+  GPU rate, and cold start is billed too [S39652]. So: plan all renders
+  of a page in one pass and run them back to back.
 - The GPU rate used for the estimate is the page's figure for the
   24 GB class [S39653]; it is a list price, not a quote.
-- The weights and Blender live on a network volume, which costs about
+- Blender lives on a network volume, which costs about
   0.07 USD per GB per month while it exists [S39654]. That is the
   owner's decision; you never create or delete one.
 
@@ -158,5 +156,4 @@ smaller file to the phone and keep the wide one for desktop.
 
 [S39650] Runpod send requests. [S39651] Runpod handler payload limits.
 [S39652] Runpod Serverless pricing. [S39653] Runpod pricing page.
-[S39654] Runpod network volumes. [S39655] Z-Image-Turbo model card.
-[S39656] Blender 5.3.1 release. [S39657] diffusers 0.43.0.
+[S39654] Runpod network volumes. [S39656] Blender 5.3.1 release.
