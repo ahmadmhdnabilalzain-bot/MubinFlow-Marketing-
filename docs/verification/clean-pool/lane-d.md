@@ -29,7 +29,7 @@ Mends re-read at ef9def6a8.
 
 | Case | Measured | Case says |
 |------------------|------------------------------|--------------|
-| bbf | headline 60, body 23 | 45, 15 to 16 |
+| bbf | headline 45, body 23 | 45, 15 to 16 |
 | springs | big word 98 of 1000 wide; 3/5 | the same |
 | umami-land | title 2.6%, body 1.9% high | 2%, 1.3% |
 | explore-primland | headline 58, buttons 12 to 14 | labels 9 to 10 |
