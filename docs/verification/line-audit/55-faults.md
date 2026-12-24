@@ -445,3 +445,14 @@ One line a fault: file, line after mending, said, now, why.
   line 7. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+
+## Sweep 9
+
+- evals/ppc-specialist/questions-t3-a.md Q12: said: a named person replies;
+  the agency never answers DMs; now: a named person calls the lead inside 5
+  minutes; why: the ads service does answer comments and DMs.
+- evals/ppc-specialist/questions-t3-b.md Q31: said: bid at least 20% if
+  under-spending; now: at most 15%; why: a bid moves at most 15% per learning
+  period.
+- evals/ppc-specialist/rubric-cu.md CU1-2: said: limit set to cap plus 10%;
+  now: limit is the cap itself, no margin; why: a cap is not exceeded.

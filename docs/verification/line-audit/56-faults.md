@@ -147,3 +147,12 @@
   search and ad-library routes"; now: "public pages and search; ScrapeCreators
   is held"; why: the exam answer taught a route that is on hold and the pack
   forbids.
+
+## Sweep 9
+
+- evals/social-media-manager/d31-questions-2.md D31-Q46: said: first-hour
+  reply test on any account; now: only where the client replies itself; why:
+  the ads service answers as comments arrive.
+- evals/taste/questions.md Q35: said: lip-sync as its own step; now: speech
+  made in the shot, or voice off screen; why: no lip-sync tool moves a mouth
+  on a finished clip.
