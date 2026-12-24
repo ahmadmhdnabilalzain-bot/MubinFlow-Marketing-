@@ -1788,17 +1788,20 @@
   },
   {
    "path": "clean-pool/websites/MAP.md",
-   "sha256": "a571fe125c32dba98768bbc01d8c5fa25eb2d179cc5c9b06a44eb13687fe9291",
+   "sha256": "2bababf4141e0fc3354916e98ca7463ddfaf612e5f79087f0048095ddfcf074a",
    "writer": [
-    "session_013JoX2frjvC9Vsj5nDnysax",
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
+    "session_013JoX2exNjLwqZJhxYgDZXN"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
    "outSha": ""
   },
   {
@@ -1938,6 +1941,312 @@
    "spent": [],
    "date": "2026-12-24",
    "runSha": "7686a707fd6cdaecf720a1d35e4b506fb1c0843dd08a5faf1bd0567cdd2236db",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/backups.md",
+   "sha256": "2fd75259a4bc74c8a80a60c6ef8072c51cbef53f408ea197bf416ebf0e20d295",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/checking.md",
+   "sha256": "8f8bb817608c64890ce8432c7cd64d8a1ac3a8ff6790c87085e74872b02a33a3",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/cookies.md",
+   "sha256": "067ef0cbb92a9984f32715544af947a581e2c155963186fe8f6dd86bfec391ba",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/dependencies.md",
+   "sha256": "ea49681489ad2daec4f70b8cf067083d152e2b83522fde064665f6e1bfce9b48",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/domain-mail.md",
+   "sha256": "f779bfd70adf3a61390958ff90daad136c60367d084366f3b07efaeef9d6f733",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/errors.md",
+   "sha256": "a257a69eb747cb952a598a41d557635c3b7c53c4615b7cacad96fdbc95259cf2",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/forms-code.md",
+   "sha256": "f451f5c39a72dcec6e3a0d435fb952fc244cb813105fc114c38d8a903646b6c3",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/forms.md",
+   "sha256": "ce96575b4bf4dae117229a18a5373b8fb14cf89a63680f38292fa3d8e9802c3d",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/headers.md",
+   "sha256": "0c28b376bda2610c065443d2b59119f42a94948be6e62bfd07a4338875d24366",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/hosts.md",
+   "sha256": "7ac462e3d6e938a1a16bac76395d79d7574a83669cf69b664a93d167abd5aba9",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/index.md",
+   "sha256": "d7c8c3842492071980200ab9642ec13e879e06f46b3d7a351aac29004879f056",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/keys.md",
+   "sha256": "2b31845b2327bd8a015361c3915a56b1a2dfd202de4ae768980808124ca6cf2d",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/payments.md",
+   "sha256": "bf959a633bd2df2cb9d7c56620a3993955a08193c35974b4ef56d3fbe436e1dd",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/personal-data.md",
+   "sha256": "90c2de57b93ed0473d25299c77fc72b22bfba09d7a2fb91e49d3be433dc25f9a",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/sign-in.md",
+   "sha256": "c70efc1536cd3e3169a1dabf8f3678b6528d2cecf5601b7be6cdcb6d09ce7fd7",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/third-party.md",
+   "sha256": "8c79a3eef0918fb327b0de1b3d46a8eb3d15a8d3f87cc6e209a59588466b6461",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/security/uploads.md",
+   "sha256": "2334716b64f809310e58928bd9eec6c1f5487681c86c40b31dc1eda61f767113",
+   "writer": [
+    "session_013JoX2exNjLwqZJhxYgDZXN"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/secure-tried.md",
+    "commit": "fe77aa429607747e28c86e312c2c5924d9c6e095",
+    "session": "session_013JoX2exNjLwqZJhxYgDZXN"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "cac6888ca9795ec9e46ab108085e4f5307a0d5c6205bfa3674cfcbbb9e2d4f4f",
    "outSha": ""
   },
   {
