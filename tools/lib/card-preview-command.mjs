@@ -19,7 +19,8 @@ import { estimate, readPrices } from './preview-cost.mjs';
 import { withUsage } from './usage.mjs';
 
 // what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['judge:picture-product', 'judge:web-concept',
+const ACTIONS = ['website-guide', 'judge:picture-product',
+  'judge:web-concept',
   'judge:page-layout', 'judge:logo-mark'];
 
 const ROOT = new URL('../../', import.meta.url);
@@ -29,7 +30,7 @@ const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const readerModel = () => json(new URL('org/runtime.json', ROOT))
-  .models['marketing-strategist'];
+  .models['generation-specialist'];
 
 /** The shown cards of the filed record, their slots filled; with the
  * job's usage `lines`, each with its plan call (or why it has none). */
@@ -40,7 +41,8 @@ export function shownCards(file, lines) {
   }
   return rec.shown.map((id) => {
     const kept = rec.kept.find((k) => k.id === id);
-    return { ...kept.filled, ...(lines ? planOf(kept, rec, lines) : {}) };
+    return { ...kept.filled, note: kept.scores?.why,
+      ...(lines ? planOf(kept, rec, lines) : {}) };
   });
 }
 

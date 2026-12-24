@@ -17,7 +17,9 @@ export const GUIDES = [
   'docs/benchmarks/makers/picture-nano-banana-3-road.md',
   'skills/generation-specialist/frameworks/makers-picture-nano-banana.md',
   'skills/media-generation/still-requests.md',
-  'skills/website-guide/minimum-bar.md'];
+  'skills/website-guide/minimum-bar.md',
+  'skills/website-guide/owner-guide.md',
+  'skills/website-guide/owner-guide-2.md'];
 export const WRITER_SEAT = 'generation-specialist';
 export const writerModel = () => JSON.parse(fs.readFileSync(new URL(
   'org/runtime.json', ROOT), 'utf8')).models[WRITER_SEAT];
@@ -49,20 +51,30 @@ const SHAPE = '{"prompt":"...","crops":[{"screen":"<id>","box":[x,y,w,h],'
   + 'height; code cuts it from the real file and sends it as the '
   + 'reference. "followed": at least three lines of the guides.';
 
+const PRODUCT_SCREEN = /^projects-/;
+/** What one screen reference is for. */
+const screenJob = (id) => (PRODUCT_SCREEN.test(id)
+  ? `the real MubinFlow - Projects screen (${id}), cropped; it stands `
+    + 'where the card puts Projects, beside or in place of the drawing'
+  : `the crop of the real screen ${id}, shown as supplied, standing where `
+    + 'the card puts its product');
+
 /** What the picture must carry: the exact lettering and references. */
 export function briefOf(card, facts, screenIds) {
   return { lettering: [card.headline, card.lead, ...facts.products,
     ...list(facts.marks), ...facts.actions],
   refs: ['the official wordmark, placed exactly as supplied, flat',
-    ...screenIds.map((id) => `the crop of the real screen ${id}, shown as `
-      + 'supplied')], screenIds };
+    ...screenIds.map(screenJob)], screenIds };
 }
 
 const facts2text = (card, b) => `## The card\n${['idea', 'firstScreen',
   'headline', 'lead', 'look', 'motion'].map((f) => `${f}: ${card[f] ?? ''}`)
   .join('\n')}\n\n## Lettering, exactly, each once, quoted in the prompt\n${
   b.lettering.map((l) => `"${l}"`).join('\n')}\n\n## References, in order\n${
-  b.refs.map((r, i) => `Reference ${i + 1}: ${r}`).join('\n')}`;
+  b.refs.map((r, i) => `Reference ${i + 1}: ${r}`).join('\n')}${card.note
+    ? `\n\n## The ranking's note on this card\n${card.note}\nAnswer in the `
+    + 'picture whatever in it is about the picture; the idea, headline and '
+    + 'lead stay.' : ''}`;
 
 const guides = () => guideText().map((g) => `## Guide ${g.file}\n${g.text}`)
   .join('\n\n');

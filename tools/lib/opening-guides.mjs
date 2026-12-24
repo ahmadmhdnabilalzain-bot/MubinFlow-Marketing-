@@ -16,7 +16,9 @@ const onSite = (step) => SITE_STEP.test(baseOf(step ?? '') ?? '')
   && !/^website-motion/.test(step);
 
 const short = (need, guides) => {
-  const has = new Set((guides?.opened ?? []).map((o) => o.file));
+  // a craft row names its files as sections
+  const has = new Set((guides?.opened ?? []).flatMap((o) => [o.file,
+    ...(o.sections ?? [])]));
   return need.filter((f) => !has.has(f));
 };
 

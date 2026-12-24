@@ -106,6 +106,17 @@ export function markNameOf(card) {
 const ownMarks = (order) => [order?.brand?.logo?.file].flat()
   .some((f) => String(f ?? '').includes('mubinflow-wordmark'));
 
+// Our own site is a family: each product shows a real screen of its own,
+// the card's where it names one, else this one.
+const FAMILY = [['broker-home', /^(broker|client|company)-/],
+  ['marketing-approvals', /^marketing-/],
+  ['projects-project-home', /^projects-/]];
+
+/** The card's ids and, for a product with none, its screen if on file. */
+const withFamily = (ids, order, opts) => [...ids, ...FAMILY.filter(([id,
+  of]) => !ids.some((x) => of.test(x)) && screenFile(id, order, opts))
+  .map(([id]) => id)];
+
 /** The references and why the card has none of them. */
 export function cardRefs(card, order, opts = {}) {
   const reasons = [];
@@ -116,7 +127,9 @@ export function cardRefs(card, order, opts = {}) {
   // an order with no screens on file is never asked for one
   const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
     opts));
-  const ids = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  const ids = ownMarks(order) && named.length > 0
+    ? withFamily(named, order, opts) : named;
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }

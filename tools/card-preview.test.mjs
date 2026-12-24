@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { cardFacts, markNameOf, screenIdsOf } from
+import { cardFacts, markNameOf, screenIdsOf, cardRefs } from
   './lib/card-preview.mjs';
 import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
   writeTask, writerModel } from './lib/card-prompt-write.mjs';
@@ -208,4 +208,18 @@ test('Projects has its own button to the contact form; no drawing is '
   const t = writeTask(card, briefOf(card, f, ['client-home']));
   assert.match(t, /"Book a walkthrough"/);
   assert.match(t, /Drawings are fine lines without text/);
+});
+
+test('our own site shows a real screen of every product', () => {
+  const order = ownOrder();
+  const opts = { 'screens-dir':
+    'docs/briefs/site-v3-client/screens/projects' };
+  const got = (first) => cardRefs({ ...card, firstScreen: first }, order,
+    opts).screens.map((s) => s.id);
+  assert.deepEqual(got('the real broker home beside a plan'),
+    ['broker-home', 'marketing-approvals', 'projects-project-home']);
+  assert.deepEqual(got('the real marketing dashboard and broker home'),
+    ['broker-home', 'marketing-dashboard', 'projects-project-home']);
+  assert.deepEqual(got('a phone with the real client claims screen'),
+    ['client-claims', 'marketing-approvals', 'projects-project-home']);
 });
