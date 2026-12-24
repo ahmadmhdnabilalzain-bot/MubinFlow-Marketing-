@@ -7437,7 +7437,7 @@
       "id": "blender",
       "path": "skills/blender",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8048,7 +8048,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 3,
         "frameworks": 42,
@@ -8443,7 +8443,7 @@
       "id": "video-production",
       "path": "skills/video-production",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

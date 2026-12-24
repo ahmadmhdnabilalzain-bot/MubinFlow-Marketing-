@@ -31,7 +31,7 @@ only, no film, no other model. All its reviews are open (5bl). Nothing
 goes live before his yes; he sees the opening first (5ad). Claude is
 Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ci)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cj)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -57,8 +57,7 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   `app-look.md` and `app-look-2.md` (5cg, 5ch).
 
 - Screenshots of our apps are always English, on Arabic pages too (5ci).
-  Still open: whether the Insurance Brokers app itself comes in Arabic;
-  its page states no language until he says.
+  All three apps work in English and Arabic; English leads (5cj).
 
 NEXT FOR HIM: he tries the opening on a laptop and a
 phone. To ask with the prices: what a social piece costs after its free
@@ -222,7 +221,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cj. A push of notes alone carries [skip ci].
+- Next ledger number: 5ck. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
