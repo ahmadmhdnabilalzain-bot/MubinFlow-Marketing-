@@ -97,6 +97,8 @@ permit number, and the QR code where issued, are on file
   consent banner, so Google tags follow each visitor's choice; the
   banner and wording are the client's and the
   [measurement pack](../../measurement/SKILL.md).
+  Use basic mode (no tag loads before a yes) until the client's lawyer
+  accepts cookieless pings in writing.
 - Hash on the client's side where the tag can; never send health data
   from a clinic form.
 - Trap: a lead export with no GCLID; nothing can be matched.

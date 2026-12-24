@@ -118,7 +118,8 @@ until the permit number, and the QR code where issued, are on file
 - Use the Search playbook's set-up: primary and secondary actions
   [S4273], enhanced conversions [S4259], GCLID in every offline upload
   and the Data Manager route [S4261], consent mode where the site has a
-  consent banner [S4275].
+  consent banner [S4275], basic mode until the client's lawyer
+  accepts cookieless pings in writing.
 - Conversion value rules weight leads by emirate or form [S4268].
 - Trap: a Target ROAS before values are trusted.
 
