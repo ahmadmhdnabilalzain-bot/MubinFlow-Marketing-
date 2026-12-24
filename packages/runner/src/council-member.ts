@@ -23,6 +23,8 @@ import ceilings from
   "../../../org/council-claude-limits.json" with { type: "json" };
 import { CACHE_ENV, claudeUnits, runUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, pinned, takenFrom }
+  from "../../../tools/lib/claude-pair.mjs";
 import { cleanEnv } from "./env";
 import { serviceIds } from "./pack-scope";
 import { createRunner } from "./runner";
@@ -149,6 +151,7 @@ export function split(prompt: string): { data: string; todo: string } {
 
 async function plain(c: MarketingClaudeMemberConfig,
   a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer> {
+  pinned(c.model);
   const home = mkdtempSync(path.join(tmpdir(), "council-home-"));
   let text = "";
   let cost = 0;
@@ -164,11 +167,12 @@ async function plain(c: MarketingClaudeMemberConfig,
       settings: { disableBundledSkills: true },
       abortController: ctl,
       env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
-        ...CACHE_ENV }),
+        ...CACHE_ENV, ...PIN_ENV }),
       ...(c.exe ? { pathToClaudeCodeExecutable: c.exe } : {}) } });
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
+        takenFrom(c.model, Object.keys(x["modelUsage"] ?? {}));
         text = String(x["result"] ?? "");
         cost = Number(x["total_cost_usd"] ?? 0);
         units = claudeUnits(x["usage"]);

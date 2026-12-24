@@ -1002,20 +1002,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5au",
-  "grade": "partial",
-  "unit": "w-film-audit",
-  "plan": [
-   "An audit of each shot, refused when a shot or an aspect is missing or",
-   "its times disagree with the cuts measured by code."
-  ],
-  "files": [
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5ax",
   "grade": "partial",
   "unit": "w-film-standard",
@@ -1378,6 +1364,34 @@
   ],
   "files": [
    "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ca",
+  "grade": "partial",
+  "unit": "w-review-today",
+  "plan": [
+   "Every price 0 in the one price file; a live order stops before",
+   "payment, a practice order runs through; no figure is shown."
+  ],
+  "files": [
+   "org/prices.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cb",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "Every panel of an entered opening leads to a full product page;",
+   "a build whose opening ends elsewhere is refused by a test."
+  ],
+  "files": [
+   "tools/lib/site-build/pages/opening.mjs"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

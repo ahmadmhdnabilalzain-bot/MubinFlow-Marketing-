@@ -1805,8 +1805,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4uk: Open the social content order with a form: platform tick-boxes with logos
   and handles, preset goals, then a package. Keep the order: form,
   public-profile study with a rotating loading screen, briefing, prices last,
-  payment, account connection. Show prices last: AED 5,000 and 8,000 a month,
-  the same for any number of platforms. (Replaced in part by 4wn.)
+  payment, account connection. Show prices last, once set, the same for any
+  number of platforms. (Replaced in part by 4wn, 5ca.)
 - 4ul: the social package schedules and publishes through the connected accounts
   (one-click connect buttons, the owner's choice if smooth); after the form, the
   question round is an open model-led conversation like a real agency briefing,
@@ -1931,10 +1931,9 @@ replaced is left out. The full entry is in LEDGER.md
   sub-session may run Fable, for this deep review only; it is an exception to
   4ge, which holds for every other sub-session. Its findings stay out of pushed
   files (the repository is public).
-- 4vf: the social media content order's two packages carry their prices (package
-  1 AED 5,000 a month, package 2 AED 8,000 a month, as 4uk), shown last on the
-  order page. This is the only lift of 4ro: every other price stays held until
-  each service's real cost per order is measured and reported.
+- 4vf: Show the social packages' prices last on the order page, once the owner
+  has set them. Every price waits until each service's real cost per order is
+  measured and reported. (Replaced in part by 5ca.)
 - 4vg: nothing is applied for with any platform yet; the lead first reports,
   from each platform's current public docs, what access the ads and Search
   Console connections need, whether an intermediary (Zernio) or the client's own
@@ -2082,10 +2081,10 @@ replaced is left out. The full entry is in LEDGER.md
   client's profile with caption, hashtags, date and time. Make the month plan,
   statics and carousels within 24 hours of payment; the 48-hour review starts
   when they are shown. (Replaced in part by 4xa, 4xb, 5ba.)
-- 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
-  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
-  choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
-  client does not choose. Counted per month. Unit W-SOCIAL-CALENDAR.
+- 4wn: Package 1 is 16 pieces a month, mix unchanged; package 2 is 30: 6 static,
+  8 carousels, 16 videos. The client chooses how package 2's 16 videos split
+  between motion and cinematic reels; 8 and 8 when they do not choose. (Replaced
+  in part by 5ca.)
 - 4wo: launch on the current set-up (one app server, the RunPod pod with about
   60 GB); size for one to two new clients a day; capacity is raised (more
   servers, higher vendor limits) only after the first two or three clients, on
@@ -2741,3 +2740,14 @@ replaced is left out. The full entry is in LEDGER.md
   and the agent speaks again within 3 minutes; a client who writes meanwhile is
   answered at once; no chat is ever reset, lost or started again by itself;
   every chat is kept in the client's profile and the agent knows it.
+- 5ca: every selling price is 0, meaning not set yet, until the builds are
+  finished and the owner has the real costs and names the prices (this replaces
+  the figures of 4uk, 4vf and 4wn; what the packages hold stays). While a price
+  is 0 no client is charged or served for nothing, and no page, message or agent
+  states a figure, a zero or "free": the client is told the price is shown
+  before paying.
+- 5cb: an opening that is entered ends on that product's own full page, at its
+  own address, where a stranger learns what the product is, who it is for, what
+  it does and what to do next; it never ends on a bare screen or a short
+  summary. This holds for every client's website, with every page or product an
+  opening leads to.

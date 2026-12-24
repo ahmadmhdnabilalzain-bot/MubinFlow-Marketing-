@@ -81,7 +81,7 @@ const say = (s = '') => { lines.push(s); console.log(s); };
 
 const { sdkSession, doorSession, runnerSocialAgents } = await import(
   '../packages/runner/src/index.ts');
-const model = 'sonnet';
+const model = 'claude-sonnet-5-6';
 const real = runnerSocialAgents({ root: repo, model,
   session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
@@ -115,7 +115,7 @@ const shut = (ports) => ({ ...ports, ...Object.fromEntries(['picture',
     throw new Error('paid door: parts picture');
   } } });
 const portsFor = (job, dir) => genFilmPorts({ job,
-  jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'direct', python,
+  jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'loop', python,
   faceModel, capUsd: 12, brief: { business: brief.business, order: O } });
 const records = memoryRecords();
 const wiring = await socialOrderWiring({ records, model, agents,

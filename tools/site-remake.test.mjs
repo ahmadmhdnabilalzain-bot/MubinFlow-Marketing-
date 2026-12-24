@@ -19,7 +19,7 @@ import { beforeProjects } from './lib/before-projects.mjs';
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 // the V2 brief and its plan are of the two-product order
 const order = () => beforeProjects(
-  read('jobs/mubinflow-ae-site/order.json'));
+  read('jobs/fixtures-own-site/order.json'));
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
 const changed = (body) => codeChanged('website-brief', factsOf(order()),

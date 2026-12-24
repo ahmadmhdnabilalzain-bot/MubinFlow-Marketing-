@@ -17,6 +17,9 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
     // these tests are about the flow after the gate; the gate's own
     // tests use the real check (social-genfilm-prepared.test.mjs)
     prepared: () => [],
+    // a stand-in for the watch of the finished film (not a logged call)
+    compareBar: async (_file, aspects) => ({ aspects: Object.fromEntries(
+      aspects.map((a) => [a.id, { pass: true, seen: 'stand-in' }])) }),
     // the order's cap and what it has spent (not a logged call)
     budget: async () => ({ capUsd: cap, spentUsd: spent }),
     // a free read and the seat's pick (not a logged call)

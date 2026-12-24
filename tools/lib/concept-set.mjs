@@ -14,7 +14,7 @@ export const cardPickOf = (order) => order?.ownerPick?.card;
 
 /** The app's picks that still count: not those of a round set aside
  * for new concepts (`pastPicks`). */
-const livePicks = (order) => list(order?.picks).filter((p) => !list(
+export const livePicks = (order) => list(order?.picks).filter((p) => !list(
   order.pastPicks).some((o) => o.card?.id === p.pick && o.at === p.at));
 
 /** The one reader of the pick. A card order stores it as the card pick
@@ -43,9 +43,10 @@ function asPick(order) {
 }
 
 /** The order with its card pick on file as `picks`; as it was when it
- * has no card or a pick is already there. */
+ * has no card or a pick that still counts is there. A set-aside round's
+ * pick is replaced (it stays in `pastPicks` and `shown`). */
 export function withCardPick(order) {
-  if (!cardPickOf(order) || list(order.picks).length > 0) return order;
+  if (!cardPickOf(order) || livePicks(order).length > 0) return order;
   const p = asPick(order);
   return keepShown({ ...order, picks: [p] }, PICTURES, p.order, p.pick,
     p.at);

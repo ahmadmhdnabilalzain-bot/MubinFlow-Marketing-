@@ -102,7 +102,10 @@ export type MarketingToolOptions = {
   | { ok: false; code: string; message: string }>;
   /** `media_make`: where attempts are kept (in memory if unset) and
    * the route table (the marketing package's own if unset). */
-  make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[] };
+  make?: { attempts?: MakeAttempts; routes?: readonly MakeRoute[];
+    /** A film the film flow made, with its journal record. */
+    film?: (client: string, piece: string, asset: string) =>
+    Promise<{ bytes: Uint8Array; record: unknown } | null> };
   /** The brand kit's package and the senders of messages; not
    * connected if unset. */
   parts?: MarketingToolParts;

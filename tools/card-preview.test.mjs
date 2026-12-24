@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { cardFacts, markNameOf, screenIdsOf } from
+import { cardFacts, markNameOf, screenIdsOf, cardRefs } from
   './lib/card-preview.mjs';
 import { briefOf, GUIDES, promptFaults, recordFaults, standInWriter,
   writeTask, writerModel } from './lib/card-prompt-write.mjs';
@@ -15,6 +15,7 @@ import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
+import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 
@@ -45,8 +46,11 @@ const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
 test('the writer gets the guides whole, the card and the facts', () => {
   assert.deepEqual(screenIdsOf(card), ids);
   const t = writeTask(card, brief, ['the lead']);
+  // the guides travel in the cached system text, whole, once
+  const sent = guidesText(GUIDES, {});
   for (const g of GUIDES) {
-    assert.ok(t.includes(fs.readFileSync(path.join(ROOT, g), 'utf8')), g);
+    const whole = fs.readFileSync(path.join(ROOT, g), 'utf8').trim();
+    assert.ok(sent.includes(whole), g);
   }
   for (const s of [card.headline, card.lead, card.firstScreen,
     'Book a demo', 'Reference 3', 'faults of the last attempt: the lead']) {
@@ -61,9 +65,9 @@ test('code holds a written prompt to the facts and the guides', () => {
   const bad = (more, why) => assert.match(promptFaults({ ...answer(),
     ...more }, brief).join(), why);
   bad({ followed: ['a line no guide holds at all'] }, /quote at least/);
-  bad({ crops: [] }, /no close crop/);
-  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 1, 1] })) },
-    /no close crop/);
+  bad({ crops: [] }, /no nearly whole view/);
+  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5] })) },
+    /no nearly whole view/);
   bad({ prompt: answer().prompt.replace(card.headline, 'Monay') },
     /not quoted exactly/);
 });
@@ -208,4 +212,18 @@ test('Projects has its own button to the contact form; no drawing is '
   const t = writeTask(card, briefOf(card, f, ['client-home']));
   assert.match(t, /"Book a walkthrough"/);
   assert.match(t, /Drawings are fine lines without text/);
+});
+
+test('our own site shows a real screen of every product', () => {
+  const order = ownOrder();
+  const opts = { 'screens-dir':
+    'docs/briefs/site-v3-client/screens/projects' };
+  const got = (first) => cardRefs({ ...card, firstScreen: first }, order,
+    opts).screens.map((s) => s.id);
+  assert.deepEqual(got('the real broker home beside a plan'),
+    ['broker-home', 'marketing-approvals', 'projects-project-home']);
+  assert.deepEqual(got('the real marketing dashboard and broker home'),
+    ['broker-home', 'marketing-dashboard', 'projects-project-home']);
+  assert.deepEqual(got('a phone with the real client claims screen'),
+    ['client-claims', 'marketing-approvals', 'projects-project-home']);
 });

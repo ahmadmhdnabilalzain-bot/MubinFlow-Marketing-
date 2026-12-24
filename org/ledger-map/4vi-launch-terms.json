@@ -1335,18 +1335,20 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/lead-notes.md"
+   "tools/film-bar.test.mjs",
+   "docs/verification/film-debts.md"
   ],
-  "why": "the bar is noted; the film upgrade and its test follow"
+  "why": "no film leaves uncompared; no real film compared yet"
  },
  {
   "id": "5as",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm-people.mjs"
+   "tools/social-genfilm-takes.test.mjs",
+   "tools/social-genfilm-people.test.mjs"
   ],
-  "why": "shots with people are judged; the film upgrade raises the bar"
+  "why": "a wrong face is retaken once, then held; no real film yet"
  },
  {
   "id": "5at",
@@ -1361,11 +1363,11 @@
  {
   "id": "5au",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/lib/motion-notes.mjs"
+   "tools/film-watch-hold.test.mjs"
   ],
-  "why": "a note must fill its fields; the audit of each shot is not built"
+  "why": "every shot and cut is audited; the first is shown before more"
  },
  {
   "id": "5av",
@@ -1394,9 +1396,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/social-genfilm-rules.test.mjs"
+   "tools/social-genfilm-rules.test.mjs",
+   "tools/social-genfilm-shape.test.mjs",
+   "tools/social-genfilm-title.test.mjs"
   ],
-  "why": "in the agents' calls; seen points refused; Blender not built"
+  "why": "shape and title built; writer asks for no title, kit part wired"
  },
  {
   "id": "5ay",
@@ -1574,9 +1578,11 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/card-preview.mjs"
+   "tools/lib/card-preview.mjs",
+   "tools/prompt-door.test.mjs",
+   "docs/verification/prompt-door.md"
   ],
-  "why": "the prompt step is being built; the five are made again after it"
+  "why": "no exact reviewed words, no payment; media_make and art scripts wait"
  },
  {
   "id": "5br",
@@ -1658,5 +1664,23 @@
    "packages/marketing/src/marketing/services/intake-chat.ts"
   ],
   "why": "the chat is kept; the live signs are being built"
+ },
+ {
+  "id": "5ca",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/prices.json"
+  ],
+  "why": "one price file; setting it to 0 and its blocks are being built"
+ },
+ {
+  "id": "5cb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "why": "the walk still ends on a summary; full pages are being joined"
  }
 ]

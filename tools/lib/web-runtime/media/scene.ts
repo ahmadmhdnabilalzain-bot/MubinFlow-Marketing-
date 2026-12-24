@@ -56,6 +56,8 @@ export const screen: Adapter = (host, p, env) => {
 export const ktx2: Adapter = (host, p, env) => {
   if (host.hasAttribute("data-mf-near")) {
     host.removeAttribute("data-mf-near");
+    // the page's pause control is chosen before this block has drawn
+    host.setAttribute("data-mf-moves", "");
     const again = () => host.setAttribute("data-mf-near", "");
     const held = whenNear(host, () => ktx2(host, p, env) as Promise<Done>);
     return { dispose: () => { again(); held.dispose?.(); } };
