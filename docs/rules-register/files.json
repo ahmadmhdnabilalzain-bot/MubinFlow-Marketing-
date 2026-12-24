@@ -21759,11 +21759,9 @@
     "never its cost ⏎ // Each service apart from content, as a ",
     "line of its own: never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/held-service-line.test.ts"
    ]
   },
   {
@@ -26206,7 +26204,7 @@
   },
   {
    "id": "packages/engine/src/marketing/proposal-price.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// never to set a price. One piece is made once and ",
@@ -27931,10 +27929,11 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. */ ⏎ // ",
+    "the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32807,11 +32806,13 @@
     "the cost of ⏎ // tier that cannot be priced is refused, ",
     "never shown with prices to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/held-price.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/review-held.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -38060,12 +38061,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ /** The publish the confirmations must be ",
-    "for. */"
+    "ten checks ⏎ /** Given only for our own site; a client's ",
+    "never goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -41022,6 +41023,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/catalogue-lists.test.ts",
     "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },
@@ -76785,8 +76787,8 @@
    "kinds": "all",
    "words": [
     "wrong place, it is MSA where dialect is wanted (never on a ",
-    "website). ⏎ Standard (white dialect only if the client ",
-    "asked) and test any"
+    "website). ⏎ Standard (a dialect only if the client asked) ",
+    "and test any"
    ],
    "check": "review",
    "reasonKey": "guidance",
