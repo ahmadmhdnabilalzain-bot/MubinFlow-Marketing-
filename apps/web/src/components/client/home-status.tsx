@@ -95,7 +95,8 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
           + "items-center underline"} href="/client/documents">
           {docs.action}</Link></p> : null}
     </div>
-    {view.go ? <Button asChild className="w-full self-start sm:w-auto">
+    {view.go ? <Button asChild data-pull
+      className="home-pull w-full self-start sm:w-auto">
       <Link href={view.go.href}>{view.go.label}
         <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
     </Button> : null}

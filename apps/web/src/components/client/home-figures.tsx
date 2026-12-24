@@ -1,5 +1,6 @@
 // How the figures move, in large type: what was read, and where it
 // stands against the path to the target. A figure not yet read says so.
+import { HomeDigits } from "./home-digits";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
@@ -51,7 +52,9 @@ export function HomeFigures({ targets, words, locale }: {
             "figure m-0 mt-1 "
             + "text-[3rem] font-semibold leading-none tracking-tight "
             + "md:text-[4.5rem]"} dir="ltr">
-            {new Intl.NumberFormat("en-GB").format(c.actual)}</p> : null}
+            <HomeDigits
+              value={new Intl.NumberFormat("en-GB").format(c.actual)} />
+            </p> : null}
           {read && typeof c.actual === "number"
             && typeof c.pathLow === "number"
             && typeof c.pathHigh === "number" ? <Path low={c.pathLow}

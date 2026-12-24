@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { seatOfRequest } from "../../../../../../server/api-v1";
 import { fileOf } from "../../../../../../server/social-view";
+import { variantOf } from "../../../../../../server/picture";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 
@@ -21,7 +22,14 @@ export async function GET(req: Request, ctx: { params: Promise<
   const r = await fileOf(seat, seat.client, order, piece,
     Number.isInteger(n) && n >= 0 && n < 20 ? n : 0);
   if (!r.ok) return new NextResponse("not found", { status: 404 });
-  return new NextResponse(new Uint8Array(r.value.bytes), { headers: {
-    "Content-Type": r.value.type, "Cache-Control": "private, no-store",
+  const sized = r.value.type.startsWith("image/")
+    ? await variantOf(r.value.bytes, req.headers.get("accept") ?? "",
+      new URL(req.url).searchParams.get("w")) : null;
+  const out = sized ?? r.value;
+  // a sized picture may stay in the client's own browser, so that the
+  // neighbour fetched ahead is not fetched twice
+  return new NextResponse(new Uint8Array(out.bytes), { headers: {
+    "Content-Type": out.type, "Vary": "Accept",
+    "Cache-Control": sized ? "private, max-age=600" : "private, no-store",
     "X-Content-Type-Options": "nosniff" } });
 }

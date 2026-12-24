@@ -15,8 +15,10 @@ export const leadOf = (works: Work[]): Work | null =>
 export function HomeLead({ w, words, locale }: { w: Work;
   words: MonthWords; locale: string }) {
   const r = RATIO[w.shape];
-  return <div className="home-arrive mx-auto w-full" data-testid="home-lead"
-    data-shape={w.shape} style={{ maxWidth: `calc(${r} * 30rem)` }}>
+  // a wide piece fills its column; a tall one is held by its height
+  return <div className="home-arrive mx-auto w-full lg:mx-0"
+    data-testid="home-lead" data-shape={w.shape}
+    style={{ maxWidth: r <= 1 ? `calc(${r} * 30rem)` : undefined }}>
     <PiecePicture w={w} words={words} lead />
     <PieceNote w={w} words={words} locale={locale} />
   </div>;
@@ -28,8 +30,7 @@ export function HomeMonth({ works, words, locale }: { works: Work[];
   return <section data-testid="home-month" aria-labelledby="month-h"
     className="mt-6">
     <h2 id="month-h" className="sr-only">{words.title}</h2>
-    <ul className={"m-0 flex list-none flex-wrap gap-x-3 gap-y-5 p-0 "
-      + "[--row:9.5rem] md:[--row:10rem]"}>
+    <ul className="home-row m-0 list-none p-0">
       {works.map((w, i) => <li key={w.key} data-testid="home-piece"
         data-shape={w.shape} className="home-arrive min-w-0"
         style={{ flex: `${RATIO[w.shape]} 1 calc(${RATIO[w.shape]} * `

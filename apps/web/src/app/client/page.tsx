@@ -1,4 +1,7 @@
 import "../../styles/home-look.css";
+import { HomeViewer } from "../../components/client/home-viewer";
+import { HomeMotion } from "../../components/client/home-motion";
+import { viewItems } from "../../components/client/home-items";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/app";
@@ -108,13 +111,16 @@ export default async function ClientHome() {
     waiting: appLine("social", "month.status.waiting", lang),
     film: appLine("social", "month.film", lang),
     held: shownLang(lang, "social.month.film") };
+  const ui = (id: string) => appLine("ui-words", id, lang);
   // the home is wider than the other pages' column
-  return <div className={"home-look "
-    + "lg:mx-[calc(50%-min(50vw-2.5rem,44rem))]"}>
-    <div className={"flex flex-col gap-6 " + (lead ? "lg:grid "
-      + "lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10" : "")}>
-      <div className="flex min-w-0 flex-col gap-5 lg:col-start-2
-        lg:row-start-1">
+  return <div className="home-look home-wide">
+    <HomeMotion />
+    <HomeViewer words={{ close: ui("close"), previous: ui("previous"),
+      next: ui("next"), play: ui("play"), pause: ui("pause") }}
+      items={viewItems(works, words, locale,
+        { waits: a("needsAction"), open: monthName })} />
+    <div className={lead ? "home-top" : "flex flex-col gap-6"}>
+      <div className={lead ? "home-side" : "flex min-w-0 flex-col gap-5"}>
         {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
           <OrdersUnread again="/client" /></>
           : <HomeHero order={order} heading={lead && business
@@ -143,10 +149,13 @@ export default async function ClientHome() {
     {month.ok ? <HomeMonth works={works.filter((w) => w !== lead)}
       words={words} locale={locale} />
       : <Refusal code={month.code} message={month.message} />}
+    <div className="home-scroll">
     <HomeFigures targets={targets} locale={lang} words={{
       title: t("figures"),
       name: (m) => f.has(`measure.${m}`) ? f(`measure.${m}`) : m,
       standing: (x) => f(`standing.${x}` as never) }} />
+    </div>
+    <div className="home-scroll">
     <HomePlaces title={a("places")} places={[
       { href: "/client/waiting", title: t("waiting"),
         ...(unread || (posts && onTiles === 0) ? {} : {
@@ -162,6 +171,7 @@ export default async function ClientHome() {
       { href: "/client/plan", title: t(pay ? "plan" : "planFree") },
       { href: "/client/orders", title: t(pay ? "orders" : "ordersFree") },
     ]} />
+    </div>
     <details className="home-scroll mt-10">
       <summary className={"app-focus flex min-h-11 cursor-pointer "
         + "items-center text-[1.0625rem] font-semibold"}>

@@ -15,7 +15,8 @@ import { payByEvent } from "../../tests/pay-by-event";
 import { chosenRows, dayRecords, today } from "../figures-data";
 import { WORLDS, type World } from "./worlds";
 
-const ART = path.join(import.meta.dirname, "art");
+const ART = process.env["SHOWCASE_ART"]
+  ?? path.join(import.meta.dirname, "art");
 const PLATES = path.join(import.meta.dirname, "plates");
 const DAY = 86_400_000;
 
@@ -54,9 +55,15 @@ async function social(folder: string, w: World, start: number) {
   const rows = w.month.map((x, i) => {
     const file = `${x.art}.jpg`;
     copyFileSync(artOf(x.art, x.kind), path.join(pieces, file));
+    // a film of the piece, where one was filed beside its still
+    const film = path.join(ART, `${x.art}.mp4`);
+    const files = existsSync(film) ? [file, `${x.art}.mp4`] : [file];
+    if (files.length > 1) {
+      copyFileSync(film, path.join(pieces, `${x.art}.mp4`));
+    }
     const day = new Date(start + x.day * DAY).toISOString().slice(0, 10);
     return { id: `p${i + 1}`, kind: x.kind, platform: x.platform, day,
-      time: x.time, caption: { en: x.caption }, files: [file],
+      time: x.time, caption: { en: x.caption }, files,
       standIn: false, status: x.waits ? "waiting" : "approved",
       shownAt: at, stage: "final", reminded: false, revised: 0,
       ...(x.waits ? {} : { approvedBy: "client", approvedAt: at }) };

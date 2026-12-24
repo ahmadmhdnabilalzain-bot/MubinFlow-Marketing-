@@ -43,7 +43,25 @@ html[lang="ar"] .home-look h1 { letter-spacing: 0; line-height: 1.4; }
   pointer-events: none; border-radius: inherit;
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.14),
     inset 0 1px 0 rgb(255 255 255 / 0.22); }
-.home-frame img { transition: transform 220ms var(--app-ease-out); }
+.home-frame { background-size: cover; }
+.home-frame img { transition: transform 220ms var(--app-ease-out),
+  opacity 200ms ease-out; }
+.home-frame img[data-pending] { opacity: 0; }
+/* the edge nearest the pointer is lit */
+.home-frame::before { content: ""; position: absolute; inset: 0;
+  z-index: 1; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(180px at var(--mx, 0) var(--my, 0),
+    rgb(255 255 255 / 0.75), transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude; opacity: 0; transition: opacity 200ms; }
+.home-frame:hover::before { opacity: 1; }
+.home-glass { color: #fff; background: rgb(12 14 19 / 0.55);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.18); }
+.home-label { letter-spacing: 0.08em; text-transform: uppercase; }
+/* Arabic letters join: no tracking */
+html[lang="ar"] .home-label { letter-spacing: 0; }
+.home-pull { translate: var(--pull-x, 0) var(--pull-y, 0); }
 a.home-frame:hover img { transform: scale(1.02); }
 /* the leading picture lights the ground behind it */
 .home-glow { position: absolute; inset: 6% 4% -4%; z-index: -1;
@@ -62,3 +80,52 @@ a.home-frame:hover img { transform: scale(1.02); }
       animation-timeline: view(); animation-range: entry 0% entry 35%; }
   }
 }
+/* one grid: the leading piece, the column beside it, the month's row */
+.home-top { display: flex; flex-direction: column; gap: 1.5rem; }
+.home-side { display: flex; min-width: 0; flex-direction: column;
+  gap: 1.25rem; }
+.home-row { --row: 9.5rem; display: flex; flex-wrap: wrap;
+  gap: 1.25rem 0.75rem; }
+@media (min-width: 768px) { .home-row { --row: 10rem; } }
+@media (min-width: 1024px) {
+  .home-wide { margin-inline: calc(50% - min(50vw - 2.5rem, 44rem)); }
+  .home-top { display: grid; gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) 22rem; }
+  .home-side { grid-column: 2; grid-row: 1; }
+}
+.home-bone { display: block; width: 100%; min-width: 0;
+  border-radius: 14px; background: var(--app-sunken); }
+.home-digits { display: inline-flex; line-height: 1em; }
+.home-digit { display: inline-block; height: 1em; overflow: hidden; }
+.home-digit::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block; white-space: pre; text-align: center;
+  transform: translateY(calc(var(--d) * -1em));
+  animation: home-roll 700ms var(--app-ease-out) both; }
+@keyframes home-roll { from { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .home-digit::before { animation: none; }
+}
+/* the opened picture */
+.home-viewer { width: 100vw; height: 100dvh; max-width: none;
+  max-height: none; margin: 0; padding: 0; border: 0; color: #ededef;
+  background: rgb(8 9 13 / 0.96); }
+.home-view { display: flex; height: 100%; margin: 0;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem; touch-action: pan-y; }
+.home-view-box { position: relative; border-radius: 14px;
+  width: min(92vw, calc((100dvh - 9rem) * var(--r)));
+  background-size: cover; view-transition-name: home-open; }
+.home-view-media { width: 100%; height: 100%; object-fit: cover;
+  border-radius: inherit; }
+.home-view-note { display: flex; max-width: 92vw; align-items: center;
+  gap: 1rem; }
+.home-round { display: grid; flex: none; width: 44px; height: 44px;
+  place-items: center; border-radius: 999px; cursor: pointer; }
+.app-scope .home-round:focus-visible { border-radius: 999px; }
+.home-close { position: absolute; inset-block-start: 1rem;
+  inset-inline-end: 1rem; }
+.home-film-bar { position: absolute; inset-inline: 0.5rem;
+  inset-block-end: 0.5rem; display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: 999px; }
+.home-seek { flex: 1; min-width: 0; accent-color: var(--app-mark); }
+.home-time { font-size: 0.875rem; white-space: nowrap; }
