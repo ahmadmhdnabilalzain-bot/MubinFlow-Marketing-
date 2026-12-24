@@ -13,8 +13,10 @@ import { pathToFileURL } from "node:url";
 import type { Seat } from "../seat";
 import { loadServer } from "../load";
 import { no, seatFor, yes, type Result } from "./common";
+import { orderOf, repo, type Order } from "./order-file";
 
 type Env = Record<string, string | undefined>;
+export { orderOf, repo };
 export const MOTIONS = ["live-3d", "film", "made-3d"] as const;
 export type Motion = typeof MOTIONS[number];
 
@@ -37,32 +39,20 @@ export async function motionOffered(env: Env = process.env,
   } catch { return false; }
 }
 
+/** The motions this host can offer: 3D made in advance only where it
+ * can be rendered (Blender found). */
+async function offeredMotions(env: Env, extra: object):
+Promise<Motion[]> {
+  if (!await motionOffered(env, extra)) return ["live-3d"];
+  const made = await (await makers()).websiteMakers(env, extra);
+  return MOTIONS.filter((m) => m !== "made-3d" || made?.made3d === true);
+}
+
 /** What the job page shows of the choice. */
 export type MotionCard = { open: boolean; chosen: Motion | null;
   offered: Motion[]; motionOffered: boolean;
   /** Only the owner chooses; a member is told so, not shown a form. */
   canChoose: boolean };
-
-/** The repository root: named by the environment, else the working
- * folder or the one above it that holds the flow's tools. */
-const repo = (env: Env) => [env["MARKETING_REPO_ROOT"], process.cwd(),
-  path.resolve(process.cwd(), ".."), path.resolve(process.cwd(), "../..")]
-  .find((d) => d && fs.existsSync(path.join(d,
-    "tools/lib/visual-flow-moves.mjs"))) ?? process.cwd();
-type Order = { client?: string; job?: string; jobNumber?: string;
-  picks?: unknown[]; motion?: { motion?: Motion }; signed?: string[] };
-const fileOf = (env: Env, client: string) => env["MARKETING_ORDERS_DIR"]
-  ? path.resolve(env["MARKETING_ORDERS_DIR"], client, "order.json") : null;
-
-/** The client's order file, when it is the job's own. */
-function orderOf(env: Env, client: string, job: string) {
-  const f = fileOf(env, client);
-  if (!f || !fs.existsSync(f)) return null;
-  let o: Order;
-  try { o = JSON.parse(fs.readFileSync(f, "utf8")) as Order; }
-  catch { return null; } // an unreadable file is no order: a refusal
-  return o.jobNumber === job ? { f, o } : null;
-}
 
 /** The choice on the order when it is still offered: a stored "static"
  * reads as not chosen, so the client is asked again (5bb). */
@@ -84,9 +74,9 @@ export async function motionCard(seat: Seat, client: string, job: string,
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const got = orderOf(env, client, job);
-  const on = await motionOffered(env, extra);
+  const offered = await offeredMotions(env, extra);
+  const on = offered.length > 1;
   const canChoose = (await seatFor(seat, client, ["client-owner"])).ok;
-  const offered: Motion[] = on ? [...MOTIONS] : ["live-3d"];
   if (!got) return yes({ open: false, chosen: null, offered,
     motionOffered: on, canChoose });
   const chosen = chosenOf(got.o);
@@ -113,9 +103,13 @@ export async function writeMotion(client: string, job: string,
   if (!(MOTIONS as readonly string[]).includes(motion)) {
     return no("invalid", "choose live 3D, film or 3D made in advance");
   }
-  if (motion !== "live-3d" && !await motionOffered(env, extra)) {
-    return no("not-offered", "film and made 3D are not offered yet: "
-      + "the site is made with live 3D");
+  const offered = motion === "live-3d" ? null
+    : await offeredMotions(env, extra);
+  if (offered && !offered.some((m) => m === motion)) {
+    return no("not-offered", offered.length > 1
+      ? "made 3D is not offered: choose live 3D or film"
+      : "film and made 3D are not offered yet: the site is made with "
+        + "live 3D");
   }
   const got = orderOf(env, client, job);
   if (!got) return no("no-order", "there is no website order to choose for");

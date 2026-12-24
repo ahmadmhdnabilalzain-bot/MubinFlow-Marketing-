@@ -15,15 +15,25 @@ import { holdsOf } from './lib/film-holds.mjs';
 import { fileApproval } from './lib/social-script-approval.mjs';
 import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
-import { madeMedia } from './lib/rich-media-record.mjs';
+import { folderDigest, madeMedia }
+  from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
 import { main } from './visual-flow.mjs';
 import { stateOf } from './lib/website-state.mjs';
 
 register();
 /** The maker with the loop open and the stub as its draft seat. */
-const maker = (deps) => motionMaker({ loop: config(false), ...deps,
+// the stand-in renderer's frames are a tenth of the real size
+const shape = { desk: { min: 120, max: 150, width: 192, height: 108,
+  maxBytes: 8_000_000, small: { width: 72, height: 40 } },
+phone: { min: 60, max: 60, width: 44, height: 90, maxBytes: 2_500_000 } };
+
+const maker = (deps) => motionMaker({ loop: config(false),
+  frameShape: shape,
+  // a stand-in renderer brings its own clean: no Blender is asked for
+  ...(deps.motionRender ? { blenderClean: () => {} } : {}), ...deps,
   ...(deps.ask ? { ask: stepAsk(deps.ask) } : {}) });
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
@@ -34,6 +44,7 @@ const design = (kind) => ({ artifact: 'website-design', kind: 'make',
 const modelled = () => {
   const glb = path.join(temp(), 'model.glb');
   fs.writeFileSync(glb, 'glb');
+  fileTestModel(glb);
   return { artifact: 'model-3d', kind: 'make', files: [glb],
     madeBy: 'gateway-picture+image-to-3d+blender-clean' };
 };
@@ -82,14 +93,22 @@ const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
   camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
 const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
 const asked = [];
+let edge = false;
 const fakeRender = async (s, out) => {
   asked.push(s);
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = s.canvas;
   const size = `${width / 10}x${height / 10}`;
   const n = s.camera.views[0].count;
-  ff(['-f', 'lavfi', '-i', `testsrc=size=${size}:rate=1:duration=${n}`,
-    path.join(out, 'f%d.png')]);
+  // a box on the ground that moves as an orbit does; with `edge`,
+  // something also reaches the side
+  const [w, h] = [width / 10, height / 10];
+  ff(['-f', 'lavfi', '-i', `color=c=0x101010:size=${size}:rate=24`,
+    '-f', 'lavfi', '-i', `color=c=white:size=${Math.round(w / 3)}x${Math
+      .round(h / 3)}:rate=24`, '-filter_complex',
+    'overlay=x=W/4+mod(n\\,4)*2:y=H/3' + (edge
+      ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
+    '-frames:v', String(n), path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
 };
@@ -109,9 +128,14 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   // a quick look first, then the desk set and the phone's own camera
   assert.deepEqual(asked.map((x) => [x.canvas.width, x.canvas.height,
     x.camera.views[0].count]), [[1280, 720, 24], [1920, 1080, 150],
-    [450, 900, 60]]);
+    [450, 900, 120]]);
   assert.ok(asked[2].camera.fit > (asked[1].camera.fit ?? 1.25));
   assert.match(rec.quickLook, /quick-look\.mp4$/);
+  // the floor only catches the shadow: the ground is one flat colour
+  for (const x of asked) {
+    assert.deepEqual(x.background, { transparent: true });
+    assert.equal(x.floor.shadowCatcher, true);
+  }
   assert.ok(!rec.files.includes(rec.quickLook));
   // the frame set the workspace door takes, counts declared
   const tar = rec.files.find((f) => f.endsWith('.frames.tar'));
@@ -121,6 +145,51 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   assert.deepEqual(JSON.parse(execFileSync('tar', ['-xOf', tar,
     'set.json']).toString()), { source: rec.renderedFrom,
     counts: { desk: 150, phone: 60 } });
+});
+
+test('made-3d: the client files hold the source and the tar, and the '
+  + 'frame folder is made for the build', async () => {
+  const kept = new Map();
+  const clientFiles = { put: async (client, f) => {
+    const ref = `${client}/${f.purpose}/${kept.size}.${f.extension}`;
+    kept.set(ref, Buffer.from(f.bytes));
+    return { ok: true, ref };
+  } };
+  const order = orderOf('made-3d');
+  const r = await maker({ ask: writer, motionRender: fakeRender,
+    clientFiles })(ctxOf(order));
+  const [rec] = r.records ?? [];
+  assert.ok(rec, r.message);
+  const { source, tar } = rec.clientFiles;
+  assert.match(source, /^[^/]+\/media\/0\.json$/);
+  assert.match(tar, /\/media\/1\.tar$/);
+  const file = path.join(temp(), 'kept.tar');
+  fs.writeFileSync(file, kept.get(tar));
+  assert.equal(JSON.parse(execFileSync('tar', ['-xOf', file, 'set.json'])
+    .toString()).source, source);
+  const dir = path.resolve(rec.frameSet.dir);
+  assert.equal(path.basename(dir), 'seq');
+  assert.ok(fs.existsSync(path.join(dir, 'still/desk-0.webp')));
+  assert.equal(rec.frameSet.digest, folderDigest(dir));
+});
+
+test('made-3d: a client file that cannot be stored stops the step',
+  async () => {
+    const clientFiles = { put: async () => ({ ok: false,
+      message: 'the store is full' }) };
+    const r = await maker({ ask: writer, motionRender: fakeRender,
+      clientFiles })(ctxOf(orderOf('made-3d')));
+    assert.match(r.message, /the store is full/);
+  });
+
+test('a set where something but the subject reaches the side', async () => {
+  edge = true;
+  asked.length = 0;
+  const r = await maker({ ask: writer, motionRender: fakeRender })(
+    ctxOf(orderOf('made-3d')));
+  edge = false;
+  assert.match(r.message, /f1\.png: an edge reaches the side of the frame/);
+  assert.equal(asked.length, 1);
 });
 
 test('a quick look that shows nothing stops the full render', async () => {
@@ -151,11 +220,17 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
       + 'f 1 3 4\nf 2 3 4\n');
     order.records[1].files = [order.records[1].files[0]
       .replace(/glb$/, 'obj')];
-    // small sizes: the real sizes take over an hour of CPU
+    fileTestModel(order.records[1].files[0]);
+    // small sizes: the real sizes take over an hour of CPU; not tiny,
+    // or a soft shadow steps as hard as an edge between two pixels
     const small = (width, height, count) => ({ width, height, count });
     const r = await maker({ ask: writer, motionSizes: {
-      quick: small(160, 90, 2), desk: small(160, 90, 3),
-      phone: small(90, 180, 2) } })(ctxOf(order));
+      quick: small(480, 270, 2), desk: small(480, 270, 3),
+      phone: { ...small(225, 450, 2), fit: 2 } }, frameShape: {
+      desk: { min: 3, max: 3, width: 480, height: 270,
+        maxBytes: 8_000_000, small: { width: 240, height: 136 } },
+      phone: { min: 2, max: 2, width: 225, height: 450,
+        maxBytes: 2_500_000 } } })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });
@@ -177,7 +252,7 @@ test('the film port asks the writer and uses the film road', async () => {
     paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
-    return { spendUsd: 0.7, holds: holdsOf(w.film) };
+    return { spendUsd: 0.7, holds: holdsOf(w.film, [4]) };
   };
   const film4 = maker({ filmRoad: road, filmPorts: async () => ({}),
     ask: async () => { written += 1; return { text: JSON.stringify(asked),
@@ -208,8 +283,12 @@ test('the judge gets a film as its note, never as frames (4ox)', async () => {
   let sent;
   const tar = path.join(dir, 'a.frames.tar');
   fs.writeFileSync(tar, 'set');
+  // the owner's yes, planted: without it no film is watched
+  fs.writeFileSync(path.join(dir, 'LEDGER.md'),
+    '- **9zz** Owner: "yes, Flash may watch"\n');
   await reviewOf(order, 'website-motion', { files: [file, tar] }, card, {
-    jobNumber: 'J-1', deps: { jobsRoot: dir,
+    jobNumber: 'J-1', deps: { jobsRoot: dir, ledgerRoot: dir,
+      loop: { filmWatch: { liftedBy: '9zz' } },
       describe: async (f, o) => noted.push([f, o.root]),
       ask: async (q) => { sent = q;
         return { text: 'VERDICT: approved', model: q.model, costUsd: 0 }; } },
@@ -231,7 +310,14 @@ test('a scene that names a file is refused', async () => {
 test('no render machine and no matching route are refused', async () => {
   const none = await maker({ ask: writer, motionRender: null,
     findBpy: () => undefined })(ctxOf(orderOf('made-3d')));
-  assert.match(none.message, /no render machine/);
+  // it waits for a host that can render, and the lead is told: never a
+  // failure, and the client is not the one waited for
+  assert.equal(none.code, 'not-connected');
+  assert.match(none.message, /no Blender/);
+  const { waitedFor } = await import(
+    '../packages/worker-service/src/order-waiting.ts');
+  assert.equal(waitedFor({ step: 'website-motion' }, none.message).who,
+    'team');
   const other = await maker({ motionFilm: film })(ctxOf({
     ...orderOf('film'), records: [design('live-3d')] }));
   assert.match(other.message, /design names no film/);

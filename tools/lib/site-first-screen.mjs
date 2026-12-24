@@ -6,6 +6,8 @@ import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { pairedFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { byCode, wants } from './scope-languages.mjs';
+import { arabicFirst } from './site-lines-arabic.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -85,11 +87,11 @@ async function arabicOf(ctx, f, en) {
     ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
-const fieldOf = (en, pageH1, gated) => {
+const fieldOf = (f, en, pageH1, gated) => {
   const ar = Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
-  const both = (text, id) => ({ en: text, ar: ar[id] });
-  return { headline: { en: en.headline,
-    ar: pageH1 || (ar.headline ?? en.headlineAr) },
+  const both = (text, id) => byCode(f, text, ar[id]);
+  return { headline: byCode(f, en.headline,
+    pageH1 || (ar.headline ?? en.headlineAr)),
   lead: both(en.lead, 'lead'),
   actions: en.actions.map((a, i) => ({ product: en.products[i],
     label: both(a, `action-${i + 1}`) })),
@@ -98,6 +100,39 @@ const fieldOf = (en, pageH1, gated) => {
   menu: en.menu.map((m, i) => both(m, `menu-${i + 1}`)) };
 };
 
+/** What each line is, for a writer given no English. */
+const whatOf = (f, en) => linesOf(en).map(({ id, en: signed }) => {
+  // the names the signed line holds, which the Arabic must hold too
+  const names = en.products.filter((p) => signed.includes(p));
+  const n = Number(id.split('-')[1]) - 1;
+  const product = list(f.products).find((p) => p.name === en.products[n]);
+  const what = id.startsWith('action-') ? `the button for ${
+    en.products[n]}, of the kind "${product?.label ?? 'contact us'}"`
+    : id.startsWith('menu-') ? `the menu word for the ${en.menu[n]} page`
+      : { headline: 'the headline of the first screen', lead: 'the lead '
+        + 'under the headline: the offer in plain words', live: 'the one '
+        + 'word that marks a product as live', demo: 'the label beside a '
+        + 'screen that shows fictional demo data' }[id];
+  return { id, what, ...(names.length ? { names } : {}) };
+});
+
+const FIRST = 'Write the words of the first screen, one for each id, saying '
+  + 'what its `what` describes. A line names each product in its `names`, '
+  + 'in Latin letters exactly. Answer one JSON object {"lines":[{"id","ar"}]}.';
+
+async function arabicFrom(ctx, f, en) {
+  const sent = whatOf(f, en);
+  // a button must still name its product, as the signed one does
+  const signed = new Map(linesOf(en).map((l) => [l.id, l.en]));
+  const check = (lines) => faultsOf(f, en, sent.map(({ id }) =>
+    ({ id, en: signed.get(id) })))(lines);
+  const { group } = await arabicFirst(ctx, f, { key: 'first-screen',
+    step: 'first-screen-first-ar', system: FIRST,
+    task: JSON.stringify(sent), linesOf: (a) => list(a.lines),
+    faults: check });
+  return group;
+}
+
 /** The Arabic written but not yet gated, and how to build the field
  * from the gate's answer; undefined for a concept with no first screen.
  * `pageH1`: the home page's Arabic heading, the plural of the signed
@@ -105,14 +140,17 @@ const fieldOf = (en, pageH1, gated) => {
 export async function firstScreenDraft(ctx, f, concept, pageH1) {
   const en = englishOfScreen(concept);
   if (!en) return undefined;
-  return { group: await arabicOf(ctx, f, en),
-    build: (gated) => fieldOf(en, pageH1, gated) };
+  const group = !wants(f, 'ar') ? undefined : wants(f, 'en')
+    ? await arabicOf(ctx, f, en) : await arabicFrom(ctx, f, en);
+  return { group,
+    build: (gated = []) => fieldOf(f, en, pageH1, gated) };
 }
 
 /** The `firstScreen` field, gated on its own. */
 export async function firstScreen(ctx, f, concept, pageH1) {
   const draft = await firstScreenDraft(ctx, f, concept, pageH1);
   if (!draft) return undefined;
+  if (!draft.group) return draft.build();
   const { key, lines, check } = draft.group;
   return draft.build(await gateOnce(ctx, key, lines, check));
 }

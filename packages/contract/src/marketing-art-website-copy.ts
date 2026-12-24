@@ -1,3 +1,4 @@
+import { MarketingArabicRegister } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
@@ -18,7 +19,7 @@ const Brief = marketingSection({
   singleAction: text(1, 200),
   /** How the Arabic is written; only where Arabic was chosen. */
   arabic: marketingSection({
-    register: z.literal("msa"),
+    register: MarketingArabicRegister,
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
   }).optional(),
@@ -92,6 +93,8 @@ const ContactForm = z.strictObject({
   enquiry: Line,
   privacy: Line, message: Line, consent: Line, send: Line,
   success: Line, invalid: Line, failed: Line,
+  /** Offered where a product's button books a walkthrough (5bi). */
+  walkthrough: Line.optional(),
   /** The product choice's label; its options are the live products. */
   product: Line.optional(),
 });

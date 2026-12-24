@@ -8,13 +8,12 @@ import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
-import { refuseArabic } from "./arabic-guard";
 import { falCost } from "./fal-cost";
 import {
   FAL_ENDPOINTS, falEndpoint, validateFal,
 } from "./fal-ops";
 import { genModelOf, whyNotAllowed } from "./gen-models";
-import { pickNb3Size } from "./fal-sizes";
+import { pictureBody } from "./fal-picture";
 import { sniff, type UploadRecord } from "./fal-upload";
 import type { Sheet } from "./sheet";
 import type { CallContext, Failure } from "./types";
@@ -84,31 +83,6 @@ Record<string, unknown> | Failure {
   return body;
 }
 
-function pictureBody(fn: string, r: MarketingMediaRequest, sheet: Sheet,
-  refs: Ref[]): Record<string, unknown> | Failure {
-  const ar = refuseArabic("a picture from Nano Banana 3", sheet.prompt);
-  if (ar) return ar;
-  const { width: w, height: h } = r.asked;
-  if (!w || !h) return refuse("a picture is asked for with width and "
-    + "height");
-  const size = pickNb3Size(w, h);
-  if (!size) return refuse(`no ratio of Nano Banana 3 holds ${w}x${h}`);
-  if (size.tier === "4K") return refuse("4K is not made until the owner "
-    + `says so (4vz): ${w}x${h} needs it, ask for 2048 pixels or less`);
-  const body: Record<string, unknown> = { prompt: sheet.prompt,
-    aspect_ratio: size.ratio, resolution: size.tier,
-    num_images: sheet.images ?? 1,
-    output_format: r.asked.format === "jpg" ? "jpeg" : "png",
-    thinking_level: "minimal" };
-  if (sheet.seed !== undefined) body.seed = sheet.seed;
-  if (fn === "edit") {
-    const mask = refs.find((x) => x.role === "mask");
-    body.image_urls = refs.filter((x) => x !== mask).map(uri);
-    if (mask) body.mask_url = uri(mask);
-  }
-  return body;
-}
-
 /** The job record's line for each reference, by label (no name). */
 const recordOf = (fn: string, model: string, kind: string) =>
   (x: Ref, i: number): UploadRecord => {
@@ -147,7 +121,7 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     ? "reference-to-video" : "text-to-video");
   if (kind === "picture" && refs.some((x) => kindOf(x) !== "image")) {
     return refuse("a picture is edited from pictures: a sound or a film "
-      + "is not a reference of Nano Banana 3");
+      + "is not a reference of a picture model");
   }
   const endpoint = falEndpoint(model, fn);
   if (!endpoint) return refuse(`${model} has no function ${fn}`);
@@ -155,7 +129,7 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     || x === "last-frame") && roles.some((x) => x !== "first-frame"
     && x !== "last-frame")) return refuse("a first or last frame cannot "
     + "be mixed with reference pictures");
-  const body = kind === "picture" ? pictureBody(fn, r, sheet, refs)
+  const body = kind === "picture" ? pictureBody(model, fn, r, sheet, refs)
     : videoBody(model, fn, r, sheet, refs, roles);
   if (failed(body)) return body;
   const v = validateFal(endpoint, body);

@@ -97,17 +97,17 @@ text on it; seams. Count: one edit call is one attempt.
 
 ## Upscaling
 
-Right step: the accepted file is smaller than the destination's
-ceiling and no tier at the generator reaches it. Cheaper and usually
-better: choose the right tier at the first call (model-parameters.md,
-sizes), never generate large to scale down, and never upscale beyond
-the destination's ceiling; a bigger file adds weight, not detail
-(`skills/platform-specs/delivery-ceilings.md`). An upscale that would
-pass the ceiling is not made.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
+Right step only when the accepted still's print size is past the largest size
+its own model makes. Cheaper and usually better: choose the right size at the
+first call (model-parameters.md, sizes), and never pass the destination's
+ceiling; a bigger file adds weight, not detail
+(`skills/platform-specs/delivery-ceilings.md`).
 
 Films use no generation upscaler: a 720p shot is enlarged to 1080p by
 a plain resize, and only Muse Video 2.0 and Happy Wan make video (4pa,
-5ay). The routes below are for stills.
+5ay). The routes below are for print stills, under the rule above.
 
 Providers: ElevenCreative's guide names Topaz as an app tool [S48];
 it is dropped (LEDGER 4do). Use the fal upscale routes (read
@@ -161,7 +161,7 @@ said otherwise (judging.md). The viewer or reader panel confirms names.
 - A product background: the real photograph composited; never a paid
   redraw of the product.
 - A frame too small for the ceiling: choose the right tier next time;
-  upscale only up to the ceiling, never past it.
+  upscale only under the rule in "Upscaling".
 - A transcript needed as an input: a client script first; Scribe v3
   only when none exists, with key terms from the brief.
 - Never transform an unaccepted file, and never add a repair step after

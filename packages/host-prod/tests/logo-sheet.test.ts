@@ -12,7 +12,7 @@ const { languagesAsked } = await import(pathToFileURL(path.resolve(
 const sheetFrom = (i: SheetInput) => logoSheet(i, languagesAsked);
 
 const floor = () => ({
-  contact: "Salma Al Mansoori, owner, salma@zaytoon.ae",
+  contact: "Salma Al Mansoori, owner, salma@zaytoon-cafe-dubai.com",
   offer: "Coffee and Emirati breakfast for office workers in Al Quoz.",
   goal: "Look warm and premium.", whyUs: "Slow-roasted beans.",
   feel: "Warm, hand-made.",
@@ -20,7 +20,8 @@ const floor = () => ({
   language: "both English and Arabic",
   publicAddress: "Warehouse 4, Street 8, Al Quoz 3, Dubai",
   publicPhone: "+971 4 555 0182, +971 50 555 0147",
-  publicEmail: "hello@zaytoon.ae", website: "https://zaytoon.ae",
+  publicEmail: "hello@zaytoon-cafe-dubai.com",
+  website: "https://zaytoon-cafe-dubai.com",
   about: "Slow-roasted coffee and a home-style breakfast.",
   services: "Specialty coffee, Emirati breakfast, Catering",
 });

@@ -1,26 +1,6 @@
 # The product policy map, part 8
 
-Part 8 of 9.
-
-#### `assessment-paid`
-Service: paid. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `paid-media-plan`
-Service: paid. Cadence: quarterly.
-Client approval: always. Release: yes, by client.
-Screen: plan.
-Needs: budget-allocation, marketing-strategy, measurement-plan,
-research-dossier, keyword-map (campaign-is-search).
-
-#### `campaign-build`
-Service: paid. Cadence: per-campaign.
-Client approval: none. Release: yes, by agent (performance-lead).
-Screen: campaign.
-Needs: paid-media-plan, copy-deliverable, usage-report, design-deliverable
-(campaign-uses-media), keyword-map (campaign-is-search).
+Part 8 of 8.
 
 #### `paid-report`
 Service: paid. Cadence: weekly.
@@ -74,7 +54,7 @@ Needs: marketing-strategy, measurement-plan, access-checklist.
 Service: email-and-messaging. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: none.
-Needs: lifecycle-map, email-campaign.
+Needs: lifecycle-map.
 
 #### `assessment-conversion`
 Service: conversion. Cadence: once.
@@ -176,7 +156,7 @@ Needs: website-concept-pictures.
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
-Needs: website-concept, arabic-brand-sheet.
+Needs: website-concept, arabic-brand-sheet (piece-carries-arabic).
 
 #### `website-visuals`
 Service: website. Cadence: once.
@@ -264,14 +244,6 @@ Client approval: none. Release: no.
 Screen: not in the product.
 Needs: measurement-plan, client-report.
 
-#### `email-campaign`
-Service: agency-only. Cadence: per-campaign.
-Client approval: unless-standing. Release: yes, by client.
-Screen: not in the product.
-Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
-copy-deliverable (email-carries-copy), design-deliverable
-(email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
-
 #### `logo-brief`
 Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by client.
@@ -283,3 +255,22 @@ Service: logo-identity. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: concepts.
 Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).
+
+#### `business-kit`
+Service: logo-identity. Cadence: once.
+Client approval: unless-standing, waived by template-reexport-rules. Release:
+yes, by client.
+Screen: queue, with the action it feeds.
+Needs: brand-guidelines, logo-routes, usage-report.
+
+#### `service-plan`
+Service: standalone. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: order.
+Needs: client-brief.
+
+#### `service-update`
+Service: standalone. Cadence: weekly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: service-plan, usage-report.

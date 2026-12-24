@@ -99,3 +99,19 @@ test('a lettering the judge does not clearly approve fails closed',
       loop: loop(false) } })({ name: 'Mira', face: 'poppins' });
     assert.equal(got.ok, false);
   });
+
+test('4px: the judge is told the order; the letter reader is not', async () => {
+  const dir = tmp();
+  const intake = path.join(dir, 'intake.json');
+  fs.writeFileSync(intake, JSON.stringify({ brief: { Scope: 'Cafe Zed.' },
+    deliverables: { list: ['logo'] } }));
+  const order = path.join(dir, 'order.json');
+  fs.writeFileSync(order, JSON.stringify({ intake: { file: intake } }));
+  const tasks = [];
+  const d = { ask: async (c) => { tasks.push(c.task);
+    return { text: '{"verdict":"approve","reasons":[],"letters":""}' }; } };
+  await judgePort({ d, orderFile: order })({ idea: {}, rubric: 'r' });
+  await readPort({ d, orderFile: order })(Buffer.from('png'));
+  assert.match(tasks[0], /Cafe Zed/);
+  assert.doesNotMatch(tasks[1], /Cafe Zed/);
+});

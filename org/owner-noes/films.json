@@ -125,6 +125,60 @@
     "file": "tools/website-motion-maker.test.mjs",
     "test": "the film port asks the writer and uses the film road"
    }
+  },
+  {
+   "id": "films-unnamed-freeze",
+   "no": "5ai",
+   "words": [
+    "no freeze in a film the shot list does not name"
+   ],
+   "instead": [
+    "name the hold on its shot"
+   ],
+   "block": {
+    "file": "tools/lib/film-cut-rate.mjs",
+    "fn": "rated"
+   },
+   "attempt": {
+    "file": "tools/film-cut-rate.test.mjs",
+    "test": "a freeze the shot list does not name is refused"
+   }
+  },
+  {
+   "id": "films-restyle-lost-frames",
+   "no": "5ai",
+   "words": [
+    "no restyled clip with fewer distinct frames than the source"
+   ],
+   "instead": [
+    "make it again"
+   ],
+   "block": {
+    "file": "tools/lib/film-cut-rate.mjs",
+    "fn": "keptFrames"
+   },
+   "attempt": {
+    "file": "tools/film-cut-rate.test.mjs",
+    "test": "the restyle road refuses a result that lost frames"
+   }
+  },
+  {
+   "id": "films-never-moves",
+   "no": "5ai",
+   "words": [
+    "a film that never moves is not a film unless the plan names it a still"
+   ],
+   "instead": [
+    "move it, or name the hold in the shot list"
+   ],
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "a film that never moves is refused"
+   }
   }
  ]
 }

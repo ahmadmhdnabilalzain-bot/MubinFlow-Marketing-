@@ -14,6 +14,8 @@
    "picture-place",
    "picture-product"
   ],
+  "tools/lib/bed-cast-seat.mjs": ["music-sound"],
+  "tools/lib/voice-cast-seat.mjs": ["voice-over"],
   "tools/lib/social-genfilm-ports.mjs": [
    "film-shot",
    "talking-person",
@@ -22,6 +24,7 @@
   ],
   "tools/lib/website-makers.mjs": ["picture-place", "picture-product"],
   "tools/lib/motion-write.mjs": ["motion-script"],
+  "tools/lib/logo-symbol-ports.mjs": ["logo-mark"],
   "tools/lib/website-build-maker.mjs": [
    "page-layout",
    "web-copy",
@@ -75,6 +78,7 @@
   "tools/lib/study-claude.mjs": ["strategy"],
   "tools/lib/asset-3d/photo-model.mjs": ["picture-product"],
   "tools/logo-live-run.mjs": ["logo-mark", "colour-type"],
+  "tools/lib/logo-symbol-ports.mjs": ["logo-mark"],
   "tools/profile-pictures.mjs": ["picture-person", "picture-product"],
   "tools/social-briefing-ask.mjs": ["client-question"],
   "tools/cd-judge.mjs": ["judge:page-layout"],
@@ -119,6 +123,9 @@
   ]
  },
  "none": {
+  "a dry run with stand-in seats: it makes nothing for an order": [
+   "tools/lib/motion-model-kit.mjs"
+  ],
   "it checks a guide, and makes nothing for an order": [
     "tools/lib/guide-audit.mjs"
   ],
@@ -126,6 +133,9 @@
    "packages/intake-reader/src/sdk-see.ts",
    "packages/runner/src/sorter.ts",
    "tools/lib/document-read.mjs"
+  ],
+  "a dry run, paid services stood in: makes nothing for an order": [
+   "tools/lib/motion-model-kit.mjs"
   ],
   "it asks through the seam social-pictures declares": [
    "tools/lib/social-people.mjs"

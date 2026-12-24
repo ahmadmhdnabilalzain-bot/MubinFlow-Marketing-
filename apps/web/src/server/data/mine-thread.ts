@@ -8,6 +8,7 @@ import {
   marketingAdjustmentRefusal, marketingKeyedId,
 } from "@payroll/marketing/marketing";
 import { runChat } from "../chat";
+import { answerQuestion } from "../open-question";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
@@ -166,8 +167,14 @@ const NOT_HERE = "that chat is not open to a reply now";
 
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
-  to: { chat: "intake" | "adjust"; job?: string | undefined },
+  to: { chat: ReplyTarget["chat"] | "facts";
+    job?: string | undefined },
   text: string, service = "website"): Promise<Result<true>> {
+  // a question is answered beside a chat that is open, never through it
+  if (to.chat === "facts") {
+    const code = await answerQuestion(seat, client, to.job ?? "", text);
+    return code === "ok" ? yes(true) : no(code, "that was not accepted");
+  }
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;

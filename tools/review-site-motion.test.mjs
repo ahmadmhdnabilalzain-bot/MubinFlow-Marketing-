@@ -1,14 +1,16 @@
 // Review of the website motion step (LEDGER 5bb): what code holds about
 // the made film, its first frame and made 3D.
 // No paid call.
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
+import { config, fakeModel, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
+import { openGate } from './lib/pre-make.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'review-motion-'));
@@ -67,12 +69,15 @@ const order = (kind, more = []) => ({ job: 'INT-review',
       references: ['https://example.com/'] } }, ...more] });
 
 test('made 3D of invented shapes is refused as code-drawn', async () => {
-  let asked = 0;
+  // turned: an order with no model used to stop here. Now the one road
+  // files it (picture tool, image-to-3D); no shape is ever invented
   const r = await motionMaker({ motionRender: () => assert.fail('rendered'),
-    ask: async () => { asked += 1; return { text: '{}' }; } })(
+    blenderClean: () => assert.fail('cleaned'), premake: openGate(),
+    jobsRoot: temp(), loopConfig: config(false),
+    modelCall: async () => { throw new Error('the picture tool is asked'); },
+    ask: stepAsk(async () => ({ text: 'a bread basket' })) })(
     ctx(order('made-3d')));
-  assert.match(r.message, /invented shapes are code-drawn/);
-  assert.equal(asked, 0);
+  assert.match(r.message, /the picture tool is asked/);
 });
 
 test('a film starts only from a signed-off picture', async () => {
@@ -86,6 +91,8 @@ test('a film starts only from a signed-off picture', async () => {
 
 test('the scene writer drafts, is reviewed and mends in the loop', async () => {
   const glb = write(temp(), 'm.glb', 'glb');
+  // turned: a model is used only with its record beside it
+  fileTestModel(glb);
   const made = { artifact: 'model-3d', kind: 'make', files: [glb],
     madeBy: 'gateway-picture+image-to-3d+blender-clean' };
   const scene = (z) => JSON.stringify({ objects: [{ id: 'a', model: 'm1',

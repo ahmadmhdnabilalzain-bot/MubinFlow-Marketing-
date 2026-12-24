@@ -1,6 +1,7 @@
 // 5bi, 5bj: our own site holds three live products, and the owner's go
 // for paid pictures covers Nano Banana 3 on this order only. Each
 // refusal is shown with a planted fault. Nothing is sent.
+import { withSectorBar } from './lib/sector-bar-door.mjs';
 import './lib/gate-testkit.mjs';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -135,10 +136,11 @@ const call = async (model, orderId) => {
       { headers: { 'content-type': 'application/json' } });
   };
   try {
-    await withUsage({ job: 'INT-go', step: 's', role: 'r', root,
-      order: orderId, spend: ORDER.spend },
+    // our own site's order in hand, as the flow gives it to the door
+    await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-go',
+      step: 's', role: 'r', root, order: orderId, spend: ORDER.spend },
     () => gatedFetch(`https://queue.fal.run/${model}`, { method: 'POST',
-      body: '{"image_url":"https://x.test/a.png"}' }));
+      body: '{"image_url":"https://x.test/a.png"}' })));
     return { sent, lines: readUsage(dir).length };
   } catch (e) {
     return { sent, lines: readUsage(dir).length, why: e.message };

@@ -7,7 +7,9 @@ guide (/guides/image-prompting.md), the two model pages
 the pages do not state is marked "not found". Nothing was generated.
 
 Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
-lay lettering by code and use no generation upscaler.
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 GPT Image is not one of ours.
 
 ## Models and endpoints

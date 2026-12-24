@@ -77,7 +77,7 @@ export type MarketingIntakeAgentTurn = {
 
 /** LEDGER 4me: a reply in Arabic passes the engine's checks before it
  * is sent; what it breaks goes back to the agent as the notice. */
-const arabicFaults = (say: string, v?: "msa" | "gulf") =>
+const arabicFaults = (say: string, v?: string) =>
   (arabicShare(say) < 0.5 ? [] : marketingArabicChatFaults(say, v))
   .map((f) => `Arabic in your reply: ${f}`);
 

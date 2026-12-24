@@ -1,6 +1,8 @@
 // LEDGER 5bc: real attempts, each the forbidden thing into the real
 // tool. No paid request is sent.
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { ts, answered } from './lib/owner-noes-kit.mjs';
 import { premake } from './lib/pre-make.mjs';
@@ -39,6 +41,26 @@ test('no 4ep: GSAP in a client site', async () => {
   const a = await ts('packages/site-workspace/src/allowlist.ts');
   assert.throws(() => a.checkPackage({ name: 'gsap', version: '3.0.0' }),
     /never used/);
+});
+
+test('no 5ap: Remotion in a client site or in our own packages', async () => {
+  const a = await ts('packages/site-workspace/src/allowlist.ts');
+  for (const name of ['remotion', '@remotion/player', 'lenis']) {
+    assert.throws(() => a.checkPackage({ name, version: '4.0.0' }),
+      /never used/);
+  }
+  const manifests = execFileSync('git', ['ls-files', '*package.json'],
+    { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const names = (re, files) => files.filter((f) =>
+    re.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(names(/"(@remotion\/|remotion")/, manifests), []);
+  // Lenis: the workspace's packages and apps
+  assert.deepEqual(names(/"lenis"/,
+    manifests.filter((f) => /^(packages|apps)\//.test(f))), []);
+  const code = execFileSync('git', ['ls-files', 'packages/*.ts'],
+    { encoding: 'utf8' }).split('\n').filter((f) => f && fs.existsSync(f));
+  assert.deepEqual(code.filter((f) => /(from|import\()\s*["']lenis["']/
+    .test(fs.readFileSync(f, 'utf8'))), []);
 });
 
 test('no 4uf: an email campaign service or sender', () => {

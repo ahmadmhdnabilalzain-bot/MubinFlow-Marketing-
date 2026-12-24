@@ -17,11 +17,11 @@ export const LINE = 'Fresh bread comes out of the oven at seven. Come '
   + 'by this morning and bring a friend.';
 
 /** The voice, as a local text-to-speech (stands in for the fal voice). */
-export function voice() {
+export function voice(line = LINE) {
   const w = tmpdir('voice-');
   const wav = path.join(w, 'v.wav');
   const mp3 = path.join(w, 'v.mp3');
-  run('espeak-ng', ['-v', 'en-us', '-s', '150', '-w', wav, LINE]);
+  run('espeak-ng', ['-v', 'en-us', '-s', '150', '-w', wav, line]);
   run('ffmpeg', ['-y', '-v', 'error', '-i', wav, mp3]);
   return fs.readFileSync(mp3);
 }
@@ -51,7 +51,7 @@ function shotOf(a, n, speech) {
 }
 
 export const FILM = { speaker: { look: 'A baker in a plain apron at a '
-  + 'counter', voice: { id: 'v-en', language: 'en' } }, shots: [
+  + 'counter', voice: { language: 'en' } }, shots: [
   { scene: 'The baker greets the camera', seconds: 5, line: LINE },
   { scene: 'A tray of loaves on the counter', seconds: 4 },
   { scene: 'The shop door opens at dawn', seconds: 4 },

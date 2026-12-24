@@ -5,9 +5,17 @@ import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { lineOf } from './site-filed.mjs';
 import { resultFaults } from './site-claims.mjs';
-import { arabicGroup } from './site-lines-arabic.mjs';
+import { arabicFirst, arabicGroup, arabicLineFaults }
+  from './site-lines-arabic.mjs';
+import { byCode, chosenOf, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+
+const ASK = 'You write the home page sections: what the company is (a '
+  + 'heading and one short paragraph), one sentence for each product in '
+  + '`write`, and the heading of the closing section that asks the reader '
+  + 'to act. Answer one JSON object {"heading","text","closing",'
+  + '"products":[{"product","line"}]}.';
 
 const EN = 'You write the home page sections of a UAE business website from '
   + 'the signed facts only: what the company is (a heading and one short '
@@ -32,14 +40,31 @@ const englishFaults = (f, write) => (a) => fields(a, write).flatMap(
   });
 
 /** The section as the document holds it; `ar` gives each line id's. */
-function built(products, en, ar) {
-  const line = (id, text) => ({ en: text.trim(), ar: ar(id) });
+function built(f, products, en, ar) {
+  const line = (id, text) => byCode(f, text?.trim(), ar(id));
   return { about: { heading: line('about-heading', en.heading),
     text: line('about-text', en.text) },
   products: products.map((p, i) => ({ product: p.name, line: p.filed
-    ?? line(`line-${i + 1}`, en.products.find((x) => x.product
-      === p.name).line) })),
+    ? chosenOf(f, p.filed) : line(`line-${i + 1}`,
+      en.products.find((x) => x.product === p.name)?.line) })),
   closing: { heading: line('closing', en.closing) } };
+}
+
+/** The line ids and texts of one home answer, in one order. */
+const idLines = (a, products, key) => [['about-heading', a.heading],
+  ['about-text', a.text], ['closing', a.closing],
+  ...products.flatMap((p, i) => (p.filed ? [] : [[`line-${i + 1}`,
+    list(a.products).find((x) => x.product === p.name)?.line]]))]
+  .map(([id, text]) => ({ id, [key]: String(text ?? '').trim() }));
+
+async function arabicHome(ctx, f, products, task) {
+  const linesOf = (a) => idLines(a, products, 'ar');
+  const { group } = await arabicFirst(ctx, f, { key: 'home',
+    step: 'home-first-ar', system: ASK, task, linesOf,
+    faults: (lines) => arabicLineFaults(f, lines)(lines) });
+  return { group, build: (gated) => built(f, products, {
+    heading: '', text: '', closing: '', products: [] }, (id) =>
+    gated.find((g) => g.id === id).ar.trim()) };
 }
 
 export async function homeDraft(ctx, f) {
@@ -50,16 +75,18 @@ export async function homeDraft(ctx, f) {
     ({ name: p.name, about: p.about, filed: lineOf(f, p.name) }));
   if (products.length === 0) return undefined;
   const write = products.filter((p) => !p.filed).map((p) => p.name);
+  const task = JSON.stringify({ products: products
+    .map((p) => ({ name: p.name, about: p.about })), write });
+  if (!wants(f, 'en')) return arabicHome(ctx, f, products, task);
   const en = await seatRepaired(ctx, { role: 'copywriter', step: 'home-en',
-    system: EN, facts: f, task: JSON.stringify({ products: products
-      .map((p) => ({ name: p.name, about: p.about })), write }) },
+    system: EN, facts: f, task },
   englishFaults(f, write));
   const sent = [['about-heading', en.heading], ['about-text', en.text],
     ['closing', en.closing], ...products.flatMap((p, i) => (p.filed ? []
       : [[`line-${i + 1}`, en.products.find((x) => x.product === p.name)
         .line]]))].map(([id, text]) => ({ id, en: text.trim() }));
-  const group = await arabicGroup(ctx, f, { key: 'home', step: 'home-ar',
-    sent });
-  return { group, build: (gated) => built(products, en, (id) =>
-    gated.find((g) => g.id === id).ar.trim()) };
+  const group = wants(f, 'ar') ? await arabicGroup(ctx, f, { key: 'home',
+    step: 'home-ar', sent }) : undefined;
+  return { group, build: (gated = []) => built(f, products, en, (id) =>
+    gated.find((g) => g.id === id)?.ar.trim()) };
 }

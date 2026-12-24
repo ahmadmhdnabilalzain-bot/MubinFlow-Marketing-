@@ -52,3 +52,12 @@ describe("the facts of a model", () => {
       }
     });
 });
+
+describe("a frame set", () => {
+  const draw = { piece: "p1", route: "shot", source: "{}", mode: "frames" };
+  it("is asked of a shot only", () => {
+    expect(MarketingMediaRenderInput.safeParse(draw).success).toBe(true);
+    expect(MarketingMediaRenderInput.safeParse(
+      { ...draw, route: "scene" }).success).toBe(false);
+  });
+});

@@ -940,7 +940,14 @@
    ],
    "need-facts": [
     "To finish your logo files we still need: ",
-    "{items}. Please send these to our team."
+    "{items}. Please reply to this message with it."
+   ],
+   "fact-noted": [
+    "Thank you. We noted {fact}: ",
+    "{value}. Reply if that is wrong."
+   ],
+   "step.website-film-script": [
+    "read your film's script and approve it"
    ],
    "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
@@ -1657,6 +1664,16 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "team-question": [
+    "A question from your team"
+   ],
+   "new-order": [
+    "That is more work than this order holds, so it was not kept ",
+    "as an answer."
+   ],
+   "new-order-link": [
+    "Place a new order"
    ]
   },
   "app-setup": {

@@ -34,7 +34,7 @@ test('the voice is counted by its characters', () => {
   const line = 'x'.repeat(1000);
   const c = filmCost({ shots: [{ id: 's1', seconds: 5, spoken: true,
     line }] });
-  assert.equal(c.lines.voice, 0.1);
+  assert.equal(c.lines.voice, 0.08);
 });
 
 test('the estimate on the record is the whole film, not one render of '

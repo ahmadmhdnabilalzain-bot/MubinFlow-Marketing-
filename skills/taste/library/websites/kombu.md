@@ -305,7 +305,7 @@ Unseen:
 Second look and second return visit, 2026-12-23. Ready for the lead;
 `studied` is not set here.
 
-- Counted with tools/sheets-seen.mjs, the sound picture included: desktop
+- Counted with the sheet counter, the sound picture included: desktop
   62 of 62 sheets, phone 14 of 14 sheets.
 - Return files read at one picture a second; close-ups cut at thirty for
   change, page change, add to cart, menu, footer, cart, swipe, tile hover

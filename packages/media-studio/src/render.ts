@@ -38,6 +38,9 @@ function badRequest(r: MarketingRenderRequest): string | null {
   if (!MarketingPieceKey.safeParse(r.piece).success) return "the piece key";
   if (!MarketingRenderRoute.safeParse(r.route).success) return "the route";
   if (!MarketingRenderMode.safeParse(r.mode).success) return "the mode";
+  if (r.mode === "frames" && r.route !== "shot") {
+    return "a frame set is made from a shot (route shot) only";
+  }
   if (r.mode === "model" && r.route !== "shot") {
     return "a model is made from a shot (route shot) only";
   }
@@ -48,6 +51,24 @@ function badRequest(r: MarketingRenderRequest): string | null {
     && t.every((x) => Number.isFinite(x) && x >= 0 && x <= L.maxSeconds);
   return ok ? null : `stills need 1 to ${L.maxStills} times, 0 to `
     + `${L.maxSeconds} s`;
+}
+
+/** A frame set: its tar, and the frames to look at. */
+async function afterFrames(o: StudioMediaOptions, client: string,
+  made: RouteMade, work: string) {
+  const limits = limitsOf(o);
+  const s = await storeAll(o.files, client, { frames: made.frames }, work,
+    limits.maxFileBytes);
+  if (!s.ok) return s;
+  const tar = await putFile(o.files, client, made.tar!,
+    { purpose: "media", extension: "tar" }, limits.maxFileBytes);
+  if (!tar.ok) return tar;
+  const out = MarketingRenderOutput.safeParse({ ...s.stored,
+    file: tar.ref, measures: { ...measureStills(made.frames.length, []),
+      sizeBytes: fs.statSync(made.tar!).size } });
+  return out.success ? marketingOk({ rendered: out.data })
+    : marketingRefuse("render-refused", "the frame set could not be "
+      + "described in the contract's shape");
 }
 
 /** A model: one GLB, kept as kind model, its facts and size measured. */
@@ -69,6 +90,7 @@ async function afterModel(o: StudioMediaOptions, client: string,
 async function afterRoute(o: StudioMediaOptions, client: string,
   made: RouteMade, work: string) {
   if (made.model) return afterModel(o, client, made.model);
+  if (made.tar) return afterFrames(o, client, made, work);
   const limits = limitsOf(o);
   let frames = made.frames;
   let measures;

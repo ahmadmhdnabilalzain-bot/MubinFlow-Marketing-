@@ -1,13 +1,6 @@
 # The product policy map, part 5
 
-Part 5 of 9.
-
-#### `library`
-Performed by: the client.
-Look through approved media not yet posted.
-Shows: preview, piece, destination, due.
-Filters: month, platform, kind.
-A piece leaves when: posted on every destination it was made for.
+Part 5 of 8.
 
 #### `flagged`
 Performed by: the person the held item names.
@@ -112,7 +105,7 @@ website-design, website-motion, website-build, website-launch.
 The agency's own work: not available yet.
 Documents: proposal, proposal-draft, cost-model, security-questionnaire-answers,
 resource-confirmation, ops-review, agency-scorecard, account-plan,
-effectiveness-case, email-campaign.
+effectiveness-case.
 
 #### `logo-identity`
 Logo and identity: available.
@@ -178,21 +171,6 @@ Holds when in scope: the producing agent only.
 Row: qa-report needs landing-page-spec (signed-off).
 When: the page is a campaign landing page.
 Holds when in scope: the producing agent only.
-
-#### `email-carries-copy`
-Row: email-campaign needs copy-deliverable (signed-off).
-When: the email carries a piece's copy.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-designs`
-Row: email-campaign needs design-deliverable (signed-off).
-When: the email carries designed assets.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: email-campaign needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
 
 #### `came-by-proposal`
 Row: client-brief needs proposal-draft (draft).
@@ -283,4 +261,29 @@ Holds when in scope: standalone.
 #### `site-is-upgrade`
 Row: council-record needs assessment-website (signed-off).
 When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `site-is-upgrade`
+Row: website-concept needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept-pictures needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
 Holds when in scope: the client's profile says so.

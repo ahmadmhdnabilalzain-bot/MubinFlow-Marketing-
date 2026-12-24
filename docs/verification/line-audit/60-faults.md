@@ -27,3 +27,9 @@ One line a fault: file, line after mending, said, now, why.
   name GSAP or Lenis, with no word that we do not use them)"; now: "Their
   libraries are their choice too: no GSAP, native scroll only"; why: GSAP is
   never used on any site; a recipe read alone would teach it.
+
+## Sweep 7
+
+- skills/taste/library/sector-bars/finance-commodities-web3.md line 96: said:
+  "one shape from the mark for loader"; now: "for the opening"; why: Item 13
+  and G36 rule a loader out.

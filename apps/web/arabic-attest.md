@@ -115,3 +115,15 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
   its answers and the domain steps. Plain Modern Standard wording, no
   native reader yet, no gate record. Product names and the permission
   names stay in English as Cloudflare shows them.
+
+## Client order and piece lines, awaiting the gate
+
+- `client.order.step.hosting` and `client.piece.preview` were taken out
+  after their groups' gate run; every line still shown is the approved
+  one (4wa). The next run of `order` and `piece` drops them.
+
+## Added by w-host-sites, awaiting the Arabic record gate (4me)
+
+- `payFirst.form-not-filled`, `payFirst.arabic-logo-not-ready` and
+  `payFirst.dialect-held`: the Arabic file held the English. Plain
+  Modern Standard wording; no record yet.

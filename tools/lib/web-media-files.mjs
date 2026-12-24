@@ -75,10 +75,21 @@ function filmChecks(id, p, files) {
     poster: at('poster') } };
 }
 
+/** A frame set's folder must be the order's own: its counts and still. */
+function frameChecks(id, p, files) {
+  const base = String(p.folder).replace(/^\//, '').replace(/\/?$/, '/');
+  const faults = ['set.json', 'still/desk-0.webp']
+    .filter((f) => !files.includes(`${base}${f}`))
+    .map((f) => `${id}: "${f}" is not a file in the order's folder `
+      + `"${base}"`);
+  return { faults, extra: { folder: base } };
+}
+
 /** { faults, extra }: `extra` is merged into the props the page gets. */
 export function mediaChecks(d, props, ctx) {
   const id = d.id, files = ctx.files ?? [], extra = {};
   if (FILM[id]) return filmChecks(id, props, files);
+  if (id === 'scroll-film') return frameChecks(id, props, files);
   if (!d.needs?.includes('model')) return { faults: [], extra };
   const url = modelOf(id, props, files, ctx.model);
   if (GIVEN.has(id)) {

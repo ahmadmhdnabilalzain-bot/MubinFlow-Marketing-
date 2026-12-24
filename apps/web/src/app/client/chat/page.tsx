@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { MARKETING_ROUNDS_TEXT } from "@payroll/contract";
 import { MessagesSquare, Paperclip } from "lucide-react";
 import { Notice } from "../../../components/client/notice";
+import { openQuestionFor } from "../../../server/open-question";
 import { PieceReview, type ReviewWords }
   from "../../../components/client/piece-review";
 import { Thread } from "../../../components/client/thread";
@@ -47,6 +48,7 @@ export default async function Messages({ searchParams }: {
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const r = await threadOf(seat, seat.client, sid);
   const th = r.ok ? r.value : null;
+  const teamQ = await openQuestionFor(seat, seat.client);
   // what was unread is shown as new now, and is read from here on
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
@@ -88,7 +90,8 @@ export default async function Messages({ searchParams }: {
         aria-current={x.id === (asked?.id ?? "website") ? "page"
           : undefined}>{shortName(x.name[lang])}</Link>)}
     </nav>
-    <div className="mt-4"><Notice q={q} /></div>
+    <div className="mt-4"><Notice q={q.e === "new-order" ? {} : q} />
+    </div>
     <div className="grid gap-4">
       {shown?.ok ? <PieceReview piece={shown.value} order={order!}
         words={uiWords(lang, dayOf(lang, shown.value.day)) as ReviewWords}
@@ -111,6 +114,26 @@ export default async function Messages({ searchParams }: {
           <p>{c("begin", { name: shortName(asked?.name[lang]
             ?? "") })}</p>
           <Button type="submit">{c("start")}</Button>
+        </form></Card> : null}
+      {teamQ ? <Card className="grid gap-3 p-3" data-testid="question">
+        <p lang="en" dir="auto" className="font-medium">
+          {appLine("app-client-chat", "team-question", lang)}</p>
+        {teamQ.ask ? <p dir="auto" lang={ARABIC.test(teamQ.ask) ? "ar"
+          : "en"}>{teamQ.ask}</p> : null}
+        {q.e === "new-order" ? <p role="alert" data-testid="new-order"
+          lang="en" dir="auto" className="text-app-bad">
+          {appLine("app-client-chat", "new-order", lang)}{" "}
+          <Link href="/start" className="underline">
+            {appLine("app-client-chat", "new-order-link", lang)}
+          </Link></p> : null}
+        <form action={sendThread} className="grid gap-2">{svcField}
+          <input type="hidden" name="chat" value="facts" />
+          <input type="hidden" name="job" value={teamQ.job} />
+          <WordGuard kind="chat">
+            <Textarea name="text" dir="auto" required
+              aria-label={t("say")} placeholder={t("say")} />
+          </WordGuard>
+          <Button type="submit">{t("sendIntake")}</Button>
         </form></Card> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
         <form action={th.reply.chat === "intake" ? sendChat : sendThread}
@@ -141,7 +164,7 @@ export default async function Messages({ searchParams }: {
             <Button type="submit" variant="secondary">{c("upload")}
             </Button>
           </form></details> : null}</Card>
-        : th && th.entries.length > 0 ? <p className="app-t-small"
+        : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
         card={scene.value} lang={lang} /> : null}
@@ -165,6 +188,8 @@ export default async function Messages({ searchParams }: {
     </div>
   </div>;
 }
+
+const ARABIC = /\p{Script=Arabic}/u;
 
 /** A service no client can order yet: said plainly, with a way back. */
 async function SoonService({ id }: { id: string }) {

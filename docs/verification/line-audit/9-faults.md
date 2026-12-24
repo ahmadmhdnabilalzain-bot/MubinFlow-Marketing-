@@ -149,10 +149,8 @@ Read whole on 24 December: 18 faults. Thirteen are mended by a row in
 `org/ledger-supersedes.json` that names the later entry and says today's
 rule (4ax, 4l, 4m, 4bu, 4dw, 4fo, 4gy, 4hg, 4il, 4na, 4tw, 4vb, 4wf,
 4xe), and 4bh now prints its card (`tools/lib/ledger-digest.mjs`).
-Still open, no later entry or ruling covers them and they have no card:
-
-- 3m, 4bd: only a quoted aside is printed, not a rule.
-- 4aj: an opening of the entry is printed, not a rule.
+The lead then ruled that 3m, 4aj and 4bd state no rule (with 4ah and
+4an): `noRule` in the same file leaves them out. None stands open.
 
 ## docs/references/website
 
@@ -229,3 +227,24 @@ Their faults are in the sections above, under the short names.
 - `docs/ledger/rules-in-force.md`:
   4dv uploads a client's website, unmarked though 4rz replaces it. Left:
   generated file.
+
+## Sweep 7
+
+- docs/ledger/rules-in-force.md line 27 (old): said: 3m, 4ah, 4aj, 4an, 4bd
+  shown as a title and a quoted fragment; now: left out; why: No rule to
+  follow; lead's ruling.
+- docs/ledger/rules-in-force.md line 101: said: 4ax: five leaders in the city
+  "for other services"; now: biggest worldwide for every visual bar, city
+  leaders for social and ads; why: 4ax with 4yj.
+- docs/ledger/rules-in-force.md line 338: said: 4dv: design with "gsap"; now:
+  gsap left out, 4dx and 4ep named; why: 4dx, 4ep.
+- docs/ledger/rules-in-force.md line 534: said: 4fv: the app is not built until
+  the agents pass; now: the app is built now, launch waits; why: 4qu.
+- docs/ledger/rules-in-force.md line 838: said: 4ih: every product under the
+  brand; now: only live products shown; why: 4ya, 5bi.
+- docs/ledger/rules-in-force.md line 901: said: 4iz: Lenis plus GSAP
+  ScrollTrigger; now: native scroll; why: 4dx, 4ep, 4sh.
+- docs/ledger/rules-in-force.md line 914: said: 4jb: Lenis scroll drives the
+  camera; now: native scroll drives it; why: No scroll capture.
+- docs/ledger/rules-in-force.md line 1377 (old): said: 4oj, 4ok, 4om hold
+  judging; now: left out; why: 4vx lifted the hold.

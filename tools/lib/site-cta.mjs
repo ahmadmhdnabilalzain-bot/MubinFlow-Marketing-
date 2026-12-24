@@ -3,6 +3,7 @@
 import { slugOf } from './site-facts.mjs';
 import { productOf } from './site-rows.mjs';
 import { GIVEN } from './host-settings.mjs';
+import { byCode } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const CLIENT_APP = 'client-app: address not yet given';
@@ -60,7 +61,8 @@ export const secondAr = (name, f) => actionsOn(name, f).slice(1)
 export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();
   const acts = actionsOn(name, f);
-  const label = (i) => ({ en: t(en[ctaKey(i)]), ar: t(ar[`${ctaKey(i)}Ar`]) });
+  const label = (i) => byCode(f, t(en?.[ctaKey(i)]),
+    t(ar?.[`${ctaKey(i)}Ar`]));
   const first = { label: label(0),
     destination: acts[0] ? destinationOf(acts[0], f.host)
       : /^contact/i.test(name) ? '/contact#form' : enquiryAt(f) };

@@ -4,11 +4,12 @@
 // by the engine's decideRevision), a correction of the client's own
 // facts, and acceptance. Each is checked by `mayAsk` and recorded as
 // one event; nothing else adds these events.
+import { marketingClientLine } from "@payroll/contract";
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
-import { queueClientMessage } from "./client-messages";
+import { queueClientMessage, quoted } from "./client-messages";
 import type { JobEnv } from "./jobs";
 import { logoLine, pickLockedLine } from "./logo-client";
-import { mayAsk, logoState } from "./logo-order";
+import { mayAsk, logoState, openFact } from "./logo-order";
 import type { LogoEvents } from "./logo-ports";
 import { workOf } from "./logo-standin";
 
@@ -20,6 +21,7 @@ export type LogoAct =
   | { kind: "pick"; concept: string } | { kind: "more" }
   | { kind: "feedback"; text?: string; concept?: string }
   | { kind: "accept" }
+  | { kind: "facts"; text: string }
   | { kind: "change"; piece: (typeof LOGO_PIECES)[number];
     text: string; fact?: boolean };
 export type ActAnswer = { ok: true } | { ok: false; code: string;
@@ -47,6 +49,21 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       await queueClientMessage(e, { client, key: `logo/${order}/pick-locked`,
         kind: "stage", at, ...pickLockedLine() });
     }
+    return { ok: true };
+  }
+  if (a.kind === "facts") {
+    const fact = openFact(list);
+    const text = a.text.trim();
+    if (!fact || !text) return refuse("not-asked", "nothing is asked now");
+    await ev.add(client, order, { kind: "facts-given", fact, text, at });
+    // read back once, so a wrong answer is seen before the files are made
+    const n = list.filter((x) => x.kind === "facts-given").length + 1;
+    await queueClientMessage(e, { client,
+      key: `logo/${order}/facts-noted-${n}`, kind: "stage", at,
+      ...marketingClientLine("order.fact-noted", {
+        fact: marketingClientLine(
+          `order.fact.${fact.toLowerCase().replaceAll(" ", "-")}`).en,
+        value: quoted(text) }) });
     return { ok: true };
   }
   if (a.kind === "more") {

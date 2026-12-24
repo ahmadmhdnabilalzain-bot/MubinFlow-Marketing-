@@ -1,12 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 9.
-
-#### `ops-queue-rules`
-Queue and WIP rules.
-Agent: operations-manager. In product: yes.
-Based on: none. From level 2.
-Must state: WIP caps, queue rules, extra checks, owner, end date.
+Part 4 of 8.
 
 #### `client-reminder-templates`
 Reminder and invitation templates.
@@ -285,3 +279,10 @@ Performed by: the client.
 Gesture: confirm.
 See work outside the order; add it as a new order.
 Documents: request-routing.
+
+#### `library`
+Performed by: the client.
+Look through approved media not yet posted.
+Shows: preview, piece, destination, due.
+Filters: month, platform, kind.
+A piece leaves when: posted on every destination it was made for.

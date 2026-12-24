@@ -27,8 +27,8 @@ describe("the aspects, their weights and deductions (4oh 1)", () => {
     expect(m({}, true).map((d) => d.points)).toEqual([15]);
     expect(m({ buzzwords: ["seamless"] }).map((d) => d.points))
       .toEqual([10]);
-    expect(m({ focal: 4 }).map((d) => d.points)).toEqual([10]);
-    expect(m({ focal: 3 })).toEqual([]);
+    expect(m({ focal: 2 }).map((d) => d.points)).toEqual([10]);
+    expect(m({ focal: 1 })).toEqual([]);
     expect(m({ passive: ["Submit"] }).map((d) => d.points)).toEqual([5]);
     expect(marketingCdMath("post", true, sc(10), { headlineWords: 3,
       buzzwords: ["innovative"], passive: ["Submit"], focal: 5,
@@ -109,10 +109,10 @@ describe("faults counted by code, in English and Arabic (4oh 3)", () => {
     const view = (sections: object[]) => marketingCdFocal({
       viewport: { w: 1440, h: 900 }, sections: sections as never });
     expect(view([s({ heading: "Tea", buttons: ["Book", "Menu"],
-      images: [img(720, 0, 720, 900)] })]).count).toBe(3);
+      images: [img(720, 0, 720, 900)] })]).count).toBe(1);
     const busy = view([s({ heading: "Tea", buttons: ["Book"],
       images: [img(0, 0, 700, 450), img(720, 0, 700, 450)] })]);
-    expect(busy).toEqual({ count: 4, headline: 1, pictures: 2, action: 1 });
+    expect(busy).toEqual({ count: 2, headline: 1, pictures: 2, action: 1 });
     // a small icon and a picture below the fold are not focal points
     expect(view([s({ images: [img(0, 0, 60, 60), img(0, 1000, 900, 600)] }),
       s({ box: { x: 0, y: 1200, w: 1440, h: 600 }, heading: "More",

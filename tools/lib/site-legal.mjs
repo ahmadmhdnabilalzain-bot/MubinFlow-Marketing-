@@ -9,6 +9,7 @@ import path from 'node:path';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { enquiryAt } from './site-cta.mjs';
 import { textOf as pageText } from './site-page-text.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 /** A filed text as it was filed; a changed one is refused. */
 function read(entry) {
@@ -80,11 +81,13 @@ export function legalLines(f, name) {
   const own = arName(f, name);
   const title = EN_NAME[keyOf(name)] ?? name;
   const about = ABOUT[keyOf(name)];
-  return [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
+  const lines = [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
     en: ar ? title : `${title} (in English)` },
   { id: 'cta', ar: 'تواصلوا معنا', en: 'Contact us' },
   ...(about ? [{ id: 'description', ar: about.ar, en: about.en }] : []),
   ...(ar ? [] : [{ id: 'notice', ar: AR_ONLY, en: ONLY }])];
+  // with no English site, our Arabic is gated as it stands
+  return wants(f, 'en') ? lines : lines.map(({ en: _ref, ...l }) => l);
 }
 
 /** The page row of the client's own text. `lines`: what the Arabic gate
@@ -97,17 +100,19 @@ export function legalRow(f, name, lines) {
     return line;
   };
   const about = ABOUT[keyOf(name)];
+  const arabic = wants(f, 'ar');
   return { heading: EN_NAME[keyOf(name)] ?? name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
-    text: pageText({ english: en.trim(),
+    text: pageText({ ...(wants(f, 'en') ? { english: en.trim(),
       titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
-      descriptionEn: about?.en ?? `The ${name} page.`,
-      arabic: ar ? ar.trim() : said('notice'),
-      titleAr: titled(f, said('title')),
-      descriptionAr: said(about ? 'description' : 'title') }),
-    gloss: ar ? en.trim() : ONLY,
-    ...(ar ? {} : { englishOnly: true }),
-    callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
+      descriptionEn: about?.en ?? `The ${name} page.` } : {}),
+      ...(arabic ? { arabic: ar ? ar.trim() : said('notice'),
+        titleAr: titled(f, said('title')),
+        descriptionAr: said(about ? 'description' : 'title') } : {}) }),
+    ...(arabic ? { gloss: ar ? en.trim() : ONLY } : {}),
+    ...(arabic && !ar ? { englishOnly: true } : {}),
+    callsToAction: [{ label: byCode(f, 'Contact',
+      arabic ? said('cta') : undefined),
       destination: enquiryAt(f) }],
     evidence: [] };
 }

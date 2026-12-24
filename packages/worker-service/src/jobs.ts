@@ -6,7 +6,7 @@ import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
-import { clearMatter } from "./team-matter";
+import { clearMatter, readBackMatter } from "./team-matter";
 import { logError } from "./error-log";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
@@ -64,6 +64,11 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     }
     if (row.id === "trend-watch") {
       return await e.ports.startTrendWatch(client, slot);
+    }
+    if (row.id === "voice-watch") {
+      return e.ports.watchVoices ? await e.ports.watchVoices(client, slot)
+        : { ok: false, code: "not-connected", message: "the voice check "
+          + "is off: this host has no ElevenLabs key" };
     }
     if (row.id === "rival-study") {
       return await e.ports.refreshRivals(client, slot);
@@ -200,6 +205,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     r, at, row.every === "order");
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
+    await readBackMatter(e, next, again, at);
     if (next.state === "gave-up") await report(e, client, next, at);
     // it works again: the matter filed when it gave up is cleared
     // a later day's run says nothing of the day that failed

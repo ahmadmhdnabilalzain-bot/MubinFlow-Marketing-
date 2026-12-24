@@ -6,6 +6,11 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ideaPicture, logoDo, logoScreen } from
   "../src/server/logo-view";
+import { logoEvents } from "@payroll/marketing-worker-service";
+import { threadSay } from "../src/server/data/mine-thread";
+import { openQuestionFor } from "../src/server/open-question";
+import { profileFor } from "../src/server/profile-view";
+import { serviceRecords } from "../src/server/social-view-node";
 import { CLIENT, jobWorld } from "./job-world";
 
 const OTHER = "other-client";
@@ -58,5 +63,42 @@ describe("the logo screen's seat", () => {
       { kind: "pick", concept: "c1-1" }, { kind: "accept" }] as const) {
       expect(await logoDo(w.member, CLIENT, order, a)).toBe("owner-only");
     }
+  });
+});
+
+describe("a fact asked on the thread", () => {
+  it("takes the answer there, and the owner's words are kept", async () => {
+    const r = serviceRecords()!;
+    const events = logoEvents(r);
+    await events.add(CLIENT, order, { kind: "facts-asked",
+      fact: "public phone", at: new Date().toISOString() });
+    expect(await openQuestionFor(w.owner, CLIENT))
+      .toEqual({ job: order, ask: null });
+    expect(await threadSay(w.owner, CLIENT, { chat: "facts", job: order },
+      "+971 4 555 0182")).toMatchObject({ ok: true });
+    expect((await events.list(CLIENT, order)).at(-1)).toMatchObject({
+      kind: "facts-given", text: "+971 4 555 0182" });
+    expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(order);
+  });
+});
+
+describe("a question of the signed brief", () => {
+  it("is answered on the thread and kept with its date", async () => {
+    const q = await openQuestionFor(w.owner, CLIENT);
+    expect(q?.ask).toBeTruthy();
+    const say = (text: string) => threadSay(w.owner, CLIENT,
+      { chat: "facts", job: q!.job }, text);
+    expect(await say("Pay with 4111 1111 1111 1111"))
+      .toMatchObject({ ok: false, code: "card" });
+    expect(await say("Can you also design a menu?"))
+      .toMatchObject({ ok: false, code: "new-order" });
+    expect((await openQuestionFor(w.owner, CLIENT))?.job).toBe(q!.job);
+    expect(await say("We close on Mondays")).toMatchObject({ ok: true });
+    expect((await openQuestionFor(w.owner, CLIENT))?.job).not.toBe(q!.job);
+    const kept = (await profileFor(w.owner, CLIENT) as { value: {
+      facts: { say: string; at: string }[] } }).value.facts
+      .find((f) => f.say.includes("We close on Mondays"));
+    expect(kept?.at).toBeTruthy();
+    expect(await openQuestionFor(w.member, CLIENT)).toBeNull();
   });
 });

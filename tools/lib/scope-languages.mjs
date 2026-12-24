@@ -4,6 +4,22 @@ import fs from 'node:fs';
 
 const WORDS = [['en', /english/i], ['ar', /arabic/i]];
 
+/** Facts that name no language are a two-language site's. */
+export const wants = (f, code) => (f.languages ?? ['en', 'ar'])
+  .includes(code);
+
+/** A text by code, holding the chosen languages only. */
+export const byCode = (f, en, ar) => Object.fromEntries(
+  [['en', en], ['ar', ar]].filter(([code]) => wants(f, code)));
+
+/** A by-code text cut to the chosen languages, its order kept. */
+export const chosenOf = (f, map) => Object.fromEntries(Object.entries(map)
+  .filter(([code]) => wants(f, code)));
+
+/** The chosen languages, as a sentence names them. */
+export const tongues = (f) => Object.values(chosenOf(f,
+  { en: 'English', ar: 'Arabic' })).join(' and ');
+
 /** The languages the order or the brief names, once each. */
 export const inScope = (names = []) => [...new Set(
   Array.isArray(names) ? names : [])];
@@ -44,7 +60,7 @@ export function orderLanguages(order) {
 const CODES = /^[a-z]{2,3}(,[a-z]{2,3})*$/;
 
 /** Why `--languages` cannot be recorded; [] when it can or is absent. */
-export function languageOptionProblems(said, signed) {
+export function languageFlagProblems(said, signed) {
   if (said === undefined) return [];
   if (signed) {
     return ['--languages is for an order with no signed intake: the '

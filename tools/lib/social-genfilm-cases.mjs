@@ -180,10 +180,15 @@ const AT = '2026-12-21T08:00:00Z';
   const sen = await seams.senior('c1', 'o-record', p);
   const z = await seams.deliver('c1', 'o-record', [sen.piece]);
   out.record = { ok: set.ok, message: set.message, files: p?.files,
-    records: p?.film?.records, delivered: z.ok, inZip: z.ok
-      && Buffer.from((await import(new URL('../../apps/web/src/server/'
-        + 'zip-store.ts', import.meta.url).href)).readZip('c1', z.ref))
-        .includes('p1-s1.record.json') };
+    records: p?.film?.records, delivered: z.ok, inZip: await inZip(z) };
+}
+// what the client's zip holds of the piece: the film, no made record
+async function inZip(z) {
+  const { readZip } = await import(new URL(
+    '../../apps/web/src/server/zip-store.ts', import.meta.url).href);
+  const bytes = z.ok && Buffer.from(readZip('c1', z.ref));
+  return { film: !!bytes && bytes.includes('p1.mp4'),
+    records: !!bytes && bytes.includes('record.json') };
 }
 { // 9. f-grammar: the order's shots carry a completed camera, the
   // word lists are the media-gen ones, the real lint reads the scene

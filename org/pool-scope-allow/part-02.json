@@ -121,21 +121,6 @@
       "reason": "stop rule: hold scheduled posts in a crisis"
     },
     {
-      "dir": "skills/copywriter",
-      "file": "uae.md",
-      "text": [
-        "schedule with the Social Media Manager; keep"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-campaigns",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
       "dir": "skills/creative-director/frameworks",
       "file": "hero-film-craft.md",
       "text": [
@@ -199,7 +184,7 @@
       "text": [
         "- Near alternative: schedule posts automatic"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "prohibition: the service does not do this"
     },
     {
@@ -208,7 +193,7 @@
       "text": [
         "If the date of the post falls in a calendar"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "date logic for a plan, no posting work taught"
     },
     {
@@ -217,7 +202,7 @@
       "text": [
         "- A piece with a hard post date: back-schedu"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "date logic for a plan, no posting work taught"
     },
     {
@@ -249,21 +234,6 @@
         "website"
       ],
       "reason": "worked case names a scheduled post"
-    },
-    {
-      "dir": "skills/managing-director/playbooks",
-      "file": "pricing-and-packaging.md",
-      "text": [
-        "The catalogue lists scheduling as its own se"
-      ],
-      "services": [
-        "logo-and-identity",
-        "seo-geo",
-        "social-campaigns",
-        "ugc-photo-video",
-        "website"
-      ],
-      "reason": "names the service in the catalogue or onboarding"
     },
     {
       "dir": "skills/marketing-strategist/frameworks",

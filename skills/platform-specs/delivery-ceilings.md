@@ -89,8 +89,8 @@ addition: the output is made once, at the right size.
 4. When no model size matches, take the next size up and scale down
    once. Never generate above the next size up.
 5. When the model's smallest size is below the master, generate at
-   its largest size and say so in the hand-off. Do not upscale with
-   a second tool unless the brief allows it.
+   its largest size and say so in the hand-off. Upscale only a print
+   still, under `skills/media-generation/transformations.md`.
 6. Generate one master for all destinations, not one clip per
    platform. Reframing is done in editing, not by regenerating.
 7. Provider prices and size menus are not in this pack.

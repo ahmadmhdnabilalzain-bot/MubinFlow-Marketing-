@@ -11,10 +11,17 @@ const file = new URL("../../../jobs/mubinflow-ae-site/docs/website-copy"
   + ".json", import.meta.url);
 const own = () => JSON.parse(readFileSync(file, "utf8")).body;
 
+/** The page rows and legal changes a converted copy holds. */
+type Words = { body: string; seoTitle: string; seoDescription: string };
+type Converted = { pages: { path: string; gloss: unknown;
+  callsToAction: unknown; text: { en: Words; ar: Words } }[];
+  legalChanges?: { language: string }[] };
+
 describe("an old two-language website copy", () => {
   it("keeps every page's words under its language code", () => {
     const was = own();
-    const now = marketingCopyByLanguage(was);
+    const now = marketingCopyByLanguage(was) as Converted;
+    expect(now.pages).toHaveLength(was.pages.length);
     now.pages.forEach((p, i) => {
       const o = was.pages[i];
       expect(p.text.en).toEqual({ body: o.english,

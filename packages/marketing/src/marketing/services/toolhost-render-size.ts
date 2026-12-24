@@ -29,7 +29,7 @@ export async function marketingPieceDestinations(tx: MarketingStoreOps,
 }
 
 const FORMAT = { stills: "png", draft: "mp4", final: "mp4",
-  model: "glb" } as const;
+  model: "glb", frames: "webp" } as const;
 
 /** What a render is made at: the profile written on the job (asked and
  * right size alike: the size made) and how it was worked out. */
@@ -42,7 +42,8 @@ export async function marketingRenderSizing(tx: MarketingStoreOps,
   client: string, i: MarketingMediaRenderInput):
   Promise<MarketingRenderSizing> {
   const format = FORMAT[i.mode as MarketingRenderMode];
-  const destinations = i.mode === "model" ? []
+  // a model and a frame set have their own fixed sizes
+  const destinations = i.mode === "model" || i.mode === "frames" ? []
     : await marketingPieceDestinations(tx, client, i.piece);
   const asked = { ...(i.size?.width ? { width: i.size.width } : {}),
     ...(i.size?.height ? { height: i.size.height } : {}),
