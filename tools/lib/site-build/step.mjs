@@ -108,7 +108,7 @@ export function loopAsk(ctx, deps) {
       if (c.step === 'draft' && said.text) onDraft?.(said.text);
       return said;
     };
-    return generateWith({ actions: ACTIONS,
+    return generateWith({ actions: deps.actions ?? ACTIONS,
       id: `${ctx.jobNumber}:website-build:${unit}`,
       kind: 'website', service: 'website', task, visual: false }, asked,
     { config: deps.loop });
@@ -140,6 +140,10 @@ export async function siteStep(ctx, concept, deps, gates) {
     if (!built.ok) return built;
     const { leftOut, faults } = leaveOut(dir);
     faults.push(...mediaFaults(dir, siteMedia(ctx.order), ctx.order));
+    if (deps.interaction && !faults.length) {
+      faults.push(...await deps.interaction(path.join(dir, 'index.html'),
+        dir));
+    }
     if (faults.length) {
       return { ok: false, code: 'failed', faults, cost: built.cost };
     }

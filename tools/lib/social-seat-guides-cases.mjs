@@ -39,9 +39,14 @@ useSpawn((_cmd, args) => {
   p.stdout = new EventEmitter();
   p.stderr = new EventEmitter();
   const alias = args[args.indexOf('--model') + 1];
+  // the stable guides ride in the cached system text (call cost): the
+  // model receives that and the message
+  const file = args.indexOf('--system-prompt-file');
+  const system = file >= 0 ? fs.readFileSync(args[file + 1], 'utf8')
+    : args[args.indexOf('--system-prompt') + 1];
   p.stdin = { end: (line) => {
-    sent.push(JSON.parse(line).message.content.filter((b) => b.text)
-      .map((b) => b.text).join('\n'));
+    sent.push([system, ...JSON.parse(line).message.content
+      .filter((b) => b.text).map((b) => b.text)].join('\n'));
     queueMicrotask(() => {
       p.stdout.emit('data', `${JSON.stringify({ type: 'result',
         result: '[]', session_id: 's', total_cost_usd: 0,
@@ -55,7 +60,7 @@ useSpawn((_cmd, args) => {
 
 const runner = await import('../../packages/runner/src/index.ts');
 const session = { run: async (r) => {
-  sent.push(r.first);
+  sent.push(`${r.system}\n${r.first}`);
   return { state: 'done', reason: 'finished', costMicros: 0, turns: 1,
     usage: { inputTokens: 1, outputTokens: 1 } };
 } };

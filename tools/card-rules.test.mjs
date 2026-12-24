@@ -22,6 +22,14 @@ test('a promised real screen is sent, or the card is refused', () => {
   assert.deepEqual(unmetScreens(none, ownOrder()), ['payroll']);
 });
 
+test('our screens are known for our own order only', () => {
+  const client = { client: 'Bakery', brand: { logo: { file: 'logo.svg' } },
+    screenAssets: [{ id: 'product-shot', product: 'Cake', file: 'p.jpg' }] };
+  const said = { firstScreen: 'The broker home beside the product shot.' };
+  assert.deepEqual(screenIdsOf(said, client), ['product-shot']);
+  assert.deepEqual(screenIdsOf(said, {}), []);
+});
+
 test('a picture that failed its check is not shown; a draft is a '
   + 'recorded act, never a pass', () => {
   const dir = tempDir('card-rules-');

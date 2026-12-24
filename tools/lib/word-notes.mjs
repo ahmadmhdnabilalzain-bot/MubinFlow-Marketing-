@@ -3,6 +3,7 @@
 // a rule by their meaning. Only the checks moved here are listed; the
 // rest still on the make road are in docs/verification/meaning-check.md.
 import { LATER } from "./live-only.mjs";
+import { readinessFaults } from "./readiness-mark.mjs";
 import { bannedIn } from "./social-genfilm-look.mjs";
 import { standInHits } from "./social-piece-faults.mjs";
 import { rankHits } from "./social-claims.mjs";
@@ -37,6 +38,10 @@ export function wordNotes(draft, services = []) {
     "a guardrail line where a vision should stand (4rb)?")));
   out.push(...rankHits(text).map((w) => note(w, "a claim to be the best, "
     + "first or only: is it a claim, and does a filed proof hold it?")));
+  if (/website|seo/.test(all) && readinessFaults(text).length) {
+    out.push(note("live / coming soon", "does this mark a product as live "
+      + "or coming soon (5bk), or mean something else?"));
+  }
   if (SOCIAL.test(all)) {
     out.push(...bannedIn(text).map((b) => note(b.word, `a ${b.kind} word `
       + "in a scene: does it stand in for a real field?")));

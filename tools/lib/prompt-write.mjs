@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './craft-handover.mjs';
+import { orderContext } from './order-context.mjs';
+import { orderInHand } from './sector-bar-door.mjs';
 import { buildRecord, fileRecord, recordFaults, requiredGuides }
   from './prompt-record.mjs';
 
@@ -15,6 +17,20 @@ export const SYSTEM = 'You are the generation specialist of a UAE agency. '
 export const guidesText = (maker) => requiredGuides(maker).map((f) =>
   `## Guide ${f}\n${fs.readFileSync(path.join(ROOT, f), 'utf8')}`)
   .join('\n\n');
+
+/** The writer's seat as one metered call, inside the caller's `withUsage`:
+ * its usage line is the call a record names. A call that carries an order
+ * file is told that order first (4px). */
+export async function seatAsk({ system, task }, model) {
+  const ask = model ?? (await import('./claude-ask.mjs')).claudeAsk;
+  const order = orderInHand();
+  const { models } = JSON.parse(fs.readFileSync(path.join(ROOT,
+    'org/runtime.json'), 'utf8'));
+  const r = await ask({ model: models['generation-specialist'], system,
+    task: order ? `${orderContext(order)}\n\n${task}` : task });
+  if (!r.callId) throw new Error("the writer's call left no usage line");
+  return { text: r.text, costUsd: r.costUsd, callId: r.callId };
+}
 
 const SHAPE = 'Answer JSON only: {"prompt":"the prompt with every '
   + 'adjustment applied","followed":["a guide line quoted word for word"],'

@@ -61,6 +61,13 @@
    "does": "judge",
    "add": true,
    "actions": ["app-restyle"]},
+  "website-interaction": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["opening-interaction"]},
+  "website-interaction-review": {
+   "does": "judge",
+   "actions": ["opening-interaction"]},
   "website-copy": {
    "does": "call",
    "artefact": "words",
@@ -342,10 +349,16 @@
   "bar-compare": {"does": "judge", "actions": ["page-layout"]},
   "bar-judge": {"does": "judge", "actions": ["page-layout"]},
   "bar-fresh": {"does": "judge", "actions": ["page-layout"]},
+  "screen-choice": {
+   "add": true, "does": "call",
+   "artefact": "page",
+   "actions": ["website-guide", "page-layout", "app-screen"]},
   "card-preview": {
    "add": true, "does": "call",
    "artefact": "page",
    "actions": ["website-guide", "page-layout", "picture-product"]},
+  "screen-choice": {"add": true, "does": "judge",
+   "actions": ["website-guide", "app-screen"]},
   "cards-preview": {"add": true, "does": "judge",
    "actions": ["website-guide", "picture-product"]},
   "concept-distinct": {"does": "judge", "actions": ["strategy"]},
@@ -377,6 +390,8 @@
   ["^social-arabic-", "arabic-headlines"],
   ["^social-people-rewrite$", "social-people-rewrite"],
   ["^social-people-", "social-people-read"],
+  ["^website-interaction-review", "website-interaction-review"],
+  ["^website-interaction-", "website-interaction"],
   ["^website-build-", "website-build"],
   ["^social-film-(draft|review|adjust)$", "social-picture"],
   ["^social-film-", "social-describe"],

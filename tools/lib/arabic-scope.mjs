@@ -52,6 +52,8 @@ export const RULES = [
     'packages/worker-service/src/social-caption-gate.ts'],
   'commas, letters, language names and currency words a text is read '
     + 'by; never shown'),
+  M('packages/worker-service/src/order-read-back.ts',
+    'Arabic digits and the comma read in the client answer; never shown'),
   S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),
   M(/^tools\/lib\/seo-geo-(g-|util|page)/, 'SEO and GEO gate detectors'),
   M(['tools/lib/owner-terms-gate.mjs', 'tools/lib/client-ai-word.mjs',

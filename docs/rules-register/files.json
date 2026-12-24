@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -34881,7 +34881,7 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",
@@ -34906,6 +34906,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/written.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the plan's words are the brief, never the prompt. The ",
+    "reviewed record is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -39330,6 +39345,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts",
     "packages/site-runtime/tests/web-b-keys.test.ts"
    ]
   },
@@ -39856,6 +39872,45 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/units.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/checks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// What must hold inside a product page, asked of a ",
+    "running browser. Any"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/flow.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// true only when this visit walked in itself, so going ",
+    "back is safe"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/pose.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// scene must land exactly where the product page draws ",
+    "the same"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
    ]
   },
   {
@@ -100191,11 +100246,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/weekly-report.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
-    "change on a platform date must be noted in the report ",
-    "before any"
+    "week's report, the calendar; `engagement-log` only when ",
+    "the order has ⏎ change on a platform date must be noted in ",
+    "the report before any"
    ],
    "check": "review",
    "reasonKey": "guidance",

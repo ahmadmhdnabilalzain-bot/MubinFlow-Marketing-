@@ -7,11 +7,12 @@ import { conceptText } from './preview-prompt.mjs';
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
 
-export const richTask = (concept, chosen) => (KINDS.includes(chosen)
-  ? `Name it among the routes: the client chose ${chosen}. ` : '')
+export const richTask = (concept, chosen, kinds = KINDS) => (
+  KINDS.includes(chosen)
+    ? `Name it among the routes: the client chose ${chosen}. ` : '')
   + 'Choose what this brand website '
-  + `carries: one or more of ${KINDS.join(', ')} (live 3D, film, 3D made in `
-  + 'advance from real models). Say why for each, and the reference sites '
+  + `carries: one or more of ${kinds.join(', ')} (only what can be made `
+  + 'today). Say why for each, and the reference sites '
   + 'the design follows. The opening page always carries it; name in '
   + '"pages" the further pages that do too (file names such as "projects"), '
   + 'never a policy, terms, booking, form or buying page. Answer: '
@@ -21,9 +22,9 @@ export const richTask = (concept, chosen) => (KINDS.includes(chosen)
 
 /** { richMedia } or { refusal }. `ask` is the metered seat; `chosen`
  * is the client's choice on the order, when made. */
-export async function askRich(concept, ask, chosen) {
+export async function askRich(concept, ask, chosen, kinds = KINDS) {
   const said = await ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    system: SYSTEM, task: richTask(concept, chosen) });
+    system: SYSTEM, task: richTask(concept, chosen, kinds) });
   const json = /\{[\s\S]*\}/.exec(said.text ?? '')?.[0];
   let richMedia = null;
   try { richMedia = json ? JSON.parse(json) : null; } catch (e) {
@@ -31,6 +32,11 @@ export async function askRich(concept, ask, chosen) {
       .message})` };
   }
   const bad = richProblems(richMedia);
+  for (const r of bad.length ? [] : richMedia.routes) {
+    if (!kinds.includes(r.kind)) {
+      bad.push(`website-design: no step can make ${r.kind} today`);
+    }
+  }
   if (!bad.length && KINDS.includes(chosen)
     && !richMedia.routes.some((r) => r.kind === chosen)) {
     bad.push(`website-design: the client chose ${chosen} and the design `
