@@ -1,7 +1,6 @@
-// Live mark, signed names and shared amendments (LEDGER 4qa, 4py c):
-// a product the order's record has as live shows a Live mark, a not-live
-// one never does; the family file keeps the signed names; the order's
-// amendments reach every agent through the order context.
+// Readiness marks, signed names, shared amendments (LEDGER 5bk, 4py c):
+// no product carries a mark; the family file keeps the signed names and the
+// order's amendments reach every agent through the order context.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,52 +24,22 @@ const INS = 'MubinFlow for Insurance Brokers';
 const MKT = 'MubinFlow Marketing';
 const concept = (how, over = {}) => ({ id: 'c1', suite: { live: [INS],
   next: [MKT], coming: ['Legal'], how, ...over } });
-const GOOD = 'Insurance Brokers shows a Live mark. Legal shows a Coming '
-  + 'soon mark.';
+const GOOD = 'Each product is named with its action.';
 const problems = (c, o = order()) => suiteProblems(c, suiteRecordOf(o))
   .join('\n');
 
-test('4qa: a live product with its Live mark passes', () => {
+test('5bk: a concept with no readiness mark passes', () => {
   assert.equal(problems(concept(GOOD)), '');
-  assert.equal(problems(concept('Each live product shows a Live mark. '
-    + 'Legal shows a Coming soon mark.')), '');
 });
 
-test('4qa: a live product without a Live mark is refused', () => {
-  assert.match(problems(concept('Legal shows a Coming soon mark.')),
-    /carry no Live mark/);
-  assert.match(problems(concept('No Live mark anywhere. Legal shows a '
-    + 'Coming soon mark.')), /carry no Live mark/);
-});
-
-test('4qa: a next product with a Live mark is refused', () => {
-  assert.match(problems(concept(`${GOOD} Marketing shows a Live mark.`)),
-    /MubinFlow Marketing is not live in the signed brief/);
-  assert.match(problems(concept(`${GOOD} Marketing, marked Live.`)),
-    /MubinFlow Marketing is not live/);
-});
-
-test('4qa: a coming product with a Live mark is refused', () => {
-  assert.match(problems(concept(`${GOOD} Legal also shows a Live mark.`)),
-    /Legal is not live in the signed brief/);
-  assert.match(problems(concept('Coming products show a Live mark.')),
-    /given to products that are not live/);
-});
-
-test('4qa: an amended status change moves the mark requirement', () => {
-  const amend = [{ date: '2026-12-15', by: 'owner', said: 'Marketing is '
-    + 'live now', changes: [{ kind: 'product', action: 'change',
-      name: MKT, status: 'live' }] }];
-  const was = concept('Insurance Brokers shows a Live mark.');
-  assert.equal(problems(was), '');
-  const moved = { live: [INS, MKT], next: [] };
-  assert.match(problems(concept(was.suite.how, moved), order(amend)),
-    /MubinFlow Marketing is live in the signed brief and has no Live/);
-  const now = concept('Insurance Brokers and Marketing show a Live '
-    + 'mark.', { live: [INS, MKT], next: [] });
-  assert.equal(problems(now, order(amend)), '');
-  assert.match(problems(now), /MubinFlow Marketing is not live in the/);
-});
+test('5bk: a concept marking a product live or coming soon is refused',
+  () => {
+    for (const how of ['Insurance Brokers shows a Live mark.',
+      `${GOOD} Marketing, marked Live.`, 'Legal shows a Coming soon mark.',
+      'Coming products show a Live mark.']) {
+      assert.match(problems(concept(how)), /carries no mark/, how);
+    }
+  });
 
 test('4sv, 4sx: the family file has the product names and states', () => {
   const p = family().products;

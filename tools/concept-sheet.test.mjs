@@ -146,3 +146,11 @@ test('an amendment overrides the brief body, field by field, the later '
   assert.equal(amendedWords({}, base).business, 'old');
   assert.equal(briefWords(otherOrder()).business.slice(0, 11), 'Acme runs c');
 });
+
+test('5bk, 5bi: our own sheet offers no status and tells every product',
+  () => {
+    const { text } = conceptSheet(ownOrder());
+    assert.doesNotMatch(text, /\{status:\d\} =|= Live/);
+    const about = text.split('## The offer')[0];
+    for (const n of [1, 2, 3]) assert.ok(about.includes(`{product:${n}}`), n);
+  });

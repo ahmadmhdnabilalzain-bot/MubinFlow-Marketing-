@@ -54,14 +54,7 @@
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",
-    "council-record",
-    "client-brief",
-    "website-concept",
-    "website-concept-pictures",
-    "measurement-plan",
-    "website-visuals",
-    "website-design",
-    "website-build"
+    "client-brief"
   ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -191,29 +184,33 @@
       }
     },
     {
-      "artifact": "council-record",
-      "role": "creative-director",
+      "artifact": "client-brief",
+      "role": "client-onboarding",
       "kind": "make",
-      "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "round": 1,
-      "started": "2026-12-21T19:37:39.540+04:00",
-      "finished": "2026-12-21T19:39:31.873+04:00",
-      "files": [],
+      "files": [
+        "jobs/mubinflow-ae-site/docs/client-brief.json"
+      ],
       "findings": 0,
       "points": [],
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "costUsd": 3.702859,
+      "started": "2026-12-24T14:08:04.020+04:00",
+      "finished": "2026-12-24T14:10:19.021+04:00",
+      "costUsd": 1.455083,
       "orderFileVersion": 1,
-      "fingerprints": {}
+      "fingerprints": {
+        "docs/client-brief.json": "v2:54b3c54b6ef303e683ac87ea8f8d0125fe57f28e250b8715b646856a78d97311"
+      }
     },
     {
       "artifact": "client-brief",
       "role": "account-manager",
       "kind": "sign-off",
-      "model": "claude-opus-5-5",
-      "round": 0,
+      "model": "claude-opus-5-6",
+      "round": 1,
       "files": [
         "jobs/mubinflow-ae-site/docs/client-brief.json"
       ],
@@ -222,28 +219,28 @@
       "returns": 0,
       "decidedBy": "account-manager",
       "done": true,
-      "started": "2026-12-21T23:58:55.958+04:00",
-      "finished": "2026-12-21T23:59:44.725+04:00",
-      "costUsd": 1.944172,
+      "started": "2026-12-24T14:10:19.250+04:00",
+      "finished": "2026-12-24T14:11:00.351+04:00",
+      "costUsd": 2.277346,
       "orderFileVersion": 1,
       "verdict": "approved",
       "ownerLift": {
-        "ledger": "4ym",
-        "words": "Okay, fine, but what's the point if the account manager"
+        "ledger": "5bl",
+        "words": "Allow all site reviews"
       },
-      "fingerprints": {
-        "docs/client-brief.json": "v2:2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
-      }
+      "fingerprints": {}
     },
     {
       "artifact": "client-brief",
       "role": "owner",
       "kind": "sign-off",
       "verdict": "approved",
-      "typed": "approved",
+      "version": 11,
+      "typed": "confirmed",
+      "said": "Asked on 2026-12-24 \"Do you confirm version 11 of the mubinflow.ae brief, so the concepts can start?\", the owner typed: \"brief confirmed\".",
       "round": 1,
       "done": true,
-      "at": "2026-12-22T00:01:00.892+04:00",
+      "at": "2026-12-24T14:20:44.870+04:00",
       "files": [
         "jobs/mubinflow-ae-site/docs/client-brief.json"
       ],
@@ -253,810 +250,7 @@
       "decidedBy": null,
       "costUsd": 0,
       "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/client-brief.json": "2f2044654ee368a953f5471d8ed0b88570a101d5be07540bd1693a483c287f69"
-      }
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "unknown",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T02:53:28.385+04:00",
-      "finished": "2026-12-22T02:53:28.385+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ],
-      "fingerprints": {
-        "docs/website-concept.json": "v2:5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
-      }
-    },
-    {
-      "artifact": "website-concept",
-      "role": "creative-director",
-      "kind": "sign-off",
-      "verdict": "approved",
-      "version": 33,
-      "model": "claude-opus-5-6",
-      "round": 3,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 2,
-      "decidedBy": null,
-      "done": true,
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
-      "reviewFiles": [
-        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
-      ],
-      "started": "2026-12-22T02:53:28.385+04:00",
-      "finished": "2026-12-22T02:53:28.385+04:00",
-      "fingerprints": {
-        "docs/website-concept.json": "5d6d5c6d9a8534c7a75179a1471ed282c3d736c9377c26c90774b6ed130a3290"
-      }
-    },
-    {
-      "artifact": "website-concept-pictures",
-      "role": "generation-specialist",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-concept-pictures.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T03:01:48.591+04:00",
-      "finished": "2026-12-22T03:01:48.591+04:00",
-      "costUsd": 0,
-      "design": "card-s-3",
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/website-concept-pictures.json": "v2:db67a2f34e58e274b3a56b72ab76171b47ddbcf94572e3f911ee40eb05b372f8"
-      }
-    },
-    {
-      "artifact": "measurement-plan",
-      "role": "marketing-analyst",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T04:36:19.734+04:00",
-      "finished": "2026-12-22T04:36:19.734+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/measurement-plan.json": "v2:168b9fd1eb3c9acd4ddeccff9d29c03085a820f6d66356eb033be29d12af6e94"
-      }
-    },
-    {
-      "artifact": "measurement-plan",
-      "role": "account-manager",
-      "kind": "sign-off",
-      "model": "claude-opus-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/measurement-plan.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "account-manager",
-      "done": true,
-      "started": "2026-12-22T04:34:41.973+04:00",
-      "finished": "2026-12-22T04:36:19.688+04:00",
-      "costUsd": 2.483428,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4yq",
-        "words": "allow all"
-      },
-      "fingerprints": {
-        "docs/measurement-plan.json": "f3c2af426c784d6d26059721b7deed60ae5f7816aea176b34badbf7232304272"
-      }
-    },
-    {
-      "artifact": "arabic-brand-sheet",
-      "role": "arabic-editor",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T05:36:09.619+04:00",
-      "finished": "2026-12-22T05:36:09.619+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/arabic-brand-sheet.json": "v2:755eedf65a0ae1dcedbcb3f9a88fa4036b9b1febe987635ea98deaa2509feeae"
-      }
-    },
-    {
-      "artifact": "arabic-brand-sheet",
-      "role": "creative-director",
-      "kind": "sign-off",
-      "model": "claude-opus-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "creative-director",
-      "done": true,
-      "started": "2026-12-22T05:35:34.770+04:00",
-      "finished": "2026-12-22T05:36:09.583+04:00",
-      "costUsd": 0.447503,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4yq",
-        "words": "allow all"
-      },
-      "fingerprints": {
-        "docs/arabic-brand-sheet.json": "41b32d3d53f0bcd066b322fd96d8606f01c49bef14407b44a23257d985eb6163"
-      }
-    },
-    {
-      "artifact": "website-brief",
-      "role": "account-manager",
-      "kind": "make",
-      "model": "code",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T06:24:09.831+04:00",
-      "finished": "2026-12-22T06:24:09.831+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/website-brief.json": "v2:25b9e9d9990080f7c39b0cf1ace5fea40df5d63f4a9118d4a0d9349990249bbd"
-      }
-    },
-    {
-      "artifact": "website-brief",
-      "role": "operations-manager",
-      "kind": "sign-off",
-      "model": "claude-opus-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-brief.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "operations-manager",
-      "done": true,
-      "started": "2026-12-22T06:23:30.766+04:00",
-      "finished": "2026-12-22T06:24:09.774+04:00",
-      "costUsd": 0.86062,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4yq",
-        "words": "allow all"
-      },
-      "fingerprints": {
-        "docs/website-brief.json": "339565769ca137367c92eb9d3d63798d4b4bcef248bf52c5ed2e5eae716eafac"
-      }
-    },
-    {
-      "artifact": "website-copy",
-      "role": "copywriter",
-      "kind": "make",
-      "model": "claude-sonnet-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-copy.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T13:00:53.643+04:00",
-      "finished": "2026-12-22T13:00:53.643+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "docs/website-copy.json": "v2:be05752b9799f742c14a243a77c142539816965c60cb60c9c5cab04713ac07e5"
-      }
-    },
-    {
-      "artifact": "website-copy",
-      "role": "creative-director",
-      "kind": "sign-off",
-      "model": "claude-opus-5-6",
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/docs/website-copy.json"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": "creative-director",
-      "done": true,
-      "started": "2026-12-22T12:59:27.416+04:00",
-      "finished": "2026-12-22T13:00:53.438+04:00",
-      "costUsd": 1.094454,
-      "orderFileVersion": 1,
-      "verdict": "approved",
-      "ownerLift": {
-        "ledger": "4yq",
-        "words": "allow all"
-      },
       "fingerprints": {}
-    },
-    {
-      "artifact": "website-visuals",
-      "role": "generation-specialist",
-      "kind": "make",
-      "design": "card-s-3",
-      "model": "claude-sonnet-5-6",
-      "loop": {
-        "version": 1,
-        "job": "INT-mubinflow-ae-site:website-visuals",
-        "kind": "picture",
-        "service": "website",
-        "pool": {
-          "segments": [
-            {
-              "id": "website/rules",
-              "sha": "de888126be68f2e2"
-            },
-            {
-              "id": "website/order-steps",
-              "sha": "26e0dd0042928b63"
-            }
-          ]
-        },
-        "draftModel": "claude-sonnet-5-6",
-        "reviewModel": "claude-opus-5-6",
-        "steps": [
-          {
-            "name": "pool",
-            "status": "done"
-          },
-          {
-            "name": "draft",
-            "status": "done"
-          },
-          {
-            "name": "review",
-            "status": "done"
-          },
-          {
-            "name": "adjust",
-            "status": "done"
-          },
-          {
-            "name": "final",
-            "status": "done"
-          }
-        ],
-        "calls": [
-          {
-            "step": "draft",
-            "model": "claude-sonnet-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "review",
-            "model": "claude-opus-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "review",
-            "model": "claude-opus-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "adjust",
-            "model": "claude-sonnet-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          }
-        ],
-        "adjustments": [
-          {
-            "what": "Make the amber line one straight, level bar of constant thickness that crosses the gap at the same height on both structures. In the render it drops down the side of the first structure, thins to a wire along the floor and climbs the second, so it reads as a cable and not as the concept's dash.",
-            "where": "Amber line, lower third of both structures and the floor between them",
-            "rule": "Concept card-s-3, look and feel: the wordmark's dash drawn as a hairline; website/rules, ui-bans-2 part C: impossible architecture and machine-made look",
-            "outcome": "applied",
-            "reason": "The amber line is now one straight, level, rigid bar of constant thickness that crosses the gap in mid-air at the same height. The camera sits at bar height so it reads as a true horizontal."
-          },
-          {
-            "what": "Carry the amber bar across every blade to the last one. It now stops at a loose end part way across the second structure, which looks like a mistake and contradicts a complete system.",
-            "where": "Second structure, amber line, right-hand blades",
-            "rule": "Signed brief, Amendment 12: each product is a complete system for its sector; website/rules, ui-bans-2 part C: machine-made look",
-            "outcome": "applied",
-            "reason": "The bar now runs across every blade and finishes flush at the outer edge of the last one."
-          },
-          {
-            "what": "Replace the hollow glazed bands with solid, full-depth slabs of smoked glass set flush with the stone. The recessed panes show empty interiors, so the object reads as an ordinary office block with vacant floors.",
-            "where": "First structure, all glass layers",
-            "rule": "Website/rules, ui-bans-2 part E: real glass with refraction and tactile stone; draft prompt: thick smoked glass, not a stack of separate modules",
-            "outcome": "applied",
-            "reason": "The first structure now uses solid, full-depth smoked glass slabs flush with the basalt, with no panes, cavities or interiors."
-          },
-          {
-            "what": "Give the second structure the gentle curve in plan and the alternating stone and smoked glass blades that were asked for. It rendered as a straight, flat row of stone fins on a plain box, so the two objects do not share materials equally and the light does not step across the blades.",
-            "where": "Second structure, blade face and left side wall",
-            "rule": "Draft prompt: vertical blades of the same glass and stone turning through one shared curve; website/rules, ui-bans-2 part B: art-directed imagery",
-            "outcome": "applied",
-            "reason": "The second structure now alternates stone and smoked glass blades along a gentle curve in plan, with light stepping across them and a matching side wall."
-          },
-          {
-            "what": "Remove the bright pale patch inside the top glass layer. Keep the brightest tones as fine edge highlights no lighter than #F4F6F8.",
-            "where": "First structure, top glass band at the front corner",
-            "rule": "Concept palette, #F4F6F8 as the lightest tone; website/rules, ui-bans-2 part C: wrong reflections and shadows",
-            "outcome": "applied",
-            "reason": "Bright patches are excluded. The lightest tones are limited to fine edge highlights no lighter than #F4F6F8."
-          },
-          {
-            "what": "Move both structures to the right so nothing enters the left 45 percent of the frame. The first structure now starts at about 41 percent, which narrows the space for live headline text.",
-            "where": "Left edge of the first structure",
-            "rule": "Draft prompt: left 45 percent open; website/rules, ui-bans-3 item 193: never overcrowd the viewport",
-            "outcome": "applied",
-            "reason": "Both structures, with their shadows and reflections, now sit wholly in the right 55 percent of the frame."
-          },
-          {
-            "what": "Hold the background and floor to one even #10151C with no horizon line or vignette, and let all four edges settle into it. The render has near-black corners, a lighter glow behind the structures and a visible floor line, so its border would show on the page.",
-            "where": "Background, floor line and outer edges",
-            "rule": "Concept palette, #10151C ground; website/rules, ui-bans-3 items 44 and 50: no pure black voids, no visible gradient banding",
-            "outcome": "applied",
-            "reason": "The background and floor are one even #10151C with no horizon line or vignette, continuous to all four edges."
-          },
-          {
-            "what": "Shift the metal from dull brass to the brand amber #F7C948, matte and unlit, still covering only a tiny part of the picture.",
-            "where": "Amber line, whole length",
-            "rule": "Concept palette, accent #F7C948; website/rules, ui-bans-3 item 43: one accent colour",
-            "outcome": "applied",
-            "reason": "The metal is now matte, unlit brand amber #F7C948, not brass, and still covers only a tiny area."
-          },
-          {
-            "what": "Lift the fill light slightly so the lower thirds of both structures stay readable, and keep true, vertically aligned reflections of both objects and the amber bar in the satin floor.",
-            "where": "Lower third of both structures and the floor in front",
-            "rule": "Website/rules, ui-bans-3 item 68: 3D objects need realistic lighting, shadows and material roughness",
-            "outcome": "applied",
-            "reason": "A soft fill keeps the lower thirds readable, with aligned reflections of both structures and the bar in the satin floor."
-          }
-        ],
-        "status": "final",
-        "render": {
-          "model": "nano_banana_3",
-          "route": "fal"
-        },
-        "ownerLift": {
-          "ledger": "4yq",
-          "words": "allow all"
-        },
-        "finalHash": "f8903e97612299341368e8b78cb705f3d8368fb029fbecdf9a16e1b905b13d02"
-      },
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/pictures/website-visuals-card-s-3.png"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T13:12:39.666+04:00",
-      "finished": "2026-12-22T13:15:31.111+04:00",
-      "costUsd": 1.4944191999999998,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "pictures/website-visuals-card-s-3.png": "v2:f8903e97612299341368e8b78cb705f3d8368fb029fbecdf9a16e1b905b13d02"
-      }
-    },
-    {
-      "artifact": "website-design",
-      "role": "generation-specialist",
-      "kind": "make",
-      "design": "card-s-3",
-      "model": "claude-sonnet-5-6",
-      "loop": {
-        "version": 1,
-        "job": "INT-mubinflow-ae-site:website-design",
-        "kind": "picture",
-        "service": "website",
-        "pool": {
-          "segments": [
-            {
-              "id": "website/rules",
-              "sha": "de888126be68f2e2"
-            },
-            {
-              "id": "website/order-steps",
-              "sha": "26e0dd0042928b63"
-            }
-          ]
-        },
-        "draftModel": "claude-sonnet-5-6",
-        "reviewModel": "claude-opus-5-6",
-        "steps": [
-          {
-            "name": "pool",
-            "status": "done"
-          },
-          {
-            "name": "draft",
-            "status": "done"
-          },
-          {
-            "name": "review",
-            "status": "done"
-          },
-          {
-            "name": "adjust",
-            "status": "done"
-          },
-          {
-            "name": "final",
-            "status": "done"
-          }
-        ],
-        "calls": [
-          {
-            "step": "draft",
-            "model": "claude-sonnet-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "review",
-            "model": "claude-opus-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "review",
-            "model": "claude-opus-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          },
-          {
-            "step": "adjust",
-            "model": "claude-sonnet-5-6",
-            "segments": [
-              "de888126be68f2e2",
-              "26e0dd0042928b63"
-            ]
-          }
-        ],
-        "adjustments": [
-          {
-            "what": "Replace the invented product screens with the supplied files, placed as finished pictures with their own words and figures unchanged. The render redraws them with garbled labels such as 'Prodangs Details', 'Tneeline' and 'Papescan Support'.",
-            "where": "Hero, all six screens in the left and right stacks",
-            "rule": "ui-bans-2 C: no melted or garbled text and no fake dashboards; signed brief: real Insurance Brokers app screenshots",
-            "outcome": "applied",
-            "reason": "The prompt now treats each attached screen as a fixed picture layer, with no redrawing, retyping or substitutes. A prompt can't guarantee this, so compare every rendered screen with its file, or composite the files afterwards. The brief records no Marketing screenshots, so confirm the two Marketing files are approved and attached."
-          },
-          {
-            "what": "Remove the placeholder Latin text ('Lorem ipsum dolor sit amet') from the calendar's side cards. Show only the content of the supplied marketing-content-calendar file.",
-            "where": "Right stack, front screen, timeline cards",
-            "rule": "ui-bans-3 item 141: no lorem ipsum; signed brief: no placeholders",
-            "outcome": "applied",
-            "reason": "Side cards and content may come only from the supplied calendar file, and filler or placeholder text is excluded."
-          },
-          {
-            "what": "Remove the invented dollar figures ('$904,10', '$35.00', '$182.00') and the table amounts that do not add up. Only figures inside the supplied screenshots may appear.",
-            "where": "Left stack, front screen, metric row and table",
-            "rule": "ui-bans-2 C: no numbers that do not add up; ui-bans-3 item 155 and its Part 2 ruling: amounts carry AED",
-            "outcome": "applied",
-            "reason": "No amounts, metrics or table figures may appear unless they are already in a supplied screenshot."
-          },
-          {
-            "what": "Remove the file names shown as lettering: 'client-claims', 'company-medical', 'company-fleet', 'broker-home', 'marketing-concepts' and 'marketing-content-calendar', and the page titles built from them such as 'Broker-Home'. State in the prompt that file names are instructions only.",
-            "where": "Title bars and page headings of all six screens",
-            "rule": "ui-bans-3 item 40: no unformatted slugs in visible copy",
-            "outcome": "applied",
-            "reason": "File names are declared instructions only, never lettering, and no page titles may be built from them."
-          },
-          {
-            "what": "Remove the added grey window frames and title bars around each screen. Show the screens bare with one small corner radius, so there is no frame inside a frame inside the browser window.",
-            "where": "Hero, both screen stacks",
-            "rule": "ui-bans 1: no box-in-box; ui-bans-3 items 2 and 19",
-            "outcome": "applied",
-            "reason": "Screens are bare, with one 8 px corner radius and no window frames or title bars."
-          },
-          {
-            "what": "Give both stacks the same width, top line and bottom line. The left stack ends near y 990 and the right near y 854, which leaves the right column empty below.",
-            "where": "Hero, left and right groups",
-            "rule": "Concept card-s-3, hero: equal height",
-            "outcome": "applied",
-            "reason": "Both stacks share a 576 px width, a top line at y 288 and a bottom line at y 792."
-          },
-          {
-            "what": "Align the side edges of the stacked screens and step each one up by the same amount. The left stack now shifts left and right at random and reads as untidy.",
-            "where": "Left stack, and the offset pair on the right",
-            "rule": "ui-bans 1: Swiss-grid alignment; ui-bans-3 item 11: 4 or 8 px spacing scale",
-            "outcome": "applied",
-            "reason": "Side edges align. The left stack uses three equal 48 px upward steps. The right pair uses one 144 px step so both stacks keep the same top and bottom."
-          },
-          {
-            "what": "Replace the outlined 'Live' pills with a 4 px #F7C948 dot and the plain word 'Live' in #F4F6F8, with no fill and no outline.",
-            "where": "Beside both product names",
-            "rule": "ui-bans-2 A4: a 4 px dot and neutral text; ui-bans-3 item 100: no badge styled like a button",
-            "outcome": "applied",
-            "reason": "Each status is now a 4 px yellow dot and the plain word Live, with no fill or outline."
-          },
-          {
-            "what": "Bring the two buttons together as one pair, 16 px apart, with equal width and height. They now sit about 76 px apart at different widths, so the second action looks detached.",
-            "where": "Hero, middle column, below the lead",
-            "rule": "ui-bans-3 items 11 and 188: spacing scale and consistent buttons; concept hero: both actions together",
-            "outcome": "applied",
-            "reason": "The buttons are one centred pair, both 480 by 56 px, 16 px apart."
-          },
-          {
-            "what": "Set the headline flat in #F4F6F8 with no shadow behind the letters.",
-            "where": "Hero, middle column, headline",
-            "rule": "ui-bans 2: no muddy drop shadows; ui-bans-3 item 42",
-            "outcome": "applied",
-            "reason": "The headline is flat, with no shadow, glow or effect."
-          },
-          {
-            "what": "Split the twelve column ticks into three groups of four with a wider gap between groups, so the specimen shows the layout the first screen uses. They are now evenly spaced.",
-            "where": "Specimen strip, Grid",
-            "rule": "Concept card-s-3, layout: three equal columns; job: the board shows the grid system",
-            "outcome": "applied",
-            "reason": "The twelve ticks are in three groups of four, with a clearly wider gap between groups."
-          }
-        ],
-        "status": "final",
-        "render": {
-          "model": "nano_banana_3",
-          "route": "fal"
-        },
-        "ownerLift": {
-          "ledger": "4yq",
-          "words": "allow all"
-        },
-        "finalHash": "e89d7a457e19d50e2649a8b36f58bd89f44099201ab556220bb52d6fc2064c2d"
-      },
-      "round": 1,
-      "files": [
-        "jobs/mubinflow-ae-site/pictures/website-design-card-s-3.png"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T13:21:52.558+04:00",
-      "finished": "2026-12-22T13:24:22.761+04:00",
-      "costUsd": 1.5481189,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "pictures/website-design-card-s-3.png": "v2:e89d7a457e19d50e2649a8b36f58bd89f44099201ab556220bb52d6fc2064c2d"
-      }
-    },
-    {
-      "artifact": "website-build",
-      "role": "web-developer",
-      "kind": "make",
-      "design": "card-s-3",
-      "round": 1,
-      "buildDir": "build",
-      "origin": "https://mubinflow.ae",
-      "seoGeo": {
-        "brand": [
-          "MubinFlow"
-        ],
-        "signedScreen": [
-          {
-            "headline": "أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.",
-            "lead": "يجمع MubinFlow - Insurance Brokers جميع جوانب أعمال وساطة التأمين في صورة واحدة. ويغطي MubinFlow - Marketing احتياجات التسويق في شركتكم من مكان واحد."
-          },
-          {
-            "headline": "Complete business systems built for the work you do.",
-            "lead": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place."
-          }
-        ]
-      },
-      "pages": [
-        "en/index.html",
-        "ar/index.html",
-        "en/insurance-brokers.html",
-        "ar/insurance-brokers.html",
-        "en/marketing.html",
-        "ar/marketing.html",
-        "en/about.html",
-        "ar/about.html",
-        "en/contact.html",
-        "ar/contact.html",
-        "en/privacy.html",
-        "ar/privacy.html",
-        "en/terms.html",
-        "ar/terms.html"
-      ],
-      "fallbacks": [],
-      "designPass": {
-        "done": true,
-        "said": [
-          {
-            "page": "home",
-            "say": "Hero: keep the three equal columns. The headline breaks into six ragged lines, so reduce its size and set the line breaks to give four balanced lines, keeping it at least four times body size. Enlarge the two buttons and their labels. Hero screens: the stacks read as piled browser windows, with slivers of cut-off titles. Keep company-fleet, company-medical and client-claims all behind broker-home on one even, deliberate offset, with no title sliced through, and keep marketing-concepts behind marketing-content-calendar in the same way. Enlarge or crop each front screen until its text is at least 11 px effective, and keep both groups the same height. On phone, show a phone-shaped crop of the front screen of each group, in this order: headline, actions, Insurance Brokers screen, Marketing screen, with tight label rows. Sector section: the giant paragraph competes with the headline and repeats the hero's weight, while the second paragraph is tiny grey text stranded beside it. Set both on one column grid, bring the large one down to lead size and set the small one at no less than 14 px on desktop and 16 px on phone. On phone, the large paragraph must not fill the screen with display text. Product rows: give the descriptions body size, at least 14 px on desktop and 16 px on phone, and more contrast. Marketing tour: the two screens are staggered into opposite corners, with captions floating against large voids. Place them as one composed pair on a shared baseline grid, each caption directly under its own screen, matching the Insurance Brokers tour."
-          },
-          {
-            "page": "insurance-brokers",
-            "say": "Hero: the dashboard is shrunk too far and the two small screens below are cut mid-row. Show the dashboard larger, bleeding toward the inline-end edge, with its text at least 11 px effective, and crop the supporting screens on complete cards. Middle sections: quote and renewals are the stock alternating image-and-text rows, with narrow screens, wide dead space and text starting on a different indent each time. Put them on one grid with shared text edges, scale the screens up until the text inside them is at least 11 px effective, keep page body text at least 14 px on desktop and 16 px on phone, and vary the composition, for example one wide feature band and one compact pairing. Clients section: the three screens sit at random heights and the Claims card has a large blank middle. Align their tops, match their heights with tighter crops and centre the group under the heading and text. Carry the hairline that ends in the product name into the section breaks, so the page is not just full-width grey rules."
-          },
-          {
-            "page": "marketing",
-            "say": "Hero: the concepts screen is almost wholly hidden behind the posts screen, leaving a clipped title that looks like a rendering error, and the same posts screen repeats even larger in the next section. Lead the hero with the concepts screen, showing whole idea cards, and keep the full calendar for its own section. Concepts section: the narrow phone-like screen beside a floating paragraph leaves most of the row empty. Use the wider three-idea crop seen on Home at large size, with text inside it at least 11 px effective, and set the heading and text (at least 14 px on desktop, 16 px on phone) on the same edges as the section above. Keep the Example labels clear of the frame edges."
-          },
-          {
-            "page": "about",
-            "say": "Screen pair: a short Insurance Brokers card sits beside a Posts card more than twice its height, leaving a large hole and making one product look secondary. Crop both to the same height, top and bottom aligned, at equal widths spanning the content grid. Align these edges with the two text columns below. Vision: give the statement more presence with a larger size on desktop and more space above and below, keeping the 128 px section rhythm."
-          }
-        ],
-        "kept": true,
-        "forTeam": [
-          {
-            "page": "home",
-            "say": "Hero: keep the three equal columns. The headline breaks into six ragged lines, so reduce its size and set the line breaks to give four balanced lines, keeping it at least four times body size. Enlarge the two buttons and their labels. Hero screens: the stacks read as piled browser windows, with slivers of cut-off titles. Keep company-fleet, company-medical and client-claims all behind broker-home on one even, deliberate offset, with no title sliced through, and keep marketing-concepts behind marketing-content-calendar in the same way. Enlarge or crop each front screen until its text is at least 11 px effective, and keep both groups the same height. On phone, show a phone-shaped crop of the front screen of each group, in this order: headline, actions, Insurance Brokers screen, Marketing screen, with tight label rows. Sector section: the giant paragraph competes with the headline and repeats the hero's weight, while the second paragraph is tiny grey text stranded beside it. Set both on one column grid, bring the large one down to lead size and set the small one at no less than 14 px on desktop and 16 px on phone. On phone, the large paragraph must not fill the screen with display text. Product rows: give the descriptions body size, at least 14 px on desktop and 16 px on phone, and more contrast. Marketing tour: the two screens are staggered into opposite corners, with captions floating against large voids. Place them as one composed pair on a shared baseline grid, each caption directly under its own screen, matching the Insurance Brokers tour."
-          },
-          {
-            "page": "insurance-brokers",
-            "say": "Hero: the dashboard is shrunk too far and the two small screens below are cut mid-row. Show the dashboard larger, bleeding toward the inline-end edge, with its text at least 11 px effective, and crop the supporting screens on complete cards. Middle sections: quote and renewals are the stock alternating image-and-text rows, with narrow screens, wide dead space and text starting on a different indent each time. Put them on one grid with shared text edges, scale the screens up until the text inside them is at least 11 px effective, keep page body text at least 14 px on desktop and 16 px on phone, and vary the composition, for example one wide feature band and one compact pairing. Clients section: the three screens sit at random heights and the Claims card has a large blank middle. Align their tops, match their heights with tighter crops and centre the group under the heading and text. Carry the hairline that ends in the product name into the section breaks, so the page is not just full-width grey rules."
-          },
-          {
-            "page": "marketing",
-            "say": "Hero: the concepts screen is almost wholly hidden behind the posts screen, leaving a clipped title that looks like a rendering error, and the same posts screen repeats even larger in the next section. Lead the hero with the concepts screen, showing whole idea cards, and keep the full calendar for its own section. Concepts section: the narrow phone-like screen beside a floating paragraph leaves most of the row empty. Use the wider three-idea crop seen on Home at large size, with text inside it at least 11 px effective, and set the heading and text (at least 14 px on desktop, 16 px on phone) on the same edges as the section above. Keep the Example labels clear of the frame edges."
-          },
-          {
-            "page": "about",
-            "say": "Screen pair: a short Insurance Brokers card sits beside a Posts card more than twice its height, leaving a large hole and making one product look secondary. Crop both to the same height, top and bottom aligned, at equal widths spanning the content grid. Align these edges with the two text columns below. Vision: give the statement more presence with a larger size on desktop and more space above and below, keeping the 128 px section rhythm."
-          }
-        ],
-        "redone": []
-      },
-      "englishOnArabic": [
-        "site-forms.name",
-        "site-forms.email",
-        "site-forms.phone",
-        "site-forms.message",
-        "site-forms.send",
-        "site-forms.trap",
-        "site-forms.consent"
-      ],
-      "files": [
-        "jobs/mubinflow-ae-site/build/en/index.html",
-        "jobs/mubinflow-ae-site/build/ar/index.html",
-        "jobs/mubinflow-ae-site/build/en/insurance-brokers.html",
-        "jobs/mubinflow-ae-site/build/ar/insurance-brokers.html",
-        "jobs/mubinflow-ae-site/build/en/marketing.html",
-        "jobs/mubinflow-ae-site/build/ar/marketing.html",
-        "jobs/mubinflow-ae-site/build/en/about.html",
-        "jobs/mubinflow-ae-site/build/ar/about.html",
-        "jobs/mubinflow-ae-site/build/en/contact.html",
-        "jobs/mubinflow-ae-site/build/ar/contact.html",
-        "jobs/mubinflow-ae-site/build/en/privacy.html",
-        "jobs/mubinflow-ae-site/build/ar/privacy.html",
-        "jobs/mubinflow-ae-site/build/en/terms.html",
-        "jobs/mubinflow-ae-site/build/ar/terms.html"
-      ],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "started": "2026-12-22T20:41:54.946+04:00",
-      "finished": "2026-12-22T20:46:56.397+04:00",
-      "costUsd": 0,
-      "orderFileVersion": 1,
-      "fingerprints": {
-        "build/en/index.html": "v2:1e285deee396045cf40a8e129c1129a46533ca0f01d30aa49443a50e399d5e25",
-        "build/ar/index.html": "v2:673bf1745444f550d779d66683ce993efedaa2182cf7851ae276f2e02c196812",
-        "build/en/insurance-brokers.html": "v2:b6a5eb02d01e4492010b7ffa65adafc3ae5a852ff7d209ffe856becbd5b17633",
-        "build/ar/insurance-brokers.html": "v2:1cc0b253900867c83f0d814ae9a0639020c95e2cae764e28cc09651f1d2bd658",
-        "build/en/marketing.html": "v2:feaa1988bd4d83d0dc7e1d5c37bc48c0a6c62c6122530c9f25fdc48b63099334",
-        "build/ar/marketing.html": "v2:7068723fab7a50115491cf399344cfbb8a97e1625ef88ad2cffb7acdca19538d",
-        "build/en/about.html": "v2:80b3d55795542d22a241035e589558201718e2287a0befecfd26335fe465adb1",
-        "build/ar/about.html": "v2:b07578a484283b21e98823a060693736fdb47fb2137092990ba8f30450871ca5",
-        "build/en/contact.html": "v2:bd6a5bcb7340c314227b0f03edb2eaf2d9d3a44b8add9a6fd1d187f62b49717e",
-        "build/ar/contact.html": "v2:b93d21bcf3a26d84adf485f01666cd254e48bfa3c69da5b2295d9e92fb3295c9",
-        "build/en/privacy.html": "v2:7e17415dfea7b95ce9f55995fb12a8fb7b699988af0f76f4bc61bcee87d3b380",
-        "build/ar/privacy.html": "v2:f3eab42aa092c5f9fa362710da31900243f2efe516b60627ebe1b020cefb406c",
-        "build/en/terms.html": "v2:c2d74a1ecb91c42a9f6984fe178dfaa2257018a180e7659c4dcad7b0917d1f15",
-        "build/ar/terms.html": "v2:82344a07fb873d2a0cd00628973f77bb2433c3dd56e462957983896743d8d7ac"
-      },
-      "handEdited": [
-        "build/en/index.html",
-        "build/ar/index.html",
-        "build/en/insurance-brokers.html",
-        "build/ar/insurance-brokers.html",
-        "build/en/marketing.html",
-        "build/ar/marketing.html",
-        "build/en/about.html",
-        "build/ar/about.html",
-        "build/en/contact.html",
-        "build/ar/contact.html",
-        "build/en/privacy.html",
-        "build/ar/privacy.html",
-        "build/en/terms.html",
-        "build/ar/terms.html"
-      ],
-      "handEdits": [
-        "build/en/index.html",
-        "build/ar/index.html",
-        "build/en/insurance-brokers.html",
-        "build/ar/insurance-brokers.html",
-        "build/en/marketing.html",
-        "build/ar/marketing.html",
-        "build/en/about.html",
-        "build/ar/about.html",
-        "build/en/contact.html",
-        "build/ar/contact.html",
-        "build/en/privacy.html",
-        "build/ar/privacy.html",
-        "build/en/terms.html",
-        "build/ar/terms.html"
-      ]
     }
   ],
   "sent": [],
@@ -1082,26 +276,7 @@
     "signedBy": "account-manager",
     "costUsd": 0.614975
   },
-  "awaiting": [
-    {
-      "artifact": "arabic-brand-sheet",
-      "version": 2,
-      "since": "2026-12-22T05:36:09.620+04:00",
-      "doc": "jobs/mubinflow-ae-site/docs/arabic-brand-sheet.json"
-    },
-    {
-      "artifact": "website-brief",
-      "version": 4,
-      "since": "2026-12-22T06:24:09.833+04:00",
-      "doc": "jobs/mubinflow-ae-site/docs/website-brief.json"
-    },
-    {
-      "artifact": "website-copy",
-      "version": 4,
-      "since": "2026-12-22T13:00:53.645+04:00",
-      "doc": "jobs/mubinflow-ae-site/docs/website-copy.json"
-    }
-  ],
+  "awaiting": [],
   "remakes": [
     {
       "at": "2026-12-18T10:20:58.454Z",
@@ -1209,6 +384,83 @@
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-22T02-22-54-405Z-website-brief.records.json",
       "why": "source corrected before the client's approval"
+    },
+    {
+      "at": "2026-12-24T10:11:00.406Z",
+      "artifact": "client-brief",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-11-00-406Z-client-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-11-00-406Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.868Z",
+      "artifact": "website-brief",
+      "version": 4,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-868Z-website-brief.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-868Z-website-brief.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.887Z",
+      "artifact": "measurement-plan",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-887Z-measurement-plan.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-887Z-measurement-plan.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.897Z",
+      "artifact": "arabic-brand-sheet",
+      "version": 2,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-897Z-arabic-brand-sheet.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-897Z-arabic-brand-sheet.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.910Z",
+      "artifact": "website-copy",
+      "version": 4,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-910Z-website-copy.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-910Z-website-copy.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.925Z",
+      "artifact": "website-visuals",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-925Z-website-visuals.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-925Z-website-visuals.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.941Z",
+      "artifact": "website-design",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-941Z-website-design.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-941Z-website-design.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:45.952Z",
+      "artifact": "website-build",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-952Z-website-build.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-45-952Z-website-build.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.184Z",
+      "artifact": "council-record",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-184Z-council-record.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-184Z-council-record.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.199Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-199Z-website-concept.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-199Z-website-concept.records.json"
+    },
+    {
+      "at": "2026-12-24T10:20:57.209Z",
+      "artifact": "website-concept-pictures",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.records.json"
     }
   ],
   "amendments": [
@@ -1864,6 +1116,15 @@
       "decidedBy": "creative-director",
       "via": "make",
       "at": "2026-12-22T13:00:53.645+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "client-brief",
+      "seat": "account-manager",
+      "decidedBy": "account-manager",
+      "via": "make",
+      "at": "2026-12-24T14:11:00.419+04:00",
+      "docMark": "sha256:0a33bb7fa5ccf6a1ab1fa9d64c475922d54c31db87ea78af82a05743148aa664"
     }
   ],
   "standIn": {
@@ -1912,64 +1173,6 @@
       "apps",
       "applications",
       "suite"
-    ]
-  },
-  "councilRun": {
-    "file": "lab/w-site-mubinflow/council12/council-run.json",
-    "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf"
-  },
-  "ownerPick": {
-    "ids": [
-      "card-s-3"
-    ],
-    "by": "owner",
-    "words": "1 approved",
-    "at": "2026-12-21T20:45:25.032Z",
-    "card": {
-      "id": "card-s-3",
-      "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
-      "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png",
-      "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
-      "readerOutcome": "held",
-      "fixes": {
-        "menu": [
-          "Home",
-          "Products",
-          "Marketing",
-          "About",
-          "Contact"
-        ],
-        "banned": [
-          "Pricing",
-          "Sign in",
-          "Contact sales"
-        ],
-        "noFigures": [
-          "MubinFlow - Marketing"
-        ]
-      }
-    },
-    "shown": [
-      {
-        "id": "card-s-3",
-        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
-      },
-      {
-        "id": "card-s-4",
-        "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
-      },
-      {
-        "id": "card-b-3",
-        "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
-      },
-      {
-        "id": "card-s-1",
-        "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
-      },
-      {
-        "id": "card-s-2",
-        "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
-      }
     ]
   },
   "screenAssets": [
@@ -2206,6 +1409,20 @@
       ],
       "picked": "card-s-3",
       "at": "2026-12-21T20:45:25.032Z"
+    },
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "concept-card-pick",
+      "shown": [
+        "card-s-2",
+        "card-b-1",
+        "card-p-4",
+        "card-b-2",
+        "card-s-3"
+      ],
+      "picked": "card-b-1",
+      "at": "2026-12-24T10:47:11.414Z"
     }
   ],
   "needsMet": [
@@ -2500,5 +1717,103 @@
         "claude-opus-5-6"
       ]
     }
-  ]
+  ],
+  "pastPicks": [
+    {
+      "ids": [
+        "card-s-3"
+      ],
+      "by": "owner",
+      "words": "1 approved",
+      "at": "2026-12-21T20:45:25.032Z",
+      "card": {
+        "id": "card-s-3",
+        "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+        "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png",
+        "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
+        "readerOutcome": "held",
+        "fixes": {
+          "menu": [
+            "Home",
+            "Products",
+            "Marketing",
+            "About",
+            "Contact"
+          ],
+          "banned": [
+            "Pricing",
+            "Sign in",
+            "Contact sales"
+          ],
+          "noFigures": [
+            "MubinFlow - Marketing"
+          ]
+        }
+      },
+      "shown": [
+        {
+          "id": "card-s-3",
+          "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb"
+        },
+        {
+          "id": "card-s-4",
+          "picture": "sha256:67c4f23e0d3517293a96e590b59c16dc61bade3ee3fce628471e4e0f032bab33"
+        },
+        {
+          "id": "card-b-3",
+          "picture": "sha256:4e037b42b2254d99ddd5934f199f5f6b79511a4616dbd10885d7e6365799aa09"
+        },
+        {
+          "id": "card-s-1",
+          "picture": "sha256:fa31f293653beadd398b751456a74f54aa0144083a17e28724f0253990f3f8cc"
+        },
+        {
+          "id": "card-s-2",
+          "picture": "sha256:85d5819d2ef49bf96216290d9ecf90871e00fe90142feaf5a0568ef362956fff"
+        }
+      ],
+      "replacedBy": {
+        "said": "since its settled then the agent should start building the concepts",
+        "date": "2026-12-24"
+      }
+    }
+  ],
+  "ownerPick": {
+    "ids": [
+      "card-b-1"
+    ],
+    "by": "owner",
+    "words": "yea concept 1 is good and we can proceed. and as a note that you need to check since this is also testing the system, confirm that the agents didnt break any role while designing these.",
+    "at": "2026-12-24T10:47:11.414Z",
+    "card": {
+      "id": "card-b-1",
+      "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719",
+      "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-b-1/preview.png",
+      "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
+      "readerOutcome": "held",
+      "fixes": {}
+    },
+    "shown": [
+      {
+        "id": "card-s-2",
+        "picture": "sha256:8fa6a29ad9bc93f42e25473a390ce429e1245e92cf920cc53e1ee2e562cd93e0"
+      },
+      {
+        "id": "card-b-1",
+        "picture": "sha256:ad343ef72400ac82bb9450d2d61c7f57b55e652837abe56bb78af30ea55b9719"
+      },
+      {
+        "id": "card-p-4",
+        "picture": "sha256:4da1f2961ae54098d70baca0cca5ff2654ba2a971e970dbd4f5771f6b4ae4947"
+      },
+      {
+        "id": "card-b-2",
+        "picture": "sha256:a00771e9f2ea77c4b73c5784d278a8bfa23d9db121df6adb7b242e346756eb35"
+      },
+      {
+        "id": "card-s-3",
+        "picture": "sha256:5bd3730c13988eb7758517bbb068f1cce8df552d057fc0e247d7f9e3a1d37695"
+      }
+    ]
+  }
 }

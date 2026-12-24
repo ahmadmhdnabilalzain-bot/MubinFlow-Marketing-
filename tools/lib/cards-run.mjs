@@ -5,8 +5,10 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
-import { draftCards, gateCards, seatsOf, STEP_CARDS, writerSystem, writerTask,
+import { adjustRanked, meaningRead } from './card-meaning.mjs';
+import { draftCards, seatsOf, STEP_CARDS, writerSystem, writerTask,
 } from './concept-cards.mjs';
+import { distinctCardFaults } from './gate-rules-card.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
   STEP_SELECT,
@@ -22,12 +24,16 @@ const aliasOf = (m) => (/opus/.test(m) ? 'opus' : /haiku/.test(m)
 const OUT_USD_PER_M = { sonnet: 15, opus: 25, haiku: 5 };
 /** Four cards come to about this many output tokens. */
 const CARDS_OUT_TOKENS = 1300;
-const MAX_ROUNDS = 2;
+/** The first writing and at most two remakes (LEDGER 4uc). */
+const MAX_ROUNDS = 3;
 
 /** What one run is expected to cost, before any call: each call's
  * cold-cache estimate (seat-cost.mjs) plus the longer reply of the
  * writers; a second round is the worst case. Not a limit (4ui). */
 export function preflight(order, models) {
+  // TODO(5br): the rule reader is not priced here. It reads the whole
+  // website rules (about 2.2 M characters, 6 batches) for every card, so a
+  // paid round costs far more than this says.
   const sheet = conceptSheet(order);
   const t = slotTable(order);
   // each call is sized as it will be sent: the door's rules and guides
@@ -66,41 +72,97 @@ export function preflight(order, models) {
 const round = (n) => Math.round(n * 1e4) / 1e4;
 
 /** One selection over the cards that stand: the reader, then the
- * ranking. { stands, dropped, ranked, costUsd }. */
-async function choose(order, cards, sheet, d) {
+ * ranking. { stands, dropped, ranked, below, costUsd }. */
+async function choose(order, cards, sheet, d, prior) {
   const fresh = await readFresh(order, cards, d);
-  if (fresh.stands.length === 0) return { ...fresh, ranked: [],
+  if (fresh.stands.length === 0) return { ...fresh, ranked: [], below: [],
     costUsd: fresh.costUsd };
-  const rank = await rankCards(order, fresh.stands, sheet.text, d);
-  return { ...fresh, ranked: rank.kept, costUsd: fresh.costUsd
-    + rank.costUsd };
+  const rank = await rankCards(order, fresh.stands, sheet.text, d, prior);
+  return { ...fresh, ranked: rank.kept, below: rank.below,
+    costUsd: fresh.costUsd + rank.costUsd };
+}
+
+/** The card's own writer, who corrects it. */
+const seatOf = (models) => (c) => {
+  const s = seatsOf(models).find((x) => x.lens === c.lens);
+  return { model: s.model, role: s.role, system: writerSystem(s) };
+};
+
+/** The later of two cards that say one thing. */
+function twinsOf(cards) {
+  const out = [];
+  cards.forEach((b, j) => {
+    const a = cards.slice(0, j).find((x) => !out.some((y) => y.id === x.id)
+      && distinctCardFaults([x, b]).length > 0);
+    if (a) out.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+  });
+  return out;
+}
+
+/** The dropped cards with their whole drafts, kept on file. */
+const whole = (dropped, cards) => dropped.map((x) => ({ ...x,
+  draft: cards.find((c) => c.id === x.id) }));
+
+/** What the seats that lost cards in this round are told. */
+function turnedOf(rec, round) {
+  const fresh = new Set(round.cards.map((c) => c.id));
+  const lost = [...rec.gateDropped, ...rec.readerDropped,
+    ...rec.judgeDropped].filter((x) => fresh.has(x.id))
+    .map((x) => ({ lens: x.draft.lens, headline: x.draft.headline,
+      faults: x.faults }));
+  return [...lost, ...round.seats.filter((s) => s.error)
+    .map((s) => ({ lens: s.lens, headline: '', faults: [s.error] }))];
 }
 
 /** The whole run. Resolves with the record to file: { status: 'ready' |
  * 'held', reasons, rounds, sheetBytes, seats, drafted, gateDropped,
- * readerDropped, kept: [{ id, lens, total, scores, filled }], shown,
- * spare, costUsd }. */
+ * readerDropped, judgeDropped, kept: [{ id, lens, total, scores,
+ * filled }], shown, spare, costUsd }. */
 export async function runCards(order, d) {
   const rec = { rounds: 0, seats: [], drafted: 0, gateDropped: [],
-    readerDropped: [], costUsd: 0 };
+    readerDropped: [], judgeDropped: [], ruleReads: {}, costUsd: 0 };
   let cards = [];
+  let stood = [];
   let ch = { ranked: [] };
-  let sheet;
-  while (rec.rounds < MAX_ROUNDS && ch.ranked.length < SHOW) {
+  let turned;
+  // every seat that lost a card writes once more; a third writing only
+  // while the set is short
+  while (rec.rounds === 0 || (rec.rounds < MAX_ROUNDS && turned.length
+    && (rec.rounds < 2 || ch.ranked.length < SHOW))) {
     rec.rounds += 1;
-    const r = await draftCards(order, d, rec.rounds);
-    sheet = r.sheet;
+    const r = await draftCards(order, d, rec.rounds, turned);
     rec.sheetBytes ??= r.sheet.bytes;
     rec.seats.push(...r.seats.map(({ cards: c, ...s }) => ({ ...s,
       round: rec.rounds, cards: c.length })));
     rec.drafted += r.cards.length;
     cards = [...cards, ...cardsForOrder(order, r.cards)];
-    const g = gateCards(order, cards);
-    rec.gateDropped = g.dropped;
-    ch = await choose(order, g.kept, sheet, d);
-    rec.readerDropped = ch.dropped;
+    const out = new Set(rec.judgeDropped.map((x) => x.id));
+    // each card is read once; a card read before keeps its verdict
+    const g = await meaningRead(order, cards.slice(cards.length
+      - r.cards.length), d, seatOf(d.models));
+    rec.costUsd += g.costUsd;
+    Object.assign(rec.ruleReads, g.records);
+    stood = [...stood, ...g.kept].filter((c) => !out.has(c.id));
+    const twins = twinsOf(stood);
+    rec.gateDropped.push(...whole(g.dropped, cards),
+      ...whole(twins, stood));
+    stood = stood.filter((c) => !twins.some((x) => x.id === c.id));
+    const prior = new Map(ch.ranked.map((x) => [x.card.id,
+      { total: x.total, scores: x.scores }]));
+    ch = await choose(order, stood, r.sheet, d, prior);
+    rec.readerDropped = whole(ch.dropped, cards);
+    rec.judgeDropped.push(...whole(ch.below, cards));
     rec.costUsd += ch.costUsd;
+    turned = turnedOf(rec, r);
   }
+  // draft, review, adjust: only an adjusted card goes to its picture
+  const adj = await adjustRanked(order, ch.ranked.slice(0, KEEP), d,
+    seatOf(d.models));
+  rec.adjusted = adj.adjusted;
+  rec.gateDropped.push(...whole(adj.dropped, cards));
+  Object.assign(rec.ruleReads, adj.records);
+  rec.costUsd += adj.costUsd;
+  ch = { ...ch, ranked: adj.ranked };
   rec.costUsd += rec.seats.reduce((n, s) => n + s.costUsd, 0);
   return finish(order, rec, ch, cards);
 }
@@ -115,11 +177,12 @@ function finish(order, rec, ch, cards) {
   const held = kept.length < SHOW;
   const why = [...rec.seats.filter((s) => s.error).map((s) => `writer ${
     s.lens} (round ${s.round}): ${s.error}`),
-  ...rec.gateDropped.map((x) => `${x.id}: ${x.faults[0]}`),
-  ...rec.readerDropped.map((x) => `${x.id}: ${x.faults[0]}`)];
+  ...[...rec.gateDropped, ...rec.readerDropped, ...rec.judgeDropped]
+    .map((x) => `${x.id}: ${x.faults[0]}`)];
   return { ...rec, status: held ? 'held' : 'ready',
     reasons: held ? [`${kept.length} of ${cards.length} cards survived; `
-      + `${SHOW} are needed; no set is shown`, ...why] : [],
+      + `${SHOW} are needed; no set is shown; after two remakes this is a `
+      + 'matter for the team', ...why].map((x) => x.slice(0, 2000)) : [],
     kept: kept.slice(0, KEEP),
     shown: held ? [] : kept.slice(0, SHOW).map((k) => k.id),
     spare: kept[SHOW]?.id ?? null, costUsd: Math.round(rec.costUsd * 1e4)

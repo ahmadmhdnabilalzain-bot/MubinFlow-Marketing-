@@ -79,6 +79,7 @@ test('a twin of two cards is dropped once', async () => {
   const one = 'amber basalt cedar delta ember flint granite harbour';
   const two = 'indigo juniper kestrel linen marble nickel onyx pewter';
   const card = (id, words) => ({ ...base, id, idea: words,
+    headline: words,
     firstScreen: '{product:1} {product:2} {product:3}' });
   const { kept, dropped } = gateCards(order, [card('a', one),
     card('b', two), card('c', `${one} ${two}`)]);
