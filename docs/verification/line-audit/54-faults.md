@@ -27,3 +27,28 @@
   and no bitmap is traced and the kit refuses both; now the client's
   picture is not traced, our models may design a symbol, and the checklist
   fails a raw trace.
+- evals/managing-director/d17-questions.md: price move was decided by the
+  MD; now the owner's (4qs). Paid T&M discovery was the key; now a smaller
+  first order, no paid discovery sold.
+- evals/managing-director/d36-questions-1.md: price was "cost times five";
+  now the owner's fixed price (4ml). Price change now goes to the owner.
+- evals/managing-director/g3-questions.md: paid diagnostic keys (Q18, Q25)
+  now a smaller first order; garbled price sentence in Q19 mended.
+- evals/managing-director/g12-questions.md: media credit answer now says we
+  fund no media.
+- evals/managing-director/l5-questions.md: camera policy for client calls
+  dropped; we hold no calls.
+- evals/managing-director/qf-questions.md: "signs the quote" now the
+  recommendation; no quote is sent.
+- evals/managing-director/questions-bar.md: price was cost times five; now
+  the fixed price (4ml). Pitch attendee matched to the rooms playbook.
+- evals/managing-director/rubric.md: "calls the clinic signer" now writes;
+  "not five" wording dropped.
+- evals/managing-director/rubric-bar.md: hand-computed AED 3,960 removed;
+  advance payment is already standard, not a trade.
+- evals/managing-director/rubric-stretch.md: S1 and S5 were built on prices
+  of cost times five (AED 262,000 a month, 8,620, 14,530); creators were
+  priced; a native reader was required; a phrase was doubled.
+- evals/managing-director/scenarios.md: doubled "the The".
+- evals/managing-director/scenarios-stretch.md: prices asked "from the
+  sheet"; now from the fixed price.
