@@ -52,7 +52,7 @@ export async function rebuild(dir, { origin, name, now, onFile }) {
     ? fs.readdirSync(path.join(dir, 'assets'), { recursive: true })
       .filter((x) => fs.statSync(path.join(dir, 'assets', x)).isFile())
       .map((x) => `assets/${x}`) : [];
-  const built = await assemble(html, { dir, files, onFile,
+  const built = await assemble(html, { dir, files, onFile, split: true,
     keep: path.join(dir, '..', 'paid-kept', 'shaders') });
   if (!built.ok) throw new Error(`assemble: ${built.faults.join('; ')}`);
   const out = bindForms(built.html).html;
