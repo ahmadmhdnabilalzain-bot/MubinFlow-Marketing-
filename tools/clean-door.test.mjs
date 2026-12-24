@@ -27,7 +27,9 @@ test("the steps of a website's look are clean, words are not", () => {
     "website-concept-draft", "concept-cards", "website-design",
     "website-visuals-review", "website-motion", "website-build-home-draft",
     "build-match", "bar-judge", "bar-fresh", "concept-bench",
-    "concept-independent", "website-build-case-choice"]) {
+    "concept-independent", "website-build-case-choice",
+    "website-interaction-intent", "website-interaction-plan",
+    "website-interaction-module-write", "website-design-moments"]) {
     assert.ok(familyOf(s, WEB), s);
   }
   for (const s of ["website-copy", "website-brief", "assessment-website",

@@ -46,3 +46,16 @@ beats line, is added by `sector-bar-testkit` (`barAnswer`),
 `make-testkit` (`session`), `cards-expand-standin` (`standInSession`) and
 the runner's council test. Files that run clean steps call
 `useTestPool()`: a planted pool, sheets and case choice; nothing is paid.
+
+## Old index and old studies closed (LEDGER 5cn)
+
+- `studies-choice`. Old: the seat chose studies from the sector's index,
+  then wrote the four moments. New: the four moments are written from the
+  cases the door opened; a case not opened or a figure the case does not
+  hold goes back, as strictly. The choice tests are replaced by the case
+  choice tests in `clean-door`.
+- `website-interaction`. Old: a choose-from-the-index call; a made-up id
+  was refused there. New: no such call; an idea or a use that names no
+  opened case is refused by the plan's own gate. Ready parts stay, as
+  tools.
+- `card-rules`. A card's `studyLines` must quote a case, not a study.

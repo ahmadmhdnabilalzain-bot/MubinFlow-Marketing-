@@ -74,6 +74,11 @@ const modules = (root) => catalogue(root).map((m) => {
     file: m.source, body };
 });
 
+/** The ready parts and proven modules: tools the page may place. */
+export const readyTools = (root = ROOT) => [...parts(root),
+  ...modules(root)].map((e) => `${e.id.replace(/^\w+:/, '')} - ${e.line}`)
+  .join('\n');
+
 /** Every entry: { id, kind, line, body, file }. */
 export const entries = (root = ROOT) => [...studies(root),
   ...techniques(root), ...parts(root), ...modules(root), ...guides(root)];

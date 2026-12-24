@@ -5,19 +5,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
 
-export const OPEN = ['study:monet-100', 'study:igloo-inc',
-  'tech:open-3d-threejs#ID', 'tech:open-3d-threejs#ID2', 'part:portal-scene'];
+/** The cases the stubbed seat was given, as the clean door says. */
+export const OPENED = ['monet-100', 'igloo-inc', 'floema'];
 
 const WHY = 'it shows a press that opens a room and a way back';
-
-/** A selection of real index ids (two techniques read from the index). */
-export function selectionOf(list) {
-  const tech = list.filter((e) => e.kind === 'technique').slice(0, 2);
-  const ids = ['study:monet-100', 'study:igloo-inc', ...tech.map((e) => e.id),
-    'part:portal-scene'];
-  return { open: ids.map((id) => ({ id, why: WHY })), passed: ['study:floema',
-    'study:airtix', 'part:globe'].map((id) => ({ id, why: WHY })) };
-}
 
 const idea = (n, id) => ({ id: `i${n}`, own: false, why: WHY,
   does: `the visitor ${['presses the frame', 'drags the light across',
@@ -30,8 +21,8 @@ const words = 'the frame rests on sand and turns a little with the light';
 export function planOf(extra = {}) {
   const behaviour = (id, trigger, expect = 'change') => ({ id, trigger,
     expect, target: '[data-mf-block="portal-scene"]', what: 'answers' });
-  return { ideas: [idea(1, 'study:monet-100'), idea(2, 'study:igloo-inc'),
-    idea(3, 'part:portal-scene')], picked: 'i1', reason: WHY,
+  return { ideas: [idea(1, 'monet-100'), idea(2, 'igloo-inc'),
+    idea(3, 'floema')], picked: 'i1', reason: WHY,
   tool: { name: 'ready blocks', why: WHY },
   plan: { ...Object.fromEntries(['rest', 'pointer', 'press', 'scroll',
     'enter', 'back', 'phone', 'keyboard', 'reducedMotion', 'lighter']
@@ -41,7 +32,7 @@ export function planOf(extra = {}) {
     behaviour('b', 'back'), behaviour('k', 'key'), behaviour('m', 'phone'),
     behaviour('r', 'reduced', 'still')],
   parts: ['portal-scene'], blender: [], needsModule: [],
-  used: [{ id: 'study:monet-100', where: 'the way back' }],
+  used: [{ id: 'monet-100', where: 'the way back' }],
   materials: [{ what: 'the frame', from: 'modelled' },
     { what: 'the sand ground', from: 'picture' }], ...extra };
 }
@@ -65,14 +56,14 @@ export function scratch(t, extra = {}) {
 
 /** Deps with the hold lifted (a test's config) and a stub that answers
  * each agent by its task; `answers` overrides by name. */
-export function deps(list, answers = {}, held = false) {
+export function deps(answers = {}, held = false) {
   const calls = [];
   const all = { intent: () => ({ feel: 'measured', do: ['try a frame'] }),
-    select: () => selectionOf(list), plan: () => planOf(),
+    plan: () => planOf(),
     review: () => ({ score: 95, adjustments: [] }),
     adjust: () => planOf(), ...answers };
-  const name = (task) => [['intent', 'Before any technique'],
-    ['select', 'Choose by meaning'], ['plan', 'Plan the live 3D'],
+  const name = (task) => [['intent', 'Before anything is named'],
+    ['plan', 'Plan the live 3D'],
     ['review', 'You did not write'], ['adjust', 'Apply every adjustment']]
     .find(([, head]) => task.startsWith(head))[0];
   const config = loopConfig();
@@ -81,6 +72,7 @@ export function deps(list, answers = {}, held = false) {
   ask: async (c) => {
     const n = name(c.task);
     calls.push({ name: n, model: c.model, actions: c.actions });
-    return { text: JSON.stringify(all[n](calls)), costUsd: 0.01 };
+    return { text: JSON.stringify(all[n](calls)), costUsd: 0.01,
+      opened: OPENED };
   } };
 }

@@ -37,9 +37,10 @@ const FAMILIES = [
     + "adjust|adjustment))$")],
   ["design", new RegExp("^website-((design|design-moments|visuals)|"
     + "build-(system|design-pass))$")],
-  ["motion", /^(website-motion|website-film-script|film-prepare|scene)$/],
+  ["motion", new RegExp("^(website-motion|website-film-script|film-prepare|"
+    + "scene|website-interaction(?!-module)(-.*)?)$")],
   ["build", new RegExp("^(website-build(-.*)?|build-match|bar-compare|"
-    + "screen-choice)$")],
+    + "screen-choice|website-interaction-module-.*)$")],
 ];
 const CHOICE = /-case-choice$/;
 

@@ -1,7 +1,7 @@
 // The live-3D interaction step (the owner, 24 December: "it is purely the
 // agents working with each other"): after the pick and before anything is
-// built, the creative director says what the visitor should feel, what to
-// read is chosen by meaning from the whole pool, three or more ideas are
+// built, the creative director says what the visitor should feel, the
+// clean door opens the cases (LEDGER 5cn), three or more ideas are
 // planned and one picked, a second agent scores it to 90 and it is
 // adjusted. Nothing here asks the client. Every call is metered under the
 // order's spend rule, its answer kept, and held by 4ts like any review.
@@ -24,8 +24,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { withUsage } from './usage.mjs';
 import { planNotes } from './interaction-notes.mjs';
 import * as P from './interaction-plan.mjs';
-import { entries, indexText, opened, SELECT_LIMIT_NOTE, selectionFaults }
-  from './interaction-index.mjs';
+import { readyTools } from './interaction-index.mjs';
 
 export const PLAN_DOC = path.join('docs', 'interaction-plan.json');
 const SYSTEM = 'You are a senior of a UAE marketing agency planning a '
@@ -51,25 +50,33 @@ export async function adjusted(call, task) {
   }
 }
 
-/** One agent's call: kept on disk, so a restart never pays twice. */
+/** The cached answer of a call, or null. */
+const onDisk = (kept) => (fs.existsSync(kept)
+  ? JSON.parse(fs.readFileSync(kept, 'utf8')) : null);
+
+/** One agent's call: kept on disk, so a restart never pays twice.
+ * `row.opened` holds the cases the door gave it. */
 function caller(ctx, deps, record) {
   const dir = path.join(dirOf(ctx.file), 'docs', 'interaction-calls');
   return async (name, { role, model, actions, task, review }) => {
-    const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.txt`);
+    const kept = path.join(dir, `${name}-${sha(`${model}\n${task}`)}.json`);
     const guides = forCall({ declared: actions, review }).record;
     const row = { step: `website-interaction-${name}`, role, model,
       taskChars: task.length, guideChars: guides.chars,
       guides: guides.opened.map((g) => g.file), costUsd: 0 };
     record.calls.push(row);
-    if (fs.existsSync(kept)) return fs.readFileSync(kept, 'utf8');
+    const had = onDisk(kept);
+    if (had) { row.opened = had.opened; return had.text; }
     const meter = (sent) => withUsage({ job: ctx.jobNumber, step: row.step,
       role, service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.ask ?? claudeAsk)({ model, system: SYSTEM, task: sent,
       actions, step: review ? 'review' : 'draft' }));
     const said = await adjusted(meter, task);
-    row.costUsd = said.costUsd ?? 0;
+    Object.assign(row, { costUsd: said.costUsd ?? 0,
+      opened: said.opened ?? [] });
     fs.mkdirSync(dir, { recursive: true });
-    writeAtomic(kept, said.text);
+    writeAtomic(kept, JSON.stringify({ text: said.text,
+      opened: row.opened }));
     return said.text;
   };
 }
@@ -112,30 +119,26 @@ function knownOf(ctx, concept, own) {
       : 'The client has no idea of their own: you make it.'].join('\n\n');
 }
 
-/** Intent, then the choice of what to open: { intent, sel, got, known }. */
-async function choose(ask, ctx, concept, record) {
+/** Intent, on the cases the door opens: { intent, known, own }. */
+async function choose(ask, ctx, concept) {
   const own = ownIdeaOf(ctx.order);
-  const known = knownOf(ctx, concept, own);
+  const known = `${knownOf(ctx, concept, own)}\n\n${data('the ready '
+    + 'parts (tools, not examples)', readyTools())}`;
   const intent = await gated(ask, 'intent', { role: 'creative-director',
     model: ctx.models.review, actions: ['opening-interaction'],
     task: `${P.INTENT_TASK}\n\n${known}` },
   (x) => (x.feel && x.do?.length ? [] : ['say feel and do']));
-  const list = entries();
-  const index = indexText(list);
-  const sel = await gated(ask, 'select', { role: 'creative-director',
-    model: ctx.models.draft, actions: ['opening-interaction'],
-    task: `${P.SELECT_TASK}\n${SELECT_LIMIT_NOTE}\n\n${data('the intent',
-      JSON.stringify(intent))}\n\n${known}\n\n${data('the index', index)}` },
-  (x) => selectionFaults(x, list));
-  const got = opened(sel, list);
-  Object.assign(record, { index: { entries: list.length, chars: index.length },
-    opened: got.rows, passed: sel.passed });
-  return { intent, got, known, own };
+  return { intent, known, own };
 }
 
 const planTask = (c) => `${P.PLAN_TASK}\n\n${data('the intent',
-  JSON.stringify(c.intent))}\n\n${c.known}\n\n${data('what was opened',
-  c.got.text)}`;
+  JSON.stringify(c.intent))}\n\n${c.known}`;
+
+/** The plan's faults against the cases its last writer was given. */
+const faultsFor = (record, c) => (p) => {
+  const open = record.calls.at(-1).opened;
+  return P.planFaults(p, { open, own: c.own });
+};
 
 /** The words noticed in a plan, for the reader to judge by meaning. */
 const noted = (plan) => {
@@ -146,8 +149,7 @@ const noted = (plan) => {
 
 /** Scores the plan and adjusts it until 90, at most ROUNDS times. */
 async function reviewed(ask, ctx, c, plan, record) {
-  const faults = (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id),
-    own: c.own });
+  const faults = faultsFor(record, c);
   let now = plan;
   for (let n = 1; n <= P.ROUNDS + 1; n += 1) {
     const text = await ask(`review-${n}`, { role: 'quality-reviewer',
@@ -182,11 +184,12 @@ async function steps(ctx, deps, concept, file, record) {
   const cfg = deps.loop ?? loopConfig();
   const ask = caller(ctx, deps, record);
   const run = { ...ctx, models: loopModels(cfg) };
-  const c = await choose(ask, run, concept, record);
+  const c = await choose(ask, run, concept);
   const plan = await gated(ask, 'plan', { role: 'creative-director',
     model: run.models.review,
     actions: ['opening-interaction', 'live-3d-scene'], task: planTask(c) },
-  (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id), own: c.own }));
+  faultsFor(record, c));
+  record.opened = record.calls.at(-1).opened;
   if (!mayReview(cfg, ctx, deps)) {
     file({ status: 'review-held', plan });
     return fail('not-connected', 'review held (4ts): the plan is not final');

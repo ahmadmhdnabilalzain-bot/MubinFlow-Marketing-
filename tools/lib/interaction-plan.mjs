@@ -19,33 +19,25 @@ export const NO_CODE_PICTURE = 'Code never makes the picture itself '
 const list = (v) => (Array.isArray(v) ? v : []);
 const said = (v, n = 15) => String(v ?? '').trim().length >= n;
 
-export const INTENT_TASK = 'Before any technique or part is named, say '
+export const INTENT_TASK = 'Before anything is named, say '
   + 'what the visitor of this business should FEEL and DO in the first '
   + 'ten seconds of the website, from its brief and its picked concept '
   + 'only. A strong opening is this business\'s own: if another business '
   + 'could use it unchanged, it is wrong. Answer JSON: {"feel":"...",'
   + '"do":["..."]}';
 
-export const SELECT_TASK = 'Choose by meaning what the planner must read '
-  + 'whole: studied sites, 3D techniques, ready parts and the tools guide. '
-  + 'Read the whole index; a matching word is no reason. Say why for each '
-  + 'one you open, and name the nearest ones you did not take, with why. '
-  + 'Answer JSON: {"open":[{"id","why"}],"passed":[{"id","why"}]}. Open 2-5 '
-  + 'studies, 2-6 techniques, 0-5 parts, 0-1 guide. ' + NO_CODE_PICTURE
-  + ' Open nothing that exists to make a picture by code.';
-
 export const PLAN_TASK = 'Plan the live 3D opening. The client is not asked '
   + 'anything: you decide from the brief, the pick and what you were given. '
   + 'Give at least THREE different ideas of what the visitor does and what '
   + 'answers (different acts, not one act restyled), name the opened '
-  + 'studies and techniques each comes from, and pick one with the reason. '
+  + 'cases each comes from (their site ids), and pick one with the reason. '
   + 'The card\'s one-line motion is a sketch of its mood, not the opening: '
   + 'at least two ideas must not restate it, and each idea gives the '
   + 'visitor an act of their own, more than watching things move as they '
   + 'scroll. When the client\'s own idea is given and they asked for it, '
   + 'it is one '
   + 'of the ideas and it wins. Answer JSON: {"ideas":[{"id","does",'
-  + '"answers","sources":["<opened ids>"],"why","own":false}],"picked":'
+  + '"answers","sources":["<opened case ids>"],"why","own":false}],"picked":'
   + '"<idea id>","reason":"...","tool":{"name":"three.js|React Three Fiber|'
   + 'ready blocks|made in advance|CSS or motion library","why":"..."},'
   + '"plan":{' + PLAN_FIELDS.map((f) => `"${f}":"..."`).join(',')
