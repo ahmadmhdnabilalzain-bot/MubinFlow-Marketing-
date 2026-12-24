@@ -720,26 +720,26 @@
   ]},
   {"file":
    "playbook-city-and-environment.md",
-   "hash":"55ab28af98",
+   "hash":"c28282d9b8",
    "tags":[
-   "frame","step","render","script","blender","city","tests","buildings"
+   "frame","step","tests","render","script","blender","city","buildings"
   ],"sections":[
    [1,1,"Playbook: a city or large environment, from brief to re…"],
    [21,2,"Step 1. Read the brief and fix the type"],
    [35,2,"Step 2. Block the layout"],
    [45,2,"Step 3. Buildings"],
-   [67,2,"Step 4. Ground, water, scatter"],
-   [77,2,"Step 5. Light and sky"],
-   [87,2,"Step 6. Materials"],
-   [95,2,"Step 7. Camera and shot"],
-   [103,2,"Step 8. Test frames and the estimate"],
-   [114,2,"Step 9. The run"],
-   [131,2,"Step 10. Finish"],
-   [141,2,"Say why this approach"],
-   [150,2,"What was run"],
-   [165,2,"Failure modes"],
-   [177,2,"Quality gate"],
-   [184,2,"Re-run today (2026-12-14)"]
+   [68,2,"Step 4. Ground, water, scatter"],
+   [78,2,"Step 5. Light and sky"],
+   [88,2,"Step 6. Materials"],
+   [96,2,"Step 7. Camera and shot"],
+   [104,2,"Step 8. Test frames and the estimate"],
+   [115,2,"Step 9. The run"],
+   [132,2,"Step 10. Finish"],
+   [142,2,"Say why this approach"],
+   [151,2,"What was run"],
+   [167,2,"Failure modes"],
+   [179,2,"Quality gate"],
+   [186,2,"Re-run today (2026-12-14)"]
   ]},
   {"file":
    "playbook-creator.md",

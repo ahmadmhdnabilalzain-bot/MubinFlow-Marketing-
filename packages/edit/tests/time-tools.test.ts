@@ -185,8 +185,12 @@ describe("audiogram", () => {
     const r = await makeAudiogram(tone, out, { size: "1080x1920", wave,
       background: { colour: "#102030" } });
     expect(r.loudness.diffLu).toBeLessThanOrEqual(0.5);
+    expect(r.fps).toBe(30);
     expect(Math.abs(r.videoSeconds - r.soundSeconds)).toBeLessThanOrEqual(
-      1 / 25);
+      1 / 30);
+    await expect(makeAudiogram(tone, p("slow.mp4"), { size: "1080x1920",
+      wave, fps: 25, background: { colour: "#102030" } }))
+      .rejects.toThrow(/30 to 60/);
     const info = await probeSource(out);
     expect([info.video!.width, info.video!.height]).toEqual([1080, 1920]);
     const f = await rgbFrames(out, { w: 1080, h: 1920, ss: 1, t: 0.04 });

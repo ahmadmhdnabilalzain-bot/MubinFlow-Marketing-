@@ -51,8 +51,8 @@ No paid call is made until every part is on file: never invent a file name.
 - `speaker`: needed only when a shot has a `line`. { look, voice: { id,
   language } }. `look` is one sentence about an invented adult, 21 or
   older, in modest dress (no name, no likeness of a real person, no
-  police, military or official uniform, no kandura, ghutra, agal or
-  Emirati abaya and shayla, not presented as Emirati).
+  police, military or official uniform, no kandura, ghutra or agal, not
+  presented as Emirati).
   `voice.language` is "en" or "ar": the line is written in that language.
   The voice is bound to the speaker for every shot, so the person sounds
   the same throughout. Voices you may use: EXAVITQu4vr4xnSDxMaL (a woman),

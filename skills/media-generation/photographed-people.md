@@ -59,8 +59,7 @@ and fall-off.
 - **Portrait.** 85 mm, one window as the source, the person still but
   not posed, texture kept; a room behind that is theirs.
 
-Choose by the kind of piece. Never one look for everything, inside the
-brand's one grade.
+Choose by the kind of piece. Never one look for everything.
 
 ## Character sheet first
 
