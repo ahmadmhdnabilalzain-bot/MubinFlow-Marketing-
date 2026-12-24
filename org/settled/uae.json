@@ -17,7 +17,9 @@
   "wam": [
   "https://www.wam.ae/en/article/bkxzoe1-uae-media-council-laun",
   "ches-advertiser-permit"],
-  "film": ["https://www.film.gov.ae/"]},
+  "film": ["https://www.film.gov.ae/"],
+  "res106": ["https://uaelegislation.gov.ae/en/legislations/4506/download"],
+  "childlaw": ["https://uaelegislation.gov.ae/en/legislations/3912/download"]},
  "settled": [
   {
   "question": [
@@ -417,4 +419,87 @@
   ["skills/video-production/ai-video.md:80", "no confirmed UAE AI-label law"],
   [
   "skills/video-production/ai-video.md:48-64",
-  "disclosure and label rules per platform"]]}]}
+  "disclosure and label rules per platform"]]},
+  {
+  "question": ["What is the minimum age for a personal social media account?"],
+  "answer": [
+  "15. From 15 to under 16 an account carries special restrictions.",
+  "Parental consent does not lift the bar."],
+  "condition": [
+  "A platform that allows 13 does not change the UAE age. Never brief",
+  "work that needs an account from a person under 15."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Cabinet Resolution 106 of 2026, art 3; official English text now",
+  "published"],
+  "source": "res106"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:84-92",
+  "age 15 stated; says the text is Arabic only and unopened; add the",
+  "15 to 16 restrictions"],
+  [
+  "skills/compliance/children-data.md:18-21",
+  "same; official English text now read"],
+  [
+  "skills/compliance/platform-ad-policies-other.md:119",
+  "app is 13+; add the UAE age of 15"]]},
+  {
+  "question": ["From when do the child digital safety rules apply?"],
+  "answer": [
+  "Decree-Law 26 of 2025 is in force since 1 January 2026 with one",
+  "year to comply, so by 1 January 2027. Resolution 106 (issued 17",
+  "June 2026) gives platforms 12 months from entry into force."],
+  "condition": [
+  "Resolution 106 enters into force the day after its Gazette",
+  "publication; that date was not read, so quote no end date for it."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Decree-Law 26 of 2025, arts 18 and 20"],
+  "source": "childlaw"},
+  {
+  "read": "2026-12-23",
+  "what": ["Cabinet Resolution 106 of 2026, arts 8 and 9"],
+  "source": "res106"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/children-data.md:45-47",
+  "1 January 2027 marked unverified; now in the official text"],
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:93-97",
+  "law-firm dates; replace with arts 8 and 9"]]},
+  {
+  "question": ["May children be targeted with tracking-based advertising?"],
+  "answer": [
+  "No. No behavioural or profile targeting of anyone under 18;",
+  "general contextual advertising only. Under-13 data is collected",
+  "only on the legal conditions, and never for marketing."],
+  "condition": [
+  "The Resolution duty is written for platforms; we apply it to our",
+  "own campaign settings."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Resolution 106, art 5(4); child means under 18"],
+  "source": "res106"},
+  {
+  "read": "2026-12-23",
+  "what": ["Decree-Law 26, art 7: under-13 data conditions"],
+  "source": "childlaw"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/compliance/children-data.md:34-44",
+  "under-13 conditions, consistent"],
+  [
+  "skills/compliance/children-data.md:81-83",
+  "no lookalikes from under-18 records"],
+  [
+  "skills/compliance/minors-capacity-and-age-rules.md:111-112",
+  "names only under-15s for paid social; add no profile targeting",
+  "under 18"]]}]}
