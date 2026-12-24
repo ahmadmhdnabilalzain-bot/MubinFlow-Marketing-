@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0636e78aa8",
+   "hash":"6bf2811661",
    "tags":[
-   "read","video","planning","consent","scripts","captions","client",
+   "read","video","planning","scripts","captions","consent","client",
    "editing"
   ],"sections":[
    [14,1,"Video production"],
    [27,2,"What the agent makes and what a person does"],
-   [42,2,"Operating principles"],
-   [73,2,"Definition of done"],
-   [81,2,"Acting alone"],
-   [98,2,"Router"]
+   [43,2,"Operating principles"],
+   [74,2,"Definition of done"],
+   [82,2,"Acting alone"],
+   [99,2,"Router"]
   ]},
   {"file":
    "accessibility.md",
@@ -97,20 +97,20 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"a1621d7e4b",
+   "hash":"74801f25da",
    "tags":[
-   "focus","light","judgment","frame","phone","aperture",
+   "light","focus","judgment","frame","phone","aperture",
    "camera-movement-and-lens","shutter"
   ],"sections":[
    [1,1,"Capture fundamentals: exposure, sensor, focus, range, c…"],
-   [15,2,"The exposure triangle and what each corner costs"],
-   [49,2,"Sensor formats and crop factor"],
-   [68,2,"Focus: modes, pulling and transitions"],
-   [97,2,"Dynamic range, highlight retention and noise"],
-   [120,2,"Codec, bit depth and chroma subsampling at capture"],
-   [152,2,"What to check first when footage looks wrong at capture"],
-   [163,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
-   [175,2,"Choosing"]
+   [16,2,"The exposure triangle and what each corner costs"],
+   [50,2,"Sensor formats and crop factor"],
+   [69,2,"Focus: modes, pulling and transitions"],
+   [98,2,"Dynamic range, highlight retention and noise"],
+   [121,2,"Codec, bit depth and chroma subsampling at capture"],
+   [153,2,"What to check first when footage looks wrong at capture"],
+   [164,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
+   [176,2,"Choosing"]
   ]},
   {"file":
    "capture-sound-and-voice.md",
@@ -131,7 +131,7 @@
   ]},
   {"file":
    "continuity.md",
-   "hash":"87b40b73da",
+   "hash":"b88156ad41",
    "tags":[
    "shots","stills","sheet","scene","shoots","screens","generated",
    "product"
@@ -141,10 +141,10 @@
    [47,2,"The method on a shoot"],
    [74,2,"Continuity rules a senior applies"],
    [93,2,"For a sequence of generated shots"],
-   [129,2,"The sheet as a template (one shot)"],
-   [144,2,"Failure modes"],
-   [157,2,"Worked mini-example (Daleel Home Care, a two-day servic…"],
-   [169,2,"Choosing"]
+   [130,2,"The sheet as a template (one shot)"],
+   [145,2,"Failure modes"],
+   [158,2,"Worked mini-example (Daleel Home Care, a two-day servic…"],
+   [170,2,"Choosing"]
   ]},
   {"file":
    "decision-frameworks.md",

@@ -120,17 +120,17 @@
  {"dir":"checklists","files":[
   {"file":
    "plan-check.md",
-   "hash":"1ca6499a23",
+   "hash":"8eda4bf584",
    "tags":[
-   "evidence","every","rows","names","plan","rights","item","line"
+   "evidence","every","rows","file","plan","names","rights","client"
   ],"sections":[
    [1,1,"Checklist: production plan"],
    [7,2,"Frame"],
    [15,2,"Money"],
    [21,2,"Rights and people"],
-   [46,2,"Camera, light and delivery"],
-   [62,2,"Score"],
-   [68,2,"Choosing"]
+   [47,2,"Camera, light and delivery"],
+   [63,2,"Score"],
+   [69,2,"Choosing"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -244,19 +244,19 @@
   ]},
   {"file":
    "camera-specs-and-flicker.md",
-   "hash":"4e6b98b7e7",
+   "hash":"c00e693ea5",
    "tags":[
    "prores","arriraw","alexa","format","drive","bodies","s38800","xtreme"
   ],"sections":[
    [1,1,"Camera bodies: rates, codecs, media, temperature, licen…"],
    [9,2,"Rules first"],
-   [27,2,"Body summary [S38800] [S38801] [S34201]"],
-   [52,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
-   [76,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
-   [102,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
-   [138,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
-   [157,2,"Worked case: a 2-second action at 24 fps playback"],
-   [171,2,"Checks"]
+   [28,2,"Body summary [S38800] [S38801] [S34201]"],
+   [53,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
+   [77,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
+   [103,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
+   [139,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
+   [158,2,"Worked case: a 2-second action at 24 fps playback"],
+   [173,2,"Checks"]
   ]},
   {"file":
    "durations-and-versions.md",
@@ -911,7 +911,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"97c88dbd4b",
+   "hash":"6dc0dda134",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
@@ -921,13 +921,13 @@
    [28,2,"Dialogue: steps"],
    [77,2,"Action: steps"],
    [104,2,"Decision points"],
-   [121,2,"Quality gate"],
-   [129,2,"Output"],
-   [134,2,"Failure modes"],
-   [145,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
-   [156,2,"Effort"],
-   [160,2,"Traps"],
-   [168,2,"Choosing"]
+   [122,2,"Quality gate"],
+   [130,2,"Output"],
+   [135,2,"Failure modes"],
+   [146,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
+   [157,2,"Effort"],
+   [161,2,"Traps"],
+   [169,2,"Choosing"]
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
@@ -951,23 +951,23 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"63aeeb5fea",
+   "hash":"8cd050b1fe",
    "tags":[
-   "plan","film","shot","done","master","versions","estimate","first"
+   "plan","shot","film","done","master","client's","person","versions"
   ],"sections":[
    [1,1,"Playbook: plan a hero film"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
-   [83,2,"Chapter structure for a 60 s film [judgment]"],
-   [91,2,"Decision points"],
-   [102,2,"Quality gate"],
-   [108,2,"Output"],
-   [113,2,"Failure modes"],
-   [121,2,"Worked mini-example"],
-   [132,2,"Effort"],
-   [137,2,"Traps"],
-   [145,2,"Choosing"]
+   [84,2,"Chapter structure for a 60 s film [judgment]"],
+   [92,2,"Decision points"],
+   [103,2,"Quality gate"],
+   [109,2,"Output"],
+   [114,2,"Failure modes"],
+   [122,2,"Worked mini-example"],
+   [133,2,"Effort"],
+   [138,2,"Traps"],
+   [146,2,"Choosing"]
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",
@@ -1050,7 +1050,7 @@
   ]},
   {"file":
    "review-gates.md",
-   "hash":"8c3c4ca8ea",
+   "hash":"83d8f0356c",
    "tags":[
    "gates","rounds","attempt","date","shot","client","days","seconds"
   ],"sections":[
@@ -1058,13 +1058,13 @@
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [18,2,"Steps"],
-   [54,2,"Review of the attempts"],
-   [72,2,"Choosing between versions"],
-   [80,2,"Decision points"],
-   [92,2,"Output"],
-   [97,2,"Quality gate"],
-   [102,2,"Failure modes"],
-   [108,2,"Effort"]
+   [56,2,"Review of the attempts"],
+   [74,2,"Choosing between versions"],
+   [82,2,"Decision points"],
+   [94,2,"Output"],
+   [99,2,"Quality gate"],
+   [104,2,"Failure modes"],
+   [110,2,"Effort"]
   ]},
   {"file":
    "scope-a-brief-to-the-estimate.md",
@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"1b80f44e8c",
+   "hash":"9cd7060de7",
    "tags":[
    "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[
@@ -1109,23 +1109,23 @@
    [19,2,"Where each craft decision lands"],
    [36,2,"Steps"],
    [103,2,"Decision points"],
-   [121,2,"Quality gate"],
-   [127,2,"Output"],
-   [132,2,"Failure modes"],
-   [141,2,"Effort"],
-   [146,2,"Traps"],
-   [156,2,"Choosing"]
+   [122,2,"Quality gate"],
+   [128,2,"Output"],
+   [133,2,"Failure modes"],
+   [142,2,"Effort"],
+   [147,2,"Traps"],
+   [157,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"f68139c7af",
+   "hash":"4c85f1bd8f",
    "tags":[
-   "piece","line","items","plan","sheet","applicable","call","kind"
+   "piece","plan","sheet","items","line","call","kind","rows"
   ],"sections":[
    [1,1,"Template: production-plan"],
-   [133,2,"Choosing the depth of a plan"]
+   [126,2,"Choosing the depth of a plan"]
   ]}
  ]}
 ]}

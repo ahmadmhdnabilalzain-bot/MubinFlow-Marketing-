@@ -134,7 +134,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8109f93ea3",
+   "hash":"a26901747c",
    "tags":[
    "file","edit","finished","grade","draft","look","loudness","tools"
   ],"sections":[
@@ -175,7 +175,7 @@
  {"dir":"checklists","files":[
   {"file":
    "caption-check.md",
-   "hash":"309d4bf2ee",
+   "hash":"2dc8132e12",
    "tags":[
    "caption","arabic","line","files","words","digit","every","item"
   ],"sections":[
@@ -512,7 +512,7 @@
   ]},
   {"file":
    "cuts-and-joins.md",
-   "hash":"35782216c0",
+   "hash":"d3531d7543",
    "tags":[
    "shot","frames","match","dissolve","generated","joins","wrong","fits"
   ],"sections":[
@@ -521,14 +521,14 @@
    [23,2,"Cut on action and match cut"],
    [33,2,"J-cut and L-cut"],
    [43,2,"Dissolve and dip"],
-   [58,2,"Whip, smash and push"],
-   [66,2,"Jump cut"],
-   [71,2,"Freeze and hold"],
-   [77,2,"Transitions from the suite"],
-   [83,2,"The check at every join"],
-   [94,2,"Settings by seat (what to set, not how to click)"],
-   [108,2,"Traps"],
-   [115,2,"Choosing"]
+   [59,2,"Whip, smash and push"],
+   [67,2,"Jump cut"],
+   [72,2,"Freeze and hold"],
+   [78,2,"Transitions from the suite"],
+   [84,2,"The check at every join"],
+   [95,2,"Settings by seat (what to set, not how to click)"],
+   [109,2,"Traps"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "cycles-render-checks.md",
@@ -793,9 +793,9 @@
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
-   "hash":"d240c0818b",
+   "hash":"79bed8d93b",
    "tags":[
-   "voice","line","file","recording","text","read","fits","never"
+   "voice","line","file","recording","text","fits","never","read"
   ],"sections":[
    [1,1,"Framework: voice hand-over to and from ElevenLabs"],
    [5,2,"When to use"],
@@ -1090,7 +1090,7 @@
   ]},
   {"file":
    "scene-and-shot-detection.md",
-   "hash":"7a76510647",
+   "hash":"8694751ea3",
    "tags":[
    "shots","dissolve","list","clip","frame","adaptivedetector",
    "contentdetector","default"
@@ -1201,16 +1201,16 @@
   ]},
   {"file":
    "photosensitivity-check.md",
-   "hash":"037cb76954",
+   "hash":"ecf457f9ac",
    "tags":[
    "flash","test","area","script","fits","flash-measure","frame","luma"
   ],"sections":[
    [1,1,"Photosensitivity: the flash measure in the edit"],
-   [10,2,"The definition used"],
-   [25,2,"Method"],
-   [44,2,"What was run here (14 Dec 2026)"],
-   [53,2,"Trap"],
-   [59,2,"Choosing"]
+   [9,2,"The definition used"],
+   [24,2,"Method"],
+   [43,2,"What was run here (14 Dec 2026)"],
+   [52,2,"Trap"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "playbook-premix-dialogue-and-music.md",
@@ -1266,23 +1266,23 @@
   ]},
   {"file":
    "upscale-and-interpolate.md",
-   "hash":"ec98160f0a",
+   "hash":"9d7e40d498",
    "tags":[
    "frames","film","footage","pattern","psnr","clips","comparison","file"
   ],"sections":[
    [1,1,"Resizing and frame interpolation"],
-   [11,2,"Rules"],
-   [20,2,"Scaler comparison (run 14 Dec 2026, FFmpeg 6.1.1)"],
-   [41,2,"Interpolation comparison (same date)"],
-   [56,2,"When to depart"],
-   [65,2,"Trap"],
-   [70,2,"Choosing"]
+   [10,2,"Rules"],
+   [19,2,"Scaler comparison (run 14 Dec 2026, FFmpeg 6.1.1)"],
+   [40,2,"Interpolation comparison (same date)"],
+   [55,2,"When to depart"],
+   [64,2,"Trap"],
+   [69,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "ai-assisted-post.md",
-   "hash":"1e36db11c8",
+   "hash":"c367978101",
    "tags":[
    "generated","fault","clips","tool","meaning","check","word","frames"
   ],"sections":[

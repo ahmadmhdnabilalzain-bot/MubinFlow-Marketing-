@@ -52,7 +52,7 @@
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"2b934111a5",
+   "hash":"a684717515",
    "tags":[
    "film","fits","rendering","template","cost","frame","defaults",
    "formats"
@@ -371,7 +371,7 @@
   ]},
   {"file":
    "compositor-keying-masks.md",
-   "hash":"6e69108689",
+   "hash":"5b3a3d63d4",
    "tags":[
    "edge","subject","screen","masks","colour","hair","blurred","matte"
   ],"sections":[
@@ -744,7 +744,7 @@
   ]},
   {"file":
    "playbook-creator.md",
-   "hash":"b509dff982",
+   "hash":"7a06adf451",
    "tags":[
    "captions","first","sound","vertical","clips","hook","reframe","check"
   ],"sections":[
@@ -778,7 +778,7 @@
   ]},
   {"file":
    "playbook-live-action.md",
-   "hash":"a933c67300",
+   "hash":"901a146775",
    "tags":[
    "clips","film","camera","file","grade","look","interviews","shot"
   ],"sections":[
@@ -813,20 +813,20 @@
   ]},
   {"file":
    "playbook-product.md",
-   "hash":"52628687bf",
+   "hash":"1de30fb007",
    "tags":[
    "product","film","packshots","colour","hero","pack","shot","brand"
   ],"sections":[
    [1,1,"Playbook: product film"],
-   [14,2,"Trigger"],
-   [21,2,"Engine today"],
-   [31,2,"Steps"],
-   [66,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [86,2,"Output"],
-   [90,2,"Failure modes"],
-   [98,2,"Effort"],
-   [104,2,"Choosing"]
+   [15,2,"Trigger"],
+   [22,2,"Engine today"],
+   [32,2,"Steps"],
+   [67,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [87,2,"Output"],
+   [91,2,"Failure modes"],
+   [99,2,"Effort"],
+   [105,2,"Choosing"]
   ]},
   {"file":
    "python-headless.md",
@@ -1506,7 +1506,7 @@
   ]},
   {"file":
    "character-lipsync.md",
-   "hash":"2c3f5cf536",
+   "hash":"b2156baafc",
    "tags":[
    "mouth","arabic","lines","voice","cues","s728","english","rhubarb"
   ],"sections":[
@@ -1654,7 +1654,7 @@
   ]},
   {"file":
    "playbook-char-crowd-mocap.md",
-   "hash":"9b1fa372ee",
+   "hash":"700b09240e",
    "tags":[
    "hero","crowds","read","capture","clothes","extras","files","overlay"
   ],"sections":[

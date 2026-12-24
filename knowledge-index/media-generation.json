@@ -207,9 +207,9 @@
   ]},
   {"file":
    "model-parameters.md",
-   "hash":"84683c34b0",
+   "hash":"c1f17ad628",
    "tags":[
-   "defaults","model","field","list","page","file","video","host's"
+   "defaults","model","page","field","list","video","file","host's"
   ],"sections":[
    [1,1,"Model parameters, dated"],
    [13,2,"Sizes"],
@@ -222,18 +222,18 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"e66fa09efd",
+   "hash":"e7c2feb562",
    "tags":[
-   "official","shots","clip","keep","take","prompting","look","reads"
+   "official","shots","clip","keep","take","prompting","reads","says"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
    [20,2,"Writing the prompt"],
    [42,2,"Length"],
    [62,2,"Sound"],
-   [77,2,"People, props and continuity"],
-   [95,2,"Realism habits"],
-   [107,2,"Modes"],
-   [124,2,"Review"]
+   [78,2,"People, props and continuity"],
+   [96,2,"Realism habits"],
+   [108,2,"Modes"],
+   [125,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
@@ -597,25 +597,26 @@
   ]},
   {"file":
    "voice-arabic.md",
-   "hash":"8d4bddb2af",
+   "hash":"51c46985b9",
    "tags":[
-   "arabic","words","names","read","dates","judgment","numbers","voice"
+   "wording","arabic","names","read","transcript","dates","judgment",
+   "numbers"
   ],"sections":[
    [1,1,"Arabic and Gulf voice, names, numbers and dates"],
-   [12,2,"Choosing the Arabic register"],
-   [28,2,"Rewriting an Arabic script for the ear"],
-   [43,2,"Voice notes (dated)"],
-   [53,2,"Names of brands and places"],
-   [84,2,"Text normalisation"],
-   [95,2,"Numbers, dates, prices and times: Arabic"],
-   [113,2,"Numbers, dates, prices and times: English"],
-   [128,2,"Pace and length"],
-   [137,2,"Checks (see judging.md)"],
-   [151,2,"Failure modes"]
+   [14,2,"Choosing the Arabic register"],
+   [30,2,"Rewriting an Arabic script for the ear"],
+   [45,2,"Voice notes (dated)"],
+   [55,2,"Names of brands and places"],
+   [86,2,"Text normalisation"],
+   [97,2,"Numbers, dates, prices and times: Arabic"],
+   [115,2,"Numbers, dates, prices and times: English"],
+   [130,2,"Pace and length"],
+   [139,2,"Checks (see judging.md)"],
+   [154,2,"Failure modes"]
   ]},
   {"file":
    "voice.md",
-   "hash":"fa66d2b9a7",
+   "hash":"ebc2bf4217",
    "tags":[
    "voice","part","models","script","read","requested","step","judgment"
   ],"sections":[
@@ -629,8 +630,8 @@
    [107,2,"Rewriting the script for the ear"],
    [123,2,"One voice across a series or several clips"],
    [162,2,"Cloning"],
-   [169,2,"Judging speech"],
-   [174,2,"Failure modes"]
+   [167,2,"Judging speech"],
+   [172,2,"Failure modes"]
   ]},
   {"file":
    "worked-decisions.md",

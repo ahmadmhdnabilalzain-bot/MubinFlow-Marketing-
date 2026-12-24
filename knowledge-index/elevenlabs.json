@@ -46,7 +46,7 @@
   ]},
   {"file":
    "audio-isolation-and-effects.md",
-   "hash":"c113a3941f",
+   "hash":"7dd2e762cc",
    "tags":[
    "voice","changer","audio","effects","speech","accents","isolation",
    "singing"
@@ -61,9 +61,9 @@
   ]},
   {"file":
    "dialogue.md",
-   "hash":"00e902e64e",
+   "hash":"71752f2d38",
    "tags":[
-   "speech","calls","characters","dialogue","line","request","voice",
+   "characters","dialogue","line","request","speech","calls","voice",
    "inputs"
   ],"sections":[
    [1,1,"Dialogue"],
@@ -71,7 +71,7 @@
    [37,2,"Writing a dialogue script"],
    [54,2,"Settings the reference adds (read 2026-12-14)"],
    [79,2,"Choosing"],
-   [92,2,"When not to use it"]
+   [91,2,"When not to use it"]
   ]},
   {"file":
    "dubbing.md",
@@ -106,7 +106,7 @@
   ]},
   {"file":
    "judging-output.md",
-   "hash":"3447758406",
+   "hash":"d8156fe026",
    "tags":[
    "voice","word","checks","file","setting","read","sound","transcript"
   ],"sections":[
@@ -154,21 +154,21 @@
   ]},
   {"file":
    "music-craft.md",
-   "hash":"176507fb24",
+   "hash":"16a6b2c252",
    "tags":[
-   "prompt","instrumental","track","answers","judgment","music","voice",
-   "words"
+   "prompt","client","instrumental","music","answers","judgment","track",
+   "voice"
   ],"sections":[
    [1,1,"Music: craft"],
    [10,2,"The five answers"],
    [18,2,"Levers that move the result [S20]"],
-   [38,2,"Briefs for marketing pieces [judgment]"],
-   [56,2,"Making room for a voice"],
-   [65,2,"Judging a track (checklist)"],
-   [80,2,"Cheap tells"],
-   [90,2,"Rights and marking"],
-   [98,2,"Audio reference and finetunes"],
-   [106,2,"Choosing"]
+   [38,2,"Test briefs, agency use only [judgment]"],
+   [55,2,"Making room for a voice"],
+   [64,2,"Judging a track (checklist)"],
+   [79,2,"Cheap tells"],
+   [89,2,"Rights and marking"],
+   [96,2,"Audio reference and finetunes"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "normalisation-and-pronunciation.md",
@@ -414,18 +414,18 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"38c90d8239",
+   "hash":"e96d8c04e4",
    "tags":[
-   "voice","dubbing","changer","isolation","recording","right","consent",
-   "file"
+   "voice","dubbing","changer","isolation","recording","right","file",
+   "first"
   ],"sections":[
    [1,1,"Which tool for a voice job: isolation, changer or dubbi…"],
    [14,2,"Decision"],
    [33,2,"Choosing, by brief"],
-   [53,2,"Limits that decide it"],
-   [62,2,"Rights, every time"],
-   [78,2,"Output"],
-   [87,2,"Traps"]
+   [54,2,"Limits that decide it"],
+   [63,2,"Rights, every time"],
+   [79,2,"Output"],
+   [88,2,"Traps"]
   ]},
   {"file":
    "voice-settings.md",
@@ -462,17 +462,17 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"1e85b2869b",
+   "hash":"42824d7d17",
    "tags":[
    "voice","clients","line","arabic","characters","example","music",
    "brand"
   ],"sections":[
    [1,1,"Worked examples"],
    [10,2,"Example 1: Rimal Roastery, 15-second reel voice-over an…"],
-   [53,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
-   [91,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
-   [117,2,"Choosing, as the examples show"],
-   [134,2,"Traps"]
+   [54,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
+   [92,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
+   [118,2,"Choosing, as the examples show"],
+   [135,2,"Traps"]
   ]}
  ]}
 ]}

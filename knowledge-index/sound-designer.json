@@ -151,19 +151,19 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"c90d9fbe04",
+   "hash":"1dff66d087",
    "tags":[
-   "model","voice","sound","audio","music","plan","elevenlabs","never"
+   "model","voice","audio","music","plan","sound","elevenlabs","never"
   ],"sections":[
    [1,1,"Tools"],
    [10,2,"ElevenLabs speech (text to speech)"],
    [33,2,"ElevenLabs sound effects"],
    [43,2,"ElevenLabs music"],
    [58,2,"ElevenLabs isolation, voice changer and dubbing"],
-   [75,2,"The sound engine (packages/studio/src/sound)"],
-   [86,2,"The edit suite (packages/edit)"],
-   [99,2,"What to run to check"],
-   [106,2,"filmfinish (the host's finishing tool)"]
+   [74,2,"The sound engine (packages/studio/src/sound)"],
+   [85,2,"The edit suite (packages/edit)"],
+   [98,2,"What to run to check"],
+   [105,2,"filmfinish (the host's finishing tool)"]
   ]},
   {"file":
    "uae.md",
@@ -441,17 +441,17 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"060be43e72",
+   "hash":"2db4c137d4",
    "tags":[
-   "voice","notice","emirati","listed","gulf","test","verified","arabic"
+   "voice","notice","listed","emirati","gulf","test","verified","arabic"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
    [12,2,"How the list was made"],
    [23,2,"Candidates by job (read 2026-12-10)"],
-   [69,2,"Rules for using the list"],
-   [90,2,"Re-reading the list (monthly, or before each casting)"],
-   [99,2,"Choosing"],
-   [115,2,"Worked example"]
+   [70,2,"Rules for using the list"],
+   [91,2,"Re-reading the list (monthly, or before each casting)"],
+   [100,2,"Choosing"],
+   [116,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -757,7 +757,7 @@
  {"dir":"library/sound-craft","files":[
   {"file":
    "adr-session.md",
-   "hash":"13d099ec7f",
+   "hash":"4d85cc7f8c",
    "tags":[
    "line","room","record","takes","booth","fits","floor","judgment"
   ],"sections":[
@@ -1058,18 +1058,18 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-sound-system.md",
-   "hash":"16c0ddf101",
+   "hash":"ed955aea34",
    "tags":[
    "never","sound","brand","logo","film","voice","record","sheet"
   ],"sections":[
    [1,1,"Brand sound system"],
    [17,2,"Steps"],
-   [67,2,"The mnemonic in numbers"],
-   [86,2,"Touchpoint table (length, level, the one thing not to d…"],
-   [109,2,"Choosing"],
-   [125,2,"Decision points"],
-   [138,2,"Quality gate"],
-   [146,2,"Failure modes"]
+   [65,2,"The mnemonic in numbers"],
+   [84,2,"Touchpoint table (length, level, the one thing not to d…"],
+   [107,2,"Choosing"],
+   [123,2,"Decision points"],
+   [135,2,"Quality gate"],
+   [143,2,"Failure modes"]
   ]},
   {"file":
    "broadcaster-spec-intake.md",

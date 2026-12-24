@@ -199,7 +199,7 @@
   ]},
   {"file":
    "cutting-and-stream-copy.md",
-   "hash":"6ec92e21a6",
+   "hash":"2c253db663",
    "tags":[
    "copy","starts","file","frames","lists","time","re-encode","stream"
   ],"sections":[
@@ -398,18 +398,18 @@
   ]},
   {"file":
    "overlays-and-logos.md",
-   "hash":"defdb0f698",
+   "hash":"94daa4e794",
    "tags":[
-   "logos","overlays","alpha","fade","areas","copy","ffmpeg","frame"
+   "logos","overlays","alpha","fade","areas","copy","ffmpeg","first"
   ],"sections":[
    [1,1,"Overlays, logos and safe areas"],
    [8,2,"The overlay filter"],
-   [36,2,"Timed overlays"],
-   [55,2,"Lower thirds and end cards"],
-   [78,2,"Safe areas"],
-   [109,2,"Watermarks and review copies"],
-   [124,2,"Decision rules"],
-   [136,2,"Choosing"]
+   [35,2,"Timed overlays"],
+   [54,2,"Lower thirds and end cards"],
+   [77,2,"Safe areas"],
+   [108,2,"Watermarks and review copies"],
+   [123,2,"Decision rules"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "pixel-formats-profiles-faststart.md",
@@ -481,9 +481,9 @@
   ]},
   {"file":
    "playbook-bilingual-captioned-master.md",
-   "hash":"3111eb4003",
+   "hash":"99aa254dc7",
    "tags":[
-   "arabic","files","captions","burned","language","tracks","both","soft"
+   "arabic","files","captions","language","burned","tracks","both","soft"
   ],"sections":[
    [1,1,"Playbook: the bilingual captioned master"],
    [8,2,"Trigger"],
@@ -491,10 +491,10 @@
    [21,2,"Steps"],
    [87,2,"Decision points"],
    [97,2,"Quality gate"],
-   [103,2,"Output"],
-   [108,2,"Failure modes"],
-   [116,2,"Effort"],
-   [121,2,"Choosing"]
+   [104,2,"Output"],
+   [109,2,"Failure modes"],
+   [117,2,"Effort"],
+   [122,2,"Choosing"]
   ]},
   {"file":
    "playbook-generated-assembly.md",
@@ -552,17 +552,17 @@
   ]},
   {"file":
    "prores-data-rates.md",
-   "hash":"0afa229b8a",
+   "hash":"88784b2ce7",
    "tags":[
    "rates","flavour","frame","table","file","proxy","target","bitrate"
   ],"sections":[
    [1,1,"ProRes data rates and storage budgets"],
-   [10,2,"Flavours and tags"],
-   [25,2,"Apple's target data rates, Mb/s (no alpha)"],
-   [51,2,"FFmpeg is not Apple's encoder"],
-   [70,2,"Check a file's bitrate against its flavour"],
-   [97,2,"Worked storage budget"],
-   [122,2,"Done when"]
+   [9,2,"Flavours and tags"],
+   [24,2,"Apple's target data rates, Mb/s (no alpha)"],
+   [50,2,"FFmpeg is not Apple's encoder"],
+   [69,2,"Check a file's bitrate against its flavour"],
+   [96,2,"Worked storage budget"],
+   [121,2,"Done when"]
   ]},
   {"file":
    "rate-control-and-gop.md",

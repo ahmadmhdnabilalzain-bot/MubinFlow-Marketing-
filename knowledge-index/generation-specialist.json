@@ -73,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"3b43b13d0c",
+   "hash":"0e05c16c2c",
    "tags":[
    "model","plan","tools","request","file","film","ledger","made"
   ],"sections":[
@@ -82,9 +82,9 @@
    [30,2,"The film route"],
    [36,2,"The host's analysis"],
    [44,2,"ElevenLabs: voice, sound effects, music"],
-   [50,2,"What no tool here does"],
-   [57,2,"Choosing"],
-   [76,2,"Decision rule"]
+   [51,2,"What no tool here does"],
+   [58,2,"Choosing"],
+   [77,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
@@ -730,10 +730,10 @@
   ]},
   {"file":
    "makers-finish.md",
-   "hash":"b95ab6ec83",
+   "hash":"f5d68006a6",
    "tags":[
-   "voice","arabic","refuse","accent","alpha","change","changer",
-   "choosing"
+   "voice","arabic","change","never","recording","accent","alpha",
+   "changer"
   ],"sections":[
    [1,1,"Finishing tools from the makers: choosing"],
    [10,2,"Choosing (by the job)"],

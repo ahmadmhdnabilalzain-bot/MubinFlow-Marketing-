@@ -594,7 +594,7 @@
   ]},
   {"file":
    "ad-format-library.md",
-   "hash":"456cf9fd4e",
+   "hash":"f75a32282b",
    "tags":[
    "format","make","because","fits","works","product","angle","real"
   ],"sections":[
@@ -603,8 +603,8 @@
    [23,2,"How to use it"],
    [36,2,"Meta's own advice"],
    [44,2,"The formats, 1 to 11"],
-   [92,2,"Choosing"],
-   [111,2,"More traps"]
+   [96,2,"Choosing"],
+   [115,2,"More traps"]
   ]},
   {"file":
    "ad-rejections.md",
@@ -1224,7 +1224,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"fd4cbd33d4",
+   "hash":"46e1ffdde2",
    "tags":[
    "reference","principle","work","brief","frame","line","assets","board"
   ],"sections":[
@@ -1751,7 +1751,7 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"1e8aafc5fa",
+   "hash":"017cb78adb",
    "tags":[
    "sound","music","voice","loudness","carry","fits","lufs","arabic"
   ],"sections":[

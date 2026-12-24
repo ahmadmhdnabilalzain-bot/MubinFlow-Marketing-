@@ -49063,7 +49063,7 @@
   },
   {
    "id": "skills/blender/library/characters/character-lipsync.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
@@ -57111,7 +57111,7 @@
   },
   {
    "id": "skills/compositor/frameworks/landmarks-and-the-dead.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "Two requests the bench never grants on its own: damage, ",
@@ -61806,7 +61806,7 @@
   },
   {
    "id": "skills/creative-director/frameworks/ad-format-library.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "Use it when a brief needs paid-social creative and the ",
@@ -68320,7 +68320,7 @@
   },
   {
    "id": "skills/elevenlabs/music-craft.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- Longer prompts do not always give better music; short ",
@@ -68494,7 +68494,7 @@
   },
   {
    "id": "skills/elevenlabs/voice-job-router.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "you must pick between cleaning it, changing the voice, or ",
@@ -69828,12 +69828,12 @@
   },
   {
    "id": "skills/ffmpeg/overlays-and-logos.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "HTML frame), never with `drawtext` for brand type or ",
-    "Arabic ⏎ \"not for release\" at low opacity; the original ",
-    "never carries it."
+    "the default). Loop it (`-loop 1 -i logo.png`) when it must ",
+    "fade. If the logo ⏎ HTML frame), never with `drawtext` for ",
+    "brand type or Arabic"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69970,8 +69970,8 @@
    "kinds": "all",
    "words": [
     "`profile` field, never by its bitrate; neighbouring ",
-    "flavours differ by ⏎ 4. Never accept or reject a flavour ",
-    "on this ratio alone; step 1 wins."
+    "flavours from LT upwards ⏎ 4. Never accept or reject a ",
+    "flavour on this ratio alone; step 1 wins."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71240,12 +71240,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/ai-assisted-post.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "public [S26]. Rules: never remove a manifest an asset ",
-    "carries; read the ⏎ for fit and logged; raw shipping is ",
-    "never chosen."
+    "carries; read the ⏎ (uae.md, A13). A real person's face or ",
+    "voice is never synthesised, with release"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72583,7 +72583,7 @@
   },
   {
    "id": "skills/film-producer/playbooks/dialogue-and-action-coverage.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "in which something moves fast enough that the cut must ",
@@ -85988,7 +85988,7 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "6. Never let the film model invent a speaking voice. A ",
@@ -86278,8 +86278,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "found on the pages read. Gulf (Khaleeji) delivery must ",
-    "come from the ⏎ must pass) and the viewer's report. ",
-    "[judgment]"
+    "come from the ⏎ voice itself, The three-reader panel (the ",
+    "Gulf reader must pass) checks only"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101629,7 +101629,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/brand-sound-system.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
     "palette, tempo and key, loudness profile, what is never ",

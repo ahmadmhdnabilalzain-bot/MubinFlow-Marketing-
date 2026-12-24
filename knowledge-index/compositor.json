@@ -425,10 +425,10 @@
   ]},
   {"file":
    "landmarks-and-the-dead.md",
-   "hash":"60e55929cd",
+   "hash":"93fc43ca3d",
    "tags":[
-   "real","compliance","landmarks","building","effect","face","owner",
-   "plate"
+   "real","landmarks","building","compliance","effect","owner","plate",
+   "rules"
   ],"sections":[
    [1,1,"Framework: landmarks, and the likeness of the dead"],
    [5,2,"When to use"],
@@ -439,9 +439,9 @@
    [52,3,"The three-line decline (for the Creative Director and C…"],
    [63,2,"Part 2: the likeness of a person who has died"],
    [65,3,"Rule"],
-   [75,3,"Steps"],
-   [94,3,"What the pass records"],
-   [101,2,"Failure modes"]
+   [74,3,"Steps"],
+   [91,3,"What the pass records"],
+   [98,2,"Failure modes"]
   ]},
   {"file":
    "licensed-element-log.md",
@@ -659,7 +659,7 @@
   ]},
   {"file":
    "camera-solve-and-screens.md",
-   "hash":"c6ed862a2a",
+   "hash":"2502aecc43",
    "tags":[
    "tracking","solve","camera","face","frame","screen","content","fits"
   ],"sections":[
@@ -774,17 +774,17 @@
   ]},
   {"file":
    "matte-job.md",
-   "hash":"36f6dffa0d",
+   "hash":"ab2d023ae2",
    "tags":[
-   "frame","matte","edge","model","screen","read","hair","licence"
+   "frame","matte","edge","model","screen","check","hair","licence"
   ],"sections":[
    [1,1,"Playbook: a matte job, brief to hand-in"],
    [5,2,"Trigger"],
    [11,2,"Steps"],
-   [30,2,"Choosing"],
-   [40,2,"Quality gate"],
-   [49,2,"Output"],
-   [55,2,"Failure modes"]
+   [31,2,"Choosing"],
+   [41,2,"Quality gate"],
+   [50,2,"Output"],
+   [56,2,"Failure modes"]
   ]},
   {"file":
    "nakhil-screen-and-solve.md",
@@ -833,9 +833,10 @@
   ]},
   {"file":
    "set-and-elements-job.md",
-   "hash":"c83e585ce9",
+   "hash":"766619edf9",
    "tags":[
-   "elements","real","plate","read","camera","card","background","claims"
+   "elements","real","plate","camera","card","generated","read",
+   "background"
   ],"sections":[
    [1,1,"Playbook: a set, sky and elements job"],
    [5,2,"Trigger"],
@@ -1064,7 +1065,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-returned-work.md",
-   "hash":"720aef8ece",
+   "hash":"7f0359670b",
    "tags":[
    "returned","frame","note","accept","frames","numbers","check",
    "briefed"
@@ -1076,7 +1077,7 @@
    [52,2,"Choosing"],
    [65,2,"Return note (template)"],
    [75,2,"Worked example (Sahaab Skin Clinic, a cream tub, not a …"],
-   [90,2,"Failure modes"]
+   [91,2,"Failure modes"]
   ]},
   {"file":
    "action-effects-and-the-hit-frame.md",
@@ -1098,18 +1099,17 @@
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"f279e097f3",
+   "hash":"dbf7f6d23c",
    "tags":[
-   "face","generated","shot","rate","filmed","resize","size",
-   "enlargement"
+   "generated","face","shot","rate","filmed","resize","size","take"
   ],"sections":[
    [1,1,"Playbook: brief enlargement and generated-footage repair"],
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [22,2,"Enlargement and rate check"],
    [38,2,"Repair brief (generated faults)"],
-   [61,2,"Worked example (Daleel Home Care)"],
-   [70,2,"Failure modes"]
+   [62,2,"Worked example (Daleel Home Care)"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "brief-the-desk.md",
@@ -1166,9 +1166,9 @@
   ]},
   {"file":
    "cut-out-a-subject.md",
-   "hash":"d3be0d101c",
+   "hash":"1c3717a0e4",
    "tags":[
-   "edge","matte","plate","shot","frame","hair","background","checked"
+   "edge","matte","plate","frame","shot","background","checked","hair"
   ],"sections":[
    [1,1,"Playbook: cut out a subject"],
    [5,2,"Trigger"],
@@ -1183,7 +1183,7 @@
   ]},
   {"file":
    "deadline-clock.md",
-   "hash":"25fa509f6a",
+   "hash":"f22dc1d6e7",
    "tags":[
    "hour","shots","step","plate","repair","reserve","returns","rungs"
   ],"sections":[
@@ -1218,7 +1218,7 @@
   ]},
   {"file":
    "glass-caustics-and-hero-finish.md",
-   "hash":"d564846f39",
+   "hash":"8fa017e295",
    "tags":[
    "bottle","glass","light","photographs","plate","step","caustics",
    "window"
@@ -1274,7 +1274,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"18bdfd4a3a",
+   "hash":"c2b2eea6a8",
    "tags":[
    "shots","work","task","needs","product","inserts","plate","signed"
   ],"sections":[
@@ -1292,7 +1292,7 @@
   ]},
   {"file":
    "put-a-product-in-a-scene.md",
-   "hash":"a29b6686a8",
+   "hash":"fe49227d8f",
    "tags":[
    "product","plate","shadow","light","shot","surface","generated",
    "label"
@@ -1304,9 +1304,9 @@
    [55,2,"Choosing"],
    [69,2,"Decision points"],
    [83,2,"Quality gate"],
-   [90,2,"Output"],
-   [95,2,"Failure modes"],
-   [104,2,"Effort"]
+   [91,2,"Output"],
+   [96,2,"Failure modes"],
+   [105,2,"Effort"]
   ]},
   {"file":
    "relight-a-shot.md",
@@ -1328,9 +1328,9 @@
   ]},
   {"file":
    "repair-generated-faults.md",
-   "hash":"710b0b4d52",
+   "hash":"4b8edb75f4",
    "tags":[
-   "shots","faults","repair","still","detail","frame","texture","attempt"
+   "shots","faults","repair","still","detail","texture","attempt","frame"
   ],"sections":[
    [1,1,"Playbook: repair generated faults"],
    [5,2,"Trigger"],
@@ -1379,7 +1379,7 @@
   ]},
   {"file":
    "track-and-attach.md",
-   "hash":"a567db40e2",
+   "hash":"7742b91336",
    "tags":[
    "track","frame","frames","shot","point","width","judgment","plate"
   ],"sections":[
@@ -1387,14 +1387,14 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
-   [57,2,"Choosing"],
-   [71,2,"Tolerances at other sizes"],
-   [100,2,"Reporting a track"],
-   [134,2,"Decision points"],
-   [145,2,"Quality gate"],
-   [151,2,"Output"],
-   [155,2,"Failure modes"],
-   [162,2,"Effort"]
+   [58,2,"Choosing"],
+   [72,2,"Tolerances at other sizes"],
+   [101,2,"Reporting a track"],
+   [135,2,"Decision points"],
+   [146,2,"Quality gate"],
+   [152,2,"Output"],
+   [156,2,"Failure modes"],
+   [163,2,"Effort"]
   ]},
   {"file":
    "turntable-and-3d-jobs.md",
