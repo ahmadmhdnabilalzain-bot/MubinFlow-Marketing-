@@ -22,7 +22,7 @@ check it. Two parts, both recorded in the result:
   the files themselves, line by line, with the weekday table below. A
   line it cannot read as data is listed as unread, not passed.
 
-The client is not told how the piece was checked.
+The client sees "checked by automated readers", never a person.
 
 ## One source for each number
 

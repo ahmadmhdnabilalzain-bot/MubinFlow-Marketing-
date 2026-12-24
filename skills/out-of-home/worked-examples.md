@@ -67,10 +67,10 @@ women 24 to 45 and growing male interest.
 4. Print: file as a print-ready PDF in CMYK with the printer's
    template; proof signed by Faisal and Dr Reem [S21].
 5. Approval path: regulator, Dubai content guidelines read from the
-   Municipality, owner submission, permit via Mada's platform
-   [S1][S3]. Budget the longest layer plus two days [judgment].
-Decision shown: soften the claim rather than argue it; a rejected
-board costs a flight date.
+   Municipality, the client's submission to the owner, permit via Mada's
+   platform [S1][S3]. Budget the longest layer plus two days [judgment].
+   Decision shown: soften the claim rather than argue it; a rejected
+   board costs a flight date.
 
 ## Example 4: Tharwa Advisory, a rejected idea
 

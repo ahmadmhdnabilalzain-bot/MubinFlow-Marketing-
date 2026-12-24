@@ -90,6 +90,9 @@ cinematic film of a new 50 ml bottle, 9:16 and 4:5.
   orbit would freeze the glass highlights, EEVEE would lose the glass, an
   exploded view has no inner parts to show.
 
+Reason: for gift buyers, to make them ask for this bottle by name; from the
+launch script.
+
 ## Failure modes
 
 - The turn hitches: Bezier keys or frame N+1 rendered.

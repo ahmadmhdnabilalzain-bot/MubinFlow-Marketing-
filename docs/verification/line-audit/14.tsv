@@ -92,10 +92,10 @@ skills/blender/b4-generated-hybrid.md	166	3eafea5d5bb0	65b14a1e4109	1	Mix genera
 skills/blender/b4-index.md	46	1d6ee9d5e435	-	0	Find the product, loop, logo and daily line files
 skills/blender/b4-liquids-and-sims.md	249	743fea46450a	d91a9e050c80	2	Choose solver, resolution and cache for liquid and smoke shots
 skills/blender/b4-logo-and-type-3d.md	171	c7923d391b48	01b8b55f77a3	2	Turn vector logos into exact 3D stings with alpha
-skills/blender/b4-playbook-liquid.md	108	e27f74a86d2e	e66118d3fbf6	1	Follow the steps from liquid brief to finished pour film
+skills/blender/b4-playbook-liquid.md	111	e66118d3fbf6	c7b4d99d849c	1	Follow the steps from liquid brief to finished pour film
 skills/blender/b4-playbook-logo.md	94	4fa9c70139bb	4fbaf0c89fda	2	Follow the steps to a short logo sting with alpha
-skills/blender/b4-playbook-loop.md	95	b829ff785a96	c56e980ce5ee	1	Follow the steps to a seamless music-timed loop
-skills/blender/b4-playbook-product.md	112	1c4642c0a7cf	9b7aff876b18	1	Follow the steps to a product film from supplied models
+skills/blender/b4-playbook-loop.md	102	c56e980ce5ee	566074dcf621	1	Follow the steps to a seamless music-timed loop
+skills/blender/b4-playbook-product.md	115	9b7aff876b18	2c948f3fc8db	1	Follow the steps to a product film from supplied models
 skills/blender/b4-product-films.md	205	ab84b22417df	aeee6224f926	3	Light, turn, explode and shoot macros of glossy products
 skills/blender/city-buildings-procedural.md	185	a94738fb8498	403cd13d4443	2	Build test towers from node groups with seeded variation
 skills/blender/city-flythrough-camera.md	167	4dbca0de965e	41914ab62acd	3	Plan a flythrough shot table, lens, blur and clip distances

@@ -82,6 +82,9 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
   displacement shader cannot touch glass, a particle scatter cannot form a
   surface.
 
+Reason: for passers-by choosing a cafe, to make them come in for coffee;
+from the morning-pour script.
+
 ## Failure modes
 
 - Surface stepping: resolution too low or mesh smoothing too low.

@@ -46,11 +46,12 @@ state, the deadline and who waits, the placeholder rule in
 5. Hold what does: the mark itself, small forms, favicon, app icon,
    print files. Done when each is marked `held until signature`.
 6. If a controlled draft of the mark is needed to lay out a page, make
-   it a proxy at 600 px across with "DRAFT, NOT APPROVED" over it; a
-   named recipient, a written confidentiality term, a link that ends
-   two days after the decision date; it goes out only through
-   `release_request` naming its `ref` and the Creative Director's
-   written release. Done when the access line is on the record.
+   it a proxy at 600 px across with "DRAFT, NOT APPROVED" over it; the
+   client's approver as the only recipient, a written confidentiality
+   term, a link that ends two days after the decision date; it goes out
+   only through `release_request` naming its `ref` and the Creative
+   Director's written release. Done when the access line is on the
+   record.
 7. Give the client three lines for the waiting party: what it has, what
    it may be used for and what the final needs. Done when they reply "seen".
 8. On signature, run [accept and build](accept-and-build.md) and

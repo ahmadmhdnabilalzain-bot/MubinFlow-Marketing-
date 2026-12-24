@@ -17,6 +17,7 @@ against 8.5 available (two designers at 85%), 85% load, under 90%.
 
 "We commit to two working days from a complete brief, with the clock
 stopped while an item waits on you. The remedy for a late item is a
-service remedy: a redo inside a counted round, or a priority slot
+service remedy: a free redo that uses none of your
+rounds, or a priority slot
 the next working day. We do not offer a money credit or a fee refund.
 A different term goes to our Managing Director to settle."

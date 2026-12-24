@@ -80,6 +80,9 @@ timed to a 120 BPM bed, 1080 x 1920.
   on a circle would blur the geometry, a single hero spin would not carry a
   development.
 
+Reason: for young buyers, to make them ask for a viewing; from the launch
+script.
+
 ## Failure modes
 
 - A hitch each cycle: Bezier ease or an extra frame rendered.

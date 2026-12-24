@@ -91,8 +91,8 @@ Depart from the chain only when the venue's own file is stricter.
   rules.
 - Mall stage: the mall's own approval and design pack first; long
   lead.
-- Hotel ballroom: venue's event team runs most logistics; the PM
-  checks rather than builds.
+- Hotel ballroom: venue's event team runs most logistics; the
+  client's event lead checks it.
 
 Why not the others: a full chain for a counter sampling stand drowns it
 in paper; a short note for a mall stage misses the mall's approvals;

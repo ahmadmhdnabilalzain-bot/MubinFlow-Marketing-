@@ -69,8 +69,8 @@ decide a logo job:
 - Face with an OFL or like licence: draw the mark from outlines and
   keep the licence file. Fits a client who must own and reproduce
   the artwork freely. Near alternative, a paid face with a logo
-  clause: only when the idea needs that cut, and the clause is in
-  writing; why not by default: it adds cost and a tie to a vendor.
+  clause: only when the idea needs that cut, the client buys it and the
+  clause is in writing; why not by default: it adds cost and a tie to a vendor.
 - A face with a print or web licence only: use as proportion
   reference and redraw. Why not set it as the mark: the licence
   covers text, not altered artwork.

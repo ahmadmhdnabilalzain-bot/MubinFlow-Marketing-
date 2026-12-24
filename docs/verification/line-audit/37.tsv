@@ -13,7 +13,7 @@ skills/ppc-specialist/tools.md	226	523e9a72004b	7597ffea30fb	1	Says which ad too
 skills/ppc-specialist/uae.md	138	c054473a170a	81a140532047	1	Gives UAE language, reach, Ramadan, sector and billing points.
 skills/project-manager/SKILL.md	249	ddaca47cd52f	-	0	Routes the project manager's requests to playbooks and sets limits.
 skills/project-manager/checklists/brief-coverage.md	21	b55159c3e193	e9c4ca52a9f9	1	Checks every asked-for service has a plan or dated line.
-skills/project-manager/checklists/cross-document-gate.md	62	b0f938d60f20	add23b0aca80	1	Checks a file set agrees on figures, dates and names.
+skills/project-manager/checklists/cross-document-gate.md	62	add23b0aca80	b0f938d60f20	1	Checks a file set agrees on figures, dates and names.
 skills/project-manager/checklists/go-live.md	58	d143c4b515be	a1a1e2baef35	1	Blocks launch until tracking, approvals and budgets are proven.
 skills/project-manager/checklists/plan-review.md	57	be57addc6f81	-	0	Passes a plan only with owners, dates, buffers and risks.
 skills/project-manager/checklists/pre-delivery-gate.md	70	b8c4766aa30b	ed0fc73106a5	1	Fails delivery on unmatched brief, facts, permits or Arabic.
@@ -31,7 +31,7 @@ skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Show
 skills/project-manager/frameworks/budget-and-commercials.md	196	f9a8ba58fa1f	398e50cda824	1	Tracks budget, spend and forecast; hands facts to the accountant.
 skills/project-manager/frameworks/capacity-and-flow.md	144	9e055e6f4877	a347c3005e1b	1	Limits work in progress and shows overload per agent.
 skills/project-manager/frameworks/critical-path-and-buffers.md	192	2f43d8663d2b	168ae818a91c	0	Finds the critical path and says whether dates hold.
-skills/project-manager/frameworks/delivery-metrics.md	93	09a079299263	-	0	Measures throughput, on-time and rework each week.
+skills/project-manager/frameworks/delivery-metrics.md	93	09a079299263	222c2de5d7d2	1	Measures throughput, on-time and rework each week.
 skills/project-manager/frameworks/documentation-standards.md	100	32ea90c4bd6d	f7a13075e645	1	Keeps one source of truth, naming and versions.
 skills/project-manager/frameworks/estimate-at-completion.md	214	e6acb3f6b608	-	0	Gives a forecast range and tests whether it is believable.
 skills/project-manager/frameworks/estimation-norms.md	100	44a0de3462e4	-	0	Estimates tasks from history or three points, with norms.
@@ -47,14 +47,14 @@ skills/project-manager/frameworks/status-and-alerts.md	87	e5bf447c54a1	-	0	Sets 
 skills/project-manager/frameworks/task-state-machine.md	99	d2c3faebeae3	-	0	Defines task states and who may move them.
 skills/project-manager/frameworks/work-breakdown.md	97	80d0a033ff03	747451a6de0a	1	Splits outcomes into owned tasks with approvals.
 skills/project-manager/library/g10/agile-for-marketing.md	108	6eeb0f4c1a55	-	0	Plans stream work in sprints with sized items.
-skills/project-manager/library/g10/event-delivery.md	104	18ab41118262	f3bbf2455a44	1	Advice-only chain from event licence to wrap.
+skills/project-manager/library/g10/event-delivery.md	104	f3bbf2455a44	bb947ad8ccad	1	Advice-only chain from event licence to wrap.
 skills/project-manager/library/g10/g10-charter-tharwa.md	42	957971864641	-	0	Shows a one-page charter and go or no-go.
 skills/project-manager/library/g10/g10-closure-noor.md	46	001ce7144925	28bba4ce2662	3	Shows a closure note with account and access.
 skills/project-manager/library/g10/g10-event-rimal.md	51	43cda7f5d3d2	-	0	Advice-only example of a tasting event back-plan.
 skills/project-manager/library/g10/g10-schedule-sim-rimal.md	80	940cb23a67ce	a498d2bd92d6	2	Shows a schedule risk run and its lever.
 skills/project-manager/library/g10/g10-website-sahaab.md	49	f571b177a565	490983210178	1	Shows site acceptance cases and live checks.
 skills/project-manager/library/g10/index.md	56	e63960ca79a0	f74c7e279797	0	Points each planning brief to its toolkit file.
-skills/project-manager/library/g10/lead-times-uae.md	114	148ab490ed3c	56f9d583c038	1	Turns authority times into planned permit dates.
+skills/project-manager/library/g10/lead-times-uae.md	114	56f9d583c038	28499d839a46	1	Turns authority times into planned permit dates.
 skills/project-manager/library/g10/lessons-register.md	111	27258e85f8d5	e29da5b9cfd4	1	Records lessons, decisions and issues with owners.
 skills/project-manager/library/g10/procurement.md	129	a293107e3212	c4d12d6d245d	1	Scores supplier quotes and sets order terms.
 skills/project-manager/library/g10/production-coordination.md	98	113fdaf1d157	565fe003b89b	1	Advice-only dependency view of a shoot day.
@@ -73,7 +73,7 @@ skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md	40	e36
 skills/project-manager/library/worked-examples/fujairah-change-batch.md	24	3a0ec8d2f74d	-	0	Splits four change requests item by item.
 skills/project-manager/library/worked-examples/index.md	16	c572e9fb5d76	-	0	Lists the worked examples of the methods.
 skills/project-manager/library/worked-examples/rak-launch-date-cannot-hold.md	44	9b4acea15dfa	a6d947cf0e29	1	Shows a date that cannot hold with options.
-skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	-	0	Commits a turnaround at the 85th percentile.
+skills/project-manager/library/worked-examples/retainer-turnaround-clause.md	22	ba0f85f6f6ca	9a14cfb070c3	1	Commits a turnaround at the 85th percentile.
 skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md	44	023395059d83	-	0	work an earned value status with the preview rule
 skills/project-manager/playbooks/assign-and-brief.md	146	4ef733eff063	-	0	Picks owner and signer and writes a nine-field brief.
 skills/project-manager/playbooks/change-control.md	175	0305770e0c18	b3536cc8f906	1	Costs change options and records who decides.

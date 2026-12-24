@@ -138,8 +138,8 @@ blender -b city.blend -E CYCLES -s 1 -e 450 -a \
 
 - Hand the frames to the compositor for haze, glow, grain, colour
   (three-d-compositor-handoffs.md, lens-and-finish-effects.md).
-- Judge against references by viewer; report measures and say what
-  was not seen (judging-a-finish.md).
+- Judge against references by the Gemini watching note; report measures
+  and say what was not seen (judging-a-finish.md).
 - Add the OpenStreetMap credit (if used) to the delivery notes;
   material names stay in the job note (repos-and-add-ons.md).
 

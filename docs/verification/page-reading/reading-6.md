@@ -1801,3 +1801,18 @@ Four readers, five planted faults (all found).
 - skills/taste/library/websites/xql-group.md
 - skills/taste/library/websites/zentry.md
 - skills/taste/library/websites/zettajoule.md
+
+## Missed by the count reader, then mended
+
+- skills/blender/b4-playbook-liquid.md
+- skills/blender/b4-playbook-loop.md
+- skills/blender/b4-playbook-product.md
+- skills/blender/playbook-city-and-environment.md
+- skills/logo-designer/frameworks/rights-and-fonts.md
+- skills/logo-designer/playbooks/release-before-signature.md
+- skills/out-of-home/worked-examples.md
+- skills/project-manager/checklists/cross-document-gate.md
+- skills/project-manager/frameworks/delivery-metrics.md
+- skills/project-manager/library/g10/event-delivery.md
+- skills/project-manager/library/g10/lead-times-uae.md
+- skills/project-manager/library/worked-examples/retainer-turnaround-clause.md

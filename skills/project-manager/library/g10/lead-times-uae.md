@@ -34,7 +34,7 @@ Each line: item; stated time; plan with; source.
 - Health advertisement, federal Ministry of Health: 3 working days;
   plan 5 (pack source S3, read 2026-12-06, not re-read).
 - Advertiser permit for a creator, National Media Authority: no time
-  stated on its page; ask, then log the answer [S6511].
+  stated on its page; the client asks; log the answer [S6511].
 
 What the sources also say, to plan around:
 
