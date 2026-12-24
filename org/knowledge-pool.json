@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677049
+   "bytes": 15677133
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200649
+   "bytes": 11200779
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887285
+   "bytes": 12887420
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849566
+   "bytes": 13849703
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11251177
+   "bytes": 11251267
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130782
+   "bytes": 6130887
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10526195
+   "bytes": 10526382
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572153
+   "bytes": 6572258
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168811
+   "bytes": 11168877
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174890
+   "bytes": 10174981
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431468
+   "bytes": 431524
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434481
+   "bytes": 5434611
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492628
+   "bytes": 4492758
   },
   "social-content/rules": {
    "files": 34,
@@ -12406,9 +12406,9 @@
      "request-routing-tharwa.md": [
       "Where a request goes: scope and dates (`request...",
       "Sender: Hessa, managing partner. Date: 2026-10-...",
-      "a0090eac41fbfc0e",
+      "a1be80d9f43252d9",
       "order-steps",
-      2165
+      2211
      ],
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
@@ -12429,9 +12429,9 @@
      "account-financials.md": [
       "Framework: account financials",
       "Verified: 2026-12-10.",
-      "f8cf3c18e12a924b",
+      "26ab4a27a7116f1e",
       "craft",
-      7603
+      7605
      ],
      "account-health-metrics.md": [
       "Framework: account health, churn signals and gr...",
@@ -12565,9 +12565,9 @@
       "ai-talk-tracks.md": [
        "AI use with clients: disclosure, review and obj...",
        "Verified: 2026-12-13",
-       "282f1dee80aceeb0",
+       "736dcb1d18890b26",
        "studies",
-       2309
+       2312
       ],
       "chase-payment.md": [
        "Chasing payment and overdue conversations",
@@ -12857,9 +12857,9 @@
      "account-health.md": [
       "Playbook: manage account health, retention and...",
       "We hold no meetings, calls or visits with clien...",
-      "7c15fc4bbeca8582",
+      "2ee5192e295fa3e9",
       "craft",
-      5605
+      5607
      ],
      "deliverable-signoff.md": [
       "Playbook: review a final deliverable before it...",
@@ -13027,9 +13027,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "afbe4b7836c7f5b1",
+      "3f37110ccd7ca065",
       "craft",
-      6190
+      6189
      ],
      "client-update.md": [
       "Template: client-update",
@@ -13048,9 +13048,9 @@
      "request-routing.md": [
       "Template: request-routing",
       "Where a client request goes, with no price (4qy...",
-      "c72a9553bb35286f",
+      "64ce31df6367ddbd",
       "order-steps",
-      3000
+      3010
      ],
      "website-brief.md": [
       "Template: website-brief",
@@ -14167,9 +14167,9 @@
     "city-sky-light-atmosphere.md": [
      "Sky, sun, atmosphere and night for a city",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "787177074f53a592",
+     "f598026e6456c5d1",
      "craft",
-     8857
+     8850
     ],
     "city-streets-blocks-terrain.md": [
      "Streets, blocks, districts, terrain and water",
@@ -20003,7 +20003,7 @@
      "coverage-and-film-seconds.md": [
       "Coverage and film seconds",
       "Use on every film line. A film is priced on the...",
-      "9cd6539fb9594858",
+      "6b2e44c9ec8464a5",
       "craft",
       6253
      ],
@@ -20164,9 +20164,9 @@
      "terms-and-over-budget-offers.md": [
       "Terms and over-budget offers (LEDGER 4qr)",
       "Use when a small client of a standalone service...",
-      "e24c67116ef985c8",
+      "9305dbdc1b58c21a",
       "craft",
-      3777
+      3803
      ],
      "token-budgets.md": [
       "Token counts",
@@ -20207,9 +20207,9 @@
     "g3-index.md": [
      "G3 index: price research, discounts, cost to se...",
      "Verified: 2026-12-13.",
-     "77d213ef7506ed75",
+     "a01dec7e616f732d",
      "craft",
-     1888
+     1873
     ],
     "library": {
      "g5": {
@@ -20258,9 +20258,9 @@
       "influencer-and-creator-fees.md": [
        "Influencer and creator fees",
        "Verified: 2026-12-13",
-       "7838c914e0ef3e93",
+       "e0442349ef6a0120",
        "studies",
-       2793
+       2798
       ],
       "licence-chain-costing.md": [
        "Licence chains: third-party rights behind one d...",
@@ -20314,9 +20314,9 @@
       "uae-crew-and-permit-rates.md": [
        "UAE crew day rates, permits and who pays",
        "Verified: 2026-12-13",
-       "6a7a30b33e825a4d",
+       "a4b1887a4364746f",
        "studies",
-       3290
+       3292
       ]
      },
      "m5": {
@@ -20386,9 +20386,9 @@
       "example-clinic-range.md": [
        "Example: a range for a dental clinic's first in...",
        "Verified: 2026-12-14. Fictional business; inven...",
-       "915e3a97d78a718c",
+       "0a6f6b836b73bc64",
        "studies",
-       1878
+       1958
       ],
       "example-month-forecast.md": [
        "Example: a gym's month, forecast, flag and bridge",
@@ -20529,9 +20529,9 @@
      "estimate-a-package.md": [
       "Playbook: estimate a package",
       "A package is offered to a client, or the Managi...",
-      "f9211a129c56ca5f",
+      "ef0b070b4657fa1c",
       "craft",
-      5082
+      5081
      ],
      "estimate-from-an-inquiry.md": [
       "Playbook: estimate from an inquiry",
@@ -26140,9 +26140,9 @@
     "SKILL.md": [
      "Gemini",
      "Gemini is used for one thing: a Gemini Flash no...",
-     "70c8deefef56b8a0",
+     "68d5934f78eb3edc",
      "craft",
-     4630
+     4623
     ],
     "boundaries.md": [
      "What Gemini is not used for",
@@ -27469,9 +27469,9 @@
      "licensing.md": [
       "Licensing: stock, fonts, icons, AI output",
       "Verified: 2026-12-06",
-      "d2fbc293f36cb6b7",
+      "9225b3173715646f",
       "craft",
-      4610
+      4655
      ],
      "make-then-filter.md": [
       "Make first, then filter",
@@ -28248,9 +28248,9 @@
      "usability-check.md": [
       "Playbook: usability check of your own design",
       "Verified: 2026-12-10",
-      "b8f330ad95a8bf11",
+      "efbd02b9517d0192",
       "craft",
-      5961
+      5969
      ],
      "web-brand-assets-and-icons.md": [
       "Playbook: brand assets and icons for a website",
@@ -31165,9 +31165,9 @@
      "tracking-audit.md": [
       "Playbook: audit tracking",
       "One-line answer to \"who runs the test order?\"...",
-      "a1c50136a5472907",
+      "8fae0e320c9e3f4e",
       "craft",
-      10827
+      10865
      ],
      "weekly-analysis.md": [
       "Playbook: analyse the week",
@@ -31327,7 +31327,7 @@
      "creator-programme-rimal-roastery.md": [
       "Creator programme: Rimal Roastery (fictional)",
       "Advice only: not a service we sell.",
-      "472e7fd3d2849c17",
+      "2d0074a95f6c0096",
       "studies",
       2352
      ],
@@ -31411,9 +31411,9 @@
      "strategy-rimal-roastery.md": [
       "Marketing strategy (`marketing-strategy`)",
       "Note: email and WhatsApp sends are the client's...",
-      "1e2551060fea06c7",
+      "d1a2e9236dc6f9a5",
       "studies",
-      12914
+      12908
      ],
      "strategy-sahaab-clinic.md": [
       "Marketing strategy (`marketing-strategy`)",
@@ -34550,9 +34550,9 @@
     "SKILL.md": [
      "Performance Marketing Lead",
      "You report to the Managing Director and oversee...",
-     "93e210817c922978",
+     "909790270906cbd5",
      "craft",
-     14605
+     14620
     ],
     "checklists": {
      "agency-vendor-contract.md": [
@@ -34651,9 +34651,9 @@
      "rimal-budget-allocation.md": [
       "Budget allocation (`budget-allocation`)",
       "media\" (envelope AED 35,000, excluding VAT and...",
-      "df91f52389b31645",
+      "134cd6b3e9d32463",
       "studies",
-      9510
+      9517
      ],
      "sadaf-sweets-small-account.md": [
       "Worked example: Sadaf Sweets, AED 4,000 a month",
@@ -35160,9 +35160,9 @@
      "peak-season-plan.md": [
       "Playbook: plan a peak or seasonal window",
       "Verified: 2026-12-14 (dates re-read: [S18230],...",
-      "aacf8bacc370c024",
+      "275462e153f0bc09",
       "craft",
-      5253
+      5213
      ],
      "performance-story.md": [
       "Playbook: tell the performance story",
@@ -39403,7 +39403,7 @@
     "sentiment-pass-line.md": [
      "Pass line and cadence",
      "Read when scoring the sentiment test, deciding...",
-     "cf0540e7558f94a7",
+     "dbeab0faae84cd05",
      "craft",
      4978
     ],
@@ -39917,9 +39917,9 @@
       "pacing-models.md": [
        "Pacing models for short video",
        "Verified: 2026-12-13",
-       "1cbb6a8b78a39d26",
+       "be874b4e2d1ea8d2",
        "studies",
-       3720
+       3725
       ],
       "platform-linkedin-depth.md": [
        "LinkedIn depth: Pages, newsletters, documents,...",
@@ -40358,7 +40358,7 @@
      "paid-social-creative.md": [
       "Playbook: organic-style creative built for paid...",
       "Organic posts, creator videos or UGC are to be...",
-      "a10712ddf48fbc2a",
+      "3c5b6915e311cd93",
       "craft",
       4712
      ],
@@ -40372,9 +40372,9 @@
      "platform-gbp.md": [
       "Playbook: Google Business Profile posts",
       "Verified: 2026-12-06",
-      "c4d03cd3b19f75b3",
+      "732623e5e4cef310",
       "craft",
-      6988
+      7084
      ],
      "platform-instagram.md": [
       "Playbook: Instagram",

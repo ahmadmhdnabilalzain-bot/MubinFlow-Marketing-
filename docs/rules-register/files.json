@@ -61295,11 +61295,12 @@
   },
   {
    "id": "skills/costing-analyst/library/m5/example-clinic-range.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "no multiple, no figure. The languages are asked of the ",
-    "client, never"
+    "27.22 / 30 (a lower pass rate; never a third make). ",
+    "Simulation, ⏎ no multiple, no figure. The languages are ",
+    "asked of the client, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89195,7 +89196,7 @@
    "kinds": "social-campaigns",
    "words": [
     "7. Forecast in ranges, never a single number. ⏎ Managing ",
-    "Director first, never the client."
+    "Director first; never go to the client yourself."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100441,7 +100442,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/platform-gbp.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content",
    "words": [
     "posts about services and education, never product ",

@@ -2010,7 +2010,7 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"d289029eaa",
+   "hash":"417e9743f2",
    "tags":[
    "script","test","data","event","order","session","list","check"
   ],"sections":[
@@ -2023,11 +2023,11 @@
    [64,2,"Output"],
    [68,2,"Failure modes"],
    [75,2,"Validation protocol: prove each event fires once, with …"],
-   [111,2,"Effort"],
-   [114,2,"Configuration reference for step 4 (vendor pages read 2…"],
-   [151,2,"Methods"],
-   [183,2,"Traps"],
-   [190,2,"Choosing"]
+   [112,2,"Effort"],
+   [115,2,"Configuration reference for step 4 (vendor pages read 2…"],
+   [152,2,"Methods"],
+   [184,2,"Traps"],
+   [191,2,"Choosing"]
   ]},
   {"file":
    "weekly-analysis.md",

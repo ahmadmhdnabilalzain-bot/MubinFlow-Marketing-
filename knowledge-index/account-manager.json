@@ -432,7 +432,7 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"72adbecb64",
+   "hash":"0da4336de7",
    "tags":[
    "order","hessa","scope","video","plan","series","article","carries"
   ],"sections":[
@@ -440,10 +440,10 @@
    [12,2,"Request"],
    [21,2,"Change"],
    [29,2,"Effect"],
-   [35,2,"Options"],
-   [42,2,"Recommendation"],
-   [49,2,"Open items"],
-   [56,2,"Hand-off"]
+   [36,2,"Options"],
+   [43,2,"Recommendation"],
+   [50,2,"Open items"],
+   [57,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",
@@ -480,7 +480,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"bc4787def2",
+   "hash":"ebc185f7e1",
    "tags":[
    "order","hours","price","sheet","client","media","paid","cost"
   ],"sections":[
@@ -802,9 +802,9 @@
  {"dir":"library/g8","files":[
   {"file":
    "ai-talk-tracks.md",
-   "hash":"438f6581bc",
+   "hash":"7e7202346a",
    "tags":[
-   "clients","tools","checked","data","asks","review","ai-made",
+   "clients","tools","checked","asks","data","review","ai-made",
    "objections"
   ],"sections":[
    [1,1,"AI use with clients: disclosure, review and objections"],
@@ -1335,7 +1335,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"f5733771e9",
+   "hash":"59ecc6ad20",
    "tags":[
    "results","order","account","done","next","goal","review","clients"
   ],"sections":[
@@ -1728,9 +1728,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"363fd841d1",
+   "hash":"f7520ef0af",
    "tags":[
-   "client","line","price","tiers","client's","name","reads","saying"
+   "client","line","price","tiers","name","reads","saying","signed"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},
@@ -1756,9 +1756,9 @@
   ]},
   {"file":
    "request-routing.md",
-   "hash":"a32829d082",
+   "hash":"1216229d68",
    "tags":[
-   "client","dates","yyyy-mm-dd","change","request","client's","line",
+   "client","dates","yyyy-mm-dd","change","request","line","client's",
    "scope"
   ],"sections":[
    [1,1,"Template: request-routing"],

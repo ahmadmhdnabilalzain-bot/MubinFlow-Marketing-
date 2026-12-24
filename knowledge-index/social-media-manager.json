@@ -1439,7 +1439,7 @@
   ]},
   {"file":
    "pacing-models.md",
-   "hash":"72e4a56145",
+   "hash":"dae4039505",
    "tags":[
    "seconds","beat","fits","rules","starting","depart","frameworks",
    "hooks"
@@ -2474,7 +2474,7 @@
   ]},
   {"file":
    "paid-social-creative.md",
-   "hash":"2908950ed6",
+   "hash":"1b518094ac",
    "tags":[
    "hook","posts","organic","boosted","brand","paid","creative","creator"
   ],"sections":[
@@ -2511,7 +2511,7 @@
   ]},
   {"file":
    "platform-gbp.md",
-   "hash":"8624a2afa7",
+   "hash":"5585ee40c9",
    "tags":[
    "posts","profile","reviews","offers","address","business","photos",
    "name"
@@ -2524,12 +2524,12 @@
    [72,2,"Advanced methods"],
    [86,2,"Choosing"],
    [101,2,"Steps"],
-   [113,2,"Rules on reviews"],
-   [122,2,"API"],
-   [130,2,"Quality gate"],
-   [135,2,"Failure modes"],
-   [140,2,"Effort"],
-   [144,2,"Arabic and dialect: what the platform says (checked 202…"]
+   [114,2,"Rules on reviews"],
+   [123,2,"API"],
+   [131,2,"Quality gate"],
+   [136,2,"Failure modes"],
+   [141,2,"Effort"],
+   [146,2,"Arabic and dialect: what the platform says (checked 202…"]
   ]},
   {"file":
    "platform-instagram.md",

@@ -865,7 +865,7 @@
   ]},
   {"file":
    "licensing.md",
-   "hash":"bdbf9aca92",
+   "hash":"1592ca5946",
    "tags":[
    "fonts","licence","terms","arabic","file","image","needed","asset"
   ],"sections":[
@@ -874,13 +874,13 @@
    [11,2,"Record per asset"],
    [17,2,"Pictures"],
    [28,2,"Fonts"],
-   [49,2,"Icons, illustrations, music, video"],
-   [58,2,"AI output"],
-   [71,2,"Worked mini-example"],
-   [78,2,"Failure modes"],
-   [85,2,"If results are bad, check first"],
-   [93,2,"Choosing"],
-   [106,2,"Traps"]
+   [50,2,"Icons, illustrations, music, video"],
+   [59,2,"AI output"],
+   [72,2,"Worked mini-example"],
+   [79,2,"Failure modes"],
+   [86,2,"If results are bad, check first"],
+   [94,2,"Choosing"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "make-then-filter.md",
@@ -2693,7 +2693,7 @@
   ]},
   {"file":
    "usability-check.md",
-   "hash":"1b3ddb4380",
+   "hash":"1c2006a6d1",
    "tags":[
    "task","visitor","review","test","heuristic","screen","step","blind"
   ],"sections":[

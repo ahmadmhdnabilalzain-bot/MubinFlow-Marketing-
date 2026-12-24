@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"758930e52c",
+   "hash":"f8e64a03f1",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"5e22b1d8ce",
+   "hash":"0a47624304",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -1544,9 +1544,9 @@
   ]},
   {"file":
    "peak-season-plan.md",
-   "hash":"cc924ba9d2",
+   "hash":"8b279ade04",
    "tags":[
-   "budget","weeks","dates","window","stock","plan","ramadan","targets"
+   "budget","weeks","dates","window","stock","plan","ramadan","steps"
   ],"sections":[
    [1,1,"Playbook: plan a peak or seasonal window"],
    [12,2,"Steps"],
