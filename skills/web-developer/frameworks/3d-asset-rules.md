@@ -44,6 +44,8 @@ Verified: 2026-12-14
    150 MB. There is no fixed ceiling on a scene: the concept writes a
    budget per scene, it is measured, and the model loads after the first
    words, with a poster.
+   Check a file against that written budget with
+   `scripts/check-glb-budget.mjs model.glb --budget scene.json`.
 8. **Dispose on leave.** Geometry, materials and textures are
    disposed when the scene unmounts; a scene that grows on each visit
    is killed by the browser.
