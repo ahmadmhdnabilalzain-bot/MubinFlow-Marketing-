@@ -1,10 +1,10 @@
 // Review of W-GATES-REACH: a page check that fails must stop the piece,
 // a file nobody read must not read as a pass, and another search
 // network is not held to Google's rules.
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   marketingPackGateCheck, marketingRunPackGates, marketingRunSiteGates,
 } from "../../../src/marketing/services/toolhost-pack-gates";
@@ -50,5 +50,31 @@ describe("review: Google's rules are for Google", () => {
         ads: { ads: [] } });
       expect(r.faults, platform).toEqual([]);
     }
+  });
+});
+
+describe("review: gates that cannot be found are not a pass", () => {
+  it("refuses when the script is not under the named root", async () => {
+    const empty = mkdtempSync(path.join(os.tmpdir(), "root-"));
+    vi.stubEnv("MARKETING_REPO_ROOT", empty);
+    try {
+      await expect(marketingRunSiteGates([{ path: "index.html",
+        content: "" }])).rejects
+          .toThrow(/Cannot find module|Failed to load url/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});
+
+// Without these marks the web app's bundler puts a stub that always
+// throws in place of the import, and `next build` still succeeds.
+describe("review: the bundler leaves the script import alone", () => {
+  it("marks the import for both bundlers", () => {
+    const src = readFileSync(path.join(import.meta.dirname,
+      "../../../src/marketing/services/toolhost-pack-gates.ts"),
+    "utf8");
+    expect(src).toMatch(
+      /import\(\s*\/\* turbopackIgnore: true \*\/\s*\/\* webpackIgnore/);
   });
 });

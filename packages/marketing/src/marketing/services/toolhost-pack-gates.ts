@@ -30,8 +30,9 @@ const scriptUrl = (id: string) => {
     join(repoRoot(), `skills/${pack}/scripts/${name}.mjs`)).href;
 };
 
-const loaded = (script: string) =>
-  import(/* @vite-ignore */ scriptUrl(script));
+// The scripts are read from the repository at run time, never bundled.
+const loaded = (script: string) => import(/* turbopackIgnore: true */
+  /* webpackIgnore: true */ /* @vite-ignore */ scriptUrl(script));
 
 function gather(all: Found, got: Found) {
   all.faults.push(...got.faults);
