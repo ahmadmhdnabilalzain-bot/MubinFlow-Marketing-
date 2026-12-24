@@ -30,9 +30,9 @@ the four catalogues. The Google Fonts FAQ was read the same day [S20701].
   [S20700]; [Arabic sans](catalogue-arabic-sans.md) now says so.
 - Reserved Font Name: the 22 families below carry the notice in
   `OFL.txt`; every one is marked in its catalogue line.
-- Noto Sans (Latin, named in [by register](choose-by-register.md)) is
-  not in the catalogues: `OFL`, axes `wdth 62.5-100`, `wght 100-900`
-  [S20700]. Pair it with Noto Sans Arabic as that file says.
+- Noto Sans (Latin) is not in the catalogues: `OFL`, axes `wdth 62.5-100`,
+  `wght 100-900` [S20700]. Pair it with Noto Sans Arabic where a client brand
+  uses it.
 
 ## Reserved Font Names
 

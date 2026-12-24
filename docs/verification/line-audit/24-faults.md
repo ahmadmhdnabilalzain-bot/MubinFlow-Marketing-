@@ -401,3 +401,200 @@ Line numbers are those of the text as read.
   Said: and Pro at $150 a month with
   Now: and Pro with
   Why: the file header says prices are not recorded here
+- skills/design-foundations/SKILL.md, line 6.
+  Said: a catalogue of 100-plus free fonts
+  Now: a catalogue of 97 free fonts
+  Why: the four catalogues hold 16, 16, 30 and 35 families, 97 in all
+- skills/design-foundations/experience/architecture-and-flows.md, line 21.
+  Said: - URLs and labels in both languages: `/ar/` and `/en/` mirrors with
+  hreflang links to each other;
+  Now: - URLs and labels in every chosen language: for Arabic and English,
+  `/ar/` and `/en/` mirrors with hreflang links to each other;
+  Why: the client chooses the languages (5bf)
+- skills/design-foundations/experience/architecture-and-flows.md, line 87.
+  Said: - Language switch: a link on every page
+  Now: - Language switch, on a site in two languages: a link on every page
+  Why: not every client has two languages (5bf)
+- skills/design-foundations/experience/feedback-and-trust.md, line 47.
+  Said: - Show Arabic and English with equal quality;
+  Now: - Where the client chose Arabic and English, show them equally well;
+  Why: the client chooses the languages (5bf)
+- skills/design-foundations/experience/feedback-and-trust.md, line 49.
+  Said: - WhatsApp is the expected contact route for local services; a visible
+  button with the number.
+  Now: - WhatsApp is the expected contact route for local services [judgment]; a
+  visible button with the number.
+  Why: unsourced claim tagged
+- skills/design-foundations/experience/heuristics.md, line 58.
+  Said: step. Test by showing the page for 5 seconds then asking what it sells.
+  [judgment]
+  Now: step. Test by showing the page for 5 seconds to a blind task visitor,
+  then asking what it sells. [judgment]
+  Why: no person is recruited for tests
+- skills/design-foundations/experience/heuristics.md, line 80.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/experience/heuristics.md, line 87.
+  Said: help users recognize, diagnose and recover
+  Now: help users recognise, diagnose and recover
+  Why: British spelling
+- skills/design-foundations/fonts/licences-in-practice.md, line 94.
+  Said: ## Read again today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/fonts/licences-in-practice.md, line 111.
+  Said: Not read today: each family's own copyright line (read on 2026-12-13 in
+  S3; re-read it before a delivery, because a family can change licence in a
+  later release).
+  Now: Each family's own copyright line was compared the same day
+  ([read](google-fonts-read.md)); re-read it before a delivery, because a
+  family can change licence in a later release.
+  Why: contradicted the file's own read of 2026-12-14
+- skills/design-foundations/fonts/google-fonts-read.md, line 33.
+  Said: - Noto Sans (Latin, named in [by register](choose-by-register.md)) is
+  not in the catalogues:
+  Now: - Noto Sans (Latin) is not in the catalogues:
+  Why: the register file does not name Noto Sans
+- skills/design-foundations/fonts/google-fonts-read.md, line 35.
+  Said: [S20700]. Pair it with Noto Sans Arabic as that file says.
+  Now: [S20700]. Pair it with Noto Sans Arabic where a client brand uses it.
+  Why: the register file does not name Noto Sans
+- skills/design-foundations/fonts/catalogue-arabic-sans.md, line 23.
+  Said: Fits: UI, retail, tech, general business; the safe Arabic default.
+  Fails:
+  Now: Fits: UI, retail, tech, general business; a safe brand choice. Fails:
+  Why: the default is IBM Plex Sans Arabic (settled), not Cairo
+- skills/design-foundations/fonts/catalogue-latin-sans.md, line 124.
+  Said: Fits: Android-like UI, dashboards; wdth and wght axes. Fails: generic;
+  poor distinct brand.
+  Now: Fits: only a government client bound to the UAE design system. Fails:
+  never the design face otherwise.
+  Why: settled: Roboto is never the design face except for government
+- skills/design-foundations/fonts/catalogue-latin-sans.md, line 118.
+  Said: Fits: safe default for broad support;
+  Now: Fits: a safe brand choice for broad support;
+  Why: the default is Inter (settled)
+- skills/design-foundations/fonts/pairings-tested.md, line 35.
+  Said: Set: Use 400/500; Arabic 500 for body under 16 px.
+  Now: Set: Use 400/500; Arabic 500 for small labels under 16 px.
+  Why: body is never under 16 px in this pack
+- skills/design-foundations/fonts/pairings-tested.md, line 193.
+  Said: Alexandria, IBM Plex Sans Arabic) is the low-risk default for UI.
+  Now: Alexandria) is a low-risk choice for a client brand's UI; our own default
+  stays Inter with IBM Plex Sans Arabic.
+  Why: contradicted the ruled default at the top of the file
+- skills/design-foundations/fonts/phone-sizes-latin.md, line 90.
+  Said: (most sans and many serifs) for body; faces that need 18 px or more
+  (Pacifico, Caveat, Dancing Script, Great Vibes) are for display only.
+  Now: (most sans and many serifs) for body; the script faces (Pacifico, Caveat,
+  Dancing Script, Great Vibes) are for display only.
+  Why: the old wording made every 18 px face, body sans included, display-only
+- skills/design-foundations/fonts/catalogue-arabic-display-serif.md, line 132.
+  Said: - Fits and Fails lines are judgment from rendering, not a promise:
+  Now: - Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new identity
+  ([by register](choose-by-register.md)). - Fits and Fails lines are judgment
+  from rendering, not a promise:
+  Why: catalogue did not say the ruled faces come first
+- skills/design-foundations/fonts/catalogue-arabic-sans.md, line 138.
+  Said: - Fits and Fails lines are judgment from rendering, not a promise:
+  Now: - Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new identity
+  ([by register](choose-by-register.md)). - Fits and Fails lines are judgment
+  from rendering, not a promise:
+  Why: catalogue did not say the ruled faces come first
+- skills/design-foundations/fonts/catalogue-latin-sans.md, line 211.
+  Said: - Fits and Fails lines are judgment from rendering, not a promise:
+  Now: - Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new identity
+  ([by register](choose-by-register.md)). - Fits and Fails lines are judgment
+  from rendering, not a promise:
+  Why: catalogue did not say the ruled faces come first
+- skills/design-foundations/fonts/catalogue-latin-serif-display.md, line 242.
+  Said: - Fits and Fails lines are judgment from rendering, not a promise:
+  Now: - Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new identity
+  ([by register](choose-by-register.md)). - Fits and Fails lines are judgment
+  from rendering, not a promise:
+  Why: catalogue did not say the ruled faces come first
+- skills/design-foundations/interface/buttons-and-forms.md, line 10.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/interface/colour-roles-dark-focus.md, line 11.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/interface/icons-shadows-radii-borders.md, line 9.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/interface/modals-and-states.md, line 9.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/interface/navigation-cards-tables.md, line 10.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/interface/buttons-and-forms.md, line 107.
+  Said: Built and run (Chromium, light and dark, reduced motion, keyboard):
+  Now: Built and run (Chromium, light and dark, reduced motion, keyboard);
+  replace `system-ui` with the job's faces before shipping:
+  Why: the never list bans an unstyled system face
+- skills/design-foundations/interface/navigation-cards-tables.md, line 31.
+  Said: - Phone: the menu button 44 px, sheet rows 56 px, the language switch
+  inside the sheet and in the footer.
+  Now: - Phone: the menu button 44 px, sheet rows 56 px; on a site in two
+  languages the switch sits inside the sheet and in the footer.
+  Why: not every client has two languages (5bf)
+- skills/design-foundations/interface/navigation-cards-tables.md, line 80.
+  Said: copyright with the year; the language switch.
+  Now: copyright with the year; the language switch if there are two languages.
+  Why: not every client has two languages (5bf)
+- skills/design-foundations/phone/forms-and-keyboards.md, line 91.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/phone/safe-areas-and-viewport.md, line 79.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/phone/thumb-zones-and-targets.md, line 10.
+  Said: page today: W3C
+  Now: page that day: W3C
+  Why: "today" is false on any later day
+- skills/design-foundations/space/breakpoints-and-containers.md, line 9.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/space/grids-and-widths.md, line 9.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/space/spacing-scale.md, line 9.
+  Said: Verified: 2026-12-14. Read today:
+  Now: Verified: 2026-12-14. Read that day:
+  Why: "today" is false on any later day
+- skills/design-foundations/space/rtl-mirroring.md, line 73.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/phone/desktop-to-phone.md, line 29.
+  Said: - Header: logo, language switch, menu button (44 px);
+  Now: - Header: logo, language switch (two-language sites), menu button (44
+  px);
+  Why: not every client has two languages (5bf)
+- skills/design-foundations/phone/forms-and-keyboards.md, line 80.
+  Said: - Phone: accept +971 and local formats; mobile numbers start 05x; show a
+  hint
+  Now: - Phone: accept +971, any other country code and local formats; UAE
+  mobile numbers start 05x; show a hint
+  Why: residents keep foreign numbers; the pack's form rules accept any code
+- skills/design-foundations/space/spacing-scale.md, line 36.
+  Said: (a 44 px button is a 16 px line plus 14 px each side, or
+  `min-block-size: 44px`).
+  Now: (a 44 px button is a 16 px label, 12 px block padding and
+  `min-block-size: 44px`).
+  Why: 14 px is off the pack's own spacing scale

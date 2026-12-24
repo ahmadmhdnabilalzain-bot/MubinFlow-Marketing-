@@ -70,7 +70,7 @@ The arrow computed `matrix(-1, 0, 0, 1, 0, 0)` in RTL.
 3. Tab through: focus order matches the visual order. [judgment]
 4. Test a long Arabic string and a long Latin string in each cell.
 
-## Read today (2026-12-14)
+## Read again (2026-12-14)
 
 MDN on logical properties: they describe layout by block and inline
 direction instead of top, bottom, left and right, so a stylesheet maps

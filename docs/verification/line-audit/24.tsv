@@ -45,3 +45,35 @@ skills/cro-specialist/templates/experiment-plan.md	116	0b0a26cbf7d7	c4286937e26b
 skills/cro-specialist/templates/landing-page-spec.md	131	40cbaead5bb1	c6aa4fd4805b	3	fill the landing page requirements artifact for the builder
 skills/cro-specialist/tools.md	204	75dfbf369dbe	31fa86835a47	6	pick analytics, recording and testing tools and keep their limits
 skills/cro-specialist/uae.md	234	b1113ef67b12	2b91e77b9ca9	5	keep conversion work to UAE buyers, law, channels and calendar
+skills/design-foundations/SKILL.md	170	0b74003c982f	5672fad0fb98	1	load shared type, space and phone rules, then pick a file
+skills/design-foundations/experience/architecture-and-flows.md	115	ab70a2e5fea0	4c9d53912057	2	plan a sitemap or booking flow and cut its friction
+skills/design-foundations/experience/feedback-and-trust.md	95	0ed7461a1e61	d38967468a88	2	choose feedback per event and put real proof near actions
+skills/design-foundations/experience/heuristics.md	109	3e7d4664bb16	460adc567a38	3	score top tasks against ten heuristics and explain fixes
+skills/design-foundations/experience/senior-page-review.md	95	54a07d332978	-	0	run nine pass-or-fail passes before handing a page over
+skills/design-foundations/fonts/catalogue-arabic-display-serif.md	136	813d2b37b946	e1d74e9e7f67	1	pick an Arabic headline or Naskh face from measured families
+skills/design-foundations/fonts/catalogue-arabic-sans.md	140	3ca6b0cae951	85755df0d13e	2	pick an Arabic body or interface sans from measured families
+skills/design-foundations/fonts/catalogue-latin-sans.md	213	f396c5e04c39	febf2d28332f	3	pick a Latin sans by sector fit and known weakness
+skills/design-foundations/fonts/catalogue-latin-serif-display.md	246	89ca14ee50b3	0caa9640d4f1	1	pick a Latin serif, display, script or mono face
+skills/design-foundations/fonts/choose-by-register.md	94	f06b180ed2ee	-	0	set weight and size by sector within the ruled faces
+skills/design-foundations/fonts/google-fonts-read.md	67	c2c6ba2cf5ab	d5c31d05e962	2	say when licences were checked and which names are reserved
+skills/design-foundations/fonts/licences-in-practice.md	147	d2f09d54541a	0ec0d2bd6a80	2	answer whether a font may be used and record the licence
+skills/design-foundations/fonts/pairings-tested.md	197	a4dd417fd0dd	26c42e086d79	2	apply a tested Arabic and Latin pair with its size adjustment
+skills/design-foundations/fonts/phone-sizes-arabic.md	70	135305be6f53	-	0	set Arabic body size and leading for each family on phones
+skills/design-foundations/fonts/phone-sizes-latin.md	102	012e85b32b07	b05045e49a7e	1	set Latin body size for each family on a phone
+skills/design-foundations/interface/buttons-and-forms.md	146	56f7f001e945	2cb5a785fa4a	2	size and state every button, field and choice control
+skills/design-foundations/interface/colour-roles-dark-focus.md	105	efb2d52d0f71	c8628349f14b	1	name colours by role, build dark mode and keep focus visible
+skills/design-foundations/interface/icons-shadows-radii-borders.md	109	38f236d8a680	6e1c7fbc4a76	1	keep icon, radius, shadow and border sizes consistent
+skills/design-foundations/interface/modals-and-states.md	100	97441eb21da6	81e54b061445	1	decide when to interrupt and write empty, loading, error states
+skills/design-foundations/interface/navigation-cards-tables.md	144	dc7b3a42b36c	244073207494	3	build headers, menus, cards, lists and tables that stay usable
+skills/design-foundations/interface/uae-design-system.md	158	2c930906b4b9	-	0	apply the federal design system only for government-bound clients
+skills/design-foundations/phone/desktop-to-phone.md	87	ce41b2e1628a	92d1ff456833	1	rebuild a desktop layout for a phone around its main job
+skills/design-foundations/phone/forms-and-keyboards.md	123	57226d2071e6	fae1899d55ca	2	choose phone fields, keyboards and error messages that finish
+skills/design-foundations/phone/safe-areas-and-viewport.md	111	1df375421b1c	7ea0a359f37b	1	stop bars and heroes being hidden by notches or keyboards
+skills/design-foundations/phone/thumb-zones-and-targets.md	116	cb732323df84	7d891f704e46	1	place and size touch targets for one-handed use
+skills/design-foundations/sources.md	1265	9a353f8d9a49	-	0	look up the page behind each design tag
+skills/design-foundations/space/breakpoints-and-containers.md	111	2d8dfca4a559	c4e18935f8b3	1	set breakpoints where the layout breaks and query containers
+skills/design-foundations/space/density-alignment-optical.md	102	9825935c9d0c	-	0	pick row density and centre labels by measured ink
+skills/design-foundations/space/grids-and-widths.md	112	6a74103df566	1ffd4ab755fb	1	choose columns, content width and card grids
+skills/design-foundations/space/rtl-mirroring.md	99	bcb4bf1ad668	210e432b45a5	1	decide what flips in Arabic and build it once
+skills/design-foundations/space/spacing-scale.md	130	c564669d77ba	6bd3bf6fdf9c	2	space everything from one scale and check off-scale values
+skills/design-foundations/space/widths-and-dimensions.md	93	5f3b84cebdeb	-	0	look up test widths, component widths and image sizes
