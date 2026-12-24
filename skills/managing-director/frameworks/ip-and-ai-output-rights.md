@@ -58,6 +58,8 @@ Starting point for the payment trigger: assignment takes effect on
 receipt of payment in full; the full price is paid before work starts
 (4qs, no instalments), so the trigger is met before delivery. A client
 who needs to publish early is still covered: the price is already paid.
+When to depart: third-party material in a piece keeps its own licence;
+name it per file and assign only our part.
 
 Trap: "work made for hire" wording copied from foreign templates. It
 has no settled meaning here and may be read as an unclear assignment;

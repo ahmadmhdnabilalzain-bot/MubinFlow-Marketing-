@@ -26,7 +26,7 @@ decisions stay with the specialist.
 | Contract terms off the template | Decide | You, with counsel |
 | Major strategy before client | Decide | You, after Account Mgr |
 | Budget allocation, any client | Decide | You, from Perf. Lead |
-| Hire, fire, freelancer over limit | Decide | You |
+| Exit, freelancer over limit (hire: owner) | Decide | You |
 | End a client relationship | Decide | You, on the record |
 | Account plan, ops review, SOP | Decide | You, sign off |
 | Day-to-day client service | Delegate | Account Manager |
@@ -42,8 +42,9 @@ delegation safe.
 
 - Account Manager: concedes no money and no free extra work (the limit
   is 0). Our own fault is redone at no charge and said in writing.
-- Operations Manager: freelancer spend up to the monthly cap you set at
-  the review; any engagement longer than 90 days comes to you. [judgment]
+- Operations Manager: freelancer spend only inside an order's budget; any
+  engagement longer than 90 days comes to you; new paid spend needs the
+  owner.
 - Performance Lead: reallocation inside an approved budget up to 20% of
   a channel's monthly spend without sign-off; new channels or increases
   of the total come to you. [judgment]

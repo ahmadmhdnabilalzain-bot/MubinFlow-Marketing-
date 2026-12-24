@@ -39,7 +39,7 @@ Operations Manager.
   no pattern after 20 opportunities. [judgment]
 - Add a service: only if two existing clients have asked in writing,
   or it raises retention of core clients. Pilot it at a fixed fee for
-  one client first.
+  one client first; a sixth service needs the owner.
 - Regulated sectors: add health, finance or legal only with the compliance
   pack's automated checks ([compliance](
   ../../compliance/SKILL.md)).
@@ -53,7 +53,7 @@ client in two sentences.
 
 ## Output
 
-Updated catalogue and price list (feeds the `proposal` template) and a
+Updated catalogue with the owner's prices (feeds `proposal`) and a
 one-paragraph positioning statement. Record the decision as a row
 under Open items of the next
 `agency-scorecard`.
