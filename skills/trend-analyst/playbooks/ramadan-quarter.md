@@ -35,7 +35,8 @@ the timetable for each emirate where the client has a site.
    same D last year ("a return", with the count of accounts then) gets
    the usual rules and starts at Seed; it is not rising because it
    was last year. Re-read at a set hour.
-6. Call each candidate with a "by" in the team's Ramadan hours
+6. Call each candidate with a "by": our agents work at any hour, the
+   client team's own steps in its Ramadan hours
    ([Ramadan hours](../frameworks/ramadan-hours.md)). A joke on the
    moon sighting, the announcement or the fast fails the screen: pass,
    no re-read.
@@ -80,7 +81,7 @@ D-numbers as estimates until the announcement.
 ## Traps
 
 - Fixing the Eid date in a plan before the sighting.
-- Last year's series without the moon offset (shifts about ten days
+- Last year's series without the moon offset (shifts about 11 days
   earlier each year, so match by D-number, not date).
 - Planning only the evening: the day has dayparts.
 

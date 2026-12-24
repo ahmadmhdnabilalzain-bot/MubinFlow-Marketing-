@@ -5,34 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-51 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- Record the joined pool files
+- Batch road records every file the check names; split long paths
+- Record every audited pool file in the change record (batch road)
 - Settle three community answers; mend a stale line of the pool's map
 - Refresh generated files [skip ci]
 - Record 5bj; briefs for the website studies and the third product [skip ci]
 - Record 5bh and 5bi: order of work, Projects as third product
+- Refuse a generated abaya or shayla too; the pack says so
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
-- Map the pack gate registry; refresh the rule lines sweep
-- Cards: said once
-- Card 4ry whole again
-- Refuse the badge shapes that draw a thing
 
-Ingest journal: 3177 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3345 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27814 KB.
+4941 sources, 27741 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
 | craft | 1745 | 11112 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14398 KB |
-| review-bar | 242 | 1295 KB |
+| studies | 2766 | 14406 KB |
+| review-bar | 242 | 1214 KB |
 | order-steps | 61 | 418 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,11 +44,11 @@ Ingest journal: 3177 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1795 sources (10722 KB) are common to every service and copied into this one;
-2384 (12472 KB) are shared with some services; 762 (4619 KB) are this
+1795 sources (10641 KB) are common to every service and copied into this one;
+2384 (12481 KB) are shared with some services; 762 (4619 KB) are this
 service's own.
-- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
+- docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
@@ -65,7 +65,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121028 |
+| make | 473 KB | 121027 |
 | review | 292 KB | 74643 |
 | plan | 256 KB | 65532 |
 | study | 610 KB | 156172 |
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 407561 | 101890 |
+| stable door prefix (cached) | 407660 | 101915 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

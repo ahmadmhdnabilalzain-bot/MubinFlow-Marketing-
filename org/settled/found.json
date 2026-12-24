@@ -195,8 +195,8 @@
     "runs email is not served by the agency."
    ],
    "condition": [
-    "Whether a strategy may name email as the client own task",
-    "is an owner question (see ownerDecides)."
+    "A strategy may name email as the client's own task, in one",
+    "line; we plan, write and build none of it."
    ],
    "authority": "LEDGER 4uf and 4ho (owner).",
    "date": "2026-12-20",
@@ -472,30 +472,7 @@
    "line": 125
   }
  ],
- "ownerDecides": [
-  {
-   "question": [
-    "May a client strategy name email as a task the client does",
-    "themselves, with the agency writing and building none of",
-    "it?"
-   ],
-   "ledger": [
-    "4uf"
-   ],
-   "recommend": "Yes, named as the client own task only."
-  },
-  {
-   "question": [
-    "The app shows \"Email and messaging: coming soon\". Remove",
-    "it?"
-   ],
-   "ledger": [
-    "4uf",
-    "4hq"
-   ],
-   "recommend": "Remove it from what clients see."
-  }
- ],
+ "ownerDecides": [],
  "agreeAsSearched": [
   "title and meta length",
   "one H1 a page",

@@ -28,8 +28,8 @@ the day and write "UAE setting not shown" when it is not shown.
   spot: low volumes show as 0 [S1].
 
 The TikTok Creative Center renders by script and gave no text to the
-pack's author; say "not read" for it unless a person opens it
-(tools.md). Whether the UAE is offered is unverified there.
+pack's author; say "not read" for it (tools.md). Whether the UAE is offered is
+unverified there.
 
 Rules for any list [judgment]:
 

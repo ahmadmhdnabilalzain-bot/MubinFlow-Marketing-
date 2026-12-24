@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renewalCalendar } from './renewal-calendar.mjs';
+import { STEPS, renewalCalendar } from './renewal-calendar.mjs';
 
 test('steps count back from the end date, weekends move earlier', () => {
   const r = renewalCalendar('2027-06-30', { notice: 60 });
@@ -23,4 +23,10 @@ test('edge: a blackout moves a step earlier and a late step warns', () => {
 
 test('edge: a bad date throws', () => {
   assert.throws(() => renewalCalendar('not-a-date'));
+});
+
+test('every renewal step is written: no call or meeting (4qp)', () => {
+  for (const [, step] of STEPS) {
+    assert.doesNotMatch(step, /call|phone|meeting/i);
+  }
 });

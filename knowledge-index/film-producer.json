@@ -446,7 +446,7 @@
   ]},
   {"file":
    "dcp-delivery.md",
-   "hash":"817cdd2097",
+   "hash":"2fdfbd0689",
    "tags":[
    "cinema","frame","audio","mbit","s10901","container","dcp-o-matic",
    "delivery"
@@ -561,9 +561,10 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"48909c50a9",
+   "hash":"d2dc4e8436",
    "tags":[
-   "voice","read","casting","direction","fits","buy-out","film","pack"
+   "voice","read","direction","casting","consent","fits","pack",
+   "recording"
   ],"sections":[
    [1,1,"Voice casting and direction"],
    [11,2,"Method"],

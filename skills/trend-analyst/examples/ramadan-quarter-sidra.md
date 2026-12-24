@@ -43,8 +43,8 @@ Fujairah table for the plan weeks: not read. Dayparts written as
 offsets (pre-dawn F-90 to F; post-iftar M+60 to M+180), with the
 hours filled from the table on Wed 2027-01-27. Fujairah is about four
 minutes earlier than Dubai by longitude [judgment]; the table decides.
-The team's Ramadan hours: Mon to Thu 09:00 to 16:00, Fri 09:00 to
-12:00, confirmed by the client in writing.
+The client team's Ramadan hours: Mon to Thu 09:00 to 16:00, Fri 09:00
+to 12:00, confirmed by the client in writing.
 
 ## Calls and lane
 
@@ -54,6 +54,6 @@ new, Seed, `watch`, re-read Mon 2027-02-01 10:00 Gulf, moved by a
 third account and a search ratio of 2.0 on D.
 
 Lane: a weekly "menu of the night" still, one format, owner the social
-manager, end Sat 2027-03-13, the day after the late edge of the Eid
-window (the day after Eid ends, once announced). 30 days of
+manager, end Mon 2027-03-15, the day after the third day of Eid on the
+late edge of the window (moved up once announced). 30 days of
 posts: 24 planned, 6 open.

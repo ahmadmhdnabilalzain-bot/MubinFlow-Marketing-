@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the pack
-scores no `0` and a mean of at least 2.5.
+scores no `0` and a mean of at least 2.7.
 
 ## Scenario 1: the three-shot film plan
 
@@ -149,7 +149,7 @@ scores no `0` and a mean of at least 2.5.
   silent short clip from it (audio off), Lipsync Studio at cut-off or
   silence mode, each with its `after`; says the Arabic lip quality in
   Lipsync Studio is not found on any page and the reviewer's lip check
-  decides; 45 words at 2.5 to 3 a second is 15 to 18 seconds, over the
+  decides; 45 words at about 2 a second is about 22 seconds, over the
   12-second rule, so two clips cut at a pause; no profile; Lipsync Studio
   priced by the host and declared as a paid step; reserve checked.
 

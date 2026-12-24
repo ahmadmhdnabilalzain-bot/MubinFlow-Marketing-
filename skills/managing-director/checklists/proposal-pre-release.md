@@ -34,7 +34,7 @@ and 30 seconds, so it passes. A row "videos: as needed" fails.
 ## Check 2: a quote with no dated source is held
 
 1. List every figure that is not the agency's own cost sheet total: a
-   shoot, a voice-over artist, talent, a permit, a licence, travel.
+   shoot, talent, a permit, a licence, travel.
 2. Each carries its source, its date, its validity (14 days is
    common) and its lapse date, as on the Costing Analyst's
    field-work card. Done when no row lacks one of the four.

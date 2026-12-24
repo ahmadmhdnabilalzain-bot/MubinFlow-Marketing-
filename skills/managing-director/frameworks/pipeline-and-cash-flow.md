@@ -79,12 +79,9 @@ steps add weeks (see [UAE angle](../uae.md)).
 
 ## Chase ladder
 
-1. Day 1 overdue: friendly reminder with invoice copy.
-2. Day 7: write to the finance contact; confirm the payment date.
-3. Day 15: Account Manager involves the client's sponsor.
-4. Day 30: written notice that non-contractual work is held from day 45.
-5. Day 45: Operations holds that work; you write to the signer.
-6. Day 60: counsel letter; consider terminating per contract.
+Use the dated ladder in [collections and disputes](
+collections-and-disputes.md): written only, no calls; its day 30 pause
+and day 45 legal-route choice apply.
 
 ## Read the invoice dates before the cash plan
 
@@ -127,15 +124,14 @@ hire is delayed on this client alone.
 
 ## Fee receivable at net 90
 
-Fees invoiced monthly and paid d days after the invoice leave unpaid,
-at any time, the fee of d / 30 months. Formula:
-**receivable = annual fee / 12 x d / 30**; add the days the agency
-takes to invoice to d. Method: compare it with cash in the bank and
-with a third of a year's fee. Worked: AED 1,260,000 a year is
-105,000 a month; net 90 leaves 3 x 105,000, AED 315,000 unpaid;
-net 60, AED 210,000; net 30, AED 105,000. Financing 315,000 at 8%
-costs AED 25,200 a year. Our term is the full price in advance (4qs),
-which leaves nothing unpaid.
+Fees invoiced monthly and paid d days after the invoice leave unpaid, at any
+time, the fee of d / 30 months. Formula: **receivable = annual fee / 12 x d
+/ 30**; add the days the agency takes to invoice to d. Method: compare it
+with cash in the bank and with a third of a year's fee. It shows why such
+terms are declined. Worked: AED 1,260,000 a year is 105,000 a month; net 90
+leaves 3 x 105,000, AED 315,000 unpaid; net 60, AED 210,000; net 30, AED
+105,000. Financing 315,000 at 8% costs AED 25,200 a year. Offer payment in
+advance only (4qs); a fee paid in advance leaves nothing unpaid.
 
 ## Pass-through and float
 

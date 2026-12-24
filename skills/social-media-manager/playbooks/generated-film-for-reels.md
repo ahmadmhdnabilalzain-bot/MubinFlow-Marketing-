@@ -51,8 +51,8 @@ No paid call is made until every part is on file: never invent a file name.
 - `speaker`: needed only when a shot has a `line`. { look, voice: { id,
   language } }. `look` is one sentence about an invented adult, 21 or
   older, in modest dress (no name, no likeness of a real person, no
-  police, military or official uniform, no kandura, ghutra or agal, not
-  presented as Emirati).
+  police, military or official uniform, no kandura, ghutra, agal or
+  Emirati abaya and shayla, not presented as Emirati).
   `voice.language` is "en" or "ar": the line is written in that language.
   The voice is bound to the speaker for every shot, so the person sounds
   the same throughout. Voices you may use: EXAVITQu4vr4xnSDxMaL (a woman),
@@ -79,8 +79,9 @@ is made then. A `script` carries no `shots`; one beat may carry the line.
 Hold a place and a second person across the shots. `film.place` says what
 to take from the reel's own picture (its layout and light: "the bakery
 counter and its marble top"); that picture is the place reference.
-`film.guest` is { look } for a second invented adult in modest dress, who
-does not speak. A shot's `with` lists the tagged pictures it holds, from
+`film.guest` is { look } for a second invented adult in modest dress (the
+same dress rule), who does not speak. A shot's
+`with` lists the tagged pictures it holds, from
 "speaker", "place" and "guest": a spoken shot holds all of those the film
 declares; a silent shot holds none unless `with` names them, and then it is
 made from those pictures and not from the last frame. `endsOn` ("plate" or
@@ -124,8 +125,8 @@ then given a sheet of every shot against what the film's description shows;
 a shot the film does not show returns the piece with that reason.
 
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
-thirties in a long-sleeved blouse and headscarf, at a bakery counter",
-"voice": { "id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ {
-"scene": "She stands at the counter in morning light and greets the camera",
-"seconds": 5, "line": "Fresh from the oven at seven, come by." }, { "scene":
-"The tray of loaves slides onto the counter", "seconds": 3 } ] } }
+thirties in a plain long-sleeved blouse, at a bakery counter", "voice": {
+"id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":
+"She stands at the counter in morning light and greets the camera",
+"seconds": 5, "line": "Fresh from the oven at seven, come by." }, {
+"scene": "The tray of loaves slides onto the counter", "seconds": 3 } ] } }

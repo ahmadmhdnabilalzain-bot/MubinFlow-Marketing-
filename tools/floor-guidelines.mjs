@@ -16,6 +16,10 @@
 //     the live run (paid): it starts only after the preflight passes
 //     and a rehearsal of the same inputs passed within the hour.
 //
+//   node --import tsx tools/floor-guidelines.mjs --mend mend.json
+//     no model, no cost: named changes that follow a settled answer
+//     (tools/lib/floor-mend.mjs).
+//
 //   [--out run.json] [--members module.mjs] [--root dir]
 //   [--parts-dir dir] [--receipt file] [--max-age-min n]
 // `--members` names a module exporting floorSeats(job) -> {writer,
@@ -25,6 +29,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
 import { floorLoopRecord } from './lib/gen-loop-floor.mjs';
+import { mendFloor } from './lib/floor-mend.mjs';
 
 register();
 const here = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,6 +76,7 @@ async function main() {
   const receipt = path.resolve(o.receipt
     ?? path.join(here, 'lab/w-floor-guide/rehearsal.json'));
   const m = await import('../packages/marketing/src/marketing/index.ts');
+  if (o.mend) return mendRun(m, root, o.mend);
   const writerModel = m.MARKETING_FLOOR_WRITER_MODEL;
   const checkerModel = m.MARKETING_FLOOR_CHECKER_MODEL;
   if (o.rehearse) return rehearse(m, { root, receipt, writerModel,
@@ -111,6 +117,18 @@ function writerCallUsd(m, study, p) {
     + c.limit * p.outUsdPerToken;
   return Math.ceil(Math.max(0.25, ...m.marketingFloorPlan(study).map(cost))
     * 100) / 100;
+}
+
+async function mendRun(m, root, file) {
+  const contract = await import('../packages/contract/src/index.ts');
+  try {
+    const written = mendFloor({ ...m, ...contract }, root,
+      JSON.parse(fs.readFileSync(file, 'utf8')),
+      new Date().toISOString().slice(0, 10));
+    console.log(`MENDED; wrote ${written.length} files`);
+  } catch (e) {
+    refuse([e.message]);
+  }
 }
 
 function refuse(list) {

@@ -7,7 +7,8 @@ file is the analyst's procedure and stop rules.
 ## The screen: seven questions
 
 Answer each with yes, no or "not known". Any "yes" to 1 to 4 is a
-stop; any "yes" to 5 to 7 is a stop until a named person clears it.
+stop; any "yes" to 5 to 7 is a stop until the client or the
+compliance reviewer clears it.
 A "not known" is a stop until the reader panel for that
 language clears it ([the reader panel](#the-reader-panel)); never
 count it as "no".
@@ -55,8 +56,9 @@ phrase. No panel of people is recruited, and nothing waits for one.
 
 A stop from the screen that is not a death or disaster (a faith or
 state matter, a brand pile-on, a "not known") pauses the affected
-kind of ride and slot idea for 24 hours or until a named person
-clears it, whichever is longer; read again at the next morning scan
+kind of ride and slot idea for 24 hours or until the client or the
+compliance reviewer clears it, whichever is longer; read again at
+the next morning scan
 and write the hour [judgment]. A tragedy is under the rule below.
 
 ## Mourning and crisis rule
@@ -73,7 +75,7 @@ and write the hour [judgment]. A tragedy is under the rule below.
   Scheduled posts, paid adverts and auto-replies are all in the
   alert. Silence is the default; a condolence is the client's
   decision, drafted on the plain wording of the official
-  announcement, with no offer, and released by a person [judgment].
+  announcement, with no offer, and released by the client [judgment].
 - The hold-and-phone route [judgment]: (1) at minute 0 send the
   alert, headed `HOLD`, to the Account Manager, the Social Media Manager
   and, for each client, the person on the client's side who can stop a
@@ -82,11 +84,11 @@ and write the hour [judgment]. A tragedy is under the rule below.
   Media Manager to confirm the hold in the same hour; (4) if neither
   confirms in 60 minutes, send the same to the Managing Director; (5)
   check again at hour 6 and each morning; (6) lift the hold only on a
-  named person's word and say so in the notes. The agent sends alerts
-  and reads; it cannot stop a post or phone anyone: a person does that,
+  client's word and say so in the notes. The agent sends alerts
+  and reads; it cannot stop a post or phone anyone: the client does that,
   and the alert says who.
 - During a crisis, do not use the trend that grew around it, even
-  for a charity client, without a named person's decision.
+  for a charity client, without the client's decision.
 - A war or conflict nearby: no riding of the subject; no
   commercial use of its images or hashtags.
 
@@ -134,7 +136,8 @@ not write a licensed field's details from a feed or a post.
 - Stop: write the row under `passed` with the reason "stopped by the
   sensitivity screen, question n". Do not hide it; the strategist
   needs to know why.
-- Clear with a person: name the person and the question for them.
+- To be cleared: name the client or the compliance reviewer and the
+  question for them.
 - When all seven are "no": proceed to fit and risk.
 
 ## Failure modes
@@ -159,7 +162,8 @@ date read before acting.
   holiday is not moved when it meets another holiday or the weekend
   [S12905].
 - Use: a "light" ride on any of these dates needs question 1 or 2 of
-  the screen answered by a person; no joke on a moon date before the
+  the screen answered by the client or the compliance reviewer; no
+  joke on a moon date before the
   announcement.
 
 ## Traps

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"478eaf8f88",
+   "hash":"96cad4f146",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
@@ -997,7 +997,7 @@
   ]},
   {"file":
    "print-review.md",
-   "hash":"2490ddf3d5",
+   "hash":"06f6baa5c2",
    "tags":[
    "uncoated","profile","limit","arabic","black","size","spec","stock"
   ],"sections":[
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"9cb91e2fa0",
+   "hash":"ccefa6bbac",
    "tags":[
    "screens","product","frame","labels","shows","design","live","real"
   ],"sections":[
@@ -1352,7 +1352,7 @@
   ]},
   {"file":
    "visual-language.md",
-   "hash":"c8ba6acbea",
+   "hash":"d56fb33c1d",
    "tags":[
    "icons","read","texture","illustration","metaphor","shadow","shape",
    "light"
@@ -1363,12 +1363,12 @@
    [41,2,"Iconography"],
    [61,2,"Illustration"],
    [81,2,"Visual metaphor"],
-   [99,2,"Texture, light, material and finish"],
-   [122,2,"Worked mini-example"],
-   [133,2,"Failure modes"],
-   [142,2,"If results are bad, check first"],
-   [148,2,"Choosing"],
-   [160,2,"Traps"]
+   [98,2,"Texture, light, material and finish"],
+   [121,2,"Worked mini-example"],
+   [132,2,"Failure modes"],
+   [141,2,"If results are bad, check first"],
+   [147,2,"Choosing"],
+   [159,2,"Traps"]
   ]},
   {"file":
    "wcag-22-design.md",
@@ -1404,17 +1404,17 @@
   ]},
   {"file":
    "print-inks-and-pdfx.md",
-   "hash":"ff5a87c37a",
+   "hash":"f9c7a6144c",
    "tags":[
    "black","print","overprint","trap","printer","flavour","gain","colour"
   ],"sections":[
    [1,1,"Print depth: PDF/X, black, overprint and dot gain"],
    [17,2,"PDF/X flavours"],
    [51,2,"Blacks"],
-   [71,2,"Overprint and knockout"],
-   [91,2,"Dot gain"],
-   [111,2,"Choosing"],
-   [127,2,"Quality gate"]
+   [69,2,"Overprint and knockout"],
+   [89,2,"Dot gain"],
+   [109,2,"Choosing"],
+   [125,2,"Quality gate"]
   ]}
  ]},
  {"dir":"library/d39","files":[
@@ -2205,7 +2205,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"4ad4c86db5",
+   "hash":"5f4d7bb284",
    "tags":[
    "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
@@ -2225,7 +2225,7 @@
   ]},
   {"file":
    "art-direction-and-junior-review.md",
-   "hash":"5fb5a5ba3d",
+   "hash":"e55a83c933",
    "tags":[
    "work","review","direction","arabic","brief","layers","note",
    "director"
@@ -2381,7 +2381,7 @@
    [140,2,"Traps"]
   ]},
   {"file":
-   "image-prompts-before-the-quote.md",
+   "image-prompts-after-intake.md",
    "hash":"8c5dd8f958",
    "tags":[
    "prompts","done","generated","planned","image","photographs","real",
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"ed7d5adbc5",
+   "hash":"59a53e7803",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[

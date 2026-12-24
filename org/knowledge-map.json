@@ -3888,6 +3888,10 @@
    "why": "a gate's own data; the rule is in docs/standards"
   },
   {
+   "match": "org/rejected-pieces.json",
+   "why": "a gate's own data; the rule is in the ledger"
+  },
+  {
    "match": "org/option-sites.json",
    "why": "a gate's own data; the rule is in docs/standards"
   },

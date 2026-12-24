@@ -146,8 +146,8 @@ on Monday; if that is past the window end, `pass`.
 4. **The fund decision.** Release a fund in tranches, one per called
    ride; hold a reserve, at least 5 per cent as in the [budget
    playbook](../playbooks/budget-and-measure-a-trend.md), for a ride
-   that passes every gate late. Do not set the media sum: recommend it to
-   the Account Manager with the reason and the stop point.
+   that passes every gate late. Set no media sum: propose the tranche
+   rule to the Account Manager with the reason and the stop point.
 5. End on a decision: the tranche size for the next called ride, the
    rule that unlocks it (two kinds, four fit tests, no red gate), and
    the review hour.

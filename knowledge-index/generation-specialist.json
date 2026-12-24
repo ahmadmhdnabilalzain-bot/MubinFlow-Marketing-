@@ -2,19 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9f9b381cc7",
+   "hash":"9265782215",
    "tags":[
-   "playbooks","frameworks","examples","prompts","model","plan","picture",
+   "playbooks","frameworks","examples","plan","prompts","model","picture",
    "shot"
   ],"sections":[
    [14,1,"Generation Specialist"],
    [16,2,"Role in brief"],
-   [28,2,"Scope: UAE only"],
-   [33,2,"Operating principles"],
-   [56,2,"Definition of done"],
-   [62,2,"Acting alone"],
-   [76,2,"Escalate"],
-   [87,2,"Router"]
+   [32,2,"Operating principles"],
+   [55,2,"Definition of done"],
+   [61,2,"Acting alone"],
+   [75,2,"Escalate"],
+   [86,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -74,7 +73,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"34600facb4",
+   "hash":"e59bfc52e9",
    "tags":[
    "model","plan","tools","request","file","ledger","made","muse"
   ],"sections":[
@@ -770,9 +769,9 @@
   ]},
   {"file":
    "makers-video.md",
-   "hash":"5ebb313e92",
+   "hash":"0a70da8825",
    "tags":[
-   "video","prompt","happy","models","muse","film","frame","both"
+   "video","prompt","happy","models","muse","film","frame","checking"
   ],"sections":[
    [1,1,"Video makers: Muse Video 2.0 and Happy Wan"],
    [14,2,"Choosing"],
@@ -1180,7 +1179,7 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"34a394cf7d",
+   "hash":"8d0100c9fb",
    "tags":[
    "variants","arabic","anchor","accepted","ratio","assets","crop",
    "first"
@@ -1190,11 +1189,11 @@
    [13,2,"Inputs"],
    [19,2,"Choosing"],
    [29,2,"Steps"],
-   [72,2,"Decision points"],
-   [80,2,"Quality gate"],
-   [85,2,"Worked example: Rimal Roastery, Ramadan box"],
-   [93,2,"Failure modes"],
-   [101,2,"Effort"]
+   [73,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [86,2,"Worked example: Rimal Roastery, Ramadan box"],
+   [94,2,"Failure modes"],
+   [102,2,"Effort"]
   ]},
   {"file":
    "blender-scene-then-render.md",
@@ -1542,18 +1541,18 @@
   ]},
   {"file":
    "plan-a-month-in-one-run.md",
-   "hash":"4bafc4345b",
+   "hash":"a9dab83d97",
    "tags":[
-   "plan","piece","kind","done","prompt","signed","same","character"
+   "plan","piece","kind","done","pieces","prompt","signed","character"
   ],"sections":[
    [1,1,"Playbook: plan a month's pieces of one kind in one run"],
    [5,2,"Trigger"],
-   [19,2,"Inputs"],
-   [28,2,"Steps"],
-   [57,2,"Decision points"],
-   [66,2,"Failure modes"],
-   [73,2,"Effort"],
-   [77,2,"Choosing"]
+   [18,2,"Inputs"],
+   [27,2,"Steps"],
+   [56,2,"Decision points"],
+   [64,2,"Failure modes"],
+   [71,2,"Effort"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "product-and-place-fidelity.md",
@@ -1669,7 +1668,7 @@
   ]},
   {"file":
    "shot-plan-from-reports.md",
-   "hash":"3b46e365ad",
+   "hash":"fcb9904d64",
    "tags":[
    "shot","plan","posts","reason","client's","reports","piece","rivals"
   ],"sections":[
@@ -1702,7 +1701,7 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"92a34507b7",
+   "hash":"f21c6131a2",
    "tags":[
    "judgment","line","voice","clip","route","arabic","words","face"
   ],"sections":[
@@ -1767,7 +1766,7 @@
   ]},
   {"file":
    "write-the-generation-plan.md",
-   "hash":"4f45cb4fe3",
+   "hash":"84a0cee7af",
    "tags":[
    "asset","plan","attempts","shot","done","first","film","model"
   ],"sections":[
