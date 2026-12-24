@@ -19,6 +19,8 @@ export const MarketingConceptBarPoint = z.strictObject({
 });
 
 export const marketingConceptScenes = {
+  // live 3D, film, or 3D made in advance: a flat page fails (5bb)
+  depth: z.enum(["live-3d", "film", "pre-made-3d"]).optional(),
   scenes: z.array(MarketingConceptScene).optional(),
   barPoints: z.array(MarketingConceptBarPoint).optional(),
 };

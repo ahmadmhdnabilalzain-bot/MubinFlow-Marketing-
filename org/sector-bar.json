@@ -13,7 +13,7 @@
     {
      "name": "Lando Norris",
      "url": "https://landonorris.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by OFF+BRAND — Awwwards Site of the Year"
      ],
@@ -26,7 +26,7 @@
     {
      "name": "Messenger by Abeto",
      "url": "https://messenger.abeto.co/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Developer Site of the Year"
      ],
@@ -38,7 +38,7 @@
     {
      "name": "Star Atlas",
      "url": "https://staratlas.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Renders massive, detailed 3D spacecraft in real-time WebGL with",
       "volumetric nebulae, lens flares, and deep-space parallax."
@@ -46,8 +46,8 @@
     },
     {
      "name": "Tracing Art",
-     "url": null,
-     "studied": null,
+     "url": "https://www.getty.edu/tracingart/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
@@ -58,8 +58,8 @@
     },
     {
      "name": "Siena Film Foundation",
-     "url": null,
-     "studied": null,
+     "url": "https://siena.film/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Niccolò Miranda — Awwwards Site of the Month"
      ],
@@ -76,8 +76,8 @@
    "references": [
     {
      "name": "Forge Automotive",
-     "url": null,
-     "studied": null,
+     "url": "https://forgeautomotive.co.uk/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by 12 — Awwwards Developer Award"
      ],
@@ -89,7 +89,7 @@
     {
      "name": "Rivian",
      "url": "https://rivian.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Oui Will — Awwwards Developer Award"
      ],
@@ -100,8 +100,8 @@
     },
     {
      "name": "Lightship",
-     "url": "https://lightshiprv.com/",
-     "studied": null,
+     "url": "https://www.lightshiprv.com/",
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses real-time 3D mechanical animations synced to scroll to",
       "demonstrate the aerodynamic roof expanding and solar arrays",
@@ -111,7 +111,7 @@
     {
      "name": "Pebble",
      "url": "https://pebblelife.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Features interactive 3D exterior/interior vehicle walkthroughs and",
       "real-time automated hitching animations in the browser."
@@ -120,7 +120,7 @@
     {
      "name": "Polestar",
      "url": "https://www.polestar.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Showcases concept EVs using minimalist studio-lit WebGL",
       "environments with interactive material and aerodynamic airflow",
@@ -136,7 +136,7 @@
     {
      "name": "Hubtown",
      "url": "https://hubtown.co.in/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Unseen Studio — Awwwards Site of the Day"
      ],
@@ -149,7 +149,7 @@
     {
      "name": "BBF",
      "url": "https://bbf.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden"
      ],
@@ -160,8 +160,8 @@
     },
     {
      "name": "Explore Primland",
-     "url": "https://ownprimland.com/",
-     "studied": null,
+     "url": "https://explore.ownprimland.com/",
+     "studied": "2026-12-23",
      "ownerSees": [
       "Replaces flat property maps with a live, cloud-draped 3D",
       "topographic terrain model of a Blue Ridge Mountain resort."
@@ -169,8 +169,8 @@
     },
     {
      "name": "Springs",
-     "url": null,
-     "studied": null,
+     "url": "https://springs.estate/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Vide Infra"
      ],
@@ -181,8 +181,8 @@
     },
     {
      "name": "Casa Momo",
-     "url": null,
-     "studied": null,
+     "url": "https://www.casamomo.at/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lucas Roßmann — Awwwards Developer Award"
      ],
@@ -199,8 +199,8 @@
    "references": [
     {
      "name": "Cartier Watches & Wonders",
-     "url": null,
-     "studied": null,
+     "url": "https://www.cartier.com/en-fr/watchesandwonders",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
      ],
@@ -212,8 +212,8 @@
     },
     {
      "name": "Cartier, Le Choeur des Pierres",
-     "url": "https://www.cartier.com/",
-     "studied": null,
+     "url": "https://www.cartier.com/en-fr/lechoeurdespierres",
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses high-precision WebGL gemstone refraction, caustics, and",
       "spatial choreography to showcase high jewelry."
@@ -225,7 +225,7 @@
     {
      "name": "Gucci Dive",
      "url": "https://www.gucci.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Submerges users in an interactive underwater WebGL world where you",
       "pilot a 3D diver through marine environments to uncover",
@@ -235,7 +235,7 @@
     {
      "name": "Moncler Grenoble",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses real-time WebGL terrain mapping and particle snow shaders to",
       "turn winter outerwear collections into an interactive alpine",
@@ -245,7 +245,7 @@
     {
      "name": "Dior Sauvage and Parfums",
      "url": "https://www.dior.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Frequently deploys full-screen WebGL spatial environments with",
       "golden-hour atmospheric shaders and interactive 3D bottle",
@@ -260,8 +260,8 @@
    "references": [
     {
      "name": "Montfort",
-     "url": null,
-     "studied": null,
+     "url": "https://mont-fort.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Immersive Garden — Awwwards Site of the Month"
      ],
@@ -273,7 +273,7 @@
     {
      "name": "Zentry",
      "url": "https://zentry.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
@@ -286,7 +286,7 @@
     {
      "name": "Igloo Inc.",
      "url": "https://www.igloo.inc/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Abeto — Awwwards Site of the Year"
      ],
@@ -299,7 +299,7 @@
     {
      "name": "KPR",
      "url": "https://kprverse.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn"
      ],
@@ -311,8 +311,8 @@
     },
     {
      "name": "EverSwap",
-     "url": null,
-     "studied": null,
+     "url": "https://everswap.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lusion"
      ],
@@ -330,7 +330,7 @@
     {
      "name": "Oryzo AI",
      "url": "https://oryzo.ai/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Lusion"
      ],
@@ -343,7 +343,7 @@
     {
      "name": "Kriss.ai",
      "url": "https://kriss.ai/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Site of the Month"
      ],
@@ -356,7 +356,7 @@
     {
      "name": "Navigate",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn — Awwwards Site of the Month"
      ],
@@ -369,7 +369,7 @@
     {
      "name": "Terminal Industries",
      "url": "https://terminal-industries.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by REJOUICE — Awwwards Site of the Month"
      ],
@@ -381,8 +381,8 @@
     },
     {
      "name": "Autopilot",
-     "url": null,
-     "studied": null,
+     "url": "https://launch.joinautopilot.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by OFF+BRAND"
      ],
@@ -399,8 +399,8 @@
    "references": [
     {
      "name": "Vibrant Wellness",
-     "url": null,
-     "studied": null,
+     "url": "https://vibrant.noomoagency.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Noomo Agency — Awwwards Site of the Day"
      ],
@@ -412,8 +412,8 @@
     },
     {
      "name": "M2 Clinic",
-     "url": null,
-     "studied": null,
+     "url": "https://m2clinic.ru/en",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Showcase"
      ],
@@ -426,7 +426,7 @@
     {
      "name": "Seed",
      "url": "https://seed.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Combines macro-photographic aesthetics with smooth WebGL shaders",
       "and interactive 3D biological visualizations for probiotic",
@@ -439,7 +439,7 @@
     {
      "name": "Google Cloud Healthcare",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses colorful, interactive 3D spatial environments and tactile",
       "WebGL animations to visualize clinical data workflows."
@@ -447,8 +447,8 @@
     },
     {
      "name": "Anima Wellness",
-     "url": null,
-     "studied": null,
+     "url": "https://anima.peachworlds.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Inspiration"
      ],
@@ -465,8 +465,8 @@
    "references": [
     {
      "name": "ON Energy",
-     "url": null,
-     "studied": null,
+     "url": "https://www.on.energy/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Studio 28K — Awwwards Site of the Day & Developer Award"
      ],
@@ -478,8 +478,8 @@
     },
     {
      "name": "ZettaJoule",
-     "url": null,
-     "studied": null,
+     "url": "https://zetta-joule.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Zypsy"
      ],
@@ -491,8 +491,8 @@
     },
     {
      "name": "Hanwha Ocean FPSO",
-     "url": null,
-     "studied": null,
+     "url": "https://www.hanwhaocean.com/en/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards WebGL Showcase"
      ],
@@ -505,7 +505,7 @@
     {
      "name": "Anduril",
      "url": "https://www.anduril.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Integrates tactical, real-time 3D spatial terrain maps, autonomous",
       "hardware models, and HUD-style WebGL telemetry across its defense",
@@ -515,7 +515,7 @@
     {
      "name": "General Fusion",
      "url": "https://generalfusion.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "ownerSees": [
       "Uses interactive 3D plasma-compression animations and exploded",
       "reactor cutaways to explain magnetized target fusion."
@@ -529,8 +529,8 @@
    "references": [
     {
      "name": "Santioni Spirits",
-     "url": null,
-     "studied": null,
+     "url": "https://santionispirits.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Active Theory — Awwwards Food & Drink Collection"
      ],
@@ -542,8 +542,8 @@
     },
     {
      "name": "Chartogne-Taillet",
-     "url": "https://chartogne-taillet.com/",
-     "studied": null,
+     "url": "https://chartogne-taillet.com/en",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by studio Bruno Simon / Bürocratik"
      ],
@@ -556,7 +556,7 @@
     {
      "name": "Umami Land",
      "url": null,
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Media.Monks — Awwwards Site of the Month"
      ],
@@ -567,8 +567,8 @@
     },
     {
      "name": "GOOD Meat",
-     "url": null,
-     "studied": null,
+     "url": "https://www.goodmeat.co/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Resn"
      ],
@@ -579,8 +579,8 @@
     },
     {
      "name": "Kombu",
-     "url": null,
-     "studied": null,
+     "url": "https://www.kombudrinks.com/en/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Site of the Day"
      ],
@@ -597,8 +597,8 @@
    "references": [
     {
      "name": "Penderecki's Garden",
-     "url": null,
-     "studied": null,
+     "url": "https://pendereckisgarden.pl/en",
+     "studied": "2026-12-23",
      "madeBy": [
       "Awwwards Immersive WebGL Exhibition"
      ],
@@ -610,8 +610,8 @@
     },
     {
      "name": "ARTIS, From the Milky Way to a Microbe",
-     "url": null,
-     "studied": null,
+     "url": "https://artis-two.vercel.app/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by ONFORM"
      ],
@@ -622,8 +622,8 @@
     },
     {
      "name": "ESA Solar Eclipses",
-     "url": null,
-     "studied": null,
+     "url": "https://divulgacion.trioeclipses.es/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Morpheon"
      ],
@@ -635,8 +635,8 @@
     },
     {
      "name": "Benno's Light",
-     "url": null,
-     "studied": null,
+     "url": "https://bennos-light.org/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by makemepulse"
      ],
@@ -648,7 +648,7 @@
     {
      "name": "Monet 100",
      "url": "https://100yearsmonet.com/",
-     "studied": null,
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by übernatural"
      ],
@@ -665,8 +665,8 @@
    "references": [
     {
      "name": "Sea Shepherd, No Fishing Net",
-     "url": null,
-     "studied": null,
+     "url": "https://www.no-fishing.net/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by makemepulse — Awwwards Site of the Month"
      ],
@@ -677,8 +677,8 @@
     },
     {
      "name": "RSPCA, Animal Futures",
-     "url": null,
-     "studied": null,
+     "url": "https://www.rspca.org.uk/webContent/animalfutures/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Unseen Studio"
      ],
@@ -690,8 +690,8 @@
     },
     {
      "name": "Floema",
-     "url": null,
-     "studied": null,
+     "url": "https://floema.com/",
+     "studied": "2026-12-23",
      "madeBy": [
       "Built by Bürocratik"
      ],
