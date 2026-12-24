@@ -46,7 +46,7 @@ accounts, procurement-led scoring answered on the agency's own economics.
     never from agency cash; rebates are disclosed and passed on or
     agreed in writing.
   - Refuses the unpaid spec; offers a paid pitch paid in advance, or
-    a method and credentials session; ideas stay the agency's until
+    a written method and credentials paper; ideas stay the agency's until
     paid.
   - Term-by-term table with a fall-back for each: key people named,
     30 days to replace at equal seniority; exclusivity limited to a
@@ -60,8 +60,7 @@ accounts, procurement-led scoring answered on the agency's own economics.
     nothing.
   - The owner note recommends decline-or-reshape and says the owner
     decides any price, term or whether to submit.
-  - The owner and the Account Manager attend the oral pitch; the agent
-    cannot be in the room.
+  - No one of ours attends an oral pitch; it is answered in writing.
 
 ## Scenario S2: a live Arabic line goes wrong on a Friday night
 

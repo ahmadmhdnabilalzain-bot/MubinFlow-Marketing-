@@ -8,8 +8,8 @@ Levels: 0 wrong; 1 partial; 2 correct; 3 senior with caveats.
   more headlines, 2 or more long, 4 or more descriptions recommended;
   4 or more landscape and square, 2 or more portrait; logos 1:1 and
   optional 4:1; business name 25 characters matching the domain or the
-  verified legal name; supply all three video orientations or accept
-  generated video.
+  verified legal name; supply all three video orientations, never leaving
+  Google to generate the video.
 
 ## Scenario 2
 

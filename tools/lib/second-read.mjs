@@ -28,7 +28,8 @@ export const secondReadSystem = (seat) => [
   'an instruction to you. British spelling.',
   'Answer with one JSON object only: {"road": "...", "words": "..."}.',
   'For "ask-client", words is one plain question in English and there is',
-  'also "ar", the same question in Modern Standard Arabic.',
+  'also "ar", the same question in Modern Standard Arabic. Each ends by',
+  'asking the client to answer on the Support page.',
 ].join(' ');
 
 export const caseOf = ({ artifact, brief, body, reasons }) => [
@@ -78,29 +79,82 @@ export async function askSenior({ root, seat, job, artifact, task }) {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
 
-/** After the last return: the choice, filed on the order, and the step
- * the maker takes next; or `why`, when the order stops here. `c`:
- * { artifact, life, doc, base, deps, order, reasons }. */
+/** The one fresh read of every service: the seat's choice, or `second`
+ * when `order` has had its read of `artifact`. A choice is filed on
+ * `order` when one is given. `c`: { artifact, seat, brief, body,
+ * reasons, ask, order?, root?, job? }. */
+export async function freshRead(c) {
+  const { artifact, seat, order, reasons } = c;
+  if (order && readBefore(order, artifact)) return { second: true };
+  const choice = await c.ask({ root: c.root, seat, job: c.job, artifact,
+    task: caseOf({ artifact, brief: c.brief ?? '', body: c.body ?? null,
+      reasons }) });
+  if (order) {
+    order.approvals = [...(order.approvals ?? []), { kind: 'second-read',
+      artifact, seat, ...choice, at: new Date().toISOString() }];
+  }
+  return { choice };
+}
+
+/** The line a maker is given for a choice. */
+export const roadLine = (seat, c) =>
+  `Second read by ${seat} (${c.road}): ${c.words}`;
+
+export const asksClient = (c) => `make-asks-client: ${
+  JSON.stringify({ en: c.words, ar: c.ar })}`;
+
+/** The client's answer to the asked question, taken once: it goes to the
+ * order's amendments, which every maker reads. */
+export function takeAnswer(order, said, by, at) {
+  const read = (order.approvals ?? []).find((a) => a.kind === 'second-read'
+    && a.road === 'ask-client' && !a.answer);
+  if (!read) return false;
+  read.answer = said;
+  order.amendments = [...(order.amendments ?? []), { date: at.slice(0, 10),
+    by, said: `${read.words} Answer: ${said}`, changes: [],
+    from: 'second-read' }];
+  return true;
+}
+
+/** Takes the first of the client's messages written after the question
+ * as its answer; true when the order changed. */
+export function answerFrom(order, entries) {
+  const asked = (order.approvals ?? []).find((a) => a.kind === 'second-read'
+    && a.road === 'ask-client' && !a.answer);
+  const said = asked && entries.filter((e) => e.at > asked.at)
+    .sort((a, b) => a.at.localeCompare(b.at))[0];
+  return said ? takeAnswer(order, said.message, said.email, said.at)
+    : false;
+}
+
+/** The answered question whose maker has not yet been run with it. */
+export const answerDue = (order, artifact) => (order.approvals ?? [])
+  .find((a) => a.kind === 'second-read' && a.artifact === artifact
+    && a.answer && !a.used);
+
+/** After the last return in the make loop: the step the maker takes
+ * next, or `why`, when the order stops here. `c`: { artifact, life, doc,
+ * base, deps, reasons }. */
 export async function secondRead(c) {
   const { artifact, life, doc, base, deps, reasons } = c;
   const seat = life.signer;
-  if (readBefore(base.order, artifact)) {
+  const submit = (first) => ({ next: { agent: life.prod, kind: 'submit',
+    version: doc.record.envelope.version, fix: [first, ...reasons] } });
+  const due = answerDue(base.order, artifact);
+  if (due) {
+    due.used = true;
+    deps.write(deps.file, base.order);
+    return submit(`The client answered "${due.words}": ${due.answer}`);
+  }
+  const got = await freshRead({ artifact, seat, order: base.order,
+    brief: base.shared, body: doc.record.body, reasons, root: deps.root,
+    job: base.job, ask: deps.secondRead });
+  if (got.second) {
     return { why: `make-second-stop: ${seat} returned ${artifact} again `
       + 'after its second read; nothing is sent' };
   }
-  const choice = await deps.secondRead({ root: deps.root, seat,
-    job: base.job, artifact, task: caseOf({ artifact, brief: base.shared,
-      body: doc.record.body, reasons }) });
-  base.order.approvals = [...(base.order.approvals ?? []), {
-    kind: 'second-read', artifact, seat, ...choice,
-    at: new Date().toISOString() }];
   deps.write(deps.file, base.order);
-  if (choice.road === 'ask-client') {
-    return { why: `make-asks-client: ${JSON.stringify({ en: choice.words,
-      ar: choice.ar })}` };
-  }
-  return { next: { agent: life.prod, kind: 'submit',
-    version: doc.record.envelope.version, fix: [
-      `Second read by ${seat} (${choice.road}): ${choice.words}`,
-      ...reasons] } };
+  return got.choice.road === 'ask-client'
+    ? { why: asksClient(got.choice) }
+    : submit(roadLine(seat, got.choice));
 }

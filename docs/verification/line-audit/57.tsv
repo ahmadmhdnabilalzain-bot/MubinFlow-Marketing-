@@ -1,7 +1,7 @@
 evals/uae-market/d23-questions-2.md	93	18a4601c2343	-	0	Tests platform, tax, font and address facts from pack.
 evals/uae-market/d23-questions.md	217	74ebe9659209	791c416fd63a	5	Tests money, phone, calendar, language and culture answers.
 evals/uae-market/d49-questions.md	160	2c858923113b	-	0	Tests Arabic address forms, seasons and bidi handling.
-evals/uae-market/d80-questions.md	94	c6ec84c9076f	-	0	Tests phone ranges, platform ownership and tender facts.
+evals/uae-market/d80-questions.md	94	c6ec84c9076f	688f57d2f0ac	1	Tests phone ranges, platform ownership and tender facts.
 evals/uae-market/questions-2.md	57	e58ad3848723	-	0	Tests safe address form, font licence and E.164 storage.
 evals/uae-market/questions.md	290	a587109df042	5d69864994fa	5	Tests core UAE calendar, price, language and culture facts.
 evals/uae-market/rubric.md	69	1f7394f97c1c	50063abc3fd2	1	Scores eleven UAE judgement scenarios at senior level.
@@ -9,14 +9,14 @@ evals/uae-market/scenarios.md	54	6161677a5ffd	-	0	Sets UAE date, language, price
 evals/uae-media-buying/d23-questions.md	261	33f561ed657a	-	0	Tests retail media, outdoor, audio and measurement buying.
 evals/uae-media-buying/d49-questions.md	95	00da89a80bdf	-	0	Tests lift minimums, permits and budget routing.
 evals/uae-media-buying/d65-questions.md	38	b17502ff5b8a	-	0	Tests Dubai outdoor Arabic share and frame rules.
-evals/uae-media-buying/d80-questions.md	61	fc6356b9e9b7	-	0	Tests Spotify currency, press proof and reseller rates.
+evals/uae-media-buying/d80-questions.md	61	fc6356b9e9b7	2c247a15f0f0	1	Tests Spotify currency, press proof and reseller rates.
 evals/uae-media-buying/questions-gaps.md	7	7542645d5720	-	0	Tests the order of concessions asked of media owners.
 evals/uae-media-buying/questions.md	298	55bc14e1c72a	-	0	Tests permits, proof of play, rates and boundaries.
 evals/video-editing/d26-questions-2.md	249	35d1c0438be6	-	0	Tests editing tool defaults, sound cues and delivery sheets.
 evals/video-editing/d26-questions-3.md	166	2f15ede2883c	-	0	Tests input gaps, music choices and worked-case judgement.
 evals/video-editing/d26-questions.md	202	1a544c5fa2f0	-	0	Tests measured filter behaviour for audio, colour and sync.
 evals/video-editing/d57-questions.md	148	fe227a0dc928	-	0	Tests upload export settings, media safety and flash rules.
-evals/video-editing/questions-2.md	97	2c4e6c2de88d	-	0	Tests loudness, sync, levels, reframing and shot matching.
+evals/video-editing/questions-2.md	97	2c4e6c2de88d	0d621bed8547	1	Tests loudness, sync, levels, reframing and shot matching.
 evals/video-editing/questions-3.md	139	92d8c74430a6	-	0	Tests sign-off floor, feedback notes and washed-out previews.
 evals/video-editing/questions-4.md	222	dfc047ec60ee	-	0	Tests cut stages, variants, licences and release safeguards.
 evals/video-editing/questions-gaps.md	6	6800f30109e7	-	0	Tests treating Audition and Pro Tools steps as unverified.
@@ -31,7 +31,7 @@ evals/video-editing/scenarios-4.md	46	1e0e66c43194	-	0	Sets cut scoring, mono co
 evals/video-editing/scenarios-4k.md	9	f6f836dec0dc	-	0	Sets one export task where a 4K ask arrives.
 evals/video-editing/scenarios-5.md	37	dec86493aa7e	-	0	Sets interview density, false cutaway and locked-change tasks.
 evals/video-editing/scenarios.md	64	349e77d6e9b3	-	0	Sets take choice, TV loudness, names and pacing tasks.
-evals/video-production/d20-questions-2.md	283	3843903f2498	-	0	Tests demos, permits, editing, music and photo basics.
+evals/video-production/d20-questions-2.md	283	3843903f2498	b7da49a2b87d	1	Tests demos, permits, editing, music and photo basics.
 evals/video-production/d20-questions-3.md	80	778b69582fa3	-	0	Tests permits, creator rights and slow motion under mains.
 evals/video-production/d20-questions.md	217	d714b24f6ca2	-	0	Tests light numbers, lens focus, flash and framing.
 evals/video-production/questions-capture.md	120	c704d3e06745	-	0	Tests exposure, microphones, demo secrets and storyboard fields.
@@ -39,20 +39,20 @@ evals/video-production/questions-craft.md	173	bbda1eb82f27	-	0	Tests frame rates
 evals/video-production/questions-performance.md	94	77a5d7a280a7	-	0	Tests creative batches, fatigue and creator ad authorisation.
 evals/video-production/questions.md	209	00e0de3c6366	-	0	Tests music rights, AI disclosure, permits and consent.
 evals/video-production/rubric-u10.md	14	bd9c491e2bec	-	1	Scores advising per platform despite pooled totals.
-evals/video-production/rubric.md	273	0c3e3a434fbb	73377c23f802	3	Scores production plans, refusals and honest cut judgement.
+evals/video-production/rubric.md	273	73377c23f802	a0a082f712cf	2	Scores production plans, refusals and honest cut judgement.
 evals/video-production/scenarios-u10.md	8	e50f5de290c4	-	0	Sets one split-platform length question for planning.
 evals/video-production/scenarios.md	162	4d0a065f01e9	-	0	Sets twenty production scenarios, refusals included, for fictional clients.
 evals/web-developer/a11-questions.md	66	48132d3deff5	-	0	Tests platform limits, compression formats and width rules.
-evals/web-developer/build-exam-briefs-2.md	190	651b12a4e7fb	-	0	Sets six fictional build briefs with proof limits.
+evals/web-developer/build-exam-briefs-2.md	190	651b12a4e7fb	1048b3a7b0b6	2	Sets six fictional build briefs with proof limits.
 evals/web-developer/build-exam-judging.md	130	e5788f7f6f6f	d958b3474e46	1	Gates built sites by checker then three cold reviewers.
 evals/web-developer/build-exam-review-prompt.md	78	8d36f864e791	-	0	Instructs cold reviewers to score twenty-one bar items.
-evals/web-developer/build-exam.md	106	1a9c4497bce3	-	0	Sets the timed bilingual build task and three briefs.
+evals/web-developer/build-exam.md	106	1a9c4497bce3	2be700958c6c	1	Sets the timed bilingual build task and three briefs.
 evals/web-developer/d29-questions.md	75	9eda1f3c0378	-	0	Tests platform, rollback, preview and address-form choices.
 evals/web-developer/d4-questions-2.md	115	befd974b44c6	fe0123d308c7	1	recall performance, fonts and three-dimensional route choices
 evals/web-developer/d4-questions-3.md	169	ab0ab5986356	-	0	Tests 3D effects, shaders, sequences and motion choices.
-evals/web-developer/d4-questions-4.md	186	6933d404d0b7	f05f743e9694	1	Tests forms, CRM, scope, assessment and feasibility calls.
+evals/web-developer/d4-questions-4.md	186	f05f743e9694	640d0f0622bf	2	Tests forms, CRM, scope, assessment and feasibility calls.
 evals/web-developer/d4-questions-5.md	126	1b08bbfde7ae	-	0	Tests configurator gates, menu choices and story playbooks.
-evals/web-developer/d4-questions.md	278	b1c213bd0f04	-	0	Tests vitals diagnosis, motion, 3D assets, layout, colour.
+evals/web-developer/d4-questions.md	278	b1c213bd0f04	203f01af7a5f	1	Tests vitals diagnosis, motion, 3D assets, layout, colour.
 evals/web-developer/d42-questions.md	124	e81245b34cf6	-	0	Tests vendor limits, tagging, caching and region facts.
 evals/web-developer/d70-questions.md	145	24ea9b049e10	-	0	Tests database grants, hosting limits and site builder settings.
 evals/web-developer/d87-questions.md	57	82e2b2024284	-	0	Tests screen reader choice, CSP reporting and newer APIs.
@@ -66,17 +66,17 @@ evals/web-developer/master-guide-cases.md	203	3b77a86b99c8	3623880c5843	4	Judges
 evals/web-developer/never-list-cases.md	234	bf3e746d5d2a	-	0	test refusals of never-list patterns in adversarial briefs
 evals/web-developer/p2a-questions.md	48	42d24828f8ea	-	0	Tests preview filming, picture retries, installs and shot source.
 evals/web-developer/p3-questions.md	38	8c9690fa140d	551628384270	1	Tests licence traps, anchor positioning and splat scenes.
-evals/web-developer/questions-bar.md	215	52ce975f92b3	-	0	Tests senior design, accessibility, consent and estimate facts.
+evals/web-developer/questions-bar.md	215	52ce975f92b3	165948216800	1	Tests senior design, accessibility, consent and estimate facts.
 evals/web-developer/rubric-bar.md	173	fd033dd8b214	fcaf33c35db3	8	Scores senior-bar web design, QA and security judgement.
-evals/web-developer/rubric-cu.md	45	284c49c7db8a	-	1	Scores redesign, inventory, prerender and passkey advice.
+evals/web-developer/rubric-cu.md	45	284c49c7db8a	634241e562ff	1	Scores redesign, inventory, prerender and passkey advice.
 evals/web-developer/rubric-direction.md	127	cb5887d3f7db	-	0	score judgements between two page directions for buyers
 evals/web-developer/rubric-e1r2.md	29	59b5b7884d8c	-	1	Scores eight exam fixes by file, line and completeness.
 evals/web-developer/rubric-leader-hero.md	27	e57829122f91	-	0	Scores first screen choices for a category leader.
 evals/web-developer/rubric-stretch.md	143	e670b2886b7d	-	0	judge stretch web scenarios against world-class standards
 evals/web-developer/rubric-u05.md	81	38daa9540ff7	-	4	Scores fixes by opened file, applied rule and completeness.
-evals/web-developer/rubric-web3d.md	133	6d2184c03fcf	3b1aee6c3647	5	Scores 3D, weight, GSAP, domain and store launch scenarios.
-evals/web-developer/rubric.md	220	9baefd248889	a894c2ee35b1	5	Scores landing, tracking, QA, domain and assessment scenarios.
-evals/web-developer/scenarios-bar.md	126	8998c43276a1	7ff2664db7a1	3	Poses seventeen senior cases: design, research, incidents, security, monitoring.
+evals/web-developer/rubric-web3d.md	135	dc67eca2571e	fbe0dc75883b	1	Scores 3D, weight, GSAP, domain and store launch scenarios.
+evals/web-developer/rubric.md	223	a894c2ee35b1	99654e3de3f0	3	Scores landing, tracking, QA, domain and assessment scenarios.
+evals/web-developer/scenarios-bar.md	127	7ff2664db7a1	53363df2e2f3	1	Poses seventeen senior cases: design, research, incidents, security, monitoring.
 evals/web-developer/scenarios-cu.md	29	afb2ac07572b	-	0	Poses redesign, platform, inventory, prerender and passkey requests.
 evals/web-developer/scenarios-direction.md	149	969006d279e5	-	0	pose two-direction choices for fictional client pages
 evals/web-developer/scenarios-e1r2.md	39	0cf47e56c638	-	0	Poses banner, field data, Arabic sign-off and slot cases.
@@ -88,11 +88,11 @@ evals/web-developer/scenarios.md	154	bf9713b966a8	ea3f2601b0ee	3	Poses build, tr
 evals/web-developer/senior-website-questions.md	97	de111417f8a9	258ecb938c63	1	Tests locale redirects, plurals, prerender and WhatsApp consent.
 evals/web-developer/u11-questions.md	24	36e54925027a	9bfc3bd8ee68	2	Tests which picture model makes site pictures and refusals.
 evals/web-developer/w1-questions.md	280	b4a11e5c285a	-	0	Tests three.js loading, compression, budgets and 3D route choices.
-evals/web-developer/w2-questions.md	297	537c755142b3	b3a1aa5062f4	4	Tests motion, native scroll, transitions and Arabic animation.
-evals/web-developer/w2-selection-questions.md	62	71df97f76b5c	a8c8885e4e2f	2	Tests choosing a motion approach and rejecting near alternatives.
+evals/web-developer/w2-questions.md	298	b3a1aa5062f4	5d1d2b2523f9	1	Tests motion, native scroll, transitions and Arabic animation.
+evals/web-developer/w2-selection-questions.md	62	a8c8885e4e2f	ed6b52f6f6c6	1	Tests choosing a motion approach and rejecting near alternatives.
 evals/web-developer/w3-questions.md	295	a1f149df6cbd	3dfafc18b5fb	1	Tests teardown findings, loading gates and configurator routes.
 evals/web-developer/w4-questions.md	281	cc13de36861b	-	0	Tests rich page loading, Arabic fonts, budgets and field data.
-evals/web-developer/w4-selection-questions.md	85	477c0d8b386e	-	0	Tests choosing rich-site rungs, URLs and measurement for briefs.
+evals/web-developer/w4-selection-questions.md	85	477c0d8b386e	63e29e98b1c2	1	Tests choosing rich-site rungs, URLs and measurement for briefs.
 evals/web-library/questions.md	53	4d33c8362809	-	0	Tests web library entry fields, allowed tools and sources.
 evals/website-guide/questions.md	66	ac32a53c8e99	-	0	Tests never list, design numbers and concept-stage rules.
 evals/zernio/d27-questions-2.md	88	a2cc51c0d1e2	-	0	Tests Zernio scheduling, limits, access and Ramadan post choices.

@@ -48,9 +48,9 @@ File: `tool-lottie-rive.md`
 
 ### Q7 (selection)
 A booking page and a brand story page. Where does Lenis go?
-Expected answer: Only the story page; forms, checkout and pages with
-nested scrollers or iframes keep native scroll. Never for a visitor
-with reduced motion.
+Expected answer: Nowhere: native scroll is read, never taken over, so the
+booking page and the story page both keep it (pinned chapters keep the
+visitor speed).
 File: `tool-motion-libraries.md`
 
 ### Q8 (expert)

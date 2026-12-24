@@ -3966,7 +3966,7 @@
   ]},
   {"file":
    "guidelines-consumer.md",
-   "hash":"30088455ec",
+   "hash":"46f3fb48a8",
    "tags":[
    "gate","sites","product","page-capture","polene-paris","picture",
    "arcteryx","card"
@@ -4005,7 +4005,7 @@
   ]},
   {"file":
    "guidelines-finance.md",
-   "hash":"053ee6cfed",
+   "hash":"22120439d0",
    "tags":[
    "gate","sites","wise","stripe","page-capture","ziina","action","sits"
   ],"sections":[
@@ -4104,9 +4104,9 @@
   ]},
   {"file":
    "guidelines-interiors-architecture.md",
-   "hash":"2c16c1f986",
+   "hash":"a7f9b65c65",
    "tags":[
-   "gate","sites","phone","picture","pictures","study","colour","entries"
+   "gate","sites","phone","picture","pictures","study","colour","files"
   ],"sections":[
    [1,1,"Floor guidelines: interiors-architecture"],
    [10,2,"Sector: interiors-architecture"]
@@ -4143,7 +4143,7 @@
   ]},
   {"file":
    "guidelines-software.md",
-   "hash":"4bd4ac6e81",
+   "hash":"a277ea4263",
    "tags":[
    "gate","sites","baseten","page-capture","voiceflow","action","content",
    "customer"
@@ -5986,7 +5986,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"f50ccd4578",
+   "hash":"42cb8f3ce9",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -5996,12 +5996,12 @@
    [59,2,"Post-launch review (output format)"],
    [70,2,"Choosing"],
    [82,2,"Incident procedure"],
-   [96,2,"The first 90 minutes: an incident clock"],
-   [142,2,"Sale-day comms plan"],
-   [158,2,"Isolate a duplicate Purchase event"],
-   [179,2,"Decision points"],
-   [190,2,"Failure modes"],
-   [196,2,"Effort"]
+   [95,2,"The first 90 minutes: an incident clock"],
+   [141,2,"Sale-day comms plan"],
+   [157,2,"Isolate a duplicate Purchase event"],
+   [181,2,"Decision points"],
+   [192,2,"Failure modes"],
+   [198,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",

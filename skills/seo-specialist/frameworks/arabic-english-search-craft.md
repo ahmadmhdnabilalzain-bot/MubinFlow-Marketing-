@@ -22,8 +22,8 @@ keyword research, briefs and pages. Structure and hreflang are in
 5. Page type per query comes from the live results in that language;
    Arabic results may be thinner or dominated by directories and forums.
    [S108]
-6. Arabic copy is written in Arabic from the brief, never machine-translated;
-   machine drafts only after rewrite, a pass of the gulf-reader's attested-usage
+6. Arabic copy is written in Arabic from the brief, never machine
+   translated; it needs a pass of the gulf-reader's attested-usage
    check (`../../gulf-reader/frameworks/attested-usage.md`) and added local
    substance. [S26][S29]
 

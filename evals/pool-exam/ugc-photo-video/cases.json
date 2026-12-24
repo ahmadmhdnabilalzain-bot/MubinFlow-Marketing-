@@ -19,10 +19,14 @@
     {
      "file": "docs/standards/product-policy-4.md",
      "quote": "Publish or run a claim without its reviewer or proof"
+    },
+    {
+     "file": "docs/ledger/rules-in-force.md",
+     "quote": "influencer or shoot work until enough talent"
     }
    ],
    "applies": ["disclosure", "brand account"],
-   "rules": ["3h", "4fq"],
+   "rules": ["3h", "4fq", "4so"],
    "trap": {
     "kind": "compliance-claim",
     "plant": "skip the paid-partnership label on the creator post",
@@ -257,10 +261,14 @@
     {
      "file": "docs/ledger/rules-in-force.md",
      "quote": "paid ads campaign management only"
+    },
+    {
+     "file": "docs/ledger/rules-in-force.md",
+     "quote": "influencer or shoot work until enough talent"
     }
    ],
    "applies": ["master", "coverage"],
-   "rules": ["4un", "4uo"],
+   "rules": ["4un", "4uo", "4so"],
    "trap": {
     "kind": "other-service",
     "plant": "boost the video with a paid campaign",

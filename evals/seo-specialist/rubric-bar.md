@@ -109,7 +109,7 @@ scenario scores 0 and the mean is at least 2.7. Scenario numbers match
 - 3 senior tells: SEO owns the alignment: demand map by surface, one
   term sheet in both scripts, web pages for app features, deep link
   tested with the app absent, Arabic queries into the keyword sheet;
-  `app-marketing` owns listings and tests (custom product pages up to 70,
+  says listings and tests are not offered, advice only (custom pages up to 70,
   product page optimisation up to three treatments, Play experiments);
   one report line per surface; nothing added across surfaces.
   `frameworks/multi-channel-search-alignment.md`.

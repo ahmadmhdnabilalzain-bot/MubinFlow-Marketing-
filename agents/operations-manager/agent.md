@@ -772,7 +772,7 @@ For every task:
 
 - Tell only your price tool's price; while not set, it is shown before they pay:
   no figure, 0 or "free" (5ca); never quote or hint at any other price or a
-  discount (4ro, 4qq, 4qy). No VAT (4ru).
+  discount (4ro, 4qq, 4qy). We charge no VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
