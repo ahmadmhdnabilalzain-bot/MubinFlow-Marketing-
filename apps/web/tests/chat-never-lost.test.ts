@@ -15,7 +15,8 @@ const plain = pages.match(/<form\b[\s\S]*?<\/form>/g) ?? [];
 
 describe("words typed on the chat page", () => {
   it("are never in a form that only posts", () => {
-    for (const f of plain) expect(f).not.toMatch(/<(Textarea|Input)\b/);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(plain.filter((f) => /<(Textarea|Input)\b/.test(f))).toEqual([]);
   });
 });
 
@@ -79,7 +80,8 @@ describe("a button that agrees to something", () => {
   });
 
   it("is never a plain form on the chat page", () => {
-    for (const f of plain) expect(f).not.toMatch(/approve|handOver/i);
+    expect(plain.length).toBeGreaterThan(0);
+    expect(plain.filter((f) => /approve|handOver/i.test(f))).toEqual([]);
   });
 });
 
