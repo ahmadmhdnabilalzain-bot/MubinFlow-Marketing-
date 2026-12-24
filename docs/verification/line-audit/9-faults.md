@@ -50,3 +50,24 @@ says the new words.
   pieces (records parts 2 and 3) have on-camera Arabic dialogue.
 - 139-141: said AI characters can stand in for all people. Added the
   Emirati dress and dialect exception.
+
+## ufcmena.md
+
+- 39-41: "one piece read as a skin-care ad ... paid content". The records
+  hold three mismatched reads (two skin care, one app tutorial). Now says so
+  and not to use them.
+- 58: best reel's story rests on a mismatched record. Noted.
+- 53: "not confirmed by a native editor" (no such step). Now [judgment].
+- 88: "dialect check by a person". Now the Arabic gate, MSA unless asked.
+
+## tech-cars-venues-travel-summary.md
+
+- 39: Seedance 2.5 reference-to-video. Now Muse Video 2 or Happy Wan.
+- 42-44: Gulf voice closed by "a native-listener test". No person checks
+  Arabic. Now the Arabic gate, on request only.
+- 57-58: "bilingual and Gulf captions" as default. Now client languages.
+
+## ufcmena pieces (left as seen)
+
+- pieces-2.md 217, pieces-4.md 167, pieces-3.md 87: viewer's reads do not
+  match their captions; evidence left as recorded, flagged in ufcmena.md.
