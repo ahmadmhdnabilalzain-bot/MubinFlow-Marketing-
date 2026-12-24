@@ -121,7 +121,8 @@ describe("store page", () => {
     shows: "the app's store pictures" };
 
   it("needs the yes and a listing the client gave", async () => {
-    const t = await rig("client-onboarding", { store: { get } });
+    const t = await rig("client-onboarding", { store: { get,
+      allows: async () => true } });
     expect((await t.call(ask1)).output.why).toMatch(/yes is needed/);
     await t.said(`${YES}. Our app is ${listing}`);
     const other = await t.call({ ...ask1, clientYes: YES,

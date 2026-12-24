@@ -2,8 +2,9 @@
 // client-onboarding agent (Claude Sonnet, on this machine's sign-in)
 // walk a site and file its pictures. `made-up` serves a small app with
 // traps on this machine; an address walks that public site.
-//   node tools/walk-live.mjs made-up|<https address>|<film.mp4> <out>
+//   node tools/walk-live.mjs made-up|<address>|<film.mp4> <out>
 // With a film it is the client's screen recording: the agent files stills.
+// An app store address is the listing of the client's app: its pictures.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -34,6 +35,16 @@ file. File two clear stills of different screens. The client has already
 said: "${YES}" (quote it in clientYes when a still shows contact details
 or figures). Answer with a short list: what you filed and anything odd.`;
 
+const store = (url) => `The client's app is listed at ${url}. They have
+said yes to using its pictures: "${YES}" (quote it in clientYes). File
+the store page's pictures for their website order with order_pictures
+(do: store), then look at what was filed (do: look) and answer with a
+short list: what each shows, which are unreadable or show names or
+figures, and anything odd.`;
+
+const isStore = (url) => /^https:\/\/(apps\.apple|play\.google)\.com\//
+  .test(url);
+
 async function hostFor(url, dir, local) {
   const client = "cl-walk";
   const intake = path.join(dir, "intake.json");
@@ -47,7 +58,8 @@ async function hostFor(url, dir, local) {
   const at = new Date().toISOString();
   const chat = await w.store.create(client, "intake-chat", { client,
     order: "o1", service: "website", status: "open", scenario: "upgrade",
-    turns: [{ from: "client", text: `${YES}.`, at }], floor: {},
+    turns: [{ from: "client", at, text: isStore(url)
+      ? `${YES}. Our app is ${url}` : `${YES}.` }], floor: {},
     benchmarks: [], brief: {}, briefVersion: 0, uploads: [], study: null,
     ready: false, startedAt: at });
   if (!chat.ok) throw new Error(chat.message);
@@ -99,7 +111,7 @@ async function main(target, out) {
   const url = app ? app.url : target;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "walk-live-"));
   const w = await hostFor(film ? "https://client.example" : url, dir, local);
-  let todo = task(url);
+  let todo = isStore(url) ? store(url) : task(url);
   if (film) {
     const put = await w.host.ports.files.put(w.client, { purpose: "other",
       bytes: new Uint8Array(fs.readFileSync(target)), extension: "mp4" });

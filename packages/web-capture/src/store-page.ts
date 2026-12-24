@@ -1,13 +1,16 @@
 // The screenshots of an app's own store page. Apple's lookup answers
 // with them; Google Play's page lists them as pictures. Reads only,
-// through the guarded fetch.
-import { safeFetch, type SafeOptions } from "@payroll/marketing-web-read";
+// through the guarded fetch, and only what robots.txt allows.
+import { robotsCheck, safeFetch, type SafeOptions }
+  from "@payroll/marketing-web-read";
 
 export const STORE_MOST = 8;
 
 export type StoreOptions = SafeOptions & {
   /** A test's stand-in for the fetch. */
   get?: (url: string) => Promise<{ status: number; body: Buffer }>;
+  /** A test's stand-in for the robots.txt answer. */
+  allows?: (url: string) => Promise<boolean>;
 };
 
 export type StoreAnswer =
@@ -16,13 +19,19 @@ export type StoreAnswer =
 
 const host = (u: URL) => u.hostname.toLowerCase();
 
+/** Apple's lookup names a thumbnail; a box larger than any screen
+ * answers with the original size. */
+const full = (u: string) =>
+  u.replace(/\/\d+x\d+bb(-\d+)?\.(png|jpe?g)$/, "/10000x10000bb.png");
+
 /** The pictures' addresses of an Apple lookup answer. */
 export function appleShots(body: string): string[] {
   const r = JSON.parse(body) as { results?: { screenshotUrls?: string[];
     ipadScreenshotUrls?: string[] }[] };
   const first = r.results?.[0];
-  return first?.screenshotUrls?.length ? first.screenshotUrls
+  const shots = first?.screenshotUrls?.length ? first.screenshotUrls
     : first?.ipadScreenshotUrls ?? [];
+  return shots.map(full);
 }
 
 /** The screenshot pictures of a Google Play page. */
@@ -58,7 +67,12 @@ export async function storePictures(url: string, o: StoreOptions = {}):
   if (!l) return { ok: false, why: "not an App Store or Google Play page" };
   const get = o.get ?? ((u: string) => safeFetch(u, { ...o,
     maxBytes: 8 * 1024 * 1024 }));
+  const allows = o.allows ?? (async (u: string) =>
+    (await robotsCheck(u, o)).ok);
   try {
+    if (!(await allows(l.read))) {
+      return { ok: false, why: "the store's robots.txt closes this page" };
+    }
     const r = await get(l.read);
     if (r.status !== 200) {
       return { ok: false, why: `the store answered ${r.status}` };
@@ -67,11 +81,16 @@ export async function storePictures(url: string, o: StoreOptions = {}):
     const from = (l.kind === "apple" ? appleShots(text) : playShots(text))
       .slice(0, STORE_MOST);
     const pictures: Buffer[] = [];
+    const got: string[] = [];
     for (const u of from) {
+      if (!(await allows(u))) continue;
       const p = await get(u);
-      if (p.status === 200) pictures.push(p.body);
+      if (p.status === 200) {
+        pictures.push(p.body);
+        got.push(u);
+      }
     }
-    return pictures.length ? { ok: true, pictures, from }
+    return pictures.length ? { ok: true, pictures, from: got }
       : { ok: false, why: "the store page shows no screenshots" };
   } catch (e) {
     return { ok: false, why: `the store page was not read: ${

@@ -10,8 +10,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 464
-- works: 7
+- reachable: 463
+- works: 8
 - cannot-reach: 7
 
 ## Gaps
@@ -208,7 +208,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - client-brief loop-intake-chat: walk-app
   order_pictures: works
 - client-brief loop-intake-chat: store-pictures
-  order_pictures: reachable
+  order_pictures: works
 - client-brief loop-intake-chat: video-stills
   order_pictures: works
 - client-brief loop-intake-chat: file-material
