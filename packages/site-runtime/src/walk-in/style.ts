@@ -26,12 +26,12 @@ left:calc(50% + var(--u)*188);top:calc(var(--u)*14);
 width:calc(var(--u)*170);height:calc(var(--u)*80);
 mask-image:linear-gradient(135deg,#000 45%,rgba(0,0,0,.2))}
 .wi-3d.wi-warm .wi-pin{background:radial-gradient(75% 95% at 104% -8%,
-rgba(150,112,58,.5),rgba(150,112,58,.16) 55%,transparent 100%),
+rgba(132,118,82,.17),rgba(132,118,82,.06) 55%,transparent 100%),
 ${room("var(--ink)")}}
 .wi-3d .wi-pin::before{content:"";position:absolute;pointer-events:none;
 left:calc(50% - var(--u)*1500);width:calc(var(--u)*3000);
 top:calc(50% + var(--u)*450);height:calc(var(--u)*320);
-background:radial-gradient(closest-side,rgba(132,154,190,.22),
+background:radial-gradient(closest-side,rgba(132,154,190,.52),
 transparent)}
 .wi-3d .wi-intro{display:block}
 .wi-3d h1{font-size:calc(var(--u)*80);font-weight:600;line-height:1.11;
@@ -114,11 +114,13 @@ color:var(--accent);white-space:pre}
 .wi-head,.wi-note,.wi-3d .wi-leaf{transition:opacity .25s}
 .wi-first{position:absolute;left:0;right:0;bottom:0;z-index:4;opacity:0;
 top:min(62vh,62.5vw);padding:6vh 7vw 0;overflow:hidden;line-height:1.6;
-background:var(--ink);pointer-events:none;
+background:linear-gradient(var(--ink),var(--ink));pointer-events:none;
 font-family:system-ui,sans-serif;text-align:start}
 .wi-first>*{max-width:70ch}
 .wi-3d .wi-first h1{font-size:2em;font-weight:700;letter-spacing:0;
 line-height:1.6;margin:0 0 .8em;max-width:70ch}
+/* (a gradient, not a flat colour: Chrome culled the scene behind a flat
+opaque layer here and drew a bare band above the arriving screen) */
 /* the walk takes 0.9 s: the words come in from 70 per cent of it */
 ${s.leaves.map((_, i) => `.wi[data-inside="${i}"] [data-first="${i}"]`)
   .join(",")}{opacity:1;transition:opacity .2s .63s}
