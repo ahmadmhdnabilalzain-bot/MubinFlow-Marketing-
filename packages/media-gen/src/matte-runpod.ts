@@ -12,6 +12,7 @@
 // Http: the tests pass stand-ins. The worker is
 // `scripts/matte/matte_runpod.py`. A film is not sent inside the job:
 // the worker is given a URL to read it from and one to write to.
+import { limited } from "./ask-limit";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -156,7 +157,8 @@ type Sent = { id: string; get: string; shared: string };
 
 /** Stages the film and submits it, recording what was bought. */
 async function send(d: RunpodDeps, j: FilmJob, bytes: Uint8Array,
-  open: Claim): Promise<Sent | MatteFail> {
+  open: Claim, ask: { jobs?: string | undefined; key: string }):
+Promise<Sent | MatteFail> {
   const slot = await moving(d, "upload slot",
     () => d.transfer.slot("cut.mov"));
   let shared: string;
@@ -172,8 +174,12 @@ async function send(d: RunpodDeps, j: FilmJob, bytes: Uint8Array,
     ...(j.longSide ? { long_side: j.longSide } : {}) };
   // noted before it is sent: a run killed now does not buy it again
   open.put({ unknown: true });
-  const sub = await call(d, "POST", `${BASE}/${d.endpointId}/run`, {
-    input, policy: { executionTimeout: 1_200_000, ttl: 3_600_000 } });
+  // twice at most for one cut of an order, then held (ask-limit.ts)
+  const sub = await limited({ jobs: ask.jobs, client: d.client,
+    url: d.endpointId, body: ask.key },
+  () => call(d, "POST", `${BASE}/${d.endpointId}/run`, {
+    input, policy: { executionTimeout: 1_200_000, ttl: 3_600_000 } }),
+  (why) => fail(`runpod: ${why}`));
   if (!sub.ok) {
     if (!sub.chargeUnknown) {
       open.drop();
@@ -246,7 +252,7 @@ Promise<MatteDone | MatteFail> {
     if (heldUnknown(open.rec)) return fail(
       `runpod: ${unknownWords(jobs!, key)}`, { chargeUnknown: true });
     const sent = open.rec?.id ? open.rec as unknown as Sent
-      : await send(d, j, bytes, open);
+      : await send(d, j, bytes, open, { jobs, key });
     return "ok" in sent ? sent
       : await collect(d, j, sent, est.estimate, open);
   } finally {

@@ -6,6 +6,8 @@
 // one event; nothing else adds these events.
 import { marketingClientLine } from "@payroll/contract";
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
+import { marketingIntakeSet, marketingIsConfirmWord }
+  from "@payroll/marketing/marketing";
 import { queueClientMessage, quoted } from "./client-messages";
 import type { JobEnv } from "./jobs";
 import { logoLine, pickLockedLine } from "./logo-client";
@@ -22,6 +24,7 @@ export type LogoAct =
   | { kind: "feedback"; text?: string; concept?: string }
   | { kind: "accept" }
   | { kind: "facts"; text: string }
+  | { kind: "confirm-brief"; text: string }
   | { kind: "change"; piece: (typeof LOGO_PIECES)[number];
     text: string; fact?: boolean };
 export type ActAnswer = { ok: true } | { ok: false; code: string;
@@ -49,6 +52,17 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
       await queueClientMessage(e, { client, key: `logo/${order}/pick-locked`,
         kind: "stage", at, ...pickLockedLine() });
     }
+    return { ok: true };
+  }
+  if (a.kind === "confirm-brief") {
+    if (logoState(list, at).step !== "brief-approval") {
+      return refuse("not-asked", "no brief waits for you now");
+    }
+    // their own typed yes, the words an intake is confirmed with
+    if (!marketingIsConfirmWord(marketingIntakeSet("logo-identity"),
+      a.text)) return refuse("not-a-yes", "type yes to confirm the brief");
+    await ev.add(client, order, { kind: "brief-approved",
+      said: a.text.trim(), at });
     return { ok: true };
   }
   if (a.kind === "facts") {

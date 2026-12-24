@@ -31345,6 +31345,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31359,6 +31360,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31373,6 +31375,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31387,6 +31390,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31401,6 +31405,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31414,6 +31419,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31428,6 +31434,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31442,6 +31449,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31455,6 +31463,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31469,6 +31478,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31483,6 +31493,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31497,6 +31508,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31511,6 +31523,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31525,6 +31538,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -31539,6 +31553,7 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
+    "tools/concept-seat-cut.test.mjs",
     "tools/contra-pool.test.mjs"
    ]
   },
@@ -35989,9 +36004,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:192",
+   "id": "docs/standards/skill-matrix-web.md:191",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 192,
+   "line": 191,
    "words": [
     "point), poster painted first, at least 30 frames a second ",
     "on desktop and the"
@@ -36005,9 +36020,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:216",
+   "id": "docs/standards/skill-matrix-web.md:215",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 216,
+   "line": 215,
    "words": [
     "form holds at least 30 new frames a second (at most 60) on ",
     "desktop."
@@ -36021,9 +36036,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:233",
+   "id": "docs/standards/skill-matrix-web.md:232",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 233,
+   "line": 232,
    "words": [
     "elsewhere, chosen by feature test, never by browser."
    ],
@@ -36036,9 +36051,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:238",
+   "id": "docs/standards/skill-matrix-web.md:237",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 238,
+   "line": 237,
    "words": [
     "never ends empty; the choice is logged by feature test."
    ],
@@ -36051,9 +36066,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:305",
+   "id": "docs/standards/skill-matrix-web.md:304",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 305,
+   "line": 304,
    "words": [
     "- Taught in: checklists/design-review.md, ",
     "frameworks/never-ship-may-bend.md,"
@@ -36067,9 +36082,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:398",
+   "id": "docs/standards/skill-matrix-web.md:397",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 398,
+   "line": 397,
    "words": [
     "- Pass line: every target at least 44 px; no horizontal ",
     "scroll at 320 px; LCP"
@@ -36083,9 +36098,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:431",
+   "id": "docs/standards/skill-matrix-web.md:430",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 431,
+   "line": 430,
    "words": [
     "developer. We never host or sell a domain (4rz)."
    ],
@@ -36098,9 +36113,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:523",
+   "id": "docs/standards/skill-matrix-web.md:522",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 523,
+   "line": 522,
    "words": [
     "- Pass line: ours scores above the other on at least two ",
     "of three briefs and"
@@ -36114,9 +36129,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:585",
+   "id": "docs/standards/skill-matrix-web.md:584",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 585,
+   "line": 584,
    "words": [
     "- Taught in: frameworks/security-basics.md, ",
     "frameworks/never-ship-may-bend.md"
@@ -36130,9 +36145,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:606",
+   "id": "docs/standards/skill-matrix-web.md:605",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 606,
+   "line": 605,
    "words": [
     "Arabic is never scored (a reader model must read it)."
    ],
@@ -36145,9 +36160,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-web.md:645",
+   "id": "docs/standards/skill-matrix-web.md:644",
    "file": "docs/standards/skill-matrix-web.md",
-   "line": 645,
+   "line": 644,
    "words": [
     "- Mastery: small motion that confirms an action, never ",
     "blocks, and is off for"
@@ -37505,21 +37520,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3376",
-   "file": "org/knowledge-map.json",
-   "line": 3376,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3380",
    "file": "org/knowledge-map.json",
    "line": 3380,
@@ -37565,6 +37565,21 @@
    ]
   },
   {
+   "id": "org/knowledge-map.json:3392",
+   "file": "org/knowledge-map.json",
+   "line": 3392,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:5502",
    "file": "org/knowledge-pool.json",
    "line": 5502,
@@ -37574,8 +37589,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37588,8 +37603,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37602,8 +37617,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37616,8 +37631,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37630,8 +37645,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37644,8 +37659,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37658,8 +37673,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37672,8 +37687,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37686,8 +37701,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37700,8 +37715,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37714,8 +37729,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37728,8 +37743,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37742,8 +37757,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37756,8 +37771,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37770,8 +37785,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37784,8 +37799,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37798,8 +37813,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37812,8 +37827,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37826,8 +37841,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37840,8 +37855,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37854,8 +37869,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37868,8 +37883,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37882,8 +37897,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37896,8 +37911,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37910,8 +37925,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37924,8 +37939,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37938,8 +37953,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37952,8 +37967,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37966,8 +37981,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37980,8 +37995,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -37994,8 +38009,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38008,8 +38023,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38022,8 +38037,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38036,8 +38051,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38050,8 +38065,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38064,8 +38079,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38078,8 +38093,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38092,8 +38107,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38106,8 +38121,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38120,8 +38135,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38134,8 +38149,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38148,8 +38163,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38162,8 +38177,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38176,8 +38191,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38190,8 +38205,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38204,8 +38219,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38218,8 +38233,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38232,8 +38247,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38246,8 +38261,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38260,8 +38275,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38274,8 +38289,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38288,8 +38303,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38302,8 +38317,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38316,8 +38331,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38330,8 +38345,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38344,8 +38359,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38358,8 +38373,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38372,8 +38387,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38386,8 +38401,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38400,8 +38415,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38414,8 +38429,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38428,8 +38443,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38442,8 +38457,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38456,8 +38471,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38470,8 +38485,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38484,8 +38499,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38498,8 +38513,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38512,8 +38527,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38526,8 +38541,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38540,8 +38555,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38554,8 +38569,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38568,8 +38583,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38582,8 +38597,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38596,8 +38611,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38610,8 +38625,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38624,8 +38639,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38638,8 +38653,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38652,8 +38667,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38666,8 +38681,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38680,8 +38695,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38694,8 +38709,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38708,8 +38723,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38722,8 +38737,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38736,8 +38751,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38750,8 +38765,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38764,8 +38779,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38778,8 +38793,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38792,8 +38807,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38806,8 +38821,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38820,8 +38835,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38834,8 +38849,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38848,8 +38863,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38862,8 +38877,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38876,8 +38891,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38890,8 +38905,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38904,8 +38919,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38918,8 +38933,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38932,8 +38947,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38946,8 +38961,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38960,8 +38975,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38974,8 +38989,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -38988,8 +39003,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39002,8 +39017,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39016,8 +39031,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39030,8 +39045,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39044,8 +39059,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39058,8 +39073,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39072,8 +39087,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39086,8 +39101,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39100,8 +39115,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39114,8 +39129,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39128,8 +39143,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39142,8 +39157,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39156,8 +39171,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -39170,8 +39185,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
    ]
   },
   {
@@ -41425,9 +41440,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:132",
+   "id": "org/option-sites.json:144",
    "file": "org/option-sites.json",
-   "line": 132,
+   "line": 144,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -41439,9 +41454,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:165",
+   "id": "org/option-sites.json:177",
    "file": "org/option-sites.json",
-   "line": 165,
+   "line": 177,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41453,25 +41468,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:207",
+   "id": "org/option-sites.json:219",
    "file": "org/option-sites.json",
-   "line": 207,
+   "line": 219,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
-   ],
-   "kinds": "website",
-   "check": "code",
-   "evidence": [
-    "tools/option-keep.test.mjs"
-   ]
-  },
-  {
-   "id": "org/option-sites.json:246",
-   "file": "org/option-sites.json",
-   "line": 246,
-   "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",
@@ -41483,6 +41484,20 @@
    "id": "org/option-sites.json:258",
    "file": "org/option-sites.json",
    "line": 258,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:270",
+   "file": "org/option-sites.json",
+   "line": 270,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""

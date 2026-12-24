@@ -6,7 +6,6 @@ const BASE = 'https://api.elevenlabs.io/v1';
 // only a library voice carries the Voice Library's terms of use; a
 // commercial licence also needs a paid plan (skills/elevenlabs terms)
 const LIBRARY = ['professional', 'high_quality'];
-const SHOWN = 20;
 const WITHDRAWN = 'a premade voice is being withdrawn';
 const TRAITS = ['age', 'gender', 'accent'];
 
@@ -75,7 +74,7 @@ const fits = (v, want) => Object.entries(want)
 export async function castVoice({ want, pick, list = liveList,
   now = Date.now() }) {
   const rows = ((await list(want))?.voices ?? [])
-    .filter((v) => fits(v, want) && !voiceFault(v, now)).slice(0, SHOWN);
+    .filter((v) => fits(v, want) && !voiceFault(v, now));
   if (!rows.length) throw new Error('no voice in the live list may be cast '
     + `for ${Object.values(want).join(', ')}`);
   const got = await pick(rows, want);

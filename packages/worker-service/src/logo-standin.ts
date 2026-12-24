@@ -135,6 +135,10 @@ export function standInMakers(r: ServiceRecords,
       return (await events(c, o)).some((e) => e.kind === "paid") ? ok
         : { ok: false, reason: "payment comes first (4rp)" };
     },
+    async brief() {
+      return { ...ok, brief: "Stand-in brief: no agent wrote it.",
+        reviewer: "stand-in" };
+    },
     async routes(c, o, set) {
       const w = await workOf(r, c, o);
       await keepWork(r, c, o, { ...w, sets: [...w.sets,

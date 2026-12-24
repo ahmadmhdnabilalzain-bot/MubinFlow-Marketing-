@@ -124,7 +124,7 @@ describe("the road from a missing fact to the sheet", () => {
     expect(await logoAct({ records, host: serviceHost(h) } as never,
       events, CLIENT, "l1", { kind: "facts", text: "+971 4 555 0182" },
       at)).toEqual({ ok: true });
-    expect(await step()).toBe("routes");
+    expect(await step()).toBe("brief");
     // the sheet is whole now; the next step is not run here: it calls
     // the models
     const given = (await events.list(CLIENT, "l1"))

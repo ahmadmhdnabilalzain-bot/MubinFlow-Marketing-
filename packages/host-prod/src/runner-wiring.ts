@@ -1,5 +1,6 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { jobPorts, reportJobs } from "./job-ports";
 import { commentsOf } from "./comment-wiring";
 import fs from "node:fs";
 import path from "node:path";
@@ -220,5 +221,6 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
   self.w = wired;
+  reportJobs(h, jobPorts(h, wired));
   return wired;
 }
