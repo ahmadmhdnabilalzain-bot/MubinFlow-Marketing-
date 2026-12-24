@@ -471,6 +471,6 @@ One entry a fault. Line numbers are those before the mend.
 - skills/generation-specialist/frameworks/recipe-happy-wan.md line 9: said:
   "use one pass for 20 to 45 s of many shots"; now: "only for quick cuts with a
   kept result; else one call a shot"; why: settled: one film call a shot.
-- skills/media-generation/choosing-models.md line 155: said: "use one take when
+- skills/media-generation/choosing-models.md line 45: said: "use one take when
   one cast and world must hold"; now: "one call a shot; several only for
   planned quick cuts with a kept result"; why: settled answers.

@@ -478,6 +478,6 @@ One line a fault: file, line after mending, said, now, why.
 - skills/blender/library/characters/character-looks-toon-npr.md
 - skills/blender/website-product-hero-scene.md
 - skills/business-kit-designer/frameworks/card-library.md
-- skills/blender/playbook-3d-routes.md line 544: said: "Quote from the proof
+- skills/blender/playbook-3d-routes.md line 124: said: "Quote from the proof
   run before promising a price"; now: "time the job; price is the catalogue's";
   why: 4qq: agents set no price.

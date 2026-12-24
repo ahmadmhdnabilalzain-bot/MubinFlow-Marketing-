@@ -245,7 +245,7 @@ Line numbers are those of the text as read.
 - skills/web-developer/frameworks/studied-sites.md line 14: said: "technique,
   194; choosing, 202"; now: "technique, 195; choosing, 203"; why: the line map
   pointed one line above each heading.
-- skills/web-developer/library/craft/cap-physics.md line 16: said: "all uses
+- skills/web-developer/library/craft/cap-physics.md line 20: said: "all uses
   have working code in the starter, plus an inertia page"; now: "starter ships
   01, 03, 04 pages; 02 and inertia are library code only"; why: the cluster and
   inertia pages are not in the starter.

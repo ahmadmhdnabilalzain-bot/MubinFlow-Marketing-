@@ -601,15 +601,15 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
   line 121: the 31 January figure of 148,000 relied on a December invoice it
   did not name; named
-- skills/managing-director/SKILL.md line 142: said: "off-budget spend and
+- skills/managing-director/SKILL.md line 149: said: "off-budget spend and
   deletion of live data decided by the managing-director; broken heading"; now:
   "owner for new paid tools and spend outside a budget; heading fixed"; why:
   settled: new paid tool needs the owner.
-- skills/managing-director/SKILL.md line 145: said: "hiring paperwork follows
+- skills/managing-director/SKILL.md line 149: said: "hiring paperwork follows
   the steps"; now: "advice for a client only"; why: we hire nobody.
 - skills/managing-director/examples/positioning-and-catalogue-case.md line 66:
   said: "record removes brand and build lines that the catalogue keeps"; now:
   "record matches the catalogue"; why: self-contradiction.
-- skills/managing-director/examples/scorecard-example.md line 4: said: "11
+- skills/managing-director/examples/scorecard-example.md line 3: said: "11
   staff, freelancers AED 14,000, a person"; now: "agents only, no freelancers";
   why: we hire nobody.

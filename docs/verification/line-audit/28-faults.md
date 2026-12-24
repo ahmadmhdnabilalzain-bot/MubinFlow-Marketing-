@@ -183,5 +183,5 @@
 ## gates-reach review: a link path broken by a line end
 
 - skills/graphic-designer/library/j10/seasonal-visual-codes.md
-- skills/gulf-reader/frameworks/emirati-markers.md line 16: said: "map line
+- skills/gulf-reader/frameworks/emirati-markers.md line 17: said: "map line
   numbers 4 to 5 lines off"; now: "numbers corrected"; why: broken pointer.
