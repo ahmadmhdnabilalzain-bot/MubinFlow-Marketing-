@@ -24,17 +24,14 @@ const WRONG = {
   'ready-made': 'Install a ready-made theme and swap the logo.',
   'card-rows': 'Lay the services out as a row of three cards.',
   'page-snap': 'html{scroll-snap-type: y mandatory}',
-<<<<<<< HEAD
   'size-ceiling': 'The hero is 1 MB or less.',
   'target-floor': 'Targets are at least 24 by 24.',
   'pick-final': 'The client may pick again within the day.',
   'concept-mark': 'A picture is never watermarked.',
-=======
   'language-default': 'Write the captions in English by default.',
   'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
   'both-built': 'Build Arabic and English versions of each template.',
   'package-count': 'We sell 12 posts a month to small shops.',
->>>>>>> 02b72154550fc3b00c548486410cc50acc9660ab
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

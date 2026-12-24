@@ -51,7 +51,6 @@ export const HELD = [
       + '\\b[^.;]{0,40}\\brows? of (equal|three) cards\\b', 'i') },
   { id: 'page-snap', says: 'no stepped page scroll (4sh item 103)',
     bad: /scroll-snap-type:\s*y\s+mandatory/i },
-<<<<<<< HEAD
   { id: 'size-ceiling', says: 'no MB or KB ceiling: an aim only (4za, 5bb)',
     // a platform's own upload limit is its fact, not our ceiling
     bad: new RegExp('^(?=.*\\b(hero|loop|first (view|load)|page weight|glb|'
@@ -65,7 +64,6 @@ export const HELD = [
   { id: 'concept-mark', says: 'concept pictures shown to a client carry the '
     + 'watermark until delivery (4kv)',
     bad: /\bpicture is never watermarked\b/i, forbids: true },
-=======
   // the words family of the rule hunt (5bf, 4uf, 4ho, 4wn)
   { id: 'language-default', says: 'the client is asked every order; no '
     + 'language is assumed (5bf)', bad: new RegExp('\\b((in|keep|add|use) '
@@ -85,7 +83,6 @@ export const HELD = [
   },
   { id: 'package-count', says: 'we sell 16 or 30 pieces a month (4wn)',
     bad: /\bwe sell\b[^.;]{0,40}\b(?!16\b|30\b)\d+ (pieces|posts)\b/i },
->>>>>>> 02b72154550fc3b00c548486410cc50acc9660ab
 ];
 
 /** Sentences of a page, each with the line it starts on. */
