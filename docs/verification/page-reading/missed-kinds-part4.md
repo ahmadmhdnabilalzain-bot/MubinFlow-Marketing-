@@ -2,9 +2,9 @@
 
 1,122 pages were searched for the kinds in `missed-kinds.md` and each hit
 was read with its whole section. Five faults were planted and five found.
-The changes were then read a second time by fresh readers, five planted and
-five found, and what they raised in the pages was mended. Each changed page
-has its row in `docs/verification/line-audit/`.
+The changes were then read a second time by fresh readers, four planted and
+four found, and what they raised in the pages was mended where it could be.
+Each changed page has its row in `docs/verification/line-audit/`.
 
 | Kind | Hits | Real |
 |---|---|---|
