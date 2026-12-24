@@ -69,8 +69,8 @@ this order and stop at the first yes [judgment]:
 
 For a voice script the rule is stricter: marks only on names and on a
 word that stays ambiguous after rewording, because the effect of a
-mark on a given voice is settled by a transcript read-back and a
-listener, never by the editor.
+mark on a given voice is settled by a transcript read-back under the
+Arabic gate (4me), never by the editor.
 
 Worked case (Sahaab Skin Clinic, fictional): a lettered title reads
 "جمال" alone. Beauty (جَمال) and camels (جِمال) are the two readings,

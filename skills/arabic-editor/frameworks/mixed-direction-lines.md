@@ -59,7 +59,7 @@ Apply in order; each ends when the line passes the check beside it.
    See the ffmpeg pack's `arabic-captions-libass.md`.
 9. **Page and language**: in web copy the page sets its direction with
    `dir` on the html element, and text inserted at run time takes
-   `dir="auto"`. [S4] Each passage each passage in another language has
+   `dir="auto"`. [S4] Each passage in another language has
    its own lang attribute; use `ar` for Standard Arabic, with the
    region AE where the page is for the UAE. [S5][S8][S15][S16]
 

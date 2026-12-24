@@ -121,8 +121,8 @@ shared phone number settles it.
   `scripts/joining-scan.mjs` ([punctuation](punctuation-and-marks.md),
   "Joining and stretching").
 - In a voice script, the name carries a mark where it can be read two
-  ways, and the transliteration the voice reads is confirmed by a
-  person; the agent cannot hear it.
+  ways, and the transliteration the voice reads is confirmed by the
+  client or the Arabic gate (4me); the agent cannot hear it.
 
 ## Worked mini-example
 

@@ -25,7 +25,8 @@ direction problems in mixed lines: see the mixed-direction framework.
    is a finding (level 4). [judgment]
 2. No space before ، ؛ ؟ . : ! and one after. No space inside brackets
    or quotation marks.
-3. One exclamation mark at most; Google's policy does not allow
+3. One exclamation mark at most, and none on a medical, complaint or
+   safety line; Google's policy does not allow
    punctuation that is not used correctly or for its purpose. [S12] A
    row of "!!!" or "؟؟؟" is style (level 5) in a post and a policy
    risk in an ad.

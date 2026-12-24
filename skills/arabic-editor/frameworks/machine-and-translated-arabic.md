@@ -261,5 +261,6 @@ client depends on any line.
 - Tone off but meaning right: adaptive examples or a style prompt
   with three sheet-approved lines. Why not a formality flag alone:
   Arabic support for it is unconfirmed.
-- Marketing headline: transcreate by a person. Why not any MT: a
-  headline is a rewrite, not a translation.
+- Marketing headline: write it fresh (the Fresh-write test) and run the
+  Arabic gate (4me). Why not any MT: a headline is a rewrite, not a
+  translation.
