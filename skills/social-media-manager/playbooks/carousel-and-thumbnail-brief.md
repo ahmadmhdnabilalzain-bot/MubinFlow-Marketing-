@@ -18,8 +18,8 @@ self-made variants of an approved template are in
 
 ## Carousel architecture (what the brief says)
 
-1. Slide 1 is the hook: one promise, large words, the subject or
-   number, readable on a phone at thumb size. Judge it as a cover,
+1. Slide 1 is the hook: one promise, at most 7 large words, the subject
+   or number, readable on a phone at thumb size. Judge it as a cover,
    not as a page.
 2. Slides 2 to 8: one point per slide, 20 to 30 words at most
    [judgment]; each slide has a reason to swipe (a count, an open
@@ -74,7 +74,7 @@ fake patient or customer.
 ## Worked mini-example
 
 Sahaab, 8-slide carousel "5 sunscreen mistakes in Dubai". Slide 1: "Your
-SPF is not failing, your habit is." Slides 2 to 6 one mistake each,
+SPF works. Your habit fails." Slides 2 to 6 one mistake each,
 doctor-approved wording; slide 7 the reapplication rule; slide 8 "save
 this, send it to someone who forgets". Dr Reem, the client's medical
 director, approves the wording before sign-off.

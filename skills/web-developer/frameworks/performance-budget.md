@@ -15,9 +15,11 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
 
 - Core Web Vitals "good": LCP 2.5 s or less, INP 200 ms or less, CLS
   0.1 or less, each at the 75th percentile of real page loads, mobile
-  and desktop assessed separately. A page passes when all three do. That
-  is Google's floor; our bar is LCP within 1 s unthrottled and pages
-  under 2 MB (judge floor). [judgment]
+  and desktop assessed separately. A page passes when all three do; that
+  is our pass line too, on the throttled phone. 1 s unthrottled is a
+  target for text and poster. There is no whole-page weight ceiling:
+  under 2 MB applies only to plain booking, enquiry and buying pages
+  without 3D. [judgment]
   [S1][S2]
 - LCP above 4.0 s is "poor". [S3] INP above 500 ms is "poor". [S2]
 - Lighthouse weights (version 10 listing): total blocking time 30%,
@@ -34,8 +36,9 @@ for a rich page, "Where a rich 3D or motion page spends its budget".
 ## Budget to set on every build
 
 Write the budget into the `landing-page-build` before coding. These
-numbers are starting points for a paid landing page on mobile
-[judgment]; a store template needs more.
+numbers are starting points for booking, enquiry and buying pages
+without 3D on mobile [judgment]; a store template needs more. A rich
+page keeps its first view inside them and budgets the scene apart.
 
 | Item | Landing page | Store page |
 |------|--------------|------------|

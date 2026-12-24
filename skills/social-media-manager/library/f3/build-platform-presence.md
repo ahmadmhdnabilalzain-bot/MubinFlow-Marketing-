@@ -87,9 +87,9 @@ Treat each as a dated line in the brief, never as a standing fact.
 
 ## Advanced method: the exit line
 
-Write, in the brief, the 30-day pilot's single deciding metric and the
+Write, in the brief, the 6-week pilot's single deciding metric and the
 number below which the platform is parked, before the pilot begins.
-At day 30 the decision is read from the log, not argued. A presence
+At week 6 the decision is read from the log, not argued. A presence
 with no exit line becomes a standing cost.
 
 ## Traps

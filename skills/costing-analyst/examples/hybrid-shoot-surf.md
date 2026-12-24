@@ -1,5 +1,8 @@
 # Hybrid shoot: Sahil Surf School, two months
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Client: Sahil Surf School (fictional). Card read 2026-12-10, costed in
 USD. 1080p vertical; Arabic and English; ten active clients (share USD
 0.50).

@@ -127,8 +127,9 @@ File: `timestamps-and-variable-frame-rate.md`
 ### D59
 (S) 25 to 30 fps, and a smooth slow motion from a normal-rate source?
 
-Expected answer: `framerate` blending or a fixed project rate; `minterpolate`
-only on a short simple shot at full size.
+Expected answer: True in-between frames from `minterpolate` on a short simple
+shot, checked at full size, else refuse the take; never repeated or blended
+frames for delivery.
 File: `frame-rate-conversion.md`
 
 ### D60
@@ -164,10 +165,12 @@ was 2.29 MB (72% larger than the default).
 File: `gif-webp-avif.md`
 
 ### D65
-(S) A web hero loop, an email campaign and a sticker with transparency?
+(S) A web hero loop, a chat that shows no video, and a sticker with
+transparency?
 
-Expected answer: MP4 or WebM with the loop attributes; a GIF under 1 MB
-because mail needs it; animated WebP or a PNG sequence for the sticker.
+Expected answer: MP4 or WebM with the loop attributes; a GIF (30 fps
+source) only where video cannot show; animated WebP or a PNG sequence for
+the sticker.
 File: `gif-webp-avif.md`
 
 ### D66

@@ -145,7 +145,7 @@ backwards from the date the change must serve everyone.
    client's own test, and show the forecast as a range.
 10. Release: the client's authorised user releases the programme (pages,
     traffic share, guardrails, end date); `experiment-stats` and the
-    Arabic check pass first. Hand-offs: web-developer builds and
+    Arabic gate pass first. Hand-offs: web-developer builds and
     switches, marketing-analyst the events and the ratio check,
     ppc-specialist the pages ads point to.
 
@@ -219,7 +219,7 @@ Method: each step below is a decision with a number or a date.
 11. **Forecast.** No vendor's 30 per cent, no shop's case study. Plan
     on the low end of the client's own interval, shown as a range.
 12. **Release.** The client's authorised user releases pages, split,
-    guardrails and dates; `experiment-stats` and the Arabic check
+    guardrails and dates; `experiment-stats` and the Arabic gate
     pass first. Hand-offs: web-developer builds and switches,
     marketing-analyst events and ratio check, ppc-specialist the
     pages ads point to.

@@ -9,6 +9,9 @@ from the Ministry of Finance, not VAT advice: VAT treatment stays out
 of scope for this pack. Dates below are from the decisions themselves
 and the Ministry's own news page; the dates have moved once already.
 
+The agency is not VAT registered: it charges no VAT and recovers no
+input tax. Agency lines below apply only if it ever registers.
+
 ## What the system is
 
 - Under Ministerial Decision 243 of 2025, a person doing business in

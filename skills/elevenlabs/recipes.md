@@ -12,7 +12,8 @@ route is stated where it limits the recipe (see
 - Route: speech, `eleven_v4`, an approved voice, mp3 44.1 kHz [S1][S2].
 - Script: 150 to 300 characters; one claim per sentence; numbers
   spoken; at most two tags [S8][judgment].
-- Take plan: 3 takes with seeds 11, 12, 13 [judgment].
+- Take plan: one call at the brief's settings, seed recorded; a second
+  only for a named cause ([voice-settings.md](voice-settings.md)).
 - Check: transcript match, peak, pace; the word timing shows stress on
   the offer and the brand name.
 - Cost: under USD 0.03 a take at USD 0.08 per 1,000 characters [S11].
@@ -32,14 +33,15 @@ route is stated where it limits the recipe (see
   and let the client convert.
 - Script: complete sentences, no tags, short menu options, digits spoken
   one by one with commas [S8][judgment].
-- Flash is cheaper but needs normalisation `on` [S1].
+- A phone prompt is not a service we sell: advice only. The adapter
+  offers no Flash model.
 - Effects: reverb and pan are refused on ulaw, alaw and pcm outputs
   [S2]; whether a filter preset works on them is not stated, so test.
 
 ## 4. Explainer narration (60 to 180 s)
 
-- Route: speech, `eleven_v4` for expressive reads or
-  `eleven_multilingual_v2` for steady long reads [S1].
+- Route: speech, `eleven_v4`; the adapter offers no other speech model
+  [S1].
 - Split into pieces under 1,500 characters, stitch with
   `previous_text` and `next_text` [S2][judgment].
 - Check: loudness continuity across joins; re-take a piece, not the
@@ -63,13 +65,15 @@ route is stated where it limits the recipe (see
 
 - Route: music, `music_v2_5`, an instrumental flag, a length set in the
   prompt call [S5]. Briefs in [music-craft.md](music-craft.md).
-- Check against the plan's rights before commercial use [S12].
+- No client piece carries it until a Scale plan or above is in place
+  ([terms-and-rights.md](terms-and-rights.md)) [S12].
 
 ## 8. Ambience loop
 
 - Route: sound, `eleven_text_to_sound_v3`, `loop: true`, up to 30 s
   [S7]. Prompt with place, sound sources and distance [S6].
-- Check: seam test; level 18 to 24 dB under speech [judgment].
+- Check: seam test; an ambience sits 18 to 24 dB under speech
+  [judgment]. Music is different: 12 to 18 dB, never under 12.
 
 ## 9. UI or product sound set
 
@@ -96,8 +100,8 @@ route is stated where it limits the recipe (see
    not available here; use voice-over, not talking-head audio.
 3. A line must be legally exact (tax, health, price): use plain speech
    with minimal tags; an automated check covers every word [judgment].
-4. Under a tight budget: Flash for scratch tracks only, never for the
-   delivered file [S11][judgment].
+4. Under a tight budget: shorten the script; the delivered file is made
+   on `eleven_v4` [S11][judgment].
 
 ## Traps
 

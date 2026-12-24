@@ -21,9 +21,10 @@ unchanged since 2026-12-06.
   minutes; 256x144 to 4096x2304; ratio 1:2.4 to 2.4:1; 10 to 60 FPS.
 - Formats include MP4, MKV and WebM. AVI, QuickTime and MOV are no
   longer supported [S21].
-- Personal-profile video limits are not on this page; the page dates
-  from years ago. Test the upload before promising a length
-  [unverified].
+- Member (personal profile) video: up to 15 minutes [S82]. The Page
+  page still says 10 (older). Test before promising a length.
+- LinkedIn states under 30 fps for ads: deliver 29.97, or 24 for a
+  cinematic film [S37235].
 
 ## Page admin roles [S37236][S39411]
 Two groups. A member can hold a Page role and a paid media role at once.

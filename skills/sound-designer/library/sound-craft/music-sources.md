@@ -76,13 +76,15 @@ BY-NC.
 ## Choosing
 
 - CC0 fits an effect or an ambience used in many films; CC BY fits a
-  music bed when a credit line is acceptable; a commissioned or
-  generated cue fits a sonic logo; a licensed commercial track fits a
+  music bed when a credit line is acceptable; a commissioned cue fits a
+  sonic logo (a generated one only once the Scale plan is in place,
+  [music and licensing][music-and-licensing]); a licensed commercial track
+  fits a
   hero film with a budget and time
   ([music clearance request](../../playbooks/music-clearance-request.md)).
 - None of these fits a client who must not credit anyone (a short
-  social ad with no description field): commission or generate, and
-  record the generator's terms.
+  social ad with no description field): commission it, or take a licensed
+  library track that needs no credit.
 - A paid library fits a client with many films a year; it is the owner's
   decision.
 

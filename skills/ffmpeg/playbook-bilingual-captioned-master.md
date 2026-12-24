@@ -7,8 +7,9 @@ master with soft tracks and as burned versions.
 
 ## Trigger
 
-A client wants one film with Arabic and English captions, for the
-site, for social, and for a screen.
+A client chose both Arabic and English on the order and wants one film
+for the site, for social, and for a screen. Language is asked on every
+order; there is no default.
 
 ## Inputs
 
@@ -53,8 +54,7 @@ echo captions parse and ascend
 
 3. Build the ASS file with two styles (arabic-captions-libass.md),
    one event pair per caption. Done when a frame grab shows both
-   lines and the Arabic reads right to left (held for the Arabic
-   editor).
+   lines and the Arabic reads right to left (the Arabic gate).
 4. Make the master with soft tracks in both languages, tagged:
 
 ```sh
@@ -97,8 +97,8 @@ MarginV=90'" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a copy \
 ## Quality gate
 
 Soft tracks tagged `ara` and `eng`; burned captions inside the safe
-area; no caption over a logo; the Arabic editor's sign-off recorded
-for the burned frames; probe and loudness pass.
+area; no caption over a logo; the Arabic gate, with its Opus second
+check, passed on the burned frames; probe and loudness pass.
 
 ## Output
 
@@ -115,8 +115,8 @@ files, the font list, the command log: `video-deliverable`.
 
 ## Effort
 
-Caption validation and a frame check per ratio; the Arabic editor's
-review of the burned frames is the long step.
+Caption validation and a frame check per ratio; the Arabic gate on
+the burned frames is the long step.
 
 ## Choosing
 
@@ -129,5 +129,5 @@ language tag ran; see subtitles-soft-and-burned.md).
   soft track.
 - Both languages on screen at once: two ASS styles at set margins;
   not one mixed line.
-- An Arabic line that the Arabic editor has not cleared: hold the
-  file; not shipped on a machine's reading.
+- An Arabic line the Arabic gate has not passed: hold the file and
+  rewrite the line.

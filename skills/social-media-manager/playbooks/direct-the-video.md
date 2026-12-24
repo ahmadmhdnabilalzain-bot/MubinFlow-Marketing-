@@ -1,5 +1,8 @@
 # Playbook: script, storyboard, shoot and edit a video, end to end
 
+Shoot steps are advice only: not a service we sell (4so). Our films are
+generated; a client may film its own clips.
+
 ## Trigger
 
 A video (short vertical or long horizontal) is planned. The social
@@ -28,9 +31,10 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 1. Script: write the single message, the hook (see
    [hooks](../frameworks/hooks.md)), the beats and the call to
-   action. Spoken Arabic is written as it is said, not as written
-   Arabic. Time it at about 2 to 2.5 spoken words a second
-   [judgment]. Done when it reads aloud inside the target length.
+   action. Spoken Arabic is formal Arabic unless the client asks for a
+   dialect (4rh, 4um). Plan English at 2.5 words a second, never above 3
+   in one line; Arabic at about 2, then time the real take [judgment].
+   Done when it reads aloud inside the target length.
 2. Storyboard: one row per beat: shot, framing, line, on-screen text,
    sound, second count. For under 30 seconds a shot list on one page is
    enough. Done when every beat has a picture or a description.
@@ -52,10 +56,10 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
    cleared music at low level, sound effects sparing, end card. Done
    when the brief names the master and every export.
 6. Review: watch on a phone with sound off, then on. Use the
-   [brief review](../checklists/video-brief-review.md). Two rounds with clear,
-   workable feedback; any a third round is refused plainly; the Creative
-   Director signs off
-   the `video-brief`.
+   [brief review](../checklists/video-brief-review.md). The client has
+   one free round of changes on each social piece (5ba); feedback must be
+   clear and workable. The Creative Director signs off the
+   `video-brief`.
 7. Deliver the one master, then each platform's size of it (see
    [make assets](produce-video-and-graphic.md)).
 
@@ -66,7 +70,10 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 - Studio, location or phone: for a talking head under 60 seconds, a
   phone with a microphone beats a studio the client cannot repeat
   weekly.
-- Generated or filmed: realistic people are always filmed (see
+- Generated or filmed: a generated person is allowed when they read as
+  real and carry the platform's label; a named real person is shown
+  only
+  by their own footage or photograph (see
   [smart production](../frameworks/ai-production.md)).
 
 ## Failure modes
@@ -78,12 +85,12 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 
 ## Worked mini-example
 
-Sahaab, a 35-second doctor reel. Script in spoken Gulf-neutral
-Arabic with English captions. Shoot: window light, doctor at eye
-level, lavalier microphone, 3 hook takes, 8 B-roll shots of the clinic
-(no patient faces). Edit brief: hook inside the window, cut every 3
-seconds, captions in the order's languages. Dr Reem approves every claim
-before the Creative Director signs the brief.
+Sahaab, a 35-second doctor reel filmed by the client. Script in formal
+Arabic (the client asked for Arabic) with English captions. Shoot: window
+light, doctor at eye level, lavalier microphone, 3 hook takes, 8 B-roll shots
+of the clinic (no patient faces). Edit brief: hook inside the window, cut
+every 3 seconds, captions in the order's languages. Dr Reem approves every
+claim before the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md

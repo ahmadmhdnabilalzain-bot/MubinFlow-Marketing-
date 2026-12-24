@@ -1,5 +1,7 @@
 # Authorisation, Arabic-first variants and screens
 
+Advice only: creator posts are not sold until talent signs up.
+
 Verified: 2026-12-10
 
 Read when promoting a creator's or customer's post as an ad, building

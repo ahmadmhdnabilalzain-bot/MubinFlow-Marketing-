@@ -29511,13 +29511,11 @@
     "\"fine install what is needed only and skip the rest\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): a one-time order, given out as one ",
-    "brief; its test follows"
+   "check": "code",
+   "evidence": [
+    "tools/three-video-sources.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29718,13 +29716,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One list of allowed film sizes, read by request, ",
-    "enlargement and export; a 4K film is refused before ",
-    "anything is spent, with tests."
+   "check": "code",
+   "evidence": [
+    "tools/film-sizes.test.mjs",
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/edit/tests/film-sizes.test.ts"
    ],
    "kinds": "all"
   },
@@ -29819,6 +29815,100 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "One list of his noes, each with its block and a refused ",
     "attempt; a check fails when either is missing."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bd",
+   "source": {
+    "ledger": "5bd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"when its a text like a logo for example i dont mind doing ",
+    "it by code but it has to be extremely done well with ",
+    "advanced code language. but objects or anything else is a ",
+    "no\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "logo",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Code-drawn pictures and logo symbols refused on every ",
+    "road; lettering passes only through the craft gate."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5be",
+   "source": {
+    "ledger": "5be",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"generate the symbol\""
+   ],
+   "applies": [
+    "picture",
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The logo order generates its symbol, makes the clean ",
+    "master and checks it; guides and refusals follow."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bf",
+   "source": {
+    "ledger": "5bf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"language is always a question asked to the client. ",
+    "whatever he decides will apply\""
+   ],
+   "applies": [
+    "arabic",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "No order starts without the client's language answer; ",
+    "every gate reads that answer instead of a default."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bg",
+   "source": {
+    "ledger": "5bg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so you didnt audit the pool basically\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every pool file and exam read whole by a second reader, a ",
+    "row each; tools/line-audit.mjs fails while a file has no ",
+    "row."
    ],
    "kinds": "all"
   },

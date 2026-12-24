@@ -25,8 +25,8 @@ still gets its five-day preview. The preview is not shortened.
 ## Step 3: options, priced
 
 1. Second editor on the cut: saves 4 days. Decider: Operations
-   Manager, answer by 28 April. Price: the owner's, AED 18,000 (cost sheet AED
-   3,600).
+   Manager, answer by 28 April. Not priced to the client; cost sheet
+   AED 3,600.
 2. Corrected render by the generation agents for the stills: saves 2
    days. Decider: Operations Manager, 28 April. Not priced: cost sheet
    from the costing analyst.

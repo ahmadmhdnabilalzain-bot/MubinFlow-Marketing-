@@ -31,6 +31,8 @@ person's clothing or badge, or in the first two seconds are critical.
   (24 px, or about 19 px bold, on screen). A 14 px line is not
   large; time on screen long enough to read (see
   below); not cut off, not under an interface area.
+- **Line length**: at most 42 characters on a wide frame and 32 on
+  an upright one [judgment].
 - **Reading time**: a leading streamer's style guide for Arabic
   subtitles sets up to 20 characters a second for adult programmes
   and 17 for children's, 42 characters a line, two lines at most
@@ -41,9 +43,9 @@ person's clothing or badge, or in the first two seconds are critical.
   latest change is 19 December 2025. Short
   social captions are read on a small screen with the sound often
   off, so hold them to 17 a second and a two-second minimum for a
-  full line [judgment]. A title of a few words needs at least 1.5
-  seconds [judgment]. An end card's hold follows the end-card rule
-  below. The film editor owns the timing; you
+  full line [judgment]. A title or end card with words holds at
+  least 1.5 seconds plus 0.3 seconds a word. An end card's hold follows the
+  end-card rule below. The film editor owns the timing; you
   report text that cannot be read, with its timecode and the rate.
 
 ## Counting Arabic captions, and the order of fixes
@@ -105,8 +107,11 @@ approved again. Do not fix by breaking the line.
 
 ## End cards: hold by language
 
-The hold is worked from the reading speed the pack already uses for
-captions (17 characters a second for social, 20 for adult programmes
+A plain end card, with no price or terms, holds the reading time of
+everything on it plus 1 s, never under 2 s. A price or terms card
+takes the longer sum below. The hold is worked from the reading speed the pack
+already uses for captions (17 characters a second for social, 20 for adult
+programmes
 [S18600]) plus a recognition allowance [judgment]. Where the UAE channel
 or cinema gives its own sheet, that sheet governs.
 
@@ -176,7 +181,7 @@ check:
   letter alone.
 Refuse the export with the line, the string as it should read, and
 the string as it shows; the designer fixes the direction setting.
-The person who confirms Arabic lettering confirms these too.
+The machine Arabic check and the reader panel confirm these too.
 
 ## Captions
 

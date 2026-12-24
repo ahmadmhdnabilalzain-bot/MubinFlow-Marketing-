@@ -23,7 +23,7 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    nearest AED 10. Do not add or remove margin. Done when the figure
    and the sheet date sit in the internal note.
 4. **Write the package**: pieces by kind and count, approval
-   definition (two rounds, on the agency, never quoted as a
+   definition (one free round on a social piece, never quoted as a
    line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
 5. **List apart** permits, third-party licences and printing, at cost

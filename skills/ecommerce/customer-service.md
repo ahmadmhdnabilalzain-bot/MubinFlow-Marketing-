@@ -1,7 +1,10 @@
 # Customer service norms
 
 Verified: 2026-12-14. Read when setting service levels, WhatsApp
-support or return handling for a store.
+support or return handling for a store. The client's own staff answer
+its WhatsApp chats; our agency does not. Our ads service answers
+comments and DMs on Meta channels only, from the client's reply
+sheet, within 15 minutes.
 
 ## Norms
 

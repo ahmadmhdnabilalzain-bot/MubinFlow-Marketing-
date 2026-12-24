@@ -35,15 +35,17 @@ with the prompt, model, date and licence record.
    text or physics; do not hide them. Done when each clip is `use`,
    `fix`, or `reject`.
 2. **Conform**: frame rate to the project; size with a measured
-   upscale only if needed (a generation upscaler outside Blender, then
-   back in), since resampling inside the sequencer softens.
+   a plain resize only, never a generation upscaler (5ay), since resampling
+   inside the sequencer softens.
 3. **Match**: grade every clip to one reference frame; clips from
    one model can differ in contrast and colour from shot to shot.
    Done when three skin or sky samples agree within a tolerance you
    state. [judgment]
-4. **Real product by layer.** Never generate a client's product. Show
-   the real packshot, rendered or photographed, as a layer over the
-   generated scene (media-generation `product-fidelity.md`).
+4. **Real product by layer.** Hold the client's product from their
+   photograph and generate the scene around it; a model redraws it from
+   references only when the photograph cannot be held, every frame checked
+   (4cq, 5ad). Never from words alone. Show the real packshot as a layer
+   over the generated scene (media-generation `product-fidelity.md`).
 5. **Real text by layer.** Generated text is garbled; cover or
    replace on-screen text with layers made outside (Arabic via
    arabic-and-uae.md).
@@ -53,7 +55,8 @@ with the prompt, model, date and licence record.
 7. **Pace**: generated clips are short (5 to 10 s); cut at
    2 to 4 seconds a shot; the motion's best second is usually the
    middle; trim the first and last half second. [judgment]
-8. **Sound**: generated or composed sound by the sound designer;
+8. **Sound**: composed or licensed sound by the sound designer; no
+   generated music in a client piece until the agency plan is in place;
    music licence recorded.
 9. **Disclosure**: label as the platform and the law require
    ([compliance](../compliance/SKILL.md) content-types and
@@ -77,7 +80,7 @@ with the prompt, model, date and licence record.
 
 Every rejected flaw is logged; the product in frame equals the real
 one; text is a layer; the licence and disclosure are recorded;
-frames compared to the references by a viewer or person
+frames compared to the references by a viewer agent
 (judging-a-finish.md). Believability is `viewer-or-check`.
 
 ## Output

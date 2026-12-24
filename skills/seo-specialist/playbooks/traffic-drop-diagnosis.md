@@ -30,12 +30,12 @@ Verified: 2026-12-14.
    Check the results page for the lost terms.
 7. Competitors: did someone new take the position (new page, brand)?
 8. Google updates: check the Search Status Dashboard for core, spam or
-   other updates overlapping the drop date. [S33] As of 2026-12-10 it
-   lists core updates in March, May and November 2026, a December
-   2026 core update announced on 24 November and not yet released,
+   other updates overlapping the drop date. [S33] As of 2026-12-24 it
+   lists core updates in March, May, November and December 2026 (2 to
+   18 December), a January 2027 core update preannounced on 16 December,
    and spam updates in March, June, August, September and December
    2026 (8 to 9 December). [S123] See
-   [the December note](../frameworks/google-updates-december-2026.md).
+   [the update note](../frameworks/google-updates-december-2026.md).
 9. Manual actions and security issues in Search Console.
 10. Link profile: sudden loss of important links or a spam spike.
 

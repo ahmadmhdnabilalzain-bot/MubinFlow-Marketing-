@@ -66,7 +66,7 @@ Verdict in three lines: text, sound, what was avoided or left out.
 
 ## Effort
 
-About ten minutes per minute of audio, plus the person's listen.
+About ten minutes per minute of audio, gate read-back included.
 
 ## Method notes: reading a transcript against a script
 
@@ -95,4 +95,4 @@ voice's habit; match is no proof of sound.
 - A dialect line: standard Arabic or leave it out. Why not accept on a
   transcript: a transcript cannot confirm dialect.
 Fits: any generated Arabic speech with a transcript. Does not fit:
-judging a human recording (a listener does that).
+judging a human recording (the client's own ear, if it wants one).

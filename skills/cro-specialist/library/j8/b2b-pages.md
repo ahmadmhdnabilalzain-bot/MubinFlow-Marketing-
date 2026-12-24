@@ -31,10 +31,11 @@ never met you.
    steps after the enquiry. Claims follow [claims
    cross-check](../../frameworks/claims-cross-check.md).
 3. A shareable page: print-clean summary, a download or a link a buyer
-   can forward; test it by sending it to a colleague's phone.
+   can forward; test it by opening the link at phone width.
 4. Pricing: show a realistic scenario ("a 20-person office, one year")
    with what changes the price, instead of "contact us" alone [S8412].
-5. The form: three to five fields for a first enquiry; ask size and need
+5. The form: three to five fields for a first enquiry, longer
+   for a quote or application that needs files; ask size and need
    in a choice list; phone with WhatsApp as an option
    ([form design](../../frameworks/form-design-evidence.md)).
 

@@ -11,15 +11,15 @@ own page. Limits not found are listed at the end so they are tagged
 Instagram's publishing guide still gives 100 API-published posts in a
 moving 24 hours with a carousel counted as one, while its carousel
 section still says 50 published posts in 24 hours; the conflict stands
-and 50 is the safe figure. WhatsApp messaging limits and throughput,
+and 50 is the figure we use. WhatsApp messaging limits and throughput,
 Facebook Reels (30), the Google Ads account limits (3 enabled RSAs per
 ad group, 10,000 campaigns, 100 Performance Max campaigns) and the Gmail
 sender page were read again and match.
 
 ## Publishing rate limits
-- Instagram API: 100 API-published posts in a moving 24 hours; a
-  carousel counts as one post [S67]. The same page's carousel section
-  says 50 in 24 hours, so use 50 for carousels until tested [S67].
+- Instagram API: plan 50 API-published posts in a moving 24 hours, a
+  carousel counting as one: the page's carousel section says 50, its
+  other line 100 [S67].
 - Facebook Reels API: 30 API-published Reels in a moving 24 hours [S41].
 - Threads API: 250 published posts in a rolling 24 hours [S36].
 - TikTok direct post: 6 requests a minute per user access token; the
@@ -27,6 +27,8 @@ sender page were read again and match.
   guidelines page now says about 15 posts a day per creator account,
   shared across all clients using Direct Post, "typically" and
   varying by creator [S30011].
+- Our TikTok route through Zernio (business account): 15 videos and
+  15 photo posts in 24 hours [judgment].
 - TikTok unaudited client: every post is private (SELF_ONLY), up to 5
   users can post in 24 hours and their accounts must be private at
   posting; lifting it needs an audit [S30011][S30013]. The cover is
@@ -82,7 +84,6 @@ Tag these [unverified] wherever they appear.
 - Threads 1,000 replies per 24 hours.
 - Snapchat Spotlight API video duration (5 to 300 seconds): the pages
   read did not state it.
-- LinkedIn post 3,000 characters.
 - HTML5 banner animation of 15 seconds: Google's page gives 30 seconds
   for animated GIFs and no HTML5 figure [S20].
 - Google Ads scripts 30 minutes: the page did not load.
@@ -102,13 +103,13 @@ Tag these [unverified] wherever they appear.
 
 ## Choosing
 - Daily brand posting: far under every cap; no concern.
-- Back-filling a year of posts: use the 50-post carousel figure and
-  spread over days.
+- Back-filling a year of posts: use the 50-post figure and spread over
+  days.
 - High-volume WhatsApp: warm up the portfolio limit and plan
   throughput; not a single burst.
 
 ## Traps
-- Quoting 100 for Instagram carousels.
+- Quoting 100 a day for Instagram.
 - A marketing API tool using the Limited access tier cap of 60 at launch
   time [S8804].
 - Quoting an uploads-a-day figure that no page gives.

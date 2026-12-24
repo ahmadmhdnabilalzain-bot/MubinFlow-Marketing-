@@ -136,8 +136,7 @@ signed data sheet only, never from a pattern.
 - Paper, finish: 120 gsm uncoated recycled stock, saddle stitch.
 - Arabic: A1; even eight pages, same sequence reversed.
 - Print: P3. Says: a measured approach. Not when: nothing is measured.
--
-  Seen: no page; our own judgment [judgment].
+- Seen: no page; our own judgment [judgment].
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
 [bp]: https://brandpacks.com/best-company-profile-templates-for-indesign/

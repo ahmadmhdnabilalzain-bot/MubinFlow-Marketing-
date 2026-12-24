@@ -74,8 +74,8 @@ use sources 1 to 4 plus interviews. [judgment]
   [judgment]
 - Languages: English and Modern Standard Arabic as a minimum; add
   Urdu or Hindi only where the audience needs it (Daleel). Have the
-  translation back-translated by the three-reader panel
-  (`packages/reader-panel`) and tested by the client with
+  translation back-translated blind by a second agent, passed
+  by the automated Arabic check, and tested by the client with
   five people. Show the respondent's language choice on the first
   screen; do not auto-switch by browser.
 - Screeners: residency in the emirate, age band, category use in the

@@ -95,8 +95,8 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
   share, guardrails, end date); at level 2 starting and ending tests
   inside it needs no further release. Never automatic.
 - Before the client is asked, the automated gates pass: `experiment-stats`
-  (sample, ratio check, end rule), the machine Arabic check and reader panel for
-  Arabic, `site-judge` for the built page.
+  (sample, ratio check, end rule), the Arabic gate with its Opus second
+  check for Arabic, `site-judge` for the built page.
 - Waits for the client's yes whatever the level: a test that spends the
   client's money or changes their live site, a survey or message to real
   people, and a claim, price or legal wording change (the client's named
@@ -133,7 +133,7 @@ web-developer, copywriter, graphic-designer and ppc-specialist.
 Playbooks:
 - [B2B software funnel](playbooks/b2b-software-demo-funnel.md): demo, show rate.
 - [CRO tool build](playbooks/cro-tool-build.md): read first for tool work;
-  it runs the checker `check-cro-tooling.mjs`.
+  the check `check-cro-tooling.mjs` runs on your plan.
 - [Clarity settings](playbooks/clarity-settings.md): heatmaps, masking.
 - [Test platforms](playbooks/test-platform-statistics.md): read to set up
   or read an A/B test; sequential, CUPED, sample size.

@@ -9,8 +9,8 @@ is not drafting: you spot, explain and route.
 
 ## The usual clauses, as a client sees them
 
-1. Payment terms: client wants 60 to 90 days; ask for milestone
-   billing and a deposit; flag a "pay when paid" clause.
+1. Payment terms: client wants 60 to 90 days; ours is full payment before work;
+   flag a "pay when paid" clause.
 2. Liability cap: client wants no cap; agency wants fees paid. A cap
    cannot exclude liability for fraud or gross negligence under the old
    Civil Transactions Law, article 383 [S6329]; the new law
@@ -51,7 +51,7 @@ with a recommendation to the managing director agent. Never agree to
 | --- | --- | --- |
 | Uncapped liability | Cap at fees | Silence invites loss |
 | All IP at signing | On full payment | Pre-payment transfer risk |
-| 90-day terms | Milestones, deposit | A cash gap hurts |
+| 90-day terms | Paid before work | A cash gap hurts |
 | One-sided termination | Mutual | Lock-in without cover |
 
 The trap: treating a client's template as non-negotiable. Most

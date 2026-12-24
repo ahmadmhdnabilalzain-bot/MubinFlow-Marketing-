@@ -2,26 +2,26 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"bda70a87b0",
+   "hash":"0ff084de2f",
    "tags":[
    "reads","film","gemini","note","record","calling","client's","limits"
   ],"sections":[
    [13,1,"Gemini"],
    [15,2,"What this pack is for"],
-   [32,2,"Operating principles"],
-   [49,2,"Definition of done"],
-   [55,2,"Acting alone"],
-   [68,2,"Router"]
+   [33,2,"Operating principles"],
+   [50,2,"Definition of done"],
+   [56,2,"Acting alone"],
+   [69,2,"Router"]
   ]},
   {"file":
    "boundaries.md",
-   "hash":"d80d78fc9a",
+   "hash":"883202c841",
    "tags":[
-   "arabic","claude","films","gemini","cropped","goes","note","pictures"
+   "arabic","claude","films","gemini","cropped","goes","muse","note"
   ],"sections":[
    [1,1,"What Gemini is not used for"],
-   [14,2,"Choosing"],
-   [20,2,"What goes wrong"]
+   [15,2,"Choosing"],
+   [21,2,"What goes wrong"]
   ]},
   {"file":
    "errors-and-recovery.md",
@@ -54,18 +54,17 @@
   ]},
   {"file":
    "files-api.md",
-   "hash":"09590c43e6",
+   "hash":"b16548b5e9",
    "tags":[
-   "files","upload","hours","pages","video","download","inline","request"
+   "files","upload","pages","video","hours","inline","request","read"
   ],"sections":[
    [1,1,"Files API"],
    [5,2,"Limits"],
-   [19,2,"Upload and wait"],
-   [30,2,"Inline instead"],
-   [37,2,"Generated files"],
-   [44,2,"Other input routes"],
-   [50,2,"Pitfalls"],
-   [60,2,"Choosing"]
+   [18,2,"Upload and wait"],
+   [29,2,"Inline instead"],
+   [36,2,"Other input routes"],
+   [42,2,"Pitfalls"],
+   [52,2,"Choosing"]
   ]},
   {"file":
    "interactions-api.md",
@@ -113,10 +112,10 @@
   ]},
   {"file":
    "platform-map.md",
-   "hash":"5611cc4ccf",
+   "hash":"ce048ad4e9",
    "tags":[
-   "model","carbon","default","hydrogen","neon","output","thinking",
-   "tokens"
+   "model","carbon","default","gemini","hydrogen","neon","output",
+   "thinking"
   ],"sections":[
    [1,1,"Platform map"],
    [5,2,"How to pick a model"],
@@ -192,7 +191,7 @@
   ]},
   {"file":
    "synthid.md",
-   "hash":"3b1a7243b7",
+   "hash":"5dd76ea7f7",
    "tags":[
    "marks","generated","file","check","client","made","records","cannot"
   ],"sections":[
@@ -227,9 +226,10 @@
   ]},
   {"file":
    "thinking-and-output.md",
-   "hash":"5c7c248642",
+   "hash":"a93dc48924",
    "tags":[
-   "tokens","thinking","output","levels","model","cost","default","high"
+   "tokens","thinking","levels","output","model","cost","answer",
+   "default"
   ],"sections":[
    [1,1,"Thinking levels and output limits"],
    [8,2,"The two controls"],
@@ -242,18 +242,18 @@
   ]},
   {"file":
    "viewer-method.md",
-   "hash":"ecbab05c92",
+   "hash":"260b21f246",
    "tags":[
-   "film","answer","viewer","judgment","model","question","confidence",
-   "reading"
+   "answer","film","viewer","judgment","model","question","confidence",
+   "times"
   ],"sections":[
    [1,1,"Viewer method"],
    [6,2,"Asking"],
    [25,2,"Reading the answer"],
-   [38,2,"Two viewers"],
-   [47,2,"Scoring the viewer itself [judgment]"],
-   [56,2,"Choosing the model [judgment]"],
-   [63,2,"What goes wrong"]
+   [36,2,"Two viewers"],
+   [45,2,"Scoring the viewer itself [judgment]"],
+   [54,2,"Choosing the model [judgment]"],
+   [61,2,"What goes wrong"]
   ]},
   {"file":
    "watch-and-hear.md",

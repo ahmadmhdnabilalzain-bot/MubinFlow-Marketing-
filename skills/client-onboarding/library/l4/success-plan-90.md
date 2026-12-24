@@ -22,7 +22,7 @@ stakeholder map.
      proven, first deliverable live; gate: day-30 review.
    - Days 31 to 60, learn and adjust: first results read against
      baseline, one test per channel, one change decided; gate:
-     day-60 review with the client approver.
+     day-60 written review with the client approver.
    - Days 61 to 90, scale or fix: scale what works, stop what does
      not; renewal or re-scope conversation at day 80 [judgment].
    Done when every outcome has an owner (client or agency) and a date.

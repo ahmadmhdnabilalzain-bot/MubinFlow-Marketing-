@@ -10,6 +10,8 @@ import { FOOTER_RULE, FOOTERS } from './blocks/footer.mjs';
 import { DIRECTION_RULE, DIRECTIONS } from './blocks/direction.mjs';
 
 export const SCENES = ['shader-light', 'env-scene', 'none'];
+/** The world env-scene places behind a home hero. */
+export const SCENE_WORLD = 'dunes';
 export const HEROES = ['stage', 'split', 'type'];
 
 export const SYSTEM = 'You are the Web Developer of a UAE marketing '
@@ -19,7 +21,8 @@ export const SYSTEM = 'You are the Web Developer of a UAE marketing '
   + 'code places the signed copy. CSS you give may use the variables '
   + '--bg --raised --ink --muted --line --accent --accent-ink --glow, '
   + 'logical properties only (inline-start, not left), no url(), no '
-  + 'content:, nothing hidden, no font families, no position:fixed. '
+  + 'content:, no object drawn in CSS (a picture or film shows it), '
+  + 'nothing hidden, no font families, no position:fixed. '
   + 'Motion must sit inside @media (prefers-reduced-motion:'
   + 'no-preference).';
 
@@ -39,8 +42,8 @@ export function systemTask(c) {
     'JSON: {"direction":"precision"|"editorial"|"cinematic",'
     + '"footer":"plain"|"index","ground":"dark"|"light",'
     + '"accent":"#hex of the palette",'
-    + `"scene":one of ${SCENES.join('|')} (the 3D world behind the home `
-    + 'hero),"css":"site-wide CSS that gives '
+    + `"scene":one of ${SCENES.join('|')} (the light or landscape behind `
+    + 'the home hero),"css":"site-wide CSS that gives '
     + 'this concept its own character over the base classes .hero '
     + '.hero-stage .hero-split .hero-type .lede .sec .prose .show .rows '
     + '.steps .faq .statement .band .frame .device .btn .top .foot"}']

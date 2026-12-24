@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14.
 
+Advice only: not a service we sell. Affiliates and creator
+deals wait until talent signs up; never offer them.
+
 Read when a store wants customers or outside partners to bring new
 buyers for a reward. The one-line referral lever is in
 [retention](retention.md); this file designs the programme. Margin

@@ -16,9 +16,10 @@ description: >-
 
 Gemini is used for one thing: a Gemini Flash note that describes a
 finished film, beside figures the code measures (`LEDGER.md` 4nb, 4or). It
-makes no pictures (pictures are Nano Banana 3 through fal, 4ud) and no
-films (film is Muse Video 2.0 or Happy Wan, 4pa), reads and writes no
-Arabic (4mn) and judges nothing: every seat is Claude.
+makes no pictures (pictures are Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal, by kind, 4zm) and no films (film is Muse Video 2.0 or Happy
+Wan, 4pa), reads and writes no Arabic (4mn) and judges nothing: every seat
+is Claude.
 
 Held by the generation specialist, the quality reviewer and the film
 editor, for the notes they read. It covers the platform, checked on

@@ -20,15 +20,14 @@ and is ready for a client decision.
    audience, the one thing the work must do, and the three criteria the
    work will be judged on. Ask the client to confirm or amend them
    before the meeting [S6312].
-2. Set the room: the decision-maker present, no more than seven
-   people, one screen, printed A3 for boards if in person. In a remote
-   call, share the file in advance and show one slide at a time
-   ([remote meetings](remote-meetings.md)).
+2. Set the reading: we hold no meetings; send the work in the client's
+   app, one clear page per route, with the decision asked in writing
+   ([remote meetings](remote-meetings.md) is advice only).
 3. Open with the problem, not the pretty picture: the brief in two
    sentences, the insight, then the idea.
 4. Present the recommended route first, with its reason; show the
-   alternates only if the brief asked for options. Three routes at most,
-   one clearly recommended
+   alternates only if the brief asked for options. Three routes at most
+   (a logo order shows five, 4hm), one clearly recommended
    ([options with a
    recommendation](../../playbooks/recommend-after-assessment.md)).
 5. Sell the idea, not the pixels: say what it does for the audience and
@@ -37,7 +36,7 @@ and is ready for a client decision.
    route B, with these two changes?" Not "what do you think?".
 7. Handle the replies:
    - "Can you show another?": ask what the others should do that this
-     does not. If it is a new brief, price it as scope.
+     does not. If it is a new brief, it is a new order, placed first.
    - "I don't like blue": ask what blue says to them; return to the
      criteria ([feedback
      translation](../../frameworks/feedback-translation.md)).
@@ -59,7 +58,7 @@ asked for; recap sent the same day.
 | --- | --- | --- |
 | Senior decider, brand work | One route, in context | Many routes dilute |
 | Committee, procurement | Options with scoring | A single route is "unfair" |
-| Remote, busy owner | Short loom-style walk plus call | Long deck loses them |
+| Remote, busy owner | One page in the app | Long deck loses them |
 | Early, exploratory | Sketch routes, no polish | Polish pins feedback |
 
 The trap: apologising for the work or presenting five routes to avoid a

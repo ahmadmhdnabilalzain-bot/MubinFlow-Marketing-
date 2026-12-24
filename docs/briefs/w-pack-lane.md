@@ -14,7 +14,7 @@ must be able to use it.
 
 ## Do
 
-1. Read `org/settled/README.md`, then `org/settled/ANSWERS.md` whole. The
+1. Read `org/settled/README.md`, then `org/settled/RULINGS.md` whole. The
    README's rulings stand above everything there, also where a line says
    OWNER or open. Nothing is left open.
    For the places in your packs, search the topic files for the

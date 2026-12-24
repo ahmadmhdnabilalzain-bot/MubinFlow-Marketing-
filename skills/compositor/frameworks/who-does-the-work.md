@@ -5,8 +5,8 @@ Verified: 2026-12-06
 ## When to use
 
 For every task on a shot, to route it. The agent works with the
-repository's edit bench (what it can do), a person at a desk, or a
-connected service. Claiming a result a route cannot give is the commonest
+repository's edit bench (what it can do), a connected service, or a
+change of the shot. Claiming a result a route cannot give is the commonest
 error.
 
 ## What the bench does
@@ -33,33 +33,48 @@ Each answer is `not-connected`, with what would do the work:
 - **New frames**: smooth slow motion. Today: frame repeat for a short
   ramp.
 
-## Three routes
+## Three routes, and no person
 
-1. **Bench**: the task is in the list of what it does. The agent runs
-   it, measures it, records it. A measure is not a judgment of looks.
-2. **Desk**: a hard matte, hand roto, a hard track, a hero face, the
-   final look at a desk. The agent writes the specification, the
-   frame ranges and the checks, and marks `held for machine check`;
-   the blind viewers read the return.
-3. **Service**: a model or hosted service connected through an
+No desk compositor, freelancer or outside vendor works for the
+agency, and no step waits for a person (settled 24 December). Where a
+file of this pack names a person, desk or vendor at work, read it as
+knowledge of the craft, never as a route. We book no shoot: where a
+file says reshoot or shoot, it means ask the client for their own new
+footage or photograph, or generate a new take.
+
+1. **Bench**: the task is in the list of what it does, including
+   Blender through its engine. The agent runs it, measures it, records
+   it. A measure is not a judgment of looks.
+2. **Service**: a model or hosted service connected through an
    adapter. Paid; only as an `effects` asset of a signed generation
    plan, within its estimate, and the result is data to check, not a
    truth. If no adapter is connected the answer is the refusal above.
+   No generation upscaler and no other maker of pictures or film: films
+   come only from Muse Video 2 or Happy Wan, pictures only from Nano
+   Banana 3, Flux 3.1 or Muse Image 2 (5ay, 4pa).
+3. **Change the shot**: a crop, a hold, another take, a new generation
+   or the client's own new footage. Where none of the three can do a
+   task, write the row as not done and tell the Creative Director.
+
+`held for machine check` means a result exists and the blind viewers
+(`viewer-frames`) and the measures must read it before it is used.
 
 ## Routing table
 
 - Plain-background cut-out, still: a supplied cut-out (bench places
   it) or a service matte read by the blind viewers.
-- Cut-out in motion with hair or glass: person.
-- Product placement, locked camera: person or bench-aided specification;
-  shadows and edges are the work.
-- Removal on a still plate: person (patch); on a moving plate: person
-  or service.
-- Relight: shape-masked correction by bench; the rest, service or person.
-- Track and attach: planar track by person; the agent specifies and
-  checks.
+- Cut-out in motion with hair or glass: a service matte, read by the
+  blind viewers; if it fails, change the shot.
+- Product placement, locked camera: Blender or a bench layer; shadows
+  and edges are the work. If it cannot be matched, change the shot.
+- Removal: reframe, crop or another take; else a new generation.
+- Relight: shape-masked correction by bench; else a new take.
+- Track and attach: Blender's tracker through the engine; else a
+  locked shot.
 - Steady and denoise: bench.
-- Enlarge and frames: service by asset; otherwise refuse and say so.
+- Enlarge: plain resize only (720p into 1080p); no upscaler model.
+- Added frames: never repeated frames; a clip short of true in-between
+  frames is refused and re-made at the rate (5ai).
 - Graphics in screen space: bench (studio layers).
 - Final viewing of any composite: the blind viewers (`viewer-frames`)
   and the measures; a score alone cannot say it looks right.
@@ -72,24 +87,13 @@ Each answer is `not-connected`, with what would do the work:
 - Anything about smoothness or feel from still frames: that needs a
   blind model viewer, and is marked so.
 
-## Briefing and checking a person's work
+## When a task is hard
 
-A `held for machine check` row is not a dead end: write the brief
-([brief the desk](../playbooks/brief-the-desk.md), [enlargement and
-repair](../playbooks/brief-enlarge-and-repair.md)), choose the tool
-([Nuke and After Effects](
-../playbooks/hand-off-to-nuke-and-after-effects.md)), check the return
-([accept returned work](../playbooks/accept-returned-work.md)), and for
-a live review write what the person carries in
-([client in the room](../playbooks/client-in-the-room.md)). The agent
-cannot do the desk work, view a phone or attend a room; say so.
-
-## Estimating people's time
-
-Put hours in the pass for every `held for machine check` row, so the
-Creative Director can decide: 5-second one-person roto 2 to 4 hours;
-planar track 20 to 30 minutes, with occlusion 2 hours or more; hero
-product placement with reflection and track 3 to 5 hours. [judgment]
+A hard row is not a dead end: decide the route above, write the fields
+of [brief the desk](../playbooks/brief-the-desk.md) as the record of
+what the result must be, and check any returned result with [accept
+returned work](../playbooks/accept-returned-work.md). The agent cannot
+view a phone or attend a room; say so.
 
 ## Licences
 

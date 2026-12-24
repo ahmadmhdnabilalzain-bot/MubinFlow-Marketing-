@@ -1,5 +1,8 @@
 # Playbook: roster review and a new sponsor's first ten days
 
+Advice only: we hold no meetings or calls with clients, and no price is set by
+hand.
+
 Verified: 2026-12-11. Prices come from the Managing Director; you
 bring the evidence and the sums.
 

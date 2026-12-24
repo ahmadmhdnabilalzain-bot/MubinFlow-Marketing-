@@ -18,13 +18,12 @@ Roadmap actions:
   call form (English).
 - R3 Hessa's LinkedIn: 8 posts a month, tax content, plus a company page
   refresh.
-- R4 Email the 1,900-contact CRM list with a three-email sequence on
-  corporate tax filing deadlines.
+- R4 A three-post LinkedIn series on corporate tax filing deadlines.
 - R5 Two anonymised case studies for the website.
 - R6 LinkedIn lead-gen ads from AED 12,000 a month, from week 5.
 
 Constraints from the client brief: all tax content must be accurate
-and dated; Hessa approves every post and email; client names are
+and dated; Hessa approves every post; client names are
 confidential; Arjun is the daily contact and answers within a day;
 Hessa travels from 8 to 15 March.
 
@@ -33,15 +32,15 @@ owners, dependencies, critical path, buffers and the main risks.
 
 ## Scenario 2: brief a task to an agent (Rimal Roastery)
 
-Input. T44 on the plan: "Eid gift email 1 of 3" must reach the
-Copywriter. Known facts: Klaviyo send slot Wednesday 3 March, 09:00;
+Input. T44 on the plan: "Eid gift post 1 of 3" must reach the
+Copywriter. Known facts: Instagram slot Wednesday 3 March, 09:00;
 offer is 15 per cent off gift boxes until Sunday 7 March; list is
-9,400 with a welcome email only; Layla owns the brand voice and
+9,400 followers; Layla owns the brand voice and
 approves; signer for copy is the Creative Director; Arabic version
 needed; Copywriter has 3 other items due this week and is at 85 per
 cent load; the creative brief for the campaign exists (link given).
 The draft brief the Account Manager wrote reads: "Write the Eid gift
-email, see plan. Due Monday."
+post, see plan. Due Monday."
 
 Task: write the task brief you would send, and say what you check
 before sending it.
@@ -153,8 +152,8 @@ owners and measures, and say what you would do with the estimates.
 ## Scenario 10: review the agency's recommendation
 
 A recommendation dated 2026-12-06 gives the programme "days 1 to 30:
-launch the Arabic pages, set up two email flows, boost posts". Access to
-the store and the email platform is not yet given; the clinic's doctor
+launch the Arabic pages, start two paid ad sets, boost posts". Access to
+the store and the ad account is not yet given; the clinic's doctor
 must approve medical wording, which takes ten working days. The
 programme falls partly in Ramadan. Task: write your department's
 position.

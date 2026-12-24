@@ -98,7 +98,7 @@ test('a file that is not on the order\'s list is refused', async () => {
   assert.match(await said(mount('video-fx-clip', { input: 'x.mp4' },
     '<p>Caption</p>')), /must be a file of this order/);
   assert.match(await said(mount('mockup-screen-clip', { recording: 'x.mp4' },
-    '<p>Caption</p>')), /must be a file of this order/);
+    '<p>Caption</p>')), /mockup-screen-clip: refused/);
 });
 
 test('a video layer is placed from a clip of the order, and only that',
@@ -120,15 +120,18 @@ test('a scene layer and an effect on a layer reach the page', async () => {
   const ground = { id: 'g', kind: 'solid', colour: '#10151c' };
   const with_ = (layer, inner = '<p>x</p>') => mount('layer-stack',
     { layers: [ground, layer] }, inner);
-  assert.equal(await said(with_({ id: 's', kind: 'scene',
+  assert.match(await said(with_({ id: 's', kind: 'scene',
     scene: 'sdf-solid', shape: 'gem', material: 'glass',
+    effect: 'gaussian-blur' })), /never drawn in code/);
+  assert.equal(await said(with_({ id: 's', kind: 'scene',
+    scene: 'env-scene', family: 'dunes',
     effect: 'gaussian-blur' })), undefined);
   assert.equal(await said(with_({ id: 's', kind: 'scene',
     scene: 'env-scene', family: 'sky', effect: 'bloom' })), undefined);
   assert.match(await said(with_({ id: 's', kind: 'scene',
-    scene: 'sdf-solid', effect: 'no-such-effect' })), /no effect/);
+    scene: 'env-scene', effect: 'no-such-effect' })), /no effect/);
   assert.match(await said(with_({ id: 's', kind: 'scene',
-    scene: 'fireworks' })), /one of the listed values|sdf-solid or env/);
+    scene: 'fireworks' })), /never drawn in code/);
 });
 
 test('a viewer with no model of the order is refused in words', async () => {

@@ -1,5 +1,8 @@
 # Budgets and roles
 
+Advice only: shoots are not a service we sell. The tiers, roles and costs
+below help to judge a client's own shoot; we quote none of them.
+
 Read when scoping effort, choosing a production tier, or when the
 client has little or no production budget. Effort figures here are
 planning judgements, not benchmarks. [judgment]
@@ -81,8 +84,10 @@ and never quote from this file.
 
 ## Agreeing the scope
 
-Write the deliverables, languages, versions, revisions (two rounds on clear,
-workable feedback), usage rights and release process
-into the scope. Anything beyond that two revision rounds, or feedback that
+Write the deliverables, languages, versions, revisions (one free round on a
+social
+piece, two on a website or logo, on clear workable feedback), usage rights and
+release process
+into the scope. Anything beyond those free rounds, or feedback that
 is unclear or changes the brief, is a new order,
 paid first; it goes through the project manager and the account manager.

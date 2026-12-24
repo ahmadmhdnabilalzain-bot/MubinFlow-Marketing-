@@ -1,5 +1,7 @@
 # Production coordination: shoots, call sheets and wrap
 
+Advice only: not a service we sell (no shoots until talent signs up).
+
 Verified: 2026-12-13
 
 ## Trigger

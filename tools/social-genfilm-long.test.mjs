@@ -66,7 +66,7 @@ test('a film inside the cap is made, its estimate on the record', () => {
   assert.equal(got.fits.spend, 3);
   assert.equal(got.scriptFits.error, undefined);
   assert.equal(got.scriptFits.long.class, 'standard');
-  assert.equal(got.scriptFits.long.usd, 2.25);
+  assert.equal(got.scriptFits.long.usd, 4.5);
   assert.equal(got.scriptFits.long.waves, 7);
 });
 test('a spoken beat keeps one line, on its first shot, and the voice '
@@ -78,7 +78,7 @@ test('a spoken beat keeps one line, on its first shot, and the voice '
   assert.equal(x.total, 45);
   assert.match(x.twoLines.join(' '), /one spoken line/);
   assert.equal(x.speech, 1);
-  assert.ok(x.estimate > 2.25, 'speech and picture add to 45 s of shots');
+  assert.ok(x.estimate > 4.5, 'speech and picture add to 45 s of shots');
 });
 test('a real order reaches the long film: the film record carries its '
   + 'class, cut and waves, and a 61 s ask goes back to the writer', () => {

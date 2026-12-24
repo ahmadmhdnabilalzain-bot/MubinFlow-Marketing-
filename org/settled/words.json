@@ -9,8 +9,8 @@
       "id": "headline-first-screen",
       "question": "How many words is a website first-screen headline?",
       "answer": [
-        "Open. Two owner decisions meet: 4jh (2 to 4 words)",
-        "and 4zc (his approved headline has 9 words)."
+        "2 to 4 words is the aim; approved words stand as they are, and no",
+        "word count alone refuses a headline (4zc)."
       ],
       "condition": [
         "A signed or client-approved headline stands word for",
@@ -1152,8 +1152,8 @@
     {
       "id": "arabic-when-social",
       "question": "When is a social piece also made in Arabic?",
-      "answer": "Only when the client's brief asks for it (4yz).",
-      "condition": "Websites are always English and Arabic (4rs).",
+      "answer": "When the client chose Arabic for the order (5bf).",
+      "condition": "Websites follow the same answer.",
       "authority": [
         "LEDGER 4yz (owner, 2026-12-22), newer than 4bm",
         "(2026-12-07)"
@@ -1200,9 +1200,9 @@
       "id": "arabic-in-ads",
       "question": "Must an ad carry both English and Arabic?",
       "answer": [
-        "Open. The ad gate requires both; 4yz makes social",
-        "pieces English unless the brief asks and does not",
-        "name ads."
+        "It carries the languages the client chose (5bf). The",
+        "question tells him the law asks for Arabic in adverts to",
+        "consumers."
       ],
       "condition": "Paid ads.",
       "authority": "LEDGER 4yz (owner, 2026-12-22)",
@@ -1358,8 +1358,7 @@
         "English?"
       ],
       "answer": [
-        "Yes inside a website order (4rk); not in social or",
-        "other copy."
+        "Yes, when the client chooses it (4rk, 5bf)."
       ],
       "condition": [
         "Quality cannot be Arabic-gated; say it is not",

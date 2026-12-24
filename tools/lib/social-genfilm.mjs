@@ -104,7 +104,7 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
     planned: film.shots[Number(s.id.slice(1)) - 1] });
   if (t.faults.length) throw new Error(t.faults.join('; '));
   const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
-    ...call, ...(s.spoken ? { audio: voice.bytes } : {}) });
+    size: film.size, ...call, ...(s.spoken ? { audio: voice.bytes } : {}) });
   return { ...got, trace: { shot: t.shot, prompt: t.prompt } };
 }
 

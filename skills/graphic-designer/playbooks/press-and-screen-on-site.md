@@ -53,9 +53,9 @@ numbers, and judges the photographs and notes they bring back with
 1. Right job: file name, version and language match the proof.
 2. Colour: the brand colour against the proof and the swatch; a
    difference the eye sees in the booth is a stop; ask for the numbers
-   the printer measures (Delta E; a common working limit is 3 to 5 for
-   brand colours [judgment]); never nudge the file blind
-   (`prepare-print-files.md`).
+   the printer measures (Delta E 2000; 3 or under for brand colours
+   unless another tolerance is agreed in writing [judgment]); never nudge the
+   file blind (`prepare-print-files.md`).
 3. Registration: no coloured fringe on small Arabic or Latin text; read
    the smallest line with the loupe.
 4. Arabic: dots, joins, order and numerals read back from a photograph of the

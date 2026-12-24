@@ -19,12 +19,15 @@ build-on effects is in
 Toon looks on 3D bodies are in
 [character-looks-toon-npr.md](character-looks-toon-npr.md).
 
+The character's drawing is generated or supplied art (`LEDGER.md` 5bd):
+script keys, shows and moves it, and never draws the character.
+
 ## Choosing
 
 - One expressive moment: fits frame by frame; does not fit cut-out, because
   the drawing is the performance.
 - A mascot that speaks in many shots: fits cut-out; does not fit frame by
-  frame, because 12 drawings a second sinks the schedule.
+  frame, because 30 drawings a second sinks the schedule.
 - A turning 3D body that must look inked: fits Line Art on 3D; does not fit
   cut-out, because it cannot turn.
 - A moving camera over a drawn character: fits 2D in a 3D set; does not fit
@@ -36,8 +39,8 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 ## Methods at a glance
 
 - **Frame by frame.** Decision rule: pick it for one expressive moment.
-  Starting point: on twos. Depart when: the character returns in many shots.
-  Trap: 12 drawings a second sinks a daily schedule.
+  Starting point: 30 new frames a second, no twos (5ai). Depart when: the
+  character returns in many shots. Trap: the drawing cost per shot.
 - **Cut-out.** Decision rule: pick it for a speaking mascot. Starting point:
   parts parented to bones [S753]. Depart when: a turn in 3D is needed. Trap:
   pivots away from the joints.
@@ -61,7 +64,7 @@ Decision rule: pick by how much the character will be reused.
 | Lines that must be hand-drawn on top | Draw on the Line Art result | Rare |
 
 Depart from frame by frame when the character appears in more than a
-handful of shots: 12 drawings per second of film for every shot is
+handful of shots: 30 drawings per second of film for every shot is
 the cost that sinks a daily-post schedule [judgment].
 
 ## The ways a Grease Pencil object animates
@@ -93,8 +96,7 @@ it. Keep the sheet open beside each shot and compare before render.
 2. One material per colour role; a look change then edits one
    material, not a hundred strokes.
 3. Draw at one scale on a fixed camera, then place in the set.
-4. Hold poses on twos (12 drawings per second) and on threes for
-   slow action; render the same way (see the "twos" note in
+4. 30 to 60 new frames a second; no twos or threes (5ai, see
    [character-looks-toon-npr.md](character-looks-toon-npr.md)).
 5. Run on 5.3.1 [S755]: a Grease Pencil object can be parented to a
    bone (`parent_type = 'BONE'`, `parent_bone = name`); layers are made
@@ -151,10 +153,10 @@ repeats its occlusion work per modifier [S724]. Time three frames.
 
 - Render with a transparent background (PNG with alpha), then
   place over a plate or generated background:
-  `ffmpeg -i bg.mp4 -framerate 12 -i char/%05d.png
-  -filter_complex "[1:v]fps=24[c];[0:v][c]overlay=shortest=1" out.mp4`
-  (run here: 12 transparent frames over a 24-frame clip gave 24
-  frames).
+  `ffmpeg -i bg.mp4 -framerate 30 -i char/%05d.png
+  -filter_complex "[1:v]fps=30[c];[0:v][c]overlay=shortest=1" out.mp4`
+  (the 12-in, 24-out form was run here; the 30 fps form is
+  our judgement).
 - Paper grain and a slight edge wobble give hand-made feel:
   `noise=alls=4:allf=t` on the final, at low strength.
 - Join and caption: see

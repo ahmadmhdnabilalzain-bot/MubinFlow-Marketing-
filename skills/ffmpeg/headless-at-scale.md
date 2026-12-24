@@ -158,7 +158,7 @@ same 6 s 720p source (libx264, medium, CRF 23):
 - Memory: read `maxrss` from `-benchmark` on one job (command-
   anatomy.md) and multiply by the parallel count.
 
-Trap: a script that starts every job at once. Ten 4K jobs on four
+Trap: a script that starts every job at once. Ten large jobs on four
 cores run no faster than four and may run out of memory.
 
 ## Choosing

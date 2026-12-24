@@ -22,7 +22,7 @@ film is, who it is for and why to press, at about 120 pixels wide.
    mid-blink, a half-formed face, lettering) and any still that is
    blurred by motion.
 3. Choose the still with a clear subject, one focal point, eyes or the
-   product's hero side, space for at most four words, and colour that
+   product's hero side, space for the cover words, and colour that
    stands out in a grid of its client's other covers.
 4. A cover may be a frame that is not in the film: a still made for the
    purpose, passed through the generation plan and the quality reviewer
@@ -33,8 +33,9 @@ film is, who it is for and why to press, at about 120 pixels wide.
 
 ## Words on a cover
 
-- Four words or fewer, Arabic or English, in the safe area of both the
-  full frame and the grid crop; real type, not generated.
+- At most seven words (four or fewer is the aim [judgment]), in the
+  order's language (5bf), in the safe area of both the full frame and the
+  grid crop; real type, not generated.
 - The cover words are not the hook's words repeated. Give a second reason.
 - A claim on a cover is a claim: it goes through the same check as the
   film's. A regulated client's cover carries no outcome claim.
@@ -59,13 +60,13 @@ film is, who it is for and why to press, at about 120 pixels wide.
 1. Does it read at 120 pixels wide? If not, the subject is too small.
 2. Is it the film's best frame or its first? Try the turn's frame.
 3. Does it differ from the client's other covers in colour and subject?
-4. Is the promise on it the film's promise? Change the four words last.
+4. Is the promise on it the film's promise? Change the words last.
 
 ## Traps
 
 - A cover frame that is the first frame of the film: a title card or
   black.
-- Four words on a cover that the grid crop cuts to two.
+- Cover words that the grid crop cuts in half.
 - A different face on the cover from the one in the film (a generated
   cover of a generated person): the viewer notices.
 - A cover that promises a shot the film does not contain.

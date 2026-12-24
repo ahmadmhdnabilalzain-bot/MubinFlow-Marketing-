@@ -17,8 +17,8 @@
   collection).
 - URLs tested: /collections/gift-boxes, 3 product pages, cart,
   checkout, and the Arabic versions.
-- Not tested: live card payment; one refunded order is planned after a
-  person releases the theme.
+- Not tested: live card payment; one refunded order is planned after the
+  client releases the theme.
 
 ## Result
 - Pass with accepted defects.
@@ -27,17 +27,17 @@
 ## Devices and browsers
 | Device | Browser | Width (px) | Result | Evidence |
 |--------|---------|------------|--------|----------|
-| iPhone 15 | Safari | 375 | pass | shots/iphone-375.png |
-| Android mid-range | Chrome | 360 | pass | shots/android-360.png |
-| iPad | Safari | 768 | pass | shots/ipad-768.png |
-| Desktop | Chrome | 1280 | pass | shots/desk-chrome.png |
-| Desktop | Safari | 1280 | pass | shots/desk-safari.png |
+| iPhone profile, emulated | WebKit | 390 | pass | shots/iphone-390.png |
+| Android profile, emulated | Chrome | 320 | pass | shots/android-320.png |
+| iPad profile, emulated | WebKit | 768 | pass | shots/ipad-768.png |
+| Desktop | Chrome | 1440 | pass | shots/desk-chrome.png |
+| Desktop, emulated | WebKit | 1920 | pass | shots/desk-webkit.png |
 
 ## Links and buttons
 - Crawl summary: 214 links checked, 0 broken.
-- Manual checks: the footer tel link opens the dialler on iPhone and
-  Android: pass; the WhatsApp link opens with the pre-filled text on
-  both: pass.
+- Link targets: the footer tel link and the WhatsApp link with its
+  pre-filled text are correct: pass. Opening them on a real phone:
+  UNVERIFIED (none is held).
 
 ## Forms
 | Case | Result | Record seen | Seconds |

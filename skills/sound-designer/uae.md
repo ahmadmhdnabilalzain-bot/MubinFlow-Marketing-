@@ -15,7 +15,8 @@ source and note the date read before acting.
   lines for the time they take.
 - The register is decided in the `arabic-brand-sheet`. Where it is
   silent, use formal Arabic (MSA); a dialect only when the client
-  asked for it (4rh).
+  asked for it (4rh). No generated voice speaks Emirati dialect in an
+  advert; a client may supply their own Emirati speaker.
   ([registers](frameworks/gulf-and-standard-arabic.md))
 - An accent chosen for one emirate is tested for the audience of the
   next: run the voice test (read-back and automated rating) for the

@@ -21,9 +21,9 @@ the escalation steps from "Escalating".
 
 ## Table
 
-- Owner-run small business: present live, short, one option and a
-  recommendation; follow up by phone with the client owner the same day; does
-  not fit a long deck.
+- Owner-run small business: a short written note in the app, one option
+  and a recommendation; follow up in writing the same day; does not fit a
+  long deck.
 - Family group or group company: present to the head first, then the
   team; allow time for the decision to move (see
   [group clients](../g8/group-clients.md)); does not fit a same-day
@@ -46,8 +46,8 @@ the escalation steps from "Escalating".
 
 Starting point: the Account Manager first, the Managing Director when
 money, a regulator, public harm or a request to remove a person is in
-play. When to depart: the client's senior calls the agency's senior
-first; take the call, then recap in writing. Trap: escalating to the
+play. When to depart: the client's senior writes to the agency's senior
+first; answer in writing. Trap: escalating to the
 client's senior before the client's own contact knows.
 
 ## Choosing between the choices

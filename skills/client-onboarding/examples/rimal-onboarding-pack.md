@@ -24,7 +24,7 @@
 - Access list link: `docs.example/rimal-access`; each item has its
   reason.
 - Contacts: decisions `account-manager`; set-up `client-onboarding`;
-  escalation `account-manager`.
+  none beyond those two.
 - We never ask for passwords, card numbers or customer data before its
   purpose is recorded.
 
@@ -50,7 +50,7 @@ before 14 December 2026.
    record.
 3. 5 min: budgets (AED 35,000 media), approver (Layla), turnaround two
    working days. Ends with budgets, caps and approver on the screen.
-4. 20 min: link Shopify, Meta, Klaviyo and GA4, each on its own page.
+4. 20 min: link Shopify, Meta and GA4, each on its own page.
    Ends with each linked, or blocked with a reason.
 5. 10 min: confirm each row of the access checklist. Ends with each
    row granted, dated or blocked.
@@ -67,22 +67,19 @@ before 14 December 2026.
 ## Part C. Project setup
 - Workspace `rimal-roastery`; agents' folders `00-terms-and-scope` to
   `08-approvals`, lowercase kebab-case names, dated files.
-- Dashboard requests: overview, Meta, email, and revenue and returns by
+- Dashboard requests: overview, Meta, and revenue and returns by
   payment method; owner `marketing-analyst`; due 2026-12-23.
-- Channels: the client's inbox for decisions and updates; WhatsApp
-  for quick notes only if Layla opts in (business messages outside
-  the 24-hour window use approved templates [S44]).
+- Channels: the client's inbox for decisions and updates, with the
+  sign-up email. We send no WhatsApp messages.
 - Approvals: Layla, founder, approves creative; Omar, operations,
-  approves offers and stock;
-  silence for two working days triggers an inbox reminder and a note
-  to the account manager, never approval.
+  approves offers and stock. Social pieces are approved by 48 h silence
+  (reminder at 24); everything else waits, with a reminder every 24 h.
 
 ## Part D. Agreed response times
 | Direction | Channel | Urgency | Response time | Cover hours |
-| Agency to client | WhatsApp | normal | 4 hours | Sun to Thu 09:00 to 18:00 |
-| Agency to client | email | normal | 4 hours | Sun to Thu 09:00 to 18:00 |
-| Agency to client | any | urgent | 1 hour | Sun to Thu 09:00 to 18:00 |
-| Client to agency | any | normal | 2 working days | Sun to Thu 09:00 to 18:00 |
+| Agency to client | inbox | normal | 4 hours | Sun to Thu 09:00 to 18:00 |
+| Agency to client | inbox | urgent | 1 hour | Sun to Thu 09:00 to 18:00 |
+| Client to agency | inbox | normal | 2 working days | Sun-Thu 09:00 to 18:00 |
 - Client working hours: Sunday to Thursday, 09:00 to 18:00; Friday
   09:00 to 12:00.
 
@@ -90,7 +87,6 @@ before 14 December 2026.
 | Milestone | Owner | Depends on | Date |
 | Terms accepted | Layla, founder | Brief confirmed | 2026-12-09 |
 | Access items on screen | `client-onboarding` | Terms accepted | 2026-12-09 |
-| Klaviyo access | Omar, operations | Request | 2026-12-18 |
 | Shopify collaborator approved | Omar, operations | Code | 2026-12-18 |
 | Set-up screen done (fixed) | Layla, founder | Read-first pack | 2026-12-16 |
 | Baseline and tracking check | `client-onboarding` | GA4 access | 2026-12-21 |
@@ -101,17 +97,16 @@ before 14 December 2026.
 | Days | Output | Owner |
 | 1 to 3 | Terms accepted; access items on the screen | `account-manager` |
 | 4 to 7 | Set-up done; baseline; tracking check | `client-onboarding` |
-| 8 to 10 | Welcome flow fixed; Arabic checkout text | `crm-email-specialist` |
-| 11 to 14 | First value: baseline dashboard, flow live | `marketing-analyst` |
+| 8 to 10 | Arabic checkout text fixed | `web-developer` |
+| 11 to 14 | First value: baseline dashboard live | `marketing-analyst` |
 
 ## Open items
 | Item | Owner | Due |
-| Klaviyo access for the flows | Omar, operations | 2026-12-18 |
 | Shopify collaborator request approved | Omar, operations | 2026-12-18 |
 | Arabic page review before Ramadan | Layla, founder | 2027-01-15 |
 
 ## Hand-off
 | To | What they do next | By |
-| `account-manager` | Answer the client's questions; chase | 2026-12-16 |
+| `account-manager` | Answer the client's questions; remind | 2026-12-16 |
 | `project-manager` | Build the plan from Part E | 2026-12-18 |
 | `operations-manager` | Confirm hours for Parts C to F | 2026-12-14 |

@@ -116,7 +116,9 @@ so its currency is unknown [S105].
   advertiser must be identified in the ad [S105].
 - Ads may not state or imply knowledge of personal data, and may not
   collect sensitive data such as health or financial status [S105].
-- The app is 13+; ads aimed at under-13s are rejected [S105].
+- The app is 13+; ads aimed at under-13s are rejected [S105]. In the
+  UAE a social account needs age 15 (Resolution 106): target 18+
+  where the category needs it, never under 15 [judgment].
 
 UAE-specific entries found [S105]
 - Alcohol: Snap does not permit targeting alcohol ads to the UAE.

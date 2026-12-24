@@ -46,8 +46,8 @@ specific to conversion craft.
   free-text fields [S51].
 - Fonts: choose an Arabic typeface that renders well at small sizes
   on Android; check line height and diacritics on the real devices.
-- Copy: Modern Standard Arabic suits UAE readers; Khaleeji touches suit
-  social proof and chat. Do not translate calls to action word for
+- Copy: formal Modern Standard Arabic; a dialect only when the client
+  asks for one. Do not translate calls to action word for
   word; write them in Arabic, not translated, with the copywriter.
 
 ## Phone-first browsing

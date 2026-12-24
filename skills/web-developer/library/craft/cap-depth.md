@@ -6,6 +6,11 @@ When you need X, read from the line of Y. Start code: seed
 `templates/cap-depth-starter/` with `site_workspace` (act `seed`).
 It holds both scenes below, a phone path and a reduced-motion path.
 
+The plates of a depth scene are generated pictures or the client's
+own, one file a plate in `public/art/`, with `full.webp` and
+`normal.webp`. The seed reply names each one still needed and the
+build stops until all are there.
+
 ## Choose the technique
 
 - Layers that only slide and scale: CSS perspective is enough, and
@@ -17,7 +22,7 @@ It holds both scenes below, a phone path and a reduced-motion path.
 - Tier-1 sites do this with rendered plates or depth maps, not
   vector art: Lusion ships a depth map per project tile and a single
   fixed canvas [S39216], and its first frame is lit objects at several
-  depths [S39500]. Plan on made imagery, never drawn shapes.
+  depths [S39500]. Plan on made imagery.
 
 ## 1. Make the plates (do this before any code)
 
@@ -44,7 +49,7 @@ all from the same camera so they line up when stacked.
   writes the camera-space normal (colour = n * 0.5 + 0.5), Standard
   view transform. Keep bump on ripples to a tenth of the dune
   normal, or the sand turns to noise.
-- Real surface, not drawn shapes: sun discs, arches, waves and
+- A real surface in the picture: sun discs, arches, waves and
   blobs are placeholder art and fail review.
 
 ## 2. Camera through Z (`stage.js` in the starter)
@@ -113,7 +118,7 @@ Headline 9vw and up, body 16px.
 
 ## Pitfalls hit
 
-- Plates drawn in a vector tool read as placeholder: render them.
+- Plates drawn in a vector tool read as placeholder: use pictures.
 - Bands that do not overlap show bright gaps: add a deep floor.
 - A cut-out plate without depth writes is invisible to the focus
   blur, which then treats it as empty sky.
@@ -126,8 +131,6 @@ Headline 9vw and up, body 16px.
 
 Reference: a lit-object first frame at several depths with a moving
 camera [S39500][S39216]. What this reaches: real parallax, a focal
-plane that moves, and light that follows the pointer, all from real
-renders. What it does not reach: modelled products or props, material
-variety, scene changes. The terrain here is smooth and procedural,
-with plasticky rock; for a client, build the plates around the
-client's own subject.
+plane that moves, and light that follows the pointer, all from
+picture files. What it does not reach: material variety and scene
+changes. For a client, the plates show the client's own subject.

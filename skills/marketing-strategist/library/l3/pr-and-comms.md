@@ -1,5 +1,7 @@
 # Public relations and corporate communications
 
+Advice only: not a service we sell.
+
 Use when a client wants news coverage, a statement, a launch story or
 a spokesperson plan. Not for paid creator work (read
 [creator programme](../../frameworks/creator-programme.md)) or crises

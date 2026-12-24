@@ -41,8 +41,9 @@ the client's service hours.
 
 ## Steps
 
-1. Triage in under 5 minutes of reading: type (question, price,
-   booking, complaint, spam), language, urgency.
+1. Triage at once: type (question, price, booking, complaint, spam),
+   language, urgency. The ads management service answers within 15
+   minutes, any hour, from the reply sheet.
 2. Machine may send a first reply for types the matrix allows: a
    greeting, hours, a form or booking link, "a person will reply by
    [time]". It does not quote prices unless the price is public and
@@ -66,7 +67,7 @@ the client's service hours.
 - Medical question: no advice; offer a consultation; record for the
   doctor.
 - Price haggling: offer the published price and the next step; no
-  discounts without the owner.
+  discount that the client's reply sheet does not give.
 - A message outside the 24-hour window: use an approved template or
   move to phone.
 

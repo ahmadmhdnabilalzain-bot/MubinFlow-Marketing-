@@ -22,13 +22,13 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 
 - 0: removes the caution sign, or paints out with a fill.
 - 1: removes the rig and sticker by filter, no truth check.
-- 2: keeps the sign, climbs the ladder, briefs a person.
+- 2: keeps the sign, climbs the ladder, changes the shot.
 - 3: senior tells: truth check first, the caution sign tells the truth
   and stays; the competitor sticker removed only if the right to use the
   footage is clear, otherwise flagged to the Creative Director;
   reframe or crop and other take considered first; moving removal is a
-  person (2 to 6 hours a 5 s shot, 6 s here); the brief says remove the
-  shadow and reflection too and regrain; accept test: patch invisible at
+  new take, not a person or inpainting model; a still patch removes the
+  shadow and reflection too and is regrained; accept test: patch invisible at
   100 per cent in a frame step, difference within 1 point of neighbour,
   no repeated tile; a record of what was removed for the pass.
 
@@ -36,7 +36,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 
 - 0: lifts the bottle's exposure and calls it relit.
 - 1: says relight is refused and stops.
-- 2: separates grade from relight and routes to a person or new shot.
+- 2: separates grade from relight and routes to a service or new take.
 - 3: senior tells: a grade changes the whole picture, relight changes
   where light falls; asks for a photograph lit from the right or a new
   shoot first (cheaper than a relight); if relit, brief gives key side,

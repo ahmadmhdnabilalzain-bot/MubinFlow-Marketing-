@@ -33,7 +33,8 @@ competing service [S66][S67]. Do not put LottieFiles files into the
 studio's library or a client piece; draw the animation, or take one
 whose licence is recorded in the brief. Remotion's `@remotion/lottie`
 sits under Remotion's company licence ([tool-remotion.md]
-(tool-remotion.md)). Rive files have their own terms: not read.
+(tool-remotion.md)). Rive files have their own terms: use one only when
+its licence is recorded in the brief [judgment].
 
 ## Putting a library in a HyperFrames page
 

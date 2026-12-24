@@ -39,8 +39,8 @@ Lines are examples to test against, not a vocabulary to copy; each is
 | Button, form label | MSA | One plain word |
 | Social caption | MSA | A word or two, if listed |
 | Reel on-screen text | MSA | Short, if listed |
-| WhatsApp, replies | MSA | A warm greeting, if listed |
-| Email subject, push | MSA | Rarely; test length |
+| Comment and DM replies | MSA | A warm greeting, if listed |
+| Push line | MSA | Rarely; test length |
 | Paid ad headline | MSA | Only with an approved persona |
 | Voice-over | MSA | Only after the voice step |
 | Government or formal | MSA | Never |
@@ -68,9 +68,6 @@ Reply (a customer asks "where is my order?"):
 - MSA: طلبك في الطريق وسيصلك اليوم.
 - On an ask, and if the sheet lists both: هلا، طلبك في الطريق وبيوصلك
   اليوم. هلا is a Gulf greeting; بـ before the verb is the Gulf future.
-
-Welcome email subject (English "Your first bag is on us"):
-- MSA: أول كيس علينا.
 
 Ad headline for a clinic (Sahaab): MSA, a feminine line for a women's
 programme; no dialect, because the claim line is read by the regulator

@@ -102,8 +102,8 @@ bridge per scenario. At most three objectives.
 - First five tests table: Test | Hypothesis | Metric | Stop date.
 
 ## Reporting rhythm
-- Weekly check day, fortnightly client update, day-45 and day-90
-  review dates, and who decides what.
+- Weekly check day (internal), the client report once per period
+  (ads: monthly), day-45 and day-90 review dates, who decides what.
 
 ## Open items
 | Item | Owner | Due |
@@ -116,8 +116,9 @@ dependencies. One row each, each with a date.
 budget and KPI sections for the optimisation plan.
 `marketing-analyst`: KPI tree to events, `measurement-plan` v2.
 `project-manager`: roadmap and plan. `social-media-manager`: calendar.
-`seo-specialist`, `ppc-specialist`, `cro-specialist` and
-`crm-email-specialist`: channel sections for their own plans.
+`seo-specialist`, `ppc-specialist` and `cro-specialist`: channel
+sections for their own plans. `crm-email-specialist`: advice only;
+email and WhatsApp are the client's own.
 `community-manager`: voice and boundaries for replies.
 `arabic-editor`: writes the Arabic brand sheet from the signed strategy.
 ```

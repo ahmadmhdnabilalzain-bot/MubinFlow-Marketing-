@@ -51,7 +51,8 @@ use them. General facts live in the shared packs: see
   young [judgment].
 - WhatsApp is the default enquiry channel for clinics and home
   services; treat it as a funnel stage with response-time KPIs and a
-  consent-based sender.
+  consent-based sender. The chats are the client's own: we answer no
+  WhatsApp and sell no WhatsApp or email campaigns.
 
 ## Calendar
 
@@ -65,8 +66,8 @@ full overlay. Key facts for 2027:
   Festival) are in the same pack's fixed calendar file.
 - Federal government works Monday to Friday with a short Friday [S26];
   private firms vary. B2B outreach: Monday to Thursday. [judgment]
-- White Friday timing: no authoritative dated source was found
-  [unverified]; check the retailers' own announcements each year.
+- Autumn sales: use each retailer's own event name and dates; no
+  authoritative dated source was found [unverified].
 - Summer: many residents travel; local services demand shifts; confirm
   with the client's 24-month data.
 
@@ -102,7 +103,8 @@ pack. What they change for strategy:
   Advertiser Permit from the NMA (formerly UAE Media Council); see the
   advertiser and creator permits file. Budget the lead time before any
   creator plan: 3 working days to decide, 15 working days with no
-  decision counts as rejected (NMA guide, read 11 Dec 2026).
+  decision counts as rejected (NMA guide, read 11 Dec 2026). Plan 21
+  working days from complete documents [judgment].
 - Consent decides which contacts a CRM or WhatsApp plan may use: size
   the owned-audience plan on contacts with consent on record, not on
   list size (Rimal: 6,100 of 9,400 addresses have consent).

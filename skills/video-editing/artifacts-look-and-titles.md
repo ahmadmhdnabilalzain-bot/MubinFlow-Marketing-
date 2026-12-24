@@ -65,7 +65,7 @@ or group: exposure, white balance, secondary; the `look` block once
 `reference frames` (frame ids); `do not touch`.
 
 ```
-Grade notes  Daleel Home Care  spot 16:9, 25 fps
+Grade notes  Daleel Home Care  spot 16:9, 24 fps
 space in: BT.709 primaries and transfer, limited range (phone files,
   tagged); working: same; out: BT.709, limited range, 4:2:0 H.264
 shots 01-04 (interior, hero frame F-01-0120):
@@ -106,8 +106,8 @@ control points (motion-numbers.md); `safe zone` result.
 
 ```
 Title sheet  Rimal Roastery  canvas 1080 x 1920, 24 fps
-arabic size ratio and line heights: from the brand's guidelines (here
-  Arabic about 6 per cent larger; line height Latin 1.4, Arabic 1.7)
+arabic size and line heights: the measured match of the pair (here
+  line height Latin 1.4, Arabic 1.7)
 safe zone: the destination's margins from platform-specs (here the
   vertical-ad margins of 14 per cent top, 35 bottom, 6 sides, which on
   this canvas leave x 65-1015, y 269-1248); numerals Western

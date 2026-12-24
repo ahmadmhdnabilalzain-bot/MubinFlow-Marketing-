@@ -73,19 +73,21 @@ travel and music-video promo craft for property and place films.
 
 ## What the app must make to match this account
 
-- Cinematic city and travel montage, 10 to 60 s, teal-and-orange, 9 to
+- Cinematic city and travel montage (our reels run 30 to 45 s, 60 s at
+  most), teal-and-orange, 9 to
   14 cuts a 10 s, speed ramps, whip, light leaks, fisheye: film-editor and
   colourist on supplied footage. Can today for the edit and grade of
-  real footage. Generated: generation-specialist on Seedance 2.5 text-to-
-  video with a shot list; Close for 4 to 8 s shots of generic city, Gap
-  for a named real place (Souq Waqif, Doha skyline) being true.
+  real footage. Generated: generation-specialist on Muse Video 2 or
+  Happy Wan with a shot list; Close for 4 to 8 s shots of generic city,
+  Gap for a named real place (Souq Waqif, Doha skyline) being true.
 - Hyperlapse, tilt-shift, viewfinder overlay, scanlines, thermal
   inversion: compositor and Blender; some are code effects. Close.
 - Split-screen, centre 16:9 frame in a 9:16 canvas, collage: motion-design
   and film-editor. Can today.
 - Poetic English voice-over, calm, deep: ElevenLabs. Can today.
 - Cinematic build score, trap beat with cuts on the snare: ElevenLabs
-  music, sound-designer. Close.
+  music, sound-designer. Close. No client piece carries it until the
+  ElevenLabs Scale plan is in place.
 - Moroccan Darija rap vocal: generated Darija speech and singing is
   unreliable (voice packs); Gap. A real artist's track is not ours.
 - Drift cars, motocross, stage performers, a Hot Wheels event: real
@@ -97,7 +99,8 @@ travel and music-video promo craft for property and place films.
 
 - Non-speaking locals from behind, hands, silhouettes, camel riders,
   a traveller: Close, as short shots; hold clothing and gait across
-  3 to 8 s.
+  3 to 8 s. A generated person in national dress is never presented as
+  Emirati.
 - Rappers and artists: real, named people with their own songs and
   lip-sync; not generated (likeness, rights, voice). Gap.
 - Narrator: an AI voice, not on camera. Can today.

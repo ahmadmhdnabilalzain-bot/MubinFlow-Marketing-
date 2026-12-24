@@ -7,8 +7,8 @@ waves. Pairs with [GSAP core](gsap-core.md) (the pin-and-scrub method),
 
 Decision rule: build the stacked page first (it is the end state and
 the fallback), then enhance for wide screens without reduced motion.
-Use the open twin by default (LEDGER 4dx); the GSAP version is for a
-client site that holds it. Every snippet below was run.
+Build only the open twin (LEDGER 4dx); the GSAP version is for reading a
+reference and is never copied into a build. Every snippet below was run.
 
 Default: stacked panels in CSS; a row, a pin and snap only at 900 px
 and wider with motion allowed; reveal batches of four at 0.1 s.
@@ -72,8 +72,12 @@ stacked: page height 3,600 px (reduce at 1280 by 720) and 4,000 px
 (390 by 800, one screen each plus the next section), with no
 horizontal overflow (scroll width 390). Frame rate 60.
 
-The snap trap, measured: by default ScrollTrigger snap projects where
-a fast flick would end (inertia), so one 500 px wheel step jumped the
+We add no script that moves the visitor's scroll, so no GSAP snap; where
+panels must settle, CSS scroll-snap with `proximity`
+([smooth scroll](smooth-scroll.md)).
+
+The snap trap in a reference, measured: by default ScrollTrigger snap projects
+where a fast flick would end (inertia), so one 500 px wheel step jumped the
 scroll from 500 to 3,209 px, past two panels. With `inertia: false`
 it snapped to the nearest panel after scrolling rested (1,280 px, one
 panel). The `inertia` and `directional` options are read from

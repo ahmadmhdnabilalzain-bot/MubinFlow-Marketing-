@@ -63,7 +63,8 @@ ask below by that rule:
 - **Longer payment terms**: cost of money. Payment in full in advance
   stays final (4qs), so decline.
 - **A third round**: the cost of a round on the sheet. Two rounds are
-  included (4qr); a third is a new order.
+  included for website or logo, one on a social piece; there is no
+  further round (4rk).
 - **Free new orders** ("small tweaks"): each is a discount of its own
   sheet; log it as an order.
 - **Price lock for a year**: a lock on a sheet whose rates may rise

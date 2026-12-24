@@ -59,8 +59,8 @@ it is not shown as a room's own.
 One note to the Director: the table, a recommendation (a price-free V1
 and V2 now, the price end ready as a swap), the missing licence number and the
 view question. Nothing goes to either stakeholder from the editor. Every
-Arabic line is `automated check`, then the `arabic-editor` and the
-`gulf-reader` routes. The client's authorised user releases.
+Arabic line is `automated check`, then the `arabic-editor` and the Arabic
+gate (4me). The client's authorised user releases.
 
 ## Choosing: why two versions
 

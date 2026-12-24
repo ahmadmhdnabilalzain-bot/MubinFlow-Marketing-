@@ -27,8 +27,8 @@ is the layout system the designer hands over.
    it reads with no horizontal scroll.
 2. Widen the frame until a line runs past about 75 characters in
    Latin or the layout looks stretched; that width is a breakpoint
-   [judgment]. Arabic lines read at about 60 to 70 characters
-   [judgment].
+   [judgment]. Arabic lines read at 40 to 70 characters,
+   never above 75 (40 to 60 on a narrow phone) [judgment].
 3. Default set when no content rule fires: 360, 768, 1024, 1440 px
    (`dev-handoff.md`). Say which are designed and which are derived.
 4. Never design for a device model. Name the band, not the phone.

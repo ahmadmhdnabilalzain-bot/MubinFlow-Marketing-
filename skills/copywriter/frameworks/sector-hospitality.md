@@ -70,8 +70,10 @@ iftar and suhoor buyers are largely resident and local.
 - **Which leads:** Arabic leads for Ramadan, Eid and Gulf staycation
   campaigns; English leads for international travel and OTA-adjacent
   copy. Write both as full pieces.
-- **Register:** welcoming MSA with Gulf warmth for social; plain MSA
-  for terms and rules ([Arabic craft](arabic-craft.md)).
+- **Register:** welcoming formal MSA for social, plain MSA for terms
+  and rules; a dialect only when the client asks. Social pieces are
+  English alone unless the brief asks for Arabic ([Arabic
+  craft](arabic-craft.md)).
 - **Ramadan wording:** greet from the announcement; phrase iftar and
   suhoor with the term the market uses, for example إفطار رمضاني
   (Ramadan iftar) and سحور (suhoor) [unverified]. No daytime food

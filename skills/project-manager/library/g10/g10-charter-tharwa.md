@@ -11,13 +11,13 @@ Sharjah. Built with [project charter](project-charter.md).
 2. Outcome: 60 qualified enquiries a month by 2027-06-30, read from the
    same sheet by the benefit owner.
 3. Output: a bilingual service page set (6 pages), a monthly article,
-   one webinar, tracking of calls and forms.
+   one landing page, tracking of calls and forms.
 4. Not in scope: tax advice content written by the agency without the
    firm's partner sign-off; paid media; the firm's mailbox.
-5. Money: fee per signed quote; webinar platform cost passed at cost;
+5. Money: fee paid in full up front, at intake; no quote to accept;
    reserve 10 per cent held by the project manager.
-6. Time: fixed date: webinar on the first Thursday after a filing
-   deadline the firm names; otherwise none.
+6. Time: fixed date: the page goes live on the first Thursday after a
+   filing deadline the firm names; otherwise none.
 7. Decider: the managing partner; approvers: the senior tax manager
    (content) and the office manager (forms); delegate for August: the
    senior tax manager, in writing.
@@ -30,13 +30,13 @@ Sharjah. Built with [project charter](project-charter.md).
     the first working day of each month.
 
 Go or no-go: outcome number real (sheet), date holds (no fixed date
-before the first webinar slot), money covers fee, cost and reserve.
+before the first live date), money covers fee, cost and reserve.
 Three passes: go.
 
 Stakeholders: the managing partner is high power, high interest
 (manage closely); the host's support desk is low power, low interest
 until the tag is blocked, then moves to high power for one week.
-Matrix: decider by call on red items the same day; the office manager
-by weekly report.
+Matrix: decider by written message on red items the same day; the office
+manager by weekly report.
 
 Guidance for planning, not legal advice.

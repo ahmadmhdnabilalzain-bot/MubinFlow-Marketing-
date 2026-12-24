@@ -24,9 +24,9 @@ planned silence.
    [trailer file](../frameworks/trailer-and-theatrical-sound.md)).
    Done when each has a frame and a reason; silence is room tone,
    not digital zero.
-6. When the film opens with sound on autoplay on the web, check the
-   page's audio control: sound that plays over 3 s needs a pause or
-   control. [S14]
+6. On a website, sound starts only after the visitor presses a control
+   that names sound, and a visible switch stays on every screen; muted
+   video may autoplay. [S14]
 7. Write the muted message in one sentence from captions and frames;
    it must equal the story sentence.
 
@@ -46,8 +46,8 @@ planned silence.
 - One silence versus a dropout: a held silence of 1 to 2 s after a
   serious point; a dropout of 6 to 12 frames before a line; a cinema
   trailer's is 12 to 24. Two silences at most.
-- Autoplay with sound on a page: a control is required if it plays
-  past 3 s; the fix is a pause control, not a lower volume.
+- Autoplay with sound on a page: never. Autoplay muted, with a sound
+  switch that names sound.
 
 ## Failure modes
 

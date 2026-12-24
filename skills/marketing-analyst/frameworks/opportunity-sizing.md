@@ -32,8 +32,9 @@ outcome.
 
 - **Demand.** Searches, local market size or audience in the area
   served. The source is a keyword planner export, a platform audience
-  estimate, a public statistic or the client's own enquiry log; a
-  person pulls the planner export and pastes it in. Name the source and
+  estimate, a public statistic or the client's own enquiry log; the
+  client's account holder exports the planner and pastes it in. Name
+  the source and
   date. Platform estimates are modelled and overlap; do not add them
   across platforms [judgment].
 - **Reachable share.** The share of demand your budget and relevance can

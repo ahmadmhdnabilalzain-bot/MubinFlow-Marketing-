@@ -138,8 +138,8 @@ Pick by the brief. [judgment]
 - Inline validation (on leaving a field) against on submit: inline fits
   email, phone and format-bound fields; on submit fits short forms
   where early errors annoy.
-- Select, radios or segmented control: radios for 2 to 5 options all
-  visible; a select past about 7; a segmented control for 2 to 3 modes
+- Select, radios or segmented control: radios for 2 to 7 options all
+  visible; a select above 7; a segmented control for 2 to 3 modes
   that change a view, not data.
 
 Traps: a disabled button with no reason; a submit that shows no state

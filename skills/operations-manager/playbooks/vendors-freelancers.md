@@ -86,7 +86,7 @@ Pick the supply route by the work [judgment].
 - A named freelancer fits a task needing one skill for a fixed output.
   It does not fit work running over 90 days: that goes to a person's
   decision.
-- A vendor with a contract fits a repeat service (printing, hosting).
+- A vendor with a contract fits a repeat service (tools, printing).
 - Doing it inside fits when capacity exists. Near alternative: buy a
   tool for it. Why not: a tool with no owner adds to the stack.
 - Contact with real suppliers and any spend need the person holding

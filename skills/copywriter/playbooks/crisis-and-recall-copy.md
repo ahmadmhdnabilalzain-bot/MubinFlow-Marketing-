@@ -1,5 +1,7 @@
 # Playbook: recall and crisis notices
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-11
 
 ## Trigger
@@ -11,6 +13,9 @@ batch, what is known and when), the opt-in lists, the schedule of
 posts, counsel's and the client's instructions. You write; the
 client's authorised user releases; counsel reads; the agency cannot
 publish and does not reply to complaints.
+
+A recall notice is not one of the services sold; this is advice for a
+client that has one to issue.
 
 ## Facts that shape the work
 

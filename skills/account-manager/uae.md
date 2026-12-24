@@ -12,40 +12,36 @@ Practitioner guides describe UAE business as relationship-led, with trust built
 face to face and titles mattering [judgment]. I found no verified national
 culture scores, so none are quoted here.
 
-- First meetings are for the relationship. Do not open with a scope dispute or a
-  price table. Allow 10 to 15 minutes for greetings and conversation before
-  business; do not rush it.
-- Match seniority: the Managing Director or a senior person meets the owner or
-  senior director; do not send a junior to a major review.
+Advice only for client relations: we hold no meetings or visits with
+clients; all contact is written.
+- Match seniority in writing: a senior person answers the owner.
 - Use titles and honorifics ("Dr Reem", "Sheikh", "Eng.") until invited
   otherwise; spell names as the person writes them.
-- In a family-owned business one person often decides, and the decision may be
-  taken outside the meeting. Ask who needs to see it and allow time; do not
-  press for a yes in the room.
-- Public disagreement causes loss of face. Raise problems privately first, then
-  agree the wording.
-- A visit, a call and a gift on a major occasion (Eid, the client's anniversary)
-  are part of the account work, within the agency gift policy.
+- In a family-owned business one person often decides, outside the first
+  message. Ask who needs to see it and allow time; do not press for a yes.
+- Public disagreement causes loss of face. Raise problems privately first,
+  then agree the wording.
+- A written greeting on a major occasion (Eid, an anniversary) is part of
+  the account work; gifts follow the agency gift policy.
 
-## Messaging apps are the default channel
+## Where the client writes
 
-Expect the client to use WhatsApp for most contact, including voice notes and
-late hours. Accept it, fence it with the rules in
-[Communication cadence and channels](frameworks/communication-cadence.md), and
-move decisions to email or the project tool the same day.
+Clients may use WhatsApp elsewhere; our channel is the app inbox and email.
+Say so kindly and keep decisions there
+([Communication cadence](frameworks/communication-cadence.md)).
 
 ## Language and bilingual presentation
 
-- Offer Arabic and English for anything the approver reads. Do not assume
-  English preference from a name or a title.
+- Ask the language on every order before work (5bf); add or drop none
+  without the client's yes, and assume none from a name or a title.
 - Decision memos and key slides exist in both languages; numbers, dates and
   prices must match across them. The Arabic goes through the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`); do not
   rely on machine translation for client documents.
 - Arabic is right to left; check that tables, charts and numerals render
   properly in the layout.
-- Match the register: Modern Standard Arabic for formal documents; keep the
-  Khaleeji tone for social content only when the strategy calls for it.
+- Register: formal Modern Standard Arabic unless the client asks for a
+  dialect.
 - Use both calendars when a client does: Gregorian dates for the contract, and
   the Hijri date only for religious occasions.
 
@@ -67,9 +63,8 @@ move decisions to email or the project tool the same day.
   [S26]. Expect the same in 2027 but confirm the MoHRE notice [judgment]. Plan
   the client's decisions earlier in the day; expect approvals to slow and
   evening activity to rise.
-- Meetings in Ramadan: shorter (20 to 30 minutes), late morning, no food or
-  drink offered or expected unless the client does; plan video shoots and site
-  visits around the client's hours.
+- Ramadan: expect slower approvals; write earlier in the day. We hold no
+  meetings and sell no shoots.
 - Gifting and retail peaks (before Eid, December) pull deadlines forward: lock
   approvals two weeks earlier [judgment].
 - National Day (2 and 3 December) and the long weekends around it create
@@ -104,8 +99,8 @@ move decisions to email or the project tool the same day.
 
 - In a multinational with a UAE office, global and regional teams may both
   approve; map both ([Stakeholder mapping](frameworks/stakeholder-mapping.md)).
-- Time zones: set the meeting in Gulf Standard Time and state the zone. Check
-  public holidays of each reviewer's country.
+- Time zones: give Gulf Standard Time and state the zone. Check public
+  holidays of each reviewer's country.
 - Brand rules from headquarters may conflict with local culture; document local
   adaptations as a decision with the approver.
 

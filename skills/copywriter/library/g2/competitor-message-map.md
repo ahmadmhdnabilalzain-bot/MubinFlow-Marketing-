@@ -75,9 +75,8 @@ Write the candidate in one line and name the evidence for each test.
 ## Honesty rules
 
 - Compare on claims and proof, not on rumour.
-- Naming a competitor in public copy needs the rules in
-  [comparative claims](../../../compliance/comparative-and-endorsements.md)
-  and a basis you can show.
+- Never name a rival in public copy; name the category. The rules sit in
+  [comparative claims](../../../compliance/comparative-and-endorsements.md).
 - Keep the map internal; the deliverable quotes themes, not private
   data.
 

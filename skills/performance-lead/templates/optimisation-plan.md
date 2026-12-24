@@ -81,7 +81,8 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
   `cro-specialist`, `crm-email-specialist`), each with four parts:
   do this week (exact object, exact edit, due date), do not touch,
   report back (metric, day, format) and dependencies. An empty part
-  says "Nothing to report".
+  says "Nothing to report". The `crm-email-specialist` block is used
+  only for a client's own sends: we sell no email or WhatsApp campaigns.
 
 ## Message for the account manager
 - Verdict: one line.

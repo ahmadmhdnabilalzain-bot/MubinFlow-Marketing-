@@ -43,7 +43,7 @@ confirmed against the official UAE source of the day.
    chains where a verb will do, no calques
    ([calques](../../checklists/arabic-calques-and-surfaces.md)); add
    short vowels only where a word is ambiguous.
-8. Test: read the text to someone who is not in the business. Where
+8. Test: the client gives it to someone who is not in the business. Where
    they stumble, rewrite. A reading-level formula is a rough guide for
    English only; do not use it for Arabic and do not treat a score as
    proof [judgment].

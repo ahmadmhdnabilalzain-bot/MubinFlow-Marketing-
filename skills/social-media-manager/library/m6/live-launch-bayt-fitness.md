@@ -13,6 +13,9 @@ live with the coach and a Q and A.
   second person added for the week.
 - Result record: panel terms and windows noted; replay posted day two.
 
+**Advice only: not a service we sell.** Live streaming and event
+coverage are the client's.
+
 ## Notes on the example
 
 A live was chosen over a reel because the Q and A would be lost, and the

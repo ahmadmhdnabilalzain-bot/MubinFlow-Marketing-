@@ -41,8 +41,7 @@ export const YOUTUBE: DeliveryProfile[] = [
     + "cropping; do not add black bars (yt-upload)."],
     facts: { ...YT_FACTS, ...F("yt-res", "pixels.max"),
       "pixels.deliver": own("1920 x 1080 is the 1080p row of yt-res; "
-        + "3840 x 2160 only when the client's brief asks for 4K "
-        + "in writing"),
+        + "films are made at 1080p or 720p only, never larger"),
       lengthSeconds: pub("yt-long"), fileBytes: pub("yt-long") } }),
   organic({ id: "youtube.short", platform: YT, placement: "short",
     use: "short-film", ...YT_VID, keep: YT_KEEP,

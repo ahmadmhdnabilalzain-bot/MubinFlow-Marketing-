@@ -1,5 +1,7 @@
 # Example: Najd Fleet Leasing builds an ABM list
 
+Advice only: not a service we sell.
+
 Invented business: Najd Fleet Leasing, Abu Dhabi, sells fleets to
 firms with 50 or more vehicles. Invented figures.
 

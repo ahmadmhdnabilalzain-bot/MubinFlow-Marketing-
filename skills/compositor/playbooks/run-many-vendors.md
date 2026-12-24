@@ -1,5 +1,9 @@
 # Playbook: running many vendors
 
+> Advice only: not a service we sell.
+> We use no outside vendor and no step waits for a person. Kept for
+> tiering, money and package checks on our own shots.
+
 Verified: 2026-12-11
 
 ## When to use
@@ -22,9 +26,8 @@ checks every return and reports to the Creative Director. Read after
    quote. Count them.
 3. Tier by what the work demands, not by the brief's label: a removal
    of something that rotates or reflects is hard. Scale hours by
-   duration. Review rounds: two rounds on clear, workable
-   feedback (4qr); later rounds are new orders priced from the
-   the owner's fixed price (4ml), paid first; hours are never the price (see
+   duration. Free rounds: one on a social piece (5ba), two on a
+   website or logo (4qr), none after; hours are never the price (see
    [estimating a list of shots](brief-the-desk.md)).
 4. Check each quote for sense: price per shot is quote / shots. If
    the background price per shot is more than half the mid price per
@@ -68,7 +71,7 @@ vertical cut is not a crop of a scope frame (a 9:16 window of 2048 x
 four 16:9 panels and a ratio of 7.11 to 1. Each is its own composition
 ([crop arithmetic](../frameworks/crop-arithmetic-phone-footage.md)),
 each a priced row with an owner. Social deliveries are at the network's
-size; 4K only for a written request for a network that keeps it.
+size; films are 1080p or 720p only, never 4K.
 
 ## Step 5: prove the path, then fan out
 

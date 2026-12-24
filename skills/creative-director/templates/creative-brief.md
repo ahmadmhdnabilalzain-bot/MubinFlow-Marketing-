@@ -131,7 +131,7 @@ Words, imagery, claims, symbols, rights and cultural limits.
 
 ## Calendar
 Launch date, Ramadan or National Day overlaps (dates from the
-uae-market pack), approval and shoot dates, all YYYY-MM-DD.
+uae-market pack), approval and publish dates, all YYYY-MM-DD.
 
 ## References
 On brief: three bullets, each with a one-line reason.
@@ -148,7 +148,8 @@ Who signs off in what order; where client approval is needed (who, by
 when).
 
 ## Budget and production notes
-What can be shot, bought or generated; the cap in AED.
+What the client supplies (photographs, footage) and what is generated
+(no shoot by us, no stock); the cap in AED.
 
 ## Open items
 | Item | Owner | Due |

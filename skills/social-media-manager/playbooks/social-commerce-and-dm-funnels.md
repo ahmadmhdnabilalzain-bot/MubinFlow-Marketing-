@@ -1,5 +1,9 @@
 # Playbook: shoppable social and DM funnels to leads and checkouts
 
+Advice only for the shop, WhatsApp and flow set-up: not a service we
+sell. We send no campaign; comment and DM replies belong to the ads
+management service (4uo).
+
 ## Trigger
 
 A client wants posts to produce leads or orders: a shop on Instagram,

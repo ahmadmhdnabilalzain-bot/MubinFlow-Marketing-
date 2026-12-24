@@ -1,5 +1,7 @@
 # Integrations playbook: Zapier, Make, n8n and webhooks
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Playbook for connecting a form, a CRM, an email tool and WhatsApp

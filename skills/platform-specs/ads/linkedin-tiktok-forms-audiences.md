@@ -106,6 +106,8 @@ TikTok [S30247]:
 - Raising a budget: by no more than 40% per change while in the
   learning phase and no more than 30% after it, and not more often than
   every 2 days [S30240].
+- House rule, inside those limits: raise by no more than 20%, and not
+  more than once in 7 days [judgment].
 - Learning phase: the system finds the best users; volatility usually
   falls after about 25 results or 7 days from entry. Avoid pausing,
   edits that retrigger learning, and unreasonable budgets or creative

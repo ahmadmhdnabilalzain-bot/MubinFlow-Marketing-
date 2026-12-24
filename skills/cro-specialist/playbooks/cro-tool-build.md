@@ -23,8 +23,8 @@ English), UAE audience, traffic per week, budget.
    (see the script header).
 3. Behaviour data: [Clarity settings](clarity-settings.md).
 4. Testing: [test platforms and statistics](test-platform-statistics.md).
-5. Run `node skills/cro-specialist/scripts/check-cro-tooling.mjs
-   plan.json`; fix errors; explain warnings.
+5. The check `scripts/check-cro-tooling.mjs` runs on your plan text;
+   fix errors; explain warnings.
 6. Launch only after the split check and a tracking check pass.
 7. Read results with the plan's rule; never change the rule after.
 8. Hand in the decision, the evidence and the limits.

@@ -10,13 +10,17 @@ each turns a brief into checked job data, then runs one script in
 `packages/edit/engines/blender/tpl_*.py`. Product truth, claims and
 fonts go through [compliance](../compliance/SKILL.md).
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## Trigger
 
-A client model (GLB, OBJ, FBX) or enough pictures to make a simple one;
+A client, scanned or generated model (GLB, OBJ, FBX);
 the brand colour sheet; for jewellery the stone count and setting; for a
 tower the developer's model or elevations, the title in Arabic and the
-brand font file. Delivery size is the platform size, never 4K unless the
-client asks (`allow4k`).
+brand font file. Delivery size is the platform size. No 4K film is asked,
+enlarged or exported (5ay); `allow4k` stays unset.
 
 ## Engine today
 

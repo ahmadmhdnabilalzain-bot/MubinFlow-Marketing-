@@ -13,7 +13,7 @@ Analyst never sends it to the client. Playbook:
 - Author: `marketing-analyst`
 - Status: draft | in review | changes requested | signed off | released |
   superseded
-- Period: <month, YYYY-MM>
+- Period: <month, YYYY-MM, or the content period's dates>
 - Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
   `lifecycle-report` v<n>, `social-report` v<n>
 - Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>

@@ -24,8 +24,9 @@ languages, the tools available.
 3. Pair Arabic and Latin for weight and height
    ([pairing](../../frameworks/arabic-latin-pairing.md)). Done when a
    test line in the brand's real words is set in both.
-4. Palette: a brand colour, a deep neutral, a light neutral and one
-   accent. Run `mark-checks.mjs contrast` on each pair. Done when each
+4. Palette: a brand colour, a deep neutral, a light neutral and one accent
+   (one mark or card face uses two of them). Run `mark-checks.mjs contrast`
+   on each pair. Done when each
    text pair passes 4.5:1 and each graphic pair 3:1, or is marked
    "shape only".
 5. Luminance step and one-colour version for any pair that carries

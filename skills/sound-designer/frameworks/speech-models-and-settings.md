@@ -42,19 +42,18 @@ for a finished film.
 
 ## Choosing
 
-1. Default to `eleven_v4` for a brand voice that must sound alive:
-   sell lines, a story, a testimonial read. [S1]
-2. Use `eleven_multilingual_v2` when the script is long and flat in
-   delivery, or holds many numbers, prices and dates, or when a v4
-   take drifts in energy across a paragraph. [S1][S3]
-3. Do not use `language_code` with `eleven_multilingual_v2`: the page
-   says it is not supported there. With the others, send `ar` or `en`
-   to fix the language of a mixed line. [S4]
+1. Use `eleven_v4`: it is the default, for every kind of line. [S1]
+2. `eleven_multilingual_v2` is not offered by our adapter (a request on
+   it cannot name a language), so do not plan it. A v4 take that drifts
+   across a paragraph is remade line by line with the neighbours'
+   request ids.
+3. Send `ar` or `en` as `language_code` to fix the language of a mixed
+   line. [S4]
 4. A phone-call or live agent, not a film: Flash. A finished film:
    never Flash or Turbo; they trade polish for latency. [S12803]
 5. A short line that carries a price, a phone number or a date: set
-   the numbers as words in Arabic or English yourself, use v4 or
-   multilingual v2, and read the transcript back. Do not rely on
+   the numbers as words in Arabic or English yourself, use v4, and read
+   the transcript back. Do not rely on
    normalisation alone. Near alternative: `text_normalization: on`,
    which spells numbers but may spell them in the wrong register.
    [judgment]
@@ -100,7 +99,7 @@ for a finished film.
   be spoken aloud; listen for it in the transcript check (see the
   generated-audio-faults framework).
 
-## Open-weight candidate (not ElevenLabs)
+## Open-weight candidate (not ElevenLabs, not offered)
 
 Audar-TTS-V1-Flash is a candidate pending the owner's blind test
 (2026-12-16). Licence: commercial use allowed [S40303]. It runs on a

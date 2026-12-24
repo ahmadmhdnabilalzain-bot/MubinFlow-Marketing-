@@ -112,11 +112,8 @@ Three renders had the same bytes. `data-no-timeline` on the root stops the
 `missing_timeline_registry` lint error that an anime-only page otherwise
 raises; frames were identical with and without it [S65].
 
-With GSAP (see the licence rule): replace the script with a paused
-`gsap.timeline` registered as `window.__timelines["main"]`, remove
-`data-no-timeline`, and use `fromTo`; seconds, not milliseconds. This was
-the first skeleton rendered here (27 s), and it is what HyperFrames'
-own documents assume.
+GSAP is never used. HyperFrames' own documents assume it; read their
+examples for the timing and write the movement with anime.js.
 
 Read it as the rules it carries:
 
@@ -251,8 +248,8 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
   intermediate grey levels and text from 194 to 202: barely visible at 4x
   zoom, for 12.6 s against 7.1 s. Spend it on WebGL and canvas content
   ([tool-canvas-svg-webgl.md](tool-canvas-svg-webgl.md)), not on CSS.
-  The 2x file is a step, not the deliverable: deliver 1080 x 1920 unless
-  the client's brief asks for 4K in writing.
+  The 2x file is a step, not the deliverable: deliver 1080 x 1920. No
+  film is exported or made in 4K.
 - **Colour management.** HyperFrames writes `yuv420p`, limited range,
   BT.709 primaries, transfer and matrix: the only tool here that tags its
   output. A custom `-vf` re-encode must keep the tags
@@ -279,10 +276,8 @@ delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
 256 MB each; MOV 4444 keeps alpha, the 4:2:2 profiles do not. Rerun
 `lint`, `check` and a draft render on any upgrade.
 
-- HyperFrames or Remotion: HyperFrames for one-off pieces written as
-  HTML and CSS, for a team that knows the web and not React, and while
-  the Remotion company licence is undecided. Remotion for a series from
-  typed props. Both are determinate when the page only seeks.
+- HyperFrames, not Remotion: Remotion is not used, also for a series from
+  typed data (use HyperFrames batch rows).
 - HyperFrames or an editor: HyperFrames for brand-exact graphics, type
   and charts that are re-rendered; the editor for cutting footage.
 - Quality preset: `draft` while iterating (17 s on the test piece);

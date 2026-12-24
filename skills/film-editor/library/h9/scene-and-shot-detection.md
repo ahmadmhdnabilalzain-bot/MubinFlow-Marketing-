@@ -27,8 +27,8 @@ frames at 25 fps; `AdaptiveDetector` when the footage has handheld or
 whip moves.
 When to depart: fades and dissolves; a slow dissolve is not a cut and
 the content score stays under the threshold the whole way.
-Trap: the list is a claim. A shot list from a program is a draft that a
-person plays at the boundaries.
+Trap: the list is a claim. A shot list from a program is a draft whose
+boundaries are looked at before use.
 
 ## Measured on a built clip
 
@@ -76,5 +76,5 @@ dissolve is a range, so log it as a range with a note, not as a cut.
   cuts: it ignores them.
 - FFmpeg `select`: fits one box with only FFmpeg and a quick answer; why
   not for a log: it gives times, no list, no minimum length.
-- A person with a timeline: fits a short film where the list decides a
-  fee or a claim; the program is a helper there.
+- A frame-by-frame look on a timeline: fits a short film where the list
+  decides a fee or a claim; the program is a helper there.

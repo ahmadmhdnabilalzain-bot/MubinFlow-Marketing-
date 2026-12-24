@@ -46,7 +46,7 @@ beat list and the `.otio` files kept with the order.
 2. Ask for the cut times you want, in seconds. Each moves to the
    nearest beat if it is within 0.12 seconds; a cut further than that
    is kept where it is and reported, because moving it more changes
-   the picture (judgment: 0.12 seconds is about three frames at 25).
+   the picture (judgment: 0.12 seconds is about three frames at 24).
 3. Offered cut points fall every 4 beats, a bar. Use them to open a
    new idea; use single beats for a cut inside an action.
 4. Cuts on the beat read as intended; cuts a few frames after it read

@@ -1,5 +1,8 @@
 # Playbook: escalate and hold difficult conversations
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 A missed target, an agency mistake, a client complaint or threat to leave, an

@@ -76,7 +76,8 @@ wrong and looks right in a still.
 - Does not fit: glass, chrome, liquid, hair, a face; people (consent and
   likeness: see the compliance pack on people in media).
 - Does not fit: a job where the product's printed detail must be exact at
-  close range; shoot it (macro stills) and cut it out.
+  close range; use the client's own macro stills and cut
+  it out.
 - Near alternative: a generated product view (`media-generation`):
   quick, not true to the product; only with the check of `product-and-place`
   fidelity rules. Near alternative: a 3D model from the client's CAD, when

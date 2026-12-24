@@ -118,7 +118,7 @@ Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
   the account's own impression share and Quality Score as diagnostics
   [S15702][S15703].
 - Reading rival ads: the ad libraries on the day, with the date and filter
-  recorded; their settings were not read here.
+  recorded; how to set them is our judgement [judgment].
 
 ## More traps
 

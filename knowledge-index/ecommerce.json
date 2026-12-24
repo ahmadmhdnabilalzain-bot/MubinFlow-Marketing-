@@ -2,15 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"efd5d0d5e7",
+   "hash":"9d884428bb",
    "tags":[
-   "read","store","marketplace","pages","live","planning","product",
-   "returns"
+   "read","store","marketplace","pages","planning","product","returns",
+   "listings"
   ],"sections":[
    [15,1,"E-commerce (shared pack)"],
-   [25,2,"How to use this pack"],
-   [37,2,"Acting alone"],
-   [49,2,"Router"]
+   [26,2,"How to use this pack"],
+   [38,2,"Acting alone"],
+   [50,2,"Router"]
   ]},
   {"file":
    "amazon-ads.md",
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "checkout.md",
-   "hash":"ca464fae82",
+   "hash":"b6af0bfeb4",
    "tags":[
    "payment","checkout","cent","judgment","step","order","shows","test"
   ],"sections":[
@@ -45,33 +45,33 @@
    [46,2,"Payment and order states"],
    [68,2,"Instrument it"],
    [75,2,"Cart and checkout recovery"],
-   [84,2,"Failure modes"],
-   [93,2,"When the standard move is wrong"],
-   [101,2,"Advanced methods"],
-   [113,2,"Choosing"],
-   [122,2,"Traps"],
-   [127,2,"Read log 2026-12-14"]
+   [87,2,"Failure modes"],
+   [96,2,"When the standard move is wrong"],
+   [104,2,"Advanced methods"],
+   [116,2,"Choosing"],
+   [125,2,"Traps"],
+   [130,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "customer-service.md",
-   "hash":"3865005de1",
+   "hash":"f5cd502535",
    "tags":[
    "messages","service","marketing","read","charges","business","free",
-   "order"
+   "meta"
   ],"sections":[
    [1,1,"Customer service norms"],
-   [6,2,"Norms"],
-   [18,2,"WhatsApp costs and rules"],
-   [49,2,"Re-read 2026-12-14 [S14462]"],
-   [64,2,"Playbook for the first line"],
-   [73,2,"Reason codes to track"],
-   [79,2,"Handover and automation"],
-   [88,2,"Failure modes"],
-   [96,2,"Rimal Roastery example"],
-   [107,2,"Advanced methods"],
-   [120,2,"Choosing"],
-   [128,2,"Traps"],
-   [134,2,"Read log 2026-12-14"]
+   [9,2,"Norms"],
+   [21,2,"WhatsApp costs and rules"],
+   [52,2,"Re-read 2026-12-14 [S14462]"],
+   [67,2,"Playbook for the first line"],
+   [76,2,"Reason codes to track"],
+   [82,2,"Handover and automation"],
+   [91,2,"Failure modes"],
+   [99,2,"Rimal Roastery example"],
+   [110,2,"Advanced methods"],
+   [123,2,"Choosing"],
+   [131,2,"Traps"],
+   [137,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "delivery-returns.md",
@@ -189,9 +189,9 @@
   ]},
   {"file":
    "product-feeds.md",
-   "hash":"0d15f8a495",
+   "hash":"3a8a21c806",
    "tags":[
-   "feeds","page","labels","product","item","judgment","price","titles"
+   "feeds","page","labels","product","item","price","judgment","titles"
   ],"sections":[
    [1,1,"Product feeds for shopping ads and catalogues"],
    [8,2,"Required and strongly advised attributes"],
@@ -245,24 +245,24 @@
   ]},
   {"file":
    "referral-and-affiliate.md",
-   "hash":"55cb94b5db",
+   "hash":"902e7a56ae",
    "tags":[
    "judgment","customers","reward","returns","code","link","order","page"
   ],"sections":[
    [1,1,"Referral and affiliate programmes"],
-   [12,2,"Pick the type"],
-   [28,2,"Size the reward from margin"],
-   [53,2,"Design the loop"],
-   [69,2,"Run an affiliate programme"],
-   [88,2,"Disclosure and rules"],
-   [102,2,"Advanced methods"],
-   [115,2,"Choosing"],
-   [125,2,"Fraud and abuse checks"],
-   [134,2,"Measure"],
-   [144,2,"When the standard move is wrong"],
-   [156,2,"Traps"],
-   [162,2,"Vendor basis for link handling, read 2026-12-14"],
-   [171,2,"Read log 2026-12-14"]
+   [15,2,"Pick the type"],
+   [31,2,"Size the reward from margin"],
+   [56,2,"Design the loop"],
+   [72,2,"Run an affiliate programme"],
+   [91,2,"Disclosure and rules"],
+   [105,2,"Advanced methods"],
+   [118,2,"Choosing"],
+   [128,2,"Fraud and abuse checks"],
+   [137,2,"Measure"],
+   [147,2,"When the standard move is wrong"],
+   [159,2,"Traps"],
+   [165,2,"Vendor basis for link handling, read 2026-12-14"],
+   [174,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "retail-media-measurement.md",
@@ -287,46 +287,46 @@
   ]},
   {"file":
    "retention.md",
-   "hash":"12dfc8619b",
+   "hash":"0e51b1ab67",
    "tags":[
    "monthly","order","cent","subscriptions","judgment","churn","product",
    "repeat"
   ],"sections":[
    [1,1,"Retention for stores"],
-   [11,2,"Know the baseline"],
-   [20,2,"Levers in order of effort"],
-   [37,2,"The arithmetic"],
-   [56,2,"Advanced methods"],
-   [67,2,"Choosing"],
-   [76,2,"When the standard move is wrong"],
-   [83,2,"Failure modes"],
-   [89,2,"Checks"],
-   [98,2,"Traps"],
-   [103,2,"Read log 2026-12-14"]
+   [14,2,"Know the baseline"],
+   [23,2,"Levers in order of effort"],
+   [40,2,"The arithmetic"],
+   [59,2,"Advanced methods"],
+   [70,2,"Choosing"],
+   [79,2,"When the standard move is wrong"],
+   [86,2,"Failure modes"],
+   [92,2,"Checks"],
+   [101,2,"Traps"],
+   [106,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "reviews-ugc.md",
-   "hash":"f32bf0df5b",
+   "hash":"d2111e30c9",
    "tags":[
-   "reviews","products","page","request","check","ratings","read",
+   "reviews","products","page","request","ratings","read","check",
    "judgment"
   ],"sections":[
    [1,1,"Reviews and user content"],
    [6,2,"Rules of the platforms"],
    [21,2,"Re-read 2026-12-14 [S14460]"],
    [29,2,"Collect"],
-   [40,2,"Display"],
-   [49,2,"Respond"],
-   [58,2,"User content"],
-   [66,2,"Failure modes"],
-   [77,2,"Advanced methods"],
-   [88,2,"Choosing"],
-   [98,2,"Traps"],
-   [103,2,"Read log 2026-12-14"]
+   [41,2,"Display"],
+   [50,2,"Respond"],
+   [59,2,"User content"],
+   [68,2,"Failure modes"],
+   [79,2,"Advanced methods"],
+   [90,2,"Choosing"],
+   [100,2,"Traps"],
+   [105,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "seasonal-playbooks.md",
-   "hash":"22a75e334e",
+   "hash":"fd251d6a56",
    "tags":[
    "dates","dubai","gifting","march","ramadan","sale","last","calendar"
   ],"sections":[
@@ -335,18 +335,18 @@
    [25,2,"Re-read 2026-12-14 [S14463]"],
    [35,2,"Planning rule"],
    [42,2,"Ramadan and Eid"],
-   [68,2,"November sales"],
-   [76,2,"Dubai shopping festivals and summer"],
-   [84,2,"Back to school and gifting"],
-   [92,2,"Post-season"],
-   [100,2,"Advanced methods"],
-   [113,2,"Choosing"],
-   [121,2,"Traps"],
-   [127,2,"Read log 2026-12-14"]
+   [71,2,"November sales"],
+   [81,2,"Dubai shopping festivals and summer"],
+   [89,2,"Back to school and gifting"],
+   [97,2,"Post-season"],
+   [105,2,"Advanced methods"],
+   [118,2,"Choosing"],
+   [126,2,"Traps"],
+   [132,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "sources.md",
-   "hash":"98c19e6354",
+   "hash":"efff37cb0b",
    "tags":[
    "supports","https","tier","title","published","publisher","retrieved",
    "amazon"
@@ -457,10 +457,10 @@
   ]},
   {"file":
    "store-structure.md",
-   "hash":"4fb2a449b6",
+   "hash":"8960be585f",
    "tags":[
-   "page","product","collections","filters","search","arabic","judgment",
-   "menu"
+   "page","product","collections","filters","search","judgment","arabic",
+   "read"
   ],"sections":[
    [1,1,"Store structure and merchandising"],
    [8,2,"Navigation and collections"],
@@ -468,13 +468,13 @@
    [33,2,"Filters and sorting"],
    [45,2,"Home page"],
    [58,2,"Advanced methods"],
-   [71,2,"Choosing"],
-   [81,2,"Arabic and right-to-left"],
-   [89,2,"Merchandising rules"],
-   [98,2,"Failure modes"],
-   [108,2,"Traps"],
-   [114,2,"Vendor basis for the structure rules, read 2026-12-14"],
-   [128,2,"Read log 2026-12-14"]
+   [72,2,"Choosing"],
+   [82,2,"Arabic and right-to-left"],
+   [90,2,"Merchandising rules"],
+   [99,2,"Failure modes"],
+   [109,2,"Traps"],
+   [115,2,"Vendor basis for the structure rules, read 2026-12-14"],
+   [129,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "uae-landscape.md",

@@ -14,7 +14,8 @@ A site may be two types at once.
   stays and what moves, and who holds the admin login.
 - Payments: which methods the client wants; delivery areas and costs
   across the emirates; returns and exchanges; stock handling.
-- Photos: who takes them, their quality and how many per product.
+- Photos: the client supplies them (we sell no shoots); their quality
+  and how many per product.
 
 ## Services and professional (for example a law firm)
 - Services offered, the people (names, roles, languages, photos, short

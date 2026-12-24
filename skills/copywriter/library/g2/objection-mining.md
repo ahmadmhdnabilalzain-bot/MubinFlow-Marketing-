@@ -25,7 +25,8 @@ Rank sources by how close they are to a real decision [judgment]:
 
 ## The interview script (15 minutes)
 
-Use with five to eight recent buyers or near-buyers. Do not lead.
+The client (we hold no calls) uses it with five to eight recent buyers or
+near-buyers. Do not lead.
 
 1. "When did you first think about this?" (the push)
 2. "What else did you look at, including doing nothing?" (the

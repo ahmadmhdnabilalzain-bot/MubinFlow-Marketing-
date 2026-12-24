@@ -12,7 +12,7 @@
 - When: 2027-03-14 08:00 (UAE time)
 - What goes live: the five-page site with the enquiry form and the Arabic
   and English pages.
-- Released by: Layla, owner of Maktab Interiors
+- Released by: code, on Layla's approval (owner of Maktab Interiors)
 
 ## Signed versions
 

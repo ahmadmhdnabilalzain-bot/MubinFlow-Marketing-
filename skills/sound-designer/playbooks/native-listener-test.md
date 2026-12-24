@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-Read before an Arabic voice or dub reaches a UAE audience, and when
-an Emirati voice is chosen. No person listens (`LEDGER.md` 4er),
+Read before an Arabic voice or dub reaches a UAE audience, and when a
+dialect voice is chosen for a client who asked for it (never Emirati
+speech in an advert). No person listens (`LEDGER.md` 4er),
 and the agent cannot hear a voice; the read-back and the panel stand in. This
 sheet is step 5 of the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`): Scribe transcribes

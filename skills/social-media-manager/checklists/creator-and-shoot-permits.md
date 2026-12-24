@@ -1,5 +1,9 @@
 # Checklist: creator, filming and music permissions before a shoot or post
 
+**Advice only: not a service we sell** (shoots, creators and
+influencers, 4so). Use it only to brief a client who arranges these
+themselves.
+
 Use before a creator posts, a shoot happens, or a track is used. Each
 item passes or fails on a record; state "not applicable" with a
 reason. Guidance for marketers, not legal advice. The compliance pack

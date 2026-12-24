@@ -103,7 +103,7 @@ subscription test.
 ## Next period
 - April media AED 35,000: Meta AED 15,750 (prospecting down 25%),
   Google AED 18,250 including AED 3,000 for brewing-gear Search,
-  TikTok AED 0 (paused as a safe stop; restart is a person's release).
+  TikTok AED 0 (paused as a safe stop; restart is the client's release).
 - Targets: first-order return at or above 2.58 on prospecting, or an
   agreed funded repeat-order test; 3.47 for 10% profit
   ([break-even](../frameworks/break-even.md)).

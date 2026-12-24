@@ -22,7 +22,8 @@
   4 is for subscribers, who are most aware.
 - Single action: save the post (posts 1 and 2), comment (post 3), tap the link
   in bio (post 4).
-- Language and address: English and Arabic for each post; the Arabic address is
+- Language and address: English and Arabic for each post, because the brief
+  asks for both (social is English otherwise); the Arabic address is
   the plural ("احفظوا", "اطلبوا"), chosen once in Rimal's voice guide because it
   reads as a friend speaking to a community and picks no gender.
 - UTM: Not applicable: captions carry no link; the link in bio is tagged

@@ -109,6 +109,8 @@ returns, so:
 
 ## Creators, consent and price claims
 
+Creators are advice only until talent signs up; we do not sell them.
+
 - Anyone advertising on social media in the UAE, paid or unpaid, needs
   an Advertiser Permit from the National Media Authority (formerly the
   Media Council), unless promoting their own business on a personal

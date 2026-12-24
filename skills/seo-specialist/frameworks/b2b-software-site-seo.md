@@ -61,11 +61,9 @@ Plan one page per intent, in both languages (see [multilingual SEO](
 - They draw buyers who are choosing. Write them factually: what each
   option does, who it fits, and where the client's product is not the
   best fit. A page that only praises does not rank or convert.
-- Every claim about a competitor comes from that vendor's public page,
-  quoted by date, re-checked each quarter (the cro-specialist's claims
-  cross-check).
-- Naming other companies has legal and brand risk: the client signs the
-  page; the agent never decides alone. [judgment]
+- Name the category of alternative (spreadsheets, a generic accounting
+  program), never a rival. A client who asks for a named comparison is
+  an owner question, raised before anything is written.
 
 ## Structured data that is true
 
@@ -116,8 +114,8 @@ Plan one page per intent, in both languages (see [multilingual SEO](
 Raqam Books, accounting software for small trading firms in Dubai.
 Intent clusters: "accounting software for small business" (product),
 "switch from spreadsheets" (solution), two integrations it supports
-today (integration pages), "alternatives to" two named tools
-(comparison, client-signed). Eight English pages and the same eight in
+today (integration pages), "alternatives to" two categories of tool
+(comparison). Eight English pages and the same eight in
 Arabic at launch; docs added in month two; `Organization` on the home
 page; no `SoftwareApplication` markup until real reviews are shown on
 the page. Plan reads: non-brand clicks to the eight pages and demos

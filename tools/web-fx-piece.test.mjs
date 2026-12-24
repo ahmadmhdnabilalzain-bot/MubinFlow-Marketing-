@@ -14,21 +14,23 @@ const said = async (props, inner) => {
   const b = await build(props, inner);
   return { ok: b.r.ok, text: String(b.r.faults ?? ''), b };
 };
-const NAMES = ['tunnel', 'helix', 'tilt', 'blob', 'glass', 'sculpt', 'star',
-  'beams'];
+const NAMES = ['tunnel', 'helix', 'tilt', 'beams'];
+const SOLID = ['blob', 'glass', 'sculpt', 'star', 'orb'];
 
-test('orb is refused with the rule', async () => {
-  const r = await said({ name: 'orb', colours: COLOURS });
-  assert.equal(r.ok, false);
-  assert.match(r.text, /"orb" is refused by the UI bans \(ui-bans-2, part C/);
+test('every solid piece is refused with the rule', async () => {
+  for (const name of SOLID) {
+    const r = await said({ name, colours: COLOURS });
+    assert.equal(r.ok, false, name);
+    assert.match(r.text, /objects are never drawn in code/);
+  }
 });
 
 test('beige, purple and a missing palette are refused', async () => {
-  const beige = await said({ name: 'blob', colours: ['#f6efe0', '#10151c'] });
+  const beige = await said({ name: 'beams', colours: ['#f6efe0', '#10151c'] });
   assert.match(beige.text, /beige or cream/);
-  const purple = await said({ name: 'blob', colours: ['#10151c', '#8a2be2'] });
+  const purple = await said({ name: 'beams', colours: ['#10151c', '#8a2be2'] });
   assert.match(purple.text, /saturated purple/);
-  const none = await said({ name: 'blob' });
+  const none = await said({ name: 'beams' });
   assert.match(none.text, /colours needs 2 to 6 hex/);
 });
 
@@ -37,7 +39,7 @@ test('a card piece without the order\'s own pictures is refused',
     for (const name of ['tunnel', 'helix', 'tilt']) {
       const r = await said({ name, colours: COLOURS }, '<p>Words</p>');
       assert.equal(r.ok, false, name);
-      assert.match(r.text, /must hold <img src=/);
+      assert.match(r.text, /needs the order's own pictures/);
     }
     const stray = await said({ name: 'tilt', colours: COLOURS },
       '<img src="assets/other.png" alt="x"><p>Words</p>');
@@ -107,7 +109,7 @@ test('the page keeps its words and pictures without script, and '
 
 test('slow frames give the piece up: the budget returns the flat '
   + 'ground', { skip: !chrome }, async () => {
-  const b = await build({ name: 'blob', colours: COLOURS });
+  const b = await build({ name: 'beams', colours: COLOURS });
   const srv = keep(await serve(b.dir, b.r.html));
   const req = createRequire(path.resolve('packages/site-runtime/'
     + 'package.json'));

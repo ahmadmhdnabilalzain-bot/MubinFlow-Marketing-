@@ -1,5 +1,7 @@
 # Playbook: mis-send and deliverability incidents
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-10
 
 Trigger: a send went to the wrong people, with the wrong content or at

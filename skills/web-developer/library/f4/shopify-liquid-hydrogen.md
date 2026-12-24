@@ -72,8 +72,9 @@ Storefront API"; the choice from "Choosing".
   development store, never the live theme.
 - Trap: editing the live theme directly. Duplicate it, work on the copy,
   preview, then publish; keep the old theme as the rollback (see
-  [staging and rollback](../../frameworks/staging-and-rollback.md)). Publishing
-  is the client's or owner's decision.
+  [staging and rollback](../../frameworks/staging-and-rollback.md)). A theme
+  goes live on agent sign-off or a code gate, after the client approves its
+  own steps.
 
 ## Hydrogen and the Storefront API
 

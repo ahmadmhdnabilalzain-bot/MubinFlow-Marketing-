@@ -60,9 +60,9 @@ moved. File: frameworks/pricing-under-pressure.md.
 
 ### QD17-ma10 [selection]
 Q: A client already has a strong agency for social posts and wants
-campaigns. Which package?
-Key: Sell the campaign service alone, not the all-in-one; a bundle suits a
-client without a team. File: playbooks/pricing-and-packaging.md.
+campaigns. Which service?
+Key: Sell paid ads management alone; no all-in-one or bundle is sold. File:
+playbooks/pricing-and-packaging.md.
 
 ### QD17-ma11 [expert]
 Q: Where does the client's ad spend appear on the agency invoice?

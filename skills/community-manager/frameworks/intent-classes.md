@@ -18,17 +18,17 @@ released reply rules only), `draft` (you write, the client releases),
 Windows are set in [response windows](response-windows.md).
 
 - **praise**: thanks, stars, emoji, "شكراً", "ممتاز". Handler machine
-  or draft. 24 hours.
+  or draft. 15 minutes.
 - **fact question**: hours, place, delivery area, what is in the box,
   answered by the dated FAQ. machine if the FAQ line is dated, else
-  draft. 2 hours in duty hours.
+  draft. 15 minutes, any hour.
 - **price question**: "كم السعر؟", "price pls", "how much". Public price
-  list only; anything else is a quote. draft. 2 hours.
+  list only; anything else is a quote. draft. 15 minutes.
 - **buying intent**: "I want to book", "أبغى أحجز", "do you deliver to
-  Al Ain tomorrow". Move to the booking route. draft. 1 hour.
+  Al Ain tomorrow". Move to the booking route. draft. 15 minutes.
 - **complaint**: a failure of service or product, with a person who is
   worse off. Never machine. draft, then client if money, safety or a
-  repeat customer. Acknowledge in 60 minutes.
+  repeat customer. Acknowledge in 15 minutes.
 - **emergency**: harm to a person or property happening now: a water
   leak, no cooling for an elderly person, a person unwell now. client
   by phone at once. 15 minutes, any hour. A reaction already over
@@ -37,13 +37,13 @@ Windows are set in [response windows](response-windows.md).
 - **suggestion**: "why not offer X". draft. 48 hours; goes to the
   weekly ideas list.
 - **mention or tag**: the brand named in a story or post. machine for a
-  like, draft for a reply. 24 hours; ask before reposting.
+  like, draft for a reply. 15 minutes; ask before reposting.
 - **rumour or false claim**: a checkable statement about the client.
   client decides; AM if it names a law, a regulator or a person.
 - **law, medical, tax or financial question or accusation**: refer;
   see [matters of law](matters-of-law.md). Prepared, stopped: 4 hours to the
   Account Manager (`escalate`, `regulated-question`), who passes it up;
-  a public line inside 60 minutes.
+  a public line inside 15 minutes.
 - **spam, scam, bot, impersonation**: links, "DM me for", copied
   comments, a fake account of the client. hide or report by rule.
 - **abuse or troll**: insults, baiting. hide by rule; no argument.
@@ -53,7 +53,7 @@ Windows are set in [response windows](response-windows.md).
   rule if it advertises; answer facts about our offer if it asks.
 - **sarcasm or doubt aimed at our own claim**: "sure it is", "lovely
   claim", an expert quoting our caption back. draft; the caption goes
-  to the client the same hour. 60 minutes. See the worked case below.
+  to the client the same hour. 15 minutes. See the worked case below.
 - **peer advice under our post**: another customer reassures or advises
   on health, money or law. draft; the client is asked within the hour.
   See "Peer advice under our post" below.

@@ -1315,12 +1315,11 @@
  },
  {
   "id": "5ap",
-  "class": "fact",
+  "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-three-video-sources.md"
-  ],
-  "why": "a one-time order, given out as one brief; its test follows"
+   "tools/three-video-sources.test.mjs"
+  ]
  },
  {
   "id": "5aq",
@@ -1397,11 +1396,13 @@
  {
   "id": "5ay",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-film-sizes.md"
-  ],
-  "why": "films in 1080p and 720p; the refusal in code is briefed"
+   "org/film-sizes.mjs",
+   "tools/film-sizes.test.mjs",
+   "packages/media-gen/tests/film-sizes.test.ts",
+   "packages/edit/tests/film-sizes.test.ts"
+  ]
  },
  {
   "id": "5az",
@@ -1438,5 +1439,42 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to every agent; the list and its blocks are briefed"
+ },
+ {
+  "id": "5bd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the blocks are briefed in w-every-no"
+ },
+ {
+  "id": "5be",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the logo agents; the road is briefed in w-logo-symbol"
+ },
+ {
+  "id": "5bf",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the gates are briefed"
+ },
+ {
+  "id": "5bg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/line-audit.mjs",
+   "tools/line-audit.test.mjs"
+  ],
+  "why": "the check refuses a missing row; the reading is under way"
  }
 ]

@@ -43,7 +43,7 @@ is in neither the audio nor the description; the description voice is the
 narrator's; loudness differs from the plain version; any flash row is
 over three a second or any title is under 4.5:1 without a scrim; a
 generated description voice is unlabelled; the hand-over claims a standard
-was met. The reviewer's listen outranks every number
+was met. The listening check's findings outrank every number
 ([final listen](../../playbooks/final-listen.md)).
 
 ## Worked example 1: clinic explainer (invented)

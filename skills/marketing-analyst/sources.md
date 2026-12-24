@@ -1307,12 +1307,11 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 ## S9615
 - title: DuckDB documentation
 - publisher: DuckDB
-- url: https://duckdb.org/docs/
+- url: https://duckdb.org/docs/stable/data/overview
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: files, SQL, Parquet (page returned no text this session
-  `[unverified]`)
+- supports: CSV, Parquet and JSON files are queried by file name
 
 ## S9616
 - title: Meridian source and install notes
@@ -1328,10 +1327,10 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - publisher: Google for Developers
 - url: https://developers.google.com/analytics/devguides/collection/ga4/ecommerce
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: purchase, items, value and currency parameters (listed, not read
-  this session `[unverified]`)
+- supports: ecommerce event names (view_item, add_to_cart, begin_checkout,
+  purchase, refund)
 
 ## S12400
 - title: Optimize query computation (BigQuery)

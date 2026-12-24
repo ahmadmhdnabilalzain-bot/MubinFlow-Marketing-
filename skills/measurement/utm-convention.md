@@ -139,7 +139,8 @@ https://rimalroastery.example/collections/gifts
 &utm_content=c0142_vid_proof_shop_v2
 ```
 
-Klaviyo welcome flow, second email:
+Klaviyo welcome flow, second email (the client's own; we sell no
+email campaigns):
 ```
 https://rimalroastery.example/products/house-blend
 ?utm_source=klaviyo

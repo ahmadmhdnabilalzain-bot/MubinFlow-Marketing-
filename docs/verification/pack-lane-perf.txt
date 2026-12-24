@@ -1,0 +1,193 @@
+# Pack lane perf: files read whole and what was mended
+# Read whole: every line, first to last. Date: 2026-12-24.
+# 158 files; all read whole.
+
+ecommerce/SKILL.md | whole | unsold lines marked; settled answers
+ecommerce/amazon-ads.md | whole | none
+ecommerce/checkout.md | whole | brought to settled answers
+ecommerce/customer-service.md | whole | brought to settled answers
+ecommerce/delivery-returns.md | whole | none
+ecommerce/marketplace-advertising.md | whole | none
+ecommerce/marketplace-listings.md | whole | none
+ecommerce/noon-ads.md | whole | none
+ecommerce/payments.md | whole | none
+ecommerce/pricing-promotions.md | whole | none
+ecommerce/product-feeds.md | whole | brought to settled answers
+ecommerce/product-page.md | whole | none
+ecommerce/quick-commerce-retail-media.md | whole | none
+ecommerce/referral-and-affiliate.md | whole | marked advice only
+ecommerce/retail-media-measurement.md | whole | none
+ecommerce/retention.md | whole | marked advice only
+ecommerce/reviews-ugc.md | whole | advice on buyer videos; [S31] re-read
+ecommerce/seasonal-playbooks.md | whole | brought to settled answers
+ecommerce/sources.md | whole | brought to settled answers
+ecommerce/store-platforms.md | whole | none
+ecommerce/store-structure.md | whole | brought to settled answers
+ecommerce/uae-landscape.md | whole | none
+ecommerce/unit-economics.md | whole | none
+google-data/SKILL.md | whole | none
+google-data/adapter-today.md | whole | client releases large runs, not a person
+google-data/business-profile-performance-api.md | whole | none
+google-data/pagespeed-api.md | whole | none
+google-data/pagespeed-metrics.md | whole | none
+google-data/pagespeed-recipes.md | whole | none
+google-data/places-cost-and-quota.md | whole | none
+google-data/places-details-photos.md | whole | none
+google-data/places-errors.md | whole | none
+google-data/places-fields-and-skus.md | whole | none
+google-data/places-map.md | whole | none
+google-data/places-nearby-search.md | whole | none
+google-data/places-recipes.md | whole | none
+google-data/places-terms.md | whole | training use barred by terms
+google-data/places-text-search.md | whole | none
+google-data/places-types.md | whole | asterisk legend: our judgement
+google-data/search-console-api.md | whole | none
+google-data/sources.md | whole | none
+google-data/youtube-channels-videos.md | whole | none
+google-data/youtube-quota.md | whole | none
+google-data/youtube-recipes.md | whole | derived metrics not for the client
+google-data/youtube-search-comments.md | whole | none
+google-data/youtube-terms-errors.md | whole | none
+performance-lead/SKILL.md | whole | unsold lines marked; settled answers
+performance-lead/checklists/agency-vendor-contract.md
+  | whole | no re-billing; no VAT of ours; no meeting
+performance-lead/checklists/challenge-platform-structure.md
+  | whole | brought to settled answers
+performance-lead/checklists/launch-readiness.md | whole | none
+performance-lead/checklists/review-conversion.md | whole | none
+performance-lead/checklists/review-lifecycle.md | whole | marked advice only
+performance-lead/checklists/review-organic.md | whole | none
+performance-lead/checklists/review-paid.md | whole | brought to settled answers
+performance-lead/checklists/review-recommendation.md | whole | none
+performance-lead/checklists/sign-assessments.md | whole | none
+performance-lead/checklists/tie-out.md | whole | none
+performance-lead/examples/daleel-optimisation-plan.md
+  | whole | brought to settled answers
+performance-lead/examples/layali-fashion-peak-day.md | whole | none
+performance-lead/examples/marjan-heights-funnel-read.md | whole | none
+performance-lead/examples/rimal-budget-allocation.md
+  | whole | brought to settled answers
+performance-lead/examples/sadaf-sweets-small-account.md | whole | none
+performance-lead/frameworks/allocation-and-pacing.md
+  | whole | brought to settled answers
+performance-lead/frameworks/automation-governance.md
+  | whole | 7.1x/10x; bid step 15 per cent
+performance-lead/frameworks/blended-vs-platform.md
+  | whole | brought to settled answers
+performance-lead/frameworks/channel-roles.md
+  | whole | brought to settled answers
+performance-lead/frameworks/creative-lever.md | whole | fatigue definition
+performance-lead/frameworks/demand-creation-capture.md | whole | none
+performance-lead/frameworks/forecasting-ranges.md | whole | none
+performance-lead/frameworks/geo-test-power.md | whole | none
+performance-lead/frameworks/guaranteed-buy-pacing.md | whole | none
+performance-lead/frameworks/incrementality-and-holdouts.md
+  | whole | brought to settled answers
+performance-lead/frameworks/ltv-and-payback.md | whole | none
+performance-lead/frameworks/marginal-returns.md
+  | whole | brought to settled answers
+performance-lead/frameworks/new-brand-split-and-tests.md | whole | none
+performance-lead/frameworks/our-fee.md | whole | none
+performance-lead/frameworks/platform-rep-advice.md
+  | whole | brought to settled answers
+performance-lead/frameworks/rejected-practices.md | whole | none
+performance-lead/frameworks/risk-controls.md
+  | whole | spend alarm and zero-result rule
+performance-lead/frameworks/seasonality-auction.md | whole | none
+performance-lead/frameworks/testing-roadmap.md
+  | whole | brought to settled answers
+performance-lead/frameworks/unit-economics.md | whole | none
+performance-lead/frameworks/when-to-call-a-lift-test.md | whole | none
+performance-lead/library/g1/alert-rules.md | whole | none
+performance-lead/library/g1/attribution-windows-consent.md
+  | whole | basic consent first
+performance-lead/library/g1/bigquery-ad-data.md | whole | none
+performance-lead/library/g1/conversion-setup-by-platform.md | whole | none
+performance-lead/library/g1/example-marsa-conversion-plan.md
+  | whole | brought to settled answers
+performance-lead/library/g1/example-rawda-alerts.md | whole | none
+performance-lead/library/g1/index.md | whole | none
+performance-lead/library/l1/account-recovery.md | whole | none
+performance-lead/library/l1/api-versions-and-spend-cap.md | whole | none
+performance-lead/library/l1/bidding.md | whole | none
+performance-lead/library/l1/billing.md | whole | brought to settled answers
+performance-lead/library/l1/conversion-adjustments.md | whole | none
+performance-lead/library/l1/example-bayt-recovery.md | whole | none
+performance-lead/library/l1/example-reem-bidding.md | whole | none
+performance-lead/library/l1/google-ads-mechanics.md | whole | none
+performance-lead/library/l1/index.md | whole | none
+performance-lead/library/l1/linkedin-tiktok-in-depth.md
+  | whole | LinkedIn USD 10 a day
+performance-lead/library/l1/meta-structure.md | whole | none
+performance-lead/library/l1/pmax.md | whole | none
+performance-lead/library/l1/programmatic.md | whole | none
+performance-lead/library/l1/short-video-and-b2b-platforms.md
+  | whole | TikTok budget and bid steps
+performance-lead/library/l1/verification.md | whole | none
+performance-lead/library/m14/auction-and-competitive-intelligence.md
+  | whole | none
+performance-lead/library/m14/choosing-automation.md
+  | whole | brought to settled answers
+performance-lead/library/m14/creative-testing-at-volume.md
+  | whole | brought to settled answers
+performance-lead/library/m14/dashboards.md | whole | none
+performance-lead/library/m14/example-sahm-mmm-plan.md | whole | none
+performance-lead/library/m14/example-wasl-creative-cadence.md | whole | none
+performance-lead/library/m14/experiments-at-scale.md | whole | none
+performance-lead/library/m14/funnel-cro-handoff.md | whole | none
+performance-lead/library/m14/index.md | whole | none
+performance-lead/library/m14/mmm-in-practice.md | whole | none
+performance-lead/library/m14/playbook-mmm-engagement.md | whole | none
+performance-lead/library/m14/regulated-advertisers.md | whole | none
+performance-lead/library/m14/team-and-commercial.md
+  | whole | fee terms marked advice only
+performance-lead/library/m14/video-ctv-audio.md | whole | none
+performance-lead/owner-terms.md | whole | none
+performance-lead/playbooks/accept-or-constrain-automation.md
+  | whole | brought to settled answers
+performance-lead/playbooks/board-and-cmo-reporting.md
+  | whole | no meeting or call; sent in writing
+performance-lead/playbooks/budget-allocation.md
+  | whole | 7.1x/10x, test share, client-only sends
+performance-lead/playbooks/kpis-and-guardrails.md | whole | none
+performance-lead/playbooks/launch-funnel-cost-per-sale.md
+  | whole | brought to settled answers
+performance-lead/playbooks/launch-readiness-gate.md | whole | none
+performance-lead/playbooks/lead-quality-loop.md | whole | none
+performance-lead/playbooks/lead-to-revenue-reconciliation.md | whole | none
+performance-lead/playbooks/measurement-governance.md | whole | none
+performance-lead/playbooks/paid-organic-overlap-read.md | whole | none
+performance-lead/playbooks/peak-day-command.md | whole | none
+performance-lead/playbooks/peak-season-plan.md
+  | whole | brought to settled answers
+performance-lead/playbooks/performance-story.md | whole | none
+performance-lead/playbooks/plan-signoff.md | whole | none
+performance-lead/playbooks/planted-flaw-read.md | whole | none
+performance-lead/playbooks/platform-negotiation-brief.md
+  | whole | client meeting removed (see more-perf)
+performance-lead/playbooks/qualified-lead-ranking.md | whole | none
+performance-lead/playbooks/scale-decision.md
+  | whole | brought to settled answers
+performance-lead/playbooks/seo-paid-programme.md | whole | none
+performance-lead/playbooks/small-account.md | whole | none
+performance-lead/playbooks/specialist-review-notes.md | whole | none
+performance-lead/playbooks/strategy-review.md | whole | none
+performance-lead/playbooks/underperformance-diagnosis.md | whole | none
+performance-lead/playbooks/weekly-review.md | whole | brought to settled answers
+performance-lead/scripts/alert-check.mjs | whole | none
+performance-lead/scripts/alert-check.test.mjs | whole | none
+performance-lead/scripts/learning-feasibility.mjs | whole | none
+performance-lead/scripts/learning-feasibility.test.mjs | whole | none
+performance-lead/scripts/multiple-tests.mjs | whole | none
+performance-lead/scripts/multiple-tests.test.mjs | whole | none
+performance-lead/sources.md | whole | none
+performance-lead/templates/budget-allocation.md
+  | whole | 7.1x/10x, test share, client-only sends
+performance-lead/templates/optimisation-plan.md
+  | whole | brought to settled answers
+performance-lead/tools.md | whole | brought to settled answers
+performance-lead/uae.md | whole | brought to settled answers
+performance-lead/worked/dental-clinic-fee-case.md | whole | none
+performance-lead/worked/sahaab-diagnosis.md | whole | none
+performance-lead/worked/tharwa-strategy-review.md
+  | whole | brought to settled answers

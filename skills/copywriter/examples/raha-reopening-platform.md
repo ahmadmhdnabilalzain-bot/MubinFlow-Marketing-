@@ -1,6 +1,8 @@
 # Copy deliverable (`copy-deliverable`)
 
 - Client: Raha Oasis Resort (fictional)
+- Note: a brand platform on its own and outdoor boards are not services we
+  sell; this shows the method only.
 - Version: v1, 2026-12-11
 - Author: `copywriter`
 - Status: in review
@@ -20,7 +22,7 @@
   car on the Sheikh Zayed Road slip lane.
 - Awareness stage: product; they know the resort, not that it has changed.
 - Single action: book on the QR page.
-- Language and address: both; Arabic written first-hand, Gulf warmth,
+- Language and address: both; Arabic written first-hand, warm formal MSA,
   plural address chosen once; reasons in the line below.
 - UTM: utm_source=ooh, utm_medium=qr, utm_campaign=raha_reopen_2027.
 - Names: campaign `raha_reopen_2027`; board files `raha_b1_en_v1`.
@@ -43,7 +45,7 @@ below serves that action and no other.
 - Body: stance: a resort that gives the weekend back. Rejected route 1:
   "Where paradise awaits" (fits any resort). Rejected route 2: "Dubai's
   quietest beach" (a superlative with no measure behind it).
-- Arabic register, digits and route: Gulf warm; Western digits;
+- Arabic register, digits and route: formal MSA, warm; Western digits;
   original, written first, address in the plural; gloss: "return to
   calm".
 - Call to action: "Book your weekend", QR slot on each board.
@@ -81,7 +83,7 @@ so a 60 km/h board holds five to seven words [judgment].
   logo. Sum 45. :20: 0-3, 3-9, 9-14 (turn), 14-17, 17-20. Sum 20.
   Read pace: speech windows 12 s and 5 s are 17 s; 36 words in 17 s is
   2.1 a second [judgment], inside the sourced ceiling of 2.5.
-- Arabic register, digits and route: Gulf; Western digits; original;
+- Arabic register, digits and route: formal MSA; Western digits; original;
   the Arabic count is a target to time, not a measured figure.
 - Call to action: "Book your weekend" on the end card.
 - Form text: Not applicable.

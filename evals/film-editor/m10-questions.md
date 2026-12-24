@@ -60,9 +60,9 @@ mci (33.76 dB), blend (31.92), dup (29.77); mci took about 2.1 s against
 `film-editor/library/m10/upscale-and-interpolate.md`
 
 ### M12 (selection) A generated clip with a visible logo is 720p and the
-  delivery is 1080p. Plain scale, model upscale or regenerate?
-Regenerate or plain scale. A model adds invented detail on a logo, a
-claim problem, and is not run here.
+  delivery is 1080p. Plain resize, model upscale or regenerate?
+A plain resize to 1080p (or regenerate). No generation upscaler is used
+on a film; a model adds invented detail on a logo.
 `film-editor/library/m10/upscale-and-interpolate.md`
 
 ### M13 When is a stream-copy cut not exact?
@@ -163,6 +163,7 @@ there is a regression check, not taste. Use lanczos and look.
   delivery. Do you interpolate?
 No: interpolating frames on lettering, a logo or a fast whip smears the
 letters. Motion compensation scoring higher on PSNR does not change it.
+Frames are never repeated either: refuse the take.
 `film-editor/library/m10/upscale-and-interpolate.md`
 
 ### M33 (expert) The flash script passes a cut with a large red strobe.
@@ -171,6 +172,6 @@ No. The script measures luminance only; red flashes and the area test
 are checked by eye and measured region by region if needed.
 `film-editor/library/m10/photosensitivity-check.md`
 
-### M34 (expert) Why upscale once, at the end of the chain?
-Two scalings blur twice; scale once from the best source.
+### M34 (expert) Why resize once, at the end of the chain?
+Two scalings blur twice; resize once from the best source.
 `film-editor/library/m10/upscale-and-interpolate.md`

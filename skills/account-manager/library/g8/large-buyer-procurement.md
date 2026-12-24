@@ -37,8 +37,9 @@ agencies often meet this late, when a purchase order is already due.
    tender; all questions in writing. No gifts or hospitality
    ([gifts](gifts-and-hospitality.md)).
 5. Payment: expect a longer cycle than private clients and a purchase
-   order or approved invoice before payment; plan the cash model and
-   ask for milestone billing ([chase payment](chase-payment.md)).
+   order or approved invoice before payment; we ask full payment before work;
+   if refused, escalate to the Managing Director ([chase
+   payment](chase-payment.md)).
 6. After award: a named contract administrator on both sides, and a
    record of every variation in writing.
 

@@ -1,5 +1,7 @@
 # Playbook: SMS marketing
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: a client wants promotional SMS, reminders or a one-time code
@@ -17,8 +19,9 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    map states why SMS and not another channel.
 2. Hold consent that can be recorded. TDRA's policy accepts any form of
    consent that can be recorded; the record needs date, time, wording
-   and identity and must be kept for as long as marketing texts go to the
-   person [S20]. Marketing text needs verified
+   and identity and must be kept while marketing texts go to the person
+   [S20]; our rule: two years more after the last message
+   [judgment]. Marketing text needs verified
    consent, no block request on file and retained evidence [S20]. Done
    when the export shows these fields.
 3. Do not ask for consent by text yourself. The policy bars an
@@ -30,8 +33,8 @@ Inputs: consent records, sender-ID status, SMS gateway account, approved copy,
    licensed operator or the gateway [S20]. Done when the sender ID is
    approved on the gateway for the UAE routes.
 5. Schedule promotional SMS only between 09:00 and 18:00 UAE time: the
-   agency's working rule. A wider window is not confirmed without
-   the client's own written material or an automated check, so the
+   agency's working rule. A wider window applies only once the client
+   confirms it in writing, so the
    shorter window is the safe default [judgment].
    Two clocks collide (the telemarketing window and the SMS window), and
    the compliance pack's electronic marketing file explains why and

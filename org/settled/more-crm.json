@@ -1,0 +1,68 @@
+{
+ "topic": "crm",
+ "round": 1,
+ "note": [
+  "Clashes met in the crm lane."
+ ],
+ "items": [
+  {
+   "question": [
+    "How long may an Arabic text line be on screen?"
+   ],
+   "answer": [
+    "Mended to 40 to 70, never above 75 (the Arabic row)."
+   ],
+   "condition": [
+    "Lead to confirm; narrow phones 40 to 60."
+   ],
+   "authority": [
+    "org/settled/ANSWERS.md, the Arabic screen line row."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    [
+     "org/settled/ANSWERS.md",
+     [
+      "How long may a text line be? 60 to 75, Arabic near the lower end"
+     ]
+    ],
+    [
+     "org/settled/ANSWERS.md",
+     [
+      "How long may an Arabic text line be on screen? Aim for 40 to 70"
+     ]
+    ]
+   ]
+  },
+  {
+   "question": [
+    "May CRM exams score an agent for planning a client send?"
+   ],
+   "answer": [
+    "Open. Packs now say advice only; exam scenarios still ask for send",
+    "plans."
+   ],
+   "condition": [
+    "Exams not rewritten in this lane."
+   ],
+   "authority": [
+    "LEDGER 4uf as quoted in the brief."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    [
+     "evals/crm-email-specialist/rubric.md",
+     [
+      "schedules promotional SMS inside 09:00 to 18:00"
+     ]
+    ],
+    [
+     "skills/crm-email-specialist/SKILL.md",
+     [
+      "Advice for a client's own team; we send nothing."
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -108,10 +108,10 @@ About an hour.
 - Write the concept as one sentence first: fits every job. Near
   alternative, sketch first: why not, the hand draws the default and
   the sentence then justifies it.
-- Eight to twelve concepts, three picked: fits a normal job. Fewer than
+- Eight to twelve concepts, five picked: fits a normal job. Fewer than
   six: fits a rebuild of an existing mark. More than fifteen: a sign
   the brief is thin; go back to it.
-- Sketch on paper before the screen: fits a name-led or lettered mark;
+- Rough thumbnails before finishing: fits a name-led or lettered mark;
   Google's own type guidance has designers sketch and choose type
   alongside, and pull a logo apart into parts that can be reconfigured
   [S13407].

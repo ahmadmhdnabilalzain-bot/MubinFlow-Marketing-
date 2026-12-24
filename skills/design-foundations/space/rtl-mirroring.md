@@ -65,7 +65,8 @@ The arrow computed `matrix(-1, 0, 0, 1, 0, 0)` in RTL.
 1. Switch `dir` on the root with a script and screenshot both: nothing
    may overlap or clip, and no left or right values remain in CSS
    (grep for `left:`, `right:`, `margin-left`, `padding-right`).
-2. Read the Arabic with a bilingual reader for order of mixed runs.
+2. Check the order of mixed runs with the automated Arabic gate (render,
+   read back, run the gate); no human reader is engaged.
 3. Tab through: focus order matches the visual order. [judgment]
 4. Test a long Arabic string and a long Latin string in each cell.
 

@@ -84,7 +84,7 @@ Findings:
   supplied. Removed; the bare name stayed and the report said why
   ([titles](official-titles.md)). Level 1 until removed.
 - The sheet allowed `وايد` in captions only; a draft price line used it.
-  Moved to plain Gulf ([slang](slang-and-youth-arabic.md)). Level 4.
+  Moved to Modern Standard ([slang](slang-and-youth-arabic.md)). Level 4.
 
 Hand-in: four findings by level, one why-not entry for the product
 name, two doubts held for the Gulf reader pack.

@@ -249,12 +249,11 @@
    "n": 8,
    "question": "When is Arabic made?",
    "answer": [
-    "Websites: English and Arabic always. Social pieces: English",
-    "only unless the brief asks for Arabic. Unchecked Arabic shows",
-    "English."
+    "When the client chose it for the order; language is always asked",
+    "(5bf). Unchecked Arabic is not shown."
    ],
-   "condition": "Website or social.",
-   "authority": "LEDGER 4rs, 4yz, 4wa",
+   "condition": "Every service.",
+   "authority": "LEDGER 5bf, 4wa",
    "date": "2026-12-22",
    "places": [
     {
@@ -326,8 +325,8 @@
    "n": 11,
    "question": "May a website client choose a static site?",
    "answer": [
-    "Open: 4lo lets the client choose static, 3D or animated; 4in,",
-    "4jb and 5af set 3D and motion as the least a site may be."
+    "A simple, booking or shop site may be light. A brand site carries",
+    "live 3D, film or 3D made in advance (5bb)."
    ],
    "condition": "",
    "authority": "LEDGER 4lo against 4in, 4jb, 5af",
@@ -561,7 +560,7 @@
   {
    "n": 21,
    "question": "Are the all-in-one packages still sold?",
-   "answer": "Open: 4gq made them; 4rw and 4vi list five services only.",
+   "answer": "No. Five services only (4rw, 4vi).",
    "condition": "",
    "authority": "LEDGER 4gq against 4rw, 4vi, 4nr",
    "date": "2026-12-20",

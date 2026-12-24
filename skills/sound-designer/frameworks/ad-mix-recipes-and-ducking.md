@@ -88,7 +88,7 @@ extends [levels, ducking and bands](levels-ducking-and-bands.md) and
    range, clipping, the speech-window gap.
 
 Done when the measures are written beside the targets in the sound
-pass, and the heard checks have a viewer's note or "not heard".
+pass, and the heard checks have the listening tool's note or "not heard".
 
 ## Choosing
 

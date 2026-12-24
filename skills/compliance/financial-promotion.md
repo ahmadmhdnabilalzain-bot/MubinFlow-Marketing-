@@ -51,8 +51,8 @@ Steps:
   not open the CBUAE insurance conduct or advertising rules.
   [unverified]
 
-If two regulators could apply, apply the stricter wording and ask a
-person. [judgment]
+If two regulators could apply, apply the stricter wording and ask
+the client in writing. [judgment]
 
 ## 3. Intake: obtain these from the client before drafting
 
@@ -204,8 +204,8 @@ Check first: licence scope vs product, audience geography, and the
 latest dated version of the rule. VARA's page lists the October 2024
 version as current; the regimes file says what I could not confirm.
 [S62] If a regulator contacts the client or the agency, stop all
-publication on that product, preserve records and escalate to a
-person. [judgment]
+publication on that product, preserve records and tell the client in
+writing. [judgment]
 
 ## Choosing
 

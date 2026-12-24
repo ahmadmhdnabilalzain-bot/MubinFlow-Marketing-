@@ -71,7 +71,8 @@ Write the stages with the sales owner before any page change:
 - The first reply is in the language of the form, with the slot
   confirmed, a calendar invite, and the agenda.
 - Reminders before the demo (a day before and a short one on the day,
-  by email or the channel the person chose) and one-tap reschedule.
+  by the channel the person chose, sent by the client's own system or
+  team; we write and send none) and one-tap reschedule.
   Show rate is a test target: test the reminder wording and channel,
   not the invite alone. [judgment]
 

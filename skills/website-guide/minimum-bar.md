@@ -8,7 +8,7 @@ judges from desktop and phone shots and video frames alone. Each
 item is pass or fail; "partly" is fail.
 
 The [never list](anti-patterns.md) and [part 2](anti-patterns-2.md)
-apply on top, read first: any of its 37 items on a page is a fail.
+apply on top, read first: any of its items on a page is a fail.
 This file holds no never items of its own.
 
 ## First screen
@@ -17,8 +17,10 @@ This file holds no never items of its own.
    a stock photo and a slogan. Sets: Endless Tools, Apple Siri.
 2. One headline, one supporting line, one primary action, all
    readable in the first frame. Sets: Unicorn Studio.
-3. Nothing covers the hero: no pop-up, banner or cookie wall hides
-   the headline or image. Sets: Apple Siri (MORAL fails this).
+3. Nothing covers the hero: no sales pop-up, chat window, banner or
+   cookie wall. A consent box may sit there only if it is small,
+   even-handed and clear of the headline and main action. Sets: Apple
+   Siri (MORAL fails this).
 
 ## Type
 
@@ -126,7 +128,9 @@ instruction.
 named with why in `rich-media.json`, 5bb), `static fallback` (reduced
 motion stops the scene and a still stays, 4gv), `pure white` (opaque
 CSS fills, text and WebGL clear colours, 4jg; black is free, 5bb),
-`preloader` (nothing covers the page, 4jg, 4sh)
+`preloader` (nothing covers the page, 4jg, 4sh; a short opening that can
+be skipped and holds nothing back is allowed, a loading screen that
+makes the visitor wait is not)
 and `cursor` (the native pointer stays on touch and under reduced
 motion, 4jg).
 

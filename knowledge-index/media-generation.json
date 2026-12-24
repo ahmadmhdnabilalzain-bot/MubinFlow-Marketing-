@@ -90,7 +90,7 @@
   ]},
   {"file":
    "cgi-vfx-method.md",
-   "hash":"74100bcefb",
+   "hash":"ec6959ebe4",
    "tags":[
    "effects","product","plate","element","shot","still","light","added"
   ],"sections":[
@@ -123,7 +123,7 @@
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
-   "hash":"61501af14b",
+   "hash":"e39ba1b7f2",
    "tags":[
    "slow","briefs","light","soft","still","step","push-in","shot"
   ],"sections":[
@@ -133,12 +133,12 @@
    [101,2,"Worked brief 3: a perfume brand, a retail piece, a 10-s…"],
    [123,2,"Worked brief 4: a dental clinic, a set-extension and at…"],
    [142,2,"Worked brief 5: an app, a 9-second hook"],
-   [160,2,"Patterns across the five"],
-   [170,2,"Sources"]
+   [161,2,"Patterns across the five"],
+   [171,2,"Sources"]
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"7da16d7062",
+   "hash":"85771a8948",
    "tags":[
    "model","video","still","route","shot","happy","real","step"
   ],"sections":[
@@ -251,7 +251,7 @@
   ]},
   {"file":
    "preflight.md",
-   "hash":"134c3af877",
+   "hash":"84248156d5",
    "tags":[
    "attempt","lists","route","stop","steps","call","checked","every"
   ],"sections":[
@@ -524,7 +524,7 @@
   ]},
   {"file":
    "transformations.md",
-   "hash":"466395ee5f",
+   "hash":"10e6137c1e",
    "tags":[
    "steps","file","video","product","first","photograph","real",
    "attempts"
@@ -535,9 +535,9 @@
    [53,2,"Background removal"],
    [72,2,"Inpainting, outpainting, generative fill, object replac…"],
    [98,2,"Upscaling"],
-   [122,2,"Transcription as a paid step"],
-   [142,2,"Failure modes"],
-   [151,2,"Choosing"]
+   [121,2,"Transcription as a paid step"],
+   [141,2,"Failure modes"],
+   [150,2,"Choosing"]
   ]},
   {"file":
    "video-from-image.md",

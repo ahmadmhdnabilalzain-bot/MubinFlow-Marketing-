@@ -1,5 +1,7 @@
 # Framework: packaging direction
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 ## When to use

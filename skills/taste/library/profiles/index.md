@@ -6,6 +6,11 @@ credits and print facts, and is marked where it is the source.
 Work belongs to the studios named. We describe and learn; we do
 not copy a design, a text or a mark.
 
+Where a study says commission, shoot or direct photography: we sell no
+shoots or talent, so use what the client supplies or what we make.
+Never generate a person in Emirati dress or one presented as Emirati;
+only the client's own people, supplied with consent.
+
 ## Pieces studied (29)
 
 | Piece | Kind | Sector |

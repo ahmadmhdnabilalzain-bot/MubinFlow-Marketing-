@@ -49,7 +49,7 @@ before the build, not a fallback found at QA. [judgment]
    app token, a TikTok token) and Android web views carry `; wv`.
    [judgment] Done when the page picks the tier with the user-agent
    header removed.
-2. 2. **The tier is poster plus short video, never WebGL.** The first paint is
+2. **The tier is poster plus short video, never WebGL.** The first paint is
    the poster image (`fetchpriority="high"`; a poster that covers the whole
    viewport is excluded from LCP, so the reported element is usually the
    headline: [S847], measured in [loading order](

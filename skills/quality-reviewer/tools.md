@@ -6,11 +6,11 @@ the viewer; you call no paid generation service yourself.
 
 ## The viewer
 
-- **Frames viewer**: takes sampled frames or a still picture and
-  answers the fixed questions that do not need sound; for sound it
-  answers that it cannot hear. Use it for `artefacts`, `product-true`,
-  `words-on-screen-readable`, `motion` on a clip, and for a picture's
-  three attention questions.
+- **Still viewer** (`viewer-frames`): takes a still picture and
+  answers the fixed questions that need no sound; a film is refused
+  before any frame is cut (`LEDGER.md` 4ox). Use it for `artefacts`,
+  `product-true`, `words-on-screen-readable` and a picture's three
+  attention questions; `motion` on a clip is the Gemini note's.
 - **Watch-and-hear viewer**: where the host has it, takes the film
   whole with its sound and answers every question. The model is a
   setting; the provider samples video at one frame a second by

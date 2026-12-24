@@ -5008,3 +5008,36 @@ The owner's words are in
   list, each with its block and a real attempt that was refused; a no
   without both fails the checks. A no he takes back leaves the list and its
   block together (5bb).
+- **5bd** (2026-12-24) Owner: "when its a text like a logo for example i dont
+  mind doing it by code but it has to be extremely done well with advanced
+  code language. but objects or anything else is a no". Rule: code may make
+  lettering only (a logo made of letters, a monogram, a headline, moving or
+  3D type), and only at top craft: a name merely typed in a font fails.
+  Objects and every other picture are never drawn by code, a logo's symbol
+  included. His own 4sf keeps the small one-colour icons of a menu; bars and
+  lines of real figures are data, not pictures. Sharpens 5ad and 5bc.
+- **5be** (2026-12-24) Owner, asked how a logo symbol is made if not by code
+  (generate it and turn it into a clean file, or letter logos only):
+  "generate the symbol". Rule: a logo symbol is designed by one of our
+  picture models, from a written idea for this brand, one colour first and
+  without letters; it is then turned into a clean vector master, checked
+  against the picture, and set with the lettering code makes (5bd). This
+  replaces "no image model touches a logo" and "no trace is ever a master"
+  in our guides and tools.
+- **5bf** (2026-12-24) Owner, asked whether paid ads should carry an Arabic
+  line because UAE law asks for Arabic in adverts to consumers: "language is
+  always a question asked to the client. whatever he decides will apply".
+  Rule: every order of every service asks the client which language or
+  languages (and which dialect, where he wants one) before work starts; his
+  answer rules every piece, page, ad and message of that order, and nothing
+  of ours assumes, adds or drops a language. For ads the question also tells
+  him what the law says. Replaces the defaults of 4rs and 4yz.
+- **5bg** (2026-12-24) Owner, told that the first reading of the pool was not
+  finished and had been sampled only: "so you didnt audit the pool basically"
+  and "i want a full audit line by line for the pool". Rule: every file of
+  the pool (its own list, `org/knowledge-pool.json`: guides, studies,
+  standards, research) and every exam is read whole, line by line, by a
+  second reader who does not lean on the first; each file has a row with the
+  lines read, its fingerprint and the faults found; the audit is called done
+  only when a check finds a row for every file. Until then he is told what
+  share is read, never that the pool is audited.

@@ -23,26 +23,33 @@
   },
   "4fz": {
    "by": [
-    "4gc"
+    "4gc",
+    "4wc"
    ],
    "gone": [
-    "AED ?[24],?000"
+    "AED ?[24],?000",
+    "if not, offer a shoot",
+    "[Cc]harge a shoot"
    ],
-   "why": "the shoot margin is a fixed 20 per cent of the shooter's price"
+   "why": "shoot margin is 20 per cent; no shoot until talent is registered"
   },
   "4hi": {
    "by": [
     "4uk",
     "4pa",
-    "4pc"
+    "4pc",
+    "4wn"
    ],
    "gone": [
     "motion-graphics reels? and cinematic",
     "both kinds",
     "2\\.5 for footage",
-    "dearer of [^ ]+ Image 2\\.6"
+    "dearer of [^ ]+ Image 2\\.6",
+    "weekly packages?",
+    "packages follow 4uk \\(4 and 7",
+    "Package [12]: one static post"
    ],
-   "why": "reel style is the client's pick (4uk); models follow 4pa, 4pc"
+   "why": "reel style is the client's pick; models per 4pa, 4pc; monthly"
   },
   "4mb": {
    "by": [
@@ -54,6 +61,131 @@
     "does the domain, hosting and link"
    ],
    "why": "going live is guidance only: no access taken, no set-up done"
+  },
+  "4pc": {
+   "by": [
+    "4zm"
+   ],
+   "gone": [
+    "only for Nano Banana 3",
+    "there is no other picture model"
+   ],
+   "why": "pictures may be Nano Banana 3, Flux 3.1 or Muse Image 2"
+  },
+  "4wi": {
+   "by": [
+    "4ys",
+    "4zz"
+   ],
+   "gone": [
+    "spend stays capped",
+    "capped per order"
+   ],
+   "why": "no money limit stands before launch"
+  },
+  "4uk": {
+   "by": [
+    "4wn"
+   ],
+   "gone": [
+    "pieces a week",
+    "a week \\(1 static"
+   ],
+   "why": "packages are 16 and 30 pieces a month"
+  },
+  "4bq": {
+   "by": [
+    "4um",
+    "4ze"
+   ],
+   "gone": [
+    "only the five set questions"
+   ],
+   "why": "the brief is an open talk"
+  },
+  "4ft": {
+   "by": [
+    "4ry",
+    "4xa"
+   ],
+   "gone": [
+    "Treat silence on a preview as approval"
+   ],
+   "why": "silence approves only where a rule sets a window"
+  },
+  "4jh": {
+   "by": [
+    "4qm",
+    "4za"
+   ],
+   "gone": [
+    "\\(2-4 word headlines,"
+   ],
+   "why": "headline length is an aim"
+  },
+  "4ht": {
+   "by": [
+    "4ro"
+   ],
+   "gone": [
+    "AED ?[0-9]"
+   ],
+   "why": "no price is told but the social packages"
+  },
+  "4hu": {
+   "by": [
+    "4ro"
+   ],
+   "gone": [
+    "AED ?[0-9]"
+   ],
+   "why": "no price is told but the social packages"
+  },
+  "4hq": {
+   "by": [
+    "4ro"
+   ],
+   "gone": [
+    "AED ?[0-9]"
+   ],
+   "why": "no price is told but the social packages"
+  },
+  "4hr": {
+   "by": [
+    "4ro"
+   ],
+   "gone": [
+    "AED ?[0-9]"
+   ],
+   "why": "no price is told but the social packages"
+  },
+  "4hz": {
+   "by": [
+    "4ro"
+   ],
+   "gone": [
+    "AED ?[0-9]"
+   ],
+   "why": "no price is told but the social packages"
+  },
+  "4lp": {
+   "by": [
+    "4yg"
+   ],
+   "gone": [
+    "every council member"
+   ],
+   "why": "the council gave way to the card path"
+  },
+  "4wm": {
+   "by": [
+    "4xa",
+    "4xb"
+   ],
+   "gone": [
+    "72 hours after payment"
+   ],
+   "why": "five working days now; videos wait for approved scripts"
   }
  }
 }

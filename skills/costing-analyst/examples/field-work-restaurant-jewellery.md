@@ -1,5 +1,8 @@
 # Example: field work for a restaurant and a jewellery seller
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Invented clients, invented figures, USD. Date read: the day of
 costing. Pricing is parked (4qq, 4qy): each line is a supplier's
 figure at cost; nothing is added to it.

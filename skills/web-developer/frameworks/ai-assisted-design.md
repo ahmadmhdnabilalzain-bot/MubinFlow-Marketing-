@@ -25,7 +25,7 @@ Verified: 2026-12-10
 | Step | AI does | Checked by |
 |------|---------|-----------------------|
 | Research | Summarise competitors, search terms | Sources, dates |
-| IA | Propose sitemap options | Tree test with real people |
+| IA | Propose sitemap options | Tree test, blind model visitors |
 | Wireframe | Draft block outlines | Mobile, Arabic, one action |
 | Copy | Variants, microcopy options | `copywriter`, `arabic-editor` |
 | Images | Drafts, backgrounds, crops | Brand, claims, rights |
@@ -56,9 +56,10 @@ Each row ends on a named check. [judgment]
   responsive sites) and Dev Mode code generation; Webflow lists an AI
   MCP server on its plans. [S196][S198][S202] Features change fast;
   read the live page before promising one.
-- This agent's own tools: it writes specs and drafts as artifacts; it
-  makes no images itself. Images come from the `generation-specialist`
-  under a signed plan; brand files from the `graphic-designer`.
+- This agent's own tools: it writes specs and drafts as artifacts, and
+  makes pictures only through `media_make` from the signed plan; other
+  images come from the `generation-specialist`, brand files from the
+  `graphic-designer`.
 - The client, with the vendor tool, can run a prompt the agent writes
   and return the result for the agent to check.
 
@@ -104,4 +105,4 @@ build file.
 - **Client data in a tool**: only in a tool the client has approved in
   writing; otherwise use invented fixture data.
 - **Trap**: letting the speed of the first draft set the budget. State
-  the review time on the quote. [judgment]
+  the review time in the estimate. [judgment]

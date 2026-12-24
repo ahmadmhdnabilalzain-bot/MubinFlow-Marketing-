@@ -72,7 +72,7 @@ Steps in px: 4 8 12 16 24 32 48 64 96. Section padding is one token:
 ## Grid
 
 ```css
-.wrap { width: min(100% - 2 * var(--margin), 1224px);
+.wrap { width: min(100% - 2 * var(--margin), 1200px);
   margin-inline: auto; }
 .grid { display: grid; gap: var(--gutter);
   grid-template-columns: repeat(4, 1fr); }
