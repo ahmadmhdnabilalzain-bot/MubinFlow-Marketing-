@@ -91,30 +91,9 @@ export async function showsSomething(frames) {
   return false;
 }
 
-/** AVIF copies of one set under the set's weight, or an error. */
-async function encoded(frames, name, maxBytes) {
-  for (const quality of [55, 45, 35]) {
-    const out = [];
-    for (const [i, f] of frames.entries()) {
-      out.push({ path: `${name}/f${String(i).padStart(3, '0')}.avif`,
-        data: await sharp(f).avif({ quality, effort: 4 }).toBuffer() });
-    }
-    if (out.reduce((n, x) => n + x.data.length, 0) <= maxBytes) return out;
-  }
-  throw new Error(`the ${name} frames stay over ${maxBytes} bytes`);
-}
-
 /** The one tar of both sets, written to `out`. */
 export async function packFrames({ desk, phone, source, out }) {
-  const { FRAME_SHAPE } = await workspace('frame-set');
-  const { tarOf } = await workspace('tar');
-  const counts = { desk: desk.length, phone: phone.length };
-  const set = { path: 'set.json',
-    data: Buffer.from(JSON.stringify({ source, counts })) };
-  const made = tarOf([set,
-    ...await encoded(desk, 'desk', FRAME_SHAPE.desk.maxBytes),
-    ...await encoded(phone, 'phone', FRAME_SHAPE.phone.maxBytes)]);
-  if (!made.ok) throw new Error(`cannot pack ${made.name}`);
-  fs.writeFileSync(out, made.tar);
+  const { frameTar } = await workspace('frame-pack');
+  fs.writeFileSync(out, await frameTar({ desk, phone, source }));
   return out;
 }
