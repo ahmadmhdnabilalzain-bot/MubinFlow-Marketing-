@@ -11,6 +11,8 @@ import { buildRecord, fileRecord, requiredGuides, speechRecord }
   from './lib/prompt-record.mjs';
 import { onRecord, standInReading, writeForMaker }
   from './lib/prompt-write.mjs';
+import { approvedScript, standInCalls }
+  from './lib/prompt-record-testkit.mjs';
 import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
   from './lib/usage.mjs';
 
@@ -22,6 +24,9 @@ writeCap(dir, 100);
 fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
   callId: 'plan-1', outcome: 'ok', delivered: true,
   pool: { segments: ['s1'] } })}\n`);
+// the writers' calls as the job's usage lines would show them
+standInCalls(dir, ['draft', 'stand-in-review', 'loop-draft',
+  'loop-review', 'w', 'r']);
 const ctx = { job: JOB, step: 'gen', role: 'generation-specialist',
   service: 'logo-and-identity', root, planId: 'plan-1',
   checklist: guidelinesOf().files };
@@ -91,9 +96,15 @@ await outcome('words changed after the review', async () => {
 });
 await outcome('speech: the approved script', async () => {
   const script = 'Fresh bread from seven each morning.';
-  fileRecord(speechRecord({ script, approval: 'approved script, stand-in' }));
+  fileRecord(speechRecord({ script,
+    approval: approvedScript(root, script) }));
   await post('api.elevenlabs.io', 'v1/text-to-speech/voice-1',
     { text: script });
+});
+await outcome('a made-up reviewer call id', async () => {
+  fileRecord(buildRecord({ prompt: 'A jug.', model: NANO, writerCallId: 'w',
+    reviewCallId: 'invented', followed: followed() }));
+  await picture('A jug.');
 });
 await outcome('sound with no record', () => post('api.elevenlabs.io',
   'v1/sound-generation', { text: 'a door chime' }));

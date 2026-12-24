@@ -64,7 +64,9 @@ test('the card road\'s filed record pays for exactly its words', async () => {
     JSON.stringify({ ...got.record,
       promptSha: crypto.createHash('sha256').update(words).digest('hex') }));
   const call = (prompt) => takeRecord({ provider: 'fal',
-    path: `/${MAKER}`, json: { prompt } }, out);
+    path: `/${MAKER}`, json: { prompt } }, out,
+  ['draft-1', 'stand-in-review'].map((callId) => ({ callId,
+    outcome: 'ok' })));
   const image = onRecord(out, ({ prompt }) => call(prompt));
   assert.ok(image({ prompt: words }).promptSha);
   assert.match(image({ prompt: `${words} More.` }).why, /refused/);

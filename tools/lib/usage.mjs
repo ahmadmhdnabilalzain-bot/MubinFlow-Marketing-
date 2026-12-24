@@ -639,7 +639,7 @@ export async function gatedFetch(url, init = {}) {
   if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
     + 'door: give the test a stand-in fetch');
   // 5bq: a maker is paid only for the words on record
-  const mayPay = takeRecord(r, dir);
+  const mayPay = takeRecord(r, dir, readUsage(dir));
   if (mayPay.why) fail(`job ${c.job ?? "none"}: ${mayPay.why}`);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
