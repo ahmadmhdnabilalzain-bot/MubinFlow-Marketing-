@@ -75,9 +75,9 @@ not re-timed. Easing curves were not measured.
 - Colour: sky #d3cbd2 to #e8b66e, ground #050303, scan #0e1012, page
   #f0f0f0 to #ffffff, card dark green #042523, lime #abff02.
 - Type: a neutral grotesque with a small spaced mono.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  section headline capitals 87 px (6.0 percent of screen height), film
-  line capitals about 105 px (7.3), body 18 px (1.25).
+- Measured sizes, in page pixels at 1920 wide:
+  section headline capitals 65 px (6.0 percent of screen height), film
+  line capitals about 79 px (7.3), body 14 px (1.25).
 - Layout: film full bleed with words in the dark lower half; then a centred
   column, three cards, inputs beside a dark result card.
 ## 8. Pointer, sound, phone, load

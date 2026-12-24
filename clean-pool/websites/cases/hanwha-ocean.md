@@ -77,8 +77,8 @@ not re-timed. Easing curves were not measured.
   #0c0c0c, sea blue #182430, pale model sky #a8b4cc.
 - Type: one rounded geometric sans in sentence case; large two-line
   headlines on the left third.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  hero capitals 98 px (6.8 percent of screen height), body 25 px (1.7).
+- Measured sizes, in page pixels at 1920 wide:
+  hero capitals 74 px (6.8 percent of screen height), body 19 px (1.7).
 - Layout: wide white gutters, words left and picture right or full bleed;
   a numbered side index; chapter marker at the right.
 ## 8. Pointer, sound, phone, load

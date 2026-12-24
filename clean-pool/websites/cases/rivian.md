@@ -87,8 +87,8 @@ not re-timed. Easing curves were not measured.
   for main actions; terracotta on some pages.
 - Type: one wide rounded grotesque. The huge name capitals are about 23
   percent of screen height (its foot is behind the car).
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  model headline capitals 31 px (2.2 percent), price line 15 px (1.0).
+- Measured sizes, in page pixels at 1920 wide:
+  model headline capitals 23 px (2.2 percent), price line 11 px (1.0).
 - Layout: full-width media, hero words about 2 percent in from the left,
   price low left, two pills low right, a floating white header with margin.
 ## 8. Pointer, sound, phone, load

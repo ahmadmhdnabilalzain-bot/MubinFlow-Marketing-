@@ -76,9 +76,9 @@ not re-timed. Easing curves were not measured.
 - Colour: near black #000000 in film, pale greys #dedede to #f6f6f6, one
   red about #d51d25 for headings, tab, buttons and handle; a cyan slab.
 - Type: Funnel Display for headlines, Inter for text.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  "1 keV" capitals 72 px (5.0 percent of screen height), panel heading
-  27 px (1.9), body 16 px (1.1).
+- Measured sizes, in page pixels at 1920 wide:
+  "1 keV" capitals 54 px (5.0 percent of screen height), panel heading
+  20 px (1.9), body 12 px (1.1).
 - Layout: full-width film, a model beside a text panel, one screen per
   step with a card low in a corner, a tall footer.
 ## 8. Pointer, sound, phone, load

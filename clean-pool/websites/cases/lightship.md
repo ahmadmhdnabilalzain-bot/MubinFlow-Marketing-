@@ -82,9 +82,9 @@ not re-timed. Easing curves were not measured.
 - Colour: white #ffffff, cream #f2eee8, loader #f6f6f6, black type, one
   red-orange near #f95c3f for actions and dots, pale grey for body text.
 - Type: one grotesque.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  split hero headline capitals 77 px (5.3 percent of screen height),
-  body capitals 24 px (1.7 percent).
+- Measured sizes, in page pixels at 1920 wide:
+  split hero headline capitals 58 px (5.3 percent of screen height),
+  body capitals 18 px (1.7 percent).
 - Layout: full-width rounded cards with a thin white margin, a floating
   thin header, the price bar pinned low; body lines about 60 characters.
 ## 8. Pointer, sound, phone, load

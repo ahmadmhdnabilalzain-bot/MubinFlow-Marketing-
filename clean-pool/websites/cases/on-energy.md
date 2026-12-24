@@ -79,8 +79,8 @@ not re-timed. Easing curves were not measured.
 - Colour: yellow #fff314, black #000000, panel grey #1f1f1f, light sheet
   #eeeeee, studio dark #343638; red only for the problem.
 - Type: one light grotesque with a mono face on buttons and tags.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  hero capitals 83 px (5.8 percent of screen height), body 17 px (1.2).
+- Measured sizes, in page pixels at 1920 wide:
+  hero capitals 62 px (5.8 percent of screen height), body 13 px (1.2).
 - Layout: 12 px header margin, content 48 px in, hero words left, offer
   card bottom right, two-column chapters, large empty space.
 ## 8. Pointer, sound, phone, load
