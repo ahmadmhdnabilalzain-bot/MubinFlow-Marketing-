@@ -37,11 +37,13 @@ const RULES = "Two different interviewers held an onboarding chat with "
   + "conversation (an open, natural one that understood the business, "
   + "built on answers and left a real person willing to pay), and which "
   + "brief leaves less to guess when building what was ordered. "
+  // only one side has an approval step, so the ending is not counted
+  + "One side has a button to approve and pay and the other does not: "
+  + "do not count how either talk ended, or any offer to approve. "
   + PRICE_RULE;
 
 const page = (r: Record) => [
   r.turns.map((t) => `${t.from}: ${t.text}`).join("\n"),
-  `Ended: ${r.ending}`,
   `Filed: ${JSON.stringify(r.filed.brief)}`].join("\n\n");
 
 const keptTalk = (file: string) => (unfiled(JSON.parse(
