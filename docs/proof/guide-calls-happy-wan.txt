@@ -1,4 +1,4 @@
-== call: draft, 45714 characters
+== call: draft, 42393 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
@@ -6,14 +6,13 @@ craft pages: skills/generation-specialist/frameworks/prompt-method.md
   docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
   docs/benchmarks/makers/video-happy-wan-owner.md
-  skills/media-generation/muse-prompting.md
   skills/media-generation/photographed-people.md
   skills/media-generation/video-from-text.md
   skills/media-generation/choosing-models.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
 whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
-== call: review, 39029 characters
+== call: review, 39094 characters
 craft pages: docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
   docs/benchmarks/makers/video-happy-wan-owner.md
@@ -24,7 +23,7 @@ craft pages: docs/benchmarks/makers/video-happy-wan.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
 whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
-== call: adjust, 45816 characters
+== call: adjust, 42495 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
@@ -32,7 +31,6 @@ craft pages: skills/generation-specialist/frameworks/prompt-method.md
   docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
   docs/benchmarks/makers/video-happy-wan-owner.md
-  skills/media-generation/muse-prompting.md
   skills/media-generation/photographed-people.md
   skills/media-generation/video-from-text.md
   skills/media-generation/choosing-models.md

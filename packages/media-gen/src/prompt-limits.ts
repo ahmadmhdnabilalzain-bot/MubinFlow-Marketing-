@@ -2,8 +2,7 @@
 // Clip lengths and ratios are the host catalogue's (model-facts.md,
 // 2026-12-10). Prompt lengths are marked by `basis`: "maker" where the
 // maker's own API page states the cap, "ours" where no figure was
-// found (none for the three models of org/gen-models.json, read
-// 2026-12-18) and the cap is set low enough that detail is not lost.
+// found and the cap is set low enough that detail is not lost.
 // A host that learns a maker's real limit changes the row here and
 // nowhere else.
 import type { Family } from "./prompt-types";
@@ -36,7 +35,8 @@ export const LIMITS: Record<Family, Limit> = {
     seconds: { min: 4, max: 30 }, aspects: ["16:9", "9:16", "4:3", "3:4",
       "1:1", "21:9"],
     refs: { image: 20, video: 5, audio: 5, all: 30 } },
-  "happy-wan": { softWords: 450, hardChars: 6000, basis: "ours",
+  // the maker's cap (road page); 450 words is our own advice
+  "happy-wan": { softWords: 450, hardChars: 25_000, basis: "maker",
     seconds: { min: 2, max: 45 },
     // fal's list for text, image and reference (road page, 2026-12-23)
     aspects: ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9", "adaptive"],
