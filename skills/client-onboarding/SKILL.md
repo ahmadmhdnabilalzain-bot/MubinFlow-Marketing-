@@ -174,8 +174,7 @@ Frameworks:
 - [Budget ratios](frameworks/qualification-and-budget-ratios.md): fit.
 - [Property in the notes](frameworks/property-in-notes.md): property lines.
 - [Question design](frameworks/question-design.md): writing questions.
-- [Needs method](frameworks/needs-method.md): what an order needs, asking,
-  reacting and the stranger's check (every intake chat).
+- [Needs method](frameworks/needs-method.md): every intake chat.
 - [Question banks](frameworks/question-banks.md): by service, sector.
 - [Plain-word intake](frameworks/plain-word-intake.md): nine questions.
 - [Media source](frameworks/media-source-per-piece.md): photo/video source.

@@ -839,28 +839,28 @@
    "bytes": 13949307
   },
   "website/craft": {
-   "files": 1742,
-   "bytes": 11384900
+   "files": 1743,
+   "bytes": 11389491
   },
   "logo-and-identity/craft": {
-   "files": 918,
-   "bytes": 6258982
+   "files": 919,
+   "bytes": 6263573
   },
   "social-content/craft": {
-   "files": 1614,
-   "bytes": 10638831
+   "files": 1615,
+   "bytes": 10643422
   },
   "seo-geo/craft": {
-   "files": 963,
-   "bytes": 6699307
+   "files": 964,
+   "bytes": 6703898
   },
   "social-campaigns/craft": {
-   "files": 1693,
-   "bytes": 11178609
+   "files": 1694,
+   "bytes": 11183200
   },
   "ugc-photo-video/craft": {
-   "files": 1513,
-   "bytes": 10282655
+   "files": 1514,
+   "bytes": 10287246
   },
   "website/order-steps": {
    "files": 61,
@@ -15546,9 +15546,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "34b5bff4a19db3ed",
+     "5b339a1240b25cfa",
      "craft",
-     13541
+     13606
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15743,6 +15743,13 @@
       "26753c18a157f1bd",
       "craft",
       2125
+     ],
+     "needs-method.md": [
+      "What this order needs: the method",
+      "Use this in every intake chat, for any business...",
+      "7e5883891ecd6687",
+      "craft",
+      4526
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
