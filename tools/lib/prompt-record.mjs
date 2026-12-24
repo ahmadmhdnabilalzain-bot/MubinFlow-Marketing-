@@ -1,0 +1,199 @@
+// The record of a maker's prompt, and the one door that holds a paid call
+// to it (LEDGER 5bq, 4ty, 4tz). An agent writes the prompt from the
+// maker's guide pages (org/craft-handover.json), a second reading adjusts
+// it, and the record names both calls and the mark of the exact words.
+// The usage gateway asks `takeRecord` before it pays: a filed record
+// pays for one call (or the candidates it declares), so a retry or a
+// remake needs a record of its own. Speech is the client's approved
+// script: its record is the approval.
+//
+// For a road: build the record when the prompt is final (`buildRecord`,
+// or `speechRecord`), hand it to `fileRecord`, then call the maker with
+// exactly that prompt.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { makerRows, ROOT } from './craft-handover.mjs';
+import { modelOf } from './usage-meter.mjs';
+import { WATCHERS } from './usage-kind.mjs';
+
+export const RECORD_FILE = 'prompt-records.jsonl';
+const WRITER_SEAT = 'generation-specialist';
+
+const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+const flat = (s) => String(s).replace(/[*_`>#-]+/g, ' ')
+  .replace(/\s+/g, ' ').trim().toLowerCase();
+const spoken = (s) => String(s).replace(/\[[^\]]*\]/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const list = (v) => (Array.isArray(v) ? v : []);
+const seatModel = (seat) => JSON.parse(read('org/runtime.json'))
+  .models[seat];
+
+/** The maker's guide files of a model; throws for an unknown maker. */
+export const requiredGuides = (model) => [...new Set(makerRows(model)
+  .map(([file]) => file))];
+
+/** The guide files with their marks. */
+export const marksOf = (files) => files.map((file) => ({ file,
+  sha256: sha(read(file)) }));
+
+/** The record of one written and second-read prompt. `guides`: what the
+ * writer was handed beyond the maker's pages. */
+export function buildRecord({ prompt, model, seat = WRITER_SEAT,
+  writerModel, writerCallId, reviewCallId, followed, adjustments = [],
+  guides = [] }) {
+  return { seat, model: writerModel ?? seatModel(seat), writerCallId,
+    reviewCallId, maker: model,
+    guides: marksOf([...new Set([...requiredGuides(model), ...guides])]),
+    followed: list(followed), adjustments, promptSha: sha(prompt) };
+}
+
+/** The record of speech: the approved script and who approved it. */
+export const speechRecord = ({ script, approval }) => ({ kind: 'speech',
+  approval, script, promptSha: sha(script) });
+
+function speechFaults(r, text) {
+  return [...(String(r.approval ?? '').trim() ? []
+    : ['the speech record names no approval']),
+  ...(spoken(text) === spoken(r.script) ? []
+    : ['the words sent are not the approved script'])];
+}
+
+function guideFaults(r, model) {
+  const have = new Map(list(r.guides).map((g) => [g.file, g.sha256]));
+  return requiredGuides(model).flatMap((f) => {
+    if (!have.has(f)) return [`the record lacks the guide ${f}`];
+    return have.get(f) === sha(read(f)) ? []
+      : [`the guide ${f} has changed since the prompt was written`];
+  });
+}
+
+function followedFaults(r) {
+  const corpus = flat(list(r.guides).map((g) => read(g.file)).join('\n'));
+  const lines = list(r.followed);
+  return lines.length && lines.every((l) => flat(l).length > 15
+    && corpus.includes(flat(l))) ? []
+    : ['the record quotes no guide line followed'];
+}
+
+/** Why `prompt` may not be paid for on this record; [] when it may.
+ * `model` is the maker's model. */
+export function recordFaults(record, prompt, model) {
+  if (!record) return ['the prompt has no written record (5bq, 4tz)'];
+  if (record.kind === 'speech') return speechFaults(record, prompt);
+  return [...guideFaults(record, model),
+    ...(record.seat && record.model ? []
+      : ['the record names no writing seat and model']),
+    ...(record.writerCallId && record.reviewCallId
+      && record.writerCallId !== record.reviewCallId ? []
+      : ['the record lacks its writer or second reading call']),
+    ...(Array.isArray(record.adjustments) ? []
+      : ['the record holds no adjustments of the second reading']),
+    ...followedFaults(record),
+    ...(record.promptSha === sha(prompt) ? []
+      : ['the prompt sent is not the prompt on record'])];
+}
+
+// ---- which calls are a maker's ----
+
+const VIDEO = /video|muse-video|happy-wan|veo|kling/i;
+const LISTEN = /speech-to-text|scribe|audio-isolation|forced-alignment/;
+const GOOGLE_MAKER = /image|banana|veo|imagen|lyria/i;
+
+const joined = (x) => list(x).map((i) => i.text ?? '').join('\n');
+const speechText = (j) => (Array.isArray(j.inputs) ? joined(j.inputs)
+  : j.text);
+
+function falKind(model, j) {
+  if (WATCHERS.has(model) || LISTEN.test(model)) return null;
+  if (/elevenlabs\/(tts|text-to-dialogue)/.test(model)) {
+    return ['speech', speechText(j)];
+  }
+  const text = j.prompt ?? j.text;
+  if (VIDEO.test(model)) return ['film', text];
+  if (/music|sound/.test(model)) return ['sound', text];
+  if (/to-3d|hunyuan-3d/.test(model)) return ['3d', text];
+  return [/edit/.test(model) ? 'picture-edit' : 'picture', text];
+}
+
+function elevenKind(p, j) {
+  if (/text-to-(speech|dialogue)/.test(p)) return ['speech', speechText(j)];
+  if (/\/music/.test(p)) {
+    return ['sound', j.prompt ?? (j.composition_plan
+      && JSON.stringify(j.composition_plan))];
+  }
+  if (/sound-generation/.test(p)) return ['sound', j.text];
+  if (/text-to-voice/.test(p)) return ['voice', j.voice_description];
+  return null;
+}
+
+function googleKind(model, j) {
+  const out = j.generationConfig?.responseModalities ?? [];
+  if (!GOOGLE_MAKER.test(model) && !out.includes('IMAGE')) return null;
+  const parts = list(j.contents).flatMap((c) => c.parts ?? []);
+  const text = [joined(parts), ...list(j.instances).map((i) => i.prompt),
+    typeof j.input === 'string' ? j.input : joined(j.input)]
+    .filter(Boolean).join('\n');
+  if (/lyria/i.test(model)) return ['sound', text];
+  if (/veo/i.test(model)) return ['film', text];
+  const edit = parts.some((x) => x.inline_data ?? x.inlineData);
+  return [edit ? 'picture-edit' : 'picture', text];
+}
+
+function kindAndText(r, model) {
+  const j = r.json ?? {};
+  if (r.provider === 'fal') return falKind(model, j);
+  if (r.provider === 'elevenlabs') return elevenKind(r.path, j);
+  if (r.provider === 'google') return googleKind(model, j);
+  if (r.provider === 'higgsfield') {
+    return [VIDEO.test(model) ? 'film' : 'picture', j.prompt];
+  }
+  if (r.provider === 'runpod') return ['film', j.input?.prompt];
+  return null;
+}
+
+/** { kind, model, prompt } of a metered request that makes a thing from
+ * words, or null (thinking, listening, or no words sent). */
+export function makerCall(r) {
+  const model = modelOf(r);
+  const got = kindAndText(r, model);
+  if (!got || typeof got[1] !== 'string' || !got[1]) return null;
+  return { kind: got[0], model, prompt: got[1] };
+}
+
+// ---- the register ----
+
+const filed = [];
+
+/** Files a record for the next paid call of its prompt. `draws`: how
+ * many candidates of this one reviewed prompt are declared. */
+export function fileRecord(record, { draws = 1 } = {}) {
+  filed.push({ record, left: draws });
+}
+
+const keyOf = (call) => (call.kind === 'speech' ? spoken(call.prompt)
+  : call.prompt);
+const keyOfRecord = (r) => (r.kind === 'speech' ? sha(spoken(r.script))
+  : r.promptSha);
+
+/** The door: {} for a call that makes nothing from words; { why } to
+ * refuse it; { promptSha } once a sound record is spent on it and
+ * written to the job folder `dir`. */
+export function takeRecord(r, dir) {
+  const call = makerCall(r);
+  if (!call) return {};
+  const key = sha(keyOf(call));
+  const at = filed.findLastIndex((f) => keyOfRecord(f.record) === key);
+  const hit = filed[at];
+  const faults = recordFaults(hit?.record, call.prompt, call.model);
+  if (faults.length) {
+    return { why: `a ${call.kind} of ${call.model} is refused: ${
+      faults.join('; ')}` };
+  }
+  hit.left -= 1;
+  if (hit.left < 1) filed.splice(at, 1);
+  fs.appendFileSync(path.join(dir, RECORD_FILE), `${JSON.stringify(
+    { ...hit.record, paidFor: call.kind })}\n`);
+  return { promptSha: sha(call.prompt) };
+}
