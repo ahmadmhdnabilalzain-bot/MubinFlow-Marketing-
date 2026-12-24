@@ -66,10 +66,10 @@ marketing analyst reads data and tracking.
 - Language rule: how a contact with no stored language is handled (the
   language of the sign-up, then the last reply, then one tap stored
   with its date), and who writes each language; Arabic text drafted by
-  the agent is held, never scheduled, until the automated Arabic checks
-  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
-  and `dialect-markers.mjs`; steps in
-  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+  the agent is held, never scheduled, until the automated Arabic checks,
+  which run on your text (`skills/arabic-editor/scripts/`
+  `text-hygiene.mjs` and `dialect-markers.mjs`; steps in
+  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`),
   pass and
   are logged.
 - Frequency cap: messages a week per contact, flows included; any

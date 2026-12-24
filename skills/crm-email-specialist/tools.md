@@ -101,8 +101,9 @@ limits are [unverified]. The agent has no DM tool and writes a spec
 
 ## Checkers
 
-- Google Postmaster Tools: spam rate, reputation, authentication,
-  delivery errors for Gmail traffic, with up to 24 hours lag [S9].
+- Google Postmaster Tools: spam rate, authentication and
+  delivery errors for Gmail traffic, with up to 24 hours lag [S9];
+  the domain and IP reputation dashboards are being retired.
 - Seed and inbox-placement testers (mail-tester, GlockApps): use for
   pre-send placement and header checks; treat scores as indicative.
 - DMARC report processors: read aggregate reports; see

@@ -78,7 +78,7 @@ Build the calendar as layers so one change moves one layer.
 | Holiday day | hold | hold | hold | send |
 | Friday congregation | hold | hold | hold | send |
 | Iftar (Ramadan) | hold | hold | hold | send |
-| Outside 09:00-18:00 | send if opted in | hold | hold | send |
+| Outside 09:00-18:00 | 08:00-21:00 if opted in | hold | hold | send |
 | Unannounced date in copy | hold | hold | hold | hold |
 | Open complaint | hold | hold | hold | send |
 
