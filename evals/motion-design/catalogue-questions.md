@@ -232,10 +232,9 @@ File: `catalogue/scroll-2.md`
 ### Q27 [expert]
 What does `ScrollTrigger.batch` do and when is it worth it?
 
-Expected answer: it groups the callbacks of many triggers inside a short
-interval and hands over an array, so a grid of 12 or more cards can stagger
-as one group (here 0.08 s apart, 0.7 s, power3.out) without a trigger and
-observer per card.
+Expected answer: GSAP is not used on any site, so it is not chosen. A grid
+of cards staggers with one IntersectionObserver (entry 27) and a CSS delay
+of about 80 ms per card.
 File: `catalogue/scroll-2.md`
 
 ### Q28
