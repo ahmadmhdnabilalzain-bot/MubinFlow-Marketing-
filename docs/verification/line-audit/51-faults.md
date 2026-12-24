@@ -65,3 +65,7 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   now the written update.
 - `evals/account-manager/scenarios.md` 83: client cancelled meetings; now
   unanswered updates.
+- `evals/ai-search/questions-gaps.md` 5: "native-written" colloquial; no
+  person writes it, the agents attest it.
+- `evals/ai-search/questions.md` 141-144: listed three checkout countries; the
+  pack and `d51-questions.md` give four, UK included.

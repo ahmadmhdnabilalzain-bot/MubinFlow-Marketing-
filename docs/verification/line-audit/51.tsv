@@ -22,3 +22,8 @@ evals/account-manager/scenarios-stretch.md	159	c5fec16e23ef	a0139f22e353	1	tasks
 evals/account-manager/scenarios-u08.md	45	39085068e882	-	0	tasks: wrong post, conflicting orders, takeover, headline
 evals/account-manager/scenarios-w3.md	16	d0c3f4b9edc4	c041b8d8f7ba	1	tasks: when a number is final, point after window
 evals/account-manager/scenarios.md	179	d079baee7dfe	c522ede3c78b	3	tasks: brief, sign-off, bad number, renewal, recommendation
+evals/ai-search/d21-questions.md	253	e6171f260bda	-	0	quiz: AI bots, Arabic prompts, ChatGPT ads, wrong facts
+evals/ai-search/d3-questions.md	179	8e5ccb20c6a7	-	0	quiz: snippet controls, entity signals, agent readiness, shopping
+evals/ai-search/d51-questions.md	172	80cd9ee835ef	-	0	quiz: AI search reports, commerce terms, llms.txt, crawlers
+evals/ai-search/questions-gaps.md	18	820c6467043c	291e7775119c	1	quiz: Arabic prompt forms, GEO test, featured snippets
+evals/ai-search/questions.md	255	23fdc69e4079	4efe356cd237	1	quiz: AI crawlers, measurement, evidence, ads in answers
