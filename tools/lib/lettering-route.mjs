@@ -34,7 +34,7 @@ export async function lettered(route, names, { letter, about }) {
 
 /** The picked route, drawn again when a corrected name no longer fits. */
 export async function fitted(route, sheet, ports) {
-  if (!route.symbol || !letteringGap(route, namesOf(sheet))) {
+  if (!letteringGap(route, namesOf(sheet))) {
     return { ok: true, route, changed: false };
   }
   const got = await lettered(route, namesOf(sheet), ports);

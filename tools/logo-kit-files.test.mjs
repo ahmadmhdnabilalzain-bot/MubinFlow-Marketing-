@@ -6,6 +6,7 @@ import test from 'node:test';
 import './lib/logo-tsx.mjs';
 import { createRequire } from 'node:module';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 import { deliveryFiles, manifestNames } from './lib/logo-kit-files.mjs';
 import { identityOf, slugOf } from './lib/logo-kit.mjs';
 import { arabicFaults, kitFileFaults } from './lib/logo-open.mjs';
@@ -20,7 +21,7 @@ const route = { mark: 'quarter-split', font: 'inter', layout: 'side',
 
 function files(en, ar) {
   const sheet = { ...cafeSheet(), tradeName: { en, ar } };
-  const id = identityOf(route, sheet);
+  const id = identityOf(drawnSample(route, sheet), sheet);
   const made = Object.values(manifestNames(slugOf(en)))
     .map((path) => ({ path, bytes: Buffer.from('x') }));
   return { id, out: deliveryFiles(id, made, ['en', 'ar']) };
@@ -79,7 +80,8 @@ test('a mirrored Arabic name is refused', async () => {
   const list = [{ path: 'logo/wordmark-ar.svg',
     bytes: Buffer.from(mirrored) },
   { path: 'logo/stacked-ar.svg', bytes: good }];
-  const faults = await arabicFaults(list, id.slug, 'مقهى زيتون');
+  const faults = await arabicFaults(list, id.slug, 'مقهى زيتون',
+    { drawn: true });
   assert.ok(faults.some((f) => /wordmark-ar.*not the name/.test(f)),
     faults.join('; '));
   assert.ok(!faults.some((f) => /stacked-ar.*not the name/.test(f)));
