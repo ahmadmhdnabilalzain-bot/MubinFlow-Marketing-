@@ -63,7 +63,7 @@ talent signs up.
 Ask for the client's photos before the first piece that needs them, and
 order the calendar to hold the opening or offer date. A product set puts the 360
 video on the hero items: the best sellers and the highest priced.
-A need we do not sell (shoot, stylist, drone, outside voice artist):
+A need we do not sell (shoot, stylist, drone):
 say so and plan without it; never price it yourself.
 
 ## The one line
