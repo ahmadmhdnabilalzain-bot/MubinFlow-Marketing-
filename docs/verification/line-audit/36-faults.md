@@ -95,20 +95,22 @@ Line numbers are those of the text as read.
   a two-cell test of AED 4,320 as fitting a reserve of at most 2,700; now
   says it needs two months' reserve.
 
-- skills/ppc-specialist/library/examples/google-build-home-services.md:14 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/meta-build-cafe.md:15 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/meta-build-clinic.md:14 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/meta-build-gym.md:15 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/rakan-small-budget.md:8 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/tiktok-build-cafe.md:14 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
-- skills/ppc-specialist/library/examples/tiktok-build-salon.md:14 rested on the replaced rule
-  4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/google-build-home-services.md:14
+  rested on the replaced rule 4yz; now the client chose both languages for
+  this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-cafe.md:15 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-clinic.md:14 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-gym.md:15 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/rakan-small-budget.md:8 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-cafe.md:14 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-salon.md:14 rested on
+  the replaced rule 4yz; now the client chose both languages for this order
+  (5bf).
 - skills/ppc-specialist/library/examples/google-build-clinic.md:6-20 set
   two AED 150-a-day campaigns on AED 4,500 a month; now 9,200.
 - skills/ppc-specialist/library/examples/google-build-clinic.md:35 matched
@@ -137,6 +139,28 @@ Line numbers are those of the text as read.
 - skills/ppc-specialist/playbooks/high-ticket-launch.md:58 said low and
   high scale every cell, spend too, which leaves cost unchanged; now
   counts at the same spend.
+
+- skills/ppc-specialist/library/l2/example-marjan-movers-calls.md:20 ran ads
+  from 7 am while the call centre opens at 8; now 8 am.
+- skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md:52 called
+  six fields the ceiling; the form allows 12, six is our own mobile ceiling.
+- skills/ppc-specialist/library/l2/google-assets-reference.md:77 said Google
+  offers no WhatsApp message asset; it does, in beta see the linked help page.
+- skills/ppc-specialist/library/l2/google-editor-and-planners.md:60 sent the
+  agent to a Google representative; now check the account or ask in writing.
+- skills/ppc-specialist/library/l2/linkedin-reference.md:79 set English as
+  default and Arabic only for some briefs; language is asked on each order
+  (5bf).
+- skills/ppc-specialist/library/l2/meta-capi-quality.md:89 said a server route
+  needs hosting without saying whose; we sell none, so the client's.
+- skills/ppc-specialist/library/l2/other-channel-test-brief.md:45 set Arabic
+  and English by audience; now the languages the client chose (5bf).
+- skills/ppc-specialist/library/l2/snapchat-ads-reference.md:46 held back
+  accounts under 50 events while line 44 says 50 is not a gate; now about 25.
+- skills/ppc-specialist/library/l2/snapchat-ads-reference.md:74-75 made
+  English the default (4yz); now the client's choice (5bf).
+- skills/ppc-specialist/library/l2/tiktok-ads-reference.md:56 judged at about
+  50 results; the settled TikTok mark is 25 in 7 days.
 
 ## Changed outside the unit
 
