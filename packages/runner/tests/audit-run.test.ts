@@ -14,7 +14,9 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
 
 describe("a run leaves nothing on the pod's disk", () => {
   it("removes its working folder when it ends", async () => {
-    await sdkSession().run({ system: "s", first: "f", model: "claude-x",
+    await sdkSession().run({ system: "s", first: "f",
+      model: "claude-sonnet-5-6",
+      
       tools: [], native: [], signal: new AbortController().signal,
       limits: { maxTurns: 1, maxSeconds: 5, maxCostMicros: 1 },
       dispatch: async () => ({ text: "", images: [] }), emit: () => {} });
