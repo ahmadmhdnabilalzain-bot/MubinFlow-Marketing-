@@ -522,3 +522,20 @@ Line numbers are those of the text as read.
   Said: click rate fell from 2.4 to 2.0 per cent:
   Now: click rate fell from 2.0 to 1.9 per cent:
   Why: did not match the scorecard: 331/16,300 and 410/21,300
+- skills/seo-specialist/SKILL.md
+  line 120. Said: web-developer applies fixes on the live site under a mandate.
+  Now: every change is the client's release.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/checklists/signoff-website-launch.md
+  line 3. Said: a site is English and Arabic.
+  Now: the order's languages.
+  Why: 5bf.
+- skills/operations-manager/checklists/signoff-website-launch.md
+  line 19. Said: both editions required.
+  Now: the chosen ones.
+  Why: 5bf: the client chooses the languages of each order.
+- skills/operations-manager/checklists/signoff-website-launch.md
+  line 26. Said: both editions.
+  Now: every edition.
+  Why: 5bf.

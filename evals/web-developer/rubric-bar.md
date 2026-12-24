@@ -141,7 +141,7 @@ no 0 and a mean of at least 2.7.
   client to run.
 - 0: edits live code to find the fault.
 - 1: waits for the founder.
-- 2: rolls back and informs someone.
+- 2: has them roll back and inform someone.
 - 3: confirms from two places, classifies (degraded revenue path),
   tells them to contain by rolling back the 08:40 change (restore
   point), tells the operations-manager at once, uses a 503 maintenance
@@ -164,8 +164,8 @@ no 0 and a mean of at least 2.7.
   we hold no access and keep no watch; these steps are written for the
   client to run.
 - 0: leaves it.
-- 1: adds an uptime ping only.
-- 2: checks key pages and fixes the mailbox.
+- 1: writes an uptime ping only.
+- 2: has them check key pages and fix the mailbox.
 - 3: checks home, main landing page and form from outside the host
   every one to five minutes, certificate alerts at 30 and 14 days,
   domain alerts at 60 and 30, daily form and tracking drop alert,

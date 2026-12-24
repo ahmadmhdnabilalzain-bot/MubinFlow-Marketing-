@@ -171,9 +171,8 @@ risk note before anything ships. It holds:
    give if it goes wrong ("it was tested", "it is safe", "we
    approved it"). Writing them now stops a later reply from
    rewriting history.
-5. **Support scope**: who supports what, until when, and what is
-   outside (for example "fixes to the animation until day 14; a
-   redesign is a new order").
+5. **Support scope**: what happens after delivery, stated plainly (no
+   access, no watch; a later change is a new order).
 6. **A closing line**: "this record does not protect: ..." naming the
    loss it cannot cover (lost sales while the page is down, a
    visitor's bad first visit, a client's own brand harm).
@@ -191,8 +190,8 @@ the Falcon Bags product page today; asked by the client's owner.
 Guardrails: behind a flag; off for reduced motion and on phones under
 the gate; trace run on one mid-range phone before launch or UNVERIFIED.
 Day one: the client watches add-to-cart rate and frame times hourly and
-rolls back if
-add-to-cart falls 15% against the last week or any frame passes 100 ms.
+rolls back if add-to-cart falls 15% against the last week or any frame
+passes 100 ms.
 Refused lines: "it was tested"; "it is safe on every phone"; "the
 agency approved it".
 Support: none after delivery (no access, no watch); new motion or a

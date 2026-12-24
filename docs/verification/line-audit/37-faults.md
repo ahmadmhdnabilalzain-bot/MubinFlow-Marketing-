@@ -214,3 +214,40 @@ One line a fault: file, line after mending, said, now, why.
 - skills/quality-reviewer/frameworks/accessibility-rows.md lines 75 and 176:
   said: HTML email as a reviewed surface; now: web page only; why: 4uf, no
   email campaigns are sold.
+- skills/project-manager/library/g10/website-delivery.md
+  line 46. Said: daily checks on the live site for a week.
+  Now: the client checks; we hold no access.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/project-manager/templates/website-launch.md
+  line 45. Said: agents watch the first 48 hours.
+  Now: the client's checks.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/project-manager/templates/website-launch.md
+  line 58. Said: hand-off rows for a 48-hour watch by agents.
+  Now: rows removed.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/project-manager/examples/maktab-website-launch.md
+  line 41. Said: our agents watch the client site.
+  Now: the client's own checks.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 37. Said: every site has English and Arabic; dialect is declined.
+  Now: the client's chosen languages (5bf).
+  Why: 5bf: the client chooses the languages of each order.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 48. Said: sitemap lists both editions.
+  Now: every edition ordered.
+  Why: 5bf.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 62. Said: test both languages.
+  Now: each order language.
+  Why: 5bf.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 91. Said: we watch the weekend after a launch.
+  Now: the client's people.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
