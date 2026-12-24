@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2825,
-   "bytes": 15612752
+   "files": 2828,
+   "bytes": 15635710
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 100,
-   "bytes": 363074
+   "files": 97,
+   "bytes": 340116
   },
   "logo-and-identity/taste": {
    "files": 153,
@@ -42176,14 +42176,14 @@
        "Sector bar: healthcare, biotech and wellness",
        "The least a website of ours may be in this sect...",
        "bf7a139f664433cb",
-       "taste",
+       "studies",
        7368
       ],
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
        "The level of the references, not of a tidy shop...",
        "2eff8a21b90241a6",
-       "taste",
+       "studies",
        7996
       ],
       "museums-culture-education.md": [
@@ -42197,7 +42197,7 @@
        "Sector bar: real estate, architecture and hospi...",
        "The least a website of ours may be in this sect...",
        "fcf7b43f8ac08cff",
-       "taste",
+       "studies",
        7594
       ],
       "tech-ai-saas.md": [
