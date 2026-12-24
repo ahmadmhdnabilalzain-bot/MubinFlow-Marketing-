@@ -14,6 +14,9 @@ steady, a thing to remove from a shot, or a camera artefact to repair.
 Not for: hand work such as difficult tracks or cloning through a moving
 camera; the agent specifies, checks, and cuts or re-shoots instead.
 
+**No shoot is sold.** "Reshoot" here means asking the client for a new
+take of their own footage, or generating the shot.
+
 ## Choose the tracker
 
 - **Point, one feature**: position only. A label following a product.

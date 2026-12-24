@@ -69,7 +69,8 @@ entrance is a fault the reviewer marks.
   opacity, uniform scale, a mask or a light band clipped to the mark.
 - **MG-L3 Short in a piece.** In an advert a sting lasts 1 s: a
   12-frame reveal and an 18-frame hold. On an end card the hold is 30
-  frames or more after the hit; on a corner bug 15. [judgment]
+  frames or more after the hit (the card at least 2 s); corner bug 15.
+  [judgment]
 - **MG-L4 Quiet is allowed.** When the sheet bans animation, or the
   client is a clinic, a bank, a law firm or a government service, cut
   the mark on or dissolve it in 9 frames. This is the senior answer.
