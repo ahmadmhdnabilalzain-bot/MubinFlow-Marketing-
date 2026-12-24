@@ -1103,7 +1103,7 @@
   },
   {
    "file": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "item": "- Gulf Arabic reply drafts, da",
+   "item": "- Arabic reply drafts, daily",
    "services": [
     "social-campaigns"
    ],
@@ -2495,6 +2495,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ty:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ua:",
    "services": [
     "lead"
@@ -3574,6 +3582,10 @@
   {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
   },
   {
    "match": "org/gate.json",

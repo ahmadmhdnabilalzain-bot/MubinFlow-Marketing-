@@ -31,9 +31,9 @@ What is Happy Wan per second on fal, and which tier do sheets use?
 File: frameworks/rate-card.md.
 
 ### Q7
-How is GPT Image 2.6 priced? Credits from the host's quote (2 at 2K
-high) at the plan's credit price, USD 0.0492; not in the API
-catalogue. File: frameworks/rate-card.md.
+How is a Nano Banana 3 still priced? In dollars through fal, USD
+0.133 an image at 4K (18 December 2026), never a credit (4pc). File:
+frameworks/rate-card.md.
 
 ### Q8
 What allowance is on a generation line? 90% pass first time, so unit
@@ -84,7 +84,8 @@ File: frameworks/method-and-formula.md.
 
 ### Q18
 At which size is a film priced, and when is 4K allowed? The platform's
-delivery size; 4K only when the client's brief asks in writing (4dc).
+delivery size; a film is never 4K (5ay); a 4K still only when the
+client's brief asks in writing.
 File: frameworks/method-and-formula.md.
 
 ### Q19

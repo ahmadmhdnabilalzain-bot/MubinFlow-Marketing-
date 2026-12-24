@@ -43,8 +43,8 @@ pages the client controls, but the same practice makes videos usable.
    one or two sentences; TikTok's creative guide suggests alt text
    under 125 characters for embedded visuals [S25]. In Arabic and
    English where both are used.
-8. Reading time: text on screen stays long enough to read twice at
-   a calm pace. [judgment]
+8. Reading time: text on screen stays at least 1.5 s plus 0.3 s a
+   word ([rhythm](../video-editing/rhythm-by-format.md)).
 9. Audio quality: clear speech, no music that masks it. For hard of
    hearing viewers, captions must stand alone.
 10. Audio description track or a described version when the video
@@ -56,8 +56,8 @@ pages the client controls, but the same practice makes videos usable.
   sidecar file or transcript where the client controls the host page.
 - If a video has no speech, describe the key visual in text on
   screen or in the caption.
-- Sign language interpretation: offer on request for events and
-  public announcements; arrange through the client. [judgment]
+- Sign language interpretation for events and public announcements
+  is the client's to arrange; we do not supply it. [judgment]
 - Text-only graphics must not be the only way to learn an offer.
 
 ## Failure modes
@@ -65,7 +65,8 @@ pages the client controls, but the same practice makes videos usable.
 - Auto-captions with errors on names and Arabic: always correct.
 - Captions hidden behind interface elements: move per platform zones.
 - Red and green only colour coding in graphics: add labels.
-- Autoplay with loud music: start quiet.
+- Autoplay with sound: on a website sound starts only after the
+  visitor's control; in a social feed, open quiet.
 
 ## Advanced: thresholds and a flash screen (read and run 2026-12-14)
 

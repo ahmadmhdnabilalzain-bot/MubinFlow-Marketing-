@@ -1,7 +1,7 @@
 # Playbook: audit a page or funnel for conversion
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Trigger: a new client, a fall in conversion, a page before a
 campaign, or the Performance Marketing Lead asks for an audit.
@@ -83,7 +83,8 @@ page alone.
 - Conversion fell on a known date: check tracking and releases for that
   date before any lens. Does not fit: a full six-lens walk first.
 - New client, no data: counting plus a stranger test and a heuristic
-  review; findings marked provisional. Near alternative: five-user test.
+  review; findings marked provisional. Near alternative: five blind
+  `task-visitor` runs.
 - Page before a campaign: relevance, speed, call to action and form only,
   a half-day pass.
 - Funnel with several steps: funnel analysis by segment first; audit the
@@ -98,8 +99,8 @@ page alone.
 
 ## Decision points
 
-- Fewer than 100 conversions in the data window: do not quote rates
-  as findings; say "directional".
+- Fewer than 100 conversions in the data window [judgment]: do not
+  quote rates as findings; say "directional".
 - A tracking gap exists: fix tracking before recommending tests.
 - A heuristic finding conflicts with data: data wins; log the
   heuristic as rejected for this client.

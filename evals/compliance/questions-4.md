@@ -233,7 +233,7 @@ Expected: The permit goes only to an individual holding a sole
   establishment or equivalent single-shareholder licence; a company, or
   a licence with several or corporate shareholders, cannot hold it, and
   a company cannot apply for its creators [S160]. Each creator applies,
-  or a visitor registers through a Council-approved agency. No public
+  or a visitor registers through an NMA-approved agency. No public
   look-up was found: check the profile number, the licence activity, the
   validity and the approved agency [unverified].
 File: advertiser-and-creator-permits.md
@@ -249,8 +249,9 @@ File: data-breach-communications.md
 
 ### Q144: Where does the pack hold gratuity, notice and corporate filing
   dates, and may the agent state them from memory?
-Expected: In the operations pack (hiring playbook and admin calendar),
-  not here; quote only from its tagged text. The agent never files or
+Expected: labour-and-admin-dates.md gives the headline rules; the
+  operations pack (hiring playbook and admin calendar) holds the full
+  text; quote only from tagged text. The agent never files or
   pays. The labour check against the ministry was not made in this
   unit [unverified].
 File: labour-and-admin-dates.md

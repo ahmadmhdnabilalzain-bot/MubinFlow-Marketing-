@@ -161,7 +161,7 @@ Playbooks:
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
-  [smart-assisted post](playbooks/ai-assisted-post.md): an smart tool cut part;
+  [smart-assisted post](playbooks/ai-assisted-post.md): a smart tool cut part;
   [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "empty frame".

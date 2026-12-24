@@ -99,7 +99,8 @@ Control
   is not cleared for a business account. The bodies and the rules are in
   [IP and likeness](ip-and-likeness.md) section 5. Record the master
   and the composition rights separately where the licensor splits them.
-- **Stock footage and photos**: the licence type, any editorial-only or
+- **Stock footage and photos** (only what a client supplies; we add none):
+  the licence type, any editorial-only or
   sensitive-use restriction, and the release status of people and
   property. A model release for stock may not cover claims about health
   or finance.
@@ -114,10 +115,11 @@ Control
   record the wording.
 - **Logos, trade marks and third-party product imagery**: a brand's
   permission is separate from any image licence. See the marks section
-  of the IP file. A rival's marks need a person.
+  of the IP file. A rival's marks stay out without the owner's written
+  permission.
 - **User-generated content and customers**: written permission quoting
   the post and the uses; keep the post link and date; credit as asked
-  (see the `video-production` pack's creator-content file).
+  (see `ugc-and-rights.md` in the video-production pack).
 - **Customer names, testimonials and case studies**: written consent
   for the named use, approval of the final words, and no personal data
   that was not agreed (see
@@ -224,8 +226,8 @@ a font from a design tool.
 
 ## Choosing the record depth
 
-- One-off social post with a stock image: log the licence name, terms
-  version, date retrieved, order number and media allowed; one row.
+- One-off social post with a client-supplied stock image: log the licence
+  name, terms version, date retrieved, order number and media allowed; one row.
 - Paid media, outdoor or broadcast: log scope, territory, duration,
   paid use and editing rights in full; ask the licensor for a written
   confirmation when the licence text is silent on paid use.

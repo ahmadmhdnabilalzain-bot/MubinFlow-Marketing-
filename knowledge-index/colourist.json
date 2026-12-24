@@ -19,9 +19,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b8df8090e8",
+   "hash":"cc6639914a",
    "tags":[
-   "supports","title","https","published","publisher","tier","retrieved",
+   "supports","title","published","publisher","tier","https","retrieved",
    "itu-r"
   ],"sections":[
    [1,1,"Sources"],
@@ -120,12 +120,12 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1fcabf0644",
+   "hash":"cd003dad53",
    "tags":[
-   "engine","render","files","space","edit","grade","colour","draft"
+   "engine","render","files","space","edit","colour","draft","grade"
   ],"sections":[
    [1,1,"Tools"],
-   [7,2,"DaVinci Resolve Studio (finishing engine)"],
+   [7,2,"DaVinci Resolve Studio (not bought, LEDGER 4bv)"],
    [30,2,"Which engine does what here"],
    [38,2,"Blender (second engine)"],
    [53,2,"The edit suite (the editor's eyes and its draft engine)"],
@@ -136,7 +136,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"9fdb1f81e1",
+   "hash":"2bbc765e36",
    "tags":[
    "warm","colour","skin","grade","look","cent","changes","check"
   ],"sections":[
@@ -170,7 +170,7 @@
  {"dir":"examples","files":[
   {"file":
    "grade-pass-rimal.md",
-   "hash":"129150d7fe",
+   "hash":"dc85dcd1fc",
    "tags":[
    "cent","skin","shot","crema","face","brightness","full","hero"
   ],"sections":[
@@ -202,7 +202,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"a443cc1428",
+   "hash":"90cb3f8328",
    "tags":[
    "arabic","colour","text","grade","type","wall","frame","plate"
   ],"sections":[
@@ -236,18 +236,18 @@
   ]},
   {"file":
    "cinema-and-hdr-finishing.md",
-   "hash":"fcea444889",
+   "hash":"400301a688",
    "tags":[
-   "cinema","master","render","sheet","spec","ceiling","screen","film"
+   "cinema","mastering","render","sheet","spec","ceiling","film","screen"
   ],"sections":[
    [1,1,"Cinema and HDR finishing"],
-   [9,2,"What a cinema master is"],
-   [23,2,"Make it as its own render"],
-   [42,2,"Cinema checks that differ from a phone"],
-   [55,2,"The spec sheet and the screen"],
-   [68,2,"Worked arithmetic"],
-   [82,2,"Failure modes"],
-   [90,2,"Choosing"]
+   [12,2,"What a cinema master is"],
+   [26,2,"Make it as its own render"],
+   [45,2,"Cinema checks that differ from a phone"],
+   [58,2,"The spec sheet and the screen"],
+   [71,2,"Worked arithmetic"],
+   [85,2,"Failure modes"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "colour-pipeline.md",
@@ -287,7 +287,7 @@
   ]},
   {"file":
    "hdr-and-wide-gamut.md",
-   "hash":"606c3747ea",
+   "hash":"5cf6f95311",
    "tags":[
    "mastering","clip","phone","shots","films","wall","check","converted"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"1ac4498494",
+   "hash":"ed454e4592",
    "tags":[
    "masters","file","spec","cinema","film","range","copy","grade"
   ],"sections":[
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "photosensitivity-flash-tests.md",
-   "hash":"67953376d3",
+   "hash":"8cf6f4549b",
    "tags":[
    "flash","s35802","tests","frame","areas","cent","harmful","rules"
   ],"sections":[
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "reading-scopes.md",
-   "hash":"ba3385a31c",
+   "hash":"79ced541ed",
    "tags":[
    "cent","reading","type","coloured","frame","line","clipping","wall"
   ],"sections":[
@@ -446,7 +446,7 @@
   ]},
   {"file":
    "tool-fluency.md",
-   "hash":"7fea422fd7",
+   "hash":"e4c8bf260f",
    "tags":[
    "tool","send","back","baselight","capcut","exported","hand-off",
    "space"
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "two-engines.md",
-   "hash":"a761a50fdf",
+   "hash":"d0ab78da19",
    "tags":[
    "blender","resolve","space","engine","colour","grade","look","same"
   ],"sections":[
@@ -580,7 +580,7 @@
   ]},
   {"file":
    "day-for-night.md",
-   "hash":"8fc833f68b",
+   "hash":"eee45e1132",
    "tags":[
    "night","lights","hour","shot","sand","stops","blue","darkens"
   ],"sections":[
@@ -824,7 +824,7 @@
   ]},
   {"file":
    "example-rimal-recut-handoff.md",
-   "hash":"1833e9f0ed",
+   "hash":"c5a60af188",
    "tags":[
    "shots","pass","clip","cube","grade","post","hand","house"
   ],"sections":[
@@ -1016,9 +1016,9 @@
   ]},
   {"file":
    "brief-the-shooter.md",
-   "hash":"d6852ff80c",
+   "hash":"93134f8dec",
    "tags":[
-   "frame","brief","sends","balance","footage","shoots","shot","white"
+   "frame","brief","sends","balance","footage","shoots","white","light"
   ],"sections":[
    [1,1,"Playbook: brief the shooter so the grade starts clean"],
    [11,2,"Trigger"],
@@ -1053,7 +1053,7 @@
   ]},
   {"file":
    "calibration-and-viewing.md",
-   "hash":"bf2c9a139a",
+   "hash":"c559a81bcf",
    "tags":[
    "read","screen","brightness","checks","grade","master","measured",
    "skin"
@@ -1073,9 +1073,9 @@
   ]},
   {"file":
    "client-review-session.md",
-   "hash":"ee4fae080d",
+   "hash":"afc3f8aa71",
    "tags":[
-   "notes","look","client","record","version","account","asks","client's"
+   "notes","look","client","record","version","account","asks","chat"
   ],"sections":[
    [1,1,"Playbook: look review with the client"],
    [13,2,"Trigger"],
@@ -1110,7 +1110,7 @@
   ]},
   {"file":
    "deliver-hdr-or-not.md",
-   "hash":"0b94a21ebb",
+   "hash":"9dec91a4f5",
    "tags":[
    "master","grade","platform","shot","clip","film","verified","done"
   ],"sections":[
@@ -1121,12 +1121,12 @@
    [38,2,"Rule: deliver SDR only"],
    [54,2,"Decision points"],
    [67,2,"Tone-mapping failures"],
-   [80,2,"Quality gate"],
-   [86,2,"Output"],
-   [92,2,"Failure modes"],
-   [99,2,"Effort expected"],
-   [107,2,"HDR and photosensitivity checks"],
-   [129,2,"Choosing"]
+   [81,2,"Quality gate"],
+   [87,2,"Output"],
+   [93,2,"Failure modes"],
+   [100,2,"Effort expected"],
+   [108,2,"HDR and photosensitivity checks"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "grade-a-film.md",
@@ -1337,7 +1337,7 @@
   ]},
   {"file":
    "variants-and-same-day.md",
-   "hash":"77b99fe268",
+   "hash":"fc1f1e75dc",
    "tags":[
    "clip","hours","grade","master","check","minutes","look","shots"
   ],"sections":[
@@ -1379,7 +1379,7 @@
  {"dir":"templates","files":[
   {"file":
    "grade-pass.md",
-   "hash":"1a154643e5",
+   "hash":"ae950a03cd",
    "tags":[
    "shot","space","version","checking","clipped","film","item","list"
   ],"sections":[

@@ -25,7 +25,8 @@ publishes one, and a clean sender passes with any normal word.
 3. **Reputation.** Domain and IP history: complaints, bounces to
    unknown users, spam-trap hits, volume jumps. Gmail tracks volume,
    feedback and limits per domain and per IP [S6100], and shows spam
-   rate and reputation in Postmaster Tools [S6119].
+   rate in Postmaster Tools [S6119]; its domain and IP reputation
+   dashboards are being retired.
 4. **Engagement.** Opens are noisy after mail privacy protection;
    replies, clicks, moving to the inbox and deleting unread are the
    signals providers use. [judgment; providers do not publish weights]

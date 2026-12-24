@@ -40,7 +40,9 @@ function priceFault(l: string): boolean {
     return true;
   }
   if (!test("TOPIC", l)) return false;
-  return test("COME_BACK", l) || plain(l, "FIGURE");
+  const rest = test("PACKAGE_WORD", l)
+    ? l.replace(rx("PACKAGE_PRICE"), "") : l;
+  return test("COME_BACK", l) || plain(rest, "FIGURE");
 }
 
 function brandFaults(l: string): string[] {

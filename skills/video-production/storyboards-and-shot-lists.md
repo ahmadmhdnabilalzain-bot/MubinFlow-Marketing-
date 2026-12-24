@@ -3,7 +3,7 @@
 Read when turning a script into the two documents a shoot or a
 generated piece needs: a storyboard (what the viewer sees, in order)
 and a shot list (what the crew does, in the order of the day). The
-agent writes both in text; a person shoots, or a generation model is
+agent writes both in text; the client shoots, or a generation model is
 asked for each frame (the request craft is in the `media-generation`
 pack). Basic sequence and call sheet: [preproduction.md](preproduction.md).
 Framing: [framing-composition.md](framing-composition.md); light:
@@ -110,8 +110,8 @@ Mark them as frames with a type: `Type: graphic`.
   where it sits (outside the interface zone,
   [platform-specs](../platform-specs/SKILL.md)), and what it
   replaces on screen.
-- A figure or a claim holds long enough to be read twice: at least
-  1 second plus 0.3 second per word. [judgment]
+- Words hold at least 1.5 s plus 0.3 s a word (the video-editing
+  pack's `rhythm-by-format.md`).
 - Keep one animated element on screen at a time; the build is the
   `video-editing` pack's craft (its motion-and-titles file); the
   agent here writes content and timing only.
@@ -147,7 +147,7 @@ speaker "five seconds of silence".
 3. Choose sizes by purpose: establish, land, prove; alternate sizes
    two steps apart ([framing-composition.md](framing-composition.md)).
 4. Time every frame: count the words of the script and divide by the
-   rate (130 to 160 English words a minute, Arabic 110 to 130,
+   rate (2.5 English words a second, Arabic about 2,
    [preproduction.md](preproduction.md)); a frame with no speech runs
    1.5 to 4 seconds. Done when the frame lengths sum to the target.
 5. Write the storyboard. Check by counting: words per frame against
@@ -241,9 +241,8 @@ piece is made from one supplied still. [judgment]
 Concept: for home brewers, show the roast date on the bag and the
 five-day rule, so they order. Script: 13 spoken words (a quiet piece:
 speech covers about half the length); no speech in S01 or S05.
-Hook text: "Roasted five days ago. At your door today." (Arabic:
-حُمِّصت قبل خمسة أيام، وتصلك اليوم, "Roasted five days ago, and
-reaching you today".)
+Hook text: "Roasted five days ago." (Arabic: حُمِّصت قبل خمسة أيام,
+the same line.)
 
 Storyboard, frames sum to 20.0 s:
 

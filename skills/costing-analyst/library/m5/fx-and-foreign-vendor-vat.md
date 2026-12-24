@@ -61,8 +61,8 @@ by USD 54.50 between the two cases.
 - Start: assume not recoverable until the adviser says otherwise
   (the higher cost) [judgment].
 - Depart: the adviser's written treatment.
-- Trap: treating the 5% on the client price as the agency's cost
-  recovery; it is a different tax event.
+- Trap: mixing a supplier's VAT with VAT on a client price; the
+  agency charges the client none (4io).
 
 ## Choosing
 

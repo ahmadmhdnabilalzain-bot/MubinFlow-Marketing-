@@ -2,7 +2,8 @@
 
 > Advice only for shoots, drone, talent, UGC and creators: not a
 > service we sell until enough talent is registered (4wc). The client
-> price of a shoot will then be the shooter's price plus 20% (4gc);
+> price of a shoot will then be the shooter's price plus 20% (4gc),
+> and so will any other outside talent's (4hp);
 > this file records cost only. Permits, printing and licences apply.
 
 Use when a piece needs real footage, real photos or any service done

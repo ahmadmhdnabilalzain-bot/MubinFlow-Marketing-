@@ -98,28 +98,26 @@ percentile 5 weeks, 3 of the 20 blocked more than 7 days, 4 bounced
 back once. Quote 5 weeks; the Project Manager clears the 3 blocked
 items by Thursday and recomputes in four weeks.
 
-## A part-time shared resource the tool cannot see
+## A client reviewer the tool cannot see
 
-A person who works for us on fixed days, and for someone else on the
-rest, appears free all week in the task tool. Plan on her real days:
+A client's reviewer who reads on fixed days only appears free all week
+in the task tool. Plan on their real days:
 
-1. Ask her for her days, hours and reviews or pieces per day, in
-   writing. Done when the numbers are in the capacity table, not the
-   tool's calendar. Set her working days in the tool where it allows,
-   and add a note where it does not.
+1. Ask, through the Account Manager and in writing, for their days,
+   hours and reviews per day. Done when the numbers are in the
+   capacity table, not the tool's calendar.
 2. Count slots, not days: usable days before the date x items per
    day x 70 per cent [judgment]. A day the date itself falls on may
    not count.
-3. Turnaround is calendar time between her days. An item returned on
-   her Tuesday that needs a fix waits for her next day.
+3. Turnaround is calendar time between their days. An item returned
+   on a Tuesday that needs a fix waits for the next review day.
 4. If the slots fall short, say so the day you see it, with options and
-   owners: a second reviewer (booking lead time from the Operations
-   Manager), a smaller first batch, or a later date (the client date
-   is the Account Manager's).
-5. Hand her one complete batch per visit; never edit a file she is
-   reviewing.
+   owners: a second reviewer named by the client, a smaller first
+   batch, or a later date (the client date is the Account Manager's).
+5. Hand over one complete batch per review day; never edit a file
+   under review.
 
-Worked case (invented): a reviewer works Mondays and Wednesdays,
+Worked case (invented): a client reviewer works Mondays, Wednesdays,
 about 4 reviews a day. Twelve reviews are due Friday week. Usable days
 this side of Friday: two in the first week, two in the second, the
 second Wednesday the last. Slots: 4 days x 4 x 0.7 = about 11.

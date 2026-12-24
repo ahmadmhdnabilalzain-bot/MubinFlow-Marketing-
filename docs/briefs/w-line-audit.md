@@ -40,6 +40,9 @@ worth more than a unit called whole. A first reader may have been here
      tells our agents to do something against a settled answer, or is broken.
    - `LEDGER.md`, generated files, `owner-terms.md`, `tools`, `packages`,
      `apps`, `org/*.json`: do not edit. List file, line and what is wrong.
+   - A line that says what we lack, cannot make or should skip is a fault
+     when today's repository or a later ruling answers it: it makes an
+     agent refuse work we can do. Look before you write 0 faults.
 4. Write one row a file in `docs/verification/line-audit/<unit>.tsv`, as you
    go, tabs between:
    `path`, `lines read`, `first 12 of the file's sha256 as you read it`,
@@ -54,6 +57,11 @@ worth more than a unit called whole. A first reader may have been here
    in the form of the other `more-` files, both sides quoted.
 
 ## Checks and finish
+
+Do not run the full check or the test suites: the lead runs them at the
+join. Run only the `tools/landed-*.test.mjs` that name your files, and grep
+them before you cut a source line, an index link, a playbook step or a
+keyed question: what they assert was put there on purpose.
 
 `node tools/line-audit.mjs check <unit>` passes (pull the lead's branch for
 it), `node tools/validate-pack.mjs` for each pack touched, `node

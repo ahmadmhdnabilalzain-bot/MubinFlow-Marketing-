@@ -15,7 +15,7 @@ fixed seed, never a notebook state that cannot be rerun.
   script. Check row counts and date ranges after every join [S9613].
 - Starting point (pandas): `read_csv` with explicit dtypes and
   `parse_dates`; money as integer fils or a decimal, never float sums
-  across currencies; `resample("W-MON")` for weeks that start Monday;
+  across currencies; `resample("W-SUN")` for weeks that start Monday;
   `groupby(...).agg(...)` with named outputs.
 - Starting point (statsmodels): formula API, `fit(cov_type="HC1")` for
   robust errors, then read the interval, not only the p-value [S9614].
@@ -29,7 +29,7 @@ fixed seed, never a notebook state that cannot be rerun.
 
 ## Recipes
 1. Weekly table from daily rows: `df.set_index("date").resample(
-   "W-MON").sum()`; check that the last week is complete before use.
+   "W-SUN").sum()`; check that the last week is complete before use.
 2. Log-log elasticity: `smf.ols("np.log(leads) ~ np.log(spend)", df)
    .fit(cov_type="HC1")`; the slope is the elasticity.
 3. Join check: after `merge(..., validate="one_to_one")` pandas raises

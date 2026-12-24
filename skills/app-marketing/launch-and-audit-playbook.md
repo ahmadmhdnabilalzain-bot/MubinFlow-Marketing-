@@ -16,7 +16,8 @@ privacy declarations.
 1. **Define success.** One goal event and a target cost per goal event
    from unit economics ([ecommerce](../ecommerce/SKILL.md) unit
    economics file). Done when cost per goal event has a number.
-2. **Listing ready.** English and Arabic listings, screenshots,
+2. **Listing ready.** Advise the client, who owns the store work (4vi):
+   English and Arabic listings, screenshots,
    preview, privacy forms ([store-listing](store-listing.md),
    [store-review-privacy](store-review-privacy.md)).
 3. **Measurement ready.** Partner SDK, event plan, iOS value map,

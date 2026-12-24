@@ -1,7 +1,7 @@
 # Design for message count: fast first reply, Arabic and English, low cost
 
-> Advice only: not a service we sell. We do not answer WhatsApp
-> chats; we direct people to the client's WhatsApp or booking link.
+> Advice only. We do not answer WhatsApp chats; we direct people to the
+> client's WhatsApp or booking link.
 
 > Part of the ads management service (LEDGER 4uo), not content creation.
 

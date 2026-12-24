@@ -5,6 +5,10 @@ https://www.instagram.com/reel/Df0U_JQP8Y3/
 Model gemini-3.6-flash; tokens in 213, out 538.
 Response id tAkba6KKM46DkdUPxoLo-Ac.
 
+**Do not use this answer.** 213 tokens went in, about the size of the
+prompt alone: the model did not receive the 157 s reel, so what follows
+is invented, not seen.
+
 {
   "format_length": "9:16 vertical video, 2 minutes and 37 seconds.",
   "hook_first_2s": "A woman speaks directly to the camera indoors,

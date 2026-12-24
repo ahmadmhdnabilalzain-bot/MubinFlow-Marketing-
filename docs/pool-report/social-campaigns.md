@@ -20,21 +20,21 @@ measured.
 - Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 - Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 289 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4799 sources, 26595 KB.
+4799 sources, 26622 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
-| craft | 1700 | 10941 KB |
+| craft | 1700 | 10952 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13576 KB |
-| review-bar | 251 | 1324 KB |
-| order-steps | 45 | 300 KB |
+| studies | 2697 | 13587 KB |
+| review-bar | 251 | 1329 KB |
+| order-steps | 45 | 301 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,13 +45,13 @@ Ingest journal: 289 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10713 KB) are common to every service and copied into this one;
-2467 (12909 KB) are shared with some services; 537 (2978 KB) are this
+1795 sources (10723 KB) are common to every service and copied into this one;
+2467 (12921 KB) are shared with some services; 537 (2982 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (73 KB)
+- skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
 ## How an agent uses it
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 405 KB | 103733 |
-| review | 233 KB | 59682 |
-| plan | 195 KB | 49993 |
-| study | 544 KB | 139269 |
-| all | 190 KB | 48542 |
+| make | 405 KB | 103703 |
+| review | 233 KB | 59648 |
+| plan | 195 KB | 49959 |
+| study | 544 KB | 139263 |
+| all | 189 KB | 48508 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 295442 | 73861 |
+| stable door prefix (cached) | 295294 | 73824 |
 | pack list after it | 462 | 116 |
 
 By size, 91.5 per cent of a call is the stable prefix, which a warm call reads

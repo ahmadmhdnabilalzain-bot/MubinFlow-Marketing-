@@ -5,6 +5,10 @@ https://www.instagram.com/reel/DgmUI1WuiJb/
 Model gemini-3.6-flash; tokens in 212, out 582.
 Response id vwoba5XiNq-O6dkPwKi9IQ.
 
+**Do not use this answer.** 212 tokens went in, about the size of the prompt
+alone: the model did not receive the 43 s reel, so what follows is invented,
+not seen.
+
 {
   "format_length": "Vertical short-form video format (9:16 aspect
 ratio), approximately 43 seconds in duration.",

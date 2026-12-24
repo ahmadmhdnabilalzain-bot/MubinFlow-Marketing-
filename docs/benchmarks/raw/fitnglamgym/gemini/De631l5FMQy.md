@@ -8,7 +8,7 @@ Response id Agsba6nqB7a9qtsPq921sA4.
 {"format_length":"Social media carousel composed of graphic text
 slides with audio waveform animations and a final static photo,
 running approximately 28 seconds total.","hook_first_2s":"A warm,
-pink-toned animated graphic introduces 'Ludmilla, FitnGlam Coach,
+pink-toned animated graphic introduces '[Coach], FitnGlam Coach,
 Breast Cancer Survivor' under the series title 'WOMAN TO
 woman'.","shots":"Slide 1-5: Graphic title cards featuring dynamic
 audio waveform animations on an abstract pink/dusky background. Slide

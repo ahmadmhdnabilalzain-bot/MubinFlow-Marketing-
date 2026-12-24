@@ -96,7 +96,7 @@ and review.
 File: frameworks/service-run-counts.md
 
 ### D7-Q43 (expert)
-How is a shoot priced?
+How is a shoot priced, as advice (shoots are not sold yet, 4so)?
 
 Expected: The shooter's own price plus 20% (4gc); not cost times a number.
 

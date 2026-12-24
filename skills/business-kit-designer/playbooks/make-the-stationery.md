@@ -47,8 +47,9 @@ maker's dieline and window position, the client's word processor.
 8. Compliment slip: one third of A4, 210 x 99 mm, or DL sized; the same
    mark and details line, no signature block. Done when it sits correctly
    in a DL envelope.
-9. Proof: set a real letter in each chosen language, print it at actual size on
-   a desktop printer, and check the first page and the continuation page.
+9. Proof: set a real letter in each chosen language, render it at
+   actual size (the client prints one on its own printer), and check
+   the first page and the continuation page.
    Done when model readers, shown the render at actual size with the
    panel in [the card playbook](make-the-business-card.md), name the
    sender and a reply route, and a script confirms every character

@@ -40,8 +40,8 @@ marketing agency can claim.
 - No UAE rule that fixes a WCAG level for a private-sector site was found in the
   policy or on the government pages read. State that, and that the policy only
   encourages the private sector [S154]. This is the position at the date above;
-  a Dubai or sector rule may exist. A system asks the client for their
-  regulator's or lawyer's written answer. [judgment]
+  a Dubai or sector rule may exist. Ask the client for their regulator's
+  or lawyer's written answer. [judgment]
 - A client that is a federal entity, or a contractor to one, is bound by
   contract and policy. Ask for the entity's accessibility statement and
   its Digital Accessibility Officer before scoping. [judgment]
@@ -92,9 +92,9 @@ marketing agency can claim.
    keyboard only: every control named, reachable and operable, focus
    visible, task completed. Done when the date, the browser and the
    result are recorded. It is not a person using a screen reader.
-4. Attested-usage check (the gulf-reader's attested-usage check
-   (`../gulf-reader/frameworks/attested-usage.md`)) of alt text, captions and
-   error messages (see the Arabic editor's checks).
+4. Arabic alt text, captions and error messages go through the Arabic
+   gate (4me), with the attested-usage check
+   (`../gulf-reader/frameworks/attested-usage.md`) as one input.
 5. Write the findings by criterion, severity and owner. Fix blockers
    (no keyboard access, missing form labels, no captions) before launch.
 

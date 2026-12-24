@@ -6,7 +6,7 @@ border weight, or when a design looks inconsistent.
 Map: icons from "Icons"; radii from "Radii"; shadows from "Shadows";
 borders from "Borders"; consistency from "System".
 
-Verified: 2026-12-14. Read today: WCAG non-text contrast 3:1 [S8][S12516];
+Verified: 2026-12-14. Read that day: WCAG non-text contrast 3:1 [S8][S12516];
 target size 44 px [S5]; MDN prefers-color-scheme [S18]. Icon, radius and
 shadow sizes are the pack's own [judgment].
 

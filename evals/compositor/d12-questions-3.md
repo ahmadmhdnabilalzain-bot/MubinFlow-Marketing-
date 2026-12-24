@@ -90,8 +90,8 @@ Expected answer: Change the shot. File: `playbooks/repair-generated-faults.md`.
 ### CD63 (selection)
 Brief: boiling skin on a hero face. Smooth, denoise or person? Why?
 
-Expected answer: A person only; faces of real people and hero faces are a
-person's task and smoothing removes pores. File: `playbooks/repair-generated-
+Expected answer: A new take or the client's own footage, never a face
+repair or smoothing, which removes pores. File: `playbooks/repair-generated-
 faults.md`.
 
 ### CD64 (core)

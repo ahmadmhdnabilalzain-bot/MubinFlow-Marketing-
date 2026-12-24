@@ -30,10 +30,13 @@ before launch [judgment].
 Google's consent mode has four types: ad_storage, analytics_storage,
 ad_user_data and ad_personalization; defaults can be set to denied,
 and a wait_for_update value in milliseconds gives an asynchronous
-banner time to answer before tags fire [S11304]. Consent mode adjusts
+banner time to answer before tags fire [unverified on the re-read
+page]. Consent mode adjusts
 tags and provides no banner; where consent is missing, Google fills
 gaps in Analytics with modelled data [S11305]. Rule: never use a
-modelled number as the primary metric of a test.
+modelled number as the primary metric of a test. For a UAE client
+set basic mode (no tag loads before a yes) until the client's
+lawyer accepts the cookieless pings in writing [settled].
 
 ## The branches (define all four in the plan)
 

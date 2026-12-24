@@ -46,10 +46,10 @@ Hand-in: `.otio`, the exported file, the reference render, the note.
 
 Najma Dates, a Dubai maker of date gifts, has a 30 s Ramadan film cut
 in an open editor and sent to a freelance colourist on Resolve. The cut
-has 14 clips at 25 fps; two clips came from a phone at 30 fps. The
+has 14 clips at 24 fps; two clips came from a phone at 30 fps. The
 checker printed a warning for the mixed rate. The editor exported an
 EDL (picture only, so no audio loss mattered), read it back (14 events,
-30 s), and noted that the two 30 fps clips were conformed to 25 fps by
+30 s), and noted that the two 30 fps clips were conformed to 24 fps by
 the grade seat's own setting. The reference render showed timecode from
 01:00:00:00; the frame at the last cut matched the EDL's last event.
 Result: colour returned a clean conform on the first pass.

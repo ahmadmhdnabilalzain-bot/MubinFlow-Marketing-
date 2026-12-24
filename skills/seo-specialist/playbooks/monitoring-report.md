@@ -19,7 +19,8 @@ Verified: 2026-12-14.
 4. Set alerts: indexed pages down more than 10 per cent in a week,
    a spike in 5xx or 404, a drop of more than 25 per cent in
    non-brand clicks week on week for two weeks, a manual action
-   [judgment].
+   [judgment]. The client's team or the web-developer sets the alerts
+   from your list.
 
 ## Weekly (30 minutes)
 

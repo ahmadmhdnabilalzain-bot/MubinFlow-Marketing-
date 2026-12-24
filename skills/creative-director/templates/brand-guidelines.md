@@ -2,7 +2,7 @@
 
 The logo order's guidelines run 4 to 8 pages; a longer brand set (12
 to 25 pages) is a new order. Every rule is checkable and
-has a misuse example; both scripts are specified throughout. The
+has a misuse example; every script the client chose (5bf) is specified. The
 copywriter drafts the verbal identity section (voice guide and
 messaging framework); the creative director owns the whole;
 the account manager signs it.
@@ -98,7 +98,7 @@ Arabic sample: one sample line with an English gloss.
 Words to use and avoid: two lists.
 
 ## Templates and applications
-The locked templates for the five core assets in both languages, and
+The locked templates for the five core assets in each language chosen, and
 mock-ups on a phone, a pack, a vehicle or a page.
 
 ## Rights

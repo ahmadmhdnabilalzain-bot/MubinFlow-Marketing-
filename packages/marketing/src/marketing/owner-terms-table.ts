@@ -44,6 +44,15 @@ export const OWNER_TERM_PATTERNS: Record<string,
     source: "\\b(offer|give|apply|grant)\\w*\\s+(you\\s+)?(a\\s"
       + "+|an\\s+)?(\\w+\\s+)?(discount|reduction)\\b",
     flags: "i" },
+  PACKAGE_PRICE: {
+    source: "\\baed\\s*(?:5|8),?000\\b|\\b(?:5|8),?000\\s*(?:ae"
+      + "d|dirhams?)\\b",
+    flags: "gi" },
+  PACKAGE_WORD: {
+    source: "\\b(pieces?|content|package)\\b.{0,60}\\bmonth(ly)"
+      + "?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|pa"
+      + "ckage)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b",
+    flags: "i" },
   HEDGE: {
     source: "\\b(today|yet|at\u0020the\u0020moment|for\u0020now"
       + "|currently|right\u0020now|for\u0020the\u0020time"
@@ -114,9 +123,9 @@ export const OWNER_TERM_TEXTS: [string, string][] = [
       + "\u0020never\u0020offer\u0020to\u0020post\u0020or"
       + "\u0020publish"],
   ["4qq/4qy",
-    "pricing\u0020is\u0020parked:\u0020no\u0020figure,"
-      + "\u0020no\u0020\"come\u0020back\"\u0020on\u0020a"
-      + "\u0020price"],
+    "no\u0020price\u0020but\u0020the\u0020two\u0020pack"
+      + "ages:\u0020no\u0020figure,\u0020no\u0020\"come"
+      + "\u0020back\""],
   ["4ru",
     "no\u0020VAT:\u0020no\u0020rate\u0020and\u0020no"
       + "\u0020tax\u0020invoice"],

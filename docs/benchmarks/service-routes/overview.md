@@ -1,5 +1,12 @@
 # Service routes: standalone services in our model (unit SV3)
 
+Note (2026-12-24): dated study. Pictures come only from Nano Banana 3,
+Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+is a new order, paid first. Only the two social package prices are shown
+to a client. Gemini no longer checks Arabic (4mn). We never sell or host a
+site: the client gets a zip and set-up guides, and adds DNS records; the
+host access and go-live flow is not built as written.
+
 Study for round 29 (`docs/briefs/round-29.md`, owner direction
 `LEDGER.md` 4dv). No code or pack is changed. Every repository fact
 below was read on 2026-12-11 from the file named beside it. Anything
@@ -189,7 +196,7 @@ a plan, an update) comes from a new route artifact.
 - **Apart, at cost, never multiplied** (`frameworks/
   pass-through-lines.md`): the client's hosting plan, domain
   registration and renewal (the client buys these direct, never
-  through us [judgment]); paid fonts, stock, themes or plugin
+  through us [judgment]); paid fonts, themes or plugin
   licences; printing. The costing pack's four apart lines hold; hosting
   and domain are new members of that list: a build change.
 - **Rounds** (`retries-and-rejects.md`: "the default of two rounds in a

@@ -58,14 +58,13 @@ quality gate; failure modes.
 
 - Two servers: a **preview server** (for preview mode) and the
   **tagging server** (live traffic) [S4133][S4134].
-- Cloud Run, automatic set-up: about USD 45 a month per server at 1
-  vCPU and 0.5 GB with CPU always allocated; Google recommends at
-  least 2 instances; 2 to 10 servers handle about 35 to 350 requests a
-  second [S4133]. So a live server pair is about USD 90 a month before
-  traffic growth, in practice 2 live instances plus 1 preview, near USD
-  135 [S4133][judgment on the sum]. Convert at the day's rate and show
-  the AED figure to the client; hosting is the client's own bill
-  (ad spend and hosting stay the client's own).
+- Cloud Run, automatic set-up: about USD 45 a month per server at 1 vCPU and 0.5
+  GB with CPU always allocated; Google recommends at least 3 instances (read
+  again below); 2 to 10 servers handle about 35 to 350 requests a second
+  [S4133]. So a live server pair is about USD 90 a month before traffic growth,
+  in practice 3 live instances plus 1 preview, near USD 180 [S4133][judgment on
+  the sum]. Convert at the day's rate and show the AED figure to the client;
+  hosting is the client's own bill (ad spend and hosting stay the client's own).
 - `max-instances` is the worst-case bill; Cloud Run adds instances only
   when load needs them [S4133].
 - Other hosts: a Docker image `gtm-cloud-image` runs elsewhere with a
@@ -124,12 +123,13 @@ quality gate; failure modes.
 ## Quality gate
 
 1. Client owns the Cloud project, DNS and GTM container.
-2. Preview server and tagging server both answer; minimum 2 live
+2. Preview server and tagging server both answer; minimum 3 live
    instances.
 3. Subdomain set; cookie age tested after 7 days.
 4. Every forwarding tag has a consent check and an event id.
 5. Monthly cost line in AED approved by the client.
-6. A second person read the container changes (Approve role).
+6. A second reviewer (performance lead or analyst agent) read the
+   container changes (Approve role).
 
 ## Failure modes
 

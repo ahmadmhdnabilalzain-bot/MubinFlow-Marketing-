@@ -65,7 +65,7 @@ sheet.
 7. Encode: MP3 or AAC at the platform's range; decode and re-measure.
 8. Metadata: title, show, episode, date, artwork, chapters; for a
    broadcast-wave master, [file metadata](file-metadata.md).
-9. Listen: phone speaker, earbuds, car if you can.
+9. Give a phone-band fold to the listening tool.
 
 ## Run here: the chain on a voice with PLR 16.2 dB
 
@@ -100,7 +100,8 @@ weekly show, one host, one guest, remote.
   the host within 1 LU.
 - Master: compressor 3:1 and limiter; measured -16.2 LUFS, -1.6 dBTP;
   decoded MP3 -1.2 dBTP; inside the ceiling.
-- Metadata and chapters written; listened on phone, earbuds and car.
+- Metadata and chapters written; a phone-band fold checked by the listening
+  tool.
 
 ## Hand-in check and gate
 
@@ -108,7 +109,7 @@ Hand in: per-track loudness before and after, the master's integrated
 loudness, true peak and LRA, the encode settings, the decoded
 re-measure, the metadata list. Gate: loudness within 1 LU of the
 show's target on every episode; decoded true peak under the ceiling;
-each speaker within 2 LU; heard on a phone speaker.
+each speaker within 2 LU; a phone-band fold heard by the listening tool.
 
 Sources: [S6905][S6907][S6944].
 

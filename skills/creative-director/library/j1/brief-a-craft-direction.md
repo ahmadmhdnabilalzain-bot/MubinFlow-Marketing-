@@ -4,11 +4,11 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A concept is approved and one or more crafts must be made: a shoot, a
-render, motion, sound, a pack or a space. Use this to write the craft
-hand-in that goes to the producer, studio or maker. It is the bridge
-from the [creative direction](../../playbooks/creative-direction.md)
-to the work.
+A concept is approved and one or more crafts must be made: a render, motion,
+sound, or (advice only: we sell none) a shoot, a pack or a space. Use this to
+write the craft hand-in that goes to the producer, studio or maker. It is the
+bridge from the [creative direction](../../playbooks/creative-direction.md) to
+the work.
 
 ## Inputs
 

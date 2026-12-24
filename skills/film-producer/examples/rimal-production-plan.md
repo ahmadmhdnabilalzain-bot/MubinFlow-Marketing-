@@ -30,8 +30,8 @@
   hands are the proof; a model must not invent them.
 - Titles, price line and end card: drawn in code. Arabic lettering and
   the price are set by the renderer, never asked of a model.
-- Music bed: generated. One licensed-for-commercial-use track at a
-  fraction of the cost of a library track.
+- Music bed: one licensed library track. No generated music until the
+  music plan covers client work.
 - Steam over the cup: generated. One plate laid over filmed footage; the
   cup itself stays real.
 
@@ -51,12 +51,11 @@ Mix sheet of c0142, rows M1 to M3.
 
 ## Steps
 
-- Piece estimate: 1200000
+- Piece estimate: 400000
 - Steps:
 
 | Step id | Kind | Provider | Estimate | Request sheet |
 |---|---|---|---|---|
-| music-bed | generate | music-provider-a | 800000 | RS-c0142-music |
 | steam-plate | generate | image-provider-a | 400000 | RS-c0142-steam |
 
 ## Right size
@@ -72,9 +71,9 @@ Mix sheet of c0142, rows M1 to M3.
 - Omar, head roaster, on camera: consent. Signed consent for paid use,
   kept in the account folder. Reference: CONSENT-omar-2027.
 - The Al Quoz roastery as location: release. Layla signs the location
-  release before the shoot. Reference: Not known: Layla signs on
+  release before filming. Reference: Not known: Layla signs on
   2027-02-06.
-- Generated music bed: licence. The provider's commercial licence covers
+- Library music bed: licence. The provider's commercial licence covers
   paid use; the plan holds its terms. Reference: LIC-music-a-2027.
 - Brand typeface in the titles: licence. Desktop and web licence held by
   the client. Reference: LIC-font-rimal.
@@ -97,26 +96,31 @@ Not applicable: the founder films the shots; no shoot is booked.
 - Gate 0: passed. One change is named: more first-time visitors reach
   the subscription page, and a film beats a still because the roast is
   the proof.
+- History: first scored 7.6 and returned. The lines below are the score
+  after the changes they quote.
 - Lines:
-  - hook, 8. Evidence: frame one shows the roasted beans pouring; the
-    first line names the 22-second journey. Raise it: write a second hook
-    for the landscape cut.
-  - story, 7. Evidence: the last frame (the cup) differs from the first
-    (green beans); the turn sits at the roast. Raise it: mark the turn
-    on the storyboard.
-  - message, 8. Evidence: one message and one call to action, try the
-    first bag. Raise it: none.
-  - brand, 8. Evidence: the Al Quoz roastery and the head roaster appear
-    in frames 1 to 3. Raise it: none.
-  - platform, 8. Evidence: shape and length checked against the delivery
-    ceilings; captions planned. Raise it: none.
-  - cost, 7. Evidence: estimate by line; each AED 1,000 of production
-    needs 19 extra orders to pay back, at AED 53.59 an order. Raise it:
-    get the quote for the shoot day.
-  - risk, 7. Evidence: consent, release and a second shoot date listed
-    with fallbacks. Raise it: name the fallback for rain on the loading
-    bay.
-- Average: 7.6
+  - hook, 9. Evidence: three hooks: A beans pouring, "Green to cup in 22
+    seconds" (chosen: the number promises an end); B the roaster door; C
+    "Meet your roaster". B is tested on D2 by 3-second hold.
+  - story, 9. Evidence: second 0 green beans; 6 the turn, beans darken in
+    the roaster; 11 cooling tray; 15 pour; 19 cup; 21 end card. First
+    frame: green beans; pay-off: the full cup from the same height.
+  - message, 9. Evidence: "Try your first bag" is the pay-off line in
+    both languages; titles and caption add no second offer.
+  - brand, 9. Evidence: Omar and the Al Quoz roastery in frames 1 to 3 of
+    D1 and D2; the roast claim is the line in `brand-guidelines` v1.
+  - platform, 9. Evidence: D1 9:16 Arabic for the Reels audience, D2 16:9
+    English for the landing page, D3 clean internal file; titles inside
+    the safe zone, readable with sound off.
+  - cost, 9. Evidence: the one step line is the estimate of 400000; each
+    AED 1,000 of production needs 1,000 / 53.59, about 19 extra orders; a
+    still was cheaper and cannot show the roast.
+  - risk, 9. Evidence, each with owner, signal, fallback and date: rain
+    on the loading bay (Layla; forecast the evening before; film the pour
+    indoors, same day); release unsigned (Layla; none on 02-06; frame
+    tight on the roaster and hands, no premises shown). Minimum cut:
+    pour, cup and end card.
+- Average: 9.0
 - Verdict: to sign-off
 
 ## Open items
@@ -124,12 +128,10 @@ Not applicable: the founder films the shots; no shoot is booked.
 | Item | Owner | Due |
 |---|---|---|
 | Layla signs the location release | Layla, founder | 2027-02-06 |
-| Re-score the cost line on the quote | `creative-director` | 2027-02-05 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
 | `social-media-manager` | Hold the Reel slot for 02-14 | 2027-02-05 |
-| `creative-director` | Re-score the cost line | 2027-02-05 |
-| `account-manager` | Tell Layla the shoot day | 2027-02-05 |
+| `account-manager` | Tell Layla the filming day | 2027-02-05 |

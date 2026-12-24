@@ -35,7 +35,7 @@ else.
 
 Half way through the month the agency checks that it is on track,
 looks for any day that cost far more than the rest, and at the end
-writes a page: where the margin went and what happens next.
+writes a page: where the cost went and what happens next.
 
 ## Choosing
 Use for a month forecast with part actuals; for a quote use a sheet.

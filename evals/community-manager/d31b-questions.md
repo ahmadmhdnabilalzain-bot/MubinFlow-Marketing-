@@ -54,8 +54,8 @@ File: frameworks/whatsapp-message-count-design.md
 ### D31b-Q7 (expert)
 How is classification quality checked?
 
-Expected: A second person classes 30 sampled items blind monthly; over one
-disagreement in ten means a definition is rewritten.
+Expected: A second independent agent pass classes 30 sampled items blind
+monthly; over one disagreement in ten means a definition is rewritten.
 
 File: frameworks/intent-classes.md
 
@@ -75,9 +75,10 @@ Expected: The question's class; answer both.
 File: frameworks/intent-classes.md
 
 ### D31b-Q10 (expert)
-What is the call tree test?
+What is the alert tree test?
 
-Expected: Each quarter call every name at an out-of-hours time and record who
+Expected: Each quarter send a test alert to every name at an out-of-hours time
+and record who
 answered; a tree whose first name misses the clock is rewritten.
 
 File: frameworks/escalation-speed.md
@@ -101,7 +102,7 @@ File: frameworks/escalation-speed.md
 What may run out of hours?
 
 Expected: An automatic holding line where allowed, watching for the six
-wake-up classes, and a phone call to a named person.
+wake-up classes, and an app alert and email to a named person.
 
 File: frameworks/out-of-hours-and-night-cover.md
 

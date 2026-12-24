@@ -39,7 +39,7 @@ Rule: apply the same method as for any auction platform: verify the
 conversion event with the pixel and the conversions API with a shared
 event ID (client-onboarding pack, `setup-other-platforms`), start
 with an automatic bid, and set the budget so a week gives enough
-results for learning (use the script). Get the UAE minimum budgets
+results for learning (the check runs on your text). Get the UAE minimum budgets
 and objectives from the Snap account on the day [judgment].
 
 ## LinkedIn [S9012][S9013]

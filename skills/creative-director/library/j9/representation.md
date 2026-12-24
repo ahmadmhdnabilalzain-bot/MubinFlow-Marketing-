@@ -35,7 +35,8 @@ the real audience, truthfully, in roles with agency, without pastiche.
   shayla, or is presented as Emirati, and no generated voice speaks Emirati
   dialect in an ad. A client may supply their own Emirati people; show them
   accurately and follow the cultural checklist.
-- Language: voices match the audience's dialect; see
+- Language: the client's answer on the order (5bf); voices are formal
+  Modern Standard Arabic unless the client asks a dialect (4rh); see
   [languages](../../../uae-market/languages.md).
 
 ## Method 4: ability and age
@@ -47,8 +48,9 @@ the real audience, truthfully, in roles with agency, without pastiche.
 
 ## Method 5: process
 
-- Casting brief names the roles, not looks. Panels or reviewers should
-  include different backgrounds; pay for review work.
+- Casting brief names the role first, then the written look (age,
+  clothes, manner). Where the client uses
+  its own reviewers or panel, suggest different backgrounds and paid time.
 - Depart when: the story is specific (a given community's story): cast
   from that community.
 

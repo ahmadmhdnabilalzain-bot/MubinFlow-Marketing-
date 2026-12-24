@@ -27,7 +27,7 @@ and what the agent does about it. Owner-level decisions are marked.
   Plan a fallback: a client report must not depend on one endpoint
   for a deadline.
 - Prepaid credits do not expire; refunds are at the vendor's
-  discretion; the agreement is under Texas law. [S31]
+  discretion; the vendor's terms name their own governing law. [S31]
 - Credits are bought by the owner. The agent never buys, signs up or
   accepts terms (integrations.md).
 

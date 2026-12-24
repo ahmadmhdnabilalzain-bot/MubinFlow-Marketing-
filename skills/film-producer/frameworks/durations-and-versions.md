@@ -38,9 +38,9 @@ All lengths in seconds; the first column is what a plan asks for, the
 second is the platform's published limit, read from `platform-specs`.
 
 - Reel or Short, organic, hook-led: ask 30 to 45 (up to 60); aim 45 if
-  the client names no length. Stories-style recap:
-  15. Explainer or product story: 20 to 30. Past 45 the viewer needs a
-  reason to stay: only a story with a turn earns it [judgment].
+  the client names no length. Stories-style recap: 15. An explainer or
+  product story run as a Reel keeps 30 to 45; past 45 only a story with
+  a turn earns it [judgment].
 - YouTube bumper: ask 6; the format is 6 seconds with 5 as the minimum
   [S-p3-1]. One picture, one line, one brand. It is a poster that
   moves, not a trailer.
@@ -50,8 +50,7 @@ second is the platform's published limit, read from `platform-specs`.
   skipper sees [judgment].
 - YouTube non-skippable in-stream: 15 to 60 depending on the campaign
   subtype [S-p3-1]. Ask 15 unless the story needs more.
-- YouTube Shorts: under 60 recommended [S-p3-1]; ask 15 to 30 and
-  reuse the Reel cut.
+- YouTube Shorts: under 60 recommended [S-p3-1]; reuse the Reel cut.
 - Paid Reels and Stories: ask 15 (the common recommended length for
   action and reach campaigns; read the ad file in `platform-specs` for
   the placement).
@@ -114,9 +113,10 @@ cut is the commonest failure in a first plan).
   different voice, titles, end card and caption file. Arabic text runs
   right to left; the end card layout is mirrored, not flipped, so a logo
   never reverses.
-- Urdu, Hindi and other languages are outside the plan contract: a
-  client who asks for them is told the plan holds `en` and `ar` and a
-  new language is a new estimate.
+- Each order asks the client for the language or languages (5bf); what
+  they choose is planned. The studio's end cards are built for `en` and
+  `ar` today, so another language goes to the Account Manager before the
+  plan is signed: never dropped or swapped.
 - A Ramadan or Eid version is a re-cut of the master with its own end
   card and, if the brief asks, one added shot; plan it in the first
   calendar, not the week before. Evening viewing shifts in Ramadan; see

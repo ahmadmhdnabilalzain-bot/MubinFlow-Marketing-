@@ -1,5 +1,7 @@
 # Store listing: fields, limits and assets
 
+Advice only: app store work is not a service we sell (4vi).
+
 Verified: 2026-12-14. Limits change with each console release; open the
 cited page before a listing goes to a client.
 

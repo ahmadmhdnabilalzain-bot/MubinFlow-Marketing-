@@ -4,9 +4,9 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it when a client sends a generated picture as an idea; our own
-work uses no image model on a logo. The client's
-own decision to file or to rely on a mark is theirs and their agent's.
+Use it for the symbol our own picture models design, and when a
+client sends a generated picture as an idea. The client's own decision
+to file or to rely on a mark is theirs and their agent's.
 
 ## What is known and what is not
 
@@ -25,28 +25,26 @@ own decision to file or to rely on a mark is theirs and their agent's.
 
 ## Rule
 
-Starting point: no image model touches a logo, not even as sketch
-input (4r, 4k, 4qg). The rule is stated once, in the
-[skill](../../SKILL.md). The mark we ship is drawn by us as vector
-shapes. Depart: never; no brief departs from this.
+Starting point: a logo symbol is designed by one of our picture models
+from a written
+idea for this brand, one colour first and without letters, then made a
+clean vector master, checked against the picture and set with the
+lettering code makes (5be, 5bd). The rule is stated once, in the
+[skill](../../SKILL.md). Depart: never; code draws no symbol.
 
-If a client sends a generated picture, it is not a route and is never
-traced or refined; see "A generated picture from the client" in
+For our symbol:
+1. Record the written idea, the model, the date and the picture kept.
+2. Make the clean vector master; a raw trace is never delivered
+   ([tools](tools-open-vector.md), [construction][cg]).
+3. Letters are code, never asked of a picture model: generated Arabic
+   is often malformed ([Arabic lettering][al]).
+4. Look-alike check on the final mark, both by name and by image
+   ([trade mark search](trade-mark-search.md)).
+5. Keep the record and the construction file in the hand-over.
+
+If a client sends a generated picture, it is not copied: ask in words
+what they like in it; see "A generated picture from the client" in
 [open the job](../../playbooks/open-the-job.md).
-1. Record what the client sent: the tool and version if known, the
-   date, and the client's written confirmation that they hold the
-   rights. Done when a reader could see where the idea came from.
-2. Take the idea in a sentence and draw the mark by
-   [construction][cg]: circles, grids and set curves. A trace
-   ([tools](tools-open-vector.md)) of generated pixels keeps its
-   errors and its source.
-3. Letters are drawn fresh. Generated Arabic is often malformed: joins
-   and dots wrong, letters from the wrong form
-   ([Arabic lettering][al]).
-4. Look-alike check on the final drawn mark, both by name and by
-   image ([trade mark search](trade-mark-search.md)).
-5. Keep the record and the final construction file together in the
-   hand-over.
 
 ## Traps
 
@@ -57,13 +55,13 @@ traced or refined; see "A generated picture from the client" in
 
 ## Choosing
 
-- A generated image as sketch input: fits no brief we take.
-- A generated image used as the final mark: fits no brief we take; it
-  has no construction, no clear author and an unknown look-alike
-  risk.
-- Drawn as vector throughout: fits every brief.
-Why not the nearest alternative (4gx): tracing a generated shape looks
-like drawing and keeps all three risks.
+- A generated symbol cleaned to a vector master: fits a brand that
+  needs a symbol.
+- Letters only (wordmark or monogram): fits a name that carries itself
+  ([mark types](../j6/mark-types.md)).
+- A raw generated picture or raw trace delivered: fits no brief.
+Why not the nearest alternative (4gx): a client's own generated picture
+keeps unknown rights and look-alike risk, so only its wishes are taken.
 Run here: not run (no generative tool is available to this unit).
 Guidance for marketers, not legal advice.
 

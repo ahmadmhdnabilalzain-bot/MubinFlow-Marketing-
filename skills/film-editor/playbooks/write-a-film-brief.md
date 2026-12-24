@@ -50,7 +50,8 @@ character sheets from the `generation-specialist`. The shared
    (the drum, the pour, the water's actual light at the named hour).
    Done when a stranger could not shoot it elsewhere.
 8. People are AI characters, each with a sheet id, held across shots
-   (the `generation-specialist`'s AI-characters playbook).
+   (the `generation-specialist`'s AI-characters playbook), or a real person
+   shown only by the client's own photo or footage with consent.
    Never write "real talent" or "a generated fallback if the shoot fails"
    in one line: one route per shot.
 9. Run the five tests on the template. Fix a failing test; do not note it.
@@ -62,7 +63,8 @@ character sheets from the `generation-specialist`. The shared
 - A brief arrives with an arrival missing: return it to the Creative
   Director with the one-line ending you propose; do not invent it silently.
 - The length does not hold the voice: cut a line, not the arrival.
-- A stock shot is the only idea left: say so and ask for the venue's own.
+- A stock shot is the only idea left: it is not used (no stock); ask for
+  the venue's own.
 
 ## Output
 
@@ -87,7 +89,7 @@ Forty minutes for a 15 s film; ten to return a brief that fails.
   one-line ending you propose; inventing it silently is rejected.
 - **Cut a line, not the arrival** when the length does not hold the
   voice.
-- **The venue's own shot** fits a place that is real; a stock shot is the
-  last idea, named as such.
+- **The venue's own shot** fits a place that is real; a stock shot is
+  never used.
 - **Sizes, voice sync and sound in the brief** from the start; blocks of
   equal time are rewritten to the shape of the idea.

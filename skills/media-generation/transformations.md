@@ -105,6 +105,10 @@ the destination's ceiling; a bigger file adds weight, not detail
 (`skills/platform-specs/delivery-ceilings.md`). An upscale that would
 pass the ceiling is not made.
 
+Films use no generation upscaler: a 720p shot is enlarged to 1080p by
+a plain resize, and only Muse Video 2.0 and Happy Wan make video (4pa,
+5ay). The routes below are for stills.
+
 Providers: ElevenCreative's guide names Topaz as an app tool [S48];
 it is dropped (LEDGER 4do). Use the fal upscale routes (read
 2026-12-11, see `docs/benchmarks/makers/finish-upscale.md`). Happy

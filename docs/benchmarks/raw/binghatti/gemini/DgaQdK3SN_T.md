@@ -38,6 +38,7 @@ Usage: 8267 in, 1356 out, 1956 thought tokens
   gear: buttons coat, rides/jumps horse. 5) Female architect/engineer in
   abaya/hijab/hard hat: walks site, draws, reviews plans. AI must preserve
   facial continuity, precise hand-object grip, lip-sync, and uniform logos.
+  (their answer; we never generate Emirati dress)
 - product_or_property_shots: AMW-Binghatti Bugatti Edge Forming Machine plaque
   (00:31), Binghatti UAE bicycle frame (00:50), robotic laser/CNC machinery
   (00:39, 00:49), architectural blueprints (00:37), Dubai skyline with Burj

@@ -57,7 +57,7 @@ ranking [judgment].
 - Before-and-after fits: low views, text or keyword changes. State that
   seasons (Ramadan, salary weeks) can mimic an effect.
 - Custom listing or ad-linked pages fit: paid campaigns to one segment.
-- Paid listing-test services: the managing-director agent settles spend.
+- Paid listing-test services: a paid plan needs the owner.
 
 ## Trap
 

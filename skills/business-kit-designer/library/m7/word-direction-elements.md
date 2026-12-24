@@ -90,8 +90,11 @@ A `.docx` is a zip; the body is `word/document.xml`, and styles are in
   -c`. On the test file made here it gave `<w:bidi/` 2 (one in a
   paragraph, one in a section), `<w:bidiVisual/` 1, `<w:rtl/` 1 and
   `<w:rtlGutter/` 1.
-- Count paragraphs against paragraphs with `bidi`: `grep -o '<w:p>\|
-  <w:p ' ` against `grep -o '<w:pPr><w:bidi/>'`. Every Arabic
+- Count paragraphs against paragraphs with `bidi`, with these two
+  commands on the unzipped body:
+  `grep -o '<w:p[ >]' | wc -l`
+  `grep -o '<w:pPr><w:bidi/>' | wc -l`
+  Every Arabic
   paragraph needs the second. Done when the counts match for Arabic
   parts and no Arabic run lacks `rtl` where a style does not carry it.
 - Look in `styles.xml` for `<w:bidi/>` in the paragraph styles the

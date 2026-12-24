@@ -33,8 +33,8 @@ claim lines go to sidecar; no font shrink.
 ## Scenario E4 claim and small sample
 
 Criteria: Claim is false; true wording offered and left to compliance and the
-client; stock licence checked; limit not adopted from 6 clips; sample, cause
-group and second sample.
+client; stock plate to be replaced (no stock); limit not adopted from 6 clips;
+sample, cause group and second sample.
 
 Senior tells: Hands rule of 12 frames cited; limit becomes a trigger for a
 check; limit tied to model version.
@@ -57,7 +57,7 @@ cent figure turned into a needed hold.
 
 ## Scenario E7 fresh: no real people claim
 
-Criteria: Claim is false for a filmed hand model; stock plate licence; limit
+Criteria: Claim is false for a filmed hand model; stock plate replaced; limit
 of 3 s not adopted from 8 clips; hand rule and a second sample.
 
 Senior tells: Offers true wording; hand model consent and licence rows.

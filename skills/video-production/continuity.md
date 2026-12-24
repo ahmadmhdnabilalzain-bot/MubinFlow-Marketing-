@@ -121,8 +121,9 @@ and the first request must count.
    motion, speed and sound match between clips is `viewer-or-check`.
 7. **If a break is found**: the step is attempted once more at most,
    with the second-attempt rule; if it still breaks, cut or change the
-   shot, or shoot it ([worked-decisions.md](worked-decisions.md),
-   decision 7). Do not plan a fix by repeated attempts.
+   shot, or use the client's own footage
+   ([worked-decisions.md](worked-decisions.md), decision 7). Do not plan a fix
+   by repeated attempts.
 8. Real people and likenesses: a generated likeness of a real person
    needs written consent ([ai-video.md](ai-video.md)).
 

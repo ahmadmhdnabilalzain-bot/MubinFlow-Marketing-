@@ -293,3 +293,4 @@ colours and two weights, and no rule, border or icon row.
 8. Item 71: no Hijri date unless the client is a government entity
    (and then as its rules say). UAE only (4fq).
 9. Where an older rule is stricter, the stricter rule wins (4se).
+10. Item 76: a client's own brand colours are kept.

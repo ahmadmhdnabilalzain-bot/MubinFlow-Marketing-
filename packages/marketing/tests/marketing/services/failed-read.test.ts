@@ -10,7 +10,7 @@ import { marketingStudyOf } from
   "../../../src/marketing/services/intake-chat-study";
 import { marketingSurveyAccounts } from
   "../../../src/marketing/services/survey-accounts";
-import { marketingToolMessage } from
+import { marketingCarrySend } from
   "../../../src/marketing/services/toolhost-message";
 import { CLIENT, storeDoc } from "./m2a-kit";
 import { peopleRig } from "./people-kit";
@@ -130,7 +130,7 @@ describe("other work over a failed read", () => {
     run: { client: CLIENT, agent: "crm-email-specialist",
       task: { period: "2026-12-01-31d", agent: "crm-email-specialist" },
       step: {} }, opts: { parts: { messages: part } } };
-    const o = await marketingToolMessage(env as never, { client: CLIENT,
+    const o = await marketingCarrySend(env as never, { client: CLIENT,
       key: "send-key-0001", channel: "email", campaign: {
         artifact: "email-campaign", version: 1 }, audience: ["ana-1"],
       subject: "Hours", body: "Open until late." } as never);

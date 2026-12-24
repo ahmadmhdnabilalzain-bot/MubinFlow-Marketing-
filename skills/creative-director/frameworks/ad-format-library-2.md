@@ -41,8 +41,8 @@ Continues [formats 1 to 11](ad-format-library.md).
 
 Match the format to the stage [judgment]:
 
-- Cold (problem-aware): creator to camera, POV, meme, big-type
-  headline, illustration, explainer.
+- Cold (problem-aware): creator to camera (advice only), POV, meme,
+  big-type headline, illustration, explainer.
 - Warm (comparing): us versus them, review card, testimonial wall,
   demo, product in action, FAQ.
 - Hot (ready to buy): offer, bundle, price anchor, founder note,

@@ -78,8 +78,7 @@ Content Credentials kept; the logo is hand-built, not AI.
 - Using a watermarked comp image "just for the draft" and shipping it.
 - Free font from a random site with no commercial licence.
 - A client logo traced from a low-res file, then called "the logo".
-- Renewing stock subscriptions: images downloaded under an expired
-  plan may need the licence file kept for proof.
+- A stock photograph in any work: none is used (4sg).
 
 ## If results are bad, check first
 
@@ -91,11 +90,10 @@ date read before acting.
 
 ## Choosing
 
-- A web or social use: a standard tier is often enough. Not the
-  extended tier, which costs more for rights the job does not need;
-  check the tier limits today.
-- Merchandise or a template for sale: the tier that allows it. Not
-  standard, which excludes both.
+- A picture: the client's own, or one made by an allowed model. Not a
+  stock photograph at any licence tier (4sg).
+- Merchandise or a template for sale: a font or icon licence that
+  allows it; read the terms today.
 - A font in an app or a website: a licence that covers that use. Not
   a desktop licence.
 - An AI-generated image: record tool, plan and date, and the vendor's

@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 export { askClaude } from './lib/study-claude.mjs';
 import { describeVideo } from './lib/motion-gemini.mjs';
+import { UnseenPiece } from './lib/seen-piece.mjs';
 import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
 import { parseAnswer } from './lib/motion-gemini.mjs';
 
@@ -49,7 +50,12 @@ async function falRun(bytes, mime, prompt) {
   const out = await (await gatedFetch(q.response_url,
     { headers: AUTH })).json();
   FAL_COSTS.push(out.usage?.cost ?? null);
-  return { answer: parseAnswer(out.output ?? ''), model: WATCH_MODEL };
+  const tokensIn = out.usage?.prompt_tokens;
+  if (tokensIn === undefined) {
+    throw new UnseenPiece('fal states no input token count');
+  }
+  return { answer: parseAnswer(out.output ?? ''), model: WATCH_MODEL,
+    tokensIn };
 }
 
 /** One film's sheet by Gemini: { note, problems }. The note is kept in

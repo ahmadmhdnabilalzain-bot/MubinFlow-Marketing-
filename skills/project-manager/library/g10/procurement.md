@@ -2,8 +2,8 @@
 
 Verified: 2026-12-13
 
-Read when work needs a supplier the agency pays (a photographer, a
-venue, a printer, a media owner, a freelancer, a paid tool), or a
+Read when work needs a supplier (a venue, a printer, a media owner, a
+paid tool; new spend by the agency needs the owner), or a
 price is being negotiated with a supplier or a client. Booking steps
 are in [supplier booking](../../playbooks/supplier-booking.md); this
 file is the buying method, the order and the payment shape.
@@ -49,7 +49,7 @@ prices.
 
 Weights [judgment]: price 40, fit 30, delivery risk 20, speed 10.
 Price score = lowest price divided by this price, times 100. Fit,
-risk and speed come from the portfolio, a reference call and the
+risk and speed come from the portfolio, a written reference and the
 dates offered, each 0 to 100.
 
 Worked (invented): A AED 18,000, B 22,000, C 15,000.
@@ -91,12 +91,12 @@ Keep the final part until acceptance ([project closure](project-closure.md)).
 A supplier asking 100 per cent upfront: ask for a deposit with
 milestones; where refused, price the risk into the choice.
 
-Pass-through costs (permits, media) are paid at cost against receipts;
-margin on them is stated in the quote, not hidden.
+Permits and printing are paid by the client direct, and media stays on
+the client's card: never through us, never with a margin.
 
 ## Negotiation at project level
 
-Prepare before the call:
+Prepare before writing:
 
 1. Your best alternative if no deal: another quote, a date moved.
 2. The supplier's likely alternative.

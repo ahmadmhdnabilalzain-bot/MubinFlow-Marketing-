@@ -131,7 +131,7 @@ finding is a defect to explain.
 - Default: black `d=0.1`, freeze `d=1`, silence `n=-50dB d=0.5`.
 - Depart when: a stylised film with long holds: raise `d`.
 - Trap: a detector's silence on a file where the audio is quiet but
-  present; confirm with `astats` and by listening.
+  present; confirm with `astats` and the listening tool.
 
 ## Advanced: thresholds that hold up
 

@@ -4,7 +4,7 @@ Advice only: not a service we sell (we sell no shoots).
 
 ## Trigger
 The strategist chose the plan for a client who is not a marketer, or a
-quotation holds a shoot or another real-world service, or the client
+plan holds a shoot or another real-world service, or the client
 asks for a redo of shot work.
 
 ## Inputs

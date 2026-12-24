@@ -2,8 +2,8 @@
 
 - Client: Rimal Roastery (fictional)
 - Note: campaigns are not sent by us. This is advice copy; the client sends
-  it from its own account, between 09:00 and 18:00 UAE, after iftar for
-  Ramadan email. Arabic is here because the brief asks.
+  it from its own account: WhatsApp between 09:00 and 18:00 UAE, Ramadan
+  email after iftar, 20:30 to 22:30. Arabic is here because the brief asks.
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
@@ -25,18 +25,16 @@
 - Reader: past buyers, English first, the Arabic segment tagged in
   Klaviyo.
 - Awareness stage: most aware; they know Rimal and have bought.
-- Single action: order the Ramadan evening box (email 1), reorder
-  (email 2), choose an Eid gift box (email 3).
+- Single action: track the order (template 1); reply BOXES or open the
+  link (template 2).
 - Language and address: English and Arabic for every message; Arabic
   uses the plural address fixed once in Rimal's voice guide, as in the
   captions.
-- UTM: utm_source=klaviyo, utm_medium=email, utm_campaign=rim_flow_ramadan,
-  utm_content as position, hyphen, link (`e1-hero`, `e2-cta`); WhatsApp
-  links use utm_source=whatsapp, utm_medium=whatsapp.
-- Names: `rim_flow_ramadan_e1_en` and the others in the assets below.
-  Send only to the 6,100 addresses with consent on record; the other
-  3,300 are not mailed until consent is recorded. WhatsApp goes to
-  customers who gave their number and agreed to messages [S15].
+- UTM: utm_source=whatsapp, utm_medium=whatsapp,
+  utm_campaign=rim_flow_ramadan.
+- Names: `rim_flow_ramadan_wa1_en` and the others in the assets below.
+  WhatsApp goes to customers who gave their number and agreed to
+  messages [S15].
 
 ## Voice of customer
 - Phrases used: "I drink coffee after iftar, not before" (two Google
@@ -70,9 +68,9 @@
   `platform-specs`.
 - Language: ar.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
-- Headline: "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
+- Headline: «أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال.»
 - Body:
-  > أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
+  > أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال. تاريخ التحميص: {{3}}.
   > لمتابعته: {{4}}.
   Gloss: Hello, your Rimal order has shipped. Roast date and tracking.
 - Arabic register, digits and route: MSA; Western digits; original.
@@ -95,8 +93,8 @@
   > Reply STOP to opt out.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: reply BOXES or visit {{3}}
-- Form text: Not applicable: a template has no form; variables {{1}} to {{4}}
-  take the order data.
+- Form text: Not applicable: a template has no form; {{1}} is the name,
+  {{2}} the lowest price, {{3}} the page link.
 - Title and description: Not applicable: not a video or an article.
 - Variant: `rim_flow_ramadan_wa2`; control.
 
@@ -115,8 +113,8 @@
   Send "boxes" and we will suggest one. Send "stop" to unsubscribe.
 - Arabic register, digits and route: MSA; Western digits; original.
 - Call to action: أرسلوا «صناديق», "send boxes"
-- Form text: Not applicable: a template has no form; variables {{1}} to {{4}}
-  take the order data.
+- Form text: Not applicable: a template has no form; {{1}} is the name,
+  {{2}} the lowest price, {{3}} the page link.
 - Title and description: Not applicable: not a video or an article.
 - Variant: `rim_flow_ramadan_wa2`; control.
 
@@ -129,7 +127,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - `rim_flow_ramadan_wa1_en`, `rim_flow_ramadan_wa1_ar`
   - Case of: `creative-brief` v1.
   - Hook as written: en "Hi {{1}}, your Rimal order {{2}} has shipped."; ar
-    "أهلاً {{1}}، تم شحن طلبك رقم {{2}} من رمال."
+    «أهلاً {{1}}، تم شحن طلبكم رقم {{2}} من رمال.»
   - Changed from the brief's hook, and why: nothing: the hook is the brief's.
 - `rim_flow_ramadan_wa2_en`, `rim_flow_ramadan_wa2_ar`
   - Case of: `creative-brief` v1.
@@ -160,8 +158,8 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - Client must hold: WhatsApp numbers with opt-in on record.
 
 ## Test plan
-- Not applicable: two templates, each sent once; the CRM Specialist
-  reads reply and opt-out rates after the first send.
+- Not applicable: two templates, each sent once; the client reads reply
+  and opt-out rates after its first send.
 
 ## Self-check
 - Pre-handoff checklist: passed except the Arabic gate (4me).
@@ -175,5 +173,5 @@ Every Arabic hook below goes through the Arabic gate (4me).
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `crm-email-specialist` | Submit the templates; build the reply flow | - |
+| `crm-email-specialist` | Advise the client, who submits the templates | - |
 | `creative-director` | Sign off or return | - |

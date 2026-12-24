@@ -26,7 +26,8 @@ person's time or money. [judgment]
    in a row.
 3. Cost 1: cover with text, a graphic or a still from the client's
    brand folder.
-4. Cost 2: add stock footage (licensed; check the licence).
+4. Cost 2: add a generated shot (no stock footage); never of the real
+   product or a real person.
 5. Cost 3: ask the client to film the missing shots (we sell no
    shoots); list them with the shot sizes needed.
 6. Never loop one clip to fill time; viewers notice at 3 repeats.
