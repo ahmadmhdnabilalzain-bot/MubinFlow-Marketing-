@@ -40,7 +40,8 @@ const NEEDED = [
   ['4ry', /48 hours of silence approves, never for a regulated client/],
   ['4rg', /30 days of silence after payment closes the order/],
   ['4lq', /\(4lq, 4rq, 4pj\)/],
-  ['4qq', /never\s+quote\s+or\s+hint\s+at\s+any\s+other\s+price\s+or\s+a\s+discount/
+  ['4qq', new RegExp('never\\s+quote\\s+or\\s+hint\\s+at\\s+any\\s+other\\s+'
+    + 'price\\s+or\\s+a\\s+discount')
   ],
   ['4ru', /We charge no VAT \(4ru\)\./],
   ['4gh', /decline \(4gh\); the company stamp needs it \(4hw\)/],
