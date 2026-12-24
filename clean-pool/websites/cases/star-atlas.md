@@ -24,7 +24,7 @@ its number and the second of the recording it came from.
 | 13-18 | flight take, 88 to 93 | change: light into paper, title |
 | 19-24 | flight take, 113 to 120 | change: words blur, planet |
 | 25-30 | flight take, 229 to 232 | change: station grows nearer |
-| 31-38 | phone takes, 3 to 18 | loader, gate, chapter one, landing |
+| 31-38 | phone 3, 9, 15, 30, 22, 5, 11, 18 | loader, gate, chapter 1, landing |
 ## 4. What happens, second by second
 Flight take, after the click on the entry disc:
 1. 0 to 0.3 s: the text and video card fade.
