@@ -8641,6 +8641,22 @@
    ]
   },
   {
+   "id": "agents/crm-email-specialist/agent.md:12",
+   "file": "agents/crm-email-specialist/agent.md",
+   "line": 12,
+   "words": [
+    "owned-channel messaging, CRM and lead routing; never to ",
+    "send for a client.\""
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "agents/crm-email-specialist/agent.md:315",
    "file": "agents/crm-email-specialist/agent.md",
    "line": 315,
@@ -39199,19 +39215,6 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:21974",
-   "file": "org/knowledge-pool.json",
-   "line": 21974,
-   "words": [
-    "\"WhatsApp (4ho). Kept for reference only; do not...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-pool.json:22101",
    "file": "org/knowledge-pool.json",
    "line": 22101,
@@ -40602,9 +40605,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1493",
+   "id": "org/ledger-scope.json:1492",
    "file": "org/ledger-scope.json",
-   "line": 1493,
+   "line": 1492,
    "words": [
     "\"Name the search service SEO and GEO, never \\\"AI ",
     "search\\\".\""
@@ -40617,9 +40620,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1506",
+   "id": "org/ledger-scope.json:1505",
    "file": "org/ledger-scope.json",
-   "line": 1506,
+   "line": 1505,
    "words": [
     "\"Never build 2D dashboard boxes, mock browser windows, ",
     "pill buttons\","
@@ -40632,9 +40635,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1515",
+   "id": "org/ledger-scope.json:1514",
    "file": "org/ledger-scope.json",
-   "line": 1515,
+   "line": 1514,
    "words": [
     "\"is an aim, never a limit), never \\\"Learn more\\\".\""
    ],
@@ -40646,9 +40649,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1607",
+   "id": "org/ledger-scope.json:1606",
    "file": "org/ledger-scope.json",
-   "line": 1607,
+   "line": 1606,
    "words": [
     "\"Never copy a reference site and swap colours and logo; ",
     "raise the\","
@@ -41317,9 +41320,24 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2416",
+   "id": "org/ledger-scope.json:2369",
    "file": "org/ledger-scope.json",
-   "line": 2416,
+   "line": 2369,
+   "words": [
+    "\"What the owner has refused is blocked. Never use it and ",
+    "never look\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:2415",
+   "file": "org/ledger-scope.json",
+   "line": 2415,
    "words": [
     "\"Read public profiles our own way first; use ",
     "ScrapeCreators only if\","
@@ -41332,9 +41350,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2591",
+   "id": "org/ledger-scope.json:2593",
    "file": "org/ledger-scope.json",
-   "line": 2591,
+   "line": 2593,
    "words": [
     "\"Each agent's knowledge must be sufficient (add from ",
     "GitHub or\","
@@ -41347,9 +41365,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2628",
+   "id": "org/ledger-scope.json:2630",
    "file": "org/ledger-scope.json",
-   "line": 2628,
+   "line": 2630,
    "words": [
     "\"If something is declined, the reason must be clear and a ",
     "way\","
@@ -41362,9 +41380,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2634",
+   "id": "org/ledger-scope.json:2636",
    "file": "org/ledger-scope.json",
-   "line": 2634,
+   "line": 2636,
    "words": [
     "\"The agent who sets up and runs the campaigns must master ",
     "Meta's\","
@@ -41377,9 +41395,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2656",
+   "id": "org/ledger-scope.json:2658",
    "file": "org/ledger-scope.json",
-   "line": 2656,
+   "line": 2658,
    "words": [
     "\"Do not copy the reference websites and just change the ",
     "colours and\","
@@ -41392,9 +41410,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2700",
+   "id": "org/ledger-scope.json:2702",
    "file": "org/ledger-scope.json",
-   "line": 2700,
+   "line": 2702,
    "words": [
     "\"The intake agent never shows the client a list of the ",
     "sectors we\","
@@ -41407,9 +41425,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2706",
+   "id": "org/ledger-scope.json:2708",
    "file": "org/ledger-scope.json",
-   "line": 2706,
+   "line": 2708,
    "words": [
     "\"The owner has never seen \\\"Nike\\\" written in Arabic.\""
    ],
@@ -41421,9 +41439,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2769",
+   "id": "org/ledger-scope.json:2771",
    "file": "org/ledger-scope.json",
-   "line": 2769,
+   "line": 2771,
    "words": [
     "\"Logo blacklist: 150 things top brands never do in logo ",
     "design, in\","
@@ -41436,9 +41454,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2778",
+   "id": "org/ledger-scope.json:2780",
    "file": "org/ledger-scope.json",
-   "line": 2778,
+   "line": 2780,
    "words": [
     "\"Business card blacklist: 100 things top brands never do ",
     "in card\","
@@ -41451,9 +41469,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2788",
+   "id": "org/ledger-scope.json:2790",
    "file": "org/ledger-scope.json",
-   "line": 2788,
+   "line": 2790,
    "words": [
     "\"Avoid the 100 things top brands never do in SEO and GEO ",
     "(the\","
@@ -41466,9 +41484,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3073",
+   "id": "org/ledger-scope.json:3075",
    "file": "org/ledger-scope.json",
-   "line": 3073,
+   "line": 3075,
    "words": [
     "\"and cinematic reels; 8 and 8 when they do not choose.\""
    ],
@@ -41480,9 +41498,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3083",
+   "id": "org/ledger-scope.json:3085",
    "file": "org/ledger-scope.json",
-   "line": 3083,
+   "line": 3085,
    "words": [
     "\"Never date a video before its script deadline, its making ",
     "and the\","
@@ -41495,9 +41513,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3105",
+   "id": "org/ledger-scope.json:3107",
    "file": "org/ledger-scope.json",
-   "line": 3105,
+   "line": 3107,
    "words": [
     "\"version. Never claim compliance.\""
    ],
@@ -41509,9 +41527,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3110",
+   "id": "org/ledger-scope.json:3112",
    "file": "org/ledger-scope.json",
-   "line": 3110,
+   "line": 3112,
    "words": [
     "\"Concepts differ by angle, look and structure, never by ",
     "dropping\","
@@ -41524,9 +41542,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3124",
+   "id": "org/ledger-scope.json:3126",
    "file": "org/ledger-scope.json",
-   "line": 3124,
+   "line": 3126,
    "words": [
     "\"A reader with no brief must name the sector and offer ",
     "from the\","
@@ -41539,9 +41557,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3137",
+   "id": "org/ledger-scope.json:3139",
    "file": "org/ledger-scope.json",
-   "line": 3137,
+   "line": 3139,
    "words": [
     "\"Code never composes a preview: it supplies exact facts; a ",
     "reader\","
@@ -41554,9 +41572,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3148",
+   "id": "org/ledger-scope.json:3150",
    "file": "org/ledger-scope.json",
-   "line": 3148,
+   "line": 3150,
    "words": [
     "\"weak site; never copy or name one on the client's site.\""
    ],
@@ -41568,9 +41586,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3160",
+   "id": "org/ledger-scope.json:3162",
    "file": "org/ledger-scope.json",
-   "line": 3160,
+   "line": 3162,
    "words": [
     "\"never typed by hand; costs, seat names and review notes ",
     "stay\","
@@ -41583,9 +41601,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3166",
+   "id": "org/ledger-scope.json:3168",
    "file": "org/ledger-scope.json",
-   "line": 3166,
+   "line": 3168,
    "words": [
     "\"A length or count a writer aims for is told as an aim and ",
     "never\","
@@ -41598,9 +41616,24 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3201",
+   "id": "org/ledger-scope.json:3172",
    "file": "org/ledger-scope.json",
-   "line": 3201,
+   "line": 3172,
+   "words": [
+    "\"A static ad or post picture carries a headline of 7 words ",
+    "at most.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3206",
+   "file": "org/ledger-scope.json",
+   "line": 3206,
    "words": [
     "\"Show the client is stronger in a catchy way, never a ",
     "feature list;\","
@@ -41613,9 +41646,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3242",
+   "id": "org/ledger-scope.json:3247",
    "file": "org/ledger-scope.json",
-   "line": 3242,
+   "line": 3247,
    "words": [
     "\"A library design enters only when the client owner says ",
     "yes; show\","
@@ -41628,26 +41661,11 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3251",
+   "id": "org/ledger-scope.json:3256",
    "file": "org/ledger-scope.json",
-   "line": 3251,
+   "line": 3256,
    "words": [
     "\"A count is never a reason to add a library design.\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:3257",
-   "file": "org/ledger-scope.json",
-   "line": 3257,
-   "words": [
-    "\"Objects in 3D are real models with real materials and ",
-    "light, never\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41661,6 +41679,21 @@
    "file": "org/ledger-scope.json",
    "line": 3262,
    "words": [
+    "\"Objects in 3D are real models with real materials and ",
+    "light, never\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3267",
+   "file": "org/ledger-scope.json",
+   "line": 3267,
+   "words": [
     "\"anyone sees it; they are studied, never copied.\""
    ],
    "kinds": "all",
@@ -41671,9 +41704,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3297",
+   "id": "org/ledger-scope.json:3302",
    "file": "org/ledger-scope.json",
-   "line": 3297,
+   "line": 3302,
    "words": [
     "\"A low frame rate is fixed by true in-between frames, ",
     "never\","
@@ -41686,9 +41719,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3344",
+   "id": "org/ledger-scope.json:3354",
    "file": "org/ledger-scope.json",
-   "line": 3344,
+   "line": 3354,
    "words": [
     "\"Exact words, cards and titles are set in type or by code, ",
     "never by\","
@@ -41701,9 +41734,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3348",
+   "id": "org/ledger-scope.json:3358",
    "file": "org/ledger-scope.json",
-   "line": 3348,
+   "line": 3358,
    "words": [
     "\"Never space out Arabic letters; use American cinema marks ",
     "only\","
@@ -41716,9 +41749,39 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3376",
+   "id": "org/ledger-scope.json:3362",
    "file": "org/ledger-scope.json",
-   "line": 3376,
+   "line": 3362,
+   "words": [
+    "\"Pick the film model per shot from kept results; where ",
+    "they do not\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3363",
+   "file": "org/ledger-scope.json",
+   "line": 3363,
+   "words": [
+    "\"settle it, one small costed test of the exact movement, ",
+    "never\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3391",
+   "file": "org/ledger-scope.json",
+   "line": 3391,
    "words": [
     "\"A statement is a concept's angle, never its scope.\""
    ],
@@ -41730,9 +41793,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3381",
+   "id": "org/ledger-scope.json:3396",
    "file": "org/ledger-scope.json",
-   "line": 3381,
+   "line": 3396,
    "words": [
     "\"What a client gives is never held by one order only.\""
    ],
@@ -41744,9 +41807,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3386",
+   "id": "org/ledger-scope.json:3401",
    "file": "org/ledger-scope.json",
-   "line": 3386,
+   "line": 3401,
    "words": [
     "\"The reference films are other people's: study only, never ",
     "copied.\""
@@ -41759,9 +41822,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3420",
+   "id": "org/ledger-scope.json:3435",
    "file": "org/ledger-scope.json",
-   "line": 3420,
+   "line": 3435,
    "words": [
     "\"Reply to comments only if the client says yes, within ",
     "confirmed\","
@@ -41774,9 +41837,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3495",
+   "id": "org/ledger-scope.json:3523",
    "file": "org/ledger-scope.json",
-   "line": 3495,
+   "line": 3523,
    "words": [
     "\"Objects, logo symbols and any other picture are never ",
     "drawn by\","
@@ -41789,9 +41852,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3513",
+   "id": "org/ledger-scope.json:3556",
    "file": "org/ledger-scope.json",
-   "line": 3513,
+   "line": 3556,
    "words": [
     "\"There is no human review team: never claim one.\""
    ],
@@ -41803,9 +41866,99 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3598",
+   "id": "org/ledger-scope.json:3565",
    "file": "org/ledger-scope.json",
-   "line": 3598,
+   "line": 3565,
+   "words": [
+    "\"Never soften his no, give it an exception or move it to ",
+    "another\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3571",
+   "file": "org/ledger-scope.json",
+   "line": 3571,
+   "words": [
+    "\"720p in a 1080p film is enlarged by plain resize, never ",
+    "a\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3608",
+   "file": "org/ledger-scope.json",
+   "line": 3608,
+   "words": [
+    "\"Keep music 12 to 18 dB below speech, never under 12. ",
+    "Audio peaks\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3644",
+   "file": "org/ledger-scope.json",
+   "line": 3644,
+   "words": [
+    "\"Arabic in a canvas or 3D texture only when the browser ",
+    "shapes it\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3645",
+   "file": "org/ledger-scope.json",
+   "line": 3645,
+   "words": [
+    "\"and the same words are real page text; never draw body ",
+    "text.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3651",
+   "file": "org/ledger-scope.json",
+   "line": 3651,
+   "words": [
+    "\"Never say an email or WhatsApp campaign service is coming ",
+    "soon; a\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3737",
+   "file": "org/ledger-scope.json",
+   "line": 3737,
    "words": [
     "\"4zs\": \"refuses one piece of our own\","
    ],
@@ -41817,9 +41970,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3599",
+   "id": "org/ledger-scope.json:3738",
    "file": "org/ledger-scope.json",
-   "line": 3599,
+   "line": 3738,
    "words": [
     "\"4zu\": \"refuses our own earlier pieces\","
    ],
@@ -41831,9 +41984,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3888",
+   "id": "org/ledger-scope.json:4027",
    "file": "org/ledger-scope.json",
-   "line": 3888,
+   "line": 4027,
    "words": [
     "\"4hs\": \"replaced by 4qt and 4rz: we do not host\","
    ],
@@ -44160,9 +44313,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/arabic-calques-and-surfaces.md:37",
+   "id": "skills/copywriter/checklists/arabic-calques-and-surfaces.md:38",
    "file": "skills/copywriter/checklists/arabic-calques-and-surfaces.md",
-   "line": 37,
+   "line": 38,
    "words": [
     "Do not glue a slogan to a wish. Use one spelling of each ",
     "greeting"
@@ -44176,9 +44329,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/arabic-calques-and-surfaces.md:42",
+   "id": "skills/copywriter/checklists/arabic-calques-and-surfaces.md:43",
    "file": "skills/copywriter/checklists/arabic-calques-and-surfaces.md",
-   "line": 42,
+   "line": 43,
    "words": [
     "- Write the noun with the number: ثلاثة أطفال, never a ",
     "bare ثلاثة."
@@ -44224,9 +44377,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/claims-and-policy.md:48",
+   "id": "skills/copywriter/checklists/claims-and-policy.md:51",
    "file": "skills/copywriter/checklists/claims-and-policy.md",
-   "line": 48,
+   "line": 51,
    "words": [
     "3. List each as its own defect; merge a pair only when one ",
     "source fixes"
@@ -44240,9 +44393,9 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/claims-and-policy.md:91",
+   "id": "skills/copywriter/checklists/claims-and-policy.md:95",
    "file": "skills/copywriter/checklists/claims-and-policy.md",
-   "line": 91,
+   "line": 95,
    "words": [
     "- [ ] No banned absolute wording in healthcare copy [S67]."
    ],
@@ -44473,12 +44626,44 @@
    ]
   },
   {
-   "id": "skills/copywriter/checklists/sms-send-test.md:13",
+   "id": "skills/copywriter/checklists/sms-send-test.md:9",
    "file": "skills/copywriter/checklists/sms-send-test.md",
-   "line": 13,
+   "line": 9,
+   "words": [
+    "written confirmation, never beyond 07:00 to 21:00. The ",
+    "legal rules"
+   ],
+   "kinds": "website social-content seo-geo",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/checklists/sms-send-test.md:16",
+   "file": "skills/copywriter/checklists/sms-send-test.md",
+   "line": 16,
    "words": [
     "1. Send to at least one handset on each UAE operator the ",
     "list uses,"
+   ],
+   "kinds": "website social-content seo-geo",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/copywriter/checklists/sms-send-test.md:47",
+   "file": "skills/copywriter/checklists/sms-send-test.md",
+   "line": 47,
+   "words": [
+    "6. An opt-out is honoured at once, never later than 24 ",
+    "hours. Send to"
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -44585,9 +44770,9 @@
    ]
   },
   {
-   "id": "skills/creative-director/checklists/pre-handoff.md:80",
+   "id": "skills/creative-director/checklists/pre-handoff.md:81",
    "file": "skills/creative-director/checklists/pre-handoff.md",
-   "line": 80,
+   "line": 81,
    "words": [
     "- [ ] One decision; at most five ranked issues."
    ],
@@ -45047,9 +45232,9 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/checklists/governance-review.md:12",
+   "id": "skills/crm-email-specialist/checklists/governance-review.md:14",
    "file": "skills/crm-email-specialist/checklists/governance-review.md",
-   "line": 12,
+   "line": 14,
    "words": [
     "- [ ] At least two people can pause every channel"
    ],
@@ -45062,9 +45247,25 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/checklists/pre-send.md:18",
+   "id": "skills/crm-email-specialist/checklists/governance-review.md:22",
+   "file": "skills/crm-email-specialist/checklists/governance-review.md",
+   "line": 22,
+   "words": [
+    "- [ ] Unsubscribes processed at once, never later than 24 ",
+    "hours (spot-check"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/crm-email-specialist/checklists/pre-send.md:20",
    "file": "skills/crm-email-specialist/checklists/pre-send.md",
-   "line": 18,
+   "line": 20,
    "words": [
     "against the Do Not Call register, as the compliance pack's"
    ],
@@ -45808,9 +46009,9 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:22",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:24",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 22,
+   "line": 24,
    "words": [
     "(4er) before release; if it has not, say \"do not release\"."
    ],
@@ -45823,9 +46024,9 @@
    ]
   },
   {
-   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:59",
+   "id": "skills/gulf-reader/checklists/gulf-read-before-release.md:61",
    "file": "skills/gulf-reader/checklists/gulf-read-before-release.md",
-   "line": 59,
+   "line": 61,
    "words": [
     "- Never write \"checked by a native Gulf reader\", ",
     "\"approved\", \"cleared"
@@ -50496,10 +50697,29 @@
   {
    "id": [
     "skills/performance-lead/checklists/agency-vendor-contrac",
-    "t.md:61"
+    "t.md:18"
    ],
    "file": "skills/performance-lead/checklists/agency-vendor-contract.md",
-   "line": 61,
+   "line": 18,
+   "words": [
+    "own ad accounts, where it pays on its own card. Ad spend ",
+    "is never"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/performance-lead/checklists/agency-vendor-contrac",
+    "t.md:62"
+   ],
+   "file": "skills/performance-lead/checklists/agency-vendor-contract.md",
+   "line": 62,
    "words": [
     "- [M] Targets are stated as targets, never guarantees of a ",
     "result;"
@@ -50567,8 +50787,8 @@
    ],
    "line": 59,
    "words": [
-    "- [ ] Daily budget is at least about 10 times the target ",
-    "CPA"
+    "- [ ] Daily budget is at least about 7.1 times the target ",
+    "cost on"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -50734,12 +50954,11 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/review-lifecycle.md:7",
+   "id": "skills/performance-lead/checklists/review-lifecycle.md:4",
    "file": "skills/performance-lead/checklists/review-lifecycle.md",
-   "line": 7,
+   "line": 4,
    "words": [
-    "line marked `[ ]` is a note: advice that never holds the ",
-    "document."
+    "sends; never offer the work."
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -50754,6 +50973,22 @@
    "file": "skills/performance-lead/checklists/review-lifecycle.md",
    "line": 10,
    "words": [
+    "line marked `[ ]` is a note: advice that never holds the ",
+    "document."
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/performance-lead/checklists/review-lifecycle.md:13",
+   "file": "skills/performance-lead/checklists/review-lifecycle.md",
+   "line": 13,
+   "words": [
     "[plan sign-off](../playbooks/plan-signoff.md). Items ",
     "marked (M) must"
    ],
@@ -50766,9 +51001,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/review-lifecycle.md:29",
+   "id": "skills/performance-lead/checklists/review-lifecycle.md:32",
    "file": "skills/performance-lead/checklists/review-lifecycle.md",
-   "line": 29,
+   "line": 32,
    "words": [
     "## Consent and data (must pass)"
    ],
@@ -50781,9 +51016,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/review-lifecycle.md:33",
+   "id": "skills/performance-lead/checklists/review-lifecycle.md:36",
    "file": "skills/performance-lead/checklists/review-lifecycle.md",
-   "line": 33,
+   "line": 36,
    "words": [
     "- [!] Imported lists (for example a CRM never emailed) are ",
     "cleaned,"
@@ -50859,25 +51094,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/review-paid.md:40",
+   "id": "skills/performance-lead/checklists/review-paid.md:66",
    "file": "skills/performance-lead/checklists/review-paid.md",
-   "line": 40,
-   "words": [
-    "- [!] Budget per campaign can fund at least 10 times ",
-    "target CPA a day"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/performance-lead/checklists/review-paid.md:65",
-   "file": "skills/performance-lead/checklists/review-paid.md",
-   "line": 65,
+   "line": 66,
    "words": [
     "- [ ] At least three angles; headline and description ",
     "variety on"
@@ -51423,9 +51642,9 @@
    ]
   },
   {
-   "id": "skills/quality-reviewer/checklists/creator-piece.md:6",
+   "id": "skills/quality-reviewer/checklists/creator-piece.md:9",
    "file": "skills/quality-reviewer/checklists/creator-piece.md",
-   "line": 6,
+   "line": 9,
    "words": [
     "You never mend: a failed item goes back through the ",
     "creative"
@@ -51439,9 +51658,9 @@
    ]
   },
   {
-   "id": "skills/quality-reviewer/checklists/creator-piece.md:58",
+   "id": "skills/quality-reviewer/checklists/creator-piece.md:61",
    "file": "skills/quality-reviewer/checklists/creator-piece.md",
-   "line": 58,
+   "line": 61,
    "words": [
     "their own line at the same 20 per cent. Never cost times a ",
     "number. Run"
@@ -51455,9 +51674,9 @@
    ]
   },
   {
-   "id": "skills/quality-reviewer/checklists/creator-piece.md:71",
+   "id": "skills/quality-reviewer/checklists/creator-piece.md:75",
    "file": "skills/quality-reviewer/checklists/creator-piece.md",
-   "line": 71,
+   "line": 75,
    "words": [
     "- [ ] Release owner named; the check never says the piece ",
     "is"
@@ -51864,7 +52083,8 @@
    "file": "skills/quality-reviewer/checklists/social-post-sheet.md",
    "line": 33,
    "words": [
-    "| 8 | Arabic (N/A only if none asked) | | reader's name |"
+    "| 8 | Arabic (N/A only if none asked) | | check and panel ",
+    "result |"
    ],
    "kinds": "all",
    "check": "review",
@@ -51968,9 +52188,25 @@
    ]
   },
   {
-   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:72",
+   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:34",
    "file": "skills/seo-specialist/checklists/seo-geo-rubric.md",
-   "line": 72,
+   "line": 34,
+   "words": [
+    "compares categories and never names a rival; a named ",
+    "comparison is an"
+   ],
+   "kinds": "seo-geo",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:74",
+   "file": "skills/seo-specialist/checklists/seo-geo-rubric.md",
+   "line": 74,
    "words": [
     "assistant in Arabic. A dialect only when the client asks."
    ],
@@ -51983,9 +52219,9 @@
    ]
   },
   {
-   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:80",
+   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:82",
    "file": "skills/seo-specialist/checklists/seo-geo-rubric.md",
-   "line": 80,
+   "line": 82,
    "words": [
     "approval in the app. Never fake accounts, reviews or ",
     "comments (73, 58)."
@@ -51999,9 +52235,9 @@
    ]
   },
   {
-   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:116",
+   "id": "skills/seo-specialist/checklists/seo-geo-rubric.md:118",
    "file": "skills/seo-specialist/checklists/seo-geo-rubric.md",
-   "line": 116,
+   "line": 118,
    "words": [
     "never shown to the client or the owner (4ss, 4st)."
    ],
@@ -52061,13 +52297,13 @@
   {
    "id": [
     "skills/social-media-manager/checklists/creator-and-shoot",
-    "-permits.md:14"
+    "-permits.md:18"
    ],
    "file": [
     "skills/social-media-manager/checklists/creator-and-shoot",
     "-permits.md"
    ],
-   "line": 14,
+   "line": 18,
    "words": [
     "[S44][S87] and \"Ad\" or the Arabic word first in the ",
     "caption, never"
@@ -52083,13 +52319,13 @@
   {
    "id": [
     "skills/social-media-manager/checklists/creator-and-shoot",
-    "-permits.md:30"
+    "-permits.md:34"
    ],
    "file": [
     "skills/social-media-manager/checklists/creator-and-shoot",
     "-permits.md"
    ],
-   "line": 30,
+   "line": 34,
    "words": [
     "not read here [unverified]. Do not plan drone shots ",
     "without it."
@@ -52105,13 +52341,13 @@
   {
    "id": [
     "skills/social-media-manager/checklists/creator-and-shoot",
-    "-permits.md:51"
+    "-permits.md:55"
    ],
    "file": [
     "skills/social-media-manager/checklists/creator-and-shoot",
     "-permits.md"
    ],
-   "line": 51,
+   "line": 55,
    "words": [
     "staged reaction is never presented as a customer's."
    ],
@@ -52694,9 +52930,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:86",
+   "id": "skills/taste/library/cards/index.md:89",
    "file": "skills/taste/library/cards/index.md",
-   "line": 86,
+   "line": 89,
    "words": [
     "are never mixed. Seen in `echo-capital`, `seegno`, ",
     "`fracas`,"
@@ -52710,9 +52946,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:135",
+   "id": "skills/taste/library/cards/index.md:138",
    "file": "skills/taste/library/cards/index.md",
-   "line": 135,
+   "line": 138,
    "words": [
     "copy (`northzone`) or pattern (`echo-capital`), never in ",
     "clutter."
@@ -52726,9 +52962,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:163",
+   "id": "skills/taste/library/cards/index.md:166",
    "file": "skills/taste/library/cards/index.md",
-   "line": 163,
+   "line": 166,
    "words": [
     "second script must be planned from the first sketch."
    ],
@@ -52741,9 +52977,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:174",
+   "id": "skills/taste/library/cards/index.md:177",
    "file": "skills/taste/library/cards/index.md",
-   "line": 174,
+   "line": 177,
    "words": [
     "over two squeezed on one; never stretch or letter-space ",
     "Arabic to match"
@@ -52757,9 +52993,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:212",
+   "id": "skills/taste/library/cards/index.md:215",
    "file": "skills/taste/library/cards/index.md",
-   "line": 212,
+   "line": 215,
    "words": [
     "is never \"turned over to the foreign side\"."
    ],
@@ -53070,9 +53306,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:69",
+   "id": "skills/taste/library/logos/index.md:72",
    "file": "skills/taste/library/logos/index.md",
-   "line": 69,
+   "line": 72,
    "words": [
     "cut from the logo's own geometry, never added. See Saks,"
    ],
@@ -53085,9 +53321,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:96",
+   "id": "skills/taste/library/logos/index.md:99",
    "file": "skills/taste/library/logos/index.md",
-   "line": 96,
+   "line": 99,
    "words": [
     "- **Arabic is structural, never a caption.** In Nike FC ",
     "Dubai,"
@@ -53101,9 +53337,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:146",
+   "id": "skills/taste/library/logos/index.md:149",
    "file": "skills/taste/library/logos/index.md",
-   "line": 146,
+   "line": 149,
    "words": [
     "Latin-only studies, whose tricks do not carry into Arabic ",
     "joins."
@@ -53367,9 +53603,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/profiles/index.md:78",
+   "id": "skills/taste/library/profiles/index.md:11",
    "file": "skills/taste/library/profiles/index.md",
-   "line": 78,
+   "line": 11,
+   "words": [
+    "Never generate a person in Emirati dress or one presented ",
+    "as Emirati;"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/profiles/index.md:83",
+   "file": "skills/taste/library/profiles/index.md",
+   "line": 83,
    "words": [
     "5. **Charts are drawn in the book's own language.** Never ",
     "the"
@@ -53383,9 +53635,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/profiles/index.md:125",
+   "id": "skills/taste/library/profiles/index.md:130",
    "file": "skills/taste/library/profiles/index.md",
-   "line": 125,
+   "line": 130,
    "words": [
     "the draft against the ten patterns. Reuse the technique, ",
     "never"
@@ -53707,12 +53959,28 @@
    ]
   },
   {
+   "id": "skills/taste/library/social/index.md:177",
+   "file": "skills/taste/library/social/index.md",
+   "line": 177,
+   "words": [
+    "use what the client supplies or what we make. Never ",
+    "generate a person"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/social/nike-ae-home.md:67",
    "file": "skills/taste/library/social/nike-ae-home.md",
    "line": 67,
    "words": [
-    "- Shoot or generate at least one tile in a recognisable ",
-    "local"
+    "- Generate (or use the client's) at least one tile in a ",
+    "recognisable"
    ],
    "kinds": "all",
    "check": "review",
@@ -54833,8 +55101,8 @@
    "file": "skills/web-developer/checklists/pre-handoff.md",
    "line": 46,
    "words": [
-    "- [ ] Targets at least 44 by 44 CSS px, 8 px apart; labels ",
-    "visible."
+    "- [ ] On a phone everything tapped is at least 44 by 44 ",
+    "CSS px; a"
    ],
    "kinds": "website",
    "check": "review",
@@ -54845,9 +55113,25 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:79",
+   "id": "skills/web-developer/checklists/pre-handoff.md:47",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 79,
+   "line": 47,
+   "words": [
+    "desktop-only control at least 24 by 24; 8 px apart; labels ",
+    "shown."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/checklists/pre-handoff.md:80",
+   "file": "skills/web-developer/checklists/pre-handoff.md",
+   "line": 80,
    "words": [
     "risk written in the `qa-report`. Never name a person as an ",
     "owner."
@@ -54861,9 +55145,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:93",
+   "id": "skills/web-developer/checklists/pre-handoff.md:94",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 93,
+   "line": 94,
    "words": [
     "- [ ] Residual risk is written down in the report, never ",
     "sent to a"
@@ -54877,9 +55161,25 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:131",
+   "id": "skills/web-developer/checklists/pre-handoff.md:116",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 131,
+   "line": 116,
+   "words": [
+    "values we gave, and we checked the result (we never edit ",
+    "DNS)."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/checklists/pre-handoff.md:136",
+   "file": "skills/web-developer/checklists/pre-handoff.md",
+   "line": 136,
    "words": [
     "quality reviewer names at most five highest-impact ",
     "defects; fix them,"
@@ -54893,9 +55193,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:150",
+   "id": "skills/web-developer/checklists/pre-handoff.md:156",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 150,
+   "line": 156,
    "words": [
     "- **Evidence, never recall**: an item with no evidence in ",
     "the"

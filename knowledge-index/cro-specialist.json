@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"49035e1c03",
+   "hash":"ce435d4514",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
@@ -351,27 +351,27 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"6afe17e2fb",
+   "hash":"1fde39abcc",
    "tags":[
-   "page","read","events","tools","testing","sites","free","limits"
+   "page","read","events","tools","testing","sites","free","client's"
   ],"sections":[
    [1,1,"Tools the CRO Specialist operates"],
    [9,2,"Analytics: Google Analytics 4"],
    [26,2,"Heatmaps and recordings"],
-   [55,2,"Surveys"],
-   [63,2,"A/B testing platforms (after Google Optimize)"],
-   [101,2,"Page speed"],
-   [109,2,"Phone number and form libraries"],
-   [114,2,"Trackers for chat and phone"],
-   [120,2,"Choosing the tool"],
-   [138,2,"More traps"],
-   [143,2,"sitelook (the agency's own tool)"],
-   [160,2,"Accessibility checks and wireframes"],
-   [181,2,"site-audit (the agency's own tool)"]
+   [56,2,"Surveys"],
+   [64,2,"A/B testing platforms (after Google Optimize)"],
+   [102,2,"Page speed"],
+   [110,2,"Phone number and form libraries"],
+   [115,2,"Trackers for chat and phone"],
+   [121,2,"Choosing the tool"],
+   [139,2,"More traps"],
+   [144,2,"sitelook (the agency's own tool)"],
+   [161,2,"Accessibility checks and wireframes"],
+   [182,2,"site-audit (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"b0358b7c58",
+   "hash":"32d8cb6942",
    "tags":[
    "arabic","page","week","reading","consumers","numbers","phone",
    "compliance"
@@ -421,7 +421,7 @@
  {"dir":"examples","files":[
   {"file":
    "cro-audit-daleel-home-care.md",
-   "hash":"8a790e325b",
+   "hash":"1a20f750db",
    "tags":[
    "page","week","form","mobile","call","field","visitors","cost"
   ],"sections":[
@@ -439,10 +439,10 @@
   ]},
   {"file":
    "experiment-plan-rimal-roastery.md",
-   "hash":"cdd227e5a4",
+   "hash":"7c32aaa279",
    "tags":[
    "variants","delivery","page","week","event","sessions","checks",
-   "traffic"
+   "client"
   ],"sections":[
    [1,1,"Test plan (experiment-plan)"],
    [14,2,"Test"],
@@ -458,7 +458,7 @@
   ]},
   {"file":
    "landing-page-spec-rawda-open-day.md",
-   "hash":"3d68866fcc",
+   "hash":"4fdd6247bd",
    "tags":[
    "arabic","forms","open","section","signer","years","week","whatsapp"
   ],"sections":[
@@ -469,12 +469,12 @@
    [70,2,"First screen"],
    [92,2,"Proof and trust"],
    [101,2,"Form and contact route"],
-   [126,2,"Bilingual and RTL"],
-   [139,2,"Technical requirements"],
-   [154,2,"Compliance and client approval"],
-   [183,2,"Launch and test plan"],
-   [195,2,"Open items"],
-   [203,2,"Hand-off"]
+   [127,2,"Bilingual and RTL"],
+   [140,2,"Technical requirements"],
+   [155,2,"Compliance and client approval"],
+   [184,2,"Launch and test plan"],
+   [196,2,"Open items"],
+   [204,2,"Hand-off"]
   ]},
   {"file":
    "landing-page-spec-sahaab-skin-clinic.md",
@@ -499,7 +499,7 @@
   ]},
   {"file":
    "low-traffic-plan-falak-pottery.md",
-   "hash":"fe04377e06",
+   "hash":"157e7afb25",
    "tags":[
    "page","month","chats","counted","test","first","method","cent"
   ],"sections":[
@@ -564,9 +564,10 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"10e2f6d321",
+   "hash":"91552b4e74",
    "tags":[
-   "page","checked","text","arabic","error","target","auditing","read"
+   "page","checked","text","accessibility","error","read","target",
+   "auditing"
   ],"sections":[
    [1,1,"Accessibility for conversion"],
    [12,2,"Wording in client material (one rule)"],
@@ -584,7 +585,7 @@
   ]},
   {"file":
    "analytics-for-cro.md",
-   "hash":"914a655ad2",
+   "hash":"b482d86d8c",
    "tags":[
    "events","consent","data","funnels","reading","conversion","against",
    "banner"
@@ -602,18 +603,18 @@
   ]},
   {"file":
    "arabic-rtl-evidence.md",
-   "hash":"e574f8b201",
+   "hash":"30462238e2",
    "tags":[
    "arabic","page","tested","grade","english","sites","converts","phone"
   ],"sections":[
    [1,1,"Arabic and RTL: what is sourced and what is practice"],
    [10,2,"Honest position"],
    [20,2,"Claims, graded"],
-   [53,2,"How to use the grades"],
-   [73,2,"Markup rules, re-read 2026-12-14 [S15720]"],
-   [84,2,"Choosing"],
-   [95,2,"More traps"],
-   [101,2,"Worked mini-example (fictional)"]
+   [55,2,"How to use the grades"],
+   [75,2,"Markup rules, re-read 2026-12-14 [S15720]"],
+   [86,2,"Choosing"],
+   [97,2,"More traps"],
+   [103,2,"Worked mini-example (fictional)"]
   ]},
   {"file":
    "behaviour-models-and-evidence.md",
@@ -650,9 +651,9 @@
   ]},
   {"file":
    "bilingual-experiment-design.md",
-   "hash":"d8c884f0d1",
+   "hash":"f5143ea460",
    "tags":[
-   "language","arabic","test","plan","both","checks","judgment","same"
+   "language","arabic","plan","test","both","checks","judgment","same"
   ],"sections":[
    [1,1,"Experiments on a bilingual English and Arabic site"],
    [10,2,"The rule in one line"],
@@ -698,7 +699,7 @@
   ]},
   {"file":
    "chat-attribution-and-answered-rate.md",
-   "hash":"18749378ce",
+   "hash":"5b207a2beb",
    "tags":[
    "chats","calls","code","answered","channel","hours","link","rate"
   ],"sections":[
@@ -827,7 +828,7 @@
   ]},
   {"file":
    "microcopy-and-ux-writing.md",
-   "hash":"2a2daa3032",
+   "hash":"61ca8d20ce",
    "tags":[
    "arabic","errors","field","words","buttons","labels","line","page"
   ],"sections":[
@@ -838,18 +839,18 @@
    [71,2,"Microcopy inventory (build before editing)"],
    [84,2,"Voice of customer first"],
    [91,2,"Arabic microcopy"],
-   [107,2,"UAE specifics"],
-   [118,2,"Error messages, read 2026-12-14 [S15725]"],
-   [135,2,"Choosing"],
-   [147,2,"More traps"],
-   [153,2,"Common failures"],
-   [165,2,"Worked example (fictional)"]
+   [106,2,"UAE specifics"],
+   [117,2,"Error messages, read 2026-12-14 [S15725]"],
+   [134,2,"Choosing"],
+   [146,2,"More traps"],
+   [152,2,"Common failures"],
+   [164,2,"Worked example (fictional)"]
   ]},
   {"file":
    "motion-and-3d-hero-testing.md",
-   "hash":"5b0faaf345",
+   "hash":"6f46e22933",
    "tags":[
-   "scene","testing","hero","enquiries","scrolling","tier","judgment",
+   "scene","hero","testing","enquiries","scrolling","tier","judgment",
    "visitors"
   ],"sections":[
    [1,1,"Testing a 3D or scroll-driven hero"],
@@ -858,13 +859,13 @@
    [39,2,"Questions the test answers"],
    [50,2,"Design"],
    [75,2,"When traffic is too low to test"],
-   [90,2,"Rules for the readout"]
+   [89,2,"Rules for the readout"]
   ]},
   {"file":
    "offers-and-dark-patterns.md",
-   "hash":"84ed45228f",
+   "hash":"202e4b3530",
    "tags":[
-   "real","price","offers","client's","date","page","terms","decline"
+   "real","price","client's","offers","date","page","terms","decline"
   ],"sections":[
    [1,1,"Offers, urgency and the line into dark patterns"],
    [16,2,"What you may use"],
@@ -950,9 +951,9 @@
   ]},
   {"file":
    "session-replay-and-privacy.md",
-   "hash":"0bd110eee2",
+   "hash":"060ddc5f2b",
    "tags":[
-   "masking","recording","pages","client","tool","consent","data","shows"
+   "masking","recording","pages","client","tool","data","shows","consent"
   ],"sections":[
    [1,1,"Session replay and heatmaps under the UAE data law"],
    [13,2,"Position to take with the client [judgment]"],
@@ -966,7 +967,7 @@
   ]},
   {"file":
    "survey-design.md",
-   "hash":"6c84548845",
+   "hash":"df3d7fc78a",
    "tags":[
    "survey","answer","pages","need","judgment","problem","question",
    "themes"
@@ -980,8 +981,8 @@
    [95,2,"Choosing"],
    [107,2,"More traps"],
    [113,2,"Method by purpose"],
-   [127,2,"Failure modes"],
-   [134,2,"Check first when results are bad"]
+   [129,2,"Failure modes"],
+   [136,2,"Check first when results are bad"]
   ]},
   {"file":
    "test-statistics.md",
@@ -1085,16 +1086,16 @@
  {"dir":"library/f5","files":[
   {"file":
    "card-sorting-and-tree-tests.md",
-   "hash":"260ba3708c",
+   "hash":"bf5c875373",
    "tags":[
-   "people","testing","tree","card","sorting","task","menu","group"
+   "people","testing","tree","sorting","card","task","menu","group"
   ],"sections":[
    [1,1,"Card sorting and tree testing: fix the menu before the …"],
-   [15,2,"Card sort"],
-   [39,2,"Tree test"],
-   [54,2,"Reading a tree test"],
-   [70,2,"Choosing"],
-   [85,2,"Tools and what was run"]
+   [19,2,"Card sort"],
+   [42,2,"Tree test"],
+   [57,2,"Reading a tree test"],
+   [73,2,"Choosing"],
+   [88,2,"Tools and what was run"]
   ]},
   {"file":
    "channel-scent.md",
@@ -1139,14 +1140,14 @@
   ]},
   {"file":
    "first-click-and-five-second.md",
-   "hash":"4d5312617e",
+   "hash":"a4c57dae44",
    "tags":[
-   "tests","first","page","task","click","correct","show","five-second"
+   "first","tests","page","task","click","correct","people","show"
   ],"sections":[
    [1,1,"First-click and five-second tests"],
-   [20,2,"First-click test"],
-   [40,2,"Five-second test"],
-   [59,2,"Choosing"]
+   [24,2,"First-click test"],
+   [44,2,"Five-second test"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "growthbook-decisions-bandits-holdouts.md",
@@ -1190,16 +1191,16 @@
   ]},
   {"file":
    "headline-and-value-prop.md",
-   "hash":"91a7cc71be",
+   "hash":"56ccd1ce0f",
    "tags":[
-   "test","headline","fits","pages","word","read","line","headlines"
+   "test","headline","word","fits","pages","read","line","headlines"
   ],"sections":[
    [1,1,"Headlines and value propositions"],
-   [25,2,"How people read"],
-   [35,2,"The value proposition"],
-   [49,2,"Five headline types"],
-   [64,2,"Testing headlines"],
-   [80,2,"Choosing"]
+   [26,2,"How people read"],
+   [36,2,"The value proposition"],
+   [50,2,"Five headline types"],
+   [65,2,"Testing headlines"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1215,17 +1216,18 @@
   ]},
   {"file":
    "jtbd-and-language-mining.md",
-   "hash":"a22dd7f7bf",
+   "hash":"08cac623e8",
    "tags":[
-   "interview","buyer","people","anxiety","pull","push","copy","done"
+   "interview","buyer","people","anxiety","client","pull","push",
+   "reviews"
   ],"sections":[
    [1,1,"Jobs to be done and customer-language mining"],
-   [24,2,"The model"],
-   [34,2,"Switch interview"],
-   [54,2,"Coding the forces"],
-   [68,2,"Language mining"],
-   [87,2,"Choosing"],
-   [101,2,"Failure modes"]
+   [28,2,"The model"],
+   [38,2,"Switch interview"],
+   [60,2,"Coding the forces"],
+   [74,2,"Language mining"],
+   [93,2,"Choosing"],
+   [108,2,"Failure modes"]
   ]},
   {"file":
    "merchandising-tests.md",
@@ -1255,7 +1257,7 @@
   ]},
   {"file":
    "page-craft-brief.md",
-   "hash":"0f8b192fbe",
+   "hash":"3d96f53677",
    "tags":[
    "page","first","channels","price","claim","decision","tests",
    "delivery"
@@ -1269,18 +1271,18 @@
   ]},
   {"file":
    "page-craft-lamsa-fitness.md",
-   "hash":"26861d5c53",
+   "hash":"b97f746ae5",
    "tags":[
    "page","first","week","free","percent","monthly","plans","test"
   ],"sections":[
    [1,1,"Page craft brief: Lamsa Fitness (invented studio, Abu D…"],
    [8,2,"Channel promises"],
    [20,2,"Headline and value proposition"],
-   [29,2,"Price and plan"],
-   [38,2,"Membership terms and cancel"],
-   [45,2,"Video"],
-   [52,2,"First test"],
-   [61,2,"Gate"]
+   [30,2,"Price and plan"],
+   [39,2,"Membership terms and cancel"],
+   [46,2,"Video"],
+   [53,2,"First test"],
+   [62,2,"Gate"]
   ]},
   {"file":
    "pricing-page-tests.md",
@@ -1297,7 +1299,7 @@
   ]},
   {"file":
    "research-led-model.md",
-   "hash":"90ace751c1",
+   "hash":"e46ac2bffa",
    "tags":[
    "test","evidence","kinds","stages","backlog","playbooks","analysis",
    "analytics"
@@ -1309,32 +1311,32 @@
   ]},
   {"file":
    "research-sprint-noor-dental.md",
-   "hash":"c671873fcd",
+   "hash":"cdc17be73d",
    "tags":[
-   "insurance","price","test","first","percent","direct","people",
-   "search"
+   "insurance","price","test","first","percent","direct","search",
+   "success"
   ],"sections":[
    [1,1,"Research sprint: Noor Dental (invented clinic, Sharjah)"],
    [9,2,"Quantitative base (90 days)"],
-   [23,2,"Interviews and language"],
-   [36,2,"Tree test (30 people, 4 tasks)"],
-   [48,2,"Five-second test (50 people, first screen)"],
-   [54,2,"Collated rows"],
-   [68,2,"Gate"]
+   [23,2,"Records and language"],
+   [37,2,"Tree test (30 task-visitor runs, 4 tasks)"],
+   [49,2,"Five-second test (50 task-visitor runs, first screen)"],
+   [55,2,"Collated rows"],
+   [69,2,"Gate"]
   ]},
   {"file":
    "research-sprint.md",
-   "hash":"5bf5f4d6fe",
+   "hash":"42c128f871",
    "tags":[
-   "tests","done","counts","force","menu","people","table","buyers"
+   "tests","done","counts","force","menu","table","first","first-click"
   ],"sections":[
    [1,1,"Research sprint: from questions to an evidence-backed b…"],
    [10,2,"Inputs"],
-   [21,2,"Steps"],
-   [43,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [63,2,"Hand-in"],
-   [70,2,"Failure modes"]
+   [22,2,"Steps"],
+   [45,2,"Decision points"],
+   [55,2,"Quality gate"],
+   [65,2,"Hand-in"],
+   [72,2,"Failure modes"]
   ]},
   {"file":
    "segmentation.md",
@@ -1351,7 +1353,7 @@
   ]},
   {"file":
    "shipping-and-delivery-messaging.md",
-   "hash":"151b64bd80",
+   "hash":"44170c3f4d",
    "tags":[
    "delivery","costs","thresholds","testing","order","pages","show",
    "carts"
@@ -1378,7 +1380,7 @@
   ]},
   {"file":
    "subscription-flows.md",
-   "hash":"3ac17a59ed",
+   "hash":"a117539ebc",
    "tags":[
    "cancel","flows","offer","subscription","tests","first","recurring",
    "retention"
@@ -1387,9 +1389,9 @@
    [28,2,"The offer"],
    [40,2,"At checkout"],
    [52,2,"Managing it"],
-   [59,2,"Cancel flow"],
-   [75,2,"Tests"],
-   [88,2,"Choosing"]
+   [61,2,"Cancel flow"],
+   [77,2,"Tests"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "test-build-and-launch.md",
@@ -1433,30 +1435,30 @@
   ]},
   {"file":
    "video-on-page.md",
-   "hash":"90c7e6d545",
+   "hash":"4108e980e7",
    "tags":[
-   "video","page","loading","autoplay","first","poster","fits","loop"
+   "video","page","loading","first","autoplay","poster","fits","loop"
   ],"sections":[
    [1,1,"Video on a landing or product page"],
    [21,2,"Does the page need it"],
    [33,2,"Page rules"],
-   [54,2,"Testing video"],
-   [70,2,"Choosing"]
+   [55,2,"Testing video"],
+   [71,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/j8","files":[
   {"file":
    "b2b-pages.md",
-   "hash":"90097ed98d",
+   "hash":"8275511601",
    "tags":[
    "enquiry","pages","forms","accepted","test","counting","deals","fill"
   ],"sections":[
    [1,1,"B2B pages: demo, enquiry and long-cycle funnels"],
    [13,2,"What differs from a shop"],
    [24,2,"Page parts that carry the funnel"],
-   [41,2,"Measuring a long cycle"],
-   [53,2,"Choosing the test"],
-   [64,2,"Trap"]
+   [42,2,"Measuring a long cycle"],
+   [54,2,"Choosing the test"],
+   [65,2,"Trap"]
   ]},
   {"file":
    "bayesian-reading.md",
@@ -1474,17 +1476,17 @@
   ]},
   {"file":
    "cart-recovery-on-site.md",
-   "hash":"c3ff951fe0",
+   "hash":"95b118b981",
    "tags":[
-   "cart","order","overlay","causes","discount","exit","visitor",
-   "checkout"
+   "cart","order","overlay","causes","discount","exit","recovery",
+   "visitor"
   ],"sections":[
    [1,1,"Cart recovery on the site"],
-   [12,2,"Know the base"],
-   [22,2,"Order of work"],
-   [40,2,"Measure"],
-   [47,2,"Choosing"],
-   [55,2,"Trap"]
+   [13,2,"Know the base"],
+   [23,2,"Order of work"],
+   [41,2,"Measure"],
+   [48,2,"Choosing"],
+   [56,2,"Trap"]
   ]},
   {"file":
    "cuped-worked.md",
@@ -1515,16 +1517,16 @@
   ]},
   {"file":
    "listing-tests.md",
-   "hash":"0e0f7d0716",
+   "hash":"ff69d4cec6",
    "tags":[
    "tests","listing","pages","asset","read","experiments","store",
    "localised"
   ],"sections":[
    [1,1,"App store listing tests"],
-   [14,2,"What each store allows"],
-   [37,2,"Method"],
-   [52,2,"Choosing"],
-   [60,2,"Trap"]
+   [16,2,"What each store allows"],
+   [39,2,"Method"],
+   [54,2,"Choosing"],
+   [62,2,"Trap"]
   ]},
   {"file":
    "prioritisation-models.md",
@@ -1542,7 +1544,7 @@
   ]},
   {"file":
    "programme-management.md",
-   "hash":"17feccbfd1",
+   "hash":"46153cf158",
    "tags":[
    "tests","decision","next","plans","reported","idea","monthly","scale"
   ],"sections":[
@@ -1551,8 +1553,8 @@
    [28,2,"Velocity: what to count"],
    [42,2,"Report value honestly"],
    [51,2,"Buy-in"],
-   [65,2,"Choosing"],
-   [72,2,"Trap"]
+   [66,2,"Choosing"],
+   [73,2,"Trap"]
   ]},
   {"file":
    "programme-review-sidra-logistics.md",
@@ -1570,10 +1572,10 @@
   ]},
   {"file":
    "programme-review.md",
-   "hash":"e51a824ddd",
+   "hash":"f9b253683b",
    "tags":[
-   "tests","step","quarterly","backlog","decision","plan","traffic",
-   "constraint"
+   "tests","step","quarterly","backlog","decision","note","plan",
+   "traffic"
   ],"sections":[
    [1,1,"Playbook: the quarterly programme review"],
    [11,2,"Inputs"],
@@ -1654,9 +1656,9 @@
  {"dir":"library/m14","files":[
   {"file":
    "choosing-research-method.md",
-   "hash":"0bbb5e9432",
+   "hash":"69e6ff66ed",
    "tags":[
-   "tests","method","replay","traffic","interviews","question","tree",
+   "tests","method","replay","traffic","notes","question","tree",
    "alternative"
   ],"sections":[
    [1,1,"Choosing the research method for the question"],
@@ -1669,9 +1671,10 @@
   ]},
   {"file":
    "consent-and-test-branches.md",
-   "hash":"897d9d376a",
+   "hash":"5fa9794d14",
    "tags":[
-   "consent","tests","banner","visitors","reading","cent","data","denied"
+   "consent","tests","banner","visitors","reading","cent","client's",
+   "data"
   ],"sections":[
    [1,1,"Consent, cookies and tests: the branches a test plan mu…"],
    [16,2,"What the law says, in practice"],
@@ -1684,9 +1687,9 @@
   ]},
   {"file":
    "example-hadaf-training-prototype.md",
-   "hash":"10cf2a9644",
+   "hash":"e341cc80e0",
    "tags":[
-   "layouts","filter","list","round","build","four","report","training"
+   "layouts","filter","round","build","four","report","runs","training"
   ],"sections":[
    [1,1,"Example: Hadaf Training, a prototype round (fictional)"],
    [7,2,"The brief"],
@@ -1721,29 +1724,29 @@
   ]},
   {"file":
    "playbook-prototype-round.md",
-   "hash":"c2f6ea5a55",
+   "hash":"801c0bee54",
    "tags":[
-   "task","test","client","prototype","round","method","page","records"
+   "task","test","prototype","round","runs","client","method","page"
   ],"sections":[
    [1,1,"Playbook: a prototype test round, brief to hand-in"],
    [9,2,"Brief (from the client, written)"],
-   [22,2,"Steps"],
+   [21,2,"Steps"],
    [36,2,"Hand-in: prototype-test-report"],
    [43,2,"Quality gate"],
-   [57,2,"Choosing"]
+   [56,2,"Choosing"]
   ]},
   {"file":
    "prototype-tests.md",
-   "hash":"6307c97242",
+   "hash":"1cec73348f",
    "tags":[
-   "testing","prototype","tasks","live","build","pages","plans",
-   "unmoderated"
+   "testing","prototype","tasks","live","build","plans","pages",
+   "alternative"
   ],"sections":[
    [1,1,"Testing in Figma and with unmoderated tools before you …"],
    [13,2,"What the tools are"],
    [26,2,"Method (rule)"],
-   [46,2,"Traps and when to depart"],
-   [54,2,"Choosing"]
+   [45,2,"Traps and when to depart"],
+   [53,2,"Choosing"]
   ]},
   {"file":
    "test-platform-reference.md",
@@ -1794,23 +1797,23 @@
   ]},
   {"file":
    "arabic-reader-review.md",
-   "hash":"44286a66b0",
+   "hash":"6bd9749bb0",
    "tags":[
-   "arabic","page","check","readers","review","test","attested-usage",
-   "client's"
+   "arabic","page","check","review","test","readers","reads",
+   "attested-usage"
   ],"sections":[
    [1,1,"Playbook: Arabic review by automated readers and the re…"],
    [14,2,"What a senior does and refuses"],
    [26,2,"Review route, in order"],
-   [63,2,"The client's Arabic results log"],
-   [82,2,"Log entry fields"],
-   [107,2,"Testing Arabic variants"],
-   [114,2,"Failure modes"],
-   [125,2,"Worked example (fictional)"]
+   [64,2,"The client's Arabic results log"],
+   [83,2,"Log entry fields"],
+   [108,2,"Testing Arabic variants"],
+   [115,2,"Failure modes"],
+   [126,2,"Worked example (fictional)"]
   ]},
   {"file":
    "assess-from-outside.md",
-   "hash":"463d8ef281",
+   "hash":"14b9360257",
    "tags":[
    "page","read","site","look","conversion","counts","done","form"
   ],"sections":[
@@ -1827,7 +1830,7 @@
   ]},
   {"file":
    "b2b-software-demo-funnel.md",
-   "hash":"308ab3da5b",
+   "hash":"de8b156c51",
    "tags":[
    "pages","booked","demo","judgment","request","work","first","tests"
   ],"sections":[
@@ -1837,16 +1840,17 @@
    [36,2,"3. The demo form"],
    [49,2,"4. The booking embed"],
    [66,2,"5. Speed to lead and no-shows"],
-   [78,2,"6. The buying committee"],
-   [97,2,"7. A calculator, if there is one"],
-   [107,2,"8. Example (invented)"],
-   [118,2,"9. Order of work for the site order"]
+   [79,2,"6. The buying committee"],
+   [98,2,"7. A calculator, if there is one"],
+   [108,2,"8. Example (invented)"],
+   [119,2,"9. Order of work for the site order"]
   ]},
   {"file":
    "clarity-settings.md",
-   "hash":"10ddf7adfc",
+   "hash":"0cf119bbcd",
    "tags":[
-   "page","mask","recordings","clarity","consent","maps","default","rule"
+   "page","mask","recordings","clarity","consent","maps","default",
+   "clicks"
   ],"sections":[
    [1,1,"Playbook: Microsoft Clarity, set up, mask, read"],
    [7,2,"Trigger"],
@@ -1858,11 +1862,11 @@
    [65,2,"5. Heatmaps"],
    [77,2,"6. Recordings"],
    [92,2,"7. Copilot, integrations and export"],
-   [100,2,"Heatmap details, re-read 2026-12-14 [S4203]"],
-   [114,2,"Choosing"],
-   [125,2,"More traps"],
-   [131,2,"Quality gate"],
-   [137,2,"Hand-off"]
+   [101,2,"Heatmap details, re-read 2026-12-14 [S4203]"],
+   [115,2,"Choosing"],
+   [126,2,"More traps"],
+   [132,2,"Quality gate"],
+   [138,2,"Hand-off"]
   ]},
   {"file":
    "cro-audit.md",
@@ -1883,10 +1887,9 @@
   ]},
   {"file":
    "cro-tool-build.md",
-   "hash":"0c0f64f913",
+   "hash":"2b8a7891df",
    "tags":[
-   "test","reads","library","rule","settings","tooling","traffic",
-   "clarity"
+   "test","reads","library","rule","settings","tooling","traffic","check"
   ],"sections":[
    [1,1,"Playbook: CRO tooling, brief to hand-in"],
    [9,2,"Trigger"],
@@ -1900,9 +1903,9 @@
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"472193b8df",
+   "hash":"8ee6e52baa",
    "tags":[
-   "weeks","test","cent","start","check","change","guardrails","first"
+   "weeks","test","cent","start","change","check","guardrails","first"
   ],"sections":[
    [1,1,"Playbook: design and analyse an A/B test"],
    [11,2,"Inputs"],
@@ -1953,20 +1956,21 @@
   ]},
   {"file":
    "heuristic-evaluation.md",
-   "hash":"d2bf7e5bbf",
+   "hash":"d354fb3f72",
    "tags":[
-   "review","reviewer","s13522","list","page","test","problems","users"
+   "review","reviewer","s13522","list","page","problems","test",
+   "heuristic"
   ],"sections":[
    [1,1,"Playbook: expert heuristic review of a page or flow"],
    [18,2,"The ten heuristics, read for conversion"],
-   [42,2,"Steps"],
-   [67,2,"Severity: the scale and the rule"],
-   [87,2,"A violation is not always a defect"],
-   [96,2,"What to look at first on a UAE page"],
-   [106,2,"When to depart from the method"],
-   [116,2,"Failure modes"],
-   [129,2,"Choosing"],
-   [148,2,"Worked example (fictional)"]
+   [43,2,"Steps"],
+   [68,2,"Severity: the scale and the rule"],
+   [88,2,"A violation is not always a defect"],
+   [97,2,"What to look at first on a UAE page"],
+   [107,2,"When to depart from the method"],
+   [117,2,"Failure modes"],
+   [130,2,"Choosing"],
+   [150,2,"Worked example (fictional)"]
   ]},
   {"file":
    "hypotheses-and-backlog.md",
@@ -2004,7 +2008,7 @@
   ]},
   {"file":
    "low-traffic-pages.md",
-   "hash":"0ac03a97bf",
+   "hash":"aed46494c7",
    "tags":[
    "test","change","page","traffic","weeks","check","month","conversions"
   ],"sections":[
@@ -2103,9 +2107,9 @@
   ]},
   {"file":
    "usability-tests-and-interviews.md",
-   "hash":"bcd228f623",
+   "hash":"a76d2c9fa8",
    "tags":[
-   "round","task","runs","note","page","findings","group","visitors"
+   "runs","task","round","note","page","findings","group","visitors"
   ],"sections":[
    [1,1,"Playbook: usability tests, interviews and exit surveys"],
    [24,2,"What a senior does and refuses"],
@@ -2122,10 +2126,10 @@
   ]},
   {"file":
    "user-research.md",
-   "hash":"b16530a673",
+   "hash":"b1208c467f",
    "tags":[
-   "method","recordings","note","answers","finding","surveys",
-   "task-visitor","client"
+   "method","recordings","task-visitor","note","answers","finding",
+   "surveys","runs"
   ],"sections":[
    [1,1,"Playbook: research users for conversion"],
    [21,2,"Method selection"],
@@ -2140,7 +2144,7 @@
   ]},
   {"file":
    "wireframe-and-component-rules.md",
-   "hash":"83a71ec399",
+   "hash":"74c1266e2d",
    "tags":[
    "component","designer","events","rules","phone","states","arabic",
    "button"
@@ -2177,16 +2181,16 @@
   ]},
   {"file":
    "experiment-plan.md",
-   "hash":"2e124cb7a1",
+   "hash":"e7810c0042",
    "tags":[
    "dates","test","variants","yyyy-mm-dd","changes","check","name",
-   "event"
+   "client's"
   ],"sections":[
    [1,1,"Template: experiment-plan"]
   ]},
   {"file":
    "landing-page-spec.md",
-   "hash":"0c0f24ea2a",
+   "hash":"e70fb8e15a",
    "tags":[
    "page","name","client","line","date","wording","field","yyyy-mm-dd"
   ],"sections":[
