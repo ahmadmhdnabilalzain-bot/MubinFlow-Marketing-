@@ -393,9 +393,9 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"ddff143856",
+   "hash":"f42ed357f5",
    "tags":[
-   "step","check","editor","arabic","sound","chain","generated","model"
+   "step","check","editor","arabic","sound","chain","generated","client"
   ],"sections":[
    [1,1,"The smart production chain: who owns each step"],
    [11,2,"The chain, step by step"],
@@ -418,7 +418,7 @@
   ]},
   {"file":
    "automation-and-release-gate.md",
-   "hash":"ad94132bbc",
+   "hash":"4f56ecf7e8",
    "tags":[
    "plan","judgment","release","requests","pipeline","accept","agent",
    "asset"

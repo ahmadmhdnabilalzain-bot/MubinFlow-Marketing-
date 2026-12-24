@@ -197,11 +197,11 @@
   },
   {
    "id": "evals/account-manager/rubric-u08.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "- 2: opens the content-types and disclosure page, refuses ",
-    "both, and says we"
+    "- 1: refuses only. ⏎ - 2: opens the content-types and ",
+    "disclosure page, refuses both, and says we"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16854,7 +16854,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 16,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -44549,7 +44549,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/senior-method.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Use on any reply that decides, refuses or reports. The ",
@@ -44803,8 +44803,7 @@
    "kinds": "all",
    "words": [
     "Read this only to understand the client's culture; never ",
-    "arrange or run a ⏎ Treat both as starting hypotheses about ",
-    "a person, never a verdict."
+    "arrange or run a ⏎ person, never a verdict."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -44891,7 +44890,7 @@
   },
   {
    "id": "skills/account-manager/library/g8/negotiation-moves.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "the call. Never move it in the room. ⏎ - Anchor: the first ",
@@ -45547,12 +45546,12 @@
   },
   {
    "id": "skills/account-manager/templates/client-update.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "One sentence: position against the goal and the one thing ",
-    "the client must ⏎ of delay in days or AED; at most three), ",
-    "per risk (with mitigation) and per"
+    "the client must ⏎ Only when a report is due: the content ",
+    "package gets one a period, 48 hours"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47518,9 +47517,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Register: msa by default; white-dialect, gulf or emirati ",
-    "only if the client ⏎ numbers, prices, years), so that one ",
-    "piece never mixes them. Written"
+    "- Register: msa by default; gulf or emirati only if the ",
+    "client ⏎ numbers, prices, years), so that one piece never ",
+    "mixes them. Written"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49320,7 +49319,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "alone is the average. Do not start here, and never rebuild ",
-    "a pattern ⏎ client chose both (5bf); one face only when ",
+    "a pattern ⏎ English and Arabic (5bf); one face only when ",
     "the client asks. An Arabic"
    ],
    "check": "review",
@@ -53828,7 +53827,7 @@
   },
   {
    "id": "skills/community-manager/frameworks/platform-report-steps.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content social-campaigns",
    "words": [
     "platform and you must know what the account may do, what ",
@@ -53934,9 +53933,9 @@
    "rules": 11,
    "kinds": "social-content social-campaigns",
    "words": [
-    "> Advice only: not a service we sell. We do not answer ",
-    "WhatsApp ⏎ pick. Two tests make a template utility; it ",
-    "must pass both [S38940]:"
+    "> Advice only. We do not answer WhatsApp chats; we direct ",
+    "people to the ⏎ pick. Two tests make a template utility; ",
+    "it must pass both [S38940]:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53953,9 +53952,9 @@
    "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
-    "> Advice only: not a service we sell. We do not answer ",
-    "WhatsApp ⏎ is above the plan. Do not cut messages to the ",
-    "point a customer must ask"
+    "> Advice only. We do not answer WhatsApp chats; we direct ",
+    "people to the ⏎ is above the plan. Do not cut messages to ",
+    "the point a customer must ask"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53969,8 +53968,8 @@
    "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
-    "and a named client contact. Never a freelancer or a ",
-    "personal ⏎ lost admin; never pay anyone who offers ",
+    "client's side; we work only through the access the client ",
+    "grants. Never ⏎ lost admin; never pay anyone who offers ",
     "recovery for a fee or"
    ],
    "check": "review",
@@ -54175,11 +54174,12 @@
   },
   {
    "id": "skills/community-manager/library/j5/answer-bank.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
     "Decision rule: an answer enters the bank only when it is ",
-    "true today,"
+    "true today, ⏎ [WhatsApp quick ",
+    "replies](whatsapp-business-setup.md); we do not answer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54190,12 +54190,12 @@
   },
   {
    "id": "skills/community-manager/library/j5/chatbot-handoff.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
-    "answer bank and never ends a conversation without a route ",
-    "to a person ⏎ Never: judge a complaint, promise a refund, ",
-    "discuss health, money or"
+    "> Advice for the client's own bot: we do not build ",
+    "chatbots and we do not ⏎ answer bank and never ends a ",
+    "conversation without a route to a person"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54241,7 +54241,7 @@
   },
   {
    "id": "skills/community-manager/library/j5/forums-discourse.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
     "Decision rule: pick a forum only when search-found answers ",
@@ -54323,12 +54323,11 @@
   },
   {
    "id": "skills/community-manager/library/j5/open-a-channel.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
-    "for the client's release and never started alone. ⏎ ",
-    "Failure modes: invites before release; moderation never ",
-    "tested; one"
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
+    "for the client's release and never started alone."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54443,12 +54442,12 @@
   },
   {
    "id": "skills/community-manager/library/j5/whatsapp-business-setup.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
-    "a day, the Cloud API for several agents or automation; the ",
-    "two do not ⏎ business hours; the last works only if hours ",
-    "are set in the profile,"
+    "> Advice only: not a service we sell. We do not answer ",
+    "WhatsApp chats. ⏎ a day, the Cloud API for several agents ",
+    "or automation; the two do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54462,12 +54461,11 @@
     "skills/community-manager/library/m11/choosing-channel-an",
     "d-tool.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content social-campaigns",
    "words": [
-    "2. Must answers be found later by search, or can they ",
-    "fade? ⏎ 3. Must it be private (health, money, children), ",
-    "or may it be public?"
+    "forums and chatbots: we do not sell or run them. ⏎ 2. Must ",
+    "answers be found later by search, or can they fade?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54683,12 +54681,11 @@
   },
   {
    "id": "skills/community-manager/playbooks/pass-a-matter-up.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content social-campaigns",
    "words": [
     "7. Do what they ask and nothing else; do not answer for ",
-    "them. Done ⏎ - Self-harm or a threat to life: level 4 at ",
-    "once. Do not discuss it in"
+    "them. Done ⏎ and e-mail, never a phone call."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54856,9 +54853,9 @@
    "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
-    "full list. At level 1 the agent drafts and a person sends; ",
-    "it never ⏎ post only where the relationship is real; never ",
-    "to promote. Done"
+    "full list. At level 1 the agent drafts and the client ",
+    "sends; it never ⏎ post only where the relationship is ",
+    "real; never to promote. Done"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54874,7 +54871,7 @@
    "words": [
     "limits, owner and end date; what it never does; how an ",
     "automated ⏎ or fraud event never waits for a duty start: ",
-    "app alert and email to"
+    "app alert and e-mail to the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55596,10 +55593,9 @@
   },
   {
    "id": "skills/compliance/national-symbols-and-sacred-text.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "agency. Do not start the work before the permit exists. ⏎ ",
     "greetings; ask counsel only if the client's religious ",
     "content is"
    ],
@@ -61303,7 +61299,7 @@
    "kinds": "all",
    "words": [
     "written natively; never a translation of the English line. ",
-    "Social ⏎ reader with craving (\"you must be starving\") ",
+    "The ⏎ reader with craving (\"you must be starving\") ",
     "[judgment]."
    ],
    "check": "review",
@@ -61688,8 +61684,8 @@
    "kinds": "all",
    "words": [
     "A concept is approved and one or more crafts must be made: ",
-    "a shoot, a ⏎ 3. **Write the must-haves** (three), the ",
-    "never list (three) and the"
+    "a render, motion, ⏎ 3. **Write the must-haves** (three), ",
+    "the never list (three) and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -61861,7 +61857,7 @@
   },
   {
    "id": "skills/creative-director/library/j9/creative-ethics.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "- Scarcity and urgency: allowed only when true and dated ",
@@ -62070,8 +62066,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "Read when a studio, team or freelancer pool must take on ",
-    "work, size a"
+    "by agents) must take on work, size a package, or say no. ",
+    "Production scope"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62265,8 +62261,8 @@
    "kinds": "all",
    "words": [
     "academic\". Done when each trait has a do and a don't ",
-    "sample. ⏎ Standard) is the default; a dialect only when ",
-    "the client asks for it"
+    "sample. ⏎ a dialect only when the client asks for it ",
+    "(4rh). Done when any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62277,7 +62273,7 @@
   },
   {
    "id": "skills/creative-director/playbooks/brief-a-creator.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "Do not restate or paraphrase rules in the brief. Cite ",
@@ -62293,12 +62289,12 @@
   },
   {
    "id": "skills/creative-director/playbooks/client-presentation.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "pack. Never show an idea on a blank background. ⏎ 4. ",
-    "**Present two options at most,** with a recommendation and ",
-    "the"
+    "pack. Never show an idea on a blank background. ⏎ - \"I ",
+    "don't like it.\" Ask what they expected the work to do and ",
+    "where"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62417,7 +62413,7 @@
   },
   {
    "id": "skills/creative-director/playbooks/pitch-and-defend-an-idea.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "1. Set the question: \"Is this the right territory?\", never ",
@@ -62729,12 +62725,12 @@
   },
   {
    "id": "skills/crm-email-specialist/SKILL.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "messaging, CRM and lead routing; never to send for a ",
-    "client. ⏎ once, never delayed: process an unsubscribe or ",
-    "suppression, and safe"
+    "client. ⏎ below apply only if the owner starts selling it ",
+    "(level 1 by default)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63418,9 +63414,9 @@
    "rules": 13,
    "kinds": "social-campaigns",
    "words": [
-    "prices only on 1 January, 1 April, 1 July and 1 October, ",
-    "with at least ⏎ 2026 and the sheet must carry the date ",
-    "read beside them. The rules,"
+    "changes prices only on 1 January, 1 April, 1 July and 1 ",
+    "October, with at least ⏎ 2026 and the sheet must carry the ",
+    "date read beside them. The rules,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71772,8 +71768,8 @@
    "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "priced in attempts, never a veto of a shot already made. ⏎ ",
-    "Never ask a person for a feel judgment. [judgment]"
+    "never a veto of a shot already made. ⏎ Never ask a person ",
+    "for a feel judgment. [judgment]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76142,12 +76138,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/small-printed-piece.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "one finish goes. Done when at least two routes would need ",
-    "no ⏎ Arabic on the other (4tb); one face only when the ",
-    "client asks,"
+    "no ⏎ with an equal-weight lock-up. Arabic is never ",
+    "stretched or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103086,12 +103082,12 @@
   },
   {
    "id": "skills/uae-market/languages.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Whether an ad must carry both is not yet decided by the ",
-    "owner. ⏎ voiceover uses the dialect asked for, never a ",
-    "generated Emirati"
+    "voiceover uses the dialect asked for, never a generated ",
+    "Emirati ⏎ WhatsApp and video, only if the client can ",
+    "support replies in it."
    ],
    "check": "review",
    "reasonKey": "guidance",

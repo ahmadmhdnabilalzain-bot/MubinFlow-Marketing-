@@ -56,7 +56,7 @@
   ]},
   {"file":
    "ai-generated-content.md",
-   "hash":"d0656fefda",
+   "hash":"3a1ab26a39",
    "tags":[
    "labels","page","consent","real","rules","content","s101","file"
   ],"sections":[
@@ -99,7 +99,7 @@
   ]},
   {"file":
    "central-bank-outsourcing-and-op-risk.md",
-   "hash":"f6749f8532",
+   "hash":"ebe524f18c",
    "tags":[
    "banks","central","outsourcing","data","clients","board","insurers",
    "notice"
@@ -108,8 +108,8 @@
    [23,2,"1. Outsourcing Regulation for Banks (Circular 14/2021)"],
    [82,2,"2. Operational Risk Management Regulation (Circular 1/2…"],
    [125,2,"3. What this means for the agency [judgment]"],
-   [154,2,"4. Insurers and brokers"],
-   [168,2,"5. Not known"]
+   [155,2,"4. Insurers and brokers"],
+   [169,2,"5. Not known"]
   ]},
   {"file":
    "change-watch.md",
@@ -151,7 +151,7 @@
   ]},
   {"file":
    "comparative-and-endorsements.md",
-   "hash":"0fac81f0c9",
+   "hash":"2fa1532a74",
    "tags":[
    "judgment","claim","reviews","client","advertising","date","label",
    "naming"
@@ -169,10 +169,10 @@
   ]},
   {"file":
    "consumer-protection.md",
-   "hash":"f9facead4c",
+   "hash":"03ddd68ebd",
    "tags":[
    "price","consumer","claims","discount","judgment","goods","regulation",
-   "arabic"
+   "client"
   ],"sections":[
    [1,1,"Consumer protection: claims, prices, offers, guarantees"],
    [12,2,"1. What applies and to whom"],
@@ -254,19 +254,19 @@
   ]},
   {"file":
    "data-breach-communications.md",
-   "hash":"a2bb9112f0",
+   "hash":"32d6a5c11c",
    "tags":[
-   "client's","data","client","posts","hours","judgment","done","agency"
+   "client","client's","data","posts","hours","judgment","done","agency"
   ],"sections":[
    [1,1,"After a leak: communications when customer data is expo…"],
    [12,2,"What the law fixes and what it leaves open"],
    [36,2,"First 24 hours: contain, record, tell"],
    [53,2,"The statement: what a senior drafts for the client to a…"],
    [78,2,"Choosing"],
-   [92,2,"Channels and timing [judgment]"],
-   [108,2,"Timeline the agency keeps [judgment]"],
-   [115,2,"When the standard move is wrong"],
-   [124,2,"Hold the item and ask the client in writing when"]
+   [93,2,"Channels and timing [judgment]"],
+   [109,2,"Timeline the agency keeps [judgment]"],
+   [116,2,"When the standard move is wrong"],
+   [125,2,"Hold the item and ask the client in writing when"]
   ]},
   {"file":
    "data-protection-choosing.md",
@@ -298,7 +298,7 @@
   ]},
   {"file":
    "digital-accessibility.md",
-   "hash":"4c42b65849",
+   "hash":"99d502928d",
    "tags":[
    "text","wcag","judgment","page","accessibility","s154","building",
    "captions"
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "e-invoicing-agency-invoices.md",
-   "hash":"3a725ad1e6",
+   "hash":"12423914db",
    "tags":[
    "invoices","decisions","agency","s150","system","months","notes",
    "dates"
@@ -363,7 +363,7 @@
   ]},
   {"file":
    "electronic-marketing.md",
-   "hash":"dcc47cb5f0",
+   "hash":"f593cd09a4",
    "tags":[
    "marketing","calls","number","consent","text","sending","senders",
    "messages"
@@ -400,10 +400,10 @@
   ]},
   {"file":
    "financial-promotion.md",
-   "hash":"2002314f4e",
+   "hash":"41b9e08c62",
    "tags":[
-   "licence","client","product","judgment","agency","licensed",
-   "marketing","vara"
+   "licence","client","product","judgment","licensed","marketing","vara",
+   "agency"
   ],"sections":[
    [1,1,"Financial promotion: working rules for a marketing agen…"],
    [12,2,"1. First question: who may promote this, and from where?"],
@@ -420,7 +420,7 @@
   ]},
   {"file":
    "food-supplements-cosmetics.md",
-   "hash":"feec3f8651",
+   "hash":"c83bc8e791",
    "tags":[
    "claims","products","halal","food","cosmetics","needs","drink",
    "adverts"
@@ -517,20 +517,20 @@
   ]},
   {"file":
    "labour-and-admin-dates.md",
-   "hash":"a564eae6ee",
+   "hash":"aa6ad0fc84",
    "tags":[
-   "years","client","creator","dates","days","freelancer","gratuity",
+   "years","creator","dates","days","client","freelancer","gratuity",
    "packs"
   ],"sections":[
    [1,1,"Labour law and corporate-administration dates: where th…"],
    [12,2,"Where the text is"],
-   [23,2,"What a marketing agent may and may not do with it"],
-   [41,2,"Read today (2026-12-14), from the government portal"],
-   [70,2,"Choosing"]
+   [22,2,"What a marketing agent may and may not do with it"],
+   [40,2,"Read today (2026-12-14), from the government portal"],
+   [69,2,"Choosing"]
   ]},
   {"file":
    "licence-record.md",
-   "hash":"ea8f225b3c",
+   "hash":"3b22477dbc",
    "tags":[
    "licence","asset","paid","record","date","client","term","logos"
   ],"sections":[
@@ -539,16 +539,16 @@
    [30,2,"2. The fields"],
    [78,2,"3. Reading a licence: rules"],
    [95,2,"4. By asset type: what usually goes wrong"],
-   [134,2,"5. AI-generated assets: the tool's terms are the licence"],
-   [160,2,"6. Expiry and the live-content rule"],
-   [174,2,"7. The record as a template"],
-   [197,2,"8. Failure modes"],
-   [211,2,"9. Worked example (fictional)"],
-   [226,2,"Choosing the record depth"]
+   [135,2,"5. AI-generated assets: the tool's terms are the licence"],
+   [161,2,"6. Expiry and the live-content rule"],
+   [175,2,"7. The record as a template"],
+   [198,2,"8. Failure modes"],
+   [212,2,"9. Worked example (fictional)"],
+   [227,2,"Choosing the record depth"]
   ]},
   {"file":
    "map-of-regulators.md",
-   "hash":"3d6008f713",
+   "hash":"4ab17d46db",
    "tags":[
    "media","authority","files","zone","council","licensed","content",
    "name"
@@ -563,14 +563,14 @@
    [121,2,"Layer 5: financial free zones"],
    [143,2,"What a marketer does, and who is watching"],
    [156,2,"Decision rules"],
-   [170,2,"Failure modes"],
-   [177,2,"Worked example: Tharwa Advisory (fictional)"],
-   [198,2,"Limits of this file"],
-   [222,2,"Choosing"]
+   [171,2,"Failure modes"],
+   [178,2,"Worked example: Tharwa Advisory (fictional)"],
+   [199,2,"Limits of this file"],
+   [223,2,"Choosing"]
   ]},
   {"file":
    "media-access-and-retention.md",
-   "hash":"85f1804da1",
+   "hash":"c358a0a46b",
    "tags":[
    "data","files","keep","recordings","rule","copies","deletion","access"
   ],"sections":[
@@ -641,9 +641,9 @@
   ]},
   {"file":
    "national-symbols-and-sacred-text.md",
-   "hash":"32735060a6",
+   "hash":"9a46f34cf5",
    "tags":[
-   "flag","emblem","items","read","rules","name","national","s14205"
+   "flag","emblem","items","read","rules","client","name","national"
   ],"sections":[
    [1,1,"Flag, emblem, leaders' likeness and sacred text in UAE …"],
    [11,2,"What is published"],

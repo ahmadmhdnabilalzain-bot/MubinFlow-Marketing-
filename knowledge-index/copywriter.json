@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f5832935af",
+   "hash":"75d1398a50",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
-   [50,2,"Role in brief"],
-   [62,2,"First and last"],
-   [76,2,"Operating principles"],
+   [49,2,"Role in brief"],
+   [61,2,"First and last"],
+   [75,2,"Operating principles"],
    [92,2,"Definition of done"],
    [99,2,"Acting alone"],
    [118,2,"Escalate"],
