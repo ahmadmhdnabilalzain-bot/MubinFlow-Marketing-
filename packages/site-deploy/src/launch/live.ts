@@ -18,6 +18,8 @@ import { namesOf, senderOf, SENDING } from "./names";
 import { forPages } from "./pages-worker";
 import { evidenceOf, needsOf } from "./evidence";
 import { settlePages } from "./settle-pages";
+import { theirsLive } from "./over";
+import { NOT_OURS, stillServes } from "./still";
 import { putForm, stop, type LaunchState, type Site, type Tools }
   from "./state";
 
@@ -236,6 +238,15 @@ export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   const settled = await settlePages({ ...i, job: i.site.job });
   if (!settled.ok) return settled;
   if (i.state.live?.fingerprint === fingerprint) {
+    const read = await stillServes(i.options,
+      hostRef(i, namesOf(i.site.job, "live").project),
+      i.state.live.deployId);
+    if (!read.ok) return read;
+    if (!read.yes) {
+      theirsLive(i.state, fingerprint, i.tools.now(), NOT_OURS);
+      i.save(i.state);
+      return stop("theirs-live", NOT_OURS, "triage");
+    }
     // the same files and settings, a later build number: done for it too
     if (i.state.live.stamp !== i.stamp) {
       i.state.live = { ...i.state.live, stamp: i.stamp };

@@ -17,6 +17,7 @@ import { sameDomain } from "./domain";
 import { evidenceOf, needsOf } from "./evidence";
 import { stop, type LaunchState, type Site, type Tools } from "./state";
 import { hold, recordLive, switchOver, theirsLive } from "./over";
+import { NOT_OURS, stillServes } from "./still";
 
 /** After this many failed launches of one build it waits for a person. */
 export const MOST = 3;
@@ -151,6 +152,13 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   const url = `https://${i.domain}`;
   if (i.state.live?.fingerprint === fingerprint) {
+    const read = await stillServes(i.options, i.host, i.state.live.deployId);
+    if (!read.ok) return read;
+    if (!read.yes) {
+      theirsLive(i.state, fingerprint, i.tools.now(), NOT_OURS);
+      i.save(i.state);
+      return refuse("theirs-live", NOT_OURS, "triage");
+    }
     if (i.state.live.stamp !== i.stamp) {
       i.state.live = { ...i.state.live, stamp: i.stamp };
       i.save(i.state);

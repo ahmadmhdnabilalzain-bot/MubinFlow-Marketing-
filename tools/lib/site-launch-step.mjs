@@ -209,9 +209,15 @@ async function live(ctx, at) {
 const paused = (order) => order.siteLaunch?.release?.stopped === true;
 
 export async function siteLaunchStep({ file, step, jobNumber, deps = {} }) {
-  const was = paused(readJson(file));
+  const before = readJson(file);
+  const was = paused(before);
   const done = await runStep({ file, step, jobNumber, deps });
-  const order = readJson(file);
+  let order = readJson(file);
+  // ours was on record as live and no longer is: the order is not live
+  if (before.siteLaunch?.live && !order.siteLaunch?.live && order.live) {
+    note(file, (o) => ({ ...o, live: false }));
+    order = readJson(file);
+  }
   // said to the team at the moment of the way back that brought it on
   if (!was && paused(order)) await deps.tell?.(order.client, jobNumber,
     `${step}: Vercel no longer puts the client's own new releases on the `

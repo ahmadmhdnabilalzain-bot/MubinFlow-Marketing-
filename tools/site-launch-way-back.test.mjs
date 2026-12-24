@@ -27,6 +27,7 @@ async function world(kind) {
   const file = path.join(dir, 'order.json');
   fs.writeFileSync(file, JSON.stringify({ orderId: 'D-1',
     client: i.host.client, jobNumber: 'J-1', signed: ['website-build'],
+    live: true,
     hosting: { domain: 'demo.example' }, siteLaunch: state,
     hostAccess: { ref: i.host.ref, hostType: kind, facts: i.host.facts } }));
   const told = [], matters = [];
@@ -37,7 +38,8 @@ async function world(kind) {
   askRollback(file);
   const back = () => siteLaunchStep({ file, step: 'site-rollback',
     jobNumber: 'J-1', deps });
-  return { host, back, told, matters };
+  const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
+  return { host, back, told, matters, read };
 }
 
 test('vercel: the team is told their pushes now wait', async () => {
@@ -58,4 +60,11 @@ test('netlify: a lock stops the way back and is a matter', async () => {
   assert.equal((await w.back()).ok, false);
   assert.equal(w.matters.length, 1);
   assert.match(w.matters[0], /locked/);
+});
+
+test('a first launch taken back leaves the order not live', async () => {
+  const w = await world('netlify');
+  assert.equal(w.read().live, true);
+  assert.equal((await w.back()).ok, true);
+  assert.equal(w.read().live, false);
 });
