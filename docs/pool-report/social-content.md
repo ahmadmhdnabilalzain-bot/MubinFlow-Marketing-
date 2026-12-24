@@ -22,12 +22,12 @@ measured.
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 
-Ingest journal: 703 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 705 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25110 KB.
+4539 sources, 25111 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 703 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | taste | 77 | 230 KB |
 | studies | 2528 | 12678 KB |
 | review-bar | 237 | 1202 KB |
-| order-steps | 50 | 369 KB |
+| order-steps | 50 | 370 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,8 +47,8 @@ Ingest journal: 703 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10642 KB) are common to every service and copied into this one;
-2426 (12798 KB) are shared with some services; 318 (1682 KB) are this
+1796 sources (10649 KB) are common to every service and copied into this one;
+2425 (12791 KB) are shared with some services; 318 (1682 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -58,21 +58,21 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 48 rule and order-step files
+The door: every call of the service carries 49 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 279 cards of 177 owner rules (28259 characters) bind this service;
+Rule cards: 288 cards of 177 owner rules (29281 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 428 KB | 109634 |
-| review | 265 KB | 67799 |
-| plan | 230 KB | 58758 |
-| study | 553 KB | 141446 |
-| all | 223 KB | 57144 |
+| make | 435 KB | 111330 |
+| review | 271 KB | 69495 |
+| plan | 236 KB | 60454 |
+| study | 559 KB | 143142 |
+| all | 230 KB | 58840 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 440363 | 110091 |
+| stable door prefix (cached) | 448351 | 112088 |
 | pack list after it | 462 | 116 |
 
-By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 94.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

@@ -12190,18 +12190,6 @@
    }
   },
   {
-   "match": "org/gen-models.json",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "segment": "rules",
-   "inline": false
-  },
-  {
    "match": "skills/social-design/SKILL.md",
    "services": [
     "social-content"
@@ -13216,6 +13204,11 @@
    "match": "skills/sound-designer/SKILL.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "org/gen-models.json",
+   "services": "all",
+   "segment": "rules"
   }
  ]
 }
