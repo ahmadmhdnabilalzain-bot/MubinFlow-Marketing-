@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14751736
+   "bytes": 14751849
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315165
+   "bytes": 11315278
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12981238
+   "bytes": 12981351
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13925347
+   "bytes": 13925460
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378551
+   "bytes": 11378540
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257615
+   "bytes": 6257557
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621374
+   "bytes": 10621316
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697900
+   "bytes": 6697842
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216940
+   "bytes": 11216882
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10271029
+   "bytes": 10270971
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559521
+   "bytes": 5559634
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624139
+   "bytes": 4624252
   },
   "social-content/rules": {
    "files": 33,
@@ -11637,9 +11637,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "0e818ee159841933",
+     "280098cc987f1fac",
      "craft",
-     14819
+     14760
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
@@ -11812,9 +11812,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "1ca7ca1e9906f255",
+     "eb98061621a6e3db",
      "craft",
-     13558
+     13559
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -36909,9 +36909,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "e41931e7ca8ff748",
+       "7aeb399b8dfd87ea",
        "studies",
-       1757
+       1870
       ]
      }
     },
@@ -47242,9 +47242,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "6e06e57ad1dcdf5d",
+     "e590a0d81bd24c98",
      "craft",
-     13313
+     13360
     ],
     "uae.md": [
      "UAE specifics for the web developer",

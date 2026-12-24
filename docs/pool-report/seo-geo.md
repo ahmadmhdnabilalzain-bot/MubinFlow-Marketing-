@@ -5,7 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-61 commits touched the pool's map, scope, cards or door in the last day:
+68 commits touched the pool's map, scope, cards or door in the last day:
+- Brief for the second half of the red list; refresh generated files
+- Refresh generated files
+- Join unit 43 and the platforms lane; refresh generated files
 - Join the sweep of the leftovers; refresh generated files [skip ci]
 - Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
   ci]
@@ -17,9 +20,6 @@ token is counted as four characters unless a line says it was measured.
 - Record the joined pool files
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
-- Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
 
 Ingest journal: 152 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
