@@ -27,7 +27,8 @@ describe("happy wan request fields", () => {
       })).toEqual(["audio"]);
     });
   it("sends no shape on an extend, which follows its source", () => {
-    expect(fields({ mode: "extend", refs: source, extend: { direction: "forward",
+    expect(fields({ mode: "extend", refs: source,
+      extend: { direction: "forward",
       state: "the tray is on the counter" } }))
       .toEqual(["audio", "duration"]);
   });
