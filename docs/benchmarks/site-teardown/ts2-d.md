@@ -97,7 +97,8 @@ Each technique once, named generically. Difficulty: 1 easy to 5 hard.
   Diff: 5
   Needs: GLB with baked light, one cover per item
 - 23
-  Technique: Lenis-style smooth camera and scroll
+  Technique: Lenis-style smooth camera and scroll (seen; we add no
+    smooth-scroll library and leave the scroll native)
   Diff: 3
   Needs: none
 - 24
@@ -161,8 +162,9 @@ Each technique once, named generically. Difficulty: 1 easy to 5 hard.
    rule set shipped with every site (10).
 5. Cleaner accessibility than the sites studied: landmarks, one `h1`,
    a text list under every 3D scene.
-6. Weight budgets: no page here is light; we should aim for a
-   hero under 1 MB and a total under 3 MB with 3D deferred.
+6. Weight budgets: no page here is light. No fixed whole-page ceiling:
+   budget what must arrive before the first words and picture; defer the
+   3D under its own written budget and measure both.
 
 ## 12. What is not done
 
