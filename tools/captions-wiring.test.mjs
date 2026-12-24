@@ -32,7 +32,7 @@ test('the writer is told the captions option', () => {
 test('a bad captions option is refused in words before any render', () => {
   const x = run().refusals;
   assert.deepEqual(x.ok, []);
-  assert.match(x.lang[0], /"en" or "ar"; no other language/);
+  assert.match(x.lang[0], /no caption font for the Deva script/);
   assert.match(x.audio[0], /plain file name/);
   assert.match(x.ratio[0], /ratio 4:5 does not fit this film/);
   assert.deepEqual(x.ratioNoBurn, []);
