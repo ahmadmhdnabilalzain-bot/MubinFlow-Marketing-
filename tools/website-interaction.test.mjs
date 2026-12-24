@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { entries } from './lib/interaction-index.mjs';
 import { planFaults } from './lib/interaction-plan.mjs';
-import { deps, planOf, scratch, selectionOf } from './lib/interaction-testkit.mjs';
+import { deps, planOf, scratch, selectionOf }
+  from './lib/interaction-testkit.mjs';
 import { openingFor, withPlanCost } from './lib/interaction-build.mjs';
 import { interactionStep, needsInteraction, PLAN_DOC }
   from './lib/website-interaction.mjs';
@@ -15,7 +16,8 @@ const list = entries();
 const open = selectionOf(list).open.map((x) => x.id);
 const faults = (p, own = null) => planFaults(p, { open, own }).join('; ');
 
-test('the whole step, free: each agent, its model and its guides', async (t) => {
+test('the whole step, free: each agent, its model and its guides',
+  async (t) => {
   const { ctx, dir } = scratch(t);
   const d = deps(list);
   const got = await interactionStep(ctx, d);
@@ -68,7 +70,8 @@ test('planted: the owner\'s hold keeps the plan from being final',
 
 test('planted: two ideas, unknown source, no way back, no pointer', () => {
   const p = planOf();
-  assert.match(faults({ ...p, ideas: p.ideas.slice(0, 2) }), /fewer than three/);
+  assert.match(faults({ ...p, ideas: p.ideas.slice(0, 2) }),
+    /fewer than three/);
   assert.match(faults({ ...p, ideas: p.ideas.map((i) => ({ ...i,
     sources: ['study:nothing'] })) }), /names no source that was opened/);
   assert.match(faults({ ...p, behaviours: p.behaviours.filter((b) =>
@@ -130,3 +133,33 @@ test('planted: a refused plan stops the build', async (t) => {
     deps(list, {}, true), ['page-layout']);
   assert.equal(got.refusal.ok, false);
 });
+
+test('planted: the picked card and the intake reach the planner',
+  async (t) => {
+    const { ctx, dir } = scratch(t);
+    const intake = path.join(dir, 'intake.json');
+    fs.writeFileSync(intake, JSON.stringify({ business: 'Ghaf eyewear' }));
+    ctx.order.intake = { file: intake };
+    const d = deps(list);
+    const tasks = [];
+    const ask = d.ask;
+    d.ask = (c) => (tasks.push(c.task), ask(c));
+    await interactionStep(ctx, d);
+    assert.ok(tasks.length >= 3);
+    for (const task of tasks.slice(0, 3)) {
+      assert.match(task, /Frames made for your face/);
+      assert.match(task, /Ghaf eyewear/);
+    }
+  });
+
+test('planted: an answer that is not JSON is asked for again',
+  async (t) => {
+    let n = 0;
+    const d = deps(list);
+    const ask = d.ask;
+    d.ask = async (c) => (c.task.startsWith('Choose by meaning') && !n++
+      ? { text: 'I would open these.', costUsd: 0 } : ask(c));
+    const got = await interactionStep(scratch(t).ctx, d);
+    assert.equal(got.ok, true, got.message);
+    assert.ok(got.record.calls.some((r) => r.step.endsWith('select-repair')));
+  });

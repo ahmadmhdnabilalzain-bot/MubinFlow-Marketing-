@@ -11,7 +11,8 @@ const STUDIES = 'skills/taste/library/websites';
 const LIBRARY = 'skills/web-library';
 const PARTS = 'skills/web-blocks';
 const PART_FILES = ['scene.md', 'interact.md'];
-const WHOLE = [['tools', 'skills/web-developer/frameworks/open-motion-stack.md']];
+const WHOLE = [['tools',
+  'skills/web-developer/frameworks/open-motion-stack.md']];
 
 const read = (root, f) => fs.readFileSync(path.join(root, f), 'utf8');
 const one = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
@@ -43,7 +44,8 @@ function techniques(root) {
     .filter((f) => /^open-(3d|motion)-.*\.md$/.test(f)).sort()
     .flatMap((f) => sections(read(root, `${LIBRARY}/${f}`), '###')
       .map(([title, body]) => ({ kind: 'technique',
-        id: `tech:${f.slice(0, -3)}#${title.replace(/ \(http.*$/, '')}`,
+        id: `tech:${f.slice(0, -3)}#${title
+          .replace(/ \((https?:|github\.com)[^)]*\)$/, '')}`,
         line: `${bullet(body, 'Idea')}; for ${bullet(body, 'Use for')}`,
         body, file: `${LIBRARY}/${f}` })));
 }
@@ -83,7 +85,9 @@ export function selectionFaults(said, list) {
       : [`${x?.id}: say why`])]);
   for (const [kind, [lo, hi]] of Object.entries(LIMITS)) {
     const n = open.filter((x) => byId.get(x?.id)?.kind === kind).length;
-    if (n < lo || n > hi) out.push(`open ${lo} to ${hi} of "${kind}", not ${n}`);
+    if (n < lo || n > hi) {
+      out.push(`open ${lo} to ${hi} of "${kind}", not ${n}`);
+    }
   }
   if (passed.length < 3) {
     out.push('name at least 3 near ones you did not take, with why');
