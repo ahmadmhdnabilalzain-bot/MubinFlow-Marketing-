@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { clicheRubric, vocabulary } from './logo-ban-cliche.mjs';
+import { ROUNDS } from './logo-rounds.mjs';
 
 const ROOT = new URL('../..', import.meta.url).pathname;
 const src = (p) => new URL(`../../packages/media-gen/src/${p}`,
@@ -14,7 +15,7 @@ const src = (p) => new URL(`../../packages/media-gen/src/${p}`,
 const { buildPrompt } = await import(src('prompt-build.ts'));
 const { falCost } = await import(src('fal-cost.ts'));
 
-export const CANDIDATES = 3;
+export const CANDIDATES = ROUNDS.candidates;
 /** The models a symbol may be asked of (5be). */
 export const SYMBOL_MODELS = {
   nano_banana_3: { endpoint: 'google/nano-banana-3', family: 'nano-banana',

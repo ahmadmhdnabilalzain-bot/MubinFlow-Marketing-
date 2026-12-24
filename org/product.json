@@ -118,6 +118,7 @@
       ],
       "standing": [
         "released-content-calendar",
+        "approved-message-flow",
         "reply-rules",
         "budget-and-bid-limits",
         "budget-move-limits",

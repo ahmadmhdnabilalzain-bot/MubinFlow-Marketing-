@@ -16,7 +16,7 @@ const panels = () => [...document.querySelectorAll('.panel')];
 
 export async function mountPath({ framed: force = false } = {}) {
   const [rig, world] = await Promise.all([
-    createRig({ url: '/state/camera.json', shape: PATH_SHAPE }),
+    createRig({ url: `${import.meta.env.BASE_URL}state/camera.json`, shape: PATH_SHAPE }),
     buildWorld()]);
   const { camera, renderer, scene, lights, post, shadows } = world;
   const probe = new PerspectiveCamera(30, 1, 0.1, 100);

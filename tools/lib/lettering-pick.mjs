@@ -3,8 +3,9 @@
 // unclear fails: no lettering, no lockup.
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
+import { ROUNDS } from './logo-rounds.mjs';
 
-const TRIES = 3;
+const TRIES = ROUNDS.lettering;
 
 const taskOf = (name, about, offered, notes, symbol) => `The name `
   + `"${name}" is to be drawn as lettering.`
