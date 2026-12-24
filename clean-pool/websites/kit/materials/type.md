@@ -80,8 +80,9 @@ is (`icons.md`).
 A button that carries both languages: stack two lines, each in its own
 `lang` span; do not run them together on a phone.
 
-`size-adjust` from the table and a 1.8 line height for body: at the same size
-Arabic reads smaller than Latin. No letter spacing on Arabic, ever: it breaks the joins.
+`size-adjust` from the table and a 1.8 line height for body: at the same
+size Arabic reads smaller than Latin. No letter spacing on Arabic, ever: it
+breaks the joins.
 
 Looks cheap: a thin weight in Arabic body text; a display serif used for
 body; old-style figures in a price; one script clearly bigger than the other.
