@@ -105,7 +105,7 @@ async function one(d: DecideDeps, key: string, m: QueueSource) {
   const kept: Done = { of: m.at, takenBy: by,
     retried: had?.retried === true || choice.act === "retry",
     log: [...had?.log ?? [], { at: d.at, by: seat, name: NAMES[seat],
-      act: "taken", note: `${did}: ${choice.why}`.slice(0, 500) }] };
+      act: "taken", note: `${did}: ${choice.why}` }] };
   await d.records.put(TEAM_WORK, key, kept);
   return { key, seat, act: choice.act };
 }

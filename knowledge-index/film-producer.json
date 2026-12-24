@@ -431,9 +431,9 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"0171ee7bbe",
+   "hash":"bdc3a4be07",
    "tags":[
-   "item","script","date","film","fits","list","pass","reads"
+   "item","reads","script","date","film","fits","list","pass"
   ],"sections":[
    [1,1,"Clearance log: every third-party thing in the film"],
    [15,2,"What goes in"],
@@ -911,7 +911,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"97c88dbd4b",
+   "hash":"283e6ede6b",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[

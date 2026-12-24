@@ -6,8 +6,10 @@ and the set-up guide. We never host: the client puts the site live on
 their own host, and we answer questions in the chat. Needs `website-build` and
 `qa-report` signed off first. Times are UAE time (GST, UTC+4).
 
+Artifact name: Website hand-over: release zip, guide and client approval.
+
 ```
-# Website hand-over: release zip, guide and client approval (`website-launch`)
+# Website launch pack: release zip, guide and client approval (`website-launch`)
 
 - Client: client name
 - Version: v<n> (a whole number), YYYY-MM-DD

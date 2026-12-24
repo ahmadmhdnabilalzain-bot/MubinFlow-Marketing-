@@ -1,12 +1,13 @@
 // What stands behind a file before its clean original may go (LEDGER
 // 4kv): the client's OWN yes on record, and the payment on record. Our
 // sign-off is never the client's yes. Anything not found counts as no.
-import { kit } from "./host";
-import { serviceRecords } from "./social-view-node";
+import type { MarketingStore } from "@payroll/marketing/marketing";
+import { postFacts } from "@payroll/marketing-host-prod/publish-gate";
+import { serviceRecords } from "./social-view-node.ts";
 
 export type Facts = { approved: boolean; paid: boolean };
 export const NOTHING: Facts = { approved: false, paid: false };
-type Store = Awaited<ReturnType<typeof kit>>["ports"]["store"];
+type Store = MarketingStore;
 
 /** The order is paid: by its sign-up order, or by the social order's
  * own record, which only the verified payment event writes. */
@@ -30,8 +31,9 @@ export async function jobFacts(s: Store, client: string, job: string,
     paid: order !== null && await orderPaid(s, client, order) };
 }
 
-/** Posts of a social order: each one approved by the client's own yes
- * (approval by silence is not one), and the order paid. */
+/** Posts of a social order: each one approved by the client's yes, or by
+ * their 48 hour silence (4ry: the order's job records that only once the
+ * preview e-mail has really gone), and the order paid. */
 export async function piecesFacts(s: Store, client: string, order: string,
   piece?: string): Promise<Facts> {
   const r = await serviceRecords()?.get<{ pieces: { id: string;
@@ -39,45 +41,48 @@ export async function piecesFacts(s: Store, client: string, order: string,
     `${client}/${order}`);
   const rows = (r?.pieces ?? []).filter((p) => !piece || p.id === piece);
   return { approved: rows.length > 0 && rows.every((p) =>
-    p.status === "approved" && p.approvedBy === "client"),
+    p.status === "approved"
+    && (p.approvedBy === "client" || p.approvedBy === "silence")),
     paid: await orderPaid(s, client, order) };
 }
 
-/** Whether the client released this post: their own release of its
- * action, not withdrawn. */
-async function postReleased(s: Store, client: string, post: string) {
-  const acts = await s.list(client, "action",
-    (x) => x.payload.type === "post" && x.payload.ref === post);
-  if (!acts.ok) return false;
-  for (const { record } of acts.records) {
-    const by = record.allowedBy;
-    if (by.by !== "person") continue;
-    const rel = await s.get(client, "release", by.release);
-    if (rel.ok && rel.record.personKind === "client"
-      && !rel.record.withdrawnAt) return true;
+/** An ad creative stands in the ad plan of an order: it needs the
+ * client's signed-in approval of it (never silence) and the paid order. */
+async function adFacts(client: string, ref: string):
+Promise<Facts | null> {
+  const r = serviceRecords();
+  type Ads = { creatives?: Record<string, { status: string; how?: string;
+    creative: { media?: { file?: string } } }> };
+  for (const { key, value } of await r?.list<Ads>("ads-order") ?? []) {
+    if (!key.startsWith(`${client}/`)) continue;
+    const c = Object.values(value.creatives ?? {}).find((x) =>
+      x.creative.media?.file === ref);
+    if (!c) continue;
+    const order = await r!.get<{ paid?: boolean }>("ads-order-config", key);
+    return { approved: c.status === "approved"
+      && c.how === "client-signed-in", paid: order?.paid === true };
   }
-  return false;
+  return null;
 }
 
 /** A kept file: "own" when it is the client's own upload (not our work),
- * else the facts of the post that carries it. */
-export async function refFacts(client: string, ref: string):
+ * else the facts of the ad or the post that carries it. */
+export async function refFacts(s: Store, client: string, ref: string):
 Promise<Facts | "own"> {
-  const s = (await kit()).ports.store;
   const intake = await s.get(client, "intake", client);
   if (intake.ok && intake.record.files.some((f) => f.ref === ref)) {
     return "own";
   }
+  const ad = await adFacts(client, ref);
+  if (ad) return ad;
   const posts = await s.list(client, "post", (p) => p.media.includes(ref));
-  if (!posts.ok || posts.records.length === 0) return NOTHING;
-  const l = await s.list(client, "signup-order", (o) => o.state === "paid");
-  const paid = l.ok && l.records.length > 0;
-  for (const p of posts.records) {
-    if (await postReleased(s, client, p.record.id)) {
-      return { approved: true, paid };
-    }
+  let best = NOTHING;
+  for (const p of posts.ok ? posts.records : []) {
+    const f = await postFacts(s, client, p.record);
+    if (f.approved && f.paid) return f;
+    best = f;
   }
-  return { approved: false, paid };
+  return best;
 }
 
 /** A logo package: the client's own pick is their yes; paid by the

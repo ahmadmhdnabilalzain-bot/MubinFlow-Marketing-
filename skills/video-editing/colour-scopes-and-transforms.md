@@ -7,7 +7,7 @@ calibrated screen is `viewer-or-check`. Numbers are starting points. [judgment]
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 ## Matching a pair from readings: procedure
 

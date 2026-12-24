@@ -1658,8 +1658,7 @@
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
-            "tools/asset-3d.mjs",
-            "tools/prompt-door-make-scenario.mjs"
+            "tools/asset-3d.mjs"
           ]
         },
         {
@@ -8272,7 +8271,7 @@
       "id": "project-manager",
       "path": "skills/project-manager",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 6,
         "frameworks": 18,
