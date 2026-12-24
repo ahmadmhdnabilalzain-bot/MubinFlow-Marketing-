@@ -100,5 +100,39 @@
     "stored": "20261224-202352-e-autopilot-3-phone.webp"
    }
   ]
+ },
+ "everswap": {
+  "sheets": [
+   {
+    "file": "everswap-1-visit.webp",
+    "stills": [
+     1,
+     11
+    ],
+    "sha256": "d605fbc3af4de83b83fa553a86ca487852b2b822260e0d862f70493608d84d4d",
+    "bytes": 369240,
+    "stored": "20261224-202756-e-everswap-1-visit.webp"
+   },
+   {
+    "file": "everswap-2-motion.webp",
+    "stills": [
+     12,
+     29
+    ],
+    "sha256": "7e9e1eb358ed29bce40cc9611b29d1cb34722261c348d7a957bc37da55a346c2",
+    "bytes": 326584,
+    "stored": "20261224-202805-e-everswap-2-motion.webp"
+   },
+   {
+    "file": "everswap-3-phone.webp",
+    "stills": [
+     30,
+     37
+    ],
+    "sha256": "a901ea12dcf3442a84c49a14660ac7940201245ad5cb7fa24d9199014009fd54",
+    "bytes": 292880,
+    "stored": "20261224-202807-e-everswap-3-phone.webp"
+   }
+  ]
  }
 }
