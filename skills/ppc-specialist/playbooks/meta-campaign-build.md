@@ -58,7 +58,8 @@ permit number, and the QR code where issued, are on file;
   or bid strategy reset it [S4]. Check: daily x 7 / target cost >= 50;
   write which cost it is (goal, estimate or last month's actual).
 - Default: one campaign, one ad set, one budget, until 50 results a
-  week are reached; a goal-based cost needs daily >= 5 x goal [S155].
+  week are reached; the cost-goal minimum (only) is daily >= 5 x goal
+  [S155].
 - Depart when: two languages need separate budgets, or an offer is
   restricted; then two ad sets, funded each to 50.
 - Trap: three ad sets at AED 30 a day each: none leaves learning.

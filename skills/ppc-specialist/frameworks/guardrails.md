@@ -16,11 +16,13 @@ the plan; the client's written limits override them if tighter.
    and the client released on the campaign screen (at level 2, the
    released paid plan names it), after a passed
    [pre-launch checklist](../checklists/pre-launch.md).
-2. Never exceed the approved monthly budget or daily cap. The daily
-   cap is the monthly budget divided by 30.4; Google may spend up to
-   twice the average daily budget on one day [S17], so set
-   campaign budgets so that twice the sum stays under the monthly cap
-   [judgment].
+2. Never exceed the approved monthly budget or daily cap. A daily
+   budget is the monthly cap divided by the days in flight (30.4 on
+   Google). One day may overshoot by design (Google twice [S17], Meta
+   175% [S152]); the monthly cap is the hard limit, backed by the
+   account spending limit. Where the client also sets a hard daily cap,
+   set budgets so the platform day maximum stays under it. Spend above
+   the platform maximum is an incident [judgment].
 3. Budget changes: up to 20% of a campaign's daily budget, no more
    than once in 7 days, never above the plan total [judgment]. Inside
    the standing release "budget and bid limits" the agent makes them,
@@ -80,9 +82,8 @@ the plan; the client's written limits override them if tighter.
 
 ## Traps
 
-1. Setting daily budgets at the monthly figure divided by 30.4 and
-   forgetting a day can spend twice that; the sum of doubles breaks
-   the cap.
+1. With a hard daily cap, setting budgets at the monthly figure
+   divided by 30.4 and forgetting a day can spend twice that.
 2. Making a "small" change daily; ten 20% steps are a 520% change.
 3. Treating a safe stop as a release to restart.
 4. Letting a platform's auto-applied recommendation move a bid.

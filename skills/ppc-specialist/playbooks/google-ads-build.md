@@ -15,7 +15,7 @@ spend (4gr).
 ## Inputs
 
 Intake answers, break-even cost per lead or sale, monthly cap, the
-`keyword-map`, Arabic and English copy, live pages, tracking status,
+`keyword-map`, English copy (Arabic when the brief asks), live pages, tracking status,
 verified legal name ([verification](google-policy-and-verification-uae.md)).
 Sectors: cafes, salons, clinics, retail, fitness, education, home
 services, B2B, property. A specific-property campaign is held until its

@@ -47,7 +47,7 @@ brand-safety list, tracking plan.
    ([order terms](../frameworks/insertion-order.md)).
 7. Receive the IO and validate every field. A person with authority
    signs; the agent never signs ([guardrails](../frameworks/guardrails.md)).
-8. Hold the kick-off call (agenda below), then book creative
+8. Send the kick-off note (below), then book creative
    deadlines and tag testing
    ([trafficking](trafficking-and-tag-qa.md)).
 9. During the flight: check the first report as soon as data exists,
@@ -55,16 +55,17 @@ brand-safety list, tracking plan.
 10. At the end: reconcile and close ([make-goods](../frameworks/make-goods.md)),
     write the post-campaign pack ([review](post-campaign-review.md)).
 
-## Kick-off call
+## Kick-off note
 
-- Send the IO and an agenda beforehand; never go alone; bring the
-  account manager or a senior colleague.
-- Agenda: goals and KPI, assets and deadlines, timeline and launch date,
+- We hold no calls or meetings. Send the IO and the note in writing;
+  the account manager is copied.
+- The note covers: goals and KPI, assets and deadlines, timeline and launch date,
   brand restrictions, site tagging limits, third parties and their lead
   times, reporting cadence, escalation contacts.
 - List every party, including verification and creative vendors, and
   add time for custom work and vendor review.
-- Send a recap with owners and dates within one working day.
+- Send a recap with owners and dates within one working day of the
+  answers.
 - Done when every action has an owner and a date.
 
 ## Decision points
