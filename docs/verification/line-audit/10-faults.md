@@ -17,3 +17,29 @@
 - CODE (not edited): packages/studio/src/scenes/cli.ts:36 and plan.ts:19
   accept only 30 or 60 fps, so docs/research/s3-scene-route.md's route cannot
   render the settled 24 fps cinematic film.
+- docs/research/s3-studio-effects-1-type.md:173-174: said "check by native
+  reader"; now says the Arabic gate and editor check it. Why: RULINGS, no
+  person or native reader checks Arabic.
+- docs/research/s3-studio-effects-4-picture.md:123: said a device holds "a
+  recording or a rebuilt screen"; now "the client's own screen capture".
+  Why: README, app screens are never rebuilt in code (5bd).
+- docs/research/s3-studio-effects-6-graphics.md:173: said "confirm by a
+  native reader"; now "the Arabic gate checks it". Why: as above.
+- docs/research/s3-studio-effects-8-bar-and-questions.md:93: Q3 said "Needs
+  a native reader"; now "The Arabic editor judges". Why: as above.
+- docs/research/s3-studio-effects.md:253-254: said GSAP may be built in
+  after a decision; now says the owner ruled no GSAP. Why: RULINGS.
+- docs/research/s3-studio-effects.md:288-289: said GSAP and Remotion are a
+  decision for the lead; now says both are ruled out. Why: RULINGS.
+- docs/research/s3-studio-open-source-1.md:58: said GSAP is study only
+  "until the owner decides"; now says the owner ruled no GSAP. Why:
+  RULINGS.
+- docs/research/s3-studio-open-source-4.md:83-84: said GSAP is "the
+  owner's and counsel's call"; now says ruled out. Why: RULINGS.
+- docs/research/s3-studio-open-source.md:42: said the GSAP decision is the
+  owner's; now says the owner ruled no GSAP. Why: RULINGS.
+- docs/research/s3-studio-open-source.md:172: said "The GSAP decision
+  touches..."; now "Leaving GSAP out touches...". Why: decided.
+- docs/research/s3-toolbox.md:154-156: said Remotion is the owner's
+  decision before use; now says Remotion and GSAP are ruled out. Why:
+  RULINGS.

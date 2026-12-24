@@ -38,3 +38,23 @@ docs/research/s3-schedulers-1.md	171	7c887d76719f	-	0	Record: Ayrshare, Zernio, 
 docs/research/s3-schedulers-2.md	192	e077b0e52b8f	-	0	Record: Blotato, Metricool, Publer capabilities
 docs/research/s3-schedulers.md	144	4bb0a8d7f12d	-	0	Scheduler comparison table and monthly price shape
 docs/research/s3-sound.md	231	cadc00cb14f3	6d149ac22284	1	Built sound engine: cues, mix, beat finder, measured only
+docs/research/s3-studio-effects-1-type.md	178	23cebcd7fa8d	49b777d4fc48	1	specifies type-in-motion components and their frame tests
+docs/research/s3-studio-effects-2-joins.md	169	c9d3e68f46e3	-	0	specifies scene joins, their timing and frame tests
+docs/research/s3-studio-effects-3-camera.md	176	a8e28ac56847	-	0	specifies camera, depth and 3D move components
+docs/research/s3-studio-effects-4-picture.md	169	065253017534	b54ccb2a404a	1	specifies picture, mask and time-remap components
+docs/research/s3-studio-effects-5-finish.md	161	219d81884355	-	0	specifies grade, grain, bloom, optics and blur finish
+docs/research/s3-studio-effects-6-graphics.md	176	d552d6ebe75f	6bcbda58dd6c	1	specifies data, callout and brand element components
+docs/research/s3-studio-effects-7-core-sound.md	171	0e67e19bf18c	-	0	specifies motion curves, beat grid and sound cues
+docs/research/s3-studio-effects-8-bar-and-questions.md	113	43c92ad4d5b4	b0ff87d0c9bf	1	lists the quality bar and unanswered viewing questions
+docs/research/s3-studio-effects.md	289	aa5099390d9c	cc3eac4474f2	2	ranks studio effects to build and flags licences
+docs/research/s3-studio-open-source-1.md	254	490de0380882	977534a62f7d	1	surveys open renderer, type, transition, 3D and effect libraries
+docs/research/s3-studio-open-source-2.md	208	f7523be65d43	-	0	surveys chart, map, player, framework and footage tools
+docs/research/s3-studio-open-source-3.md	245	46b5cf9eb4c0	-	0	surveys captions, audio, sound libraries, fonts, agent skills
+docs/research/s3-studio-open-source-4.md	261	e7658f37dfc7	233dc1b90161	1	records proofs run, licence traps and service needs
+docs/research/s3-studio-open-source.md	180	e9945df57a36	883f0c9260eb	2	shortlists open code to build into the studio
+docs/research/s3-three-d-2.md	224	0f612ecea585	-	0	records 3D renderer look rounds and timings
+docs/research/s3-three-d.md	297	10007af8292f	-	0	compares Blender and Three.js 3D shot engines
+docs/research/s3-toolbox.md	275	33065a251cbb	5df835c8c688	1	records motion tools installed, rendered and their failures
+docs/research/s3-viewer-1.md	198	1bbad62ef5f5	-	0	records model video and audio inputs, prices, terms
+docs/research/s3-viewer-2.md	204	9d64944bea15	-	0	records other viewer models, measuring tools, known failures
+docs/research/s3-viewer.md	66	f3a8c49beea8	-	0	indexes viewer scout; lists gaps and contradictions

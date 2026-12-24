@@ -151,9 +151,8 @@ Not committed: node_modules, renders, fonts, the photograph, the sound.
   and D3 are vendored into the project; fonts and the Rive wasm file as
   local files. Install time needs npm and, for Remotion's skills,
   GitHub through its own CLI.
-- Licences to settle before clients pay for renders: Remotion (a
-  Company licence by render count; the owner's decision before use),
-  GSAP (not usable in a paid product: use anime.js), FFmpeg (GPL parts),
+- Licences before clients pay for renders: Remotion and GSAP are ruled
+  out by the owner (use anime.js). Still to settle: FFmpeg (GPL parts),
   LottieFiles files (share-alike), and the licence of any Lottie or Rive
   file. Run HyperFrames with `DO_NOT_TRACK=1`. Not legal advice.
 

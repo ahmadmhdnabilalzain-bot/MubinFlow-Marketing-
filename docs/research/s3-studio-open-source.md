@@ -39,7 +39,7 @@ Verdicts: `B` build in, `S` study only, `L` leave.
    long as end users are not charged a fee of any kind", and the
    product is paid. HyperFrames defaults to it. **anime.js 5.0.0
    (MIT) rendered through HyperFrames with identical frames**: the
-   studio can avoid GSAP. The decision on GSAP is the owner's.
+   studio can avoid GSAP. The owner since ruled: no GSAP.
 3. **Transitions: gl-transitions 3.7.0**, 482 shaders, every file
    header MIT (two BSD). 29 run here on software WebGL, byte-identical.
 4. **3D and finish: three 0.187.0 with postprocessing 6.39.6** (bloom,
@@ -169,8 +169,8 @@ transitions were not run. Full list: part 4, section E.
 - Determinism was proven on one machine with software WebGL and
   FFmpeg 6.1.1; HyperFrames says its loudness numbers match only on
   FFmpeg 8.0.1.
-- The GSAP decision touches the default template and skills of the
-  chosen renderer; anime.js avoids it but its adapter text names v4
+- Leaving GSAP out touches the default template and skills of the
+  chosen renderer; anime.js covers it but its adapter text names v4
   (v5.0.0 worked here).
 - Arabic quality is unproven beyond one font and one splitting test;
   Arabic speech timings are untested.
