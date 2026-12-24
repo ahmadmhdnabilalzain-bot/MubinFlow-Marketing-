@@ -40,7 +40,7 @@ test('the voice is counted by its characters', () => {
 test('the estimate on the record is the whole film, not one render of '
   + 'its shots', () => {
   const e = estimate(SPOKEN);
-  // 7 s: parts 2.68, plate 0.13, take 2.88, shots 2.24, voice cents
+  // 7 s: parts 2.68, plate 0.13, take 2.88, shots 2.88 with handles, voice
   assert.equal(Math.round(e.micros / 1e4) / 100, 8.58);
 });
 
