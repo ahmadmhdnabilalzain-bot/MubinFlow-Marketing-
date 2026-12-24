@@ -26,6 +26,7 @@ import {
 import { stateOf } from "../../tools/lib/website-state.mjs";
 import type { Trail, Lang } from "./kit";
 import { cardSeams, designSaid, matchSeat } from "./website-cards";
+import { barCompareSeams } from "./website-bar";
 import { after } from "./website-after";
 import { payAndStart, type World } from "./world";
 
@@ -167,7 +168,8 @@ export function websiteSeams(card?: { order(): string;
   // the Arabic editor's gate is a recorded stand-in here (4sm, 4mn):
   // the host wires the real seats, which a test must never reach
   return { ...(card ? { cards: cardSeams(card.order),
-    matchAsk: matchSeat(card.seen) } : {}),
+    matchAsk: matchSeat(card.seen),
+    ...barCompareSeams(card.order) } : {}),
     wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
     arabicGate: standInGate,
     // a whole site's design units are answered by the build's own

@@ -43,8 +43,8 @@ export function builtDepthProblems(order, orderFile) {
   const build = orderFile && buildOf(order, orderFile);
   if (!build) return [];
   const base = path.dirname(orderFile);
-  const concept = conceptOf(order, (f) => JSON.parse(
-    fs.readFileSync(path.resolve(base, f), 'utf8')));
+  // filed paths are from the working folder, not the order's (make-util)
+  const concept = conceptOf(order);
   const missing = MISSING[concept?.depth]
     ?.(walk(path.resolve(base, build.dir)), order, base);
   return missing ? [`sector bar: the concept declares ${concept.depth} and `
