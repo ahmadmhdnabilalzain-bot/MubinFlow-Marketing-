@@ -66,5 +66,39 @@
     "stored": "20261224-201641-d-bbf-3-phone.webp"
    }
   ]
+ },
+ "springs": {
+  "sheets": [
+   {
+    "file": "springs-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "bc6fd8bf1bc7237dec4acbea7cf460de0f47347a3dfa71baf133c066c66deb6b",
+    "bytes": 637822,
+    "stored": "20261224-202022-d-springs-1-visit.webp"
+   },
+   {
+    "file": "springs-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "77c9563fc1519b95989375c03ed5aaef15d9996a6e0c6d3c260feec6bf892dda",
+    "bytes": 594352,
+    "stored": "20261224-202028-d-springs-2-motion.webp"
+   },
+   {
+    "file": "springs-3-phone.webp",
+    "stills": [
+     37,
+     40
+    ],
+    "sha256": "9435aab499ddf5c88e74daacf592156ec347a279f96c49ab59d457fa33191851",
+    "bytes": 112498,
+    "stored": "20261224-202029-d-springs-3-phone.webp"
+   }
+  ]
  }
 }
