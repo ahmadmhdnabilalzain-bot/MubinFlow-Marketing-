@@ -83,3 +83,21 @@ not edited. Faults to mend at source:
   period, ads monthly and dashboard (4wz); weekly internal only.
 - product-policy-9.md:15 website-copy needs arabic-brand-sheet with no
   condition | 5bf: language is asked, none added.
+- docs/standards/quality-bar.md §3 "The route": said code (Canvas, SVG,
+  Three.js, Blender and others) and filmed or generated material are routes
+  among each other. Now: film and generation carry every picture and object;
+  code draws lettering, layout fields, figure bars and real-model 3D scenes.
+  Why: 5bd, 5bb, settled "What code may draw".
+- docs/standards/quality-bar.md critical failure 4: "stock clip" -> "clip".
+  Why: settled "Stock video: none".
+- docs/standards/seo-geo-answer-blocks.md: landing headline "at most 7
+  words" -> aimed at 2 to 4 words. Why: settled website headlines (4jh).
+- docs/standards/seo-geo-answer-blocks.md: said the checker exempts a first
+  H1 of 4 to 7 words with a 20 to 35 word lead. The code exempts only the
+  signed first screen (`tools/lib/answer-block-gate.mjs`,
+  `tools/lib/seo-geo-g-content.mjs`). Now says so.
+- docs/standards/seo-geo-bans.md ruling 6: "no figure of ours appears" ->
+  the two content packages are told. Why: 4vf, settled "Prices".
+- docs/standards/seo-geo-bans.md ruling 8: own bar "LCP within 1 s" and
+  "pages under 2 MB" -> pass 2.5 s, 1 s a target, no page-weight ceiling.
+  Why: 5bb, settled websites.

@@ -14,3 +14,6 @@ docs/standards/product-policy-6.md	286	771fdcc0eaf8	-	1, report only (generated)
 docs/standards/product-policy-7.md	283	4a211cc63f2c	-	0 (generated)	Lists conditions and lifecycle of client documents and releases
 docs/standards/product-policy-8.md	288	c625f8329739	-	2, report only (generated)	Lists lifecycle rows: cadence, approval, screen, needs
 docs/standards/product-policy-9.md	132	d349cbdced25	-	1, report only (generated)	Lists lifecycle rows for website, agency and logo documents
+docs/standards/quality-bar.md	324	fb831920f08c	c91842279452	2	scores each finished piece against references, failures refuse it
+docs/standards/seo-geo-answer-blocks.md	32	fa537e81f39e	c8465f88d020	2	put a plain answer paragraph under every heading
+docs/standards/seo-geo-bans.md	493	7bb5e00734a4	df9f19515e0e	2	never break any of the owner's search bans
