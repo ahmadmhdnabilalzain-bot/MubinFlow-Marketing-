@@ -27,7 +27,7 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 
 - `mode="popLayout"` closes the gap at once. Without it our recording
   held an empty row until the leaving one had gone. The list then needs
-  `position:relative`.
+  a relative position, as above.
 - `key` is the thing's identity, never its place in the list.
 - `initial={false}` stops the whole list arriving on first load.
 
@@ -37,7 +37,7 @@ import { AnimatePresence, motion, MotionConfig } from 'motion/react';
   whileDrag={{ scale: 1.05 }}
   dragTransition={{ power: 0.3, timeConstant: 250 }} />
 ```
-`area` is a `useRef` on the box it may not leave. Set `touch-action:none`
+`area` is a `useRef` on the box it may not leave. Turn touch-action off
 on the dragged thing only, so the page still scrolls elsewhere. Every
 drag also needs a button or keys that do the same.
 

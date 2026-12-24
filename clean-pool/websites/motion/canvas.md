@@ -31,7 +31,7 @@ assumes the track starts at the top of the page.
 
 - Give the canvas the same picture as its CSS background, or the first
   frame is an empty box while it loads.
-- A canvas says nothing to a reader: give `role=img` and an
+- A canvas says nothing to a reader: give it the img role and an
   `aria-label`.
 - Weight: our 60 stand-in frames at 1280 x 720 were 2.2 MB. Real
   photographs will differ; measure, and send a phone a smaller set.

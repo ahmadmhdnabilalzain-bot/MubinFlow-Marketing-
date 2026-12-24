@@ -25,7 +25,7 @@ for(const h of document.querySelectorAll('[data-by]')){
     h.append(word,wi<words.length-1?' ':'');});}
 ```
 Put `data-by` on any heading (`h1` too).
-`.p{display:inline-block}`. Mark Arabic `dir=rtl lang=ar data-by=word`.
+`.p{display:inline-block}`. Mark Arabic: `<h2 dir=rtl lang=ar data-by=word>`.
 
 - Each word is its own box, so a line never breaks inside a word.
 - The heading keeps its whole text for a reader (`aria-label`); the
