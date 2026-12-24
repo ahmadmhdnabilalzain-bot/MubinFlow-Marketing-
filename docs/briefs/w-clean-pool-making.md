@@ -125,6 +125,28 @@ nothing twice, contradict nothing, point to them.
    client site and never ask a password (4qt, 4rz). The page tells the
    seat when and how to make it, and delivery stops without it.
 
+10. `make-motion.md`, branch claude/w-make-motion (5cp). THE ANIMATION
+   TOOLS, whole: what each is for, when it is the right one, how to use it
+   at the level of our cases, what it costs a phone, what goes wrong.
+   Browser-native first (CSS keyframes and springs by linear(), scroll and
+   view timelines, view transitions within and between pages, the Web
+   Animations API, SVG path, mask and morph, canvas), then Motion (15.0.2,
+   already ours, plain and React), then what earns a place: a timeline
+   editor (Theatre.js), state-driven vector animation (Rive, dotLottie),
+   words split into letters with Arabic kept joined, layout moves, drag and
+   throw, number and list changes, sequences across several things, motion
+   with 3D and with film. Each candidate: licence read at its source,
+   alive, weight, seen running. What React is for and when a page needs
+   none. how-to-move.md says WHAT a movement must feel like: point to it,
+   never repeat or contradict it. Every recipe is recorded at 1440 and 390
+   and the recording LOOKED AT frame by frame; reduced motion shown too.
+   Worker 4 keeps the one list of installed libraries: agree with it.
+
+Pages 4, 5 and 10 together answer one question of the owner's: "You are
+hiring a website designer: what are all the tools he would need to design
+the best website in the world?" Worker 4 ends its page with that bench as
+one table: need, tool, page that teaches it; no need without a tool.
+
 The page an agent reads names no tool it cannot run: a test checks that
 every package and library named on a make- page is installed and loads.
 Worker 4 writes that test.

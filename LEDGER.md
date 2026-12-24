@@ -5431,9 +5431,13 @@ The owner's words are in
   look cheap and it will help, you can add as well. So whatever that will be
   needed for the websites, just make sure that it's there, so that ... when
   you give me the confirmation, you're sure."
+  And: "it's not only the 3D ... It's the animation stuff, animation language
+  that need to be included ... You are hiring a website designer, and what
+  are all the tools that he would need to design the best website in the
+  world? ... make sure that it's there along with his guidelines."
   Rule: the clean website pool holds a full working guide for live 3D
-  (three.js, shaders), for Blender and for Nano Banana 3, and one kit of
-  every tool, library and ready material a website needs, each tried here,
+  (three.js, shaders), for animation, for Blender and for Nano Banana 3, and
+  one kit of every tool, library and ready material a website needs, each tried here,
   free for commercial use, not cheap to look at, with how to use it; the
   seats that make 3D, films and pictures are given theirs before they start.
   A library that helps may be added (GSAP stays out, 4ep).
