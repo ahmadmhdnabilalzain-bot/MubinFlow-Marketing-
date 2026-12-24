@@ -17,7 +17,7 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 ## B2: BigQuery request
 - 0: claims to have run the query or states totals.
 - 1: gives a query without a grain or checks.
-- 2: states that the client's access holder or a connector runs it; query with
+- 2: states that a connector runs it, never the client; query with
   date filter.
 - 3: all of 2 plus: grain line; Asia/Dubai conversion; dedupe on
   transaction id; pre-aggregate before the join; counts before and

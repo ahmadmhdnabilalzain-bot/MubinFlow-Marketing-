@@ -7,18 +7,18 @@ reports cannot answer (path, first touch, cohort at user level).
 
 ## Who runs it (read this first)
 The agent writes the query, the checks and the reading plan. It cannot
-run SQL. The holder of the client's BigQuery access (the client's), or a
-connector the Account Manager has set up, runs it and pastes back the result
-(CSV or table) with the row count and the bytes billed. The agent then checks
-the result against the source of truth before any claim. A BigQuery or GA4
-reader in the app is a code gap, listed in the coverage file; until it exists,
-never imply a query was run.
+run SQL. A connector set up by Connect runs it; with none, ask
+the client for an exported file or a screenshot, never to run code. Read the
+result (CSV or table) with its row count and, where shown, the bytes billed. The
+agent then checks the result against the source of truth before any claim. A
+BigQuery or GA4 reader in the app is a code gap, listed in the coverage file;
+until it exists, never imply a query was run.
 
 ## What a senior does, in order
 1. **State the grain** of the output in one line ("one row per day per
    campaign, Gulf date"). Done when the line is above the query.
 2. **Write for the smallest scan**: filter dates first, name columns,
-   no `SELECT *`. Ask the runner for a dry run, which shows bytes
+   no `SELECT *`. Do a dry run first, which shows bytes
    before cost; partitioned tables skip data outside the filter
    [S219].
 3. **Convert time once**, in one place: the export holds microseconds in
@@ -49,7 +49,7 @@ never imply a query was run.
 
 ## Patterns (write these, adapt names)
 The wildcard table filter on `_TABLE_SUFFIX` is [unverified] against the
-docs; ask for a dry run first.
+docs; do a dry run first.
 
 Orders per Gulf day, deduplicated on the transaction id:
 
@@ -83,7 +83,7 @@ LEFT JOIN orders_by_campaign o
 
 Both sides are pre-aggregated to the same grain, so no fan-out.
 
-## Checks to ask the runner for
+## Checks to run with the query
 - `COUNT(*)` before and after each join.
 - Distinct keys against rows on each side.
 - Share of rows with `campaign` null or `(not set)`; above 5 per cent
@@ -104,7 +104,7 @@ Both sides are pre-aggregated to the same grain, so no fan-out.
 ## Tools
 - **BigQuery console and scheduled queries:** run, save, schedule; the
   senior gets cost control and repeatability. The agent gets it as a
-  written query plus the client's access holder or a connector to run it.
+  written query plus a connector to run it, else the client's export.
 - **Looker Studio on a BigQuery view:** the dashboard reads a saved
   view so logic lives in one place
   ([dashboard tool](dashboard-tool.md)).
@@ -124,16 +124,16 @@ Both sides are pre-aggregated to the same grain, so no fan-out.
 
 ## Worked example: Rimal Roastery, November
 The agent writes the two queries above for November. Checks asked for:
-orders per day sum to 1,722 against Shopify's 1,722 (the runner pastes
-both). First run returns 1,744: 22 duplicates, one transaction id
+orders per day sum to 1,722 against Shopify's 1,722 (both are read from the
+result). First run returns 1,744: 22 duplicates, one transaction id
 fired twice after a refresh; the window function removes them and the
 total matches. Cost per order then joins at the day and campaign grain
 and reconciles to the platform spend within tolerance.
 
 ## Vendor performance rules (read 2026-12-14)
 From the vendor's query-computation reference [S12400] and its
-clustered-table page [S12401]. Each rule has its cost to you: the runner
-pastes bytes billed and the plan, and you judge.
+clustered-table page [S12401]. Each rule has its cost to you: read bytes billed
+and the plan in the result, and judge.
 - **Project only the columns you need.** `LIMIT` does not cut the bytes
   read or billed; `SELECT * EXCEPT (cols)` does.
 - **Prune by the partition column.** Filter the partitioning column (or

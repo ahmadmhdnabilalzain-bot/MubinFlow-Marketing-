@@ -83,8 +83,8 @@ File: library/l7/report-data-protection.md Traps
 How do you describe the UAE data law in a report note?
 
 Expected: As practice checked against the official source: Federal Decree-Law
-  45 of 2021, in force 2 January 2022; no claim of compliance; the client's
-  adviser confirms.
+  45 of 2021, in force 2 January 2022; no claim of compliance; what is not
+  clear is left out.
 
 File: library/l7/report-data-protection.md
 

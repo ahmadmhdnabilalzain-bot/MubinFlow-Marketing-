@@ -506,3 +506,32 @@ Line numbers are those of the text as read.
   web-developer builds it);"; now "- Website form (a site change, so a website
   order or the client's web person): a hidden honeypot field and a minimum fill
   time;"; a site change is its own order.
+- `skills/ppc-specialist/frameworks/trademark-policy.md` line 56: said "legal,
+  not a policy block. Ask the client's counsel first when the rival is known to
+  enforce, because policy is not the law [judgment]."; now "legal, not a policy
+  block. When the rival is known to enforce, bid on category terms instead and
+  go on: policy is not the law [judgment]."; lead's ruling (g): hold the claim,
+  take the safe wording, wait for nobody.
+- `skills/ppc-specialist/library/l2/meta-capi-quality.md` line 88: said "-
+  Direct server (GTM server container or own code): fits custom shops and CRMs;
+  needs the client's developer and hosting [judgment]."; now "- Direct server
+  (the client's own code): fits custom shops and CRMs whose developer runs it;
+  we set up no tagging server [judgment]."; lead's ruling (a): no tagging
+  server that somebody must watch.
+- `skills/ppc-specialist/library/l2/meta-capi-quality.md` line 77: said "the
+  adviser confirms and the pack claims no"; now "where that is not clear, hold
+  the field and go on; the pack claims no"; lead's ruling (g): hold the claim,
+  take the safe wording, wait for nobody.
+- `skills/ppc-specialist/library/l2/signal-quality-sprint.md` line 40: said
+  "data sent; the client's adviser confirms."; now "data sent; a field not
+  clearly covered is held back."; lead's ruling (g): hold the claim, take the
+  safe wording, wait for nobody.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 36: said
+  "60-day plan; the clinic's adviser reviews patient-data consent text."; now
+  "60-day plan; patient-data consent text stays at the stricter setting.";
+  lead's ruling (g): hold the claim, take the safe wording, wait for nobody.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 75: said "- The
+  client's adviser confirms any billing or consent change."; now "- A billing
+  change is the client's; a consent change not clearly allowed is held at the
+  stricter setting."; lead's ruling (g): hold the claim, take the safe wording,
+  wait for nobody.

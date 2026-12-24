@@ -8,17 +8,10 @@ Analyst never sends it to the client. Playbook:
 ```
 # Monthly client report (`client-report`)
 
+## Client part (the only part released to the client)
+
 - Client: <client name>
-- Version: v<n>, <YYYY-MM-DD>
-- Author: `marketing-analyst`
-- Status: draft | in review | changes requested | signed off | released |
-  superseded
 - Period: <month, YYYY-MM, or the content period's dates>
-- Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
-  `lifecycle-report` v<n>, `social-report` v<n>
-- Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>
-- Sign-off: `account-manager`, <YYYY-MM-DD>
-- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Executive summary
 - Result against goal: one line, units and AED, source named.
@@ -49,8 +42,8 @@ Analyst never sends it to the client. Playbook:
 ## Learnings and tests
 | Test or learning | Result | Decision | Owner | Due |
 - Null results and misses included, each with the next step.
-- Each next step has one owner (a role) and a date (YYYY-MM-DD); a
-  step missing either is struck out before hand-off.
+- Owner here is us or the client's own person, never a seat name. Each
+  next step has one and a date (YYYY-MM-DD), or it is struck out.
 
 ## Recommendations
 | Recommendation | Owner | Cost (AED) | Effect | Deadline | Client decides |
@@ -66,6 +59,18 @@ Analyst never sends it to the client. Playbook:
 - Known gaps: each with its size.
 - Arabic summary: where the client chose Arabic for the order, with the
   whole report in it ("Not applicable:" otherwise).
+
+## Internal part (never shown to the client)
+
+- Version: v<n>, <YYYY-MM-DD>
+- Author: `marketing-analyst`
+- Status: draft | in review | changes requested | signed off | released |
+  superseded
+- Built from: `performance-report` v<n> (the weeks), `paid-report` v<n>,
+  `lifecycle-report` v<n>, `social-report` v<n>
+- Reviews: `managing-director`: agree | change | object, <YYYY-MM-DD>
+- Sign-off: `account-manager`, <YYYY-MM-DD>
+- Release: <who>, <YYYY-MM-DD>, level <n> | standing release <name>
 
 ## Open items
 | Item | Owner | Due |

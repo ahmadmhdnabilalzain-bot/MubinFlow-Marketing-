@@ -48,8 +48,8 @@ guide is about 50 results in the week after
 an edit [S18201]). Why
 offline upload despite the small number: each upload row is a sale the
 bidder otherwise never sees, and the clinic's average value justifies a
-weekly twenty minutes. Why not a server container: 25 leads a month do not
-cover its cost.
+weekly twenty minutes. Why not a server container: somebody would have to watch
+it, and we set up none.
 
 ## Hand-in
 

@@ -53,8 +53,8 @@ ad itself, not on the landing page alone [S4101].
 
 1. Rival's name as a keyword: allowed by Google's page, so the
    question is commercial ([brand bidding](brand-bidding.md)) and
-   legal, not a policy block. Ask the client's counsel first when the
-   rival is known to enforce, because policy is not the law [judgment].
+   legal, not a policy block. When the rival is known to enforce, bid on
+   category terms instead and go on: policy is not the law [judgment].
 2. Rival's name in our ad text: do not. Google restricts it on
    complaint, and a restriction attaches to the whole domain [S4101].
 3. Our name in a rival's or reseller's ad text: check the ad, the page

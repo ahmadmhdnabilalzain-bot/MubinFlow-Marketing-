@@ -117,5 +117,5 @@ deny, reload, and watch the network calls.
 Write why the chosen window fits this client and why the near
 alternative (the default) does not.
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; where the law is not clear,
+hold that one claim, take the safe wording and go on.

@@ -3,9 +3,8 @@
 An agent must answer each from the pack alone.
 
 ### QB1: Can the agent run a BigQuery query?
-Expected: No. It writes the query; the client's access holder or a connector
-runs it and
-  pastes the result with rows and bytes billed.
+Expected: No. It writes the query; a connector runs it,
+or the client sends an export or screenshot and never runs code.
 File: skills/marketing-analyst/frameworks/sql-and-bigquery.md
 
 ### QB2: Which time zone converts GA4 export timestamps for the UAE?

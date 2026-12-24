@@ -663,3 +663,75 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/marketing-analyst/frameworks/creative-test-reading.md` line 162: said
   "the team decides,"; now "the ads agent decides,"; 4er/4gi no person of ours
   in the loop.
+- `skills/marketing-analyst/checklists/report-review.md` line 33: said "- [ ]
+  Every next step and learning has one owner (a role) and a due date; a step
+  with no owner is struck out."; now "- [ ] Every next step and learning names
+  us or the client and a due date; one with neither is struck out. - [ ] The
+  client part has no seat name, hand-off or open item of ours."; lead's ruling
+  (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md`: said "version,
+  status and sign-off at the top of the page"; now "moved to an internal part";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 59: said
+  "`ppc-specialist` tightens keywords and adds negatives by"; now "we tighten
+  keywords and add negatives by"; lead's ruling (b): client sees no seat names,
+  hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 66: said
+  "`marketing-analyst` keeps event-aligned comparisons in every report,"; now
+  "we keep event-aligned comparisons in every report,"; lead's ruling (b):
+  client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 15: said
+  "AED 1,500 a month from Al Ain ads to reviews; `ppc-specialist`;"; now "AED
+  1,500 a month from Al Ain ads to reviews; us;"; lead's ruling (b): client
+  sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 94: said
+  "Add a response-time tile for emergency calls; `marketing-analyst`;"; now
+  "Add a response-time tile for emergency calls; us;"; lead's ruling (b):
+  client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 96: said
+  "Agree the April to September capacity plan; `account-manager`;"; now "Agree
+  the April to September capacity plan; us;"; lead's ruling (b): client sees no
+  seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 109: said
+  "the alert goes to `performance-lead` the same day."; now "we act the same
+  day."; lead's ruling (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 30: said "##
+  The four next steps, each with a role and a date"; now "## Client part: the
+  four next steps, each with who and a date"; lead's ruling (b): client sees no
+  seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 31: said "|
+  Next step | Role | Date |"; now "| Next step | Who | Date |"; lead's ruling
+  (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 33: said "|
+  Account Manager | 2026-12-15 |"; now "| Us | 2026-12-15 |"; lead's ruling
+  (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 34: said "|
+  Marketing Analyst | 2026-12-17 |"; now "| Us | 2026-12-17 |"; lead's ruling
+  (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 35: said "|
+  Managing Director | 2026-12-18 |"; now "| Us | 2026-12-18 |"; lead's ruling
+  (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 36: said "|
+  Client | 2026-12-22 |"; now "| You | 2026-12-22 |"; lead's ruling (b): client
+  sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/examples/report-bridge-dibba.md` line 38: said
+  "struck out: no role and no date."; now "struck out: nobody named and no
+  date. Internal part, never shown: Account Manager (refunds), Marketing
+  Analyst (tile), Managing Director (review)."; lead's ruling (b): client sees
+  no seat names, hand-off or open items.
+- `skills/marketing-analyst/frameworks/consent-and-privacy.md` line 88: said
+  "Check with the client's adviser what that means for their consent text
+  before choosing advanced mode."; now "Where their consent text does not
+  clearly cover that, keep basic mode and go on."; lead's ruling (g): hold the
+  claim, take the safe wording, wait for nobody.
+- `skills/marketing-analyst/frameworks/consent-and-privacy.md` line 99: said
+  "The analyst reports the measurement effect and who decides; the client's
+  adviser confirms what the law asks of them."; now "The analyst reports the
+  measurement effect; where the law is not clear, keep the stricter setting and
+  go on."; lead's ruling (g): hold the claim, take the safe wording, wait for
+  nobody.
+- `skills/marketing-analyst/frameworks/consent-and-privacy.md` line 66: said
+  "Ask the client's counsel what consent text applies; the analyst does not
+  decide."; now "Where the consent text is not clear, keep the stricter setting
+  and go on."; lead's ruling (g): hold the claim, take the safe wording, wait
+  for nobody.

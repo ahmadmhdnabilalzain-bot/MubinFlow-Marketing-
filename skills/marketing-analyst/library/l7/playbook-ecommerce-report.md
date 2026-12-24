@@ -37,16 +37,15 @@ mixed with orders; a trend drawn from a few orders.
   contribution and the order reconciliation.
 
 ## Contribution arithmetic, run 2026-12-14
-The Federal Tax Authority page lists VAT at 5 per cent [S14140]; the
-client's adviser confirms registration and treatment. Worked on invented
-figures, run in code: gross takings AED 118,400 with VAT in; net of VAT
-AED 112,762 (VAT AED 5,638); refunds AED 7,350 gross, AED 7,000 net;
-revenue after refunds AED 105,762; cost of goods at 42 per cent of that
-AED 44,420; delivery AED 6,800; ad spend AED 21,000; contribution after
-ads AED 33,542. ROAS on net revenue after refunds is 5.04; on gross
-takings it prints 5.64, which overstates by the VAT and refunds. Report
-the contribution and both bases beside each other, never the gross ROAS
-alone.
+The Federal Tax Authority page lists VAT at 5 per cent [S14140]; where
+registration or treatment is not clear, state neither and go on. Worked on
+invented figures, run in code: gross takings AED 118,400 with VAT in; net of VAT
+AED 112,762 (VAT AED 5,638); refunds AED 7,350 gross, AED 7,000 net; revenue
+after refunds AED 105,762; cost of goods at 42 per cent of that AED 44,420;
+delivery AED 6,800; ad spend AED 21,000; contribution after ads AED 33,542. ROAS
+on net revenue after refunds is 5.04; on gross takings it prints 5.64, which
+overstates by the VAT and refunds. Report the contribution and both bases beside
+each other, never the gross ROAS alone.
 
 ## Methods
 1. **One basis line** at the top: gross or net of VAT, refunds in or out,

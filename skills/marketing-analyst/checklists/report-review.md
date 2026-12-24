@@ -30,8 +30,9 @@ another role's) before sign-off.
 - [ ] Misses reported with learning, not hidden.
 
 ## Is it usable?
-- [ ] Every next step and learning has one owner (a role) and a due
-      date; a step with no owner is struck out.
+- [ ] Every next step and learning names us or the client and a due
+      date; one with neither is struck out.
+- [ ] The client part has no seat name, hand-off or open item of ours.
 - [ ] Recommendations have owner, cost, expected effect, date.
 - [ ] Appendix holds definitions and data sources.
 - [ ] Length: eight to ten pages plus appendix.

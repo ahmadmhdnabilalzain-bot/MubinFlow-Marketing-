@@ -97,7 +97,7 @@ skills/measurement/SKILL.md	249	74e1c5be78c1	ae6f912da6a4	1	Route every number t
 skills/measurement/attribution.md	229	4862364edd1f	-	0	Read attributed credit with its model and window.
 skills/measurement/benchmarks.md	174	e9d2b5877ebb	94ee1918c8a8	1	Frame outside figures; set targets from the client's baseline.
 skills/measurement/choosing-a-method.md	95	78cf6941ffc4	-	0	Pick mix model, lift, attribution or experiment by decision.
-skills/measurement/clean-rooms-and-tag-gateway.md	110	584db3257558	-	0	Say when a clean room or tag gateway is worth it.
+skills/measurement/clean-rooms-and-tag-gateway.md	110	584db3257558	4b785c07061a	1	Say when a clean room or tag gateway is worth it.
 skills/measurement/consent-and-privacy.md	183	f6a379a9281a	548a9d5d3a6e	1	What consent and browsers do to measurement and what to do.
 skills/measurement/data-quality-checklist.md	268	1d20dcd72eac	-	0	Pass or fail checks and one set of tolerances.
 skills/measurement/event-limits.md	191	7acddbf09fcb	-	0	GA4 naming, length and count limits and repairs.
@@ -117,7 +117,7 @@ skills/measurement/google-ads-conversion-upload.md	195	01ab9d79bd12	-	0	Choose t
 skills/measurement/google-ads-upload-errors.md	178	f141511d4f90	fc2045cd5b22	2	Read upload errors and check job status.
 skills/measurement/gtm-consent-mode.md	197	83b97f0c7d2e	-	0	Set consent defaults and updates for tags in GTM.
 skills/measurement/gtm-debugging.md	139	6285be5ded0e	-	0	Trace a tracking fault layer by layer.
-skills/measurement/gtm-server-side.md	188	24f0cea92196	07534899f0b4	1	Decide on, cost and release a server container.
+skills/measurement/gtm-server-side.md	188	24f0cea92196	a411fbb0db52	5	Decide on, cost and release a server container.
 skills/measurement/gtm-web-container.md	170	b4a8f8f62eaf	d33f40d8a0e3	1	Build, name, trigger and release a web container.
 skills/measurement/incrementality.md	186	24fdc784b327	b40e25c0bde9	1	Choose and read a test of real added sales.
 skills/measurement/intervals.md	201	c81bcefdd525	-	0	Give ranges for lifts, small panels and two lists.
@@ -127,19 +127,19 @@ skills/measurement/kpi-traffic-conversion.md	235	445aba1aea57	-	0	Define session
 skills/measurement/library/examples/index.md	10	45c40e3e9ed7	-	0	Open the nearest tracking build example.
 skills/measurement/library/examples/tracking-build-b2b.md	122	b57cdef49823	-	0	Example plan for long B2B sales with CRM events.
 skills/measurement/library/examples/tracking-build-cafe.md	115	37cab863007e	0454a4293feb	2	Example plan for a cafe using third-party booking links.
-skills/measurement/library/examples/tracking-build-clinic.md	123	4c78d1aee24c	-	0	Example plan for clinic bookings without health detail.
-skills/measurement/library/examples/tracking-build-home-services.md	115	836c5d752a88	-	0	Example plan where calls are the main lead.
-skills/measurement/library/examples/tracking-build-shop.md	126	374472893639	d80d9c757640	1	Example plan for a small cash-on-delivery shop.
+skills/measurement/library/examples/tracking-build-clinic.md	123	4c78d1aee24c	07fd1605997a	1	Example plan for clinic bookings without health detail.
+skills/measurement/library/examples/tracking-build-home-services.md	115	836c5d752a88	6af4991a8cd2	2	Example plan where calls are the main lead.
+skills/measurement/library/examples/tracking-build-shop.md	127	d80d9c757640	6f8b93d3315b	1	Example plan for a small cash-on-delivery shop.
 skills/measurement/lift-and-reach-metrics.md	151	a22499ae1fa0	-	0	Name lift, reach and calibration fields correctly.
 skills/measurement/ltv-and-cac-uncertainty.md	196	4ed3947d8e82	2f727f2531a8	1	Compute lifetime value and CAC with honest ranges.
 skills/measurement/naming-conventions.md	184	4a3bbc253f26	7c91cde8a2f7	2	Name campaigns, ads and files so reports join.
-skills/measurement/offline-events-to-ga4.md	148	651741acba1a	f2736c3486e6	2	Send CRM sales to GA4 and ad platforms in time.
+skills/measurement/offline-events-to-ga4.md	148	651741acba1a	0cad326ca6b5	3	Send CRM sales to GA4 and ad platforms in time.
 skills/measurement/panel-traffic-estimates.md	94	c553ceb7d62d	-	0	Use panel traffic figures for rank, never level.
 skills/measurement/platform-vs-analytics-counts.md	78	235bf6b4a8ea	-	0	Explain engaged terms and platform against GA4 gaps.
-skills/measurement/playbooks/gtm-ga4-build.md	155	fe9bcd9803fa	06d2fb759f39	5	Build or audit tracking from brief to hand-in.
+skills/measurement/playbooks/gtm-ga4-build.md	155	fe9bcd9803fa	9a11addba63f	8	Build or audit tracking from brief to hand-in.
 skills/measurement/reading-method-results.md	177	0db992ec8342	-	0	Read each tool's output and word the claim.
 skills/measurement/reading-test-data.md	196	62d025ff7732	6f81dc89f41d	1	Read tests in flight, uneven, repeated or split.
 skills/measurement/reconciling-reports.md	148	0842f3a7586e	-	0	Explain why two reports differ; total correctly.
-skills/measurement/replay-and-heatmap-consent.md	122	5d537db122cd	2bd2ea7282e8	1	Gate, mask and limit session recording tools.
+skills/measurement/replay-and-heatmap-consent.md	122	5d537db122cd	2b8810d10cf1	2	Gate, mask and limit session recording tools.
 skills/measurement/reporting-cadence.md	159	9929d7c79371	8be8975a2eda	2	Set what is reviewed daily, weekly, monthly, quarterly.
-skills/measurement/server-side-and-dedup.md	212	f22d37477e44	-	0	Send browser and server events once, matched by id.
+skills/measurement/server-side-and-dedup.md	212	f22d37477e44	aadb152c268c	1	Send browser and server events once, matched by id.

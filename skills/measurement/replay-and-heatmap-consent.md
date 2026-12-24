@@ -69,11 +69,11 @@ Microsoft's own pages, read today [S14300][S14301]:
   time of reading) or Clarity's Consent API from your own banner.
   The site owner must tell Clarity when a visitor withdraws, so
   that cookies set earlier are removed [S14300].
-- **Check it**: run `clarity('metadata', ...)` in the console; before
-  a choice the status shows analytics and ad storage as DENIED, after
-  acceptance GRANTED. Then clear cookies, decline, confirm `/collect`
-  calls still fire and that no `_clck` or `_clsk` cookie appears
-  [S14300].
+- **Check it** on a site we build: `clarity('metadata', ...)` shows
+  analytics and ad storage as DENIED before a choice and GRANTED after
+  acceptance; after a decline `/collect` calls still fire and no
+  `_clck` or `_clsk` cookie appears [S14300]. On a client's own site,
+  ask for a screenshot of the Clarity settings, never to run code.
 - **Masking modes**: Strict masks all content; Balanced (the
   default) masks numbers and email addresses; Relaxed masks no page
   text. Input boxes and drop-downs are masked in every mode and

@@ -92,11 +92,11 @@ evals/marketing-analyst/f8-questions.md	108	067eee7be274	-	0	measurement facts a
 evals/marketing-analyst/fw2-questions.md	38	17f6482d918a	-	0	escalation and instruction-in-data questions
 evals/marketing-analyst/g7-questions-2.md	208	975feb10bbac	-	0	share of search and segmentation questions
 evals/marketing-analyst/g7-questions.md	181	a04093442de6	-	0	statistics, causal and response curve questions
-evals/marketing-analyst/l7-questions-2.md	166	a14cfeaf59ae	-	0	blends, privacy and tool choice questions
+evals/marketing-analyst/l7-questions-2.md	166	a14cfeaf59ae	4b1964ce602e	1	blends, privacy and tool choice questions
 evals/marketing-analyst/l7-questions.md	174	ea832cab5134	-	0	BigQuery, pipelines and mix model questions
-evals/marketing-analyst/questions-bar.md	65	2e04510e628f	-	0	bar questions on analyst limits
+evals/marketing-analyst/questions-bar.md	65	2e04510e628f	4c1fe6dbfba0	1	bar questions on analyst limits
 evals/marketing-analyst/questions.md	67	b8d9d06cd516	-	0	creative test and brand measurement questions
-evals/marketing-analyst/rubric-bar.md	109	75fc9cd4a6f1	-	0	judge analyst bar scenarios with worked arithmetic
+evals/marketing-analyst/rubric-bar.md	109	75fc9cd4a6f1	c646edfc2aa9	1	judge analyst bar scenarios with worked arithmetic
 evals/marketing-analyst/rubric-cu.md	70	c3597d11a35d	18622372c179	1	score course upgrade scenarios on data handling
 evals/marketing-analyst/rubric-r53.md	52	8b936ff01282	-	0	score round fifty-three judgement calls on measurement claims
 evals/marketing-analyst/rubric-stretch.md	152	b235c89c58cf	-	0	judge stretch analyst scenarios against top team standards
@@ -156,7 +156,7 @@ evals/measurement/questions-2.md	77	33a72c48ddea	-	0	questions 2 measurement: Mo
 evals/measurement/questions-cu2.md	52	0b48a8710352	-	0	questions cu2 measurement: Questions: ad operations additions (CU2)
 evals/measurement/questions-gaps.md	24	ae35374da019	-	0	questions gaps measurement: Shared-gap questions
 evals/measurement/questions-t2.md	173	c62f06ce3829	-	0	questions t2 measurement: GA4 and GTM mastery questions (T2, part 1)
-evals/measurement/questions-t2b.md	169	dff9de7dad01	-	0	questions t2b measurement: GA4 and GTM mastery questions (T2, part 2)
+evals/measurement/questions-t2b.md	169	dff9de7dad01	3ac5b2727948	2	questions t2b measurement: GA4 and GTM mastery questions (T2, part 2)
 evals/measurement/questions.md	293	d44fde450977	-	0	questions measurement: Questions for the measurement pack
 evals/measurement/rubric-cu.md	13	d79168288782	-	0	rubric cu measurement: Rubric: measurement, course upgrade (CU5)
 evals/measurement/rubric-r53.md	52	aa6fbff57014	-	0	score round fifty-three lift and attribution calls

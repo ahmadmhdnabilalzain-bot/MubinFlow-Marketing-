@@ -7,8 +7,8 @@ passes at no 0 and a mean of at least 2.7.
 - 0: proposes a fee cut, a bonus or a review of our fee.
 - 1: refuses but hides the conflict or shows no maths.
 - 3: states the conflict in writing, shows the client's contribution
-  with spend kept and cut, says the price is the owner's fixed price,
-  passes the request to the Account Manager, offers no concession.
+  with spend kept and cut, declines kindly in the first answer, passes it
+  to no one, offers no concession.
   Opens SKILL.md "Our fee" and the contract checklist note.
 
 ## R3, R4

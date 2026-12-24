@@ -426,3 +426,84 @@
 - `skills/performance-lead/tools.md` line 153: said "say who is looking and
   when the answer comes."; now "say that we are looking and when the answer
   comes."; 4er/4gi no person of ours in the loop.
+- `skills/performance-lead/frameworks/new-brand-split-and-tests.md` line 50:
+  said "- Meta: 14,000 (prospecting plus a small retargeting campaign). - Test
+  line: 10,000, of which TikTok gets 9,000 as a 4-week test with a pre-stated
+  end; the other 1,000 is held. - Reserve: 6,000, moved only by the performance
+  lead."; now "- Meta: 18,000 (prospecting plus a small retargeting campaign).
+  - Test line: 9,000 (15%), all to TikTok as a 4-week test with a pre-stated
+  end. - Reserve: 3,000 (5%), moved only by the performance lead. Test and
+  reserve shares: [allocation and pacing](allocation-and-pacing.md)."; lead's
+  ruling (c): allocation-and-pacing.md holds the one split.
+- `skills/performance-lead/frameworks/our-fee.md` line 18: said "3. Say the
+  price is the owner's and pass the request to the Account Manager unchanged. A
+  threat to leave goes to the senior agent of that service (4rd)."; now "3.
+  Decline kindly in the first answer: we take no bonus, performance fee or
+  other price, and nobody passes the request on. A threat to leave goes to the
+  senior agent of that service (4rd)."; lead's ruling (e): results bonus
+  declined kindly at once, passed to no one.
+- `skills/performance-lead/frameworks/risk-controls.md` line 63: said "then one
+  urgent `stop-rule` escalation to the owner),"; now "then one urgent
+  `stop-rule` escalation to the managing-director seat; the client is told in
+  plain words, and only money or law reaches the owner),"; lead's ruling (f):
+  stop-loss goes to the managing-director seat.
+- `skills/performance-lead/library/g1/attribution-windows-consent.md` line 120:
+  said "Guidance for marketers, not legal advice; confirm with the regulator or
+  counsel before acting."; now "Guidance for marketers, not legal advice; where
+  the law is not clear, hold that one claim, take the safe wording and go on.";
+  lead's ruling (g): hold the claim, take the safe wording, wait for nobody.
+- `skills/performance-lead/library/g1/conversion-setup-by-platform.md` line
+  137: said "- Starting point: partner connector or Tag Manager server
+  container for the server leg; direct API only with a developer. - Choosing:
+  partner connector fits shops on supported platforms and no developer; Tag
+  Manager server-side fits a client with a server budget (about AED 100 to 400
+  a month hosting [judgment]); direct integration fits a client with its own
+  backend and a need for CRM stages."; now "- Starting point: partner connector
+  for the server leg; no tagging server, which somebody would have to watch. -
+  Choosing: partner connector fits shops on supported platforms and no
+  developer; direct integration fits a client with its own backend, a developer
+  and a need for CRM stages."; lead's ruling (a): no tagging server that
+  somebody must watch.
+- `skills/performance-lead/library/g1/conversion-setup-by-platform.md` line
+  208: said "Guidance for marketers, not legal advice; confirm with the
+  regulator or counsel before acting."; now "Guidance for marketers, not legal
+  advice; where the law is not clear, hold that one claim, take the safe
+  wording and go on."; lead's ruling (g): hold the claim, take the safe
+  wording, wait for nobody.
+- `skills/performance-lead/library/g1/example-marsa-conversion-plan.md` line
+  51: said "Why not a server container: 25 leads a month do not cover its
+  cost."; now "Why not a server container: somebody would have to watch it, and
+  we set up none."; lead's ruling (a): no tagging server that somebody must
+  watch.
+- `skills/performance-lead/library/l1/billing.md` line 58: said "the client's
+  adviser confirms (see"; now "where it is not clear, state no treatment and go
+  on (see"; lead's ruling (g): hold the claim, take the safe wording, wait for
+  nobody.
+- `skills/performance-lead/playbooks/peak-day-command.md` line 71: said
+  "`stop-rule` escalation to the owner), with the Managing Director told if it
+  has not acted in 1 hour"; now "`stop-rule` escalation to the Managing
+  Director; the client is told in plain words, and only money or law reaches
+  the owner), again if it has not acted in 1 hour"; lead's ruling (f):
+  stop-loss goes to the managing-director seat.
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 125:
+  said "4. Pass the offer unchanged to the account manager; propose no other
+  fee, bonus or concession."; now "4. Decline kindly in this first answer and
+  pass it to no one; propose no other fee, bonus or concession."; lead's ruling
+  (e): results bonus declined kindly at once, passed to no one.
+- `skills/performance-lead/tools.md` line 102: said "messaging alert to the
+  owner for a stop-loss hit"; now "alert to the managing-director seat for a
+  stop-loss hit, and a plain note to the client"; lead's ruling (f): stop-loss
+  goes to the managing-director seat.
+- `skills/performance-lead/tools.md` line 103: said "and a plain note to the
+  client"; now "and the Account Manager tells the client in plain words";
+  lead's ruling (f): stop-loss to managing-director seat; client told plainly.
+- `skills/performance-lead/tools.md` line 68: said "the client's user or the
+  analyst runs it and pastes."; now "a connector runs it, or the client sends
+  an exported file; the client never runs code."; lead's ruling (h): client
+  gives an export or screenshot, never runs code.
+- `skills/performance-lead/worked/dental-clinic-fee-case.md` line 30: said "3.
+  The price is the owner's. We do not counter a bonus or a fee cut; the request
+  goes to the Account Manager unchanged."; now "3. Decline kindly now: we take
+  no bonus and make no fee cut, and the request goes to no one else. We do not
+  counter it."; lead's ruling (e): results bonus declined kindly at once,
+  passed to no one.

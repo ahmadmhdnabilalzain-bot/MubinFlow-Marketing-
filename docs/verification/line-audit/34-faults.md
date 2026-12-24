@@ -570,3 +570,22 @@ Line numbers are those of the text as read.
   working days before the start"; now "6. Approval: advise the client to submit
   8 working days before the start"; 4vi outdoor and offline media are advice
   only.
+- `skills/performance-lead/SKILL.md` line 88: said "conflict in writing first,
+  never propose or counter a fee, and pass the request to the Account
+  Manager."; now "conflict in writing first, never propose or counter a fee,
+  and decline kindly in the first answer; pass it to no one."; lead's ruling
+  (e): results bonus declined kindly at once, passed to no one.
+- `skills/performance-lead/SKILL.md` line 75: said "send one urgent `stop-rule`
+  `escalate` to the owner; nothing else is owed. Unacted in 1 hour: tell the
+  Managing Director"; now "send one urgent `stop-rule` `escalate` to the
+  Managing Director; tell the client in plain words. Only money or law reaches
+  the owner. Unacted in 1 hour: tell the Managing Director again"; lead's
+  ruling (f): stop-loss goes to the managing-director seat.
+- `skills/performance-lead/SKILL.md` line 76: said "tell the client in plain
+  words."; now "the Account Manager tells the client in plain words."; lead's
+  ruling (f): stop-loss to managing-director seat; client told plainly.
+- `skills/performance-lead/checklists/agency-vendor-contract.md` line 30: said
+  "a client's performance-fee request goes to the account manager unchanged";
+  now "a client's performance-fee request is declined kindly in the first
+  answer"; lead's ruling (e): results bonus declined kindly at once, passed to
+  no one.

@@ -77,7 +77,7 @@ date read before acting.
   2021 as in force from 2 January 2022, with consent as the general
   basis for processing and rights to correct and restrict, and names the
   UAE Data Office as the federal regulator [S14107]. The analyst
-  reports; the client's adviser confirms what applies to them.
+  reports; where the law is not clear, leave the data out and go on.
 
 ## Methods
 1. **Small-cell rule, run.** Before any breakdown goes out, count people

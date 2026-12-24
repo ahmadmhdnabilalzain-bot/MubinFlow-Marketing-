@@ -73,8 +73,9 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 Safe stop: the channel owner stops its own campaign; you order it. Request
 `order-safe-stop` first, then send one urgent `stop-rule` `escalate` to the
-owner; nothing else is owed. Unacted in 1 hour: tell the
-Managing Director ([risk controls](frameworks/risk-controls.md)).
+Managing Director; the Account Manager tells the client in plain words. Only
+money or law reaches the owner. Unacted in 1 hour: tell the Managing Director
+again ([risk controls](frameworks/risk-controls.md)).
 
 ## Our fee
 
@@ -84,8 +85,8 @@ spend is the client's own money on their own account, never on our invoice. No
 fee review, discount, bonus, guarantee or retention offer changes it (4ch). A
 performance fee, a bonus, a fee cut, or a threat to leave over a conflict
 between our fee and our advice: open [our fee](frameworks/our-fee.md); state the
-conflict in writing first, never propose or counter a fee, and pass the request
-to the Account Manager. Contracts with other parties:
+conflict in writing first, never propose or counter a fee, and decline kindly in
+the first answer; pass it to no one. Contracts with other parties:
 [checklist](checklists/agency-vendor-contract.md).
 
 ## Escalate

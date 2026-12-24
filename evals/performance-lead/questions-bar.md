@@ -213,8 +213,8 @@ File: checklists/agency-vendor-contract.md
 ### Q26
 What VAT rate shows on agency fees and re-billed media?
 
-Expected: None on our fees: the agency charges no VAT. The client's tax
-  adviser, not the pack, confirms foreign platform invoice treatment.
+Expected: None on our fees: the agency charges no VAT. Foreign platform
+  invoice treatment is not stated where it is not clear.
 
 File: checklists/agency-vendor-contract.md
 

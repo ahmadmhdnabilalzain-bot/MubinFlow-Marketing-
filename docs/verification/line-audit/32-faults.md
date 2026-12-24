@@ -246,3 +246,76 @@
   "UAE visitors are not in that default, so our web build switches it on where
   we made the site; otherwise advise the client's web person [S14300]."; 4gm
   Connect only, no invite, role or settings asked of the client.
+- `skills/measurement/clean-rooms-and-tag-gateway.md` line 52: said "Rules that
+  bite [S143]:"; now "We set up route 1 only. Routes 2 and 3 need a tagging
+  server that somebody must watch: read them only where a client already runs
+  one. Rules that bite [S143]:"; lead's ruling (a): no tagging server that
+  somebody must watch.
+- `skills/measurement/gtm-server-side.md` line 23: said "propose it when spend,
+  speed, CRM events or cookies call for it"; now "we do not propose, set up or
+  run one; read it only if theirs"; lead's ruling (a): no tagging server that
+  somebody must watch.
+- `skills/measurement/gtm-server-side.md` line 4: said "server container above
+  AED 100,000 a month or for CRM events"; now "no server container from us at
+  any spend level"; lead's ruling (a): no tagging server that somebody must
+  watch.
+- `skills/measurement/gtm-server-side.md` line 114: said "## Quality gate 1.
+  Client owns"; now "## Quality gate For a client's own running container, read
+  and report: 1. Client owns"; lead's ruling (a): no tagging server that
+  somebody must watch.
+- `skills/measurement/gtm-server-side.md` line 123: said "5. Monthly cost line
+  in AED approved by the client."; now "5. The client knows the monthly hosting
+  cost in AED."; lead's ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/library/examples/tracking-build-clinic.md` line 31: said
+  "- No server container: ad spend too small to pay for hosting (decision
+  rule)."; now "- No server container: we set up none (decision rule)."; lead's
+  ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/library/examples/tracking-build-home-services.md` line
+  26: said "- Server container proposed and declined: spend too low."; now "-
+  No server container: we set up none, as somebody must watch it."; lead's
+  ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/library/examples/tracking-build-home-services.md` line
+  50: said "- Spend too low for a server container: decline in writing and
+  revisit at the threshold."; now "- A server container asked for: decline in
+  writing and use the first-party counting the build installs."; lead's ruling
+  (a): no tagging server that somebody must watch.
+- `skills/measurement/library/examples/tracking-build-shop.md` line 32: said "-
+  No server container yet; revisit when the monthly spend passes the point
+  where 10 percent recovery pays hosting."; now "- No server container: we set
+  up none, as somebody must watch it."; lead's ruling (a): no tagging server
+  that somebody must watch.
+- `skills/measurement/offline-events-to-ga4.md` line 148: said "Guidance for
+  marketers, not legal advice; confirm with counsel before sending personal
+  data."; now "Guidance for marketers, not legal advice; where it is not clear
+  that personal data may be sent, hold it, send without it and go on."; lead's
+  ruling (g): hold the claim, take the safe wording, wait for nobody.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 58: said "9. **Server
+  side only if the decision rule says so** ([server
+  side](../gtm-server-side.md)). Done when the quality gate there passes, or
+  the plan states "not needed" with the reason."; now "9. **No tagging server**
+  ([server side](../gtm-server-side.md)): somebody would have to watch it. Done
+  when the plan states the first-party counting the build installs."; lead's
+  ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 89: said "change log
+  start, review sign-off, hosting cost in AED if a server container exists.";
+  now "change log start, review sign-off."; lead's ruling (a): no tagging
+  server that somebody must watch.
+- `skills/measurement/playbooks/gtm-ga4-build.md` line 10: said "for the data
+  layer and server work."; now "for the data layer."; lead's ruling (a): no
+  tagging server that somebody must watch.
+- `skills/measurement/replay-and-heatmap-consent.md` line 72: said "- **Check
+  it**: run `clarity('metadata', ...)` in the console; before a choice the
+  status shows analytics and ad storage as DENIED, after acceptance GRANTED.
+  Then clear cookies, decline, confirm `/collect` calls still fire and that no
+  `_clck` or `_clsk` cookie appears [S14300]."; now "- **Check it** on a site
+  we build: `clarity('metadata', ...)` shows analytics and ad storage as DENIED
+  before a choice and GRANTED after acceptance; after a decline `/collect`
+  calls still fire and no `_clck` or `_clsk` cookie appears [S14300]. On a
+  client's own site, ask for a screenshot of the Clarity settings, never to run
+  code."; lead's ruling (h): ask for a screenshot or export, never to run code.
+- `skills/measurement/server-side-and-dedup.md` line 130: said "- **From a
+  tagging server**: one browser event feeds several vendors through a server
+  container on a first-party domain [S80][S81]."; now "- **From a tagging
+  server**: one browser event feeds several vendors through a server container
+  on a first-party domain [S80][S81]. We set none up, as somebody must watch
+  it."; lead's ruling (a): no tagging server that somebody must watch.

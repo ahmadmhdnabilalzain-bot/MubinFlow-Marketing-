@@ -55,12 +55,11 @@ reminder 60 days before expiry and a balance alert.
 The billing currency and tax treatment come from the account's
 country and the payments profile. Platform invoices to a UAE
 business and the VAT treatment of ad spend are practice to check
-against the Federal Tax Authority's current guidance on the day; the
-client's adviser confirms (see the compliance pack, `vat-filing-and-
-reverse-charge`, named only). Never promise a tax outcome. Keep every
-platform invoice with the account name, the payments-profile ID and
-the tax registration number shown, because the client's accountant
-needs the match.
+against the Federal Tax Authority's current guidance on the day; where it is
+not clear, state no treatment and go on (see the compliance pack,
+`vat-filing-and- reverse-charge`, named only). Never promise a tax outcome. Keep
+every platform invoice with the account name, the payments-profile ID and the
+tax registration number shown, because the client's accountant needs the match.
 
 ## Billing failures that suspend accounts
 

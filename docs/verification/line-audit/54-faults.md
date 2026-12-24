@@ -341,3 +341,27 @@
     the booking page and the story page both keep it (pinned chapters keep the
     visitor speed).
   why: settled: native scroll is read, never taken over
+- `evals/marketing-analyst/l7-questions-2.md` line 86: said "the client's
+  adviser confirms."; now "what is not clear is left out."; lead's ruling (g):
+  hold the claim, take the safe wording, wait for nobody.
+- `evals/marketing-analyst/questions-bar.md` line 6: said "the client's access
+  holder or a connector runs it and pastes the result with rows and bytes
+  billed."; now "a connector runs it, or the client sends an export or
+  screenshot and never runs code."; lead's ruling (h): client gives an export
+  or screenshot, never runs code.
+- `evals/marketing-analyst/rubric-bar.md` line 20: said "states that the
+  client's access holder or a connector runs it;"; now "states that a connector
+  runs it, never the client;"; lead's ruling (h): client gives an export or
+  screenshot, never runs code.
+- `evals/measurement/questions-t2b.md` line 91: said "- Answer: Justified when
+  ad spend makes a 10 to 20 percent recovery pay hosting, pages are slow with
+  many third-party tags, CRM events must be hashed off- page, or long-lived
+  first-party cookies are wanted. Not by default: it adds cost and a second
+  place for faults and does not fix missing events."; now "- Answer: Never
+  proposed or set up by us, because somebody must watch it; we use the
+  first-party counting the build installs. A client's own running container is
+  read for consent and event ids, and stays theirs."; lead's ruling (a): no
+  tagging server that somebody must watch.
+- `evals/measurement/questions-t2b.md` line 101: said "with at least 2
+  instances advised"; now "with at least 3 instances advised"; page says at
+  least 3 instances (read again 2026-12-14).

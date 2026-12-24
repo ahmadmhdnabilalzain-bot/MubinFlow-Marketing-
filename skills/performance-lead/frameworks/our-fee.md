@@ -15,9 +15,9 @@ fee and our advice (for example advice to leave budget unspent):
 1. State the conflict of interest in writing, before any number.
 2. Show the maths of the client's contribution either way: spend kept, and spend
    cut.
-3. Say the price is the owner's and pass the request to the Account
-   Manager unchanged. A threat to leave goes to the senior agent of
-   that service (4rd).
+3. Decline kindly in the first answer: we take no bonus, performance
+   fee or other price, and nobody passes the request on. A threat to
+   leave goes to the senior agent of that service (4rd).
 4. Never propose a different fee, a bonus or a retention concession, and never
    counter the client's offer.
 

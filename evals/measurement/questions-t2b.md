@@ -88,10 +88,9 @@ Why clear the ecommerce object before each ecommerce push?
 
 ### Q31
 When is a server container justified and when not?
-- Answer: Justified when ad spend makes a 10 to 20 percent recovery pay hosting,
-  pages are slow with many third-party tags, CRM events must be hashed off-
-  page, or long-lived first-party cookies are wanted. Not by default: it adds
-  cost and a second place for faults and does not fix missing events.
+- Answer: Never proposed or set up by us, because somebody must watch it;
+  we use the first-party counting the build installs. A client's own
+  running container is read for consent and event ids, and stays theirs.
 - Level: senior
 - File: gtm-server-side.md
 
@@ -99,7 +98,7 @@ When is a server container justified and when not?
 What does Google estimate a Cloud Run tagging server costs, and what minimum is
 advised?
 - Answer: About USD 45 a month per server (1 vCPU, 0.5 GB, CPU always
-  allocated), with at least 2 instances advised, plus a preview server. 2 to 10
+  allocated), with at least 3 instances advised, plus a preview server. 2 to 10
   servers handle about 35 to 350 requests a second.
 - Level: senior
 - File: gtm-server-side.md

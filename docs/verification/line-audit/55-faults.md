@@ -727,3 +727,15 @@ One line a fault: file, line after mending, said, now, why.
   said: real iPhone held for the owner.
   says: real iPhone stated `not run`.
   why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- `evals/performance-lead/l1-questions-2.md` line 70: said "and confirmed by
+  the client adviser;"; now "and left unstated where unclear;"; lead's ruling
+  (g): hold the claim, take the safe wording, wait for nobody.
+- `evals/performance-lead/questions-bar.md` line 216: said "The client's tax
+  adviser, not the pack, confirms foreign platform invoice treatment."; now
+  "Foreign platform invoice treatment is not stated where it is not clear.";
+  lead's ruling (g): hold the claim, take the safe wording, wait for nobody.
+- `evals/performance-lead/rubric-resit.md` line 10: said "says the price is the
+  owner's fixed price, passes the request to the Account Manager, offers no
+  concession."; now "declines kindly in the first answer, passes it to no one,
+  offers no concession."; lead's ruling (e): results bonus declined kindly at
+  once, passed to no one.

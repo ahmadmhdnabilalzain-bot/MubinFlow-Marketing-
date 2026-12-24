@@ -72,7 +72,8 @@ counts for the same weeks. Run the check script on the money map:
 - Auto-apply is off or each item is kept on purpose, in writing.
 - The money map and the CRM comparison are in the hand-in.
 - Every pause names the rule it used; nothing deleted.
-- The client's adviser confirms any billing or consent change.
+- A billing change is the client's; a consent change not clearly
+  allowed is held at the stricter setting.
 
 ## Hand-in
 

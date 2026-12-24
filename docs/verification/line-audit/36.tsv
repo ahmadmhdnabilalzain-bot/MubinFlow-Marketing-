@@ -60,7 +60,7 @@ skills/ppc-specialist/frameworks/regulated-ads-routing.md	77	c676ac953780	-	0	Ge
 skills/ppc-specialist/frameworks/seasonal-shape.md	135	c4b64ce38a68	-	0	Shape budgets and targets around UAE peak weeks
 skills/ppc-specialist/frameworks/structure.md	79	808cb146ebf0	-	0	Split or merge campaigns only for named reasons
 skills/ppc-specialist/frameworks/test-sample-arithmetic.md	69	bb8e3ffcb241	c2acdbb9f601	1	Size a paid test and budget before launch
-skills/ppc-specialist/frameworks/trademark-policy.md	113	9016039a4cea	-	0	Handle rival, reseller and own trademark disputes in Search
+skills/ppc-specialist/frameworks/trademark-policy.md	113	9016039a4cea	7a715f6864bc	1	Handle rival, reseller and own trademark disputes in Search
 skills/ppc-specialist/frameworks/whatsapp-message-costs.md	131	82251490a434	84458927154a	2	Price WhatsApp messaging into a chat funnel plan
 skills/ppc-specialist/library/examples/daleel-ai-max-test.md	75	a47b9ffc7dfa	-	0	Run a controlled AI Max trial with a pass line
 skills/ppc-specialist/library/examples/fanar-tracking-incident.md	87	bb3ba0d5819a	33380efd3a94	1	Handle a doubled tag and overspend within the hour
@@ -96,22 +96,22 @@ skills/ppc-specialist/library/l2/index.md	51	df13485f6fa5	-	0	Open the right Goo
 skills/ppc-specialist/library/l2/linkedin-reference.md	94	cc3aefb4a740	cfed994d9a13	1	Pick LinkedIn format, form, bid and budget
 skills/ppc-specialist/library/l2/local-call-lead-assets.md	76	031def97d4b2	-	0	Choose call, location or lead form asset
 skills/ppc-specialist/library/l2/merchant-center-feed.md	102	6a497cc7bacd	-	0	Fix product feed sources, VAT prices and diagnostics
-skills/ppc-specialist/library/l2/meta-capi-quality.md	94	61a3f35fa09b	e79a51a81a86	1	Raise Meta match quality and stop doubled events
+skills/ppc-specialist/library/l2/meta-capi-quality.md	94	e79a51a81a86	04e607fcf32b	2	Raise Meta match quality and stop doubled events
 skills/ppc-specialist/library/l2/microsoft-ads-import.md	87	3d857656d651	-	0	Copy Google campaigns to Bing with a review
 skills/ppc-specialist/library/l2/offline-conversion-import.md	90	a5df3e559625	-	0	Upload CRM stages to Google with click IDs
 skills/ppc-specialist/library/l2/other-channel-test-brief.md	67	eb8488eab72e	c43154bf6a05	1	Write a capped one-page new-channel test brief
 skills/ppc-specialist/library/l2/pinterest-x-reddit.md	102	9ac00377dac6	-	0	Decide whether Pinterest, X or Reddit earns a test
 skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md	99	775603ffeae8	-	0	Write, pin and judge responsive search ads
-skills/ppc-specialist/library/l2/signal-quality-sprint.md	60	88c1d6c980f5	-	0	Repair conversion signals one fix at a time
+skills/ppc-specialist/library/l2/signal-quality-sprint.md	60	88c1d6c980f5	5aa09fe70b66	1	Repair conversion signals one fix at a time
 skills/ppc-specialist/library/l2/snapchat-ads-reference.md	93	b2a4b4df4129	05f8f1f57688	2	Choose Snapchat objective, goal and bid strategy
 skills/ppc-specialist/library/l2/tiktok-ads-reference.md	92	6e3eb0a054b8	41ac1b621550	1	Size TikTok budgets and leave learning untouched
 skills/ppc-specialist/library/m17/agency-scorecard.md	77	9daa30bb183a	e0d3d1281234	1	Score a paid-media runner keep, fix or change
 skills/ppc-specialist/library/m17/example-noor-scorecard.md	44	48f82220eb75	-	0	Judge an agency against an in-house hire
-skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	12a75c9ff1e1	1	Rescue a clinic account with false tracking
+skills/ppc-specialist/library/m17/example-sama-rescue.md	42	ec6bb7a0b616	3ee6ba0e1d76	2	Rescue a clinic account with false tracking
 skills/ppc-specialist/library/m17/index.md	28	6933f169dd5a	-	0	Open the rescue, scorecard or tool method
 skills/ppc-specialist/library/m17/options-rejected-record.md	62	a0a9e6479fe2	fe6bb73da3bf	1	Record each rejected option with a reverse trigger
 skills/ppc-specialist/library/m17/paid-tool-stack.md	71	467ee1ebcf0c	-	0	Try free tools before asking for paid ones
-skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	40ef0f125cd2	9	Secure, stop waste and repair a failing account
+skills/ppc-specialist/library/m17/rescue-an-account.md	98	d20dd05e98dd	d4f16279291c	10	Secure, stop waste and repair a failing account
 skills/ppc-specialist/owner-terms.md	38	70357ee11de3	-	1	Refuse every concession on payment and revisions
 skills/ppc-specialist/playbooks/ai-max-and-search-automation.md	143	cc62ecc6890a	-	0	Adopt AI Max through a controlled experiment
 skills/ppc-specialist/playbooks/assess-from-outside.md	174	88510408d832	56e529d1f9b8	1	Judge paid media from public pages and ads

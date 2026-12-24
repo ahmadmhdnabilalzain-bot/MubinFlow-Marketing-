@@ -65,7 +65,8 @@ Read from the code on 2026-12-24.
 So the agent reads what the client or the analyst gives it: platform
 exports, the CRM or lead sheet, a dashboard the analyst built from the
 agent's spec. It writes the sheet, the formulas and the query or report
-spec; the client's user or the analyst runs it and pastes. Say this in
+spec; a connector runs it,
+or the client sends an exported file; the client never runs code. Say this in
 the plan. The sheet is in
 [lead to revenue](playbooks/lead-to-revenue-reconciliation.md); cohort
 value is in [lifetime value](frameworks/ltv-and-payback.md).
@@ -98,7 +99,9 @@ dates in a different time zone; formulas hidden in merged cells.
 
 - Platform automated rules and email alerts for spend, zero
   conversions and policy issues; dashboards with the analyst for
-  daily pacing; messaging alert to the owner for a stop-loss hit
+  daily pacing; alert to the
+  managing-director seat for a stop-loss hit, and the Account
+  Manager tells the client in plain words
   ([risk controls](frameworks/risk-controls.md)).
 - Check that alerts reach the client's named contact in UAE hours;
   `packages/watch` raises them and records who was told.

@@ -61,12 +61,13 @@ more than one day of a stated limit.
    channel stops it: the PPC specialist for paid campaigns, the CRM
    specialist for flows, and so on. The Performance Lead orders the
    stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
-   to the owner), and the channel agent stops or lowers the daily budget
-   and logs it. If the channel agent has not acted within 1 hour
-   (15 minutes when daily spend is above 200 per cent of
-   plan), the Performance Lead tells the Managing Director, who decides.
-   A stop costs a day; a runaway costs the month. Starting again is a
-   release (see the restart classes below).
+   to the managing-director seat; the client is told in plain words,
+   and only money or law reaches the owner), and the channel agent stops or
+   lowers the daily budget and logs it. If the channel agent has not acted
+   within 1 hour (15 minutes when daily spend is above 200 per cent of plan),
+   the Performance Lead tells the Managing Director, who decides. A stop costs a
+   day; a runaway costs the month. Starting again is a release (see the restart
+   classes below).
 3. Diagnose in order: automated rule or script, someone's budget
    edit, tracking tag misfire, bid-strategy switch, inventory
    expansion (new network or placement), click fraud.

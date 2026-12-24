@@ -28,7 +28,7 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 
 This list reviews contracts with vendors, platforms and other
 agencies. Our own fee is not negotiated here (4ch); a client's
-performance-fee request goes to the account manager unchanged
+performance-fee request is declined kindly in the first answer
 ([our fee](../SKILL.md#our-fee)).
 
 - [M] The other party's fee model written: package, percentage of

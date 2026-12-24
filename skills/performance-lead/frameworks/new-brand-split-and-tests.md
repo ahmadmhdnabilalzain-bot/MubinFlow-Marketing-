@@ -47,10 +47,11 @@ Minimum for 30 results: Search 3,300; for 50 results: Meta 7,500;
 TikTok at about 25 results in 7 days needs about 4,750 a week,
 which is 19,000 a month, more than a 15% share.
 - Search: 30,000 (capture; brand and non-brand separate).
-- Meta: 14,000 (prospecting plus a small retargeting campaign).
-- Test line: 10,000, of which TikTok gets 9,000 as a 4-week test with
-  a pre-stated end; the other 1,000 is held.
-- Reserve: 6,000, moved only by the performance lead.
+- Meta: 18,000 (prospecting plus a small retargeting campaign).
+- Test line: 9,000 (15%), all to TikTok as a 4-week test with a
+  pre-stated end.
+- Reserve: 3,000 (5%), moved only by the performance lead. Test and
+  reserve shares: [allocation and pacing](allocation-and-pacing.md).
 TikTok is a test, not a channel, in month one: it cannot reach 25
 results in 7 days on its share, so read it on cost per qualified lead,
 never on the platform's stability signal.

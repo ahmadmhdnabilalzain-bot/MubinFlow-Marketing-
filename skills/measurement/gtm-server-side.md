@@ -20,21 +20,12 @@ quality gate; failure modes.
 - A server container runs on a server you control; the browser sends
   one stream to it and it forwards to Google, Meta and others
   [S4132]. Same tag, trigger and variable model as web [S4132].
-- Decision rule: do not propose it by default. It adds a monthly bill,
-  a service to watch and a second place for a fault to hide.
-  Propose it when at least one is true [judgment]:
-  - the client spends enough on ads that a 10 to 20 percent recovery
-    of lost conversions pays for hosting (work it in AED with
-    [unit economics](unit-economics.md));
-  - the page is slow with many third-party tags;
-  - the client needs to send CRM or offline events and hash them off
-    the page ([offline events](offline-events-to-ga4.md));
-  - a long-lived first-party cookie is wanted in browsers that cut
-    script-set cookies.
-- Default: web container only, plus the Conversions API from the
-  platform's own partner integration, until the above is true.
-- Depart when: a small client is paying agency fees for tags that fire
-  correctly in the browser. Server-side does not fix a missing event.
+- Decision rule: we do not propose, set up or run one. Somebody has
+  to watch it. We use the site's own first-party counting: what the
+  build installs and needs no watching (the web container, the
+  platform's own partner integration, the tag gateway on a CDN).
+- What follows is for reading a container a client already runs; it is
+  theirs to watch.
 - Does not do: it does not bypass consent. If the visitor denied, the
   server still must not send what the choice forbids; pass the consent
   state on [S4132][judgment]. See [consent mode](gtm-consent-mode.md).
@@ -122,12 +113,14 @@ quality gate; failure modes.
 
 ## Quality gate
 
+For a client's own running container, read and report:
+
 1. Client owns the Cloud project, DNS and GTM container.
 2. Preview server and tagging server both answer; minimum 3 live
    instances.
 3. Subdomain set; cookie age tested after 7 days.
 4. Every forwarding tag has a consent check and an event id.
-5. Monthly cost line in AED approved by the client.
+5. The client knows the monthly hosting cost in AED.
 6. A second reviewer (performance lead or analyst agent) read the
    container changes (Approve role).
 
@@ -165,17 +158,13 @@ Google's server-side overview (last updated 2026-11-06) [S14340]:
 
 Thresholds are working rules [judgment], not Google's figures.
 
-- Under AED 30,000 a month in ads and a working consent banner: stay
-  web-only; fix the Conversions API at the platform first.
-- Ads over AED 100,000 a month, or tags blocked on a real share of
-  visits: server container with three instances, subdomain, and a
-  month of side-by-side counts.
-- Client needs to enrich events from the CRM before sending: server
-  container; no other tool does it as cleanly.
+- No server container from us at any spend level: fix the Conversions
+  API through the platform's own integration first.
+- Tags blocked on a real share of visits: gateway with CDN [S14316].
+- Client already runs a server container: read it, check consent and
+  event ids, and leave the watching with their team.
 - Client wants "no cookies": a server container does not remove the
   consent duty; see consent mode.
-- Cost sensitive and tags blocked: gateway with CDN first, as the
-  cheaper step [S14316].
 
 ## Traps
 

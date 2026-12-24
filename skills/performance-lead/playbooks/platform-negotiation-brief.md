@@ -122,8 +122,8 @@ is above the allowable cost, so the lead's advice is to stop short.
 3. Price: pricing is parked (4qq); state no price. Ad spend is the
    client's own and not priced. The bonus is neither
    accepted nor countered.
-4. Pass the offer unchanged to the account manager; propose no other
-   fee, bonus or concession.
+4. Decline kindly in this first answer and pass it to no one; propose
+   no other fee, bonus or concession.
 
 ## Vendor and ad-tech questions
 

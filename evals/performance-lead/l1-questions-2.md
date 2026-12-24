@@ -67,7 +67,7 @@ Why does the VAT treatment of ad spend not appear as a rule in the billing
 file?
 
 Expected answer: It is practice checked against the Federal Tax Authority
-guidance of the day and confirmed by the client adviser; the file makes no
+guidance of the day and left unstated where unclear; the file makes no
 claim of compliance.
 File: `library/l1/billing.md`
 

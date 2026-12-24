@@ -535,3 +535,21 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/small-sample-decisions.md` line 77: said "Worked wording
   (Rimal Roastery, fictional)."; now "Worked wording (Rimal Roastery,
   fictional; its own send, we only advise)."; 4uf we send no campaign.
+- `skills/measurement/tracking-stack.md` line 40: said "5. **Server-side
+  layer** (optional, recommended for paid-heavy clients): a tagging server and
+  the platforms' conversion APIs."; now "5. **Server-side layer** (optional):
+  the platforms' conversion APIs through their own integrations; no tagging
+  server from us."; lead's ruling (a): no tagging server that somebody must
+  watch.
+- `skills/measurement/tracking-stack.md` line 151: said "- Costs: hosting is
+  paid by the client; a low-traffic site pays little but needs monitoring. Use
+  it when paid media is a large part of revenue, when browser protections cut
+  attribution (see [consent and privacy](consent-and-privacy.md)), or when the
+  client needs control over what is sent to vendors. It is not a way to collect
+  data a visitor declined."; now "- We set none up: somebody must watch it, and
+  hosting is a bill the client pays. Use the first-party counting the build
+  installs. A server is never a way to collect data a visitor declined.";
+  lead's ruling (a): no tagging server that somebody must watch.
+- `skills/measurement/tracking-stack.md` line 221: said "ad pixels, server-side
+  where justified,"; now "ad pixels, conversion APIs where justified,"; lead's
+  ruling (a): no tagging server that somebody must watch.

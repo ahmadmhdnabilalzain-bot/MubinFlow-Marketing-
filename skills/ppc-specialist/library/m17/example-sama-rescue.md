@@ -33,7 +33,7 @@ Negatives added from 90 days of terms. Budget unchanged for 14 days.
 
 Cost per booked visit AED 310, down from AED 423 (AED 30,000 over 71
 visits); still above the AED 220 ceiling. Decision: repair, with a
-60-day plan; the clinic's adviser reviews patient-data consent text.
+60-day plan; patient-data consent text stays at the stricter setting.
 
 ## Choosing, here
 

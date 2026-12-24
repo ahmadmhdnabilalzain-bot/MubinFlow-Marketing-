@@ -16,7 +16,7 @@ sends any contact itself; we deliver the list and read the result.
    refunds, currency; log counts.
 2. Consent filter: include only customers whose consent covers the
    use ([consent and privacy](../../frameworks/consent-and-privacy.md));
-   the client's adviser confirms the lawful basis.
+   where the basis is not clear, leave those customers out.
 3. RFM groups with sizes and revenue share
    ([segmentation](segmentation-rfm.md)).
 4. Decide if a model is warranted: an action for the top decile, enough

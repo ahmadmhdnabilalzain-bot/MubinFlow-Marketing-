@@ -4,7 +4,7 @@ Use before a dashboard, export or warehouse table holds anything about
 a person. The working rules for reports are in
 [personal data in reports](../../frameworks/personal-data-reports.md);
 this file adds the choices for data sets and tools. The law itself is in
-the `compliance` pack; the client's adviser confirms what applies.
+the `compliance` pack; where it is not clear, leave the data out and go on.
 
 Decision rule: report counts and rates; keep identifiers in the
 client's own system; where a person-level table is needed, drop direct

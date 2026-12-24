@@ -28,7 +28,7 @@ first visit worth about AED 400; most come from search and Instagram.
   cookieless pings in writing (until then, basic).
 - Google signals off: the notice does not name it; health pages make
   demographics unwise [judgment].
-- No server container: ad spend too small to pay for hosting (decision rule).
+- No server container: we set up none (decision rule).
 - Parameters never carry symptoms, treatment names tied to a person, or any
   health detail; send `service_category` only (compliance pack for the rule).
 

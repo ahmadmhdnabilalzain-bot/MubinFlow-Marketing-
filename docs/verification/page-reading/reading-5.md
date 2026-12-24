@@ -22,6 +22,11 @@ Pages read: 469 of 469.
   meaning."; now "The whole report is in the language the client chose (5bf);
   an Arabic summary matches the meaning of the figures."; 5bf the client
   chooses the language.
+- Page line 33: said "- [ ] Every next step and learning has one owner (a role)
+  and a due date; a step with no owner is struck out."; now "- [ ] Every next
+  step and learning names us or the client and a due date; one with neither is
+  struck out. - [ ] The client part has no seat name, hand-off or open item of
+  ours."; lead's ruling (b): client sees no seat names, hand-off or open items.
 
 ### skills/marketing-analyst/examples/arabic-summary-wajeeh.md
 
@@ -37,6 +42,27 @@ Pages read: 469 of 469.
 - Page line 102: said
   "`account-manager`; AED 0;"; now "`account-manager`; no added spend;"; 5ca no
   price stated and no zero.
+- Page: said "version, status and sign-off at the top of the page"; now "moved
+  to an internal part"; lead's ruling (b): client sees no seat names, hand-off
+  or open items.
+- Page line 59: said "`ppc-specialist` tightens keywords and adds negatives
+  by"; now "we tighten keywords and add negatives by"; lead's ruling (b):
+  client sees no seat names, hand-off or open items.
+- Page line 66: said "`marketing-analyst` keeps event-aligned comparisons in
+  every report,"; now "we keep event-aligned comparisons in every report,";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 15: said "AED 1,500 a month from Al Ain ads to reviews;
+  `ppc-specialist`;"; now "AED 1,500 a month from Al Ain ads to reviews; us;";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 94: said "Add a response-time tile for emergency calls;
+  `marketing-analyst`;"; now "Add a response-time tile for emergency calls;
+  us;"; lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 96: said "Agree the April to September capacity plan;
+  `account-manager`;"; now "Agree the April to September capacity plan; us;";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 109: said "the alert goes to `performance-lead` the same day."; now
+  "we act the same day."; lead's ruling (b): client sees no seat names,
+  hand-off or open items.
 
 ### skills/marketing-analyst/examples/effectiveness-case-daleel.md
 
@@ -68,11 +94,50 @@ Pages read: 469 of 469.
   "GA4: property id Not known: same date;"; now "GA4: property id: read from
   the connection;"; 4bp read from the connection.
 
+### skills/marketing-analyst/examples/report-bridge-dibba.md
+
+- Page line 30: said "## The four next steps, each with a role and a date"; now
+  "## Client part: the four next steps, each with who and a date"; lead's
+  ruling (b): client sees no seat names, hand-off or open items.
+- Page line 31: said "| Next step | Role | Date |"; now "| Next step | Who |
+  Date |"; lead's ruling (b): client sees no seat names, hand-off or open
+  items.
+- Page line 33: said "| Account Manager | 2026-12-15 |"; now "| Us | 2026-12-15
+  |"; lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 34: said "| Marketing Analyst | 2026-12-17 |"; now "| Us |
+  2026-12-17 |"; lead's ruling (b): client sees no seat names, hand-off or open
+  items.
+- Page line 35: said "| Managing Director | 2026-12-18 |"; now "| Us |
+  2026-12-18 |"; lead's ruling (b): client sees no seat names, hand-off or open
+  items.
+- Page line 36: said "| Client | 2026-12-22 |"; now "| You | 2026-12-22 |";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- Page line 38: said "struck out: no role and no date."; now "struck out:
+  nobody named and no date. Internal part, never shown: Account Manager
+  (refunds), Marketing Analyst (tile), Managing Director (review)."; lead's
+  ruling (b): client sees no seat names, hand-off or open items.
+
 ### skills/marketing-analyst/examples/wrong-sign-zaytoun.md
 
 - Page line 42: said
   "owner Performance Lead, start date"; now "run by us, start date"; 4bn client
   never sees seat names or how work is made.
+
+### skills/marketing-analyst/frameworks/consent-and-privacy.md
+
+- Page line 88: said "Check with the client's adviser what that means for their
+  consent text before choosing advanced mode."; now "Where their consent text
+  does not clearly cover that, keep basic mode and go on."; lead's ruling (g):
+  hold the claim, take the safe wording, wait for nobody.
+- Page line 99: said "The analyst reports the measurement effect and who
+  decides; the client's adviser confirms what the law asks of them."; now "The
+  analyst reports the measurement effect; where the law is not clear, keep the
+  stricter setting and go on."; lead's ruling (g): hold the claim, take the
+  safe wording, wait for nobody.
+- Page line 66: said "Ask the client's counsel what consent text applies; the
+  analyst does not decide."; now "Where the consent text is not clear, keep the
+  stricter setting and go on."; lead's ruling (g): hold the claim, take the
+  safe wording, wait for nobody.
 
 ### skills/marketing-analyst/frameworks/creative-test-reading.md
 
@@ -102,12 +167,59 @@ Pages read: 469 of 469.
   "formulas and the client's account holder pastes the data."; now "formulas
   and works from the screenshots."; 5by screenshots, the agent never logs in.
 
+### skills/marketing-analyst/frameworks/personal-data-reports.md
+
+- Page line 79: said "The analyst reports; the client's adviser confirms what
+  applies to them."; now "The analyst reports; where the law is not clear,
+  leave the data out and go on."; lead's ruling (g): hold the claim, take the
+  safe wording, wait for nobody.
+
+### skills/marketing-analyst/frameworks/sql-and-bigquery.md
+
+- Page line 10: said "The holder of the client's BigQuery access (the
+  client's), or a connector the Account Manager has set up, runs it and pastes
+  back the result (CSV or table) with the row count and the bytes billed."; now
+  "A connector set up by Connect runs it; with none, ask the client for an
+  exported file or a screenshot, never to run code. Read the result (CSV or
+  table) with its row count and, where shown, the bytes billed."; lead's ruling
+  (h): ask for a screenshot or export, never to run code.
+- Page line 21: said "Ask the runner for a dry run, which shows bytes"; now "Do
+  a dry run first, which shows bytes"; lead's ruling (h): client gives an
+  export or screenshot, never runs code.
+- Page line 86: said "## Checks to ask the runner for"; now "## Checks to run
+  with the query"; lead's ruling (h): client gives an export or screenshot,
+  never runs code.
+- Page line 127: said "(the runner pastes both)"; now "(both are read from the
+  result)"; lead's ruling (h): client gives an export or screenshot, never runs
+  code.
+- Page line 135: said "the runner pastes bytes billed and the plan, and you
+  judge."; now "read bytes billed and the plan in the result, and judge.";
+  lead's ruling (h): client gives an export or screenshot, never runs code.
+- Page line 107: said "written query plus the client's access holder or a
+  connector to run it."; now "written query plus a connector to run it, else
+  the client's export."; lead's ruling (h): client gives an export or
+  screenshot, never runs code.
+- Page line 52: said "ask for a dry run first."; now "do a dry run first.";
+  lead's ruling (h): client gives an export or screenshot, never runs code.
+
+### skills/marketing-analyst/library/g7/playbook-customer-analytics.md
+
+- Page line 19: said "the client's adviser confirms the lawful basis."; now
+  "where the basis is not clear, leave those customers out."; lead's ruling
+  (g): hold the claim, take the safe wording, wait for nobody.
+
 ### skills/marketing-analyst/library/l7/gtm-reference.md
 
 - Page line 46: said "data control; needs hosting cost and the owner's
   approval; see `measurement` pack."; now "data control; advice only, as the
   client hosts and pays it; we host nothing; see `measurement` pack."; we never
   host or keep watch on a client site.
+- Page line 45: said "- Server container: fits server-side tracking, longer
+  cookie life and data control; advice only, as the client hosts and pays it;
+  we host nothing; see `measurement` pack."; now "- Server container: not
+  proposed or set up by us, because somebody must watch it; we host nothing;
+  see `measurement` pack."; lead's ruling (a): no tagging server that somebody
+  must watch.
 
 ### skills/marketing-analyst/library/l7/playbook-ecommerce-report.md
 
@@ -115,6 +227,10 @@ Pages read: 469 of 469.
   ([Arabic](../g7/arabic-reporting.md))."; now "7. Write it in the language the
   client chose for the order ([Arabic](../g7/arabic-reporting.md))."; 5bf the
   client chooses the language.
+- Page line 40: said "the client's adviser confirms registration and
+  treatment."; now "where registration or treatment is not clear, state neither
+  and go on."; lead's ruling (g): hold the claim, take the safe wording, wait
+  for nobody.
 
 ### skills/marketing-analyst/library/l7/playbook-warehouse-build.md
 
@@ -123,6 +239,12 @@ Pages read: 469 of 469.
   the Connect button, a BigQuery project the client owns and their own engineer
   links, the questions to answer,"; 4gm Connect only, no invite, role or
   settings asked of the client.
+
+### skills/marketing-analyst/library/l7/report-data-protection.md
+
+- Page line 7: said "the client's adviser confirms what applies."; now "where
+  it is not clear, leave the data out and go on."; lead's ruling (g): hold the
+  claim, take the safe wording, wait for nobody.
 
 ### skills/marketing-analyst/playbooks/anomaly-alerts.md
 
@@ -161,6 +283,15 @@ Pages read: 469 of 469.
   English team."; now "- Arabic and English twin summary: fits a client who
   chose both for the order; one language with a glossary fits a client who
   chose one."; 5bf the client chooses the language.
+- Page line 49: said "Every next step on the page has a role and a date; a step
+  missing either is struck out before hand-off."; now "Every next step on the
+  page names us or the client and a date; a step missing either is struck out
+  before hand-off."; lead's ruling (b): client sees no seat names, hand-off or
+  open items.
+- Page line 59: said "Stop: the Analyst never sends the report to the client.";
+  now "Stop: the Analyst never sends the report to the client; only its client
+  part is released."; lead's ruling (b): client sees no seat names, hand-off or
+  open items.
 
 ### skills/marketing-analyst/templates/client-report.md
 
@@ -174,6 +305,9 @@ Pages read: 469 of 469.
 - Page line 82: said "Arabic executive summary (when the client reads
   Arabic):"; now "Arabic executive summary (when the client chose Arabic):";
   5bf the client chooses the language.
+- Page line 1: said "header, owners as roles, open items and hand-off in one
+  page"; now "a client part and an internal part apart"; lead's ruling (b):
+  client sees no seat names, hand-off or open items.
 
 ### skills/marketing-analyst/uae.md
 
@@ -182,6 +316,13 @@ Pages read: 469 of 469.
   suited to the Gulf;"; now "- Report language: what the client chose for the
   order, none assumed. Arabic is natural Modern Standard Arabic suited to the
   Gulf;"; 5bf the client chooses the language.
+
+### skills/measurement/clean-rooms-and-tag-gateway.md
+
+- Page line 52: said "Rules that bite [S143]:"; now "We set up route 1 only.
+  Routes 2 and 3 need a tagging server that somebody must watch: read them only
+  where a client already runs one. Rules that bite [S143]:"; lead's ruling (a):
+  no tagging server that somebody must watch.
 
 ### skills/measurement/ga4-bigquery-and-api.md
 
@@ -211,6 +352,18 @@ Pages read: 469 of 469.
   [judgment]."; now "their own engineer sets both up; we ask for no role
   [judgment]."; 4gm Connect only, no invite, role or settings asked of the
   client.
+- Page line 23: said "propose it when spend, speed, CRM events or cookies call
+  for it"; now "we do not propose, set up or run one; read it only if theirs";
+  lead's ruling (a): no tagging server that somebody must watch.
+- Page line 4: said "server container above AED 100,000 a month or for CRM
+  events"; now "no server container from us at any spend level"; lead's ruling
+  (a): no tagging server that somebody must watch.
+- Page line 114: said "## Quality gate 1. Client owns"; now "## Quality gate
+  For a client's own running container, read and report: 1. Client owns";
+  lead's ruling (a): no tagging server that somebody must watch.
+- Page line 123: said "5. Monthly cost line in AED approved by the client.";
+  now "5. The client knows the monthly hosting cost in AED."; lead's ruling
+  (a): no tagging server that somebody must watch.
 
 ### skills/measurement/gtm-web-container.md
 
@@ -227,6 +380,30 @@ Pages read: 469 of 469.
 - Page line 46: said "click, say so, reconcile weekly by hand."; now "click,
   say so, the agent reconciles it weekly."; no person of ours in the loop.
 
+### skills/measurement/library/examples/tracking-build-clinic.md
+
+- Page line 31: said "- No server container: ad spend too small to pay for
+  hosting (decision rule)."; now "- No server container: we set up none
+  (decision rule)."; lead's ruling (a): no tagging server that somebody must
+  watch.
+
+### skills/measurement/library/examples/tracking-build-home-services.md
+
+- Page line 26: said "- Server container proposed and declined: spend too
+  low."; now "- No server container: we set up none, as somebody must watch
+  it."; lead's ruling (a): no tagging server that somebody must watch.
+- Page line 50: said "- Spend too low for a server container: decline in
+  writing and revisit at the threshold."; now "- A server container asked for:
+  decline in writing and use the first-party counting the build installs.";
+  lead's ruling (a): no tagging server that somebody must watch.
+
+### skills/measurement/library/examples/tracking-build-shop.md
+
+- Page line 32: said "- No server container yet; revisit when the monthly spend
+  passes the point where 10 percent recovery pays hosting."; now "- No server
+  container: we set up none, as somebody must watch it."; lead's ruling (a): no
+  tagging server that somebody must watch.
+
 ### skills/measurement/offline-events-to-ga4.md
 
 - Page line 37: said "the CSV when a person uploads weekly."; now "the CSV when
@@ -235,6 +412,11 @@ Pages read: 469 of 469.
 - Page line 123: said "- Weekly sales review by a human: CSV Data Import;"; now
   "- Weekly sales export from the client: CSV Data Import;"; no person of ours
   in the loop.
+- Page line 148: said "Guidance for marketers, not legal advice; confirm with
+  counsel before sending personal data."; now "Guidance for marketers, not
+  legal advice; where it is not clear that personal data may be sent, hold it,
+  send without it and go on."; lead's ruling (g): hold the claim, take the safe
+  wording, wait for nobody.
 
 ### skills/measurement/playbooks/gtm-ga4-build.md
 
@@ -261,6 +443,17 @@ Pages read: 469 of 469.
   now "- One person runs the account: a written second-read step still applies;
   do not pretend an Approve step exists in the tool."; 4gm: access by Connect
   only; the client adds no user.
+- Page line 58: said "9. **Server side only if the decision rule says so**
+  ([server side](../gtm-server-side.md)). Done when the quality gate there
+  passes, or the plan states "not needed" with the reason."; now "9. **No
+  tagging server** ([server side](../gtm-server-side.md)): somebody would have
+  to watch it. Done when the plan states the first-party counting the build
+  installs."; lead's ruling (a): no tagging server that somebody must watch.
+- Page line 89: said "change log start, review sign-off, hosting cost in AED if
+  a server container exists."; now "change log start, review sign-off."; lead's
+  ruling (a): no tagging server that somebody must watch.
+- Page line 10: said "for the data layer and server work."; now "for the data
+  layer."; lead's ruling (a): no tagging server that somebody must watch.
 
 ### skills/measurement/reading-test-data.md
 
@@ -275,6 +468,25 @@ Pages read: 469 of 469.
   switches it on where we made the site; otherwise advise the client's web
   person [S14300]."; 4gm Connect only, no invite, role or settings asked of the
   client.
+- Page line 72: said "- **Check it**: run `clarity('metadata', ...)` in the
+  console; before a choice the status shows analytics and ad storage as DENIED,
+  after acceptance GRANTED. Then clear cookies, decline, confirm `/collect`
+  calls still fire and that no `_clck` or `_clsk` cookie appears [S14300].";
+  now "- **Check it** on a site we build: `clarity('metadata', ...)` shows
+  analytics and ad storage as DENIED before a choice and GRANTED after
+  acceptance; after a decline `/collect` calls still fire and no `_clck` or
+  `_clsk` cookie appears [S14300]. On a client's own site, ask for a screenshot
+  of the Clarity settings, never to run code."; lead's ruling (h): ask for a
+  screenshot or export, never to run code.
+
+### skills/measurement/server-side-and-dedup.md
+
+- Page line 130: said "- **From a tagging server**: one browser event feeds
+  several vendors through a server container on a first-party domain
+  [S80][S81]."; now "- **From a tagging server**: one browser event feeds
+  several vendors through a server container on a first-party domain
+  [S80][S81]. We set none up, as somebody must watch it."; lead's ruling (a):
+  no tagging server that somebody must watch.
 
 ### skills/measurement/small-sample-decisions.md
 
@@ -287,6 +499,23 @@ Pages read: 469 of 469.
 - Page line 58: said "two named people
   publish"; now "client's named owner and our connected account"; 4gm Connect
   only, no invite or settings asked of the client.
+- Page line 40: said "5. **Server-side layer** (optional, recommended for
+  paid-heavy clients): a tagging server and the platforms' conversion APIs.";
+  now "5. **Server-side layer** (optional): the platforms' conversion APIs
+  through their own integrations; no tagging server from us."; lead's ruling
+  (a): no tagging server that somebody must watch.
+- Page line 151: said "- Costs: hosting is paid by the client; a low-traffic
+  site pays little but needs monitoring. Use it when paid media is a large part
+  of revenue, when browser protections cut attribution (see [consent and
+  privacy](consent-and-privacy.md)), or when the client needs control over what
+  is sent to vendors. It is not a way to collect data a visitor declined."; now
+  "- We set none up: somebody must watch it, and hosting is a bill the client
+  pays. Use the first-party counting the build installs. A server is never a
+  way to collect data a visitor declined."; lead's ruling (a): no tagging
+  server that somebody must watch.
+- Page line 221: said "ad pixels, server-side where justified,"; now "ad
+  pixels, conversion APIs where justified,"; lead's ruling (a): no tagging
+  server that somebody must watch.
 
 ### skills/measurement/utm-case-normalisation.md
 
@@ -359,6 +588,20 @@ Pages read: 469 of 469.
   meetings](playbooks/platform-negotiation-brief.md): to brief;"; now "[vendor
   questions](playbooks/platform-negotiation-brief.md): to brief;"; nobody of
   ours meets a vendor.
+- Page line 88: said "conflict in writing first, never propose or counter a
+  fee, and pass the request to the Account Manager."; now "conflict in writing
+  first, never propose or counter a fee, and decline kindly in the first
+  answer; pass it to no one."; lead's ruling (e): results bonus declined kindly
+  at once, passed to no one.
+- Page line 75: said "send one urgent `stop-rule` `escalate` to the owner;
+  nothing else is owed. Unacted in 1 hour: tell the Managing Director"; now
+  "send one urgent `stop-rule` `escalate` to the Managing Director; tell the
+  client in plain words. Only money or law reaches the owner. Unacted in 1
+  hour: tell the Managing Director again"; lead's ruling (f): stop-loss goes to
+  the managing-director seat.
+- Page line 76: said "tell the client in plain words."; now "the Account
+  Manager tells the client in plain words."; lead's ruling (f): stop-loss to
+  managing-director seat; client told plainly.
 
 ### skills/performance-lead/checklists/agency-vendor-contract.md
 
@@ -370,6 +613,10 @@ Pages read: 469 of 469.
 - Page line 22: said
   "languages (Arabic and English),"; now "languages (as the client chose
   them),"; 5bf the client chooses the language.
+- Page line 30: said "a client's performance-fee request goes to the account
+  manager unchanged"; now "a client's performance-fee request is declined
+  kindly in the first answer"; lead's ruling (e): results bonus declined kindly
+  at once, passed to no one.
 
 ### skills/performance-lead/checklists/launch-readiness.md
 
@@ -408,6 +655,18 @@ Pages read: 469 of 469.
   Shopping, within its ceiling, if its marginal ROAS is above 2.58;"; daily
   move must fit the stated ceiling.
 
+### skills/performance-lead/frameworks/new-brand-split-and-tests.md
+
+- Page line 50: said "- Meta: 14,000 (prospecting plus a small retargeting
+  campaign). - Test line: 10,000, of which TikTok gets 9,000 as a 4-week test
+  with a pre-stated end; the other 1,000 is held. - Reserve: 6,000, moved only
+  by the performance lead."; now "- Meta: 18,000 (prospecting plus a small
+  retargeting campaign). - Test line: 9,000 (15%), all to TikTok as a 4-week
+  test with a pre-stated end. - Reserve: 3,000 (5%), moved only by the
+  performance lead. Test and reserve shares: [allocation and
+  pacing](allocation-and-pacing.md)."; lead's ruling (c):
+  allocation-and-pacing.md holds the one split.
+
 ### skills/performance-lead/frameworks/our-fee.md
 
 - Page line 3: said "No price is
@@ -415,6 +674,12 @@ Pages read: 469 of 469.
   amount > is set later by the owner."; now "No price is quoted > to a client
   while none is set (5ca): say it is shown before they pay."; 5ca no price
   stated and no zero.
+- Page line 18: said "3. Say the price is the owner's and pass the request to
+  the Account Manager unchanged. A threat to leave goes to the senior agent of
+  that service (4rd)."; now "3. Decline kindly in the first answer: we take no
+  bonus, performance fee or other price, and nobody passes the request on. A
+  threat to leave goes to the senior agent of that service (4rd)."; lead's
+  ruling (e): results bonus declined kindly at once, passed to no one.
 
 ### skills/performance-lead/frameworks/risk-controls.md
 
@@ -432,12 +697,24 @@ Pages read: 469 of 469.
 - Page line 28: said "cap at
   the plan plus a margin"; now "the plan itself, no margin"; the API and
   spend-cap file and pre-launch.
+- Page line 63: said "then one urgent `stop-rule` escalation to the owner),";
+  now "then one urgent `stop-rule` escalation to the managing-director seat;
+  the client is told in plain words, and only money or law reaches the
+  owner),"; lead's ruling (f): stop-loss goes to the managing-director seat.
 
 ### skills/performance-lead/library/g1/alert-rules.md
 
 - Page line 74: said "(one
   working hour for a stop)"; now "(one hour for a stop)"; agents work at any
   hour.
+
+### skills/performance-lead/library/g1/attribution-windows-consent.md
+
+- Page line 120: said "Guidance for marketers, not legal advice; confirm with
+  the regulator or counsel before acting."; now "Guidance for marketers, not
+  legal advice; where the law is not clear, hold that one claim, take the safe
+  wording and go on."; lead's ruling (g): hold the claim, take the safe
+  wording, wait for nobody.
 
 ### skills/performance-lead/library/g1/bigquery-ad-data.md
 
@@ -466,6 +743,29 @@ Pages read: 469 of 469.
   191: said "A person owns it, named in the plan."; now "The plan names who
   sends the export (the client's) and who uploads (the agent)."; 4er/4gi no
   person of ours in the loop.
+- Page line 137: said "- Starting point: partner connector or Tag Manager
+  server container for the server leg; direct API only with a developer. -
+  Choosing: partner connector fits shops on supported platforms and no
+  developer; Tag Manager server-side fits a client with a server budget (about
+  AED 100 to 400 a month hosting [judgment]); direct integration fits a client
+  with its own backend and a need for CRM stages."; now "- Starting point:
+  partner connector for the server leg; no tagging server, which somebody would
+  have to watch. - Choosing: partner connector fits shops on supported
+  platforms and no developer; direct integration fits a client with its own
+  backend, a developer and a need for CRM stages."; lead's ruling (a): no
+  tagging server that somebody must watch.
+- Page line 208: said "Guidance for marketers, not legal advice; confirm with
+  the regulator or counsel before acting."; now "Guidance for marketers, not
+  legal advice; where the law is not clear, hold that one claim, take the safe
+  wording and go on."; lead's ruling (g): hold the claim, take the safe
+  wording, wait for nobody.
+
+### skills/performance-lead/library/g1/example-marsa-conversion-plan.md
+
+- Page line 51: said "Why not a server container: 25 leads a month do not cover
+  its cost."; now "Why not a server container: somebody would have to watch it,
+  and we set up none."; lead's ruling (a): no tagging server that somebody must
+  watch.
 
 ### skills/performance-lead/library/g1/example-rawda-alerts.md
 
@@ -502,6 +802,9 @@ Pages read: 469 of 469.
   on every person [judgment]."; now "2. Advise two admins on the client side
   and two-step sign-in for every person; never a condition of the work
   [judgment]."; 4gm advise, never a condition.
+- Page line 58: said "the client's adviser confirms (see"; now "where it is not
+  clear, state no treatment and go on (see"; lead's ruling (g): hold the claim,
+  take the safe wording, wait for nobody.
 
 ### skills/performance-lead/library/l1/example-bayt-recovery.md
 
@@ -564,6 +867,14 @@ Pages read: 469 of 469.
   before Eid when the client's people are not there to answer leads."; 4er/4gi
   no person of ours in the loop.
 
+### skills/performance-lead/playbooks/peak-day-command.md
+
+- Page line 71: said "`stop-rule` escalation to the owner), with the Managing
+  Director told if it has not acted in 1 hour"; now "`stop-rule` escalation to
+  the Managing Director; the client is told in plain words, and only money or
+  law reaches the owner), again if it has not acted in 1 hour"; lead's ruling
+  (f): stop-loss goes to the managing-director seat.
+
 ### skills/performance-lead/playbooks/plan-signoff.md
 
 - Page line 12: said "with the
@@ -580,6 +891,14 @@ Pages read: 469 of 469.
   Reviewer agent holds the fixtures."; 4bn client never sees seat names or how
   work is made.
 
+### skills/performance-lead/playbooks/platform-negotiation-brief.md
+
+- Page line 125: said "4. Pass the offer unchanged to the account manager;
+  propose no other fee, bonus or concession."; now "4. Decline kindly in this
+  first answer and pass it to no one; propose no other fee, bonus or
+  concession."; lead's ruling (e): results bonus declined kindly at once,
+  passed to no one.
+
 ### skills/performance-lead/playbooks/strategy-review.md
 
 - Page line 64: said "CRM
@@ -594,6 +913,24 @@ Pages read: 469 of 469.
 - Page line 153: said "say who is looking and
   when the answer comes."; now "say that we are looking and when the answer
   comes."; 4er/4gi no person of ours in the loop.
+- Page line 102: said "messaging alert to the owner for a stop-loss hit"; now
+  "alert to the managing-director seat for a stop-loss hit, and a plain note to
+  the client"; lead's ruling (f): stop-loss goes to the managing-director seat.
+- Page line 103: said "and a plain note to the client"; now "and the Account
+  Manager tells the client in plain words"; lead's ruling (f): stop-loss to
+  managing-director seat; client told plainly.
+- Page line 68: said "the client's user or the analyst runs it and pastes.";
+  now "a connector runs it, or the client sends an exported file; the client
+  never runs code."; lead's ruling (h): client gives an export or screenshot,
+  never runs code.
+
+### skills/performance-lead/worked/dental-clinic-fee-case.md
+
+- Page line 30: said "3. The price is the owner's. We do not counter a bonus or
+  a fee cut; the request goes to the Account Manager unchanged."; now "3.
+  Decline kindly now: we take no bonus and make no fee cut, and the request
+  goes to no one else. We do not counter it."; lead's ruling (e): results bonus
+  declined kindly at once, passed to no one.
 
 ### skills/ppc-specialist/checklists/pre-launch.md
 
@@ -674,6 +1011,15 @@ Pages read: 469 of 469.
   these cases [judgment]:"; 5bf and 4zm no model-made language, picture or
   sound.
 
+### skills/ppc-specialist/frameworks/trademark-policy.md
+
+- Page line 56: said "legal, not a policy block. Ask the client's counsel first
+  when the rival is known to enforce, because policy is not the law
+  [judgment]."; now "legal, not a policy block. When the rival is known to
+  enforce, bid on category terms instead and go on: policy is not the law
+  [judgment]."; lead's ruling (g): hold the claim, take the safe wording, wait
+  for nobody.
+
 ### skills/ppc-specialist/frameworks/whatsapp-message-costs.md
 
 - Page line 27: said
@@ -730,6 +1076,23 @@ Pages read: 469 of 469.
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
 
+### skills/ppc-specialist/library/l2/meta-capi-quality.md
+
+- Page line 88: said "- Direct server (GTM server container or own code): fits
+  custom shops and CRMs; needs the client's developer and hosting [judgment].";
+  now "- Direct server (the client's own code): fits custom shops and CRMs
+  whose developer runs it; we set up no tagging server [judgment]."; lead's
+  ruling (a): no tagging server that somebody must watch.
+- Page line 77: said "the adviser confirms and the pack claims no"; now "where
+  that is not clear, hold the field and go on; the pack claims no"; lead's
+  ruling (g): hold the claim, take the safe wording, wait for nobody.
+
+### skills/ppc-specialist/library/l2/signal-quality-sprint.md
+
+- Page line 40: said "data sent; the client's adviser confirms."; now "data
+  sent; a field not clearly covered is held back."; lead's ruling (g): hold the
+  claim, take the safe wording, wait for nobody.
+
 ### skills/ppc-specialist/library/l2/tiktok-ads-reference.md
 
 - Page line 73: said "sound-on creative with Arabic voice suits most local
@@ -747,6 +1110,10 @@ Pages read: 469 of 469.
 - Page line 12: said "Second admin added by the clinic manager [S11600]."; now
   "A second admin advised to the clinic; nothing waited on it [S11600]."; 4gm
   Connect only, no invite, role or settings asked of the client.
+- Page line 36: said "60-day plan; the clinic's adviser reviews patient-data
+  consent text."; now "60-day plan; patient-data consent text stays at the
+  stricter setting."; lead's ruling (g): hold the claim, take the safe wording,
+  wait for nobody.
 
 ### skills/ppc-specialist/library/m17/rescue-an-account.md
 
@@ -786,6 +1153,10 @@ Pages read: 469 of 469.
 - Page line 94: said "a second admin never added;"; now "an owner never
   confirmed;"; 4gm Connect only, no invite, role or settings asked of the
   client.
+- Page line 75: said "- The client's adviser confirms any billing or consent
+  change."; now "- A billing change is the client's; a consent change not
+  clearly allowed is held at the stricter setting."; lead's ruling (g): hold
+  the claim, take the safe wording, wait for nobody.
 
 ### skills/ppc-specialist/playbooks/audit.md
 
@@ -1119,7 +1490,6 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/frameworks/seasonal-shape.md
 - skills/ppc-specialist/frameworks/structure.md
 - skills/ppc-specialist/frameworks/test-sample-arithmetic.md
-- skills/ppc-specialist/frameworks/trademark-policy.md
 - skills/ppc-specialist/library/examples/daleel-ai-max-test.md
 - skills/ppc-specialist/library/examples/google-build-home-services.md
 - skills/ppc-specialist/library/examples/google-build-shop.md
@@ -1148,13 +1518,11 @@ Pages read: 469 of 469.
 - skills/ppc-specialist/library/l2/linkedin-reference.md
 - skills/ppc-specialist/library/l2/local-call-lead-assets.md
 - skills/ppc-specialist/library/l2/merchant-center-feed.md
-- skills/ppc-specialist/library/l2/meta-capi-quality.md
 - skills/ppc-specialist/library/l2/microsoft-ads-import.md
 - skills/ppc-specialist/library/l2/offline-conversion-import.md
 - skills/ppc-specialist/library/l2/other-channel-test-brief.md
 - skills/ppc-specialist/library/l2/pinterest-x-reddit.md
 - skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md
-- skills/ppc-specialist/library/l2/signal-quality-sprint.md
 - skills/ppc-specialist/library/l2/snapchat-ads-reference.md
 - skills/ppc-specialist/library/m17/example-noor-scorecard.md
 - skills/ppc-specialist/library/m17/index.md
@@ -1208,15 +1576,12 @@ Pages read: 469 of 469.
 - skills/performance-lead/frameworks/incrementality-and-holdouts.md
 - skills/performance-lead/frameworks/ltv-and-payback.md
 - skills/performance-lead/frameworks/marginal-returns.md
-- skills/performance-lead/frameworks/new-brand-split-and-tests.md
 - skills/performance-lead/frameworks/platform-rep-advice.md
 - skills/performance-lead/frameworks/rejected-practices.md
 - skills/performance-lead/frameworks/seasonality-auction.md
 - skills/performance-lead/frameworks/testing-roadmap.md
 - skills/performance-lead/frameworks/unit-economics.md
 - skills/performance-lead/frameworks/when-to-call-a-lift-test.md
-- skills/performance-lead/library/g1/attribution-windows-consent.md
-- skills/performance-lead/library/g1/example-marsa-conversion-plan.md
 - skills/performance-lead/library/g1/index.md
 - skills/performance-lead/library/l1/api-versions-and-spend-cap.md
 - skills/performance-lead/library/l1/conversion-adjustments.md
@@ -1250,10 +1615,8 @@ Pages read: 469 of 469.
 - skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md
 - skills/performance-lead/playbooks/measurement-governance.md
 - skills/performance-lead/playbooks/paid-organic-overlap-read.md
-- skills/performance-lead/playbooks/peak-day-command.md
 - skills/performance-lead/playbooks/peak-season-plan.md
 - skills/performance-lead/playbooks/performance-story.md
-- skills/performance-lead/playbooks/platform-negotiation-brief.md
 - skills/performance-lead/playbooks/qualified-lead-ranking.md
 - skills/performance-lead/playbooks/scale-decision.md
 - skills/performance-lead/playbooks/seo-paid-programme.md
@@ -1265,7 +1628,6 @@ Pages read: 469 of 469.
 - skills/performance-lead/templates/budget-allocation.md
 - skills/performance-lead/templates/optimisation-plan.md
 - skills/performance-lead/uae.md
-- skills/performance-lead/worked/dental-clinic-fee-case.md
 - skills/performance-lead/worked/sahaab-diagnosis.md
 - skills/performance-lead/worked/tharwa-strategy-review.md
 - skills/marketing-analyst/SKILL.md
@@ -1280,7 +1642,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/examples/mix-model-brief-hadiya.md
 - skills/marketing-analyst/examples/performance-report-rimal.md
 - skills/marketing-analyst/examples/quality-tile-rihla.md
-- skills/marketing-analyst/examples/report-bridge-dibba.md
 - skills/marketing-analyst/examples/setting-change-bayan.md
 - skills/marketing-analyst/examples/staged-test-noor.md
 - skills/marketing-analyst/frameworks/analysis-traps.md
@@ -1290,7 +1651,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/frameworks/brand-perception-tracking.md
 - skills/marketing-analyst/frameworks/chart-choice.md
 - skills/marketing-analyst/frameworks/cohort-ltv-funnel.md
-- skills/marketing-analyst/frameworks/consent-and-privacy.md
 - skills/marketing-analyst/frameworks/dashboard-tool.md
 - skills/marketing-analyst/frameworks/data-cleaning-decisions.md
 - skills/marketing-analyst/frameworks/data-quality-checks.md
@@ -1300,7 +1660,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/frameworks/list-health-and-deliverability.md
 - skills/marketing-analyst/frameworks/media-mix-incrementality.md
 - skills/marketing-analyst/frameworks/mix-model-spec.md
-- skills/marketing-analyst/frameworks/personal-data-reports.md
 - skills/marketing-analyst/frameworks/platform-vs-analytics.md
 - skills/marketing-analyst/frameworks/report-completeness.md
 - skills/marketing-analyst/frameworks/reporting-apis.md
@@ -1308,7 +1667,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/frameworks/retired-metrics.md
 - skills/marketing-analyst/frameworks/signal-vs-noise.md
 - skills/marketing-analyst/frameworks/spreadsheet-methods.md
-- skills/marketing-analyst/frameworks/sql-and-bigquery.md
 - skills/marketing-analyst/frameworks/staged-budget-format.md
 - skills/marketing-analyst/frameworks/stakeholder-challenge.md
 - skills/marketing-analyst/library/g7/anomaly-detection.md
@@ -1326,7 +1684,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/library/g7/multiple-comparisons.md
 - skills/marketing-analyst/library/g7/organic-analytics.md
 - skills/marketing-analyst/library/g7/playbook-causal-readout.md
-- skills/marketing-analyst/library/g7/playbook-customer-analytics.md
 - skills/marketing-analyst/library/g7/playbook-statistics-readout.md
 - skills/marketing-analyst/library/g7/power-by-metric.md
 - skills/marketing-analyst/library/g7/promotion-lift.md
@@ -1347,7 +1704,6 @@ Pages read: 469 of 469.
 - skills/marketing-analyst/library/l7/mmm-run-guide.md
 - skills/marketing-analyst/library/l7/pipelines-and-scheduling.md
 - skills/marketing-analyst/library/l7/python-recipes.md
-- skills/marketing-analyst/library/l7/report-data-protection.md
 - skills/marketing-analyst/playbooks/attribution-incrementality.md
 - skills/marketing-analyst/playbooks/data-collection.md
 - skills/marketing-analyst/playbooks/deep-dive.md
@@ -1370,7 +1726,6 @@ Pages read: 469 of 469.
 - skills/measurement/attribution.md
 - skills/measurement/benchmarks.md
 - skills/measurement/choosing-a-method.md
-- skills/measurement/clean-rooms-and-tag-gateway.md
 - skills/measurement/consent-and-privacy.md
 - skills/measurement/data-quality-checklist.md
 - skills/measurement/event-limits.md
@@ -1395,9 +1750,6 @@ Pages read: 469 of 469.
 - skills/measurement/kpi-traffic-conversion.md
 - skills/measurement/library/examples/index.md
 - skills/measurement/library/examples/tracking-build-b2b.md
-- skills/measurement/library/examples/tracking-build-clinic.md
-- skills/measurement/library/examples/tracking-build-home-services.md
-- skills/measurement/library/examples/tracking-build-shop.md
 - skills/measurement/lift-and-reach-metrics.md
 - skills/measurement/ltv-and-cac-uncertainty.md
 - skills/measurement/naming-conventions.md
@@ -1406,7 +1758,6 @@ Pages read: 469 of 469.
 - skills/measurement/reading-method-results.md
 - skills/measurement/reconciling-reports.md
 - skills/measurement/reporting-cadence.md
-- skills/measurement/server-side-and-dedup.md
 - skills/measurement/sources.md
 - skills/measurement/spend-for-target.md
 - skills/measurement/test-statistics.md

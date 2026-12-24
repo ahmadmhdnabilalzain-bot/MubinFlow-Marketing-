@@ -49,6 +49,9 @@ Choices [S143]:
    option. The CDN serves scripts; a separate path on the same domain
    routes data to the server container.
 
+We set up route 1 only. Routes 2 and 3 need a tagging server that
+somebody must watch: read them only where a client already runs one.
+
 Rules that bite [S143]:
 - The CDN route needs same-origin paths, such as `/scripts` and
   `/metrics`; the two paths must differ.

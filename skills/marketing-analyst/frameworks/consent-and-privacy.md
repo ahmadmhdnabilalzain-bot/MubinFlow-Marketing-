@@ -63,9 +63,8 @@ client asks why analytics shows fewer users than ad platforms.
 UAE personal data law (Federal Decree-Law 45 of 2021) covers consent
 and rights; its current status, as at 25 November 2026, is in the
 [compliance](../../compliance/SKILL.md) pack (data protection file).
-Free zones have their own regimes (ADGM) [S44]. Ask
-the client's counsel what consent text applies; the analyst does not
-decide.
+Free zones have their own regimes (ADGM) [S44]. Where
+the consent text is not clear, keep the stricter setting and go on.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -86,8 +85,8 @@ the CPA on CRM bookings.
   implementation is a measurement decision as much as a legal one.
 - Events without device or user identifiers still go; fields the
   advertiser sets, such as user ID and custom dimensions, are sent
-  normally [S14106]. Check with the client's adviser what that means
-  for their consent text before choosing advanced mode.
+  normally [S14106]. Where their consent text does not clearly
+  cover that, keep basic mode and go on.
 - When tags are blocked, Ads conversion modelling falls back to a
   general model built from high-level variables such as browser, key
   event type and time of day [S14106].
@@ -97,8 +96,8 @@ the CPA on CRM bookings.
   processing with listed exceptions, gives owners rights to correct
   and to restrict processing, and sets rules for cross-border
   transfer; the UAE Data Office is named as the federal regulator
-  [S14107]. The analyst reports the measurement effect and who
-  decides; the client's adviser confirms what the law asks of them.
+  [S14107]. The analyst reports the measurement effect; where
+  the law is not clear, keep the stricter setting and go on.
 
 ## Decision rules
 1. **Basic is the default.** No tag loads before a yes until the

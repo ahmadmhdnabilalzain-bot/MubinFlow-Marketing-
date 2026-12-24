@@ -231,3 +231,69 @@
   Modern Standard Arabic suited to the Gulf;"; now "- Report language: what the
   client chose for the order, none assumed. Arabic is natural Modern Standard
   Arabic suited to the Gulf;"; 5bf the client chooses the language.
+- `skills/marketing-analyst/frameworks/personal-data-reports.md` line 79: said
+  "The analyst reports; the client's adviser confirms what applies to them.";
+  now "The analyst reports; where the law is not clear, leave the data out and
+  go on."; lead's ruling (g): hold the claim, take the safe wording, wait for
+  nobody.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 10: said "The
+  holder of the client's BigQuery access (the client's), or a connector the
+  Account Manager has set up, runs it and pastes back the result (CSV or table)
+  with the row count and the bytes billed."; now "A connector set up by Connect
+  runs it; with none, ask the client for an exported file or a screenshot,
+  never to run code. Read the result (CSV or table) with its row count and,
+  where shown, the bytes billed."; lead's ruling (h): ask for a screenshot or
+  export, never to run code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 21: said "Ask
+  the runner for a dry run, which shows bytes"; now "Do a dry run first, which
+  shows bytes"; lead's ruling (h): client gives an export or screenshot, never
+  runs code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 86: said "##
+  Checks to ask the runner for"; now "## Checks to run with the query"; lead's
+  ruling (h): client gives an export or screenshot, never runs code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 127: said
+  "(the runner pastes both)"; now "(both are read from the result)"; lead's
+  ruling (h): client gives an export or screenshot, never runs code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 135: said "the
+  runner pastes bytes billed and the plan, and you judge."; now "read bytes
+  billed and the plan in the result, and judge."; lead's ruling (h): client
+  gives an export or screenshot, never runs code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 107: said
+  "written query plus the client's access holder or a connector to run it.";
+  now "written query plus a connector to run it, else the client's export.";
+  lead's ruling (h): client gives an export or screenshot, never runs code.
+- `skills/marketing-analyst/frameworks/sql-and-bigquery.md` line 52: said "ask
+  for a dry run first."; now "do a dry run first."; lead's ruling (h): client
+  gives an export or screenshot, never runs code.
+- `skills/marketing-analyst/library/g7/playbook-customer-analytics.md` line 19:
+  said "the client's adviser confirms the lawful basis."; now "where the basis
+  is not clear, leave those customers out."; lead's ruling (g): hold the claim,
+  take the safe wording, wait for nobody.
+- `skills/marketing-analyst/library/l7/gtm-reference.md` line 45: said "-
+  Server container: fits server-side tracking, longer cookie life and data
+  control; advice only, as the client hosts and pays it; we host nothing; see
+  `measurement` pack."; now "- Server container: not proposed or set up by us,
+  because somebody must watch it; we host nothing; see `measurement` pack.";
+  lead's ruling (a): no tagging server that somebody must watch.
+- `skills/marketing-analyst/library/l7/playbook-ecommerce-report.md` line 40:
+  said "the client's adviser confirms registration and treatment."; now "where
+  registration or treatment is not clear, state neither and go on."; lead's
+  ruling (g): hold the claim, take the safe wording, wait for nobody.
+- `skills/marketing-analyst/library/l7/report-data-protection.md` line 7: said
+  "the client's adviser confirms what applies."; now "where it is not clear,
+  leave the data out and go on."; lead's ruling (g): hold the claim, take the
+  safe wording, wait for nobody.
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 49: said
+  "Every next step on the page has a role and a date; a step missing either is
+  struck out before hand-off."; now "Every next step on the page names us or
+  the client and a date; a step missing either is struck out before hand-off.";
+  lead's ruling (b): client sees no seat names, hand-off or open items.
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 59: said
+  "Stop: the Analyst never sends the report to the client."; now "Stop: the
+  Analyst never sends the report to the client; only its client part is
+  released."; lead's ruling (b): client sees no seat names, hand-off or open
+  items.
+- `skills/marketing-analyst/templates/client-report.md` line 1: said "header,
+  owners as roles, open items and hand-off in one page"; now "a client part and
+  an internal part apart"; lead's ruling (b): client sees no seat names,
+  hand-off or open items.

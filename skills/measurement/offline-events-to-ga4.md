@@ -145,5 +145,5 @@ Limits and validation, read 2026-12-14:
 - Using the old gclid template while enhanced conversions for leads
   is on: upload errors [S14324].
 
-Guidance for marketers, not legal advice; confirm with counsel before
-sending personal data.
+Guidance for marketers, not legal advice; where it is not clear that
+personal data may be sent, hold it, send without it and go on.

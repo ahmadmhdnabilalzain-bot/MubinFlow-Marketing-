@@ -74,10 +74,10 @@ send offline sales through the offline route in
 ## UAE points
 
 Consent: UAE data-protection practice and the client's privacy notice
-decide what may be sent; the adviser confirms and the pack claims no
-compliance ([UAE angle](../../uae.md)). WhatsApp leads carry no
-browser keys; capture `fbc`, IP and consent at the page before the
-redirect, as for [Google click IDs](offline-conversion-import.md).
+decide what may be sent; where that is not clear, hold the field and go on; the
+pack claims no compliance ([UAE angle](../../uae.md)). WhatsApp leads carry no
+browser keys; capture `fbc`, IP and consent at the page before the redirect, as
+for [Google click IDs](offline-conversion-import.md).
 
 ## Choosing
 
@@ -85,8 +85,8 @@ redirect, as for [Google click IDs](offline-conversion-import.md).
   a purchase goal.
 - Partner integration (platform plugin): fits Shopify and Woo; check
   EMQ afterwards because defaults omit keys.
-- Direct server (GTM server container or own code): fits custom shops
-  and CRMs; needs the client's developer and hosting [judgment].
+- Direct server (the client's own code): fits custom shops and CRMs
+  whose developer runs it; we set up no tagging server [judgment].
 - Offline events: fit leads sold by phone; need a stored click or
   contact key.
 

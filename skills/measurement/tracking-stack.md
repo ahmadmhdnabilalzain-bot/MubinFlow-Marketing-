@@ -37,8 +37,8 @@ Server events and de-duplication are in
 4. **Ad-platform tags**: Google tag with Ads conversion actions, Meta
    Pixel, TikTok Pixel, LinkedIn Insight Tag, Snap Pixel, as the media
    plan needs. Each gets only the events it will optimise on.
-5. **Server-side layer** (optional, recommended for paid-heavy
-   clients): a tagging server and the platforms' conversion APIs.
+5. **Server-side layer** (optional): the platforms' conversion APIs
+   through their own integrations; no tagging server from us.
 6. **First-party data return**: hashed customer data (enhanced
    conversions) and offline conversion import from the CRM.
 7. **Consent layer**: the banner, its signals, and the rule that tags
@@ -148,12 +148,9 @@ data than the plan needs [judgment].
 - Put it on your own domain (same origin or a subdomain) so cookies are
   set by the server and last longer; the default cloud domain gives only
   script-set cookies [S81].
-- Costs: hosting is paid by the client; a low-traffic site pays little
-  but needs monitoring. Use it when paid media is a large part of
-  revenue, when browser protections cut attribution (see
-  [consent and privacy](consent-and-privacy.md)), or when the client
-  needs control over what is sent to vendors. It is not a way to
-  collect data a visitor declined.
+- We set none up: somebody must watch it, and hosting is a bill the
+  client pays. Use the first-party counting the build installs. A
+  server is never a way to collect data a visitor declined.
 - GA4 Measurement Protocol sends events from servers: at most 25
   events per request, 25 parameters per event, a body under 130 kB, events
   backdated up to 72 hours [S82]. It needs the browser's client id to
@@ -221,7 +218,7 @@ code, and upload with matched customer data instead.
 1. Day 1 to 2: access, container, analytics property, data layer spec.
 2. Day 3 to 5: key events, enhanced conversions, consent banner and
    signals; test with real submissions.
-3. Day 6 to 8: ad pixels, server-side where justified, offline
+3. Day 6 to 8: ad pixels, conversion APIs where justified, offline
    capture fields in forms and CRM.
 4. Day 9 to 10: audit with the
    [data-quality checklist](data-quality-checklist.md) before any budget

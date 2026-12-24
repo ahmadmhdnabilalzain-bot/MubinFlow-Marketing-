@@ -42,9 +42,8 @@ tag firing once on the right trigger, do not publish.
 - GTM web container: fits sites with several tags and a changing
   plan; does not fit a one-tag site that never changes (a direct tag
   is simpler).
-- Server container: fits server-side tracking, longer cookie life and
-  data control; advice only, as the client hosts and pays it; we host
-  nothing; see `measurement` pack.
+- Server container: not proposed or set up by us, because somebody
+  must watch it; we host nothing; see `measurement` pack.
 - Data layer events: fit purchase, lead and form steps; clicks on CSS
   classes fit only throwaway tests.
 

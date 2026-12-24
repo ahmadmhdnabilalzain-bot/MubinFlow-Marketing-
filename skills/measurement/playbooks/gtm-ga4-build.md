@@ -7,7 +7,7 @@ the web interface itself was not driven, so menu labels may have moved)
 
 A new client site or app needs tracking built, or an existing set-up is
 inherited or failing. Owner: marketing analyst. Builder: web developer
-for the data layer and server work. Second reader: performance lead for
+for the data layer. Second reader: performance lead for
 anything that feeds an ad platform. The client owns every account; our
 access is what Connect grants ([account access](
 ../gtm-web-container.md)).
@@ -55,9 +55,9 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
    every page; add Require additional consent on each non-Google tag
    ([consent mode](../gtm-consent-mode.md)). Done when the four-run
    test passes and is recorded.
-9. **Server side only if the decision rule says so** ([server
-   side](../gtm-server-side.md)). Done when the quality gate there
-   passes, or the plan states "not needed" with the reason.
+9. **No tagging server** ([server side](../gtm-server-side.md)):
+   somebody would have to watch it. Done when the plan states the
+   first-party counting the build installs.
 10. **Check the plan.** Write the plan as JSON; the check runs on your
     text (`scripts/check-tracking-plan.mjs`). Done when no
     error remains and each warning has a written reason.
@@ -86,8 +86,7 @@ One page for the client, one sheet for the file:
   what is missing because visitors declined; who holds each account.
 - File sheet: property and container IDs, version number and date,
   key events with triggers, consent mode choice, checker output, QA
-  sheet, change log start, review sign-off, hosting cost in AED if a
-  server container exists.
+  sheet, change log start, review sign-off.
 
 ## Quality gate
 

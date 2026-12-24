@@ -37,8 +37,8 @@ text. References: [offline import](offline-conversion-import.md),
 ## Quality gate
 
 - Every fix was tested with a real event.
-- Consent and the privacy notice cover the data sent; the client's
-  adviser confirms.
+- Consent and the privacy notice cover the data sent; a field not
+  clearly covered is held back.
 - The three counts now sit within 20% [judgment].
 - No hashing shortcut that exposes plain personal data.
 

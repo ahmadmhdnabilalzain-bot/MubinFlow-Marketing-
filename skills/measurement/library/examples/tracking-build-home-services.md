@@ -23,7 +23,7 @@ the main lead; most customers are on mobile and on Google Search ads.
 
 ## Choices and why
 
-- Server container proposed and declined: spend too low.
+- No server container: we set up none, as somebody must watch it.
 - Consent mode advanced (the client's lawyer accepted cookieless pings in
   writing; until then, basic); update on return visit tested.
 - Sector lookback 30 days.
@@ -47,8 +47,8 @@ the main lead; most customers are on mobile and on Google Search ads.
   source ([tracking stack](../../tracking-stack.md)).
 - Calls from a Google Ads call asset are counted in Ads, not GA4:
   report them from Ads and say so.
-- Spend too low for a server container: decline in writing and
-  revisit at the threshold.
+- A server container asked for: decline in writing and use the
+  first-party counting the build installs.
 
 ## Plan and checker
 

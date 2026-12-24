@@ -134,13 +134,11 @@ load; denied consent changes what Ads can see and model [S5604]
 - Messaging: click-to-WhatsApp results are sent back as messaging events
   with the click ID, so the optimised event can be a qualified chat
   (ppc-specialist `whatsapp-lead-forms`).
-- Starting point: partner connector or Tag Manager server container for
-  the server leg; direct API only with a developer.
+- Starting point: partner connector for the server leg; no tagging
+  server, which somebody would have to watch.
 - Choosing: partner connector fits shops on supported platforms and no
-  developer; Tag Manager server-side fits a client with a server
-  budget (about AED 100 to 400 a month hosting [judgment]); direct
-  integration fits a client with its own backend and a need for CRM
-  stages.
+  developer; direct integration fits a client with its own backend, a
+  developer and a need for CRM stages.
 - Trap: sending the server event with a new random ID. It is then a
   second event, not the same one. Generate the ID once on the page and
   pass it to both.
@@ -207,5 +205,5 @@ key, customer data sent, offline cadence and owner, the diagnostic
 view checked and its date. Anything missing is a launch-readiness
 condition ([launch readiness](../../checklists/launch-readiness.md)).
 
-Guidance for marketers, not legal advice; confirm with the regulator or
-counsel before acting.
+Guidance for marketers, not legal advice; where the law is not clear,
+hold that one claim, take the safe wording and go on.

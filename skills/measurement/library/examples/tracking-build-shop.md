@@ -29,8 +29,7 @@ support. Average order AED 320. Ads run on Meta and Google.
 - Enhanced conversions: email hashed by the Google tag; one Primary conversion
   in Ads, the other Secondary.
 - Attribution: paid and organic, data-driven, 30 days (impulse fashion).
-- No server container yet; revisit when the monthly spend passes the point where
-  10 percent recovery pays hosting.
+- No server container: we set up none, as somebody must watch it.
 - BigQuery daily export on; Dubai date used in queries.
 
 ## Settings read 2026-12-14

@@ -46,8 +46,8 @@ client's mood and questions.
    learning. Done when every miss has a next step.
 7. **Rank next-month recommendations** with cost, expected effect and
    a decision date. Done when the client's decisions are explicit.
-   Every next step on the page has a role and a date; a step missing
-   either is struck out before hand-off. Done when no step lacks an
+   Every next step on the page names us or the client and a date; a
+   step missing either is struck out before hand-off. Done when no step lacks an
    owner or a date.
 8. **Write the executive summary last,** five lines, in the language
    the client chose for the order (Arabic is natural Modern Standard
@@ -56,7 +56,8 @@ client's mood and questions.
    ([personal data](../frameworks/personal-data-reports.md)).
 10. **Send to the Account Manager** with a cover note listing the
     three hardest questions the client may ask and your answers.
-    Stop: the Analyst never sends the report to the client. After the
+    Stop: the Analyst never sends the report to the client; only its
+    client part is released. After the
     Account Manager signs off, the Managing Director reviews it before
     it goes out.
 

@@ -15,26 +15,26 @@ skills/performance-lead/frameworks/guaranteed-buy-pacing.md	129	334d4e567ce0	9ac
 skills/performance-lead/frameworks/incrementality-and-holdouts.md	181	c2117ec220c4	afbbad5205e7	2	Demand a test design for every paid line and label results
 skills/performance-lead/frameworks/ltv-and-payback.md	180	20fb29eb0958	efc3c778fecb	1	Set the allowable CPA and payback from cohort value, not revenue
 skills/performance-lead/frameworks/marginal-returns.md	197	6aafdc21f74d	8be6e611b1ea	1	Move money by marginal return and test if a mix model is ready
-skills/performance-lead/frameworks/new-brand-split-and-tests.md	98	273b3175f547	-	0	Split a new brand budget by what each channel can learn
-skills/performance-lead/frameworks/our-fee.md	28	37dcf5e06472	d02039808bac	1	Answer a fee-cut or bonus offer without moving the price
+skills/performance-lead/frameworks/new-brand-split-and-tests.md	98	273b3175f547	7c1da6ace6b6	1	Split a new brand budget by what each channel can learn
+skills/performance-lead/frameworks/our-fee.md	28	37dcf5e06472	877e2be75118	2	Answer a fee-cut or bonus offer without moving the price
 skills/performance-lead/frameworks/platform-rep-advice.md	161	33b1e3d5e7de	a7d55b9e38ee	1	Treat rep and in-platform suggestions as claims to test
 skills/performance-lead/frameworks/rejected-practices.md	105	93cb80ae86e5	588ee12c2a85	2	Refuse fake signals, pressure and consent shortcuts; offer true ones
-skills/performance-lead/frameworks/risk-controls.md	175	5b988bb6f9b4	89f471eaef20	4	Set spend caps, alerts, stop-loss and anomaly response per account
+skills/performance-lead/frameworks/risk-controls.md	175	5b988bb6f9b4	e3d71c632922	5	Set spend caps, alerts, stop-loss and anomaly response per account
 skills/performance-lead/frameworks/seasonality-auction.md	200	a0d74929c83d	c8ca602c8809	1	Index the season, choose adjustment, budget or exclusion for peaks
 skills/performance-lead/frameworks/testing-roadmap.md	145	4a135fe1c099	0c6bc0085ff9	0	Score and order tests, write read rules before launch
 skills/performance-lead/frameworks/unit-economics.md	156	33b7d97704e7	-	0	Turn contribution into allowable CPA and platform targets
 skills/performance-lead/frameworks/when-to-call-a-lift-test.md	136	cfc5b4ee287f	-	0	Call a lift test only when a big unclear decision can be read
 skills/performance-lead/library/g1/alert-rules.md	114	5dad6c602780	e88b0ee0fe89	1	Set five spend and tracking alerts per campaign with a dry run
-skills/performance-lead/library/g1/attribution-windows-consent.md	121	443a1f3bf4a8	72f7c1e2821b	0	Choose click windows from sales lag and read consent-mode gaps
+skills/performance-lead/library/g1/attribution-windows-consent.md	121	72f7c1e2821b	b9203034fa5c	1	Choose click windows from sales lag and read consent-mode gaps
 skills/performance-lead/library/g1/bigquery-ad-data.md	174	0050796ac6ba	fdd74f6bae3e	3	Decide on a warehouse, specify queries and the client dashboard
-skills/performance-lead/library/g1/conversion-setup-by-platform.md	208	082ecae0c6e9	686f80bb646c	2	Choose tag, server or offline route and verify each platform event
-skills/performance-lead/library/g1/example-marsa-conversion-plan.md	59	7f00a5a814f0	-	0	Example: values, routes, windows and consent for a clinic
+skills/performance-lead/library/g1/conversion-setup-by-platform.md	208	082ecae0c6e9	ce356e7ac3ac	4	Choose tag, server or offline route and verify each platform event
+skills/performance-lead/library/g1/example-marsa-conversion-plan.md	59	7f00a5a814f0	782c16ca553c	1	Example: values, routes, windows and consent for a clinic
 skills/performance-lead/library/g1/example-rawda-alerts.md	54	91ce825db538	89c88fa994f5	1	Example: alert sheet, dry run and a tracking-break diagnosis
 skills/performance-lead/library/g1/index.md	41	fb79fa7bd65f	c9b615f276e3	1	Index of the conversion, window, warehouse and alert files
 skills/performance-lead/library/l1/account-recovery.md	90	84c8aac8349f	21531ff8815c	2	Contain, classify, evidence and appeal a suspended ad account once
 skills/performance-lead/library/l1/api-versions-and-spend-cap.md	96	7ca77a41c64f	-	0	Track API sunsets and treat Meta spend cap as lifetime figure
 skills/performance-lead/library/l1/bidding.md	89	c0a72acbff3d	6fde995989c2	1	Climb the bidding ladder and set margin-aware targets
-skills/performance-lead/library/l1/billing.md	99	7805807d9a14	863b07939393	2	Set roles, cards and offboarding so accounts never stop
+skills/performance-lead/library/l1/billing.md	99	7805807d9a14	ac6431a8f996	3	Set roles, cards and offboarding so accounts never stop
 skills/performance-lead/library/l1/conversion-adjustments.md	134	44c2b21edcaa	-	0	Restate or retract recorded conversions within age limits
 skills/performance-lead/library/l1/example-bayt-recovery.md	34	1053c5c9446a	bd85b4143912	1	Example: clear a billing suspension and stop it recurring
 skills/performance-lead/library/l1/example-reem-bidding.md	42	0b64d76dab87	8d39e36dce00	2	Example: choose bidding and keep TikTok and PMax off
@@ -71,12 +71,12 @@ skills/performance-lead/playbooks/lead-quality-loop.md	93	94099a4143f0	0b794aa96
 skills/performance-lead/playbooks/lead-to-revenue-reconciliation.md	110	8020f34b5d8f	-	0	Join platform, CRM and invoices; judge matured cohorts only.
 skills/performance-lead/playbooks/measurement-governance.md	116	cde31525012a	cc46df29144f	1	Rule which number moves money and when to test lift.
 skills/performance-lead/playbooks/paid-organic-overlap-read.md	66	4c49baf86445	-	0	Find overlapping queries; test a pause with a rollback date.
-skills/performance-lead/playbooks/peak-day-command.md	117	b214da98b38f	-	0	Hold spend when a signal breaks; till decides.
+skills/performance-lead/playbooks/peak-day-command.md	117	b214da98b38f	270dfc567db7	1	Hold spend when a signal breaks; till decides.
 skills/performance-lead/playbooks/peak-season-plan.md	106	c477d09bd6fb	335c82451b69	1	Date the window, set burst budget, clone ads, plan exit.
 skills/performance-lead/playbooks/performance-story.md	106	b7a2b4cdb795	ae5e60f2481d	1	Brief the verdict, numbers, asks and next read.
 skills/performance-lead/playbooks/plan-signoff.md	96	12a3688dd6be	7589bf012a07	1	Sign off, change or return a specialist plan on evidence.
 skills/performance-lead/playbooks/planted-flaw-read.md	69	d552560efe6d	fd74386f8f5e	1	Read an artifact against its checklist; invent no flaw.
-skills/performance-lead/playbooks/platform-negotiation-brief.md	151	40f5422d1563	c56e50209b02	13	Write questions to reps and vendors; value offers net.
+skills/performance-lead/playbooks/platform-negotiation-brief.md	147	c56e50209b02	e03d2b18e37c	1	Write questions to reps and vendors; value offers net.
 skills/performance-lead/playbooks/qualified-lead-ranking.md	65	8097f6e32485	-	0	Rank channels by cost per qualified lead, deduplicated.
 skills/performance-lead/playbooks/scale-decision.md	159	88ef94abe4d0	8758cb31e8c4	1	Scale up or down on reads, margin, capacity and learning.
 skills/performance-lead/playbooks/seo-paid-programme.md	107	5bf92394ddf6	-	0	One query table; decide bid or rely; test messages.
@@ -88,9 +88,9 @@ skills/performance-lead/playbooks/weekly-review.md	172	06c7c47b71ac	-	0	Reconcil
 skills/performance-lead/sources.md	2139	44b0c2372c18	-	0	Registry of dated vendor sources behind every tag.
 skills/performance-lead/templates/budget-allocation.md	115	372c010b7f5f	-	0	Lay out the monthly allocation artifact and hand-off.
 skills/performance-lead/templates/optimisation-plan.md	107	a4153f667e62	-	0	Lay out the weekly optimisation plan and boundaries.
-skills/performance-lead/tools.md	159	335b7f169e73	b9081f8a6ab8	1	Says what is connected and how reports and alerts are read.
+skills/performance-lead/tools.md	159	335b7f169e73	fd215c7f18a3	4	Says what is connected and how reports and alerts are read.
 skills/performance-lead/uae.md	164	68098cd88971	749b37584eb1	1	Count WhatsApp and calls; UAE dates, currency, consent, breakdowns.
-skills/performance-lead/worked/dental-clinic-fee-case.md	38	48b7cb71948a	1be15cd038e2	1	Answer a bonus or fee-cut request without quoting a price.
+skills/performance-lead/worked/dental-clinic-fee-case.md	38	1be15cd038e2	b77d2226d624	1	Answer a bonus or fee-cut request without quoting a price.
 skills/performance-lead/worked/sahaab-diagnosis.md	92	ebf581820f98	-	0	Diagnose a clinic where page views count as bookings.
 skills/performance-lead/worked/tharwa-strategy-review.md	100	d33752f56936	4e0496a0aa6b	4	Send back a strategy whose arithmetic does not close.
 skills/platform-specs/SKILL.md	178	9209c470c7f9	-	0	Router to dated format, size and limit sheets.

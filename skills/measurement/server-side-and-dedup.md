@@ -128,7 +128,8 @@ Browser purchase events 640; server purchase events 905; order system
 - **Direct from the shop platform**: native connectors; fast to set up;
   less control.
 - **From a tagging server**: one browser event feeds several vendors
-  through a server container on a first-party domain [S80][S81].
+  through a server container on a first-party domain [S80][S81]. We
+  set none up, as somebody must watch it.
 - **Google tag gateway**: serves the Google tag from the site's own
   domain; set-up and test are in web-developer
   frameworks/server-side-and-dedup.md.
