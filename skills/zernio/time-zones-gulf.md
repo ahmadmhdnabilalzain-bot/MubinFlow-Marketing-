@@ -65,8 +65,9 @@ grid's staggered times: Instagram 19:30, TikTok 20:00, YouTube
 
 1. After creating a post, read `scheduledFor` in the response. It
    must equal the grid time minus four hours, in UTC.
-2. The checker (`scripts/check-zernio-plan.mjs`) converts every row
-   to UTC and flags rows more than 15 minutes from the grid time.
+2. The checker (`scripts/check-zernio-plan.mjs`) flags a row more
+   than 15 minutes from the calendar's time, given as `calendarAt`.
+   The product's post door refuses the same row and sends nothing.
 3. At the slot, open the live post (the playbook's step) and compare
    its posted time with the grid.
 
@@ -76,7 +77,9 @@ Read from the vendor's page on 2026-12-14 [S14605]:
 
 - A time in the past is not queued: it publishes in the same request.
   A grid row typed with last month's date goes live at once. The
-  checker flags any row earlier than the moment of the run.
+  checker flags any row earlier than the moment of the run. The
+  product's post door refuses such a time, and a time with no offset,
+  with the reason, and sends nothing.
 - Responses give `scheduledFor` and `publishedAt` in UTC with `Z`;
   convert for the client's note, never store the converted text back.
 - A queue slot is wall clock: an 18:00 slot in `Asia/Dubai` stays
