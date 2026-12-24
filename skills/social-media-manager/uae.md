@@ -40,6 +40,9 @@ consequences for a social media manager.
   advertising, to be in Arabic, with other languages allowed
   alongside. [S133] Check the compliance pack before relying on it for
   a given ad; organic captions are not ads, but offers and prices are.
+  Every order asks the client which language (5bf), with no default; in
+  an ads order say plainly that Article 26 asks for Arabic, and the
+  client's answer rules.
 - A 2013 report of an earlier media-council rule (the NMA now holds
   these duties) asked
   advertisers for Modern Standard Arabic or the local dialect; treat it

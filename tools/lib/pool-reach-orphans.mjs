@@ -11,6 +11,10 @@ import { walk } from "./door-scan.mjs";
 
 const PACK = /^skills\/([^/]+)\//;
 
+/** Files no call is meant to carry, each with why. */
+export const EXEMPT = [[/(^|\/)sources\.md$/,
+  "a list of links: wanted() keeps it from every maker and judge"]];
+
 /** Every file a pair's search may draw on. */
 export function searchable(root, rows) {
   const kinds = loadMap(root).retrieve;
@@ -47,5 +51,6 @@ export function orphansOf(root, rows) {
     .map((e) => e.source))];
   const got = new Set([...rows.flatMap((r) => r.carried),
     ...searchable(root, rows), ...namedByCode(root, sources)]);
-  return sources.filter((s) => !got.has(s)).sort();
+  return sources.filter((s) => !got.has(s)
+    && !EXEMPT.some(([re]) => re.test(s))).sort();
 }
