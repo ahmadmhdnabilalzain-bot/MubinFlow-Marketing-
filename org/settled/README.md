@@ -59,5 +59,21 @@ the topic files.
   most, blocking 200 ms at most, smooth scroll on an ordinary laptop and
   phone; whatever is heavy is optimised as far as it goes. Search and
   accessibility scores stay at 90.
+- **After the free round** of a social piece no further round is taken, as
+  with the second on a website or logo (4qr, 5ba). A new piece is made only
+  from what is left in the package or a new order.
+- **Headline length on a website**: 2 to 4 words is the aim; past that the
+  reviewer asks for a shorter one and no word count alone refuses it
+  (4qm, 4za, 4zc). Printed and advert headlines keep their own limits.
+- **Scripts in a pack** are run by the step loop or a tool the agent has; an
+  agent without commands is told "the check runs on your text", never "run".
+- **Arabic drawn into a canvas or 3D texture** is allowed when a browser
+  shapes it (joined letters, right to left) and the same words stand as real
+  text on the page; body text is never drawn.
+- **Email**: no email or WhatsApp campaign service (4uf), so nothing in our
+  app or site says "coming soon" for it. A strategy may name it as the
+  client's own task, in one line.
+- **A no of the owner** (5bc) is not softened, given an exception or moved
+  to another tool.
 
 Nothing is open any more.

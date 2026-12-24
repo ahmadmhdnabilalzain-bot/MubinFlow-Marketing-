@@ -49,6 +49,9 @@ must be able to use it.
    are mended too. Do not touch `tools`, `packages`, `apps` or
    `org/ledger*`: list what the code must change.
 
+Run validate-pack early: a new line with a figure needs its source tag or
+"[judgment]" in the same paragraph, and a file may not pass 300 lines.
+
 ## Checks and finish
 
 `node tools/validate-pack.mjs` for each pack, `node tools/check-lines.mjs`,
