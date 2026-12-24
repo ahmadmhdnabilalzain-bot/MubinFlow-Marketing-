@@ -22,14 +22,14 @@ tier for TV, radio, paid video, apps and point-of-sale [S6001].
 
 ## Figures
 
-None here for music. The agent gets UAE publisher, label or
+None here for music. The client obtains UAE publisher, label or
 library quotes; any figure without one is `[unverified]`. A
 library's own price page may be quoted as that vendor's price, in
 its currency and converted to AED at 3.6725.
 
 ## Rules: rule, start, depart, trap
 
-1. **Two-quote rule.** Ask sync and master separately and add.
+1. **Two-quote rule.** The client gets sync and master apart; add.
    Trap: one party's yes is not the other's.
 2. **Four-driver rule.** Media, territory, term and exclusivity
    set the fee; halving the term rarely halves it [judgment].

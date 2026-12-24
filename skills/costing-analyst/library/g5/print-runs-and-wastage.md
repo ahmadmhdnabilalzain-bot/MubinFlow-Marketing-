@@ -22,14 +22,14 @@ not UAE rates: every figure comes from the printer's quote.
 
 ## Rules: rule, start, depart, trap
 
-1. **Break rule.** Ask for three quantities (the need, double,
+1. **Break rule.** The client gets three quantities (need, double,
    and half). Start: pick the need unless double costs under 25%
    more [judgment]. Trap: ordering double for a unit saving on
    stock that dates (a price, a date, a year).
 2. **Fixed-part rule.** Split the quote into fixed and per-piece
    to compare printers on the same run.
-3. **Overs rule.** Ask the tolerance in writing (printers commonly
-   allow a variance either way) [unverified]. Trap: a client who
+3. **Overs rule.** The client gets the tolerance from the printer in
+   writing (a variance either way is common) [unverified]. Trap: a client who
    needs an exact count for a mailing.
 4. **Proof rule.** A colour proof is a line; a signed proof is the
    client's approval and ends the printer's liability for colour

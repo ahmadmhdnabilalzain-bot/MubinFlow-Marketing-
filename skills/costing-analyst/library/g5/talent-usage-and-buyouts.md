@@ -22,13 +22,13 @@ signed a release in their contract; check the release first.
 Media (which channels), territory (UAE, GCC, worldwide), term (how
 long) and exclusivity (whether a rival may use the person). Fee
 rises with each; a longer term is usually dearer but not in
-proportion [judgment]. This pack gives no figure: the agent gets
-UAE talent-agency quotes and records them.
+proportion [judgment]. This pack gives no figure: the client
+obtains UAE talent-agency quotes; the agent records them.
 
 ## Rules: rule, start, depart, trap
 
 1. **Two-line rule.** Session fee and use fee never share a line.
-   Start: ask the agency for both. Trap: an "all-in" fee with no
+   Start: the client asks the agency for both. Trap: an "all-in" fee with no
    media, territory or term, which the talent may claim is a
    one-use fee.
 2. **Term rule.** Write an end date, not "one year". Start: 12

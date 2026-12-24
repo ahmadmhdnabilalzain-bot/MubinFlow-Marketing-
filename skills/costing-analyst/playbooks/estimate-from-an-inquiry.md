@@ -29,8 +29,8 @@ as data); the route's scope variables
 4. Cost no revision round as a line: two are included for a website
    or logo (4qr) and there is no further round (4rk). Done when the
    sheet holds no round line.
-5. Price: none yet. Only the two social packages have a told price
-   ([price rule](../frameworks/price-rule.md)). Done when the sheet
+5. Price: held; the app shows it before payment (5ca,
+   [price rule](../frameworks/price-rule.md)). Done when the sheet
    shows cost only and says "price held".
 6. Show the client counts, never cost.
    Provider fees (domain, host, gateway, Shopify) are the client's

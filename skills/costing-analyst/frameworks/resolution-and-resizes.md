@@ -18,7 +18,8 @@ upload back down, so 4K there is money spent for nothing.
 - LinkedIn video: 1080p landscape; vertical fits the ratio; the
   maximum is 4096 x 2304 but it compresses.
 - A wall, mall or cinema screen: the operator's own pixel size, asked
-  for in writing; the profile row says "confirm with the operator".
+  of the client in writing; the profile row says "confirm with the
+  operator", which is the client's to do.
 
 ## What counts as a reason for 4K
 For a 4K still only: a print size, or a crop that truly needs the pixels,
@@ -30,13 +31,11 @@ on the big wall" and "make it look premium" are not reasons.
   Account Manager with the answer: the film is delivered at 1080p. No
   4K video line is costed.
 - 4K applies to stills for print only, where Nano Banana 3 lists 4K (USD
-  0.133 an image on fal); the coverage ratios and the 0.9 apply as on any
-  film.
+  0.133 an image on fal); two tries a still and the 0.9 apply.
 
-Worked, a 30-second film (storyboard: three hero, one people, two
-plates shots): generated 5 x (3 x 3 + 4 + 2 x 2) = 85 s; billed
-85 / 0.9 = 94.44 s. At 1080p, Happy Wan: x 0.20 = USD 18.89. A film
-is USD 27.21 with all lines in; there is no 4K row.
+Worked, a 30-second film (six shots of 5 s): generated 30 x 2 = 60 s;
+billed 60 / 0.9 = 66.67 s. At 1080p, Happy Wan: x 0.20 = USD 13.33. A
+film is USD 21.99 with all lines in; there is no 4K row.
 
 ## A landscape version of a vertical master
 One piece, one generation (LEDGER 4df). A 16:9 cut from a 9:16

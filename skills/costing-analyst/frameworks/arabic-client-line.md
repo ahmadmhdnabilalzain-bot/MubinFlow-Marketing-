@@ -56,13 +56,11 @@ The line's form only, not a package we sell: we sell 16 or 30 pieces a
 month (4wn). This client chose Arabic and English.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
-و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
-ولا تُحتسب أي ضريبة قيمة مضافة. الصوت مولَّد آلياً، أو من ملف
-صوتي تزوّدوننا به.
+و٥ أفلام قصيرة مدة كل فيلم ٣٠ ثانية، بالعربية والإنجليزية،
+ولا تُحتسب أي ضريبة قيمة مضافة.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
-films of 20 seconds each, in Arabic and English. No VAT is charged. The
-voice is generated, or comes from an audio file you supply.
+films of 30 seconds each, in Arabic and English. No VAT is charged.
 Method: fill each slot from the proposal digit for digit; delete a
 slot with nothing in it.
 

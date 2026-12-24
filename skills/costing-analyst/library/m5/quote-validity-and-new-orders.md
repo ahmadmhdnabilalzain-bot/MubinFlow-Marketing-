@@ -27,7 +27,7 @@ dates and the change rule so neither happens.
 ## New orders
 
 A change is anything outside the signed scope: a post added, a new
-language, a re-shot film, a further revision round.
+language, a re-shot film.
 
 1. Count it as its own sheet from the same rate card and the same
    run counts ([estimate](../../playbooks/estimate-a-package.md)).

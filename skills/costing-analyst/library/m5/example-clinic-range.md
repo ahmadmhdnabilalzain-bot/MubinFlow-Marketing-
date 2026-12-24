@@ -16,28 +16,28 @@ Class 4's wider band ([analogy](analogy-and-parametric.md)).
 
 ## Counted films
 
-Two 8-second films. Text runs 2 x 7.46 = USD 14.92 (token budgets).
-Generation: 8 s x 0.20 / 0.9 = USD 1.78 each; two: 3.56. Sum of
-likely values: 242 + 14.92 + 3.56 = USD 260.48.
+Two 30-second films. Text runs 2 x 7.46 = USD 14.92 (token budgets).
+Generation: 30 s x 0.20 / 0.9 = USD 6.67 each; two: 13.33. Sum of
+likely values: 242 + 14.92 + 13.33 = USD 270.25.
 
 ## Range
 
 Three lines (low / likely / high): posts 200 / 242 / 320; film text
-12 / 14.92 / 22; film generation 3 / 3.56 / 8 (rejects up to a second
-retry). Simulation, 20,000 runs, seed 11 (ran here):
-P50 USD 272.43; P80 297.69; spread above the likely sum 37.21, 14.3%.
+12 / 14.92 / 22; film generation 11.25 / 13.33 / 30 (rejects up to a
+second retry). Simulation, 20,000 runs, seed 11 (ran here):
+P50 USD 285.98; P80 311.40; spread above the likely sum 41.15, 15.2%.
 
 ## Cost at risk
 
-`rebuildSheet` on 260.48: USD 260.48 of cost, no VAT line. P80 cost
-297.69 is 14.3% above the sheet, under the
+`rebuildSheet` on 270.25: USD 270.25 of cost, no VAT line. P80 cost
+311.40 is 15.2% above the sheet, under the
 flag line of 20%: the estimate may go.
 
 ## Reply (what the client sees)
 
-"For two languages, 20 posts and two 8-second films a month, the
-outline is valid 14 days; a brief fixes the scope." No cost, no
-multiple, no figure. The languages are asked of the client, never
+"We sell 16 or 30 pieces a month, with films of 30 to 45 seconds; a
+short brief shows which fits. Which languages would you like?" No cost,
+no multiple, no figure. The languages are asked of the client, never
 assumed (5bf); this example costs two.
 
 ## Non-expert version

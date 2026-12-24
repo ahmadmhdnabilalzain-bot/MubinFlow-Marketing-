@@ -33,10 +33,10 @@ durations, periods); the client's plan of post types if one exists; the
    section "Monthly lines over a project term" first when the project
    is shorter than a period or crosses periods. Done when the share
    names its basis and each line its kind and period count.
-7. Total and convert ([formula](../frameworks/method-and-formula.md)),
-   then, for one of the two social packages only, show its told price
-   ([price rule](../frameworks/price-rule.md)); work no margin. Done
-   when the sheet shows USD, AED and the price or "price held".
+7. Total ([formula](../frameworks/method-and-formula.md)); state no
+   price figure and work no margin
+   ([price rule](../frameworks/price-rule.md)). Done when the sheet
+   shows USD and "price held; the app shows it before payment".
 8. List the apart lines at cost, outside talent + 20% (4hp). Done
    when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
@@ -49,8 +49,8 @@ durations, periods); the client's plan of post types if one exists; the
 No bundle is sold: five services only, each its own order (4rw, 4vi);
 scheduling is inside the content package (4ul).
 - Cost each service on its own sheet at its own formula
-  ([service lines](../frameworks/service-route-lines.md)); only the
-  social packages have a told price, every other one is held (4ro).
+  ([service lines](../frameworks/service-route-lines.md)); every
+  price is held (5ca) and the app shows it before payment.
   No discount (LEDGER 4cl, 4ml).
 - **Campaigns are ads management** (LEDGER 4un, 4uo): one service with
   the daily replies; its price is held until cost is measured (4ro),
@@ -71,8 +71,8 @@ scheduling is inside the content package (4ul).
   top, and show the all-pictures and all-films prices.
 - An unverified rate above 10% of the total: tell the Operations
   Manager, who tells the Managing Director before the sheet goes anywhere.
-- The client asks for a lower price: change the package (fewer films,
-  shorter, fewer languages); never the price.
+- The client asks for a lower price: offer the other content package
+  where it is smaller (4wn); never the price.
 
 ## Quality gate
 Checklist passes; the sheet reproduces its own total from its lines.

@@ -43,9 +43,8 @@ Run here: `grossFromNet` in `budget-check.mjs` computes gross with
 
 ## Choosing
 
-- **Buy through the agency at card minus commission**: fits a
-  client without a media account; why not direct: the client
-  loses the negotiation.
+- **Buy through the client's own media agency**: fits a client
+  without a media account; we buy none (4vi).
 - **Buy direct at net**: fits a client with an owner relationship.
 - **Package from the owner**: fits several sites; why not single
   faces: the mix may not match the audience.

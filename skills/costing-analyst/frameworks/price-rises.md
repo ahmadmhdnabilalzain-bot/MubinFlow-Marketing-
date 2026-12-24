@@ -1,14 +1,14 @@
 # Rate rises: a rate change moves the cost, never a price
 
 Verified: 2026-12-20. Read when a provider changes a rate on the card, a
-package is re-estimated at renewal, a client asks why a price went up,
+package is re-estimated for a new order, a client asks why a price went up,
 or the Managing Director asks what a rate change does to the books.
 Pricing is parked (4qq, 4qy): this pack holds no price, and a price
 does not move with the sheet (owner, LEDGER 4ml). A rate change moves
 our cost and nothing else. A change of a price is the owner's.
 
-Map: "What a rate change does"; "Which rises are allowed"; "Notice and
-alternatives"; "Choosing".
+Map: "What a rate change does"; "Which rises are allowed"; "A new sheet
+and alternatives"; "Choosing".
 
 ## What a rate change does
 
@@ -34,17 +34,17 @@ watch ([rate card](rate-card.md)).
 
 ## Which rises are allowed
 
-- **At renewal**: the owner sets the amount; a rise is the owner's
+- **On a new order**: the owner sets the amount; a rise is the owner's
   decision, never worked out from the sheet.
-- **Mid-term**: none. The package is paid in full in advance (4qs); the
-  cost of a rate rise inside a term sits in the agency's result, and [vendor
+- **On a paid order**: none. It is paid in full in advance (4qs); the
+  cost of a rate rise sits in the agency's result, and [vendor
   benchmarking](vendor-benchmarking.md) is the response.
 - **Pass-through lines** (permits, licences, venues): at cost, as
   separate lines ([pass-through lines](pass-through-lines.md)).
 - **A scope change** is a new order or a new sheet, never a rise.
 - Never raise an amount to restore a margin target.
 
-## Notice and alternatives
+## A new sheet and alternatives
 
 1. Issue the new sheet with the cause, line by line, and the old sheet
    beside it (both dated). Nothing changes for the client unless the
@@ -52,7 +52,8 @@ watch ([rate card](rate-card.md)).
 2. If the owner changes an amount, offer two alternatives at once: the
    same scope, and a smaller package ([ladder and cuts](
    price-ladder-and-cuts.md)).
-3. Give 60 days' notice before the renewal date `[judgment]`.
+3. A new price applies to the next order only; there is no renewal
+   and no notice period (4nr).
 4. Never mix a rise with a scope increase in one number.
 
 Trap: quoting the vendor's percentage as a rise to the client. A second
@@ -62,10 +63,10 @@ a threat and invites a rival's offer.
 ## Choosing
 
 - **Hold and absorb**: fits a rate rise that leaves the sheet small;
-  log it and re-estimate at the next renewal `[judgment]`.
+  log it and re-estimate at the next order `[judgment]`.
 - **Offer a smaller package**: fits a client with a budget ceiling.
   Misfit: a client who needs the full scope.
-- **Early notice**: fits a known vendor change with a date; misfit: a
+- **Early re-estimate**: fits a dated vendor change; misfit: a
   rate that may reverse; wait for the provider's page to settle for one
   refresh, then issue.
 - **Trap**: passing a rate change on as a flat rise on every package;

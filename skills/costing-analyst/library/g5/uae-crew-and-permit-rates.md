@@ -35,8 +35,8 @@ to the dollar, rounded to the dollar.
 ## What is not sourced
 
 Crew day rates for UAE camera, lighting, sound and art roles:
-`[unverified]`. Rule: ask two production houses for the same
-crew list and take the higher, as the field-work card does
+`[unverified]`. Rule: take the higher of two production-house quotes
+the client obtains for the same crew list, as the field-work card does
 ([field-work card](../../frameworks/field-work-card.md)).
 
 ## Rules: rule, start, depart, trap

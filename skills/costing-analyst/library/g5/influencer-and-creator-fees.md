@@ -23,8 +23,8 @@ adds a line only if a fee is quoted.
 
 ## Figures
 
-None here. The agent gets quotes from UAE creators or their
-agents and records them. The structure to ask for [judgment]:
+None here. The client obtains quotes from UAE creators or their
+agents; the agent records them. The structure to ask for [judgment]:
 a content fee per deliverable (a reel dearer than a story), then
 paid usage by term, then a whitelisting window if the client runs
 the post as an ad from the creator's handle.
@@ -35,7 +35,7 @@ the post as an ad from the creator's handle.
    base + usage (term) + whitelisting (window) + exclusivity.
    Start: write the four lines. Trap: comparing a micro creator's
    content-only quote with a macro creator's bundle.
-2. **Rights rule.** Ask which uses are in the fee; organic
+2. **Rights rule.** The client asks which uses are in it; organic
    posting on the creator's page is the default. Paid use on
    the client's handle is extra.
 3. **Tier rule.** Tiers are bands; engagement and niche move

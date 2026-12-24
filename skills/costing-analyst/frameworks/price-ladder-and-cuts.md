@@ -27,12 +27,13 @@ before anything else.
 ## A request to cut the price
 
 1. Do not return a lower price. Return the sheet of the package as it
-   stands, and two or three reduced variants, each with its own sheet.
-2. Name what each variant removes (pieces, a language, film length,
-   reports), so the reply can say what the smaller package buys.
-3. Done when the variants are dated and the list of what each removes is
-   in the note. Next step: the Managing Director picks one for the
-   owner's decision by the stated day.
+   stands and, for a 30-piece content package, the 16-piece one with
+   its own sheet. No custom package is built (4wn).
+2. Name what the smaller package removes, so the reply can say what it
+   buys. Where no smaller one exists, say plainly that the package
+   stands as offered.
+3. Done when each sheet is dated and the reply is in the note. Next
+   step: the Managing Director sends it on.
 
 ## Failure modes
 
@@ -43,7 +44,7 @@ before anything else.
 
 ## Choosing
 - A ladder: when the client wants tiers; one sheet per tier. A cut
-  request: reduced variants with their own sheets. Neither moves a
-  price.
+  request: the other content package with its own sheet. Neither moves
+  a price.
 - Near alternative, a decoy tier: flagged as a shape problem, never
   built. Report the shape to the Managing Director with the sheets.

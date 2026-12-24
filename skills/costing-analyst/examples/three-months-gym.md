@@ -15,7 +15,8 @@ no pixel size, and a client count that falls in Period 3.
 - Period 3: 10 pictures, 4 carousels, 6 films of 30 s.
 - Classes (assumed, no storyboard; a gym film shows coaches): a 30 s
   film is one people, two hero, three plate shots; the brand film is
-  two people, one hero, three plates.
+  two people, one hero, three plates. Every shot is planned at two
+  paid makes, so the classes do not change the cost.
 - Rival films: 8 of 45 s read once a period.
 - Active clients: ten in Periods 1 and 2, eight in Period 3.
 Method: write counts first, per period, and the sum across periods.
@@ -24,37 +25,37 @@ Method: write counts first, per period, and the sum across periods.
 - Written, 2026-12-09, from the client: "4K for Instagram and the
   gym's lobby screens". Instagram compresses an upload, so 4K there
   is not priced: 1080p. The lobby screens have no pixel size: the
-  Account Manager asks the operator in writing; costed at 1080p.
+  Account Manager asks the client for it; costed at 1080p.
 - A call note "make it look premium" is not a spec.
 Method: 4K needs a print or crop reason on the job; else price the
 default and say what was asked.
 
 ## 3. Per piece (USD)
-Picture 4.55; carousel 4.92; film of 30 s 26.12 (Happy Wan at 0.20 a
-second: generated 5 x (4 + 3 x 2 + 2 x 3) = 80 s, billed 88.9 s =
-17.78); brand film 27.21 (generated 85 s, billed 94.4 s = 18.89; no
-Colourist run, as it is not over 30 s); rival reads 0.35 a period;
-month lines 5.43, and 5.55 in Period 3 (Cloudflare 5 / 8 = 0.625).
-Method: people shots take 4 takes, hero 3, plates 2; divide by 0.9
-once; add the Claude run, stills, voice, music and read.
+Picture 4.56; carousel 4.97; film of 30 s 21.99 (Happy Wan at 0.20 a
+second: generated 30 x 2 = 60 s, billed 66.67 s = 13.33; movement
+test 0.28); brand film 21.99, the same sum (no Colourist run, as it is
+not over 30 s); rival reads 0.35 a period; month lines 5.43, and 5.55
+in Period 3 (Cloudflare 5 / 8 = 0.625).
+Method: every shot takes two paid makes at most; divide by 0.9 once;
+add the movement test, the Claude run, stills, voice, music and read.
 
 ## 4. Sheets
-- Period 1: 12 x 4.55 + 4 x 4.92 + 6 x 26.12 + 5.43 + 0.35 = USD
-  236.78.
-- Period 2: 10 x 4.55 + 6 x 4.92 + 8 x 26.12 + 27.21 + 5.43 + 0.35 =
-  USD 316.97.
-- Period 3: 10 x 4.55 + 4 x 4.92 + 6 x 26.12 + 5.55 + 0.35 = USD
-  227.80.
+- Period 1: 12 x 4.56 + 4 x 4.97 + 6 x 21.99 + 5.43 + 0.35 = USD
+  212.32.
+- Period 2: 10 x 4.56 + 6 x 4.97 + 8 x 21.99 + 21.99 + 5.43 + 0.35 =
+  USD 279.11.
+- Period 3: 10 x 4.56 + 4 x 4.97 + 6 x 21.99 + 5.55 + 0.35 = USD
+  203.32.
 Method: cost each period on its own sheet; no price is worked from it.
 
 ## 5. The package cost
-The three periods cost USD 781.55 in all. Pricing is parked (4qq,
+The three periods cost USD 694.75 in all. Pricing is parked (4qq,
 4qy): the owner sets what the client pays. One sheet over the three
 periods is shown as a note only.
 
 ## 6. How each period's cost moves (USD)
-All pictures: 106 / 120 / 97. As costed: 237 / 317 / 228. All 30 s
-films: 580 / 659 / 528.
+All pictures: 106 / 120 / 97. As costed: 212 / 279 / 203. All 30 s
+films: 490 / 556 / 446.
 
 ## 7. Notes for the Managing Director
 - The cost varies by period; the client sees counts of pieces only.

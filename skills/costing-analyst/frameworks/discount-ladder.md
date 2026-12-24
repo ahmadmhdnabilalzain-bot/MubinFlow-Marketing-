@@ -9,7 +9,7 @@ with a smaller package, never a lower price ([price rule](price-rule.md),
 [price ladder and cuts](price-ladder-and-cuts.md)). This file builds
 the cost ladders that are allowed and finds the discounts that hide.
 
-Map: "Ladders from the cost curve" for term, volume and bundle ladders;
+Map: "Ladders from the cost curve" for volume ladders;
 "Disguised discounts" for the audit; "Choosing" for which ladder fits.
 
 ## Ladders from the cost curve
@@ -18,34 +18,26 @@ The cost of making falls with scale only where the sheet falls. The cost
 lines that fall are real, and each is written onto the sheet in USD:
 
 - **One-off set-up** (brand kit read, voice and style set, first
-  templates) spread over more periods.
+  templates), not repeated on a later order that reuses it.
 - **Batch runs** where the plan sets the same asset in several formats
   (see [resolution and resizes](resolution-and-resizes.md)).
 - **Reused assets** from earlier periods, where the client's licence
   allows reuse.
 
-Method for a term ladder, five steps:
+There is no term ladder: one order at a time, with no 12-month term
+and no renewal (4nr). No bundle is sold: each service is its own order
+(4rw, 4vi).
 
-1. List the sheet lines; mark each one-off or monthly.
-2. For each term (1, 3, 6, 12 periods) build a sheet: one-off lines
-   once, monthly lines times the periods.
-3. Divide each sheet's total by its periods and show cost a period.
-4. State the cause of every fall: "set-up spread", never "volume".
-5. Check coherence below; send the table to the Managing Director,
-   who passes it to the owner with the sheets; the owner sets prices.
+Volume ladder (more pieces a period): one sheet a package size, batch
+lines counted once; send the table to the Managing Director, who passes
+it to the owner with the sheets; the owner sets prices.
 
 Coherence checks (all must pass):
 
-- A longer term never costs a period below the monthly lines alone.
-- Cost a period falls only by the set-up spread; if it falls more, a
-  line is missing from the longer sheet.
+- A fall in cost a piece has a named cost line behind it; if not, a
+  line is missing from the larger sheet.
 - A rise with no added work is a decoy ([price ladder and cuts](
   price-ladder-and-cuts.md)).
-
-Volume ladder (more pieces a period): same method. Count batch lines
-once; cost the larger package on its own sheet. Bundle (two services):
-one sheet with the shared one-off lines once; the saving against two
-separate sheets is real only for the shared lines; show them.
 
 ## Who approves
 
@@ -72,7 +64,7 @@ ask below by that rule:
 - **Scope creep**: a count that drifts above the order; stop at the count.
 - **Free pitch or diagnostic**: refuse free spec work; the Managing
   Director's spec-work policy governs.
-- **Goodwill credit**: resets the price anchor at renewal; none is given.
+- **Goodwill credit**: resets the price anchor at the next order; none is given.
 - **Most-favoured pricing**: decline; each package has its own sheet.
 
 Audit method: for each ask, estimate the added cost X, divide by the
@@ -81,12 +73,10 @@ is a discount and the answer is a smaller variant.
 
 ## Choosing
 
-- **Term ladder**: fits a service with real set-up cost (a content
-  programme). Misfit: a one-off job; there is nothing to spread.
+- **Volume ladder**: fits the two content packages (16 or 30 pieces).
+  Misfit: a one-off job.
 - **Variants of scope**: fits a budget limit (answer with a smaller
   package). Misfit: a client who has the money and wants the full scope.
-- **Bundle**: fits a client buying two services that share set-up.
-  Misfit: unrelated services; no shared line.
 - **Decline with a way forward**: fits a "20% off or we leave" demand;
   the reply names the smaller package.
 - **Trap**: a discount dressed as a term, a bundle or a "founding
@@ -95,5 +85,5 @@ is a discount and the answer is a smaller variant.
   of scripts/price-research.mjs returns the 14.3% more volume a 10%
   discount would need.
 - **Rule**: no discount is offered; only a falling cost shown on the
-  sheet changes a figure. Start with the term ladder. Depart only on
-  a written scope change, never on a demand.
+  sheet changes a figure. Depart only on a written scope change,
+  never on a demand.

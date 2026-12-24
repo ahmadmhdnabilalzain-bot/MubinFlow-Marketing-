@@ -21,20 +21,14 @@ gives, with or without VAT in it, is the most the package may come to.
 
 ## Fit the package
 
-1. If the brief looks too large, change the package in this order, each
-   step stated:
-   a. Shorter films (a shorter film loses a shot: its seconds x the
-      coverage ratio / 0.9 x the unit price).
-   b. Fewer films, swapped for pictures or carousels; a film costs
-      about three to nine times a picture, by its length and takes
-      ([coverage](coverage-and-film-seconds.md)).
-   c. Fewer languages on voice only if the client agrees; this is a
-      package change, not a discount.
-   d. Fewer posts.
-2. A single swap often is not enough: show the cost after each swap
-   until two options fit, with the cost to the cent.
-3. Recommend one with a reason the client can follow (keeps all the
-   films; keeps all the posts).
+1. If the brief looks too large, change only what we sell, each step
+   stated:
+   a. A 30-piece content package becomes the 16-piece one (4wn); no
+      other size or mix is sold.
+   b. A standalone service: fewer pages or kit items.
+   c. A language is dropped only where the client says so (5bf).
+2. Show the cost of each option that fits, to the cent.
+3. Recommend one with a reason the client can follow.
 4. Never fit by: a discount, a lower price, a pass rate under
    90%, a cheaper model tier, fewer Claude steps, a skipped read
    or check, or leaving a line off the sheet.

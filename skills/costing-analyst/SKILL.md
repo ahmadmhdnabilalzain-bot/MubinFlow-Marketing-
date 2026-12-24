@@ -42,8 +42,8 @@ out under the managing director; the price is the owner's.
    two revision rounds, each social piece one; there is no further
    round and no revision line (4qr, 4rk).
 5. **No price, never cost times a number** (4ml, 4qq): nothing is
-   added, discounted or floored. Only the two social packages have a
-   told price ([price rule](frameworks/price-rule.md)).
+   added, discounted or floored. Every price is held until the owner
+   sets it (5ca, [price rule](frameworks/price-rule.md)).
 6. **Apart means apart**: permits, licences, printing at cost, never
    multiplied or in the total; ad spend is the client's own, never on a
    sheet or invoice (4gr). Shoots are not sold until talent registers; other
@@ -56,9 +56,9 @@ out under the managing director; the price is the owner's.
    only, never 4K (a still is 2K at most; 4K only for print or a true
    crop, reason on the job); a call or "perfect on the wall" is no spec.
 9. **Coverage is planned** (LEDGER 4fa): a film is priced on the
-   seconds generated: hero shots 3:1, people 4:1, plates 2:1,
-   divided by the first-pass rate; a 30-second film is not six
-   clips. Rivals' films watched once are a line of their own.
+   seconds generated (2:1, two paid makes at most), over the
+   first-pass rate, plus one movement test line. Rivals' films watched
+   once are a line of their own.
 10. **Fit a budget by the package**: take the budget as the
    ceiling (no VAT is charged), change the package; never the
    price, tier, pass rate or a Claude step.

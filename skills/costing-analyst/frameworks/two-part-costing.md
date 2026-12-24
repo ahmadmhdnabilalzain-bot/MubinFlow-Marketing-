@@ -36,13 +36,14 @@ storyboard's own classes replace a default, named on the sheet.
 | Kind | Default mix, 45 s | Generated |
 |---|---|---|
 | Carousel or image post | 5 stills, 1 each | 5 stills, 1:1 |
-| Animation or motion graphics | 4 hero, 5 plates | 110 s, 2.4:1 |
-| Cinematic, generated characters | 5 people, 2 hero, 2 plates | 150 s, 3.3:1 |
+| Animation or motion graphics | 4 hero, 5 plates | 90 s, 2:1 |
+| Cinematic, generated characters | 5 people, 2 hero, 2 plates | 90 s, 2:1 |
 
 Shots are 5 s. The mixes are planning figures [judgment]. The
 owner's figure, two minutes for 45 s clean (about 9 shots x 2.5
-takes, 2.7:1), sits between the rows and is the standard cinematic
-figure below. A 30 s piece scales the shot count.
+takes, 2.7:1), is above the rows' two paid makes; it stays the
+standard cinematic figure below until the owner restates it. A 30 s
+piece scales the shot count.
 
 Add to each piece, from the pages named, never copied:
 - **Pictures**: Nano Banana 3 at 2K per [rate card](rate-card.md);
@@ -80,13 +81,13 @@ Unit costs:
 
 | Piece | USD |
 |---|---|
-| Static post | 0.24 |
-| Carousel | 1.18 |
+| Static post | 0.12 |
+| Carousel | 0.59 |
 | Motion-graphics reel, 45 s | 7.73 |
 | Cinematic reel, 45 s | 27.30 |
 
-- **Static post**: 4 generations x 0.059 = 0.236.
-- **Carousel**: 5 slides x 4 generations x 0.059 = 1.18.
+- **Static post**: 2 generations x 0.059 = 0.118.
+- **Carousel**: 5 slides x 2 generations x 0.059 = 0.59.
 - **Motion reel, 45 s, rendered in our studio**: 30 pictures x 0.059
   = 1.77. Render 45 s x 30 fps = 1,350 frames x 5 s a frame x 2
   passes = 13,500 s = 3.75 h x 1.09 = 4.0875, + 20% = 4.905. Music 3
@@ -104,18 +105,18 @@ Unit costs:
   music goes into a client piece; a licensed track is used.
 
 ### Packages, a month
-- P1: 4 x (0.236 + 1.18 + 7.725 + 27.297) = 4 x 36.438 = 145.75.
-- P2, default 8 and 8: 6 x 0.236 + 8 x 1.18 + 8 x 7.725 + 8 x
-  27.297 = 1.416 + 9.44 + 61.80 + 218.38 = 291.03.
+- P1: 4 x (0.118 + 0.59 + 7.725 + 27.297) = 4 x 35.73 = 142.92.
+- P2, default 8 and 8: 6 x 0.118 + 8 x 0.59 + 8 x 7.725 + 8 x
+  27.297 = 0.708 + 4.72 + 61.80 + 218.38 = 285.60.
 - P2, other splits: each motion reel swapped for a cinematic one adds
-  27.297 - 7.725 = 19.57. All 16 videos motion: 10.856 + 16 x 7.725
-  = 134.46. All cinematic: 10.856 + 16 x 27.297 = 447.61. Part one
+  27.297 - 7.725 = 19.57. All 16 videos motion: 5.428 + 16 x 7.725
+  = 129.03. All cinematic: 5.428 + 16 x 27.297 = 442.18. Part one
   also moves a little with the split (batch size); re-run it.
 - Add part one (P1 45.10, P2 75.81).
 
 ### No price, no margin, no flag (LEDGER 4qq, 4qy)
-The standard plans' cost today, in USD: P1 190.85 (145.75 + 45.10) and
-P2 366.84 (291.03 + 75.81, the default video split). Cinematic footage
+The standard plans' cost today, in USD: P1 188.02 (142.92 + 45.10) and
+P2 361.41 (285.60 + 75.81, the default video split). Cinematic footage
 is still the largest line (218.38 of P2's generation) and the one to
 watch. The sheet shows cost in USD, the rate
 card date and the lines; the owner sets what the client pays. Never change a

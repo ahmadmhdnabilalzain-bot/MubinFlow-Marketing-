@@ -23,13 +23,13 @@ would make picture-heavy clients subsidise film-heavy ones.
    2 to 4 and issue a new sheet.
 
 ## Per-post costs from the assumed mix, USD
-- Picture about 4.55; carousel about 4.93; 20-second film about 12.52
-  (1080p Happy Wan is 4.44 of it).
+- Picture about 4.56; carousel about 4.97; 30-second film about 21.99
+  (two takes and the movement test; 1080p Happy Wan is 13.33 of it).
 - Monthly lines (plan, report, research, share) about 5.43.
 
 ## Decision points
 - A film over 30 seconds: scale generated seconds and add the
-  Colourist run; do not use the 20-second figure.
+  Colourist run; do not use the 30-second figure.
 - A post that is a story: cost it as the picture it is, or the film.
 
 ## Quality gate

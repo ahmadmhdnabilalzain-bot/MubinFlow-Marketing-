@@ -111,7 +111,7 @@ volume increase to repay a discount d at margin m is d / (m - d).
    wrong, correct it for all clients.
 2. If the client's behaviour made the cost (more changes asked), bill
    new orders from now; log the past ones.
-3. If the package shape is wrong, offer a variant at the next renewal
+3. If the package shape is wrong, offer a variant at the next order
    ([price ladder and cuts](price-ladder-and-cuts.md)).
 4. Never end a client for cost alone (4gi). The decision is to
    re-scope and to fix the rule that let the overrun happen.

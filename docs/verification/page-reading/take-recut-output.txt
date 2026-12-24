@@ -1,0 +1,112 @@
+movement test, one a film                0.00     0.28
+
+# Film cost by length: s shots gen HW stills film
+20 4 40 8.89 0.47 17.25
+film 20 s                               19.16    17.25
+25 5 50 11.11 0.59 19.62
+film 25 s                               21.51    19.62
+30 6 60 13.33 0.71 21.99
+film 30 s                               24.99    21.99
+40 8 80 17.78 0.94 27.08
+film 40 s                               31.17    27.08
+45 9 90 20.00 1.06 29.45
+film 45 s                               33.53    29.45
+60 12 120 26.67 1.42 36.57
+film 60 s                               42.84    36.57
+30 s film, HW                           20.00    13.33
+20 s product film, HW                   11.11     8.89
+20 s first-pass line                     4.44     4.44
+20 s coverage line                       6.67     4.44
+20 s film, one take stated              12.49    12.52
+
+# Per post
+picture                                  4.55     4.56
+carousel                                 4.92     4.97
+20 s film                               19.16    17.25
+30 s film (gym, bakehouse)              26.12    21.99
+30 s brand film                         27.21    21.99
+
+# Three months, gym
+period 1, as costed                    236.78   212.32
+period 1, all pictures                 105.88   106.10
+period 1, all 30 s films               580.42   489.56
+period 2, as costed                    316.97   279.11
+period 2, all pictures                 119.53   119.78
+period 2, all 30 s films               658.78   555.53
+period 3, as costed                    227.80   203.32
+period 3, all pictures                  96.90    97.10
+period 3, all 30 s films               528.30   445.70
+three periods                          781.55   694.75
+
+# Bakehouse
+brief                                  251.90   219.06
+option A                               187.19   166.77
+option B                               199.66   175.08
+
+# Surf school
+hero film generated HW                   7.78     6.67
+hero film                               16.08    15.27
+30 s film other lines                    8.29     8.33
+30 s product film                       24.96    21.94
+month 1                                148.65   135.82
+month 2                                161.35   149.55
+both months                            310.00   285.37
+month 1 all pictures                    55.48    55.59
+month 1 all films                      279.99   246.77
+
+# Old sheet variance, Falaj Bikes (7 films of 20 s)
+class plan film line                    77.78    64.18
+basis                                   46.67    33.07
+class plan total                       214.54   200.94
+billed seconds                         400.00   322.21
+seconds at 0.19                        150.00   122.21
+cost at 0.19                            28.50    23.22
+film actual                             78.50    65.18
+rate effect                             -1.50    -1.22
+Claude actual (example figure)         138.20   143.20
+actual                                 226.15   217.83
+actual less sheet                       45.78    37.46
+percent over                            25.40    20.77
+net of 8.00 credit                      37.78    29.46
+net percent                             20.90    16.33
+Claude usage                            10.75    15.75
+Claude percent                           8.40    12.36
+plan at 0.19                           210.65   197.83
+parts add up                            45.78    37.46
+accepted/billed planned %               36.00    45.00
+accepted/billed actual %                35.00    43.45
+
+# Service costs: still fees at two tries
+1: 16 hero stills                        1.89     0.94
+1: month Fable                         149.08   148.13
+1: month mix                            63.87    62.92
+3: mock-ups                              7.08     3.54
+3: refinement                            3.78     1.89
+3: icons                                 4.25     2.83
+3: imagery                               4.72     2.36
+3: templates                             2.36     1.18
+3: fees                                 29.14    18.75
+3: logo Fable                          116.08   105.69
+3: logo mix                             58.32    47.93
+3: package Fable                       132.06   121.67
+3: package mix                          62.50    52.11
+4: variants                              9.44     4.72
+4: fees                                 15.98    11.26
+4: month Fable                         170.24   165.52
+4: month mix                            63.85    59.13
+4+5: Fable                             234.29   229.57
+4+5: mix                                79.94    75.22
+6a: hero stills                          1.18     0.59
+6a: Fable                              114.27   113.68
+6a: mix                                 29.46    28.87
+
+# Standard pieces (cinematic reel not recut)
+static                                   0.24     0.12
+carousel                                 1.18     0.59
+P1 piece sum                            36.44    35.73
+P1                                     145.75   142.93
+P2                                     291.03   285.62
+P2 all motion                          134.46   129.04
+P2 all cinematic                       447.61   442.19
+P1 with part one                       190.85   188.03
+P2 with part one                       366.84   361.43

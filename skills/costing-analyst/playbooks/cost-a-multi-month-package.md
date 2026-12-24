@@ -1,8 +1,9 @@
 # Playbook: cost a multi-period package
 
 ## Trigger
-A client asks for a package over two or more periods with a mix that
-changes from period to period: a launch, a campaign, a season.
+A client plans two or more periods with a mix that changes from period
+to period: a launch, a campaign, a season. Each period is its own order
+(4nr); the sum across periods is an internal view, never an offer.
 
 ## Inputs
 The brief period by period; the written spec lines (sizes, 4K); the
@@ -25,8 +26,8 @@ The brief period by period; the written spec lines (sizes, 4K); the
    why.
 6. Show for each period the cost if all posts are pictures and if all
    are films.
-7. Phasing is the three period costs. The client sees counts and the
-   told package price, never a cost or a sheet.
+7. Phasing is the three period costs. The client sees counts, never a
+   cost or a sheet; the app shows the price before payment (5ca).
 8. Date the card on every sheet. A period that falls 30 days after
    the card is re-read before it is issued
    ([refresh](refresh-rate-card.md)); say which periods.
@@ -49,7 +50,7 @@ The brief period by period; the written spec lines (sizes, 4K); the
 - Client count changes: the shared share changes; re-issue.
 
 ## Quality gate
-Each period's price is a told social package price or "held"; the sum of
+Each period's price is "held" (5ca); the sum of
 period costs equals the package cost; every spec is written or costed at
 the default; the apart lines are listed or "none named", and asked.
 

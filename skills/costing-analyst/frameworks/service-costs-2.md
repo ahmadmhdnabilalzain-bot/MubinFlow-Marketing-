@@ -20,11 +20,11 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly report and review: analyst S, 1 x 1.198 = 1.20
 - Monthly base: Fable 110.10; mix 33.73.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 44.16; mix 14.14.
-- Variant pictures: 40 variants x 4 tries = 160, Nano Banana 3 2K at
-  0.059 (see service costs, Method): USD 9.44
+- Variant pictures: 40 variants x 2 tries = 80, Nano Banana 3 2K at
+  0.059 (see service costs, Method): USD 4.72
 - Reel cut-downs on GPU: 20 x 15 s x 30 fps x 2 s, L40S +20%: USD 6.54
 - Ad-platform reporting APIs: USD 0.00
-- Monthly Claude with rework: Fable 154.26; mix 47.87; fees 15.98.
+- Monthly Claude with rework: Fable 154.26; mix 47.87; fees 11.26.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Account set-up, pixels, conversions: paid media S, 4 x 0.618 = 2.47
 - Tracking tags built*: web dev. S, 2 x 2.060 = 4.12
@@ -34,7 +34,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 9.20; mix 2.30.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 2.35; mix 0.59.
 - One-off Claude with rework: Fable 11.55; mix 2.89; fees 0.00.
-- **Monthly total**: Fable worst case USD 170.24; 4hg mix USD 63.85.
+- **Monthly total**: Fable worst case USD 165.52; 4hg mix USD 59.13.
 - **One-off**: Fable USD 11.55; mix USD 2.89.
 - Ad spend is the client's own budget, paid by the client to the platform
   (LEDGER 4hn): never in the cost or the price. The reporting APIs of Meta,
@@ -44,7 +44,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   platform: Meta, TikTok, Snapchat, LinkedIn, Google or YouTube, X) with
   the comment and DM replies of section 5 is one service with no
   price set here. Ad spend is apart. Cost = sections 4 + 5: Fable USD
-  234.29 a month at worst case, mix USD 79.94. Set-up once (4 + 5):
+  229.57 a month at worst case, mix USD 75.22. Set-up once (4 + 5):
   Fable USD 17.26, mix USD 4.32, the agency's [judgment]. It
   makes no organic posts: those are the content service's (4un).
 - Files: ppc-specialist playbooks `optimisation`, `testing`, `tracking-check`,
@@ -132,9 +132,9 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Hand-over to the client: account mgr S, 1 x 0.424 = 0.42
 - One-off base: Fable 76.94; mix 19.24.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 36.15; mix 9.04.
-- 5 hero stills x 4 tries, Nano Banana 3 2K on fal at 0.059: USD 1.18
-- One-off Claude with rework: Fable 113.09; mix 28.28; fees 1.18.
-- **One-off**: Fable USD 114.27; mix USD 29.46. Before
+- 5 hero stills x 2 tries, Nano Banana 3 2K on fal at 0.059: USD 0.59
+- One-off Claude with rework: Fable 113.09; mix 28.28; fees 0.59.
+- **One-off**: Fable USD 113.68; mix USD 28.87. Before
   4ho: Fable 39.23, mix 11.50, five pages.
 - **Price**: none here (pricing is parked, 4qq).
 - Run units from [run counts](service-run-counts.md) (Fable, counted

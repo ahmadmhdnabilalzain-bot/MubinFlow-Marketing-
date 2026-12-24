@@ -36,7 +36,7 @@ Each item passes or fails on evidence in the sheet.
       end; no price field holds a figure from a page that could not be
       read (the sheet is incomplete, not priced, not issued).
 - [ ] The sheet's total equals the sum of its lines.
-- [ ] AED = USD x the stated rate, with the rate's date.
+- [ ] Every figure is in USD; no dirham figure is worked out.
 - [ ] A price appears only where the price table holds one; else the
       order says "price held until cost is measured" (4ro, 5ca); never
       a 0 or "free"; never AED times a number; no floor, no added

@@ -28,19 +28,19 @@ figure; the agency charges none, so no back-out either way.
 Method: the budget is the ceiling; cost the brief and offer shapes.
 
 ## 3. The brief costed
-Per post (USD): picture 4.55; carousel 4.92; film of 30 s 26.12
-(Happy Wan: 5 x (4 + 3 x 2 + 2 x 3) = 80 generated s / 0.9 x 0.20
-= 17.78; Claude 7.46, six stills 0.67, voice, music, read 0.21). Month lines
-5.43.
-- 5 x 4.55 + 3 x 4.92 + 8 x 26.12 + 5.43 = USD 251.90.
+Per post (USD): picture 4.56; carousel 4.97; film of 30 s 21.99
+(Happy Wan: 30 x 2 = 60 generated s / 0.9 x 0.20 = 13.33; movement
+test 0.28; Claude 7.46, six stills 0.71, voice, music, read 0.21; no
+generated track goes to a client). Month lines 5.43.
+- 5 x 4.56 + 3 x 4.97 + 8 x 21.99 + 5.43 = USD 219.06.
 Method: cost the brief first; the owner decides whether it fits the
 ceiling.
 
 ## 4. Options
 Two cheaper shapes, shown for the cost only:
-- A: 8 pictures, 3 carousels, 5 films of 30 s (16 posts): USD 187.19.
+- A: 8 pictures, 3 carousels, 5 films of 30 s (16 posts): USD 166.77.
 - B: 5 pictures, 3 carousels, 6 films of 30 s (14 posts):
-  USD 199.66.
+  USD 175.08.
 Method: change the film count, then the post mix; a reel stays 30 s,
 and a cheaper shape lowers the cost and never the amount.
 
@@ -52,17 +52,18 @@ Method: recommend on what the client keeps, in one sentence.
 ## 6. The voice asked for
 We hire no voice artist. The films carry a generated voice (the line is
 USD 0.09 a film), or the client's own recording file, supplied by the
-client. Method: say so plainly; never cost a person we do not hire.
+client. Method: offer the client's recording; never cost a person we
+do not hire, and never tell the client how a voice is made (4bn).
 
 ## 7. The line for the Account Manager
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٥ صور، و٣ كاروسيل (٥ شرائح)،
 و٨ أفلام قصيرة مدة كل فيلم ٣٠ ثانية، بالعربية والإنجليزية،
-ولا نحتسب ضريبة قيمة مضافة. الصوت مولَّد آلياً، أو من ملف صوتي
-تزوّدوننا به.
+ولا نحتسب ضريبة قيمة مضافة. ويمكن استخدام تسجيل المعلّق الذي
+تريدونه إن أرسلتم لنا ملفه الصوتي.
 ```
 We propose 16 posts: 5 pictures, 3 carousels (5 slides) and 8 short
 films of 30 seconds each, in Arabic and English, and we charge no VAT.
-The voice is generated, or comes from an audio file you supply.
+A recording by your chosen voice can be used if you send us the file.
 Method: counts from the proposal digit for digit, no VAT, apart lines
 apart; see [the Arabic line](../frameworks/arabic-client-line.md).

@@ -9,9 +9,8 @@ owns the check (financials (
 1. Read the client's sheet and its rate-card date. Done when the
    mix, the classes and the rates are on the page.
 2. Put both sides on one basis: sum actual spend per line from the
-   run log and provider bills, in USD, shared lines at their share,
-   AED beside it at the sheet's rate. Done when each sheet line has an
-   actual.
+   run log and provider bills, in USD, shared lines at their share.
+   Done when each sheet line has an actual.
 3. Restate the sheet for what was delivered, then split the variance
    into volume, yield, rate, usage and one-offs
    ([split](../frameworks/variance-split.md)). Done when the parts sum

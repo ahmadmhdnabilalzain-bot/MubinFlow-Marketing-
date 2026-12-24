@@ -5,9 +5,8 @@ that is only "over by 33%" cannot be acted on. Split it into parts
 that add up to the total, so each part has one owner.
 
 ## One basis first
-- Both sides in USD (providers bill in dollars), then the AED figure
-  beside it at the sheet's rate. Never compare USD actuals with an
-  AED sheet.
+- Both sides in USD (providers bill in dollars), with no dirham figure
+  ([currency](currency-and-rounding.md)).
 - Actual spend per line from the run log and the provider bills, for
   the same month and the same client.
 - Shared lines at the sheet's share, not the full bill.
@@ -42,10 +41,10 @@ calling the gap yield would blame the Generation Specialist for the
 sheet. Add a sixth part, basis, and keep the five others honest.
 1. Volume, on the old basis: restate the sheet for delivered counts
    at one take a shot (billed seconds = delivered / 0.9).
-2. Basis: restate again at the class ratios the account was really
-   made at (hero 3, people 4, plates 2 unless the Generation
-   Specialist names another): basis = delivered x (ratio - 1) / 0.9
-   x sheet rate. It is the old sheet's omission, owned by the
+2. Basis: restate again at the takes the account was really made
+   at (2 a shot unless the Generation Specialist names fewer), with
+   its movement tests: basis = delivered x (ratio - 1) / 0.9 x sheet
+   rate, plus the tests. It is the old sheet's omission, owned by the
    Costing Analyst, and becomes the coverage line of the new sheet.
    If the takes were not made (one take a shot, say), basis is nil.
 3. Yield: billed seconds beyond the coverage-restated billed

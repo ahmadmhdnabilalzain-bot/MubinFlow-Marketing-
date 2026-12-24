@@ -5,11 +5,12 @@ provider is proposed for a line, a supplier quote arrives (a voice
 artist, a venue, a printer, a rented GPU), or someone asks where the
 agency could spend less. Two standing rules bind it: the best model for
 the kind of step (4db) and a rate card that proves itself (4cx, 4er).
-A benchmark proposes; the managing director decides a switch, because a
-cheaper vendor may be a weaker one. A saving on the sheet lowers our cost, not
-the price (prices are the owner's, 4ml), so it is margin; it counts as margin
-only once it is decided and dated ("a saving is not margin" until then, see
-the managing director's agency economics).
+A benchmark proposes; a new paid tool, plan or vendor goes to the owner,
+and the managing director settles only spend inside an order's own budget
+(4gi), because a cheaper vendor may be a weaker one. A saving on the sheet
+lowers our cost, not the price (prices are the owner's, 4ml), so it is
+margin; it counts as margin only once it is decided and dated ("a saving is
+not margin" until then, see the managing director's agency economics).
 
 Map: "Normalise first" for like-for-like; "Landed cost" for the number
 to compare; "Quote terms" for what to read in a quote; "Savings
@@ -93,8 +94,9 @@ only when no cell is unknown that affects cost.
   [S5820]: open with the usage figure, not with a discount ask.
 - Trade term for price only where the vendor's own price page offers a
   tier for it; a verbal promise is not a price ([rate card](rate-card.md)).
-- Never place an order or sign: a purchase is the managing director's act; the
-  analyst prepares the comparison and the managing director decides.
+- Never place an order or sign: the analyst prepares the comparison. A
+  new paid tool, plan or vendor is the owner's decision; the managing
+  director settles only spend inside an order's own budget (4gi).
 
 ## Savings ranking
 
@@ -125,6 +127,6 @@ generations that failed review.
 - **Commit and negotiate**: fits a stable usage over three months.
   Misfit: a new service; no floor to commit against.
 - **Switch the vendor**: fits where the gate passes at a lower landed
-  cost, at the managing director's decision. Misfit: where the owner's
+  cost; a new paid vendor needs the owner. Misfit: where the owner's
   best-model rule applies and the gate result is only equal.
 - **Do nothing**: right when the line is under 2% of annual spend.

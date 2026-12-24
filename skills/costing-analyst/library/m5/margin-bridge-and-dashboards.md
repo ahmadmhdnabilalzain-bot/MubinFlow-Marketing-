@@ -9,9 +9,9 @@ margin is worked (4qq, 4qy).
 ## The one-page cost bridge
 
 Start at the sheet cost and walk to the actual cost through the
-variance parts. All AED, with the USD in a column beside.
+variance parts. All in USD.
 
-| Step | AED |
+| Step | USD |
 | --- | --- |
 | Sheet cost | 439.89 |
 | Volume | +30.00 |
@@ -29,7 +29,7 @@ pack's ([variance split](../../frameworks/variance-split.md)).
 
 ## Reporting rules
 
-1. One basis first: USD and AED, same month, same client, shared
+1. One basis first: USD, same month, same client, shared
    lines at their share.
 2. Say the flag level: sheet x 1.2 [judgment]; amber from 1.1.
 3. Never explain a variance with a word ("busy month"): name the
@@ -54,7 +54,7 @@ A dashboard with more than five panels is read for one and ignored.
 
 ## Traps
 
-- A bridge in USD for a report in AED.
+- A bridge that mixes currencies.
 - A figure shown before the cost basis is stated.
 - Averages across clients hiding one client's overrun.
 

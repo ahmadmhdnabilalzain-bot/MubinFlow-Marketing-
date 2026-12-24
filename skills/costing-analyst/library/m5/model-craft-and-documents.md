@@ -12,8 +12,8 @@ guess in a table.
 2. Every number typed once, in inputs; a named range for the peg. No
    constant inside a formula.
 3. One formula pattern down a column; a changed row is a flag.
-4. Check cells at the foot: total equals the sum of lines; AED
-   equals USD x peg; each shows OK or a named failure.
+4. Check cells at the foot: total equals the sum of lines; each shows
+   OK or a named failure.
 5. Protect formula cells; leave inputs unlocked.
 6. Test cases: re-compute the pack's worked sheets
    ([daily](../../examples/package-daily.md),
@@ -36,11 +36,11 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
 ## Documents
 
 - Cost sheet: internal. Lines, rates with dates and sources, totals
-  in USD and AED, assumptions, `[unverified]` list
+  in USD, assumptions, `[unverified]` list
   ([template](../../templates/review-cost-sheet.md)).
 - Client price page: external. The client's lines in the client's
-  language, the price with no VAT, validity and lapse date, what
-  is not included. No cost, no multiple, no rate
+  language, the price with no VAT, what is not included. No cost, no
+  multiple, no rate
   ([Arabic line](../../frameworks/arabic-client-line.md)).
 - Cost model: the signed record of cost; it sets no price
   ([template](../../templates/cost-model.md)).
@@ -54,7 +54,7 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
 
 ## Choosing
 
-- Spreadsheet: fits a human review.
+- Spreadsheet: fits a second agent role's review.
   Script: fits repeated sheets and tests. Do both for a sheet over
   USD 5,400 [judgment].
 - A spreadsheet alone does not fit a repeated sheet with no tests.

@@ -16,7 +16,7 @@ the forecast table, the flag list.
 
 ## Steps
 
-1. Put actuals on one basis: USD then AED, same month and client,
+1. Put actuals on one basis: USD, same month and client,
    shared lines at their share
    ([split](../../frameworks/variance-split.md)).
 2. Forecast per client with the phased method

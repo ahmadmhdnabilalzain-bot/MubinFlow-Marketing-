@@ -21,24 +21,25 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
   under this film only.
 
 ## The hero film, USD
-- Generated: 5 x (2 x 2 + 1 x 3) = 35 s; billed 35 / 0.9 = 38.9 s on
-  Happy Wan at 0.20 a second: 7.78.
-- Stills for the 3 generated shots 0.33; voice, 40 s, 0.12; read of
-  the 40 s cut 0.04. No music line: the licence is third-party.
+- Generated: 15 x 2 = 30 s; billed 30 / 0.9 = 33.33 s on Happy Wan at
+  0.20 a second: 6.67. Movement test 0.28.
+- Stills for the 3 generated shots, 2 tries each, 0.35; voice, 40 s,
+  0.12; read of the 40 s cut 0.04. No music line: the licence is
+  third-party.
 - Claude film run 7.46 with the Colourist run 0.35, grade and edit
   counted once.
-- Hero film 16.08.
+- Hero film 15.27.
 
 ## Months
-- A 30 s product-class film: generated 5 x (3 x 3 + 3 x 2) = 75 s,
-  billed 83.33 s = 16.67, with the Claude run, stills, voice and read
-  8.29: 24.96.
-- Month 1: 6 x 4.55 + 4 x 24.96 + 16.08 + 5.43 = USD 148.65.
-- Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 24.96 + 5.43 = USD 161.35.
-- The two months cost USD 310.00 in all. Pricing is parked (4qq,
+- A 30 s product-class film: generated 30 x 2 = 60 s, billed 66.67 s
+  = 13.33, movement test 0.28, with the Claude run, stills, voice and
+  read 8.33: 21.94.
+- Month 1: 6 x 4.56 + 4 x 21.94 + 15.27 + 5.43 = USD 135.82.
+- Month 2: 8 x 4.56 + 4 x 4.97 + 4 x 21.94 + 5.43 = USD 149.55.
+- The two months cost USD 285.37 in all. Pricing is parked (4qq,
   4qy): the owner sets the amount.
-- Month 1's cost if all 11 posts were pictures: USD 55.48; all films:
-  USD 279.99.
+- Month 1's cost if all 11 posts were pictures: USD 55.59; all films:
+  USD 246.77.
 
 ## Apart from the sheet, at cost
 Each with its quote date 2026-12-11, valid 14 days, lapsing

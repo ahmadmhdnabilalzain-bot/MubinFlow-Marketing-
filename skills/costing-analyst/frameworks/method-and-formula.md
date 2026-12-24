@@ -47,9 +47,9 @@ The number of platforms never multiplies the generation lines.
 - Text line (USD) = counted input tokens x input price + counted
   output tokens x output price.
 - Generation line (USD) = quantity x published unit price x 1 / 0.9.
-- Film line (USD) = delivered seconds x class ratio (hero 3, people
-  4, plates 2) x rate / 0.9, shown as a first-pass line and a
-  coverage line ([coverage](coverage-and-film-seconds.md)).
+- Film line (USD) = delivered seconds x 2 takes x rate / 0.9, shown
+  as a first-pass line and a coverage line, plus a movement test line
+  ([coverage](coverage-and-film-seconds.md)).
 - GPU line (USD) = frames x seconds a frame / 3,600 x price an
   hour, no 1 / 0.9 ([GPU lines](gpu-render-lines.md)).
 - Total (USD) = sum of lines, shared lines at their share.

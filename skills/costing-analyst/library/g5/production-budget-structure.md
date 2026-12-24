@@ -21,8 +21,8 @@ a phone-shot clip by the client's own staff: no crew line exists.
 ## The form (starting structure)
 
 A sectioned bid form is the method; the sections below are the
-pack's own starting order [judgment]. The agent gets UAE quotes
-from production houses and fills each line from them. Starting
+pack's own starting order [judgment]. The client obtains UAE quotes
+from production houses; the agent fills each line from them. Starting
 order:
 
 1. Pre-production: producer, director prep, casting, scouting.
@@ -46,8 +46,8 @@ order:
    a base, so two bids cannot be compared.
 2. **Fringe rule.** Talent pay carries any payroll or agency
    handling as separate lines, never folded into the day fee.
-   Start: ask the UAE production house or talent agency for the
-   percentages in writing. Trap: assuming a percentage nobody
+   Start: the client gets the percentages in writing from the UAE
+   production house or talent agency. Trap: assuming a percentage nobody
    quoted.
 3. **Contingency rule.** This budget is kept apart from the agency's
    cost sheet, which carries no contingency (4ch). In it, contingency

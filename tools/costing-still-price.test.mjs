@@ -23,20 +23,20 @@ test('no costing sum uses the list price of another maker', () => {
 
 test('the piece sums are the price times the stills', () => {
   const t = flat('two-part-costing.md');
-  for (const [n, make] of [[4, 'generations'], [30, 'pictures'],
+  for (const [n, make] of [[2, 'generations'], [30, 'pictures'],
     [27, 'keyframe pictures']]) {
     const want = `${n} ${make} x ${price}`;
     assert.ok(t.includes(want), want);
   }
-  assert.ok(t.includes(`= ${usd(20)}.`), 'carousel');
-  assert.ok(t.includes(`| Carousel | ${two(20)} |`), 'carousel row');
+  assert.ok(t.includes(`= ${usd(10)}.`), 'carousel');
+  assert.ok(t.includes(`| Carousel | ${two(10)} |`), 'carousel row');
 });
 
 test('the service sums are the price times the stills', () => {
   const one = flat('service-costs.md');
-  for (const n of [32, 100, 120, 64, 72, 80, 40, 4]) {
+  for (const n of [16, 100, 60, 32, 48, 40, 20, 4]) {
     assert.ok(one.includes(`USD ${two(n)}`), `${n} stills`);
   }
-  assert.ok(flat('service-costs-2.md').includes(`USD ${two(160)}`));
-  assert.ok(flat('service-costs-2.md').includes(`USD ${two(20)}`));
+  assert.ok(flat('service-costs-2.md').includes(`USD ${two(80)}`));
+  assert.ok(flat('service-costs-2.md').includes(`USD ${two(10)}`));
 });

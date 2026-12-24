@@ -38,8 +38,8 @@ on its packaging is three licences.
 4. **Transfer rule.** The client holds the licence on its own file
    in its own name; we buy none. A second client needs a second one.
 5. **Font-count rule.** List each place the font appears and
-   count the measure: users, views, titles, impressions. Ask for
-   a quote scoped to that use [S6002]. Trap: a desktop licence
+   count the measure: users, views, titles, impressions. The client
+   asks for a quote scoped to that use [S6002]. Trap: a desktop licence
    for a web font.
 6. **Open-font rule.** Prefer a font under an open licence when
    the brief allows; read the licence text on the day. Depart:

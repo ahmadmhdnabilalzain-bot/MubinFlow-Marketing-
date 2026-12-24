@@ -13,8 +13,8 @@ through its own shooters is priced on the
   The agency does not generate them: no film-generation line, no coverage
   ratio, no 0.9.
 - **Generated**: seconds the agency makes (a sky, a second vessel, a
-  skyline behind the boat). Price these at their class ratio and
-  0.9 ([coverage](coverage-and-film-seconds.md)).
+  skyline behind the boat). Price these at 2 takes and 0.9, with the
+  movement test ([coverage](coverage-and-film-seconds.md)).
 A 40-second film of 25 plate seconds and 15 generated is costed on 15
 generated seconds, not 40, and its shots are only the generated ones.
 
@@ -25,7 +25,7 @@ generated seconds, not 40, and its shots are only the generated ones.
   are counted once, with the Colourist run when it passes 30 s.
 - Voice in each language on the delivered 40 seconds; the Gemini
   read of the whole cut.
-- Music: none generated when the client's licensed track is wanted;
+- Music: no generated music; the client's licensed track, or none;
   the licence is a third-party line.
 - Nothing for the shoot: it is not the agency's API cost.
 

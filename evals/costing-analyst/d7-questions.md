@@ -121,16 +121,16 @@ File: frameworks/coverage-and-film-seconds.md
 A 20-second film, two hero and two plates shots at 5 s, Happy Wan 1080p 0.20:
 film line?
 
-Expected: 5 x (2x3 + 2x2) = 50 s; /0.9 = 55.56; x 0.20 = USD 11.11.
+Expected: 20 x 2 = 40 s; /0.9 = 44.44; x 0.20 = USD 8.89.
 
 File: frameworks/coverage-and-film-seconds.md
 
 ### D7-Q15 (selection)
-No storyboard exists. Flat three takes a shot, or classes?
+No storyboard exists. How many takes a shot, and what else on the film line?
 
-Expected: The assumed class mix stated at the top with all-plates and all-
-people bounds; flat three overprices plates a third and underprices people a
-quarter.
+Expected: Two paid makes at most for every class, so 2:1 (never a third);
+the shot list written and named as assumed on the sheet; one movement test
+line a film.
 
 File: frameworks/coverage-and-film-seconds.md
 

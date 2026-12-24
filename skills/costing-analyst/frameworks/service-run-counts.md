@@ -13,15 +13,18 @@ playbook changes size.
 
 ## Logo and identity: runs, USD
 - Logo Designer: open the job 0.354; read the field 0.479; write
-  the concepts 0.540; build three, show two 0.946; test sheet 0.411;
+  the concepts 0.540; build the routes 0.946; test sheet 0.411;
   present the routes 0.499; accept and build 0.337; short
   guidelines 0.435; hand over 0.389. Nine runs, USD 4.390.
 - Creative Director review 0.580; Arabic Editor, written copy 0.361;
   Gulf Arabic Reader 0.448; Quality Reviewer, accept a picture 0.498.
-- Claude total 6.277. Stills: 3 route stills and 3 mock-up stills,
-  Nano Banana 3 at USD 0.059, / 0.9: 6 x 0.066 = 0.396. Files: exports
+- The build run was counted when it built three routes; a logo order
+  now shows five, so it is `[unverified]` until re-counted.
+- Claude total 6.277. Stills: 5 route stills and 5 mock-up stills,
+  Nano Banana 3 at USD 0.059, / 0.9: 10 x 0.066 = 0.66. Files: exports
   none paid.
-- Sheet USD 6.68. Pricing is parked (4qq); the sheet shows cost only.
+- Sheet 6.277 + 0.66 = USD 6.94. Pricing is parked (4qq); the sheet
+  shows cost only.
 - Round cost (information only, never a line): Logo Designer revision run
   0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
   The round is on the agency.
