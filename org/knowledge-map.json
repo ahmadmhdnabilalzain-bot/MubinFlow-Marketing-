@@ -7525,7 +7525,7 @@
     "skills/design-foundations/interface/navigation-car",
     "ds-tables.md"
    ],
-   "services": [],
+   "services": "all",
    "byName": true
   },
   {
@@ -11612,7 +11612,9 @@
   },
   {
    "match": "skills/zernio/scheduling-and-queues.md",
-   "services": [],
+   "services": [
+    "social-content"
+   ],
    "byName": true
   },
   {
@@ -11863,7 +11865,9 @@
     "skills/social-media-manager/playbooks/platform-ins",
     "tagram.md"
    ],
-   "services": []
+   "services": [
+    "social-content"
+   ]
   },
   {
    "match": [

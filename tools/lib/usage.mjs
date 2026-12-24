@@ -428,6 +428,10 @@ async function seatAsk(q) {
 export const reviewFaults = (c, faults) => c.stepKind !== 'review'
   ? faults : faults.filter((f) => !f.startsWith('copyAmbitionFaults:'));
 
+/** The words a call carried: the rules, guides and passages. */
+const sentText = (k) => k
+  && [k.text, k.guides, k.passageBlock].join("\n");
+
 /** Judges an answer's text against the rules the call carried; a
  * breach is filed and thrown, so it is sent back before anyone sees
  * it. */
@@ -642,7 +646,8 @@ export async function gatedFetch(url, init = {}) {
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
-    noteWorked(door, cut.followed, textOfAnswer(r.provider, buf));
+    noteWorked(door, cut.followed, textOfAnswer(r.provider, buf),
+      sentText(k));
     const costUsd = a.micros == null ? null : a.micros / 1e6;
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
@@ -747,7 +752,8 @@ export async function gatedCommand(spec, run) {
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
-    .filter(Boolean).join("\n"));
+    .filter(Boolean).join("\n"),
+    sentText(k));
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }

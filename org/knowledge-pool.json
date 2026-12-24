@@ -823,32 +823,32 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2769,
-   "bytes": 14771765
+   "files": 2770,
+   "bytes": 14779211
   },
   "logo-and-identity/studies": {
    "files": 2264,
    "bytes": 11336000
   },
   "social-content/studies": {
-   "files": 2531,
-   "bytes": 13002664
+   "files": 2533,
+   "bytes": 13014413
   },
   "social-campaigns/studies": {
-   "files": 2700,
-   "bytes": 13947218
+   "files": 2701,
+   "bytes": 13954664
   },
   "website/craft": {
    "files": 1743,
    "bytes": 11375682
   },
   "logo-and-identity/craft": {
-   "files": 919,
-   "bytes": 6254933
+   "files": 920,
+   "bytes": 6262379
   },
   "social-content/craft": {
-   "files": 1614,
-   "bytes": 10621185
+   "files": 1615,
+   "bytes": 10632860
   },
   "seo-geo/craft": {
    "files": 964,
@@ -891,12 +891,12 @@
    "bytes": 288764
   },
   "ugc-photo-video/studies": {
-   "files": 988,
-   "bytes": 5559608
+   "files": 989,
+   "bytes": 5567054
   },
   "seo-geo/studies": {
-   "files": 836,
-   "bytes": 4624163
+   "files": 837,
+   "bytes": 4631609
   },
   "social-content/rules": {
    "files": 33,
@@ -23402,7 +23402,7 @@
       "Navigation, cards and tables",
       "Use when designing menus, headers, tabs, breadc...",
       "2440732074945036",
-      "craft",
+      "studies",
       7446
      ],
      "uae-design-system.md": [
@@ -47930,7 +47930,7 @@
      "Scheduling and queues",
      "Verified: 2026-12-13",
      "486f80d70034184a",
-     "craft",
+     "studies",
      4303
     ],
     "scopes-and-access.md": [

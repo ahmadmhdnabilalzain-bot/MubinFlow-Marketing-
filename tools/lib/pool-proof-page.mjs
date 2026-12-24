@@ -8,7 +8,7 @@ const table = (head, rows) => [pad(head), pad(head.map(() => "---")),
 
 const agentRows = (agents) => agents.map((a) => [a.id, a.verdict,
   a.served, a.calls, a.whole.length, a.part.length, a.used.length,
-  a.said.length, a.unshown.length,
+  a.said.length, a.named.length, a.unshown.length,
   a.false.length]);
 
 const serviceRows = (agents) => agents.flatMap((a) => [...a.services]
@@ -42,7 +42,7 @@ export function page(m, cover, cost, notes) {
     `- never reached: ${m.never.length}`,
     `- no seat can be served: ${m.noSeat.length}`, "", "## Per agent", "",
     ...table(["agent", "verdict", "served", "calls", "whole", "part",
-      "used", "said",
+      "used", "said", "named",
       "unshown", "false"], agentRows(m.agents)), "",
     "## Per service", "",
     ...table(["agent", "service", "calls", "files"],
@@ -61,6 +61,7 @@ export function fileList(m) {
     ...a.part.map(([f, why]) => [a.id, why, f]),
     ...a.used.map(([f]) => [a.id, "used", f]),
     ...a.said.map((f) => [a.id, "said followed", f]),
+    ...a.named.map((f) => [a.id, "named, shown", f]),
     ...a.unshown.map((f) => [a.id, "named, not shown", f]),
     ...a.false.map((f) => [a.id, "false claim", f])]);
   return `${[...rows, ...m.noSeat.map((f) => ["-", "no seat", f])]

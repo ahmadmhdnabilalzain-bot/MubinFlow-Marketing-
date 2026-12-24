@@ -10,6 +10,8 @@ lines, run files and stored documents under `jobs/`. The file lists are in
 - used: six words in a row found in that file alone, not in what the agent
   was told about the job, and seen in what it wrote there. A lower bound: a rule
   followed in other words is not seen.
+- named: files a seat named with a rule whose words are in the work. Listed
+  only: a claim never makes an agent proved.
 - unshown: files a seat named with a rule that is in the file, but whose words
   are not in the work. false: claims of a file not sent or a rule not
   in it.
@@ -27,39 +29,39 @@ Pool files: 6570.
 
 ## Per agent
 
-|agent|verdict|served|calls|whole|part|used|said|unshown|false|
-|---|---|---|---|---|---|---|---|---|---|
-|managing-director|reached but not seen used|2230|3|0|13|0|0|0|0|
-|account-manager|reached but not seen used|2297|10|3|14|0|0|0|0|
-|client-onboarding|proved|2257|8|6|10|1|4|0|0|
-|marketing-strategist|reached but not seen used|2430|28|1|16|0|0|0|0|
-|project-manager|no real record|2237|0|0|0|0|0|0|0|
-|operations-manager|reached but not seen used|2264|6|0|9|0|0|0|0|
-|creative-director|proved|4314|182|2|307|1|0|0|0|
-|copywriter|proved|2493|192|26|141|1|5|0|0|
-|graphic-designer|reached but not seen used|2670|134|16|103|0|17|0|0|
-|arabic-editor|reached but not seen used|2229|100|6|57|0|7|0|0|
-|gulf-reader|reached but not seen used|2206|5|3|11|0|0|0|0|
-|social-media-manager|no real record|2682|0|0|0|0|0|0|0|
-|performance-lead|no real record|2270|0|0|0|0|0|0|0|
-|seo-specialist|no real record|2324|0|0|0|0|0|0|0|
-|ppc-specialist|no real record|2338|0|0|0|0|0|0|0|
-|cro-specialist|no real record|2368|0|0|0|0|0|0|0|
-|crm-email-specialist|no real record|2258|0|0|0|0|0|0|0|
-|costing-analyst|no real record|2454|0|0|0|0|0|0|0|
-|web-developer|reached but not seen used|2776|96|2|89|0|0|0|0|
-|marketing-analyst|no real record|2363|0|0|0|0|0|0|0|
-|generation-specialist|reached but not seen used|2726|439|0|224|0|0|0|0|
-|film-producer|no real record|2612|0|0|0|0|0|0|0|
-|film-editor|no real record|2788|0|0|0|0|0|0|0|
-|colourist|no real record|2583|0|0|0|0|0|0|0|
-|sound-designer|no real record|2568|0|0|0|0|0|0|0|
-|compositor|no real record|2691|0|0|0|0|0|0|0|
-|logo-designer|no real record|2275|0|0|0|0|0|0|0|
-|business-kit-designer|no real record|2342|0|0|0|0|0|0|0|
-|quality-reviewer|no real record|4065|5|0|0|0|0|0|0|
-|trend-analyst|no real record|2272|0|0|0|0|0|0|0|
-|community-manager|no real record|2299|0|0|0|0|0|0|0|
+|agent|verdict|served|calls|whole|part|used|said|named|unshown|false|
+|---|---|---|---|---|---|---|---|---|---|---|
+|managing-director|reached but not seen used|2230|3|0|13|0|0|0|0|0|
+|account-manager|reached but not seen used|2297|10|3|14|0|0|0|0|0|
+|client-onboarding|proved|2257|8|6|10|1|4|0|0|0|
+|marketing-strategist|reached but not seen used|2430|28|1|16|0|0|0|0|0|
+|project-manager|no real record|2237|0|0|0|0|0|0|0|0|
+|operations-manager|reached but not seen used|2264|6|0|9|0|0|0|0|0|
+|creative-director|proved|4314|182|2|307|1|0|0|0|0|
+|copywriter|proved|2493|192|26|141|1|5|0|0|0|
+|graphic-designer|reached but not seen used|2670|134|16|103|0|17|0|0|0|
+|arabic-editor|reached but not seen used|2229|100|6|57|0|7|0|0|0|
+|gulf-reader|reached but not seen used|2206|5|3|11|0|0|0|0|0|
+|social-media-manager|no real record|2682|0|0|0|0|0|0|0|0|
+|performance-lead|no real record|2270|0|0|0|0|0|0|0|0|
+|seo-specialist|no real record|2324|0|0|0|0|0|0|0|0|
+|ppc-specialist|no real record|2338|0|0|0|0|0|0|0|0|
+|cro-specialist|no real record|2368|0|0|0|0|0|0|0|0|
+|crm-email-specialist|no real record|2258|0|0|0|0|0|0|0|0|
+|costing-analyst|no real record|2454|0|0|0|0|0|0|0|0|
+|web-developer|reached but not seen used|2776|96|2|89|0|0|0|0|0|
+|marketing-analyst|no real record|2363|0|0|0|0|0|0|0|0|
+|generation-specialist|reached but not seen used|2726|439|0|224|0|0|0|0|0|
+|film-producer|no real record|2612|0|0|0|0|0|0|0|0|
+|film-editor|no real record|2788|0|0|0|0|0|0|0|0|
+|colourist|no real record|2583|0|0|0|0|0|0|0|0|
+|sound-designer|no real record|2568|0|0|0|0|0|0|0|0|
+|compositor|no real record|2691|0|0|0|0|0|0|0|0|
+|logo-designer|no real record|2275|0|0|0|0|0|0|0|0|
+|business-kit-designer|no real record|2342|0|0|0|0|0|0|0|0|
+|quality-reviewer|no real record|4065|5|0|0|0|0|0|0|0|
+|trend-analyst|no real record|2272|0|0|0|0|0|0|0|0|
+|community-manager|no real record|2299|0|0|0|0|0|0|0|0|
 
 ## Per service
 
