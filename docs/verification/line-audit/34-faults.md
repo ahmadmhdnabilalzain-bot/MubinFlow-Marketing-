@@ -425,3 +425,7 @@ Line numbers are those of the text as read.
   Now: designer's [print framework](../graphic-designer/frameworks/print.md)
   holds the sourced bands. Ask the printer
   Why: pointed to the print bands with no link
+- skills/out-of-home/static-and-print-files.md, line 17.
+  Said: designer's [print framework](../graphic-designer/frameworks/print.md)
+  Now: designer's print framework (the graphic-designer pack's print file)
+  Why: linked outside the pack
