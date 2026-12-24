@@ -52,6 +52,8 @@ not quoted. Windows and limits are in
 
 ## WhatsApp Business
 
+- We do not answer WhatsApp chats; direct people to the client's
+  WhatsApp link. The rest is advice for the client's own team.
 - The business app or the platform: opt-in, the 24-hour service window,
   templates outside it, opt-out honoured. [S4][S5]
 - Pitfalls: a template message is a release (a message to real people);

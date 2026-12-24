@@ -68,4 +68,5 @@ matters, no sharing of member details.
 - **Paid contractors** fits a regulated sector or round-the-clock cover.
   Why not a tiny group: cost beats value.
 - **Bot-first moderation** fits spam and links. Why not for tone and
-  Arabic nuance: it needs a human second look.
+  Arabic nuance: it needs a second look
+  by the lead agent, and by the client's own staff for a ban.

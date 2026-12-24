@@ -17,7 +17,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
 
 ## Steps
 
-1. Interview the client contact for the ten questions customers ask most
+1. Ask the client contact, in writing in the app, for the ten top questions
    and the five complaints that hurt most. Done when each has an
    approved answer pattern, not a fixed text for complaints.
 2. Choose the setting with the client: they handle replies, or the

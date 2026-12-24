@@ -14,17 +14,17 @@
 |---|---|---|---|---|
 | rim-2705-001 | 2027-05-10 09:20 | instagram | praise | machine |
 | rim-2705-002 | 2027-05-10 11:05 | instagram | delivery question | machine |
-| rim-2705-003 | 2027-05-10 13:30 | whatsapp | missing item | me |
+| rim-2705-003 | 2027-05-10 13:30 | instagram | missing item | me |
 | rim-2705-004 | 2027-05-10 17:45 | instagram | allergy report | client |
 | rim-2705-005 | 2027-05-11 08:50 | tiktok | praise | me |
 | rim-2705-006 | 2027-05-11 12:10 | instagram | health question | client |
 | rim-2705-007 | 2027-05-11 15:30 | instagram | spam link | me |
-| rim-2705-008 | 2027-05-12 10:00 | whatsapp | subscription question | me |
+| rim-2705-008 | 2027-05-12 10:00 | instagram | subscription question | me |
 | rim-2705-009 | 2027-05-12 21:15 | instagram | other language | me |
 | rim-2705-010 | 2027-05-13 09:40 | instagram | troll | me |
 | rim-2705-011 | 2027-05-13 14:25 | instagram | press query | account-manager |
 | rim-2705-012 | 2027-05-14 11:10 | instagram | allergy report | client |
-| rim-2705-013 | 2027-05-14 16:30 | whatsapp | missing item | me |
+| rim-2705-013 | 2027-05-14 16:30 | instagram | missing item | me |
 | rim-2705-014 | 2027-05-15 10:45 | instagram | praise | machine |
 
 ## Actions and responses
