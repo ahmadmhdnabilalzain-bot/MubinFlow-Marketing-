@@ -58,7 +58,8 @@ both languages. Close a review gap before building more pages.
    [UAE](../uae.md) file). Consistency matters more than volume
    [judgment].
 9. Keep the profile current on a fixed cadence [judgment]: add 4 or more
-   of the client's own photos a month (team, premises, completed jobs); post an update
+   of the client's own photos a month (team, premises, completed jobs); post
+   an update
    or offer every 2 weeks; seed and answer Q&A within 2 working days;
    review hours before every holiday and Ramadan. Add attributes
    (languages spoken, accessibility, payment). Proof it works: profile

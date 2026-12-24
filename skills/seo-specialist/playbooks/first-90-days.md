@@ -64,8 +64,8 @@ work on a site that cannot be indexed is wasted money.
 Technical fixes can show in crawling within days and in rankings within
 weeks; new content and links usually take months to show a stable
 effect, and there is no guaranteed date [judgment]. Say this in writing at
-the start and show a leading-indicator list: indexed pages, impressions on target
-clusters, crawl errors, review velocity. Do not promise a ranking.
+the start and show a leading-indicator list: indexed pages, impressions on
+target clusters, crawl errors, review velocity. Do not promise a ranking.
 
 
 ## Settings that set the pace, read 2026-12-14
