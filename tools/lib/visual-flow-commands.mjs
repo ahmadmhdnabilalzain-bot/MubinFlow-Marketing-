@@ -23,6 +23,8 @@ const barCompareCommand = from('./sector-bar-command.mjs',
 const cardsPreviewCommand = from('./card-preview-command.mjs',
   'cardsPreviewCommand');
 const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
+const copyPagesCommand = from('./copy-pages-command.mjs',
+  'copyPagesCommand');
 const screenChoiceCommand = from('./screen-choice-command.mjs',
   'screenChoiceCommand');
 const cardsExpandCommand = from('./cards-expand-command.mjs',
@@ -102,6 +104,8 @@ const COMMANDS = {
   cards: ({ file, opts, flow }) => cardsCommand(file, opts,
     { read: flow.read }),
   'cards-preview': ({ file, opts, flow }) => cardsPreviewCommand(file, opts,
+    { read: flow.read }),
+  'copy-pages': ({ file, opts, flow }) => copyPagesCommand(file, opts,
     { read: flow.read }),
   'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
     { read: flow.read }),

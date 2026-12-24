@@ -87,7 +87,7 @@ export const standInReview = (id) => async (q) => ({ model: MODEL,
   text: q.system === FRESH_SYSTEM
     ? JSON.stringify({ [id]: { sector: 'software company',
       offer: 'a platform of systems' } })
-    : 'VERDICT: approved\nStand-in review.' });
+    : 'VERDICT: approved\nSCORE: 95/100\nStand-in review.' });
 
 /** `version`: the next one the store takes. */
 export const submission = (order, concept, brand, version) => () => ({

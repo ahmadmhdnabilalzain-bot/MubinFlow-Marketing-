@@ -30,7 +30,7 @@ import { judgeSet } from './concept-distinct-judge.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
-import { verdictOf } from './make-rules.mjs';
+import { passedReview, scoreOf, verdictOf } from './make-rules.mjs';
 import {
   brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
@@ -172,8 +172,10 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
   fs.writeFileSync(file, reviewFile({ text: said, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
-  return { text: said, verdict: verdictOf(said), costUsd: r.costUsd,
-    abs: file };
+  const unscored = scoreOf(said) === null;
+  const verdict = verdictOf(said) === 'approved' && !passedReview(said)
+    ? 'changes-asked' : verdictOf(said);
+  return { text: said, verdict, unscored, costUsd: r.costUsd, abs: file };
 }
 
 /** The starting step for the maker: who runs, on what, with which
@@ -239,7 +241,9 @@ async function judge(w, order, base, deps, c) {
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const held = deps.ask ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
-  const n = c.reviews.length + 1;
+  // a review already on file is never written over
+  let n = c.reviews.length + 1;
+  while (fs.existsSync(reviewPath(c.dir, ART, n))) n += 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
@@ -258,6 +262,8 @@ async function judge(w, order, base, deps, c) {
     if (!s.ok) r.verdict = 'changes-asked';
   }
   if (r.verdict === 'approved') return { approved: true };
+  // a missing number is the reviewer's fault: no maker is paid for it
+  if (r.unscored) return { kind: 'unscored' };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
     `The creative director's review ${n} asks for changes: ${r.text}`] };
 }
@@ -317,6 +323,10 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
+    if (kind === 'unscored') {
+      return { runs, why: 'make-unscored: the review gave no `SCORE: '
+        + 'n/100`, so nothing is filed' };
+    }
     // no maker is paid for a correction whose review is held
     if (kind === 'held' || cardHeld(order, base, deps, c, 1)) {
       return { runs, why: refusalOf(base, 'make-lift-spent: the next '

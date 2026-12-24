@@ -18,6 +18,8 @@ import { makeImage } from './preview-image.mjs';
 import { onRecord } from './prompt-write.mjs';
 import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
+import { conceptOf } from './concept-of.mjs';
+import { STILL_WAITS, stillOnly } from './still-only.mjs';
 import { choiceOf, gateProblems } from './screen-choice-command.mjs';
 import { withUsage } from './usage.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -50,6 +52,8 @@ export function shownCards(file, lines) {
   });
 }
 
+const COUNTED_TRY_USD = 2.6;
+
 /** The estimate of `n` cards: a picture and a reading each, and the
  * worst case with the remake. */
 export function cardEstimate(n, model) {
@@ -57,8 +61,11 @@ export function cardEstimate(n, model) {
     ROOT)), { writer: model, judge: model, n });
   const w = estimate(readPrices(new URL('tools/lib/usage-prices.json',
     ROOT)), { writer: writerModel(), judge: model, n });
-  // the prompt and its second reading, then the picture and its reading
-  const base = n * (e.image + e.writer + 2 * w.writer);
+  // the prompt and its second reading, then the picture and its reading;
+  // never under what a try was counted at (USD 5.14 for two, card-b-1,
+  // 2026-12-24)
+  const base = n * Math.max(COUNTED_TRY_USD,
+    e.image + e.writer + 2 * w.writer);
   return { base, worst: base * TRIES };
 }
 
@@ -153,6 +160,11 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   }
   const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
   const model = readerModel();
+  const concept = paid ? conceptOf(i.order) : null;
+  if (concept && stillOnly(concept, i.order)
+    && cards.some((c) => c.id === concept.id)) {
+    return refuse(`REFUSED: ${STILL_WAITS}`);
+  }
   const choice = choiceOf(orderFile);
   const missing = gateProblems(choice, suiteRecordOf(i.order)?.live ?? []);
   if (paid && missing.length) return refuse(`REFUSED: ${missing.join('; ')}`);
