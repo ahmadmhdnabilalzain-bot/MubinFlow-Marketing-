@@ -187,16 +187,10 @@ async function rendered(ctx, deps, k) {
 
 async function filmed(ctx, deps, k) {
   const make = deps.motionFilm ?? siteFilm(deps);
-<<<<<<< HEAD
-  const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber });
-  return got.refusal ? { message: got.refusal }
-    : { source: got.file, costUsd: got.costUsd ?? 0, holds: got.holds };
-=======
   const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber,
     file: ctx.file });
   return got.refusal ? { message: got.refusal, waits: got.waits }
-    : { source: got.file, costUsd: got.costUsd ?? 0 };
->>>>>>> origin/claude/w-site-film-script
+    : { source: got.file, costUsd: got.costUsd ?? 0, holds: got.holds };
 }
 
 /** The maker of `website-motion`, as runBound calls it. */
