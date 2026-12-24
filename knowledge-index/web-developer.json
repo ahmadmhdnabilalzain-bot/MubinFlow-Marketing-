@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f2a4a19eee",
+   "hash":"12048ab0a7",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -1419,7 +1419,7 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"776464e298",
+   "hash":"eb44447fd1",
    "tags":[
    "page","laser","analytics","clinic","event","form","once","checks"
   ],"sections":[
@@ -1467,7 +1467,7 @@
   ]},
   {"file":
    "home-care-tracking-repair.md",
-   "hash":"881631d1bc",
+   "hash":"0b568f121a",
    "tags":[
    "click","calls","form","containers","tracking","leads","none","page"
   ],"sections":[
@@ -1623,7 +1623,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"fd4b846ca2",
+   "hash":"4b750e463d",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1631,18 +1631,18 @@
    [11,2,"How these were read"],
    [22,2,"1. Journey: a studio's seven-year story"],
    [36,2,"2. Windmills, \"The Power of Sound\": a two-day idea"],
-   [50,2,"3. Motion: a site that teaches motion"],
-   [62,2,"4. Altered State Machine: a sci-fi product story"],
-   [73,2,"5. Evergreen: one realistic 3D piece at the centre"],
-   [88,2,"6. Brightmark: a process told in three pages"],
-   [101,2,"7. Gentle Rain: a period look and a 3D loop"],
-   [114,2,"8. Optikka: a tunnel that explains the product"],
-   [127,2,"9. Maslo: product, app and site as one family"],
-   [137,2,"Choosing"]
+   [51,2,"3. Motion: a site that teaches motion"],
+   [63,2,"4. Altered State Machine: a sci-fi product story"],
+   [74,2,"5. Evergreen: one realistic 3D piece at the centre"],
+   [89,2,"6. Brightmark: a process told in three pages"],
+   [102,2,"7. Gentle Rain: a period look and a 3D loop"],
+   [115,2,"8. Optikka: a tunnel that explains the product"],
+   [128,2,"9. Maslo: product, app and site as one family"],
+   [138,2,"Choosing"]
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"232cbbef73",
+   "hash":"013ec7bd97",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1655,12 +1655,12 @@
    [69,2,"15. Explicit: animation as the page"],
    [79,2,"16. UpOrder: character in hand-drawn marks"],
    [89,2,"17. Ooki: crowded space, calm homepage"],
-   [99,2,"18. Acquire: a product site and the product together"],
-   [109,2,"Choosing"]
+   [100,2,"18. Acquire: a product site and the product together"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "award-teardown-c.md",
-   "hash":"f179892310",
+   "hash":"ba5adbf4a8",
    "tags":[
    "pages","loaded","seen","scroll","list","sites","canvas","idea"
   ],"sections":[
@@ -1671,14 +1671,14 @@
    [56,2,"22. FantomUI: 3D made offline, played light"],
    [67,2,"23. T.Ricks: glass and gradient hero"],
    [76,2,"24. Flowboard: mono type and a Spline object"],
-   [82,2,"25. Web Elements 3D: a library page"],
-   [88,2,"26. Phenomenon Studio: the contrast page"],
-   [96,2,"What the set shows"],
-   [110,2,"Choosing"]
+   [83,2,"25. Web Elements 3D: a library page"],
+   [89,2,"26. Phenomenon Studio: the contrast page"],
+   [97,2,"What the set shows"],
+   [111,2,"Choosing"]
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"04f748cca9",
+   "hash":"3a59f7801b",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
@@ -1688,21 +1688,21 @@
    [48,2,"3. Offline render, light delivery"],
    [57,2,"4. Motion"],
    [78,2,"4a. Open tools for the effects the sites use"],
-   [88,2,"5. Loading and performance"],
-   [109,2,"6. Type and layout"],
-   [119,2,"7. Interaction details"],
-   [127,2,"8. Sound"],
-   [136,2,"9. The phone version"],
-   [145,2,"10. What an Arabic version needs"],
-   [163,2,"11. Access and fallbacks"],
-   [173,2,"12. The beat table for a scroll film"],
-   [219,2,"13. Triage of a faulty generated clip"],
-   [254,2,"14. A lazy WebGL island in a Shopify theme"],
-   [280,2,"Choosing"]
+   [89,2,"5. Loading and performance"],
+   [110,2,"6. Type and layout"],
+   [120,2,"7. Interaction details"],
+   [128,2,"8. Sound"],
+   [137,2,"9. The phone version"],
+   [146,2,"10. What an Arabic version needs"],
+   [164,2,"11. Access and fallbacks"],
+   [174,2,"12. The beat table for a scroll film"],
+   [220,2,"13. Triage of a faulty generated clip"],
+   [255,2,"14. A lazy WebGL island in a Shopify theme"],
+   [281,2,"Choosing"]
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"3c00120243",
+   "hash":"0b90341375",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1739,7 +1739,7 @@
   ]},
   {"file":
    "build-choice.md",
-   "hash":"4596965e0e",
+   "hash":"3baca0a64c",
    "tags":[
    "page","host","build","check","client","plan","platform","wordpress"
   ],"sections":[
@@ -1854,7 +1854,7 @@
   ]},
   {"file":
    "design-system-and-tokens.md",
-   "hash":"75096f746b",
+   "hash":"a05a05e567",
    "tags":[
    "tokens","component","judgment","page","arabic","colours","rules",
    "type"
@@ -3546,19 +3546,19 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"ab2e3f91c3",
+   "hash":"cf2da4d5e2",
    "tags":[
-   "build","tests","done","note","list","brief","step","client"
+   "build","tests","done","note","list","brief","client","data"
   ],"sections":[
    [1,1,"Playbook: engineering build, brief to hand-in"],
    [18,2,"Steps"],
-   [89,2,"Decision points"],
-   [103,2,"Engineering note (format)"],
-   [117,2,"Component rules"],
-   [124,2,"Quality gate"],
-   [137,2,"Failure modes"],
-   [146,2,"Effort"],
-   [156,2,"Choosing"]
+   [88,2,"Decision points"],
+   [102,2,"Engineering note (format)"],
+   [116,2,"Component rules"],
+   [123,2,"Quality gate"],
+   [136,2,"Failure modes"],
+   [145,2,"Effort"],
+   [155,2,"Choosing"]
   ]},
   {"file":
    "file-upload.md",
@@ -3622,10 +3622,10 @@
   ]},
   {"file":
    "pwa-and-offline.md",
-   "hash":"74ae78c5af",
+   "hash":"6f5a9c0c3f",
    "tags":[
-   "workers","pages","caching","offline","cache","service","install",
-   "manifest"
+   "workers","pages","caching","offline","cache","service","site",
+   "install"
   ],"sections":[
    [1,1,"PWAs, service workers and offline"],
    [18,2,"Does this need a PWA"],
@@ -3704,7 +3704,7 @@
   ]},
   {"file":
    "shopify-liquid-hydrogen.md",
-   "hash":"3834f3c36c",
+   "hash":"abab7a7984",
    "tags":[
    "theme","sections","blocks","trap","liquid","shopify","hydrogen",
    "checks"
@@ -3719,7 +3719,7 @@
   ]},
   {"file":
    "testing-and-ci.md",
-   "hash":"9638ce0adf",
+   "hash":"b884b2e34a",
    "tags":[
    "testing","playwright","sites","workflow","checks","end-to-end",
    "point","rule"
@@ -3730,9 +3730,9 @@
    [70,2,"Lint, types and every stage"],
    [86,2,"Visual regression"],
    [102,2,"GitHub Actions"],
-   [127,2,"Workflow commands (reference)"],
-   [138,2,"Choosing"],
-   [150,2,"Quality gate"]
+   [128,2,"Workflow commands (reference)"],
+   [139,2,"Choosing"],
+   [151,2,"Quality gate"]
   ]},
   {"file":
    "typescript-for-sites.md",
@@ -6022,20 +6022,20 @@
   ]},
   {"file":
    "no-dead-ends.md",
-   "hash":"8f35c69608",
+   "hash":"192338f023",
    "tags":[
-   "route","client","second","fails","step","date","same","fallback"
+   "route","client","second","fails","step","date","same","never"
   ],"sections":[
    [1,1,"Playbook: no dead ends"],
    [14,2,"Steps"],
-   [33,2,"Second routes by failure"],
-   [62,2,"What never goes wrong this way"],
-   [70,2,"Failure modes"],
-   [78,2,"Choosing"]
+   [34,2,"Second routes by failure"],
+   [64,2,"What never goes wrong this way"],
+   [72,2,"Failure modes"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"da3cb6a5ba",
+   "hash":"dd846f15c9",
    "tags":[
    "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
@@ -6044,12 +6044,12 @@
    [31,2,"Steps"],
    [122,2,"Severity and the sign-off rule"],
    [132,2,"After the client releases (smoke test on live)"],
-   [139,2,"Failure modes"],
-   [149,2,"Effort"]
+   [141,2,"Failure modes"],
+   [151,2,"Effort"]
   ]},
   {"file":
    "present-design-decisions.md",
-   "hash":"3b0d6fe63a",
+   "hash":"da346b7449",
    "tags":[
    "decisions","page","client","show","recommendation","record","design",
    "first"
@@ -6065,7 +6065,7 @@
   ]},
   {"file":
    "redesign-diagnostic.md",
-   "hash":"b6f0c70307",
+   "hash":"d8a9d202ae",
    "tags":[
    "platform","redesigned","done","repair","site","reasons","pages",
    "tested"
@@ -6079,7 +6079,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"b287ab4765",
+   "hash":"b499fc072b",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
@@ -6089,12 +6089,12 @@
    [87,2,"A flagship build calendar with a gate day"],
    [124,2,"Contingency base and price against cost"],
    [150,2,"The usual bottlenecks"],
-   [163,2,"Prioritise features (MVP vs later)"],
-   [169,2,"Extra work a client asks for"],
-   [177,2,"How this agent gets the result"],
-   [183,2,"Choosing"],
-   [199,2,"Failure modes"],
-   [206,2,"Worked example: Rimal Roastery"]
+   [164,2,"Prioritise features (MVP vs later)"],
+   [170,2,"Extra work a client asks for"],
+   [179,2,"How this agent gets the result"],
+   [185,2,"Choosing"],
+   [201,2,"Failure modes"],
+   [208,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",
@@ -6129,7 +6129,7 @@
   ]},
   {"file":
    "site-builders.md",
-   "hash":"77fcb16aaa",
+   "hash":"52dd1bef07",
    "tags":[
    "plan","pages","code","read","site","custom","platforms","limits"
   ],"sections":[
@@ -6150,50 +6150,50 @@
   ]},
   {"file":
    "site-migration-cutover.md",
-   "hash":"0f84d921a7",
+   "hash":"171023c99b",
    "tags":[
-   "times","site","host","live","moves","redirect","client's","crawl"
+   "site","times","client's","host","live","moves","redirect","client"
   ],"sections":[
    [1,1,"Playbook: site migration cut-over runbook"],
    [18,2,"Principles"],
    [30,2,"Baseline (T-14 days)"],
    [44,2,"Clock"],
-   [85,2,"Registrar and DNS access"],
-   [96,2,"Rollback"],
-   [109,2,"Passkeys and prerender"],
-   [116,2,"Monitoring for 14 days"],
-   [127,2,"Failure modes"],
-   [135,2,"Choosing"]
+   [88,2,"Registrar and DNS access"],
+   [99,2,"Rollback"],
+   [113,2,"Passkeys and prerender"],
+   [120,2,"Monitoring for 14 days"],
+   [132,2,"Failure modes"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"8e8fd181a0",
+   "hash":"4d94401e49",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
   ],"sections":[
    [1,1,"Playbook: apply a seo-change-set"],
    [18,2,"Steps"],
-   [60,2,"Decision points"],
-   [72,2,"Web-side SEO rules you apply"],
-   [109,2,"Failure modes"],
-   [118,2,"Effort"],
-   [123,2,"Choosing"]
+   [61,2,"Decision points"],
+   [73,2,"Web-side SEO rules you apply"],
+   [111,2,"Failure modes"],
+   [120,2,"Effort"],
+   [125,2,"Choosing"]
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"d76d863a46",
+   "hash":"d2965fa445",
    "tags":[
    "events","page","names","consent","click","test","done","parameters"
   ],"sections":[
    [1,1,"Playbook: tracking implementation"],
    [14,2,"Steps"],
-   [76,2,"The test that closes the playbook"],
-   [96,2,"Decision points"],
-   [113,2,"Keeping campaign parameters"],
-   [126,2,"Failure modes"],
-   [138,2,"Effort"],
-   [147,2,"Choosing"]
+   [77,2,"The test that closes the playbook"],
+   [97,2,"Decision points"],
+   [114,2,"Keeping campaign parameters"],
+   [127,2,"Failure modes"],
+   [139,2,"Effort"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "user-research-and-usability.md",
@@ -6230,7 +6230,7 @@
   ]},
   {"file":
    "vendor-control-slow-interaction.md",
-   "hash":"d6200baebe",
+   "hash":"da17c69499",
    "tags":[
    "field","script","page","recordings","demo","number","budget","cart"
   ],"sections":[
@@ -6270,7 +6270,7 @@
   ]},
   {"file":
    "woocommerce-setup.md",
-   "hash":"e0c0f965f6",
+   "hash":"095492c034",
    "tags":[
    "plugin","checkout","cart","page","order","payment","tested",
    "wordpress"

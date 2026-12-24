@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15670064
+   "bytes": 15670115
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11235228
+   "bytes": 11236051
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430484
+   "bytes": 430441
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -45275,9 +45275,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design and build client websites, landing p...",
-     "6e96f8d90ef460d7",
+     "b5576f2fb6010b47",
      "order-steps",
-     15155
+     15110
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -45369,9 +45369,9 @@
      "clinic-landing-page-build.md": [
       "Built landing page with tracking (`landing-page...",
       "thread of the staging page (copy only; gallery...",
-      "229bacacf0363366",
+      "c28f3d7d0a9c8a83",
       "studies",
-      6355
+      6389
      ],
      "coffee-store-qa-report.md": [
       "Pre-launch QA: tracking, links, speed, access (...",
@@ -45383,9 +45383,9 @@
      "home-care-tracking-repair.md": [
       "Example: tracking repair, Daleel Home Care",
       "Fictional client from the fixture list. Numbers...",
-      "6a0481de303c5a7b",
+      "3f680535eb358522",
       "studies",
-      3338
+      3333
      ],
      "najma-website-motion.md": [
       "Website motion (`website-motion`)",
@@ -45455,37 +45455,37 @@
      "award-teardown-a.md": [
       "Award-level sites, part A: nine studio case stu...",
       "Use to learn what lifts a site to the level of...",
-      "89082ec2f4aa7e39",
+      "45798f807dccf86b",
       "craft",
-      7562
+      7621
      ],
      "award-teardown-b.md": [
       "Award-level sites, part B: nine more studio cas...",
       "Use after [part A](award-teardown-a.md). Same r...",
-      "f60ac3594a102f7a",
+      "bdf7e4a3150862b2",
       "craft",
-      5612
+      5654
      ],
      "award-teardown-c.md": [
       "Award-level sites, part C: eight sites loaded i...",
       "Use after [part A](award-teardown-a.md) and [pa...",
-      "fbc3e6e6d5f9672d",
+      "c5e750fa2549839c",
       "craft",
-      5678
+      5694
      ],
      "award-techniques.md": [
       "Award-level techniques, with open tools and a t...",
       "Use to plan or build a site that must reach the...",
-      "1dd236b6c119870e",
+      "5cba10f6ea157a0c",
       "craft",
-      14729
+      14800
      ],
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
       "Use when turning brand guidelines into a site,...",
-      "1ef94298307685e7",
+      "a7da2099536f690a",
       "craft",
-      8258
+      8312
      ],
      "brand-design-references.md": [
       "Brand design references",
@@ -45497,9 +45497,9 @@
      "build-choice.md": [
       "Choosing the build",
       "Use when starting a site or page and choosing t...",
-      "3ca620af319fe2e4",
+      "72aa484fc951beaa",
       "craft",
-      7339
+      7305
      ],
      "colour-modes-and-status.md": [
       "Colour across themes and modes: brand, semantic...",
@@ -45546,9 +45546,9 @@
      "design-system-and-tokens.md": [
       "Design systems and tokens",
       "Use when a site has more than one template, mor...",
-      "57cd5fa9b3b0bad0",
+      "5ea7ee02e68bc019",
       "craft",
-      8422
+      8436
      ],
      "form-spam-controls.md": [
       "Form spam controls",
@@ -46260,9 +46260,9 @@
       "engineering-build-to-handoff.md": [
        "Playbook: engineering build, brief to hand-in",
        "Verified: 2026-12-13",
-       "1528c5b0a3a559b5",
+       "2d5aaa46c16679b1",
        "studies",
-       8458
+       8452
       ],
       "file-upload.md": [
        "File upload: formats, limits, checks, storage",
@@ -46295,9 +46295,9 @@
       "pwa-and-offline.md": [
        "PWAs, service workers and offline",
        "Verified: 2026-12-13 (MDN, Workbox, Cloudflare...",
-       "606ab82a11068aff",
+       "c9f16d7dad4769b7",
        "studies",
-       6348
+       6365
       ],
       "react-and-nextjs.md": [
        "React and Next.js for client builds",
@@ -46330,16 +46330,16 @@
       "shopify-liquid-hydrogen.md": [
        "Shopify themes in code: Liquid, sections, Hydrogen",
        "Verified: 2026-12-13 (Shopify developer documen...",
-       "ae6ee28702634b38",
+       "49cc2a539c0416ae",
        "studies",
-       6900
+       6869
       ],
       "testing-and-ci.md": [
        "Testing and CI for sites",
        "Verified: 2026-12-13 and again 2026-12-14 (Play...",
-       "a05a5874ed514b2f",
+       "8bb16039a6828425",
        "studies",
-       7689
+       7731
       ],
       "typescript-for-sites.md": [
        "TypeScript for client sites",
@@ -47506,37 +47506,37 @@
      "no-dead-ends.md": [
       "Playbook: no dead ends",
       "Verified: 2026-12-11",
-      "ee91356d5b38af62",
+      "8d6cbdf6999fbdf4",
       "craft",
-      4614
+      4706
      ],
      "pre-launch-qa.md": [
       "Playbook: pre-launch QA",
       "Verified: 2026-12-06. Vitals targets re-read 20...",
-      "2feefc73d2235a61",
+      "a7fe43c0b4aeaa01",
       "craft",
-      8056
+      8119
      ],
      "present-design-decisions.md": [
       "Playbook: present and defend design decisions",
       "Verified: 2026-12-10",
-      "c5241cd9f5ba0b14",
+      "610d8fe93d628e42",
       "order-steps",
-      4771
+      4773
      ],
      "redesign-diagnostic.md": [
       "Playbook: should this site be redesigned?",
       "Verified: 2026-12-10",
-      "71ec65e6529e9de5",
+      "a3e5500ef9e9f818",
       "craft",
-      4940
+      4944
      ],
      "scope-and-estimate.md": [
       "Playbook: scope, estimate and prioritise a web...",
       "Decision rule: estimate in hours as a range, sh...",
-      "22f3259f7c82d8dc",
+      "0988728b18be5223",
       "craft",
-      10000
+      10068
      ],
      "shopify-store-setup.md": [
       "Playbook: set up and customise a Shopify store",
@@ -47555,30 +47555,30 @@
      "site-builders.md": [
       "Playbook: site builders and commerce platforms",
       "Verified: 2026-12-14 (Webflow, Wix, Squarespace...",
-      "ba27103bbebdf556",
+      "46fc8ef0c7169690",
       "craft",
-      10308
+      10312
      ],
      "site-migration-cutover.md": [
       "Playbook: site migration cut-over runbook",
       "Verified: 2026-12-11",
-      "5876ff4854a4880c",
+      "244a56c5ad4041a0",
       "craft",
-      7077
+      7263
      ],
      "technical-seo-changes.md": [
       "Playbook: apply a seo-change-set",
       "Verified: 2026-12-06",
-      "94cc48fe2f8b51ae",
+      "3826e3464c121960",
       "craft",
-      6686
+      6787
      ],
      "tracking-implementation.md": [
       "Playbook: tracking implementation",
       "Verified: 2026-12-14 (Google limits re-read; S1...",
-      "4b73eb2871b1cedb",
+      "2911fded040b79f3",
       "craft",
-      7913
+      7965
      ],
      "user-research-and-usability.md": [
       "Playbook: user research and usability testing",
@@ -47597,9 +47597,9 @@
      "vendor-control-slow-interaction.md": [
       "Playbook: a slow tap caused by a vendor's control",
       "Trigger: a button, menu or form answers late an...",
-      "26e02d2332ba4455",
+      "d7dd2c90c84c50bb",
       "craft",
-      4193
+      4195
      ],
      "vet-app-or-plugin.md": [
       "Playbook: vet an app or plugin",
@@ -47618,9 +47618,9 @@
      "woocommerce-setup.md": [
       "Playbook: set up WooCommerce",
       "Verified: 2026-12-06",
-      "f341656eac43f392",
+      "20134f0e6f8ee89b",
       "craft",
-      4995
+      5024
      ],
      "wordpress-build-maintain.md": [
       "Playbook: build and maintain on WordPress",
