@@ -24,11 +24,11 @@ Ingest journal: 267 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2103 sources, 12688 KB.
+2102 sources, 12687 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 206 KB |
+| rules | 26 | 205 KB |
 | craft | 963 | 6543 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4517 KB |
@@ -44,7 +44,7 @@ Ingest journal: 267 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1792 sources (10637 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -55,7 +55,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 30 rule and order-step files
+The door: every call of the service carries 29 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 172 cards of 112 owner rules (16540 characters) bind this service;
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78100 |
-| review | 214 KB | 54704 |
-| plan | 182 KB | 46565 |
-| study | 290 KB | 74189 |
-| all | 179 KB | 45880 |
+| make | 304 KB | 77805 |
+| review | 213 KB | 54408 |
+| plan | 181 KB | 46270 |
+| study | 289 KB | 73893 |
+| all | 178 KB | 45585 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279449 | 69862 |
+| stable door prefix (cached) | 278227 | 69557 |
 | pack list after it | 462 | 116 |
 
-By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

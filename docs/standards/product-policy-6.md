@@ -1,26 +1,6 @@
 # The product policy map, part 6
 
-Part 6 of 9.
-
-#### `service-sold-alone`
-Row: request-routing needs service-plan (signed-off).
-When: the client bought one service alone.
-Holds when in scope: standalone.
-
-#### `site-is-upgrade`
-Row: council-record needs assessment-website (signed-off).
-When: the job upgrades an existing website.
-Holds when in scope: the client's profile says so.
-
-#### `site-is-upgrade`
-Row: website-concept needs assessment-website (signed-off).
-When: the job upgrades an existing website.
-Holds when in scope: the client's profile says so.
-
-#### `brand-is-none`
-Row: website-concept needs logo-routes (signed-off).
-When: the client has no brand, so the logo job comes first.
-Holds when in scope: the client's profile says so.
+Part 6 of 8.
 
 #### `brand-guidelines-ordered`
 Row: website-concept needs brand-guidelines (signed-off).
@@ -280,3 +260,29 @@ assessment-arabic, marketing-strategy, content-calendar, cost-model, win-plan
 (assessment-paid-sold), assessment-conversion (assessment-conversion-sold),
 assessment-lifecycle (assessment-lifecycle-sold), assessment-website
 (assessment-website-sold).
+
+#### `win-plan`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief, assessment-social, assessment-copy, assessment-design,
+assessment-arabic, assessment-search, assessment-paid, assessment-conversion,
+assessment-lifecycle, assessment-website.
+
+#### `research-dossier`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `competitor-watch`
+Service: always. Cadence: monthly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `marketing-strategy`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: strategy.
+Needs: client-brief, research-dossier.

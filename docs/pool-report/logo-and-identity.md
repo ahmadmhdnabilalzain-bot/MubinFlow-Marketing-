@@ -25,11 +25,11 @@ Ingest journal: 508 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3600 sources, 19158 KB.
+3599 sources, 19157 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 235 KB |
+| rules | 28 | 234 KB |
 | craft | 919 | 6120 KB |
 | taste | 141 | 393 KB |
 | studies | 2269 | 11081 KB |
@@ -45,7 +45,7 @@ Ingest journal: 508 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1792 sources (10637 KB) are common to every service and copied into this one;
 1476 (6951 KB) are shared with some services; 331 (1592 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 44 rule and order-step files
+The door: every call of the service carries 43 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 212 cards of 133 owner rules (20253 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 340 KB | 86916 |
-| review | 253 KB | 64696 |
-| plan | 212 KB | 54289 |
-| study | 504 KB | 129092 |
-| all | 208 KB | 53163 |
+| make | 338 KB | 86620 |
+| review | 252 KB | 64401 |
+| plan | 211 KB | 53994 |
+| study | 503 KB | 128797 |
+| all | 207 KB | 52868 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382456 | 95614 |
+| stable door prefix (cached) | 381234 | 95309 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

@@ -16,7 +16,7 @@ const { services } = json("org/services.json");
 
 // What leaves the agency as the client's finished work.
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
-  "email-campaign", "landing-page-build", "business-kit",
+  "landing-page-build", "business-kit",
   "service-update"];
 // A piece of a calendar is covered by the report of its cycle: the
 // weekly service-update needs a signed usage-report for the cycle.

@@ -25,11 +25,11 @@ Ingest journal: 398 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2831 sources, 17233 KB.
+2830 sources, 17232 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 200 KB |
+| rules | 26 | 198 KB |
 | craft | 1513 | 10041 KB |
 | taste | 41 | 131 KB |
 | studies | 988 | 5432 KB |
@@ -45,7 +45,7 @@ Ingest journal: 398 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1792 sources (10637 KB) are common to every service and copied into this one;
 835 (5267 KB) are shared with some services; 203 (1343 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 41 rule and order-step files
+The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 272 cards of 164 owner rules (27046 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 360 KB | 92087 |
-| review | 208 KB | 53298 |
-| plan | 177 KB | 45256 |
-| study | 302 KB | 77409 |
-| all | 172 KB | 44132 |
+| make | 359 KB | 91792 |
+| review | 207 KB | 53003 |
+| plan | 176 KB | 44961 |
+| study | 301 KB | 77114 |
+| all | 171 KB | 43837 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355054 | 88764 |
+| stable door prefix (cached) | 353832 | 88458 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

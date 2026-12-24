@@ -25,11 +25,11 @@ Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-4807 sources, 26599 KB.
+4806 sources, 26598 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 221 KB |
+| rules | 28 | 220 KB |
 | craft | 1699 | 10959 KB |
 | taste | 77 | 230 KB |
 | studies | 2706 | 13639 KB |
@@ -45,7 +45,7 @@ Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1792 sources (10637 KB) are common to every service and copied into this one;
 2477 (12981 KB) are shared with some services; 537 (2986 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 32 rule and order-step files
+The door: every call of the service carries 31 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 287 cards of 172 owner rules (29004 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 409 KB | 104680 |
-| review | 237 KB | 60685 |
-| plan | 199 KB | 50996 |
-| study | 549 KB | 140624 |
-| all | 194 KB | 49545 |
+| make | 408 KB | 104385 |
+| review | 236 KB | 60390 |
+| plan | 198 KB | 50701 |
+| study | 548 KB | 140328 |
+| all | 192 KB | 49250 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 300668 | 75167 |
+| stable door prefix (cached) | 299446 | 74862 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads

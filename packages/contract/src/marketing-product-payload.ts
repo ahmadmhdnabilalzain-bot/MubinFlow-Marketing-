@@ -104,21 +104,6 @@ export const MarketingActivatePayload = z.strictObject({
   total: Money,
 });
 
-/** An email or WhatsApp campaign as it would be sent: who is named,
- * and what they would read. Consent is read when it goes, not here. */
-export const MarketingSendPayload = z.strictObject({
-  type: z.literal("send"),
-  /** The sender's one-time claim: the same key, one send. */
-  key: boundedText(1, 120, "id"),
-  standingRelease: boundedText(1, 80, "id").optional(),
-  channel: z.enum(["email", "whatsapp"]),
-  campaign: boundedText(1, 120, "id"),
-  audience: z.array(boundedText(1, 120, "id")).min(1),
-  subject: marketingData(300).optional(),
-  template: boundedText(1, 120, "id").optional(),
-  words: marketingData(10_000),
-});
-
 /** Set the spending limit of an ad account. */
 export const MarketingAccountLimitPayload = z.strictObject({
   type: z.literal("account-limit"),
@@ -126,8 +111,7 @@ export const MarketingAccountLimitPayload = z.strictObject({
   limit: Money,
 });
 
-/** The bodies an agent may ask to have carried out. A send is not
- * one: it is kept by `message_send` alone. */
+/** The bodies an agent may ask to have carried out. */
 export const MarketingRequestPayloadBody = z.discriminatedUnion("type", [
   MarketingRemovePostPayload,
   MarketingModeratePayload,
@@ -143,10 +127,7 @@ export const MarketingRequestPayloadBody = z.discriminatedUnion("type", [
 ]);
 
 /** The payload bodies this record adds, by their `type`. */
-export const MarketingPayloadBody = z.discriminatedUnion("type", [
-  ...MarketingRequestPayloadBody.options,
-  MarketingSendPayload,
-]);
+export const MarketingPayloadBody = MarketingRequestPayloadBody;
 export type MarketingPayloadBody = z.infer<typeof MarketingPayloadBody>;
 
 const Message = z.strictObject({

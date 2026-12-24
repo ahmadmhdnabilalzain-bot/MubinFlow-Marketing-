@@ -887,8 +887,8 @@
    "bytes": 259573
   },
   "website/rules": {
-   "files": 32,
-   "bytes": 288165
+   "files": 31,
+   "bytes": 286984
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -899,16 +899,16 @@
    "bytes": 4625672
   },
   "social-content/rules": {
-   "files": 33,
-   "bytes": 262791
+   "files": 32,
+   "bytes": 261610
   },
   "seo-geo/rules": {
-   "files": 27,
-   "bytes": 211353
+   "files": 26,
+   "bytes": 210172
   },
   "social-campaigns/rules": {
-   "files": 29,
-   "bytes": 226014
+   "files": 28,
+   "bytes": 224833
   },
   "website/review-bar": {
    "files": 242,
@@ -935,12 +935,12 @@
    "bytes": 1204589
   },
   "logo-and-identity/rules": {
-   "files": 29,
-   "bytes": 240484
+   "files": 28,
+   "bytes": 239303
   },
   "ugc-photo-video/rules": {
-   "files": 27,
-   "bytes": 204361
+   "files": 26,
+   "bytes": 203180
   },
   "website/taste": {
    "files": 91,
@@ -11823,63 +11823,56 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "c3779524f7423c16",
+     "26ed1282e904acb5",
      "rules",
-     5620
+     5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Launch or unpause a campaign",
-     "fdf16d3a9986baec",
+     "Auto-created ads and auto-set targeting",
+     "6b2ddcd7a1cb1190",
      "rules",
-     4865
+     5055
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Test programme.",
-     "6f7d3918e7ec6f6a",
+     "Research pull rules.",
+     "369cf14b01c0c0e8",
      "rules",
-     8065
+     8109
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person who makes the grant.",
-     "83c906c386b85917",
+     "Performed by: the client.",
+     "7b2cff36d7e39a09",
      "rules",
-     9537
+     9470
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: request-routing needs service-plan (signed...",
-     "6d5ef7e35e84c333",
+     "Row: website-concept needs brand-guidelines (si...",
+     "5607b4ab2b4785d6",
      "rules",
-     9469
+     9489
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: once.",
-     "b1fa5f152b78db5b",
+     "Service: always. Cadence: quarterly.",
+     "288b142d7dabead0",
      "rules",
-     8430
+     8409
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: organic-social. Cadence: weekly.",
-     "5e1fc5658ad4080f",
+     "Service: paid. Cadence: per-campaign.",
+     "26d50fd076c077b6",
      "rules",
-     8440
-    ],
-    "product-policy-9.md": [
-     "The product policy map, part 9",
-     "Service: logo-identity. Cadence: once.",
-     "c1a4c4d71b9cbd7a",
-     "rules",
-     966
+     8289
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "c9dc7cc33d5c7f39",
+     "9364595dbdafcf2e",
      "rules",
      9677
     ],
