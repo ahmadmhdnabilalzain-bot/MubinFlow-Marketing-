@@ -36979,6 +36979,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-deploy/tests/review-delete.test.ts",
     "packages/site-deploy/tests/wordpress-slug.test.ts"
    ]
   },
@@ -37092,7 +37093,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-deploy/tests/audit-dns-form.test.ts"
+    "packages/site-deploy/tests/audit-dns-form.test.ts",
+    "packages/site-deploy/tests/review-delete.test.ts"
    ]
   },
   {
@@ -37261,11 +37263,9 @@
     "/** The sender: a subdomain kept for sending, never the ",
     "domain whose"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/way-back-meanwhile-pages.test.ts"
    ]
   },
   {
