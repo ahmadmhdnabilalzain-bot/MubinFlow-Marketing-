@@ -617,147 +617,147 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14741849
+   "bytes": 14741906
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11307710
+   "bytes": 11307767
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12971179
+   "bytes": 12971236
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13916175
+   "bytes": 13916323
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11376564
+   "bytes": 11377473
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6256686
+   "bytes": 6256695
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10617935
+   "bytes": 10617974
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6696881
+   "bytes": 6696890
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11214995
+   "bytes": 11214979
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10257176
+   "bytes": 10257215
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 428097
+   "bytes": 427875
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 232046
+   "bytes": 231824
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 376058
+   "bytes": 375836
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146548
+   "bytes": 146326
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308030
+   "bytes": 307808
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258728
+   "bytes": 258506
   },
   "website/rules": {
    "files": 32,
-   "bytes": 289609
+   "bytes": 288958
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5558211
+   "bytes": 5558268
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624443
+   "bytes": 4624500
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263705
+   "bytes": 263054
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205646
+   "bytes": 205054
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 228529
+   "bytes": 227878
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1326079
+   "bytes": 1326085
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1210624
+   "bytes": 1210630
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1313609
+   "bytes": 1313615
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1257066
+   "bytes": 1257070
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1360626
+   "bytes": 1360632
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1286444
+   "bytes": 1286450
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 241628
+   "bytes": 240870
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 205398
+   "bytes": 204747
   },
   "website/taste": {
    "files": 95,
-   "bytes": 316083
+   "bytes": 316075
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 402517
+   "bytes": 402509
   },
   "social-content/taste": {
    "files": 77,
-   "bytes": 235729
+   "bytes": 235721
   },
   "seo-geo/taste": {
    "files": 41,
-   "bytes": 133758
+   "bytes": 133750
   },
   "social-campaigns/taste": {
    "files": 77,
-   "bytes": 235729
+   "bytes": 235721
   },
   "ugc-photo-video/taste": {
    "files": 41,
-   "bytes": 133758
+   "bytes": 133750
   }
  },
  "tree": {
@@ -11497,9 +11497,9 @@
     "card-bans.md": [
      "Card bans: 100 things top brands never do in bu...",
      "The owner's flagship blacklist for business car...",
-     "e131b4e6177c1a57",
+     "ed05125281d20dfa",
      "rules",
-     15457
+     15350
     ],
     "creative-director-matrix-part-2.md": [
      "Skill matrix: the creative director (rows CD10...",
@@ -11552,66 +11552,66 @@
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",
-     "Change the strategy or the roadmap",
-     "3d97e92308c4a73d",
+     "Overtime or extra capacity",
+     "4076433d8f5de257",
      "rules",
-     6355
+     6129
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Pause own campaign when a stop rule trips",
-     "f7de4499426029f5",
+     "Auto-optimise bids and budgets in limits",
+     "f3f64d4beb5bca56",
      "rules",
      4519
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Send a reply of a listed class",
-     "fc85ddcd23a26089",
+     "Send a reply outside the classes",
+     "fe01557af5c3449b",
      "rules",
-     6467
+     6591
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Contact a client or regulator",
-     "3afb5cd20b247200",
+     "Change a domain's owner, contacts, transfer, co...",
+     "1ff0e2ee588bff99",
      "rules",
-     8956
+     9061
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: qa-report needs landing-page-spec (signed-...",
-     "771fdcc0eaf856c9",
+     "Row: email-campaign needs arabic-brand-sheet (s...",
+     "1d05eca7fea12f60",
      "rules",
-     9936
+     9912
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Row: video-brief needs arabic-brand-sheet (sign...",
-     "4a211cc63f2c85f6",
+     "Row: client-report needs paid-report (signed-off).",
+     "8aaf878dfbcb3c48",
      "rules",
-     8551
+     8700
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "c625f83297396760",
+     "4dded1211005f6a1",
      "rules",
-     8561
+     8504
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "d349cbdced25207d",
+     "4e89d423b24c13ea",
      "rules",
-     3825
+     3235
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "9fd2f012b39f5eda",
+     "c9dc7cc33d5c7f39",
      "rules",
-     9750
+     9677
     ],
     "quality-bar.md": [
      "Standard: the quality bar",
@@ -11861,23 +11861,23 @@
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
-     "58b251aa15360f7a",
+     "173794fb53f454c3",
      "rules",
-     8578
+     8565
     ],
     "ui-bans-3.md": [
      "The 200 banned patterns (owner, LEDGER 4sh)",
      "Binds every agent like ui-bans.md to ui-bans-2....",
-     "4d1db55fc5344bd7",
+     "6c07f78571b74e42",
      "rules",
-     22872
+     22826
     ],
     "ui-bans-judge.md": [
      "Judge criteria for the banned patterns (4se, 4sh)",
      "Generated by `node tools/gen-ui-bans-judge.mjs`...",
-     "bb5ec6f820ac3406",
+     "681f3da51d3d3407",
      "review-bar",
-     996
+     998
     ],
     "ui-bans.md": [
      "Banned UI, UX and visual patterns (owner, LEDGE...",
@@ -11941,9 +11941,9 @@
    "service-scope.json": [
     "service-scope.json",
     "\"note\": \"Every priced service is costed at f...",
-    "1fb8def2afee478b",
+    "7c55847f3d98dcba",
     "order-steps",
-    2596
+    2374
    ]
   },
   "skills": {
@@ -12080,9 +12080,9 @@
      "motion-choice.md": [
       "Website motion choice (`website-motion-choice`)",
       "Website motion choice (`website-motion-choice`)",
-      "5b4edccb8d7d3b1f",
+      "abcda89f0dfd882d",
       "studies",
-      921
+      908
      ],
      "najma-website-brief.md": [
       "Website brief: goals, pages, audience, proof, l...",
@@ -12756,10 +12756,10 @@
      ],
      "website-motion-choice.md": [
       "Template: website-motion-choice",
-      "The client's choice of motion for the website (...",
-      "170039e929abc884",
+      "The client picks one of three for the website (...",
+      "38e3074882c19499",
       "craft",
-      1594
+      1664
      ],
      "work-request.md": [
       "Template: work-request",
@@ -16682,16 +16682,16 @@
      "affected-families-script.md": [
       "Writing to families and the affected: the script",
       "Use when people who may have a loved one in an...",
-      "f64b4e853f104cc9",
+      "f0c24659cfe28d6f",
       "studies",
-      4728
+      4739
      ],
      "arabic-english-mixed.md": [
       "Arabic, English and mixed writing in replies",
       "Use when choosing the language of a reply, when...",
-      "8280eadd075e26b7",
+      "e3ab6d4a0763d077",
       "studies",
-      6985
+      7008
      ],
      "building-a-brand-community.md": [
       "Building a brand community",
@@ -16745,9 +16745,9 @@
      "holding-statement.md": [
       "Holding statement for a comment crisis",
       "Drafted by you when a level 3 or 4 incident ope...",
-      "a21429995d3c038c",
+      "8bd7a89fb3bda539",
       "studies",
-      3703
+      3760
      ],
      "idempotency-and-retries.md": [
       "Idempotency keys: when a request is sent twice",
@@ -19401,9 +19401,9 @@
      "first-screen-company-site.md": [
       "Playbook: first-screen copy for a company site",
       "When you need the job of each line, read from...",
-      "94dbaaacc7df5089",
+      "3c0e226268bb4beb",
       "craft",
-      11425
+      11421
      ],
      "founder-led-scripts.md": [
       "Playbook: founder-led video scripts",
@@ -24794,9 +24794,9 @@
      "picture-side-of-a-dub.md": [
       "The picture side of a dub",
       "Verified: 2026-12-14",
-      "a3460dea2f3ec21f",
+      "0e3a8143e13d502d",
       "craft",
-      10563
+      10559
      ],
      "reading-time.md": [
       "Reading time and timing words with the voice",
@@ -25308,9 +25308,9 @@
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
       "Verified: 2026-12-14",
-      "b9ce74f550c30b7e",
+      "780c9a3f7006c271",
       "craft",
-      6624
+      6628
      ],
      "split-a-two-language-brief.md": [
       "Playbook: split a brief that comes in two langu...",
@@ -26213,9 +26213,9 @@
      "emirates-dress-settings.md": [
       "Dress, settings and gestures right for the Emir...",
       "Verified: 2026-12-06",
-      "e8bba17f42199dfb",
+      "82163e4fe1ef9df7",
       "craft",
-      6682
+      6712
      ],
      "fault-catalogue.md": [
       "Fault catalogue: what goes wrong, how to preven...",
@@ -31092,9 +31092,9 @@
      "launch-uncertain-date-marjan-dunes.md": [
       "Launch plan with gates: Sidra Padel Club (ficti...",
       "8 courts, open 14 hours a day; blended price AE...",
-      "21415cc8480ea62d",
+      "815227ed9bc9602e",
       "studies",
-      5201
+      5271
      ],
      "odds-and-reach-badiya-tours.md": [
       "Example: odds from the mix and a costed reach t...",
@@ -31472,7 +31472,7 @@
      "seasonality-planning.md": [
       "Seasonality planning",
       "Verified: 2026-12-14 (forecasting textbook page...",
-      "1efa143b1c447d5f",
+      "af8eac19c5105ba6",
       "craft",
       7217
      ],
@@ -33503,9 +33503,9 @@
      "signoff-website-launch.md": [
       "Checklist: sign off a website-launch",
       "For a whole site in English and Arabic. Evidenc...",
-      "82590b86f6f2dd45",
+      "bce1a1709907aad1",
       "review-bar",
-      2295
+      2299
      ]
     },
     "examples": {
@@ -33661,9 +33661,9 @@
      "business-continuity.md": [
       "Business continuity",
       "Verified: 2026-12-06",
-      "f453ce93d7fc0c52",
+      "685e6743b0c74584",
       "craft",
-      3816
+      3827
      ],
      "client-assurance.md": [
       "Client assurance: answering a buyer's security...",
@@ -34960,9 +34960,9 @@
      "strategy-review.md": [
       "Playbook: review the channel strategy",
       "Verified: 2026-12-14. A method file: no vendor...",
-      "7a4dd2a09e6f4272",
+      "3ec1ae5a50cc12b5",
       "craft",
-      5179
+      5128
      ],
      "underperformance-diagnosis.md": [
       "Playbook: diagnose underperformance",
@@ -35034,9 +35034,9 @@
      "tharwa-strategy-review.md": [
       "Example: strategy review for Tharwa Advisory (f...",
       "A review of the draft `marketing-strategy` unde...",
-      "93f547b5269ff125",
+      "4e0496a0aa6b6fee",
       "craft",
-      4347
+      4343
      ]
     }
    },
@@ -36449,9 +36449,9 @@
     "SKILL.md": [
      "Project Manager",
      "You turn the strategy and roadmap into one sche...",
-     "5b3b9689602c45f9",
+     "ddaca47cd52f9928",
      "craft",
-     13750
+     13748
     ],
     "checklists": {
      "brief-coverage.md": [
@@ -42820,9 +42820,9 @@
     "score-sheet.md": [
      "Score sheet",
      "One sheet for makers, quality reviewers and bli...",
-     "50e86d3500580fbb",
+     "487ee5a69f0eec47",
      "taste",
-     3342
+     3334
     ],
     "slop-arabic.md": [
      "Arabic writing slop",
@@ -47526,16 +47526,16 @@
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",
      "Verified: 2026-12-14",
-     "b77a62d7e9b48ffa",
+     "5b68fe5a7351086f",
      "craft",
-     10066
+     9963
     ],
     "minimum-bar.md": [
      "Minimum bar: beat the showcases",
      "Owner rule (LEDGER 4iq): every site we build be...",
-     "4d72eb5b46d08908",
+     "3bc255b7e7e987c3",
      "craft",
-     5274
+     6208
     ],
     "owner-guide-2.md": [
      "The owner's website guide: all that is in force...",
@@ -47547,9 +47547,9 @@
     "owner-guide.md": [
      "The owner's website guide: all that is in force...",
      "Verified: 2026-12-24. Every website ask of the...",
-     "60c9b24df932e706",
+     "d358ca8fe75ea878",
      "craft",
-     6785
+     6758
     ],
     "premium-brand-site.md": [
      "Premium brand site checklist",
