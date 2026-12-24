@@ -53,9 +53,8 @@ is the layout system the designer hands over.
 
 ## Touch targets
 
-- WCAG 2.2 floor: 24 x 24 CSS px, or a 24 px circle that touches no
-  other target (2.5.8, AA) [S95]. Enhanced: 44 x 44 px (2.5.5, AAA)
-  [S94].
+- WCAG 2.2 AA asks less than we do (2.5.8) [S95]; our line is its enhanced
+  44 x 44 px (2.5.5, AAA) [S94], 48 for the main action.
 - Design to 44 x 44 px for anything a thumb taps (judgment, matching
   the AAA text); Apple's guidance is 44 points and Material's is
   48 dp [unverified: pages need a script to read].

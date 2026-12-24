@@ -16,7 +16,7 @@ import { dirOf, uae } from './make-util.mjs';
 import { motionAsk, motionSeat } from './motion-write.mjs';
 import { conceptText, WRITER } from './preview-prompt.mjs';
 import { designRich, folderDigest } from './rich-media-record.mjs';
-import { LIMITS } from './site-optimise.mjs';
+import { AIMS, LIMITS } from './site-optimise.mjs';
 import { measureRate } from './frame-measure.mjs';
 import { blenderClean, fileModel } from './motion-model.mjs';
 import { modelViews } from './motion-model-views.mjs';
@@ -35,20 +35,20 @@ const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args],
   { stdio: ['ignore', 'ignore', 'pipe'] });
 const stop = (message) => ({ ok: false, code: 'failed', message });
 
-/** Encodes until the file is under `limit`; `tries` are qualities from
- * best to smallest. Throws when even the smallest is too heavy. */
-function under(out, limit, tries, encode) {
+/** Encodes until the file is under `aim`; `tries` are qualities from
+ * best to smallest. The smallest stands when none meets the aim. */
+function under(out, aim, tries, encode) {
   for (const q of tries) {
     encode(q);
-    if (fs.statSync(out).size <= limit) return out;
+    if (fs.statSync(out).size <= aim) break;
   }
-  throw new Error(`${path.basename(out)} stays over ${limit} bytes`);
+  return out;
 }
 
 /** [desktop, phone, still] beside each other in `dir`. */
 export function compressed(source, dir, name, upright = source) {
   const at = (end) => path.join(dir, `${name}${end}`);
-  const clip = (from, out, width, tries) => under(out, LIMITS.film, tries,
+  const clip = (from, out, width, tries) => under(out, AIMS.film, tries,
     (crf) => ff(['-i', from, '-vf',
       chain(`scale='min(${width},iw)':-2`, END_709), '-c:v', 'libx264',
       '-crf', String(crf), '-pix_fmt', 'yuv420p', '-an',

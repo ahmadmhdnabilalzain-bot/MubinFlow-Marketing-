@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15638350
+   "bytes": 15638439
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194331
+   "bytes": 11194476
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873188
+   "bytes": 12873333
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836835
+   "bytes": 13837023
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11243520
+   "bytes": 11244069
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122151
+   "bytes": 6122458
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502786
+   "bytes": 10503105
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562679
+   "bytes": 6562948
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148526
+   "bytes": 11148870
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146283
+   "bytes": 10146602
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430290
+   "bytes": 430423
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,19 +872,19 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378414
+   "bytes": 378416
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148424
+   "bytes": 148426
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308431
+   "bytes": 308433
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259863
+   "bytes": 259865
   },
   "website/rules": {
    "files": 31,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424324
+   "bytes": 5424469
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487581
+   "bytes": 4487726
   },
   "social-content/rules": {
    "files": 32,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520179
+   "bytes": 1520419
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404159
+   "bytes": 1404178
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507586
+   "bytes": 1507703
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450751
+   "bytes": 1450868
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554501
+   "bytes": 1554618
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480393
+   "bytes": 1480510
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -15323,9 +15323,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17507,9 +17507,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "studies",
-     1973
+     1998
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -17814,9 +17814,9 @@
     "digital-accessibility.md": [
      "Digital accessibility: the UAE rule and the sta...",
      "Verified: 2026-12-10",
-     "f681f717fc5c4e95",
+     "adc23f75ec5cef3c",
      "craft",
-     6849
+     6920
     ],
     "e-invoicing-agency-invoices.md": [
      "E-invoicing: what changes for an agency's invoices",
@@ -19593,9 +19593,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -21211,9 +21211,9 @@
       "email-web-app-direction.md": [
        "Email, web and app creative direction",
        "Email and app screens: advice only: not a servi...",
-       "93859bece5d6d89d",
+       "837ca76cdbce4451",
        "studies",
-       2911
+       2925
       ],
       "experiential-ideas.md": [
        "Experiential, activation and event ideas",
@@ -22008,9 +22008,9 @@
       "accessible-email.md": [
        "Accessible email: readable, operable, in any cl...",
        "Verified: 2026-12-13",
-       "145da7f468daf075",
+       "e996ee9a13ab4d34",
        "studies",
-       3095
+       3113
       ],
       "build-and-test-an-email.md": [
        "Playbook: build, test and hand in an email",
@@ -22455,9 +22455,9 @@
      "accessibility-for-conversion.md": [
       "Accessibility for conversion",
       "Verified: 2026-12-10.",
-      "7632a94554397307",
+      "5579c701df4f393c",
       "craft",
-      8989
+      8902
      ],
      "analytics-for-cro.md": [
       "Analytics for conversion work",
@@ -22504,9 +22504,9 @@
      "calls-to-action.md": [
       "Calls to action",
       "Verified: 2026-12-14 (GOV.UK and Google Pay pag...",
-      "8ba1b9bba828e528",
+      "1bbe92a837ba4a33",
       "craft",
-      5267
+      5300
      ],
      "chat-attribution-and-answered-rate.md": [
       "Chats, calls and hours: attribution, answered r...",
@@ -22588,16 +22588,16 @@
      "page-speed-and-mobile.md": [
       "Page speed and mobile ergonomics",
       "Verified: 2026-12-06.",
-      "eb3419b5284b9502",
+      "25e7619c77d566dd",
       "craft",
-      6769
+      6783
      ],
      "prompts-and-overlays.md": [
       "Prompts and overlays",
       "Verified: 2026-12-11.",
-      "9cb3a3e7fda1d987",
+      "d2a619b35181bf9f",
       "craft",
-      8960
+      8963
      ],
      "ratio-metrics-delta-method.md": [
       "Ratio metrics and the delta method",
@@ -22866,9 +22866,9 @@
       "video-on-page.md": [
        "Video on a landing or product page",
        "Verified: 2026-12-14 on web.dev [S18114]: `load...",
-       "e1ea8de17ac79b41",
+       "0eb324abaade49ac",
        "studies",
-       4383
+       4386
       ]
      },
      "j8": {
@@ -23195,9 +23195,9 @@
      "wireframe-and-component-rules.md": [
       "Playbook: wireframes and component rules",
       "Trigger: a `landing-page-spec` needs a structur...",
-      "c9d4405c327a5821",
+      "553ea5f47be8efee",
       "craft",
-      7802
+      7826
      ]
     },
     "sources.md": [
@@ -23417,9 +23417,9 @@
      "forms-and-keyboards.md": [
       "Forms, keyboards and one-hand flows on a phone",
       "Use when building or fixing a form, a booking o...",
-      "fae1899d55ca97d5",
+      "757763c5f1c89ba6",
       "craft",
-      5856
+      5879
      ],
      "safe-areas-and-viewport.md": [
       "Safe areas, notches and viewport units",
@@ -23431,9 +23431,9 @@
      "thumb-zones-and-targets.md": [
       "Thumb zones and tap targets",
       "Use when placing buttons, navigation and forms...",
-      "7d891f704e46d126",
+      "c5a34134eb64cce5",
       "craft",
-      5265
+      5310
      ]
     },
     "sources.md": [
@@ -25332,9 +25332,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26672,9 +26672,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -27287,9 +27287,9 @@
      "accessibility.md": [
       "Accessibility",
       "Verified: 2026-12-14 (W3C Understanding pages r...",
-      "804df7289d6bb7da",
+      "5f04804a8b970913",
       "craft",
-      4415
+      4428
      ],
      "arabic-in-motion.md": [
       "Arabic in motion",
@@ -27378,9 +27378,9 @@
      "dev-handoff.md": [
       "Handing specifications to a developer",
       "Verified: 2026-12-14",
-      "4ee0f261805f96a8",
+      "a175b275d88a3784",
       "order-steps",
-      3931
+      3933
      ],
      "font-governance.md": [
       "Fonts: approved, substitutes, licences, pairing",
@@ -27497,9 +27497,9 @@
      "responsive-layout.md": [
       "Responsive and adaptive layout",
       "Verified: 2026-12-10",
-      "737f45072026e016",
+      "38f1e8f7731b5ce4",
       "craft",
-      6906
+      6893
      ],
      "screens-at-distance.md": [
       "Slides, event and exhibition screens, digital s...",
@@ -27539,9 +27539,9 @@
      "small-screen.md": [
       "Small-screen composition",
       "Verified: 2026-12-14 (W3C WCAG 2.2 Understandin...",
-      "42f485c9a7ffdfdc",
+      "0c315e7ffe44c9d4",
       "craft",
-      4457
+      4495
      ],
      "stock-look.md": [
       "Stock look: the images that could belong to anyone",
@@ -27616,9 +27616,9 @@
      "wcag-22-design.md": [
       "WCAG 2.2 for the designer",
       "Verified: 2026-12-14 (Understanding pages for 2...",
-      "12e6d79cb42f7b12",
+      "20e584e457ffdec6",
       "craft",
-      6924
+      6966
      ]
     },
     "library": {
@@ -28206,9 +28206,9 @@
      "web-brand-assets-and-icons.md": [
       "Playbook: brand assets and icons for a website",
       "Verified: 2026-12-16",
-      "486442ad5e432af3",
+      "3132ce6991b62834",
       "craft",
-      5544
+      5551
      ],
      "web-visuals.md": [
       "Playbook: landing page and web visuals",
@@ -28819,9 +28819,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "4828b4e1535353eb",
+     "72791bad5d26ae82",
      "order-steps",
-     15046
+     15177
     ]
    },
    "judge-standards": {
@@ -29467,9 +29467,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -33093,9 +33093,9 @@
      "choosing.md": [
       "Choosing and combining catalogue techniques",
       "Read after the [catalogue index](index.md) when...",
-      "85078a362c44df0e",
+      "7716847224feccef",
       "craft",
-      9429
+      9422
      ],
      "index.md": [
       "Motion catalogue",
@@ -33490,9 +33490,9 @@
     "reduced-motion-and-lottie-weight.md": [
      "Reduced motion and Lottie weight: the rule to p...",
      "Verified: 2026-12-14",
-     "83a9551dbe5d2a9e",
+     "f782c8c3b377824f",
      "craft",
-     6155
+     6162
     ],
     "repo-patterns.md": [
      "Repository patterns: generated film looks, scro...",
@@ -35026,9 +35026,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36335,9 +36335,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37577,9 +37577,9 @@
      "accessibility-rows.md": [
       "Accessibility rows for the reviewer",
       "Read before a design or film verdict. These row...",
-      "01d47e677aa73c9a",
+      "9022eefe3b314800",
       "review-bar",
-      9756
+      9719
      ],
      "arabic-edition-rows.md": [
       "The Arabic edition of a page: rows the reviewer...",
@@ -37745,9 +37745,9 @@
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
       "Read before reviewing any website, landing page...",
-      "5d690e971544ad07",
+      "18942a8ff47f70bf",
       "review-bar",
-      9551
+      9605
      ],
      "words-on-screen-and-captions.md": [
       "Words on screen, lettering and captions",
@@ -37778,9 +37778,9 @@
       "design-print-qa.md": [
        "Design and print QA: type, layout, preflight an...",
        "Read with the [design review checklist](../../c...",
-       "47948febd8b46985",
+       "9c6600b16ca22b80",
        "review-bar",
-       10277
+       10308
       ],
       "index.md": [
        "Measured QC: index",
@@ -37834,9 +37834,9 @@
       "web-qa.md": [
        "Web QA: measured rows for a page or a site",
        "Read with [review a website](../../playbooks/re...",
-       "8e9165bc48eac2c4",
+       "1b79406d4a9aac0d",
        "review-bar",
-       10242
+       10286
       ]
      },
      "review-method": {
@@ -37957,9 +37957,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "c9004dbf2f6a6f06",
+     "b87201767b2b8837",
      "review-bar",
-     2872
+     2897
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38947,9 +38947,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -40133,9 +40133,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "fb84256ee047e49a",
+     "43d6645079ed79b1",
      "craft",
-     4694
+     4719
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40984,9 +40984,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "3163022472dddb7d",
+     "88bddc8333074cfc",
      "craft",
-     3411
+     3436
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -42428,9 +42428,9 @@
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "39c000971567baf2",
+       "ca80f6b364c6f453",
        "studies",
-       12601
+       12608
       ],
       "gaming-sports-entertainment.md": [
        "Gaming, sports and entertainment: the minimum w...",
@@ -45283,9 +45283,9 @@
      "pre-handoff.md": [
       "Pre-handoff checklist",
       "Run before sending a build to the operations-ma...",
-      "b32eea6a387e6a5c",
+      "496f9428b545aa82",
       "review-bar",
-      8244
+      8367
      ],
      "premium-brand-site.md": [
       "Moved",
@@ -45371,9 +45371,9 @@
      "accessibility-aa.md": [
       "Accessibility to WCAG 2.2 level AA",
       "Use when building, reviewing or auditing a page...",
-      "26694bc2de3abefe",
+      "2b100810a7498993",
       "craft",
-      9536
+      9498
      ],
      "accessible-design.md": [
       "Accessible design: decisions before the build",
@@ -45399,9 +45399,9 @@
      "award-teardown-a.md": [
       "Award-level sites, part A: nine studio case stu...",
       "Use to learn what lifts a site to the level of...",
-      "d2b1a3e1cbe64362",
+      "89082ec2f4aa7e39",
       "craft",
-      7553
+      7562
      ],
      "award-teardown-b.md": [
       "Award-level sites, part B: nine more studio cas...",
@@ -45420,16 +45420,16 @@
      "award-techniques.md": [
       "Award-level techniques, with open tools and a t...",
       "Use to plan or build a site that must reach the...",
-      "d598671c3e4d462f",
+      "1dd236b6c119870e",
       "craft",
-      14714
+      14729
      ],
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
       "Use when turning brand guidelines into a site,...",
-      "b4a58c9622ba8234",
+      "1ef94298307685e7",
       "craft",
-      8259
+      8258
      ],
      "brand-design-references.md": [
       "Brand design references",
@@ -45490,9 +45490,9 @@
      "design-system-and-tokens.md": [
       "Design systems and tokens",
       "Use when a site has more than one template, mor...",
-      "e4a7cafd43f64678",
+      "57cd5fa9b3b0bad0",
       "craft",
-      8405
+      8422
      ],
      "form-spam-controls.md": [
       "Form spam controls",
@@ -45504,9 +45504,9 @@
      "frontend-feasibility.md": [
       "Front-end literacy: inspect a live build and ju...",
       "Use when reading a developer's work, the client...",
-      "607e67272ace936d",
+      "31c02c7cdeefbf2c",
       "craft",
-      7433
+      7413
      ],
      "gsap-to-open-map.md": [
       "GSAP to open tools: the map by technique",
@@ -45546,7 +45546,7 @@
      "media-and-fonts.md": [
       "Images, video and fonts",
       "Use when placing any image, video or web font,...",
-      "5386973e19ea3da0",
+      "1d991fbca6cbfaac",
       "craft",
       10636
      ],
@@ -45588,9 +45588,9 @@
      "performance-budget.md": [
       "Performance budget",
       "Use when a page is specified, built or judged f...",
-      "cb28f74db2e8901a",
+      "5413cb4cbb1a2c88",
       "craft",
-      9759
+      9821
      ],
      "platform-limits.md": [
       "Platform limits: the numbers behind a build",
@@ -45623,16 +45623,16 @@
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
       "Use when the owner or a client asks for a live...",
-      "b0e8dcef1301f00c",
+      "19aa0c836f84021a",
       "craft",
-      7395
+      7363
      ],
      "scene-fallbacks-and-rtl.md": [
       "Scene fallbacks, reduced motion, and Arabic in...",
       "Use for any page with WebGL, 3D, scroll scenes...",
-      "731b69f62af89611",
+      "de788a1140c9f1ff",
       "craft",
-      7966
+      7968
      ],
      "scroll-and-frame-budgets.md": [
       "Scroll and animation: frame budgets, reading a...",
@@ -45700,9 +45700,9 @@
      "video-led-pages.md": [
       "Video-led pages: loops, scrubbed clips and offl...",
       "Use when a page wants the \"3D look\" of a prem...",
-      "218c578701094738",
+      "3d3381352b7fbca5",
       "craft",
-      6604
+      6583
      ]
     },
     "library": {
@@ -45866,9 +45866,9 @@
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
        "Verified: 2026-12-14",
-       "1a81bfc2f2fb1977",
+       "036e904249ab42b3",
        "studies",
-       11889
+       11911
       ],
       "cap-aiux.md": [
        "AI UX: streaming assistant, generative UI, voice",
@@ -46118,9 +46118,9 @@
       "spatial-starter.md": [
        "Spatial starter: where every visual web build b...",
        "Verified: 2026-12-14",
-       "a57931c0da42faf0",
+       "83910ef5631d56f5",
        "studies",
-       5067
+       5060
       ],
       "study-set-3d.md": [
        "Study set: shader, 3D, sound and engine sites",
@@ -46823,9 +46823,9 @@
       "accessibility-3d-motion.md": [
        "Rich sites: keyboard, screen readers and reduce...",
        "Use when a page has a canvas a visitor can act...",
-       "4492bb6e6751499f",
+       "2dd10831403f5457",
        "studies",
-       9214
+       9251
       ],
       "field-measurement.md": [
        "Rich sites: measuring frame rate and interactio...",
@@ -46872,9 +46872,9 @@
       "playbook-scroll-story.md": [
        "Playbook: a scroll-driven story site that stays...",
        "Use for a brand story told by scrolling: a farm...",
-       "c5e275eccb745b1e",
+       "9b314cf1a72ca7ae",
        "studies",
-       7668
+       7673
       ],
       "search-visibility.md": [
        "Rich sites: search, server rendering and crawla...",
@@ -47023,9 +47023,9 @@
       "3d-post-and-budgets.md": [
        "Post-processing, instancing, level of detail an...",
        "Use when a scene looks flat and you reach for b...",
-       "31d8fcb824c9ae51",
+       "86a1238b7f0659af",
        "studies",
-       10013
+       10125
       ],
       "3d-r3f-patterns.md": [
        "React Three Fiber and drei: menu and configurat...",
@@ -47137,9 +47137,9 @@
       "playbook-story-scroll.md": [
        "Playbook: a story-scroll landing page",
        "Use when a client wants a landing page that tel...",
-       "c7db07bbc436a9f2",
+       "5a598d6e044f53e6",
        "studies",
-       7097
+       7094
       ],
       "repos-w2.md": [
        "Open-source libraries for motion, scroll and tr...",
@@ -47151,9 +47151,9 @@
       "rive-lottie.md": [
        "Rive and Lottie: which, how heavy, and how to m...",
        "Use when a site wants an animated icon, an illu...",
-       "6ba05f99de8c27b5",
+       "1c96386a054df847",
        "studies",
-       7922
+       7916
       ],
       "scroll-recipes.md": [
        "Scroll recipes: sideways story, snap and batch...",
@@ -47216,9 +47216,9 @@
       "idea-patterns-from-the-best.md": [
        "Nine idea patterns from the best sites, matched...",
        "Use at the start of any brief that asks for a s...",
-       "2a67d267e74cebd4",
+       "feadc62bc32f600c",
        "studies",
-       5748
+       5737
       ],
       "index.md": [
        "Creative web teardown library (unit W3)",
@@ -47230,37 +47230,37 @@
       "playbook-3d-launch-or-story-site.md": [
        "Playbook: a 3D launch or story site (one object...",
        "Decision rule: write the idea in one sentence t...",
-       "bb100f82487f2f73",
+       "b717fc03a4fbbf7f",
        "studies",
-       5123
+       5115
       ],
       "playbook-restaurant-3d-menu-site.md": [
        "Playbook: a restaurant site with a menu that tu...",
        "Decision rule: the booking path and the menu te...",
-       "5963089bfaf84571",
+       "a62792dc7c58bc23",
        "studies",
-       5600
+       5566
       ],
       "playbook-showroom-configurator-site.md": [
        "Playbook: a bike or car workshop site with a co...",
        "Decision rule: count the independent options, p...",
-       "3fdc798b49d48a10",
+       "4276db904778e550",
        "studies",
-       5784
+       5774
       ],
       "playbook-studio-showcase-site.md": [
        "Playbook: a studio or portfolio showcase site",
        "Decision rule: build it DOM first so every case...",
-       "50bb69c82914613a",
+       "4114152c07e1f8e6",
        "studies",
-       4770
+       4766
       ],
       "playbook-tech-product-page.md": [
        "Playbook: a technology product page",
        "Decision rule: the product's own interface is t...",
-       "349057d8d69daa66",
+       "3f1413443f51308e",
        "studies",
-       5261
+       5251
       ],
       "probe-a-site.md": [
        "Probe a site: the teardown method, repeatable",
@@ -47272,9 +47272,9 @@
       "recurring-stacks-by-site-kind.md": [
        "Recurring stacks, by kind of site",
        "Use when a brief names a kind of site (product...",
-       "0933876f7cfa44da",
+       "262cfafe01ecad62",
        "studies",
-       9120
+       9126
       ],
       "repos-w3.md": [
        "Open-source libraries for creative web (W3)",
@@ -47293,18 +47293,18 @@
       "weight-ledger-from-teardowns.md": [
        "Weight ledger: read a page's bytes, then set ours",
        "Use when a rich page needs a budget, when a ref...",
-       "cf9d1c4abe1aa586",
+       "b283a67b7494c520",
        "studies",
-       6366
+       6342
       ]
      }
     },
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1e09e252813c10e3",
      "craft",
-     1973
+     1998
     ],
     "playbooks": {
      "assess-client-site.md": [
@@ -47338,9 +47338,9 @@
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
       "Verified: 2026-12-14",
-      "caa57a8768a23a60",
+      "3f3d8ffe25b82618",
       "craft",
-      12191
+      12201
      ],
      "design-to-dev-handoff.md": [
       "Playbook: developer-ready handoff and cross-tea...",
@@ -47569,9 +47569,9 @@
      "wordpress-build-maintain.md": [
       "Playbook: build and maintain on WordPress",
       "Verified: 2026-12-06",
-      "986e5e2ff3e91fdb",
+      "e4fb81e0656df09d",
       "craft",
-      5799
+      5803
      ]
     },
     "repos-w4.md": [
@@ -48195,16 +48195,16 @@
     "minimum-bar.md": [
      "Minimum bar: beat the showcases",
      "Owner rule (LEDGER 4iq): every site we build be...",
-     "3bc255b7e7e987c3",
+     "d59170412ae5f2bf",
      "craft",
-     6208
+     6347
     ],
     "owner-guide-2.md": [
      "The owner's website guide: all that is in force...",
      "Verified: 2026-12-24. Continues [part 1](owner-...",
-     "fc08e6a42e3ddcb0",
+     "38d3274056b183bb",
      "craft",
-     5164
+     5254
     ],
     "owner-guide.md": [
      "The owner's website guide: all that is in force...",

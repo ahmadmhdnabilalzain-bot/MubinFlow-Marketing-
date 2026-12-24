@@ -95,10 +95,11 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
   `search`, `email`, `url`. It only picks the keyboard and enforces no
   validity; to require a data type use the matching `<input>` type
   [S16002].
-- WCAG 2.2 criterion 2.5.8 (AA): a pointer target is at least 24 by 24
+- WCAG 2.2 criterion 2.5.8 (AA): a pointer target measures 24 by 24
   CSS pixels, unless spacing leaves a 24 px circle around it free of
   other targets, or it is inline text or equivalent to another control
-  [S16006]. The pack's 44 and 48 px are judgment above that line.
+  [S16006]. Ours is higher: 44 px for anything tapped on a
+  phone, 48 for the main action.
 
 ## Choosing
 

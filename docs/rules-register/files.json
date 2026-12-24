@@ -17380,6 +17380,21 @@
    ]
   },
   {
+   "id": "org/settled/more-rulings-1224.json",
+   "rules": 7,
+   "kinds": "all",
+   "words": [
+    "\"file goes back with the reason; its size alone never ",
+    "does. An aim in MB\", ⏎ \"says\": \"5 MB at most\" },"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/more-social.json",
    "rules": 1,
    "kinds": "all",
@@ -17781,10 +17796,9 @@
    "rules": 38,
    "kinds": "website",
    "words": [
-    "\"No fixed whole-page ceiling. Budget what must arrive ",
-    "before the first\", ⏎ \"at\": ",
-    "\"skills/web-developer/frameworks/never-ship-may-bend.md:12",
-    "1\","
+    "\"the reason; its size alone never does. An aim in MB may ",
+    "be told as an\", ⏎ \"aim. What refuses is what a visitor ",
+    "feels on the finished page.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55918,7 +55932,7 @@
   },
   {
    "id": "skills/compliance/digital-accessibility.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "email, video or ad that real people must be able to use, ",
@@ -62516,7 +62530,7 @@
   },
   {
    "id": "skills/creative-director/library/j9/email-web-app-direction.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "what the director must see. ⏎ - Rule: above the fold must ",
@@ -64177,7 +64191,7 @@
   },
   {
    "id": "skills/crm-email-specialist/library/g6/accessible-email.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "not a legal claim: never write that an email \"complies\" ",
@@ -65089,7 +65103,7 @@
     "skills/cro-specialist/frameworks/accessibility-for-conve",
     "rsion.md"
    ],
-   "rules": 13,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Never write that a page \"is compliant\" or \"meets the law\": ",
@@ -65194,7 +65208,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/calls-to-action.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "3. Match the promise of the preceding copy; a \"free quote\" ",
@@ -65392,7 +65406,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/page-speed-and-mobile.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "A page passes only if all three meet the target. Field ",
@@ -67030,7 +67044,7 @@
   },
   {
    "id": "skills/design-foundations/phone/forms-and-keyboards.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "- Do not use `type=\"number\"` for phone numbers, card ",
@@ -67062,7 +67076,7 @@
   },
   {
    "id": "skills/design-foundations/phone/thumb-zones-and-targets.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "when asked how big a tap target must be. ⏎ thumb, and ",
@@ -75615,12 +75629,12 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/wcag-22-design.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "chat bubbles). Design sticky parts so they never cover the ",
-    "focus. ⏎ - 2.5.8 Target Size (Minimum), AA: pointer ",
-    "targets at least 24 x 24 CSS"
+    "focus. ⏎ - 3.3.7 Redundant Entry, A: do not make people ",
+    "retype what they gave"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94675,7 +94689,7 @@
   },
   {
    "id": "skills/quality-reviewer/frameworks/website-standard.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "means the page fails and is returned: do not score it. The ",
@@ -94745,7 +94759,7 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "for large text [S1]. Compute it, never judge it: the grey ",
@@ -94877,7 +94891,7 @@
   },
   {
    "id": "skills/quality-reviewer/library/measured-qc/web-qa.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "on the same page. Never carry one category's score as the ",
@@ -105928,7 +105942,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/accessibility-aa.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "\"Failure modes\" last. Target is WCAG 2.2 AA, never a claim ",
@@ -106215,7 +106229,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/frontend-feasibility.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "- Refuse to guess: a fact not measured is written \"not ",
@@ -109433,7 +109447,7 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-post-and-budgets.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "[judgment, measured here] Add hysteresis in production ",
@@ -109638,7 +109652,7 @@
   },
   {
    "id": "skills/web-developer/library/w2/playbook-story-scroll.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "The scene is never the only carrier of a fact. See ⏎ ",
@@ -109921,8 +109935,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "only if the product is spatial. ⏎ size, a short video loop ",
-    "under 1.5 MB only if it explains a flow"
+    "only if the product is spatial. ⏎ size, a short compressed ",
+    "video loop (aim 1.5 MB) only if it explains a flow"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110100,7 +110114,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/core-web-vitals.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "first screen does not need, but never the LCP image. ",
@@ -111711,7 +111725,7 @@
   },
   {
    "id": "skills/website-guide/owner-guide-2.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "count alone refuses one (4jh, 4qm, 4za, 4zc). Ads and post ",

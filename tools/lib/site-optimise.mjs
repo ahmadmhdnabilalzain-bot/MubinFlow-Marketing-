@@ -1,17 +1,23 @@
-// The optimising steps a built site must have taken (LEDGER 5bb), as far
-// as they can be read from the build folder: pictures in a modern format
-// with sizes, films compressed with a still first and loaded late, 3D
-// files compressed, nothing blocking before the first screen, scripts
-// split. Returns the faults, and what was done for the speed report.
-// What this cannot read: scripts a module imports statically, pictures a
-// script loads, and whether a picture's size fits its box exactly.
+// The optimising steps a built site must have taken (LEDGER 5bb), as far as
+// they can be read from the build folder: pictures in a modern format with
+// sizes, films compressed with a still first and loaded late, 3D files
+// compressed, nothing blocking before the first screen. No file is refused
+// for its size alone: only for a step left out. Returns the faults, and what
+// was done for the speed report. What this cannot read: scripts a module
+// imports statically, pictures a script loads, and whether a picture's size
+// fits its box exactly.
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 
 const KB = 1024;
-// The limits, chosen by us; a file over one is heavy.
+// Over these, the step is asked for; a file that took it passes at any size.
 export const LIMITS = { picture: 100 * KB, oneSize: 200 * KB,
-  film: 5 * 1024 * KB, model: 100 * KB, firstScripts: 200 * KB };
+  model: 100 * KB };
+// An aim the film encoder works towards, never a refusal.
+export const AIMS = { film: 5 * 1024 * KB };
+// Above this many bits a pixel a frame, a film was not compressed.
+const RAW_FILM = 0.4;
 const OLD_PICTURE = /\.(png|jpe?g|gif)$/i;
 const NEW_PICTURE = /\.(webp|avif)$/i;
 const FILM = /\.(mp4|webm|mov)$/i;
@@ -73,6 +79,26 @@ function films(html, out) {
   }
 }
 
+/** Why a film file was not compressed for the web, or null. */
+function filmFault(f) {
+  if (/\.mov$/i.test(f)) return 'a MOV master: encode MP4 or WebM';
+  let probe;
+  try {
+    probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error',
+      '-select_streams', 'v:0', '-show_entries',
+      'stream=width,height,avg_frame_rate:format=bit_rate', '-of', 'json',
+      f], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }));
+  } catch (error) {
+    if (error.code === 'ENOENT') throw error;
+    return 'cannot be read as a film';
+  }
+  const [s] = probe.streams;
+  if (!s) return 'cannot be read as a film';
+  const [n, d] = s.avg_frame_rate.split('/').map(Number);
+  const bits = probe.format.bit_rate / (s.width * s.height * (n / d));
+  return bits > RAW_FILM ? 'not compressed: encode it for the web' : null;
+}
+
 function compressed(f) {
   if (!/\.glb$/i.test(f)) return false;
   // the extension names stand in the GLB's JSON chunk
@@ -83,9 +109,8 @@ function compressed(f) {
 function files(root, all, out) {
   for (const f of all) {
     const name = path.relative(root, f);
-    if (FILM.test(f) && size(f) > LIMITS.film) {
-      out.bad.push(`${name} is ${kb(size(f))}: compress the film`);
-    }
+    const fault = FILM.test(f) && filmFault(f);
+    if (fault) out.bad.push(`${name}: ${fault}`);
     if (!MODEL.test(f)) continue;
     if (compressed(f)) out.models++;
     else if (size(f) > LIMITS.model) {
@@ -108,10 +133,6 @@ function scripts(root, page, html, out) {
       : attr(t, 'rel') === 'modulepreload' ? attr(t, 'href') : null))
     .map((ref) => fileOf(root, page, ref)).filter(Boolean));
   const total = [...first].reduce((n, f) => n + size(f), 0);
-  if (total > LIMITS.firstScripts) {
-    out.bad.push(`${path.relative(root, page)}: ${kb(total)} of script loads `
-      + 'with the page: split it, load the rest when needed');
-  }
   if (first.size) out.scripts = Math.max(out.scripts, total);
 }
 
@@ -133,7 +154,7 @@ export function optimiseSite(root) {
     out.modern.size && `${out.modern.size} picture file(s) in WebP or AVIF`,
     out.films && `${out.films} film(s) with a still first, loaded late`,
     out.models && `${out.models} 3D file(s) compressed`,
-    out.scripts && !problems.some((p) => /script|blocks/.test(p))
+    out.scripts && !problems.some((p) => /blocks/.test(p))
       && `${kb(out.scripts)} of script with the page, none blocking`,
   ].filter(Boolean);
   return { problems, done };

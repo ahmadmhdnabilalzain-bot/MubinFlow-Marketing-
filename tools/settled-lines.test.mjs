@@ -24,6 +24,10 @@ const WRONG = {
   'ready-made': 'Install a ready-made theme and swap the logo.',
   'card-rows': 'Lay the services out as a row of three cards.',
   'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'size-ceiling': 'The hero is 1 MB or less.',
+  'target-floor': 'Targets are at least 24 by 24.',
+  'pick-final': 'The client may pick again within the day.',
+  'concept-mark': 'A picture is never watermarked.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

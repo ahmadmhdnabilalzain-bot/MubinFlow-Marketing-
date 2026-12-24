@@ -43,9 +43,9 @@ Decision rule: the runtime is the cost, not the file. A 30 KB
 animation behind a 1.2 MB WASM runtime is a heavy animation. Choose
 Lottie light for loops; reach for Rive only when interaction states
 justify a 0.4 to 1 MB runtime, and use canvas-lite when the file
-allows it. Load either after first paint, near the viewport. The
-pack's file caps still stand: 100 KB hero loop, 30 KB icon; above
-250 KB make it video. [judgment] See
+allows it. Load either after first paint, near the viewport. The pack's aims
+still stand: 100 KB hero loop, 30 KB icon; far above them, try video.
+[judgment] See
 [motion and micro-interaction design](../../frameworks/motion-design.md).
 
 ## Lottie, mounted and run

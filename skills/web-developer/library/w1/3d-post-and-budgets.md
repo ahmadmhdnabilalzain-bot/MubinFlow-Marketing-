@@ -180,7 +180,9 @@ Put these in the build log and fail the build over them: triangles,
 draw calls, `renderer.info.memory.geometries` and `textures` after the
 scene settles, texture bytes, the compressed model size, the transfer
 size of the engine script. The `check-glb-budget.mjs` script covers the
-file side; the page side is `renderer.info`. [judgment]
+file side; the page side is `renderer.info`. A byte figure among them is an
+aim: fail on a file
+left unoptimised or a measured stutter, never on size alone. [judgment]
 
 ## Quality gate
 

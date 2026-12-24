@@ -23,8 +23,9 @@ frameworks/accessibility-for-conversion.md.
 
 ### Q6: what is the minimum target size and what does the pack use for
 the main action?
-24 by 24 CSS px under WCAG 2.2 [S16]; 44 px or more for the main
-action. File: frameworks/accessibility-for-conversion.md.
+WCAG 2.2 AA asks 24 by 24 CSS px [S16]; ours on a phone is 44 px or more
+for anything tapped and 48 for the main action.
+File: frameworks/accessibility-for-conversion.md.
 
 ### Q7: what can a machine accessibility score not tell you?
 Whether the page is accessible; it finds only part of the problems.
