@@ -32,3 +32,11 @@ Line numbers are those of the text as read.
 - skills/web-developer/frameworks/style-materials.md:6: the map gave line
   numbers one off for image, material sheet, wrong-move and choosing
   sections; corrected.
+
+## Web developer bar library
+
+- skills/web-developer/library/bar/atlas-findings.md:16: said 50 opened
+  and 39 judged with 12 lost, which does not add up; one of the 39 entries
+  is the dead page, so 38 were judged.
+- skills/web-developer/library/bar/atlas-findings.md:180: asked for a link
+  from SKILL.md that SKILL.md now carries; line removed.
