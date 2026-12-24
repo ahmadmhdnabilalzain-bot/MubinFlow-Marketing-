@@ -21,7 +21,9 @@ fashionable sound in a film.
    post. [unverified] See compliance for the law.
 4. If not allowed, offer the nearest cleared option: a library track of
    the same tempo and mood; a generated track made in the same style
-   (not a copy); a bed and a timed cue.
+   (not a copy, and only once our music plan covers client work, see
+   [music and licensing](../frameworks/music-and-licensing.md)); a bed
+   and a timed cue.
 5. Check the date: a sound used a week late reads as late. Done when
    its time to use is stated.
 6. Record the decision in the `sound-pass` rights row.
@@ -40,7 +42,8 @@ fashionable sound in a film.
 - Only in the consumer library, a creator's original, or a known
   work: not for brand paid or business posts; offer a cleared track
   at the same tempo and mood. A generated "in the style of" fits
-  only if it is not a copy, and not for broadcast (plan terms).
+  only if it is not a copy, the plan covers client work, and it is not
+  for film, TV or radio (plan terms).
 - A trend that is only a rhythm: a cleared track with that rhythm;
   the rhythm is not protected, the recording is.
 - A voice meme: decline; a real voice is a likeness.

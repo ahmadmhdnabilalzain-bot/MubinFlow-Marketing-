@@ -110,8 +110,9 @@ Ask before sending:
 - Is any accent closer than 3 seconds to another, or louder than
   speech?
 - Does each sound have a source and a right on its row?
-- Are the client's revisions the two rounds, with a third refused
-  plainly and a new direction after the pick refused (4qr, 4rk)?
+- Were only the free rounds used (one on a social piece, two on a
+  website or logo), with a new direction after the pick refused (5ba,
+  4qr)?
 - Does the first preview leave at least five days before the due date,
   with 48 hours for the client and silence taken as approval (4ry; not
   regulated)?
