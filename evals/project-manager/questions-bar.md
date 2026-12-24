@@ -11,8 +11,8 @@ File: playbooks/scope-and-acceptance.md
 
 ### Q2
 A client approver is silent after a review request. Is that acceptance?
-Expected: No; acceptance needs a named person and date, silence is
-chased on day 2.
+Expected: A social preview is approved after 48 hours (reminder at 24); a
+website, logo, brief, payment or regulated piece never is by silence.
 File: playbooks/scope-and-acceptance.md
 
 ### Q3
@@ -56,9 +56,9 @@ Expected: fix, refinement, new, blocked; "new" goes to change control.
 File: playbooks/consolidate-feedback.md
 
 ### Q10
-When does the third-round rule apply, and what happens?
-Expected: a third round starts or the same item returns twice; stop and
-ask the Account Manager to hold a short call with the decider.
+When does the second-round rule apply, and what happens?
+Expected: a second round is asked for or the same item returns twice; stop
+and ask the Account Manager to send the decider one written question.
 File: playbooks/consolidate-feedback.md
 
 ### Q11
