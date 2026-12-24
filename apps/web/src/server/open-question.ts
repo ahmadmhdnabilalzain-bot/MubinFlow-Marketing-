@@ -3,8 +3,7 @@
 // signed brief's unanswered questions. The answer is kept with the
 // business facts and its date; more work is a new order, not an answer.
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { marketingCardRefusal, marketingToldCut } from
-  "@payroll/marketing/marketing";
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { asksNewWork } from "../lib/new-work";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
@@ -30,6 +29,9 @@ Promise<OpenQuestion | null> {
   return next ? { job: next.field, ask: next.ask } : null;
 }
 
+/** What one profile line holds (the dossier contract's `say`). */
+const LINE_MAX = 4000;
+
 /** "ok", or the code of the refusal. */
 export async function answerQuestion(seat: Seat, client: string,
   job: string, text: string): Promise<string> {
@@ -39,6 +41,9 @@ export async function answerQuestion(seat: Seat, client: string,
   if (tooLong(text, "chat")) return "too-long";
   if (marketingCardRefusal(text)) return "card";
   if (asksNewWork(text)) return "new-order";
+  // the profile keeps the words whole or not at all (4za)
+  const say = `${q.ask ?? "Asked for this order"}: ${text}`;
+  if (say.length > LINE_MAX) return "too-long";
   const kept = q.ask === null
     ? await logoDo(seat, client, job, { kind: "facts", text })
     : await saveAnswersOf(seat, client, { [job]: text })
@@ -46,8 +51,7 @@ export async function answerQuestion(seat: Seat, client: string,
   if (kept !== "ok") return kept;
   await remember(await profileStoreForSeat(), client, [{
     area: "answer", key: job.slice(0, 60),
-    say: marketingToldCut(
-      `${q.ask ?? "Asked for this order"}: ${text}`, 4000),
+    say,
     source: { kind: "chat", ref: "your message thread" } }]);
   return "ok";
 }

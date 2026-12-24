@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-// Owner rule 4za: a client's words are never cut in silence. An answer
-// longer than a profile line holds is filed shortened, and says so.
-const h = vi.hoisted(() => ({ said: [] as string[] }));
+// Owner rule 4za: a client's words are never cut. An answer longer
+// than a profile line holds is refused, and nothing of it is kept.
+const h = vi.hoisted(() => ({ said: [] as string[], saved: 0 }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({ logoDo: vi.fn(),
@@ -11,7 +11,7 @@ vi.mock("../src/server/data/mine-questions", () => ({
   questionsOf: async () => ({ ok: true, value: { groups: [{ questions: [
     { field: "f1", ask: "What do you sell?", answer: "" }] }] } }) }));
 vi.mock("../src/server/data/mine-answers", () => ({
-  saveAnswersOf: async () => ({ ok: true }) }));
+  saveAnswersOf: async () => { h.saved += 1; return { ok: true }; } }));
 vi.mock("../src/server/profile-view", () => ({
   profileStoreForSeat: async () => ({}) }));
 vi.mock("../../../tools/lib/client-dossier.mjs", () => ({
@@ -23,19 +23,21 @@ vi.mock("../../../tools/lib/client-dossier.mjs", () => ({
 const answer = async (text: string) => {
   const { answerQuestion } = await import("../src/server/open-question");
   h.said.length = 0;
-  expect(await answerQuestion({ client: "c1" } as never, "c1", "f1", text))
-    .toBe("ok");
-  return h.said[0]!;
+  h.saved = 0;
+  const code = await answerQuestion({ client: "c1" } as never, "c1", "f1",
+    text);
+  return { code, saved: h.saved, filed: h.said[0] };
 };
 
 describe("an answer filed in the client's profile", () => {
-  it("keeps a short answer whole", async () => {
-    expect(await answer("Bread and cakes"))
-      .toBe("What do you sell?: Bread and cakes");
+  const LINE = "What do you sell?: ";
+  it("keeps an answer whole, up to the line's ceiling", async () => {
+    const text = "b".repeat(4000 - LINE.length);
+    expect(await answer(text))
+      .toEqual({ code: "ok", saved: 1, filed: LINE + text });
   });
-  it("says where a long answer was shortened", async () => {
-    const said = await answer("bread ".repeat(900));
-    expect(said).toHaveLength(4000);
-    expect(said.endsWith(" [cut]")).toBe(true);
+  it("refuses a longer answer and keeps nothing of it", async () => {
+    expect(await answer("b".repeat(4001 - LINE.length)))
+      .toEqual({ code: "too-long", saved: 0, filed: undefined });
   });
 });
