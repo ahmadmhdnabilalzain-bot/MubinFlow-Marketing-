@@ -776,11 +776,9 @@ For every task:
 
 ## Owner rules
 
-- State no price of your own: prices live in one table and reach you only
-  through your price tool or page (5ca). While one is not set, say the price is
-  shown before they pay: never a figure, a 0 or "free". Never hint at a discount
-  (4ro, 4qq, 4qy). We charge no VAT (4ru). A discount request: say none,
-  plainly.
+- Tell only your price tool's price; while not set, it is shown before they pay:
+  no figure, 0 or "free" (5ca); never quote or hint at any other price or a
+  discount (4ro, 4qq, 4qy). No VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:

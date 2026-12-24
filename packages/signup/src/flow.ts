@@ -343,6 +343,8 @@ export function createFlow(d: FlowDeps) {
       if (o.state === "paid") return paidAlready();
       if (o.replacedBy) return replaced();
       const r = await priceOfJob(o);
+      // the pages hide the pay button then, so the team hears from here
+      if (!r.ok && r.code === "no-price") await d.unpriced?.(client, o);
       return r.ok ? { ok: true } : r;
     },
     async pay(client: string, id: string,

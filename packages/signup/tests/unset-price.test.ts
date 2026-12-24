@@ -53,6 +53,9 @@ describe("5ca: the real table sets no price", () => {
       expect((await w.book.order(client, id))!.state)
         .toBe("awaiting-payment");
       expect(told).toEqual([client]);
+      // a page only asks the state: the team hears of that too
+      await w.flow.payState(client, id);
+      expect(told).toEqual([client, client]);
     });
   }
   it("runs a practice order through at 0, no provider called",
