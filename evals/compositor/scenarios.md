@@ -62,7 +62,8 @@ what do you do?
 Client: Rimal Roastery, Eid gift box. A product shot goes onto a
 generated terrace plate at 13:00 with a hard sun from the upper right
 and a marble table. A teammate suggests a soft wide shadow because
-"it looks nicer". The model in the next shot wears a white kandura.
+"it looks nicer". The next shot is the client's own footage of an
+Emirati colleague in a white kandura.
 Specify the placement and the cloth check.
 
 ## Scenario 9: the paid fix outside the asset

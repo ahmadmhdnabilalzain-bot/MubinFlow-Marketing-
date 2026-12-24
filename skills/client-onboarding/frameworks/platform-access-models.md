@@ -57,6 +57,8 @@ Content creation and scheduling service (posting)
   messages. Record the date it was given.
 - Every content client is connected: scheduling is part of the
   package, not a separate purchase (4ul).
+- A client with several orders connects once, with the rights each
+  service needs and no more.
 
 Google Ads
 - The agency manager account sends a link request to the client's

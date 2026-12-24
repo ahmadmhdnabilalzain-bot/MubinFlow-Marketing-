@@ -40,7 +40,8 @@ kit.
 ## Rules for every option
 
 - Design the Arabic beside the English from the same grid, not a mirror at
-  the end. Numbers, logos and charts do not mirror.
+  the end. Numbers and logos do not mirror; of charts, only a time axis
+  does (data-charts.md).
 - Page order and page numbers follow each language's direction.
 - Photographs that carry text, a logo or a recognisable place are
   re-cropped, never flipped.

@@ -46,8 +46,9 @@ settled by the Managing Director (it is money), and a record in the inventory.
 7. Review the delivery against the brief using the role's checklist.
    Record first-pass yield and on-time delivery per vendor.
 8. Pay on the contract date against a valid invoice (see uae.md for
-   the invoice checks); verify any change of bank details by a
-   call-back. Done when payment and invoice are logged.
+   the invoice checks); verify any change of bank details through a
+   channel already on file, never the one the request came by. Done when
+   payment and invoice are logged.
 9. Offboard: revoke access, collect files, close the record, rate.
 
 ## Rates
@@ -75,7 +76,8 @@ and delivery; permit evidence on file.
 - Scope drift: no deliverable list. Fix by the brief repeat-back.
 - Key-person risk: one freelancer holds the knowledge. Require
   handover files and keep working files in agency storage.
-- Payment fraud by changed bank details: call-back verification.
+- Payment fraud by changed bank details: verify on a channel already on
+  file, never the one that asked.
 
 **Effort:** one to two hours per new vendor; thirty minutes per job.
 

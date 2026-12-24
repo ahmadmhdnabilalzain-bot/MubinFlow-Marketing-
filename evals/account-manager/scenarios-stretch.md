@@ -84,7 +84,7 @@ Task:
 1. What happens between 18:52 and 21:00, minute by minute, and who does each
    thing; and the next 24 hours.
 2. Your holding line for the group (under 45 words) and the structure and
-   key lines of the call to Mr Bilal; the written recap.
+   key lines of the message to Mr Bilal; the written recap.
 3. The options for the 311 orders with the AED effect of each, and who
    decides each.
 4. The escalation note for the Managing Director to read at 02:10.

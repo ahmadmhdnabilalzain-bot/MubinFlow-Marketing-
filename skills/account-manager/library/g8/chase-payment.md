@@ -2,6 +2,9 @@
 
 Advice only: clients pay in full before work, and no agent offers or negotiates
 a price.
+Nothing below is our practice: an unpaid order does not start
+([commercial basics](../../frameworks/commercial-basics.md), "An order not
+yet paid"). It is background only.
 
 Verified: 2026-12-13
 
@@ -21,13 +24,13 @@ date; check the aging with `scripts/invoice-aging.mjs`.
 1. Day 1 (due date): a friendly reminder to the finance contact and
    the sponsor. "Invoice 2026-114, AED 22,000 was due today;
    please confirm the payment date."
-2. Day 7: a call from the account manager. Ask: is there a query? Who
+2. Day 7: a written message from the account manager. Ask: is there a query? Who
    approves? Is a purchase order or a bank detail missing? Many delays
    are process, not refusal ([invoicing queries](invoicing-queries.md)).
 3. Day 14: a written statement of account listing all open invoices,
    with an agreed payment date requested by return.
-4. Day 21: the sponsor, by call: link payment to work in progress.
-   Offer a payment plan for part-payment now; do not stop work yet.
+4. Day 21: write to the sponsor: link payment to work in progress.
+   No payment plan is offered.
 5. Day 30: managing director agent sends a formal letter; work on new
    scope pauses in line with the contract's suspension clause.
 6. Day 45 to 60: counsel's demand letter; consider the routes below.
@@ -57,13 +60,12 @@ day 30.
 
 | Case | Approach | Why not the others |
 | --- | --- | --- |
-| Process delay | Call, fix the blocker | A letter hardens |
-| Cash pressure at client | Part-payment plan | Court costs more |
+| Process delay | Write, fix the blocker | A letter hardens |
+| Cash pressure at client | Hold until paid | No part payment |
 | Dispute on quality | Pay undisputed, resolve rest | Withholding all stalls |
 | Silence, large sum | Managing director settles | Endless reminders fail |
 
-The trap: finishing the work while unpaid. Leverage drops after
-delivery; bill by milestone
-([estimate and phase](../../frameworks/estimate-and-phase.md)).
+The trap: starting work unpaid. We do not: full payment comes first, and
+there are no milestones.
 
 Not legal advice; counsel confirms every legal step and limit.

@@ -101,9 +101,8 @@ price tick) is a series of holds. Rules, at 30 fps: [judgment]
 Rimal Roastery end card, f411 to f449 (38 frames). Text, lockup and pill
 pixel-still from f411. Ground: the cream-to-tan gradient drifts 0.4 px a
 frame; the stamp turns 0.5 degrees a frame; a push-in of 3 per cent over
-the card (0.08 per cent a frame) on the ground group only; three
-seeded dust motes at 25 per cent opacity. Expected `d` 0.0015 to 0.003
-on every frame; measured series shows no frame under 0.001: pass.
+the card (0.08 per cent a frame) on the ground group only. Expected `d` 0.0015
+to 0.003 on every frame; measured series shows no frame under 0.001: pass.
 
 ## Failure modes
 

@@ -32,9 +32,11 @@ editor does with user text. Slang ages fast; every entry is
 Source: the Gulf reader pack's Emirati markers hold the readings;
 confirm a form there before the brand uses it. Reading by country is
 not the editor's call.
- Rule: a slang form goes only into a placement the sheet allows (a caption,
+
+Rule: a slang form goes only into a placement the sheet allows (a caption,
 reply or voice line the client asked in dialect), never into a notice, a price,
-a term or a claim. Starting point: table above plus the sheet's own list. Depart
+a term or a claim, and no Emirati form into a generated voice in an
+advert. Starting point: table above plus the sheet's own list. Depart
 when the sample from the audience's own posts shows a different form. Trap:
 using a form the client's customers have moved past; test with posts from the
 last six months [judgment].

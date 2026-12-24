@@ -48,9 +48,9 @@ File: frameworks/gulf-voice-shortlist.md
 What is the floor on every row of the voice-test sheet, and who may not
 be the only judge?
 
-Expected: 4 of 5 on every row and a word-for-word transcript; not the
-writer, the founder or the Arabic editor alone; where two runs
-differ, the lower rating decides.
+Expected: every row passes or says "not verified", the transcript word
+for word against the script; not the writer's own read alone and not the
+Arabic editor alone.
 
 File: playbooks/native-listener-test.md
 

@@ -42,7 +42,7 @@ ffmpeg -i in.mp4 -map 0:v:0 -map 0:a:5? -c copy opt.mp4
 
 This does not fail although `in.mp4` has no sixth audio stream: the
 `?` made the map optional. Without the `?` it would stop with `Stream
-map '0:a:5' matches no streams` and exit 1.
+map '0:a:5' matches no streams` and exit 234.
 
 ## Stream copy of several streams
 

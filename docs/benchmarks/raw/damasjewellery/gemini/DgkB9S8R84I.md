@@ -50,5 +50,6 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **real_product_or_venue_needed**: Real gold and diamond bracelet (or accurate
   3D/CGI model); sand set can be studio or CGI.
+  (their answer; we hold the client's own photograph)
 
 **confidence**: 0.95

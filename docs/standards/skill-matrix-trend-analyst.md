@@ -212,8 +212,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 - Proof task: list the moments for the next 30 days from the calendar code and
   compare moving dates with the published sources.
 - Measured by: gulf-calendar-dates tests in packages/engine. Reference:
-  official UAE announcements; until one is made, a date is an estimate
-  and is marked so.
+  the official UAE announcement; until then the date is an estimate.
 - Pass line: every fixed date matches the source; every moving date carries a
   one-day note; the list covers 100 percent of the dated entries in the table.
 - Taught in: playbooks/moments-next-30-days.md, playbooks/calendar-slots.md,

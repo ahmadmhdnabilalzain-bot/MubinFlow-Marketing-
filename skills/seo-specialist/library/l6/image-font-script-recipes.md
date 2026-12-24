@@ -67,8 +67,9 @@ Map: images from "Images"; image search from "Image search"; fonts from
   consent). Remove any with no named owner.
 - `defer` or load after interaction for chat and widgets; load maps on
   click.
-- Test with the browser's throttle and request-blocking to see the cost
-  of each script ([DevTools workflow](devtools-rich-results-workflow.md)).
+- Ask the web-developer to test with the browser's throttle and
+  request-blocking to see the cost of each script
+  ([DevTools workflow](devtools-rich-results-workflow.md)).
 
 Trap: inlining big images as data URIs; this inflates the page. [S9504]
 

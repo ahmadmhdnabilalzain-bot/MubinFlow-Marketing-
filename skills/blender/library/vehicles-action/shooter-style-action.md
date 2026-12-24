@@ -39,7 +39,7 @@ third-person views, read from "Game cameras". For bullet time, read from
 
 ## Flash and tracers
 
-- Muzzle flash is short: 2 to 4 frames at 24 fps, shorter than the
+- Muzzle flash is short: 2 to 4 frames at 30 fps, shorter than the
   shot's shutter; each shot differs in rotation and size. [judgment]
   A flash held for 10 frames reads as a torch.
 - Build: an emissive star or cone mesh (emission strength 20 to 200 so
@@ -110,7 +110,7 @@ third-person views, read from "Game cameras". For bullet time, read from
 ## Slow motion
 
 - Rule: render the slow part at high frame rate (speed-cues-and-camera.md).
-  A 5x ramp over 2 s needs 240 frames at 24 fps playback; that is
+  A 5x ramp over 2 s needs 300 frames at 30 fps playback; that is
   five times the cost of a normal shot. Budget it first.
 - Bullet time: freeze the world (time scale near 0.05) and fly the
   camera on a curve with Follow Path; record the camera in real

@@ -36,7 +36,7 @@ founder about timing.
 ## Scenario 4: ranking report with a core update (core job)
 
 Client: Tharwa Advisory. Data: non-brand clicks Oct 331, Nov 410;
-impressions +31 per cent, CTR 2.4 to 2.0 per cent; "vat registration
+impressions +31 per cent, CTR 2.0 to 1.9 per cent; "vat registration
 uae" fell from position 6 to 9 on 14 November; the Search Status
 Dashboard shows a core update from 10 to 24 November; the managing
 partner asks by message on 2 December: "Did the Google update hit us?

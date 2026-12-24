@@ -1,131 +1,165 @@
 # Handover
 
-> THE MOVE IS DONE (23 Dec 20:35Z). Lead: session_013JoX2gufpA9B8Vif9hnGGA
-> on branch `claude/adoring-rubin-ijyjx6`, which holds all of the former
-> branch `claude/dazzling-meitner-68qe52`. Study lanes now follow
-> `docs/briefs/w-study-close.md` (r1 to r23).
-> Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
-> answer. Render has no key here. Zernio's key is not in this account.
-> `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
-> STUDY: ALL 53 ACCEPTED (23 Dec 23:46Z; Umami Land last, from films).
-> Final version of each: `docs/briefs/attachments/study-sources.txt`,
-> and `claude/w-study-close-r17` for landonorris and umami-land.
-> NOW: THE FULL AUDIT, LINE BY LINE (5bg, his order 24 Dec: "i want a
-> full audit line by line for the pool"). Never say the pool is audited
-> until `node tools/line-audit.mjs status` exits 0. Brief
-> docs/briefs/w-line-audit.md; 57 units in
-> docs/briefs/attachments/line-audit/; one session each, titled "MF line
-> audit: unit N", branch `claude/w-line-N`. Per unit: read its diff,
-> re-read some "0 faults" files yourself (a miss sends the reader back),
-> join, `check N`, then the next unit.
-> JOINED: 9, 10 (both readers on a second pass). SENT BACK: 6, 7.
-> RUNNING: 1 to 5 (sessions titled "MF second read: films / design /
-> service / platforms / exams"), 8, 11, 12. PENDING, need one message
-> when a place is free: 20, 23, 36. NEXT: 14, 24, 35, 38, 39, 40, 31, 32,
-> 26, 28; 13, 17, 34, 21, 22 once the first readers of account, colour,
-> ops and director are done; 44 to 48 after the website reader; 49, 50
-> last; 51 to 57 exams.
-> FOUND: study answers invented by the viewing model without the piece
-> (tokens in about 212); unit 7 traces them and builds the guard.
-> rules-in-force.md prints replaced rules: unit 9's session mends it.
-> Website reader (w-second-read.md point 7) writes the one full website
-> guide from every ask he ever made; show him the full list then.
-> About 25 sessions can run at once: a start beyond that stays PENDING.
-> Ids by list_sessions with children. Archive finished ones first.
-> POOL AUDIT, first reading (5az). Settled answers: `org/settled/`
-> (README = rulings, above all; RULINGS.md = 306 answers short). All
-> lanes joined but generation; account, colour, ops, director still
-> push small mends: join their last push.
-> w-join-mends: a batch road that records changed pack files (one by one
-> takes a day: do NOT run `npm run gen:text` before it lands; use
-> tools/lead/regen.sh), then the failing tests of pull request 69.
-> CODE RUNNING: w-settled-code, w-site-rules (5bb), w-every-no (5bc, 5bd),
-> w-language-asked (5bf), w-logo-symbol (5be; no spend before the lead
-> has seen its test plan), w-film-method, w-bar-join.
-> FINISHED, NOT JOINED: w-pack-scripts, w-frame-rate, w-title-kit,
-> w-maker-guides (read Happy Wan against the maker's page first).
-> NEVER file a new entry `lead` when it binds client work.
-> Told him: generated music needs ElevenLabs Scale (299 dollars a month)
-> before any client piece carries it, not now.
-> NEXT: those joins, pull request 69 to green, merge; then mubinflow.ae
-> through the flow.
-> WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
-> nothing paid before a yes. Sizes are settled: 1080p and 720p, no 4K
-> (5ay; the block in code is unit w-film-sizes).
-> Visited (36): Lando Norris, Messenger, Siena film (r3), Autopilot
-> (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
-> Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
-> BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
-> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed, Anima (r14),
-> Floema, RSPCA (r21), Star Atlas, Tracing Art (r4), ESA eclipse,
-> ARTIS, Monet (r20), Lightship, Pebble (r5), both Cartier (r7),
-> Explore Primland (r24).
-> From films only (7): Navigate (r12), Google Cloud healthcare (r14),
-> Springs, Rouge Dior, Dioriviera, Gucci Dive, Moncler Mondogenius
-> (r23, closed; Rouge Dior
-> stands in for the Dior perfume project and Mondogenius for Grenoble,
-> neither of which was found). Each on its lane's
-> branch `claude/w-study-close-rN`, joined with the study.
-> Pull request 68 is merged (918e661a9).
+Updated: 2026-12-24T02:59Z (lead). Written whole every 30 minutes, by the
+owner's order of 24 December ("Update handover every 30 minutes fully").
 
-## START HERE
+Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
+`claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
+(draft, watched). The owner must never repeat himself (4zr).
 
-Updated: 2026-12-24T01:45Z (lead)
+## THE ORDER IN FORCE (5bh, given before he went to sleep)
 
-The owner must never repeat himself (4zr). Everything he said and decided
-is in this repository. Read, in this order, before the first word to him:
-1. CLAUDE.md (your role: lead), then this file.
-2. docs/handover/2026-12-23-decisions.md: what he said and decided, how
-   he wants to be told things, what waits for him.
-3. docs/handover/2026-12-23-study.md: the 53 websites one by one, how a
-   site passes, how to carry on. THIS IS THE WORK NOW.
-4. docs/handover/2026-12-23-code.md: unfinished code units, packed work,
-   the pull request, order of joining.
-5. docs/briefs/lead-notes.md: commands and lessons, by hour.
-6. LEDGER.md from 5aa on; the chat word for word in
-   docs/history/chat-2026-12-23.md (then chat-lead2-*); older state in
-   docs/history/handover-archive.md.
+Each step finished before the next is called done:
 
-## First hour of the new lead
+1. Finish the full audit of the pool, line by line (5bg).
+2. Remove conflicts; where no word of his settles one, the higher
+   standard holds, visuals above all.
+3. Put the 53 website studies into the pool; check websites for
+   conflicts a second time.
+4. Confirm, with proof from the records of real calls, that every agent
+   reaches the pool and uses it.
+5. Upgrade mubinflow.ae through the coded flow, now with a third
+   product, MubinFlow - Projects (5bi).
 
-1. Work on branch `claude/dazzling-meitner-68qe52`, or the branch your
-   session names: then merge this one into it first. `pnpm install`.
-2. Ask the owner once for the private file he was given (plan, open
-   weaknesses, review scenarios, word list of the chat record), if he
-   has not attached it. It never goes into the repository.
-3. Check the connections with one small request each: GitHub (push),
-   RunPod, the Gemini relay, fal, Render, Zernio. Keys do NOT move with
-   the account. Name to the owner, in one message, those that are
-   missing, and use the secure form (`request_credential`), never chat.
-   Without RunPod there are no visits and no stored recordings.
-4. `git fetch origin`; unpack the three bundles (code file) into
-   branches and push them, so that nothing lives in a bundle only.
-5. Make your own two hourly tasks for the 30-minute refresh (4uw, 4zr):
-   this file, lead-notes.md, the chat record. The old ones are deleted.
-6. Subscribe to pull request 67. Your first code push runs the whole
-   online check; bring it to green by root causes, then merge (4bb).
-7. Start the study lanes again (study file, "How to carry on"), about 19
-   sessions at once, all on Sonnet, and look at each every 15 to 20
-   minutes. Tell him each time a site has truly passed.
+Given with it: pictures for mubinflow.ae may be made with Nano Banana 3
+(5bj): this site only, no film, no other model. Nothing goes live before
+his yes; he sees the opening first (5ad). No question is open with him.
 
-## The state in ten lines
+## Where each step stands
 
-- THE ORDER (5ag): the study of his 53 websites first. No social work, no
-  new design; only mends already begun go on beside it.
-- Confirmed by the lead: 43 of 53 (named at the top). The owner dropped Into
-  the Storm (5ao). Most sites owe one return visit, some owe sheets.
-- After it, his four steps (5am): study done and proved useful to agents;
-  the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
-- Two mends are finished but not reviewed (launch, ads); frame rate and
-  no-drawn-objects are pushed and not ready; the wiring of the study is
-  pushed and waits for the study.
-- The audit's reading is finished; it closes when no serious fault is
-  open and all checks are green. mubinflow.ae is NOT finished.
-- Tools suite here at the move: stopped part way, 3725 passed and
-  10 failed, all captions tests that need pysubs2 (green online).
-- "Is the app built fully?" Not yet: only when his own site has gone from
-  pick to finished with nobody stepping in, all checks pass and the open
-  list is closed.
+1. AUDIT. `node tools/line-audit.mjs status` tells the true share: 5,642
+   of 7,780 files (676,264 lines) at 02:59Z, 72 in 100. Never say the
+   pool is audited before it exits 0. Brief `docs/briefs/w-line-audit.md`;
+   57 units in `docs/briefs/attachments/line-audit/`; branch
+   `claude/w-line-N` (45 came on `claude/w-line-44`).
+   - Joined (41): 1 to 3, 5 to 18, 20 to 29, 31, 32, 34, 35, 37 to 42,
+     44, 45, 51, 52. Unit 42 lacks its 54 website rows until the studies
+     are joined. The service second read is joined too.
+   - Running, unit and session (prefix session_013JoX):
+     4 then 43 2dYfRz27DB7733ZPuF, 19 2eiYn5duMU53whJxVg,
+     30 2gCiiL2ioQsAX4TW98, 33 then 55 2fYekHvJ85akpxwXHs,
+     46 to 48 2fvXskcZi83fPzAoo3, 53 then 54 2ehE9P5gUqYncitHeH,
+     56 2e41HMfbWCR4FV6PbE, 57 2dX9eqQcKC34qcnBsw,
+     49 and 50 2gieHL5TbYQrbf4KoQ (after it has reviewed and joined the
+     film method, on purpose).
+   - Start refused earlier: 36 2fESNBNYMWT69qiY9d.
+   - Per unit: join, `check N`, landed tests (14 known fails: 13 in
+     `ci-red-1224.txt` and "all three new offers"), then
+     `tools/lead/regen.sh` with its output READ. A joined file edited later
+     loses its row: `status` lists it under "changed" (97); a last sweep
+     reads those again.
+2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
+   rulings, above all; RULINGS.md = 306 answers. New clashes come in
+   `org/settled/more-*.json`: rule on them in README.md. Newest: no
+   lip-sync on a finished clip; urgent comments are alerted in the app and
+   by email, never phoned; every price but the two packages is held (no
+   live order sees or pays one); a website dialect only when asked; a
+   production plan is signed off at 9 of 10 with no line under 8; no
+   consent on file, no mail; we never put a client's site on its host.
+   The ledger itself was read: ten cut-off entries are whole again (from
+   `docs/ledger/readings/`); 73 replaced entries have no row in
+   `org/ledger-supersedes.json`: `docs/briefs/w-ledger-replaced.md`, with
+   2efm6Yq3XnGLsAmDNj (which first reports on "rules in force").
+3. STUDIES. Everything is on `claude/w-study-inject-collect`
+   (2b4d9dce84): 53 studies read whole twice, 13 sector guides with
+   any-site, the depth gate, unit 42's rows. Under independent review by
+   2dXzVMwjFd1xrATybP (`docs/briefs/w-review-studies.md`); join it when
+   that passes, then the second look for conflicts on websites. The bar
+   worker 2d1o41NnDz5p7kQ2WB still reads the 13 guides point by point on
+   `claude/w-bar-join` (sector-bars only). The guide to all he ever asked
+   of websites: `skills/website-guide/owner-guide.md` and `-2.md`; ask by
+   ask in `docs/verification/website-asks.md` and `-2.md`. He was promised
+   to be shown this list.
+4. PROOF. First part under way: `docs/briefs/w-gates-reach.md`
+   (2fBo7YJHWbfmeCbJSr): checks that answer "not run", the client report
+   nothing calls, guide lines that tell agents to run scripts. The proof
+   from records follows after step 3.
+5. OWN SITE. Order `mubinflow-ae-site`; the concept "The Working Proof"
+   and the headline "Complete business systems built for the work you
+   do." stay. `claude/w-own-site-projects` (4671e8dc9,
+   2cdbKbznsfPMquDmZo) puts Projects in the order; its report on tests is
+   awaited, then review and join. The product:
+   `docs/briefs/site-v3-client/projects.md`, from his ten-page PDF, which
+   is not committed (attached by him on 24 December; ask for it again only
+   if its screens are needed and it is lost). Then
+   `docs/briefs/w-site-3d.md`.
+
+## Code units
+
+- Pull request 69 is red: about 43 tool tests, one package test
+  (no-silent-cut), a type error in review-period.test.ts (2fBo7YJHWbfmeCbJSr
+  mends it) and the pool's change record. The list with each error:
+  `docs/briefs/attachments/ci-red-1224.txt`. w-join-mends
+  (2dRPNkMGN2ZGjRrjYe) mends it: the batch road for the change record
+  first, then the tests. Do NOT run `npm run gen:text` before it has
+  finished. Merge to `main` when green (4bb).
+- Waiting on a review, then to join:
+  - w-settled-code 954e5c077 (held prices, no music buy, no client site
+    put live by us; its worker 2hMbY9hBqMzr5tA7gg goes on): reviewer
+    2f4ogjh8iLCJc9wekU.
+  - w-language-asked (2dTiGeUejGhiBhPLc9; websites next, by
+    `docs/briefs/w-language-sites.md`): reviewer 2h9zmnfdz25z4Zvc5n.
+  - w-film-method ac13b5251: reviewer and joiner 2gieHL5TbYQrbf4KoQ. Its
+    author 2gJfeJ8t6QF4UBnqWV now does `docs/briefs/w-film-parts.md`: the
+    flow makes cast, places, props and the test take; until then every
+    film order stops at the gate.
+  - w-title-kit, w-frame-rate: reviewer and joiner 2gXYHnn3mc7C8qMwsb,
+    then the Muse Video 2 guide. w-maker-guides: 2eeSiWDbAdJWYGCcE6.
+  - w-site-rules a35de3b5e9 (2gWMrZ4U9uKVL2jKeq, part 2 running):
+    reviewer 2cdbKbznsfPMquDmZo.
+  - w-own-site-projects 4671e8dc9: 13 tests to mend first (same session);
+    brief v10 of the order must be signed as v9 was.
+- Running, no review yet: w-every-no (2ebnEMMv5Am42eDeuc: 86 of 99 noes
+  blocked, plus the old client-login code), w-logo-symbol
+  (2g5VszfLxJ3EUazuuA; NO spend before the lead has seen real ports, judge
+  and cost), w-gates-reach (2fBo7YJHWbfmeCbJSr), w-web-starters
+  (2gRwCjFJoCVeRCujQ2: seven website starters our own build refuses),
+  w-ledger-replaced (2efm6Yq3XnGLsAmDNj).
+- Pending start: w-code-films (2dUAKMA4RAjPpv5SgB) and w-code-service
+  (2epE5YNCzt3FJdsaDp).
+- Each code unit gets an independent review (docs/briefs/w-review.md).
+
+## Rules that are easy to break
+
+- No film watched by Google Flash and nothing paid beyond 5bj without his
+  yes ("i dont want my credits wasted for nothing"). The offer of one
+  full audit of ATELIER (2 dollars at most) is unanswered.
+- Films 1080p or 720p, no 4K (5ay). No GSAP. UAE only.
+- Every no of his is a block in code (5bc). Never file an entry `lead`
+  when it binds client work.
+- Sessions titled "P4 · ..." are his other project: leave them alone.
+- Never touch the volumes `mubinflow-gpu-studio` and `jewelry-agent` nor
+  the endpoint `gpu-studio`. Nothing in the store is deleted.
+- The repository is public: no private word, no list of weaknesses.
+- About 25 sessions run at once. All workers are Sonnet.
+
+## Promised to him, still owed
+
+True audit numbers; how many studies were invented and what they fed;
+the full list of his website asks; who reads the "rules in force" list;
+his site tested on an ordinary laptop and phone; the seven missed items;
+free design resources; the headroom trial at launch; the competitor's
+gaps used on mubinflow.ae; each film model's guide when complete; the
+final upgrade list with sound; the guide checks nobody runs.
+
+## A new lead starts here
+
+1. CLAUDE.md, this file, then
+   `docs/handover/2026-12-23-decisions.md` (what he decided, how he
+   wants to be told things) and `docs/briefs/lead-notes.md` (commands,
+   lessons).
+2. LEDGER.md from 5aa on; the chat word for word in
+   `docs/history/chat-lead2-2026-12-24.md` and the ones before it.
+3. Merge this branch into yours, `pnpm install`. The private file (plan,
+   word list of the chat record) comes from him, never into git.
+4. Check the connections with one small request each. Keys do not move
+   with the account: missing ones by the secure form, never in chat.
+5. Make the two tasks at minutes 12 and 42 that rewrite this file, the
+   lead notes and the chat record. Subscribe to pull request 69.
+6. Sessions of the former account cannot be reached: their work is on
+   the branches named here; start each open unit again from its brief.
+
+## How he sells
 
 How he sells, which every text must carry (4zd to 4zg): MubinFlow sells
 complete systems, one per business sector, ready made, never modules;
@@ -155,7 +189,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5ap. A push of notes alone carries [skip ci].
+- Next ledger number: 5bk. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
@@ -175,27 +209,6 @@ manager with our app in place of a full team.
 - RunPod volumes: mf-site-study (140 GB, our recordings),
   mubinflow-gpu-studio and jewelry-agent (never touch).
 - No Anthropic API until go-live (4us).
-
-## Owner rulings of 21 December (detail in LEDGER.md)
-
-- 4xe/4xl: the owner judges their own site; the regular creative
-  director flow runs, only the judge is off.
-- 4xm: builds outside social are instant, with a progress bar.
-- 4xn/4xp: both owner website checklists apply; visuals win, built
-  cheaply; UAE only; no compliance claims. 4xq: lead's technical calls
-  (contrast 55-60%, self-hosted Inter and IBM Plex Sans Arabic, 44 px
-  targets, no preloader, audits private).
-- 4xr/4xs: every concept carries the whole signed brief, for every
-  client and service; priority sets emphasis, never scope.
-- 4xt: a concept reads as the client's real sector at first glance;
-  study the sector's leaders first; fresh-eyes check.
-- 4xu: on the owner's site, written concepts first; no pictures until
-  the owner picks.
-- 4xv: Supabase URL set by the owner.
-- 4xx: no spend cap stops a run; repair the faulty field and resume
-  the failed part; no blind reruns.
-- Click depth: every core page within 2 clicks (the stricter owner
-  list; docs/standards/seo-geo-bans.md item 12).
 
 ## Reporting to the owner
 

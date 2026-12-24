@@ -1,0 +1,163 @@
+skills/account-manager/SKILL.md	246	7662a974bfcf	d346c96a6a6d	6	Routes the account manager to the right file and sets what it may do.
+skills/account-manager/checklists/asset-verdicts.md	68	0977f6ec45c1	-	0	Gives each launch asset a live, held or returned verdict with evidence.
+skills/account-manager/checklists/brief-coverage.md	25	3689bc4fcb90	-	0	Refuses a deliverable set that misses anything the client briefed.
+skills/account-manager/checklists/brief-standard.md	46	3edb6c0e90f0	-	0	Holds an internal brief until purpose, ask and constraints are complete.
+skills/account-manager/checklists/client-facing-pages.md	21	24075d7a32f0	1bbe7d9df512	1	Keeps costs, tool names and rival prices off pages the client reads.
+skills/account-manager/checklists/client-report-review.md	41	bba48268cb7e	b432337644fe	1	Fails a client report whose numbers or claims do not hold.
+skills/account-manager/checklists/creative-review.md	53	c5d36ea94497	9bf1bbf6f3ba	1	Checks brand, claims and calendar before creative work reaches the client.
+skills/account-manager/checklists/dashboard-review.md	23	755a3e2d5179	-	0	Holds a dashboard until goal, definitions, access and snapshot are right.
+skills/account-manager/checklists/measurement-review.md	18	0bab59d1efcb	-	0	Signs a measurement plan only when tracking and definitions are proved.
+skills/account-manager/checklists/onboarding-review.md	61	13995a742b94	e43d543f0562	2	Returns onboarding papers that lack sources, access rows or agreed rules.
+skills/account-manager/checklists/recommendation-checks.md	45	293d12e233bf	-	0	Stops a recommendation that prices, promises or offers what we do not.
+skills/account-manager/checklists/signoff-assessment-social.md	43	7ea1a321155d	-	0	Signs a social assessment only on observed, sourced findings.
+skills/account-manager/checklists/strategy-review.md	55	193297968a90	-	0	Signs research, strategy and roadmap when evidence, fit and risk pass.
+skills/account-manager/examples/account-plan-daleel.md	112	019726aeb66b	d3f423e07936	5	Shows an account plan with health, stakeholders, growth and renewal dates.
+skills/account-manager/examples/agency-recommendation-rimal.md	165	e4333eb66fda	c3b5fced0c9e	6	Models a recommendation offering two packages, with honest limits and access.
+skills/account-manager/examples/client-update-sahaab.md	69	a967439c2175	-	0	Shows a written weekly update with decisions, progress, results and owners.
+skills/account-manager/examples/escalation-rimal.md	85	67d3a94cfe9f	d9606c78b40b	7	Shows a red escalation: impact, words sent, options, redo at no charge.
+skills/account-manager/examples/field-work-and-reshoot-mina-grill.md	31	2c16234b6668	7939cd719072	2	Shows how a shoot line and reshoot would read once shoots are sold.
+skills/account-manager/examples/motion-choice.md	29	5b4edccb8d7d	-	0	Records the motion style the client chose and who builds it.
+skills/account-manager/examples/najma-website-brief.md	81	e1b9beb819e6	6c6b875ca15c	1	Models a website brief: goals, pages, audience, proof and limits.
+skills/account-manager/examples/regulated-launch-rawda.md	86	4cbe379479b9	5d853c910a5a	2	Models claim verdicts, critical path and phased media for a regulated launch.
+skills/account-manager/examples/request-routing-tharwa.md	62	1e454c5c6cde	d6169f1809ff	2	Routes extra videos to a new order and keeps subtitles inside scope.
+skills/account-manager/examples/roster-review-basma.md	65	a5c8686d5ee6	2f78748093da	6	Answers a new chief's fee demands in writing, without discounts or bonuses.
+skills/account-manager/examples/work-request-rimal.md	74	dc5dafdb7ed5	209e8b054e4b	2	Turns a founder's loose launch request into a scoped internal brief.
+skills/account-manager/frameworks/account-financials.md	160	a4366d417714	13e948edaf3c	10	Has the account manager check margin, extras, pacing and paid orders monthly.
+skills/account-manager/frameworks/account-health-metrics.md	155	e5da08e2eff8	bc24d0a3d1be	13	Scores account health from evidence and says when growth may be offered.
+skills/account-manager/frameworks/approvals-trail.md	90	2310647eebf7	36d687361b27	3	Sets what silence approves and how every client decision is recorded.
+skills/account-manager/frameworks/bad-news-recovery.md	139	a6430cfba56b	255ab4d222aa	3	Tells bad news same day with impact, free redo and prevention.
+skills/account-manager/frameworks/bilingual-memo.md	270	ee56766f98e4	cbd68213b34e	12	Shapes a one-decision memo in English and Arabic with matching figures.
+skills/account-manager/frameworks/client-context.md	138	3ba5d8efa900	5eefb16131e4	3	Keeps one dated, sourced fact file per client for every agent.
+skills/account-manager/frameworks/commercial-basics.md	136	b38e85993eb2	ca32c96f1ba5	7	Explains fixed pay-first pricing, invoices, IP and an unpaid order.
+skills/account-manager/frameworks/communication-cadence.md	90	fd3ea5f11c59	4c44c174fcb5	6	Fixes written channels, reply windows and how voice notes are recorded.
+skills/account-manager/frameworks/estimate-and-phase.md	103	668d09412726	602799ad65a5	6	Sizes work in hours and phases without ever making a price from them.
+skills/account-manager/frameworks/expectation-management.md	79	f079939d4460	-	0	Makes the agent promise activity dates and result ranges, never certainties.
+skills/account-manager/frameworks/feedback-translation.md	102	410647dba12d	076b64ed3b71	1	Turns vague client comments into need and direction for specialists.
+skills/account-manager/frameworks/inside-an-order.md	65	e582ededae9d	ae0934b03a3f	1	Rules what an order includes, when the pick locks and no third set.
+skills/account-manager/frameworks/negotiation-scope.md	160	3752562623fe	4fe6110e7d98	10	Trades scope or timing, refuses discounts, bonuses and rush fees.
+skills/account-manager/frameworks/platform-change-history.md	130	2ec39323fca1	2cc1d7bb86ac	1	Explains trend breaks from dated platform changes and when months are final.
+skills/account-manager/frameworks/senior-method.md	107	a14120fef5db	e7fbf015d719	2	Ends every reply on a next step and owns our failures without credit.
+skills/account-manager/frameworks/shown-document.md	38	af4172bcd6bc	-	0	Shows documents alone, sending any extra word as a separate message.
+skills/account-manager/frameworks/stakeholder-mapping.md	131	b29d77256271	31b2b76950ad	7	Maps who decides at the client and what each person needs written.
+skills/account-manager/frameworks/working-with-pm.md	160	e83f8165505b	3750169ec8a2	8	Splits client words from timeline ownership and buffers every promised date.
+skills/account-manager/g8-index.md	83	d305dc5f314d	c185d57c51ef	4	Indexes the Gulf craft, growth and money files by brief.
+skills/account-manager/library/g8/ai-talk-tracks.md	56	7abb9305e0f6	143661fa2182	2	Answers client questions on AI use without human-only offers or tool names.
+skills/account-manager/library/g8/chase-payment.md	69	b9371bcf3f1d	12f4189abe65	5	Background on debt chasing, which the agency never needs to run.
+skills/account-manager/library/g8/clause-reading.md	60	1955607e002b	2b50891bb3f3	3	Explains contract clauses clients mark up and the first answer.
+skills/account-manager/library/g8/client-satisfaction.md	106	e9757bb71378	04f93d5a248d	3	Measures client satisfaction with margins of error and written follow-up.
+skills/account-manager/library/g8/creative-brief-craft.md	58	818ee8ee8d59	-	0	Tests an insight and one proposition before a creative brief goes out.
+skills/account-manager/library/g8/crm-log.md	56	626f506f8464	5198c7d765c5	3	Keeps contact, decision and commitment logs for each client.
+skills/account-manager/library/g8/cross-cultural-teams.md	63	9241fa20d915	1b00e7f30721	3	Reads a mixed client team by how each person writes and decides.
+skills/account-manager/library/g8/difficult-client.md	67	3c5f2ffcc53d	10e792b63351	4	Sorts difficult behaviour and answers each in writing with a record.
+skills/account-manager/library/g8/executive-notes.md	55	4e97c0cc1ebe	4f1602fd3cad	1	Puts the recommendation and the decision date first in one page.
+skills/account-manager/library/g8/g8-meeting-basma-family-group.md	68	8f2a76c5aad8	100049a15174	1	Illustrates family group decision roles; the meeting itself is advice.
+skills/account-manager/library/g8/g8-overdue-chase-rimal.md	64	471674d0fb38	df5bc8090c5a	3	Shows invoice ageing and cause checks, as background only.
+skills/account-manager/library/g8/g8-qbr-daleel.md	68	226882ed2fc1	ea1d3bdfa147	2	Shows a results review with a decision list and a read-with-comments score.
+skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md	45	fc5e3dfed2b3	aa3460cf0a30	2	Shows scope and timing trades at renewal; never run by an agent.
+skills/account-manager/library/g8/gifts-and-hospitality.md	62	5dca93b773c0	-	0	Sets a gift register and ceiling and refuses gifts to public servants.
+skills/account-manager/library/g8/group-clients.md	59	ade7cd01bd14	-	0	Finds who pays, owns the brand and signs in a group.
+skills/account-manager/library/g8/gulf-meeting-protocol.md	78	4e52a561ba55	25c76c21baec	2	Explains Gulf meeting culture as background only.
+skills/account-manager/library/g8/index.md	57	1b4959d0895e	925eb40d5fc7	3	Lists the G8 files with one line each.
+skills/account-manager/library/g8/industry-fluency.md	58	e80d463f28a2	53b7ebaddb0c	1	Finds the sector lever the client earns or loses on.
+skills/account-manager/library/g8/invoicing-queries.md	53	4555b070656c	4d9ee0975659	4	Classifies and answers invoice queries with evidence.
+skills/account-manager/library/g8/large-buyer-procurement.md	58	5ba5adb87756	ba658b6b65b2	2	Prepares large-buyer registration and contract reading without hand prices.
+skills/account-manager/library/g8/learning-loop.md	53	e25fa512fa7d	7d88016e8ad0	4	Turns a closed project into actions with owners and a case.
+skills/account-manager/library/g8/names-and-titles.md	62	111a0d777f46	9a0e841ebda5	1	Records how each contact is named and addressed in both languages.
+skills/account-manager/library/g8/negotiation-moves.md	61	f2aaf003735a	2cf1314b3321	4	Prepares a negotiation that trades scope and timing, never price.
+skills/account-manager/library/g8/numbers-storytelling.md	53	94e209995386	-	0	Turns results into one headline, three numbers and a decision.
+skills/account-manager/library/g8/present-creative.md	67	c85f29718c85	4e3385815afe	4	Sends creative work with criteria and one route for a written decision.
+skills/account-manager/library/g8/price-rise-talk.md	56	41eeb7c3e0e4	a6360435181b	2	Explains how a price change is put, owner decided, never agent sent.
+skills/account-manager/library/g8/qbr-template.md	67	862c0d736421	-	0	Lays out a quarterly review document with decisions first.
+skills/account-manager/library/g8/qbr.md	66	9a02383d9805	ca0780e4dfe3	6	Builds a written quarterly review with decisions first.
+skills/account-manager/library/g8/remote-meetings.md	53	2fb842d26ce0	47ea988a5ca3	2	Background on call etiquette and recording consent; never run.
+skills/account-manager/library/g8/renewal.md	110	7fdb3fc27fc2	8001b32a2906	7	Runs a dated renewal calendar from the notice date, price held.
+skills/account-manager/library/g8/upsell-method.md	60	a7cf6c7e3254	18feb35d3a5d	3	Raises growth only on proven results, at fixed prices.
+skills/account-manager/library/g8/vague-ask-hypothesis.md	53	ad9f5c91092d	9a365bc7fde2	1	Turns a vague ask into a testable statement the client agrees.
+skills/account-manager/library/m11/capacity-promising.md	65	86b7c916c515	4e4bb1c8c6d3	1	Promises a date only after hours, load and client dependencies are checked.
+skills/account-manager/library/m11/choosing-by-client-type.md	63	42615de198a1	ee6c46c5744a	3	Picks the written route that fits how each client type decides.
+skills/account-manager/library/m11/choosing-report-format.md	65	e62f501b999a	6d605a33df91	3	Matches a report shape to the reader who has to act on it.
+skills/account-manager/library/m11/choosing-scope-option.md	54	7019a95611c8	8bd7f45f88b8	2	Offers up to three scope options and records the ones refused.
+skills/account-manager/library/m11/client-crisis-desk.md	84	753351c762f6	0f5f9e9ba1cb	2	Gives one owner, five roles and a clock for a public problem.
+skills/account-manager/library/m11/client-workspace.md	79	dd2ceb84b8a1	37f63d0614ce	1	Sets access and hygiene if a client insists on its own workspace.
+skills/account-manager/library/m11/index.md	33	6b95b7c20f32	-	0	Routes crisis, capacity, workspace and report choices to files.
+skills/account-manager/library/m11/playbook-run-a-client-crisis-desk.md	70	6da9ae4b5df3	b76c44bc7a26	3	Runs the crisis desk from roles to approved statement and follow-ups.
+skills/account-manager/library/m11/worked-examples.md	55	a3db9acaac2c	d3741340f6f5	1	Shows the crisis clock, a capacity check, a family client and options.
+skills/account-manager/playbooks/account-health.md	117	76aa030800ae	e0751512ef86	9	Scores accounts monthly and runs written reviews, renewal and upsell.
+skills/account-manager/playbooks/deliverable-signoff.md	115	0417946dff1c	04a8f68978f3	1	Signs off or returns each deliverable against a checklist with evidence.
+skills/account-manager/playbooks/escalation-talks.md	246	d1f2ff8c81bf	2f00a7224bf9	21	Escalates on set triggers and writes bad news, never paying anyone.
+skills/account-manager/playbooks/feedback-rounds.md	156	83cf241170d1	ebfea1b4a59b	4	Logs, merges and classes feedback and counts the free rounds.
+skills/account-manager/playbooks/inherited-account-and-billing.md	86	9c6bf207b6e4	-	0	Moves access and ad billing from an old agency without shared logins.
+skills/account-manager/playbooks/integrated-campaign.md	114	a7368d3dd221	7a3c08f0e4ee	3	Ties several workstreams to one message and critical path, advice only.
+skills/account-manager/playbooks/monthly-report.md	105	c5a9a6746a68	7dfc3d296582	1	Checks report numbers, writes the headline and delivers in the app.
+skills/account-manager/playbooks/offboarding.md	145	f9ff5cbc13e9	86086e1c167a	7	Closes a client: access back, files, data, last report, no refunds.
+skills/account-manager/playbooks/partnerships-and-sponsorship.md	133	7c9203068aff	abbe9cd3336d	2	Advises on sponsorship and government work we do not sell.
+skills/account-manager/playbooks/pitch-support.md	140	5765d2a5493a	cc8da25ee5e9	2	Advises on written tender responses with no hand-made price.
+skills/account-manager/playbooks/present-strategy.md	113	9d6dbb5d5ad9	3efb69e2005e	12	Sends a strategy as a written decision memo and waits for approval.
+skills/account-manager/playbooks/present-the-plan-and-field-work.md	72	1003cb9d6255	11495f107038	1	Explains plan, media source and field lines in plain written words.
+skills/account-manager/playbooks/preview-clock.md	113	ab5b250a62b3	bc76f8a7fc21	3	Runs the 48 hour preview clock, silence rule and late points.
+skills/account-manager/playbooks/production-handover.md	114	c8668fbe8b0c	-	0	Turns a signed brief into masters, adaptations, checks and a delivery log.
+skills/account-manager/playbooks/recommend-after-assessment.md	276	210b3704e7c2	62c0944ec526	8	Writes one signed recommendation from all assessments, with two packages.
+skills/account-manager/playbooks/regulated-launch.md	161	fbf3936d58c2	96912c20deb5	3	Holds unapproved claims, dates the path and stages a regulated launch.
+skills/account-manager/playbooks/request-to-brief.md	113	41759a134925	8deb6e7f66d5	6	Turns a client request into a scoped, owned, dated work request.
+skills/account-manager/playbooks/roster-review.md	88	6f18ae52a828	efb0ff834e74	12	Answers a new sponsor or review with evidence and fixed prices.
+skills/account-manager/playbooks/scope-change.md	131	c0814042a762	c08399240d0a	5	Classifies extra requests and offers swap, new order or deferral.
+skills/account-manager/playbooks/standalone-service-orders.md	72	4fea59aabfdc	a1da8c5d4825	1	Takes a single-service order, checks feedback and counts two rounds.
+skills/account-manager/playbooks/team-leadership.md	103	618a6dbb7414	6de2c6fcd30c	5	Sets written standards, workload limits, hand-overs and coaching for agents.
+skills/account-manager/playbooks/weekly-meeting.md	86	eda23dff7ddc	c52b9a640292	3	Sends a one-page weekly written update led by the decisions needed.
+skills/account-manager/sources.md	822	30ce41b97093	-	0	Records each source the pack cites, with what it supports.
+skills/account-manager/templates/account-plan.md	77	ed2df9c95435	86f596237739	2	Shapes the internal health, commercial and growth plan per client.
+skills/account-manager/templates/agency-recommendation.md	140	0edd5064d787	e8210863295d	2	Shapes the client recommendation with findings, tiers and one choice.
+skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	0	Shapes the written weekly update, stream table and correction notice.
+skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
+skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.
+skills/account-manager/templates/website-brief.md	72	37781f51b64c	-	0	Shapes the single brief for a whole website with goals and pages.
+skills/account-manager/templates/website-motion-choice.md	43	a9b6898a558a	170039e929ab	1	Records whether the client chose static, 3D or animated motion.
+skills/account-manager/templates/work-request.md	58	f59c2f3abfcf	-	0	Shapes an internal brief from a client request with scope check.
+skills/account-manager/tools.md	91	ee0e9b76db86	-	0	Says which tools hold records and that messages go by app and email.
+skills/account-manager/uae.md	133	665b237c7e1b	c9d028b71940	2	Gives UAE calendar, hierarchy, language and data rules for accounts.
+skills/ai-search/SKILL.md	101	3d7ce52a1b6f	-	0	Routes AI search work and sets no-promise, release and method rules.
+skills/ai-search/access-decision.md	152	904c94b32eaa	-	0	Helps the client decide which AI crawlers to allow or block.
+skills/ai-search/ai-agent-readiness.md	93	f2e3218d5fc1	-	0	Checks a site so AI agents can read, fill and buy safely.
+skills/ai-search/arabic-and-bilingual.md	124	0458140935d9	74d41425e5c4	1	Makes Arabic pages real, matched and measured apart from English.
+skills/ai-search/arabic-prompt-sets.md	138	acc2b5c169ee	71e3184a5a6f	1	Builds five-form Arabic and English prompt sets and scores each.
+skills/ai-search/content-that-gets-cited.md	124	e22892367610	d98d3ec81189	1	Writes answer-first, sourced, dated pages meant to be quoted.
+skills/ai-search/crawlers-and-access.md	171	01ddce562e2c	-	0	Lists AI bots, robots.txt patterns, firewall and preview controls.
+skills/ai-search/entity-and-brand-signals.md	102	748e8fc1f7b3	3ca5a6177822	1	Aligns brand facts, markup and profiles so machines tell it apart.
+skills/ai-search/evidence-table.md	103	b0d16089866e	7d308f7f4d6c	1	Grades each AI search claim by proof before it is used.
+skills/ai-search/geo-decision-test.md	91	f223f34486e0	-	0	Decides in five questions whether AI search work pays off.
+skills/ai-search/how-ai-search-works.md	112	f603559517e8	-	0	Explains retrieval, grounding and citation and where to diagnose.
+skills/ai-search/measurement.md	152	1d0bfc7eb0df	-	0	Measures AI visibility with platform data, referrals and prompt sets.
+skills/ai-search/paid-in-answers.md	230	234517c00df5	-	0	Says which AI ad products reach the UAE and how to test.
+skills/ai-search/playbooks/audit.md	141	fc55f21d99eb	-	0	Audits access, eligibility, facts, prompts and sources in eleven steps.
+skills/ai-search/playbooks/first-90-days.md	128	a48f014531be	-	0	Orders the 90 days: blockers, foundations, off-site, then measure.
+skills/ai-search/playbooks/snippet-format-test.md	68	481946ac4103	-	0	Tests snippet formats per language against an untouched control page.
+skills/ai-search/playbooks/wrong-facts.md	130	4cbfe0883ed2	17ea3eb6291d	2	Traces a false AI fact to its source and fixes it.
+skills/ai-search/products.md	74	0540366fe764	-	0	Says how each AI product picks sources and what owners control.
+skills/ai-search/shopping-and-local.md	112	b53383cabb23	-	0	Keeps feeds and business profiles matching the site for AI answers.
+skills/ai-search/signposts.md	117	3e3a4aadc860	-	0	Ranks sitemaps, markup, feeds and llms files by real effect.
+skills/ai-search/sources.md	973	d8b956cc0ed4	a275a80f4d01	4	Records AI search sources with what each one supports.
+skills/ai-search/third-party-citations.md	148	a1b36f2c0cbb	-	0	Plans honest, disclosed third-party mentions the client sends.
+skills/app-marketing/SKILL.md	87	53d0160574f1	b9daccfa1004	2	Routes app marketing questions; store, push and paywall work is advice.
+skills/app-marketing/apple-ads.md	129	e2699b99ba12	-	0	Plans and audits Apple Ads placements, structure and search terms.
+skills/app-marketing/aso-keywords.md	116	4ed88463c07b	45517344758a	2	Advises on store search inputs, keyword sheets and Arabic search.
+skills/app-marketing/attribution-partners.md	125	e492f2875277	7b4f21700d31	2	Chooses and audits attribution partners, reconciles installs, checks fraud.
+skills/app-marketing/deep-links.md	110	001a83dfca31	-	0	Builds and tests links that open the right app screen.
+skills/app-marketing/google-app-campaigns.md	134	ecb8f806fe8b	-	0	Structures Google app campaigns, assets, bids and learning rules.
+skills/app-marketing/in-app-events.md	115	62ae21413171	e98b76255656	1	Advises on timed store events, limits, UAE calendar and copy.
+skills/app-marketing/launch-and-audit-playbook.md	102	7996b4814d16	d4a7d318093f	1	Steps to launch or audit an app before spending.
+skills/app-marketing/meta-app-promotion.md	104	2a8a883bef2d	-	0	Sets Meta app campaigns within iOS limits and event choices.
+skills/app-marketing/paywalls-and-upgrade-screens.md	193	e14d361ee209	e87b30b1cd1b	1	Advises on paywall timing, contents, trials and cancellation only.
+skills/app-marketing/product-page-variants.md	137	3a62c3986bb5	12740ff726d2	1	Advises on custom store pages and honest listing tests.
+skills/app-marketing/push-and-in-app-messages.md	120	aeda4b5577ae	-	0	Advises on push permission, message types, cadence and testing.
+skills/app-marketing/retention-uninstalls.md	119	a614da8212e9	-	0	Diagnoses why installed users leave, source by source.
+skills/app-marketing/skan-adattributionkit.md	126	0698ff9a6486	-	0	Explains iOS postback windows, tiers, delays and value maps.
+skills/app-marketing/sources.md	701	33f4061d675c	72df986ed9ba	1	Records app marketing sources with what each one supports.
+skills/app-marketing/store-listing.md	167	4a429aa5ae63	4c2d09f680eb	1	Advises on store text and image limits for both stores.
+skills/app-marketing/store-review-privacy.md	122	b0e29481dfa5	-	0	Checks store privacy forms, tracking consent and review risks.
+skills/app-marketing/uae-app-sectors.md	96	9410b6f67a48	-	0	Gives UAE mobile facts and app plans per sector.
+skills/arabic-editor/SKILL.md	249	1a4f4cd820e6	20444b863f2d	1	Routes the Arabic editor: reviews pieces, writes brand sheet, never releases.
+skills/arabic-editor/checklists/place-names-gender-numbers.md	37	e38cc44e4f22	-	0	Checks Arabic place names, gender, counted nouns and calques.
+skills/arabic-editor/checklists/pre-handoff.md	37	b3376caeb12a	-	0	Gates the Arabic brand sheet before the Arabic gate runs.
+skills/arabic-editor/checklists/review-bilingual.md	26	f47760e16994	-	0	Matches Arabic and English claims, numbers and rates unit by unit.
+skills/arabic-editor/checklists/review-community.md	19	8078941ae00e	-	0	Checks drafted Arabic replies; holds complaints and regulated questions.
+skills/arabic-editor/checklists/review-generated-speech.md	17	46a49b62d6dc	-	0	Compares speech transcript with script; never judges the voice.

@@ -28,7 +28,7 @@ it. Older files stay in [SKILL.md](../../SKILL.md).
 - [Sampling](sampling.md): read for sample sizes and small-sample rules.
 - [Questionnaire design](questionnaire-design.md): read to write a
   survey, with Arabic fielding.
-- [Interview method](interview-method.md): read to run and synthesise
+- [Interview method](interview-method.md): read to plan and synthesise
   customer interviews.
 - [Price research](price-research.md): read for price meter, conjoint,
   MaxDiff and tiers.

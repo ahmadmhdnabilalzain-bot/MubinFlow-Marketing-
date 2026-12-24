@@ -5,8 +5,8 @@ Verified: 2026-12-14
 Read when a name, a word or a voice script could be read two ways, or
 when a layout shows vowel marks. Not for full vowelling of any text.
 
-Map: the rule, line 15; where marks belong, 22; vowel, reword or leave,
-44; layout notes, 79.
+Map: the rule, line 17; where marks belong, 24; vowel, reword or leave,
+47; layout notes, 114.
 
 ## What the standards say
 

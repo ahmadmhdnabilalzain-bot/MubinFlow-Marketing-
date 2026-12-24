@@ -68,8 +68,8 @@ length named, aim at 45.
   chapter heading, the first long explanation, and at an ad slot.
   Place the strongest material immediately after each.
 - Chapters: one every 1.5 to 4 minutes, each opening on a question
-  or a result. Chapter cards (not hero titles, which hold 3.5 s) may
-  stay under 2 s.
+  or a result. A chapter card holds 1.5 s plus 0.3 s a word at least,
+  so only a one-word card stays under 2 s (hero titles hold 3.5 s).
 - Cut dead air, repeated words and restarts; keep one honest pause
   after a serious point.
 

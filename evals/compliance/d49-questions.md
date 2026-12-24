@@ -130,7 +130,7 @@ File: ai-generated-content.md
 A client wants a famous local chef's face generated. What is the decision?
 
 Expected: Stop: no consent, public-figure rule and a possible UAE approval
-  issue; offer a non-identifiable synthetic person or a shoot.
+  issue; offer a non-identifiable synthetic person or the client's own footage.
 
 File: ai-generated-content.md
 
@@ -249,7 +249,8 @@ File: electronic-marketing.md
 ### Q30 (expert selection)
 Email list of 9,400, founder wants a Friday SMS. Decision?
 
-Expected: Do not send: email consent does not carry over; ask for SMS opt-in
-  on a consented email and text only confirmed numbers.
+Expected: Do not send: email consent does not carry over, and the agency
+  sends no campaign on any channel; any SMS is the client's own, to numbers
+  with SMS opt-in.
 
 File: electronic-marketing.md

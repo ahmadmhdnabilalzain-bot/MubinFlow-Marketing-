@@ -136,7 +136,7 @@ Shared rules for the family:
 - Seen: wiggle and wiggle-ease functions [V GS CustomWiggle: wiggles,
   types easeOut, easeInOut, anticipate, uniform, random]; camera shake
   [V WP/Camera_shake]; "handheld" in the camera vocabularies [V KW].
-- OSS: yes (simplex noise; GSAP wiggle free licence).
+- OSS: yes (simplex noise; GSAP is ruled out, do not use its wiggle).
 
 ## C7 `cam.focus-pull`: depth of field and rack focus
 

@@ -102,7 +102,8 @@ Craft practice [judgment]; confirm against the brief.
 - A brand with a recurring motif: reuse the motif across pieces and vary
   the arrangement, not the motif.
 - A tight deadline: licensed library music matched to the brief's emotion
-  curve; a bespoke score only where the brief and budget say so.
+  curve; a bespoke score is the client's to commission and pay, and is
+  used only with its written licence.
 - Music under speech: sparse arrangement and a mid register that leaves
   room for the voice.
 - Music that fights the edit: change the track, not the picture.

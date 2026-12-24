@@ -21,8 +21,9 @@ Only enough depth to say what the product would and would not use.
 ## Would we use them?
 
 - Studio projects: no for short marketing clips, which one speech call
-  makes. Possibly for a long audiobook-style or podcast project where a
-  person edits chapters in the app [judgment].
+  makes. The adapter has no Studio route: a long piece is split and
+  stitched by the long-text code, and a part is re-taken alone
+  [judgment].
 - Agents and Realtime: no. They serve live callers, a different product,
   and need their own consent, disclosure and recording rules; any
   automated calling or messaging must follow the policy and law [S14]
@@ -72,12 +73,9 @@ Only enough depth to say what the product would and would not use.
 - One 30-second spot or a reel voice-over: a single speech call, not
   a project (see [speech request](speech-request.md)); a project
   adds state and cost for no gain.
-- A 10-minute explainer with five sections the client will want to
-  revise one section at a time: a Studio project with chapters, so a
-  change re-renders a chapter and not the whole file.
-- A podcast or audiobook edited by chapter in the app: Studio,
-  with a callback URL and `auto_convert` off until the script is
-  approved.
+- A long explainer or podcast the client will revise by section: one
+  split per section, so a change re-renders one section (Studio projects
+  would do the same, but the adapter has no Studio route).
 - A phone assistant: not a service we sell.
 
 ## Traps

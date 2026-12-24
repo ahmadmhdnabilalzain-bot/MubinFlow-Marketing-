@@ -6,6 +6,9 @@ graded and delivered at the network's upload size, 1080p and 1920
 wide at most (5ay), and in BT.709
 SDR (masters-and-spec); never at cinema levels.
 
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay); a 2K or 4K cinema container is a mastering house's work.
+
 ## What a cinema master is
 
 - A theatrical master targets DCI-P3 primaries with the DCI white

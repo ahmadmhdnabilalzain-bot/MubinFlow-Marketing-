@@ -45,8 +45,8 @@ File: `code-or-generation.md`
 
 ### Q8 (expert)
 State the decision order for a shot.
-Expected answer: Code if exact; footage if real; a model if it must turn;
-generation only for what nobody sees closely.
+Expected answer: Code only for lettering and real figures; footage if real; a
+model if it must turn; generation only for what nobody sees closely.
 File: `code-or-generation.md`
 
 ### Q9 (expert)

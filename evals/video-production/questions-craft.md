@@ -74,12 +74,12 @@ Expected answer: 30 days from the date seen for a trend; format advice
 File: `formats-and-trends.md`
 
 ### Q34
-A plan scores hook 8, story 7, message 8, brand 7, platform 7, cost 3,
-risk 7. What happens?
+A plan scores hook 9, story 9, message 9, brand 9, platform 9, cost 7,
+risk 9. What happens?
 
-Expected answer: Returned: any line at 3 or below fails the gate,
-whatever the average (about 6.7); fix cost first (cheaper tier, fewer
-set-ups); the creative director re-scores. [judgment]
+Expected answer: Returned: a line under 8 fails the gate, whatever the
+average (about 8.7); mend cost first (cheaper tier, fewer set-ups), and
+it goes to sign-off only at 9 or more with no line under 8. [judgment]
 File: `plan-scoring.md`
 
 ### Q35

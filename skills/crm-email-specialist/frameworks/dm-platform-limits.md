@@ -96,8 +96,8 @@ platform fact; build to it anyway [judgment].
   [unverified]; read the live pages before quoting one.
 - This agent has no DM tool. It sends no email or WhatsApp campaign
   (not sold, 4uf). The agent's output is a funnel
-  spec the social media manager's or community manager's operator, or the
-  client's own person, builds and tests; the result comes back as
+  spec that the client's own person builds and tests; the result comes
+  back as
   screenshots and an export, read against the spec
   ([build hand-off](../playbooks/platform-build-handoff.md)).
 - Cost lines: Meta lists no per-message fee for these Instagram

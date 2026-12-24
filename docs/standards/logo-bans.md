@@ -354,8 +354,8 @@ rubric.
    MubinFlow logo.
 2. Item 4 bans orbital rings around a letter or globe in a LOGO; it
    says nothing of app UI (the app has its own rules, 4sh, 4sz).
-3. Items 60 and 75 (#070709, #09090B) read as our deepest void
-   #08080A (4sf). Test on #FFFFFF and #08080A.
+3. Items 60 and 75 ask for a dark-surface test: test on #FFFFFF and on
+   a dark ground; pure black is a fine one (5bb).
 4. Items 17, 143, 145: a library mark is never delivered as is. It
    may be a starting geometry only; every delivered mark gets at
    least one bespoke optical cut or proportion for that client, and
@@ -376,3 +376,6 @@ rubric.
 9. Item 57: champagne and ochre flat tones are allowed; foil and 3D
    only in mock-up renders, never in the master vector.
 10. Where an older rule is stricter, the stricter rule wins (4se).
+11. Item 58 is for new marks; a client's existing brand keeps its
+    colours. A bilingual lockup (105) is due where the client has an
+    Arabic name.

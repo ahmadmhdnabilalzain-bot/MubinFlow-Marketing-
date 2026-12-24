@@ -3,6 +3,9 @@
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).
 
+We hold no call or meeting with a client (4wd): where this page says
+meet, call or live, send it in writing.
+
 Trigger: a client threatens to leave, complains about results, money or
 conduct; a team flags a quality or legal risk; a platform bans an
 account; an agent breaches a limit.
@@ -53,12 +56,10 @@ Account Manager and stay behind them. [judgment]
 
 ## Remedies by class
 
-- Service failure, small: redo free and say so; no credit.
-- Service failure, large: redo, plus a credit up to 25% of one month's
-  fee, once. [judgment]
+- Service failure, small or large: our fault, so we do the work again
+  at no charge and say so in writing. No service credit, no money.
 - Result miss: show the diagnosis, reset the plan with the client,
-  extend the review window; credit only if the agency broke its own
-  process.
+  extend the review window; no credit.
 - Money dispute: stand on the contract; propose a payment plan; ask
   Operations to hold non-contractual work only after written notice.
 - Conduct or legal: stop, preserve records, involve counsel, write the
@@ -85,8 +86,8 @@ evidence.
   authorised user releases any statement.
 - The channel owner acts on the channel (Performance Lead: paid;
   Social Media Manager: organic). You ask, you do not touch.
-- You settle anything public, legal or involving a credit above the
-  Account Manager's limit under the standing rules, and write the
+- You settle anything public, legal or involving a claim for money under the
+  standing rules, and write the
   four-line decision record the same day (4gi).
 
 ### The first hour
@@ -182,8 +183,9 @@ work outside the catalogue. The prospect has it in writing.
 Case A: Sharjah furniture retailer, fasting month. A scheduled post
 shows a family lunch at midday and has been live four hours.
 1. Unpublish through the organic owner; check the queue.
-2. Message the client's marketing lead within the hour, in Arabic.
-3. Keep the sent time and text in the account record.
+2. Write to the client's marketing lead within the hour, in the order's
+   language, no call (4wd).
+3. Note afterwards, the same hour, what was sent.
 4. Account plan gains the rule "no food or drink shown in daylight
    hours in the fasting month" and a posting window of after sunset.
 5. Fourteen scheduled items re-checked against rule and window: nine
@@ -229,13 +231,12 @@ or any level), the same hour:
   involves a possible claim. Written acceptance of blame waits for the
   root cause and your recorded decision.
 
-### Credit rule
+### Money rule
 
-A large service failure caused by the agency's own process earns a
-credit up to 25% of one period's price, once (AED 64,000 per period gives AED
-16,000). A demand up to the contract cap is settled by you on the record,
-not conceded in the first hours and not accepted in writing before the
-root cause is known.
+No service credit and no refund, by anyone, at any size. A failure that
+is ours is done again at no charge, said in writing. A demand for money
+is answered on the record after the root cause is known, with no written
+acceptance of blame before it.
 
 ### Press line
 
@@ -244,8 +245,9 @@ office; the agency has no comment." Nothing more, to anyone.
 
 ## Decision rights
 
-You authorise credits above the Account Manager's limit
-([decision rights](../frameworks/decision-rights.md)), exceptions to the
+Nobody authorises a credit or concedes money
+([decision rights](../frameworks/decision-rights.md)). You decide
+exceptions to the
 contract, and any exit. Refunds of media money are the platform's to
 give, not the agency's.
 
@@ -257,7 +259,7 @@ root-cause note exist and are filed.
 ## Failure modes
 
 - Defending before diagnosing: the client hears excuses.
-- Over-compensating: a large credit teaches the client to escalate.
+- Compensating in money: none is given; redo the work instead.
 - Delegating silently: the client asked for you; reply in your name.
 - Hiding an agent error: say so, with the fix.
 
@@ -272,12 +274,12 @@ tone [judgment].
 
 - **A service slip, no money or claim involved**: Account Manager fixes, you
   hear. Why not the others: Joining makes the client think it is graver.
-- **A concession beyond a limit, a contract term, a price**: You decide, one
+- **A demand for money, a contract term, a price**: You decide, one
   reply. Why not the others: Waiting loses the day the client set.
 - **A public error, a claim, a cultural slip**: The public incident sequence.
   Why not the others: A private fix leaves the public post up.
-- **A client threat to leave**: You write, with an alternative ready. Why not
-  the others: A written reply alone reads as a shutter.
+- **A client threat to leave**: You write at once, with an alternative ready.
+  Why not the others: A late or bare reply reads as a shutter.
 
 - Step in fits a limit breach, a request for you by name, or a top
   three account. It does not fit a first complaint the Account Manager

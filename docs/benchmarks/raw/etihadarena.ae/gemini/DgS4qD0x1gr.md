@@ -44,13 +44,13 @@ Clean digital video, sharp focus, slight motion blur on walking subjects.
 ## people
 
 Man in black shirt, jeans, and glasses (Ramy Sabry) smiling and gesturing; man
-in white thobe and red-and-white ghutra (Omar Al Dahmani) greeting and walking
+in white thobe and red-and-white ghutra ([Man in thobe]) greeting and walking
 alongside; entourage in brown tracksuit, navy suit, and black shirts
 following.
 
 ## product
 
-Black GMC SUV (plate T 34211) and Etihad Arena venue.
+Black GMC SUV (plate [redacted]) and Etihad Arena venue.
 
 ## set_location
 

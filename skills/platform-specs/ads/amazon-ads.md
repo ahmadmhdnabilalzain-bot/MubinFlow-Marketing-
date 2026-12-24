@@ -29,7 +29,8 @@ responsive creative US only as of June 2026) were read again and match.
   template on the page). No letterbox or pillarbox bars.
 - The video must match the marketplace language: on-screen text or
   voice-over in that language [S93]. For the UAE, check the page for
-  the Arabic and English rule before you build both [unverified].
+  the Arabic and English rule before you build the languages the order
+  names [unverified].
 - Sponsored Brands and Sponsored Products image and headline limits
   were not on a page that loaded on 2026-12-10: confirm them in the
   campaign builder [unverified].

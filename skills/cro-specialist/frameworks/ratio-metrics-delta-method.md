@@ -60,7 +60,7 @@ Ratio = 300 / 2.0 = 150 AED per order.
 3. Standard error per arm: 62.5 / sqrt(4,000) = 0.99 AED.
 4. Difference between two arms: 0.99 x sqrt(2) = 1.40 AED; 95%
    interval half-width 1.96 x 1.40 = 2.74 AED, which is 1.8% of 150.
-5. Reading: a gain of 2 AED a order (1.3%) is inside the noise at
+5. Reading: a gain of 2 AED an order (1.3%) is inside the noise at
    this size; call it unresolved, not a win. Reaching a half-width of
    2 AED needs (1.40 / 1.02) squared, about 1.9 times the visitors
    per arm, so about 7,500.

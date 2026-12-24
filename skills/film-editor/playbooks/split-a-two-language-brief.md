@@ -46,7 +46,8 @@ arrives in Arabic and another in English.
 6. Design the end card as two separable ends: with the price and without,
    the only difference between the versions. The decision then costs one
    swap. Count the card's frames: logo, price line and permit line must
-   all fit their holds or the price version is not ready.
+   all fit their holds or the price version is not ready. The price end
+   takes the longer sum in [reading time](../frameworks/reading-time.md).
 7. A generated view of a building, a unit or a place is not the real one:
    ask `compliance` and the Creative Director whether it needs an
    impression label

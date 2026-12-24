@@ -25,7 +25,7 @@ purpose, English first, with an Arabic topic line.
 
 - Free workspaces hold a limited message history and app count;
   paid plans change that. The plan's prices and caps change, so read
-  the pricing page on the day; a paid plan needs the owner.
+  the pricing page on the day; a paid plan needs the client's yes.
 - A bot posting through the Web API is held to the method's tier;
   tiers run from about 1 a minute (tier 1) to 100 or more (tier 4);
   posting is about one message a second per channel [S8108]. A
@@ -70,4 +70,4 @@ Review the guest list on the first of each month.
 
 Trap: moderators as workspace owners; owners can read private
 exports. Failure modes: channels never archived; no rules post; a
-paid plan bought without the owner.
+paid plan bought without the client's yes.

@@ -15,6 +15,8 @@ Use when the designer briefs, directs or selects photographs for a
 piece. Full shoots (crew, kit, call sheets) are `video-production`;
 honest retouch limits are `photo.md`; consent is `photo-release.md`.
 This file is what the designer must ask for so the layout can work.
+We cannot yet order a shoot: the brief goes to the client's own
+photographer.
 
 ## Shot brief
 

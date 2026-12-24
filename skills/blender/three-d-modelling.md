@@ -170,7 +170,9 @@ What to copy from it:
 - **Lathe** fits a round product with a known profile; **box and
   bevel** fits cartons and tubes; **client CAD** fits a moulded or
   trademarked shape. Say which in the job note and why the near
-  ones do not fit (LEDGER 4gx).
+  ones do not fit (LEDGER 4gx). Lathe and box builds are for tests and
+  camera plans; a client piece takes a supplied, scanned or generated
+  model (5bd).
 - **Boolean solver**: Exact for one-off cuts on a closed or messy
   mesh; Manifold when the mesh is closed and the cut repeats many
   times; Float only for a quick preview [S19002][judgment].

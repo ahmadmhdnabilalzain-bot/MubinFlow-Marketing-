@@ -10,9 +10,9 @@ forms and CTA wording tests use [headlines](headlines-hooks-ctas.md).
 
 ## Map
 
-- Value line, line 17; first screen, 43; cards, 63.
-- Call-to-action ladder, 87; proof blocks, 106; tone by page, 117.
-- Choosing, 137; traps, 147; quality gate, 155.
+- Value line, line 17; first screen, 43; cards, 64.
+- Call-to-action ladder, 88; proof blocks, 107; tone by page, 118.
+- Choosing, 138; traps, 148; quality gate, 156.
 
 ## Value line
 

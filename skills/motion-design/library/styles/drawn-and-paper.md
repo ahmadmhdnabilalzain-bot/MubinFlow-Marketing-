@@ -3,18 +3,23 @@
 Read when the piece should look made by hand or printed.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Line boil, frame by frame
 
 - Fits: craft, coffee, children's education, a maker's story.
   Not for: medical precision, finance or legal. [judgment]
-- Recognised by: outlines that shimmer every two or three frames,
+- Recognised by: outlines that shimmer,
   drawn smoke, sparks and speed lines, paper grain, slight
   off-register fills. [S50001]
-- Build: in code, draw the same outline three or four times with small
-  seeded jitter and cycle them every two frames; multiply a grain at
+- Build: in code, jitter the supplied outline three or four ways with
+  small seeded offsets and cycle them, a new one each frame; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
-- Timing: animate on twos, fast actions on ones, holds on
-  threes; a smear is one frame stretched 150 to 300 per cent. [S50001]
+- Timing: a new drawing every frame at 30 or more a second, never on
+  twos or threes (5ai); a smear is one frame stretched 150 to 300 per cent.
+  [S50001]
 - Faults: jitter from unseeded randomness, so the render differs each
   time; boil on small text until unreadable. [judgment]
 - Arabic: boil the outline of the whole word as one shape; dots must
@@ -31,7 +36,7 @@ Read when the piece should look made by hand or printed.
 - Build: cutout layers (`cutout-in-scene`) with a white stroke of 2 to
   4 px, `halftone` over photographs only; use only pictures the client
   owns or a licence in the library covers. [S50001][judgment]
-- Timing: step the motion 12 times a second, jitter
+- Timing: a new frame every time at 30 to 60 a second (5ai), jitter
   plus or minus 2 px, a paper flip or a hand laying the next piece as
   the join. [S50001]
 - Faults: smooth motion (reads as a slide deck); a cutout with a
@@ -83,7 +88,7 @@ Read when the piece should look made by hand or printed.
   grain, slight misregistration, big flat shapes. [S50003]
 - Build: draw each ink as a layer with multiply blending; offset the
   second layer 2 to 4 px; add `grain`. [judgment]
-- Timing: stepped at 8 to 12 fps for holds, swaps of a layer as the
+- Timing: 30 new frames a second (5ai); swaps of a layer as the
   accent, no soft cross-fades. [judgment]
 - Faults: offset so large the type doubles; grain over small text.
   [judgment]

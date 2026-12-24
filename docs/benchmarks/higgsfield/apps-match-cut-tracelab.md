@@ -167,6 +167,8 @@ gives none; use `estimate_*` or the page before any run, rule 4cy).
   gives no language note, so Arabic support is "not found": test on
   one short line and view it before any client use (also see the
   Gulf method pack).
+- Music: set it off (logocut `music`); no music of unproven licence goes in
+  a client piece.
 - Never for: a real person's face in facecut or tracelab without
   recorded consent (house rule). Public-image URLs must be HTTPS and
   hosted; the connector cannot read local files.

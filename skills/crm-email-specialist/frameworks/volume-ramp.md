@@ -56,7 +56,7 @@ One signal alone is noise; read at least two per provider. Gmail's
 Postmaster data covers the day before, so it cannot steer a batch
 inside the same day: it steers the next day's step [S113].
 
-- Gmail: Postmaster Tools spam rate, domain and IP reputation, read
+- Gmail: Postmaster Tools spam rate and compliance status, read
   each morning; inside the day use seed placement (inbox or tab) and
   the platform's deferral count for gmail.com [S1][S113]. Lines:
   under 0.10 per cent, never 0.30 per cent [S1][S2].
@@ -141,9 +141,10 @@ use batches inside the day, tier by tier.
 ## Worked mini-example
 
 New domain, 24,000 consented contacts, 3,100 clicked in 90 days.
-Day 1: 1,000 of the clickers. Day 2: 1,500. Day 3: 2,250 (the rest of
-the clickers by day 4). Day 5 on, opened tier at the same step size.
-The full list is reached in the third week if all steps stay green.
+Days 1 to 3: 1,000 a day to the clickers (3,000 of them). Day 4: the
+last 100 clickers and the start of the opened tier, 1,500 in all. Day
+5 on: about 50 per cent more a day; the list is done in the second week
+if all steps stay green.
 
 ## What the three providers publish, read 2026-12-14
 

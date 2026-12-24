@@ -2,6 +2,9 @@
 
 Dated 2026-12-10. Same sources as `image-main-models.md`.
 
+A record only: we make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+whatever a "pick when" line below says.
+
 ## FLUX (Black Forest Labs)
 
 - FLUX 3.1 Image (`flux_3_1_image`): mode fast (volume) or quality (text,

@@ -27,8 +27,8 @@ list of outputs, any client tool mandate.
    date read ([assets](asset-libraries-and-ai.md)).
 5. Set limits from the media plan: expected copies or views per asset.
    Done when the biggest asset has its cap checked.
-6. Write down every paid item as "for the managing-director agent" with
-   its listed price in USD and the date read; nothing is bought.
+6. Write down every new paid item as "needs the owner" with its listed
+   price in USD and the date read; nothing is bought.
 7. At job close, export every board, archive the record and the final
    files together.
 
@@ -37,7 +37,7 @@ list of outputs, any client tool mandate.
 - Each tool has a named owner of the file and a place to find it.
 - The review route says how notes reach the record.
 - Every asset in use has a five-field record row.
-- Paid items are listed for the managing-director agent; none assumed.
+- New paid items are listed as needing the owner; none assumed.
 - Free-plan limits are stated (boards, storage, projects).
 
 ## Worked example (invented)

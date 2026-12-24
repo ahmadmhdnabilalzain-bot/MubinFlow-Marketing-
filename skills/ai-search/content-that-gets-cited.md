@@ -79,10 +79,6 @@ features [S12201]. Do not bill the client for them as "AI SEO".
   eligible, and the site must be included in the generative AI
   features setting in Search Console [S12201].
 
-Other products are separate: every site publishes `llms.txt` and
-`llms-full.txt`, curated and dated, for the tools that read them
-(4tc); claim no gain.
-
 ## Choosing
 
 Pick the lever by the brief and by what the diagnosis found

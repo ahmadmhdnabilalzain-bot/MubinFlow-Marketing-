@@ -87,8 +87,8 @@ File: `judging-a-finish.md`
 ### E110
 (E) What can the agent not judge?
 
-Expected answer: Taste; a person decides the look; the agent has cheap tells
-and the area table.
+Expected answer: Taste; the viewer (a Claude agent) decides the look; the
+agent has cheap tells and the area table.
 File: `judging-a-finish.md`
 
 ### E111

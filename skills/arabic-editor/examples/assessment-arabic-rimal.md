@@ -47,7 +47,7 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 
 - home: read 1 of 1
 - service: read 6 of 6
-- about: read 1 of 1
+- about: read 0 of 1
 - contact: read 1 of 1
 - guide: read 2 of 2
 
@@ -84,9 +84,8 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - grade: observed
   - weight: medium
 - F6: The register is modern standard throughout what was seen.
-  - evidence: L2 to L4. No dialect word appears. For a shop speaking to
-    home brewers a lighter Gulf professional register may fit; the
-    owner and the sheet decide [judgment].
+  - evidence: L2 to L4. No dialect word appears. Modern Standard stays
+    unless the client asks for a dialect (4rh).
   - grade: inferred
   - weight: low
 

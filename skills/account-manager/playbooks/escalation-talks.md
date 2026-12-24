@@ -31,8 +31,8 @@ client has already been told.
    working day when: a client mentions leaving, cancelling or a lawyer; impact
    exceeds AED 5,000 or 10 percent of a package price [judgment]; a
    legal, medical
-   or regulatory claim is involved; a mistake reached the public; a client is
-   more than 60 days overdue; or two roles disagree after one conversation. Done
+   or regulatory claim is involved; a mistake reached the public; or two roles
+   disagree after one exchange. Done
    when the note is sent and acknowledged.
 4. **Write the `escalation` note** on one page: issue, impact, what is known and
    unknown, options with trade-offs, your recommendation, the decision needed
@@ -40,13 +40,14 @@ client has already been told.
 5. **Prepare the client conversation** with
    [Bad news and service recovery](../frameworks/bad-news-recovery.md): what
    happened, impact, fix, prevention. Decide who speaks (senior person for
-   senior client) and the channel (call first, written recap after). "How did
+   senior client) and the channel (a written message in the app, with email).
+   "How did
    it get through and what check do we add" is answered by a named check with
    an owner and a start date. Done when the owner of the fix has agreed to the
    promises you will make.
-6. **Hold the conversation within 24 hours of knowing.** Listen first, state
+6. **Write within 24 hours of knowing.** Read their words first, state
    facts, own what is ours, give the fix with dates, ask what else they need.
-   Done when the client can repeat the plan.
+   Done when the client has the plan in writing.
 7. **Confirm in writing the same day**: the facts, the fix, dates, the named
    owner. Done when the client replies.
 8. **Follow through and review.** Deliver the fix on the date, update the client
@@ -59,14 +60,13 @@ client has already been told.
 - Whose fault: do not assign it in front of the client; fix the cause, apologise
   for the impact. Own it if it was ours; state facts without blame if it was
   theirs or a platform's.
-- Compensation: no credit, free audit, discount or free work is offered
-  (price is the owner's fixed price, 4ml). The remedy is the fix and a
-  prevention step.
+- Compensation: no credit, discount or money is offered (price is the
+  owner's fixed price, 4ml). Work spoiled by our fault is done again free,
+  said in writing; the remedy is that and a prevention step.
 - Client demands someone's removal: listen, do not promise; the Managing
   Director decides. Offer extra senior attention.
-- Client is angry in a group chat: move to a call within the hour; do not argue
-  in the thread; post a short holding line ("We are on it and will call you by 3
-  pm").
+- Client is angry in a thread: do not argue; post a short holding line
+  within the hour ("We are on it and will write to you by 3 pm").
 - Result miss caused by the client (late assets, slow approvals): show the trail
   calmly with dates and ask for the fix; no blame.
 - Threat of legal action: stop, escalate immediately, say nothing more in
@@ -83,14 +83,14 @@ times in the log. Money-moving public errors follow this order.
   targeting, spend and the source sheet; no edits.
 - Minutes 5 to 15, you: ask the client's team to correct the source
   now (a checkout price, a page).
-- Minutes 15 to 25, you: holding line in the group; fix a call time
-  inside the hour.
+- Minutes 15 to 25, you: holding line in the app; give the time of the
+  next written update inside the hour.
 - Minutes 25 to 40, you: facts sheet of times, figures, units, orders,
   money effect and unknowns.
-- Minutes 40 to 60, you: call the client's decision-maker; one voice;
-  written recap the same evening.
+- Minutes 40 to 60, you: write to the client's decision-maker; one voice;
+  recap the same evening.
 
-Order of the same evening: holding line; call; escalation note to the
+Order of the same evening: holding line; message; escalation note to the
 Managing Director before they land or wake; written recap; options
 with owners; follow-ups booked (day 7, day 30); review inside five
 working days.
@@ -122,14 +122,14 @@ within the day, root-cause note within five working days. [judgment]
 
 Write each as a clock time in the log, counted from the minute you
 know (K).
-- Holding line in the group: K + 10 minutes, with a call time inside
-  the hour.
+- Holding line in the app: K + 10 minutes, with the next update time
+  inside the hour.
 - Escalation note to the Managing Director: K + 45 minutes, or before
-  the client call, whichever comes first; the Managing Director reads
+  the client message, whichever comes first; the Managing Director reads
   it on landing, so it must stand alone.
-- Written recap to the client: within an hour of the call ending and
-  the same evening; never later than 22:00. A call that ends after
-  21:00 gets a one-line message that night and the recap by 09:00.
+- Written recap to the client: the same evening, never later than 22:00.
+  Facts fixed after 21:00 get a one-line message that night and the recap
+  by 09:00.
 - Review: inside five working days of K.
 
 ## Follow-ups on working days
@@ -144,7 +144,7 @@ check that now runs.
 ## Prevention list for a money error in a live advert
 
 Name an owner and a date for each; the review decides which stay.
-1. A second person checks every price, date and claim against the
+1. A second agent checks every price, date and claim against the
    client's source before an offer ad is booked or published.
 2. A locked price feed: the ad reads the figure from the client's
    system, not from a typed or pasted cell.
@@ -157,9 +157,9 @@ Name an owner and a date for each; the review decides which stay.
 ## Holding lines
 
 A holding line is under 45 words, names no one, says what you are
-doing and by when you will call.
+doing and by when you will write.
 
-> "We have paused the ad and are checking the facts. We will call
+> "We have paused the ad and are checking the facts. We will write to
 > [name] at 19:20 with what we know and what we propose. Please do not
 > change anything on the ad until then."
 
@@ -195,7 +195,7 @@ offer, accept or hint at paying a sum, a credit or a discount in the
 first hour, and never agree a demand in a group message. A demand
 (removal of a person, a sum, "cancel all orders") gets: "We have heard
 it; the Managing Director decides the first, and the client decides
-the last with its counsel." Remedy is not offered the night of the
+the last with its counsel." Money remedy is not offered the night of the
 event.
 
 ## Cover when the Managing Director cannot be reached
@@ -207,8 +207,8 @@ event.
 3. Do what you may alone: pause through the owner, preserve, hold the
    line, hold the call, keep all facts. Do not decide money, fault or
    a person's role.
-4. Book the call to the client for a time you can keep, and say to the
-   client who will decide and by when.
+4. Give the client the time of the next written update, one you can keep,
+   and say who will decide and by when.
 
 ## Quality gate
 
@@ -217,11 +217,12 @@ uncertainty, and presents real options. The client has heard it from us first.
 
 ## Output
 
-`escalation` note, client call and written recap, review note.
+`escalation` note, written message and recap, review note.
 
 ## Failure modes
 
-- Delay while "gathering more facts". Detect: the client learns first. Fix: call
+- Delay while "gathering more facts". Detect: the client learns first. Fix:
+  write
   within 24 hours with what you know.
 - Over-apologising and under-fixing. Detect: no dated fix.
 - Blaming a colleague to the client. Detect: names in the message.
@@ -232,13 +233,13 @@ uncertainty, and presents real options. The client has heard it from us first.
 
 ## Effort
 
-Note 30 minutes; call prep 20; conversation 30 to 45; review 30.
+Note 30 minutes; message 20; review 30.
 
 ## Choosing
 
 - Internal action needed: an escalation note with the ask first.
-- Client angry, facts unclear: hear it, record it, call back with facts
-  in a stated time.
+- Client angry, facts unclear: record it, write back with facts
+  by a stated time.
 - Threat to leave: managing-director agent joins; offer the options
   above; no price cut.
 - Dispute between roles: put both views in one note; the managing

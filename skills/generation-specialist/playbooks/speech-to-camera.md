@@ -48,7 +48,7 @@ where one exists, consent on file for any real face or voice, the
      still as an image reference and the voice as an audio reference, when
      the picture must follow the sound's pace rather than match each word.
      A first frame and an audio reference may not share one request on
-     Muse Video 2.0, which has no start frame [S31]. Accept by transcript
+     Muse Video 2.0, which has no start frame field [S31]. Accept by transcript
      and by lip check; do not promise word-exact lips.
    - Route B, in the same pass: write the dialogue inside the film prompt in
      braces, with the language and the manner reinforced before it [judgment].

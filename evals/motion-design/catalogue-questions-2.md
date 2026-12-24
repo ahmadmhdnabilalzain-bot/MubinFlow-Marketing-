@@ -157,7 +157,8 @@ written as `scale: [1, 1.04, 1, 1.04, 1]` over 1200 ms, in-out.
 File: `catalogue/video-1.md`
 
 ### Q47
-How is a kinetic headline timed in Remotion and why not faster?
+How is a kinetic headline timed in Remotion (not used in client work)
+and why not faster?
 
 Expected answer: one word per 12-frame beat at 30 fps, each scaling in over 6
 frames with `Easing.bezier(.16,1,.3,1)` through `interpolate` with clamped

@@ -96,7 +96,8 @@ per send is up, but only while that provider stays under the line."
 ## Quality gate
 
 Every figure defined and dated; Apple caveat on opens; one decision
-requested; a vendor benchmark is a target only with its address and date.
+requested; a vendor benchmark is never a target (a sanity check with
+source, date and sample).
 
 ## Output
 

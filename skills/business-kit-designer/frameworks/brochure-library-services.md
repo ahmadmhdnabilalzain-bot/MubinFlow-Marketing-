@@ -98,7 +98,8 @@ that a regulator accepts or licenses the client.
 - Pages: core order, proof by figures with year and source.
 - Type, colour: a technical sans, navy, grey, one signal colour.
 - Paper, finish: 150 gsm silk, matt cover.
-- Arabic: A1; charts keep their axes, labels and legends re-set.
+- Arabic: A1; labels and legends re-set; a time axis runs right to
+  left (data-charts.md), other axes stay.
 - Print: P4. Says: we count carefully. Not when: figures lack a source.
 - Seen: bound company profile in [Figma][fig] [S65] example 11.
 

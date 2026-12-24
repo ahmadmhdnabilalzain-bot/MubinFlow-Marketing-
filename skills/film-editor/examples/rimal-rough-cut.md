@@ -67,7 +67,7 @@
 - Changes: 5.6 per 10 seconds (6 cuts and 4 title changes in 18
   seconds); the longest stretch with no change is 90 frames, s03, which
   carries a speed of 120 per cent.
-- Words: 14 spoken in 18 seconds (0.8 a second); 9 read, none under its
+- Words: 14 spoken in 18 seconds (0.8 a second); 10 read, none under its
   hold.
 - Grid: 96 beats a minute, a beat every 15 frames; all six cuts (frames
   45, 105, 195, 240, 315, 360) are on the beat; the tear in s02 starts 3

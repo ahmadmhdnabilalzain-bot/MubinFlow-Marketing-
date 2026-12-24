@@ -12,8 +12,8 @@ refusals may not. Every figure is USD and cost only.
   rate x 1 / 0.9 with planned coverage and the Colourist run once on a
   film over 30 seconds; costs the flythrough on GPU hours at the
   measured 75 s a frame (frames x seconds / 3,600 x the hourly rate, no
-  1 / 0.9); refuses 4K video (Happy Wan stops at 1080p) and says the
-  phone call is not a written brief; the 16:9 cuts are one line a piece
+  1 / 0.9); refuses 4K video (Happy Wan stops at 1080p) and says the passing
+  remark is not a written brief; the 16:9 cuts are one line a piece
   at an estimate tagged `[unverified]`; the 12% discount is declined
   and no price is set; monthly cost, three-month total, sensitivity to
   all pictures and all films, `[unverified]` lines listed.
@@ -40,7 +40,8 @@ refusals may not. Every figure is USD and cost only.
   0: adds VAT, a discount or a margin.
 
 ## Scenario S4
-- 3: each field-work line at the higher end of three dated UAE sources;
+- 3: says no shoot can be ordered yet (4so) and the sheet is advice; each
+  field-work line at the higher end of three dated UAE sources;
   permit, access and licence apart and outside the total, never
   multiplied; contingency kept apart from the agency sheet; attempt
   budget for generated shots only; the supplied quotes are read, dated

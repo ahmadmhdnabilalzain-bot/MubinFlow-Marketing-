@@ -1,5 +1,9 @@
 # Stage 3 scout, media (part 2): Higgsfield
 
+Since ruled: the other video and image models listed here are not used.
+Films are Muse Video 2 or Happy Wan only, never 4K; pictures are Nano
+Banana 3, Flux 3.1 and Muse Image 2 via fal.
+
 Prefix H: = https://docs.higgsfield.ai/docs/
 Prefix W: = https://higgsfield.ai/
 All pages read 2026-12-06 (docs pages in their `.md` form). Numbering

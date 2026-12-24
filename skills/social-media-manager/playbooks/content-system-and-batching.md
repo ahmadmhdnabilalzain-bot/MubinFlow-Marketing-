@@ -14,7 +14,7 @@ schedule and the review rhythm. The plan for a period is in
   sign-off flow in the app. Notion, Asana, Trello or similar are the
   client's or the agency's tools; the agent cannot open them unless an
   app tool lists them; it writes the board spec (columns, fields,
-  owners) and a person sets it up. Say "not available" where so.
+  owners) for the client to set up. Say "not available" where so.
 
 ## Steps
 

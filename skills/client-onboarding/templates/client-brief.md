@@ -85,8 +85,8 @@ like to them at day 90.
   source. Our price: the content package chosen, or "held"; never an
   assumed figure.
 - VAT basis of the figures: included | excluded.
-- Who pays the platforms: client card | agency card | invoiced | "Not
-  known:".
+- Who pays the platforms: client card | platform invoice to the client |
+  "Not known:".
 - Results the media buys at the ceiling: media / ceiling, with the
   arithmetic.
 - Extra results needed: target less baseline, with the arithmetic.
@@ -137,10 +137,11 @@ one of: stated | observed | assumed.
 - Tone of voice observed on the client's own posts.
 - Approval route for content: who, in what order.
 - Media source per piece: one line for each piece the plan holds:
-  the piece, then exactly one source (the client's own, made by smart tools from
-  the client's material; we sell no shoots), the reason in one plain
-  line, and for the client's own, quality and right to use checked
-  (passed, failed or "Not known:").
+  the piece, then exactly one source (the client's own, or made by smart tools
+  from the client's material), the reason in one plain line, and
+  for the client's own, quality and right to use checked (passed, failed
+  or "Not known:"). We sell no shoots: never choose one. A reshoot is
+  never in a free round.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).

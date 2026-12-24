@@ -130,8 +130,8 @@ state for older devices, behind `@supports (animation-timeline:view())`.
   devicePixelRatio: newly [S17814]
 - 68 Shader hover warp: WebGL; three.js docs [S17814][S924]
 - 69 Ripple displacement: WebGL; three.js docs [S17814][S924]
-- 70 Noise gradient background: conic-gradient: widely available; canvas
-  [S17814]
+- 70 Noise gradient background: canvas: widely available [S17814]; the
+  entry draws with WebGL, not a conic gradient
 - 71 Turntable with drag orbit: three.js; pointer events [S924][S17815]
 - 72 Depth layers follow cursor: pointer events, transform: widely available
   [S17815]

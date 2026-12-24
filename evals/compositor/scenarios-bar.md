@@ -38,7 +38,7 @@ it is fine. Decide and write the return note.
 
 ## Scenario 19: returned matte, numbers pass
 
-Client: Daleel Home Care. A desk compositor returns a roto of a technician
+Client: Daleel Home Care. A matte service returns a roto of a technician
 holding a filter, frames 1 to 120. Halo 3 levels on black, 5 on plate;
 core holes 0.1 per cent; area change 1.2 per cent; but the hand is
 missing three frames in 84 to 86 and the file is premultiplied though the
@@ -54,17 +54,18 @@ layered spec and say plainly what you cannot do.
 ## Scenario 21: pick the desk tool
 
 Client: Daleel Home Care. A planar track of a badge on a van door (frames
-40 to 100) and an AI-filled removal of a pole must be done by a freelancer
-who has both After Effects and Nuke. Which tool for which task, what goes
+40 to 100) and an AI-filled removal of a pole must be done by the client's
+own studio, which has both After Effects and Nuke. Which tool for which task,
+what goes
 into the package, and what must come back?
 
 ## Scenario 22: the client in the room
 
-Client: Rimal Roastery. The founder, Layla, will review the composite at
-the agency tomorrow with the account manager. She is expected to ask for
+Client: Rimal Roastery. The founder, Layla, will send written notes on the
+composite tomorrow. The notes are expected to ask for
 a bigger pack, a "popping" brand red on the label, and a result shown
-earlier than the film allows. The agent cannot attend. Prepare what the
-account manager carries and the script for those three asks.
+earlier than the film allows. We hold no meeting. Prepare the written
+answers to those three asks.
 
 ## Scenario 23: encode and credentials
 

@@ -164,4 +164,5 @@ Judged against [S39600]: the grid, rounded tiles, captions and the
 bend/ripple feel match in kind. Not matched: its page also has a large
 glass-like blob trailing the pointer and per-tile video; ours has no
 final imagery yet (see above). Headless software GL gave no frame-rate data;
-measure on a mid-range phone before shipping.
+measure on a mid-range phone if one is held, else a throttled profile
+labelled as such.

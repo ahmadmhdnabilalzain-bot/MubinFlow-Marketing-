@@ -97,8 +97,8 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    control. Done when each such item shows its control, reached by
    keyboard before the item ends. [S39111]
    [3D and motion](../library/rich/accessibility-3d-motion.md)
-8. **Language and direction**: Arabic and English render, switch keeps
-   the page, `lang` and `dir` correct, no mixed-direction glitches.
+8. **Language and direction**: every order language renders (5bf), the
+   switch keeps the page, `lang` and `dir` correct, no mixed-direction glitches.
 9. **Search basics**: one h1, title, description, canonical,
    `noindex` as specified, hreflang pairs reciprocal, sitemap and
    robots unaffected, schema validates if present, redirects tested.

@@ -44,8 +44,8 @@ a hybrid [S26].
   weeks (learn and adjust).
 - Creative concept development: iterative, rounds capped (taste needs
   rounds).
-- Exhibition or event build: linear, fixed date, run-sheet (no second
-  chance).
+- Exhibition or event build (advice only: events are not sold):
+  linear, fixed date, run-sheet.
 
 Rule: do not run Scrum ceremonies for a team of one agent and one
 signer; the ceremony costs more than it controls. Use the smallest
@@ -68,7 +68,7 @@ for shorter sprints [S15]. Adapt as follows:
   blockers by the ladder in
   [monitor and unblock](../playbooks/monitor-and-unblock.md).
 - **Review (Friday):** what shipped, shown against acceptance criteria;
-  the Account Manager carries any client demonstration.
+  the Account Manager sends the client anything shown, in writing.
 - **Retrospective (end of sprint or phase):** use the
   [retrospective](../playbooks/retrospective.md) playbook; at most
   three owned changes.

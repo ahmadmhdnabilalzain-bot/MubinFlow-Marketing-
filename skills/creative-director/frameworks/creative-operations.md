@@ -9,8 +9,8 @@ when review cycles overrun. Skip it for a single quick asset.
 
 1. **Included rounds, then a plain refusal.** For the client: two on a
    website or logo (4qr), one on each social piece (5ba), with clear,
-   workable feedback; a further one is refused, and the pick is locked 5
-   minutes after it is made (4rn).
+   workable feedback; a further one is refused. A logo pick locks 5
+   minutes after it is made (4rn); website concepts have no lock (4yc).
    Inside the agency, critique still runs in steps (idea and
    hierarchy, then execution, then named defects) [judgment]; those
    steps are internal and never promised as client rounds.

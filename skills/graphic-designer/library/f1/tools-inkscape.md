@@ -82,8 +82,9 @@ Traps:
 
 ## Choosing
 
-- A logo or an icon set for web: Inkscape. Name the plain SVG as the
-  master.
+- A logo master or menu icons for web: Inkscape, plain SVG. The
+  logo's symbol comes from a picture model and is then traced clean
+  (5be); code draws only letters and small one-colour menu icons (5bd).
 - A multi-page brochure: not Inkscape; Scribus or a layout tool
   (`long-documents.md`).
 - Photo retouch: not Inkscape; GIMP or Krita (`tools-krita-gimp.md`).

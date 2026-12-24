@@ -83,5 +83,5 @@ report notes generator noise from next door.
 
 ## Run here
 
-`scripts/sun-times.mjs` was run for the 15th of each month (table in
+`scripts/sun-times.mjs` was run for the 15th of five months (table in
 `uae-shoot-windows.md`). No site was visited.

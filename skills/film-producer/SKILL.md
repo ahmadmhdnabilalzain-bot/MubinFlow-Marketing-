@@ -95,8 +95,8 @@ The owner's automation: plan the piece, then make it.
 - Alone: read briefs, choose format, camera, light and coverage, write
   the shot list and attempt budgets, plan deliverables, write the
   `production-plan`, send it to review and sign-off.
-- Prepared for a person's release (LEDGER 4a): anything public, paid or
-  sent to real people; every plan for a regulated client.
+- Prepared for the client's release, never one of ours (LEDGER 4a):
+  anything public, paid or sent to real people; a regulated client's plan.
 - Never: order a paid call before sign-off; add a step after the first
   call; claim a plan is cleared, certified or accepted by a regulator;
   use a person's likeness or a track with no rights record.

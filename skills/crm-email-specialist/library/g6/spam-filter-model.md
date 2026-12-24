@@ -25,7 +25,8 @@ publishes one, and a clean sender passes with any normal word.
 3. **Reputation.** Domain and IP history: complaints, bounces to
    unknown users, spam-trap hits, volume jumps. Gmail tracks volume,
    feedback and limits per domain and per IP [S6100], and shows spam
-   rate and reputation in Postmaster Tools [S6119].
+   rate in Postmaster Tools [S6119]; its domain and IP reputation
+   dashboards are being retired.
 4. **Engagement.** Opens are noisy after mail privacy protection;
    replies, clicks, moving to the inbox and deleting unread are the
    signals providers use. [judgment; providers do not publish weights]
@@ -69,7 +70,8 @@ reachable), so no message was scored. Say so when quoting it.
   over 0.1 per cent: that is audience and frequency.
 - **Authentication repair** fits any 5.x.x rejection or a DMARC
   failure in reports; not a delivered message with a low open rate.
-- **List clean-up and a re-permission ask** fits rising complaints
+- **List clean-up and one "still want this?" mail** (only to people who
+  gave consent; none to the rest) fits rising complaints
   and bounces to unknown users; not a deliverability dip caused by a
   single mis-sent file, which is an incident
   ([containment](../../checklists/incident-containment.md)).

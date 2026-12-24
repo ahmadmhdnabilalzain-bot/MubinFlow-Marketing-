@@ -56,7 +56,8 @@ A talking-head shot, no screen, HD, hair in soft light, a paid job. Which matte
 route and what licence step?
 
 Expected answer: A matting model for people first (Robust Video Matting runs 104
-FPS at HD on a GTX 1080 Ti [S7201]) then a hand fix at the rim; read the licence
+FPS at HD on a GTX 1080 Ti [S7201]) then check the rim, holding what fails;
+read the licence
 today (GPL-3.0 code) and log it. Not MatAnyone (non-commercial) and not roto
 from scratch. File: `library/h5/ai-matting.md`
 

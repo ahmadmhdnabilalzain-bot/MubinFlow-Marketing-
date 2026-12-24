@@ -3,6 +3,10 @@
 Read when the piece needs volume, liquid, glass or a miniature world.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Isometric miniature
 
 - Fits: a property community, logistics, a data or app system, a
@@ -80,7 +84,8 @@ Read when the piece needs volume, liquid, glass or a miniature world.
 - Build: blur masked to a gradient over the top and bottom thirds;
   `optics` in the studio; keep the sharp band on the subject.
   [judgment]
-- Timing: movers step 12 to 15 times a second; camera slides slowly.
+- Timing: small quick movers, a new frame every time (5ai); camera
+  slides slowly.
   [judgment]
 - Faults: blur over text; a band that misses the subject. [judgment]
 - Arabic: all lettering sits above the finished blur, never inside it.

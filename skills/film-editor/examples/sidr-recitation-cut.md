@@ -49,8 +49,9 @@ The only shot of the bucket rising has a fault-free window of 62 frames.
 | 938 to 985 | a hand pours water (window 55) | 48 |
 | 986 to 1032 | a lantern lit | 47 |
 
-Line 5's picture arrives under the end of line 4: the dunes come in at
-832 (a J-cut of 8). No loop, no slow motion, no reverse. Matches: the
+The dunes may come in 8 frames early, at 832, in the gap before line 5's
+voice (an L-cut of
+the room sound). No loop, no slow motion, no reverse. Matches: the
 bucket's rim to a round lantern glass at 986; a rope's curve to the
 water's arc at 938. Method: key shot first inside its window, then
 others until the frames equal the line.
@@ -58,10 +59,10 @@ others until the frames equal the line.
 ## 4. Words
 
 Arabic lines hold 0.3 s plus 0.3 s a word as a floor: line 5, 8 words,
-2.7 s, 65 frames; line 1, 6 words, 2.1 s, 50. The voice span is longer,
+2.7 s, 65 frames; line 1, 6 words, 2.1 s, 51. The voice span is longer,
 so the text holds the span: on 3 frames before the first word, off 9
 after the last. Line 5: 837 to 1041. English subtitles 0.3 plus 0.25 a
-word, floor 49 for line 3 (7 words); also the span. The `arabic-editor`
+word, floor 50 for line 3 (7 words); also the span. The `arabic-editor`
 reads the verse on screen. Credit cards 48 frames each in the tail.
 
 ## 5. Sound request and a still

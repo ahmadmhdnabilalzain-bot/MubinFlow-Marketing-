@@ -32,6 +32,7 @@ support.md).
 Result when run: `edit_0001-0110.mp4`, H.264 640 x 360, 25 fps, 110
 frames (4.400 s), AAC 48 kHz stereo (4.416 s); rendering took under a
 second on this machine (colour strips; real footage costs more) [S40].
+That run was at 25 fps; the script now sets 30 (5ai) and was not re-run.
 The audio is 16 ms longer than the picture: inside one frame (40 ms
 at 25 fps), the usual encoder padding [judgment].
 
@@ -40,7 +41,7 @@ import bpy, math, struct, wave, os, sys
 out = sys.argv[-1]                      # output folder
 sc = bpy.context.scene
 sc.render.resolution_x, sc.render.resolution_y = 640, 360
-sc.render.fps, sc.render.fps_base = 25, 1.0
+sc.render.fps, sc.render.fps_base = 30, 1.0   # 24 cinematic only
 sc.render.use_compositing = False       # no GPU context needed
 se = sc.sequence_editor_create()
 def clip(name, ch, start, n, rgb):

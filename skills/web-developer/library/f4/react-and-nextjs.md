@@ -118,9 +118,9 @@ from "Styling and component libraries"; the choice from "Choosing".
   it, or Arabic text renders as boxes. Check the result in a
   preview, one per language. [S45706]
 - `next/image`: always give `width` and `height` (or import the file)
-  so the box is reserved; mark the hero image `priority`; list remote
-  hosts narrowly in the config allowlist. Set `sizes` for fluid
-  images. [S45707]
+  so the box is reserved; give the hero image `preload` (`priority` is
+  deprecated from Next.js 16); list remote hosts narrowly in the
+  config allowlist. Set `sizes` for fluid images. [S45707]
 - `next/font`: self-hosts the file, so no request to the font host
   and no layout shift; prefer a variable font; apply it in the root
   layout. Load the Arabic subset with the Latin one. [S45708]

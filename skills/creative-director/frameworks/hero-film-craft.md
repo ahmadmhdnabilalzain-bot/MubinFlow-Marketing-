@@ -77,7 +77,7 @@ Do it in this order; the sum is forced to land, never fudged.
 - **10:10.** The hands read about 10:10 in every product frame: the
   two hands form a symmetrical V that frames the name on the dial
   and keeps the date window clear. The client sets the real watch
-  before each shot and check the first and last frame of the take. A film that
+  before each shot and checks the first and last frame of the take. A film that
   shows 4:37 in one shot and 10:10 in the next looks careless.
   Keep the seconds hand clear of the other hands [judgment].
 - **Dial and Arabic engraving.** They come from the real watch,
