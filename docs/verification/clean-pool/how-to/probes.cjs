@@ -114,6 +114,19 @@ module.exports = {
     out.scrubStart = await time(2);
     out.scrubMid = await time(3);
     out.scrubBack = await time(2);
+    await time(3);
+    const vw = (await p.viewportSize()).width;
+    const before = await p.$eval('video', (v) => v.currentTime);
+    await p.mouse.move(vw * 0.3, 300);
+    await p.mouse.down();
+    for (let i = 1; i <= 6; i += 1) {
+      await p.mouse.move(vw * (0.3 + i * 0.05), 300);
+      await p.waitForTimeout(120);
+    }
+    await p.mouse.up();
+    out.dragMoved = +((await p.$eval('video', (v) => v.currentTime)) - before)
+      .toFixed(2);
+    await time(2);
     out.afterJump = await op();
     await scrollTo_(p, 1);
     await p.waitForTimeout(900);

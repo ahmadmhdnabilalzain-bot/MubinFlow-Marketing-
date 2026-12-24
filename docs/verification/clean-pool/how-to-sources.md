@@ -78,35 +78,35 @@ stand-in bottle. No model generated anything. Result:
 ```
 desktop scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000",
   "back":"0.5000","top2":"0.0000","fps":61}
-desktop clip-grow {"fcp":32,"start":"circle(6% at 50% 60%)",
+desktop clip-grow {"fcp":28,"start":"circle(6% at 50% 60%)",
   "mid":"circle(45.5% at 50% 60%)","end":"circle(85% at 50% 60%)","fps":61,
   "corners":{"320x568":4,"390x844":4,"844x390":4,"1440x900":4,"1920x1080":4},
   "reduced":"none"}
-desktop panel-walk {"fcp":40,"url":"panel-page.html","ms":77,
+desktop panel-walk {"fcp":44,"url":"panel-page.html","ms":72,
   "transition":"true","back":"panel-walk.html"}
-desktop states {"fcp":40,"h1":"878x115 115.2px","h2":"351x46 40px",
+desktop states {"fcp":44,"h1":"878x115 115.2px","h2":"351x46 40px",
   "body":"455x27 18px","input":"301x48 18px","button":"138x48 18px",
   "focus":"3px","error":"Enter your mobile, for example 050 123 4567",
   "busy":"Sending","sideways":0}
-desktop arabic {"fcp":44,"h1":"115.2px/161.28px","body":"18px/32.4px",
+desktop arabic {"fcp":40,"h1":"115.2px/161.28px","body":"18px/32.4px",
   "linkLeft":1273,"numberLeft":86,"font":true,"sideways":0}
-desktop film {"fcp":76,"src":"loop-1080.mp4","muted":true,"playing":true,
+desktop film {"fcp":68,"src":"loop-1080.mp4","muted":true,"playing":true,
   "size":"1920x1080","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
-desktop entrances {"fcp":40,"atStart":[0.938307,0],"scrubStart":0,
-  "scrubMid":2.89,"scrubBack":0,"afterJump":[1,0],"scrolledBack":[1,1],
-  "columns":12,"noScript":[1,1]}
-desktop move-panels {"fcp":40,"early":["ry10 z0 rx-16 s1 o0.792883",
-  "ry0 z30 rx-25 s1 o0.39598","ry-8 z0 rx-34 s1 o0.2"],
+desktop entrances {"fcp":28,"atStart":[0.95009,0],"scrubStart":0,
+  "scrubMid":2.89,"scrubBack":0,"dragMoved":1.8,"afterJump":[1,0],
+  "scrolledBack":[1,1],"columns":12,"noScript":[1,1]}
+desktop move-panels {"fcp":36,"early":["ry10 z0 rx-16 s1 o0.793013",
+  "ry0 z30 rx-25 s1 o0.396217","ry-8 z0 rx-34 s1 o0.2"],
   "rest":["ry10 z0 rx-10 s1 o1","ry0 z30 rx-10 s1 o1","ry-10 z0 rx-10 s1 o1"],
   "lean":"ry8 z30 rx-2 s1 o1","hover":["ry0 z0 rx0 s1.04 o1",
   "ry0 z30 rx-10 s1 o0.55","ry-10 z0 rx-10 s1 o0.55"],
   "walkedTo":"panel-page.html"}
-desktop move-dive {"fcp":44,"a":{"cloud":0,"rooms":"100","mark":"72,54"},
+desktop move-dive {"fcp":36,"a":{"cloud":0,"rooms":"100","mark":"72,54"},
   "between":{"cloud":1,"rooms":"110","mark":"384,234"},"b":{"cloud":0,
   "rooms":"010","mark":"696,414"},"c":{"cloud":0,"rooms":"001","mark":"1320,
-  774"},"back":{"cloud":0,"rooms":"100","mark":"72,54"},"fps":59,"state":"b",
+  774"},"back":{"cloud":0,"rooms":"100","mark":"72,54"},"fps":60,"state":"b",
   "calmStage":"static"}
-desktop model {"fcp":56,"calls":13,"tris":63428,"released":3.58,
+desktop model {"fcp":52,"calls":13,"tris":63428,"released":3.58,
   "coastsTo":4.24,"posterWhenModelFails":true,"failureReported":true}
 phone scroll-scene {"fcp":null,"top":"0.0000","mid":"0.5000","end":"1.0000",
   "back":"0.5000","top2":"0.0000","fps":61}
@@ -114,32 +114,32 @@ phone clip-grow {"fcp":28,"start":"circle(6% at 50% 60%)",
   "mid":"circle(45.5% at 50% 60%)","end":"circle(85% at 50% 60%)","fps":61,
   "corners":{"320x568":4,"390x844":4,"844x390":4,"1440x900":4,"1920x1080":4},
   "reduced":"none"}
-phone panel-walk {"fcp":32,"url":"panel-page.html","ms":69,"transition":"true",
+phone panel-walk {"fcp":44,"url":"panel-page.html","ms":82,"transition":"true",
   "back":"panel-walk.html"}
-phone states {"fcp":40,"h1":"305x40 40px","h2":"210x28 24px",
+phone states {"fcp":36,"h1":"305x40 40px","h2":"210x28 24px",
   "body":"343x49 16.175px","input":"277x48 16.175px",
   "button":"277x48 16.175px","focus":"3px","error":"Enter your mobile,
    for example 050 123 4567","busy":"Sending","sideways":0}
-phone arabic {"fcp":44,"h1":"40px/56px","body":"16.175px/29.115px",
+phone arabic {"fcp":40,"h1":"40px/56px","body":"16.175px/29.115px",
   "linkLeft":294,"numberLeft":23,"font":true,"sideways":0}
 phone film {"fcp":48,"src":"loop-720.mp4","muted":true,"playing":true,
   "size":"1280x720","seconds":6,"mutedAfterPress":false,"reducedSrc":""}
-phone entrances {"fcp":32,"atStart":[0.950102,0],"scrubStart":0,
-  "scrubMid":2.89,"scrubBack":0,"afterJump":[1,0],"scrolledBack":[1,1],
-  "columns":4,"noScript":[1,1]}
-phone move-panels {"fcp":40,"early":["ry10 z0 rx-11 s1 o0.792734",
-  "ry0 z30 rx-23 s1 o0.395707","ry-8 z0 rx-34 s1 o0.2"],
+phone entrances {"fcp":32,"atStart":[0.950044,0],"scrubStart":0,
+  "scrubMid":2.89,"scrubBack":0,"dragMoved":1.8,"afterJump":[1,0],
+  "scrolledBack":[1,1],"columns":4,"noScript":[1,1]}
+phone move-panels {"fcp":44,"early":["ry10 z0 rx-11 s1 o0.792796",
+  "ry0 z30 rx-23 s1 o0.39582","ry-8 z0 rx-34 s1 o0.2"],
   "rest":["ry10 z0 rx-4 s1 o1","ry0 z30 rx-4 s1 o1","ry-10 z0 rx-4 s1 o1"],
   "walkedTo":"panel-page.html"}
-phone move-dive {"fcp":36,"a":{"cloud":0,"rooms":"100","mark":"20,51"},
+phone move-dive {"fcp":32,"a":{"cloud":0,"rooms":"100","mark":"20,51"},
   "between":{"cloud":1,"rooms":"110","mark":"95,219"},"b":{"cloud":0,
   "rooms":"010","mark":"171,388"},"c":{"cloud":0,"rooms":"001","mark":"323,
   726"},"back":{"cloud":0,"rooms":"100","mark":"20,51"},"fps":61,"state":"b",
   "calmStage":"static"}
-phone model {"fcp":48,"calls":13,"tris":63428,"released":1.05,"coastsTo":2.01,
+phone model {"fcp":52,"calls":13,"tris":63428,"released":1.05,"coastsTo":2.07,
   "posterWhenModelFails":true,"failureReported":true}
-slow-line states first content ms 360
-slow-line film first content ms 360
+slow-line states first content ms 356
+slow-line film first content ms 348
 failed pages: 0
 ```
 
@@ -161,3 +161,12 @@ Sonnet subagents given only `clean-pool/websites/`.
 - Clip mask: built it from the page; found the end radius left two phone
   corners bare, no words layout, hidden links taking the Tab key, dark
   ground links. Fixed; corners now measured at five sizes.
+
+Film drag (`entrances.html`): 1.8 s of film moved by the hand, both widths.
+One earlier run failed once on the phone `move-panels` walk: "Transition was
+aborted ... opt-in disabled" (page error). The next run passed; the cause
+was not established.
+
+First pair of concept readers: both built one pinned stage, a switch, a
+travelling mark and a paper slip that became the button, copied from the
+one worked example. Replaced by a table of page forms; tested again.

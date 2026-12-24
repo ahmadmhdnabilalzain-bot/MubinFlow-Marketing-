@@ -86,7 +86,8 @@ Write each concept as this card. An empty line means it is not ready.
    screens (R11), with its reason on file (T5).
 8. Words for the first screen: headline of 2-4 words, one line, one action
    named by what happens ("Book a lesson"), never "Learn more" (B34).
-9. What we still need from the client, asked by name.
+9. What we still need from the client, asked by name. Until answered, mark
+   each assumption [CLIENT] in the card; never let it pass as fact.
 
 Figures: first content within 2.5 s (R22); no loader holding the action,
 even where a case opens slower (B27). A scene change about 2 s, text in
@@ -124,14 +125,34 @@ NOT an order; a page that runs them as six blocks is the template (B1).
 7. Also plan: each product's page in a line, menu, 404, sent, failed,
    nothing-to-show, and the footer with the licence number (B35).
 
-Worked example, not a stack (a dry cleaner): one shirt hangs mid-screen
-for the whole page. It arrives creased and marked; the hand's scroll takes
-the mark out and presses it where it hangs (can they do it); a switch
-turns it into a kandura, then a silk dress, each with its price on a paper
-ticket (what, how much); the ticket is one mark that travels, fills in the
-pick-up time, and ends as the button (how to start). Doubts ("will you
-ruin it?") are pinned to the collar they concern. No section headings.
-Case: lightship one stage (17-22); kombu one layout that changes (13-18).
+### The page's form comes first
+
+Before any question is placed, choose the FORM from what the trade does.
+Write the verb, the form and why. The five concepts take five forms.
+
+| What their world does | Form of the whole page | Case |
+|---|---|---|
+| people move through a place | a walk room to room (M7) | kriss-ai 19-24 |
+| work takes hours | their day, played by the hand (M12) | anduril 19-24 |
+| something hidden inside | one thing opened and turned (M6) | m2-clinic 11-16 |
+| serves places and distances | a plan or map | explore-primland 21-28 |
+| many finished jobs | a wall of them; each opens (M5) | bbf 25-28 |
+| one person is the reason | they speak; papers arrive | bennos-light 25-30 |
+| the buyer assembles it | each choice builds the result (M11) | lightship 17-22 |
+| it changes a state | before becomes after (H3) | sea-shepherd 18-23 |
+| the words are the thing | type is the scene | zentry 1 |
+| one becomes very many | one unit pulls back to all | on-energy 19-24 |
+
+- A pinned stage with a switch, a mark travelling the edge, and a slip that
+  becomes the button are all worn already. Use one only if their trade has
+  that very object, and never all three.
+- Two firms with different verbs must not get the same form.
+- The action need not be a transformed object: it may simply be there.
+
+Worked, not stacks. A night bakery: the page is one night, the scroll is
+the clock from 2 to 6; dough, oven, crate and van answer what, how fresh,
+and when to order. A pest control firm: a dark floor plan of a flat; the
+pointer is the torch, each room opens what hides there and what is done.
 
 ## T5. Why a picture is made
 
@@ -157,15 +178,17 @@ and picture were planned as one.
 
 The client picks one; we advise one (R12). Ask in this order:
 
-1. Must the visitor turn, open or choose a thing? Live 3D (model, light,
-   three 0.187.0). Case: m2-clinic 11-16, rivian 17-22.
+1. Must the visitor turn or open a thing in depth? Live 3D (model, light,
+   three 0.187.0). Case: m2-clinic 11-16, rivian 17-22. Choosing between
+   states alone can be film or stills (lightship 17-22).
 2. Is the place itself the idea, and the visitor moves through it? Live
    3D. Case: igloo-inc 17-22, messenger-abeto, kriss-ai 19-24.
 3. Is the proof a real place, hand, machine or person? Film.
    Case: on-energy 19-24, forge-automotive 13-18.
 4. Is it a thing needing perfect light or liquid a phone cannot draw live?
    3D made in advance, as film or stills. Case: kombu 13-18, springs 21-28.
-5. None, or a policy, form or buying page: stills with quiet movement.
+5. A policy, form or buying page needs none: stills, quiet movement. A
+   brand's own page always carries one of the three (R12).
 
 Two yes answers: take the one that proves the idea. Write the reason as:
 "<choice> because the visitor must <verb> <thing>, which <other choices>
@@ -244,11 +267,14 @@ light passing and the silt gone (the way of m2-clinic, 11-16).
 4. Export WebP at the shown size times 2 at most; never stretched (C50).
 5. Air, water, smoke: filmed or made by a picture or film model; a shader
    may only light or move that real plate (B14).
-6. Changes between stills: wipe, mask (`how-to-build.md` H3), or plate, not a fade on
-   everything (C72). Case: springs 13-36; m2-clinic 17-22.
+6. Changes between stills: wipe, mask (`how-to-build.md` H3), or plate, not a
+   fade on everything (C72). Case: springs 13-36; m2-clinic 17-22.
 7. A product or place stays true: give the model the client's own photos
    as references; check shape, label, colours, room and count against
    them; remake if anything moved or appeared.
+8. Never imitate an official document, passport, ID, emblem or stamp; use
+   plain blank paper. Government fee and their charge are shown apart,
+   dated, only as the client gave them.
 
 ## T11. Grid, pointer, opening, tools
 - Grid: 12 columns, gap 24; phone 4, gap 16; margins 5vw; width to about

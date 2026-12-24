@@ -94,6 +94,9 @@ c.addEventListener('pointermove',e=>{if(held===null)return;
 for(const t of ['pointerup','pointercancel'])
   c.addEventListener(t,()=>{held=null;ask();});
 ```
+Film instead of a model: the same hand on a pre-rendered or filmed turn
+(key frame every 6 frames), `v.currentTime` moved by
+`d/innerWidth*v.duration`, `touch-action:pan-y`, arrow keys too.
 Measured: it coasted on after release and came to rest, both widths. Give
 a keyboard way too (arrow keys). Case: dior-dioriviera 6, 10.
 

@@ -34,4 +34,13 @@ function seek(){queued=false;const r=box.getBoundingClientRect();
 function ask(){if(!queued){queued=true;requestAnimationFrame(seek);}}
 addEventListener('scroll',ask,{passive:true});
 v.addEventListener('seeked',ask,{once:true});
+// the hand turns a filmed object: drag moves the time
+let held=null;v.style.touchAction='pan-y';
+v.addEventListener('pointerdown',e=>{held=e.clientX;
+  v.setPointerCapture(e.pointerId);});
+v.addEventListener('pointermove',e=>{if(held===null||v.seeking)return;
+  const d=e.clientX-held;held=e.clientX;
+  v.currentTime=Math.min(v.duration-.05,Math.max(0,
+    v.currentTime+d/innerWidth*v.duration));});
+v.addEventListener('pointerup',()=>{held=null;});
 </script>
