@@ -3,11 +3,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { meaningSet } from './lib/meaning-set.mjs';
 import { loadCorpus } from './lib/retrieval-set.mjs';
 import { STRICT_STEPS, degradation, searchBlock }
   from './lib/search-gate.mjs';
-import { skipWhy, step } from './setup-search.mjs';
+import { step } from './setup-search.mjs';
+import { fetchKept, poolHash } from './lib/search-index-keep.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 
@@ -40,18 +43,30 @@ test('every host of real orders asks for the whole search', () => {
   for (const [f, words] of must) assert.ok(read(f).includes(words), f);
 });
 
-test('the install sets the search up and GitHub proves it', () => {
+test('setup is a command, never part of install; GitHub proves it', () => {
   const pack = JSON.parse(read('package.json'));
-  assert.match(pack.scripts.postinstall, /setup-search\.mjs --postinstall/);
+  assert.equal(pack.scripts.postinstall, undefined);
+  assert.match(pack.scripts['search:setup'], /setup-search\.mjs/);
   const ci = read('.github/workflows/check.yml');
   assert.match(ci, /npm run search:setup/);
   assert.match(ci, /node tools\/meaning-proof\.mjs/);
+  assert.match(ci, /gh release upload search-index/);
 });
 
-test('install leaves it only where something else provides it', () => {
-  assert.equal(skipWhy({}), '');
-  for (const env of [{ CI: 'true' }, { RERANK_PYTHON: '/x' },
-    { SEARCH_SETUP: 'off' }]) assert.notEqual(skipWhy(env), '');
+test('the kept index is fetched, else the reason is said', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'keep-'));
+  fs.mkdirSync(path.join(root, 'knowledge-index'));
+  fs.mkdirSync(path.join(root, 'tools'));
+  fs.writeFileSync(path.join(root, 'tools', 'model_pins.py'), 'x');
+  const asked = [];
+  const said = [];
+  const from = await fetchKept(root, { base: 'u', log: (l) => said.push(l),
+    get: async (url) => { asked.push(url); return { ok: false,
+      status: 404 }; } });
+  assert.equal(from, '');
+  assert.deepEqual(asked, [`u/index-${poolHash(root)}.tar.gz`,
+    'u/index-latest.tar.gz']);
+  assert.equal(said.length, 2);
 });
 
 test('a passing fault is retried, a lasting one fails loudly', () => {

@@ -97,6 +97,8 @@ jobs:
   search:
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: write # keeps the finished index as a release file
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/checks-setup
@@ -111,6 +113,15 @@ jobs:
       - run: npm run pool
       - run: npm run search:setup
       - run: node tools/meaning-proof.mjs
+      - name: Keep the index for every machine
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node tools/setup-search.mjs --pack .cache/kept
+          gh release view search-index >/dev/null 2>&1 || gh release create \
+            search-index --latest=false --title "Meaning index" --notes "Built."
+          gh release upload search-index .cache/kept/*.tar.gz --clobber
   package-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30

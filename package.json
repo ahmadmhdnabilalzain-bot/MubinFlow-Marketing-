@@ -6,7 +6,6 @@
     "node": ">=22"
   },
   "scripts": {
-    "postinstall": "node tools/setup-search.mjs --postinstall",
     "search:setup": "node tools/setup-search.mjs",
     "lines": "node tools/check-lines.mjs",
     "defined": "node tools/check-names.mjs",
