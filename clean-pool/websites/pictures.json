@@ -134,5 +134,39 @@
     "stored": "20261224-202238-f-messenger-abeto-3-phone.webp"
    }
   ]
+ },
+ "rspca-animal-futures": {
+  "sheets": [
+   {
+    "file": "rspca-animal-futures-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "caf1299aa465a2f4bb672fe59185048d3db105537849604451d142012bb45a8a",
+    "bytes": 572836,
+    "stored": "20261224-202705-f-rspca-animal-futures-1-visit.webp"
+   },
+   {
+    "file": "rspca-animal-futures-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "a518830661a3ea3641755d82f78454436635e0c5ad5ea5e0a8692dedc62344e2",
+    "bytes": 401428,
+    "stored": "20261224-202714-f-rspca-animal-futures-2-motion.webp"
+   },
+   {
+    "file": "rspca-animal-futures-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "35e1670d47d4bd774f67fb67342967ad42266b893555b07a584a3a2df864e25f",
+    "bytes": 232424,
+    "stored": "20261224-202715-f-rspca-animal-futures-3-phone.webp"
+   }
+  ]
  }
 }
