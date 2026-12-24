@@ -263,6 +263,70 @@
    ],
    "due": "2026-12-28",
    "blockToBe": "claude/w-logo-symbol"
+  },
+  {
+   "id": "4tr-media-road",
+   "no": [
+    "no paused visual making on the media road"
+   ],
+   "words": [],
+   "instead": [],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tr:"
+   }
+  },
+  {
+   "id": "4tp-media-road",
+   "no": [
+    "no make by a path not approved, on any road"
+   ],
+   "words": [],
+   "instead": [],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tp:"
+   }
+  },
+  {
+   "id": "4pk-media-road",
+   "no": [
+    "no rival or captured picture sent to a maker"
+   ],
+   "words": [],
+   "instead": [],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4pk:"
+   }
+  },
+  {
+   "id": "4tn-media-road",
+   "no": [
+    "no make without the guideline checklist"
+   ],
+   "words": [],
+   "instead": [],
+   "block": {
+    "file": "packages/media-gen/src/make-gate.ts",
+    "fn": "makeRefusal"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/make-gate.test.ts",
+    "test": "no 4tn:"
+   }
   }
  ]
 }
