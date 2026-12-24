@@ -290,6 +290,24 @@
     "file": "tools/owner-noes-drawn.test.mjs",
     "test": "no drawn-blog:"
    }
+  },
+  {
+   "id": "5bd-objects",
+   "no": "5bd",
+   "words": [
+    "objects or anything else is a no (code makes lettering only)"
+   ],
+   "instead": [
+    "a generated picture, a picture of the client or a 3D model"
+   ],
+   "block": {
+    "file": "tools/lib/drawn-objects.mjs",
+    "fn": "drawnFaults"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-drawn.test.mjs",
+    "test": "no drawn-mockup:"
+   }
   }
  ]
 }

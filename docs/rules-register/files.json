@@ -17029,7 +17029,7 @@
   },
   {
    "id": "org/settled/ANSWERS.md",
-   "rules": 110,
+   "rules": 111,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -17045,7 +17045,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 8,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17076,7 +17076,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 63,
+   "rules": 64,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",

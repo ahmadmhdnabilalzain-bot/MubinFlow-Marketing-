@@ -238,6 +238,20 @@
    ],
    "due": "2026-12-28",
    "blockToBe": "claude/w-site-rules"
+  },
+  {
+   "id": "5bd-lettering",
+   "no": "5bd",
+   "words": [
+    "a name merely typed in a font fails"
+   ],
+   "instead": [
+    "lettering made at top craft"
+   ],
+   "gap": [
+    "only a judge can tell; judging is held (4oj)"
+   ],
+   "due": "2026-12-28"
   }
  ]
 }

@@ -1350,8 +1350,8 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: the owner's newer words ask for a small test; an older rule",
-    "rules out cheap models, and pack lines read it as no test pass."
+    "Yes: one short test of the hard movement, in the same model at its",
+    "smallest size, counted in the estimate. Never another, cheaper model."
    ],
    "condition": [
     "A test is counted in the estimate and never delivered."
@@ -1433,8 +1433,8 @@
    ],
    "status": "owner",
    "answer": [
-    "Open for the first part. No generation upscaler: only Muse and",
-    "Happy Wan make video (4pa)."
+    "Yes: enlarged by a plain resize. No generation upscaler: only Muse",
+    "and Happy Wan make video (4pa)."
    ],
    "condition": [
     "5ay allows 1080p and 720p and no enlargement past 1080p."
@@ -1490,8 +1490,7 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: 25 is the pool's broadcast figure; 5ai asks at least 30 for",
-    "all animation and 24 for cinematic."
+    "We make no broadcast master. If a station asks, its own sheet rules."
    ],
    "condition": [
     "Broadcast delivery only; the station's sheet is asked."
@@ -1535,7 +1534,7 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: GIF size limits are met by lowering the rate."
+    "Yes, GIFs hold it too (5ai). Use an MP4 in place of a GIF."
    ],
    "condition": [
     "GIF only; video files hold the floor."
@@ -1568,7 +1567,7 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: it is an animation style; 5ai asks 30 new frames a second."
+    "No. 30 new frames a second (5ai)."
    ],
    "condition": [
     "Stylised 2D or toon character work only."
@@ -1624,8 +1623,7 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: cinema containers are 2048 wide; our film ceiling is 1920",
-    "wide (4vz)."
+    "No. Films are 1920 wide at most (5ay)."
    ],
    "condition": [
     "Cinema delivery only."
@@ -1658,8 +1656,8 @@
    ],
    "status": "owner",
    "answer": [
-    "Open: 5ay speaks of films made and delivered; packs advise 4K",
-    "capture for reframing."
+    "The client's own footage may be any size; what we make and deliver",
+    "is 1080p or 720p."
    ],
    "condition": [
     "Real camera footage only; shoots are not sold yet (4so)."
@@ -1703,10 +1701,8 @@
    ],
    "status": "owner",
    "answer": [
-    "Open. The maker's terms (updated 9 October 2026) give Free,",
-    "Starter, Creator and Pro to individual use only; Scale covers",
-    "firms under 10 staff, Business under 50. The ledger records",
-    "Starter."
+    "None of ours yet: no generated music in a client piece until the",
+    "plan that covers agency use is in place."
    ],
    "condition": [
     "Music only; applies before any generated track reaches a client."
