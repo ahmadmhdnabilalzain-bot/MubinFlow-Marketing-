@@ -2,6 +2,6 @@ Frames a second of the walk-in folder, measured 24 Dec 2026 in headless
 Chromium drawing in software (SwiftShader, 4 cores, no graphics card).
 These are not figures for a real laptop or phone: that is unproved.
 
-laptop view 1440x900, no throttle        7.6
-laptop view 1440x900, processor 4x slow  6.1
-phone view 390x844, processor 4x slow   14.2
+laptop view 1440x900, no throttle        7.1
+laptop view 1440x900, processor 4x slow  5.5
+phone view 390x844, processor 4x slow   12.8
