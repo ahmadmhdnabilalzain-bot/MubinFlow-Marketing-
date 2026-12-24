@@ -25,3 +25,6 @@ motion. Seed it, then add media and copy:
 
 No GSAP. Scroll is native; the loop in `src/main.js` reads
 progress and paints.
+
+The words over the film are black or white, chosen from the frame pixels
+under them (`src/ink.js`); no plate goes behind text.

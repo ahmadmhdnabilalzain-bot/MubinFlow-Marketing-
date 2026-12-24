@@ -23,12 +23,14 @@ import {
   HOME_STEP, ROLE, RULES, arabicFaults, arabicTask, englishFaults,
   englishTask, isHome, keyFor, pageGroup, pageRow, stepOf,
 } from './site-copy-page.mjs';
+import { wants } from './scope-languages.mjs';
 
 async function writePage(ctx, f, name) {
   const step = stepOf(name);
   const spec = { role: ROLE, system: RULES, facts: f };
   const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
     task: englishTask(name, f) }, englishFaults(name, f));
+  if (!wants(f, 'ar')) return { name, en };
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
     task: arabicTask(name, en, f) }, arabicFaults(f, name,
     { ...en, arabicHeadline: f.concept.headline.ar }));
@@ -51,6 +53,7 @@ const labelFaults = (f, sent) => (back) => {
 
 /** A legal page's group: the client's text as filed, our Arabic labels. */
 function legalGroup(ctx, f, name) {
+  if (!wants(f, 'ar')) return { name };
   const sent = legalLines(f, name);
   return { name, group: { key: keyFor(name), step: stepOf(name),
     lines: sent, check: labelFaults(f, sent) } };
@@ -74,11 +77,11 @@ export async function legalPage(ctx, f, name) {
 /** Every page's Arabic in one gate call. */
 async function gatedPages(ctx, drafts) {
   const said = await gateGroups(ctx, 'website-copy-pages',
-    drafts.map((d) => d.group));
+    drafts.map((d) => d.group).filter(Boolean));
   return new Map(drafts.map(({ name, en, written, group }) => {
-    const lines = said.get(group.key);
-    return [name, { name, en, written, lines, ar: group.rebuilt?.(lines),
-      key: group.key }];
+    const lines = said.get(group?.key);
+    return [name, { name, en, written, lines, ar: group?.rebuilt?.(lines),
+      key: group?.key }];
   }));
 }
 
@@ -104,8 +107,8 @@ function briefOf(f) {
   return { concept: f.concept.centralIdea,
     reader: f.offerWords || f.sector,
     singleAction: acts.join(' ') || f.action,
-    arabic: { register: 'msa', digits: 'western',
-      address: 'Plural, to the business.' } };
+    ...(wants(f, 'ar') ? { arabic: { register: 'msa', digits: 'western',
+      address: 'Plural, to the business.' } } : {}) };
 }
 
 /** What the form's product field offers: a document has no place for it. */
@@ -113,17 +116,21 @@ const formChoices = (f) => (f.live.length > 1 ? ' The contact form\'s '
   + `product field offers ${f.live.join(' and ')}, and a product\'s own `
   + 'button opens it with that product chosen.' : '');
 
+const said = (f) => (!wants(f, 'ar') ? 'in English' : !wants(f, 'en')
+  ? 'in Arabic' : 'both languages, Arabic mirrored');
+
 /** The body in its envelope, with what still waits for the client. */
 export function framed(order, f, body, changes, extra = []) {
   const items = [
     ...f.pages.filter((p) => missingLegal(f, p)).map(legalItem),
-    ...f.pages.filter((p) => englishOnly(f, p)).map(arabicItem),
+    ...f.pages.filter((p) => wants(f, 'ar') && englishOnly(f, p))
+      .map(arabicItem),
     ...legalOpenItems(f, changes), ...extra];
   const envelope = envelopeOf('website-copy', order,
     items.map((x) => openItem(x)), f.versions);
   return { envelope: { ...envelope, handOff: [{ to: 'web-developer',
     by: today(), next: 'Build the pages and the first screen from this '
-    + 'copy, both languages, Arabic mirrored.' + formChoices(f) }] }, body };
+    + `copy, ${said(f)}.` + formChoices(f) }] }, body };
 }
 
 export async function websiteCopy(order, given, seats) {
@@ -132,7 +139,8 @@ export async function websiteCopy(order, given, seats) {
   const concept = conceptOf(order);
   englishOfScreen(concept);
   const f = { ...given, concept: { ...given.concept, headline:
-    { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
+    { ...given.concept.headline, ...(wants(given, 'ar')
+      ? { ar: await headlineAr(ctx, given) } : {}) } } };
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
   const wanted = f.pages.filter((p) => !missingLegal(f, p));
@@ -163,6 +171,7 @@ export async function websiteCopy(order, given, seats) {
     ...(changes.length ? { legalChanges: changes } : {}),
   claimsList: claimsOf(f, claim), selfCheck: { preHandoffChecklistResult:
     'Code checked every page: facts, live products, prices, names, AI '
-    + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
+    + `mention, claims, UAE${wants(f, 'ar')
+      ? '; Arabic passed the Arabic gate' : ''}.` } };
   return { document: framed(order, f, withFixed(f, body), changes) };
 }

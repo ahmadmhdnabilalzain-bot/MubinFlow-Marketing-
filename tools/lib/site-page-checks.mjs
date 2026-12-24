@@ -9,6 +9,7 @@ import { headlineFaults } from './site-headline.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { productFaults, productOf } from './site-product-page.mjs';
 import { fieldsOf } from './site-page-text.mjs';
+import { wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const AR_HEAD = { Vision: /^## .*رؤي/m };
@@ -58,8 +59,9 @@ const goalFaults = (name, row) => (!/^contact/i.test(name)
   || list(row.callsToAction).some((c) => c.destination === '/contact#form')
   ? [] : [{ field: 'action', fault: 'the contact form action is missing' }]);
 
-const parity = (name, row) => shapeFaults(row.arabic, { count:
-  sectionsOf(row.english), home: name.toLowerCase() === 'home' })
+const parity = (name, row) => (row.arabic === undefined ? []
+  : shapeFaults(row.arabic, { count: sectionsOf(row.english),
+    home: name.toLowerCase() === 'home' }))
   .filter((x) => /sections|heading/.test(x))
   .map((fault) => ({ field: 'arabic', fault }));
 
@@ -92,7 +94,7 @@ export function copyDocFaults(f, body) {
         ...countFaults(row.english), ...parity(name, row),
         ...productFaults(f, name, row.english), ...partFaults(f, name, row,
           body),
-        ...(name.toLowerCase() === 'home'
+        ...(name.toLowerCase() === 'home' && wants(f, 'ar')
           ? headlineFaults(f.concept?.headline?.ar, row.arabic) : []),
         ...banFaults(f, row)].map((x) =>
         `site-guard: ${name}: ${x.field}: ${x.fault}`);

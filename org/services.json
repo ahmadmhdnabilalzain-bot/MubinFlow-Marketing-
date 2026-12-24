@@ -144,6 +144,7 @@
       "artifacts": [
         "assessment-lifecycle",
         "lifecycle-map",
+        "email-campaign",
         "lifecycle-report"
       ]
     },
@@ -195,8 +196,7 @@
         "ops-review",
         "agency-scorecard",
         "account-plan",
-        "effectiveness-case",
-        "email-campaign"
+        "effectiveness-case"
       ]
     },
     {

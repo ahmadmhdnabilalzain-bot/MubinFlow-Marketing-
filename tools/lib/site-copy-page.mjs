@@ -178,8 +178,10 @@ export function pageRow({ name, en, ar }, f) {
   return { heading: t(en.heading), path: slugOf(name),
     purpose: `The ${name} page of the signed brief.`,
     text: textOf({ english: t(en.english), titleEn: t(en.titleEn),
-      descriptionEn: t(en.descriptionEn), arabic: t(ar.arabic),
-      titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) }),
-    gloss: t(ar.gloss), callsToAction: callsOf(name, f, en, ar),
+      descriptionEn: t(en.descriptionEn), ...(ar ? { arabic: t(ar.arabic),
+        titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) }
+        : {}) }),
+    ...(ar ? { gloss: t(ar.gloss) } : {}),
+    callsToAction: callsOf(name, f, en, ar),
     evidence: home && f.concept.message ? ['c1'] : [] };
 }

@@ -6,6 +6,7 @@ import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { pairedFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -85,11 +86,11 @@ async function arabicOf(ctx, f, en) {
     ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
-const fieldOf = (en, pageH1, gated) => {
+const fieldOf = (f, en, pageH1, gated) => {
   const ar = Object.fromEntries(gated.map((l) => [l.id, l.ar.trim()]));
-  const both = (text, id) => ({ en: text, ar: ar[id] });
-  return { headline: { en: en.headline,
-    ar: pageH1 || (ar.headline ?? en.headlineAr) },
+  const both = (text, id) => byCode(f, text, ar[id]);
+  return { headline: byCode(f, en.headline,
+    pageH1 || (ar.headline ?? en.headlineAr)),
   lead: both(en.lead, 'lead'),
   actions: en.actions.map((a, i) => ({ product: en.products[i],
     label: both(a, `action-${i + 1}`) })),
@@ -105,14 +106,15 @@ const fieldOf = (en, pageH1, gated) => {
 export async function firstScreenDraft(ctx, f, concept, pageH1) {
   const en = englishOfScreen(concept);
   if (!en) return undefined;
-  return { group: await arabicOf(ctx, f, en),
-    build: (gated) => fieldOf(en, pageH1, gated) };
+  return { group: wants(f, 'ar') ? await arabicOf(ctx, f, en) : undefined,
+    build: (gated = []) => fieldOf(f, en, pageH1, gated) };
 }
 
 /** The `firstScreen` field, gated on its own. */
 export async function firstScreen(ctx, f, concept, pageH1) {
   const draft = await firstScreenDraft(ctx, f, concept, pageH1);
   if (!draft) return undefined;
+  if (!draft.group) return draft.build();
   const { key, lines, check } = draft.group;
   return draft.build(await gateOnce(ctx, key, lines, check));
 }
