@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 import { stepProblems } from "../src/guide-plain-check";
 import { maskedPictures } from "../src/guide-pictures";
 import {
-  marketingHostingMissing, marketingHostingPack, marketingPackArabicLines,
-  marketingPackCompany, marketingPackSections,
+  marketingHostingPack, marketingPackArabicLines, marketingPackCompany,
+  marketingPackSections,
 } from "../src/hosting";
 import type { PackInput } from "../src/hosting-types";
 
@@ -51,15 +51,59 @@ describe("the client's company only", () => {
   });
 });
 
-describe("our folders stay off the live site", () => {
+describe("the zip is only the site (5cr)", () => {
   it.each(["cpanel", "hostinger", "other"] as const)("%s", (files) => {
-    expect(html({ files }).html).toContain(
-      "Delete guide, reports and README.txt");
+    const t = html({ files, zip: "website.zip" }).html;
+    expect(t).not.toMatch(/Delete guide|README/);
+    expect(t).toContain(".htaccess");
   });
-  it("Pages gets the folder cleaned before upload", () => {
-    const t = html({ company: "Cloudflare", files: "cloudflare-pages" }).html;
-    expect(t.indexOf("Delete guide, reports"))
-      .toBeLessThan(t.indexOf("Deploy site"));
+  it("Pages keeps _headers", () => {
+    expect(html({ company: "Cloudflare", files: "cloudflare-pages" }).html)
+      .toContain("_headers");
+  });
+});
+
+const ALL = ["Cloudflare", "GoDaddy", "Tasjeel", "AEserver", "Hostinger",
+  "e&", "du", "Some Host"];
+const order = (t: string, ...words: string[]) => {
+  const at = words.map((w) => t.indexOf(w));
+  expect(at.every((x) => x >= 0), `${words} ${at}`).toBe(true);
+  expect([...at].sort((x, y) => x - y)).toEqual(at);
+};
+
+describe("mail cannot die unnoticed, old sites are expected", () => {
+  it.each(ALL)("%s: MX check before any change", (company) => {
+    const t = html({ company }).html;
+    order(t, "Put your site files online",
+      "ending in noor-clay-example.ae", "stop here",
+      "Lines already there", "AAAA", "Check that it is live");
+  });
+  it("opens the records before it asks for a photo of them", () => {
+    order(html({ company: "e&" }).html, "nic.ae", "Photograph every line",
+      "stop here", "ADD MORE DNS RECORD");
+  });
+  it.each(ALL.slice(0, 6))("%s: change one, delete extras", (company) => {
+    const t = html({ company }).html;
+    expect(t).toContain("Several A lines");
+    expect(t).toContain("192.0.2.10");
+  });
+  it.each(["du", "Some Host"])("%s message replaces old lines", (company) => {
+    expect(html({ company }).html)
+      .toContain("replace the present A and www records");
+  });
+});
+
+describe("boxes are for actions, the cover says how long", () => {
+  it("undo and who to ask have no tick boxes", () => {
+    const t = html({ company: "e&" }).html;
+    expect(t.slice(t.indexOf("If something goes wrong"),
+      t.indexOf("<footer>"))).not.toContain("class=\"box\"");
+  });
+  it("states the time and the wait", () => {
+    expect(html({ company: "Hostinger" }).html)
+      .toContain("up to 24 hours");
+    expect(html({ company: "GoDaddy" }).html)
+      .toMatch(/30 to 60 minutes[\s\S]*48 hours/);
   });
 });
 
@@ -129,10 +173,3 @@ describe("Arabic waits for its check (LEDGER 4me)", () => {
   });
 });
 
-describe("a delivery without the PDF is named", () => {
-  it("lists what is missing per language", () => {
-    expect(marketingHostingMissing(["index.html"], ["en", "ar"]))
-      .toEqual(["guide/hosting-en.pdf", "guide/hosting-ar.pdf"]);
-    expect(marketingHostingMissing(["guide/hosting-en.pdf"])).toEqual([]);
-  });
-});
