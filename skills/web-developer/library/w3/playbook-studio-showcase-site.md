@@ -17,7 +17,7 @@ the teardown (`docs/benchmarks/web-award-sites/studios.md`).
 **Trigger**: a studio, agency, architect, photographer or maker needs a
 site that shows their work and wins trust; or the agency's own site.
 **Inputs**: five to twelve real cases with results, the positioning
-sentence, team, the contact action, copy in the chosen languages, the
+sentence, team, the contact action, the copy as ordered, the
 client's brand files.
 **Output**: the site in the `landing-page-build`, the case pages as
 HTML, the QA report with the gate.

@@ -80,9 +80,9 @@ Two hours for one piece with three destinations.
 
 ## Choosing
 
-- A short ad or cover video: check the first frame, the captions and
-  the end card in the Gemini watching note and the code figures, and
-  cropped stills of Arabic captions at phone size.
+- A short ad or cover video: check the first frame and the end card by the
+  watching note and the code figures. Captions in Arabic are read by Claude
+  from cropped stills at phone size; Gemini never reads Arabic.
 - A video with claims: read the claims log against what the Gemini
   watching note reports on screen and said.
 - A video with Arabic captions: the Arabic gate (4me) and a player test.

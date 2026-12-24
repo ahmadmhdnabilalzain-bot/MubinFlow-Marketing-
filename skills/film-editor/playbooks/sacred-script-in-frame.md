@@ -17,10 +17,9 @@ shot out, or take the script out of the shot.
 ## Steps
 
 1. Treat the report as a cultural fault of the first class. Tell the
-   Director the class and cost before changing anything. Have the Gemini
-   watching
-   note write out the lettering at the times named and ask the
-   `arabic-editor` to judge that text; ask
+   Director the class and cost before changing anything. At the times
+   named, crop stills of the lettering and have the `arabic-editor` read
+   them (Gemini never reads Arabic); then ask
    `compliance` how the brand's own rules apply
    (the `creative-director` pack's cultural sensitivity framework holds
    the general line: verses and divine names are not used on product,

@@ -3,7 +3,7 @@
 Verified: 2026-12-10
 
 No Claude agent reads a film's frames (4ox): use the Gemini watching note and
-the code figures; only a cropped on-screen Arabic caption is an exception.
+the code figures, and Claude reads caption stills: Gemini never reads Arabic.
 
 ## Trigger
 

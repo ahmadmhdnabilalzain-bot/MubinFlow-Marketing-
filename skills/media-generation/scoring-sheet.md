@@ -130,8 +130,8 @@ neighbouring shots, technical data.
 
 ## 12. Craft against the references
 
-Input: the viewer's comparison (Gemini watches our file and the named
-reference pieces and writes notes on both); two stills are compared
+Input: the viewer's comparison (the watching note on our file and on the
+named reference pieces); two stills are compared
 directly.
 - 2: it would look out of place beside the references: flat light,
   no depth, weightless movement, hollow sound.

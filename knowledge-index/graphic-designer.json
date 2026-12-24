@@ -2323,9 +2323,10 @@
   ]},
   {"file":
    "deliver-and-check-a-video.md",
-   "hash":"fc2feb8272",
+   "hash":"dc5d892c08",
    "tags":[
-   "check","files","inputs","item","pack","arabic","captions","cost"
+   "check","files","inputs","item","arabic","pack","cost",
+   "creative-director"
   ],"sections":[
    [1,1,"Playbook: deliver and check a video"],
    [5,2,"Trigger"],

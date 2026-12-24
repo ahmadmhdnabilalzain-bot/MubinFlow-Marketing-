@@ -1716,18 +1716,18 @@
   ]},
   {"file":
    "sacred-script-in-frame.md",
-   "hash":"afa830adcb",
+   "hash":"7439bfcc80",
    "tags":[
-   "shot","lettering","script","never","approves","blur","generated",
-   "reads"
+   "shot","lettering","script","never","reads","approves","blur",
+   "generated"
   ],"sections":[
    [1,1,"Playbook: sacred script in frame"],
    [5,2,"Trigger"],
    [11,2,"The rule"],
    [17,2,"Steps"],
-   [48,2,"Failure modes"],
-   [55,2,"Effort"],
-   [59,2,"Choosing"]
+   [47,2,"Failure modes"],
+   [54,2,"Effort"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "same-day-event-edit.md",
@@ -1761,18 +1761,18 @@
   ]},
   {"file":
    "take-in-from-generation.md",
-   "hash":"5b14fc8cb9",
+   "hash":"78c0a18d0f",
    "tags":[
-   "clip","generation","attempt","fault","frame","return","accept",
-   "director"
+   "clip","generation","attempt","fault","frame","return","director",
+   "accept"
   ],"sections":[
    [1,1,"Playbook: the hand-off from generation to the timeline"],
    [11,2,"What you receive per clip"],
    [31,2,"What you check before cutting"],
    [52,2,"How a fault goes back"],
-   [69,2,"Quality gate"],
-   [74,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [70,2,"Quality gate"],
+   [75,2,"Failure modes"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "take-in-the-assets.md",

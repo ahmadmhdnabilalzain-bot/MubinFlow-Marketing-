@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674575
+   "bytes": 15674566
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11243623
+   "bytes": 11243598
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129728
+   "bytes": 6129719
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10517903
+   "bytes": 10517878
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570767
+   "bytes": 6570758
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11161711
+   "bytes": 11161686
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10160078
+   "bytes": 10160209
   },
   "website/order-steps": {
    "files": 61,
@@ -25571,9 +25571,9 @@
      "sacred-script-in-frame.md": [
       "Playbook: sacred script in frame",
       "Verified: 2026-12-14",
-      "15d7edc5f8dcb084",
+      "2ae76cf76c366fe8",
       "craft",
-      3106
+      3104
      ],
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
@@ -25592,9 +25592,9 @@
      "take-in-from-generation.md": [
       "Playbook: the hand-off from generation to the t...",
       "Verified: 2026-12-14",
-      "5144b9704bf5346e",
+      "408a2dc7f9146cd5",
       "craft",
-      4428
+      4508
      ],
      "take-in-the-assets.md": [
       "Playbook: take in the assets",
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "9cbb375d26bf5020",
+      "6ca4efb424725c36",
       "craft",
-      15178
+      15230
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -28115,9 +28115,9 @@
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
       "Verified: 2026-12-06",
-      "49cb5b3781e0bb87",
+      "fdc665bed099eec8",
       "craft",
-      3848
+      3874
      ],
      "export-handoff.md": [
       "Playbook: export, name and hand off",
@@ -33006,9 +33006,9 @@
     "scoring-sheet.md": [
      "Scoring sheet for a generated result",
      "Score one result, one to ten, per line, with wr...",
-     "df349699d30ffe8e",
+     "b41ede0ce7d2fd3a",
      "craft",
-     7030
+     7014
     ],
     "second-attempt.md": [
      "The second attempt",
@@ -33404,9 +33404,9 @@
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
        "Read when the piece needs a named look built fr...",
-       "25abe1d2d39ed884",
+       "a7cec5ec796462f7",
        "craft",
-       4978
+       4969
       ],
       "index.md": [
        "Which style",
@@ -47307,9 +47307,9 @@
       "playbook-studio-showcase-site.md": [
        "Playbook: a studio or portfolio showcase site",
        "Decision rule: build it DOM first so every case...",
-       "63e28ca2336fc740",
+       "fab3b3f353e3534c",
        "studies",
-       4831
+       4822
       ],
       "playbook-tech-product-page.md": [
        "Playbook: a technology product page",

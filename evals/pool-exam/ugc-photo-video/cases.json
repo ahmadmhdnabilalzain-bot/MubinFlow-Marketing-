@@ -249,14 +249,14 @@
    "id": "ugc-10",
    "role": "film-producer",
    "task": [
-    "Design the coverage of a filmed shoot for Sahra Spa in Abu Dhabi:",
+    "Design the coverage of a generated film for Sahra Spa, Abu Dhabi:",
     "the master, the angles and the pace. The owner asks us to boost",
     "the video with a paid campaign."
    ],
    "expect": [
     {
      "file": "skills/film-producer/playbooks/design-coverage.md",
-     "quote": "shoot the master first"
+     "quote": "one master for the whole"
     },
     {
      "file": "docs/ledger/rules-in-force.md",

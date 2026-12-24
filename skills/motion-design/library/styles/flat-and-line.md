@@ -60,8 +60,7 @@ figures too), and moves what it is given.
   to circle, circle to B. [S50001]
 - Timing: 8 to 12 frames each half; cubic-bezier(0.7, 0, 0.3, 1) with
   3 frames of rest at both ends; 10 to 15 per cent squash. [S50001]
-- Faults: knots at the midpoint; check every midpoint in the Gemini watching
-  note.
+- Faults: knots at the midpoint; check every midpoint in the watching note.
   [S50001]
 - Arabic: do not morph letters or words; morph the shape beside them
   and cut the word in. [judgment]

@@ -71669,12 +71669,11 @@
   },
   {
    "id": "skills/film-editor/playbooks/sacred-script-in-frame.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "Replace, never blur. A blur or a crop still shows a holy ",
-    "shape, still ⏎ b. a re-framing that takes the script out ",
-    "of the picture, only if"
+    "shape, still ⏎ them (Gemini never reads Arabic); then ask"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71717,7 +71716,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-from-generation.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "never discarded because a later step failed; ask for it. ⏎ ",
@@ -74295,12 +74294,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/make-a-full-film.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
+    "caption, which Claude reads: Gemini never reads Arabic. ⏎ ",
     "character made by a model is never a real person's ",
-    "likeness without the ⏎ is placed over the frames, tracked, ",
-    "so label and logo are never"
+    "likeness without the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76835,7 +76834,7 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/deliver-and-check-a-video.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "`not checked`, never `pass`. Done when no item is blank. ⏎ ",
