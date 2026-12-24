@@ -28,7 +28,8 @@ const AGAIN_MS = 3_600_000;
 type Act = string;
 type Choice = { act: Act; why: string; en?: string; ar?: string;
   about?: "money" | "legal" };
-type Done = Work & { tries?: number; again?: string };
+type Done = Work &
+  { tries?: number; again?: string };
 
 const system = (acts: string[], fix?: Fix) => "A matter is waiting on the agency's "
   + "queue and no person will look at it: you decide and it is done. "
