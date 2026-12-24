@@ -623,7 +623,7 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"3f85ed6f27",
+   "hash":"20ce8581d8",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
@@ -757,7 +757,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"e3fbf9ec22",
+   "hash":"b9667ca303",
    "tags":[
    "client","cash","months","date","days","forecasting","weight","agency"
   ],"sections":[
@@ -768,10 +768,10 @@
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
    [86,2,"Read the invoice dates before the cash plan"],
-   [125,2,"Fee receivable at net 90"],
-   [136,2,"Pass-through and float"],
-   [142,2,"Worked mini-example"],
-   [150,2,"Failure modes"]
+   [126,2,"Fee receivable at net 90"],
+   [137,2,"Pass-through and float"],
+   [143,2,"Worked mini-example"],
+   [151,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",

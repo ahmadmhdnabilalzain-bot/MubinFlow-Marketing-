@@ -8333,7 +8333,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 3,
         "frameworks": 42,

@@ -48,9 +48,9 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"2fbb346c49",
+   "hash":"7673ad7927",
    "tags":[
-   "frames","character","poses","frame","holds","loops","lottie","parts"
+   "frames","character","poses","holds","frame","loops","lottie","parts"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
    [13,2,"Decide the scope first"],
@@ -274,7 +274,7 @@
   ]},
   {"file":
    "feedback-notes.md",
-   "hash":"a7d199ef61",
+   "hash":"4eb625c2b4",
    "tags":[
    "notes","change","render","cent","frames","observed","input","faults"
   ],"sections":[
@@ -565,9 +565,9 @@
   ]},
   {"file":
    "principles-as-numbers.md",
-   "hash":"c7d1057374",
+   "hash":"f2f6d7c64e",
    "tags":[
-   "frame","frames","move","blur","cent","interface","pixels","type"
+   "frames","frame","move","blur","cent","interface","motion","pixels"
   ],"sections":[
    [1,1,"Principles of motion as numbers"],
    [11,2,"Time in frames"],

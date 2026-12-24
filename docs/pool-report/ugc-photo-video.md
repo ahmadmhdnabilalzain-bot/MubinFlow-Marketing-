@@ -22,19 +22,19 @@ measured.
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 
-Ingest journal: 277 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 291 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2831 sources, 17221 KB.
+2831 sources, 17219 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 200 KB |
-| craft | 1513 | 10032 KB |
+| craft | 1513 | 10031 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5430 KB |
+| studies | 988 | 5429 KB |
 | review-bar | 226 | 1176 KB |
 | order-steps | 36 | 252 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 277 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10642 KB) are common to every service and copied into this one;
-834 (5257 KB) are shared with some services; 202 (1339 KB) are this service's
+1795 sources (10637 KB) are common to every service and copied into this one;
+834 (5258 KB) are shared with some services; 202 (1340 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 354 KB | 90541 |
-| review | 202 KB | 51733 |
-| plan | 171 KB | 43692 |
-| study | 296 KB | 75836 |
-| all | 166 KB | 42567 |
+| make | 353 KB | 90421 |
+| review | 202 KB | 51620 |
+| plan | 170 KB | 43579 |
+| study | 296 KB | 75723 |
+| all | 166 KB | 42455 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 347621 | 86905 |
+| stable door prefix (cached) | 346910 | 86728 |
 | pack list after it | 462 | 116 |
 
 By size, 92.7 per cent of a call is the stable prefix, which a warm call reads
