@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ebf5c96b10",
+   "hash":"cf6e044d07",
    "tags":[
    "read","post","client","accounts","platform","comments","connect",
    "media"
@@ -89,22 +89,22 @@
   ]},
   {"file":
    "comments-api.md",
-   "hash":"497d849184",
+   "hash":"1665c9a033",
    "tags":[
    "comments","replying","message","reading","s14600","event","post",
-   "client"
+   "answers"
   ],"sections":[
    [1,1,"Comments: reading, replying, and the comment-received e…"],
    [5,2,"When to read"],
    [14,2,"Map"],
    [20,2,"Owner rule first"],
-   [33,2,"Read"],
-   [55,2,"Reply"],
-   [91,2,"The event"],
-   [120,2,"Direct messages"],
-   [163,2,"Rate limits"],
-   [182,2,"Traps"],
-   [196,2,"Choosing"]
+   [37,2,"Read"],
+   [59,2,"Reply"],
+   [95,2,"The event"],
+   [124,2,"Direct messages"],
+   [167,2,"Rate limits"],
+   [186,2,"Traps"],
+   [200,2,"Choosing"]
   ]},
   {"file":
    "connect-flow.md",
@@ -146,7 +146,7 @@
   ]},
   {"file":
    "errors-and-retries.md",
-   "hash":"7b72760572",
+   "hash":"bc6ada7773",
    "tags":[
    "post","retries","errors","platform","fails","account","read","codes"
   ],"sections":[
@@ -156,9 +156,9 @@
    [17,2,"Read the error"],
    [36,2,"Idempotency"],
    [66,2,"Retry a failed post"],
-   [94,2,"Codes worth knowing"],
-   [111,2,"Pre-flight"],
-   [117,2,"Failure modes"]
+   [95,2,"Codes worth knowing"],
+   [112,2,"Pre-flight"],
+   [118,2,"Failure modes"]
   ]},
   {"file":
    "examples-b2b-gym.md",
@@ -272,25 +272,26 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"17a09f4336",
+   "hash":"d44168457a",
    "tags":[
-   "posts","client","platforms","done","accounts","time","first","hours"
+   "posts","client","platforms","done","accounts","time","caption",
+   "first"
   ],"sections":[
    [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
    [5,2,"Trigger"],
    [14,2,"Inputs"],
    [21,2,"Steps"],
-   [71,2,"Decision points"],
-   [87,2,"Choosing"],
-   [104,2,"Safe-stop"],
-   [110,2,"Quality gate"],
-   [120,2,"Output"],
-   [126,2,"Failure modes"],
-   [134,2,"Effort"]
+   [72,2,"Decision points"],
+   [89,2,"Choosing"],
+   [106,2,"Safe-stop"],
+   [112,2,"Quality gate"],
+   [122,2,"Output"],
+   [128,2,"Failure modes"],
+   [136,2,"Effort"]
   ]},
   {"file":
    "posting-request.md",
-   "hash":"b859fd624b",
+   "hash":"84a653b155",
    "tags":[
    "post","publish","failed","platform","field","read","scheduledfor",
    "scheduling"
@@ -300,10 +301,10 @@
    [10,2,"Map"],
    [15,2,"Anatomy"],
    [41,2,"The status you get"],
-   [58,2,"Settings that win"],
-   [66,2,"What you may do in each state"],
-   [84,2,"Bulk"],
-   [91,2,"Failure modes"]
+   [59,2,"Settings that win"],
+   [67,2,"What you may do in each state"],
+   [86,2,"Bulk"],
+   [93,2,"Failure modes"]
   ]},
   {"file":
    "pricing-and-cost.md",
@@ -449,9 +450,9 @@
   ]},
   {"file":
    "time-zones-gulf.md",
-   "hash":"bcab143464",
+   "hash":"6864205559",
    "tags":[
-   "time","read","timezone","grid","zones","queue","post","asia"
+   "time","timezone","read","post","zones","grid","queue","scheduledfor"
   ],"sections":[
    [1,1,"Time zones and the UAE week"],
    [5,2,"When to read"],
@@ -462,8 +463,8 @@
    [56,2,"Per-platform times for one piece"],
    [64,2,"Verify"],
    [74,2,"Behaviours that bite"],
-   [100,2,"Choosing"],
-   [114,2,"Failure modes"]
+   [101,2,"Choosing"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "webhooks.md",

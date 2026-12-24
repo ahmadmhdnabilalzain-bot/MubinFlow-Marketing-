@@ -28,7 +28,8 @@ asked, what came back and why a second attempt was or was not made.
 - `estimate`: the plan's estimate for the piece (asked of the host if
   the brief gives none), the ceiling of twice that, and
   `spent_so_far`.
-- `parameters_source`: "host list, <date>" or "pack, 2026-12-14".
+- `parameters_source`: "host list, <date>" or "pack, <the Verified date
+  of model-parameters.md>".
 
 ## Each attempt
 
@@ -68,7 +69,7 @@ asked, what came back and why a second attempt was or was not made.
 - `evidence`: each check, the input and what it showed.
 - `viewer`: the report's question, answer and sureness, or "no
   report".
-- `person_to_confirm`: each item, who confirmed, when.
+- `to_confirm`: each item, the check that confirms it, when.
 - `verdict`: accept, retry or stop, with the editing needed; and
   `fallback` if stop (a route that needs no new paid call).
 
@@ -100,7 +101,7 @@ evidence: frames 1, 3, 5 match the plate; no boundaries; 5.0 s,
   9:16, 1080p, no audio; no subtitles in samples; no jump in the
   difference scores.
 viewer: smooth steam motion: yes, sure (or "no report")
-person_to_confirm: smoothness, if no sure viewer report
+to_confirm: smoothness, if no sure viewer report
 verdict: accept once smoothness is confirmed; editing lays the real
   bag and price over the locked plate.
 ```

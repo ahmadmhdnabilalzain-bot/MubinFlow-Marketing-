@@ -7,15 +7,15 @@
 // number is a measure; none is a verdict on how the film looks. Every
 // call is a port of `d` (./social-genfilm-assemble-ports.mjs): a port
 // that is absent means the step is not run, and the record says so.
+import { FPS } from './social-genfilm-rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 /** `within`: the furthest a cut may move to reach a beat (s). `limitMs`
  * and `need`: the bar of the study, 90 per cent of cuts within 40 ms
  * (packages/edit beat-check). `minShot`: no shot is cut shorter. */
-export const BEAT = { within: 0.25, maxWithin: 0.35, limitMs: 40, need: 0.9,
+export const BEAT = { within: 0.25, maxWithin: 0.7, limitMs: 40, need: 0.9,
   minShot: 1.5 };
-const FPS = 30;
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const frame = (t) => Math.round(t * FPS) / FPS;
 const tried = async (fn) => {
@@ -43,10 +43,11 @@ const nearest = (beats, t, ok) => beats.filter(ok).reduce((b, x) => (b
   === undefined || Math.abs(x - t) < Math.abs(b - t) ? x : b), undefined);
 
 /** Where each cut falls once moved to a beat. `shots`: [{ id, seconds,
- * spoken }] in join order; `beats`: seconds on the film's clock. A cut
- * moves to the nearest beat within BEAT.within (a shorter shot is
- * trimmed, a longer one holds its last frame); a spoken shot is never
- * trimmed, so no word is lost; no shot ends up under BEAT.minShot.
+ * spoken, handle }] in join order; `beats`: seconds on the film's clock. A cut
+ * moves to the nearest earlier beat within BEAT.within (the shot is
+ * trimmed; no frame is ever held to reach a later one); a spoken shot
+ * is never trimmed, so no word is lost; no shot goes under
+ * BEAT.minShot.
  * The last shot ends the film: it is not a cut. */
 export function planCuts({ shots, beats, within = BEAT.within }) {
   let start = 0;
@@ -54,15 +55,16 @@ export function planCuts({ shots, beats, within = BEAT.within }) {
     const asked = r3(start + s.seconds);
     if (i === shots.length - 1) return { id: s.id, seconds: s.seconds,
       from: asked, to: asked, moved: 0, on: 'end', action: 'none' };
-    const ok = (b) => Math.abs(b - asked) <= within
-      && b - start >= BEAT.minShot && !(s.spoken && b < asked);
+    // earlier by trimming (never a spoken word), later into the handle
+    const ok = (b) => b - start >= BEAT.minShot && (b <= asked
+      ? asked - b <= within && !(s.spoken && b < asked)
+      : b - asked <= (s.handle ?? 0));
     const beat = nearest(beats, asked, ok);
     const to = beat === undefined ? asked : frame(beat);
     const moved = r3(to - asked);
     const row = { id: s.id, seconds: r3(to - start), from: asked, to,
       moved, on: beat === undefined ? 'none' : 'beat',
-      action: Math.abs(moved) < 0.001 ? 'none' : moved < 0 ? 'trim'
-        : 'hold' };
+      action: Math.abs(moved) < 0.001 ? 'none' : 'trim' };
     start = to;
     return row;
   });
@@ -94,19 +96,47 @@ export async function bedOf({ film, seconds, id, dir, d }) {
 export async function beatCut({ made, bed, id, dir, d }) {
   const joined = made.filter((m) => !m.absorbed);
   if (!bed?.beats) return undefined;
-  // half a beat: every cut can reach a beat; a slow bed is capped
-  const within = Math.min(BEAT.maxWithin, 30 / (bed.bpm || 120));
+  // one beat back: every cut can reach an earlier beat; a slow bed is capped
+  const within = Math.min(BEAT.maxWithin, 60 / (bed.bpm || 120));
   const rows = planCuts({ shots: joined, beats: bed.beats, within });
   const files = [];
   for (const [i, m] of joined.entries()) {
     const row = rows[i];
-    if (row.action === 'none' || !d.fitShot) { files.push(m.file); continue; }
-    const out = path.join(dir, `${id}-${m.id}-beat.mp4`);
-    const got = await tried(() => d.fitShot(m.file, out, row.seconds));
-    if (got?.verdict) { row.action = 'failed'; row.reason = got.reason;
-      files.push(m.file); } else files.push(out);
+    if (row.action === 'none' && !m.handle) { files.push(m.file); continue; }
+    const got = await fitted({ m, seconds: row.seconds, id, dir, d,
+      name: 'beat' });
+    if (got.reason) { row.action = 'failed'; row.reason = got.reason; }
+    files.push(got.file);
   }
   return { rows, files };
+}
+
+/** `m`'s file cut to `seconds`, or the file as made with the reason. */
+async function fitted({ m, seconds, id, dir, d, name }) {
+  if (!d.fitShot) return { file: m.file };
+  // named after its source, so a dubbed shot stays told apart
+  const out = path.join(dir, path.basename(m.file).replace(/\.mp4$/,
+    `-${name}.mp4`));
+  const got = await tried(() => d.fitShot(m.file, out, seconds));
+  return got?.verdict ? { file: m.file, reason: got.reason } : { file: out };
+}
+
+/** The files to join with no beat to cut on: each handle comes off. A
+ * shot that cannot be trimmed stops the film: it would run long. */
+export async function trimmed({ made, id, dir, d }) {
+  const files = [];
+  for (const m of made.filter((x) => !x.absorbed)) {
+    if (!m.handle) { files.push(m.file); continue; }
+    const got = await fitted({ m, seconds: m.seconds, id, dir, d,
+      name: 'cut' });
+    // a file no longer than planned has nothing to take off; one that is
+    // longer and cannot be trimmed stops the film
+    if (got.reason && await d.seconds(m.file) > m.seconds) {
+      throw new Error(`shot ${m.id} could not be trimmed: ${got.reason}`);
+    }
+    files.push(got.file);
+  }
+  return files;
 }
 
 /** The record of the cuts: each cut's miss of the nearest beat, in

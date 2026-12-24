@@ -77,6 +77,7 @@
    ]
   ],
   "film-write": [
+   ["skills/media-generation/film-method.md"],
    [
     "skills/generation-specialist/frameworks/prompt-method.md",
     "Layer 1: intent",
@@ -122,6 +123,7 @@
   ],
   "film-judge": [
    ["MAKER"],
+   ["skills/media-generation/film-method.md"],
    [
     "skills/media-generation/judging.md",
     "People and movement: the performance signs",
@@ -182,6 +184,9 @@
    ]
   ]
  },
+"notFor": {
+  "skills/media-generation/muse-prompting.md": "happy|wan"
+ },
  "makers": [
   [
    "flux.?3",
@@ -238,7 +243,15 @@
      "What Meta adds for Muse (official)",
      "Which model for which job"
     ],
-    ["docs/benchmarks/makers/video-muse.md", "Reference-to-video"]
+   [
+    "docs/benchmarks/makers/video-muse.md"
+   ],
+   [
+    "docs/benchmarks/makers/video-muse-road.md"
+   ],
+   [
+    "docs/benchmarks/makers/video-muse-owner.md"
+   ]
    ]
   ],
   [

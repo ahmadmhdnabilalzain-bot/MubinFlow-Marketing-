@@ -543,3 +543,9 @@ One line a fault: file, line after mending, said, now, why.
   agent must not claim to be a person.
 - skills/social-media-manager/playbooks/live-and-event-coverage.md: offered a
   freelance crew as ours; now a crew the client hires.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 63: asked for a dub that re-times the mouth; no lip-sync on a
+  finished clip. Now says not to ask.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 14: the film ask still listed a dub field the page itself forbids;
+  removed from the line

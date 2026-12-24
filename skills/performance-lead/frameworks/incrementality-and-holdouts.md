@@ -35,8 +35,8 @@ competitors. Use them to corroborate a design, not to replace one.
 - Owner (an agent or the client's named contact), start date, end date, who
   reads it.
 - Size: a conversion count per cell, not impressions
-  (PPC pack: test sample sums; [ppc-specialist](
-  ../../ppc-specialist/SKILL.md)).
+  (PPC pack: test sample sums; ppc-specialist (
+  `../../ppc-specialist/SKILL.md`)).
 - What decision it changes and the threshold.
 - What it cannot read (brand search, view-through, other channels).
 

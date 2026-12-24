@@ -136,6 +136,13 @@ export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(
   LIMITS.maxShot, Math.max(LIMITS.minShot, asked,
     Math.ceil(voiceSeconds + 0.4)));
 
+/** Seconds ordered beyond the planned cut (whole seconds, the least that
+ * gives 0.5 s), so a cut can move later onto a beat. After a spoken line
+ * the handle is silence filmed in the shot. An extension is ordered as
+ * planned: its file is the source and the new seconds together. */
+export const HANDLE = 1;
+export const handleOf = (s) => s.extends ? 0 : HANDLE;
+
 /** The shots as planned: which are spoken, how each one starts, the
  * model and the call. A silent shot after a shot starts from that
  * shot's last frame (`start: "last-frame"`); the first silent shot
@@ -177,7 +184,8 @@ export function priceOf(plan, { rate = RATES[plan.size], speech = 100,
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
 export function shotPrompt(shot, speakerLook) {
-  const tail = ' Vertical film, no text on screen.';
+  const tail = `${shot.said ? ` ${shot.said}` : ''} Vertical film, no `
+    + 'text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

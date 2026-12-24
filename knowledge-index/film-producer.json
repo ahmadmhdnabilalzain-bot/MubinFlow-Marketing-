@@ -84,7 +84,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"c3c0ac6d9a",
+   "hash":"bef7e5c74a",
    "tags":[
    "price","plans","line","shoot","cost","shot","length","model"
   ],"sections":[
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"b00c2b46dc",
+   "hash":"be76b3270e",
    "tags":[
    "item","script","date","film","fits","list","pass","terms"
   ],"sections":[
@@ -446,7 +446,7 @@
   ]},
   {"file":
    "dcp-delivery.md",
-   "hash":"817cdd2097",
+   "hash":"2fdfbd0689",
    "tags":[
    "cinema","frame","audio","mbit","s10901","container","dcp-o-matic",
    "delivery"
@@ -518,7 +518,7 @@
   ]},
   {"file":
    "playbook-plan-a-hybrid-film.md",
-   "hash":"f9a7e5f5c0",
+   "hash":"a27371abcd",
    "tags":[
    "shots","voice","brief","cinema","film","generated","plan","shoot"
   ],"sections":[
@@ -576,7 +576,7 @@
  {"dir":"library/money-development","files":[
   {"file":
    "budget-lines.md",
-   "hash":"2698284918",
+   "hash":"6c3112efb4",
    "tags":[
    "lines","cost","shoot","rules","quote","sheet","total","crew"
   ],"sections":[
@@ -711,7 +711,7 @@
   ]},
   {"file":
    "recce-and-sun-windows.md",
-   "hash":"ebc8ee4922",
+   "hash":"eb35fe1d5c",
    "tags":[
    "place","rules","recce","shoot","director","scripts","times","window"
   ],"sections":[
@@ -837,7 +837,7 @@
   ]},
   {"file":
    "uae-shoot-windows.md",
-   "hash":"f7f04cbe9e",
+   "hash":"569e176969",
    "tags":[
    "rules","month","hours","brief","shoot","interiors","windows",
    "forecast"
@@ -873,7 +873,7 @@
   ]},
   {"file":
    "compress-the-chain.md",
-   "hash":"007ff2180a",
+   "hash":"a17c9d5b50",
    "tags":[
    "work","permits","date","days","wait","steps","client","shot"
   ],"sections":[
@@ -912,7 +912,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"c0418a0c60",
+   "hash":"f99ce558d6",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
@@ -921,14 +921,14 @@
    [14,2,"Inputs"],
    [24,2,"Dialogue: steps"],
    [73,2,"Action: steps"],
-   [99,2,"Decision points"],
-   [116,2,"Quality gate"],
-   [124,2,"Output"],
-   [129,2,"Failure modes"],
-   [140,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
-   [151,2,"Effort"],
-   [155,2,"Traps"],
-   [163,2,"Choosing"]
+   [100,2,"Decision points"],
+   [117,2,"Quality gate"],
+   [125,2,"Output"],
+   [130,2,"Failure modes"],
+   [141,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
+   [152,2,"Effort"],
+   [156,2,"Traps"],
+   [164,2,"Choosing"]
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
@@ -952,7 +952,7 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"5d06380d6d",
+   "hash":"8cf935acd9",
    "tags":[
    "film","plan","shot","done","master","versions","estimate","first"
   ],"sections":[
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "qc-time-and-technical-rejection.md",
-   "hash":"f824c2959b",
+   "hash":"3d86ec3a54",
    "tags":[
    "files","check","hours","approvals","fixed","loudness","time",
    "version"
@@ -1101,7 +1101,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"b0193b3e0c",
+   "hash":"4984d1566e",
    "tags":[
    "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[

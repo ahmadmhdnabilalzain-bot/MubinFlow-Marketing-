@@ -62,8 +62,8 @@ buyer looks for before trusting a local business. [judgment]
 - Text enlarged to 200 per cent still works [S6].
 - One-hand pass: complete the main task using only the lower two thirds
   of the screen.
-- Throttled phone run from [automated review](
-  ../../../docs/standards/automated-review.md) passes.
+- Throttled phone run from automated review (
+  `../../../docs/standards/automated-review.md`) passes.
 
 ## Choosing
 

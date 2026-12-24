@@ -1,15 +1,15 @@
-evals/quality-reviewer/rubric-stretch.md	153	d4c550efe34b	9daab1e05443	1	Score five stretch review scenarios against a top-studio bar.
+evals/quality-reviewer/rubric-stretch.md	153	d4c550efe34b	00b176e17302	2	Score five stretch review scenarios against a top-studio bar.
 evals/quality-reviewer/rubric-u04.md	10	6d88a499316c	-	0	Score one platform and tool fact answer on dress and greeting.
 evals/quality-reviewer/rubric-u09.md	13	24438abdfda5	-	0	Score four pre-spend reviews of music, captions and print.
 evals/quality-reviewer/rubric-w3.md	21	27a9e7829760	-	0	Score four content-credential validation answers.
 evals/quality-reviewer/rubric-w4.md	13	70af7731eadb	-	0	Score two signing and model-type answers.
-evals/quality-reviewer/rubric.md	199	032c5133e251	-	0	Score seventeen review scenarios from 0 to 3.
+evals/quality-reviewer/rubric.md	199	032c5133e251	7ad9fdb6ea8a	0	Score seventeen review scenarios from 0 to 3.
 evals/quality-reviewer/scenarios-2.md	48	828f1c13bf44	-	0	Pose share, self-fix, shot, sound, bulk and agreement cases.
 evals/quality-reviewer/scenarios-3.md	55	454da003bf21	-	0	Pose late fault, likeness, peak, Arabic line and kappa cases.
 evals/quality-reviewer/scenarios-4.md	64	fa265b20269b	-	0	Pose disclosure, permit, creator and clashing-plan cases.
 evals/quality-reviewer/scenarios-5.md	26	73e72a90436c	-	0	Pose logo blind test and drifted AI judge cases.
 evals/quality-reviewer/scenarios-6.md	86	ce2afff7d781	-	0	Pose critiques of logos, pages, copy and a card.
-evals/quality-reviewer/scenarios-bar.md	72	c2353bd4f224	-	0	Pose brand, access, journey, licence, QR and listen cases.
+evals/quality-reviewer/scenarios-bar.md	72	2b25614ea6b9	-	0	Pose brand, access, journey, licence, QR and listen cases.
 evals/quality-reviewer/scenarios-resit.md	37	979b201bee59	-	0	Pose six re-sit cases on logs, budgets, loudness and captions.
 evals/quality-reviewer/scenarios-senior.md	24	fd099a3be7d9	-	0	Pose three senior-bar review-the-review cases.
 evals/quality-reviewer/scenarios-stretch.md	87	d81b3585aa5e	a4fbe1799b8f	1	Pose five flagship review cases held to a top bar.
@@ -18,7 +18,7 @@ evals/quality-reviewer/scenarios-u09.md	35	8dc80721d866	-	0	Pose music, caption 
 evals/quality-reviewer/scenarios-w3.md	29	1e0dcaeef668	-	0	Pose four content-credential questions.
 evals/quality-reviewer/scenarios-w4.md	12	eca9f79d702f	-	0	Pose two content-credential retrieval questions.
 evals/quality-reviewer/scenarios.md	79	7f17fdf229f6	-	0	Pose plan, picture, shot, voice, design and film reviews.
-evals/retrieval/questions.json	2952	a9f64e624530	-	0	Ask 318 retrieval questions with the sections each should return.
+evals/retrieval/questions.json	2952	4f5f14db8025	-	0	Ask 318 retrieval questions with the sections each should return.
 evals/scrapecreators/d27-questions-2.md	64	29964aed9c95	-	0	Ask eight credit, feed, inbox and sample questions.
 evals/scrapecreators/d27-questions.md	38	271686cd04f7	-	0	Ask five library, trend, region and music questions.
 evals/scrapecreators/d55-questions.md	225	aed58fb1a5d8	-	0	Ask 36 short questions with a trap per pack file.
@@ -31,7 +31,7 @@ evals/seo-specialist/d21-questions-c-2.md	32	8e78ffe6f446	-	0	Ask four log and m
 evals/seo-specialist/d21-questions-d-1.md	238	6cdb233e881a	-	0	Ask 32 migration, monitoring, recovery and store questions.
 evals/seo-specialist/d21-questions-d-2.md	58	1a170948707f	-	0	Ask seven update watch and method questions.
 evals/seo-specialist/d21-questions-e-1.md	233	37b12c3b5c23	-	0	Ask 32 mentions, local, tracking and vendor questions.
-evals/seo-specialist/d21-questions-e-2.md	123	f440410bc8ee	-	0	Ask 16 forecasting, tool and UAE locale questions.
+evals/seo-specialist/d21-questions-e-2.md	123	b9dc80314fce	-	0	Ask 16 forecasting, tool and UAE locale questions.
 evals/seo-specialist/d21-questions.md	251	5f11258b7c10	-	0	Ask 31 indexing, tooling and budget-cut questions.
 evals/seo-specialist/d3-questions-2.md	161	4f8a45a421d2	-	0	Ask 21 choosing questions on pages and AI search.
 evals/seo-specialist/d3-questions-3.md	234	b765cfe53538	-	0	Ask 31 title, linking, indexing and AI search questions.
@@ -49,13 +49,13 @@ evals/seo-specialist/questions-strands.md	126	dd57b273a701	-	0	Ask 13 SEO, answe
 evals/seo-specialist/questions-tools-2.md	165	02ed0c712ef3	-	0	Ask 18 tool limit and tool reading questions.
 evals/seo-specialist/questions-tools.md	150	2a457727bf17	-	0	Ask 18 Search Console and crawler setting questions.
 evals/seo-specialist/rubric-b17.md	21	48ec5066a177	-	0	Score translation, anonymised query and category answers.
-evals/seo-specialist/rubric-bar.md	220	f73473b1dd21	1aba991f2eca	4	Score senior scenarios 23 to 40 from 0 to 3.
-evals/seo-specialist/rubric-cu.md	35	7e9dd9b264d6	-	0	Score four redesign, baseline, asset and link cases.
+evals/seo-specialist/rubric-bar.md	220	f73473b1dd21	33b4897e5627	5	Score senior scenarios 23 to 40 from 0 to 3.
+evals/seo-specialist/rubric-cu.md	35	7e9dd9b264d6	2855e82ee0b8	1	Score four redesign, baseline, asset and link cases.
 evals/seo-specialist/rubric-pairwise.md	25	cbfa44f799b1	-	0	Name the stronger answer of eight pairs, with reasons.
-evals/seo-specialist/rubric-stretch.md	124	1b7b11b5f07e	-	0	Score three world-class migration, local and crawl scenarios.
+evals/seo-specialist/rubric-stretch.md	124	1b7b11b5f07e	b15d4dddb164	1	Score three world-class migration, local and crawl scenarios.
 evals/seo-specialist/rubric-u04.md	15	529222c8044b	-	0	Score two rich result status answers.
 evals/seo-specialist/rubric-u06.md	64	49b3964155b5	-	0	Score five scenario and four fix answers on SEO cases.
-evals/seo-specialist/rubric.md	289	57a5776481f5	-	0	Score scenarios 1 to 22 from 0 to 3.
+evals/seo-specialist/rubric.md	289	57a5776481f5	e1ddada126c6	1	Score scenarios 1 to 22 from 0 to 3.
 evals/seo-specialist/scenarios-b17.md	10	d84ea0d3aced	-	0	Pose translation, anonymised query and category questions.
 evals/seo-specialist/scenarios-bar.md	119	01cd3e9caf74	b684cbe3d6e1	1	Pose senior SEO scenarios 23 to 40.
 evals/seo-specialist/scenarios-cu.md	22	9b0f01fb1297	-	0	Pose redesign, baseline, asset and link recovery cases.
@@ -66,7 +66,7 @@ evals/seo-specialist/scenarios-u06.md	57	59cf164e2d62	-	0	Pose triage, redirect,
 evals/seo-specialist/scenarios.md	195	2ce8e278cc98	-	0	Pose SEO scenarios 1 to 22.
 evals/seo-specialist/senior-website-questions.md	78	75e54fd2a92d	-	0	Ask 14 website-order SEO questions.
 evals/social-briefing/README.md	61	346ecf06717d	-	0	Describe the briefing persona bank, rubric and runner.
-evals/social-briefing/scenarios.json	2657	6c752f8e142b	-	0	Hold 50 fictional client personas for the briefing runner.
+evals/social-briefing/scenarios.json	2657	6c752f8e142b	5b2dc12ebb22	0	Hold 50 fictional client personas for the briefing runner.
 evals/social-listening/d28-questions.md	118	bc19666fa771	-	0	Ask 19 technical listening questions.
 evals/social-listening/questions-voc.md	19	43503b025d14	-	0	Ask three voice-of-customer synthesis questions.
 evals/social-listening/questions.md	296	3b071215c1a1	-	0	Ask 54 pack listening questions.
@@ -94,16 +94,16 @@ evals/social-media-manager/m6-questions-2.md	125	827a41deec95	-	0	Ask 16 inbox, 
 evals/social-media-manager/m6-questions.md	129	cdb047a0a3b1	b7cebe4279e0	1	Ask 16 audience, insight, live and editor questions.
 evals/social-media-manager/qf-questions.md	18	ec64d9b52ab2	-	0	Ask three rival, calendar and staleness questions.
 evals/social-media-manager/questions-bar.md	210	ddd025321030	-	0	Ask 26 senior social media questions.
-evals/social-media-manager/rubric-assessment.md	67	45e0888dca96	-	0	Score four outside assessment scenarios.
-evals/social-media-manager/rubric-bar.md	194	b9688773b818	75148038544c	1	Score 18 senior social scenarios.
-evals/social-media-manager/rubric-cu.md	81	28766395ae7f	d8a0ea71a86c	2	Score 15 course upgrade social cases.
+evals/social-media-manager/rubric-assessment.md	67	45e0888dca96	22a9b25ae6fa	1	Score four outside assessment scenarios.
+evals/social-media-manager/rubric-bar.md	194	b9688773b818	12f9cfb393cc	2	Score 18 senior social scenarios.
+evals/social-media-manager/rubric-cu.md	81	28766395ae7f	8fa9398229ad	3	Score 15 course upgrade social cases.
 evals/social-media-manager/rubric-e1r2.md	14	364280c39b7c	-	0	Score exam one re-sit cases.
-evals/social-media-manager/rubric-judgement.md	135	ca4735577a34	-	0	Score ten which-is-stronger judgement cases.
-evals/social-media-manager/rubric-stretch.md	194	1b29b27d505f	f9549e79ab11	1	Score five world-class social stretch cases.
+evals/social-media-manager/rubric-judgement.md	135	ca4735577a34	5b860e45f0ba	1	Score ten which-is-stronger judgement cases.
+evals/social-media-manager/rubric-stretch.md	194	1b29b27d505f	9b075df91e51	2	Score five world-class social stretch cases.
 evals/social-media-manager/rubric-u07.md	66	a4a12697811d	-	0	Score exam one fixes and record two rounds.
 evals/social-media-manager/rubric-w3.md	20	bba623b58d3d	-	0	Score five Story caption and reel cases.
 evals/social-media-manager/rubric-w4.md	9	7431736b03ca	-	0	Score the reel cover case.
-evals/social-media-manager/rubric.md	244	b16d1c3ca269	7594c0674f6a	1	Score social scenarios 1 to 14 and three UAE ones.
+evals/social-media-manager/rubric.md	244	b16d1c3ca269	99c7cc135dc3	2	Score social scenarios 1 to 14 and three UAE ones.
 evals/social-media-manager/scenarios-assessment.md	64	14980a1a643f	-	0	Pose four outside assessment inputs.
 evals/social-media-manager/scenarios-attention.md	27	e6bcf7ec9a8e	-	0	Pose three generic calendar and hook cases.
 evals/social-media-manager/scenarios-bar.md	118	dc854f6123e7	-	0	Pose 18 senior social tasks.
@@ -122,10 +122,10 @@ evals/sound-designer/questions-b15.md	26	0154896fc78e	-	0	Ask three immersive au
 evals/sound-designer/questions-bar.md	140	bab054d3b6e1	3a8a049d692c	1	Ask 16 repair, voice, licence and DAW questions.
 evals/sound-designer/questions-voice-timing.md	66	72f7f7b9e86e	-	0	Ask eight voice-led re-timing questions.
 evals/sound-designer/rubric-bar.md	116	b1a2b54f770b	fae6cf5d4e99	2	Score nine senior sound scenarios, 20 to 28.
-evals/sound-designer/rubric-stretch.md	154	54971b2afd82	-	0	Score five world-class sound scenarios.
+evals/sound-designer/rubric-stretch.md	154	54971b2afd82	e1a54e594365	1	Score five world-class sound scenarios.
 evals/sound-designer/rubric-u13.md	32	cf7ae179195e	-	0	Score casting, costing and dub chain cases.
 evals/sound-designer/rubric-w3.md	20	84027eed2c18	-	0	Score QC tolerance and object flag cases.
-evals/sound-designer/rubric.md	252	9d4c0673cab3	-	0	Score sound scenarios 1 to 19.
+evals/sound-designer/rubric.md	252	9d4c0673cab3	7bbcba31dab4	1	Score sound scenarios 1 to 19.
 evals/sound-designer/scenarios-bar.md	84	a1d7004770f1	-	0	Pose senior sound scenarios 20 to 28.
 evals/sound-designer/scenarios-e1r2.md	29	e804e7094747	-	0	Pose seven terms, levels and sign-off cases.
 evals/sound-designer/scenarios-stretch.md	125	3491adbaea49	-	0	Pose five world-class sound briefs.
@@ -135,24 +135,24 @@ evals/sound-designer/scenarios.md	153	3016c96db80a	-	0	Pose sound scenarios 1 to
 evals/sound-designer/sound-craft-questions-2.md	204	543dd112c320	a0251ec89c71	2	Ask 24 mastering, rights and hand-over questions.
 evals/sound-designer/sound-craft-questions.md	199	c5acbef8907a	-	0	Ask 24 ADR, premix, repair and mix questions.
 evals/taste/d28-questions.md	119	c45386a4914b	-	0	Ask 20 taste method questions.
-evals/taste/questions.md	255	a78db46fb036	-	0	Ask 37 pair, slop-spotting and standard questions.
-evals/taste/rubric.md	36	487daea0c010	-	0	Score taste pair, spotting and method items.
+evals/taste/questions.md	255	a78db46fb036	c624f9874157	1	Ask 37 pair, slop-spotting and standard questions.
+evals/taste/rubric.md	36	487daea0c010	2ae62ec979d0	1	Score taste pair, spotting and method items.
 evals/trend-analyst/d10-questions-2.md	251	006fa09bbecb	-	0	Ask 82 one-line questions on 27 pack files.
 evals/trend-analyst/d10-questions.md	69	b7433d099680	-	0	Ask 30 trend method and UAE date questions.
 evals/trend-analyst/g11-questions.md	143	9b89c4cedb88	-	0	Ask 16 culture, event and code questions.
 evals/trend-analyst/l9-questions-2.md	203	90b7fd13a2b2	abb512601e68	1	Ask 23 paid, effect, creator and analysis questions.
-evals/trend-analyst/l9-questions.md	227	820828b3081e	-	0	Ask 25 signal, forecast, news and meme questions.
+evals/trend-analyst/l9-questions.md	228	db25aceb024b	-	0	Ask 25 signal, forecast, news and meme questions.
 evals/trend-analyst/qf-questions.md	14	6b1831c62b2c	-	0	Ask two stored top five refresh questions.
 evals/trend-analyst/questions-a14.md	28	e69314b25880	-	0	Ask five Trends and ad library questions.
 evals/trend-analyst/questions-bar.md	83	c09c8cdea1aa	-	0	Ask 15 speed, hold and reading questions.
 evals/trend-analyst/questions.md	110	177ac6352518	-	0	Ask 21 pack trend questions.
 evals/trend-analyst/rubric-bar.md	112	04df05f3497c	a49bf8c5ad1d	2	Score trend scenarios 14 to 23.
 evals/trend-analyst/rubric-cu.md	56	d25d2bbf513c	-	0	Score eight course upgrade trend cases.
-evals/trend-analyst/rubric-cu4.md	54	3ae9bcdb4605	-	0	Score six Meta ad library cases.
-evals/trend-analyst/rubric-stretch.md	191	5aaca3d858d9	-	0	Score five hard trend challenges, S1 to S5.
+evals/trend-analyst/rubric-cu4.md	54	3ae9bcdb4605	c8f11f910646	1	Score six Meta ad library cases.
+evals/trend-analyst/rubric-stretch.md	191	5aaca3d858d9	24ba6f86aa07	1	Score five hard trend challenges, S1 to S5.
 evals/trend-analyst/rubric-u07.md	54	fb79df915003	-	0	Score six exam-fix trend cases on three marks.
 evals/trend-analyst/rubric-w3.md	13	e4c489a64c79	-	0	Score one quiet-query retrieval case.
-evals/trend-analyst/rubric.md	215	c06acf24312b	22a7677a5b0c	6	Score trend scenarios 1 to 19.
+evals/trend-analyst/rubric.md	215	c06acf24312b	7dd530331cbe	7	Score trend scenarios 1 to 19.
 evals/trend-analyst/scenarios-a14.md	18	ef8cccd7032d	-	0	Pose two near-miss trend cases.
 evals/trend-analyst/scenarios-bar.md	71	e259cb322035	-	0	Pose trend scenarios 14 to 23.
 evals/trend-analyst/scenarios-cu.md	46	882f592cd977	-	0	Pose eight trend class and integrity cases.

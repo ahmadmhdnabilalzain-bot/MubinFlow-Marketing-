@@ -1,4 +1,7 @@
 // sdf-solid: a raymarched solid over the order's picture.
+import {
+  ratio,
+} from "../../governor.mjs";
 import { solidRenderer } from "@src/sdf-solids/src/render";
 import { budgetSize } from "@src/sdf-solids/src/budget";
 import type { Adapter } from "../core";
@@ -11,7 +14,7 @@ export const sdfSolid: Adapter = async (host, p, env) => {
   try {
     const b = host.getBoundingClientRect();
     const s = budgetSize(b.width, b.height,
-      Math.min(devicePixelRatio || 1, 2), Math.min(p.maxDpr, 2));
+      ratio(2), Math.min(p.maxDpr, 2));
     cv.width = s.width; cv.height = s.height;
     const gl = cv.getContext("webgl2", { premultipliedAlpha: false,
       preserveDrawingBuffer: true });

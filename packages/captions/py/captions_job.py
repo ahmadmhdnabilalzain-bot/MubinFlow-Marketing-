@@ -1,5 +1,5 @@
 """Captions job. Usage:
-  captions_job.py transcribe --audio F --lang ar|en [--engine E]
+  captions_job.py transcribe --audio F --lang CODE [--engine E]
   captions_job.py vad --audio F
   captions_job.py wer --lang ar|en --ref TEXT --hyp TEXT
 One JSON line on stdout. Exit 2 with {"error": ...} for a bad request.
@@ -38,7 +38,7 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     t = sub.add_parser("transcribe")
     t.add_argument("--audio", required=True)
-    t.add_argument("--lang", choices=["ar", "en"], required=True)
+    t.add_argument("--lang", required=True)
     t.add_argument("--engine", default="auto",
                    choices=["auto", "whisperx", "faster-whisper"])
     t.add_argument("--model", default="small")

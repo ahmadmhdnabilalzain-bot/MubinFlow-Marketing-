@@ -1,9 +1,10 @@
+import { DESK, PHONE } from "../../contract/src/site-widths.mjs";
 export type Locale = "en" | "ar";
 export interface Viewport { name: "desktop" | "phone"; width: number;
   height: number; mobile: boolean }
 export const VIEWPORTS: Viewport[] = [
-  { name: "desktop", width: 1440, height: 900, mobile: false },
-  { name: "phone", width: 390, height: 844, mobile: true },
+  { name: "desktop", width: DESK, height: 900, mobile: false },
+  { name: "phone", width: PHONE, height: 844, mobile: true },
 ];
 export interface JudgeOptions {
   /** Folder holding the built site (index.html at its root). */
@@ -26,7 +27,7 @@ export interface JudgeOptions {
   arPath?: string;
   /** Run the throttled phone profile; default true. */
   throttle?: boolean;
-  /** Run the slop checks and the eight-width sweep; default true. */
+  /** Run the slop checks and the width sweep; default true. */
   slop?: boolean;
 }
 export interface Numbers {
@@ -50,7 +51,7 @@ export interface RunResult { id: string; viewport: Viewport["name"];
 export interface FormCheck { id: string; ok: boolean; note: string;
   shot: string }
 export interface Pack {
-  /** The generic-look checks and the eight-width sweep, per page. */
+  /** The generic-look checks and the width sweep, per page. */
   slop?: import("./slop").SlopReport[];
   widths?: import("./widths").WidthRun[];
   source: string; when: string; runs: RunResult[];
@@ -58,4 +59,4 @@ export interface Pack {
   throttled: RunResult[]; forms: FormCheck[]; sheet: string }
 /** The phone profile from the website standard. */
 export const PHONE_PROFILE = { cpuSlowdown: 4, downKbps: 1600,
-  upKbps: 750, rttMs: 150, width: 390, height: 844 } as const;
+  upKbps: 750, rttMs: 150, width: PHONE, height: 844 } as const;

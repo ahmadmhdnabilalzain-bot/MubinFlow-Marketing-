@@ -25,7 +25,11 @@ the details the client confirmed (location,
 hours, the reply sheet they approved). A general comment ("great
 video") needs no reply. Complaints, refunds, health, legal, prices or
 offers the client did not confirm, anger and abuse are not answered:
-they go to the client and the account manager. WhatsApp stays out.
+they go to the client and the account manager. An urgent matter (levels
+3 and 4) goes to the client's named person at once, by app alert and
+email, repeated every 15 minutes until answered; a person in danger is
+asked, in the public reply, to call the emergency number
+(`org/settled/README.md`). WhatsApp stays out.
 Scopes `comments` and `messaging` must have been granted at connect;
 a posting-only account cannot call these routes (see
 [scopes and access](scopes-and-access.md)).

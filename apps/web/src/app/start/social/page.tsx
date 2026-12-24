@@ -7,7 +7,7 @@ import {
 } from "../../../components/app";
 import { SOCIAL, type Social } from "../../../lib/platforms";
 import {
-  filedForm, orderPaid, ordersOf,
+  filedForm, lastLanguages, orderPaid, ordersOf,
 } from "../../../server/data/social-form-write";
 import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
@@ -118,6 +118,9 @@ export default async function SocialStart({ searchParams }:
   const filed = order ? await filedForm(seat, order) : null;
   const paid = order ? await orderPaid(seat, order) : true;
   const done = q["r"] === "ok" || (filed?.ok && filed.value !== undefined);
+  const last = order ? await lastLanguages(seat, orders, order) : undefined;
+  const ticked = q["l"]
+    ?? (last && (last.length > 1 ? "both" : last[0]));
   const world = await signupWorld();
   const cost = (n: number) => { const f = world.socialPrice(n);
     return f === null ? null : world.showAed(f); };
@@ -234,8 +237,8 @@ export default async function SocialStart({ searchParams }:
             <legend className="app-t-h3">{w("languages")}</legend>
             {LANGUAGES.map(([k, v]) => <label key={k}
               className="flex min-h-11 items-center gap-3">
-              <input type="radio" name="languages" value={k}
-                defaultChecked={(q["l"] || "en") === k} />{v[lang]}
+              <input type="radio" name="languages" value={k} required
+                defaultChecked={ticked === k} />{v[lang]}
             </label>)}
           </fieldset>
           {PACKAGES.some(([k]) => cost(Number(k))) ? <div

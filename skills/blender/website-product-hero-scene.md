@@ -17,10 +17,10 @@ generated model, never basic shapes (5bd). Hero and section pictures are made
 by the picture model from the chosen concept, with no Blender layout first,
 and a grey clay layout is never copied into the picture model. This file is
 the scene builder's half: what to make, how to frame it for a page, what to
-hand over. The render step, passes and drift check are in [Blender scene, then
-render](../generation-specialist/playbooks/blender-scene-then-render.md); the
-picture rules are in [website
-pictures](../generation-specialist/playbooks/website-pictures-from-concept.md);
+hand over. The render step, passes and drift check are in Blender scene, then
+render (`../generation-specialist/playbooks/blender-scene-then-render.md`); the
+picture rules are in website pictures:
+`../generation-specialist/playbooks/website-pictures-from-concept.md`;
 the flow is in [website order](../industry-playbooks/website-order.md).
 
 ## Inputs

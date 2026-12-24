@@ -943,7 +943,7 @@
   ]},
   {"file":
    "packaging-and-finishing.md",
-   "hash":"f5abe73725",
+   "hash":"7fba8c7402",
    "tags":[
    "finishing","label","panel","printed","judgment","foil","colour",
    "pack"
@@ -1035,7 +1035,7 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"9cb91e2fa0",
+   "hash":"ccefa6bbac",
    "tags":[
    "screens","product","frame","labels","shows","design","live","real"
   ],"sections":[
@@ -1512,7 +1512,7 @@
   ]},
   {"file":
    "email-design.md",
-   "hash":"aece08bc79",
+   "hash":"c5c9c84ad4",
    "tags":[
    "images","text","client","limits","email","layout","link","html"
   ],"sections":[
@@ -1526,7 +1526,7 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"42e7b94c0d",
+   "hash":"c0eae58524",
    "tags":[
    "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
@@ -1575,7 +1575,7 @@
   ]},
   {"file":
    "iconography.md",
-   "hash":"3c4ffa1b35",
+   "hash":"d68adf20eb",
    "tags":[
    "icon","sizes","checks","drawing","small","favicons","meaning",
    "layered"
@@ -1604,7 +1604,7 @@
   ]},
   {"file":
    "image-craft.md",
-   "hash":"d46dcbc6b9",
+   "hash":"b3cfd8d5cd",
    "tags":[
    "mockup","icon","done","photograph","retouch","files","sizes",
    "illustration"
@@ -1795,7 +1795,7 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"8199926cd0",
+   "hash":"4cc6f9ff15",
    "tags":[
    "stickers","brand","animated","community","pack","size","chat",
    "coloured"
@@ -1950,9 +1950,9 @@
   ]},
   {"file":
    "print-and-site-to-handoff.md",
-   "hash":"7959141e02",
+   "hash":"b109c2d7cf",
    "tags":[
-   "colour","print","sign","vendor","brief","proof","seasonal","checks"
+   "colour","print","sign","vendor","brief","proof","read","seasonal"
   ],"sections":[
    [1,1,"Environmental and print work, brief to hand-in"],
    [11,2,"Steps"],
@@ -2021,9 +2021,9 @@
   ]},
   {"file":
    "wayfinding.md",
-   "hash":"ae92cdf2c9",
+   "hash":"c71d620b8a",
    "tags":[
-   "sign","sizes","judgment","site","symbols","arabic","read","authority"
+   "sign","sizes","judgment","read","site","symbols","arabic","authority"
   ],"sections":[
    [1,1,"Wayfinding systems"],
    [15,2,"The method"],
@@ -2175,7 +2175,7 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"b1d409a7a4",
+   "hash":"365a7a7de8",
    "tags":[
    "permit","sign","vendor","print","proofs","time","lead","client"
   ],"sections":[
@@ -2225,7 +2225,7 @@
   ]},
   {"file":
    "art-direction-and-junior-review.md",
-   "hash":"e55a83c933",
+   "hash":"e5121dd740",
    "tags":[
    "work","review","direction","arabic","brief","layers","note",
    "director"
@@ -2438,7 +2438,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"01550a7305",
+   "hash":"b127a7ba39",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2561,7 +2561,7 @@
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"4fef1d379a",
+   "hash":"38549454a6",
    "tags":[
    "drafts","done","files","named","final","signed","claims","name"
   ],"sections":[

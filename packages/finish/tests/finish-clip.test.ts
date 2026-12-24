@@ -90,7 +90,9 @@ describe("the temporal denoise", () => {
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.before.noise).toBeGreaterThan(r.after.noise);
-    expect(r.proof.noiseRatio).toBeLessThan(0.75);
+    // one figure with the edit bench: the grain falls by 30 per cent
+    expect(r.proof.bounds.noiseRatio).toBe(0.7);
+    expect(r.proof.noiseRatio).toBeLessThan(0.7);
     expect(r.proof.edgeKept).toBeGreaterThan(0.85);
     expect(r.proof.proved).toBe(true);
   });

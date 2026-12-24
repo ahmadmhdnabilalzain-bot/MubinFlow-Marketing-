@@ -358,3 +358,90 @@ One line a fault: file, line after mending, said, now, why.
 - evals/motion-design/questions.md line 134: said: "(rebuild or recapture)";
   now: "(recapture)"; why: README: app screens are the client's capture, never
   rebuilt (5bd).
+- `evals/operations-manager/rubric.md`:
+  scenario 9 level 2 accepted the vendor's copywriters on the order; now it
+  declines them
+- evals/motion-design/rubric-hs.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/motion-design/rubric.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/operations-manager/rubric-bar.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/operations-manager/rubric-stretch.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/operations-manager/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric-bar.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric-cu.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric-pp1.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric-resit.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric-stretch.md
+  line 7. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/performance-lead/rubric.md
+  line 8. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-bar.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-cu.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-cu2.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-cu8.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-pp1.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-stretch.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric-sw.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/ppc-specialist/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/project-manager/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/project-manager/rubric.md
+  line 7. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).

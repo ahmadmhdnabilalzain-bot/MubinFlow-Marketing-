@@ -54,14 +54,15 @@ test('beat and captions are asked as true; beat needs a score, captions '
     /captions is true/);
 });
 
-test('a cut moves to the nearest beat: shorter trims, longer holds; '
+test('a cut moves to a beat only by trimming, never by holding a frame; '
   + 'the last shot is no cut', () => {
   const r = planCuts({ shots: [{ id: 'a', seconds: 4 },
     { id: 'b', seconds: 4 }, { id: 'c', seconds: 3 }], beats: BEATS,
   within: 0.3125 });
   assert.equal(r[0].on, 'beat');
   assert.ok(Math.abs(r[0].to - 3.75) < 0.02 && r[0].action === 'trim');
-  assert.ok(r[0].seconds < 4 && r[1].seconds > 3.5);
+  assert.ok(r[0].seconds < 4 && r[1].seconds <= 4 + 1e-9);
+  assert.ok(r.every((x) => x.action !== 'hold' && x.moved <= 0));
   assert.equal(r[2].on, 'end');
   assert.equal(r[2].action, 'none');
 });
@@ -70,7 +71,8 @@ test('a spoken shot is never trimmed and no shot is cut under the '
   + 'least', () => {
   const r = planCuts({ shots: [{ id: 'a', seconds: 4, spoken: true },
     { id: 'b', seconds: 4 }], beats: [3.75, 4.375], within: 0.5 });
-  assert.ok(Math.abs(r[0].to - 4.375) < 0.02, `${r[0].to}`);
+  assert.equal(r[0].to, 4);
+  assert.equal(r[0].action, 'none');
   const short = planCuts({ shots: [{ id: 'a', seconds: 1.6 },
     { id: 'b', seconds: 2 }], beats: [1.0, 3.6], within: 0.7 });
   assert.ok(short[0].seconds >= BEAT.minShot);
@@ -103,7 +105,9 @@ test('without beat the bed is made after the join, as before', async () => {
     dir: tmp(), d: doors(log) });
   const n = log.map((l) => l.name);
   assert.ok(n.indexOf('music') > n.indexOf('join'));
-  assert.ok(!n.includes('beats') && !n.includes('fitShot'));
+  // no beat is read; each shot is still trimmed of its handle
+  assert.ok(!n.includes('beats'));
+  assert.equal(n.filter((k) => k === 'fitShot').length, 3);
 });
 
 test('a bed with no clear beat is still laid; the cuts are left and '
@@ -115,7 +119,9 @@ test('a bed with no clear beat is still laid; the cuts are left and '
   assert.equal(x.finish.score.verdict, 'laid');
   assert.equal(x.finish.beat.verdict, 'not run');
   assert.match(x.finish.beat.reason, /no clear beat/);
-  assert.ok(!log.some((l) => l.name === 'fitShot'));
+  // only the handles come off: no shot is moved to a beat
+  const join = log.find((l) => l.name === 'join').files;
+  assert.ok(join.every((f) => /-cut\.mp4$/.test(f)));
 });
 
 test('captions are burned after the loudness, from the spoken shot, at '
@@ -182,7 +188,10 @@ test('real tools: cuts of a real film sit on the beats of a real bed',
     assert.equal(got.error, undefined);
     assert.ok(b.cuts.length >= 3);
     assert.ok(b.cuts.some((c) => c.action !== 'none'), 'nothing moved');
-    assert.ok(b.share >= BEAT.need, `share ${b.share}`);
+    // the cut after the spoken shot may only move later, into the
+    // handle filmed in silence: no word is lost, no frame is held
+    assert.ok(b.cuts[0].moved >= 0, `moved ${b.cuts[0].moved}`);
+    assert.ok(b.share >= BEAT.need && b.pass, `share ${b.share}`);
     assert.ok(b.foundInFilm >= 2, 'the cuts are found in the film');
     assert.equal(got.probe.width, 1080);
     assert.ok(Math.abs(got.lengthMs / 1000 - got.expectS) < 0.2);
@@ -207,4 +216,31 @@ test('the shortest dubbed shot is the model\'s own least, and a '
   + 'shorter film is refused before the dub is bought', () => {
   assert.equal(got.relipMin, DUB_MIN);
   assert.match(got.shortRefused, /under the 4 seconds/);
+});
+
+// A cut must land on the beat: every shot is ordered with a handle, so
+// the edit has frames to cut later as well as earlier.
+test('a cut may move later, but only into the handle', () => {
+  const two = (handle, spoken) => planCuts({ shots: [{ id: 'a',
+    seconds: 4, handle, spoken }, { id: 'b', seconds: 4 }],
+  beats: [4.375], within: 0.5 })[0];
+  assert.equal(two(1).on, 'beat');
+  assert.ok(two(1).moved > 0 && two(1).action === 'trim');
+  assert.equal(two(1, true).on, 'beat');
+  assert.equal(two(0).on, 'none');
+});
+
+test('every shot is ordered a second long and trimmed back, with or '
+  + 'without a beat', async () => {
+  for (const beat of [true, undefined]) {
+    const log = []; const dir = tmp();
+    const x = await makeGenFilm({ w: { film: { ...SILENT, beat } },
+      plate: Buffer.from('p'), id: 'p1', dir, d: doors(log) });
+    assert.equal(x.error, undefined);
+    assert.deepEqual(log.filter((l) => l.name === 'shot')
+      .map((l) => l.arg.seconds), [4, 4, 4]);
+    assert.deepEqual(x.shots.map((s) => [s.seconds, s.ordered]),
+      [[3, 4], [3, 4], [3, 4]]);
+    assert.equal(log.filter((l) => l.name === 'fitShot').length, 3);
+  }
 });

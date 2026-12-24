@@ -60,7 +60,7 @@ CRM or booking records.
       frequency).
    4. Verdict against the budget: fits, or the share the budget can
       reach instead.
-   Run it: `node scripts/test-math.mjs reach '<json>'`. Done when the
+   Apply by reading: `scripts/test-math.mjs reach '<json>'`. Done when the
    cost per person, the cost to reach the share and the verdict are
    written. Worked case:
    [Badiya Tours](../examples/odds-and-reach-badiya-tours.md). Used

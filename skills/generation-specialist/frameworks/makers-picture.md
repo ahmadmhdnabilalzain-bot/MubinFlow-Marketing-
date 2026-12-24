@@ -18,7 +18,8 @@ memory.
   decoded alpha channel, not the preview [S3].
 - Vector artwork: layered SVG with live text; treat it as a draft for a
   designer, never as a final logo [S3].
-- Very large or upscaled output: up to 8K, direct upscale. Allow 300
+- Very large or upscaled stills for print: up to 8K, direct upscale (no
+  film goes past 1080p, 5ay). Allow 300
   seconds or more at 4K and 8K on high thinking [S3].
 - A new photoreal person, a series, a place or a product still: generate
   from references and a plain English prompt

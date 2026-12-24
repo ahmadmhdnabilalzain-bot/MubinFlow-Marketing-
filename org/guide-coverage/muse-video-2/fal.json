@@ -1,0 +1,130 @@
+{
+ "pages": [
+  {
+   "url": "fal:meta/muse-video-2/text-to-video/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "aa237c3838522832341c60f4cb3a8f3fe8743701a0da2f750588b2c41cc25beb",
+   "advice": [
+    {
+     "say": "prompt, duration, resolution, ratio",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key and error steps",
+     "leftOut": [
+      "queue, key and upload steps are the adapter’s job, not",
+      "prompt advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:meta/muse-video-2/image-to-video/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "970a7c9c156f816fb4373ee3e3bc41ea6998cc6fd5ec76ca7660928221c4853f",
+   "advice": [
+    {
+     "say": "prompt, duration, resolution, ratio",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "first frame field",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key and error steps",
+     "leftOut": [
+      "queue, key and upload steps are the adapter’s job, not",
+      "prompt advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:meta/muse-video-2/reference-to-video/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "47ed380f85961bb06aee7ff70a4716535cd3fd1072e0cc56f934b282ce7eb92e",
+   "advice": [
+    {
+     "say": "prompt, duration, resolution, ratio",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "reference tags and limits",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key and error steps",
+     "leftOut": [
+      "queue, key and upload steps are the adapter’s job, not",
+      "prompt advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:meta/muse-video-2/video-to-video/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "80a9967078bc3c38587b6034205031d24ea920d0123d19aa7792b4d7864b1fb6",
+   "advice": [
+    {
+     "say": "prompt, duration, resolution, ratio",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "source clips and whole-clip changes",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key and error steps",
+     "leftOut": [
+      "queue, key and upload steps are the adapter’s job, not",
+      "prompt advice"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "fal:meta/muse-video-2/continue-video/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "cc162f09f8fc3099ca20a4a72ca7e2f0d034ed194fa52c9e2ff9c924b90b5de4",
+   "advice": [
+    {
+     "say": "prompt, duration, resolution, ratio",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "continue field and billing",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "price",
+     "in": "video-muse-road.md#Fields on fal"
+    },
+    {
+     "say": "queue, key and error steps",
+     "leftOut": [
+      "queue, key and upload steps are the adapter’s job, not",
+      "prompt advice"
+     ]
+    }
+   ]
+  }
+ ]
+}

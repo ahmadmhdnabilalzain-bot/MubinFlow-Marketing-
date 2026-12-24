@@ -53,7 +53,7 @@ of any change and compare like with like.
    percentile 45 days and a 30-day window, about 10 per cent of sales
    to the right of the window are never credited.
 Worked: a dental clinic, 60 sales: median 6 days, 80th 19 days, 95th 41
-days. A 30-day window credits about 90 per cent; the 7-day default
+days. A 30-day window credits about 90 per cent; a 7-day window
 credits about half and starves the optimiser of sale signals, so the
 campaign is judged on leads, with sales imported on the 30-day setting.
 

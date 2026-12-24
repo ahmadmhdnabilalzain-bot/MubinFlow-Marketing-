@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5. Senior tells are specifics only an expert includes.
+at least 2.7. Senior tells are specifics only an expert includes.
 
 Client sends (4uf): we plan and send none, so no mark is for planning a
 client's campaign; marks are for the advice and the refusals.

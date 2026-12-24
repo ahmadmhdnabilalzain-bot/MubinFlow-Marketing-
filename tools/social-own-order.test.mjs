@@ -11,7 +11,7 @@ import { memoryRecords } from '../packages/worker-service/src/records.ts';
 test('4yu: the order opens through the flow with its named pieces',
   async () => {
     const records = memoryRecords(), key = `${OWN.client}/${OWN.order}`;
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const f = await records.get('social-facts', key);
     assert.equal(f.oneByOne, true);
     assert.equal(f.ownOrder, true);

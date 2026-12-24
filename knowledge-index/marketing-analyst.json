@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f3944cf8ee",
+   "hash":"4c23212ff6",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
@@ -540,7 +540,7 @@
   ]},
   {"file":
    "quality-tile-rihla.md",
-   "hash":"f689f7b73c",
+   "hash":"e32c621896",
    "tags":[
    "script","green","bookings","expected","trigger","amber","bands",
    "pulled"
@@ -901,7 +901,7 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"ddbd22c3e4",
+   "hash":"2e8ee4dd15",
    "tags":[
    "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
@@ -1030,7 +1030,7 @@
   ]},
   {"file":
    "report-completeness.md",
-   "hash":"39144a829b",
+   "hash":"8c08810b27",
    "tags":[
    "report","plan","against","test","figure","table","brief's","line"
   ],"sections":[
@@ -1722,7 +1722,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "anomaly-alerts.md",
-   "hash":"ff21b46cd1",
+   "hash":"83a0f7e321",
    "tags":[
    "alerts","rule","fault","false","platform","hours","daily","limits"
   ],"sections":[
@@ -1897,7 +1897,7 @@
   ]},
   {"file":
    "measurement-method.md",
-   "hash":"787448b35c",
+   "hash":"c913bcc0a8",
    "tags":[
    "lift","test","model","budget","done","attribution","conversions",
    "decision"

@@ -14,7 +14,7 @@ Writing advice: [video-happy-wan.md](video-happy-wan.md).
 
 - Official: `prompt` (needed, 1 to 25,000 characters; English or
   Chinese per the maker; extra text is cut there).
-- Official: `resolution` 480p, 720p, 1080p; default 1080p.
+- Official: `resolution` default 1080p; we send 720p or 1080p (5ay).
 - Official: `aspect_ratio` adaptive (default), 21:9, 16:9, 4:3, 1:1,
   3:4, 9:16. Not a field of edit or extend; they follow the source.
 - Official: `duration` 2 to 45 whole seconds; fal's default 5; null lets
@@ -58,8 +58,8 @@ Writing advice: [video-happy-wan.md](video-happy-wan.md).
 
 ## Before sending
 
-- Reported: cap our own request at 6,000 characters and warn past 450
-  words; the maker allows far more, so raise the cap only on evidence.
+- Reported: our own advice is about 6,000 characters and 450 words; the
+  code refuses only past the maker's 25,000 characters.
 - Reported: a first frame cannot join references: pick one road.
 - Reported: use it for a start or end frame, 1080p, or over 30 s; no
   model is fixed to a kind of shot.

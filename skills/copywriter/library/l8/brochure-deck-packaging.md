@@ -27,7 +27,8 @@ a service we sell; use that part for advice.
    leave-behind holds the full sentences and the conditions.
 6. End with one step, who does it and by when.
 7. Arabic: write as its own piece; plan the layout to read right to
-   left, with Arabic at about 20 to 30 per cent more width [judgment];
+   left, leaving room for Arabic to run wider and checking the set
+   string [judgment];
    confirm with the designer.
 
 ## Proposal: steps

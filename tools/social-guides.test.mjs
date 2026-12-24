@@ -7,7 +7,7 @@ import { guidesFor } from './lib/social-guides.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { loopWriter } from './lib/social-loop.mjs';
 
-const brief = { business: 'Studio', goals: 'Brand awareness',
+const brief = { languages: ['en'], business: 'Studio', goals: 'Brand awareness',
   mustNotSay: ['Any price'] };
 const forms = (x) => guidesFor([x], brief);
 
@@ -25,12 +25,13 @@ test('awareness: one idea with the name, no hard sell or demo', () => {
   assert.match(g, /one idea/);
   assert.match(g, /no demo booking/);
   assert.match(g, /one campaign/);
-  assert.doesNotMatch(guidesFor([], { goals: 'weekday visits' }),
+  assert.doesNotMatch(guidesFor([], { languages: ['en'],
+      goals: 'weekday visits' }),
     /one idea/);
 });
 test('what the signed brief forbids is named as forbidden', () => {
   assert.match(forms('a post (kind post)'), /mustNotSay/);
-  assert.equal(guidesFor(undefined, { goals: 'sales' }), '');
+  assert.equal(guidesFor(undefined, { languages: ['en'], goals: 'sales' }), '');
 });
 test('planted: the loop writer sends the guides in its task', async () => {
   let task;
@@ -49,7 +50,8 @@ test('a static and a motion reel each carry their own guide', () => {
   assert.doesNotMatch(forms('a post (kind post)'), /For the motion piece/);
 });
 test('claim rules, the offer and the brand colours are pointed at', () => {
-  const g = guidesFor([], { claimRules: ['No prices'], offer: 'x',
+  const g = guidesFor([], { languages: ['en'],
+      claimRules: ['No prices'], offer: 'x',
     brandColours: { ground: '#10151C' } });
   for (const k of ['claimRules', 'offer', 'brandColours']) {
     assert.match(g, new RegExp('`' + k + '`'));
@@ -69,8 +71,8 @@ test('each form shows the craft in other trades, none to copy, and no '
 });
 
 test('with filed facts the writer must give the idea and its reason', () => {
-  const g = guidesFor([], { facts: { audience: [] } });
+  const g = guidesFor([], { languages: ['en'], facts: { audience: [] } });
   assert.match(g, /"idea", "because"/);
   assert.match(g, /when it holds none, claim none/);
-  assert.doesNotMatch(guidesFor([], {}), /"because"/);
+  assert.doesNotMatch(guidesFor([], { languages: ['en'] }), /"because"/);
 });

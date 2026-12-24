@@ -30,5 +30,6 @@ test('a shot is priced at the size asked', () => {
   assert.equal(priceOf(planShots(film())), 400_000);
   assert.equal(priceOf(planShots(film('1080p'))), 800_000);
   const retry = { ...film('1080p'), retry: true };
-  assert.equal(estimate(retry).micros, 1_600_000);
+  // the estimate counts each shot's one-second handle, twice on retry
+  assert.equal(estimate(retry).micros, 2_000_000);
 });

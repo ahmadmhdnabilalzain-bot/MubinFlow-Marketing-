@@ -7,7 +7,8 @@ wide at most (5ay), and in BT.709
 SDR (masters-and-spec); never at cinema levels.
 
 **Advice only: not a service we sell.** Our films are 1920 wide at most
-(5ay); a 2K or 4K cinema container is a mastering house's work.
+(5ay); a 2K cinema container is a mastering house's work. A screen
+owner's 4K file is their fact: we do not supply it.
 
 ## What a cinema master is
 
@@ -60,7 +61,8 @@ SDR (masters-and-spec); never at cinema levels.
 - A pre-show spec sheet that gives "DCP, P3, 2.6" and no tolerance
   table is a format, not a limit. Ask the chain for its tolerance
   table, its container and its test slot. We deliver 1920 wide at
-  most (5ay): say so when the sheet asks for 2K or 4K.
+  most (5ay): say so when the sheet asks for 2K or 4K; a 4K file is
+  marked "we do not supply it".
   Until they come, the numbers in this file are the working target
   [judgment].
 - The system cannot see a cinema screen. The chain's test slot, and

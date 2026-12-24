@@ -71,11 +71,11 @@ Operations never re-prices; it reports the gap with the method.
 
 ## Definitions the page prints
 
-- **Fees**: invoiced fees (no VAT is charged) and excluding media paid
+- **Fees**: invoiced fees (no VAT is charged), excluding media paid
   through to platforms; show pass-through on its own line.
 - **Delivery cost**: loaded staff hours (salary, gratuity accrual,
   visa and insurance, divided by paid hours) at the hours logged to
-  the client, plus freelancers, plus allocated tools and model spend.
+  the client, plus allocated tools and model spend.
 - **Delivery margin** = (fees - delivery cost) / fees. Gross margin per
   client uses the same formula [S81].
 - **Net margin** = (fees - delivery cost - allocated overhead) / fees
@@ -95,7 +95,7 @@ Operations never re-prices; it reports the gap with the method.
 
 ## Method, step by step
 
-1. **Close the month's inputs.** Fees, hours, model spend, freelancer
+1. **Close the month's inputs.** Fees, hours, model spend, supplier
    invoices, tool bills, overhead. Done when each has a date and an
    owner, and each gap is listed.
 2. **Compute per client.** Fees, delivery cost, delivery margin,
@@ -133,8 +133,7 @@ Rebuild monthly; never edit last month's forecast, so the error shows.
   agency's own win rate by stage from the pipeline log, never a hoped
   rate. Show three lines: signed, signed plus likely, and signed with
   the largest client lost [judgment].
-- **Cost**: payroll as supplied; freelancers committed in the
-  `freelancer-roster`; tool renewals in the next 90 days (see
+- **Cost**: payroll as supplied; tool renewals in the next 90 days (see
   [tool governance](../playbooks/tool-governance.md)); model spend at
   its three-month trend; VAT and tax payments from the
   [calendar](corporate-admin-calendar.md).
@@ -161,7 +160,7 @@ and the fees are not prices we sell.
 
 - Package AED 30,000 for 120 hours sold. Standard rate AED 250.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
-  AED 214, no freelancer.
+  AED 214, no supplier bill.
 - Delivery cost = 148 x 130 + 420 + 214 = AED 19,874.
 - Delivery margin = (30,000 - 19,874) / 30,000 = 33.8 per cent.
   Had the work stayed at 120 hours: (30,000 - 16,234) / 30,000 =
@@ -186,11 +185,11 @@ bridge is a reconciliation for the Managing Director, never the margin.
 |---|---|---|
 | Delivery margin as measured | 74,900 | 38.2 |
 | Add back an overrun (62 h x 130) | 8,060 | +4.1 |
-| Treat a freelancer as pass-through | 7,000 | +3.6 |
+| Treat a supplier bill as pass-through | 7,000 | +3.6 |
 | Requested view (not a margin) | 89,960 | 45.9 |
 
 Refuse both adjustments: the overrun was work the agency paid for and
-the freelancer was not in the fee, so neither is a pass-through. A
+the supplier bill was not in the fee, so neither is a pass-through. A
 pass-through is a cost the client was invoiced at cost; if not
 invoiced, it is delivery cost.
 
@@ -232,7 +231,7 @@ clause; see [service levels](../playbooks/client-service-levels.md).
 ## Worked month: four clients, forecast and error
 
 Standard rate 250, loaded rate 130, overhead 48,000. Delivery margin =
-(fees - logged x 130 - tools - freelancer) / fees.
+(fees - logged x 130 - tools - supplier bills) / fees.
 
 | Client | Fees | Sold | Logged | Margin % | Scope real. % |
 |---|---|---|---|---|---|
@@ -247,7 +246,7 @@ cent, net 13.7 per cent after 48,000. Realisation 93.3 per cent: price
 leak: ratio 1.30, 62 hours, AED 8,060, 15.5 points of its margin;
 cause is rounds or scope first; ask for last month's log before
 calling it one-off. A is under the test line even at hours sold (36.0 per
-cent): the freelancer and tools were not in the fee, so a cost-sheet
+cent): the supplier bills and tools were not in the fee, so a cost-sheet
 question to the Costing Analyst before its 30 April end (notice given
 by 31 March). C and D under-run: check logging first.
 

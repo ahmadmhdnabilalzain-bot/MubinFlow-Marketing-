@@ -14,7 +14,7 @@ what the agency uses, or a yearly review.
 1. Write the need as a sentence and the volume (people, clients,
    documents a month).
 2. Pick one or two candidates from the table. Read each licence file
-   and run `scripts/tool-fit.mjs`
+   and apply by reading `scripts/tool-fit.mjs`
    ([licence and hosting](licence-and-hosting.md)).
 3. Ask the owning role for the technical reading: task tools and time
    (project manager), backup, status and workflow (operations manager).

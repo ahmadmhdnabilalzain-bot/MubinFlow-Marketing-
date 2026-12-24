@@ -10,7 +10,7 @@ import { gatedCommand } from './usage.mjs';
 import './open-hold-for-tests.mjs';
 
 const SUITE = { live: ['Marketing', 'Insurance Brokers'],
-  coming: ['Projects Management', 'Legal', 'F&B', 'Event Management',
+  coming: ['Projects', 'Legal', 'F&B', 'Event Management',
     'Facilities Management', 'Factories'],
   how: 'Both live products by name, then the six coming ones in a row.' };
 

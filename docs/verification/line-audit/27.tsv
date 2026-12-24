@@ -1,15 +1,15 @@
-skills/film-producer/playbooks/plan-a-hero-film.md	154	8ae5661ade40	b799b864be84	1	Plan a flagship film: spine, look, shots, versions, launch date.
+skills/film-producer/playbooks/plan-a-hero-film.md	154	8ae5661ade40	104e09ad1ee2	1	Plan a flagship film: spine, look, shots, versions, launch date.
 skills/film-producer/playbooks/plan-a-multi-shot-action-film.md	105	e24072eace96	-	0	Lay out nine-shot action films so the editor can cut.
 skills/film-producer/playbooks/plan-the-deliverables.md	134	c89bd42d6483	-	0	List every file, length, language and shape before paid calls.
 skills/film-producer/playbooks/previs-and-storyboard.md	172	2dd64bfaa655	-	0	Prove costly sequences with free boards, animatic or blockout first.
-skills/film-producer/playbooks/qc-time-and-technical-rejection.md	200	bffd5da0e24d	2bcc952f6959	2	Time the QC window and recover from a technical rejection.
+skills/film-producer/playbooks/qc-time-and-technical-rejection.md	200	bffd5da0e24d	a185acad13f9	2	Time the QC window and recover from a technical rejection.
 skills/film-producer/playbooks/review-gates.md	111	26cb7aec2fce	20a41a6b8880	2	Place client gates before spend and review generated attempts.
 skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md	130	eb402672b723	74b2daf2d7d6	2	Count steps, not files, against the estimate for big briefs.
 skills/film-producer/playbooks/storage-and-disclosure.md	148	d5e5f944b2e2	-	0	Size storage, checksum copies, plan paid and AI disclosure rows.
-skills/film-producer/playbooks/write-the-production-plan.md	169	04981422541c	-	1	Write and self-check the plan before any paid call.
+skills/film-producer/playbooks/write-the-production-plan.md	169	04981422541c	6a73670ed9e6	1	Write and self-check the plan before any paid call.
 skills/film-producer/sources.md	583	dcf0694b256f	c6d9c548a471	0	Holds the dated sources behind the producer's figures.
 skills/film-producer/templates/production-plan.md	140	0b11b3cccc16	dbff45da5c91	1	Gives the production plan its fixed fields and tables.
-skills/film-producer/tools.md	172	28dae05ced50	c2d9b825d600	2	Say what each tool can do for a shot row.
+skills/film-producer/tools.md	172	28dae05ced50	7fe696cd4ba8	2	Say what each tool can do for a shot row.
 skills/film-producer/uae.md	139	463cff9cd418	-	0	Apply UAE scope, permits, calendar, language and light to plans.
 skills/gemini/SKILL.md	95	af311e3362ad	-	0	Sets what Gemini is for: describing finished films only.
 skills/gemini/boundaries.md	25	3211261e316d	-	0	Lists what never goes to Gemini and where it goes.
@@ -50,7 +50,7 @@ skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTu
 skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
 skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
 skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors
-skills/graphic-designer/SKILL.md	250	d883ebc91100	07ce6b64df5a	2	route a design task to the right playbook or framework
+skills/graphic-designer/SKILL.md	250	167602615c3d	264c979b7af2	3	route a design task to the right playbook or framework
 skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
@@ -89,12 +89,12 @@ skills/graphic-designer/frameworks/licensing.md	111	1d2687866677	f111c71817b7	2	
 skills/graphic-designer/frameworks/make-then-filter.md	181	330f0e7f300a	-	0	explore routes in words then filter built candidates
 skills/graphic-designer/frameworks/micro-interaction.md	143	ff476010a258	dfc18df26ac5	2	specify purposeful interface motion with timings
 skills/graphic-designer/frameworks/naming.md	104	fb0c79faa7bc	-	0	name exports so they join to ad reports
-skills/graphic-designer/frameworks/packaging-and-finishing.md	228	74143df968b7	014e604365d2	1	prepare dielines, finishes and barcodes for packs
+skills/graphic-designer/frameworks/packaging-and-finishing.md	228	74143df968b7	f13532ed2eb1	1	prepare dielines, finishes and barcodes for packs
 skills/graphic-designer/frameworks/photo-release.md	69	7beb9370a68b	-	0	hold any picture of a person without release
 skills/graphic-designer/frameworks/photo.md	76	87a5ed929351	98dfe525ab5a	1	accept, crop and retouch photographs honestly
 skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	5d1206a2b574	1	check uncoated ink limit and print review list
 skills/graphic-designer/frameworks/print.md	300	5b16c79b1cf0	-	0	set bleed, profiles and resolution for print jobs
-skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	-	0	show only real, approved product screens in designs
+skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	babb36164b12	0	show only real, approved product screens in designs
 skills/graphic-designer/frameworks/register.md	94	811e6b5f55c6	-	0	pick polished or creator style per buyer
 skills/graphic-designer/frameworks/responsive-layout.md	151	737f45072026	-	0	hand over fluid or adaptive bands with behaviour tables
 skills/graphic-designer/frameworks/screens-at-distance.md	156	11065de21851	-	0	size slides and signage by distance and dwell
@@ -123,13 +123,13 @@ skills/graphic-designer/library/d78/index.md	10	69a3686f0f3f	-	0	find vendor fig
 skills/graphic-designer/library/d78/vendor-reads.md	71	7c9cda9ef06a	-	0	quote dated vendor and standard figures for checks
 skills/graphic-designer/library/f1/daleel-free-tool-brochure.md	84	4d0826cbed9b	17bb97e6b9dd	1	copy a free-tool brochure route with its gates
 skills/graphic-designer/library/f1/density-and-rhythm.md	91	0066d0a974ce	-	0	budget content and whitespace on a page
-skills/graphic-designer/library/f1/email-design.md	92	43763422fc31	d0cbb5b71eb2	2	design an email look as advice only
-skills/graphic-designer/library/f1/free-tool-route.md	118	6c0ac26f6805	-	0	deliver a job without any paid design suite
+skills/graphic-designer/library/f1/email-design.md	92	43763422fc31	ea36e133a167	2	design an email look as advice only
+skills/graphic-designer/library/f1/free-tool-route.md	118	6c0ac26f6805	daa335ea52a9	0	deliver a job without any paid design suite
 skills/graphic-designer/library/f1/geometric-pattern.md	93	2f6f2fcbed4b	5e5ca0151d44	1	construct and test a repeating geometric tile
 skills/graphic-designer/library/f1/grids.md	112	f5200cdfc6f7	-	0	choose print or screen grids before placing elements
-skills/graphic-designer/library/f1/iconography.md	88	1905efff3ece	-	0	build a consistent icon set and app icons
+skills/graphic-designer/library/f1/iconography.md	88	1905efff3ece	28cd597996c9	0	build a consistent icon set and app icons
 skills/graphic-designer/library/f1/illustration.md	85	97807797005f	bc2aec8a67df	2	choose an illustration style and brief it
-skills/graphic-designer/library/f1/image-craft.md	120	b6b4191a834d	776d4f951d3f	2	take a picture from job line to hand-in
+skills/graphic-designer/library/f1/image-craft.md	120	b6b4191a834d	fee8ca066852	2	take a picture from job line to hand-in
 skills/graphic-designer/library/f1/index.md	69	d9287d773796	-	0	choose the image, layout or tool file to read
 skills/graphic-designer/library/f1/layout-craft.md	111	49c5ff39e58f	-	0	take multi-page layouts from grid to hand-in
 skills/graphic-designer/library/f1/long-documents.md	94	23544a9df0e6	-	0	set styles, masters and binding for long documents
@@ -141,5 +141,5 @@ skills/graphic-designer/library/f1/rimal-share-sticker-email.md	91	e95a38bca205	
 skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md	85	0ede6baa3e03	04ebe44a4f8e	2	follow honest portrait retouch and app icon case
 skills/graphic-designer/library/f1/share-image-matrix.md	90	58d7ba6a90e2	8396db0ee1df	1	size and test link preview images
 skills/graphic-designer/library/f1/slide-design.md	93	25de2e1eec46	573adef1355f	1	structure decks with one idea per slide
-skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	b927f32a6157	1	make sticker packs within messenger limits
+skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	6d61cd4179c7	1	make sticker packs within messenger limits
 skills/graphic-designer/library/f1/tools-canva-depth.md	86	ca1d08d83975	a50572dc26ea	2	specify Canva templates for a client's staff

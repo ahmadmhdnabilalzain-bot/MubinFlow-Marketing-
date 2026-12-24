@@ -5,6 +5,7 @@
 // it comes from (skills/sound-designer: SFX, KIT, MUS, MIX, LUD, PRM),
 // so a reviewer can open the rule. Free: no call, no spend; the only
 // file read is the craft files, to prove every cited id is a real line.
+import { FPS } from './social-genfilm-rules.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,9 +19,9 @@ export const CRAFT_FILES = ['sfx-whooshes-risers-impacts',
   'sound-prompt-patterns-by-model'].map((n) => `${PACK}frameworks/${n}.md`);
 export const REVIEW_BAR = `${PACK}checklists/sound-craft-review-bar.md`;
 
-export const FPS = 30;
-/** Tempi whose beat is a whole number of frames at 30 fps (MUS2). */
-export const TEMPI = [120, 100, 90, 75];
+export { FPS };
+/** Tempi whose beat is a whole number of frames at 24 fps (MUS2). */
+export const TEMPI = [120, 96, 90, 80, 72];
 const MOVE = new RegExp('\\b(whip|pan|push|pull|slide|sweep|swipe|zoom|'
   + 'track|orbit|dolly|crane)', 'i');
 const REVEAL = new RegExp('\\b(reveal|logo|price|offer|unveil|launch|'
@@ -55,8 +56,8 @@ const frameOf = (s) => Math.round(s * FPS);
 /** Tempo by the cut (MUS1), or from the sector when the cut is slow. */
 export function tempoFor(plan, sector) {
   const avg = plan.total / plan.shots.length;
-  if (sector === 'health' || sector === 'property') return avg <= 3 ? 90 : 75;
-  return avg <= 1.5 ? 120 : avg <= 3 ? 100 : 90;
+  if (sector === 'health' || sector === 'property') return avg <= 3 ? 90 : 72;
+  return avg <= 1.5 ? 120 : avg <= 3 ? 96 : 90;
 }
 
 const bpmOf = (prompt) => Number(/(\d{2,3})\s*bpm/i.exec(prompt ?? '')?.[1])
@@ -66,11 +67,16 @@ const bpmOf = (prompt) => Number(/(\d{2,3})\s*bpm/i.exec(prompt ?? '')?.[1])
  * the score step (PRM24): mood, bpm, instrumental only. */
 export function bedPlan(film, plan, sector) {
   const asked = bpmOf(film.score?.prompt);
-  const bpm = asked ?? tempoFor(plan, sector);
+  const whole = !asked || Number.isInteger((FPS * 60) / asked);
+  const near = (b) => TEMPI.reduce((x, y) => (Math.abs(y - b)
+    < Math.abs(x - b) ? y : x));
+  const bpm = asked ? (whole ? asked : near(asked))
+    : tempoFor(plan, sector);
   const beats = Math.max(4, Math.round(plan.total * bpm / 60));
   const fit = beats * 60 / bpm;
   const mood = MOODS[sector] ?? MOODS.retail;
-  return { bpm, bpmFrom: asked ? 'the score prompt' : 'the cut (MUS1)',
+  return { bpm, bpmFrom: !asked ? 'the cut (MUS1)' : whole ? 'the score prompt'
+      : `the score prompt (${asked}), moved to whole frames (MUS2)`,
     beatFrames: (FPS * 60) / bpm, beats, bars: beats / 4,
     barSeconds: barSeconds(bpm), fitSeconds: fit,
     offFrames: frameOf(plan.total - fit),

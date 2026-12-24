@@ -54,8 +54,9 @@ export function factsOf(order) {
   const i = intakeOf(order) ?? {};
   const text = `${i.brief?.Scope ?? ''} ${(i.deliverables?.list ?? [])
     .join(' ')}`;
-  const base = [/english/i.test(text) ? 'en' : '', /arabic/i.test(text)
+  const named = [/english/i.test(text) ? 'en' : '', /arabic/i.test(text)
     ? 'ar' : ''].filter(Boolean);
+  const base = order.languages?.length ? order.languages : named;
   let suite;
   try { suite = suiteRecordOf(order); } catch { suite = undefined; }
   const dated = Object.entries(i.brief ?? {}).find(([k, v]) =>
@@ -160,8 +161,8 @@ export function taskOf(order) {
     + 'the word AI only where a sentence says a product integrates with '
     + 'AI tools, otherwise "smart" (never AI for our own work), '
     + 'one line per filed product source ("Insurance Brokers: Live; '
-    + 'facts from the MubinFlow product repository"; Coming soon for '
-    + 'Projects Management and Factories; never the source\'s own name), '
+    + 'facts from the MubinFlow product repository"; "Projects: Live"; '
+    + 'Coming soon for Factories; never the source\'s own name), '
     + 'and one numbered line per amendment ("1.", '
     + '"2."). One language per page: the English page names the buttons '
     + 'Start and Book a demo, with no Arabic script at all; the Arabic '

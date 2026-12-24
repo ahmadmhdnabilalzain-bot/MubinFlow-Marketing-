@@ -4,6 +4,9 @@
 // it is (mode "still"). The caller's canvas is never replaced, and the
 // picture follows its size.
 import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
+import {
   FRAGMENT, VERTEX, packLights, settingsUniforms,
 } from "./shader";
 import { backingSize, watchSeen } from "./budget";
@@ -193,12 +196,12 @@ export function trackPointer(target: HTMLElement, r: Relight,
     now = { x: now.x + (goal.x - now.x) * ease,
       y: now.y + (goal.y - now.y) * ease };
     r.setPointer(now);
-    raf = away() ? requestAnimationFrame(step) : 0;
+    raf = away() ? nextFrame(step) : 0;
   };
   // asked for while the page is open: the picture goes back to rest
   const turned = () => {
     if (!calm?.matches) return;
-    cancelAnimationFrame(raf); raf = 0;
+    stopFrame(raf); raf = 0;
     goal = now = { x: 0, y: 0 };
     r.setPointer(now);
   };
@@ -208,16 +211,16 @@ export function trackPointer(target: HTMLElement, r: Relight,
     const b = target.getBoundingClientRect();
     goal = { x: ((e.clientX - b.left) / b.width) * 2 - 1,
       y: ((e.clientY - b.top) / b.height) * 2 - 1 };
-    if (!raf && seen) raf = requestAnimationFrame(step);
+    if (!raf && seen) raf = nextFrame(step);
   };
   const unwatch = watchSeen(target, (s) => {
     seen = s;
-    if (!seen) { cancelAnimationFrame(raf); raf = 0; }
-    else if (!raf && away()) raf = requestAnimationFrame(step);
+    if (!seen) { stopFrame(raf); raf = 0; }
+    else if (!raf && away()) raf = nextFrame(step);
   });
   target.addEventListener("pointermove", move);
   return () => { target.removeEventListener("pointermove", move);
     unwatch();
     calm?.removeEventListener?.("change", turned);
-    if (raf) cancelAnimationFrame(raf); };
+    if (raf) stopFrame(raf); };
 }

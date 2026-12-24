@@ -1,0 +1,70 @@
+{
+ "topic": "line-audit unit 34",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "agency-hiring",
+   "question": [
+    "Does the agency ever hire a person?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: keep the hiring playbook as administration only and",
+    "drop 'hire' as a way to add capacity."
+   ],
+   "sides": [
+    {
+     "file": "skills/operations-manager/frameworks/resource-models.md",
+     "says": [
+      "The agency hires nobody and no person of ours works on an",
+      "order."
+     ]
+    },
+    {
+     "file": "skills/operations-manager/playbooks/hiring-onboarding.md",
+     "says": [
+      "is the load sustained and skilled (hire). The Managing",
+      "Director decides every hire."
+     ]
+    }
+   ],
+   "authority": [
+    "none yet: the lead's call"
+   ],
+   "places": []
+  },
+  {
+   "id": "agent-purchase-approval",
+   "question": [
+    "May an agent approve a purchase on its own?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: an agent prepares; a purchase is released by the",
+    "holder of the limit, paid tools by the owner."
+   ],
+   "sides": [
+    {
+     "file": "skills/operations-manager/library/g12/procure-to-pay.md",
+     "says": [
+      "1,000 to 10,000: operations manager agent."
+     ]
+    },
+    {
+     "file": "skills/operations-manager/SKILL.md",
+     "says": [
+      "Never: spend or pay."
+     ]
+    }
+   ],
+   "authority": [
+    "none yet: the lead's call"
+   ],
+   "places": []
+  }
+ ]
+}

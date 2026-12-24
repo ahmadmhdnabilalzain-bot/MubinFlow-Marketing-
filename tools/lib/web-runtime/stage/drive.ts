@@ -2,6 +2,9 @@
 // parameter is a CSS custom property on the mount (`--mf-<name>`), so
 // the client's own CSS, written by the model as plain style, reads
 // it: opacity:var(--mf-amount, 1). No script of the model runs.
+import {
+  nextFrame, stopFrame,
+} from "../../governor.mjs";
 import { mountEvents } from "@src/scene-events/src/dom";
 import { specFromBlock } from "@src/scene-events/src/block-spec";
 import { createSceneVariables } from "@src/shader-library/src/variables";
@@ -51,10 +54,10 @@ function bind(host: HTMLElement, vars: any): () => void {
 const raf = (tick: (now: number) => void) => {
   let id = 0;
   const loop = (now: number) => {
-    tick(now); id = requestAnimationFrame(loop);
+    tick(now); id = nextFrame(loop);
   };
-  id = requestAnimationFrame(loop);
-  return () => cancelAnimationFrame(id);
+  id = nextFrame(loop);
+  return () => stopFrame(id);
 };
 
 export const sceneVariables: Adapter = (host, p, env) => {

@@ -57,6 +57,10 @@ export function describe(text, file) {
   return [fit(title), fit(prose || title)];
 }
 
+// an agent file's line for one pack, ours or brought in
+export const SKILL_REF =
+  /^\s+-\s+"?\.\.\/\.\.\/skills\/((?:external\/)?[\w-]+)"?\s*$/;
+
 /** Owners of each pack: the roster agents whose file lists it. */
 export function packOwners(root) {
   const owners = {};
@@ -66,7 +70,7 @@ export function packOwners(root) {
     const f = path.join(dir, a, "agent.md");
     if (!fs.existsSync(f)) continue;
     for (const l of fs.readFileSync(f, "utf8").split("\n").slice(0, 80)) {
-      const m = /^\s+-\s+"?\.\.\/\.\.\/skills\/([\w-]+)"?\s*$/.exec(l);
+      const m = SKILL_REF.exec(l);
       if (m) (owners[m[1]] ??= []).push(a);
     }
   }

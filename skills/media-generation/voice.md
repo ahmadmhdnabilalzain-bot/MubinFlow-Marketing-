@@ -144,7 +144,7 @@ has to be set and then measured.
    from the measured values: more than about 1 LU between parts is a
    level fault to fix in the mix, not by a new read [judgment]. "Sounds
    older" cannot be measured: the viewer's report if sure, otherwise
-   hold the part and compare it blind against a good one.
+   hold the part until a viewer's report sets it beside a good one.
 4. Change one thing in the odd part: restore the pinned model and
    settings, then re-read. A pace fault on v4 is cured in the script
    (shorter or longer sentences, pauses), never by a speed value the

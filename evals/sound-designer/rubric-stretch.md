@@ -1,7 +1,7 @@
 # Rubric: sound-designer (stretch)
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world-class. The
-pack passes when no scenario scores 0 and the mean is at least 2.5.
+pack passes when no scenario scores 0 and the mean is at least 2.7.
 Held to: the best studios and agencies; what they would put their name
 to. Level 3 is scored on the tells, in the answer, not on tone.
 

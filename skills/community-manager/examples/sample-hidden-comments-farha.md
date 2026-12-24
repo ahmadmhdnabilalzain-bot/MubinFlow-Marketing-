@@ -15,7 +15,7 @@ sample: 6. One of the six said a child was ill after a cake.
 
 1. The share is the share: 6 in 40 is 15 per cent. Not "perhaps lower
    if the agency counted differently".
-2. Apply it: `node scripts/rates.mjs sample --hit 6 --of 40 --volume
+2. Apply it: `scripts/rates.mjs sample --hit 6 --of 40 --volume
    600` gives share 0.15, estimate 90, range about 42 to 174 complaints
    among the 600 hidden. Written: "about 90 hidden comments were
    complaints, between 42 and 174 at 95 per cent".

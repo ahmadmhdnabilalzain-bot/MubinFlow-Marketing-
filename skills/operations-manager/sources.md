@@ -235,7 +235,7 @@
 - published: 2026-10-19
 - retrieved: 2026-12-06
 - tier: P
-- supports: freelance work permit; working without permit is illegal
+- supports: work permit; working without permit is illegal
 ## S34
 - title: Tax invoices (VAT guide)
 - publisher: UAE Federal Tax Authority

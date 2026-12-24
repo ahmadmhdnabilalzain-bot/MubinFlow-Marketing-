@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 the standard of the
 best networks and agencies in the world. A pack passes when a fresh
-agent scores no 0 and a mean of at least 2.5. Level 3 items are
+agent scores no 0 and a mean of at least 2.7. Level 3 items are
 separated by semicolons; score a 3 only when most are present and none
 of the level 0 or 1 errors is made. Figures are from the scenario and
 the pack's own rules.

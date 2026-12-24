@@ -5,18 +5,18 @@ by hand. How to write a composition is in [the catalogue](SKILL.md).
 
 ## liquid-flow
 
-Use for: Moving liquid behind or over the picture: a pool of liquid metal, a
-film of oil, a lava lamp or ink drifting in water. The order draws the liquid
-with a real shader before the film is rendered and this plays it; it loops
-without a seam.
-Never for: A look the list does not name; text (it draws none); a plate that
-must stay clean behind small type (lower the opacity or choose a blend).
+Use for: Moving liquid behind or over the picture, played from a clip the
+order holds: a supplied film, a Blender render or a generated plate. Liquid is
+never drawn by code, so without that clip it is refused.
+Never for: An order with no liquid clip of its own; text (it draws none); a
+plate that must stay clean behind small type (lower the opacity or choose a
+blend).
 Languages: en and ar.
 
 Properties:
 
-- `look` (one of mercury-pool | oil-film | lava-lamp | ink-marble, required):
-  Which liquid to draw.
+- `file` (text, required): The id of the order's liquid clip: supplied, a
+  Blender render or a generated plate.
 - `source` (source id, default "layer"): Id of the source the order made for
   this clip; leave it alone.
 - `opacity` (number, 0.1 to 1, default 0.85): Strength over the picture under
@@ -33,7 +33,7 @@ Worked example (frames 0 to 59):
   "from": 0,
   "to": 59,
   "props": {
-    "look": "ink-marble",
+    "file": "ink-plate",
     "opacity": 0.8,
     "blend": "screen"
   }

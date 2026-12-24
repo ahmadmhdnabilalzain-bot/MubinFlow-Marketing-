@@ -6,11 +6,12 @@ Read when a chart "looks like it is rising", before a client is told
 a trend is real, and when two platforms disagree. Unit L9 (T2).
 The pack's older noise rules stay in noise-and-tiny-base.
 
-Decision rule: call a signal rising only when four things hold: the
-base clears the floor, the last week sits at least 3 standard errors
-over a moving baseline, a smoothed line has crossed its control limit,
-and the rise is at least a quarter above the baseline. Otherwise say
-"watch" or "noise".
+Decision rule: call a signal rising only when the last week is 2.0 or
+more times a baseline that clears the floor, sits at least 3 standard
+errors over it, has crossed its smoothed control limit, and a second
+kind of source agrees. From 1.25 with z of 3 or more it is an "early
+sign": watch it, and never sell it to a client as rising. Otherwise
+say "watch" or "noise".
 
 ## The moving baseline
 
@@ -25,8 +26,8 @@ baseline that contains an earlier spike makes the new one look small.
 
 z = (mean of last 7 minus baseline mean) divided by (baseline standard
 deviation over the square root of 7). It asks whether a week's mean
-could be a baseline week [judgment]. Rule: z of 3 or more, and a
-ratio of 1.25 or more, because a tiny baseline spread makes any small
+could be a baseline week [judgment]. An early sign needs z of 3 or
+more and a ratio of 1.25 or more, because a tiny baseline spread makes any small
 change look large. Floor the spread, so a flat series does not divide
 by nothing. Trap: using z on counts under about 5 a day; they are
 integers with noise added by the source [S1].
@@ -52,11 +53,13 @@ the same weekday means as the baseline. Trap: smoothing a two-day
 event into a "trend" because the smoothed line stayed high.
 
 The check runs on your text (`scripts/check-trend-signal.mjs`): it
-gives the verdict, z, ratio, EWMA, limit and CUSUM. Own
-run on 2026-12-14, an invented series (28 days near 40, then 48 to
-66): rising, z 31, ratio 1.44. A last week of 44 to 47: watch, ratio
-1.12, which the ratio rule stopped from reading "rising". A series
-of 21 points or a base under 5: refused.
+gives the verdict, z, ratio, EWMA, limit and CUSUM. Pass
+`"options": {"secondSource": true}` only when a second kind of source
+was read and agrees. Own run on 2026-12-14, an invented series (28
+days near 40, then 48 to 66): ratio 1.44. Run again on 2026-12-24
+under the settled rule: early sign, z 30; a last week of 44 to 47:
+watch, ratio 1.13. A series under 21 points or a base under 5:
+refused.
 
 ## Cross-platform triangulation
 

@@ -659,24 +659,24 @@
   ]},
   {"file":
    "storyboards-and-shot-lists.md",
-   "hash":"d2ab7e2049",
+   "hash":"e237515024",
    "tags":[
-   "frame","shot","light","words","seconds","lines","order","sound"
+   "frame","shot","light","words","seconds","lines","order","framing"
   ],"sections":[
    [1,1,"Storyboards and shot lists"],
    [17,2,"Two documents, two orders"],
-   [26,2,"Storyboard format (text frames)"],
-   [85,3,"Frame template for Arabic and right-to-left"],
-   [100,3,"Motion graphics and animated text"],
-   [115,2,"Shot list format (ordered for the shoot)"],
-   [137,2,"From a script to both documents"],
-   [159,2,"Bilingual pieces: one cut or two"],
-   [174,2,"Coverage that saves an edit"],
-   [202,2,"When the location is too loud to record speech"],
-   [214,2,"A generated piece from one photograph"],
-   [235,2,"Filled example (Rimal Roastery, 20 s, English with Arab…"],
-   [277,2,"Failure modes"],
-   [290,2,"Choosing"]
+   [30,2,"Storyboard format (text frames)"],
+   [89,3,"Frame template for Arabic and right-to-left"],
+   [104,3,"Motion graphics and animated text"],
+   [119,2,"Shot list format (ordered for the shoot)"],
+   [141,2,"From a script to both documents"],
+   [163,2,"Bilingual pieces: one cut or two"],
+   [178,2,"Coverage that saves an edit"],
+   [206,2,"When the location is too loud to record speech"],
+   [218,2,"A generated piece from one photograph"],
+   [239,2,"Filled example (Rimal Roastery, 20 s, English with Arab…"],
+   [281,2,"Failure modes"],
+   [294,2,"Choosing"]
   ]},
   {"file":
    "structure.md",

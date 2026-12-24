@@ -26,8 +26,8 @@ supply.
    by a few shots made well beats many made badly. Do not drop to cheaper
    or draft models; they redo more and cost more usable seconds.
 4. A real person in the idea (a baker, a founder): the client's consent
-   form first. The best answer is a short real phone clip of that
-   person, with consent, matched in the edit
+   form first. The best answer is a short phone clip the client records
+   of that person, with consent, matched in the edit
    ([match to live](match-generated-to-live.md)); the generated shots are
    the product, steam, the oven glow.
 5. Order: the free generations on the riskiest shot, then one proof

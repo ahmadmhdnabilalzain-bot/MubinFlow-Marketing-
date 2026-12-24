@@ -68,7 +68,7 @@ ask the strategist and name no listening figure that you were not given.
    to act.
 6a. **One route, said at least twice.** One contact route only (a name
    to search or one number), said in the body and said again in the
-   tag; never a second route. Run `scripts/radio-check.mjs` for the
+   tag; never a second route. Apply by reading `scripts/radio-check.mjs` for the
    count. Done when the route is said at least twice and no other is
    found. Worked case: [car wash](../examples/car-wash-radio.md).
 7. **Write the numbers and names for the mouth.** Numbers as spoken

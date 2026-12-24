@@ -76,7 +76,7 @@ this order [judgment]:
 4. Remove duplicate rows (same phone or email within a day) from the
    log before any rate is computed. Done when the row count is stated
    before and after.
-5. Run `node skills/graphic-designer/scripts/reconcile-leads.mjs --log
+5. Apply by reading `skills/graphic-designer/scripts/reconcile-leads.mjs --log
    N --platform ios=N,android=N --factor ios:2` and write three things:
    the reconciled figure, the remaining gap, and what would close it
    (a consent-mode model, a server-side event, a form field for source).

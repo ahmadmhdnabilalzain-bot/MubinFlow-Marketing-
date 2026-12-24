@@ -20,7 +20,7 @@ executed on this host (FFmpeg 6.1.1, Node 22, Python 3.11); [not run].
 
 Method: `ffmpeg -i clip.mp4 -vf signalstats,metadata=print:key=lavfi.
 signalstats.YAVG:file=y.txt -f null -`, then
-`node scripts/flicker-index.mjs y.txt`. The script takes the second
+`scripts/flicker-index.mjs y.txt`. The script takes the second
 difference of the mean-luma series, so a slow deliberate fade scores near
 zero, and reports the rms jump as per cent of mean luma.
 
@@ -50,8 +50,8 @@ region needs a crop first.
 ## 2. Photosensitivity on generated video
 
 Generated clips can strobe. Count flashes per second, not index; see
-[hearing and accessibility](
-../../../sound-designer/library/hearing-accessibility/index.md)
+hearing and accessibility (
+`../../../sound-designer/library/hearing-accessibility/index.md`)
 and `quality-reviewer/scripts/flash-window.mjs`. Run here: a 4 Hz square
 flash gives 8 transitions per second, four flashes: fail; 2 Hz gives two
 flashes: pass.

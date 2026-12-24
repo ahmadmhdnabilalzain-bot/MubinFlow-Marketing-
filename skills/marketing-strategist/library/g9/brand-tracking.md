@@ -25,8 +25,8 @@ by nobody. Trap: reporting a wave-to-wave change smaller than the margin.
 
 1. Frame: category buyers of the last 6 or 12 months, not customers.
 2. Sample: at least 300 per wave gives about plus or minus 5.7 points
-   on a share near 50 percent; 150 gives plus or minus 8 [S6400]. Run
-   `node scripts/sample-size.mjs --moe 150`.
+   on a share near 50 percent; 150 gives plus or minus 8 [S6400]. Read
+   `scripts/sample-size.mjs --moe 150`.
 3. Waves: twice a year for a small client; quarterly only when media
    spend is large. Fix the dates against the calendar so Ramadan or a
    sale never falls in only some waves.

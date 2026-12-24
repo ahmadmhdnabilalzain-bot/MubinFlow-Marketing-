@@ -54,7 +54,7 @@ never assumed here.
 
 1. **Make the list from the tool inventory**, not from memory: every
    place a client's data can sit, including chat, drives, vault and
-   freelancer machines. Done when each tool has a storage region.
+   supplier systems. Done when each tool has a storage region.
 2. **Give each class a purpose.** No purpose, no retention: delete at
    once. Done when every row names why it is kept.
 3. **Set the clock and the trigger**, then write the removal date on the

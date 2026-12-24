@@ -83,7 +83,7 @@ File: frameworks/budget-and-commercials.md
 ### Q14
 Can the Project Manager book a supplier? What does it produce?
 Expected: no; a booking sheet and a recommendation; the Operations
-Manager approves inside the limit, the owner above it, and the
+Manager approves inside the limit, the managing director above it, and the
 signatory signs the order.
 File: playbooks/supplier-booking.md
 

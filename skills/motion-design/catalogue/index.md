@@ -241,7 +241,7 @@ Web Animations API [S908].
 Write each move as a row and run the script:
 
 ```
-node skills/motion-design/scripts/check-motion-spec.mjs spec.json
+skills/motion-design/scripts/check-motion-spec.mjs spec.json
 ```
 
 A row is `{"technique":"hover-lift","durationMs":180,"easing":

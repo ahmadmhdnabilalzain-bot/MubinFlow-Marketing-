@@ -78,7 +78,7 @@ arrow, list indent, send); do not mirror a clock, a logo or a tick.
 
 - Trap: icons drawn at 24 px and shown at 16 px blur; draw the small
   size on its own grid or snap strokes to whole pixels.
-- Run `scripts/asset-spec-check.mjs` for the size and weight limits.
+- Read `scripts/asset-spec-check.mjs` for the size and weight limits.
 - Every icon sits inside the live area; optical centre, not maths
   centre, for triangles and arrows.
 - Contrast of the icon against its background is at least 3:1 for

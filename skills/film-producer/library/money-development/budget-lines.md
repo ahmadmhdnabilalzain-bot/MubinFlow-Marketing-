@@ -69,7 +69,7 @@ The layout is a convention of commercial producers, not a law
    pass-through at cost). Do not add a second margin inside a line.
 5. **Tax rule.** Supplier quotes are read as stated. Our price carries
    no tax line (LEDGER 4ru).
-6. **Adds-up rule.** Run `scripts/price-lines.mjs` on the lines and
+6. **Adds-up rule.** Apply by reading `scripts/price-lines.mjs` on the lines and
    compare the total with the top sheet. A sheet that does not add up
    is not sent.
 

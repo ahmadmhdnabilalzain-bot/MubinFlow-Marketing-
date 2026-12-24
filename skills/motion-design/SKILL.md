@@ -166,6 +166,7 @@ Craft, once an idea is chosen:
 - [The product and the hook frame](product-and-hook-frame.md):
   read to plan the first seconds and show the product from a file.
 - [End cards](end-cards.md): read to design the last card.
+- [Film titles](film-titles.md): order a film's titles and cards.
 - [Transitions](transitions.md): read when joining scenes;
   [timings](transition-timings.md) for eight joins by job.
 - [Templates and systems](templates-and-systems.md): read for tokens

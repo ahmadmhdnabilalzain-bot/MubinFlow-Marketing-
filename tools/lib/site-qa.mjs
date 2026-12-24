@@ -14,6 +14,8 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { pageHeight, SITE_WIDTHS }
+  from '../../packages/contract/src/site-widths.mjs';
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
   readForms, readTraits } from './site-qa-dom.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -22,10 +24,10 @@ import { contrastFaults, gapFaults, loaderFaults, motionFaults,
   pictureFaults } from './site-qa-more.mjs';
 import { motionRead } from './site-qa-motion.mjs';
 
-export const QA_WIDTHS = [320, 390, 768, 844, 1024, 1440, 1920];
+export const QA_WIDTHS = SITE_WIDTHS;
 /** A phone held sideways is 844 wide and only 390 high. */
 export const viewportOf = (width) => ({ width,
-  height: width === 844 ? 390 : 900 });
+  height: pageHeight(width, 900) });
 export const MIN_TARGET = 44;
 const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 

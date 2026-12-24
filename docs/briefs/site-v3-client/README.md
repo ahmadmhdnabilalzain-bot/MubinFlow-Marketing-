@@ -21,14 +21,16 @@ owner's (LEDGER 4if to 4is), written here in plain words.
 | --- | --- | --- |
 | Marketing | live; fair description | "Start", into the Marketing site |
 | Insurance Brokers | live; fair description | "Book a demo" (1) |
-| Projects Management | coming soon | name and "Coming soon" only |
+| Projects | live; `projects.md` | "Book a walkthrough" (1) |
 | Legal | coming soon | name and "Coming soon" only |
 | F&B | coming soon | name and "Coming soon" only |
 | Event Management | coming soon | name and "Coming soon" only |
 | Facilities Management | coming soon | name and "Coming soon" only |
 | Factories | coming soon | name and "Coming soon" only |
 
-- (1) To the contact page, with Insurance Brokers already chosen.
+- (1) To the contact page, with that product already chosen (5bi).
+- What Projects is: `projects.md`, our own words; no price, its
+  example names and figures never shown as real.
 - The two fair descriptions are in `source.js` (`sectors`). Fair
   means only what the product does today: no superlative, no promise.
 - A coming-soon product has no description, no button, no link and

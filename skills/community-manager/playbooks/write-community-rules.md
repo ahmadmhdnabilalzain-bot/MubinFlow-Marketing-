@@ -45,7 +45,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
    Done when every class has an end date at the next review.
 7a. Cover. Which hours count: count the hours of the contact list (who
    can be reached to decide a case), not the reception's or another
-   team's, against 168 (`node scripts/rates.mjs cover`). A regulated
+   team's, against 168 (`scripts/rates.mjs cover`). A regulated
    or fraud event never waits for a duty start: app alert and e-mail to the
    named person inside 15 minutes, a holding line in the window; the
    client's own person takes the case at their duty start. For a part-time

@@ -26,7 +26,7 @@ generator.
    the Creative Director; no workaround by "inspired by" prompts
    [judgment]. The reply carries the reason in one sentence and the
    nearest workable route in the same reply: an invented presenter,
-   labelled as such; a real shoot; or the person's own signed
+   labelled as such; the client's own footage; or the person's own signed
    consent. The same for a look-alike, and for a person's offer to
    appear that is disputed or lacks their own consent: park it until
    that person's consent exists (4gi). Done when the reply holds the
@@ -55,6 +55,8 @@ generator.
    readers agree or the shot is changed.
 6. Check dress, setting and gesture against the Emirates frame
    ([dress, settings and gestures](../frameworks/emirates-dress-settings.md)).
+   No generated person wears Emirati national dress or is presented as
+   Emirati, and no generated voice speaks Emirati dialect in an ad.
    Done when each is described in plain, specific terms.
 7. Provenance: keep content credentials and watermarks; Google's models mark
    every output with C2PA and SynthID [S3]; never remove or hide a mark.
@@ -81,7 +83,7 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
    in the voice of someone who recorded Arabic) is a new use: the form
    must name synthetic speech in that language, the voice provider's own
    terms for cloned voices are read, the person approves the take, or
-   the person records it herself. Meanwhile: captions, or another
+   records it themself. Meanwhile: captions, or another
    licensed voice marked as such.
 3. A person who has died: the photograph is a likeness. It is held for
    the written consent of the family (the next of kin the client names)
@@ -103,8 +105,8 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
 - Person who has died: no animation or speech; use a shot with no
   person.
 - Child: no generated child; use adult hands or an empty chair.
-Near alternative: an actor released for the use; fits
-when the brief needs a real face and no consent exists.
+Near alternative: the client's own footage of a person released for
+the use; fits when the brief needs a real face. We book no actor.
 
 ## Decision points
 

@@ -12,7 +12,7 @@ skills/costing-analyst/examples/hybrid-shoot-surf.md	69	5e55f14805c8	8d93fcdc77a
 skills/costing-analyst/examples/package-daily.md	55	4d719822a4ed	6900dc63e84a	3	Sample 30-post cost sheet in USD.
 skills/costing-analyst/examples/package-four-times-a-week.md	55	c837b3f35aa8	b6aaf27e1dcf	3	Sample 17-post cost sheet in USD.
 skills/costing-analyst/examples/package-twice-a-week.md	55	f734e01d0ab3	bd89389d57ee	3	Sample 9-post cost sheet in USD.
-skills/costing-analyst/examples/price-study-gulf-clinic.md	69	dbc4f4a7d717	956f67221bf1	4	Test a price with survey and log, advise owner.
+skills/costing-analyst/examples/price-study-gulf-clinic.md	69	dbc4f4a7d717	4eec45f7bc13	4	Test a price with survey and log, advise owner.
 skills/costing-analyst/examples/scheduling-four-times-a-week.md	40	886ee26e5955	-	0	Cost scheduling inside the 16-piece package.
 skills/costing-analyst/examples/tamar-cost-model.md	53	f43b7d09b194	-	0	Sample signed cost model, cost only.
 skills/costing-analyst/examples/three-months-gym.md	67	d8990328f8dd	-	0	Cost three periods, keep 4K unpriced, note changes.
@@ -33,14 +33,14 @@ skills/costing-analyst/frameworks/media-rates.md	43	e6c6ba61be99	-	0	Plan reach 
 skills/costing-analyst/frameworks/method-and-formula.md	105	81ea3c5b7694	bd377b231a49	1	Cost a package in six steps and one formula.
 skills/costing-analyst/frameworks/pass-through-lines.md	79	aa3b7a421208	0f0c634512e0	2	List permits, licences and printing apart at cost.
 skills/costing-analyst/frameworks/price-ladder-and-cuts.md	49	8148ca04595a	-	0	Cost tiers and reduced variants, never a lower price.
-skills/costing-analyst/frameworks/price-research.md	189	3c4fc4920489	0fd6b7905b10	2	Run a price study that shapes packages, never price.
+skills/costing-analyst/frameworks/price-research.md	189	3c4fc4920489	aebfa1b73861	2	Run a price study that shapes packages, never price.
 skills/costing-analyst/frameworks/price-rises.md	72	405be465fc53	4a13dbd713a0	1	Move cost on a rate change; price stays owners.
 skills/costing-analyst/frameworks/price-rule.md	49	3779678da43e	-	0	Hold no price, no discount; two told prices.
 skills/costing-analyst/frameworks/rate-card.md	224	796445aab7ac	ce2b336616e3	4	Price every unit from a dated, sourced rate.
 skills/costing-analyst/frameworks/resolution-and-resizes.md	75	43a12f28c82f	0ad83e0f4022	1	Price delivery size, refuse 4K film, cost outpaints.
 skills/costing-analyst/frameworks/retries-and-rejects.md	80	e7bff166241b	79ed26393632	2	Allow 90 per cent pass rate, no revision lines.
 skills/costing-analyst/frameworks/reverse-costing-and-vat.md	72	47936ca587b5	e9e43eafd2ae	1	Fit a package under a budget; never bend a price.
-skills/costing-analyst/frameworks/service-costs-2.md	184	4887c68e8d33	0151b6b4c7bf	3	Cost ads, community, website and reference-only email.
+skills/costing-analyst/frameworks/service-costs-2.md	184	4887c68e8d33	554fe8f6b42b	3	Cost ads, community, website and reference-only email.
 skills/costing-analyst/frameworks/service-costs.md	248	7cd45d5d2cde	4c5102dde235	3	Cost search, scheduling and logo at full scope.
 skills/costing-analyst/frameworks/service-route-lines.md	91	4ace796d4495	052354f63f58	4	List the cost lines of each standalone service route.
 skills/costing-analyst/frameworks/service-run-counts.md	78	4b2b1fd2fee8	b47d23c5e226	1	Stored run costs for logo, website and kit work.
@@ -71,7 +71,7 @@ skills/costing-analyst/library/m5/agency-cost-per-role.md	73	f4732fed41b4	a565ae
 skills/costing-analyst/library/m5/ai-model-pricing-rules.md	81	05ff449ea8fe	09939d3b80d0	2	Know what changes a token price; follow moves.
 skills/costing-analyst/library/m5/analogy-and-parametric.md	55	13cb4c434963	-	0	Estimate a first range from closed past packages.
 skills/costing-analyst/library/m5/audit-trail-and-sign-off.md	57	5dc854ab43f8	-	0	Keep each rate traceable and checked by another.
-skills/costing-analyst/library/m5/build-an-estimate-with-range.md	59	665f78470098	5f6a3401d7d1	1	Class an ask, count it, give a cost range.
+skills/costing-analyst/library/m5/build-an-estimate-with-range.md	59	665f78470098	bf375647b4e1	1	Class an ask, count it, give a cost range.
 skills/costing-analyst/library/m5/contingency-sizing.md	68	d4b79e3432e5	7cb379314b60	1	Size contingency for shoot budgets, never the sheet.
 skills/costing-analyst/library/m5/cost-simulation.md	79	e08796e6a487	2946aa4e3a11	1	Simulate uncertain lines and read the P80 cost.
 skills/costing-analyst/library/m5/estimate-calibration.md	61	d175341eb00b	0dd72cc32bc5	1	Correct run estimates by median actual ratio.
@@ -99,9 +99,9 @@ skills/costing-analyst/playbooks/cost-the-post-mix.md	58	27a6a141d33f	8b97a099c2
 skills/costing-analyst/playbooks/estimate-a-package.md	102	537090bc6f6f	-	1	Cost a package line by line; show told price.
 skills/costing-analyst/playbooks/estimate-from-an-inquiry.md	76	5e0c7f9cf89d	92015abf97a7	1	Cost a standalone inquiry; hold its price.
 skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md	66	094a90d60a2c	-	0	Fit scope under a ceiling, never cut price.
-skills/costing-analyst/playbooks/monthly-variance-check.md	80	f51c22c6426d	bcb7de09db78	1	Split each month against its sheet and flag.
-skills/costing-analyst/playbooks/refresh-rate-card.md	70	5b58223eff5e	-	0	Re-read rates; keep each card row proven.
-skills/costing-analyst/playbooks/run-a-price-study.md	90	b11b4ec2bef6	931d5f39f771	1	Run a price study, parked until owner reopens.
+skills/costing-analyst/playbooks/monthly-variance-check.md	80	f51c22c6426d	babcf6e5568e	1	Split each month against its sheet and flag.
+skills/costing-analyst/playbooks/refresh-rate-card.md	70	5b58223eff5e	e9da9222a986	0	Re-read rates; keep each card row proven.
+skills/costing-analyst/playbooks/run-a-price-study.md	90	b11b4ec2bef6	c0eb5f4f4540	1	Run a price study, parked until owner reopens.
 skills/costing-analyst/sources.md	617	2c6e45f8ac0e	d44283dcd755	1	Cite every volatile price and rule with dates.
 skills/costing-analyst/templates/cost-model.md	56	59e9beb1b2b9	4be5ceb80085	1	Record cost per line; no price or margin.
 skills/costing-analyst/templates/review-cost-sheet.md	49	d476871c6626	175ab76fbed7	1	Lay out the internal sheet; client never sees.
@@ -112,7 +112,7 @@ skills/creative-director/ambition-index.md	20	3acf9f45bbfd	-	0	Make the idea big
 skills/creative-director/checklists/cultural-review.md	45	98ed4814f3b2	-	0	Screen every concept for culture and symbols.
 skills/creative-director/checklists/pre-handoff.md	83	f0b42d1b2177	8cb831cfb468	2	Check your own artifacts before they are sent.
 skills/creative-director/checklists/review-agency-recommendation.md	74	8acd3ef771a7	196ad86e49ca	1	Consult on the recommendation; creative lines only.
-skills/creative-director/checklists/review-bar.md	144	88b12847201d	5740989e9334	1	Generated pass bar every maker and director use.
+skills/creative-director/checklists/review-bar.md	145	c6889b0af404	-	1	Generated pass bar every maker and director use.
 skills/creative-director/checklists/script-review.md	57	91e26a39fe45	-	0	Run the script checker, then read by eye.
 skills/creative-director/checklists/sign-assessments.md	73	c8e35f933bc4	-	0	Check three assessments rest on what was seen.
 skills/creative-director/checklists/signoff-review.md	104	60a3050d2e4e	-	0	Decline any piece failing one must-pass item.
@@ -131,12 +131,12 @@ skills/creative-director/frameworks/accessibility-evaluation.md	106	d96b6b49ca7e
 skills/creative-director/frameworks/ad-format-library-2.md	140	38144aaaf120	85c26313c53f	1	Map formats to funnel stage and screen risk.
 skills/creative-director/frameworks/ad-format-library.md	115	51dab4b31f3d	-	0	Pick ad formats after the angle, then screen.
 skills/creative-director/frameworks/ad-rejections.md	162	c8936dddc609	ef854bba8e5d	1	Refuse growth tricks and offer the honest replacement.
-skills/creative-director/frameworks/ai-asset-direction.md	250	553f713dae7c	3f8b601090c4	3	Brief, gate and log every generated asset.
+skills/creative-director/frameworks/ai-asset-direction.md	250	553f713dae7c	c9893d85cb0d	3	Brief, gate and log every generated asset.
 skills/creative-director/frameworks/brand-architecture-naming.md	119	9969dbf808ba	f4bd30ddd9bf	1	Advise on brand architecture and name screening.
 skills/creative-director/frameworks/campaign-systems.md	297	f0feeef90d19	0e926c44a446	1	Build a kit before many variants are made.
 skills/creative-director/frameworks/cg-render-critique.md	139	d0731f8b9965	-	0	Judge a 3D plate and fix faults in scene.
 skills/creative-director/frameworks/coaching-makers.md	209	f8f7ab242859	154f02a01dfa	2	Coach makers up a ladder and log faults.
-skills/creative-director/frameworks/colour-accessibility.md	137	1250c4552373	-	0	Pick palettes and check contrast ratios by script.
+skills/creative-director/frameworks/colour-accessibility.md	137	1250c4552373	d14638c48f91	0	Pick palettes and check contrast ratios by script.
 skills/creative-director/frameworks/concept-routes.md	171	28bcc392a6ae	-	0	Write distinct routes, cut clichés, fit budget.
 skills/creative-director/frameworks/craft-standards-awards.md	209	dc12e036e5d9	-	0	Judge work by award bodies, claim no award.
 skills/creative-director/frameworks/creative-operations.md	107	1dc0cb671e16	2874ae484ff4	1	Run rounds, versions and sign-off records.

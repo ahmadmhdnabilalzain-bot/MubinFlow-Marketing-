@@ -2,8 +2,8 @@
 // says the music plan covers client work is on; off by default.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { laidScore, musicDoor } from './lib/social-genfilm-finish.mjs';
+import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 
 const film = { score: { prompt: 'Calm oud' } };
 const run = async (o) => {
@@ -30,8 +30,20 @@ test('the door opens once the plan is set as in place', async () => {
   assert.equal((await run({ musicPlanInPlace: true })).calls, 1);
 });
 
-test('the live ports hand the setting to the finish', () => {
-  const src = readFileSync(new URL('./lib/social-genfilm-ports.mjs',
-    import.meta.url), 'utf8');
-  assert.match(src, /musicPlanInPlace: o\.musicPlanInPlace/);
+test('the live ports hand the setting to the finish', async () => {
+  // no key, so an open door stops at the key check and buys nothing
+  const held = process.env.ELEVENLABS_API_KEY;
+  delete process.env.ELEVENLABS_API_KEY;
+  try {
+    for (const [musicPlanInPlace, why] of [[true, /no ElevenLabs key/],
+      [false, /generated music is refused/]]) {
+      const d = await genFilmPorts({ job: 'music-guard', brief: {},
+        musicPlanInPlace });
+      const got = await laidScore({ film, out: 'f.mp4', seconds: 5,
+        d: { music: d.music, mix: async () => {} } });
+      assert.match(got.reason, why);
+    }
+  } finally {
+    if (held !== undefined) process.env.ELEVENLABS_API_KEY = held;
+  }
 });
