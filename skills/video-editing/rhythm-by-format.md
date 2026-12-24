@@ -20,29 +20,35 @@ row has its value and its target.
   brand is on screen by second 1. One line of words at most, or none.
   Beats: image, payoff, brand. No transition longer than 4 frames.
 - **15 seconds**: 1 idea, 5 to 8 shots, ASL 2 to 3 s. Hook 0 to 2 s,
-  claim 2 to 8 s, proof 8 to 12 s, call to action 12 to 15 s. 35 to 40
+  claim 2 to 8 s, proof 8 to 12 s, call to action 12 to 15 s. 37
   spoken words at most (about 2.5 words a second).
 - **30 seconds**: 8 to 14 shots, ASL 2 to 4 s. Add one turn: a change
   of pace at 18 to 22 s, slower and warmer, then the call to action.
   Spoken words 65 to 75 at most.
-- Hold the final end frame 1 to 1.5 s so a viewer can read the
-  call to action; the logo may arrive 0.5 s before the end.
+- Hold the final end frame for the reading time of everything on it
+  plus 1 s, never under 2 s; the logo may arrive 0.5 s before the end.
 - Adverts for broadcast follow the short-form loudness rules in
   loudness-standards.md; the pace of speech is the same as above.
 
 ## Short social video (vertical, 15 to 60 seconds)
+
+A reel film we make runs 30 to 45 s, up to 60 where it needs it; with no
+length named, aim at 45.
 
 - Something changes every 2 to 3 seconds: a cut, a framing change,
   a title, a graphic. ASL 1.5 to 3 s. A static talking head with no
   change for more than 4 s loses people. [judgment]
 - The first frame must already be a valid thumbnail: face, product,
   or the key word. First cut by second 2 to 3.
-- Speech may run 3 to 3.5 words a second with the pauses between
-  phrases cut to 0.1 to 0.2 s. Do not cut breaths so hard the voice
+- Only in edited real footage (a real voice cut tight) may speech run
+  3 to 3.5 words a second. A generated voice or shot is planned at 2.5,
+  never above 2.5 in a generated shot and 3 in one line. Cut the pauses
+  between phrases to 0.1 to 0.2 s. Do not cut breaths so hard the voice
   sounds machine-made: leave 0.1 s.
-- Put each on-screen text on screen for at least the reading time:
-  0.3 s plus 0.25 s per word for English, 0.3 s plus 0.3 s per word
-  for Arabic. [judgment] If a mandatory line (legal, price, promise) cannot
+- Put each on-screen title or text on screen for at least the reading
+  time: 1.5 s plus 0.3 s per word, English or Arabic. Captions of speech
+  follow their own limit: at most 17 characters a second, aim at 14. If a
+  mandatory line (legal, price, promise) cannot
   fit its slot at this time, shorten the line, move it to a caption, or
   lengthen the end card; never shorten the hold. For two languages see
   arabic-titles.md (two files or fewer words).
@@ -62,7 +68,8 @@ row has its value and its target.
   chapter heading, the first long explanation, and at an ad slot.
   Place the strongest material immediately after each.
 - Chapters: one every 1.5 to 4 minutes, each opening on a question
-  or a result. Title cards under 2 s.
+  or a result. Chapter cards (not hero titles, which hold 3.5 s) may
+  stay under 2 s.
 - Cut dead air, repeated words and restarts; keep one honest pause
   after a serious point.
 

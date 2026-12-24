@@ -58,7 +58,7 @@ the levels file is
 
 Trap: a mix made loud for the phone is not clearer; reverb and a high
 band of effects mask consonants for everyone with reduced hearing. Check
-the speech by listening on a phone speaker at low volume
+the speech with the listening tool on a phone-band fold at low level
 ([phone playback](../../frameworks/phone-playback.md)).
 
 ## 4. Sign language
@@ -82,6 +82,6 @@ see.
 - A clear-speech mix fits: a service or public-information film; it does
   not fit a trailer, where impact is the point.
 - A signed version fits: a public notice or a service film for a Deaf
-  audience, on a client's request; it is a separate shoot and approval.
+  audience; it is a separate shoot, which we do not sell (advice only).
 - A transcript fits: long talks and audio; it does not replace captions
   [S7443].

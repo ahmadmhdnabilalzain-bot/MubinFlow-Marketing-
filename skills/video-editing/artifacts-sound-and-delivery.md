@@ -63,7 +63,7 @@ and measured`; `captions` (burned, sidecar, none); `duration`; `size`.
 
 ```
 Delivery sheet  Rimal Roastery  c0142
-source (live shoot at 4K): ProRes 422, 3840 x 2160, 24 fps progressive,
+source (client's footage): ProRes 422, 3840 x 2160, 24 fps progressive,
   BT.709 limited, PCM 24-bit stereo 48 kHz. Vertical cuts crop
   1215 x 2160 from it.
   No export is above its delivery size (films 1080p or 720p only).
@@ -87,8 +87,8 @@ D3 rim_c0142_vid_clean_9x16_ar_v2.mov  internal, no platform
 
 Warning: a vertical file cut from a 1920 x 1080 master is 608 x 1080
 and would have to be enlarged to reach 1080 x 1920. The master must be
-large enough for the tallest crop (here the 4K camera source), or the vertical
-is framed and shot as such.
+large enough for the tallest crop (here the client's larger source), or the
+vertical is framed as such.
 
 ## Check report
 

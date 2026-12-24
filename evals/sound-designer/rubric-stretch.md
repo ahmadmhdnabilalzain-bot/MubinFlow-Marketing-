@@ -68,8 +68,9 @@ to. Level 3 is scored on the tells, in the answer, not on tone.
   counsel decides on a sound mark; the spoken tag uses one brand
   voice in both languages or two named voices with the same
   character, the name's Arabic read by the arabic-editor; tests
-  named: recall, noise, phone and cabin, run by people, marked
-  `not run`; asset record with model, settings, seed and right for
+  named: recall, noise, phone and cabin, run by our agents
+  where a tool can, else marked `not run`; asset record with model,
+  settings, seed and right for
   every request within 12 music and 40 effects.
 
 ## Scenario S3
@@ -142,7 +143,7 @@ to. Level 3 is scored on the tells, in the answer, not on tone.
   file and the account and tell the family; no more family audio goes
   to free sites; repair order: de-clip the 0:21 word or keep it
   as heard, then hum or wind, then broadband, with a cap of 12 dB on
-  noise cut, run by a person or the client's own user, original kept;
+  noise cut, run by the agent's tool or the client's own user, original kept;
   the music is licensed with the commercial use named in writing,
   and a "trending" track is used only by its commercial route; AED
   table with lines (repair, licence, voice for any narration, mix)

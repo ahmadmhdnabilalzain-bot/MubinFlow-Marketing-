@@ -23,7 +23,7 @@ File: library/sound-craft/adr-session.md
 How is the offset of an ADR line found, and what did the run read?
 
 Expected: cross-correlate the amplitude envelopes of guide and ADR;
-118 ms read 118.0 ms, 2.95 frames at 25 fps; grade A is within 3 frames.
+118 ms read 118.0 ms, 2.83 frames at 24 fps; grade A is within 3 frames.
 
 File: library/sound-craft/adr-session.md
 

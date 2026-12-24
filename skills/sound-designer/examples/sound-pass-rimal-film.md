@@ -62,21 +62,18 @@ Count of accents: 4. Smallest gap between two accents: 3.2 s.
 
 ## Music
 
-Asset A-m1. Source generated, `music_v2_5`, instrumental
-(`force_instrumental`), prompt "warm acoustic guitar and soft hand
-percussion, unhurried, 96 bpm, short build then a clean ending", 23.5
-s. Tempo measured 96.4 bpm by the edit suite's beat grid, confidence
+Asset A-m1. Source licensed library, instrumental: warm acoustic guitar
+and soft hand percussion, unhurried, 96 bpm, short build then a clean
+ending, 23.5 s (no generated music until the plan covers client work). Tempo
+measured 96.4 bpm by the edit suite's beat grid, confidence
 7.1 (a clear grid); first beat frame 4; beat frames from the exact time.
 Cuts on a beat within 2 frames: five of six (frames 98, 192, 286, 379,
 567). Cut off the beat: the reveal cut at frame 471, 2 frames before
 the beat at 473; kept because the pour ends on 470 (the editor's
 reason). Start frame 0. Tail 1.2 s, fade 30 frames. Level -17 dB
-against the voice in speech, -7 dB between lines. Right: Eleven Music,
-Scale plan held by the client's account; the terms' eligibility row for
-that plan reads "fewer than 10 employees" and Rimal has nine staff;
-media rights cover online commercial use (Reels, landing page), not
-film, TV or radio. Terms read 2026-12-06, last updated 2026-10-09.
-Proof: LIC-music-a-2027.
+against the voice in speech, -7 dB between lines. Right: library licence
+for online commercial use (Reels, landing page), UAE, 12 months, sync and
+master; not film, TV or radio. Proof: LIC-music-a-2027.
 
 ## Mix
 
@@ -119,8 +116,8 @@ file pattern.
 
 | Item | Owner | Due |
 |---|---|---|
-| Listen on a phone and in earphones | Layla, founder | 2027-02-17 |
-| Voice test on L1 to L3: transcript, rating | `sound-designer` | 2027-02-17 |
+| Phone-fold read-back at low level | `sound-designer` | 2027-02-17 |
+| Voice test on L1 to L3: transcript | `sound-designer` | 2027-02-17 |
 | Reveal cut sits 2 frames early | `film-editor` | 2027-02-17 |
 
 ## Hand-off

@@ -35,8 +35,7 @@ and names. Proof-read by the machine Arabic check and the reader panel.
 
 - Support the audio; do not repeat it word for word (captions are the
   exception; see video-production captions.md).
-- Hold time: the reading-time formula in rhythm-by-format.md, minimum
-  1 s. [judgment]
+- Hold time: at least 1.5 s plus 0.3 s a word (rhythm-by-format.md).
 - Size: for a 1080-pixel-wide frame, body text no smaller than 44
   pixels; hooks 64 to 96 pixels. [judgment]
 - Contrast and stroke numbers: motion-numbers.md. Do not place text
@@ -86,7 +85,8 @@ and names. Proof-read by the machine Arabic check and the reader panel.
 
 - Logo on screen by the end of the first value moment; sting no
   longer than 1 s in adverts and 2 s in long videos. [judgment]
-- A final end card holds 1 to 1.5 s for a call to action (structure.md).
+- A final end card holds the reading time of everything on it plus 1 s,
+  never under 2 s (structure.md).
 - Use the logo files as supplied; do not redraw or recolour. A
   brand file holds the clear space and the minimum size; if none
   exists, ask the client.

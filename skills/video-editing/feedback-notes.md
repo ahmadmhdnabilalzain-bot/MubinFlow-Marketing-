@@ -62,9 +62,9 @@ artifacts-look-and-titles.md).
    00:00:09:12, covering the words "ship on Tuesday". P1.
 2. `00:00:04:00 to 00:00:05:00` Titles. Observed (title sheet, input 2):
    the claim title "Three dates to remember" holds 1.0 s; its reading
-   time is 1.3 s (English) and 1.2 s (Arabic), so the shared hold is 1.8 s
+   time is 2.7 s (English) and 2.4 s (Arabic), so the shared hold is 3.2 s
    (rhythm-by-format.md). Why: the viewer cannot read it. Change: extend
-   the out to 00:00:05:19 (43 frames at 24 fps) and shorten the next shot
+   the out to 00:00:07:05 (77 frames at 24 fps) and shorten the next shot
    by the same. P1.
 3. `00:00:05:00 to 00:00:09:00` Sound. Observed (input 12): the gap
    between voice and ducked music is 8 dB while speech is present (target

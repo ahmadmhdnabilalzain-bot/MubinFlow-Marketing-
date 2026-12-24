@@ -1,7 +1,9 @@
 # Gulf voice shortlist (dated)
 
 Verified: 2026-12-10. Re-read before every casting; the library
-changes weekly. Read when an Emirati Arabic voice is to be cast.
+changes weekly. Read when a client asked for a Gulf dialect. No generated
+voice speaks Emirati dialect in an advert, so voices labelled "Emirati"
+are listed as data and are not cast for one.
 
 This is a list of candidates to test, never a pick. Each one goes through the
 [voice test](../playbooks/native-listener-test.md) first: Scribe transcribes the
@@ -47,7 +49,7 @@ Social and conversational:
 - Sahl, `TfevL8tqOhb9PBTrfU9u`: man, middle-aged, conversational;
   notice not stated.
 
-Open-weight candidate, pending the owner's blind test:
+Open-weight candidate, not offered (no sample or measure exists):
 - Audar-TTS-V1-Flash (AudarAI, 0.55 B, runs on CPU): claims Gulf and
   Emirati Arabic and clones a voice from a 5 to 15 second clip.
   Licence read in full 2026-12-16 [S40303]: s2.3 allows commercial use
@@ -97,9 +99,10 @@ the pass. [judgment]
 
 ## Choosing
 
-- Advertising or short film with a man's voice: Fares, Yousuf,
-  Mohammed or Khalifa Emirati. No voice is scored
-  (the 2026-12-10 note is withdrawn, 4mn); test each on the client's line.
+- Advertising or short film with a man's voice: Fares, or another Gulf
+  voice not presented as Emirati (not Khalifa Emirati, Mohammed or Yousuf
+  for an advert). No voice is scored (the 2026-12-10 note is withdrawn,
+  4mn); test each on the client's line.
 - Social and conversational: Hamad, Misk or Dana; verified on v4, so
   the model need not be reopened. Misk and Dana for a woman-facing
   service.
@@ -112,15 +115,15 @@ the pass. [judgment]
 
 ## Worked example
 
-Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet
-says formal Arabic (MSA) with one Gulf greeting. Shortlist: Fares, Sahl and
-Hamad (the best screen score on the list, 5 of 5 on previews; Khalifa
-is set aside above). Each reads the price line ("من مئتين وتسعين درهماً"), the
+Daleel Home Care asks for a Gulf voice for an Abu Dhabi spot. The sheet
+says formal Arabic (MSA) with one Gulf greeting (not Emirati). Shortlist:
+Fares, Sahl and Hamad (no voice is scored, 4mn). Each reads the price line ("من
+مئتين وتسعين درهماً"), the
 brand name and the phone line. Khalid's reader (Mariam) reads the script;
 the Scribe transcript fills the sheet (accent not verified); Sahl wins on the
 number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
-No voice here is cleared until the read-back and the panel pass it.
+No voice here is cleared until the read-back and the Arabic gate pass it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

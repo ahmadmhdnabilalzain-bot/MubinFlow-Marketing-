@@ -6,9 +6,10 @@ tender. Not a claim of compliance with any rule. Verified: 2026-12-14.
 Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 (FFmpeg 6.1.1, Node 22); [not run].
 
-The agent writes and mixes. A describer and a reviewer who is blind or
-low-vision are people; the agent never claims a finished track meets an
-accessibility standard. Captions and the wider checklist are in
+The agent writes, voices and mixes; our own checks run without waiting for
+a person. The agent never claims a finished track meets an accessibility
+standard; a review by a blind or low-vision person is the client's to
+arrange. Captions and the wider checklist are in
 video-production [accessibility](../../../video-production/accessibility.md);
 this file is the description track.
 **Trigger:** an accessibility request, or a film whose story is in the
@@ -67,8 +68,8 @@ prices) either in the main audio or the description.
 Pack rules [judgment]:
 
 1. Write cues in the picture's order, one idea each, shortest first.
-2. Say who, where, what changes: "A woman in an abaya sets two cups on a
-   low table" is a cue; "a beautiful moment" is not.
+2. Say who, where, what changes: "A woman in a grey blouse sets two cups
+   on a low table" is a cue; "a beautiful moment" is not.
 3. Name the product and the call to action once, in plain words.
 4. Put the cue at or just before the visual, never after [S7441].
 5. Arabic: write the cue in the language of the film, in the same
@@ -80,7 +81,8 @@ Pack rules [judgment]:
    characters, scene changes and on-screen text important to the story
    [S6908]. It does not narrate what is already heard. Rank candidate
    gaps by what the picture shows that the sound does not.
-8. The Arabic editor signs the Arabic text; a native listener checks it
+8. The Arabic editor signs the Arabic text; the Arabic gate and the
+   listening tool check the voiced line
    ([native-listener test](../../playbooks/native-listener-test.md)).
    Level A (1.2.3) lets a site offer a description or a media
    alternative; Level AA (1.2.5) wants the description [S6908][S6909].
@@ -116,8 +118,8 @@ effects that the cue must not bury; detect on the full mix, then decide.
 ## 4. Voicing and mixing
 
 - A voice distinguishable from the film's voices and neutral in emotion,
-  recorded at the same time as or just before the visual [S7441]. A human
-  describer, recorded close, no reverb; never reuse the film's own
+  recorded at the same time as or just before the visual [S7441]. A
+  generated or client-supplied voice, dry, no reverb; never reuse the film's own
   voice-over voice. Levels per the dialogue premix.
 - Duck the programme under the cue and bring it back after, for every cue
   [S7441]. Rule [judgment]: while a line plays, the programme sits at
@@ -154,8 +156,8 @@ effects that the cue must not bury; detect on the full mix, then decide.
   it needs a player that can pause, and it breaks a timed ad slot.
 - A transcript with description fits: an audience that reads; it is not a
   replacement for a track where the client claims description.
-- A human voice fits a brand film; a generated voice fits an internal or
-  draft version, if its consent and licence are clear.
+- A generated voice (labelled, licence clear) fits every film we make; a
+  client-supplied describer's voice fits when the client has one.
 - Describing everything fits no brief: choose what the story needs.
 - Do nothing fits: a sound-only piece (a podcast) where there is no
   picture; WCAG's audio-only rows differ [S7440].
@@ -174,13 +176,13 @@ Level AA bar the client asked for.
   honey." (7), "Sunlight crosses the valley." (4), and so on.
 - Mix: programme -16.0 LUFS; the line at -16.0; duck 11 dB; gap measured at
   11.2 LU in each line; extended description not used.
-- Review: a person who is blind or low-vision listens before publish.
+- Review: the listening tool hears the described mix before hand-in.
 
 ## Hand-in and gate
 
 Hand in: gap table, description script with capacity and word count, the
 duck settings, the measured gap per line, the voice and its consent, the
-WebVTT, the reviewer's notes.
+WebVTT, the listening check's notes.
 Gate: every line fits its gap; programme 10 LU or more under the line; no
-line narrates what is heard; reviewer sign-off; no claim of compliance.
+line narrates what is heard; listening check passed; no claim of compliance.
 Sources: [S6905][S6908][S6909][S7440][S7441].

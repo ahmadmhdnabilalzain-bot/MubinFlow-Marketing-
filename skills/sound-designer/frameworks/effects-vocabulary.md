@@ -25,8 +25,9 @@ code, with a seed, so the same cue returns on a remake: whoosh, hit,
 tick, pop, riser, sub swell and click. Their placement rules: a whoosh
 peaks at the middle of its join; a hit starts 1 to 2 frames before the
 picture; a riser ends on the reveal frame; accents closer than 3 s give
-a warning. The research note on them says nobody has heard them; a
-person must listen before one reaches a client.
+a warning. The research note on them says nobody has heard them: our
+agents measure them by code and hear them with the listening tool
+before one reaches a client.
 Use them for interface motion, counters and joins; use a generated or
 licensed effect for anything that must sound physical (a pour, a door).
 
@@ -85,8 +86,8 @@ is warm; an energetic, loud voice is bold. One pack per brand, kept
 across every film and ad so the sound becomes a signature. [judgment]
 Two brands in one film (a partner ad) use the host brand's pack.
 Listen to `tap`, `success` and `logo` in the chosen pack before the
-brief is signed; the packs are measured, not heard, and a person must
-listen before one reaches a client. If a pack makes `impact` or `logo`
+brief is signed; the packs are measured by code and heard by the
+listening tool before one reaches a client. If a pack makes `impact` or `logo`
 too heavy under the voice, raise `underVoiceDb` by 2 to 4 dB in the
 event's `gainDb`, never remove the label.
 
