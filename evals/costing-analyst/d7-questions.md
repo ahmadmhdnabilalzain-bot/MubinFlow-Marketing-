@@ -253,6 +253,6 @@ File: frameworks/pass-through-lines.md
 ### D7-Q30 (selection)
 Fold a small licence into a service line or list it apart?
 
-Expected: Apart; folding would multiply a quote by five.
+Expected: Apart; folding hides the quote inside a service line.
 
 File: frameworks/pass-through-lines.md

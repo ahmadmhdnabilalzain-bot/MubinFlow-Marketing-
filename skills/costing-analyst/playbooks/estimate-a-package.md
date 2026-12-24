@@ -34,8 +34,9 @@ durations, periods); the client's plan of post types if one exists; the
    is shorter than a period or crosses periods. Done when the share
    names its basis and each line its kind and period count.
 7. Total and convert ([formula](../frameworks/method-and-formula.md)),
-   then show the owner's fixed price, the margin and the half-price
-   flag. Done when the sheet shows USD, AED, the price and the margin.
+   then, for one of the two social packages only, show its told price
+   and the margin ([price rule](../frameworks/price-rule.md)). Done
+   when the sheet shows USD, AED and the price or "price held".
 8. List the apart lines at cost. Done when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
    [field-work card](../frameworks/field-work-card.md); done when each

@@ -1,5 +1,10 @@
 # Playbook: cost the field work of a package
 
+> Advice only for shoots, drone, talent, UGC and creators: not a
+> service we sell until enough talent is registered (4wc). The client
+> price of a shoot will then be the shooter's price plus 20% (4gc);
+> this file records cost only. Permits, printing and licences apply.
+
 ## Trigger
 The plan has a piece whose media is a shoot, or a real-world service
 (models, voice-over, stylist, drone, permit, travel, printing).
