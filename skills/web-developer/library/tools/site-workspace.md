@@ -75,6 +75,10 @@ All of it fits or none is copied (a file up to 8 MB, 20 MB in all).
   gltf bin ktx2 hdr exr ogg mp3 wav json`, and `path` ends in the
   same type as `ref`.
 - At most 25,000,000 bytes a file and 60 imports a task.
+- A scroll sequence is one import: `ref` is a frame set (`.tar`) and
+  `path` the folder, `public/seq`. The set's shape is in the README of
+  `cap-scrollseq-starter`; a set that is wrong anywhere writes
+  nothing.
 - Never import the client's own refs of another client, or a file
   you did not get from a tool of this task.
 
