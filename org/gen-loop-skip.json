@@ -211,6 +211,10 @@
   }
  ],
  "notGeneration": [
+    {
+      "why": "a no-paid proof: media_make with the writer and fal stood in",
+      "files": ["tools/prompt-door-make-scenario.mjs"]
+    },
   {
    "why": "a stand-in proof of the gateway's refusal; no model, no vendor",
    "files": [

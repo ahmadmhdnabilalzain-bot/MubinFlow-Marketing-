@@ -51,6 +51,9 @@ export const ORDER_CALL_SITES = [
     needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
     needle: 'orderAsk(raw, o.orderFile)' },
+  { file: 'tools/lib/prompt-write.mjs',
+    call: 'maker prompt writer and its second reading (5bq)',
+    needle: 'orderContext(order)' },
   { file: 'tools/media-review.mjs', call: 'media review',
     needle: 'orderAsk(claudeAsk, a.order)' },
 ];
