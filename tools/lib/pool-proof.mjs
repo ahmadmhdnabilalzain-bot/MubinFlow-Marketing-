@@ -30,7 +30,8 @@ function segmentsOf(root) {
   };
 }
 
-const row = () => ({ calls: 0, lost: 0, weak: new Set(), whole: new Set(), part: new Map(),
+const row = () => ({ calls: 0, lost: 0, weak: new Set(), whole: new Set(),
+  part: new Map(),
   jobs: new Map(), said: new Set(), named: { shown: new Set(),
     unshown: new Set(), false: new Set() }, services: new Map() });
 

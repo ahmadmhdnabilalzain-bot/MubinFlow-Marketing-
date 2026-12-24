@@ -34,6 +34,21 @@ async function plainOnly(questions, docs) {
   }
 }
 
+const CAUSE = ['## Why it ran on words only', '',
+  'The pieces are Python ones (tools/rerank-requirements.txt) with models',
+  'pinned by revision and SHA-256 (tools/model_pins.py) and an index built',
+  'by tools/build-embeddings.mjs. Only the production image did any of',
+  'it: no setup step here or in GitHub. The search then warned and went',
+  'on with words, by design, and nothing read the warning.', '',
+  '## What runs where', '',
+  '- a machine: `pnpm install` (or `npm run search:setup`); the first',
+  '  index build takes about half an hour and runs in the background',
+  '- GitHub: the `search` job of check.yml sets up and runs this proof',
+  '- hosting: packages/host-prod/deploy/Dockerfile, as before',
+  '- a real making or reviewing step stops with the reason when a stage',
+  '  cannot run (after one retry); other steps record it on the run, and',
+  '  the pool proof lists those runs', ''];
+
 const count = (m) => [...m.ok.values()].filter(Boolean).length;
 const mark = (ok) => (ok ? 'found' : 'missed');
 
@@ -48,7 +63,8 @@ function report(questions, plain, full) {
     `- word search alone (the old fallback): ${count(plain)} of `
       + `${questions.length}`,
     `- whole search (words, two meaning models, reranker): ${count(full)} `
-      + `of ${questions.length}`, '', '## The questions', '', ...rows, '']
+      + `of ${questions.length}`, '', ...CAUSE,
+    '## The questions', '', ...rows, '']
     .join('\n');
 }
 

@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -11671,6 +11671,21 @@
    "words": [
     "answer must name the next action, owner and date. Set A ",
     "was written"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/retrieval/meaning.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"facts we must not print for a company until it ",
+    "vouches for them\", ⏎ {\"file\": \"what-we-never-state.md\","
    ],
    "check": "review",
    "reasonKey": "guidance",
