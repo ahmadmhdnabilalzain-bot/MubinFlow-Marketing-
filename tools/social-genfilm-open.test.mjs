@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { keptRecord } from './lib/genfilm-prepared-kit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
@@ -23,7 +24,7 @@ const FILM = { ...SPOKEN, shots: SPOKEN.shots.map((s) => ({ ...s,
 async function make(dir, film = FILM) {
   const log = [];
   const modelRecord = path.join(dir, 'record.json');
-  if (!fs.existsSync(modelRecord)) fs.copyFileSync(RECORD, modelRecord);
+  if (!fs.existsSync(modelRecord)) keptRecord(modelRecord);
   const d = { ...fakePorts(log), prepared: undefined, modelRecord,
     parts: partsDoors(log, { list: textList(dir) }) };
   const r = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),

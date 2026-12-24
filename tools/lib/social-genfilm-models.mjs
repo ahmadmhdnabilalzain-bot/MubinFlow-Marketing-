@@ -1,7 +1,8 @@
-// Which film model makes a shot (LEDGER 5at): the agent names a model and
-// writes why; a person shot, or any shot off the default, must be backed
-// by a kept side-by-side result or by the film's own test take. No model
-// is fixed to a kind of shot. The record is org/film-model-results.json.
+// Which film model makes a shot (LEDGER 5at, 5av): the agent names a model
+// and writes why; every shot must be backed by a kept side-by-side result
+// or by the film's own test take, unless a hard limit leaves one model. No
+// model is fixed to a kind of shot. The record is
+// org/film-model-results.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -19,6 +20,11 @@ export const readRecord = (file = RECORD) => JSON.parse(fs.readFileSync(
   file, 'utf8'));
 
 const str = (x) => typeof x === 'string' && x.trim() !== '';
+
+/** True where a hard limit leaves one model, so there is nothing to
+ * choose: Muse takes no last frame and makes no film under its minimum. */
+export const oneModel = (p) => Boolean(p.end) || p.seconds
+  < MUSE_MIN_SECONDS;
 
 /** Faults of the shot list's own model words. `plan`: the planned shots. */
 export function modelFaults(shotList, plan) {
@@ -43,8 +49,8 @@ export function modelFaults(shotList, plan) {
   });
 }
 
-/** Shots whose model nothing backs: a person shot, or one off the
- * default, with no matching kept result and no test verdict for it.
+/** Shots whose model nothing backs: no matching kept result and no test
+ * verdict for it.
  * `takes`: the film's test takes with their verdicts. */
 export function unbacked(shotList, plan, record, takes = []) {
   const matches = (e) => record.entries.some((r) => r.shot.framing
@@ -53,8 +59,7 @@ export function unbacked(shotList, plan, record, takes = []) {
     && t.moreReal === e.model && t.shot?.framing === e.framing);
   return plan.filter((p) => {
     const e = shotList.find((x) => x?.shot === p.id);
-    if (!e || !MODELS.includes(e.model)) return false;
-    if (!e.person && e.model === DEFAULT_MODEL) return false;
+    if (!e || !MODELS.includes(e.model) || oneModel(p)) return false;
     return !matches(e) && !tested(e);
   }).map((p) => p.id);
 }
