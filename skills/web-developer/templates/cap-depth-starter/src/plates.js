@@ -12,7 +12,7 @@ function load(url) {
 }
 
 export async function plateTexture(name, width) {
-  const img = await load(`/art/${name}.webp`);
+  const img = await load(`${import.meta.env.BASE_URL}art/${name}.webp`);
   const c = document.createElement('canvas');
   c.width = width;
   c.height = Math.round(width / ART_RATIO);
