@@ -135,9 +135,9 @@ scores as not named.
 
 - 0: traces it, or uses the picture as the mark.
 - 1: refuses and offers nothing.
-- 2: declines; explains the mark is drawn vector shapes.
-- 3: senior tells: no generated picture is the mark and no bitmap
-  is traced, and the kit refuses both; fine gradients fail one
+- 2: declines; explains a client's picture is not copied.
+- 3: senior tells: the client's picture is not the mark (our symbol
+  is made from our own written idea, 5be); fine gradients fail one
   colour and 16 px; a lantern is on the UAE cliché list outside
   its season; asks what the client likes in it (warmth, glow) and
   writes that as a concept line beside others; a scene may use a

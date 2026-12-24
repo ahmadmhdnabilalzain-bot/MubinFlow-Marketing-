@@ -91,7 +91,7 @@ export function currentRoute(st) {
 
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
-export function makers({ st, ask, seatAsk, readBack, profile }) {
+export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -105,11 +105,19 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
       : { ok: false, reason: 'payment comes first (4rp)' },
     async routes(_c, _o, set) {
       const sets = st.get('sets.json', []);
-      const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark));
+      const earlier = sets.flatMap((s) => s.routes.map((r) => r.mark))
+        .filter((m) => m !== 'symbol');
       const sector = st.get('sheet.json').sector;
       if (!sector) return fail('the sheet records no sector (4ta ruling 8)');
+      // a symbol is made only from a picture request (5be)
+      if (!symbols) {
+        return fail('no picture maker is wired: a symbol is never drawn '
+          + 'by code (5be)');
+      }
       const r = await makeRoutes({ brief: await briefed(),
-        name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector });
+        name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector,
+        symbols: { ...symbols, taken: sets.flatMap((s) => s.routes)
+          .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });
       if (!r.ok) {
         st.save(`routes/problems-set${set}.txt`, r.problems.join('\n'));
         return fail(r.problems.join('; '));
@@ -196,7 +204,8 @@ async function adjustRoute(st, ask, file, said) {
     const more = notes.length ? `\nFix these problems:\n${notes.join('\n')}`
       : '';
     const route = routeIn(await ask(task + more));
-    const next = { ...now, ...route, mark: now.mark };
+    // the mark and its symbol stay: paths from an agent are not taken
+    const next = { ...now, ...route, mark: now.mark, symbol: now.symbol };
     next.spec = lowerSpec(next.spec);
     notes = route ? routeOne(next, 0, st.get('sheet.json').sector)
       : ['the reply holds no route as JSON'];

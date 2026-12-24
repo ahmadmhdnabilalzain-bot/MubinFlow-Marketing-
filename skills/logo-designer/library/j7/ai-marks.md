@@ -5,7 +5,7 @@ Verified: 2026-12-14
 ## When to use
 
 Use it when a client sends a generated picture as an idea; our own
-work uses no image model on a logo. The client's
+own symbols come from a picture model (5be). The client's
 own decision to file or to rely on a mark is theirs and their agent's.
 
 ## What is known and what is not
@@ -25,10 +25,9 @@ own decision to file or to rely on a mark is theirs and their agent's.
 
 ## Rule
 
-Starting point: no image model touches a logo, not even as sketch
-input (4r, 4k, 4qg). The rule is stated once, in the
-[skill](../../SKILL.md). The mark we ship is drawn by us as vector
-shapes. Depart: never; no brief departs from this.
+Our symbol is designed by a picture model from our written idea,
+then made a clean vector master (5be). The rule is stated once, in
+the [skill](../../SKILL.md). Depart: never.
 
 If a client sends a generated picture, it is not a route and is never
 traced or refined; see "A generated picture from the client" in

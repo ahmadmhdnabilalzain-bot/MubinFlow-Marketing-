@@ -225,8 +225,9 @@ decision: each gives a measurement or a draft that you look at.
   paths. Open the SVG over the source at 400 per cent and look at
   corners and curves; snapped circles and lines can tidy away a
   wobble that was the charm of the sketch.
-- Never: a traced logo. A mark is rebuilt on the grid by the
-  `logo-designer`; a traced path is never a final mark. The same
+- Never: a raw trace as a logo. A symbol is made a clean master by
+  the logo order (5be); a client's mark is rebuilt by the
+  `logo-designer`. The same
   rights rule applies to a traced picture as to its source.
 
 ### Shaped Arabic and kashida in print (`packages/business-kit`)

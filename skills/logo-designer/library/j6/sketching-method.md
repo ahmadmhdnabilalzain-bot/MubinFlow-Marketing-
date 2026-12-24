@@ -66,8 +66,8 @@ which hides what fails small.
 - Scanned sketches into vector: fits when a person drew them; trace
   by hand, never by auto-trace for a final mark
   (the pack rule on traced bitmaps).
-- Generated pictures as stimulus: never. No image model touches a
-  logo, not even as sketch input (4r, 4k, 4qg).
+- A symbol comes from a written idea, through the picture request
+  (5be); a client's picture is never the stimulus.
 
 ## Worked example (invented)
 

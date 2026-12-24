@@ -79,14 +79,13 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-No image model touches a logo, not even as sketch input (4r, 4k,
-4qg); the rule is in `skills/logo-designer/SKILL.md`.
-The package has no step that traces a bitmap: a logo supplied as a
-bitmap is redrawn as shapes on a grid.
+The symbol is designed by a picture model and made a clean master
+(5be); the rule is in `skills/logo-designer/SKILL.md`. A client's
+logo supplied as a bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
-- A logo as a bitmap, a traced picture, or an SVG with live text, an
+- A logo as a bitmap, a raw trace, or an SVG with live text, an
   embedded image, a reference, a gradient or a transform.
 - A colour outside the palette in any file (SVG, PDF, PNG).
 - A text and background pair under WCAG AA, with the ratio stated.

@@ -21,6 +21,8 @@ import { makers, orderStore, writeSignedBrief } from
   './lib/logo-run.mjs';
 import { markPool } from './lib/logo-routes.mjs';
 import { standInRoutes } from './lib/logo-standin-routes.mjs';
+import { standInGuide, standInSymbols } from
+  './lib/logo-symbol-sample.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
 
@@ -69,9 +71,8 @@ export async function main() {
   const claudeAsk = orderAsk(raw, orderFile);
 
   const DRY = process.argv.includes('--dry');
-  const dryRoutes = (taken = []) => standInRoutes(cafeSheet().sector, taken);
-  const takenIn = (t) => (/Do not reuse these marks: ([^.]*)\./.exec(t)?.[1]
-    ?? '').split(', ').filter(Boolean);
+  const dryRoutes = (t = '') => standInRoutes(Number(
+    /Make set (\d)/.exec(t)?.[1] ?? 1));
   // Live, a set of routes is a generation: the five-step loop (4ty).
   // While the review is held (4ts) the draft is not a set of routes.
   let n = 0;
@@ -94,7 +95,7 @@ export async function main() {
     return r.content;
   };
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
-    ? dryRoutes(takenIn(task)) : { route: { ...dryRoutes().routes[2] } })
+    ? dryRoutes(task) : { route: { ...dryRoutes().routes[2] } })
     : loopAsk;
   // Judging is held (LEDGER 4oj, 4ok, 4sm): the name read-back and the
   // approval seats are NOT called in any mode. They answer as stand-ins
@@ -110,7 +111,10 @@ export async function main() {
   const T0 = Date.parse('2026-12-20T06:00:00Z');
   let clock = T0;
   const iso = () => new Date(clock).toISOString();
-  const m = makers({ st, ask, seatAsk, readBack });
+  // A paid run needs a picture maker and the model's guide record (5aw):
+  // neither is wired yet, so only the dry run makes symbols.
+  const symbols = DRY ? standInSymbols(standInGuide(out)) : undefined;
+  const m = makers({ st, ask, seatAsk, readBack, symbols });
 
   const WP = '../packages/worker-service/src';
   const { logoOrderPorts, logoJobs } = await import(`${WP}/logo-ports.ts`);

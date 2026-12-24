@@ -35,8 +35,8 @@ Before showing:
 - Day-one read tested by the machine stranger test, or recorded as
   "not tested".
 - Arabic and Latin drawn together in every route.
-- No generated picture or traced bitmap in any mark (the rule is in
-  the [skill](../../SKILL.md)).
+- No raw picture or raw trace in any mark (the rule is in the
+  [skill](../../SKILL.md)).
 
 ## Choosing
 

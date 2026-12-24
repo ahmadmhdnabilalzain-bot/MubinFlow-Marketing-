@@ -14,7 +14,7 @@ relying on a limit.
   and a print path with a CMYK PDF marked PDF/X-3 through Ghostscript.
 - Checks: palette, WCAG AA contrast, size legibility, clear space,
   Arabic joined and right to left, ink coverage, preflight.
-- Refuses: a logo as a bitmap, a traced picture, live text, an
+- Refuses: a logo as a bitmap, a raw trace, live text, an
   embedded image, a gradient or transform in a mark file, a colour
   outside the palette, an AA failure, a Latin face for Arabic.
 - Round 32 adds EPS, JPG, WebP, an SVG favicon with

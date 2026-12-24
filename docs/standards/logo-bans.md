@@ -361,10 +361,10 @@ rubric.
    least one bespoke optical cut or proportion for that client, and
    no mark (or a near copy by shape similarity) is ever delivered to
    two clients (the existing no-reuse gate extends to near copies).
-5. Item 25: we never let an image model draw a logo, letters or
-   Arabic (4mn). Logos are vector work from the library and the
-   design seats; picture models only render mock-up scenes around a
-   finished vector.
+5. Item 25: we never let an image model draw letters or Arabic
+   (4mn). A picture model designs only the symbol, from our written
+   idea, made a clean vector master (5be); it also renders mock-up
+   scenes around a finished vector.
 6. Item 68 and 133: the market is the UAE (4fq); check meanings in
    Arabic and English as used in the UAE.
 7. Item 100 names a sample domain; read it as the client's own domain

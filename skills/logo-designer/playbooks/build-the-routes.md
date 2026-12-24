@@ -99,7 +99,8 @@ is between ideas and not between finishes.
 
 Five marks built to the same level; each ranked for a written
 reason, each with a stated small form; both scripts drawn together;
-paths only; no generated picture and no traced bitmap; fonts carry
+paths only; each symbol a clean master with its picture request
+(5be); fonts carry
 licence lines
 ([rights and fonts](../frameworks/rights-and-fonts.md)).
 

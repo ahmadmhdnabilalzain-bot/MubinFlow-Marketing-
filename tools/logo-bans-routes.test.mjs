@@ -42,12 +42,13 @@ test('the clean pool still makes a set; an exhausted one makes none',
     // earlier sets used all but three clean marks: no set of five is left
     const earlier = clean.slice(0, clean.length - 3);
     assert.equal(markPool(earlier, 'hospitality').enough, false);
+    // a new set no longer draws library marks (5be): without a picture
+    // maker nothing is made and no agent is asked
     let asked = 0;
     const r = await makeRoutes({ brief: {}, name: 'N', sector: 'hospitality',
       earlier, ask: async () => { asked++; return ''; } });
     assert.equal(r.ok, false);
-    assert.equal(r.code, 'no-marks');
-    assert.match(r.problems[0], /banned clichés/);
+    assert.match(r.problems[0], /5be/);
     assert.equal(asked, 0);
   });
 

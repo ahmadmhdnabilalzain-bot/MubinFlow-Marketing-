@@ -90,7 +90,7 @@ route and is never traced or refined. It is not a mood reference
 either: take the client's wishes in words.
 Say what the brief needs instead: the idea in a sentence, three marks
 the client likes and why, and what the picture says that they want
-kept. The mark is drawn as vector shapes from the idea.
+kept. The symbol is then designed from the idea (5be).
 
 ## Quality gate
 

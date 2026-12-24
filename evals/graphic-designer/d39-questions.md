@@ -119,7 +119,8 @@ File: playbooks/ai-images.md
 ### Q14
 Level: expert. May an image prompt carry a logo, letters or Arabic?
 
-Expected: No. No image model draws a logo, letters or Arabic (4r, 4qg);
+Expected: No. No image model draws letters, Arabic or a wordmark; a
+  logo's symbol alone is designed, from a written idea (5be);
   Arabic is laid by the renderer and composited.
 
 File: playbooks/ai-images.md

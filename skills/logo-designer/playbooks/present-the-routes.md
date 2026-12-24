@@ -61,7 +61,7 @@ a judgement, and an unranked row hands the work back to them.
   shown because it is sound. Take the choice, and refine that
   route with the same care.
 - Scenes may use pictures; the mark in them is always the finished
-  drawn vector, composited. No image model touches the mark (4r).
+  vector master, composited (5be).
 - Asked "is it unique?" or "can we register it?": we looked at the
   field to avoid copying; the register has not been searched and
   that step is the client's

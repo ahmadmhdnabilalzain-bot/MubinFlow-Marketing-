@@ -45,8 +45,8 @@ they own; every delivered file is derived from it, never the reverse.
    bytes and 138 numbers; `-t 20` gave the identical file, because the
    specks were already single pixels; `-O 1.0` gave 754 bytes and 20
    numbers. Fewer numbers is a lighter master, but check the curve
-   against the bitmap. A traced mark is not a final mark: the pack's
-   own kit refuses one.
+   against the bitmap. A raw trace is not a final mark: our symbols
+   are cleaned and checked first.
 6. VTracer handles colour images, offers presets (`bw`, `poster`,
    `photo`), `--simplify` and a fixed palette, and is open source
    [S11415]. Not run here: the build was not started.

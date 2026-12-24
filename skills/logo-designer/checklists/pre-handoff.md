@@ -48,7 +48,7 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] What could not be seen or heard (a print proof, a spoken
       name) is written "not checked", not passed.
 - [ ] Every face has a licence line that allows logo use.
-- [ ] No generated picture or traced bitmap is in the mark.
+- [ ] The symbol has its idea, picture request and clean master.
 - [ ] No sheet claims the mark is registrable, available or unique.
 
 ## After signing
