@@ -29,7 +29,8 @@ test('held: the draft is made, nothing becomes a post', async () => {
   let rec;
   const write = loopWriter(ask, { config: held,
     onRecord: (r) => { rec = r; } });
-  await assert.rejects(write({ business: 'K' }, ['2026-12-28'], 'ig'),
+  await assert.rejects(write({ business: 'K', languages: ['en'] },
+      ['2026-12-28'], 'ig'),
     (e) => e instanceof ReviewHeld && /review held \(4ts\)/.test(e.message));
   assert.deepEqual(calls, ['draft']);
   assert.equal(rec.status, 'review-held');
@@ -37,7 +38,8 @@ test('held: the draft is made, nothing becomes a post', async () => {
 test('planted: with the hold off the five steps run', async () => {
   calls.length = 0;
   const write = loopWriter(ask, { config: open });
-  const got = await write({ business: 'K' }, ['2026-12-28'], 'ig');
+  const got = await write({ business: 'K', languages: ['en'] }, ['2026-12-28'],
+      'ig');
   assert.deepEqual(calls, ['draft', 'review']);
   assert.equal(got[0].caption.en, post.caption.en);
 });
@@ -53,7 +55,8 @@ test('planted: a caption that breaks an owner term is refused after two '
   const write = loopWriter(badAsk, { config: { ...held,
     reviewHold: { held: true, rule: '4ts' } } });
   // held: stops at the draft before the gate (no text is made)
-  await assert.rejects(write({ business: 'K' }, ['2026-12-28'], 'ig'),
+  await assert.rejects(write({ business: 'K', languages: ['en'] },
+      ['2026-12-28'], 'ig'),
     ReviewHeld);
   const reviewAsk = async (c) => c.step === 'review' ? ask(c)
     : badAsk(c);
@@ -61,7 +64,8 @@ test('planted: a caption that breaks an owner term is refused after two '
   const why = [];
   const never = inTerms({ write: open2,
     repair: async (_b, w, x) => { why.push(...x); return w; } });
-  await assert.rejects(never.write({ business: 'K' }, ['2026-12-28'],
+  await assert.rejects(never.write({ business: 'K', languages: ['en'] },
+      ['2026-12-28'],
     'ig'), /4sv/);
   assert.equal(why.length, 2);
   assert.match(why[0], /Posts by MubinFlow today/);
@@ -72,7 +76,7 @@ test('the studio catalogue is never in the task: it is in the system '
   const tasks = [];
   const spy = async (c) => { tasks.push(c.task); return ask(c); };
   const write = loopWriter(spy, { config: open });
-  await write({ business: 'K' }, ['2026-12-28'], 'ig',
+  await write({ business: 'K', languages: ['en'] }, ['2026-12-28'], 'ig',
     '- headline: type that builds');
   assert.ok(tasks.length > 0 && tasks[0]);
   assert.ok(!tasks[0].includes('headline: type that builds'));

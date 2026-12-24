@@ -1,5 +1,5 @@
-// LEDGER 4yz: a social piece is made in the languages the order's brief
-// asks for, and in English alone when it says nothing.
+// LEDGER 5bf: a social piece is made in the languages the client chose;
+// with no answer nothing is made.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -32,9 +32,9 @@ async function made(languages, mix = { static: 1, carousel: 1, motion: 1,
 
 const arFiles = (r) => r.all.filter((f) => /-ar(-\w+)?\.|\.arabic/.test(f));
 
-test('the brief decides, English alone when it says nothing', () => {
-  assert.deepEqual(languagesOf({}), ['en']);
-  assert.deepEqual(languagesOf(undefined), ['en']);
+test('the brief decides, and a silent one is refused (5bf)', () => {
+  assert.throws(() => languagesOf({}), /no language answer/);
+  assert.throws(() => languagesOf(undefined), /no language answer/);
   for (const l of [['en'], ['ar'], ['en', 'ar']]) {
     assert.deepEqual(languagesOf({ languages: l }), l);
   }
@@ -43,9 +43,9 @@ test('the brief decides, English alone when it says nothing', () => {
   }
 });
 
-test('a silent brief: every form in English, no Arabic anywhere',
+test('English only: every form in English, no Arabic anywhere',
   async () => {
-    const r = await made();
+    const r = await made(['en']);
     assert.equal(r.pieces.length, 4);
     assert.ok(r.pieces.length > 0);
     for (const p of r.pieces) {
@@ -93,7 +93,7 @@ test('a lost language is refused, an unasked one taken out', () => {
 });
 
 test('the prompts of an English order never mention Arabic', async () => {
-  const brief = { business: 'B', goals: 'brand awareness' };
+  const brief = { languages: ['en'], business: 'B', goals: 'brand awareness' };
   let task = '';
   const ask = async (c) => { task = c.task;
     return { text: '[]', model: c.model }; };
@@ -102,7 +102,8 @@ test('the prompts of an English order never mention Arabic', async () => {
   assert.match(task, /You write social posts/);
   assert.doesNotMatch(task, NO_ARABIC);
   const own = rulesFor(['en']) + guidesFor(FORMS, brief) + layoutTask({
-    brief, kind: 'post', frames: [{ en: { headline: 'x' } }],
+    brief, kind: 'post', languages: ['en'],
+    frames: [{ en: { headline: 'x' } }],
     height: 1350, screens: [] });
   assert.doesNotMatch(own, NO_ARABIC);
   assert.doesNotMatch(own, /"ar"/);
@@ -113,7 +114,7 @@ test('the prompts of an English order never mention Arabic', async () => {
 });
 
 test('English takes every screen; Arabic only those with a twin', () => {
-  const en = ownScreens('Insurance Brokers');
+  const en = ownScreens('Insurance Brokers', ['en']);
   assert.ok(en.length > 0);
   assert.ok(en.every((s) => !s.fileAr));
   assert.deepEqual(ownScreens('Insurance Brokers', ['en', 'ar']), []);
@@ -127,7 +128,7 @@ test('our own Arabic order files no screen without an Arabic twin',
     const brand = await r.records.get('social-brand', `${C}/${O}`);
     assert.deepEqual(brand.screens, []);
     assert.doesNotMatch(facts, /A real screen of the/);
-    const en = await orderIn();
+    const en = await orderIn(['en']);
     assert.ok((await en.records.get('social-brand', `${C}/${O}`))
       .screens.length > 0);
   });

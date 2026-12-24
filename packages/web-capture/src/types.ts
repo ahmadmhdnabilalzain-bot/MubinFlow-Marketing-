@@ -10,7 +10,7 @@ export type CaptureOptions = {
   /** Only the phone size (390 wide). */
   phoneOnly?: boolean;
   /** Pictures at these widths, in place of the desktop and phone
-   * sizes: any of 320, 375, 414, 768, 1024, 1280, 1440, 1920. */
+   * sizes: any of the settled widths. */
   widths?: readonly number[];
   /** Record a slow scroll from top to bottom. */
   video?: boolean;

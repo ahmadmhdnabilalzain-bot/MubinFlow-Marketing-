@@ -56,6 +56,18 @@ Promise<Result<Filed | undefined>> {
     : undefined);
 }
 
+/** The languages of the client's last filed form on another order: the
+ * page shows them ticked, to be saved or changed (5bf). */
+export async function lastLanguages(seat: Seat, orders: string[],
+  order: string): Promise<string[] | undefined> {
+  for (const o of orders.filter((x) => x !== order)) {
+    const f = await filedForm(seat, o);
+    const asked = f.ok ? f.value?.answers.languages : undefined;
+    if (asked) return asked;
+  }
+  return undefined;
+}
+
 /** The client's own content orders, newest first, for the page to
  * offer: picked by the order's service id, never by its position. */
 export async function ordersOf(seat: Seat): Promise<string[]> {

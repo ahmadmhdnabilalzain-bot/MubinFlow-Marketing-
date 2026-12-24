@@ -12,7 +12,8 @@ import { buyerFaults, buyerReader } from './lib/social-buyer.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
 
 test('a stand-in object is refused in the picture brief', () => {
-  const brief = { business: 'K', sector: 'software for brokers' };
+  const brief = { languages: ['en'],
+      business: 'K', sector: 'software for brokers' };
   const w = { picture: 'Three people and three identical folders',
     design: { slides: [{ picture: 'A puzzle piece on the desk' }] } };
   const got = standInFaults(w, brief).join();
@@ -60,7 +61,8 @@ test('a review keeps the idea and cover line, and is what is drawn',
     let ideas = 0, calls = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => p,
@@ -89,7 +91,8 @@ test('a repair under review carries the review, not the old scene',
     let why = [];
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p, r) => { why = r; return p; },
@@ -134,7 +137,8 @@ test('a mend of named slides leaves every other word as it was',
       campaign: { idea: 'x' } };
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm' }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p) => p,

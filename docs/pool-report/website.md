@@ -19,12 +19,12 @@ token is counted as four characters unless a line says it was measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3404 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27743 KB.
+4941 sources, 27744 KB.
 
 | segment | sources | size |
 | --- | --- | --- |

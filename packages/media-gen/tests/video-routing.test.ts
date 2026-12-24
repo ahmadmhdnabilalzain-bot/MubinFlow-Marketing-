@@ -14,12 +14,18 @@ describe("the rule, as data", () => {
       expect(r.source.readOn).toBe("2026-12-18");
     }
   });
+  it("never chooses by price (LEDGER 5at: from kept results)", () => {
+    for (const r of VIDEO_RULE) expect(r.when).not.toMatch(/cheap/i);
+    const c: any = chooseVideo({ seconds: 5, roles: [] });
+    expect(c.why).not.toMatch(/cheap/i);
+    expect(c.why).toMatch(/kept result/);
+  });
 });
 
 describe("choosing", () => {
   const pick = (n: Parameters<typeof chooseVideo>[0]) =>
     (chooseVideo(n) as { model: string }).model;
-  it("takes Muse for a plain 5 s 9:16 clip: the cheaper per second", () => {
+  it("takes the default, Muse, for a plain 5 s 9:16 clip", () => {
     expect(pick({ seconds: 5, width: 720, height: 1280, roles: [] }))
       .toBe("muse_video_2_0");
     expect(pick({ seconds: 30, width: 720, height: 1280,

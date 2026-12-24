@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | --- | --- | --- |
 | make | 299 KB | 76564 |
 | review | 207 KB | 53117 |
-| plan | 176 KB | 44979 |
+| plan | 176 KB | 44980 |
 | study | 284 KB | 72594 |
 | all | 173 KB | 44294 |
 

@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
-import { MarketingLanguageChoice, MarketingUtm } from "./marketing-fields-b4b";
+import { MarketingUtm } from "./marketing-fields-b4b";
+import { MarketingLanguageChoice, marketingLanguageChoiceOf,
+  marketingLanguageCodes } from "./marketing-order-languages";
 import {
   marketingKnown,
   marketingOptionalSection,
@@ -134,9 +136,9 @@ function checkCaseRows(b: CopyBody, ctx: z.RefinementCtx) {
           message: `${x} is not an asset of this deliverable` });
       }
     });
-    const langs = new Set(named.flatMap((a) => a ? [a.language] : []));
-    const lang = langs.has("both") || (langs.has("en") && langs.has("ar"))
-      ? "both" : [...langs][0];
+    const langs = named.flatMap((a) =>
+      a ? marketingLanguageCodes(a.language) : []);
+    const lang = langs.length ? marketingLanguageChoiceOf(langs) : "";
     if (lang) checkHookLanguage(r.hookAsWritten, lang, ctx,
       [...at, "hookAsWritten"]);
     const proofs = (r.claimIds ?? []).filter((x) => logged.includes(x));
@@ -179,7 +181,7 @@ export const MarketingCopyDeliverableBody = z.strictObject({
         }
       });
     }
-    if (a.language !== "en") {
+    if (marketingLanguageCodes(a.language).includes("ar")) {
       a.body.forEach((w, j) => {
         if (w.gloss === undefined) {
           ctx.addIssue({ code: "custom",

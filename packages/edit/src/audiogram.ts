@@ -69,7 +69,9 @@ function graph(o: AudiogramOptions, seconds: number, fps: number) {
  * loudness or length is off. */
 export async function makeAudiogram(sound: string, output: string,
   o: AudiogramOptions): Promise<AudiogramResult> {
-  const fps = o.fps ?? 25;
+  const fps = o.fps ?? 30;
+  if (!(fps >= 30 && fps <= 60)) throw new Error(`an audiogram runs at 30 `
+    + `to 60 frames a second, not ${fps}`);
   const src = await probeSource(sound);
   if (!src.audio || !src.loudness) {
     throw new Error(`${sound} has no sound that can be measured`);

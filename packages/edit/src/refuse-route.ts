@@ -4,7 +4,7 @@
 // made by the media package's matte tools (a still on the CPU, a film
 // on RunPod when the host allows it), so `edit_try` points to them
 // instead of saying no model is connected. Nothing is run from here.
-import { NEEDS, refuse, type Needs, type NotConnected } from "./refuse";
+import { NEEDS, NEVER, refuse, type Needs, type NotConnected } from "./refuse";
 
 /** For a need, the name of the tool that the host has connected. */
 export type Connected = Partial<Record<Needs, string>>;
@@ -16,7 +16,8 @@ export type UseTool = { ok: false; code: "use-tool"; kind: Needs;
 export function routeRefusal(kind: Needs, connected: Connected = {}):
 NotConnected | UseTool {
   const tool = connected[kind];
-  if (!tool || !NEEDS.includes(kind)) return refuse(kind);
+  if (!tool || !NEEDS.includes(kind) || NEVER.includes(kind))
+    return refuse(kind);
   return { ok: false, code: "use-tool", kind, tool,
     message: `This is not done in the edit bench; the host connected the `
       + `tool "${tool}" for it. Ask that tool, which checks its price, `
