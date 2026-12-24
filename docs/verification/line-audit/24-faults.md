@@ -598,3 +598,49 @@ Line numbers are those of the text as read.
   Now: (a 44 px button is a 16 px label, 12 px block padding and
   `min-block-size: 44px`).
   Why: 14 px is off the pack's own spacing scale
+- skills/design-foundations/type/arabic-latin-pairing.md, line 78.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/type/hierarchy-and-numerals.md, line 117.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/type/measure-leading-tracking.md, line 80.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/type/variable-fonts-and-loading.md, line 83.
+  Said: ## Read today (2026-12-14)
+  Now: ## Read again (2026-12-14)
+  Why: "today" is false on any later day
+- skills/design-foundations/type/type-scales.md, line 11.
+  Said: Verified: 2026-12-14. Read today from
+  Now: Verified: 2026-12-14. Read that day from
+  Why: "today" is false on any later day
+- skills/design-foundations/type/hierarchy-and-numerals.md, line 62.
+  Said: - Default: write "AED 1,250" or "١٬٢٥٠ د.إ" in text. Use
+  Now: - Default: write "AED 1,250" in English and "1,250 درهم" in Arabic
+  ([money](../../uae-market/money.md)). Use
+  Why: the uae-market money rule keeps one form: درهم after the number in Arabic
+- skills/design-foundations/type/hierarchy-and-numerals.md, line 131.
+  Said: - Dirham: write "AED 1,250" or "د.إ" in running text; the new sign only
+  as
+  Now: - Dirham: "AED 1,250" in English running text, "1,250 درهم" in Arabic;
+  the new sign only as
+  Why: the uae-market money rule keeps one form: درهم after the number in Arabic
+- skills/design-foundations/type/arabic-latin-pairing.md, line 88.
+  Said: - System fonts or webfonts: the device's own Arabic face for a utility
+  page where speed is the brief; a webfont pair when the brand carries the
+  page.
+  Now: - Which webfonts: own work and sites with no brand font use Inter and IBM
+  Plex Sans Arabic, never a system face as the design face (it is only the
+  fallback); a client brand keeps its own pair.
+  Why: ruled faces: plain system sans is never the design face
+- skills/design-foundations/type/variable-fonts-and-loading.md, line 39.
+  Said: phone page. [judgment] Noto Sans Arabic variable alone breaks it; use
+  Cairo, or a static Arabic file at one or two weights.
+  Now: phone page. [judgment] Noto Sans Arabic variable alone breaks it; use IBM
+  Plex Sans Arabic at one or two weights (the ruled face) or, for a client
+  brand, Cairo.
+  Why: own work and no-brand-font sites use the ruled Arabic face
